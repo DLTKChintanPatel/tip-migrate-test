@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 10/07/2021
+       date: 10/11/2021
    versions: 10.0.0.16
       issue: TWJ-6064
        desc: Adding RECEIVE_APQ_EMAIL to AC_IDS, AC_IDS_AUDIT, and STG_PERSONNEL
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o211007a';
+  filename := 'o211011a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

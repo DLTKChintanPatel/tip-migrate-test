@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 10/07/2021
+       date: 10/11/2021
    versions: 10.0.0.16
       issue: TWJ-6064
        desc: Adding RECEIVE_APQ_EMAIL to AC_IDS, AC_IDS_AUDIT, and STG_PERSONNEL
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm211007a'
+select @filename = 'm211011a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
