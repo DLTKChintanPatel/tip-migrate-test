@@ -1,4 +1,4 @@
-// LINT_TAG 318FC945EA4DCF06957149A476487D26B971204E53B8A4BB5E5C134BB39F8486
+// LINT_TAG 1EC5D107BD19116E88CE98F70EB10EA42ACD3E6B3599EB1E8CE6C3EB0B72EBB6
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1597,10 +1597,9 @@ class ChangeManagementController extends ComponentController {
         }
         let tabList = [ 'list', 'actionhistory', 'closure', 'approvals', 'processing' ];
 
-        // TODO: Need to confirm the requirement for WCL
-        // if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WCL' && !this.checkCurrentPage(tabList.splice(0, 3))) {
-        //     return true;
-        // }
+        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WCL' && !this.checkCurrentPage(tabList.splice(0, 3))) {
+            return true;
+        }
         if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WA' && !this.checkCurrentPage(tabList.splice(0, 4))) {
             return true;
         }
