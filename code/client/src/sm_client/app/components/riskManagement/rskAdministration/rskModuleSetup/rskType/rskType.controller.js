@@ -1,4 +1,4 @@
-// LINT_TAG B781C9100578F6661068C0C2937E8E487B05E2A483E13CE4596D0EE52A5A21F
+// LINT_TAG 937A3C761FBE2C69066D82DC28F3413306F09D64FFBACE3B287151B9F5462C91
 'use strict';
 
 import $log from 'hlog';
@@ -564,12 +564,12 @@ class RskTypeController extends ComponentController {
         let goingToState = super.getGoingToState();
         let relationTabList = [ 'rskTypeRelApprovalGroup', 'rskTypeRelProcessReport', 'rskTypeRelPotentialAreasOfImpact', 'rskTypeRelCaType' ];
         let rskTypeTabListWithoutListAndUiConfigTab = [ 'rskTypeActivation', 'rskTypeComments', 'rskEscalation', 'rskTypeVoidRevisionReassignment' ];
+        let allowedState = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypenotifications.rsktypeescalation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (rskTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypenotifications.rsktypeescalation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
-        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.rsktype.') || goingToState == "app.rsktype.rsktypelist")) {
+        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.rsktype.rsktypeuiconfig') && !allowedState.includes(goingToState))) {
             shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
