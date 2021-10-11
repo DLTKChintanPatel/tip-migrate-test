@@ -1,4 +1,4 @@
-// LINT_TAG 191B97157A4A1FA556F6B0D2B0FD487BC3DCEF2A3C19E30CF506461C1BCD1101
+// LINT_TAG 6569F6A2C8E1ADFEEB8322E3E9E63D5BAADB76EB191C5316E3822B91BB64236B
 'use strict';
 
 import ApqTypeController from './apqType.controller';
@@ -13,8 +13,10 @@ class ApqTypeStateController extends ApqTypeController {
 
     activate() {
         super.activate();
-        this.domain.localizationService = this.createLocalizationService(this.dataService, this.timeout);
-        this.domain.localizationService.initialize(true);
+        if (!this.$state || !this.$state.current.name.includes('app.apqtype.apqtypeuiconfig')) {
+            this.domain.localizationService = this.createLocalizationService(this.dataService, this.timeout);
+            this.domain.localizationService.initialize(true);
+        }
     }
 
     createLocalizationService(dataService, timeout) {

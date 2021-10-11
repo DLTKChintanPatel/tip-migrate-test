@@ -1,4 +1,4 @@
-// LINT_TAG 3BB1244678F990B0308DACC81F01158666CC354B88AF9B28348D47C229C00167
+// LINT_TAG 8AAA89000267BA1561CCD94B43BD24E1469103ADE0EBA64EB3A191267FC7984A
 'use strict';
 import $log from 'hlog';
 import DMTypeController from './dmtype.controller';
@@ -13,8 +13,10 @@ class DMTypeStateController extends DMTypeController {
         this.activate();
     }
     activate() {
-        this.domain.localizationService = this.createLocalizationService(this.dataService, this.timeout);
-        this.domain.localizationService.initialize(true);
+        if (!this.$state || !this.$state.current.name.includes('app.dmtype.dmtypeuiconfig')) {
+            this.domain.localizationService = this.createLocalizationService(this.dataService, this.timeout);
+            this.domain.localizationService.initialize(true);
+        }
         super.activate();
     }
 

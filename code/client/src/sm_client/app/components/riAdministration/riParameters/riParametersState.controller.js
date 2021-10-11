@@ -1,4 +1,4 @@
-// LINT_TAG AAFC37C4D6E3E3B48B0A36E0CD7638902011FF56620942B40179858765A7F062
+// LINT_TAG C696F5F40EC438A04835C50F65A038FE9A204A1BBEF49A7D0906CF24D783CE4C
 'use strict';
 import RiParametersController from './riParameters.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
@@ -15,8 +15,10 @@ class RiParametersStateController extends RiParametersController {
     }
 
     activate() {
-        this.domain.localizationService = this.createLocalizationService(this.dataService, this.timeout);
-        this.domain.localizationService.initialize(true);
+        if (!this.$state || !this.$state.current.name.includes('app.riparameters.uiconfiguration')) {
+            this.domain.localizationService = this.createLocalizationService(this.dataService, this.timeout);
+            this.domain.localizationService.initialize(true);
+        }
         super.activate();
     }
 

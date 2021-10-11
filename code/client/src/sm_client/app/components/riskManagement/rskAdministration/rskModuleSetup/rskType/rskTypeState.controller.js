@@ -1,4 +1,4 @@
-// LINT_TAG 2FE011607063A80125E3D7356DD809E025206ED1E2BF2520746AB814B142918B
+// LINT_TAG 7478500B372920A6BBBD6E585AD75A81940150F90BB5629FA67FC48631618432
 'use strict';
 
 import RskTypeController from './rskType.controller';
@@ -13,8 +13,10 @@ class RskTypeStateController extends RskTypeController {
 
     activate() {
         super.activate();
-        this.domain.localizationService = this.createLocalizationService(this.dataService, this.timeout);
-        this.domain.localizationService.initialize(true);
+        if (!this.$state || !this.$state.current.name.includes('app.rsktype.rsktypeuiconfig')) {
+            this.domain.localizationService = this.createLocalizationService(this.dataService, this.timeout);
+            this.domain.localizationService.initialize(true);
+        }
     }
 
     createLocalizationService(dataService, timeout) {
