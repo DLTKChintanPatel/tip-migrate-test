@@ -1,4 +1,4 @@
-// LINT_TAG A68F839A729B9F69D593B41AF6EF249B413223DD042F5B72BD5DF80DE75A9B4F
+// LINT_TAG C742770754CFBD0E4A5E3E6D4373E2B559C5BA5E6308A798D8764F455933C083
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,9 @@ import com.tiptech.tipqadatamodel.dto.GtAssetHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.GtConsumablesListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtConsumablesSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtConsumablesSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDeleteReactiveDTO;
@@ -73,6 +76,7 @@ import com.tiptech.tipqaservices.dto.GtCalCSVGenerateRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.GtConsumablesListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
@@ -115,9 +119,9 @@ import com.tiptech.tipqaservices.service.GtReportService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO;
 import com.tiptech.tipqaweb.service.PushNotificationService;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -1519,6 +1523,36 @@ public class GageAndToolController {
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/getConsumableItemList", method = RequestMethod.PUT)
+    public GtConsumablesListResponseDTO getConsumableItemList(@RequestBody GtConsumablesListRequestDTO request) {
+        GtConsumablesListResponseDTO response = new GtConsumablesListResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getConsumableItemList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/saveOrUpdateConsumableItem", method = RequestMethod.PUT)
+    public GtConsumablesSaveUpdateResponseDTO saveOrUpdateConsumableItem(@RequestBody GtConsumablesSaveUpdateRequestDTO request) {
+        GtConsumablesSaveUpdateResponseDTO response = new GtConsumablesSaveUpdateResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveOrUpdateConsumableItem(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

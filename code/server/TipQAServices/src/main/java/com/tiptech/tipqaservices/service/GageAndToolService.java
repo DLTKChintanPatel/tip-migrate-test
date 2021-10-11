@@ -1,4 +1,4 @@
-// LINT_TAG 5A096D97C2DFDD63555BFEE5035C329189C7464F5A145E941278C7DEA790F31
+// LINT_TAG 8175C4A7474DC7FCEDB65E5D9A89C9EB2094FD83F123920D96A2927118D3C6CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtPreventMaintenanceDAO;
 import com.tiptech.tipqadatamodel.dao.GtProcessDAO;
 import com.tiptech.tipqadatamodel.dao.GtProgramToLoginDAO;
+import com.tiptech.tipqadatamodel.dao.GtConsumablesDAO;
 import com.tiptech.tipqadatamodel.dao.GtResultToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.GtRrHeaderDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
@@ -56,6 +57,7 @@ import com.tiptech.tipqadatamodel.domain.GtCalResult;
 import com.tiptech.tipqadatamodel.domain.GtCalStdUsed;
 import com.tiptech.tipqadatamodel.domain.GtCommCrit;
 import com.tiptech.tipqadatamodel.domain.GtCommToCrit;
+import com.tiptech.tipqadatamodel.domain.GtConsumables;
 import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.GtCustTrans;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
@@ -101,6 +103,9 @@ import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO
 import com.tiptech.tipqadatamodel.dto.GtCalRecordFamilyDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalResultInfoObj;
 import com.tiptech.tipqadatamodel.dto.GtCommonTransactionInDataDTO;
+import com.tiptech.tipqadatamodel.dto.GtConsumablesListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtConsumablesSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtConsumablesSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIssuedToUpdateDTO;
@@ -176,6 +181,7 @@ import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCheckoutPreventValidInfo;
+import com.tiptech.tipqaservices.dto.GtConsumablesListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
@@ -432,6 +438,9 @@ public class GageAndToolService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
+
+    @Autowired
+    private GtConsumablesDAO gtConsumablesDAO;
 
     private void fillInStati() {
         if (inStati.size() == 0) {
@@ -5854,5 +5863,42 @@ public class GageAndToolService {
         ext.setGtTypePk(gtType.getGtTypePk());
         ext.setGtType(gtType);
         return ext;
+    }
+
+    public GtConsumablesListResponseDTO getConsumableItemList(GtConsumablesListRequestDTO request) {
+        GtConsumablesListResponseDTO response = new GtConsumablesListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        response.setConsumableItemList(gtConsumablesDAO.getConsumableItemList(
+                request.getItemNumber(),
+                request.getItemDesc(),
+                request.getCategory(),
+                request.getManufacturer(),
+                request.getCost(),
+                request.getrStatus(),
+                businessUnitList
+        ));
+        return response;
+    }
+
+    public GtConsumablesSaveUpdateResponseDTO saveOrUpdateConsumableItem(GtConsumablesSaveUpdateRequestDTO request) {
+        GtConsumablesSaveUpdateResponseDTO response = new GtConsumablesSaveUpdateResponseDTO();
+        GtConsumables consumableItem = request.getConsumableItem();
+        if (consumableItem.getGtConsumablesPk() == 0) {
+            List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+            GtConsumables exisitingRecord = gtConsumablesDAO.getConsumableItemByItemNumber(consumableItem.getItemNumber(), businessUnitList);
+            if (!isNull(exisitingRecord)) {
+                response.setMessage("DUPLICATE_CONSUMABLE_ITEM_EXISTS");
+                return response;
+            }
+        }
+        consumableItem.setWhoModified(userInfo.getLoginId());
+        consumableItem.setBusinessUnit(userInfo.getBusinessUnit());
+        consumableItem.setDateModified(dateUtils.getCurrentUTCDate());
+        if (isNullorEmpty(consumableItem.getRStatus())) {
+            consumableItem.setRStatus("A");
+        }
+        gtConsumablesDAO.saveOrUpdate(consumableItem);
+        response.setConsumableItem(consumableItem);
+        return response;
     }
 }
