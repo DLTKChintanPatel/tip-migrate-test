@@ -1,4 +1,4 @@
-// LINT_TAG 3C753EE7F46482D01CCA4F4DA1651EFA556E44D36CB08459CC95D7114924511F
+// LINT_TAG F2C36E383F1F7F445F1D189A9E1FD16F794ADEA9AE957613BA6A6BB301A56CFC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -325,7 +325,7 @@ public class CharManagementService {
                     inspectionDAO.saveOnlyIpCriteria(session, ipCriteria);
                     ((ObjectNode) critRow).put("critSn", ipCriteria.getCritSn());
                     critSnList.add(ipCriteria.getCritSn());
-                    ((ObjectNode) property).put("moduleType", "RI");
+                    ((ObjectNode) property).put("moduleType", "IP");
                     if (i == critRows.size() - 1) {
                         bubble.setBubbleState("C");
                         bubble.setCritRecordList(critRows.toString());
