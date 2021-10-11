@@ -1,4 +1,4 @@
-// LINT_TAG 5725F068B56B666A0BFCBAB707AA296985BD634E47080306C77C791DF599CB37
+// LINT_TAG 1F92F41176A9E6E41361813F70ECFCD14BEB70F582129E1601F33A793B93786
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -80,6 +80,7 @@ import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignCmRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -1376,6 +1377,46 @@ public class ChangeManagementService {
             response.setCmEngChngReqRel(cmEngChngReqRelFromRequest);
         }
 
+        return response;
+    }
+
+    @Transactional
+    public CmCreateOrUpdateResponseDTO reassignCmRecord(ReassignCmRequestDTO req) throws Exception {
+        CmCreateOrUpdateResponseDTO response = new CmCreateOrUpdateResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+        CmPwadmin cmPwAdmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), req.getBusinessUnit(), CmPwadmin.class);
+        if ("T".equals(cmPwAdmin.getAlwReassign())) {
+            CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(session, req.getCmsn(), req.getBusinessUnit());
+            CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(session, cmRecord.getCmType(), cmRecord.getTypeRev(), buList);
+            if ("T".equals(typeHist.getForceReassignComment()) && isNullorEmpty(req.getReassignCommentText())) {
+                response.setMessage("PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING");
+            } else {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+
+                prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), currentDate);
+
+                if ("WCL".equals(cmRecord.getCmStatus()) && "T".equals(typeHist.getResetEscIfReassign()) && typeHist.getEscNotifyWcl() != null) {
+                    cmRecord.setNextEscDate(nextDateInRange.calculateNextDate(currentDate, typeHist.getEscNotifyWcl().intValue(), cmRecord.getBusinessUnit()));
+                }
+
+                List<CmAppr> cmApprList = cmRecordDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), false);
+                populateReassignFieldsAndSendEmail(cmRecord, typeHist, req.getNewCmWhoResp(), req.getCcLoginId(),
+                        req.getReassignCommentText(), true, false, cmApprList);
+
+                cmRecordDAO.saveOrUpdateCmRecord(session, cmRecord);
+
+                updateActionHistory(session, cmRecord, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), cmRecord.getCmStatus(),
+                        cmRecord.getCmStatus(), req.getReassignCommentText(), 0L);
+
+                session.flush();
+
+                response.setCmData(getCmDataForCmRecord(session, cmRecord, typeHist, buList));
+                response.setCmListRow(getCmListResultDTOForCmsn(session, cmRecord, req.getConditions(), cmRecord.getBusinessUnit(), buList));
+            }
+        } else {
+            response.setMessage("NOT_AUTHORIZED");
+        }
         return response;
     }
 
