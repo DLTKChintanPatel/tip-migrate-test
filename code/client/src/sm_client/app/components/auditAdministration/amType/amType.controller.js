@@ -1,4 +1,4 @@
-// LINT_TAG 93978734F818DFD3265F873463344314D2A0240B0C0EDEF2D7295E95A02F9196
+// LINT_TAG 63010F04757B52E649D5E820FFC9EC58C971E33341D4706CEECC0C3847FB52FE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -20,7 +20,7 @@ class AmTypeController extends ComponentController {
 
         this.domain.allAttachmentBarSettings = [];
 
-        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType) {
+        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType && this.domain.currentSelectedRecord && (this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit)) {
             this.isScreenReadOnly = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? false : true;
         } else {
             this.isScreenReadOnly = true;
@@ -51,6 +51,12 @@ class AmTypeController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
+        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType && this.domain.currentSelectedRecord && (this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit)) {
+            this.isScreenReadOnly = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? false : true;
+        } else {
+            this.isScreenReadOnly = true;
+        }
+        this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.Scope.$broadcast('AM_TYPE_RECORD_CHANGED');
     }
 

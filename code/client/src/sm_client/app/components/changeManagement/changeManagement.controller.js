@@ -1,4 +1,4 @@
-// LINT_TAG 2BC63E5081570A5356813B54513E97BDDE4D5AD1F3972CCB957B749BF5CB504F
+// LINT_TAG 23AD5ECCF29C99E4F5C5C0BF6896450574D807B5A282CFBF7F8C36FAE2896DD8
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -148,12 +148,20 @@ class ChangeManagementController extends ComponentController {
                 this.showWarningMessage(data.message);
             } else {
                 this.cmTypeListGridData = data.cmTypeList;
+                this.generateCmStyleLabelFromValueForCmCreate(this.cmTypeListGridData);
                 if (data.cmTypeList && data.cmTypeList.length > 0) {
                     this.showCmTypeModal();
                 } else {
                     this.messageDialogBoxService.show(this.vari[0].NO_VALID_CM_TYPES, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
+        });
+    }
+
+    generateCmStyleLabelFromValueForCmCreate(cmTypeList) {
+        cmTypeList.forEach(cmType => {
+            //Get the presentable label for cmStyle from domain mapping
+            cmType.cmStyleLabel = this.getVariMessage(this.domain.CHANAGE_MANAGEMENT_ENUMS.cmStyles[cmType.cmStyle]);
         });
     }
 

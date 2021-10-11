@@ -6,7 +6,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-model="vm.domain.currentSelectedRecord.alwDateInspEdit"
@@ -21,7 +21,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-model="vm.domain.currentSelectedRecord.alwDateCompleteEdit"
@@ -35,7 +35,7 @@
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED}}</label>
-                        <select ng-disabled="vm.isScreenReadOnly"  class="form-control" ng-model="vm.domain.currentSelectedRecord.reqPassFail" ng-change="vm.dataChanged()"
+                        <select ng-disabled="vm.domain.isScreenReadOnly"  class="form-control" ng-model="vm.domain.currentSelectedRecord.reqPassFail" ng-change="vm.dataChanged()"
                         ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
                         ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED, 'Requirement_Verification', '79fdec469c5ffdd07842ef432c01915eece5edf42b5c07ea391eaf8e112939e2:3')" ></select>
                     </div>
@@ -44,7 +44,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-model="vm.domain.currentSelectedRecord.reqSupSiteCode"
@@ -59,7 +59,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-model="vm.domain.currentSelectedRecord.reqApprovalBeforeComplete"

@@ -1,4 +1,4 @@
-// LINT_TAG D04181E4C7407707AC42B3E4E74E5F9FE3BFF1D319A7E4CD711C7B1F46783C70
+// LINT_TAG 972B297F0497BAF024BC19C7B2EB304E24C46994934DFD69C0346D77562FDCA8
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1672,7 +1672,7 @@ class RiskManagementController extends ComponentController {
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.rskData) {
-                    let message = this.vari[0].RSK_REASSIGNED_TO + " " + data.rskData.rskRecord.rskWhoResp;
+                    let message = this.getVariMessage('RSK_REASSIGNED_TO') + " " + data.rskData.rskRecord.rskWhoResp;
                     this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.domain.setRskData(data.rskData);
                     this.domain.setSelectedListRow(data.rskData.rskRecord);
