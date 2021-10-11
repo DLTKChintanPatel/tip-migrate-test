@@ -1,4 +1,4 @@
-// LINT_TAG B68B9CD746A141F475FE189FFD0365948CCB51ABCBD7CB27107C1DAAE74F40CE
+// LINT_TAG 6FC03FBF015F5585F8DA9078CC6A89C4BE3DD08A49CF49DF48F381CC3250E446
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7025,6 +7025,15 @@ public class InterfaceToTipQaDataService {
         if (isNewRecord || !isNullorEmpty(trimmedSystemLotCode)) {
             riTransact.setSystemLot(trimmedSystemLotCode);
         }
+
+        String trimmedTraceCode = nullSafeTrim(stgSerialNum.getTraceCode());
+        if (isNewRecord || !isNullorEmpty(trimmedTraceCode)) {
+            riTransact.setTraceCode(trimmedTraceCode);
+            if (!isNullorEmpty(trimmedTraceCode)) {
+                traceFromHost.append("TRACE,");
+            }
+        }
+
         if (traceFromHost.length() > 0) {
             traceFromHost.setLength(traceFromHost.length() - 1); // removing the last comma
         }
@@ -7661,6 +7670,8 @@ public class InterfaceToTipQaDataService {
         newSecurityGrp.setAllowDenyAmType("D");
         newSecurityGrp.setAllowDenySprType("D");
         newSecurityGrp.setAllowDenyApqType("D");
+        newSecurityGrp.setAllowDenyRskType("D");
+        newSecurityGrp.setAllowDenyFmeType("D");
         newSecurityGrp.setRStatus("A");
         newSecurityGrp.setPerformSkillOverride("F");
         newSecurityGrp.setAllowAcAuditTrail("T");

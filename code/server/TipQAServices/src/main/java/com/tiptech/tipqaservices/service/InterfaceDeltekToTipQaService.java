@@ -1,4 +1,4 @@
-// LINT_TAG 8836B47B446C62528815C04EAEDA1F3B0DF2D27D333B61CED3FFD0754E19C5AD
+// LINT_TAG 9DE6E438A83EF5AB5FC6347DB34AB293DF7F58838441F4EA40099F9FBAA92B3D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2636,7 +2636,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                            currentDate = hostRecordDate;
                        }
                        if (subAgentViewPresent) {
-                           processSubAgentSerialNum(stgReceiver, agentInfo, sessionFactoryDel, logId, logs, subAgentViewName, unitOfMeasure);
+                           processSubAgentSerialNum(stgReceiver, agentInfo, sessionFactoryDel, logId, logs, subAgentViewName);
                        }
                    }
                }  finally {
@@ -2651,23 +2651,19 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return  response;
     }
 
-    private void populateSerialNumRecordFromVew(StgSerialNum serialNum, Object[] queryResult, Boolean unitOfMeasure) {
-        serialNum.setDateCode(Objects.toString(queryResult[1], null));
-        BigDecimal quantity = null;
-        if(!isNull(unitOfMeasure) && unitOfMeasure) {
-            quantity = (BigDecimal) queryResult[3];
-        } else {
-            quantity = (BigDecimal) queryResult[2];
-        }
-        serialNum.setQuantity(quantity);
-        serialNum.setLotCode( Objects.toString(queryResult[6], null));
-        serialNum.setAction(Objects.toString(queryResult[7], null));
-        serialNum.setSerialNumber(Objects.toString(queryResult[5], null));
-        serialNum.setHostSerialLotSubKey(convertBigDecimalToLong(queryResult[9]));
+    private void populateSerialNumRecordFromVew(StgSerialNum serialNum, Object[] queryResult) {
+        serialNum.setSerialNumber(Objects.toString(queryResult[1], null));
+        serialNum.setQuantity((BigDecimal) queryResult[4]);
+        serialNum.setLotCode( Objects.toString(queryResult[5], null));
+        serialNum.setAction(Objects.toString(queryResult[15], null));
+        serialNum.setHostSerialLotSubKey(convertBigDecimalToLong(queryResult[18]));
+        serialNum.setDateCode(Objects.toString(queryResult[19], null));
+        serialNum.setHeatCode(Objects.toString(queryResult[20], null));
+        serialNum.setTraceCode(Objects.toString(queryResult[21], null));
     }
 
     private void processSubAgentSerialNum(StgReceiver stgReceiver, AgentInfoDTO agentInfo, SessionFactory sessionFactoryDel,
-                                           long logId, List<AgentLogDTO> logs,String viewName,  Boolean unitOfMeasure) throws Exception {
+                                           long logId, List<AgentLogDTO> logs,String viewName) throws Exception {
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Started Serial Num Subagent" , logs);
@@ -2679,7 +2675,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         "Serial Number Record: Serial Number: " + (String) queryResult[5] , logs);
                 StgSerialNum serialNum = new StgSerialNum();
                 serialNum.generateDefaultValues(agentInfo);
-                populateSerialNumRecordFromVew(serialNum, queryResult, unitOfMeasure);
+                populateSerialNumRecordFromVew(serialNum, queryResult);
                 serialNum.setReceiverNum(stgReceiver.getReceiverNum());
                 serialNum.setHostOrganization(stgReceiver.getHostOrganization());
                 serialNum.setHostOrderNumber(stgReceiver.getHostOrderNumber());

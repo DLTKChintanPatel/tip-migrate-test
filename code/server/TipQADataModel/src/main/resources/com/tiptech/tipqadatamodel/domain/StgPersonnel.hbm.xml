@@ -221,6 +221,11 @@
                 <comment>Receive CM E-mail: When set (T)rue, allows the user to receive email from CM.</comment>
             </column>
         </property>
+        <property name="receiveApqEmail" type="string">
+            <column length="1" name="RECEIVE_APQ_EMAIL" default="'F'">
+                <comment>Receive APQ E-mail: When set (T)rue, allows the user to receive email from APQ.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
