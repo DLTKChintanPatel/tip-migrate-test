@@ -1,4 +1,4 @@
-// LINT_TAG 867A98E61D9C717A2184FC9B68A1B0F404FFF9DF02C539B448B8B5187045DCAE
+// LINT_TAG 69591BF37345FE46FD76E9DE76E7ED82EBE77854E477D65B12E4AA4369545FE9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3200,6 +3200,7 @@ public class InspectionService {
         boolean isSerializedInspection = ( req.getSerialNumbers() != null && !req.getSerialNumbers().isEmpty() );
 
         boolean writeWoUpdates = false;
+        boolean updateOnlyNcrQtyInOpStep = false;
         
         if ( ipRecord == null ) {
             logger.debug( "saveInspectionRow, Did not find IP Record." );
@@ -3228,6 +3229,14 @@ public class InspectionService {
             ipRecord.setAdditionalChanges(req.getAdditionalChanges());
             if(req.isRemarksUpdated()){
                 ipRecord.setLotResultMtsn(memoService.saveMemo("IP", req.getBusinessUnit(), req.getInspectorRemarks(), ipRecord.getLotResultMtsn()));
+            }
+            if (req.isIpCompletingFromLinkedNcClosing()) {
+                boolean isValidToCompleteIpByLinkedNc = validateIpCompletingWhileClosingLinkedNc(ipRecord, ipType);
+                if (!isValidToCompleteIpByLinkedNc) {
+                    req.setCompleting(false);
+                    req.setSaving(true);
+                    updateOnlyNcrQtyInOpStep = true;
+                }
             }
             logger.log(Level.DEBUG, "saveInspectionRow setInspStatus IsCompleting=" + req.isIsCompleting() );
             if ( req.isIsCompleting() ) {
@@ -3404,8 +3413,6 @@ public class InspectionService {
                         writeWoUpdates = true;
                     }
                 }
-                ncrQtyToReduce = ipInspectionQuantityDelta.getQtyMrbChange().multiply(BigDecimal.valueOf(-1));
-                ncrQtyToReduce = (ncrQtyToReduce.compareTo(BigDecimal.ZERO) < 0) ? BigDecimal.ZERO : ncrQtyToReduce;
             } else {
                 // WR-II-35481-0099.1
                 if ( req.isIsCompleting() && "T".equals( ipType.getCreateWorkorderTransRecord() ) ) {
@@ -3425,6 +3432,14 @@ public class InspectionService {
                     //transactionDAO.saveIpTransact( ipTransact );
                     writeWoUpdates = true;
                 }
+            }
+            ncrQtyToReduce = ipInspectionQuantityDelta.getQtyMrbChange().multiply(BigDecimal.valueOf(-1));
+            ncrQtyToReduce = (ncrQtyToReduce.compareTo(BigDecimal.ZERO) < 0) ? BigDecimal.ZERO : ncrQtyToReduce;
+            if (updateOnlyNcrQtyInOpStep) {
+                inspectionQtyToAddOrRemove = BigDecimal.ZERO;
+                inspectionQtyToScrap = BigDecimal.ZERO;
+                acceptedMrbQty = BigDecimal.ZERO;
+                writeWoUpdates = true;
             }
             
             if ( writeWoUpdates && (!inspectionQtyToAddOrRemove.equals( BigDecimal.ZERO ) || !inspectionQtyToScrap.equals( BigDecimal.ZERO )
@@ -7781,5 +7796,19 @@ public class InspectionService {
             response.setProcessCode(gProcessCodesDAO.getProcess(operationStep.getProcessCode(), businessUnitList));
         }
         return response;
+    }
+
+    private boolean validateIpCompletingWhileClosingLinkedNc(IpRecord ipRecord, IpType ipType) {
+        boolean isValid = true;
+        BigDecimal acceptedQty = ipRecord.getQtyAccepted() != null ? ipRecord.getQtyAccepted() : BigDecimal.ZERO;
+        BigDecimal scrapQty = ipRecord.getQtyScrap() != null ? ipRecord.getQtyScrap() : BigDecimal.ZERO;
+        BigDecimal mrbQty = ipRecord.getQtyMrb() != null ? ipRecord.getQtyMrb() : BigDecimal.ZERO;
+        BigDecimal totalAcceptedScrapedMrbQty = acceptedQty.add(scrapQty).add(mrbQty);
+        BigDecimal openQty = ipRecord.getLotQty().subtract(totalAcceptedScrapedMrbQty);
+        //Mrb Qty > 0 means has open nc quty
+        if (openQty.compareTo(BigDecimal.ZERO) > 0 || ("T".equals(ipType.getPrvntCmpltOnNcr()) && mrbQty.compareTo(BigDecimal.ZERO) > 0)) {
+            isValid = false;
+        }
+        return isValid;
     }
 }

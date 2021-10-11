@@ -1,4 +1,4 @@
-// LINT_TAG D9F81B505D5F0ED6541A930E6A3D37A670CD2358CDF15FBF37940FB30C0AE1B8
+// LINT_TAG 9A58A25B678173E296DA8296BA270E1FA65EFBB60D8F8EA5317EF58B051A8021
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7718,6 +7718,7 @@ public class NonconformanceService {
                 ipResponse.getIpRec().getAdditionalChanges()
                 );
         inspectionRequest.setBusinessUnit(nonconformRec.getBusinessUnit());
+        inspectionRequest.setIpCompletingFromLinkedNcClosing(true);
         SaveInspectionRowRequestDTO inspectionResponse = inspectionService.saveInspectionRow(inspectionRequest);
         if(!isNullorEmpty(inspectionResponse.getMessage())){
             response = "IP_MOD_LINK_CAN_NOT_BE_COMPLETED";
