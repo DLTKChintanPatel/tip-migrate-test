@@ -1,4 +1,4 @@
-// LINT_TAG C05DE47CBCC58FED66848C7CC1C4122353AE9FB6F167FABBEF479949C99A8EA8
+// LINT_TAG 5CA694339471B18FC02E800EA59E09B588BD9D22B64C0ED6BAAE8C8E0F2F4081
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -20,7 +20,6 @@ class CustomerMasterContactController extends CustomerMasterController {
         this.vari = this.dataService.returnLanguage();
 
         this.accessType = this.userData.menuAccessMap.MDtsGCustContact964.accessType;
-        this.screenViewOnly = (this.accessType != 'E' || this.domain.viewOnly || (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus === 'I'));
 
         this.contactDataEdited = false;
         this.gridListContainer = this.enums.CUSTOMER_MASTER_SITE_CODE_GRID_CONTAINER;
@@ -66,6 +65,7 @@ class CustomerMasterContactController extends CustomerMasterController {
             this.siteIndex = -1;
             this.siteData = {};
         }
+        this.screenViewOnly = this.accessType != 'E' || this.domain.viewOnly || (this.domain.currentSelectedRecord && (this.domain.currentSelectedRecord.rstatus === 'I' || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit)));
         this.contactDataEdited = false;
         this.contactNewRecord = false;
     }

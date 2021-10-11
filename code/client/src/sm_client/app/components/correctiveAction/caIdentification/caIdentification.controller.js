@@ -4352,8 +4352,11 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.ncData = this.nonconformancedomain.getNcData();
                         this.ncData.nclines = data2.ncLineList;
                     }
-                    this.getCaRecordInfoAfterDescrpCreation();
-                    // this.$state.go('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.$state.current.name });
+                    this.getCaRecordInfoAfterDescrpCreation().then(() => {
+                        if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                            this.$state.go('app.correctiveaction.cadiscrepancy');
+                        }
+                    });                    
                 }
             });
     }

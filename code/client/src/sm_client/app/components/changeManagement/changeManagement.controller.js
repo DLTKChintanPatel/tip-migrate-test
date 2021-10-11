@@ -1,4 +1,4 @@
-// LINT_TAG B2983CB1A351579110CE7592CAABF58C0556669F28F05BBE4F7B30E60A95BD60
+// LINT_TAG 23AD5ECCF29C99E4F5C5C0BF6896450574D807B5A282CFBF7F8C36FAE2896DD8
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -148,12 +148,20 @@ class ChangeManagementController extends ComponentController {
                 this.showWarningMessage(data.message);
             } else {
                 this.cmTypeListGridData = data.cmTypeList;
+                this.generateCmStyleLabelFromValueForCmCreate(this.cmTypeListGridData);
                 if (data.cmTypeList && data.cmTypeList.length > 0) {
                     this.showCmTypeModal();
                 } else {
                     this.messageDialogBoxService.show(this.vari[0].NO_VALID_CM_TYPES, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
+        });
+    }
+
+    generateCmStyleLabelFromValueForCmCreate(cmTypeList) {
+        cmTypeList.forEach(cmType => {
+            //Get the presentable label for cmStyle from domain mapping
+            cmType.cmStyleLabel = this.getVariMessage(this.domain.CHANAGE_MANAGEMENT_ENUMS.cmStyles[cmType.cmStyle]);
         });
     }
 
@@ -1222,7 +1230,7 @@ class ChangeManagementController extends ComponentController {
         switch ( eventType ) {
             case "stateChange":
                 if (event) {
-                    if (!this.isFromUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate()) {
+                    if (!this.isFromUIConfig && (this.isEditingRecord() || this.domain.processingGridDataEdited) && !this.isGoingToIdentificationToCreate()) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
