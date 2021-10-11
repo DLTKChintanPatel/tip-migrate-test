@@ -1,4 +1,4 @@
-// LINT_TAG A1DF34883BD71EAFABE463D30073C9753DA30B0093AFA759858C9906226B57ED
+// LINT_TAG 63116783F781112A11B4C264482FBC673E81B1350192E4E1CE9F52A5D26F842E
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1410,8 +1410,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     activateTaskPlanningWarning (confirm) {
-        if ( this.caLineItem.detailTaskPlanReq === 'T' ) {
+        if ( this.caLineItem.detailTaskPlanReq === 'T') {
             if (confirm) {
+                this.dataModified();
                 this.activateTaskPlanning();
             } else {
                 let warningMessage = this.vari[0].CA_TASK_PLAN_WARNING;
@@ -1425,7 +1426,21 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     });
             }
         } else {
-            this.enableDisableFields();
+            if (this.caLineItem.detailTaskPlanReq == 'F') {
+                let warningMessage = this.vari[0].CA_DETAIL_TASK_PLAN_REQUIRED_WARNING;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.dataModified();
+                            this.enableDisableFields();
+                            this.caLineItem.correctiveActionDescription = '';
+                            this.caLineItem.preventiveActionDescription = '';
+                            this.deleteAllTaskPlanData();
+                        } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.caLineItem.detailTaskPlanReq = "T";
+                        }
+                    });
+            }
         }
     }
 
@@ -1434,12 +1449,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.caLineItem.detailTaskPlanReq === 'T' ) {
             this.caLineItem.correctCode = "";
             this.caLineItem.correctCodeDescription = "";
-            if (this.isNullOrEmpty(this.caLineItem.correctiveActionDescription)) {
-                this.caLineItem.correctiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
-            }
-            if (this.isNullOrEmpty(this.caLineItem.preventiveActionDescription)) {
-                this.caLineItem.preventiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
-            }
+            this.caLineItem.correctiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+            this.caLineItem.preventiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
             this.caLineItem.isCaTextRevised = 'T';
             this.caLineItem.isPreventTextRevised = 'T';
             this.correctiveActionAttachSettings.attachmentGrp = null;
@@ -2320,6 +2331,27 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    deleteAllTaskPlanData() {
+        let request = {
+            "businessUnit": this.userData.businessUnit,
+            "casn":         this.caRecord.casn,
+            "loginId":      this.userData.loginId,
+            "escNotifyWfl": this.caData.caTypes.escNotifyWfl,
+            "caTaskPlans":  [],
+            "letters":      this.caData.caTypes.consolidateTaskPlan === 'T' ? null : ( this.caLineItem.caLetter ? [ this.caLineItem.caLetter ] : null )
+        };
+
+        return this.caCauseCorrectiveActionService.saveTaskPlans(request)
+            .then(data => {
+                $log.info('Received: ', data);
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = message;
+                    angular.element('#warningMessCaCause').modal('show');
+                }
+            });
     }
 }
 
