@@ -1,4 +1,4 @@
-// LINT_TAG C2CA70A0BDC7F22D9CC50FFCEBE70188FBC4CAA58BEF015EEA86EDB83DAFAD9C
+// LINT_TAG AF8E4E2FE2B0B53B85A4FF9319C0318E186274CD7D7026A7BC12634E0768B9E1
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,6 +10,7 @@ import uiConfigFmeClosure from './uiConfigFmeClosure/uiConfigFmeClosure';
 
 import template from './uiConfig.html!text';
 import controller from '../fmeTypeState.controller';
+import languageOptions from "../../../../../common/languageOptions/languageOptions";
 
 let fmeTypeUiConfigComponent = function() {
     return {
@@ -27,7 +28,8 @@ let fmetypeuiconfig = angular.module( 'fmetypeuiconfig', [
     'ui.bootstrap',
     uiConfigFmeIdentification.name,
     uiConfigFmeProcessing.name,
-    uiConfigFmeClosure.name
+    uiConfigFmeClosure.name,
+    languageOptions.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

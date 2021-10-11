@@ -1,4 +1,4 @@
-// LINT_TAG 9F025756D46B37CD7B7E0B918847854DA1CCF7615651B9FBCCDA0C49CE2E06D4
+// LINT_TAG 2B3DEDDA0AC2BF0E8E13E92D5B5A9872887AA5A5AEE7A1F139B5E617B1282D5C
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -38,6 +38,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
             this.fmeRecord = {};
             this.fmeTypeDomain = fmeTypeDomain;
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -85,11 +86,22 @@ class FmeIdentificationController extends FailureModeEffectsController {
             this.initializeFmeIdentificationFields();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeFmeIdentificationFields();
 
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("FMEIdentificationParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "fmeTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -1509,6 +1521,18 @@ class FmeIdentificationController extends FailureModeEffectsController {
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.fmeTypeDomain) {
+            [ ...this.criticalView,
+                ...this.partView,
+                ...this.standardView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "fmeTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 
