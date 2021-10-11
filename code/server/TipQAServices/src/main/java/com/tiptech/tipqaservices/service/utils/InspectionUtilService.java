@@ -1,4 +1,4 @@
-// LINT_TAG D33C83851EF2B1022E9842777F4D21D64248BFD53CB9FA0CE91EA1B692C8515
+// LINT_TAG 4072865013F3834A56C3CF32A803C36052BDB201FF2F0F8968FE569C6F6BA876
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,7 +72,7 @@ public class InspectionUtilService {
             boolean updateQty,
             BigDecimal inspectionQty, BigDecimal scrapQty, String whoModified, Date modifiedDate) throws Exception {
         return updateWOAndWOOperationStepRecords(workOrder, businessUnit, masterBusinessUnit, operationCode, stepOrder, subStepOrder,
-                updateQty, inspectionQty, scrapQty, whoModified, modifiedDate, BigDecimal.ZERO, BigDecimal.ZERO);
+                updateQty, inspectionQty, scrapQty, whoModified, modifiedDate, BigDecimal.ZERO, BigDecimal.ZERO, false);
     }
     public String updateWOAndWOOperationStepRecords(
             String workOrder,
@@ -87,7 +87,8 @@ public class InspectionUtilService {
             String whoModified,
             Date modifiedDate,
             BigDecimal acceptedMrbQty,
-            BigDecimal ncrQtyToReduce) throws Exception {
+            BigDecimal ncrQtyToReduce,
+            boolean donotExceedWoQty) throws Exception {
 
         String woCloseVerificationMsg = null;
         if (StringHelper.isNullorEmpty(workOrder)
@@ -115,7 +116,7 @@ public class InspectionUtilService {
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
                 woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrders.getOrderQty(),
-                        gWorkOrderOperationSteps, acceptedMrbQty, ncrQtyToReduce);
+                        gWorkOrderOperationSteps, acceptedMrbQty, ncrQtyToReduce, donotExceedWoQty);
             }
         }
         return woCloseVerificationMsg;
@@ -128,7 +129,8 @@ public class InspectionUtilService {
             BigDecimal orderQty,
             GWorkOrderOperationSteps gWorkOrderOperationSteps,
             BigDecimal acceptedMrbQty,
-            BigDecimal ncrQtyToReduce) throws Exception {
+            BigDecimal ncrQtyToReduce,
+            boolean donotExceedWoQty) throws Exception {
         String woCloseVerificationMsg = null;
         if (updateQty) {
             BigDecimal qtyInspected = ((inspQty != null) ? inspQty : BigDecimal.ZERO);
@@ -137,6 +139,9 @@ public class InspectionUtilService {
                 gWorkOrderOperationSteps.setQtyAccepted(gWorkOrderOperationSteps.getQtyAccepted().add(qtyInspected));
             } else {
                 gWorkOrderOperationSteps.setQtyAccepted(qtyInspected);
+            }
+            if (donotExceedWoQty && gWorkOrderOperationSteps.getQtyAccepted().compareTo(orderQty) > 0) {
+                gWorkOrderOperationSteps.setQtyAccepted(orderQty);
             }
             BigDecimal qtyScrapped = ((scrapQty != null) ? scrapQty : BigDecimal.ZERO);
             if (gWorkOrderOperationSteps.getQtyScrap()!= null) {

@@ -448,6 +448,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgPersonnel.setReceiveFmeEmail("F");
         stgPersonnel.setReceiveRskEmail("F");
         stgPersonnel.setReceiveCmEmail("F");
+        stgPersonnel.setReceiveApqEmail("F");
 
         stgPersonnel.setTmAcRecord(Objects.toString(queryResult[3], null));
         stgPersonnel.setValidDl("F");
