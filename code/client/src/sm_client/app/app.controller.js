@@ -1,4 +1,4 @@
-// LINT_TAG E3E221C0BB256A12E647D65CD09AB452BE19F631FA84CFF2D5969F1BB7BBFD1C
+// LINT_TAG 107ADD8AA188D64DE2D07011C490F5776E64940F76C4829CC03EDC097EC5A272
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4572,6 +4572,24 @@ class AppController extends ComponentController {
                 ]
             });
         }
+
+        if (this.userData.gtData) {
+            gtAdmin.push({
+                "name": lang.CONSUMABLE_INVENTORY,
+                "li":   [
+                    {
+                        "isVisible":    this.userCanViewPageForGt('GTfrmConsumableItem1151'),
+                        "name":         lang.CONSUMABLE_ITEM,
+                        "url":          "app.consumableitem.consumableitemquery",
+                        "parentName":   "app.consumableitem",
+                        "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmConsumableItem1151 ? this.userData.gtData.gtAccessMap.GTfrmConsumableItem1151.accessType : "N",
+                        "moduleName":   "GT",
+                        "moduleAccess": 'GTfrmConsumableItem1151'
+                    }
+                ]
+            });
+        }
+
         menuItemArr.push({
             "menuName": lang.ADMINISTRATION,
             "ul":       gtAdmin

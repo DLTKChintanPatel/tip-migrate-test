@@ -1,4 +1,4 @@
-// LINT_TAG AC41ECD6BD320CF0103DB4DB13C26EFB39172F4D1AE26497BC8EE24FD41E250E
+// LINT_TAG 9EA7EF2482D93626CAA4C0C666EDF53C15438B3CD9E5C39B8D1B13B670A90995
 
 'use strict';
 import $log from 'hlog';
@@ -206,7 +206,7 @@ class ManufacturerFindFormController {
     manufacturerGridClickOK() {
         let dataGrid = getGridInstance(this.manufacturerListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-
+        angular.element('#manufacturerQuery').modal('hide');
         parentScope.manufacturerFindFormGridClickOK(selectedRows);
     }
 
@@ -224,7 +224,7 @@ class ManufacturerFindFormController {
 }
 
 export function openManufacturerFindForm(pageScope) {
-    // angular.element('#manufacturerQuery').modal('show');
+    angular.element('#manufacturerQuery').modal('show');
     angular.element('#fmanufacQuery').trigger('click');
     parentScope = pageScope;
 }

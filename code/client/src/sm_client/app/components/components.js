@@ -1,4 +1,4 @@
-// LINT_TAG C9B9110CB513B0CD69414E2403D16DB0286E5B8BD769F06D8B8641002C8FC3F2
+// LINT_TAG 6E41174D8EA72AFF782699B27D26BFAA6AD094FFD4165349677CD98F9D6BD52A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -217,6 +217,7 @@ import failureMode from './codeMaintenance/failureMode/failureMode';
 import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
 import changeManagement from './changeManagement/changeManagement';
 import events from './codeMaintenance/events/events';
+import consumableItem from './gageAndTool/consumableInventory/consumableItem/consumableItem';
 
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
@@ -437,6 +438,7 @@ export default angular.module('app.components', [
     failureMode.name,
     cmType.name,
     changeManagement.name,
-    events.name
+    events.name,
+    consumableItem.name
 ])
     .controller('ComponentController', ComponentController);

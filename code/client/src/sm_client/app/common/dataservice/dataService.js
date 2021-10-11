@@ -1,4 +1,4 @@
-// LINT_TAG 61C2C5BDBD956120A28A1EAE27FCBC384F2699B69712F83E3E9452D413145A5A
+// LINT_TAG B1EA01CCF3CCEDBC2A2716CFC442442AE3EEF44070C1C005FB54B724FAD64C2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10819,6 +10819,14 @@ class DataService {
 
     deleteCmSubscriptionRelation(params) {
         return this.doPut('subscription/deleteCmSubscriptionRelation', params);
+    }
+
+    getConsumableItemList(params) {
+        return this.doPut('gt/getConsumableItemList', params);
+    }
+
+    saveOrUpdateConsumableItem(params) {
+        return this.doPut('gt/saveOrUpdateConsumableItem', params);
     }
 
     static factory($q, $http, restService) {
