@@ -477,7 +477,7 @@
             </column>
         </property>
         <property name="sendTaskEmailApproved" type="string">
-            <column name="SEND_TASK_EMAIL_APPROVED" length="1" not-null="true">
+            <column name="SEND_TASK_EMAIL_APPROVED" length="1" not-null="true" default="'T'">
                 <comment>When checked (true) an email is sent when the task is ready to execute. (Default = 'T')</comment>
             </column>
         </property>
@@ -487,7 +487,7 @@
             </column>
         </property>
         <property name="useEmailForCm" type="string">
-            <column name="USE_EMAIL_FOR_CM" length="1" not-null="true"/>
+            <column name="USE_EMAIL_FOR_CM" length="1" not-null="true" default="'T'"/>
         </property>
         <property name="notifiTempltTaskCompleted" type="string">
             <column name="NOTIFI_TEMPLT_TASK_COMPLETED" length="100">
