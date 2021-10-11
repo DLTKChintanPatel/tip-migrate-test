@@ -82,9 +82,9 @@
             }">
         </div>
     </div>
-    <div class="page-header navbar navbar-fixed-top page-content-white" style="z-index:100;" ng-if = "vm.userData">
+    <div class="page-header navbar navbar-fixed-top page-content-white" style="z-index:100;">
         <!-- BEGIN HEADER INNER -->
-        <div class="page-header-inner ng-scope">
+        <div class="page-header-inner ng-scope" ng-if="vm.userData">
             <!-- BEGIN LOGO -->
             <div class="page-logo">
                 <a href="#" ng-if="!vm.userData.dmViewerOnly" class="sidebar-toggler">
@@ -189,6 +189,9 @@
                 </ul>
             </div>
             <!-- END TOP NAVIGATION MENU -->
+        </div>
+        <div class="top-menu" id="loginButton" style="margin-top: 5px" ng-if="!vm.userData">
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.loginButtonClick()">{{vm.vari[0].LOGIN_AS_NEW_USER}}</button>
         </div>
         <!-- END HEADER INNER -->
     </div>

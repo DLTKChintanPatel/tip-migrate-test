@@ -1,4 +1,4 @@
-// LINT_TAG 3107D8BF0AB5EBE35B464A1DD4F5D35B456A4119BC51A842698D6F6C2FE30176
+// LINT_TAG F6DC351C8FAE1F68B7D5A7B9426C55327703D50FA9F879E2540F309E5D373570
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -232,15 +232,17 @@ class AppController extends ComponentController {
                 }
             }
         });
-
         this.waitForUserData = () => {
-            if (typeof (this.dataService.getUser()) == 'object') {
+            if (typeof (this.dataService.getUser()) == 'object' || this.dataService.getUser() === null) {
                 //variable exists, do what you want
-                this.userData = this.dataService.getUser().getUserData();
+                this.userData = this.dataService.getUser() ? this.dataService.getUser().getUserData() : null;
                 this.vari = this.dataService.returnLanguage();
 
                 if (!this.vari) {
                     this.initLanguage($timeout);
+                }
+                if (!this.userData) {
+                    return;
                 }
                 this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
                 this.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
@@ -318,8 +320,10 @@ class AppController extends ComponentController {
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.disableGT = true;
             self.loadGtAllAccessItem = true;
-            self.getUserFavorites();
-            self.updateAssetTypeStockRoom();
+            if (self.dataService.getUser()) {
+                self.getUserFavorites();
+                self.updateAssetTypeStockRoom();
+            }
         });
 
         $scope.$on('UPDATE_LANG', function (event, arg) {
@@ -1662,6 +1666,9 @@ class AppController extends ComponentController {
     }
 
     getUserFavorites() {
+        if (!this.dataService.getUser()) {
+            return;
+        }
         let loginId = this.dataService.getUser().getUserData().loginId;
         let params = {
             "loginId": loginId
@@ -6556,6 +6563,10 @@ class AppController extends ComponentController {
         } else if (this.sfePreventCheckFrom == "changeBu") {
             this.changeBU();
         }
+    }
+
+    loginButtonClick() {
+        window.location.replace("login.html");
     }
 }
 

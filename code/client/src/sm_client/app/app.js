@@ -1,4 +1,4 @@
-// LINT_TAG 917ED6DD0BEA932D2B146FB4B3710BA8C1007CD0192A04DB74FE4223C22BA9D3
+// LINT_TAG 32FBF885083294CE005FC4DF91E83E6E027C9664680176D5AEB1B24A8E3CD558
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -57,7 +57,8 @@ let appModule = angular.module( 'app', [
                         "use strict";
 
                         let url = new URL(window.location.href);
-                        if (url.href.includes("app/documentviewer")) {
+                        if (url.href.includes("app/unauthorizeddocumentviewer")) {
+                            dataService.setUser(null);
                             return null;
                         }
                         console.log( "url: ", url.href );

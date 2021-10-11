@@ -1,4 +1,4 @@
-// LINT_TAG 95752E23AB114C3DC19D0EBFFE453EB3DBEFD8DA264C7D63031D5D096A2CE9FF
+// LINT_TAG 875AA37C85E174F3B7DE8FAD7092B12304BA44769399465FC017C5D70BD7D22F
 /**
  * Base controller class
  */
@@ -1058,15 +1058,17 @@ class ComponentController {
         //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
         this.securityGroups[gridContainer] = {};
         this.selectedGridLayoutConfig[gridContainer] = {};
-        for (let i = 0; i < this.userData.secGrpToGridConfig.length; i++) {
-            if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
-                let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
-                let isEnabled = (index < 0) ? false : true;
-                let securityGroup = this.userData.secGrpToGridConfig[i].securityGroup;
-                this.securityGroups[gridContainer][securityGroup] = isEnabled;
+        if (this.userData) {
+            for (let i = 0; i < this.userData.secGrpToGridConfig.length; i++) {
+                if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
+                    let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
+                    let isEnabled = (index < 0) ? false : true;
+                    let securityGroup = this.userData.secGrpToGridConfig[i].securityGroup;
+                    this.securityGroups[gridContainer][securityGroup] = isEnabled;
 
-                //Allow user to select grid config as public if permitted
-                this.selectedGridLayoutConfig[gridContainer].canEdit = true;
+                    //Allow user to select grid config as public if permitted
+                    this.selectedGridLayoutConfig[gridContainer].canEdit = true;
+                }
             }
         }
         this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals(this.securityGroups[gridContainer], {});

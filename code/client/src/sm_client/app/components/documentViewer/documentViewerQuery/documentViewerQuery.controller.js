@@ -1,4 +1,4 @@
-// LINT_TAG 2BD8C67B4040D9407338FBD855D8F7A5088DC110C8F9DB348EB3AB875DF59AC3
+// LINT_TAG 1C283017845B74E9E630C9EEEBD0A4917407B3F8272C2E18F18C722084092DFE
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -70,12 +70,32 @@ class DocumentViewerQueryController extends DocumentViewerController {
         } else {
             this.getPwadmin();
         }
-        this.getAllBusinessUnitList();
+        if (!this.userData) {
+            this.getAllBusinessUnitList();
+        }
+    }
+
+    queryButtonClick(lang) {
+        if (this.userData) {
+            this.queryApply(lang);
+        } else {
+            this.openBusinessUnitModal();
+        }
     }
 
     openBusinessUnitModal() {
         this.dmViewerBusinessUnitListGridConfig = this.getBusinessUnitGridConfig();
         angular.element( '#dmViewerBusinessUnitModal' ).modal( 'show' );
+    }
+
+    businessUnitModalClickOk() {
+        if (!this.currentSelectedBusinessUnits || this.currentSelectedBusinessUnits.length == 0) {
+            this.warningMessage = this.vari[0].PLEASE_SELECT_AT_LEAST_ONE_BUSINESS_UNIT;
+            angular.element( '#warningMess' ).modal( 'show' );
+        } else {
+            angular.element( '#dmViewerBusinessUnitModal' ).modal( 'hide' );
+            this.queryApply(this.vari[0]);
+        }
     }
 
     queryApply(lang) {
@@ -94,7 +114,7 @@ class DocumentViewerQueryController extends DocumentViewerController {
                 angular.element( '#warningMess' ).modal( 'show' );
             } else {
                 self.domain.dmViewerListGridData = data.resultList;
-                this.$state.go("app.documentviewer.documentviewerlist");
+                this.$state.go(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist");
             }
         });
     }
@@ -397,8 +417,9 @@ class DocumentViewerQueryController extends DocumentViewerController {
         if (!this.domain.businessUnitList || this.domain.businessUnitList.length == 0) {
             this.service.getAllBusinessUnitList()
                 .then(data => {
-                    if (data.message) {
-                        //todo handle error
+                    if (data.data.message) {
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMess' ).modal( 'show' );
                     } else {
                         this.domain.businessUnitList = data.data.businessUnitList;
                     }
@@ -436,6 +457,8 @@ class DocumentViewerQueryController extends DocumentViewerController {
         gridConfig.onSelectionChanged = (e) => {
             if ( e.selectedRowsData &&  e.selectedRowsData.length > 0) {
                 this.currentSelectedBusinessUnits = e.selectedRowsData.map(businessUnitObj => businessUnitObj.businessUnit);
+            } else {
+                this.currentSelectedBusinessUnits = [];
             }
         };
         return gridConfig;

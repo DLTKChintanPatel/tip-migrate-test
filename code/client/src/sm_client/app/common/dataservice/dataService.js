@@ -1,4 +1,4 @@
-// LINT_TAG 2A81DEA5563EE365125EA4AB2139B5F01D363A66D87036C74C5ABDA9B9BD26C5
+// LINT_TAG 31CB04DC5029A6CDD199EB90D14A6FB97751ADE48EE5EAF3F71B63CD6E5BB254
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -289,7 +289,7 @@ class DataService {
     }
 
     getLanguagePreferanceFromDB(loginIdObj) {
-        return this.doPut('getLanguagePreferance', loginIdObj);
+        return this.doPut('getLanguagePreferance', loginIdObj, true);
     }
 
     setLanguage(lang) {
@@ -1586,7 +1586,7 @@ class DataService {
     }
 
     setGridLayout(user, gridName, configName, gridSetting) {
-        if (gridName) {
+        if (gridName && user) {
             let gridSettingDeepCopy = angular.copy(gridSetting);
             if (gridSettingDeepCopy.selectedRowKeys) {
                 delete gridSettingDeepCopy.selectedRowKeys;
@@ -1659,7 +1659,7 @@ class DataService {
             "loginId":      user ? user.getLoginId() : null,
             "moduleId":     'WEB',
             "screenName":   gridName,
-            "businessUnit": user.getUserData().businessUnit,
+            "businessUnit": user ? user.getUserData().businessUnit : null,
             "whereFrom":    whereFrom
         };
         if (gridName) {
