@@ -1,4 +1,4 @@
-// LINT_TAG 61C2C5BDBD956120A28A1EAE27FCBC384F2699B69712F83E3E9452D413145A5A
+// LINT_TAG 6B815B785F73CD26631BB7982AE066DE4B671DE46404F8E574980DB9591BB371
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10831,6 +10831,10 @@ class DataService {
 
     getDMCategoryListByDmTypeList(params) {
         return this.doPut('dm/getDMCategoryListByDmTypeList', params);
+    }
+
+    reassignCmRecord(params) {
+        return this.doPut('cm/reassignCmRecord', params);
     }
 
     static factory($q, $http, restService) {
