@@ -141,7 +141,7 @@ class SfeDashboardController extends ComponentController {
             superOnContentReady(e);
         };
 
-        gridConfig.height = 200;
+        gridConfig.height = 400;
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -211,7 +211,18 @@ class SfeDashboardController extends ComponentController {
     getOperatorSkillsGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.sfedashboardService.getOperatorSkillsGridColumns(this.vari[0], self, this.scope, self.$compile);
-
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.selection = { "mode": 'single' };
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
         gridConfig.rowDragging = {
             "allowReordering": false,
             // "onReorder":       function(e) {
@@ -223,7 +234,7 @@ class SfeDashboardController extends ComponentController {
             $log.info('onContentReady', e);
             superOnContentReady(e);
         };
-        gridConfig.height = 500;
+        gridConfig.height = 400;
         gridConfig.stateStoring = initGridStateStoring(self, self.operatorSkillsGridContainter, self.operatorSkillsGridGenericName);
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.operatorSkillsGridContainter, self.operatorSkillsGridGenericName, self.gridConfigList, self.vari[0] );

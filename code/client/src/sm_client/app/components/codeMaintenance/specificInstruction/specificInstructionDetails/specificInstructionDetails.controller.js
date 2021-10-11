@@ -1,4 +1,4 @@
-// LINT_TAG 6F19966542223C0A244F32FCC6D3734D3C819A77F14715AE880B45430ED28666
+// LINT_TAG D539D324EC18D02E9323F2E0BF8F0D402D7641C8C8584B7EA82B65DE6A232D02
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -402,10 +402,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';
             this.screenIsViewOnly |= condition;
         }
-        this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan;
-        this.specificInstructionAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan;
+        this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || this.specificInstructionRecord.businessUnit != this.userData.businessUnit;
+        this.specificInstructionAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || this.specificInstructionRecord.businessUnit != this.userData.businessUnit;
         this.timeout(() => {
-            if (this.screenIsViewOnly) {
+            if (this.screenIsViewOnly || this.specificInstructionRecord.businessUnit != this.userData.businessUnit) {
                 $('.note-editable').attr('contenteditable', false);
                 $('#summernote').summernote('disable');
                 this.enableSummerNoteFullScreenButton();
@@ -746,7 +746,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 self.domain.cancelDataModified(self);
             }
             this.timeout(() => {
-                if (this.screenIsViewOnly) {
+                if (this.screenIsViewOnly || this.specificInstructionRecord.businessUnit != this.userData.businessUnit) {
                     $('.note-editable').attr('contenteditable', false);
                     $('#summernote').summernote('disable');
                     this.enableSummerNoteFullScreenButton();
