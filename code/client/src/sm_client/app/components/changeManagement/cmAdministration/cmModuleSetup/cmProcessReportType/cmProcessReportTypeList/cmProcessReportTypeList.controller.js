@@ -1,4 +1,4 @@
-// LINT_TAG 471FE363804C6724D28768D7A8E6109F04863C64F240ADD9E435CB5834BDF653
+// LINT_TAG 8D48F699618E3A797EF37C26F2DB112F2B2157D6DF819511EFF03B59D7F7A84C
 'use strict';
 import $log from 'hlog';
 import { last } from 'lodash';
@@ -43,7 +43,7 @@ class CmProcessReportTypeListController extends CmProcessReportTypeController {
                 } else {
                     if (data.cmProcessReportList) {
                         let dateModifiedData = data.cmProcessReportList.map(row => {
-                            this.convertDataForUi(row);
+                            this.domain.convertDataForUi(row);
                             return row;
                         });
                         this.domain.cmProcessReportTypeGridData = dateModifiedData;

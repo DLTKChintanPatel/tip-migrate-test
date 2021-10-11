@@ -1,4 +1,4 @@
-// LINT_TAG 3E33FE8961C105C0638C0C89CF1E4CBE8D03DB42E83F5E0AB3796D88BA032293
+// LINT_TAG B5FADD37FB8C062512437820D6D7AD2FB3DC5BCA25AEA7AE70F315B9698F26D5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -41,6 +41,7 @@ class CmProcessReportTypeController extends ComponentController {
         if (!this.$state.previousState.name.includes("app.cmprocessreporttype")) {
             this.domain.clear();
         }
+        this.validateUnAuthorizedAccess("CMfrmCmProcessReportType1135");
     }
 
     setIsReadOnlyValue() {
@@ -49,7 +50,7 @@ class CmProcessReportTypeController extends ComponentController {
         } else {
             this.domain.isScreenViewOnly = true;
         }
-        if((!this.isNullOrEmpty(this.domain.currentSelectedRecord.cmRptType || this.domain.newRecord))){
+        if ((!this.isNullOrEmpty(this.domain.currentSelectedRecord.cmRptType || this.domain.newRecord))) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -102,8 +103,8 @@ class CmProcessReportTypeController extends ComponentController {
 
     getNewCmProcessReportType() {
         return {
-            "cmRptType":             null,
-            "cmRptTypeOrder":        null,
+            "cmRptType":              null,
+            "cmRptTypeOrder":         null,
             "showProcessingValue":    false,
             "showApprovalsValue":     false,
             "showClosureValue":       false,
@@ -152,7 +153,7 @@ class CmProcessReportTypeController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            "cmRptType":   this.domain.currentSelectedRecord.cmRptType,
+            "cmRptType":    this.domain.currentSelectedRecord.cmRptType,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
         this.cmProcessReportTypeService.deleteCmProcessReportRecord(params).then(data => {
@@ -193,30 +194,24 @@ class CmProcessReportTypeController extends ComponentController {
         if (message) {
             this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.convertDataForServer(this.domain.currentSelectedRecord);
+            this.domain.convertDataForServer(this.domain.currentSelectedRecord);
             let params = {
                 "cmProcessReportRecord": this.domain.currentSelectedRecord,
-                "businessUnit":           this.domain.currentSelectedRecord.businessUnit,
-                "isNew":                  this.domain.newRecord
+                "businessUnit":          this.domain.currentSelectedRecord.businessUnit,
+                "isNew":                 this.domain.newRecord
             };
-            if (!params.cmProcessReportRecord.cmRptType) {
-                this.showMessageBox("PLEASE_ENTER_A_REPORT_SETUP_TYPE_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (params.cmProcessReportRecord.cmRptTypeOrder == null) {
-                this.showMessageBox("PLEASE_ENTER_A_REPORT_SETUP_ORDER_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.cmProcessReportTypeService.updateSaveCmProcessReportRecord(params).then(data => {
-                    if (data.message) {
-                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.currentSelectedRecordOriginalData = data.cmProcessReportRecord;
-                        this.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
-                        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-                        this.updateCmProcessReportTypeGridData();
-                        this.clearFlags();
-                        this.scope.$broadcast("CM_PROCESS_REPORT_TYPE_RECORD_CHANGED");
-                    }
-                });
-            }
+            this.cmProcessReportTypeService.updateSaveCmProcessReportRecord(params).then(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.currentSelectedRecordOriginalData = data.cmProcessReportRecord;
+                    this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
+                    this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+                    this.updateCmProcessReportTypeGridData();
+                    this.clearFlags();
+                    this.scope.$broadcast("CM_PROCESS_REPORT_TYPE_RECORD_CHANGED");
+                }
+            });
         }
     }
 
@@ -256,7 +251,9 @@ class CmProcessReportTypeController extends ComponentController {
         let cmProcessReportTabList = [
             'cmProcessReportIntroduction',
             'cmProcessReportGeneral',
-            'cmProcessReportBodyAndClosing'
+            'cmProcessReportBodyAndClosing',
+            'cmProcessReportTypeList',
+            'cmProcessReportType'
         ];
         if (cmProcessReportTabList.indexOf(this.name) != -1) {
             let allowedState = [
@@ -321,41 +318,6 @@ class CmProcessReportTypeController extends ComponentController {
         this.domain.saveDataDisable = false;
     }
 
-    convertDataForUi(item) {
-        item.showProcessingValue = item.showProcessing == 'T' ? true : false;
-        item.showApprovalsValue = item.showApprovals == 'T' ? true : false;
-        item.showFollowupValue = item.showFollowup == 'T' ? true : false;
-        item.showClosureValue = item.showClosure == 'T' ? true : false;
-        item.showActionHistValue = item.showActionHist == 'T' ? true : false;
-        item.showAttentionValue = item.showAttention == 'T' ? true : false;
-        item.showReportTitleValue = item.showReportTitle == 'T' ? true : false;
-        item.showIntroMtsnValue = item.showIntroMtsn == 'T' ? true : false;
-        item.showCloseMtsnValue = item.showCloseMtsn == 'T' ? true : false;
-        item.showAuthorValue = item.showAuthor == 'T' ? true : false;
-        item.showAuthTitleValue = item.showAuthTitle == 'T' ? true : false;
-        item.showBlankApprovalValue = item.showBlankApproval == 'T' ? true : false;
-        item.showBlankClosureValue = item.showBlankClosure == 'T' ? true : false;
-        item.addPageHeaderValue = item.addPageHeader == 'T' ? true : false;
-        item.addPageFooterValue = item.addPageFooter == 'T' ? true : false;
-    }
-
-    convertDataForServer(item) {
-        item.showProcessing = item.showProcessingValue == true ? 'T' : 'F';
-        item.showApprovals = item.showApprovalsValue == true ? 'T' : 'F';
-        item.showClosure = item.showClosureValue == true ? 'T' : 'F';
-        item.showActionHist = item.showActionHistValue == true ? 'T' : 'F';
-        item.showAttention = item.showAttentionValue == true ? 'T' : 'F';
-        item.showReportTitle = item.showReportTitleValue == true ? 'T' : 'F';
-        item.showIntroMtsn = item.showIntroMtsnValue == true ? 'T' : 'F';
-        item.showCloseMtsn = item.showCloseMtsnValue == true ? 'T' : 'F';
-        item.showAuthor = item.showAuthorValue == true ? 'T' : 'F';
-        item.showAuthTitle = item.showAuthTitleValue == true ? 'T' : 'F';
-        item.showBlankApproval = item.showBlankApprovalValue == true ? 'T' : 'F';
-        item.showBlankClosure = item.showBlankClosureValue == true ? 'T' : 'F';
-        item.addPageHeader = item.addPageHeaderValue == true ? 'T' : 'F';
-        item.addPageFooter = item.addPageFooterValue == true ? 'T' : 'F';
-    }
-
     clearFlags() {
         this.domain.recordEdited = false;
         this.domain.newRecord = false;
@@ -383,12 +345,17 @@ class CmProcessReportTypeController extends ComponentController {
     }
 
     validateRecord() {
+        let msg = null;
         if (this.domain.currentSelectedRecord.dfltLinesHeader > 7
             || this.domain.currentSelectedRecord.dfltLinesBody > 7
             || this.domain.currentSelectedRecord.dfltLinesFooter > 7) {
-            return "BLANK_LINE_LIMIT_EXCEEDED";
+            msg = "BLANK_LINE_LIMIT_EXCEEDED";
+        } else if (!this.domain.currentSelectedRecord.cmRptType) {
+            msg = "PLEASE_ENTER_A_REPORT_SETUP_TYPE_BEFORE_CONTINUING";
+        } else if (this.domain.currentSelectedRecord.cmRptTypeOrder == null) {
+            msg = "PLEASE_ENTER_A_REPORT_SETUP_ORDER_BEFORE_CONTINUING";
         }
-        return null;
+        return msg;
     }
 }
 

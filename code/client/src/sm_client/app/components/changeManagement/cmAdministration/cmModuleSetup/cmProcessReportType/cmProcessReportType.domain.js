@@ -1,6 +1,7 @@
-// LINT_TAG 2AEBA0BFD8CC7363E48EB406D655128476D8A7A635DC1A276EF12E95C92C0DFE
+// LINT_TAG AD42A48FB8E444689C5E3D4117BF8E0BFA30F16526DBDA257A24F8A7DECD2DA8
 'use strict';
 import $log from 'hlog';
+import { forEach } from 'lodash';
 
 const AP = new WeakMap();
 class CmProcessReportTypeDomain {
@@ -19,41 +20,21 @@ class CmProcessReportTypeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.isScreenReadOnly = false;
+        this.booleanFields = [ "showProcessing", "showApprovals", "showFollowup", "showClosure", "showActionHist", "showAttention",
+            "showReportTitle", "showIntroMtsn", "showCloseMtsn", "showAuthor", "showAuthTitle", "showBlankApproval",
+            "showBlankClosure", "addPageHeader", "addPageFooter" ];
     }
 
     convertDataForUi(item) {
-        item.showProcessingValue = item.showProcessing == 'T' ? true : false;
-        item.showApprovalsValue = item.showApprovals == 'T' ? true : false;
-        item.showFollowupValue = item.showFollowup == 'T' ? true : false;
-        item.showClosureValue = item.showClosure == 'T' ? true : false;
-        item.showActionHistValue = item.showActionHist == 'T' ? true : false;
-        item.showAttentionValue = item.showAttention == 'T' ? true : false;
-        item.showReportTitleValue = item.showReportTitle == 'T' ? true : false;
-        item.showIntroMtsnValue = item.showIntroMtsn == 'T' ? true : false;
-        item.showCloseMtsnValue = item.showCloseMtsn == 'T' ? true : false;
-        item.showAuthorValue = item.showAuthor == 'T' ? true : false;
-        item.showAuthTitleValue = item.showAuthTitle == 'T' ? true : false;
-        item.showBlankApprovalValue = item.showBlankApproval == 'T' ? true : false;
-        item.showBlankClosureValue = item.showBlankClosure == 'T' ? true : false;
-        item.addPageHeaderValue = item.addPageHeader == 'T' ? true : false;
-        item.addPageFooterValue = item.addPageFooter == 'T' ? true : false;
+        this.booleanFields.forEach(field => {
+            item[field + "Value"] = item[field] == 'T' ? true : false;
+        });
     }
 
     convertDataForServer(item) {
-        item.showProcessing = item.showProcessingValue == true ? 'T' : 'F';
-        item.showApprovals = item.showApprovalsValue == true ? 'T' : 'F';
-        item.showClosure = item.showClosureValue == true ? 'T' : 'F';
-        item.showActionHist = item.showActionHistValue == true ? 'T' : 'F';
-        item.showAttention = item.showAttentionValue == true ? 'T' : 'F';
-        item.showReportTitle = item.showReportTitleValue == true ? 'T' : 'F';
-        item.showIntroMtsn = item.showIntroMtsnValue == true ? 'T' : 'F';
-        item.showCloseMtsn = item.showCloseMtsnValue == true ? 'T' : 'F';
-        item.showAuthor = item.showAuthorValue == true ? 'T' : 'F';
-        item.showAuthTitle = item.showAuthTitleValue == true ? 'T' : 'F';
-        item.showBlankApproval = item.showBlankApprovalValue == true ? 'T' : 'F';
-        item.showBlankClosure = item.showBlankClosureValue == true ? 'T' : 'F';
-        item.addPageHeader = item.addPageHeaderValue == true ? 'T' : 'F';
-        item.addPageFooter = item.addPageFooterValue == true ? 'T' : 'F';
+        this.booleanFields.forEach(field => {
+            item[field] = item[field + "Value"] == true ? 'T' : 'F';
+        });
     }
 
     clearFlags() {
