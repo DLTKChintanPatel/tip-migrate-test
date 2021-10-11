@@ -1,4 +1,4 @@
-// LINT_TAG 130A6D410BE694A56F1557E0EE587D097D3EBC6A82209E8B1F057362749CDECF
+// LINT_TAG 9A41248B366C47BC3B0FBC79B5B3CEA0CBE43AC2C2C27712FB0E411720B95AED
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -99,7 +99,7 @@ public class FmeTypeService {
         //Update the allow deny map in userInfo
         allowDenyMap.put("FMETypesCreate", fmeTypesCreate);
 
-        List<FmeType> fmeTypes = fmeTypeDAO.getFmeTypeList(fmeTypesCreate, request.getBusinessUnit());
+        List<FmeType> fmeTypes = fmeTypeDAO.getFmeTypeList(fmeTypesCreate, businessUnitList);
         response.setFmeTypeList(fmeTypes);
         return response;
     }

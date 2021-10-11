@@ -1,4 +1,4 @@
-// LINT_TAG 2BDE5790AC6E8B4DC77CF3DD39E1C9E6CE4AC55B7581AA2631483446994D8E80
+// LINT_TAG 2F34DD70780F367822034E0D61E435DECDC118A7AEC3875FFEC6C949C3C3F802
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -758,6 +758,7 @@ public class NonconformanceService {
         ncResponse.setSerialMaster(aRequest.getTraceableElements());
         ncResponse.setSerialCreate(getSerialCreateRecords(ncResponse.getNcline(), ncResponse.getSerialMaster())); //TODO lgh: reevaluate
         ncResponse.setLotControlled(false);
+        ncResponse.setUpdateWoOperationStep(true);
 //        if (ncResponse.getSerialCreate().isEmpty()) {
 //        List<TraceableElementDTO> serialMaster = ncResponse.getSerialMaster();
 //        for (TraceableElementDTO element : serialMaster ) {
@@ -1019,23 +1020,24 @@ public class NonconformanceService {
         
         //if(!isNull(aRequest.getIsFromSFE()) && aRequest.getIsFromSFE() && isNew && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() > 0) && !isNull(aRequest.getIsIPReinspect()) && aRequest.getIsIPReinspect()){
         // opening up outside sfe. confusing to user if row is red because nc exists but op steps are not getting updated
-        if(isNew && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() > 0) ){
-            BigDecimal inspectQty = BigDecimal.ZERO;
-            for(TraceableElementDTO traceableElement : aRequest.getSerialMaster()){
-                SnTransHist snTransHist = snProcDAO.getSnTransHist(nonconformance.getNcPn(), traceableElement.getSerialNumber(), nonconformance.getBusinessUnit(), nonconformance.getWorkOrder(), nonconformance.getStepOrder(), nonconformance.getStepOrderSub());
-                if (snTransHist != null) {
-                    inspectQty = inspectQty.add(new BigDecimal(snTransHist.getLineQty()));
-                    snTransHist.setAccepted("F");
-                    snProcDAO.changeAcceptanceInSnTransHist(snTransHist);
+        if(isNew) {
+            BigDecimal inspectQty = null;
+            if (!isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() > 0)) {
+                inspectQty = BigDecimal.ZERO;
+                for(TraceableElementDTO traceableElement : aRequest.getSerialMaster()){
+                    SnTransHist snTransHist = snProcDAO.getSnTransHist(nonconformance.getNcPn(), traceableElement.getSerialNumber(), nonconformance.getBusinessUnit(), nonconformance.getWorkOrder(), nonconformance.getStepOrder(), nonconformance.getStepOrderSub());
+                    if (snTransHist != null) {
+                        inspectQty = inspectQty.add(new BigDecimal(snTransHist.getLineQty()));
+                        snTransHist.setAccepted("F");
+                        snProcDAO.changeAcceptanceInSnTransHist(snTransHist);
+                    }
                 }
+                inspectQty = inspectQty.negate();
+                aRequest.setUpdateWoOperationStep(true);
             }
-            inspectQty = inspectQty.negate();
 
             long stepOrder = (nonconformance.getStepOrder() != null) ? nonconformance.getStepOrder().longValue() : 0L;
             long stepOrderSub = (nonconformance.getStepOrderSub() != null) ? nonconformance.getStepOrderSub().longValue() : 0L;
-
-            BigDecimal previousNcQtyNc = BigDecimal.ZERO;
-            previousNcQtyNc = nonconformance.getNcQtyNc();
 
             BigDecimal qtyNcr = BigDecimal.ZERO;
             if("T".equals(nonconformance.getNcSerials())) {
@@ -1045,13 +1047,13 @@ public class NonconformanceService {
                 qtyNcr = ncQtyToNcr;
             } else {
                 //NCR qty updates for Nonserialized NC
-                BigDecimal ncQtyToNcr = nonconformance.getNcQtyNc();
-                qtyNcr = ncQtyToNcr.subtract(previousNcQtyNc);
+                qtyNcr = nonconformance.getNcQtyNc();
                 qtyNcr = getNcrQtyForNonserialNC(nonconformance, nonconformance.getOperationCode(), stepOrder, stepOrderSub, qtyNcr);
             }
 
             Date currentDBDate = dateUtils.getCurrentUTCDate();
-            if(!isNullorEmpty(nonconformance.getOperationCode()) && nonconformance.getStepOrder() != null && nonconformance.getStepOrderSub() != null) {
+            if(!isNullorEmpty(nonconformance.getOperationCode()) && nonconformance.getStepOrder() != null
+                    && nonconformance.getStepOrderSub() != null && aRequest.isUpdateWoOperationStep()) {
                 inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
                         nonconformance.getWorkOrder(),
                         nonconformance.getBusinessUnit(),
@@ -7718,6 +7720,7 @@ public class NonconformanceService {
                 ipResponse.getIpRec().getAdditionalChanges()
                 );
         inspectionRequest.setBusinessUnit(nonconformRec.getBusinessUnit());
+        inspectionRequest.setIpCompletingFromLinkedNcClosing(true);
         SaveInspectionRowRequestDTO inspectionResponse = inspectionService.saveInspectionRow(inspectionRequest);
         if(!isNullorEmpty(inspectionResponse.getMessage())){
             response = "IP_MOD_LINK_CAN_NOT_BE_COMPLETED";
@@ -7901,8 +7904,13 @@ public class NonconformanceService {
         List<NcAging> actionList = nonconformanceDAO.getNcActionHistory(req.getNcsn(), req.getBusinessUnit());
 
         Date now = dateUtils.getCurrentUTCDate();
-        NcAging last = actionList.get(0);
-        long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        long delay = 0L;
+        Date prevDate = null;
+        if(actionList != null && actionList.size() > 0) {
+            NcAging last = actionList.get(0);
+            prevDate = last.getPrevActionDate();
+            delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        }
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -7928,9 +7936,9 @@ public class NonconformanceService {
             long mtsn = memosDAO.updateMemo("NC", req.getVoidComment(), req.getBusinessUnit(), 0L);
 
             // create new aging record.
-            agingDAO.saveAgingInfo("NC", req.getNcsn(), last.getAfterStat(), "VD", last.getAfterResp(),
-                    last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
-                    now, last.getActionDate(), mtsn, delay, req.getAttachmentGrp(), session);
+            agingDAO.saveAgingInfo("NC", req.getNcsn(), nc.getNcStatus(), "VD", nc.getNcWhoResp(),
+                    nc.getNcDeptResp(), nc.getNcRev(), userInfo.getLoginId(), req.getBusinessUnit(),
+                    now, prevDate, mtsn, delay, req.getAttachmentGrp(), session);
 
             tx.commit();
             response.setSuccess(true);
