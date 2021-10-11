@@ -1,4 +1,4 @@
-// LINT_TAG 1F4722276C7E77D1DEB0454D7FFE74A7C1B6F5B384BC69089572F3BA49088C87
+// LINT_TAG 853D0F038C49530A8F108A31C87D226C2DA3F9ED4A3F0ABEF43AAB17E2276F2C
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -30,6 +30,7 @@ import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignCmRequestDTO;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -284,6 +285,22 @@ public class ChangeManagementController {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/reassignCmRecord", method = RequestMethod.PUT)
+    public CmCreateOrUpdateResponseDTO reassignCmRecord(@RequestBody ReassignCmRequestDTO req) {
+        CmCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.reassignCmRecord(req);
+            }
+        } catch (Exception e) {
+            response = new CmCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }
