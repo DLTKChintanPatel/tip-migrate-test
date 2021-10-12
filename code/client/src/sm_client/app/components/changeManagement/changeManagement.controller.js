@@ -1,4 +1,4 @@
-// LINT_TAG 60511CBA008758758F4E6895C33776FCC8894C7E27CEA2CAEC6B7907AB5D45CD
+// LINT_TAG 157DB2875766F6A2452720B9EFE2D038F7B8837156808355888AAAA24ED26475
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -111,16 +111,14 @@ class ChangeManagementController extends ComponentController {
     }
 
     canProcessCmRecordOnClosureTab() {
-        return (this.getCmRecordToRead().cmStatus == "WCL" && lodash.get(this, "domain.cmPwadmin.allowProcWcl", "F") == "T" );
-        //The parameter is there in the cmtype but no corresponding requiremnt
-        //&& !this.isClsAssignedToUser(this.getCmRecordToRead(), this.domain.getCmType())
+        return (this.getCmRecordToRead().cmStatus == "WCL" && lodash.get(this, "domain.cmPwadmin.allowProcWcl", "F") == "T" ) && !this.isClsAssignedToUser(this.getCmRecordToRead(), this.domain.getCmType());
     }
 
-    // isClsAssignedToUser(cmRecord, cmType) {
-    //     return (cmType && cmType.restrictCls && cmType.restrictCls == "T" &&
-    //      cmRecord && cmRecord.cmWhoResp &&
-    //      !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, cmRecord.cmWhoResp, this.enums.MODULE_NAME.CM));
-    // }
+    isClsAssignedToUser(cmRecord, cmType) {
+        return (cmType && cmType.restrictCls && cmType.restrictCls == "T" &&
+         cmRecord && cmRecord.cmWhoResp &&
+         !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, cmRecord.cmWhoResp, this.enums.MODULE_NAME.CM));
+    }
 
     saveOrCancelEnabled() {
         return this.isEditingRecord();

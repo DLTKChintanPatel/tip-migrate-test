@@ -1,4 +1,4 @@
-// LINT_TAG 7719F5F8D5EDFA1B302478A87634206A19A5F59AE6E686B569C848E11D787391
+// LINT_TAG 466087D5070755045C01E4DE7F004F5C2D30ABB3F91E8BD75C4E0A185648B848
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -98,8 +98,7 @@ class CmClosureController extends ChangeManagementController {
     }
 
     isClosureViewOnly() {
-        return this.isFromUIConfig || this.isScreenReadOnly() || !this.isCmStatusWCL();
-        //|| this.isClsAssignedToUser(this.domain.getCmRecord(), this.domain.getCmType())
+        return this.isFromUIConfig || this.isScreenReadOnly() || !this.isCmStatusWCL() || this.isClsAssignedToUser(this.domain.getCmRecord(), this.domain.getCmType());
     }
 
     isCmStatusWCL() {
