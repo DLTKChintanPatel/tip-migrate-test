@@ -7025,6 +7025,15 @@ public class InterfaceToTipQaDataService {
         if (isNewRecord || !isNullorEmpty(trimmedSystemLotCode)) {
             riTransact.setSystemLot(trimmedSystemLotCode);
         }
+
+        String trimmedTraceCode = nullSafeTrim(stgSerialNum.getTraceCode());
+        if (isNewRecord || !isNullorEmpty(trimmedTraceCode)) {
+            riTransact.setTraceCode(trimmedTraceCode);
+            if (!isNullorEmpty(trimmedTraceCode)) {
+                traceFromHost.append("TRACE,");
+            }
+        }
+
         if (traceFromHost.length() > 0) {
             traceFromHost.setLength(traceFromHost.length() - 1); // removing the last comma
         }
@@ -7399,8 +7408,8 @@ public class InterfaceToTipQaDataService {
                         //ACIDS UPDATE BEGINS
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Updating Login Record : " + getLoginIdRecordLog(loginIdLowercase, loginAliasLowercase, stgPersonnel.getPersonnelId()), logs);
-                        AcIds acIds = acIdsDAO.getAcIds(stgPersonnel.getPersonnelId(), agentInfo, logId, logs,
-                                loginIdLowercase, loginAliasLowercase);
+                        AcIds acIds = acIdsDAO.getAcIds(agentInfo, logId, logs,
+                                loginIdLowercase);
                         Boolean newRecord = Boolean.FALSE;
                         if (acIds == null) {
                             acIds = new AcIds();

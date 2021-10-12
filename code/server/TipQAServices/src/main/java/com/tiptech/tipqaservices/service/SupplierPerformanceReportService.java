@@ -1,4 +1,4 @@
-// LINT_TAG AC82D3E50C8B1F7D2A6C13477940676AA1A5A4529E17D361528768AA94D2AF5B
+// LINT_TAG A4542000AE2DF024D542A44E3F9F45BBE30E05748A600412324656C62C746EF8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -710,7 +710,7 @@ public class SupplierPerformanceReportService {
     public SrLetterDistributionListResponseDTO getSrLetterDistributionList(SrLetterDistributionListRequestDTO request) {
         SrLetterDistributionListResponseDTO response = new SrLetterDistributionListResponseDTO();
         List<String> businessUnitList = null;
-        businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         int max = 0;
         int maxplus = 0;
         if (request.isAllowMaxRecordsLimit()) {
