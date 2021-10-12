@@ -9,7 +9,7 @@ import com.tiptech.tipqadatamodel.dao.CmChangeClassificationDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeDispositionDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
 import com.tiptech.tipqadatamodel.dao.CmEscalationDAO;
-import com.tiptech.tipqadatamodel.dao.CmRecordDAO;
+import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CmTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
@@ -155,7 +155,7 @@ public class ChangeManagementService {
     private SessionFactory sessionFactory;
 
     @Autowired
-    private CmRecordDAO cmRecordDAO;
+    private ChangeManagementDAO changeManagementDAO;
 
     @Autowired
     private AgingService agingService;
@@ -253,7 +253,7 @@ public class ChangeManagementService {
         List<String> cmTypesToView = allowDenyMap.get("CMTypesView");
         List<String> cmTypesToEdit = allowDenyMap.get("CMTypesEdit");
 
-        List<CmListResultDTO> cmRecords = cmRecordDAO.getCmList(userInfo.getSuppliers(),
+        List<CmListResultDTO> cmRecords = changeManagementDAO.getCmList(userInfo.getSuppliers(),
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, cmTypesToView, qOptions,
                 maxplus, request.getShowDetail());
         if (!cmRecords.isEmpty() && max > 0 && cmRecords.size() > max) {
@@ -290,7 +290,7 @@ public class ChangeManagementService {
 
     public CmActionHistoryListResponseDTO getCmActionHistoryList(CmActionHistoryListRequestDTO request) {
         CmActionHistoryListResponseDTO response = new CmActionHistoryListResponseDTO();
-        response.setCmAgingList(cmRecordDAO.getCmActionHistoryList(request.getCmsn(), request.getBusinessUnit()));
+        response.setCmAgingList(changeManagementDAO.getCmActionHistoryList(request.getCmsn(), request.getBusinessUnit()));
         return response;
     }
 
@@ -527,7 +527,7 @@ public class ChangeManagementService {
         if(requestCmRecord == null) {
             invalidCmRecord = true;
         } else if (!req.isIsCreating()) {
-            originalCmRecordInDB = cmRecordDAO.getCmRecordByCmsn(session, requestCmRecord.getCmsn(), businessUnit);
+            originalCmRecordInDB = changeManagementDAO.getCmRecordByCmsn(session, requestCmRecord.getCmsn(), businessUnit);
             if(!isNull(originalCmRecordInDB)) {
                 invalidCmRecord = false;
                 //Eviction is necessary because going forward the application tries to save the same cmRecord with same session
@@ -563,7 +563,7 @@ public class ChangeManagementService {
                     if(req.isIsCreating() || shouldUpdateEscalationFields(originalCmRecordInDB, cmRecordToSave)) {
                         setEscalationFields(cmTypeHist, cmRecordToSave);
                     }
-                    cmRecordDAO.saveOrUpdateCmRecord(session, cmRecordToSave);
+                    changeManagementDAO.saveOrUpdateCmRecord(session, cmRecordToSave);
                     if(req.isIsCreating()) {
                         this.updateActionHistory(session, cmRecordToSave, businessUnit, userInfo.getLoginId(), cmRecordToSave.getCmStatus(),
                                 "-", "", 0);
@@ -660,7 +660,7 @@ public class ChangeManagementService {
         QueryOptionsDTO qOptions = isNullorEmpty(conditions)
                 ? new QueryOptionsDTO()
                 : queryService.processQuery(moduleShortName, conditions);
-        List<CmListResultDTO> cmResultList = cmRecordDAO.getCmList(session, null, null,
+        List<CmListResultDTO> cmResultList = changeManagementDAO.getCmList(session, null, null,
                 businessUnit, businessUnitList, null, qOptions, 1, cmRecord.getCmsn(), null, false);
         CmListResultDTO cmListRow = new CmListResultDTO();
         if(cmResultList != null && !cmResultList.isEmpty()) {
@@ -758,7 +758,7 @@ public class ChangeManagementService {
 
     public ChangeManagementResponseDTO getChangeManagementData(ChangeManagementRequestDTO request) {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(request.getCmsn(), request.getBusinessUnit());
+        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(request.getCmsn(), request.getBusinessUnit());
         CmTypeHist cmType = null;
         if (!isNull(cmRecord)) {
             cmType = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
@@ -787,7 +787,7 @@ public class ChangeManagementService {
     }
 
     public void deleteCm(CmDeleteRequestDTO req) {
-        cmRecordDAO.deleteCm(req.getBusinessUnit(), req.getCmsn());
+        changeManagementDAO.deleteCm(req.getBusinessUnit(), req.getCmsn());
     }
 
     public CmTaskPlanListResponseDTO getCmTaskPlanList(CmTaskPlanListRequestDTO request) {
@@ -806,7 +806,7 @@ public class ChangeManagementService {
         CmCreateOrUpdateResponseDTO response = new CmCreateOrUpdateResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
         CmPwadmin cmPwadmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), req.getBusinessUnit(), CmPwadmin.class);
-        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(session, req.getCmsn(), req.getBusinessUnit());
+        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(session, req.getCmsn(), req.getBusinessUnit());
         CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), buList);
         Date currentDate = dateUtils.getCurrentUTCDate();
         String currentStatus = cmRecord.getCmStatus();
@@ -846,7 +846,7 @@ public class ChangeManagementService {
                 populateProcessDateBasedOnStatus(cmRecord, nextStatus, currentDate);
                 populateDataForNextCmStatus(session, cmRecord, typeHist, req, nextStatus, approvalsList);
                 if (req.getCmApprList() == null || req.getCmApprList().isEmpty()) {
-                    req.setCmApprList(cmRecordDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), false));
+                    req.setCmApprList(changeManagementDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), false));
                 }
                 Set<String> emailSentToLogins = new HashSet<>();
                 if (req.isReassignCmRecord()) {
@@ -855,7 +855,7 @@ public class ChangeManagementService {
                 } else {
                     setEscalationFields(typeHist, cmRecord);
                 }
-                cmRecordDAO.saveOrUpdateCmRecord(session, cmRecord);
+                changeManagementDAO.saveOrUpdateCmRecord(session, cmRecord);
                 updateActionHistory(session, cmRecord, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), nextStatus,
                         currentStatus, req.getReassignCommentText(), req.getReassignCommentAttachmentGrp());
                 session.flush();
@@ -932,7 +932,7 @@ public class ChangeManagementService {
     }
 
     private String validateCmRecordBeforeProcessingToWCL(Session session, CmRecord cmRecord) {
-        List<CmAppr> openApprovals = cmRecordDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), true);
+        List<CmAppr> openApprovals = changeManagementDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), true);
         if(!openApprovals.isEmpty()) {
             return "THIS_DOCUMENT_CANNOT_BE_PROCESSED_TO_WAITING_CLOSURE_AS_ONE_OR_MORE_OPEN_APPROVALS_EXIST";
         }
@@ -1043,7 +1043,7 @@ public class ChangeManagementService {
         cmAppr.setBusinessUnit(cmRecord.getBusinessUnit());
         cmAppr.setPresp(groupOrLoginId);
         cmAppr.setAsmntOrder(asmntOrder);
-        cmRecordDAO.saveObject(session, cmAppr);
+        changeManagementDAO.saveObject(session, cmAppr);
         return cmAppr;
     }
 
@@ -1092,7 +1092,7 @@ public class ChangeManagementService {
 
     public CmTaskPlanListResponseDTO saveCmTaskPlans(CmTaskPlanSaveRequestDTO req) throws Exception {
         CmTaskPlanListResponseDTO response = new CmTaskPlanListResponseDTO();
-        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(req.getCmsn(), req.getRecordBusinessUnit());
+        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getRecordBusinessUnit());
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(req.getBusinessUnit());
         CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
@@ -1278,67 +1278,67 @@ public class ChangeManagementService {
 
     public CmApprovalsListResponseDTO getCmApprovalsList(CmApprovalsListRequestDTO request) {
         CmApprovalsListResponseDTO response = new CmApprovalsListResponseDTO();
-        List<CmAppr> approvalsList = cmRecordDAO.getCmApprovalsList(request.getCmsn(), request.getBusinessUnit());
+        List<CmAppr> approvalsList = changeManagementDAO.getCmApprovalsList(request.getCmsn(), request.getBusinessUnit());
         response.setCmApprList(approvalsList);
         return response;
     }
 
     public CmApprovalsCreateOrUpdateResponseDTO createOrUpdateCmApproval(CmApprovalsCreateOrUpdateRequestDTO request) throws Exception {
         CmApprovalsCreateOrUpdateResponseDTO response = new CmApprovalsCreateOrUpdateResponseDTO();
-        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(request.getCmAppr().getCmsn(), request.getBusinessUnit());
+        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(request.getCmAppr().getCmsn(), request.getBusinessUnit());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         CmAppr cmAppr = request.getCmAppr();
         if (request.getCmAppr().getCmApprPk() == 0) {
             //new approval row
-            List<CmAppr> existingRecord = cmRecordDAO.getCmApprovalsByPresp(cmAppr.getCmsn(), cmAppr.getPresp(), cmAppr.getBusinessUnit());
+            List<CmAppr> existingRecord = changeManagementDAO.getCmApprovalsByPresp(cmAppr.getCmsn(), cmAppr.getPresp(), cmAppr.getBusinessUnit());
             if (existingRecord.stream().filter(row -> isNullorEmpty(row.getApprovalStatus())).count() >= 1) {
                 response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
                 return response;
             }
-            List<CmAppr> existingApprovalsRows = cmRecordDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
+            List<CmAppr> existingApprovalsRows = changeManagementDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
             for(CmAppr approvalRow : existingApprovalsRows) {
                 //As new row will be prepended, all the other rows need to be updated to have incremented order
                 approvalRow.setAsmntOrder(approvalRow.getAsmntOrder() + 1);
             }
             cmAppr.setRevision(cmRecord.getCmRev());
             existingApprovalsRows.add(cmAppr);
-            cmRecordDAO.saveOrUpdateObjects(existingApprovalsRows);
+            changeManagementDAO.saveOrUpdateObjects(existingApprovalsRows);
         } else {
             if ("REJ".equals(cmAppr.getApprovalStatus())) {
                 String[] exclude = {"approvedby", "approvalStatus", "datetimeAppr", "revision", "cmApprPk"};
                 CmAppr cmApprNew = new CmAppr();
                 BeanUtils.copyProperties(cmAppr, cmApprNew, exclude);
                 cmApprNew.setRevision(cmRecord.getCmRev());
-                cmRecordDAO.saveOrUpdate(cmApprNew);
+                changeManagementDAO.saveOrUpdate(cmApprNew);
             }
             Date now = dateUtils.getCurrentUTCDate();
             cmAppr.setDatetimeAppr(now);
             cmAppr.setApprovedby(userInfo.getLoginId());
-            cmRecordDAO.saveOrUpdate(cmAppr);
+            changeManagementDAO.saveOrUpdate(cmAppr);
             if (!cmAppr.getApprovalStatus().equals("REJ")) {
                 CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
                 if (!isNullorEmpty(request.getReassignTo())) {
-                    List<CmAppr> cmApprList = cmRecordDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
+                    List<CmAppr> cmApprList = changeManagementDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
                     populateReassignFieldsAndSendEmail(cmRecord, typeHist, request.getReassignTo(), null, null, true, false, cmApprList);
-                    cmRecordDAO.saveOrUpdate(prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), now));
+                    changeManagementDAO.saveOrUpdate(prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), now));
                 }
                 response.setCmRecord(cmRecord);
             }
         }
-        response.setCmApprList(cmRecordDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit()));
+        response.setCmApprList(changeManagementDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit()));
         return response;
     }
 
     public CmApprovalsListResponseDTO saveCmApprovalList(CmApprovalsListSaveRequestDTO request) {
         CmApprovalsListResponseDTO response = new CmApprovalsListResponseDTO();
-        cmRecordDAO.saveOrUpdateObjects(request.getCmApprList());
-        response.setCmApprList(cmRecordDAO.getCmApprovalsList(request.getCmsn(),request.getBusinessUnit()));
+        changeManagementDAO.saveOrUpdateObjects(request.getCmApprList());
+        response.setCmApprList(changeManagementDAO.getCmApprovalsList(request.getCmsn(),request.getBusinessUnit()));
         return response;
     }
 
     public CmApprovalCommentsAttachResponseDTO updateCmApprovalCommentsAndAttach(CmApprovalCommentsAttachRequestDTO request) {
         CmApprovalCommentsAttachResponseDTO response = new CmApprovalCommentsAttachResponseDTO();
-        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(request.getCmsn(), request.getBusinessUnit());
+        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(request.getCmsn(), request.getBusinessUnit());
         if (request.getCommentsText() != null) {
             cmRecord.setApprovalMtsn(memoService.saveMemo("CM", request.getBusinessUnit(), request.getCommentsText(), request.getCommentsMtsn()));
             cmRecord.setIsApprovalTextRevised("T");
@@ -1346,7 +1346,7 @@ public class ChangeManagementService {
         if (request.getAttachGrp() != null) {
             cmRecord.setAttachGrpAppr(request.getAttachGrp());
         }
-        cmRecordDAO.saveOrUpdateCmRecord(prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), dateUtils.getCurrentUTCDate()));
+        changeManagementDAO.saveOrUpdateCmRecord(prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), dateUtils.getCurrentUTCDate()));
         response.setCmRecord(cmRecord);
         return response;
     }
@@ -1355,7 +1355,7 @@ public class ChangeManagementService {
         CmEngChngReqRelListResponseDTO response = new CmEngChngReqRelListResponseDTO();
         List<Long> elementIdList = req.getElementIdList();
 
-        List<CmEngChngReqRelDTO> cmEngChngReqRelList = cmRecordDAO.getCmEngChngReqRelList(req.getCmsn(), req.getBusinessUnit());
+        List<CmEngChngReqRelDTO> cmEngChngReqRelList = changeManagementDAO.getCmEngChngReqRelList(req.getCmsn(), req.getBusinessUnit());
 
         if (cmEngChngReqRelList != null && !cmEngChngReqRelList.isEmpty()) {
             // preparing customData for each record
@@ -1405,23 +1405,23 @@ public class ChangeManagementService {
         CmEngChngReqRelDTO cmEngChngReqRelFromRequest = req.getCmEngChngReqRel();
 
         Date currentDate = dateUtils.getCurrentUTCDate();
-        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(cmEngChngReqRelFromRequest.getCmsn(), req.getBusinessUnit());
+        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(cmEngChngReqRelFromRequest.getCmsn(), req.getBusinessUnit());
         CmEngChngReqRel cmEngChngReqRel = new CmEngChngReqRel();
         BeanUtils.copyProperties(cmEngChngReqRelFromRequest, cmEngChngReqRel);
 
         if ("T".equals(req.getIsDeleting())) {
-            cmRecordDAO.deleteObject(session, cmEngChngReqRel);
+            changeManagementDAO.deleteObject(session, cmEngChngReqRel);
         } else {
             cmEngChngReqRel.setWhoModified(userInfo.getLoginId());
             cmEngChngReqRel.setDateModified(currentDate);
             cmEngChngReqRel.setRevision(cmEngChngReqRel.getRevision() + 1);
 
-            cmRecordDAO.saveOrUpdate(session, cmEngChngReqRel);
+            changeManagementDAO.saveOrUpdate(session, cmEngChngReqRel);
 
             // saving the hist record
             CmEngChngReqRelHist cmEngChngReqRelHist = new CmEngChngReqRelHist();
             BeanUtils.copyProperties(cmEngChngReqRel, cmEngChngReqRelHist);
-            cmRecordDAO.saveObject(session, cmEngChngReqRelHist);
+            changeManagementDAO.saveObject(session, cmEngChngReqRelHist);
 
             Map<Long, CmCustomData> customDataMapByElementId = new HashMap<>();
             for (Map.Entry<Long, CmCustomData> entry : cmEngChngReqRelFromRequest.getCustomElementDataMap().entrySet()) {
@@ -1448,7 +1448,7 @@ public class ChangeManagementService {
         cmRecord.setDateModified(currentDate);
         cmRecord.setRevision(cmRecord.getRevision() + 1);
 
-        cmRecordDAO.saveOrUpdate(session, cmRecord);
+        changeManagementDAO.saveOrUpdate(session, cmRecord);
         response.setCmRecord(cmRecord);
 
         return response;
@@ -1461,7 +1461,7 @@ public class ChangeManagementService {
         List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
         CmPwadmin cmPwAdmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), req.getBusinessUnit(), CmPwadmin.class);
         if ("T".equals(cmPwAdmin.getAlwReassign())) {
-            CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(session, req.getCmsn(), req.getBusinessUnit());
+            CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(session, req.getCmsn(), req.getBusinessUnit());
             CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(session, cmRecord.getCmType(), cmRecord.getTypeRev(), buList);
             if ("T".equals(typeHist.getForceReassignComment()) && isNullorEmpty(req.getReassignCommentText())) {
                 response.setMessage("PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING");
@@ -1471,11 +1471,11 @@ public class ChangeManagementService {
                 prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), currentDate);
                 cmRecord.setLastEscLoginid(null);
 
-                List<CmAppr> cmApprList = cmRecordDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), false);
+                List<CmAppr> cmApprList = changeManagementDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), false);
                 populateReassignFieldsAndSendEmail(cmRecord, typeHist, req.getNewCmWhoResp(), req.getCcLoginId(),
                         req.getReassignCommentText(), "T".equals(typeHist.getUseEmailForCm()), false, cmApprList);
 
-                cmRecordDAO.saveOrUpdateCmRecord(session, cmRecord);
+                changeManagementDAO.saveOrUpdateCmRecord(session, cmRecord);
 
                 updateActionHistory(session, cmRecord, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), cmRecord.getCmStatus(),
                         cmRecord.getCmStatus(), req.getReassignCommentText(), 0L);
@@ -1524,7 +1524,7 @@ public class ChangeManagementService {
         request.getCmRecord().setWhoModified(userInfo.getLoginId());
 
         Session session = sessionFactory.getCurrentSession();
-        cmRecordDAO.saveOrUpdateCmRecord(session,request.getCmRecord());
+        changeManagementDAO.saveOrUpdateCmRecord(session,request.getCmRecord());
 
         PropertyHelper.copyProperties(request, req);
         req.setSelectedCMStatus(request.getSelectedStatus());
@@ -1536,7 +1536,7 @@ public class ChangeManagementService {
 
     public CmVoidListResponseDTO getCmVoidList(CmVoidListRequestDTO request) {
         CmVoidListResponseDTO response = new CmVoidListResponseDTO();
-        response.setCmList(cmRecordDAO.getCmVoidList(request));
+        response.setCmList(changeManagementDAO.getCmVoidList(request));
         return response;
     }
 
@@ -1560,19 +1560,19 @@ public class ChangeManagementService {
             return response;
         }
 
-        List<CmAging> actionList = cmRecordDAO.getCmActionHistoryList(req.getCmsn(), req.getBusinessUnit());
+        List<CmAging> actionList = changeManagementDAO.getCmActionHistoryList(req.getCmsn(), req.getBusinessUnit());
 
         Date now = dateUtils.getCurrentUTCDate();
         CmAging last = actionList.get(0);
         long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
         try {
-            CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
+            CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
             cmRecord.setCmStatus("VD");
             cmRecord.setWhoModified(userInfo.getLoginId());
             cmRecord.setDateModified(now);
             cmRecord.setRevision(cmRecord.getRevision()+1);
 
-            cmRecordDAO.saveOrUpdateCmRecord(cmRecord);
+            changeManagementDAO.saveOrUpdateCmRecord(cmRecord);
 
             // save memo text if present
             long mtsn = memosDAO.updateMemo("CM", req.getVoidComment(), req.getBusinessUnit(), 0L);
@@ -1617,7 +1617,7 @@ public class ChangeManagementService {
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CmPwadmin cmPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), CmPwadmin.class);
-        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
+        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
 
         String currentStatus = cmRecord.getCmStatus();
         String newStatus = req.getReverseToStatus();
@@ -1636,7 +1636,7 @@ public class ChangeManagementService {
                 setEscalationFields(typeHist, cmRecord);
                 clearProcessDateUntilStatus(cmRecord, newStatus);
 
-                cmRecordDAO.saveOrUpdateCmRecord(cmRecord);
+                changeManagementDAO.saveOrUpdateCmRecord(cmRecord);
                 updateActionHistory(session, cmRecord, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), newStatus,
                         currentStatus, req.getComments(), 0L);
 

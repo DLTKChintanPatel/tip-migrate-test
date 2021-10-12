@@ -14,7 +14,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
-import com.tiptech.tipqadatamodel.dao.CmRecordDAO;
+import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CmTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
@@ -229,7 +229,7 @@ public class InterfaceCronsService extends InterfaceERPService {
     private CmTaskPlanDAO cmTaskPlanDAO;
 
     @Autowired
-    private CmRecordDAO cmRecordDAO;
+    private ChangeManagementDAO changeManagementDAO;
 
     @Autowired
     private CmTypeDAO cmTypeDAO;
@@ -2772,7 +2772,7 @@ public class InterfaceCronsService extends InterfaceERPService {
 
         if (taskPlanList != null && taskPlanList.size() > 0) {
             for (CmTaskPlan record : taskPlanList) {
-                CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(record.getCmsn(), record.getBusinessUnit());
+                CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(record.getCmsn(), record.getBusinessUnit());
                 if ("VD".equals(cmRecord.getCmStatus()) || "CLS".equals(cmRecord.getCmStatus())) {
                     continue;
                 }
@@ -2868,7 +2868,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                 "Started Agent Escalation For Cm.", logs);
 
-        List<CmRecord> cmRecordList = cmRecordDAO.getCmRecordListForEscalation(agentInfo.getBusinessUnit());
+        List<CmRecord> cmRecordList = changeManagementDAO.getCmRecordListForEscalation(agentInfo.getBusinessUnit());
         Date currentDate = dateUtils.getCurrentUTCDate();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(agentInfo.getBusinessUnit());
@@ -2922,7 +2922,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                     recordEsc.setRevision(recordEsc.getRevision() + 1);
                     recordEsc.setDateModified(currentDate);
                     recordEsc.setWhoModified("system");
-                    cmRecordDAO.saveOrUpdateCmRecord(recordEsc);
+                    changeManagementDAO.saveOrUpdateCmRecord(recordEsc);
 
                     agentLog.addAgentLogDetails(agentInfo, logId,
                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
