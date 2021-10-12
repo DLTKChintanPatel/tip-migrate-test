@@ -1,4 +1,4 @@
-// LINT_TAG D314642076D9F78AAB28F2B1137B08E2CF446772C2208C80763CA0E755C7622A
+// LINT_TAG FF925F7E1C083B85D658D9A564646B970F445F21C8F0CC7938ADCF6CFB4D71D0
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -125,7 +125,9 @@ class DocumentViewerListController extends DocumentViewerController {
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.gridContainer, self.dmViewerListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.gridContainer, self.dmViewerListGenericName, self.dmViewerListGridConfig, self.vari[0], self.qyeryButton );
+            if (self.userData) {
+                getToolBarConfig(e, self, self.gridContainer, self.dmViewerListGenericName, self.dmViewerListGridConfig, self.vari[0], self.qyeryButton);
+            }
         };
         return gridConfig;
     }

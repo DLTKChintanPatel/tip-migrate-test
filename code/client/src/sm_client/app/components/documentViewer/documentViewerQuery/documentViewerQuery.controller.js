@@ -1,4 +1,4 @@
-// LINT_TAG 1C283017845B74E9E630C9EEEBD0A4917407B3F8272C2E18F18C722084092DFE
+// LINT_TAG BF10EFA3FDE3F2C8ABC75F5E9630C04F4C15EBA741383031D33B3AAA46B3C1FC
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -426,6 +426,7 @@ class DocumentViewerQueryController extends DocumentViewerController {
                 });
         }
     }
+
     getBusinessUnitGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.service.getBusinessUnitListGridColumns(this.vari[0]);
