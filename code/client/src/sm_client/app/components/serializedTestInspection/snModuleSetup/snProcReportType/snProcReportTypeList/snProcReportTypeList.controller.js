@@ -1,4 +1,4 @@
-// LINT_TAG 6FD8A2287EFCE6EE87187D502BFE91D7EE3CD60345095A3E8DC4874E534E6F93
+// LINT_TAG 668206BA60A28727FF9C36C13C86D79AF0476BDC828277528263654FF05C8980
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -79,8 +79,8 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
 
     loadListData() {
         if (this.domain.snProcReportTypeGridData && this.domain.snProcReportTypeGridData.length > 0 && this.$state.previousState.name.includes("snprocreporttype")) {
-            if (!this.domain.domain.snProcReportTypeGridData) {
-                this.domain.domain.snProcReportTypeGridData = [];
+            if (!this.domain.snProcReportTypeGridData) {
+                this.domain.snProcReportTypeGridData = [];
             }
             this.resetGridSettings();
         } else {
