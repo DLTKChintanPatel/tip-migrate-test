@@ -1,10 +1,9 @@
-// LINT_TAG 69C6E7F10B98DDA932230A0007FC4F0EB8A929AC41486AB697F3D538B6AF1435
+// LINT_TAG 8979DB502EE9CB8917D5F450027735B8366606AAC006A774625AD680AF984B8B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mchange.v1.util.ArrayUtils;
-import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeClassificationDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeDispositionDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
@@ -212,9 +211,6 @@ public class ChangeManagementService {
 
     @Autowired
     private CmEscalationDAO cmEscalationDAO;
-
-    @Autowired
-    private ChangeManagementDAO changeManagementDAO;
     
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
@@ -1464,14 +1460,14 @@ public class ChangeManagementService {
 
     @Transactional
     public CmListForEscResponseDTO saveCmEscalationData(SaveCmEscalationDataRequestDTO request) throws Exception {
-        CmListForEscResponseDTO response = new CmListForEscResponseDTO();
+        CmListForEscResponseDTO response;
         CmListEscalationRequestDTO req = new CmListEscalationRequestDTO();
 
         request.getCmRecord().setDateModified(dateUtils.getCurrentUTCDate());
         request.getCmRecord().setWhoModified(userInfo.getLoginId());
 
         Session session = sessionFactory.getCurrentSession();
-        changeManagementDAO.updateCmRecord(session,request.getCmRecord());
+        cmRecordDAO.saveOrUpdateCmRecord(session,request.getCmRecord());
 
         PropertyHelper.copyProperties(request, req);
         req.setSelectedCMStatus(request.getSelectedStatus());

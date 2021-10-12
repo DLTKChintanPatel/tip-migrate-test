@@ -1,10 +1,7 @@
-// LINT_TAG A7AF3B06F6DDC9D70F5629AAB34BACBD5C6D864AA7BBD39CA9F2208ED17AA9B2
+// LINT_TAG 25C347F14CA4BB4254A1038D74F460B46E7CE9EEA155B383D8F910DE41B6A031
 
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.CmRecord;
-import com.tiptech.tipqadatamodel.domain.CmRecordHist;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -15,7 +12,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 
 @Repository(value = "ChangeManagementDAO")
 @Transactional
@@ -115,25 +111,5 @@ public class ChangeManagementDAO extends BaseDAO {
             response.add(changeManagement);
         }
         return response;
-    }
-
-    public void updateCmRecord(Session session, CmRecord cmRecord) {
-        ZNextId zNextIdCm;
-        if(cmRecord.getCmsn() == 0){
-            zNextIdCm = getNext("CM_RECORD", cmRecord.getBusinessUnit(), "CMSN");
-            cmRecord.setCmsn(zNextIdCm.getNextId());
-            String cmnumber = cmRecord.getCmType() + getPaddedCmsn(cmRecord.getCmsn());
-            cmRecord.setCmnumber(cmnumber);
-        }
-        CmRecordHist cmRecordHist = new CmRecordHist();
-        copyProperties(cmRecord, cmRecordHist);
-        session.saveOrUpdate(cmRecord);
-        session.save(cmRecordHist);
-    }
-
-    private String getPaddedCmsn(long aCmsn) {
-        String cmsn = String.valueOf(aCmsn);
-        String paddedCmsn = "00000000".substring(cmsn.length()) + cmsn;
-        return paddedCmsn;
     }
 }
