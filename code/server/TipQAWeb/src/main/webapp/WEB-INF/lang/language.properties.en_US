@@ -11203,3 +11203,5 @@ OPEN_CRITERIA=Open Criteria
 SUPPLIER_CHANGE_REQUEST = Supplier Change Request
 RSK_REASSIGNED_TO=RSK record has been reassigned to
 CA_DETAIL_TASK_PLAN_REQUIRED_WARNING=Any Corrective Action Task Plan records previously entered will be cleard out.\n \n Do you wish to continue?
+LOGIN_AS_NEW_USER = Login as New User
+PLEASE_SELECT_AT_LEAST_ONE_BUSINESS_UNIT = Please Select At Least One Business Unit
