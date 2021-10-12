@@ -1,4 +1,4 @@
-// LINT_TAG 61C2C5BDBD956120A28A1EAE27FCBC384F2699B69712F83E3E9452D413145A5A
+// LINT_TAG 797B833B0049B2B253B2D19078FE39AF1FF73F6E5AF603DFDA6962062567A478
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8892,6 +8892,10 @@ class DataService {
 
     runOnceAgentBackgroundProcessHostToStg(params) {
         return this.doPut("interface/processAgent", params, true);
+    }
+
+    forStopBackgroundProcessdAgent(params) {
+        return this.doPut("interface/forceStopAgent", params, true);
     }
 
     runOnceAgentBackgroundProcessSendEmail(params) {

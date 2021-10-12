@@ -1,4 +1,4 @@
-// LINT_TAG 11B61C83BFF69F5AE265D7F1BA44AFAEA59F9ABF93C646656FFD3DB873231862
+// LINT_TAG 9CCA4A131868E5A51326B4B83363EDCEA4B3B44EA4037F3F038B91853F2AA305
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -195,6 +195,26 @@ class agentLogController extends configurationInterface {
                 });
         } else {
             this.messageDialogBoxService.show(this.getVariMessage("THIS_AGENT_IS_NOT_AVAILABLE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    hideForceStopButton() {
+        return !( this.domain.currentSelectedAgent.agentStatus  == 'RunOnce' ||  this.domain.currentSelectedAgent.agentStatus == 'Running');
+    }
+
+    forceStop() {
+        if (this.queryData && this.queryData.agentType) {
+            let params = {
+                "mrpType":       this.queryData.mrpType,
+                "agentType":     this.queryData.agentType,
+                "interfaceType": this.queryData.interfaceType,
+                "businessUnit":  this.queryData.businessUnit
+            };
+            this.dataService.forStopBackgroundProcessdAgent(params)
+                .then(result => result.data)
+                .then(data => {
+                    this.showWarningMessage(data.message);
+                });
         }
     }
 }
