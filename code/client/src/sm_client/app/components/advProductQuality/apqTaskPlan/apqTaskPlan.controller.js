@@ -1,4 +1,4 @@
-// LINT_TAG 9E50098B30C5F3CC77FFEB65B1738024A58A9DD3C5AEF5280113B9BD98344407
+// LINT_TAG ABFAD95C52B118216661F3ADE29FD5DAD447BBC55141FA5F116566F278BD288A
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -152,6 +152,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     self.selectedApqTaskPlanRowIndex = 0;
                     e.component.selectRowsByIndexes(0);
                 }
+                self.updateViews();
             } else if (self.apqTaskPlanGridData) {
                 let index = self.apqTaskPlanGridData.findIndex(element => element.taskCode === keys[0].taskCode);
                 if (index >= 0) {
@@ -159,7 +160,6 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     e.component.selectRowsByIndexes(index);
                 }
             }
-            self.updateViews();
             self.initDragging( e.element, this );
         };
         gridConfig.onEditingStart = ( e ) => {
@@ -342,6 +342,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
             let selectedRowIndex = this.apqTaskPlanGridData.indexOf(row);
             this.apqTaskPlanGridData.splice(selectedRowIndex, 1);
         });
+        if (this.selectedApqTaskPlanRowIndex >= this.apqTaskPlanGridData.length) {
+            this.selectedApqTaskPlanRowIndex = this.apqTaskPlanGridData.length - 1;
+        }
         this.saveTaskPlans();
     }
 
@@ -606,15 +609,28 @@ class ApqTaskPlanController extends AdvProductQualityController {
 
     openApqTaskCodeGrid() {
         this.apqTaskCodeGridData = angular.copy(this.apqTaskCodeList);
+        let dataGrid = getGridInstance(this.apqTaskCodeGridContainer);
+        if (dataGrid) {
+            dataGrid.deselectAll();
+        }
         this.apqTaskCodeGridConfig = this.getApqTaskCodeGridConfig();
         angular.element('#ApqTaskCodeModal').modal('show');
+        if (this.apqTaskCodeGridData && this.apqTaskCodeGridData.length > 0) {
+            dataGrid.selectRows(this.apqTaskCodeGridData[0], false ).then(() => {
+                this.timeout(()=> {
+                    this.scrollToSelectedListRow(dataGrid, 0);
+                }, 300);
+            });
+        }
     }
 
     getApqTaskCodeGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.apqTaskPlanService.getApqTaskCodeGridColumns(this.vari[0]);
         gridConfig.selection = {
-            "mode":     "multiple",
+            "mode": "multiple",
+        };
+        gridConfig.paging = {
             "pageSize": 5
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -870,6 +886,16 @@ class ApqTaskPlanController extends AdvProductQualityController {
     insertTaskUsingTemplate() {
         angular.element('#ApqTaskPlanTemplateModal').modal('hide');
         let lastSequence = this.findLastSequenceNumber();
+        let row = this.getSelectedRow();
+        if (row) {
+            lastSequence = row.taskSequence;
+            let offset = this.taskPlanTemplateLower.length;
+            for (let dataIndex = 0; dataIndex < this.apqTaskPlanGridData.length; dataIndex++) {
+                if (this.apqTaskPlanGridData[dataIndex].taskSequence > lastSequence) {
+                    this.apqTaskPlanGridData[dataIndex].taskSequence += offset;
+                }
+            }
+        }
         let selectedRowsCopy = angular.copy(this.taskPlanTemplateLower);
         selectedRowsCopy.sort((a, b)=>{
             return a.taskSequence - b.taskSequence;
@@ -952,6 +978,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     });
                     self.apqTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
                     self.apqTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
+                    let draggingRow = self.apqTaskPlanGridData[draggingIndex];
+                    self.apqTaskPlanGridData.splice(draggingIndex, 1);
+                    self.apqTaskPlanGridData.splice(targetIndex, 0, draggingRow);
                     $gridElement.dxDataGrid( "instance" ).refresh();
                     $gridElement.dxDataGrid( "instance" ).repaint();
                 }
@@ -1257,6 +1286,19 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 allDateFields.forEach(dateField => {
                     taskPlan[dateField] = taskPlan[dateField] ? moment(taskPlan[dateField]).format('MM/DD/YYYY hh:mm:ss') : null;
                 });
+            });
+        }
+    }
+
+    drilldownAssignedTo(index) {
+        let datagrid = getGridInstance(this.apqTaskPlanGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.findFormLoaded.infoDrillDown = true;
+                this.timeout(() => {
+                    this.viewInfoDrilldown(data.assignTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }

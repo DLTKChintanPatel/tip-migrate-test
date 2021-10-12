@@ -1,4 +1,4 @@
-// LINT_TAG 65431D901D237760E7498E1DBD13DCAADD6778BD900A572F9F3CC5CDF083958A
+// LINT_TAG B7DA8724C7BDCF15188E8E1CE14B8824BD875F379E794E6C57AAEB7590EC7CB4
 /**
  * Base controller class
  */
@@ -2419,6 +2419,7 @@ class ComponentController {
         return true;
     }
 
+    // Use this method when a menu item need to hide for Master Business Unit
     validateUnAuthorizedMBUAccess(menuItem, errorMsg) {
         let buIsMasterBu = this.userData.businessUnitObj.buIsMasterBu == 'T';
         if (buIsMasterBu) {

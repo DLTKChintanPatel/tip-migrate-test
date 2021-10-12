@@ -1,4 +1,4 @@
-// LINT_TAG 157DB2875766F6A2452720B9EFE2D038F7B8837156808355888AAAA24ED26475
+// LINT_TAG 318FC945EA4DCF06957149A476487D26B971204E53B8A4BB5E5C134BB39F8486
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -9,7 +9,7 @@ import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reass
 import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 // import { openCmSubscriptionPrompt } from './cmSubscription/cmSubscription.controller';
-// import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 // import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 import { openDmDocumentFindForm } from '../common/dmDocumentFindForm/dmDocumentFindForm.controller';
 import { openMfgPlanFindForm } from '../common/mfgPlanFindForm/mfgPlanFindForm.controller';
@@ -1725,69 +1725,73 @@ class ChangeManagementController extends ComponentController {
     //     } );
     // }
 
-    // canReassign() {
-    //     return (
-    //         this.domain.cmPwadmin && this.domain.cmPwadmin.alwReassign == 'T' &&
-    //         this.domain.selectedCmListRow && this.domain.selectedCmListRow.cmsn > 0 &&
-    //         !this.isEditingRecord() && this.isReassignAuthorOnly()
-    //     );
-    // }
+    canReassign() {
+        return (
+            this.domain.cmPwadmin && this.domain.cmPwadmin.alwReassign == 'T' &&
+            this.domain.selectedCmListRow && this.domain.selectedCmListRow.cmsn > 0 &&
+            !this.isEditingRecord() && this.isReassignAuthorOnly()
+        );
+    }
 
-    // isReassignAuthorOnly() {
-    //     return (
-    //         this.domain.getCmType() && this.domain.getCmType().limitReassignToAuthor && ( this.domain.getCmType().limitReassignToAuthor != "T" ||
-    //          (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getCmRecord().cmInspector, this.enums.MODULE_NAME.CM)) )
-    //     );
-    // }
+    isReassignAuthorOnly() {
+        return (
+            this.domain.getCmType() &&
+            this.domain.getCmType().limitReassignToAuthor &&
+            (
+                this.domain.getCmType().limitReassignToAuthor != "T" ||
+                this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getCmRecord().cmInspector, this.enums.MODULE_NAME.CM)
+            )
+        );
+    }
 
-    // reassignCmPrompt() {
-    //     let cmRecord = this.domain.getCmRecord();
-    //     let cmType = angular.copy(this.domain.cmData.cmType);
-    //     if (!this.isNullOrEmpty(cmRecord.cmsn)) {
-    //         this.lockCm(cmRecord.cmsn).then(() => {
-    //             if (this.getRecordLockedInCurrentSession() == cmRecord.cmsn) {
-    //                 setTimeout(() => {
-    //                     angular.element('#reassignModel').modal('show');
-    //                     openReassignModal(cmType, this, "CM", this.domain.cmPwadmin.allowReassignEmailCc == 'T');
-    //                 }, 0);
-    //             }
-    //         });
-    //     }
-    // }
+    reassignCmPrompt() {
+        let cmRecord = this.domain.getCmRecord();
+        let cmType = angular.copy(this.domain.cmData.cmType);
+        if (!this.isNullOrEmpty(cmRecord.cmsn)) {
+            this.lockCm(cmRecord.cmsn).then(() => {
+                if (this.getRecordLockedInCurrentSession() == cmRecord.cmsn) {
+                    this.timeout(() => {
+                        angular.element('#reassignModel').modal('show');
+                        openReassignModal(cmType, this, "CM");
+                    }, 0);
+                }
+            });
+        }
+    }
 
-    // reassignCm(newWhoResp, reassignComntText, ccLoginId) {
-    //     let cmRecord = this.domain.getCmRecord();
-    //     if (!this.isNullOrEmpty(cmRecord.cmsn)) {
-    //         let params = {
-    //             "cmsn":               cmRecord.cmsn,
-    //             "businessUnit":        cmRecord.businessUnit,
-    //             "newCmWhoResp":       newWhoResp,
-    //             "ccLoginId":           ccLoginId ? ccLoginId : "",
-    //             "reassignCommentText": reassignComntText ? reassignComntText : null,
-    //             "conditions":          this.getListQueryConditions()
-    //         };
-    //         this.changeManagementService.reassignCmRecord(params).then(data => {
-    //             if (data.message) {
-    //                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //             } else if (data.cmData) {
-    //                 let message = this.vari[0].CM_REASSIGNED_TO + " " + data.cmData.cmRecord.cmWhoResp;
-    //                 this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //                 this.domain.setCmData(data.cmData);
-    //                 this.domain.setSelectedListRow(data.cmData.cmRecord);
-    //                 this.domain.currentGridResults[this.domain.currentCmRecordIndex] = data.cmData.cmRecord;
-    //                 this.domain.setHeaderInfo(data.cmData.cmRecord);
-    //                 this.scope.$broadcast( this.BROADCAST_MESSAGES.CM_RECORD_CHANGED );
-    //             }
-    //             this.cancelReassignModal();
-    //         });
-    //     } else {
-    //         this.cancelReassignModal();
-    //     }
-    // }
+    reassignCm(newWhoResp, reassignComntText, ccLoginId) {
+        let cmRecord = this.domain.getCmRecord();
+        if (!this.isNullOrEmpty(cmRecord.cmsn)) {
+            let params = {
+                "cmsn":                cmRecord.cmsn,
+                "businessUnit":        cmRecord.businessUnit,
+                "newCmWhoResp":        newWhoResp,
+                "ccLoginId":           ccLoginId ? ccLoginId : "",
+                "reassignCommentText": reassignComntText ? reassignComntText : null,
+                "conditions":          this.getListQueryConditions()
+            };
+            this.changeManagementService.reassignCmRecord(params).then(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.cmData) {
+                    let message = this.vari[0].CM_REASSIGNED_TO + " " + data.cmData.cmRecord.cmWhoResp;
+                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.domain.setCmData(data.cmData);
+                    this.domain.setSelectedListRow(data.cmData.cmRecord);
+                    this.domain.currentGridResults[this.domain.currentCmRecordIndex] = data.cmData.cmRecord;
+                    this.domain.setHeaderInfo(data.cmData.cmRecord);
+                    this.scope.$broadcast(this.BROADCAST_MESSAGES.CM_RECORD_CHANGED);
+                }
+                this.cancelReassignModal();
+            });
+        } else {
+            this.cancelReassignModal();
+        }
+    }
 
-    // cancelReassignModal() {
-    //     this.unlockCm(this.domain.cmData.cmRecord.cmsn);
-    // }
+    cancelReassignModal() {
+        this.unlockCm(this.domain.getCmRecord().cmsn);
+    }
 
     // updateTaskPlanData () {
     //     let params = {

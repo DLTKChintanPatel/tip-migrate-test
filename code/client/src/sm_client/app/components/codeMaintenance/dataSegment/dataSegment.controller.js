@@ -1,4 +1,4 @@
-// LINT_TAG 7D5C8B7C5A966CFCF2BB6AEC9E219A3BD61E66612E11EAF65BEB7A384AA7411F
+// LINT_TAG C4DDC42C2B8366FBC7A7DB27447D27D7AC99719E319F08521C22B428CED36208
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -84,21 +84,23 @@ class DataSegmentController extends ComponentController {
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.success) {
-                        //let deletedGuiElementsPk = this.domain.currentSelectedDataSegment.guiElementsPk;
-                        //this.domain.currentSelectedDataSegment = "";
-                        //this.domain.elementType = "";
-                        //this.domain.label = "";
-                        //if (this.domain.dataSegmentGridData && this.domain.dataSegmentGridData.length > 0) {
-                        //    for (var i = 0; i < this.domain.dataSegmentGridData.length; i++) {
-                        //        if (this.domain.dataSegmentGridData[i] && this.domain.dataSegmentGridData[i].guiElementsPk === deletedGuiElementsPk) {
-                        //            this.domain.dataSegmentGridData.splice(i, 1);
-                        //            break;
-                        //        }
-                        //    }
-                        //}
-                        this.removeFromGrid();
-                        this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-                        this.$state.go("app.datasegment.datasegmentlist");
+                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedDataSegment);
+                        let currentIndex = this.domain.dataSegmentGridData.indexOf(this.domain.currentSelectedDataSegment); 
+                        if (index > -1) {
+                            this.domain.originalGridData.splice(index, 1);
+                        }
+                        this.domain.dataSegmentGridData.splice(currentIndex, 1);
+                        if (this.domain.originalGridData.length > 0) {
+                            if (currentIndex == 0) {
+                                this.setRecord(this.domain.dataSegmentGridData[currentIndex]);
+                            } else {
+                                currentIndex--;
+                                this.setRecord(this.domain.dataSegmentGridData[currentIndex]);
+                            }
+                        } else {
+                            this.domain.currentSelectedDataSegment = null;
+                            this.$state.go("app.datasegment.datasegmentquery");                            
+                        }
                     }
                 }
                 angular.element('#customElementDeleteConfirm').modal('hide');

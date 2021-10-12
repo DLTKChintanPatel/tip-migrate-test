@@ -1,10 +1,10 @@
-// LINT_TAG 80CDEA373BF64457BD6181132C37C05643851F6CEE5928E31D72253AAC44AACC
+// LINT_TAG 6D0BBC07DD16AB482D10B2783845CE9646769FDDB8534C18463E95B897C032BC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import moment from 'moment';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, getAllSortOptions, gridDoubleClick, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, getAllSortOptions, gridGetSelectedRowsData, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import ChangeManagementController from '../changeManagement.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openDmNumberFindForm } from '../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
@@ -1216,6 +1216,7 @@ class CmProcessingController extends ChangeManagementController {
     }
 
     setProcessingGridRowValuesFromFindForm(recordCopyFrom, copyFromFields, copyToFields) {
+        this.currentProcessingGridRecordIndex = this.cmProcessingGridData.findIndex(row => row.cmEngChngReqRelPk == this.currentProcessingGridRecord.cmEngChngReqRelPk);
         if (recordCopyFrom && copyFromFields && copyFromFields.length > 0) {
             for (let i = 0; i < copyFromFields.length; ++i) {
                 let copyFrom = copyFromFields[i];
@@ -1265,9 +1266,6 @@ class CmProcessingController extends ChangeManagementController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
-        gridConfig.sorting =  {
-            "mode": 'none'
-        };
         gridConfig.height = 400;
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -1279,27 +1277,39 @@ class CmProcessingController extends ChangeManagementController {
                 if (selectedKeys.length == 0 && this.isNullOrUndefined(self.currentProcessingGridRecordIndex)) {
                     e.component.selectRowsByIndexes(0);
                     self.currentProcessingGridRecordIndex = 0;
-                    self.currentProcessingGridRecord = self.cmProcessingGridData[self.currentProcessingGridRecordIndex];
                 } else {
                     e.component.selectRowsByIndexes(self.currentProcessingGridRecordIndex);
+                }
+
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    e.component.selectRowsByIndexes(0);
                 }
             }
         };
 
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
+            superOnRowScroll(e);
             if (self.domain.processingGridDataEdited == false) {
                 self.currentProcessingGridRecordIndex = self.cmProcessingGridData.indexOf(e.selectedRowsData[0]);
                 self.currentProcessingGridRecord = self.cmProcessingGridData[self.currentProcessingGridRecordIndex];
             } else {
-                e.component.selectRowsByIndexes(self.currentProcessingGridRecordIndex);
+                e.component.selectRows(self.currentProcessingGridRecord);
             }
         };
 
         gridConfig.onCellClick = (e) => {
             if (self.domain.processingGridDataEdited == false) {
                 if (e.data) {
-                    self.selectedRecordIndex = self.cmProcessingGridData.indexOf(e.data);
-                    e.component.selectRowsByIndexes(self.selectedRecordIndex);
+                    self.currentProcessingGridRecordIndex = self.cmProcessingGridData.indexOf(e.data);
+                    e.component.selectRows(self.currentProcessingGridRecord);
                 }
                 self.currentProcessingGridOriginalRecord = angular.copy(self.currentProcessingGridRecord);
             } else {
@@ -1311,8 +1321,8 @@ class CmProcessingController extends ChangeManagementController {
             e.editorOptions.onValueChanged = function(args) {
                 if (self.domain.processingGridDataEdited == false) {
                     if (e.row.data) {
-                        self.selectedRecordIndex = self.cmProcessingGridData.indexOf(e.row.data);
-                        e.component.selectRowsByIndexes(self.selectedRecordIndex);
+                        self.currentProcessingGridRecordIndex = self.cmProcessingGridData.indexOf(e.row.data);
+                        e.component.selectRows(self.currentProcessingGridRecord);
                     }
                     self.currentProcessingGridOriginalRecord = angular.copy(self.currentProcessingGridRecord);
                 }
@@ -1430,18 +1440,28 @@ class CmProcessingController extends ChangeManagementController {
         });
     }
 
+    getSelectedRow() {
+        let selectedRow = gridGetSelectedRowsData(this.cmProcessingGridContainer);
+        return selectedRow;
+    }
+
+    getSelectedRowIndex() {
+        let selectedKey = this.getSelectedRow();
+        return gridGetRowIndexByKey(this.cmProcessingGridContainer, selectedKey);
+    }
+
     removeFromRelationGrid() {
         if (this.cmProcessingGridData && this.cmProcessingGridData.length > 0) {
             let index = this.cmProcessingGridData.indexOf(this.currentProcessingGridRecord);
             if (index != -1) {
                 this.cmProcessingGridData.splice(index, 1);
                 if (this.cmProcessingGridData.length > 0) {
-                    if (this.cmProcessingGridData.length == index) {
-                        this.currentProcessingGridRecordIndex--;
+                    let selectedIndex = this.getSelectedRowIndex();
+                    if (selectedIndex > 0) {
+                        selectedIndex--;
                     }
                     let dataGrid = getGridInstance(this.cmProcessingGridContainer);
-                    dataGrid.selectRowsByIndexes(this.currentProcessingGridRecordIndex);
-                    this.currentProcessingGridRecord = this.cmProcessingGridData[this.currentProcessingGridRecordIndex];
+                    dataGrid.selectRowsByIndexes(selectedIndex);
                 } else {
                     this.currentProcessingGridRecordIndex = null;
                     this.currentProcessingGridRecord = null;
@@ -1460,8 +1480,9 @@ class CmProcessingController extends ChangeManagementController {
         ];
 
         let newRecord = {
-            "cmsn":         this.cmRecord.cmsn,
-            "businessUnit": this.userData.businessUnit
+            "cmEngChngReqRelPk": 0,
+            "cmsn":              this.cmRecord.cmsn,
+            "businessUnit":      this.userData.businessUnit
         };
 
         nullFields.forEach(field => newRecord[field] = null);
@@ -1475,7 +1496,7 @@ class CmProcessingController extends ChangeManagementController {
         this.currentProcessingGridRecord = newRecord;
         this.currentProcessingGridRecordIndex = this.cmProcessingGridData.length - 1;
         let dataGrid = getGridInstance(this.cmProcessingGridContainer);
-        dataGrid.selectRowsByIndexes(this.currentProcessingGridRecordIndex);
+        dataGrid.selectRows(this.currentProcessingGridRecord);
     }
 
     cancelProcessingGridChanges() {
@@ -1483,7 +1504,6 @@ class CmProcessingController extends ChangeManagementController {
             this.cmProcessingGridData.splice(this.cmProcessingGridData.length - 1, 1);
             if (this.cmProcessingGridData.length > 0) {
                 this.currentProcessingGridRecordIndex = 0;
-                this.currentProcessingGridRecord = this.cmProcessingGridData[this.currentProcessingGridRecordIndex];
                 let dataGrid = getGridInstance(this.cmProcessingGridContainer);
                 dataGrid.selectRowsByIndexes(this.currentProcessingGridRecordIndex);
             } else {

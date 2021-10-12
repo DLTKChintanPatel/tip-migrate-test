@@ -6056,13 +6056,13 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.GENERAL,
                                 "li":   [
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('CMfrmCmEscalation1134'),
-                                    //     "name":       lang.ESCALATION,
-                                    //     "url":        "app.apqescalation.apqescalationquery",
-                                    //     "parentName": "app.apqescalation",
-                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmEscalation1134 ? this.userData.menuAccessMap.CMfrmCmEscalation1134.accessType : "N"
-                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmEscalation1134'),
+                                        "name":       lang.ESCALATION,
+                                        "url":        "app.cmescalation.cmescalationquery",
+                                        "parentName": "app.cmescalation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmEscalation1134 ? this.userData.menuAccessMap.CMfrmCmEscalation1134.accessType : "N"
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmCmTaskPlanTemplate1134'),
                                         "name":       lang.TASK_PLAN_TEMPLATE,
@@ -6091,13 +6091,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.cmtype",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmType1135 ? this.userData.menuAccessMap.CMfrmCmType1135.accessType : "N"
                                     },
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('CMfrmCmProcessReportType1135'),
-                                    //     "name":       lang.CM_PROCESS_REPORT_TYPE,
-                                    //     "url":        "app.apqprocessreporttype.apqprocessreporttypelist",
-                                    //     "parentName": "app.apqprocessreporttype",
-                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcessReportType1135 ? this.userData.menuAccessMap.CMfrmCmProcessReportType1135.accessType : "N"
-                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmProcessReportType1135'),
+                                        "name":       lang.CM_PROCESS_REPORT_TYPE,
+                                        "url":        "app.cmprocessreporttype.cmprocessreporttypelist",
+                                        "parentName": "app.cmprocessreporttype",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcessReportType1135 ? this.userData.menuAccessMap.CMfrmCmProcessReportType1135.accessType : "N"
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmCmNotificationTemplate1135'),
                                         "name":       lang.NOTIFICATION_TEMPLATE,
