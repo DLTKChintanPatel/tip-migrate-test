@@ -1,4 +1,4 @@
-// LINT_TAG DA0C224BEC11EC02B023C2D7E624D9A378BBD43625C417CD80162B1264BCE115
+// LINT_TAG 54538416983C3F14C98A8989886819DC10FF33A91495F7610F2FE5AD4D200623
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -291,6 +291,8 @@ public class InterfaceCronsService extends InterfaceERPService {
             processAgentEscalationForFme(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForFmeTaskPlanning");
             processAgentEscalationForFmeTaskPlanning(agentInfo, logId, logs);
+            logger.debug("processAgentEscalationForCm");
+            processAgentEscalationForCm(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForCmTaskPlanning");
             processAgentEscalationForCmTaskPlanning(agentInfo, logId, logs);
             
@@ -2860,5 +2862,114 @@ public class InterfaceCronsService extends InterfaceERPService {
     private void clearEscFieldsForCmTaskPlan(CmTaskPlan cmTaskPlan) {
         cmTaskPlan.setNextEscDate(null);
         cmTaskPlan.setLastEscLoginid(null);
+    }
+
+    private void processAgentEscalationForCm(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Started Agent Escalation For Cm.", logs);
+
+        List<CmRecord> cmRecordList = cmRecordDAO.getCmRecordListForEscalation(agentInfo.getBusinessUnit());
+        Date currentDate = dateUtils.getCurrentUTCDate();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(agentInfo.getBusinessUnit());
+
+        if (cmRecordList != null && cmRecordList.size() > 0) {
+            for (CmRecord record : cmRecordList) {
+                CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(record.getCmType() , record.getTypeRev() != null ?
+                        record.getTypeRev() : 0, businessUnitList);
+                processEscalationEmailForCmRecord(record, typeHist, currentDate, agentInfo, logId, logs);
+            }
+        }
+
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Completed Agent Escalation For Cm.", logs);
+    }
+
+    private void processEscalationEmailForCmRecord(CmRecord recordEsc, CmTypeHist typeHist, Date currentDate,
+                                                    AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        try {
+            if (recordEsc != null && recordEsc.getNextEscDate().compareTo(currentDate) < 1) {
+                String templateDescription = StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid()) ?
+                        typeHist.getNotifiTempltWarnUser() : typeHist.getNotifiTempltEscalation();
+                boolean sendToSupervisor = !StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid());
+                agentLog.addAgentLogDetails(agentInfo, logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Started to send email for CM Record with Cmsn: " + recordEsc.getCmsn() + ".",
+                        logs);
+
+                EmailResponseDTO emailResponse = notificationTemplateService.writeEmailRecordForCmEscalation(recordEsc,
+                        templateDescription,
+                        null,
+                        false,
+                        null);
+
+                if (emailResponse != null && emailResponse.isSentSuccess()) {
+                    Long escOverdue = getEscOverdueByCmStatus(typeHist, recordEsc.getCmStatus());
+                    if (escOverdue == null
+                            || (sendToSupervisor && emailResponse.isSupervisorNotFound())
+                            || emailResponse.getLastSuccessfulSentId() == null) {
+                        clearEscFieldsForCm(recordEsc);
+                    } else {
+                        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(),
+                                recordEsc.getBusinessUnit());
+                        if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                            clearEscFieldsForCm(recordEsc);
+                        } else {
+                            recordEsc.setNextEscDate(nextDateInRange.calculateNextDate(currentDate, escOverdue.intValue(), recordEsc.getBusinessUnit()));
+                            recordEsc.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                        }
+                    }
+                    recordEsc.setRevision(recordEsc.getRevision() + 1);
+                    recordEsc.setDateModified(currentDate);
+                    recordEsc.setWhoModified("system");
+                    cmRecordDAO.saveOrUpdateCmRecord(recordEsc);
+
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email sent successfully.",
+                            logs);
+                } else if (emailResponse != null && !emailResponse.isSentSuccess()) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email was not sent.",
+                            logs);
+                }
+            }
+
+        } catch (Exception ex) {
+            String stackTrace = AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsService.processEscalationEmailForCmRecord Exception evaluating Email Writing: "
+                            + ex.getMessage(),
+                    logs, stackTrace);
+            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    private Long getEscOverdueByCmStatus(CmTypeHist cmTypeHist, String cmStatus){
+        Long response = null;
+        switch (cmStatus) {
+            case "NEW":
+                response = cmTypeHist.getEscOverdueNew();
+                break;
+            case "WA":
+                response = cmTypeHist.getEscOverdueWa();
+                break;
+            case "WCL":
+                response = cmTypeHist.getEscOverdueWcl();
+                break;
+            case "WP":
+                response = cmTypeHist.getEscOverdueWp();
+                break;
+            default:
+                break;
+        }
+        return response;
+    }
+
+    private void clearEscFieldsForCm(CmRecord cmRecord) {
+        cmRecord.setNextEscDate(null);
+        cmRecord.setLastEscLoginid(null);
     }
 }

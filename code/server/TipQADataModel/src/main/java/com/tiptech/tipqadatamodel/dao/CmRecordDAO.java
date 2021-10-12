@@ -481,4 +481,17 @@ public class CmRecordDAO extends BaseDAO{
 
         return cmVoidDTOList;
     }
+
+    public List<CmRecord> getCmRecordListForEscalation(String businessUnit) {
+        List<String> cmStatusList = new ArrayList<>();
+        cmStatusList.add("NEW");
+        cmStatusList.add("WA");
+        cmStatusList.add("WCL");
+        cmStatusList.add("WP");
+        List<BaseDAO.QueryCondition> queryConditionList = new ArrayList<>();
+        queryConditionList.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "cmStatus", cmStatusList));
+        queryConditionList.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
+        queryConditionList.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.NOT_NULL, "nextEscDate", null));
+        return queryList(CmRecord.class, queryConditionList);
+    }
 }
