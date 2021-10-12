@@ -1,4 +1,4 @@
-// LINT_TAG DA490F7B478CE54403B84B3C5807FFA4484216C2512B6D0E36EC0C085A66DA9C
+// LINT_TAG 52F706BFB19182B4E7F29032E3A0C72F510729838384B8B6E16DD96F7D0490F8
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.CmRecord;
@@ -16,6 +16,7 @@ public class CmCreateOrUpdateRequestDTO extends BaseRequestDTO {
     private String processingCommentText;
     private String changeDescCommentText;
     private String reasonForChangeCommentText;
+    private String closureCommentText;
 
     public CmRecord getCmRecord() {
         return cmRecord;
@@ -95,5 +96,13 @@ public class CmCreateOrUpdateRequestDTO extends BaseRequestDTO {
 
     public void setReasonForChangeCommentText(String reasonForChangeCommentText) {
         this.reasonForChangeCommentText = reasonForChangeCommentText;
+    }
+
+    public String getClosureCommentText() {
+        return closureCommentText;
+    }
+
+    public void setClosureCommentText(String closureCommentText) {
+        this.closureCommentText = closureCommentText;
     }
 }

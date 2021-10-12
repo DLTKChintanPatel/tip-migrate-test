@@ -1,11 +1,18 @@
-// LINT_TAG 9187949DA854764987CCE44DF7B1711E306FE6FD74F34BAED2C86C30342C6F4E
+// LINT_TAG 5AED89F4DDEEC9EA610D1D57941D8419B61D8BB770D8E991D9F6D3CC6C59FA76
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.dto.CmListEscalationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmListForEscResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmVoidListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmVoidListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CmVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveCmEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ChangeManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
@@ -32,10 +39,12 @@ import com.tiptech.tipqaservices.dto.CmProcessReportDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CmProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmProcessReportUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CmReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCmRequestDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.service.ChangeManagementReportService;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
@@ -371,6 +380,99 @@ public class ChangeManagementController {
         return response;
     }
 
+    @RequestMapping(value = "cm/getCmListForEscCm", method = RequestMethod.PUT)
+    public CmListForEscResponseDTO getCmListForEscCm(@RequestBody CmListEscalationRequestDTO req) {
+        CmListForEscResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.getCmListForEscCm(req);
+            }
+        } catch (Exception e) {
+            response = new CmListForEscResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getCmTypeListForEscCm", method = RequestMethod.PUT)
+    public CmTypeListResponseDTO getCmTypeListForEscCm(@RequestBody BaseRequestDTO req) {
+        CmTypeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.getCmTypeListForEscCm(req);
+            }
+        } catch (Exception e) {
+            response = new CmTypeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/saveCmEscalationData", method = RequestMethod.PUT)
+    public CmListForEscResponseDTO saveCmEscalationData(@RequestBody SaveCmEscalationDataRequestDTO req) {
+        CmListForEscResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.saveCmEscalationData(req);
+            }
+        } catch (Exception e) {
+            response = new CmListForEscResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getCmVoidList", method = RequestMethod.PUT)
+    public CmVoidListResponseDTO getCmVoidData(@RequestBody CmVoidListRequestDTO req) {
+        CmVoidListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.getCmVoidList(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new CmVoidListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/voidCmDocument", method = RequestMethod.PUT)
+    public ResultDTO voidCmDocument(@RequestBody CmVoidRequestDTO req) {
+        ResultDTO response = null;
+        try {
+            response = changeManagementService.voidCmDocument(req);
+        } catch (Exception ex) {
+            response = new ResultDTO();
+            response.setSuccess(false);
+            logger.error(ex.getMessage(), ex);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/reverseCmRecord", method = RequestMethod.PUT)
+    public CmCreateOrUpdateResponseDTO reverseCmRecord(@RequestBody CmReverseRequestDTO req) {
+        CmCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.reverseCmRecord(req);
+            }
+        } catch (Exception ex) {
+            response = new CmCreateOrUpdateResponseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
 
     @RequestMapping(value = "cm/cmProcessReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadCmProcessReport(@RequestBody CmReportRequestDTO req) {

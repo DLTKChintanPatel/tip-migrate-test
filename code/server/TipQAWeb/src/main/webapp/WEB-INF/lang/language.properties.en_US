@@ -11200,11 +11200,17 @@ ANGLE_TOL=Angle Tol X +/-
 ANGLE_TOL_X=Angle Tol X.X +/-
 DRAWING_SEGMENTS=Drawing Segments
 OPEN_CRITERIA=Open Criteria
+CM_DOCUMENT_COMPLETE = CM Document Complete
+THIS_DOCUMENT_CANNOT_BE_CLOSED_AS_CMP_DOCUMENT_COMPLETE_IS_NOT_CHECKED=This Document cannot be closed as CMP Document Complete is not checked
+THE_CM_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_CM_RECORD = The CM Type Requires that all linked CA %1% be closed prior to closing the CM Record
 SUPPLIER_CHANGE_REQUEST = Supplier Change Request
 RSK_REASSIGNED_TO=RSK record has been reassigned to
 CM_REASSIGNED_TO = CM record has been reassigned to
 CM_PROCESS_REPORT_NOT_FOUND = The CM Process Report Type Record was not found.
 DUPLICATE_CM_PROCESS_REPORT = A duplicate CM Process Report Type already exists. Please re-enter.
+CM_TYPE_CODE = CM Type Code
+CM_TYPE_VOID_STATUS_WARN = This CM Type does not allow you to void a record when the status = '%1%'
+CHANGE_MANAGEMENT_RECORD = Change Management Record
 CHANGE_MANAGEMENT_REPORT = Change Management Report
 PRINT_CURRENTLY_SELECTED_CM_RECORD = Print Currently Selected CM Record
 PRINT_LIST_OF_ALL_CM_RECORDS_IN_THE_CURRENT_QUERY = Print List of all CM Records in the Current Query

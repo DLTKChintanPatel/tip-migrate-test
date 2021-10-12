@@ -1,8 +1,8 @@
-// LINT_TAG 850CF482632179C2BCF006FE5057E738419D389F568E8FE73B4A6EC8EB282F03
+// LINT_TAG CE26A521701C540C438DDA5634B9956AA9F7FD8EFDDD1888A19862C3C63AA49A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
-import com.tiptech.tipqadatamodel.dao.CmRecordDAO;
+import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -39,7 +39,7 @@ public class ChangeManagementReportService extends BaseDAO {
     private TimeZoneConvertService timeZoneConvertService;
 
     @Autowired
-    private CmRecordDAO cmRecordDAO;
+    private ChangeManagementDAO changeManagementDAO;
 
     public ReportResponseDTO generateCmReportFromUI(CmReportRequestDTO request) throws Throwable {
         List<ReportRequestToWriteDTO> reportToWriteList = new ArrayList<>();
@@ -80,7 +80,7 @@ public class ChangeManagementReportService extends BaseDAO {
 
         if(!cmsnList.isEmpty()) {
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
-            cmDataList = cmRecordDAO.getCmList(null, null, null,
+            cmDataList = changeManagementDAO.getCmList(null, null, null,
                     businessUnit, businessUnitList, null, new QueryOptionsDTO(), 0, 0L, cmsnList, false);
             for (CmListResultDTO item : cmDataList) {
                 timeZoneConvertService.convertTimeZoneForCmListResultDTO(item);
