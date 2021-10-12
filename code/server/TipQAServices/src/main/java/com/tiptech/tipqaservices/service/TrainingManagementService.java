@@ -1,4 +1,4 @@
-// LINT_TAG 7A1530B9D1D5446BCAC2312CC259F3A764295810123C7FA8EA60BB22D6D1593A
+// LINT_TAG EA5B932B829315505B96F1CE6376B48421510F5705AB729F7EE432F9FC36F0F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -194,7 +194,7 @@ public class TrainingManagementService {
 
     public InspectionSkillLevelResponseDTO getInspSkillLevelQueryResult(InspSkillLevelQueryRequestDTO req){
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
         int maxplus = 0;
