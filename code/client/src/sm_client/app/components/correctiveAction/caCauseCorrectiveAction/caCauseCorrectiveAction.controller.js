@@ -1,4 +1,4 @@
-// LINT_TAG A1DF34883BD71EAFABE463D30073C9753DA30B0093AFA759858C9906226B57ED
+// LINT_TAG AF06B2EB5A8EB80EC4084A064E4A8B4C5CB83114994133A2AF18F481225AAF65
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -38,6 +38,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.savedDataWarningMsgs = [];
         this.userAcceptedAllWarnings = false;
         this.warningMessage = '';
+        this.deleteTaskplanData = false;
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
@@ -83,8 +84,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         } );
 
         $scope.$on( 'CA_RECORD_CHANGED', function () {
-            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             self.activate();
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
         $scope.$on( 'CA_RECORD_SAVE', function () {
             self.saveData();
@@ -133,6 +134,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.initAttachmentBars();
         this.initUISortingOptions();
         this.loadCaData();
+        this.loadMemoTextForLetter();
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -1184,6 +1186,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                                 if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                                     this.unlockCa(this.domain.getCaRecord().casn);
                                 }
+                                if (this.deleteTaskplanData) {
+                                    this.deleteAllTaskPlanData();
+                                    this.deleteTaskplanData = false;
+                                }
                                 // this.formatDate();
                                 // this.domain.setCAList(this.caListGridData);
                                 resolve([]);
@@ -1248,6 +1254,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     clickCancel () {
         $log.info( 'clickCancel' );
         this.caLineItem = this.caData.calineCaCo[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+        this.deleteTaskplanData = false;
         this.updateViews();
     }
 
@@ -1262,7 +1269,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.preventiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpPa;
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
-        this.activateTaskPlanning();
+        if (this.caLineItem.detailTaskPlanReq == 'T') {
+            this.activateTaskPlanning();
+        }
         this.assingViewDataSources( this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView );
         this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
@@ -1410,8 +1419,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     activateTaskPlanningWarning (confirm) {
-        if ( this.caLineItem.detailTaskPlanReq === 'T' ) {
+        if ( this.caLineItem.detailTaskPlanReq === 'T') {
             if (confirm) {
+                this.dataModified();
                 this.activateTaskPlanning();
             } else {
                 let warningMessage = this.vari[0].CA_TASK_PLAN_WARNING;
@@ -1425,7 +1435,21 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     });
             }
         } else {
-            this.enableDisableFields();
+            if (this.caLineItem.detailTaskPlanReq == 'F') {
+                let warningMessage = this.vari[0].CA_DETAIL_TASK_PLAN_REQUIRED_WARNING;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.dataModified();
+                            this.enableDisableFields();
+                            this.caLineItem.correctiveActionDescription = '';
+                            this.caLineItem.preventiveActionDescription = '';
+                            this.deleteTaskplanData = true;
+                        } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.caLineItem.detailTaskPlanReq = "T";
+                        }
+                    });
+            }
         }
     }
 
@@ -1434,12 +1458,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.caLineItem.detailTaskPlanReq === 'T' ) {
             this.caLineItem.correctCode = "";
             this.caLineItem.correctCodeDescription = "";
-            if (this.isNullOrEmpty(this.caLineItem.correctiveActionDescription)) {
-                this.caLineItem.correctiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
-            }
-            if (this.isNullOrEmpty(this.caLineItem.preventiveActionDescription)) {
-                this.caLineItem.preventiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
-            }
+            this.caLineItem.correctiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+            this.caLineItem.preventiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
             this.caLineItem.isCaTextRevised = 'T';
             this.caLineItem.isPreventTextRevised = 'T';
             this.correctiveActionAttachSettings.attachmentGrp = null;
@@ -2320,6 +2340,27 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    deleteAllTaskPlanData() {
+        let request = {
+            "businessUnit": this.userData.businessUnit,
+            "casn":         this.caRecord.casn,
+            "loginId":      this.userData.loginId,
+            "escNotifyWfl": this.caData.caTypes.escNotifyWfl,
+            "caTaskPlans":  [],
+            "letters":      this.caData.caTypes.consolidateTaskPlan === 'T' ? null : ( this.caLineItem.caLetter ? [ this.caLineItem.caLetter ] : null )
+        };
+
+        return this.caCauseCorrectiveActionService.saveTaskPlans(request)
+            .then(data => {
+                $log.info('Received: ', data);
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = message;
+                    angular.element('#warningMessCaCause').modal('show');
+                }
+            });
     }
 }
 

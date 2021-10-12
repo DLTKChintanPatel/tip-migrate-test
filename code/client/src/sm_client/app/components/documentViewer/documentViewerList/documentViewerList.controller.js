@@ -1,4 +1,4 @@
-// LINT_TAG 30C527B1E2F365986920DC0169E069DDDA0D1F8FFDC799E9C580946F56311714
+// LINT_TAG FF925F7E1C083B85D658D9A564646B970F445F21C8F0CC7938ADCF6CFB4D71D0
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -125,7 +125,9 @@ class DocumentViewerListController extends DocumentViewerController {
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.gridContainer, self.dmViewerListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.gridContainer, self.dmViewerListGenericName, self.dmViewerListGridConfig, self.vari[0], self.qyeryButton );
+            if (self.userData) {
+                getToolBarConfig(e, self, self.gridContainer, self.dmViewerListGenericName, self.dmViewerListGridConfig, self.vari[0], self.qyeryButton);
+            }
         };
         return gridConfig;
     }
@@ -192,7 +194,7 @@ class DocumentViewerListController extends DocumentViewerController {
             let params = {
                 "dmsn":         data.dmsn,
                 "pageHeader":   rptHeader,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.DMListRowSelectedData.businessUnit
             };
             downloadFileFromServer('PUT', 'dm/printReportHeader', params).then(() => {
                 this.downloadFile(data);
@@ -308,7 +310,7 @@ class DocumentViewerListController extends DocumentViewerController {
 
     viewDocFamily() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.DMListRowSelectedData.businessUnit,
             "dmsn":         this.DMListRowSelectedData.dmsn
         };
 
@@ -343,44 +345,12 @@ class DocumentViewerListController extends DocumentViewerController {
         gridConfig['showRowLines'] = true;
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-            this.traceableIndenturedListsData(e.selectedRowsData[0]);
-            this.traceableconfigurationdomain.manageIndenturedSelectedRow = e.selectedRowsData[0];
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
         };
 
         return gridConfig;
-    }
-
-    traceableIndenturedListsData(data) {
-        let params = [];
-        if (data.ulsn) {
-            params = {
-                "ulsn":         data.ulsn,
-                "businessUnit": this.userData.businessUnit
-            };
-        } else {
-            params = {
-                "llPartNumber":   data.llPartNumber,
-                "llSerialNumber": data.llSerialNumber,
-                "lotCode":        data.lotCode,
-                "heatCode":       data.heatCode,
-                "dateCode":       data.dateCode,
-                "businessUnit":   data.businessUnit,
-            };
-        }
-
-        this.tcManageIndentureService.getTraceableIndenturedLists(params)
-            .then(result => {
-                if (result.message) {
-                    this.warningMessage = result.message;
-                    angular.element('#warningMessageTcDetail').modal('show');
-                } else {
-                    this.traceableconfigurationdomain.manageIndenturedListsData = result;
-                    this.scope.$broadcast('tcManageIndentureRowChange');
-                }
-            });
     }
 
     printReportHeader() {

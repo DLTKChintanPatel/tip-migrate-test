@@ -289,7 +289,7 @@ class DataService {
     }
 
     getLanguagePreferanceFromDB(loginIdObj) {
-        return this.doPut('getLanguagePreferance', loginIdObj);
+        return this.doPut('getLanguagePreferance', loginIdObj, true);
     }
 
     setLanguage(lang) {
@@ -1566,7 +1566,7 @@ class DataService {
         let state = {};
         if (gridName) {
             const params = {
-                "loginId":    user.getLoginId(),
+                "loginId":    user ? user.getLoginId() : null,
                 "moduleId":   'WEB',
                 "screenName": gridName,
                 "configName": configName
@@ -1586,7 +1586,7 @@ class DataService {
     }
 
     setGridLayout(user, gridName, configName, gridSetting) {
-        if (gridName) {
+        if (gridName && user) {
             let gridSettingDeepCopy = angular.copy(gridSetting);
             if (gridSettingDeepCopy.selectedRowKeys) {
                 delete gridSettingDeepCopy.selectedRowKeys;
@@ -1656,10 +1656,10 @@ class DataService {
     getGridLayoutConfigList(user, gridName, whereFrom) {
         let d = $.Deferred();
         const params = {
-            "loginId":      user.getLoginId(),
+            "loginId":      user ? user.getLoginId() : null,
             "moduleId":     'WEB',
             "screenName":   gridName,
-            "businessUnit": user.getUserData().businessUnit,
+            "businessUnit": user ? user.getUserData().businessUnit : null,
             "whereFrom":    whereFrom
         };
         if (gridName) {
