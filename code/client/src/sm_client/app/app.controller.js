@@ -6091,13 +6091,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.cmtype",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmType1135 ? this.userData.menuAccessMap.CMfrmCmType1135.accessType : "N"
                                     },
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('CMfrmCmProcessReportType1135'),
-                                    //     "name":       lang.CM_PROCESS_REPORT_TYPE,
-                                    //     "url":        "app.apqprocessreporttype.apqprocessreporttypelist",
-                                    //     "parentName": "app.apqprocessreporttype",
-                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcessReportType1135 ? this.userData.menuAccessMap.CMfrmCmProcessReportType1135.accessType : "N"
-                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmProcessReportType1135'),
+                                        "name":       lang.CM_PROCESS_REPORT_TYPE,
+                                        "url":        "app.cmprocessreporttype.cmprocessreporttypelist",
+                                        "parentName": "app.cmprocessreporttype",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcessReportType1135 ? this.userData.menuAccessMap.CMfrmCmProcessReportType1135.accessType : "N"
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmCmNotificationTemplate1135'),
                                         "name":       lang.NOTIFICATION_TEMPLATE,

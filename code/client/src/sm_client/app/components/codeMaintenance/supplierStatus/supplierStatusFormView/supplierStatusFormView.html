@@ -86,7 +86,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PN_ASL_STATUS}}">{{vm.vari[0].PN_ASL_STATUS}}</label>
                 <select ng-model="vm.record.pnAslStatus" ng-change="vm.domain.recordIsEdited()"
-                 ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || (!vm.domain.currentSelectedRecord && !vm.domain.newRecord)"
+                 ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || (!vm.domain.currentSelectedRecord && !vm.domain.newRecord) || vm.record.businessUnit != vm.userData.businessUnit"
                  class="form-control input-sm" ng-options="x.id as x.name for x in vm.pnAslStatusList"
                  ng-focus="vm.helpModalListener(vm.vari[0].PN_ASL_STATUS, 'PN_ASL_Status', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:9')" ></select>
             </div>

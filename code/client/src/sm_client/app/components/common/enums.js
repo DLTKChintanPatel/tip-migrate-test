@@ -1998,7 +1998,11 @@ class Enums {
         this.CM_SUBSCRIPTION_GRID_CONTAINER = "cmSubscriptionGridContainer";
         this.CM_SUBSCRIPTION_GRID_GENERIC_NAME = "cmSubscriptionGridGenericName";
 
-        //CM Escalation Grid
+        //CM Process Report Type
+        this.CM_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "cmProcessReportTypeListGridContainer";
+        this.CM_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "cmProcessReportTypeListGridGenericName";
+        
+	//CM Escalation Grid
         this.CM_ESCALATION_LIST_GENERIC_NAME =  "cmEscalationListGenericName";
         this.CM_ESCALATION_LIST_GRID_CONTAINER =  "cmEscalationListContainer";
     }
