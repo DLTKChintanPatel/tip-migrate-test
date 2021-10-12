@@ -6056,13 +6056,13 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.GENERAL,
                                 "li":   [
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('CMfrmCmEscalation1134'),
-                                    //     "name":       lang.ESCALATION,
-                                    //     "url":        "app.apqescalation.apqescalationquery",
-                                    //     "parentName": "app.apqescalation",
-                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmEscalation1134 ? this.userData.menuAccessMap.CMfrmCmEscalation1134.accessType : "N"
-                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmEscalation1134'),
+                                        "name":       lang.ESCALATION,
+                                        "url":        "app.cmescalation.cmescalationquery",
+                                        "parentName": "app.cmescalation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmEscalation1134 ? this.userData.menuAccessMap.CMfrmCmEscalation1134.accessType : "N"
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmCmTaskPlanTemplate1134'),
                                         "name":       lang.TASK_PLAN_TEMPLATE,
