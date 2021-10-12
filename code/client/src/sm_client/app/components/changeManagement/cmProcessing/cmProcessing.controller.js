@@ -1,4 +1,4 @@
-// LINT_TAG 2FBEE704B553277873563FCE37F792B0BBD99B4687EFBFADA1BB23CCF9B77082
+// LINT_TAG 6D0BBC07DD16AB482D10B2783845CE9646769FDDB8534C18463E95B897C032BC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1290,7 +1290,9 @@ class CmProcessingController extends ChangeManagementController {
             }
         };
 
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
+            superOnRowScroll(e);
             if (self.domain.processingGridDataEdited == false) {
                 self.currentProcessingGridRecordIndex = self.cmProcessingGridData.indexOf(e.selectedRowsData[0]);
                 self.currentProcessingGridRecord = self.cmProcessingGridData[self.currentProcessingGridRecordIndex];
