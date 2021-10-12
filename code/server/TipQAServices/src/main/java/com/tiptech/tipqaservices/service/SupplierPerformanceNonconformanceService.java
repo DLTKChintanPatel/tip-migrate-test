@@ -1,4 +1,4 @@
-// LINT_TAG 5E38D0430FCF1327E46F785ACC9AAFAA444D08ACBB78C1BA9A98522D77219F55
+// LINT_TAG 4681193E10C31C51379D984B3E3130745906123DF08FECC87C0C6DD16240F2FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -225,6 +225,8 @@ public class SupplierPerformanceNonconformanceService {
             
         if (!(trueRating.compareTo(BigDecimal.ZERO) < 0)){
             finalRating = trueRating;      
+        } else if (trueRating.compareTo(BigDecimal.ZERO) < 0) {
+            finalRating = BigDecimal.ZERO;
         }
         
         ncRate.setTotalPieces(totalPieces);

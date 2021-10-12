@@ -1,8 +1,9 @@
-// LINT_TAG A8E87BF65CC626072AA11AF7A5E6BCF1915448B8A77431E8F7ECF31FA137EE62
+// LINT_TAG 6E92528D16B1AD9F7BEF7C7279590828B101C0B1EC948F6E569A96B70D7BCD91
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
 import com.tiptech.tipqadatamodel.domain.CmAppr;
+import com.tiptech.tipqadatamodel.domain.CmEngChngReqRelDTO;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmRecordHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -338,6 +339,10 @@ public class CmRecordDAO extends BaseDAO{
         session.save(object);
     }
 
+    public void deleteObject(Session session, Object object) {
+        session.delete(object);
+    }
+
     public List<CmAppr> getCmApprovalsList(long cmsn, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
@@ -354,6 +359,60 @@ public class CmRecordDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "presp", presp));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(CmAppr.class, conditions);
+    }
+
+    public List<CmEngChngReqRelDTO> getCmEngChngReqRelList(long cmsn, String businessUnit) {
+        List<CmEngChngReqRelDTO> cmEngChngReqRelList = new ArrayList<>();
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT CHNG_REL.CMSN, \n");
+        sql.append("    CHNG_REL.PART_NUMBER, \n");
+        sql.append("    CHNG_REL.OLD_REV, \n");
+        sql.append("    CHNG_REL.NEW_REV, \n");
+        sql.append("    CHNG_REL.DM_NUM, \n");
+        sql.append("    CHNG_REL.DOC_REV, \n");
+        sql.append("    CHNG_REL.DM_TYPE_CODE, \n");
+        sql.append("    CHNG_REL.DM_CATEGORY_CODE, \n");
+        sql.append("    CHNG_REL.CATEGORY, \n");
+        sql.append("    CHNG_REL.CHANGE_CLASSIFICATION, \n");
+        sql.append("    CHNG_REL.CHANGE_DISPOSITION, \n");
+        sql.append("    CHNG_REL.CHANGE_EFFECTIVITY, \n");
+        sql.append("    CHNG_REL.CA_NUM, \n");
+        sql.append("    CHNG_REL.CH_NUM, \n");
+        sql.append("    CHNG_REL.CM_NUM, \n");
+        sql.append("    CHNG_REL.NC_NUM, \n");
+        sql.append("    CHNG_REL.BUSINESS_UNIT, \n");
+        sql.append("    CHNG_REL.WHO_MODIFIED, \n");
+        sql.append("    CHNG_REL.DATE_MODIFIED, \n");
+        sql.append("    CHNG_REL.REVISION, \n");
+        sql.append("    CHNG_REL.CM_ENG_CHNG_REQ_REL_PK, \n");
+        sql.append("    CORRECT.CA_STATUS, \n");
+        sql.append("    CH_IDENTIFICATION.CH_STATUS, \n");
+        sql.append("    CM_RECORD.CM_STATUS, \n");
+        sql.append("    NONCONFORM.NC_STATUS \n");
+
+        sql.append("    FROM CM_ENG_CHNG_REQ_REL CHNG_REL \n");
+
+        sql.append("    LEFT JOIN NONCONFORM ON (NONCONFORM.NCNUMBER = CHNG_REL.NC_NUM AND NONCONFORM.BUSINESS_UNIT = CHNG_REL.BUSINESS_UNIT) \n");
+        sql.append("    LEFT JOIN CORRECT ON (CORRECT.CANUMBER = CHNG_REL.CA_NUM AND CORRECT.BUSINESS_UNIT = CHNG_REL.BUSINESS_UNIT) \n");
+        sql.append("    LEFT JOIN CH_IDENTIFICATION ON (CH_IDENTIFICATION.CHNUMBER = CHNG_REL.CH_NUM AND CH_IDENTIFICATION.BUSINESS_UNIT = CHNG_REL.BUSINESS_UNIT) \n");
+        sql.append("    LEFT JOIN CM_RECORD ON (CM_RECORD.CMNUMBER = CHNG_REL.CM_NUM AND CM_RECORD.BUSINESS_UNIT = CHNG_REL.BUSINESS_UNIT) \n");
+
+        sql.append("    WHERE CHNG_REL.CMSN = :cmsn \n");
+        sql.append("    AND CHNG_REL.BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("cmsn", cmsn);
+        query.setParameter("businessUnit", businessUnit);
+
+        List<Object[]> queryResponse = query.list();
+
+        for (Object item[] : queryResponse) {
+            cmEngChngReqRelList.add(new CmEngChngReqRelDTO(item));
+        }
+
+        return cmEngChngReqRelList;
     }
 
     public List<CmRecord> getCmRecordListForEscalation(String businessUnit) {

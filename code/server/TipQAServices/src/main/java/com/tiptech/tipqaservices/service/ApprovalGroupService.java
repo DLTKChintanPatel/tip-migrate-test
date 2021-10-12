@@ -1,4 +1,4 @@
-// LINT_TAG A7310C9DE9512A91FB5E80CA4237DC036291FE76F591CD892443C9CEC8F097E5
+// LINT_TAG 6896F29D4F52A54CB3CFAA8B85813CBB95056D913A23CF5A9C6E3004CE725E2D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -397,6 +397,11 @@ public class ApprovalGroupService {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;
+                case APQ:
+                    if ( "T".equals( acidsRec.getReceiveApqEmail() ) ) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
                 default:
                     throw new IllegalStateException( "Unsupported module name :" + moduleName.toString() );
 
@@ -459,7 +464,7 @@ public class ApprovalGroupService {
     public ApprGroupsListResponseDTO getApprovalGroupsList(ApprGroupsRequestDTO req) {
         ApprGroupsListResponseDTO response = new ApprGroupsListResponseDTO();
 
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         String rstat = req.getRStatus();
         if(StringUtils.isEmpty(rstat)) {
             rstat = "A";
@@ -581,7 +586,7 @@ public class ApprovalGroupService {
                 result = loginIdObj.getReceiveGtEmail();
                 break;
             case "APQ":
-                result = "T";
+                result = loginIdObj.getReceiveApqEmail();
                 break;
             case "RSK":
                 result = loginIdObj.getReceiveRskEmail();

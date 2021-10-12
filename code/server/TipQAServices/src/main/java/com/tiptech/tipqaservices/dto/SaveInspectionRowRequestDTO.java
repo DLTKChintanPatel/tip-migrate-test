@@ -1,4 +1,4 @@
-// LINT_TAG B3CA67404799AFAE662B9B3AF3CA0EC63391C3201034A94FB8E871EBDF6DA180
+// LINT_TAG 21F78A828C25B8040B54116DCC4D0D544B85B43261FE294488011326FC1A84A7
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -55,6 +55,7 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private List<String> criterionFailedCritList;
     private List<String> failedCritList;
     private List<String> passedCritList;
+    private boolean ipCompletingFromLinkedNcClosing;
 
     public SaveInspectionRowRequestDTO(long ipsn, boolean isCompleting, String inspStatus, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyMrb, String hostOrderNumber, List<SerialNumberSaveDTO> serialNumbers, String inspBy, boolean remarksUpdated, Long inspectorAttachment, Date dateInsp, String country, String additionalChanges) {
         this.ipsn = ipsn;
@@ -420,5 +421,13 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
 
     public void setPassedCritList(List<String> passedCritList) {
         this.passedCritList = passedCritList;
+    }
+
+    public boolean isIpCompletingFromLinkedNcClosing() {
+        return ipCompletingFromLinkedNcClosing;
+    }
+
+    public void setIpCompletingFromLinkedNcClosing(boolean ipCompletingFromLinkedNcClosing) {
+        this.ipCompletingFromLinkedNcClosing = ipCompletingFromLinkedNcClosing;
     }
 }

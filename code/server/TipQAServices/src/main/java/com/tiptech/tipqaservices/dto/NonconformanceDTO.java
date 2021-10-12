@@ -1,4 +1,4 @@
-// LINT_TAG E41FBF4BEC16890C8AD4A06187AF95FC7EBC08CC41D4039D2837DC388A205B28
+// LINT_TAG A34FFCAF5C69214D3BD8B19CABC60F8CF32BA60ACB724A4F05E6A29E6636420
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,7 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private boolean doNotLockRecord;
     private List<NcMultipleWorkOrders> workOrderList;
     private List<NcMultipleReceivers> receiverList;
+    private boolean updateWoOperationStep;
 
     public NonconformanceDTO() {
     }
@@ -300,6 +301,14 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
 
     public void setReceiverList(List<NcMultipleReceivers> receiverList) {
         this.receiverList = receiverList;
+    }
+
+    public boolean isUpdateWoOperationStep() {
+        return updateWoOperationStep;
+    }
+
+    public void setUpdateWoOperationStep(boolean updateWoOperationStep) {
+        this.updateWoOperationStep = updateWoOperationStep;
     }
 
     @Override

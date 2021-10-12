@@ -90,6 +90,9 @@
         </comment>
       </column>
     </property>
+    <property name="cmEngChngReqRelPk" type="java.lang.Long">
+      <column name="CM_ENG_CHNG_REQ_REL_PK" precision="10" scale="0"/>
+    </property>
   </class>
 
   <database-object>

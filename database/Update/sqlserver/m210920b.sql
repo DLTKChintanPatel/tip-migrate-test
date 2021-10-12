@@ -32,7 +32,11 @@ Begin
 	if @ex > 0
 	begin
 		DROP INDEX SN_EVENT_PK001 ON SN_EVENT;
-		CREATE UNIQUE INDEX "SN_EVENT001" ON SN_EVENT (EVENT_TYPE, BUSINESS_UNIT);
+		set @ex = dbo.indexExists('SN_EVENT', 'SN_EVENT001');
+		if @ex < 1
+		begin
+			CREATE UNIQUE INDEX "SN_EVENT001" ON SN_EVENT (EVENT_TYPE, BUSINESS_UNIT);
+		end;
 	end;
 
 	-- ----------------------------------------------------------------------

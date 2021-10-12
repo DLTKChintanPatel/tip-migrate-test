@@ -1,4 +1,4 @@
-// LINT_TAG 9FBB45F94B80C01B43EEF01593FBC1A882A2F0E7EE36523FE828183C36F6DA6B
+// LINT_TAG F46DE7658987009DDA624646811F572C817B16002E020A13DE04B3F4088B4668
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2006,7 +2006,7 @@ public class CustomElementDAO extends BaseDAO {
         maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
         maxRevisionQuery.setProjection(proj);
 
-        Criteria cr = session.createCriteria(ApqCustomData.class);
+        Criteria cr = session.createCriteria(RskCustomData.class);
         cr.add(Restrictions.eq("elementId", elementId));
         cr.add(Restrictions.eq("rsksn", rsksn));
         cr.add(Restrictions.eq("screenName", screenName));
@@ -2301,6 +2301,37 @@ public class CustomElementDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString(), TraceableCustomData.class);
         query.setParameterList("ulsnList", ulsnList);
         query.setParameter("businessUnit", businessUnit);
+        return query.list();
+    }
+
+    public List<CmCustomData> getCmCustomElementsDataList(long cmsn, String screenName, List<Long> elementIdList, List<Long> cmEngChngReqRelPkList, String businessUnit) throws Exception {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT A.* \n");
+        sql.append("FROM CM_CUSTOM_DATA A \n");
+
+        sql.append("INNER JOIN ( \n");
+        sql.append("	SELECT CM_ENG_CHNG_REQ_REL_PK, MAX(REVISION) REVISION , BUSINESS_UNIT \n");
+        sql.append("	FROM CM_CUSTOM_DATA \n");
+        sql.append("	GROUP BY CMSN, CM_ENG_CHNG_REQ_REL_PK, BUSINESS_UNIT  \n");
+        sql.append(") B \n");
+        sql.append("ON A.CM_ENG_CHNG_REQ_REL_PK = B.CM_ENG_CHNG_REQ_REL_PK \n");
+        sql.append("AND A.REVISION = B.REVISION \n");
+        sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT \n");
+
+        sql.append("WHERE A.ELEMENT_ID IN (:elementIdList) \n");
+        sql.append("	AND A.CM_ENG_CHNG_REQ_REL_PK IN (:cmEngChngReqRelPkList) \n");
+        sql.append("	AND A.CMSN = :cmsn \n");
+        sql.append("	AND A.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("	AND (A.SCREEN_NAME = :screenName) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(CmCustomData.class);
+        query.setParameter("cmsn", cmsn);
+        query.setParameter("screenName", screenName);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("elementIdList", elementIdList);
+        query.setParameterList("cmEngChngReqRelPkList", cmEngChngReqRelPkList);
         return query.list();
     }
 }
