@@ -1,4 +1,4 @@
-// LINT_TAG 83552E20CF8D704F4F95F3C5CF0F450E7E9B2731C2026934B47E1F44B93A3B10
+// LINT_TAG A48A0077871206E7F8C9D2B89237CBCEA916553B012A0C5E2807AC52905DCE52
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -146,18 +146,18 @@ public class ChangeManagementDAO extends BaseDAO{
             sql.append("    CM_RECORD.CM_DOCUMENT_COMPLETED, \n");
             sql.append("    CM_RECORD.CM_MSL_LEVEL, \n");
             sql.append("    CM_RECORD.REF_DOC_MODULE_CODE, \n");
-            sql.append("    CM_RECORD.REF_DOC_SEQUENCE \n");
+            sql.append("    CM_RECORD.REF_DOC_SEQUENCE, \n");
+            sql.append("    CM_RECORD.CATEGORY, \n");
+            sql.append("    CM_RECORD.CA_NUM, \n");
+            sql.append("    CM_RECORD.CH_NUM, \n");
+            sql.append("    CM_RECORD.DM_NUM, \n");
+            sql.append("    CM_RECORD.NC_NUM, \n");
+            sql.append("    CM_RECORD.CHANGE_CLASSIFICATION, \n");
+            sql.append("    CM_RECORD.CHANGE_DISPOSITION, \n");
+            sql.append("    CM_RECORD.CHANGE_PRIORITY \n");
 
             if (showDetail) {
                 sql.append(", \n");
-                sql.append("    CM_RECORD.CATEGORY, \n");
-                sql.append("    CM_RECORD.CA_NUM, \n");
-                sql.append("    CM_RECORD.CH_NUM, \n");
-                sql.append("    CM_RECORD.DM_NUM, \n");
-                sql.append("    CM_RECORD.NC_NUM, \n");
-                sql.append("    CM_RECORD.CHANGE_CLASSIFICATION, \n");
-                sql.append("    CM_RECORD.CHANGE_DISPOSITION, \n");
-                sql.append("    CM_RECORD.CHANGE_PRIORITY, \n");
                 sql.append("    CM_TASK_PLAN.DATE_COMPLETED, \n");
                 sql.append("    CM_TASK_PLAN.DATE_EXTENDED, \n");
                 sql.append("    CM_TASK_PLAN.NEXT_ESC_DATE AS TASK_PLAN_NEXT_ESC_DATE, \n");
