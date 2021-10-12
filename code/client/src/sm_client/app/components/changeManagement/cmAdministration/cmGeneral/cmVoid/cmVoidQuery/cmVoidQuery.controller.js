@@ -1,7 +1,10 @@
-// LINT_TAG 6ED89FCEF016FE6DA7DC8136850E28E64E34E452D7C3366D7E5E98B44DBA68E2
+// LINT_TAG BC6D5B665AB00B4A33964D754B0A61E81C0EBF626699727785CC2B03C58EC9C
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
+import { openChangeManagementFindForm } from '../../../../../common/changeManagementFindForm/changeManagementFindForm.controller';
+import { openPartNumberFindForm } from '../../../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openPoNumberFindForm } from '../../../../../common/poNumberFindForm/poNumberFindForm.controller';
 
 class CmVoidQueryController extends CmVoidController {
     constructor(cmVoidQueryService, dataService, $state, cmVoidDomain, cmVoidService, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -39,7 +42,6 @@ class CmVoidQueryController extends CmVoidController {
         this.queryView = [
             {
                 "id":             "cmNumber",
-                "elementType":    "input",
                 "displayLabelID": "CM_NUMBER",
                 "showLabel":      true,
                 "isVisible":      true,
@@ -50,6 +52,8 @@ class CmVoidQueryController extends CmVoidController {
                 "bindValue":      "cmnumber",
                 "maxlength":      12,
                 "helpdoc_key":    "CM_Number"
+                "elementType":      "searchableinput",
+                "ngClickEventName": "lookupChangeManagement",
             },
             {
                 "id":                "cmStatus",
@@ -69,7 +73,6 @@ class CmVoidQueryController extends CmVoidController {
             },
             {
                 "id":             "cmPn",
-                "elementType":    "input",
                 "displayLabelID": "PART_NUMBER",
                 "showLabel":      true,
                 "isVisible":      true,
@@ -80,10 +83,11 @@ class CmVoidQueryController extends CmVoidController {
                 "maxlength":      50,
                 "bindValue":      "cmPn",
                 "helpdoc_key":    "PART_NUMBER"
+                "elementType":      "searchableinput",
+                "ngClickEventName": "lookupPartNumber",
             },
             {
                 "id":             "cmPo",
-                "elementType":    "input",
                 "displayLabelID": "PO_NUMBER",
                 "showLabel":      true,
                 "isVisible":      true,
@@ -94,6 +98,8 @@ class CmVoidQueryController extends CmVoidController {
                 "maxlength":      20,
                 "bindValue":      "cmPo",
                 "helpdoc_key":    "PO_NUMBER"
+                "elementType":      "searchableinput",
+                "ngClickEventName": "lookupPoNumber",
             },
         ];
     }
@@ -146,6 +152,40 @@ class CmVoidQueryController extends CmVoidController {
 
     clearCmStatus() {
         this.query.cmStatus = [];
+    }
+
+    lookupChangeManagement() {
+        $log.info("lookupChangeManagement");
+        openChangeManagementFindForm(this, true);
+    }
+
+    changeManagementFindFormGridClickOK(row) {
+        if (row) {
+            this.query.cmnumber = row.cmnumber;
+        }
+    }
+
+    lookupPartNumber() {
+        $log.info("lookupPartNumber");
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK(rows) {
+        if (rows && rows[0]) {
+            this.query.cmPn = rows[0].partNumber;
+        }
+    }
+
+    lookupPoNumber() {
+        angular.element('#poNumberQuery').modal('show');
+        openPoNumberFindForm(this, true);
+    }
+
+    poNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#poNumberQuery').modal('hide');
+        if (selectedRow) {
+            this.query.cmPo = selectedRow[0].poNumber;
+        }
     }
 }
 
