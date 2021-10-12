@@ -1,4 +1,4 @@
-// LINT_TAG B6FB6046DE56B434C10ACB6F8B8AB448E5C0EB9505EB135FFC5B28BF1377578D
+// LINT_TAG 9C0EF2AB07B0366106E65346D4EB3BECB6923071193F8975D348BE376749C2E0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1710,13 +1710,18 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       AND TCM_TRANSACTION.R_STATUS = 'A' ");
         sql.append("       AND TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
         sql.append("       AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT) ");
-        sql.append("WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER IN ( :workOrderList ) AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
+        sql.append("WHERE IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
         sql.append("       AND IM_MATERIAL_ALLOCATION.DATE_CURED IS NULL ");
+
+        List<String> workOrdersWithQuote = new ArrayList<>();
+        for (String item : workOrderList) {
+            workOrdersWithQuote.add("'" + item +"'");
+        }
+        sql.append("       AND " + getInClause("IM_MATERIAL_ALLOCATION.WORK_ORDER", workOrdersWithQuote));
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-
-        query.setParameterList("workOrderList", workOrderList);
+        
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("businessUnitList", businessUnitList);
         List<Object[]> queryResponse = query.list();

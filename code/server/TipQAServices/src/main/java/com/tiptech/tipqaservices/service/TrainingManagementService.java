@@ -1,4 +1,4 @@
-// LINT_TAG 554047C8796C59A2B14E2521EB48F5761B9559D561BA0AA4C7B5F9B5E2CC4A80
+// LINT_TAG EA5B932B829315505B96F1CE6376B48421510F5705AB729F7EE432F9FC36F0F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -194,7 +194,7 @@ public class TrainingManagementService {
 
     public InspectionSkillLevelResponseDTO getInspSkillLevelQueryResult(InspSkillLevelQueryRequestDTO req){
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
         int maxplus = 0;
@@ -1486,11 +1486,12 @@ public class TrainingManagementService {
 
     public TmCourseTemplateSaveUpdateResponseDTO saveUpdateTmCourseTemplate(TmCourseTemplateSaveUpdateRequestDTO request) throws Exception {
         TmCourseTemplateSaveUpdateResponseDTO response = new TmCourseTemplateSaveUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         if(isNullorEmpty(request.getTmCourseTemplate().getCourseId())){
             response.setMessage("ENTER_VALID_COURSE_ID");
             return response;
         }
-        TmCourseTemplates tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(request.getTmCourseTemplate().getCourseId(), request.getBusinessUnit());
+        TmCourseTemplates tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(request.getTmCourseTemplate().getCourseId(), businessUnits);
         if(tmCourseTemplate != null && !(request.getTmCourseTemplate().getTmCourseTemplatesPk() > 0)){
             response.setMessage("DUPLICATE_COURSE_ID");
             return response;
@@ -1526,7 +1527,7 @@ public class TrainingManagementService {
         }
 
         trainingManagementDAO.saveUpdateTmCourseTemplate(tmCourseTemplate);
-        tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(tmCourseTemplate.getCourseId(), request.getBusinessUnit());
+        tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(tmCourseTemplate.getCourseId(), businessUnits);
         response.setTmCourseTemplate(new TmCourseTemplateDTO(tmCourseTemplate));
         response.getTmCourseTemplate().setSkillLevelDesc(skillLevel.getSkillDesc());
 

@@ -1,4 +1,4 @@
-// LINT_TAG 4A1F4120DA428BC360CABEC3358E2992F2AC9D005C2130E35F4B4ABBC71FDB0
+// LINT_TAG A5F946F981E7503FF62032CD9B872D792FDFA539AAC6812F25346FF58907CC42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -631,7 +631,7 @@ public class ComplaintHandlingService {
     
     public ProductGroupListResponseDTO getProductGroupList(ProductGroupListRequestDTO req) {
         ProductGroupListResponseDTO response = new ProductGroupListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(req.getProductGroup(), req.getProductGroupDesc(), req.getRStatus(), businessUnits);
         response.setProductGroupList(productGroupList);
         return response;
@@ -676,7 +676,7 @@ public class ComplaintHandlingService {
 
     public ProductSubgroupListResponseDTO getProductSubgroupList(ProductSubgroupListRequestDTO req) {
         ProductSubgroupListResponseDTO response = new ProductSubgroupListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<ChProductSubgroup> productSubgroupList = productGroupDAO.getProductSubgroupList(req.getProductSubgroup(), req.getProductSubgroupDesc(), req.getRStatus(), businessUnits);
         response.setProductSubgroupList(productSubgroupList);
         return response;
@@ -1375,8 +1375,12 @@ public class ComplaintHandlingService {
         }
         chComplaint.setPopupComplete("F");
         chComplaint.setIsPopupRevised("F");
-        chComplaint.setIsTextRevised("F");
-        chComplaint.setIsAttachmentRevised("F");
+        if(isNullorEmpty(chComplaint.getIsTextRevised())) {
+            chComplaint.setIsTextRevised("F");
+        }
+        if(isNullorEmpty(chComplaint.getIsAttachmentRevised())) {
+            chComplaint.setIsAttachmentRevised("F");
+        }
         chComplaint.setIsLetterDeleted("F");
     }
             
@@ -3948,9 +3952,10 @@ public class ComplaintHandlingService {
         List<ChType> chTypeListToSave = new ArrayList<>();
         ChType chType = request.getChType();
         String businessUnit = request.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         if (request.isHistReactivate()) {
-            ChType chTypeFromHistory = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "I");
+            ChType chTypeFromHistory = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnitList, "I");
             if(request.isUseDefaultForReactivate()) {
                 chType.setTypeRev(chTypeFromHistory.getTypeRev());
                 chType.setChTypeKey(chTypeFromHistory.getChTypeKey());
@@ -3960,14 +3965,14 @@ public class ComplaintHandlingService {
             chType.setRStatus("A");
         } else {
             if(chType.getChTypePk() != 0) {
-                ChType oldChType = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "A");
+                ChType oldChType = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnitList, "A");
                 oldChType.setRStatus("I");
                 chType.setChTypeKey(oldChType.getChTypeKey());
                 chType.setWhoModified(userInfo.getLoginId());
                 chType.setDateRevised(dateUtils.getCurrentUTCDate());
                 chTypeListToSave.add(oldChType);
             } else {
-                ChType histCheck = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "A");
+                ChType histCheck = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnitList, "A");
                 if(histCheck != null) {
                     response.setMessage("DUPLICATE_CH_TYPE_EXISTS");
                     return response;
@@ -4005,7 +4010,7 @@ public class ComplaintHandlingService {
         }
         chTypeListToSave.add(chType);
         complaintHandlingDAO.saveOrUpdateObjects(chTypeListToSave);
-        ChType updatedChType = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "A");
+        ChType updatedChType = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnitList, "A");
         updatedChType.getChTypeExt().setChType(null);
         response.setChType(updatedChType);
         return response;
@@ -4030,7 +4035,8 @@ public class ComplaintHandlingService {
     public BaseDTO deleteChType(ChTypeSaveUpdateRequestDTO request) throws SQLException {
         BaseDTO response = new BaseDTO();
         String businessUnit = request.getBusinessUnit();
-        ChType chType = complaintHandlingDAO.getChType(null, request.getChType().getChType(), businessUnit, "A");
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        ChType chType = complaintHandlingDAO.getChType(null, request.getChType().getChType(), businessUnitList, "A");
         if(chType != null) {
             chType.setWhoModified(userInfo.getLoginId());
             chType.setDateRevised(dateUtils.getCurrentUTCDate());
@@ -4044,7 +4050,8 @@ public class ComplaintHandlingService {
     }
 
     private void validateChTypeAndAssignee(ChType chType, String businessUnit) throws Exception {
-        if (chType.getChTypePk() == 0 && complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "I") != null) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+        if (chType.getChTypePk() == 0 && complaintHandlingDAO.getChType(null, chType.getChType(), businessUnitList, "I") != null) {
             throw new Exception("CH_HISTORY_RECORD_ACTIVATION_CONFIRMATION");
         }
 

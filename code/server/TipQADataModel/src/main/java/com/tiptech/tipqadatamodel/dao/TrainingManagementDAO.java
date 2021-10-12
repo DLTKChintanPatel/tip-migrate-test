@@ -1,4 +1,4 @@
-// LINT_TAG F1A18BEAF9A50352DD55994648B8F13953222D0D1510BAD8D3FF2A99FF06BF1D
+// LINT_TAG A31572A184C4B29AE7715F16A4141994EC4D42EC0AF0181B10357DBA09CC2D66
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -476,10 +476,10 @@ public class TrainingManagementDAO extends BaseDAO {
         return response;
     }
 
-    public TmCourseTemplates getTmCourseTemplate(String courseId, String businessUnits) {
+    public TmCourseTemplates getTmCourseTemplate(String courseId, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(TmCourseTemplates.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnits));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("courseId", courseId));
         TmCourseTemplates response = (TmCourseTemplates) cr.uniqueResult();
         return response;

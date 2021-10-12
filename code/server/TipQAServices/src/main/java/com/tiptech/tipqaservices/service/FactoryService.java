@@ -70,7 +70,7 @@ public class FactoryService {
     
     public FactoryCodeListResponseDTO listFactoryCodes(ListFactoryCodeRequestDTO req) {
         FactoryCodeListResponseDTO response = new FactoryCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GFactoryCode> factoryCodes = factoryDAO.listFactoryCodes(businessUnits, req);
         response.setgFactoryCodesList(factoryCodes);
         return response;

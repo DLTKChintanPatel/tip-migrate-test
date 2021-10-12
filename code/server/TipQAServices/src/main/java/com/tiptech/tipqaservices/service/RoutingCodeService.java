@@ -1,4 +1,4 @@
-// LINT_TAG CF78EE06D8612211C53E188DBA28131104A4504159B5103CDC5596E1AB0B7FF6
+// LINT_TAG 8736110C68F35C9F3153D6249BB02DF543695AE1751A96B3B91DF8E05A85D9AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,7 +90,7 @@ public class RoutingCodeService {
     
    public RoutingListResponseDTO getRoutingList(RoutingListRequestDTO req){
        RoutingListResponseDTO response = new RoutingListResponseDTO();
-       List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+       List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits( req.getBusinessUnit() );
        int max = 0;
        int maxplus = 0;
        if (req.isAllowMaxRecordsLimit()) {

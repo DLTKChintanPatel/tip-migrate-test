@@ -1,4 +1,4 @@
-// LINT_TAG 20BF9D698446E06A04602A5369CA7C353DDE031F57E288F6216A235BD7278620
+// LINT_TAG 6ACF3B1B525A33A86545F26FA53BB8EC9213F01549793BD797BB3FC24FAB9258
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -108,7 +108,7 @@ public class DMCategoryService {
         DmCategoryUpdateResponseDTO response = new DmCategoryUpdateResponseDTO();
         DmCategory dmCategory = request.getDmCategory();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(dmCategory.getBusinessUnit());
+        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         String rstat = dmCategory.getRStatus();
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";
@@ -326,6 +326,11 @@ public class DMCategoryService {
                     break;
                 case CM:
                     if ("T".equals(acidsRec.getReceiveCmEmail())) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
+                case APQ:
+                    if ("T".equals(acidsRec.getReceiveApqEmail())) {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;

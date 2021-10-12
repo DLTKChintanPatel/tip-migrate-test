@@ -30,6 +30,7 @@ public class FindCustomElementsRequestDTO {
     private String appliesToRSK;
     private String appliesToFME;
     private String appliesToCM;
+    private String appliesToSN;
     private String appliesToFleetManagement;
     private String forEventType;
     private String forEventBusinessUnit;
@@ -248,5 +249,13 @@ public class FindCustomElementsRequestDTO {
 
     public void setAppliesToCM(String appliesToCM) {
         this.appliesToCM = appliesToCM;
+    }
+    
+    public String getAppliesToSN() {
+        return appliesToSN;
+    }
+
+    public void setAppliesToSN(String appliesToSN) {
+        this.appliesToSN = appliesToSN;
     }
 }
