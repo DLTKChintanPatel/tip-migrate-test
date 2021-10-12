@@ -1,4 +1,4 @@
-// LINT_TAG C1E7B6DB8441D8D8E50DADBABF8F2138144853F33B6878DBD0B50E2F10046DF9
+// LINT_TAG DAA7CB90E53FCE5A217665C4EB8E936F97D9AE839A6E50197DB2596223BAADC9
 'use strict';
 
 class documentViewerListService {
@@ -216,18 +216,8 @@ class documentViewerListService {
             },
             {
                 "alignment": "center",
-                "dataField": 'poNumber',
-                "caption":   lang.PO_NUMBER
-            },
-            {
-                "alignment": "center",
                 "dataField": 'releaseNum', // NEED TO FIND
                 "caption":   lang.RELEASE_NUMBER
-            },
-            {
-                "alignment": "center",
-                "dataField": 'poLine',
-                "caption":   lang.PO_LINE_NUMBER
             }
         ];
     }

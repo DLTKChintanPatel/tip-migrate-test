@@ -12,7 +12,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.exportClassificationDesc" ng-disabled='vm.readOnly'
+                <input type="text" class="form-control" ng-model="vm.record.exportClassificationDesc" ng-disabled='vm.readOnly || vm.record.businessUnit != vm.userData.businessUnit'
                     ng-change="vm.valueChanged()" maxlength="255"  name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '579757db4cd97afea37305c8c6e3ae94c5830a7e59ec5c5443217026e967cbf9:0')" />
             </div>

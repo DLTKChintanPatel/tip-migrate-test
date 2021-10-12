@@ -1,4 +1,4 @@
-// LINT_TAG B7DA8724C7BDCF15188E8E1CE14B8824BD875F379E794E6C57AAEB7590EC7CB4
+// LINT_TAG AD73D209B6AE99230BBBD39440C76F320E7B9142235A7CF86DE706FF2437BBA3
 /**
  * Base controller class
  */
@@ -176,9 +176,10 @@ class ComponentController {
     initLanguage($timeout) {
         $log.info("$timeout component", $timeout);
         if (!this.dataService.returnLanguage()) {
-            let hasLangObj = this.dataService.getUser().getUserData().hasLangObj;
-            if (!hasLangObj) {
-                let loginIdObj = { "loginId": this.dataService.getUser().getUserData().loginId };
+            let hasLangObj = this.dataService.getUser() ?  this.dataService.getUser().getUserData().hasLangObj : false;
+            if (!hasLangObj || (!this.dataService.getUser() && !this.hasLanguageLoadedForUnAuthenticated)) {
+                let loginId = this.dataService.getUser() ? this.dataService.getUser().getUserData().loginId : null;
+                let loginIdObj = { "loginId": loginId, "authenticated": !!this.dataService.getUser() };
                 this.dataService.getLanguagePreferanceFromDB(loginIdObj).then(result => {
                     let tempLData = null;
                     let availablelanguages = result.data.langList;
@@ -199,7 +200,11 @@ class ComponentController {
                     this.dataService.getLanguage(langObj).then(resultLang => {
                         this.language = resultLang.data;
                         this.dataService.setLanguage(this.language); //alert("usersvc",this.language);
-                        this.dataService.getUser().getUserData().hasLangObj = true;
+                        if (this.dataService.getUser()) {
+                            this.dataService.getUser().getUserData().hasLangObj = true;
+                        } else {
+                            this.hasLanguageLoadedForUnAuthenticated = true;
+                        }
                         this.setLanguage();
                         this.waitForLanguage($timeout, 1);
                     });
@@ -1053,15 +1058,17 @@ class ComponentController {
         //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
         this.securityGroups[gridContainer] = {};
         this.selectedGridLayoutConfig[gridContainer] = {};
-        for (let i = 0; i < this.userData.secGrpToGridConfig.length; i++) {
-            if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
-                let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
-                let isEnabled = (index < 0) ? false : true;
-                let securityGroup = this.userData.secGrpToGridConfig[i].securityGroup;
-                this.securityGroups[gridContainer][securityGroup] = isEnabled;
+        if (this.userData) {
+            for (let i = 0; i < this.userData.secGrpToGridConfig.length; i++) {
+                if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
+                    let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
+                    let isEnabled = (index < 0) ? false : true;
+                    let securityGroup = this.userData.secGrpToGridConfig[i].securityGroup;
+                    this.securityGroups[gridContainer][securityGroup] = isEnabled;
 
-                //Allow user to select grid config as public if permitted
-                this.selectedGridLayoutConfig[gridContainer].canEdit = true;
+                    //Allow user to select grid config as public if permitted
+                    this.selectedGridLayoutConfig[gridContainer].canEdit = true;
+                }
             }
         }
         this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals(this.securityGroups[gridContainer], {});
