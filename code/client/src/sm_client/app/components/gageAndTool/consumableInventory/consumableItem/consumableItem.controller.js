@@ -1,4 +1,4 @@
-// LINT_TAG E2E346DE4D881F66E95864C3EF1FC3D1E9E4EC0DA8F3D0EA3013E743739461A5
+// LINT_TAG E216816C714D056E3B1889AAE6246A7A0AF31CEEBE2E8EAE9EC3EE08A85A9C89
 'use strict';
 
 import ComponentController from '../../../components.controller';
@@ -32,7 +32,7 @@ class ConsumableItemController extends ComponentController {
     }
 
     getEditAccess() {
-        return this.userData.menuAccessMap.GTfrmConsumableItem1151.accessType === 'E' && this.userData.businessUnitObj.buIsMasterBu === 'F';
+        return this.userData.menuAccessMap.GTfrmConsumableItem1150.accessType === 'E' && this.userData.businessUnitObj.buIsMasterBu === 'F';
     }
 
     navToQueryTab() {
@@ -162,8 +162,10 @@ class ConsumableItemController extends ComponentController {
 
     saveData(record) {
         let params = {
-            "consumableItem": record,
-            "businessUnit":   this.userData.businessUnit
+            "consumableItem":  record,
+            "comments":        this.domain.comments,
+            "commentsUpdated": this.domain.commentsUpdated,
+            "businessUnit":    this.userData.businessUnit
         };
         this.consumableItemService.saveOrUpdateConsumableItem(params).then(data => {
             if (data.message) {

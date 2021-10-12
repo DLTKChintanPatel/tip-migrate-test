@@ -1,4 +1,4 @@
-// LINT_TAG D18CCA14DAA74014020847AAB909CC289FAB91244193C14C9D818781506A351C
+// LINT_TAG F86108114DF1CF5DA261AD426B3A022EC17B027442943F31DEB6AE2CFDC58923
 'use strict';
 
 import ConsumableItemController from '../consumableItem.controller';
@@ -38,11 +38,7 @@ class ConsumableItemQueryController extends ConsumableItemController {
 
     queryData() {
         let params = {
-            "itemNumber":   this.domain.queryData.itemNumber,
-            "itemDesc":     this.domain.queryData.itemDesc,
-            "category":     this.domain.queryData.category,
-            "manufacturer": this.domain.queryData.manufacturer,
-            "cost":         this.domain.queryData.cost,
+            ...this.domain.queryData,
             "rStatus":      this.domain.active ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
         };

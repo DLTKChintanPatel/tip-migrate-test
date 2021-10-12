@@ -1,4 +1,4 @@
-// LINT_TAG BF496481B2F7FA9F7B798DB64D8AFA55C1D5DFC0ED5CD1659DEDAF48D673C2D1
+// LINT_TAG 64B5E89073F856248B2CDA323F3CB22013BCBEE14D54F4770C43D32E7A365CDF
 'use strict';
 
 class ConsumableItemFormViewService {
@@ -8,6 +8,10 @@ class ConsumableItemFormViewService {
 
     saveOrUpdateConsumableItem(params) {
         return this.dataService.saveOrUpdateConsumableItem(params).then(result => result.data);
+    }
+
+    getMemoText(params) {
+        return this.dataService.getMemo(params).then(result => result.data);
     }
 
     static factory(dataService) {

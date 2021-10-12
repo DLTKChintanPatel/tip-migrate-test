@@ -1,4 +1,4 @@
-// LINT_TAG 4567450DAC2C2F01CD1C44A16872C771320864447EDCCB6290A139E07BB59B1A
+// LINT_TAG 3047866888D61CF2050B7AAECD290C11126DB46035F6BD737258CEF1FB1AFFBE
 'use strict';
 
 import 'angular-sanitize';
@@ -13,7 +13,7 @@ let consumableItemFormView = angular.module('consumableItemFormView', [
     'ui.bootstrap',
     manufacturerFindForm.name
 ])
-    .config(($stateProvider, $urlRouterProvider)=>{
+    .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
         $stateProvider
             .state('app.consumableitem.consumableitemformview', {

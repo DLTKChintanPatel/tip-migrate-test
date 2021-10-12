@@ -1,4 +1,4 @@
-// LINT_TAG 7B2BEB3EA0B09A744FB5E01E3A34705D65626A182FE1539C5A72249F396EE152
+// LINT_TAG E4C0B782499F588ADDCB4BC5F940F7DBF5DF3912F0FE3D16BFAFDC76576125A6
 'use strict';
 
 import 'angular-sanitize';
@@ -11,7 +11,7 @@ let consumableItemList = angular.module('consumableItemList', [
     'ui.router',
     'ui.bootstrap',
 ])
-    .config(($stateProvider, $urlRouterProvider)=>{
+    .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
         $stateProvider
             .state('app.consumableitem.consumableitemlist', {
