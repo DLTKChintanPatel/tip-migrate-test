@@ -1,4 +1,4 @@
-// LINT_TAG DA72F52D11CC499EEF84216BF168AC13DC61B85178C7B8F089B0A474D0A5B3A0
+// LINT_TAG F46DE7658987009DDA624646811F572C817B16002E020A13DE04B3F4088B4668
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2006,7 +2006,7 @@ public class CustomElementDAO extends BaseDAO {
         maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
         maxRevisionQuery.setProjection(proj);
 
-        Criteria cr = session.createCriteria(ApqCustomData.class);
+        Criteria cr = session.createCriteria(RskCustomData.class);
         cr.add(Restrictions.eq("elementId", elementId));
         cr.add(Restrictions.eq("rsksn", rsksn));
         cr.add(Restrictions.eq("screenName", screenName));

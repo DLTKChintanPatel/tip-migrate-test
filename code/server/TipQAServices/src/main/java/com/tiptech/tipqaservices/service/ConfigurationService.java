@@ -230,11 +230,7 @@ public class ConfigurationService {
         SupplierTypeListingResponseDTO supplierTypeResponse = new SupplierTypeListingResponseDTO();
         List<SrVendorType> tempSrVendorTypeList = new ArrayList<>();
         List<String> businessUnits = new ArrayList<>();
-        if(request.getAllowQueryLbuCodeMaint() != null && request.getAllowQueryLbuCodeMaint().compareTo("T") == 0){
-            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        }else{
-            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        }
+        businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
 
         tempSrVendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits, request.getrStatus(), request.getCode(), request.getCodeDesc());
         supplierTypeResponse.setSrVendorTypeList(tempSrVendorTypeList);
@@ -360,11 +356,7 @@ public class ConfigurationService {
         SurveyApprovalListingResponseDTO surveyApprovalResponse = new SurveyApprovalListingResponseDTO();
         List<GAppClass> tempGAppClassList = new ArrayList<>();
         List<String> businessUnits = new ArrayList<>();
-        if(request.getAllowQueryLbuCodeMaint() != null && request.getAllowQueryLbuCodeMaint().compareTo("T") == 0){
-            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        }else{
-            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        }
+        businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         tempGAppClassList = gApprovalClassDAO.getSurveyApprovalClasses(businessUnits, request.getrStatus(), request.getCode(), request.getCodeDesc());
         surveyApprovalResponse.setgAppClass(tempGAppClassList);
 
@@ -490,11 +482,7 @@ public class ConfigurationService {
         SrQICCodeListingResponseDTO srQICCodeListResponse = new SrQICCodeListingResponseDTO();
         List<SrQICCodes> tempSrQICCodesList = new ArrayList<>();
         List<String> businessUnits = new ArrayList();
-        if(request.getAllowQueryLbuCodeMaint() != null && request.getAllowQueryLbuCodeMaint().compareTo("T") == 0){
-            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        }else{
-            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        }
+        businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         tempSrQICCodesList = srQICCodesDAO.getSrQICCodesList(businessUnits, request.getrStatus(), request.getCode(), request.getCodeDesc());
         srQICCodeListResponse.setSrQICCodeList(tempSrQICCodesList);
 
@@ -628,11 +616,7 @@ public class ConfigurationService {
         SupplierStatusCodesListResponseDTO responseDTO = new SupplierStatusCodesListResponseDTO();
         List<SrValidStatus> supplierStatus = new ArrayList<>();
         List<String> businessUnits = new ArrayList();
-        if(request.getAllowQueryLbuCodeMaint() != null && request.getAllowQueryLbuCodeMaint().compareTo("T") == 0){
-                businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        }else{
-            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        }
+        businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         supplierStatus = supplierStatusCodesDAO.getSupplierStatusCodesList(businessUnits, request.getrStatus(), request.getMrp(), request.getCode(), request.getCodeDesc(), request.getAppliesToSupplier(), request.getAppliesToPart(), request.getAppliesToCommodity());
         responseDTO.setSupplierStatusCodes(supplierStatus);
         return responseDTO;

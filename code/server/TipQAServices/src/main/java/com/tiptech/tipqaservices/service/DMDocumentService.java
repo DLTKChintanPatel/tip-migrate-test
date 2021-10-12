@@ -1,4 +1,4 @@
-// LINT_TAG 15EB92C777959011308FF0A053D4D890891DEF9C5E9FABF801BDD07FC9C5CA22
+// LINT_TAG 5AF9401A319DFACDBB44E892E9EB900481A94867BB290AF156853F66E3CBA901
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3324,7 +3324,7 @@ public class DMDocumentService {
 
     public DMTypeRespListResponseDTO getDMTypesToCreate(DmTypeListRequestDTO req) {
         DMTypeRespListResponseDTO response = new DMTypeRespListResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
 
         //Update the allow deny map in userInfo
         Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), buList,

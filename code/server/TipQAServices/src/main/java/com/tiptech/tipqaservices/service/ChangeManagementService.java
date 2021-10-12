@@ -1,4 +1,4 @@
-// LINT_TAG 5725F068B56B666A0BFCBAB707AA296985BD634E47080306C77C791DF599CB37
+// LINT_TAG 8979DB502EE9CB8917D5F450027735B8366606AAC006A774625AD680AF984B8B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -7,6 +7,7 @@ import com.mchange.v1.util.ArrayUtils;
 import com.tiptech.tipqadatamodel.dao.CmChangeClassificationDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeDispositionDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
+import com.tiptech.tipqadatamodel.dao.CmEscalationDAO;
 import com.tiptech.tipqadatamodel.dao.CmRecordDAO;
 import com.tiptech.tipqadatamodel.dao.CmTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
@@ -21,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.CmType;
 import com.tiptech.tipqadatamodel.domain.CmAppr;
 import com.tiptech.tipqadatamodel.domain.CmChangeClassification;
 import com.tiptech.tipqadatamodel.domain.CmChangeDisposition;
@@ -40,6 +42,9 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.dto.CmListEscalationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmListForEscResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmTaskPlanDTO;
@@ -48,6 +53,7 @@ import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveCmEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -81,6 +87,7 @@ import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignCmRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -206,6 +213,10 @@ public class ChangeManagementService {
 
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
+
+    @Autowired
+    private CmEscalationDAO cmEscalationDAO;
+    
     
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
@@ -1417,6 +1428,96 @@ public class ChangeManagementService {
 
             response.setCmEngChngReqRel(cmEngChngReqRelFromRequest);
         }
+
+        cmRecord.setWhoModified(userInfo.getLoginId());
+        cmRecord.setDateModified(currentDate);
+        cmRecord.setRevision(cmRecord.getRevision() + 1);
+
+        cmRecordDAO.saveOrUpdate(session, cmRecord);
+        response.setCmRecord(cmRecord);
+
+        return response;
+    }
+
+    @Transactional
+    public CmCreateOrUpdateResponseDTO reassignCmRecord(ReassignCmRequestDTO req) throws Exception {
+        CmCreateOrUpdateResponseDTO response = new CmCreateOrUpdateResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+        CmPwadmin cmPwAdmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), req.getBusinessUnit(), CmPwadmin.class);
+        if ("T".equals(cmPwAdmin.getAlwReassign())) {
+            CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(session, req.getCmsn(), req.getBusinessUnit());
+            CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(session, cmRecord.getCmType(), cmRecord.getTypeRev(), buList);
+            if ("T".equals(typeHist.getForceReassignComment()) && isNullorEmpty(req.getReassignCommentText())) {
+                response.setMessage("PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING");
+            } else {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+
+                prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), currentDate);
+
+                if ("WCL".equals(cmRecord.getCmStatus()) && "T".equals(typeHist.getResetEscIfReassign()) && typeHist.getEscNotifyWcl() != null) {
+                    cmRecord.setNextEscDate(nextDateInRange.calculateNextDate(currentDate, typeHist.getEscNotifyWcl().intValue(), cmRecord.getBusinessUnit()));
+                }
+
+                List<CmAppr> cmApprList = cmRecordDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), false);
+                populateReassignFieldsAndSendEmail(cmRecord, typeHist, req.getNewCmWhoResp(), req.getCcLoginId(),
+                        req.getReassignCommentText(), true, false, cmApprList);
+
+                cmRecordDAO.saveOrUpdateCmRecord(session, cmRecord);
+
+                updateActionHistory(session, cmRecord, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), cmRecord.getCmStatus(),
+                        cmRecord.getCmStatus(), req.getReassignCommentText(), 0L);
+
+                session.flush();
+
+                response.setCmData(getCmDataForCmRecord(session, cmRecord, typeHist, buList));
+                response.setCmListRow(getCmListResultDTOForCmsn(session, cmRecord, req.getConditions(), cmRecord.getBusinessUnit(), buList));
+            }
+        } else {
+            response.setMessage("NOT_AUTHORIZED");
+        }
+        return response;
+    }
+
+    public CmListForEscResponseDTO getCmListForEscCm(CmListEscalationRequestDTO request) {
+        CmListForEscResponseDTO response = new CmListForEscResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        if(request.getSelectedCMType() == null || request.getSelectedCMType().isEmpty()) {
+            List<CmType> types = cmEscalationDAO.getCmTypeListForBU(buList);
+            List<String> typeList = new ArrayList<>();
+            for (CmType item : types) {
+                typeList.add(item.getType());
+            }
+            request.setSelectedCMType(typeList);
+        }
+        List<CmRecord> getCmListForEscCm = cmEscalationDAO.getCmListForEscCm(request, buList);
+        response.setCmList(getCmListForEscCm);
+
+        return response;
+    }
+
+    public CmTypeListResponseDTO getCmTypeListForEscCm(BaseRequestDTO request) {
+        CmTypeListResponseDTO responseDTO = new CmTypeListResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        responseDTO.setCmTypeList(cmEscalationDAO.getCmTypeListForBU(buList));
+        return responseDTO;
+    }
+
+    @Transactional
+    public CmListForEscResponseDTO saveCmEscalationData(SaveCmEscalationDataRequestDTO request) throws Exception {
+        CmListForEscResponseDTO response;
+        CmListEscalationRequestDTO req = new CmListEscalationRequestDTO();
+
+        request.getCmRecord().setDateModified(dateUtils.getCurrentUTCDate());
+        request.getCmRecord().setWhoModified(userInfo.getLoginId());
+
+        Session session = sessionFactory.getCurrentSession();
+        cmRecordDAO.saveOrUpdateCmRecord(session,request.getCmRecord());
+
+        PropertyHelper.copyProperties(request, req);
+        req.setSelectedCMStatus(request.getSelectedStatus());
+        req.setSelectedCMType(request.getCmType());
+        response = getCmListForEscCm(req);
 
         return response;
     }

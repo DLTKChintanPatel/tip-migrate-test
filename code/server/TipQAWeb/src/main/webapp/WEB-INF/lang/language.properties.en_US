@@ -11205,3 +11205,7 @@ THIS_DOCUMENT_CANNOT_BE_CLOSED_AS_CMP_DOCUMENT_COMPLETE_IS_NOT_CHECKED=This Docu
 THE_CM_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_CM_RECORD = The CM Type Requires that all linked CA %1% be closed prior to closing the CM Record
 SUPPLIER_CHANGE_REQUEST = Supplier Change Request
 RSK_REASSIGNED_TO=RSK record has been reassigned to
+CM_REASSIGNED_TO = CM record has been reassigned to
+CM_PROCESS_REPORT_NOT_FOUND = The CM Process Report Type Record was not found.
+DUPLICATE_CM_PROCESS_REPORT = A duplicate CM Process Report Type already exists. Please re-enter.
+CM_TYPE_CODE = CM Type Code

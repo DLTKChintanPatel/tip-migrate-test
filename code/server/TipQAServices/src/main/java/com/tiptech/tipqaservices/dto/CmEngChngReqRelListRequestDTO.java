@@ -1,4 +1,4 @@
-// LINT_TAG 8348C6EACF623E800D3BF75F11AF79D3C55F35636B3DC2AA3851FB435F1F897E
+// LINT_TAG D59D3F64A891D565A256006DBABB4EC03619C25ADBE0218D603A14FDC63DD3E8
 
 package com.tiptech.tipqaservices.dto;
 
@@ -8,8 +8,6 @@ import java.util.List;
 
 public class CmEngChngReqRelListRequestDTO extends BaseRequestDTO {
     private long cmsn;
-    private long moduleSn;
-    private String moduleName;
     private String screenName;
     private List<Long> elementIdList;
 
@@ -19,22 +17,6 @@ public class CmEngChngReqRelListRequestDTO extends BaseRequestDTO {
 
     public void setCmsn(long cmsn) {
         this.cmsn = cmsn;
-    }
-
-    public long getModuleSn() {
-        return moduleSn;
-    }
-
-    public void setModuleSn(long moduleSn) {
-        this.moduleSn = moduleSn;
-    }
-
-    public String getModuleName() {
-        return moduleName;
-    }
-
-    public void setModuleName(String moduleName) {
-        this.moduleName = moduleName;
     }
 
     public String getScreenName() {
