@@ -1,4 +1,4 @@
-// LINT_TAG 867A98E61D9C717A2184FC9B68A1B0F404FFF9DF02C539B448B8B5187045DCAE
+// LINT_TAG 734571BC253E672B6E86073552F17715526755A9823921EBFB9FC03B8B8825F5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3200,6 +3200,7 @@ public class InspectionService {
         boolean isSerializedInspection = ( req.getSerialNumbers() != null && !req.getSerialNumbers().isEmpty() );
 
         boolean writeWoUpdates = false;
+        boolean updateOnlyNcrQtyInOpStep = false;
         
         if ( ipRecord == null ) {
             logger.debug( "saveInspectionRow, Did not find IP Record." );
@@ -3228,6 +3229,14 @@ public class InspectionService {
             ipRecord.setAdditionalChanges(req.getAdditionalChanges());
             if(req.isRemarksUpdated()){
                 ipRecord.setLotResultMtsn(memoService.saveMemo("IP", req.getBusinessUnit(), req.getInspectorRemarks(), ipRecord.getLotResultMtsn()));
+            }
+            if (req.isIpCompletingFromLinkedNcClosing()) {
+                boolean isValidToCompleteIpByLinkedNc = validateIpCompletingWhileClosingLinkedNc(ipRecord, ipType);
+                if (!isValidToCompleteIpByLinkedNc) {
+                    req.setCompleting(false);
+                    req.setSaving(true);
+                    updateOnlyNcrQtyInOpStep = true;
+                }
             }
             logger.log(Level.DEBUG, "saveInspectionRow setInspStatus IsCompleting=" + req.isIsCompleting() );
             if ( req.isIsCompleting() ) {
@@ -3299,6 +3308,7 @@ public class InspectionService {
             BigDecimal inspectionQtyToScrap = BigDecimal.ZERO;
             BigDecimal acceptedMrbQty = BigDecimal.ZERO;
             BigDecimal ncrQtyToReduce = BigDecimal.ZERO;
+            boolean donotExceedWoQty = false;
             if ( isSerializedInspection ) {
                 for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
                     //     BigDecimal acceptedQty = new BigDecimal(BigInteger.ZERO);
@@ -3344,14 +3354,14 @@ public class InspectionService {
                 }
             } else {
                 boolean isPassed = ( req.getQtyAccepted() != null && req.getQtyAccepted().compareTo( BigDecimal.ZERO ) > 0 );
-                inspectionQtyToAddOrRemove = snProcService.quantityToAddOrRemoveForIp(
+                inspectionQtyToAddOrRemove = snProcService.quantityToAddOrRemoveForNonSerializedIp(
                         ipRecord.getWorkOrder(),
                         ipRecord.getOperationCode(),
                         ( ( ipRecord.getStepOrder() != null ) ? ipRecord.getStepOrder() : 0 ),
                         ( ( ipRecord.getStepOrderSub() != null ) ? ipRecord.getStepOrderSub() : 0 ),
-                        null,
                         ipRecord.getBusinessUnit(),
-                        isPassed );
+                        isPassed,
+                        ipRecord.getReinspect());
                 //TODO: Handle scrap qty for non serialized work order
                 if ( req.getQtyAccepted() == null || !req.getQtyAccepted().equals( BigDecimal.ZERO ) ) {
                     if ( inspectionQtyToAddOrRemove.equals( BigDecimal.ONE ) ) {
@@ -3359,12 +3369,16 @@ public class InspectionService {
                     } else if ( inspectionQtyToAddOrRemove.equals( BigDecimal.ZERO ) ) {
                         inspectionQtyToAddOrRemove = BigDecimal.ZERO;
                     } else if ( inspectionQtyToAddOrRemove.equals( ( BigDecimal.ZERO ).subtract( BigDecimal.ONE ) ) ) {
-                        inspectionQtyToAddOrRemove = BigDecimal.ZERO.subtract(req.getQtyAccepted() );
+//                         This block is not reachable. If accepted qty is greater than zero then inspectionQtyToAddOrRemove will not be -1,
+//                         and if accepted qty is zero then execution will not reach this block
+//                        inspectionQtyToAddOrRemove = BigDecimal.ZERO.subtract(req.getQtyAccepted() );
+                        inspectionQtyToAddOrRemove = BigDecimal.ZERO;
                     }
                 }
                 if(req.getQtyRejected() != null) {
                     inspectionQtyToScrap = req.getQtyRejected();
                 }
+                donotExceedWoQty = true;
             }
             
             logger.log( Level.DEBUG, "saveInspectionRow UpdateIpTransact" );
@@ -3404,8 +3418,6 @@ public class InspectionService {
                         writeWoUpdates = true;
                     }
                 }
-                ncrQtyToReduce = ipInspectionQuantityDelta.getQtyMrbChange().multiply(BigDecimal.valueOf(-1));
-                ncrQtyToReduce = (ncrQtyToReduce.compareTo(BigDecimal.ZERO) < 0) ? BigDecimal.ZERO : ncrQtyToReduce;
             } else {
                 // WR-II-35481-0099.1
                 if ( req.isIsCompleting() && "T".equals( ipType.getCreateWorkorderTransRecord() ) ) {
@@ -3426,6 +3438,14 @@ public class InspectionService {
                     writeWoUpdates = true;
                 }
             }
+            ncrQtyToReduce = ipInspectionQuantityDelta.getQtyMrbChange().multiply(BigDecimal.valueOf(-1));
+            ncrQtyToReduce = (ncrQtyToReduce.compareTo(BigDecimal.ZERO) < 0) ? BigDecimal.ZERO : ncrQtyToReduce;
+            if (updateOnlyNcrQtyInOpStep) {
+                inspectionQtyToAddOrRemove = BigDecimal.ZERO;
+                inspectionQtyToScrap = BigDecimal.ZERO;
+                acceptedMrbQty = BigDecimal.ZERO;
+                writeWoUpdates = true;
+            }
             
             if ( writeWoUpdates && (!inspectionQtyToAddOrRemove.equals( BigDecimal.ZERO ) || !inspectionQtyToScrap.equals( BigDecimal.ZERO )
                     || !acceptedMrbQty.equals(BigDecimal.ZERO) || !ncrQtyToReduce.equals(BigDecimal.ZERO))) {
@@ -3441,7 +3461,8 @@ public class InspectionService {
                         req.getWhoModified(),
                         currentDBDate,
                         acceptedMrbQty,
-                        ncrQtyToReduce); //In Proficy's case, we are sending accepted quantity alone
+                        ncrQtyToReduce,
+                        donotExceedWoQty); //In Proficy's case, we are sending accepted quantity alone
                 response.setWoCloseVerificationMsg(wocvMsg);
 
             }
@@ -7781,5 +7802,19 @@ public class InspectionService {
             response.setProcessCode(gProcessCodesDAO.getProcess(operationStep.getProcessCode(), businessUnitList));
         }
         return response;
+    }
+
+    private boolean validateIpCompletingWhileClosingLinkedNc(IpRecord ipRecord, IpType ipType) {
+        boolean isValid = true;
+        BigDecimal acceptedQty = ipRecord.getQtyAccepted() != null ? ipRecord.getQtyAccepted() : BigDecimal.ZERO;
+        BigDecimal scrapQty = ipRecord.getQtyScrap() != null ? ipRecord.getQtyScrap() : BigDecimal.ZERO;
+        BigDecimal mrbQty = ipRecord.getQtyMrb() != null ? ipRecord.getQtyMrb() : BigDecimal.ZERO;
+        BigDecimal totalAcceptedScrapedMrbQty = acceptedQty.add(scrapQty).add(mrbQty);
+        BigDecimal openQty = ipRecord.getLotQty().subtract(totalAcceptedScrapedMrbQty);
+        //Mrb Qty > 0 means has open nc quty
+        if (openQty.compareTo(BigDecimal.ZERO) > 0 || ("T".equals(ipType.getPrvntCmpltOnNcr()) && mrbQty.compareTo(BigDecimal.ZERO) > 0)) {
+            isValid = false;
+        }
+        return isValid;
     }
 }

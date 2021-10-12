@@ -1,4 +1,4 @@
-// LINT_TAG 557301D78DBFEC6C71C7920B2DBDC126896E96DF307240A7E51F4C1713B188D
+// LINT_TAG E7AC7C044AD009B39F18C8AFFB645E13EE851B60DD801528CF3A812BF3B76C92
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO.ConditionType;
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -97,6 +99,33 @@ public class TmPersonnelBumDAO extends BaseDAO {
         try {
             List<QueryCondition> conditions = new ArrayList<>();
             conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+            stgPersonnelBums = queryList(StgPersonnelBum.class, conditions);
+
+        } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, " Exception " + e.getMessage(), logs, stackTrace);
+        }
+        return stgPersonnelBums;
+    }
+
+    @Transactional
+    public List<StgPersonnelBum> getStgPersonnelBumByPersonnelIdOrLoginId(AgentInfoDTO agentInfo, String loginid, long logId, List<AgentLogDTO> logs, String personnelId) {
+        if(StringHelper.isNullorEmpty(personnelId) && StringHelper.isNullorEmpty(loginid)) {
+            return null;
+        }
+        List<StgPersonnelBum> stgPersonnelBums = null;
+
+        try {
+            List<QueryCondition> conditions = new ArrayList<>();
+            if(personnelId != null) {
+                conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.NULL, "personnelId", null));
+            }
+            if(StringHelper.isNullorEmpty(personnelId)) {
+                conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+            }
             conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
             stgPersonnelBums = queryList(StgPersonnelBum.class, conditions);
 

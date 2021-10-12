@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 09/29/2021
+       date: 10/07/2021
    versions: 10.0.0.16
       issue: TWJ-5841
        desc: New Table CM_SUBSCRIPTION_RELATION
@@ -14,7 +14,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o210929s';
+  filename := 'o211007a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
