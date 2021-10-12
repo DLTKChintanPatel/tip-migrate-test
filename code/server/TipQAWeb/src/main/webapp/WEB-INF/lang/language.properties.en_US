@@ -11211,3 +11211,4 @@ DUPLICATE_CM_PROCESS_REPORT = A duplicate CM Process Report Type already exists.
 CM_TYPE_CODE = CM Type Code
 CM_TYPE_VOID_STATUS_WARN = This CM Type does not allow you to void a record when the status = '%1%'
 CHANGE_MANAGEMENT_RECORD = Change Management Record
+UNAUTHORIZED_CM_VOID_ACCESS = You are not authorized to access CM Void
