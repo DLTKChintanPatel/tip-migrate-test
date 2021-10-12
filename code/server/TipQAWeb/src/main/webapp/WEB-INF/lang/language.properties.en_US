@@ -11202,6 +11202,7 @@ DRAWING_SEGMENTS=Drawing Segments
 OPEN_CRITERIA=Open Criteria
 SUPPLIER_CHANGE_REQUEST = Supplier Change Request
 RSK_REASSIGNED_TO=RSK record has been reassigned to
+CA_DETAIL_TASK_PLAN_REQUIRED_WARNING=Any Corrective Action Task Plan records previously entered will be cleard out.\n \n Do you wish to continue?
 DUPLICATE_CONSUMABLE_ITEM_EXISTS = A duplicate Consumable Item Record already exists in the database
 PLEASE_ENTER_CONSUMABLE_ITEM_NUM = Please enter a valid Consumable Item value before continuing
 DUPLICATE_CONSUMABLE_INV_EXISTS = A duplicate Consumable Item Number already exists in the database

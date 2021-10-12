@@ -1,4 +1,4 @@
-// LINT_TAG B2B36EB7ACC7D963ADDAD55D76B36624345DEA8A526158F0C33955E2F5121317
+// LINT_TAG 74056BB85138446EBCAF41B3D77534BED5808DE4F5D3A8F9ADEA99872CE5CADC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -332,6 +332,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgPersonnel.setReceiveFmeEmail("F");
         stgPersonnel.setReceiveRskEmail("F");
         stgPersonnel.setReceiveCmEmail("F");
+        stgPersonnel.setReceiveApqEmail("F");
         stgPersonnel.setDfltBusinessUnit(agentInfo.getBusinessUnit());
         stgPersonnel.generateDefaultValues(agentInfo);
     }

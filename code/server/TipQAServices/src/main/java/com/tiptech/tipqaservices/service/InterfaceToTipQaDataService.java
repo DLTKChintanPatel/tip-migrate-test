@@ -7025,6 +7025,15 @@ public class InterfaceToTipQaDataService {
         if (isNewRecord || !isNullorEmpty(trimmedSystemLotCode)) {
             riTransact.setSystemLot(trimmedSystemLotCode);
         }
+
+        String trimmedTraceCode = nullSafeTrim(stgSerialNum.getTraceCode());
+        if (isNewRecord || !isNullorEmpty(trimmedTraceCode)) {
+            riTransact.setTraceCode(trimmedTraceCode);
+            if (!isNullorEmpty(trimmedTraceCode)) {
+                traceFromHost.append("TRACE,");
+            }
+        }
+
         if (traceFromHost.length() > 0) {
             traceFromHost.setLength(traceFromHost.length() - 1); // removing the last comma
         }

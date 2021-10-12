@@ -1,4 +1,4 @@
-// LINT_TAG AB2A1D1B7108B41FDD0ED70C7B6976144773064CE7649CB3985EABBB1DA6740C
+// LINT_TAG 364C50A3633F8493360957DA06B8EF6DE111DB3188FA684F82A90781772BFAEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,14 +33,14 @@ public class SnDevHistRptDAO extends BaseDAO{
     
     final static Logger logger = LogManager.getLogger(SnDevHistRptDAO.class);
     
-    public List<SnDevHistRpt> getSnProcessReportTypeList(String businessUnit){
+    public List<SnDevHistRpt> getSnProcessReportTypeList(List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<SnDevHistRpt> criteria = builder.createQuery(SnDevHistRpt.class);
         Root<SnDevHistRpt> root = criteria.from(SnDevHistRpt.class);
         List<Predicate> predicates = new ArrayList<>(1);
-        
-        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         criteria.orderBy(builder.asc(root.get("snRptTypeOrder")), builder.asc(root.get("snRptType")));
