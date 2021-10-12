@@ -1,4 +1,4 @@
-// LINT_TAG D013FF9661C335040123772B53CF0DEB4FE47442BD54ED43E6C0CF3E209D72A9
+// LINT_TAG 841FC16CEC0B4ED7B6DF2398F6B2BF8DEB7459B096B885AC1ECB38AB0D1B6643
 'use strict';
 import $log from 'hlog';
 import ApqProcessReportTypeController from '../apqProcessReportType.controller';
@@ -12,9 +12,11 @@ class ApqProcessReportTypeBodyAndClosingController extends ApqProcessReportTypeC
 
         let self = this;
         this.loadApqProcessReportIntroductionMemoText();
+        this.setIsReadOnlyValue();
 
         this.scope.$on('APQ_PROCESS_REPORT_TYPE_RECORD_CHANGED', (event, arg) => {
             this.loadApqProcessReportIntroductionMemoText();
+            this.setIsReadOnlyValue();
         });
     }
 

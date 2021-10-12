@@ -5,15 +5,15 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].POP_UP_USED}}">{{vm.vari[0].POP_UP_USED}}</legend>
                 <div class="row">
                     <div class="col-md-4">
-                        <input ng-disabled="vm.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="N" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].NONE, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:0')" />
+                        <input ng-disabled="vm.domain.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="N" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].NONE, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:0')" />
                         <label>{{vm.vari[0].NONE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input ng-disabled="vm.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="A" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_COST, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:1')" />
+                        <input ng-disabled="vm.domain.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="A" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_COST, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:1')" />
                         <label>{{vm.vari[0].AUDIT_COST}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input ng-disabled="vm.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="M" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MARINE_INDUSTRY_LOCATION, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:2')" />
+                        <input ng-disabled="vm.domain.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="M" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MARINE_INDUSTRY_LOCATION, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:2')" />
                         <label>{{vm.vari[0].MARINE_INDUSTRY_LOCATION}}</label>
                     </div>
                 </div>
@@ -29,7 +29,7 @@
                     </label>
                     <div class="col-sm-2">
                         <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                            ng-disabled="vm.isScreenReadOnly" 
+                            ng-disabled="vm.domain.isScreenReadOnly" 
                             ng-true-value="'T'" 
                             ng-false-value="'F'"
                             ng-change="vm.dataChanged()"

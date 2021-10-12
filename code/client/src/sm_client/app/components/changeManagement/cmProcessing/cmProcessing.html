@@ -30,8 +30,46 @@
             </div>
         </div>
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin"></div>
+        
+        <div ng-if="vm.showCmProcessingGrid()">
+            <br>
+            <div class="row">
+                &nbsp; &nbsp;
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.processingGridDataEdited == true || !vm.canEditCmProcessingGrid()" ng-click="vm.addNewRecordIntoProcessingGrid()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.processingGridDataEdited == true  || !vm.canEditCmProcessingGrid() || vm.gridData.length == 0 || !vm.currentProcessingGridRecord" ng-click="vm.openDeleteRelationConfirmation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.processingGridDataEdited == false" ng-click="vm.saveCmProcessingRelationChanges()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.processingGridDataEdited == false" ng-click="vm.cancelProcessingGridChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+            <br>
+            <div class="row">
+                <div class='col-xs-12'>
+                    <tipgrid 
+                        gridcontainer= "vm.cmProcessingGridContainer" 
+                        gridconfig= "vm.cmProcessingGridConfig" 
+                        results= "vm.cmProcessingGridData"
+                        gridcanedit= "vm.gridCanEdit"
+                        stategenericname= "vm.cmProcessingGridGenericName"
+                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.cmProcessingGridContainer]" 
+                        lang= "vm.vari[0]"
+                        securitygroups= "vm.securityGroups"
+                        savestate= "vm.saveGridConfigOkClick"
+                        deletestate= "vm.onGridConfigDeleteClick"
+                        pagescope= "vm">
+                    </tipgrid>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
 <tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>

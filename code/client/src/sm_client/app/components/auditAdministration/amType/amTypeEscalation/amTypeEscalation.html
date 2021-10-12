@@ -15,7 +15,7 @@
                                     <div class="col-md-6 col-sm-6">
                                         <input type="text" validate-number class="form-control" step="any" max="999" 
                                             ng-class="{'required-field': vm.element.drawRedBorder}"
-                                            ng-disabled="vm.isScreenReadOnly" 
+                                            ng-disabled="vm.domain.isScreenReadOnly" 
                                             ng-model="vm.domain.currentSelectedRecord.assigneeDelay" 
                                             ng-change="vm.dataChanged()"
                                             ng-focus="vm.helpModalListener(vm.vari[0].ASSIGNED_TO, 'Assigned_To', '839fdab9c8f237933a4b7cbce8cb1369edde1ec3476c34b5b458e1f267b87e8a:0')" 
@@ -25,10 +25,10 @@
                                         <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                                         <input type="text" class="form-control"
                                             ng-model="vm.domain.currentSelectedRecord.amTypeExt.notiTempltAssigned" ng-change="vm.dataModified()"
-                                            ng-disabled="vm.isScreenReadOnly"
+                                            ng-disabled="vm.domain.isScreenReadOnly"
                                             ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '839fdab9c8f237933a4b7cbce8cb1369edde1ec3476c34b5b458e1f267b87e8a:1')"/>
                                         <span ng-click="vm.openNotificationTemplateFindForm('notiTempltAssigned')"
-                                            ng-hide="vm.isScreenReadOnly"
+                                            ng-hide="vm.domain.isScreenReadOnly"
                                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -41,7 +41,7 @@
                                     <div class="col-md-6 col-sm-6">
                                             <input type="text" validate-number class="form-control" step="any" max="999"
                                             ng-class="{'required-field': vm.element.drawRedBorder}"
-                                            ng-disabled="vm.isScreenReadOnly" 
+                                            ng-disabled="vm.domain.isScreenReadOnly" 
                                             ng-model="vm.domain.currentSelectedRecord.auditedDelay"
                                             ng-change="vm.dataChanged()"
                                             ng-focus="vm.helpModalListener(vm.vari[0].TO_BE_AUDITED, 'To_Be_Audited', '839fdab9c8f237933a4b7cbce8cb1369edde1ec3476c34b5b458e1f267b87e8a:2')" 
@@ -52,10 +52,10 @@
                                         <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                                         <input type="text" class="form-control"
                                             ng-model="vm.domain.currentSelectedRecord.amTypeExt.notiTempltAudited" ng-change="vm.dataModified()"
-                                            ng-disabled="vm.isScreenReadOnly"
+                                            ng-disabled="vm.domain.isScreenReadOnly"
                                             ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '839fdab9c8f237933a4b7cbce8cb1369edde1ec3476c34b5b458e1f267b87e8a:3')"/>
                                         <span ng-click="vm.openNotificationTemplateFindForm('notiTempltAudited')"
-                                            ng-hide="vm.isScreenReadOnly"
+                                            ng-hide="vm.domain.isScreenReadOnly"
                                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -78,7 +78,7 @@
                                     <div class="col-md-6 col-sm-6">
                                         <input type="text" validate-number class="form-control" step="any" max="999"
                                             ng-class="{'required-field': vm.element.drawRedBorder}"
-                                            ng-disabled="vm.isScreenReadOnly" 
+                                            ng-disabled="vm.domain.isScreenReadOnly" 
                                             ng-model="vm.domain.currentSelectedRecord.escNotify" 
                                             ng-change="vm.dataChanged()"
                                             ng-focus="vm.helpModalListener(vm.vari[0].WARN_USER, 'Warn_User', '839fdab9c8f237933a4b7cbce8cb1369edde1ec3476c34b5b458e1f267b87e8a:5')" 
@@ -90,10 +90,10 @@
                                         <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                                         <input type="text" class="form-control"
                                             ng-model="vm.domain.currentSelectedRecord.amTypeExt.notiTempltWarnUser" ng-change="vm.dataModified()"
-                                            ng-disabled="vm.isScreenReadOnly"
+                                            ng-disabled="vm.domain.isScreenReadOnly"
                                             ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '839fdab9c8f237933a4b7cbce8cb1369edde1ec3476c34b5b458e1f267b87e8a:6')"/>
                                         <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
-                                            ng-hide="vm.isScreenReadOnly"
+                                            ng-hide="vm.domain.isScreenReadOnly"
                                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -107,7 +107,7 @@
                                     <div class="col-md-6 col-sm-6">
                                         <input type="text" validate-number class="form-control" step="any" max="999"
                                             ng-class="{'required-field': vm.element.drawRedBorder}"
-                                            ng-disabled="vm.isScreenReadOnly" 
+                                            ng-disabled="vm.domain.isScreenReadOnly" 
                                             ng-model="vm.domain.currentSelectedRecord.escOverdue"
                                             ng-change="vm.dataChanged()"
                                             ng-focus="vm.helpModalListener(vm.vari[0].ESCALATION, 'Escalation', '839fdab9c8f237933a4b7cbce8cb1369edde1ec3476c34b5b458e1f267b87e8a:7')"
@@ -119,10 +119,10 @@
                                         <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                                         <input type="text" class="form-control"
                                             ng-model="vm.domain.currentSelectedRecord.amTypeExt.notiTempltEscalation" ng-change="vm.dataModified()"
-                                            ng-disabled="vm.isScreenReadOnly"
+                                            ng-disabled="vm.domain.isScreenReadOnly"
                                             ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '839fdab9c8f237933a4b7cbce8cb1369edde1ec3476c34b5b458e1f267b87e8a:8')"/>
                                         <span ng-click="vm.openNotificationTemplateFindForm('notiTempltEscalation')"
-                                            ng-hide="vm.isScreenReadOnly"
+                                            ng-hide="vm.domain.isScreenReadOnly"
                                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -137,7 +137,7 @@
                     </label>
                     <div class="col-sm-2">
                         <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                            ng-disabled="vm.isScreenReadOnly" 
+                            ng-disabled="vm.domain.isScreenReadOnly" 
                             ng-true-value="'T'" 
                             ng-false-value="'F'"
                             ng-change="vm.dataChanged()"

@@ -1,4 +1,4 @@
-// LINT_TAG 14FD04FB06DA87B3CB2178DEB1063FC20E25916ECE279E973130ECE6C0DE462E
+// LINT_TAG D18A8E17A025142C76FA58221BD474DC03A1C32205950402913421A77AD1EE93
 'use strict';
 
 class Enums {
@@ -1900,6 +1900,10 @@ class Enums {
         this.EVENT_SEGMENT_REL_PARTS_LIST_GRID_CONTAINER = "eventSegmentRelPartsListGridContainer";
         this.EVENT_SEGMENT_REL_PARTS_LIST_GENERIC_NAME = "eventSegmentRelPartsListGenericName";
 
+        // CM Processsing List Grid
+        this.CM_PROCESSING_GRID_CONTAINER = 'cmProcessingGridContainer';
+        this.CM_PROCESSING_GRID_GENERIC_NAME = 'cmProcessingGridGenericName';
+
         this.DEFUALT_FROM_EMAIL = "donotreply@tipqa.com";
 
         this.CONDITIONAL_FORMAT_OPERATION_GROUPS = {
@@ -1989,10 +1993,18 @@ class Enums {
         // CM Approvals
         this.CM_APPROVALS_GRID_CONTAINER = "cmApprovalsGridContainer";
         this.CM_APPROVALS_GRID_GENERIC_NAME = "cmApprovalsGridGenericName";
-        
-	//CM Subscription Grid
+
+        //CM Subscription Grid
         this.CM_SUBSCRIPTION_GRID_CONTAINER = "cmSubscriptionGridContainer";
         this.CM_SUBSCRIPTION_GRID_GENERIC_NAME = "cmSubscriptionGridGenericName";
+
+        //CM Process Report Type
+        this.CM_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "cmProcessReportTypeListGridContainer";
+        this.CM_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "cmProcessReportTypeListGridGenericName";
+        
+	//CM Escalation Grid
+        this.CM_ESCALATION_LIST_GENERIC_NAME =  "cmEscalationListGenericName";
+        this.CM_ESCALATION_LIST_GRID_CONTAINER =  "cmEscalationListContainer";
     }
 }
 
