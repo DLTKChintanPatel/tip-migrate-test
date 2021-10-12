@@ -1469,14 +1469,11 @@ public class ChangeManagementService {
                 Date currentDate = dateUtils.getCurrentUTCDate();
 
                 prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), currentDate);
-
-                if ("WCL".equals(cmRecord.getCmStatus()) && "T".equals(typeHist.getResetEscIfReassign()) && typeHist.getEscNotifyWcl() != null) {
-                    cmRecord.setNextEscDate(nextDateInRange.calculateNextDate(currentDate, typeHist.getEscNotifyWcl().intValue(), cmRecord.getBusinessUnit()));
-                }
+                cmRecord.setLastEscLoginid(null);
 
                 List<CmAppr> cmApprList = cmRecordDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), false);
                 populateReassignFieldsAndSendEmail(cmRecord, typeHist, req.getNewCmWhoResp(), req.getCcLoginId(),
-                        req.getReassignCommentText(), true, false, cmApprList);
+                        req.getReassignCommentText(), "T".equals(typeHist.getUseEmailForCm()), false, cmApprList);
 
                 cmRecordDAO.saveOrUpdateCmRecord(session, cmRecord);
 
