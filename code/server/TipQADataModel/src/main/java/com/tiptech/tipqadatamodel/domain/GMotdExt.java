@@ -1,4 +1,4 @@
-// LINT_TAG C9EBFFD9098FC2D2AD5A0F2EE9184AAE9A54AC605051F05E1284F884E142276F
+// LINT_TAG B0267DB1BD53854FE765FA47BF90360AF327B73908E8A2C2E2A3F3860C5C726
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -11,7 +11,7 @@ public class GMotdExt extends DomainBase {
      private long motdSn;
      private String businessUnit;
      private String appliesToApq;
-    // private String appliesToRsk;
+    private String appliesToRsk;
     private String appliesToFme;
     private String appliesToGtStockRooms;
     private String appliesToCm;
@@ -54,13 +54,13 @@ public class GMotdExt extends DomainBase {
         this.appliesToApq = appliesToApq;
     }
 
-//    public String getAppliesToRsk() {
-//        return appliesToRsk;
-//    }
-//
-//    public void setAppliesToRsk(String appliesToRsk) {
-//        this.appliesToRsk = appliesToRsk;
-//    }
+    public String getAppliesToRsk() {
+        return appliesToRsk;
+    }
+
+    public void setAppliesToRsk(String appliesToRsk) {
+        this.appliesToRsk = appliesToRsk;
+    }
 
     public GMotd getgMotd() {
         return gMotd;

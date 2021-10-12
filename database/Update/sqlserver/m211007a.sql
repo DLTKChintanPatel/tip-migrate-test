@@ -2,16 +2,16 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 09/27/2021
+       date: 10/07/2021
    versions: 10.0.0.16
-      issue: TWJ-5855
-       desc: New column SEND_TASK_EMAIL_APPROVED and USE_EMAIL_FOR_CM in Table CM_TYPE and CM_TYPE_HIST
+      issue: TWJ-5841
+       desc: New Table CM_SUBSCRIPTION_RELATION
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm210927s'
+select @filename = 'm211007a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -26,28 +26,22 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	set @ex = dbo.columnExists('CM_TYPE', 'SEND_TASK_EMAIL_APPROVED');
+	set @ex = dbo.tableExists('CM_SUBSCRIPTION_RELATION');
 	if @ex < 1
 	begin
-		ALTER TABLE CM_TYPE ADD SEND_TASK_EMAIL_APPROVED NVARCHAR(1) NOT NULL DEFAULT ('T');
-	end;
-	
-	set @ex = dbo.columnExists('CM_TYPE_HIST', 'SEND_TASK_EMAIL_APPROVED');
-	if @ex < 1
-	begin
-		ALTER TABLE CM_TYPE_HIST ADD SEND_TASK_EMAIL_APPROVED NVARCHAR(1) NOT NULL DEFAULT ('T');
-	end;
-	
-	set @ex = dbo.columnExists('CM_TYPE', 'USE_EMAIL_FOR_CM');
-	if @ex < 1
-	begin
-		ALTER TABLE CM_TYPE ADD USE_EMAIL_FOR_CM NVARCHAR(1) NOT NULL DEFAULT ('T');
-	end;
-	
-	set @ex = dbo.columnExists('CM_TYPE_HIST', 'USE_EMAIL_FOR_CM');
-	if @ex < 1
-	begin
-		ALTER TABLE CM_TYPE_HIST ADD USE_EMAIL_FOR_CM NVARCHAR(1) NOT NULL DEFAULT ('T');
+      CREATE TABLE CM_SUBSCRIPTION_RELATION (
+        CMSN numeric(10,0) NOT NULL,
+        LOGINID nvarchar(8) NOT NULL,
+        BUSINESS_UNIT nvarchar(3) NOT NULL,
+        DATE_MODIFIED datetime NULL,
+        WHO_MODIFIED nvarchar(8) NULL,
+        SUBSCRIPTION_IDENT nvarchar(20) NULL,
+        CM_SUBSCRIPTION_RELATION_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
+        CONSTRAINT CM_SUBSCRIPTION_RELATION_PK PRIMARY KEY (CM_SUBSCRIPTION_RELATION_PK)
+      );
+    
+    CREATE UNIQUE INDEX CM_SUBSCRIPTION_RELATION001 ON CM_SUBSCRIPTION_RELATION (  CMSN  , LOGINID  , BUSINESS_UNIT  );
+    
 	end;
 
 	-- ----------------------------------------------------------------------

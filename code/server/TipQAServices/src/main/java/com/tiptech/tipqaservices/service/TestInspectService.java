@@ -1,4 +1,4 @@
-// LINT_TAG 6334CDC55E511AB439A668DAD3404F46C33017FF0703CFAB098ACD37D02488B6
+// LINT_TAG 4499509020B1B7B09A152BA4A10024AF44E2107EA4F359A466575B32A9E8B79C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -333,9 +333,11 @@ public class TestInspectService {
             gSerialAssign = gSerialAssignDAO.getGSerialAssignRecord(req.getSerialNumber(),
                     req.getPartNumber(), req.getBusinessUnit(), snSetup.getSnUniqueOrSnPn());
         }
-        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(gSerialAssign.getWorkOrder(), businessUnits);
-        response.setgWorkOrders(gWorkOrders);
-        response.setgSerialAssign(gSerialAssign);
+        if (!isNull(gSerialAssign)) {
+            GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(gSerialAssign.getWorkOrder(), businessUnits);
+            response.setgWorkOrders(gWorkOrders);
+            response.setgSerialAssign(gSerialAssign);
+        }
         return response;
     }
 
@@ -731,7 +733,8 @@ public class TestInspectService {
 
     public SnProcReportTypeListDTO getSnRptTypeList() {
         SnProcReportTypeListDTO response = new SnProcReportTypeListDTO();
-        List<SnDevHistRpt> snRptTypeList = snDevHistRptDAO.getSnProcessReportTypeList(userInfo.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<SnDevHistRpt> snRptTypeList = snDevHistRptDAO.getSnProcessReportTypeList(businessUnits);
         response.setReportTypeList(snRptTypeList);
         return response;
     }

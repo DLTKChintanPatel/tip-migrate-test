@@ -303,13 +303,13 @@ public class SFEDashboardDAO extends BaseDAO {
             record.setSkillsRequired((String) element[5]);
             record.setWorkCenter((String) element[6]);
             record.setDateCompletionSchedule((Timestamp) element[7]);
-            record.setSfePriority((Double) element[8]);
+            record.setSfePriority((element[8] != null) ? Double.valueOf((String)element[8]) : null);
             record.setOrderQty((element[9] != null) ? new BigDecimal(((Number) element[9] ).toString() ) : BigDecimal.ZERO);
           //  this.orderQty = ( queryResult[3] != null ) ? new BigDecimal( ( (Number) queryResult[3] ).toString() ) : BigDecimal.ZERO;
             record.setStepOrderDesc((String) element[10]);
-            record.setStepOrder((element[11] != null) ? ((BigDecimal) element[11]).longValue() : 0);
-            record.setStepOrderSub((element[12] != null) ? ((BigDecimal) element[12]).longValue() : 0);
-            record.setPrioritySequence((Long) element[13]);
+            record.setStepOrder((element[11] != null) ? ((BigDecimal) element[11]).longValue() : 0L);
+            record.setStepOrderSub((element[12] != null) ? ((BigDecimal) element[12]).longValue() : 0L);
+            record.setPrioritySequence((element[13] != null) ? ((BigDecimal) element[13]).longValue() : 0L);
             workAssignmentsList.add(record);
         }
         return workAssignmentsList;
