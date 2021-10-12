@@ -1,4 +1,4 @@
-// LINT_TAG 6E8B1AA8A822CC0465502B48EF2C49B95E80F3446B5A3A54150A0C647AC6F7CF
+// LINT_TAG 4934E8A49B0573CC558750C3964D442A2FD8BCA7BD261A8554C1B8B6C6C2164B
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.dto.AmCompletionReportDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcForLotCertLetterReportDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordReportDTO;
 import com.tiptech.tipqadatamodel.dto.RiLotCertificationLetterReportResponseDTO;
@@ -426,6 +427,13 @@ public class TimeZoneConvertService {
             date = dateUtils.convertToUTCTimezone(date, timeZoneId);
             mapTargetPropToSetterMethod.get(fieldName).invoke(source, date);
         }
+    }
+
+    public void convertTimeZoneForCmListResultDTO(CmListResultDTO record) throws Exception {
+        String targetTimeZone = getBusinessUnitTimeZoneID();
+        String [] fields = {"cmDateCreat", "dateModified", "processDateWp", "processDateAppr",
+                "processDateWcl", "processDateCls", "dateCompleted", "taskPlanDateModified"};
+        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
     }
 
 }
