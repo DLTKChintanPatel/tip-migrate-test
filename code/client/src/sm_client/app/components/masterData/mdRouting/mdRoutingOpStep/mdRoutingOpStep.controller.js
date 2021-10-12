@@ -1,4 +1,4 @@
-// LINT_TAG 5715D2851B08EDADC78AE0E9F701ED0F6541E8689F48254EF43920034C42022E
+// LINT_TAG A533AC0EA967F477400FD830FC8C41DE6FBE7E6A295F34546DD6AFFDF52389E0
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -56,6 +56,13 @@ class mdRoutingOpStepController extends mdRoutingController {
         } else {
             self.domain.isRouteReadOnly = true;
         }
+
+        if (self.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
+            self.domain.screenIsViewOnly = true;
+        } else {
+            self.domain.screenIsViewOnly = false;
+        }
+        
         self.forceNavigateToRouteTab = false;
         $scope.$on('ROUTING_CREATE', function(event, arg) {
             self.forceNavigateToRouteTab = true;
@@ -66,6 +73,11 @@ class mdRoutingOpStepController extends mdRoutingController {
             self.domain.isRouteReadOnly = (self.domain.routingData.routeCode &&
                                             self.domain.routingData.routeCode.planNumber &&
                                             self.domain.routingData.routeCode.planNumber > 0) || false;
+            if (self.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
+                self.domain.screenIsViewOnly = true;
+            } else {
+                self.domain.screenIsViewOnly = false;
+            }
             self.opStepListGridData = self.domain.routingData.operationSteps;
             self.fillOpCodeDesc();
             let dataGrid = getGridInstance( self.gridListContainer );
@@ -852,10 +864,14 @@ class mdRoutingOpStepController extends mdRoutingController {
     getListGridColumns(lang) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'stepOrder',
-                "caption":      lang.STEP_ORDER,
-                "allowEditing": !this.domain.isRouteReadOnly
+                "alignment":     'center',
+                "dataField":     'stepOrder',
+                "caption":       lang.STEP_ORDER,
+                "allowEditing":  !this.domain.isRouteReadOnly,
+                "editorOptions": {
+                    "max": 9999999999,
+                    "min": -9999999999
+                }
             },
             {
                 "alignment":    'center',
@@ -864,10 +880,14 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "allowEditing": !this.domain.isRouteReadOnly
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrderSub',
-                "caption":      lang.SUB_STEP_ORDER,
-                "allowEditing": !this.domain.isRouteReadOnly
+                "alignment":     'center',
+                "dataField":     'stepOrderSub',
+                "caption":       lang.SUB_STEP_ORDER,
+                "allowEditing":  !this.domain.isRouteReadOnly,
+                "editorOptions": {
+                    "max": 9999999999,
+                    "min": -9999999999
+                }
             },
             {
                 "alignment":    'center',

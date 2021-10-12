@@ -1,4 +1,4 @@
-// LINT_TAG 33663BB468216073591F5BDF29B4B55AB3EBDF06FC7D409F4E47E9F4184620E9
+// LINT_TAG 43139DD253030AFE5CAC7F567FF4D802CE91BE501EF5F28597B91E47C503A0BA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -226,6 +226,7 @@ class LoginIdController extends ComponentController {
             "receiveFmeEmailValue": false,
             "receiveRskEmailValue": false,
             "receiveCmEmailValue":  false,
+            "receiveApqEmailValue": false,
             "primarySecGroup":      null,
             "rStatus":              "A"
         };
@@ -340,6 +341,7 @@ class LoginIdController extends ComponentController {
             this.domain.currentSelectedLoginIdDetail.receiveFmeEmail = this.domain.currentSelectedLoginIdDetail.receiveFmeEmailValue == true ? 'T' : 'F';
             this.domain.currentSelectedLoginIdDetail.receiveRskEmail = this.domain.currentSelectedLoginIdDetail.receiveRskEmailValue == true ? 'T' : 'F';
             this.domain.currentSelectedLoginIdDetail.receiveCmEmail = this.domain.currentSelectedLoginIdDetail.receiveCmEmailValue == true ? 'T' : 'F';
+            this.domain.currentSelectedLoginIdDetail.receiveApqEmail = this.domain.currentSelectedLoginIdDetail.receiveApqEmailValue == true ? 'T' : 'F';
             acIdsToSave = this.domain.currentSelectedLoginIdDetail;
         }
 
@@ -419,7 +421,8 @@ class LoginIdController extends ComponentController {
             'receiveGtEmailValue',
             'receiveFmeEmailValue',
             'receiveRskEmailValue',
-            'receiveCmEmailValue'
+            'receiveCmEmailValue',
+            'receiveApqEmailValue'
         ];
         let emailAbsent = false;
         if (!this.domain.currentSelectedLoginIdDetail.email) {
@@ -774,6 +777,7 @@ class LoginIdController extends ComponentController {
         self.domain.currentSelectedLoginIdDetail.receiveFmeEmailValue = self.domain.currentSelectedLoginIdDetail.receiveFmeEmail == 'T' ? true : false;
         self.domain.currentSelectedLoginIdDetail.receiveRskEmailValue = self.domain.currentSelectedLoginIdDetail.receiveRskEmail == 'T' ? true : false;
         self.domain.currentSelectedLoginIdDetail.receiveCmEmailValue = self.domain.currentSelectedLoginIdDetail.receiveCmEmail == 'T' ? true : false;
+        self.domain.currentSelectedLoginIdDetail.receiveApqEmailValue = self.domain.currentSelectedLoginIdDetail.receiveApqEmail == 'T' ? true : false;
     }
 
     convertCurrentBusinessUnitDetailData(self) {
@@ -938,7 +942,6 @@ class LoginIdController extends ComponentController {
         this.domain.currentSelectedLoginIdDetail.inspStampId = this.personnelIdRecord.inspStampId ? this.personnelIdRecord.inspStampId : this.domain.currentSelectedLoginIdDetail.inspStampId;
         this.domain.currentBusinessUnitDetail.deptNum = this.personnelIdRecord.deptNum ? this.personnelIdRecord.deptNum : this.domain.currentBusinessUnitDetail.deptNum;
         this.domain.currentBusinessUnitDetail.workShift = this.personnelIdRecord.workShift ? this.personnelIdRecord.workShift : this.domain.currentBusinessUnitDetail.workShift;
-        this.domain.currentBusinessUnitDataModified = this.personnelIdRecord.deptNum || this.personnelIdRecord.workShift ? true : false;
         this.isPersonnelIdRecordModified = true;
         this.createPersonnelRecord = false;
         this.domain.personnelIdLocked = true;

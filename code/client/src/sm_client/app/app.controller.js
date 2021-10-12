@@ -1,4 +1,4 @@
-// LINT_TAG 97CCB84E0D3337DB8F3E6D4CE9CC7868BEBEF2C26BFD2C7A5E9CE43ABCD934F5
+// LINT_TAG E3E221C0BB256A12E647D65CD09AB452BE19F631FA84CFF2D5969F1BB7BBFD1C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5551,11 +5551,12 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.RIfrmGWarehouse92 ? this.userData.menuAccessMap.RIfrmGWarehouse92.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('MDfrmWorkCenter953'),
-                                        "name":       lang.WORK_CENTER,
-                                        "url":        "app.codemaintenance.workcenter.workcenterquery",
-                                        "parentName": "app.codemaintenance.workcenter",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
+                                        "isVisible":  this.userCanViewPage('MDfrmGRiskAssessmentLevel953'),
+                                        "name":       lang.RISK_ASSESSMENT_LEVEL,
+                                        "url":        "app.mdriskassessmentlevel.mdriskassessmentlevelquery",
+                                        "parentName": "app.mdriskassessmentlevel",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953 ? this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType : "N",
+                                        "module":     "MD"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmGTaskCodes953'),
@@ -5566,12 +5567,11 @@ class AppController extends ComponentController {
                                         "module":     "MD"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('MDfrmGRiskAssessmentLevel953'),
-                                        "name":       lang.RISK_ASSESSMENT_LEVEL,
-                                        "url":        "app.mdriskassessmentlevel.mdriskassessmentlevelquery",
-                                        "parentName": "app.mdriskassessmentlevel",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953 ? this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType : "N",
-                                        "module":     "MD"
+                                        "isVisible":  this.userCanViewPage('MDfrmWorkCenter953'),
+                                        "name":       lang.WORK_CENTER,
+                                        "url":        "app.codemaintenance.workcenter.workcenterquery",
+                                        "parentName": "app.codemaintenance.workcenter",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
                                     }
                                 ]
                             }
@@ -6056,13 +6056,13 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.GENERAL,
                                 "li":   [
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('CMfrmCmEscalation1134'),
-                                    //     "name":       lang.ESCALATION,
-                                    //     "url":        "app.apqescalation.apqescalationquery",
-                                    //     "parentName": "app.apqescalation",
-                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmEscalation1134 ? this.userData.menuAccessMap.CMfrmCmEscalation1134.accessType : "N"
-                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmEscalation1134'),
+                                        "name":       lang.ESCALATION,
+                                        "url":        "app.cmescalation.cmescalationquery",
+                                        "parentName": "app.cmescalation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmEscalation1134 ? this.userData.menuAccessMap.CMfrmCmEscalation1134.accessType : "N"
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmCmTaskPlanTemplate1134'),
                                         "name":       lang.TASK_PLAN_TEMPLATE,
@@ -6091,13 +6091,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.cmtype",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmType1135 ? this.userData.menuAccessMap.CMfrmCmType1135.accessType : "N"
                                     },
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('CMfrmCmProcessReportType1135'),
-                                    //     "name":       lang.CM_PROCESS_REPORT_TYPE,
-                                    //     "url":        "app.apqprocessreporttype.apqprocessreporttypelist",
-                                    //     "parentName": "app.apqprocessreporttype",
-                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcessReportType1135 ? this.userData.menuAccessMap.CMfrmCmProcessReportType1135.accessType : "N"
-                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmProcessReportType1135'),
+                                        "name":       lang.CM_PROCESS_REPORT_TYPE,
+                                        "url":        "app.cmprocessreporttype.cmprocessreporttypelist",
+                                        "parentName": "app.cmprocessreporttype",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcessReportType1135 ? this.userData.menuAccessMap.CMfrmCmProcessReportType1135.accessType : "N"
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmCmNotificationTemplate1135'),
                                         "name":       lang.NOTIFICATION_TEMPLATE,
@@ -6400,13 +6400,13 @@ class AppController extends ComponentController {
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getRiskManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
-            if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
-                modList = modList.filter(row => row.appliesToRsk === "T");
-                this.openedModules.push("RSK");
-            } else {
-                modList = [];
-            }
+        // } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getRiskManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        //     if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
+        //         modList = modList.filter(row => row.appliesToRsk === "T");
+        //         this.openedModules.push("RSK");
+        //     } else {
+        //         modList = [];
+        //     }
         } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getShopFloorExecution(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "SFE")).length == 0) {
                 modList = modList.filter(row => row.appliesToSfe === "T");

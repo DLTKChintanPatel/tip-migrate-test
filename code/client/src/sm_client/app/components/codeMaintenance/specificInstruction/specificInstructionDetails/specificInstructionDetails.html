@@ -25,7 +25,7 @@
             <div class="col-md-2 col-sm-2">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
-                    <input type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" ng-disabled="vm.screenIsViewOnly"
+                    <input type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" ng-disabled="vm.screenIsViewOnly || vm.specificInstructionRecord.businessUnit != vm.userData.businessUnit"
                     ng-change="vm.domain.dataModified()" ng-model="vm.specificInstructionRecord.specInstOrder" class="form-control"
                     ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_global', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:3')" >
                 </div>
@@ -70,7 +70,7 @@
     </div> -->
     <div class="row">
         <div class="col-md-12 col-sm-12">
-            <button class="btn btn-md btn-primary" ng-disabled="vm.screenIsViewOnly || vm.domain.isSpecficInstructionAddToPlan" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_SEGMENT}}</button>
+            <button class="btn btn-md btn-primary" ng-disabled="vm.screenIsViewOnly || vm.domain.isSpecficInstructionAddToPlan || vm.specificInstructionRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_SEGMENT}}</button>
             <summernote class="form-control input-md" id="summernote" height="450" style="margin-bottom: 0px;" config="vm.summerNoteConfig" ng-model="vm.specificInstructionRecord.specificInstruction"></summernote>
             <attachmentbar class="dropup" settings="vm.specificInstructionAttachmentSettings" save-parent="vm.saveSpecificInstructionVisibleAttachment(attachmentGrp)"></attachmentbar>
         </div>

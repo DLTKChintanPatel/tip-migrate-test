@@ -1,4 +1,4 @@
-// LINT_TAG 9D4251167DB0EE688186A6C37452F297BC4FEA701000FE4B9ECFF9CC96DE9C1A
+// LINT_TAG 9C8B4128F0D47D68E145845A3D203C19697736247F3E968F572B795C7BB140FA
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -18,8 +18,8 @@ class CustomerMasterGeneralController extends CustomerMasterController {
         this.userData = this.dataService.getUser().getUserData();
 
         this.accessType = this.userData.menuAccessMap.MDtsGCustGeneral964.accessType;
-        this.screenViewOnly = (this.accessType != 'E' || this.domain.viewOnly || (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus === 'I'));
-
+        this.screenViewOnly = this.accessType != 'E' || this.domain.viewOnly || (this.domain.currentSelectedRecord && (this.domain.currentSelectedRecord.rstatus === 'I' || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit)));
+        
         this.agencyCodeList = [
             { "id": "D" },
             { "id": "LB" },
@@ -95,6 +95,7 @@ class CustomerMasterGeneralController extends CustomerMasterController {
             self.generalDataObj = self.domain.currentSelectedRecord;
             self.copyGeneralData = angular.copy(self.generalDataObj);
             self.domain.recordEdited = false;
+            self.screenViewOnly = self.accessType != 'E' || self.domain.viewOnly || (self.domain.currentSelectedRecord && (self.domain.currentSelectedRecord.rstatus === 'I' || (self.userData.businessUnit != self.domain.currentSelectedRecord.businessUnit)));
         });
         //     $scope.$on( 'DELETE_DATA', function ( event, arg ) {
         //         self.record = angular.copy(self.domain.currentSelectedRecord);

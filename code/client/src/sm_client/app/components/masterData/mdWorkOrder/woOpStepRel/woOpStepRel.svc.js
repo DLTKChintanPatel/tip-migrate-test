@@ -1,4 +1,4 @@
-// LINT_TAG B64FF7B94EFA77AC704A10E09EA8C947B788A549D2AE38182D998756BBAC1C10
+// LINT_TAG D9D00696A7DE3CA242158A80F3A2FFF3757CFCE4794389ED27D15C33CE106F90
 'use strict';
 
 class woOpStepRelService {
@@ -13,12 +13,16 @@ class woOpStepRelService {
     getListGridColumns(lang, planNumber) {
         let columns = [
             {
-                "alignment":    'center', //can edit
-                "dataField":    'stepOrder',
-                "dataType":     'number',
-                "caption":      lang.STEP_ORDER,
-                "allowEditing": planNumber == 0,
-                "cssClass":     planNumber != 0 ? 'readonly' : null
+                "alignment":     'center', //can edit
+                "dataField":     'stepOrder',
+                "dataType":      'number',
+                "caption":       lang.STEP_ORDER,
+                "allowEditing":  planNumber == 0,
+                "cssClass":      planNumber != 0 ? 'readonly' : null,
+                "editorOptions": {
+                    "max": 9999999999,
+                    "min": -9999999999
+                }
             },
             {
                 "alignment":    'center', //can edit
@@ -28,12 +32,16 @@ class woOpStepRelService {
                 "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
-                "alignment":    'center', //can edit
-                "dataField":    'stepOrderSub',
-                "dataType":     'number',
-                "caption":      lang.SUB_STEP_ORDER,
-                "allowEditing": planNumber == 0,
-                "cssClass":     planNumber != 0 ? 'readonly' : null
+                "alignment":     'center', //can edit
+                "dataField":     'stepOrderSub',
+                "dataType":      'number',
+                "caption":       lang.SUB_STEP_ORDER,
+                "allowEditing":  planNumber == 0,
+                "cssClass":      planNumber != 0 ? 'readonly' : null,
+                "editorOptions": {
+                    "max": 9999999999,
+                    "min": -9999999999
+                }
             },
             {
                 "alignment":     'center', //can edit
