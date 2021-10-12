@@ -16,6 +16,8 @@ import cmValidation from './cmValidation/cmValidation';
 import cmVoidRevisionReassignment from './cmVoidRevisionReassignment/cmVoidRevisionReassignment';
 import cmTypeUiConfig from './uiConfig/uiConfig';
 import cmTypeRelations from './cmTypeRelations/cmTypeRelations';
+import cmTypeNotifications from './cmTypeNotifications/cmTypeNotifications';
+import cmTypeComments from './cmTypeComments/cmTypeComments';
 
 let cmType = angular.module('app.cmType', [
     'ui.router',
@@ -26,7 +28,9 @@ let cmType = angular.module('app.cmType', [
     cmValidation.name,
     cmVoidRevisionReassignment.name,
     cmTypeUiConfig.name,
-    cmTypeRelations.name
+    cmTypeRelations.name,
+    cmTypeNotifications.name,
+    cmTypeComments.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

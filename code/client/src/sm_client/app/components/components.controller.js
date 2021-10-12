@@ -1,4 +1,4 @@
-// LINT_TAG 875AA37C85E174F3B7DE8FAD7092B12304BA44769399465FC017C5D70BD7D22F
+// LINT_TAG B7DA8724C7BDCF15188E8E1CE14B8824BD875F379E794E6C57AAEB7590EC7CB4
 /**
  * Base controller class
  */
@@ -2424,6 +2424,17 @@ class ComponentController {
             return false;
         }
         return true;
+    }
+
+    // Use this method when a menu item need to hide for Master Business Unit
+    validateUnAuthorizedMBUAccess(menuItem, errorMsg) {
+        let buIsMasterBu = this.userData.businessUnitObj.buIsMasterBu == 'T';
+        if (buIsMasterBu) {
+            let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { "data": message });
+            return false;
+        }
+        return this.validateUnAuthorizedAccess(menuItem, errorMsg);
     }
 
     //https://spin.atomicobject.com/2016/01/04/javascript-math-precision-decimals/

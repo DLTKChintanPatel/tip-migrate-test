@@ -1,4 +1,4 @@
-// LINT_TAG 6122155A6EBCF90BD3F630BD77FC5EAFEC57271136F3F3A7CB21BD9B9241224B
+// LINT_TAG 5EF3B18EDA5EABF613445D3485987C60FCCFE8219594CA9B50348A058A85564B
 'use strict';
 import $log from 'hlog';
 import CaProcessReportTypeController from '../caProcessReportType.controller';
@@ -25,12 +25,12 @@ class CaProcessReportTypeBodyAndClosingController extends CaProcessReportTypeCon
 
         this.closeTextEdit = () => {
             self.domain.currentSelectedRecord.closeTextUpdated = true;
-            this.dataModified()
+            this.dataModified();
         }; 
     
         this.pageFooterTextEdit = () => {
             self.domain.currentSelectedRecord.pageFooterTextUpdated = true;
-            this.dataModified()
+            this.dataModified();
         };
     }
 
@@ -126,10 +126,10 @@ class CaProcessReportTypeBodyAndClosingController extends CaProcessReportTypeCon
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
+        editorConfig.readOnly = 'vm.isReadOnly()';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.currentSelectedRecord.closeText ',
-            "readOnly": 'vm.domain.isScreenReadOnly',
+            "readOnly": 'vm.isReadOnly()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -149,13 +149,17 @@ class CaProcessReportTypeBodyAndClosingController extends CaProcessReportTypeCon
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
+        editorConfig.readOnly = 'vm.isReadOnly()';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.currentSelectedRecord.pageFooterText ',
-            "readOnly": 'vm.domain.isScreenReadOnly',
+            "readOnly": 'vm.isReadOnly()',
             "disabled": 'false'
         };
         return editorConfig;
+    }
+    
+    isReadOnly() {
+        return this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 
     openZoomMemo( ) {

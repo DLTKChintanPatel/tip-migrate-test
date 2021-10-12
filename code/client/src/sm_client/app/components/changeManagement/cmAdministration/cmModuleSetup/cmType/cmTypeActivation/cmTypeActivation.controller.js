@@ -1,4 +1,4 @@
-// LINT_TAG D526526B7BAF9161CF26A4C642065CCAF64B6826FBBDA2832AB7792B2B14C8DB
+// LINT_TAG 893F6136BEA8A74A2914586DFEC6A6856CCFD1088469CD183DAA6D490918ED6
 'use strict';
 
 import CmTypeController from '../cmType.controller';
@@ -43,7 +43,7 @@ class CmTypeActivationController extends CmTypeController {
             },
             {
                 "value": "supplierChangeRequest",
-                "label": this.vari[0].SUPPLIET_CHANGE_REQUEST
+                "label": this.vari[0].SUPPLIER_CHANGE_REQUEST
             }
         ];
     }

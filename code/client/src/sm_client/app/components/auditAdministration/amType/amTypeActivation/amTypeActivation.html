@@ -18,7 +18,7 @@
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
                         <input type="text" class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.typeDesc"
-                            ng-disabled="vm.isScreenReadOnly"
+                            ng-disabled="vm.domain.isScreenReadOnly"
                             ng-change="vm.dataChanged()"
                             ng-class="{'required-field': vm.element.drawRedBorder}" autocomplete="off" maxlength="40" 
                          name="none"
@@ -28,7 +28,7 @@
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER }}</label>
                         <input type="text" validate-number class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.typeOrder"
-                            ng-disabled="vm.isScreenReadOnly"
+                            ng-disabled="vm.domain.isScreenReadOnly"
                             ng-change="vm.dataChanged()"
                             ng-class="{'required-field': vm.drawRedBorder}"
                             ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_Criteria', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:2')" 
@@ -38,7 +38,7 @@
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR }}</label>
                         <input type="text" class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.typeAdmin"
-                            ng-disabled="vm.isScreenReadOnly"
+                            ng-disabled="vm.domain.isScreenReadOnly"
                             ng-change="vm.dataChanged()"
                             ng-class="{'required-field': vm.drawRedBorder}"
                          name="none" autocomplete="off" maxlength="8"
@@ -57,7 +57,7 @@
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED }}</label>
                         <input type="text" class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.revDate"
-                            ng-disabled="vm.isScreenReadOnly"
+                            ng-disabled="vm.domain.isScreenReadOnly"
                             ng-class="{'required-field': vm.drawRedBorder}" 
                             readonly
                          name="none" autocomplete="off"
@@ -67,7 +67,7 @@
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY }}</label>
                         <input type="text" class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.whoModified"
-                            ng-disabled="vm.isScreenReadOnly"
+                            ng-disabled="vm.domain.isScreenReadOnly"
                             ng-class="{'required-field': vm.drawRedBorder}" 
                             readonly
                          name="none" autocomplete="off"
@@ -77,7 +77,7 @@
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION }}</label>
                         <input type="text" class="form-control" 
                             ng-model="vm.domain.currentSelectedRecord.typeRev"
-                            ng-disabled="vm.isScreenReadOnly"
+                            ng-disabled="vm.domain.isScreenReadOnly"
                             ng-class="{'required-field': vm.drawRedBorder}"
                             readonly
                          name="none" autocomplete="off"
@@ -95,7 +95,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -108,7 +108,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -121,7 +121,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -134,7 +134,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -158,7 +158,7 @@
                         <input type="text" validate-number class="form-control" 
                             ng-model="vm.domain.currentSelectedRecord.freqNumber"
                             ng-change="vm.dataChanged()"
-                            ng-disabled="vm.isScreenReadOnly"
+                            ng-disabled="vm.domain.isScreenReadOnly"
                             ng-class="{'required-field': vm.drawRedBorder}"
                             min="0"
                             ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_FREQUENCY, 'Audit_Frequency', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:12')"
@@ -169,7 +169,7 @@
                         <select class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.freqType"
                             ng-change="vm.dataChanged()"
-                            ng-disabled="vm.isScreenReadOnly"
+                            ng-disabled="vm.domain.isScreenReadOnly"
                             ng-focus="vm.helpModalListener(vm.vari[0].FREQUENCY_TYPE, 'Frequency_Type', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:13')" 
                         >
                             <option ng-repeat="select in vm.frequencyTypeList"value="{{select}}">{{select}}</option>
@@ -180,7 +180,7 @@
                         <select class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.schedDateRelTo"
                             ng-change="vm.dataChanged()"
-                            ng-disabled="vm.isScreenReadOnly"
+                            ng-disabled="vm.domain.isScreenReadOnly"
                             ng-focus="vm.helpModalListener(vm.vari[0].NEXT_SCHEDULED_DATE_IS_BASED_OFF_TODAY_OR_CURRENT_DUE_DATE, 'Next_Scheduled_Date', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:14')" 
                         >
                             <option value="T">T</option>
@@ -190,7 +190,7 @@
                     <div class="col-sm-3">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -213,7 +213,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -226,7 +226,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -239,7 +239,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -252,7 +252,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -265,7 +265,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -285,9 +285,9 @@
                 <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                 <input type="text" class="form-control"
                     ng-model="vm.domain.currentSelectedRecord.amTypeExt.notiTempltAssigned" ng-change="vm.dataModified()"
-                    ng-disabled="vm.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
+                    ng-disabled="vm.domain.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
                 <span ng-click="vm.openNotificationTemplateFindForm('notiTempltAssigned')"
-                    ng-hide="vm.isScreenReadOnly"
+                    ng-hide="vm.domain.isScreenReadOnly"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>

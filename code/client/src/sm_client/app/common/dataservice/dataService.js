@@ -1,4 +1,4 @@
-// LINT_TAG 31CB04DC5029A6CDD199EB90D14A6FB97751ADE48EE5EAF3F71B63CD6E5BB254
+// LINT_TAG 61C2C5BDBD956120A28A1EAE27FCBC384F2699B69712F83E3E9452D413145A5A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6034,6 +6034,10 @@ class DataService {
         return this.doPut('rsk/getRskTypeCaRelation', params);
     }
 
+    getCmTypeCaRelation(params) {
+        return this.doPut('cm/getCmTypeCaRelation', params);
+    }
+
     findBinLocList(params) {
         return this.doPut('find/binLocationList', params);
     }
@@ -10128,6 +10132,10 @@ class DataService {
         return this.doPut('apq/getApqActionHistoryList', params);
     }
 
+    getRskActionHistoryList(params) {
+        return this.doPut('rsk/getRskActionHistoryList', params);
+    }
+
     getApqProcessReportTypeList(params) {
         return this.doPut('apq/getApqProcessReportTypeList', params);
     }
@@ -10146,6 +10154,10 @@ class DataService {
 
     reassignApqRecord(params) {
         return this.doPut('apq/reassignApqRecord', params);
+    }
+
+    reassignRskRecord (params) {
+        return this.doPut('rsk/reassignRskRecord', params);
     }
 
     getFmeApprovalsList(params) {
@@ -10678,7 +10690,7 @@ class DataService {
     }
 
     getSavedCustomElementData(params) {
-        return this.doPut('generic/dataCapture/getSavedDataa', params);
+        return this.doPut('generic/dataCapture/getSavedData', params);
     }
 
     saveCustomElementDataForCm(params) {
@@ -10771,6 +10783,42 @@ class DataService {
 
     saveCmTaskPlans(params) {
         return this.doPut('cm/saveCmTaskPlans', params);
+    }
+
+    getCmApprovalsList(params) {
+        return this.doPut("cm/getCmApprovalsList", params);
+    }
+
+    createOrUpdateCmApproval(params) {
+        return this.doPut("cm/createOrUpdateCmApproval", params);
+    }
+
+    saveCmApprovalList(params) {
+        return this.doPut("cm/saveCmApprovalList", params);
+    }
+
+    updateCmApprovalCommentsAndAttach(params) {
+        return this.doPut('cm/updateCmApprovalCommentsAndAttach', params);
+    }
+
+    saveCustomElementDataForTraceableConfig(params) {
+        return this.doPut('tc/dataCapture/saveData', params);
+    }
+
+    getSavedCustomElementDataForTraceableConfig(params) {
+        return this.doPut('tc/dataCapture/getSavedData', params);
+    }
+
+    getCmSubscriptionList(params) {
+        return this.doPut('subscription/getCmSubscriptionList', params);
+    }
+
+    updateSaveCmSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveCmSubscriptionRelation', params);
+    }
+
+    deleteCmSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteCmSubscriptionRelation', params);
     }
 
     static factory($q, $http, restService) {

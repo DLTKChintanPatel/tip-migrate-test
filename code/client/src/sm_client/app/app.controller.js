@@ -1,4 +1,4 @@
-// LINT_TAG F6DC351C8FAE1F68B7D5A7B9426C55327703D50FA9F879E2540F309E5D373570
+// LINT_TAG E3E221C0BB256A12E647D65CD09AB452BE19F631FA84CFF2D5969F1BB7BBFD1C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2798,7 +2798,7 @@ class AppController extends ComponentController {
                                 "module":     "RI"
                             },
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmRiRecord70'),
+                                "isVisible":  this.userCanViewPage('RIfrmRiRecord70') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                 "name":       lang.RECEIVING_INSPECTION_MAINTENANCE,
                                 "url":        "app.rimaintenance.rimaintenancelist",
                                 "parentName": "app.rimaintenance",
@@ -5558,11 +5558,12 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.RIfrmGWarehouse92 ? this.userData.menuAccessMap.RIfrmGWarehouse92.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('MDfrmWorkCenter953'),
-                                        "name":       lang.WORK_CENTER,
-                                        "url":        "app.codemaintenance.workcenter.workcenterquery",
-                                        "parentName": "app.codemaintenance.workcenter",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
+                                        "isVisible":  this.userCanViewPage('MDfrmGRiskAssessmentLevel953'),
+                                        "name":       lang.RISK_ASSESSMENT_LEVEL,
+                                        "url":        "app.mdriskassessmentlevel.mdriskassessmentlevelquery",
+                                        "parentName": "app.mdriskassessmentlevel",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953 ? this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType : "N",
+                                        "module":     "MD"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmGTaskCodes953'),
@@ -5573,12 +5574,11 @@ class AppController extends ComponentController {
                                         "module":     "MD"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('MDfrmGRiskAssessmentLevel953'),
-                                        "name":       lang.RISK_ASSESSMENT_LEVEL,
-                                        "url":        "app.mdriskassessmentlevel.mdriskassessmentlevelquery",
-                                        "parentName": "app.mdriskassessmentlevel",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953 ? this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType : "N",
-                                        "module":     "MD"
+                                        "isVisible":  this.userCanViewPage('MDfrmWorkCenter953'),
+                                        "name":       lang.WORK_CENTER,
+                                        "url":        "app.codemaintenance.workcenter.workcenterquery",
+                                        "parentName": "app.codemaintenance.workcenter",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
                                     }
                                 ]
                             }
@@ -6407,13 +6407,13 @@ class AppController extends ComponentController {
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getRiskManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
-            if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
-                modList = modList.filter(row => row.appliesToRsk === "T");
-                this.openedModules.push("RSK");
-            } else {
-                modList = [];
-            }
+        // } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getRiskManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        //     if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
+        //         modList = modList.filter(row => row.appliesToRsk === "T");
+        //         this.openedModules.push("RSK");
+        //     } else {
+        //         modList = [];
+        //     }
         } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getShopFloorExecution(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "SFE")).length == 0) {
                 modList = modList.filter(row => row.appliesToSfe === "T");

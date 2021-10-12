@@ -1988,6 +1988,14 @@ class Enums {
         this.CM_TASK_CODE_GRID_CONTAINER = "cmTaskCodeGridContainer";
         this.CM_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "cmTaskPlanTemplateUpperGridContainer";
         this.CM_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "cmTaskPlanTemplateLowerGridContainer";
+
+        // CM Approvals
+        this.CM_APPROVALS_GRID_CONTAINER = "cmApprovalsGridContainer";
+        this.CM_APPROVALS_GRID_GENERIC_NAME = "cmApprovalsGridGenericName";
+        
+	//CM Subscription Grid
+        this.CM_SUBSCRIPTION_GRID_CONTAINER = "cmSubscriptionGridContainer";
+        this.CM_SUBSCRIPTION_GRID_GENERIC_NAME = "cmSubscriptionGridGenericName";
     }
 }
 

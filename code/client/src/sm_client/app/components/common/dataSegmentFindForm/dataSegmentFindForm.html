@@ -88,6 +88,10 @@
                                         <div id="appliesToFME" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromFME'}}" ng-model="vm.appliesToFME"></div>
                                         <label ng-attr-title="{{vm.vari[0].FAILURE_MODE_EFFECTS}}">{{vm.vari[0].FME_MODULE}}</label>
                                     </div>
+                                    <div class="col-sm-3 col-md-3">
+                                        <div id="appliesToSN" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromSN'}}" ng-model="vm.appliesToSN"></div>
+                                        <label ng-attr-title="{{vm.vari[0].SERIALIZED_TEST_AND_INSPECTION}}">{{vm.vari[0].SN_MODULE}}</label>
+                                    </div>
                                 </div>
                                 <hr style="background: #ddd; height: 1.5px; margin: 5px 0;">
                                 <div class="row">
