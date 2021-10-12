@@ -297,6 +297,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         personnel.setReceiveFmeEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_FME_EMAIL")));
         personnel.setReceiveRskEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_RSK_EMAIL")));
         personnel.setReceiveCmEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_CM_EMAIL")));
+        personnel.setReceiveApqEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_APQ_EMAIL")));
         populateDefaultValuesForPersonnel(personnel, agentInfo);
         populateSecurityGroup(userInfo, personnel, securityGrpNameAndDnMap);
         return personnel;
@@ -389,6 +390,9 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         }
         if (isNullorEmpty(stgPersonnel.getReceiveCmEmail())) {
             stgPersonnel.setReceiveCmEmail("F");
+        }
+        if (isNullorEmpty(stgPersonnel.getReceiveApqEmail())) {
+            stgPersonnel.setReceiveApqEmail("F");
         }
 
         stgPersonnel.setDfltBusinessUnit(agentInfo.getBusinessUnit());

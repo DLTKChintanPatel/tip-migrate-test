@@ -1,4 +1,4 @@
-// LINT_TAG 68185831E2BA324173BF72AE76D1EFDEA058688884DE986BF45561AE23E72939
+// LINT_TAG 4499509020B1B7B09A152BA4A10024AF44E2107EA4F359A466575B32A9E8B79C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -733,7 +733,8 @@ public class TestInspectService {
 
     public SnProcReportTypeListDTO getSnRptTypeList() {
         SnProcReportTypeListDTO response = new SnProcReportTypeListDTO();
-        List<SnDevHistRpt> snRptTypeList = snDevHistRptDAO.getSnProcessReportTypeList(userInfo.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<SnDevHistRpt> snRptTypeList = snDevHistRptDAO.getSnProcessReportTypeList(businessUnits);
         response.setReportTypeList(snRptTypeList);
         return response;
     }

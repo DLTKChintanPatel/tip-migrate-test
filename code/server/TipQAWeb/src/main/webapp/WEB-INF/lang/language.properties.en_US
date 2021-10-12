@@ -11203,3 +11203,5 @@ OPEN_CRITERIA=Open Criteria
 SUPPLIER_CHANGE_REQUEST = Supplier Change Request
 RSK_REASSIGNED_TO=RSK record has been reassigned to
 CM_REASSIGNED_TO = CM record has been reassigned to
+CM_PROCESS_REPORT_NOT_FOUND = The CM Process Report Type Record was not found.
+DUPLICATE_CM_PROCESS_REPORT = A duplicate CM Process Report Type already exists. Please re-enter.
