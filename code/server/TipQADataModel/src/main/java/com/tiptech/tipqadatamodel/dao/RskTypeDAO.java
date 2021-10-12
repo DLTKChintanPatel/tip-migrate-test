@@ -1,4 +1,4 @@
-// LINT_TAG 33E8CAB9311DC85088D1588585FF215679CD306C6E4D4F9729146D2AF02E263B
+// LINT_TAG 47D503503879E9E67B26F1C2FA10A7D3BB6BA65622C6802A6362207021C8DF5B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
@@ -302,10 +302,10 @@ public class RskTypeDAO extends BaseDAO {
         return querySingle(RskTypePotAreaOfImpact.class, conditions);
     }
 
-    public List<RskType> getRskTypeList(List<String> rskTypes, String businessUnit) {
+    public List<RskType> getRskTypeList(List<String> rskTypes, List<String> businessUnits) {
         if (!rskTypes.isEmpty()) {
             List<QueryCondition> conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
             conditions.add(new QueryCondition(ConditionType.IN, "type", rskTypes));
             return queryList(RskType.class, conditions);
         } else {
