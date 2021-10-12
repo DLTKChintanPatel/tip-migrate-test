@@ -1,4 +1,4 @@
-// LINT_TAG F0D42BF4D2EBF6EEA1D716F1B281970D5684F41D3CE0C3829CEC3318A822C1DE
+// LINT_TAG 644248939CFC6DBD942E0D9DC5B7875CE52D0DB132A332BAE8EA861DB25BA50A
 'use strict';
 import $log from 'hlog';
 
@@ -39,6 +39,10 @@ class caCauseCorrectiveActionService {
             }
         ];
         return columns;
+    }
+
+    saveTaskPlans ( request ) {
+        return this.dataService.saveTaskPlans( request ).then( result => result.data );
     }
 
     static factory(dataService) {

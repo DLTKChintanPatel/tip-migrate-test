@@ -1,4 +1,4 @@
-// LINT_TAG BE1AE7F68FDB8BBDC761BA79C7F04109FBB0CD354852C6AF6D5F259C3251A719
+// LINT_TAG 6CE2693C8D43E69EB7B7BD0F9E2DAC416B92058D33FCD6646FD3592B911BCFA5
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -288,14 +288,6 @@ class ApqListController extends AdvProductQualityController {
                 dataGrid.selectRows( this.domain.selectedApqListRow, preserve );
             }
             this.scrollToSelectedListRow(dataGrid, this.domain.currentApqRecordIndex);
-        }
-    }
-
-    scrollToSelectedListRow(dataGrid, rowIndex) {
-        if (rowIndex >= 0) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor(rowIndex / pgSize);
-            dataGrid.pageIndex(pageIndex);
         }
     }
 
