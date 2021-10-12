@@ -1,4 +1,4 @@
-// LINT_TAG E216816C714D056E3B1889AAE6246A7A0AF31CEEBE2E8EAE9EC3EE08A85A9C89
+// LINT_TAG 3533EBCD178461F9A486BCCDFDF0059D0677B8BF4AA918A3710111F40776E72
 'use strict';
 
 import ComponentController from '../../../components.controller';
@@ -15,7 +15,6 @@ class ConsumableItemController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.domain.userHasEditAccess = this.getEditAccess();
-        this.getAssetCategoryList();
 
         this.scope.$on('tip:logout', (event) => {
             this.removeOrAddListeners(false);
@@ -109,21 +108,6 @@ class ConsumableItemController extends ComponentController {
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         this.scope.$broadcast('RECORD_CHANGED');
-    }
-
-    getAssetCategoryList() {
-        if (!this.domain.assetCategoryList) {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.consumableItemService.listAssetCategory(params).then(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.assetCategoryList = data.gtCategoryList ? data.gtCategoryList : [];
-                }
-            });
-        }
     }
 
     deleteRecord() {

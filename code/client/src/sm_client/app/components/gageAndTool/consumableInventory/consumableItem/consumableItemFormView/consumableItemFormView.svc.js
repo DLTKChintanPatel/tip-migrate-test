@@ -1,4 +1,4 @@
-// LINT_TAG 64B5E89073F856248B2CDA323F3CB22013BCBEE14D54F4770C43D32E7A365CDF
+// LINT_TAG 59558B47941FFBB5F0772E1A9CF4B0F415404F9004CE341E133B97E5690DAA4C
 'use strict';
 
 class ConsumableItemFormViewService {
@@ -8,6 +8,10 @@ class ConsumableItemFormViewService {
 
     saveOrUpdateConsumableItem(params) {
         return this.dataService.saveOrUpdateConsumableItem(params).then(result => result.data);
+    }
+
+    listAssetCategory(params) {
+        return this.dataService.listAssetCategory(params).then(result => result.data);
     }
 
     getMemoText(params) {

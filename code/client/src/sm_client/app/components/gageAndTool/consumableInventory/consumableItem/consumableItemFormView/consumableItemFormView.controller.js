@@ -1,4 +1,4 @@
-// LINT_TAG C958B0807E36398CE186F1302C48105BFC0DADE927F79A5DE0A9495A85AC50F2
+// LINT_TAG 3FDB05E01D329A383714E0AB101A665457E7C2166401A4ABE7F7150B40BF1272
 'use strict';
 
 import ConsumableItemController from '../consumableItem.controller';
@@ -8,6 +8,7 @@ class ConsumableItemFormViewController extends ConsumableItemController {
     constructor(dataService, consumableItemDomain, consumableItemFormViewService, $state, $q, $scope, $timeout, messageDialogBoxService) {
         super("consumableitemformview", dataService, consumableItemDomain, consumableItemFormViewService, $state, $q, $scope, $timeout, messageDialogBoxService);
         let self = this;
+        this.consumableItemFormViewService = consumableItemFormViewService;
         if (this.domain.newRecord) {
             this.record = {};
         } else if (this.domain.currentSelectedRecord) {
@@ -15,21 +16,25 @@ class ConsumableItemFormViewController extends ConsumableItemController {
         } else {
             this.record = null;
         }
-        this.loadComments();
-        this.initializeAttachmentBar();
+        this.activateAttachmentAndComments();
         this.makeCategoryListForDropDown();
 
         $scope.$on('CREATE_DATA', (event, arg) => {
             self.record = {};
+            self.activateAttachmentAndComments();
         });
         $scope.$on('SAVE_DATA', (event, arg) => {
             self.validateAndSaveData();
         });
         $scope.$on('RECORD_CHANGED', (event, arg) => {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-            self.loadComments();
-            self.initializeAttachmentBar();
+            self.activateAttachmentAndComments();
         });
+    }
+
+    activateAttachmentAndComments() {
+        this.loadComments();
+        this.initializeAttachmentBar();
     }
 
     canEdit() {
@@ -61,14 +66,34 @@ class ConsumableItemFormViewController extends ConsumableItemController {
     }
 
     makeCategoryListForDropDown() {
-        if (this.domain.assetCategoryList) {
-            this.categoryList = angular.copy(this.domain.assetCategoryList).map(item => ({
-                "id":   item.category,
-                "name": item.category + (item.categoryDesc ? (' - ' + item.categoryDesc) : '')
-            }))
-                .sort((item1, item2) => item1.name < item2.name);
+        this.getAssetCategoryList().then(() => {
+            if (this.domain.assetCategoryList) {
+                this.categoryList = angular.copy(this.domain.assetCategoryList).map(item => ({
+                    "id":   item.category,
+                    "name": item.category + (item.categoryDesc ? (' - ' + item.categoryDesc) : '')
+                }))
+                    .sort((item1, item2) => item1.name < item2.name);
+            } else {
+                this.categoryList = [];
+            }
+        });
+    }
+
+    getAssetCategoryList() {
+        if (!this.domain.assetCategoryList) {
+            let params = {
+                "status":       "A",
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.consumableItemFormViewService.listAssetCategory(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.assetCategoryList = data.gtCategoryList ? data.gtCategoryList : [];
+                }
+            });
         } else {
-            this.categoryList = [];
+            return Promise.resolve();
         }
     }
 
@@ -117,12 +142,12 @@ class ConsumableItemFormViewController extends ConsumableItemController {
     }
 
     loadComments() {
-        if (this.domain.currentSelectedRecord) {
+        if (this.record) {
             let params = {
                 "moduleType":   "GT",
                 "rStatus":      "A",
-                "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "mtsn":         this.record.commentsMtsn,
+                "businessUnit": this.record.businessUnit
             };
             if (!this.isNullOrEmpty(params.mtsn)) {
                 this.consumableItemService.getMemoText(params).then(data => {

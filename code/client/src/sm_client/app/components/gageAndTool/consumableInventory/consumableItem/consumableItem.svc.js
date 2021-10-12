@@ -1,13 +1,9 @@
-// LINT_TAG 9A256CFF6656E3862DE755FF75014B38CE05F214FC14048D106813338840F4CD
+// LINT_TAG 611F119B08924A29BF063799C944919B7F927FF7F528CB3F4C4CC4B2D9CD488E
 'use strict';
 
 class ConsumableItemService {
     constructor (dataService) {
         this.dataService = dataService;
-    }
-
-    listAssetCategory(params) {
-        return this.dataService.listAssetCategory(params).then(result => result.data);
     }
 
     saveOrUpdateConsumableItem(params) {

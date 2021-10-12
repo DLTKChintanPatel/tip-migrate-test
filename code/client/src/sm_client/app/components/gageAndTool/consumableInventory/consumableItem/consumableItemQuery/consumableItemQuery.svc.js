@@ -1,4 +1,4 @@
-// LINT_TAG 2DEA2249E9C14C8277CDD514EF8C02FF42DDBED0B99E184FE544BAC9A006E4A7
+// LINT_TAG D99164DA4C8348764C4D1BEBF6F7BF195520715391868CB4E790E45D5A0278A3
 'use strict';
 
 class ConsumableItemQueryService {
@@ -10,8 +10,8 @@ class ConsumableItemQueryService {
         return this.dataService.getConsumableItemList(params).then(result => result.data);
     }
 
-    listAssetCategory(params) {
-        return this.dataService.listAssetCategory(params).then(result => result.data);
+    saveOrUpdateConsumableItem(params) {
+        return this.dataService.saveOrUpdateConsumableItem(params).then(result => result.data);
     }
 
     static factory(dataService) {

@@ -1,4 +1,4 @@
-// LINT_TAG BEBCEF4BD614CB403A78E675AC19A66685569FB3AE6E2DAE95B45650B5AE0441
+// LINT_TAG 1CD156D1603FB84F0F30D8BFF4DC4E3D1AE0E5954A49FFA2796EB384408FFEDF
 'use strict';
 
 import $log from 'hlog';
@@ -36,13 +36,6 @@ class ConsumableItemFindFormController {
         this.consumableItemListGridData = [];
         this.findForm = {};
         this.consumableItemRowData = {};
-    }
-
-    isNullOrEmpty(field) {
-        if (field == '' || field == null || field == 0) {
-            return true;
-        }
-        return false;
     }
 
     findConsumableItem() {
