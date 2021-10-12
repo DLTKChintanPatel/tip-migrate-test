@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 10/08/2021
+       date: 10/12/2021
    versions: 10.0.0.16
       issue: TWJ-5830
        desc: Add new column CM_ENG_CHNG_REQ_REL_PK in CM_CUSTOM_DATA table
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm211008c'
+select @filename = 'm211012d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -27,10 +27,10 @@ Begin
 	-- ----------------------------------------------------------------------
 
     SET @ex = dbo.columnExists('CM_CUSTOM_DATA', 'CM_ENG_CHNG_REQ_REL_PK');
-	IF @ex < 1
-	BEGIN
-		ALTER TABLE CM_CUSTOM_DATA ADD CM_ENG_CHNG_REQ_REL_PK NUMERIC(10, 0) NULL;
-	END;
+    IF @ex < 1
+    BEGIN
+      ALTER TABLE CM_CUSTOM_DATA ADD CM_ENG_CHNG_REQ_REL_PK NUMERIC(10, 0) NULL;
+    END;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
