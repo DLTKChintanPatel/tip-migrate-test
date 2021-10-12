@@ -397,6 +397,11 @@ public class ApprovalGroupService {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;
+                case APQ:
+                    if ( "T".equals( acidsRec.getReceiveApqEmail() ) ) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
                 default:
                     throw new IllegalStateException( "Unsupported module name :" + moduleName.toString() );
 
@@ -581,7 +586,7 @@ public class ApprovalGroupService {
                 result = loginIdObj.getReceiveGtEmail();
                 break;
             case "APQ":
-                result = "T";
+                result = loginIdObj.getReceiveApqEmail();
                 break;
             case "RSK":
                 result = loginIdObj.getReceiveRskEmail();
