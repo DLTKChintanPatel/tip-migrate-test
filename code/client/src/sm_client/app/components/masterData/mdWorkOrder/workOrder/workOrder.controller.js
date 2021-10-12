@@ -1,4 +1,4 @@
-// LINT_TAG CE71D71F013315BF4A8EF2F0CCEEAE050484014BAE5A88A3CE1C62FD0734F354
+// LINT_TAG 4A4A03C3CA1351F5C4CB18BD52882E1EA13F49DC716C702E9FB389DBF1752885
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -293,7 +293,7 @@ class WorkOrderController extends MasterDataController {
     }
 
     checkViewOnlyState() {
-        this.viewOnlyState = this.domain.screenIsViewOnly;
+        this.viewOnlyState = this.domain.screenIsViewOnly || (this.workOrderData && this.workOrderData.businessUnit != this.userData.businessUnit);
         if (!this.domain.active && !this.domain.newRecord) {
             this.viewOnlyState = true;
         }

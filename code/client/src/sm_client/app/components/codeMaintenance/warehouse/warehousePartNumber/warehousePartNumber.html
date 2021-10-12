@@ -13,7 +13,7 @@
                 </div>
             </div>
             <div class="col-md-2">
-                <button class="btn btn-primary" ng-click="vm.openMassUpdateModal()" ng-disabled="this.readOnly">
+                <button class="btn btn-primary" ng-click="vm.openMassUpdateModal()" ng-disabled="vm.isReadOnly()">
                     {{vm.vari[0].MASS_UPDATE}}
                 </button>
             </div>
@@ -23,17 +23,17 @@
                     <div class="row equal-margin">
                         <div class="col-sm-4">
                             <label>
-                                <input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="E" 
+                                <input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="E" ng-disabled="vm.isReadOnly()"
                                 ng-focus="vm.helpModalListener(vm.vari[0].ENGINEERING, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:1')" /> {{vm.vari[0].ENGINEERING }}</label>
                         </div>
                         <div class="col-sm-4">
                             <label>
-                                <input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="M" 
+                                <input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="M" ng-disabled="vm.isReadOnly()"
                                 ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:2')" /> {{vm.vari[0].MANUFACTURING }}</label>
                         </div>
                         <div class="col-sm-4">
                             <label>
-                                <input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="R" 
+                                <input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="R" ng-disabled="vm.isReadOnly()"
                                 ng-focus="vm.helpModalListener(vm.vari[0].REPAIR, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:3')" /> {{vm.vari[0].REPAIR }}</label>
                         </div>
                     </div>
