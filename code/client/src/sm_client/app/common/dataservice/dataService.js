@@ -10865,6 +10865,10 @@ class DataService {
         return this.doPut('cm/voidCmDocument', params);
     }
 
+    reverseCmRecord(params) {
+        return this.doPut('cm/reverseCmRecord', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
