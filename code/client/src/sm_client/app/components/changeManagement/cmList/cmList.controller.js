@@ -1,4 +1,4 @@
-// LINT_TAG BCF1423DF762F4BBA96E9FA7DB9D98CAE4F20FD9089AB4CD49EB648AC1FF57A8
+// LINT_TAG 4F5898F79DB71D1652C079B099A554487F295B0745C43DE433D43A80791C857F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,7 +25,6 @@ class CmListController extends ChangeManagementController {
         this.mapSource = null;
         this.filter = null;
         this.sortOptions = null;
-        // this.domain.setProcessEnabled(false);
 
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
 
@@ -92,7 +91,7 @@ class CmListController extends ChangeManagementController {
 
         $scope.$on(this.BROADCAST_MESSAGES.CM_RECORD_CHANGED, () => {
             self.changeSelectedRow(false);
-            // this.subscribeForRecordLockNotification();
+            this.subscribeForRecordLockNotification();
         });
 
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.domain.selectedCmListRow) {
@@ -201,7 +200,7 @@ class CmListController extends ChangeManagementController {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    // self.getDataAndGo(e.data);
+                    self.getDataAndGo(e.data);
                 } else {
                     self.setCurrentRecord(e.data);
                 }
@@ -283,35 +282,35 @@ class CmListController extends ChangeManagementController {
     }
 
     getDataAndGo(record) {
-        // this.getCmData(record).then(data => {
-        //     $log.info('Received Selected Row Data: ', data);
-        //     if (data.message) {
-        //         this.showWarningMessage(data.message);
-        //     } else if (data) {
-        //         this.domain.currentCmRecordIndex = this.domain.currentGridResults.indexOf(record);
-        //         this.domain.selectedCmListRow = this.domain.currentGridResults[this.domain.currentCmRecordIndex];
-        //         this.setCmDataInScreen(data);
-        //         this.navigateToIdentification();
-        //     }
-        // });
+        this.getCmData(record).then(data => {
+            $log.info('Received Selected Row Data: ', data);
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else if (data) {
+                this.domain.currentCmRecordIndex = this.domain.currentGridResults.indexOf(record);
+                this.domain.selectedCmListRow = this.domain.currentGridResults[this.domain.currentCmRecordIndex];
+                this.setCmDataInScreen(data);
+                this.navigateToIdentification();
+            }
+        });
     }
 
     loadCmList(params) {
         this.domain.currentCmRecordIndex = 0;
         this.domain.query = params;
         params.showDetail = this.queryArg.addCol.showDetail.val;
-        this.dataService.queryCmList(params).then(data => {
+        this.cmListService.queryCmList(params).then(data => {
             $log.info('loadCmList Received: ', data);
-            if (data.data.message) {
-                this.showWarningMessage(data.data.message);
+            if (data.message) {
+                this.showWarningMessage(data.message);
             } else {
                 this.pivotGridConfig = {};
                 this.loadPivotGrid = false;
                 this.clearGridSelection();
                 this.clearSortAndFilter();
 
-                $log.info("loadCmList.messageType: " + data.data.messageType);
-                this.domain.originalCmGridData = data.data.cmResultDTOList ? data.data.cmResultDTOList : [];
+                $log.info("loadCmList.messageType: " + data.messageType);
+                this.domain.originalCmGridData = data.cmResultDTOList ? data.cmResultDTOList : [];
 
                 this.buildAdditionalGridColumns(this);
                 this.createMapSource();
@@ -319,10 +318,10 @@ class CmListController extends ChangeManagementController {
                 this.domain.setHeaderInfo(this.domain.selectedCmListRow);
 
                 if (this.domain.originalCmGridData.length == 1 && params.previewQuery != true) {
-                    // this.domain.currentGridResults = angular.copy(this.domain.originalCmGridData);
-                    // this.domain.currentCmRecordIndex = 0;
-                    // this.domain.selectedCmListRow = this.domain.originalCmGridData[0];
-                    // this.getDataAndGo(this.domain.selectedCmListRow);
+                    this.domain.currentGridResults = angular.copy(this.domain.originalCmGridData);
+                    this.domain.currentCmRecordIndex = 0;
+                    this.domain.selectedCmListRow = this.domain.originalCmGridData[0];
+                    this.getDataAndGo(this.domain.selectedCmListRow);
                 }
 
                 this.timeout(() => {
@@ -364,17 +363,13 @@ class CmListController extends ChangeManagementController {
     addOrRemoveDetailColumns(self) {
         let dataGrid = getGridInstance(self.cmListGridContainer);
         let columns = self.cmListService.getListGridColumns(self.vari[0]);
-
         if (this.domain.showDetail) {
             columns = columns.concat(self.cmListService.getDetailColumns(self.vari[0]));
         }
 
         let state = dataGrid.state();
-
         dataGrid.option("columns", columns);
-
         dataGrid.state(state);
-
         dataGrid.refresh();
     }
 }
