@@ -10857,6 +10857,14 @@ class DataService {
         return this.doPut('cm/getCmTypeListForEscCm', params);
     }
 
+    getCmVoidList(params) {
+        return this.doPut('cm/getCmVoidList', params);
+    }
+
+    voidCm(params) {
+        return this.doPut('cm/voidCmDocument', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

@@ -6071,13 +6071,13 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmTaskPlanTemplate1134 ? this.userData.menuAccessMap.CMfrmCmTaskPlanTemplate1134.accessType : "N",
                                         "module":     "CM"
                                     },
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('CMfrmVoidCm1134'),
-                                    //     "name":       lang.VOID_CM,
-                                    //     "url":        "app.apqvoid.apqvoidquery",
-                                    //     "parentName": "app.apqvoid",
-                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmVoidCm1134 ? this.userData.menuAccessMap.CMfrmVoidCm1134.accessType : "N"
-                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmVoidCm1134'),
+                                        "name":       lang.VOID_CM,
+                                        "url":        "app.cmvoid.cmvoidquery",
+                                        "parentName": "app.cmvoid",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmVoidCm1134 ? this.userData.menuAccessMap.CMfrmVoidCm1134.accessType : "N"
+                                    },
 
                                 ]
                             },

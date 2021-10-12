@@ -1839,6 +1839,10 @@ class Enums {
         this.CM_TYPE_LIST_GRID_CONTAINER = 'cmTypeListGridContainer';
         this.CM_TYPE_LIST_GRID_GENERIC_NAME = 'cmTypeListGridGenericName';
 
+        // CM Void Grid
+        this.CM_VOID_LIST_GRID_CONTAINER = 'cmVoidGridContainer';
+        this.CM_VOID_LIST_GENERIC_NAME =  "cmVoidListGenericName";
+
         //RSK LIST
         this.RSK_PRODUCT_QUALITY_LIST_GRID_CONTAINER = 'rskProductQualityListGridContainer';
         this.RSK_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME = 'rskProductQualityListGridGenericName';
