@@ -1,4 +1,4 @@
-// LINT_TAG 1AB81E5E8F2F40A1BD2F6C157C264F084C30218BADDD0064B0AC6F268B64390E
+// LINT_TAG C7EA5DA3BCE19AE708DB1142B940F27D0A9F426ABFFC3073CC336AA75AB18677
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -80,9 +80,9 @@ class MotdQueryController extends MotdController {
             "appliesToSfe":    this.convertBooleanQueryDataToString("appliesToSfe"),
             "appliesToApq":    this.convertBooleanQueryDataToString("appliesToApq"),
             "appliesToRsk":    this.convertBooleanQueryDataToString("appliesToRsk"),
-            "dmvUnrestricted": this.convertBooleanQueryDataToString("dmvUnrestricted"),
+            "appliesToFme":    this.convertBooleanQueryDataToString("appliesToFme"),
             "appliesToCm":     this.convertBooleanQueryDataToString("appliesToCm"),
-            "appliesToFme":    this.domain.queryData.appliesToFme == null ? null : (this.domain.queryData.appliesToFme ? 'T' : 'F'),
+            "dmvUnrestricted": this.convertBooleanQueryDataToString("dmvUnrestricted"),
             "businessUnit":    this.userData.businessUnit
         };
 
