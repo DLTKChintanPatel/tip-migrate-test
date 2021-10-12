@@ -1,4 +1,4 @@
-// LINT_TAG 6E41174D8EA72AFF782699B27D26BFAA6AD094FFD4165349677CD98F9D6BD52A
+// LINT_TAG 1D772F320B62A9C2DFECD0D7868CFE094F644CEA780A3B81F3912ED78707629
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -218,6 +218,7 @@ import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmT
 import changeManagement from './changeManagement/changeManagement';
 import events from './codeMaintenance/events/events';
 import consumableItem from './gageAndTool/consumableInventory/consumableItem/consumableItem';
+import consumableInventory from './gageAndTool/consumableInventory/consumableInventory/consumableInventory';
 
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
@@ -439,6 +440,7 @@ export default angular.module('app.components', [
     cmType.name,
     changeManagement.name,
     events.name,
-    consumableItem.name
+    consumableItem.name,
+    consumableInventory.name
 ])
     .controller('ComponentController', ComponentController);

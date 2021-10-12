@@ -1,4 +1,4 @@
-// LINT_TAG 107ADD8AA188D64DE2D07011C490F5776E64940F76C4829CC03EDC097EC5A272
+// LINT_TAG A1912FE837CD0996F7A1FF3B22B9FB8FD746E09D6D90C87F8BE88358F3F7BFCD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4578,13 +4578,22 @@ class AppController extends ComponentController {
                 "name": lang.CONSUMABLE_INVENTORY,
                 "li":   [
                     {
-                        "isVisible":    this.userCanViewPageForGt('GTfrmConsumableItem1151'),
+                        "isVisible":    this.userCanViewPageForGt('GTfrmConsumableItem1150'),
                         "name":         lang.CONSUMABLE_ITEM,
                         "url":          "app.consumableitem.consumableitemquery",
                         "parentName":   "app.consumableitem",
-                        "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmConsumableItem1151 ? this.userData.gtData.gtAccessMap.GTfrmConsumableItem1151.accessType : "N",
+                        "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmConsumableItem1150 ? this.userData.gtData.gtAccessMap.GTfrmConsumableItem1150.accessType : "N",
                         "moduleName":   "GT",
-                        "moduleAccess": 'GTfrmConsumableItem1151'
+                        "moduleAccess": 'GTfrmConsumableItem1150'
+                    },
+                    {
+                        "isVisible":    this.userCanViewPageForGt('GTfrmConsumableInventory1150'),
+                        "name":         lang.CONSUMABLE_INVENTORY,
+                        "url":          "app.consumableinventory.consumableinventoryquery",
+                        "parentName":   "app.consumableinventory",
+                        "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmConsumableInventory1150 ? this.userData.gtData.gtAccessMap.GTfrmConsumableInventory1150.accessType : "N",
+                        "moduleName":   "GT",
+                        "moduleAccess": 'GTfrmConsumableInventory1150'
                     }
                 ]
             });
