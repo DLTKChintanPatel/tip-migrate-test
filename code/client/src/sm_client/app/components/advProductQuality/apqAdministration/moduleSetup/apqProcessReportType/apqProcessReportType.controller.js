@@ -1,4 +1,4 @@
-// LINT_TAG 3E33FE8961C105C0638C0C89CF1E4CBE8D03DB42E83F5E0AB3796D88BA032293
+// LINT_TAG EB9B89BAC56A54C04122243A42D032A4EE9BEE82CF6D442133D343A1482E7604
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -47,6 +47,10 @@ class ApqProcessReportTypeController extends ComponentController {
         if (this.userData.menuAccessMap.APQfrmApqPrcessReport1080 && this.userData.menuAccessMap.APQfrmApqPrcessReport1080.accessType == 'E') {
             this.domain.isScreenReadOnly = false;
         } else {
+            this.domain.isScreenReadOnly = true;
+        }
+
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
             this.domain.isScreenReadOnly = true;
         }
     }

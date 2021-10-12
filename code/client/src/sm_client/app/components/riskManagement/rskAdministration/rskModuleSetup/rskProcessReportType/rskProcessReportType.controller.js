@@ -1,4 +1,4 @@
-// LINT_TAG 34492362BE124C62051F31497D2FDD043CB2FE4D8EEAC94DAA2B392E2F3BFFA6
+// LINT_TAG 3B1E6B43FD1B2EA291F0364777583E4D66B837414CEA3B7ED53F8739A4A0E292
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -40,11 +40,14 @@ class RskProcessReportTypeController extends ComponentController {
         if (!this.$state.previousState.name.includes("app.rskprocessreporttype")) {
             this.domain.clear();
         }
+
+        this.setIsReadOnlyValue();
     }
 
     setIsReadOnlyValue() {
         //TODO: add menu access parameters
-        if (this.userData.menuAccessMap.RSKfrmRskProcessReportType1124 && this.userData.menuAccessMap.RSKfrmRskProcessReportType1124.accessType == 'E') {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit
+                && this.userData.menuAccessMap.RSKfrmRskProcessReportType1124 && this.userData.menuAccessMap.RSKfrmRskProcessReportType1124.accessType == 'E') {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -54,6 +57,7 @@ class RskProcessReportTypeController extends ComponentController {
     setRecord(record) {
         this.domain.currentSelectedRecord = angular.copy(record);
         this.domain.currentSelectedRecordOriginalData = record;
+        this.setIsReadOnlyValue();
         this.scope.$broadcast('RSK_PROCESS_REPORT_TYPE_RECORD_CHANGED');
     }
 

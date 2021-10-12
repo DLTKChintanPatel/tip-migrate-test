@@ -1,4 +1,4 @@
-// LINT_TAG D611C104C0314DDEAA14A4435F10815D9AD0DDBE2AF5D0C824D7D9C139CD5EE3
+// LINT_TAG 1AB81E5E8F2F40A1BD2F6C157C264F084C30218BADDD0064B0AC6F268B64390E
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -41,6 +41,7 @@ class MotdQueryController extends MotdController {
             "toggledCheck":    true,
             "appliesToApq":    undefined,
             "appliesToRsk":    undefined,
+            "appliesToFme":    undefined,
             "appliesToCm":     undefined,
         };
     }
@@ -81,6 +82,7 @@ class MotdQueryController extends MotdController {
             "appliesToRsk":    this.convertBooleanQueryDataToString("appliesToRsk"),
             "dmvUnrestricted": this.convertBooleanQueryDataToString("dmvUnrestricted"),
             "appliesToCm":     this.convertBooleanQueryDataToString("appliesToCm"),
+            "appliesToFme":    this.domain.queryData.appliesToFme == null ? null : (this.domain.queryData.appliesToFme ? 'T' : 'F'),
             "businessUnit":    this.userData.businessUnit
         };
 
@@ -111,6 +113,7 @@ class MotdQueryController extends MotdController {
                     row.dmvUnrestricted = row.dmvUnrestricted == 'T' ? true : false;
                     row.gMotdExt.appliesToApq = row.gMotdExt.appliesToApq == 'T' ? true : false;
                     row.gMotdExt.appliesToRsk = row.gMotdExt.appliesToRsk == 'T' ? true : false;
+                    row.gMotdExt.appliesToFme = row.gMotdExt.appliesToFme == 'T' ? true : false ;
                     row.gMotdExt.appliesToCm = row.gMotdExt.appliesToCm == 'T' ? true : false;
                     return row;
                 });
@@ -143,6 +146,7 @@ class MotdQueryController extends MotdController {
         this.domain.queryData.appliesToSfe = true;
         this.domain.queryData.appliesToApq = true;
         this.domain.queryData.appliesToRsk = true;
+        this.domain.queryData.appliesToFme = true;
         this.domain.queryData.appliesToCm = true;
         this.domain.queryData.toggledCheck = false;
     }

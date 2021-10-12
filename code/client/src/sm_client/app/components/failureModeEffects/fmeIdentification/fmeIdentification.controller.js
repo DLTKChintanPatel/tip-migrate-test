@@ -1,4 +1,4 @@
-// LINT_TAG 9F025756D46B37CD7B7E0B918847854DA1CCF7615651B9FBCCDA0C49CE2E06D4
+// LINT_TAG 833F6C11CCFC78B87D386D6E0055C455D51564F3317E851021D0DE684112F8E7
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -194,6 +194,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
             self.updateCustomElementsValidations(self);
             self.fmeTypeDomain.recordEdited = true;
             self.fmeTypeDomain.saveDataDisable = false;
+            self.setValidationTypeBasedOnPoNumber(self);
             let uiElementsToFmeTypeValidationFields = self.getUiElementsToFmeTypeValidationFields();
             let uiElementsForValidation = Object.keys(uiElementsToFmeTypeValidationFields);
             uiElementsForValidation.forEach(elementId => {
@@ -210,6 +211,10 @@ class FmeIdentificationController extends FailureModeEffectsController {
             });
             self.setIsRequiredBasedOnPoNumber(self);
         }
+    }
+
+    setValidationTypeBasedOnPoNumber (self) {
+        self.lookUpUIElementById['rskLn'].validationType = self.lookUpUIElementById['rskPo'].validationType;
     }
 
     setIsRequiredBasedOnPoNumber(self) {
@@ -452,6 +457,10 @@ class FmeIdentificationController extends FailureModeEffectsController {
             this.fmeRecord.supplierList.sort();
             this.updateSiteCode(lodash.get(this, "lookUpUIElementById.siteCode.isReadOnly", false));
         }
+    }
+
+    supplierBlurred () {
+        this.updateSiteCode(lodash.get(this, "lookUpUIElementById.siteCode.isReadOnly", false));
     }
 
     updateSiteCode(siteCodeReadOnly) {
@@ -972,6 +981,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 "bindValue":               "fmeSupplier",
                 "dropdownselection":       "supplierList",
                 "ngChangeEventName":       "dataModified",
+                "ngBlurEventName":         "supplierBlurred",
                 "ngClickEventName":        "openSupplierFindForm",
                 "maxlength":               30,
                 "isLockIconVisible":       true,
