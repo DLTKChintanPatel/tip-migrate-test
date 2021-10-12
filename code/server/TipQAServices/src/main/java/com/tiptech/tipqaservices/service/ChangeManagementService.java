@@ -1,4 +1,4 @@
-// LINT_TAG 8979DB502EE9CB8917D5F450027735B8366606AAC006A774625AD680AF984B8B
+// LINT_TAG 784D978453A814ABBC1485B25CC66EF1EFE754480E8B6B0C46F760DAA5113DD8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1636,7 +1636,7 @@ public class ChangeManagementService {
                 setEscalationFields(typeHist, cmRecord);
                 clearProcessDateUntilStatus(cmRecord, newStatus);
 
-                changeManagementDAO.saveOrUpdateCmRecord(cmRecord);
+                changeManagementDAO.saveOrUpdateCmRecord(session, cmRecord);
                 updateActionHistory(session, cmRecord, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), newStatus,
                         currentStatus, req.getComments(), 0L);
 
