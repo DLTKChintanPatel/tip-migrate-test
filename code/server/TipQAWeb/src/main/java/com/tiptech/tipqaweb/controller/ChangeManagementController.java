@@ -1,4 +1,4 @@
-// LINT_TAG 853D0F038C49530A8F108A31C87D226C2DA3F9ED4A3F0ABEF43AAB17E2276F2C
+// LINT_TAG 1F4722276C7E77D1DEB0454D7FFE74A7C1B6F5B384BC69089572F3BA49088C87
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -27,11 +27,16 @@ import com.tiptech.tipqaservices.dto.CmEngChngReqRelSaveDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CmEngChngReqRelSaveDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.CmProcessReportDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.CmProcessReportListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmProcessReportUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CmProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCmRequestDTO;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
+import com.tiptech.tipqaservices.service.CmProductQualityReportService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -53,6 +58,9 @@ public class ChangeManagementController {
 
     @Autowired
     ServletContext context;
+
+    @Autowired
+    private CmProductQualityReportService cmProductQualityReportService;
 
 
     @LoggableList
@@ -301,6 +309,54 @@ public class ChangeManagementController {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getCmProcessReportList", method = RequestMethod.PUT)
+    public CmProcessReportListResponseDTO getCmProcessReportList(@RequestBody BaseRequestDTO req) {
+        CmProcessReportListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = cmProductQualityReportService.getCmProcessReportList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmProcessReportListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/updateSaveCmProcessReportRecord", method = RequestMethod.PUT)
+    public CmProcessReportUpdateSaveResponseDTO updateSaveCmProcessReportRecord(@RequestBody CmProcessReportUpdateSaveRequestDTO req) {
+        CmProcessReportUpdateSaveResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = cmProductQualityReportService.updateSaveCmProcessReportRecord(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmProcessReportUpdateSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/deleteCmProcessReportRecord", method = RequestMethod.PUT)
+    public BaseDTO deleteCmProcessReportRecord(@RequestBody CmProcessReportDeleteRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = cmProductQualityReportService.deleteCmProcessReportRecord(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
