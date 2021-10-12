@@ -5,10 +5,22 @@
        date: 10/06/2021
    versions: 10.0.0.16
       issue: TWJ-2322
-       desc: Added DECIMAL_TOL_XX, DECIMAL_TOL_XXX, ANGLE_TOL fields to G_CHAR_MANAGEMENT and G_CHARMANAGEMENT_HIST
- New Fields: DECIMAL_TOL_XX
+       desc: Added DECIMAL_TOL, DECIMAL_TOL_X, DECIMAL_TOL_XX, DECIMAL_TOL_XXX, ANGLE_TOL, ANGLE_TOL_X, X_AXIS_SEGMENT_START, 
+             X_AXIS_SEGMENT_END, Y_AXIS_SEGMENT_START, Y_AXIS_SEGMENT_END, INSPECTION_TYPE, UOM_TYPE fields to G_CHAR_MANAGEMENT and G_CHARMANAGEMENT_HIST
+             Added CRIT_RECORD_LIST field to G_CHAR_MNGMNT_BUBBLES and G_CHAR_MNGMNT_BUBBLES_HIST
+ New Fields: DECIMAL_TOL
+             DECIMAL_TOL_X
+             DECIMAL_TOL_XX
              DECIMAL_TOL_XXX
              ANGLE_TOL
+             ANGLE_TOL_X
+             X_AXIS_SEGMENT_START
+             X_AXIS_SEGMENT_END
+             Y_AXIS_SEGMENT_START
+             Y_AXIS_SEGMENT_END
+             INSPECTION_TYPE
+             UOM_TYPE
+             CRIT_RECORD_LIST
 */
 
 DECLARE @filename varchar(10)
@@ -155,6 +167,32 @@ Else
             if @ex < 1
         begin
                 ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD Y_AXIS_SEGMENT_END NVARCHAR(2) NULL;
+        end; 
+
+
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT', 'INSPECTION_TYPE');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT ADD INSPECTION_TYPE NVARCHAR(2) NOT NULL DEFAULT ('RI');
+        end;
+
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT_HIST', 'INSPECTION_TYPE');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD INSPECTION_TYPE NVARCHAR(2) NOT NULL DEFAULT ('RI');
+        end; 
+
+
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT', 'UOM_TYPE');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT ADD UOM_TYPE NVARCHAR(1);
+        end;
+
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT_HIST', 'UOM_TYPE');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD UOM_TYPE NVARCHAR(1);
         end; 
 
 
