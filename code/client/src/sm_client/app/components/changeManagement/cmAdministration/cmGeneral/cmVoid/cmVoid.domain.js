@@ -1,4 +1,4 @@
-// LINT_TAG 9EBC0C4BC9325213D4581AF2AA206B3D2D415037040FFB379F4F3A6EDCAD6A52
+// LINT_TAG 1229302443A50837CA99EBC2D6DDB4CC65D1D5194E75E33306455A1C7245733E
 'use strict';
 import $log from 'hlog';
 
@@ -7,6 +7,7 @@ class CmVoidDomain {
     constructor () {
         CmV.set( this, {} );
         $log.info("CmVoidDomain");
+        this.readOnly = false;
         this.clear();
     }
 
@@ -15,6 +16,9 @@ class CmVoidDomain {
         this.currentGridResults = [];
         this.currentVoidRecord = {};
         this.currentVoidIndex = -1;
+        this.query = null;
+        this.firstCmVoidLoad = false;
+        this.gridSettings = {};
     }
 
     static factory () {
