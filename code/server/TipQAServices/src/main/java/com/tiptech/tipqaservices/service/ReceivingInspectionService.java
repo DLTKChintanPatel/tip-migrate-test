@@ -1,4 +1,4 @@
-// LINT_TAG 9FE8A6C86EB8C9B250F1126ACC4C3DA2539A956AC1C402D59FB970551352A6C
+// LINT_TAG C8B45928D58876FC7E2D41DC2EE4AC42DD3A50B27A7A03DD8CAFE58BE1CC734C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1973,7 +1973,8 @@ public class ReceivingInspectionService {
                     }
                 }
             }
-            if (shouldExistTraceableElement(sourceInspRec, part.getTraceBySerialNumber(), traceBySerial)) {
+
+            if (!isValidationTurnedOffForSi(traceBySerial, sourceInspRec) && shouldExistTraceableElement(sourceInspRec, part.getTraceBySerialNumber(), traceBySerial)) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getBeginningSn())) {
@@ -1990,7 +1991,8 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("SERIAL_NUMBER");
                 }
             }
-            if(shouldExistTraceableElement(sourceInspRec, part.getTraceByLotCode(), traceability)) {
+
+            if(!isValidationTurnedOffForSi(traceability, sourceInspRec) && "T".equals(part.getTraceByLotCode())) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getLotCode())) {
@@ -2007,7 +2009,8 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("LOT_CODE");
                 }
             }
-            if(shouldExistTraceableElement(sourceInspRec, part.getTraceByDateCode(), traceability)) {
+
+            if(!isValidationTurnedOffForSi(traceability, sourceInspRec) && "T".equals(part.getTraceByDateCode())) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getDateCode())) {
@@ -2024,7 +2027,8 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("DATE_CODE");
                 }
             }
-            if(shouldExistTraceableElement(sourceInspRec, part.getTraceByHeatCode(), traceability)) {
+            
+            if(!isValidationTurnedOffForSi(traceability, sourceInspRec) && "T".equals(part.getTraceByHeatCode())) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getHeatCode())) {
@@ -2041,6 +2045,9 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("HEAT_CODE");
                 }
             }
+
+            sourceInspectionTraceabilityValidate(traceability, sourceInspRec, part, tList, fkey);
+
             if("T".equals(part.getTraceByShelfLife())) {
                 found = true;
                 for(RiTransact rt : tList) {
@@ -2078,6 +2085,37 @@ public class ReceivingInspectionService {
             }
         }
         return fkey.toString();
+    }
+
+    private void sourceInspectionTraceabilityValidate(boolean isTraceable, boolean isSourceInsp, GItemMaster part, List<RiTransact> riTransacts, StringBuilder warningMessages) {
+        if(skipTraceableValidationForSourceInsp(isTraceable, isSourceInsp, part)) {
+            return;
+        }
+        if(riTransacts == null || riTransacts.size() == 0) {
+            populateTraceabilityMissingMsg(warningMessages);
+            return;
+        }
+        for(RiTransact rt : riTransacts) {
+            if(StringUtils.isEmpty(rt.getLotCode()) && StringUtils.isEmpty(rt.getDateCode()) && StringUtils.isEmpty(rt.getHeatCode())) {
+                populateTraceabilityMissingMsg(warningMessages);
+                return;
+            }
+        }
+    }
+
+    private void populateTraceabilityMissingMsg(StringBuilder warningMessages) {
+        warningMessages.append((warningMessages.length() > 0 ? ", " : "")).append("HEAT_CODE");
+        warningMessages.append(", ").append("DATE_CODE");
+        warningMessages.append(", ").append("LOT_CODE");
+    }
+
+    private boolean skipTraceableValidationForSourceInsp(boolean isTraceable, boolean isSourceInsp, GItemMaster part) {
+        return !isSourceInsp || isValidationTurnedOffForSi(isTraceable, isSourceInsp)
+                || "T".equals(part.getTraceByHeatCode()) || "T".equals(part.getTraceByDateCode()) || "T".equals(part.getTraceByLotCode());
+    }
+
+    private boolean isValidationTurnedOffForSi(boolean isTraceable, boolean isSourceInsp) {
+        return !isTraceable && isSourceInsp;
     }
 
     private String validateInitialization(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req, GItemMaster itemMaster, boolean isFromInterface) throws Exception {
