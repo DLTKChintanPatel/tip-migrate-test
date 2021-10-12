@@ -1,4 +1,4 @@
-// LINT_TAG 8082F2B0720286F326ED55237F733C256B3F25567345232BE53BCD4264DAE01A
+// LINT_TAG 6ED89FCEF016FE6DA7DC8136850E28E64E34E452D7C3366D7E5E98B44DBA68E2
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
@@ -7,9 +7,13 @@ class CmVoidQueryController extends CmVoidController {
     constructor(cmVoidQueryService, dataService, $state, cmVoidDomain, cmVoidService, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('cmVoidQuery', dataService, cmVoidDomain, cmVoidService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
+        if (this.objectIsEmpty(this.domain.query)) {
+            this.clearQuery();
+        } else {
+            this.query = this.domain.query;
+        }
+
         this.cmVoidQueryService = cmVoidQueryService;
-        this.query = this.newQuery();
-        this.query.cmStatus = this.query.statusList.map(item => item.id);
         this.initialize();
     }
 
@@ -18,12 +22,6 @@ class CmVoidQueryController extends CmVoidController {
         let combinedArrayOfAllSection = [ this.queryView ];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.assignUILayoutDataSources(this.queryView);
-    }
-
-    newQuery() {
-        let obj = {};
-        obj.statusList = this.buildStatusList();
-        return obj;
     }
 
     buildStatusList() {
@@ -101,15 +99,16 @@ class CmVoidQueryController extends CmVoidController {
     }
 
     runQuery() {
-        let params = Object.assign({}, this.query, {
-            "statusList":   undefined,
-            "businessUnit": this.userData.businessUnit
-        });
         if (this.query.cmStatus.length <= 0) {
             let warningMessage = this.vari[0].MUST_SELECT_STATUS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
+        let params = {
+            ...this.query,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.domain.query = angular.copy(this.query);
 
         let self = this;
         this.cmVoidQueryService.runQuery(params).then(data => {
@@ -132,9 +131,11 @@ class CmVoidQueryController extends CmVoidController {
     }
 
     clearQuery() {
-        this.query = this.newQuery();
+        this.query = {};
+        this.query.statusList = this.buildStatusList();
         this.query.cmStatus = this.query.statusList.map(item => item.id);
-        this.initialize();
+        this.domain.query = angular.copy(this.query);
+        this.assignUILayoutDataSources(this.queryView);
     }
 
     allOpenCmStatus() {

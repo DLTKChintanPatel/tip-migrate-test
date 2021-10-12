@@ -1,4 +1,4 @@
-// LINT_TAG 71A6C0B7DB167C7172D45072B04F5DACAE989AB8AFA9E2EFFAF228EADE1CCC18
+// LINT_TAG 5F55AC481D42699CD470640D141FA4E9477F290C832C026F30A4EE97634F8089
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
@@ -94,7 +94,7 @@ class CmVoidListController extends CmVoidController {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    self.navToFormViewTab(e);
+                    self.navigateToPage("cmvoidform", null, false);
                 } else {
                     self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(e.data);
                     self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
@@ -117,9 +117,6 @@ class CmVoidListController extends CmVoidController {
             this.scrollToSelectedListRow(dataGrid, this.domain.currentVoidIndex);
         });
     }
-
-    navToFormViewTab() {
-        this.navigateToPage("cmvoidform", null, false);
     }
 }
 

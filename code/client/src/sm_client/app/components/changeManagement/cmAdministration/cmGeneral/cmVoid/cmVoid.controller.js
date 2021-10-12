@@ -1,4 +1,4 @@
-// LINT_TAG BEC6EB5F83F9290E0CC4A06B21245DFDF0085A771E3D837CDDEC37A34FDAC7EB
+// LINT_TAG 5EEAD12A8A5B54E50F9910E26313824DA5A341EF80A45083CC179FBBDCC86F13
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -25,9 +25,7 @@ class CmVoidController extends ComponentController {
             }
         } else {
             // access state error, you shouldn't have gotten here
-            this.domain.readOnly = true;
-            this.warningMessage = "You are not authorized to access Cm Void";
-            this.$state.go('error', { "data": this.warningMessage });
+            this.$state.go('error', { "data": this.getVariMessage('UNAUTHORIZED_CM_VOID_ACCESS') });
         }
 
         if (!this.$state.previousState.name.includes("app.cmvoid")) {
@@ -61,35 +59,36 @@ class CmVoidController extends ComponentController {
     }
 
     allowPrev() {
-        return (this.domain.voidGridData && this.domain.voidGridData.length > 0
+        return (this.domain.currentGridResults && this.domain.currentGridResults.length > 0
             && this.domain.currentVoidIndex > 0) ? true : false;
     }
 
     allowNext() {
-        return (this.domain.voidGridData  && this.domain.voidGridData.length > 0
+        return (this.domain.currentGridResults  && this.domain.currentGridResults.length > 0
              && this.domain.currentVoidIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
     }
 
     firstRecord() {
         this.domain.currentVoidIndex = 0;
-        this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
-        this.scope.$broadcast('CM_VOID_CHANGED');
+        this.setCurrentVoidRecord();
     }
 
     prevRecord() {
         this.domain.currentVoidIndex--;
-        this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
-        this.scope.$broadcast('CM_VOID_CHANGED');
+        this.setCurrentVoidRecord();
     }
 
     nextRecord() {
         this.domain.currentVoidIndex++;
-        this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
-        this.scope.$broadcast('CM_VOID_CHANGED');
+        this.setCurrentVoidRecord();
     }
 
     lastRecord() {
         this.domain.currentVoidIndex = this.domain.currentGridResults.length - 1;
+        this.setCurrentVoidRecord();
+    }
+
+    setCurrentVoidRecord() {
         this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
         this.scope.$broadcast('CM_VOID_CHANGED');
     }
