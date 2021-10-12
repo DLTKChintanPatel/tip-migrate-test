@@ -55,7 +55,7 @@ public class AcIdsDAO extends BaseDAO {
         return acIds;
     }
     
-    public AcIds getAcIds(AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs, String loginid) throws Exception {
+    public AcIds getAcIds(String personnelId, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs, String loginid, String loginAlias) throws Exception {
         AcIds acIds = new AcIds();
         Session session = null;
         try{
@@ -67,14 +67,31 @@ public class AcIdsDAO extends BaseDAO {
                     " AC_IDS AC\n" +
                     " WHERE\n" +
                     " R_STATUS IN ('A', 'I')\n" +
-                    " OR AC.LOGINID = :loginid \n");
+                    " AND ( 1=0 \n");
+            if(!StringHelper.isNullorEmpty(personnelId)){
+                sql.append(" OR AC.PERSONNEL_ID = :personnelId");
+            }
+            if(!StringHelper.isNullorEmpty(loginid)) {
+                sql.append("  OR AC.LOGINID = :loginid");
+            }
+            if(!StringHelper.isNullorEmpty(loginAlias)){
+                sql.append(" OR AC.LOGINID_ALIAS = :loginAlias");
+            }
+            sql.append(" )");
 
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            if(!StringHelper.isNullorEmpty(personnelId)){
+                sqlQuery.setParameter("personnelId", personnelId);
+            }
             if(!StringHelper.isNullorEmpty(loginid)) {
                 sqlQuery.setParameter("loginid", loginid);
             }
+            if(!StringHelper.isNullorEmpty(loginAlias)){
+                sqlQuery.setParameter("loginAlias", loginAlias);
+            }
 
             sqlQuery.addEntity(AcIds.class);
+            sqlQuery.setMaxResults(1);
             acIds = (AcIds) sqlQuery.uniqueResult();
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
