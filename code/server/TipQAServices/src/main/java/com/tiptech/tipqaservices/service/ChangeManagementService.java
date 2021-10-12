@@ -86,6 +86,7 @@ import com.tiptech.tipqaservices.dto.CmEngChngReqRelSaveDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CmEngChngReqRelSaveDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.CmReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
@@ -118,6 +119,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.IncRevLetter;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.TipUtils.dateEqual;
 import static java.util.Objects.isNull;
@@ -1609,6 +1611,73 @@ public class ChangeManagementService {
         }
 
         return isValid;
+    }
+
+    @Transactional
+    public CmCreateOrUpdateResponseDTO reverseCmRecord(CmReverseRequestDTO req) throws Exception {
+        CmCreateOrUpdateResponseDTO response = new CmCreateOrUpdateResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        CmPwadmin cmPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), CmPwadmin.class);
+        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
+
+        String currentStatus = cmRecord.getCmStatus();
+        String newStatus = req.getReverseToStatus();
+
+        if(isReverseAllowed(cmPwAdmin, cmRecord) && !isNullorEmpty(newStatus)) {
+            CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), buList);
+            if("T".equals(typeHist.getForceReverseComment()) && isNullorEmpty(req.getComments())) {
+                response.setMessage("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING");
+            } else {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+
+                prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), currentDate);
+
+                cmRecord.setCmStatus(newStatus);
+                cmRecord.setCmRev(IncRevLetter(cmRecord.getCmRev()));
+                setEscalationFields(typeHist, cmRecord);
+                clearProcessDateUntilStatus(cmRecord, newStatus);
+
+                cmRecordDAO.saveOrUpdateCmRecord(cmRecord);
+                updateActionHistory(session, cmRecord, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), newStatus,
+                        currentStatus, req.getComments(), 0L);
+
+                session.flush();
+
+                if ("T".equals(typeHist.getUseEmailForCm())) {
+                    notificationTemplateService.sendCmSubscriptionEmailsWhileProcessing(cmRecord, req.getComments(), newStatus, null);
+                }
+
+                response.setCmData(getCmDataForCmRecord(session, cmRecord, typeHist, buList));
+                response.setCmListRow(getCmListResultDTOForCmsn(session, cmRecord, req.getConditions(), cmRecord.getBusinessUnit(), buList));
+            }
+        } else {
+            response.setMessage("NOT_AUTHORIZED");
+        }
+        return response;
+    }
+
+    private boolean isReverseAllowed(CmPwadmin cmPwadmin, CmRecord cmRecord) {
+        return !("VD".equals(cmRecord.getCmStatus()) || "NEW".equals(cmRecord.getCmStatus()))
+                && (("T".equals(cmPwadmin.getAlwReverseRevisionOther()) && !"CLS".equals(cmRecord.getCmStatus()))
+                || ("T".equals(cmPwadmin.getAlwReverseRevisionClose()) && "CLS".equals(cmRecord.getCmStatus())));
+    }
+
+    private void clearProcessDateUntilStatus(CmRecord cmRecord, String status) {
+        switch (status) {
+            case "NEW":
+                cmRecord.setProcessDateWp(null);
+            case "WP":
+                cmRecord.setProcessDateAppr(null);
+            case "WA":
+                cmRecord.setProcessDateWcl(null);
+            case "WCL":
+                cmRecord.setProcessDateCls(null);
+                break;
+            default:
+                break;
+        }
     }
 
 }

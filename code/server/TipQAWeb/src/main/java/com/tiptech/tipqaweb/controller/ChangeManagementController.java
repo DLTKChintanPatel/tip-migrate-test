@@ -38,6 +38,7 @@ import com.tiptech.tipqaservices.dto.CmProcessReportDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CmProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmProcessReportUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CmReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
@@ -443,6 +444,21 @@ public class ChangeManagementController {
             response.setSuccess(false);
             logger.error(ex.getMessage(), ex);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/reverseCmRecord", method = RequestMethod.PUT)
+    public CmCreateOrUpdateResponseDTO reverseCmRecord(@RequestBody CmReverseRequestDTO req) {
+        CmCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.reverseCmRecord(req);
+            }
+        } catch (Exception ex) {
+            response = new CmCreateOrUpdateResponseDTO();
+            logger.error(ex.getMessage(), ex);
             response.setMessage(ex.getMessage());
         }
         return response;

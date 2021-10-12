@@ -11210,3 +11210,4 @@ CM_PROCESS_REPORT_NOT_FOUND = The CM Process Report Type Record was not found.
 DUPLICATE_CM_PROCESS_REPORT = A duplicate CM Process Report Type already exists. Please re-enter.
 CM_TYPE_CODE = CM Type Code
 CM_TYPE_VOID_STATUS_WARN = This CM Type does not allow you to void a record when the status = '%1%'
+CHANGE_MANAGEMENT_RECORD = Change Management Record
