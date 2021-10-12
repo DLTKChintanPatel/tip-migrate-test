@@ -1,4 +1,4 @@
-// LINT_TAG E6F19DDB1F796AC9409C37828689FAFB5B8878CC26CC8F44F4954E5A7061F85C
+// LINT_TAG DA6AE74CE51C4EE7B83D80ED2F97C6819F228F5856634ACF6A81AE6B3DF813BA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1395,6 +1395,7 @@ public class ChangeManagementService {
                 Date currentDate = dateUtils.getCurrentUTCDate();
 
                 prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), currentDate);
+                cmRecord.setLastEscLoginid(null);
 
                 List<CmAppr> cmApprList = cmRecordDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), false);
                 populateReassignFieldsAndSendEmail(cmRecord, typeHist, req.getNewCmWhoResp(), req.getCcLoginId(),
