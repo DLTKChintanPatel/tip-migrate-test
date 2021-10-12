@@ -1,10 +1,10 @@
-// LINT_TAG 3E68658E76EB2A1C1714B59A5583D7084BA6AF2C80DF85715477660B1CF91BA9
+// LINT_TAG BEC6EB5F83F9290E0CC4A06B21245DFDF0085A771E3D837CDDEC37A34FDAC7EB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
 
 class CmVoidController extends ComponentController {
-    constructor(name, dataService, cmVoidDomain, cmVoidService, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, cmVoidDomain, cmVoidService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = cmVoidDomain;
         this.$state = $state;
@@ -13,6 +13,7 @@ class CmVoidController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.scope = $scope;
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.CMfrmVoidCm1134
             && this.userData.menuAccessMap.CMfrmVoidCm1134.accessType != 'N') {

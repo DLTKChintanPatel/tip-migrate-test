@@ -1,4 +1,4 @@
-// LINT_TAG 566B56B7E098C8161B0CC69532EEAE31CE254D484E59C738548E0358530CA60A
+// LINT_TAG FD6B082FDF00E9FBF433BDA823DA30AF4D8E795920193D3C4CF542B0E07ECC8C
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
@@ -6,10 +6,9 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../../../../attachm
 
 class CmVoidFormController extends CmVoidController {
     constructor(cmVoidFormService, dataService, $state, cmVoidDomain, cmVoidService, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('cmVoidForm', dataService, cmVoidDomain, cmVoidService, $state, $stateParams, $q, $scope, $timeout);
+        super('cmVoidForm', dataService, cmVoidDomain, cmVoidService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.cmVoidFormService = cmVoidFormService;
-        this.messageDialogBoxService = messageDialogBoxService;
 
         this.initialize();
 

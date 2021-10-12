@@ -1,4 +1,4 @@
-// LINT_TAG 263F8EB86284862B8F2E1D04788B71139E9BE42E2E5F713E49634710BFE15EA
+// LINT_TAG 71A6C0B7DB167C7172D45072B04F5DACAE989AB8AFA9E2EFFAF228EADE1CCC18
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
@@ -11,9 +11,8 @@ import GridController, {
 
 class CmVoidListController extends CmVoidController {
     constructor(cmVoidListService, dataService, $state, cmVoidDomain, cmVoidService, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('cmVoidList', dataService, cmVoidDomain, cmVoidService, $state, $stateParams, $q, $scope, $timeout);
+        super('cmVoidList', dataService, cmVoidDomain, cmVoidService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.cmVoidListService = cmVoidListService;
-        this.messageDialogBoxService = messageDialogBoxService;
 
         this.cmVoidGridContainer = this.enums.CM_VOID_LIST_GRID_CONTAINER;
         this.cmVoidListGenericName = this.enums.CM_VOID_LIST_GENERIC_NAME;

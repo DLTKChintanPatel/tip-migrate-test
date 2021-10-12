@@ -1,14 +1,13 @@
-// LINT_TAG CE81C810B7BFD987D1708971DB33F7418DA3452A8DA941078F189A1617802CF4
+// LINT_TAG 8082F2B0720286F326ED55237F733C256B3F25567345232BE53BCD4264DAE01A
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
 
 class CmVoidQueryController extends CmVoidController {
     constructor(cmVoidQueryService, dataService, $state, cmVoidDomain, cmVoidService, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('cmVoidQuery', dataService, cmVoidDomain, cmVoidService, $state, $stateParams, $q, $scope, $timeout);
+        super('cmVoidQuery', dataService, cmVoidDomain, cmVoidService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.cmVoidQueryService = cmVoidQueryService;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.query = this.newQuery();
         this.query.cmStatus = this.query.statusList.map(item => item.id);
         this.initialize();
