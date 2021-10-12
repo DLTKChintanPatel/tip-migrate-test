@@ -1,4 +1,4 @@
-// LINT_TAG BC6D5B665AB00B4A33964D754B0A61E81C0EBF626699727785CC2B03C58EC9C
+// LINT_TAG C7CAA67B38514BF67E798BB372CDC37E03AD79EE8DCA7D24169FEA286E1DEAFF
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
@@ -41,19 +41,19 @@ class CmVoidQueryController extends CmVoidController {
     defaultUiFields() {
         this.queryView = [
             {
-                "id":             "cmNumber",
-                "displayLabelID": "CM_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "query",
-                "bindValue":      "cmnumber",
-                "maxlength":      12,
-                "helpdoc_key":    "CM_Number"
+                "id":               "cmNumber",
                 "elementType":      "searchableinput",
+                "displayLabelID":   "CM_NUMBER",
+                "showLabel":        true,
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "query",
+                "bindValue":        "cmnumber",
+                "maxlength":        12,
                 "ngClickEventName": "lookupChangeManagement",
+                "helpdoc_key":      "CM_Number"
             },
             {
                 "id":                "cmStatus",
@@ -72,34 +72,34 @@ class CmVoidQueryController extends CmVoidController {
                 "clearEventName":    "clearCmStatus"
             },
             {
-                "id":             "cmPn",
-                "displayLabelID": "PART_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "query",
-                "maxlength":      50,
-                "bindValue":      "cmPn",
-                "helpdoc_key":    "PART_NUMBER"
+                "id":               "cmPn",
                 "elementType":      "searchableinput",
+                "displayLabelID":   "PART_NUMBER",
+                "showLabel":        true,
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "query",
+                "maxlength":        50,
+                "bindValue":        "cmPn",
                 "ngClickEventName": "lookupPartNumber",
+                "helpdoc_key":      "PART_NUMBER"
             },
             {
-                "id":             "cmPo",
-                "displayLabelID": "PO_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "query",
-                "maxlength":      20,
-                "bindValue":      "cmPo",
-                "helpdoc_key":    "PO_NUMBER"
+                "id":               "cmPo",
                 "elementType":      "searchableinput",
+                "displayLabelID":   "PO_NUMBER",
+                "showLabel":        true,
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "query",
+                "maxlength":        20,
+                "bindValue":        "cmPo",
                 "ngClickEventName": "lookupPoNumber",
+                "helpdoc_key":      "PO_NUMBER"
             },
         ];
     }
