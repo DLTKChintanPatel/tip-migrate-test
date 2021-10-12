@@ -1,4 +1,4 @@
-// LINT_TAG A5A4194B7322583FF1D5830712399F64D325B40E8DF83D639B1CAB56DE7304A2
+// LINT_TAG 2F7526957344A28A1F76371CB2AE562678E7F8EE47BCC42B89A865CFAF9B78AB
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -12,7 +12,6 @@ import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/ass
 import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 import { openDataSegmentFindForm } from './../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
-var thisScope;
 class SpecificCriteriaDetailController extends SpecificCriteriaController {
     constructor ( riSpecificCriteriaDetailService, dataService, $state, rispecificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain, messageDialogBoxService, $compile) {
         super( 'riSpecificCriteriaDetail', dataService, rispecificcriteriadomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $location);
@@ -46,7 +45,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "save":   true,
             "cancel": true
         };
-        thisScope = this;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "riSpecificCriteriaDetail tip:logout" );
@@ -158,6 +156,12 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
 
         this.initializeCustomDataVariables();
+
+        this.$onInit = () => {
+            if (this.onContentReady) {
+                this.onContentReady( { "childScope": this } );
+            }
+        };
     }
 
     initAttachmentBars () {
@@ -1955,24 +1959,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.domain.charDimPropertiesChanged = true;
         this.dataChanged();
     }
-}
-
-export function openCriteriaFromExternal (pageScope, critRecord) {
-    thisScope.externalScope = pageScope;
-    thisScope.critRecord = critRecord;
-    thisScope.isDataModified = false;
-    thisScope.requiredToolChanged = false;
-    thisScope.domain.customDataEdited = false;
-
-    if (!thisScope.rispecificcriteriadomain) {
-        thisScope.rispecificcriteriadomain = {};
-    }
-
-    thisScope.rispecificcriteriadomain.requiredToolsList = critRecord.requiredToolsList ? critRecord.requiredToolsList : [];
-
-    thisScope.initializeCustomDataVariables();
-    thisScope.emptyDescriptionFields();
-    thisScope.loadDataOnScreen(true);
 }
 
 export default SpecificCriteriaDetailController;

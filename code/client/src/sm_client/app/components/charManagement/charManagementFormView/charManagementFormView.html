@@ -71,7 +71,8 @@
             <div>
                 <canvas id="namePlate" style="visibility: hidden;display:none;"></canvas>
             </div>
-            <tipadminuidrawer ng-show="!vm.charDimensionPaneVisible" elements-array="vm.charManageDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+            <tipadminuidrawer ng-show="!vm.charDimensionPaneVisible" elements-array="vm.charManageDrawerView" 
+                sortable-obptions="vm.sortableOptionsHeaderDrawer" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         </div>
         <div id="charDimensionPane" class="char-dimension-pane">
             <div class="row">
@@ -114,7 +115,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
-                    <label class="pull-right"> {{ vm.vari[0].TOLERANCE_TYPE}}</label>
+                    <label class="pull-right"> {{ vm.vari[0].TOLERANCE_CONTROL}}</label>
                 </div>
                 <div class="col-sm-6">
                     <select ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.toleranceType" class="form-control" 
@@ -244,20 +245,12 @@
                     </div>
                 </div>
             </div>
-            <div class="row margin-btn-rows">
-                <div class="col-sm-4">
-                    <label class="pull-right"> {{ vm.vari[0].UOM}}</label>
-                </div>
-                <div class="col-sm-6">
-                    <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.UoM" ng-disabled="!vm.charDimEnabled" class="form-control"/>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
+            <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
                 <div class="col-sm-4">
                     <label > {{ vm.vari[0].DATUM}}</label>
                 </div>
             </div>
-            <div class="row margin-btn-rows">
+            <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
                 <div class="col-sm-4">
                     <label class="pull-right">{{vm.vari[0].PRIMARY}}</label>
                 </div>
@@ -265,7 +258,7 @@
                     <input type="text" maxlength="1" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.primary" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                 </div>
             </div>
-            <div class="row margin-btn-rows">
+            <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
                 <div class="col-sm-4">
                     <label class="pull-right">{{vm.vari[0].SECONDARY}}</label>
                 </div>
@@ -273,12 +266,29 @@
                     <input type="text" maxlength="1" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.secondary" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                 </div>
             </div>
-            <div class="row margin-btn-rows">
+            <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
                 <div class="col-sm-4">
                     <label class="pull-right">{{vm.vari[0].TERTIARY}}</label>
                 </div>
                 <div class="col-sm-6">
                     <input type="text" maxlength="1" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.tertiary" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-4">
+                    <label class="pull-right">{{vm.vari[0].ACCOUNTABILITY_TYPE}}</label>
+                </div>
+                <div class="col-sm-6">
+                    <select class="form-control" ng-model="vm.currentBubbleRow.accountability" ng-disabled="!vm.charDimEnabled" ng-change="vm.charDimModified()"
+                    ng-options="temp.value as temp.label for temp in vm.accountabilityValues"></select> 
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-4">
+                    <label class="pull-right">{{vm.vari[0].REFERENCE_LOCATION}}</label>
+                </div>
+                <div class="col-sm-6">
+                    <input type="text" maxlength="1" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.referenceLocation" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -727,7 +737,7 @@
                             ng-click="vm.criteriaClickCancel()" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
                     </div>
                 </div>
-                <rispecificcriteriadetail></rispecificcriteriadetail>
+                <rispecificcriteriadetail on-content-ready="vm.getCriteriaScope(childScope)"></rispecificcriteriadetail>
             </div>
         </div>
     </div>

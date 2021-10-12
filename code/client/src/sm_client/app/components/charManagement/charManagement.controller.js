@@ -1,4 +1,4 @@
-// LINT_TAG D0B369F90EACD59C71EE0C0E54CD04542EDF0DECAC6F4F02EA2388DE79627129
+// LINT_TAG 881FE6548B943558767F16A8E1F7BB270D15E43854646F4CCF79514BF5FCEDA8
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -109,6 +109,8 @@ class CharManagementController extends ComponentController {
             "periodType":       "N",
             "rStatus":          "A",
             "fileName":         fileName,
+            "inspectionType":   "RI",
+            "units2":           this.domain.riSetup.defUnits ? this.domain.riSetup.defUnits : "",
             "businessUnit":     self.userData.businessUnit
         };
 
