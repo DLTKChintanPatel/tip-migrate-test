@@ -1,4 +1,4 @@
-// LINT_TAG 8175C4A7474DC7FCEDB65E5D9A89C9EB2094FD83F123920D96A2927118D3C6CB
+// LINT_TAG D404DAE462723463BA27ED6CCC0D8D9997F7B36840A1C1F522264A656A19CA32
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,14 +16,15 @@ import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalStdUsedDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
+import com.tiptech.tipqadatamodel.dao.GtConsumablesDAO;
 import com.tiptech.tipqadatamodel.dao.GtCustTransDAO;
 import com.tiptech.tipqadatamodel.dao.GtIntervalResultDAO;
+import com.tiptech.tipqadatamodel.dao.GtInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtPreventMaintenanceDAO;
 import com.tiptech.tipqadatamodel.dao.GtProcessDAO;
 import com.tiptech.tipqadatamodel.dao.GtProgramToLoginDAO;
-import com.tiptech.tipqadatamodel.dao.GtConsumablesDAO;
 import com.tiptech.tipqadatamodel.dao.GtResultToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.GtRrHeaderDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
@@ -61,6 +62,7 @@ import com.tiptech.tipqadatamodel.domain.GtConsumables;
 import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.GtCustTrans;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
+import com.tiptech.tipqadatamodel.domain.GtInventory;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
@@ -108,6 +110,8 @@ import com.tiptech.tipqadatamodel.dto.GtConsumablesSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtConsumablesSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtInventorySaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtInventorySaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtIssuedToUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDeleteReactiveDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
@@ -145,6 +149,7 @@ import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaSaveDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -185,6 +190,8 @@ import com.tiptech.tipqaservices.dto.GtConsumablesListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtInventoryListRequestDTO;
+import com.tiptech.tipqaservices.dto.GtInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportToolsStatusDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
@@ -441,6 +448,9 @@ public class GageAndToolService {
 
     @Autowired
     private GtConsumablesDAO gtConsumablesDAO;
+
+    @Autowired
+    private GtInventoryDAO gtInventoryDAO;
 
     private void fillInStati() {
         if (inStati.size() == 0) {
@@ -5882,14 +5892,12 @@ public class GageAndToolService {
 
     public GtConsumablesSaveUpdateResponseDTO saveOrUpdateConsumableItem(GtConsumablesSaveUpdateRequestDTO request) {
         GtConsumablesSaveUpdateResponseDTO response = new GtConsumablesSaveUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         GtConsumables consumableItem = request.getConsumableItem();
-        if (consumableItem.getGtConsumablesPk() == 0) {
-            List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-            GtConsumables exisitingRecord = gtConsumablesDAO.getConsumableItemByItemNumber(consumableItem.getItemNumber(), businessUnitList);
-            if (!isNull(exisitingRecord)) {
-                response.setMessage("DUPLICATE_CONSUMABLE_ITEM_EXISTS");
-                return response;
-            }
+        GtConsumables previousRecord = gtConsumablesDAO.getConsumableItemByItemNumber(consumableItem.getItemNumber(), businessUnitList);
+        if (consumableItem.getGtConsumablesPk() == 0 && !isNull(previousRecord)) {
+            response.setMessage("DUPLICATE_CONSUMABLE_ITEM_EXISTS");
+            return response;
         }
         consumableItem.setWhoModified(userInfo.getLoginId());
         consumableItem.setBusinessUnit(userInfo.getBusinessUnit());
@@ -5897,8 +5905,78 @@ public class GageAndToolService {
         if (isNullorEmpty(consumableItem.getRStatus())) {
             consumableItem.setRStatus("A");
         }
+        if (request.isCommentsUpdated()) {
+            consumableItem.setCommentsMtsn(memoService.saveMemo("GT", consumableItem.getBusinessUnit(), request.getComments(), consumableItem.getCommentsMtsn()));
+        }
         gtConsumablesDAO.saveOrUpdate(consumableItem);
+        if (!isNull(previousRecord) && previousRecord.getCost() != consumableItem.getCost()) {
+            GtInventory consumableInv = gtInventoryDAO.getConsumableInventoryByItemNumber(consumableItem.getItemNumber(), businessUnitList);
+            if (!isNull(consumableInv)) {
+                BigDecimal cost = !isNull(consumableItem.getCost()) ? consumableItem.getCost() : BigDecimal.valueOf(0);
+                BigDecimal qtyOnHand = !isNull(consumableInv.getQtyOnHand()) ? BigDecimal.valueOf(consumableInv.getQtyOnHand()) : BigDecimal.valueOf(0);
+                consumableInv.setExtendedCost(cost.multiply(qtyOnHand));
+                gtInventoryDAO.saveOrUpdate(consumableInv);
+            }
+        }
         response.setConsumableItem(consumableItem);
         return response;
     }
+
+    public GtInventoryListResponseDTO getConsumableInventoryList(GtInventoryListRequestDTO request) {
+        GtInventoryListResponseDTO response = new GtInventoryListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<GtInventory> consumableInventoryList = gtInventoryDAO.getConsumableInventoryList(
+                request.getItemNumber(),
+                request.getLocation(),
+                request.getReorder(),
+                request.getQtyOnHand(),
+                request.getLastActivity(),
+                request.getReorderQty(),
+                request.getUnitOfMeasure(),
+                request.getCost(),
+                request.getExtendedCost(),
+                request.getrStatus(),
+                businessUnitList
+        );
+        List<String> itemNumList = consumableInventoryList.stream().map(GtInventory::getItemNumber).collect(Collectors.toList());
+        if (!ListUtils.isListNullOrEmpty(itemNumList)) {
+            List<GtConsumables> consumableItemList = gtConsumablesDAO.getConsumableItemByItemNumberList(itemNumList, businessUnitList);
+            for (GtInventory consumableInv : consumableInventoryList) {
+                GtConsumables  consumableItem = consumableItemList.stream().
+                        filter(x -> x.getItemNumber().equals(consumableInv.getItemNumber())).
+                        findFirst().orElse(null);
+                if (!isNull(consumableInv)) {
+                    consumableInv.setItemDesc(consumableItem.getItemDesc());
+                }
+            }
+        }
+        response.setConsumableInventoryList(consumableInventoryList);
+        return response;
+    }
+
+    public GtInventorySaveUpdateResponseDTO saveOrUpdateConsumableInventory(GtInventorySaveUpdateRequestDTO request) {
+        GtInventorySaveUpdateResponseDTO response = new GtInventorySaveUpdateResponseDTO();
+        GtInventory consumableInventory = request.getConsumableInventory();
+        if (consumableInventory.getGtInventoryPk() == 0) {
+            List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+            GtInventory previousRecord = gtInventoryDAO.getConsumableInventoryByItemNumber(consumableInventory.getItemNumber(), businessUnitList);
+            if (!isNull(previousRecord)) {
+                response.setMessage("DUPLICATE_CONSUMABLE_INV_EXISTS");
+                return response;
+            }
+        }
+        consumableInventory.setWhoModified(userInfo.getLoginId());
+        consumableInventory.setBusinessUnit(userInfo.getBusinessUnit());
+        consumableInventory.setDateModified(dateUtils.getCurrentUTCDate());
+        if (isNullorEmpty(consumableInventory.getRStatus())) {
+            consumableInventory.setRStatus("A");
+        }
+        if (request.isCommentsUpdated()) {
+            consumableInventory.setCommentsMtsn(memoService.saveMemo("GT", consumableInventory.getBusinessUnit(), request.getComments(), consumableInventory.getCommentsMtsn()));
+        }
+        gtInventoryDAO.saveOrUpdate(consumableInventory);
+        response.setConsumableInventory(consumableInventory);
+        return response;
+    }
+
 }

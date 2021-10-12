@@ -1,4 +1,4 @@
-// LINT_TAG C9A9AB7342E294D39367AA83887159E66DF7455959ABE4CA915F71EB42BFA0B9
+// LINT_TAG CD3D21DDE2CEA9542BA6487375776C3BB43E4BC8AC897296B1AF3A72DE6B531A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtConsumables;
@@ -43,5 +43,12 @@ public class GtConsumablesDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "itemNumber", itemNumber));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(GtConsumables.class, conditions);
+    }
+
+    public List<GtConsumables> getConsumableItemByItemNumberList(List<String> itemNumberList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "itemNumber", itemNumberList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GtConsumables.class, conditions);
     }
 }

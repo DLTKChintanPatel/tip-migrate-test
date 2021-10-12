@@ -11204,3 +11204,6 @@ SUPPLIER_CHANGE_REQUEST = Supplier Change Request
 RSK_REASSIGNED_TO=RSK record has been reassigned to
 DUPLICATE_CONSUMABLE_ITEM_EXISTS = A duplicate Consumable Item Record already exists in the database
 PLEASE_ENTER_CONSUMABLE_ITEM_NUM = Please enter a valid Consumable Item value before continuing
+DUPLICATE_CONSUMABLE_INV_EXISTS = A duplicate Consumable Item Number already exists in the database
+FIND_CONSUMABLE_ITEM_NUMBER = Find Consumable Item Number
+REORDER_QUANTITY = Reorder Quantity

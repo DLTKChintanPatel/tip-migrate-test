@@ -1,4 +1,4 @@
-// LINT_TAG C742770754CFBD0E4A5E3E6D4373E2B559C5BA5E6308A798D8764F455933C083
+// LINT_TAG 97442EA142A8A5499E98AC9590FDFB452ED5ADAAA05D98F311C8CDE70BAC9E53
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,8 @@ import com.tiptech.tipqadatamodel.dto.GtConsumablesSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtConsumablesSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtInventorySaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtInventorySaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDeleteReactiveDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsReportRequestDTO;
@@ -80,6 +82,8 @@ import com.tiptech.tipqaservices.dto.GtConsumablesListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtInventoryListRequestDTO;
+import com.tiptech.tipqaservices.dto.GtInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
@@ -1548,6 +1552,36 @@ public class GageAndToolController {
         try {
             if (request != null && request.validate()) {
                 response = gageAndToolService.saveOrUpdateConsumableItem(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/getConsumableInventoryList", method = RequestMethod.PUT)
+    public GtInventoryListResponseDTO getConsumableInventoryList(@RequestBody GtInventoryListRequestDTO request) {
+        GtInventoryListResponseDTO response = new GtInventoryListResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getConsumableInventoryList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/saveOrUpdateConsumableInventory", method = RequestMethod.PUT)
+    public GtInventorySaveUpdateResponseDTO saveOrUpdateConsumableInventory(@RequestBody GtInventorySaveUpdateRequestDTO request) {
+        GtInventorySaveUpdateResponseDTO response = new GtInventorySaveUpdateResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveOrUpdateConsumableInventory(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
