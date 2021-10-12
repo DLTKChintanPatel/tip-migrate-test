@@ -1,4 +1,4 @@
-// LINT_TAG 1C1A5B43D26D6AE6B1BFA739C2E9AF8C9848FCE51FFF9A8189E35CCE9B2239F3
+// LINT_TAG 252CEE8A6CEC46F779DB78827E959FAF805ED8CFA90A4B901E43DAAC2C2E002E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,7 +53,7 @@ public class DMDocumentQueryRequestDTO {
     private String isOwnedByParent;
     private String isForAttachmentBar;
     private boolean authenticated;
-    List<String> businessUnits;
+    private List<String> businessUnits;
 
     public String getAssignedTo() {
         return assignedTo;

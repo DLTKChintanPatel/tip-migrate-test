@@ -407,6 +407,8 @@
         <security:intercept-url pattern="/getGridLayout" access="permitAll"/>
         <security:intercept-url pattern="/dm/dmType" access="permitAll"/>
         <security:intercept-url pattern="/downloadDMDocument" access="permitAll"/>
+        <!-- dmviewer url ends -->
+
         <!--        <security:intercept-url pattern="/nc/cleanup" access="permitAll"/>
                 <security:intercept-url pattern="/Nonconformances/Unlock" access="permitAll"/>-->
         <security:intercept-url pattern="/**" access="isAuthenticated()"/>
