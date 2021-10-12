@@ -1,4 +1,4 @@
-// LINT_TAG 39DA45D5528D88F15814FDD59E984A14357328EA1B6C61E253BCA3AF3E430318
+// LINT_TAG 25C347F14CA4BB4254A1038D74F460B46E7CE9EEA155B383D8F910DE41B6A031
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -11,6 +11,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.List;
+
 
 @Repository(value = "ChangeManagementDAO")
 @Transactional
