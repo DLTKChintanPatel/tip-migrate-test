@@ -1,4 +1,4 @@
-// LINT_TAG 8FF8833C4C7EBD491D7D89A45E0416FD6101AE28BCD30B6B0F9DE188B1D17523
+// LINT_TAG 21C1DDF13F6EDF3FF183AD45917CC51D06D8E31DF3CBB984190F51333B52D24B
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -217,7 +217,6 @@ import failureMode from './codeMaintenance/failureMode/failureMode';
 import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
 import changeManagement from './changeManagement/changeManagement';
 import events from './codeMaintenance/events/events';
-import cmVoid from './changeManagement/cmAdministration/cmGeneral/cmVoid/cmVoid';
 
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
@@ -439,6 +438,5 @@ export default angular.module('app.components', [
     cmType.name,
     changeManagement.name,
     events.name,
-    cmVoid.name
 ])
     .controller('ComponentController', ComponentController);
