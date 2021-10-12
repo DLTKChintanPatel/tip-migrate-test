@@ -1,4 +1,4 @@
-// LINT_TAG 1F92F41176A9E6E41361813F70ECFCD14BEB70F582129E1601F33A793B93786
+// LINT_TAG 69C6E7F10B98DDA932230A0007FC4F0EB8A929AC41486AB697F3D538B6AF1435
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1374,6 +1374,13 @@ public class ChangeManagementService {
 
             response.setCmEngChngReqRel(cmEngChngReqRelFromRequest);
         }
+
+        cmRecord.setWhoModified(userInfo.getLoginId());
+        cmRecord.setDateModified(currentDate);
+        cmRecord.setRevision(cmRecord.getRevision() + 1);
+
+        cmRecordDAO.saveOrUpdate(session, cmRecord);
+        response.setCmRecord(cmRecord);
 
         return response;
     }
