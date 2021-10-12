@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmRecordHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CmVoidDTO;
+import com.tiptech.tipqadatamodel.dto.CmVoidListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -23,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -413,5 +416,69 @@ public class CmRecordDAO extends BaseDAO{
         }
 
         return cmEngChngReqRelList;
+    }
+
+    public List<CmVoidDTO> getCmVoidList(CmVoidListRequestDTO req) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT \n");
+        sql.append(" 	cmr.CMSN, \n");
+        sql.append(" 	cmr.CMNUMBER, \n");
+        sql.append(" 	cmr.CM_TYPE, \n");
+        sql.append(" 	cmr.TYPE_REV, \n");
+        sql.append(" 	cmr.CM_STATUS, \n");
+        sql.append(" 	cmr.CM_PN, \n");
+        sql.append(" 	cmr.CM_PO, \n");
+        sql.append(" 	cmr.CM_SUMMARY, \n");
+        sql.append(" 	cmr.CM_WHO_RESP, \n");
+        sql.append(" 	cmr.WHO_MODIFIED, \n");
+        sql.append(" 	cmr.BUSINESS_UNIT, \n");
+        sql.append("    cmr.DATE_MODIFIED \n");
+        sql.append(" FROM \n");
+        sql.append(" 	CM_RECORD cmr \n");
+        sql.append("    WHERE cmr.BUSINESS_UNIT = :businessUnit ");
+        sql.append("        AND cmr.CM_STATUS IN ( :statusList) ");
+
+        if (!StringHelper.isNullorEmpty(req.getCmnumber())) {
+            if (req.getCmnumber().contains("%") || req.getCmnumber().contains("_")) {
+                sql.append("AND cmr.CMNUMBER LIKE :cmNumber \n");
+            } else {
+                sql.append("AND cmr.CMNUMBER = :cmNumber \n");
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getCmPo())) {
+            if (req.getCmPo().contains("%") || req.getCmPo().contains("_")) {
+                sql.append("AND cmr.CM_PO LIKE :cmPo \n");
+            } else {
+                sql.append("AND cmr.CM_PO = :cmPo \n");
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getCmPn())) {
+            if (req.getCmPn().contains("%") || req.getCmPn().contains("_")) {
+                sql.append("AND cmr.CM_PN LIKE :cmPn \n");
+            } else {
+                sql.append("AND cmr.CM_PN = :cmPn \n");
+            }
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        query.setParameterList("statusList", req.getCmStatus());
+
+        if (!StringHelper.isNullorEmpty(req.getCmnumber())) {
+            query.setParameter("cmNumber", req.getCmnumber());
+        }
+        if (!StringHelper.isNullorEmpty(req.getCmPo())) {
+            query.setParameter("cmPo", req.getCmPo());
+        }
+        if (!StringHelper.isNullorEmpty(req.getCmPn())) {
+            query.setParameter("cmPn", req.getCmPn());
+        }
+
+        List<Object[]> cmDataList = query.list();
+        List<CmVoidDTO> cmVoidDTOList = cmDataList.stream().map(x -> new CmVoidDTO(x)).collect(Collectors.toList());
+
+        return cmVoidDTOList;
     }
 }

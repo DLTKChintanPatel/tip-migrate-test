@@ -4,6 +4,7 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mchange.v1.util.ArrayUtils;
+import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeClassificationDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeDispositionDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
@@ -23,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CmType;
+import com.tiptech.tipqadatamodel.domain.CmAging;
 import com.tiptech.tipqadatamodel.domain.CmAppr;
 import com.tiptech.tipqadatamodel.domain.CmChangeClassification;
 import com.tiptech.tipqadatamodel.domain.CmChangeDisposition;
@@ -49,6 +51,9 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.CmVoidListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmVoidListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CmVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -88,6 +93,8 @@ import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCmRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -216,6 +223,12 @@ public class ChangeManagementService {
 
     @Autowired
     private CmEscalationDAO cmEscalationDAO;
+
+    @Autowired
+    private RecordLockingService recordLockingService;
+
+    @Autowired
+    private AgingDAO agingDAO;
     
     
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
@@ -1521,4 +1534,81 @@ public class ChangeManagementService {
 
         return response;
     }
+
+    public CmVoidListResponseDTO getCmVoidList(CmVoidListRequestDTO request) {
+        CmVoidListResponseDTO response = new CmVoidListResponseDTO();
+        response.setCmList(cmRecordDAO.getCmVoidList(request));
+        return response;
+    }
+
+    public ResultDTO voidCmDocument(CmVoidRequestDTO req) throws Exception {
+        ResultDTO response = new ResultDTO();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(req.getBusinessUnit());
+
+        CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(req.getCmType(), req.getTypeRev(), businessUnitList);
+
+        if (!checkVoidAllowedForCmStatus(req.getCmStatus(), cmType)) {
+            response.setSuccess(false);
+            response.setMessage("CM_TYPE_VOID_STATUS_WARN");
+            return response;
+        }
+
+        RecordLockingResponseDTO lock = recordLockingService.lockRecord(req.getCmsn(), "CM", userInfo.getLoginId(), req.getBusinessUnit(), false);
+        if (!lock.isSuccess()) {
+            response.setSuccess(false);
+            response.setMessage(lock.getMessage());
+            return response;
+        }
+
+        List<CmAging> actionList = cmRecordDAO.getCmActionHistoryList(req.getCmsn(), req.getBusinessUnit());
+
+        Date now = dateUtils.getCurrentUTCDate();
+        CmAging last = actionList.get(0);
+        long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        try {
+            CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
+            cmRecord.setCmStatus("VD");
+            cmRecord.setWhoModified(userInfo.getLoginId());
+            cmRecord.setDateModified(now);
+            cmRecord.setRevision(cmRecord.getRevision()+1);
+
+            cmRecordDAO.saveOrUpdateCmRecord(cmRecord);
+
+            // save memo text if present
+            long mtsn = memosDAO.updateMemo("CM", req.getVoidComment(), req.getBusinessUnit(), 0L);
+
+            agingDAO.saveAgingInfo("CM", req.getCmsn(), last.getAfterStat(), "VD", last.getAfterResp(),
+                    last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
+                    now, last.getActionDate(), mtsn, delay, req.getVoidAttachmentGrp());
+
+            response.setSuccess(true);
+        } catch (Throwable e) {
+            logger.error(e.getMessage());
+            throw (e);
+        } finally {
+            if (lock.isSuccess()) {
+                recordLockingService.unLockRecord(req.getCmsn(), "CM", userInfo.getLoginId(), req.getBusinessUnit());
+            }
+        }
+        return response;
+    }
+
+    private boolean checkVoidAllowedForCmStatus(String cmStatus, CmTypeHist cmType) {
+        boolean isValid = false;
+        if("NEW".equals(cmStatus) && "T".equals(cmType.getAlwVdFromNew())){
+            isValid = true;
+        } else if("WP".equals(cmStatus) && "T".equals(cmType.getAlwVdFromWp())){
+            isValid = true;
+        } else if("WA".equals(cmStatus) && "T".equals(cmType.getAlwVdFromWa())){
+            isValid = true;
+        } else if("WCL".equals(cmStatus) && "T".equals(cmType.getAlwVdFromWcl())){
+            isValid = true;
+        } else if("CLS".equals(cmStatus) && "T".equals(cmType.getAlwVdFromCls())){
+            isValid = true;
+        }
+
+        return isValid;
+    }
+
 }
