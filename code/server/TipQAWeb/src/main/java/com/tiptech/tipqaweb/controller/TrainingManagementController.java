@@ -1,4 +1,4 @@
-// LINT_TAG FDD67ED64EF658314C9212860CE71A7D9C183CC87FAD2C01DD3DB0A21E7266F5
+// LINT_TAG 475065E4026BAC46AEA287C4125B238F8DC2B2ABCC08DC39E6729B5ED13C32BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -635,16 +635,14 @@ public class TrainingManagementController {
             if(request != null && request.validate()) {
                 ReportResponseDTO attachment = trainingManagementReportService.generateSkillsExpirationReport(request);
                 String message = attachment.getMessage();
+                HttpHeaders headers = new HttpHeaders();
+                byte[] contents = new byte[0];
                 if (!isNullorEmpty(message)) {
-                    HttpHeaders headers = new HttpHeaders();
                     headers.add("Warning", message);
                     headers.add("Access-Control-Expose-Headers", "Warning");
                     headers.setContentDispositionFormData("", "");
-                    byte[] contents = new byte[0];
-                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
                 } else {
-                    byte[] contents = attachment.getAttachment();
-                    HttpHeaders headers = new HttpHeaders();
+                    contents = attachment.getAttachment();
                     headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                     String filename = attachment.getFilename();
                     ContentDisposition contentDisposition = ContentDisposition.builder("inline")
@@ -653,8 +651,8 @@ public class TrainingManagementController {
                     headers.setContentDisposition(contentDisposition);
                     headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                     headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
                 }
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
