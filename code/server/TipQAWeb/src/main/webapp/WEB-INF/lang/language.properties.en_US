@@ -11202,3 +11202,4 @@ DRAWING_SEGMENTS=Drawing Segments
 OPEN_CRITERIA=Open Criteria
 SUPPLIER_CHANGE_REQUEST = Supplier Change Request
 RSK_REASSIGNED_TO=RSK record has been reassigned to
+CA_DETAIL_TASK_PLAN_REQUIRED_WARNING=Any Corrective Action Task Plan records previously entered will be cleard out.\n \n Do you wish to continue?
