@@ -1,4 +1,4 @@
-// LINT_TAG C603403157568500B81FD546EEF9C7280A45D2F206B57B7E2D46D4D46B6D5AC8
+// LINT_TAG 6BD4EA58D820C20BD8947171C0326A7072BF20C5C9A5504062A6B8055742411B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,13 +6,16 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
-import java.io.PrintWriter;
-import java.io.StringWriter;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import org.hibernate.SQLQuery;
 
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
 import static java.lang.Integer.parseInt;
 import static java.lang.Long.parseLong;
@@ -26,6 +29,8 @@ public class AgentUtil {
     private static String DEFAULT_LAST_RUN = "1970-01-01 01:00:00";
     private static SimpleDateFormat simpleDateFormatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
     public static Integer DB_IN_CLAUSE_LIMIT = 1000; //Maximum limit for in clause query in Oracle is 1000
+
+    public static Map<String, Boolean> interfaceAgentInterruptMap = new HashMap<>();
 
     /**
      * @param lastRunTime Last time it was run or null
@@ -135,4 +140,26 @@ public class AgentUtil {
         stackTraceMessage = errors.toString();
         return stackTraceMessage;
     }
+
+    private static String getForceStopMapKey(AgentInfoDTO agentInfo) {
+        return agentInfo.getMrpType() + "#" + agentInfo.getBusinessUnit() + "#"
+                + agentInfo.getAgentType() + "#" + agentInfo.getMrpVersion();
+    }
+
+    public static boolean shouldForceStopAgent(AgentInfoDTO agentInfo) {
+        String agentKey = getForceStopMapKey(agentInfo);
+        return interfaceAgentInterruptMap.containsKey(agentKey);
+    }
+
+    public static void forceStopAgent(AgentInfoDTO agentInfo) {
+        String agentKey = getForceStopMapKey(agentInfo);
+        interfaceAgentInterruptMap.put(agentKey, true);
+    }
+
+    public static void removeAgentToForceStop(AgentInfoDTO agentInfo) {
+        String agentKey = getForceStopMapKey(agentInfo);
+        interfaceAgentInterruptMap.remove(agentKey);
+    }
+
+
 }

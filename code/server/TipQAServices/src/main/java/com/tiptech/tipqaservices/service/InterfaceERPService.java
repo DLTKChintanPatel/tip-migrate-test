@@ -1,4 +1,4 @@
-// LINT_TAG 526A8B42C69AF1EF57B68FD0479F6BCD7A8F392FE51BEE00659395091BEB090A
+// LINT_TAG 1F667891D68AA1F53E2F40C3626ED292D4323503B0A2002662649632DA09D69E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -365,11 +365,12 @@ public class InterfaceERPService extends BaseBackgroundService {
 
             response = processSpecificAgent(agentInfo, agentNotifications);
 
-            if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
+            if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType()) &&
+                    !com.tiptech.tipqadatamodel.util.AgentUtil.shouldForceStopAgent(agentInfo)) {
                 logger.log(Level.DEBUG, "CALLING INTERFACE TO QA SERVICe. :"+agentInfo);
                 response = (interfaceToTipQaService.processSpecificAgent(agentInfo, agentNotifications) && ((response != null) ? response:Boolean.FALSE));
             }
-
+            com.tiptech.tipqadatamodel.util.AgentUtil.removeAgentToForceStop(agentInfo);
             interfaceAgentNotificationService.sendAgentNotifications(agentInfo, agentNotifications);
 
         } catch (Exception e) {

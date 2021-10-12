@@ -1,4 +1,4 @@
-// LINT_TAG 598CC8BFF6B3458569250208F0C858438E6D7F5E47398A4576706D06C569E3D4
+// LINT_TAG 4899B777CDC268127F7FE3BBF1753C417053D7194D5F1F7F187B1C8901C013E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -883,6 +883,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> hostWorkOrders = query.list();
                     for (Object[] queryResult : hostWorkOrders) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         hostRecordDate = (Date) queryResult[0];
                         Long projectId = (queryResult[9] != null) ? ((BigDecimal) queryResult[9]).longValue() : null;
                         Long taskId = (queryResult[10] != null) ? ((BigDecimal) queryResult[10]).longValue() : null;
@@ -1105,6 +1108,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
                 for (Object[] queryResult : hostWoRouting) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     hostRecordDate = (Date) queryResult[0];
 
                     String organizationId = queryResult[2].toString();
@@ -1615,6 +1621,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             List<Object[]> viewSnList = query.list();
             for (Object[] element : viewSnList) {
 
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
+
                 GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo((String) element[3], agentInfo.getBusinessUnit());
                 GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), (String) element[2]);
                 StgWorkOrder workOrder = new StgWorkOrder();
@@ -2022,6 +2032,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 List<Object[]> hostWoPickLists = query.list();
                 for (Object[] queryResult : hostWoPickLists) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     int index = 0;
                     hostRecordDate = (Date) queryResult[index++];
                     currentWorkOrder = (String) queryResult[2];
@@ -4047,6 +4060,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     currentDate = lastRan;
 
                     for (Object[] queryResult : hostOperations) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
+
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + (String) queryResult[2], logs);
 
                         hostRecordDate = (Date) queryResult[0];
@@ -4136,6 +4154,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> hostWoCustomer = query.list();
                     for (Object[] queryResult : hostWoCustomer) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         hostRecordDate = (Date) queryResult[0];
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + (String) queryResult[3], logs);

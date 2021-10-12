@@ -1,4 +1,4 @@
-// LINT_TAG 9C9A04B26486B34D6CB12664418591570429FA6FFDF0BD8013A1A1B521375549
+// LINT_TAG DFEF70FE3E6C31214E88A599E92F51F82935614891C2E685343AADA1ABAEF645
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,6 +98,7 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentMaintenanceGridDataQueryDTO;
+import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentTEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentTRIRoutingsOptions;
@@ -3357,6 +3358,15 @@ public class InterfaceService {
             logger.error(ex.getMessage(), ex);
             response.setMessage(ex.getMessage());
         }
+        return response;
+    }
+
+    public BaseDTO forceStopAgent(AgentProcessRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
+                request.getMrpType(), request.getAgentType(), request.getInterfaceType());
+        com.tiptech.tipqadatamodel.util.AgentUtil.forceStopAgent(agentInfo);
+        response.setMessage("AGENT_WILL_STOP_AFTER_CURRENT_RECORD");
         return response;
     }
 
