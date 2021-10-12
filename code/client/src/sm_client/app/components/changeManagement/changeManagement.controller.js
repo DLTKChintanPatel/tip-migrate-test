@@ -18,7 +18,7 @@ import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/l
 import { openCmSubscriptionPrompt } from './cmSubscription/cmSubscription.controller';
 
 class ChangeManagementController extends ComponentController {
-    constructor ( name, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
+    constructor ( name, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain) {
         super( name, dataService, $state, $q, $scope, changeManagementDomain);
         this.scope = $scope;
         this.vari = this.dataService.returnLanguage();
@@ -29,11 +29,13 @@ class ChangeManagementController extends ComponentController {
         this.notificationService = notificationService;
         this.userData = this.dataService.getUser().getUserData();
         this.timeout = $timeout;
+        this.cmTypeDomain = cmTypeDomain;
         this.BROADCAST_MESSAGES = {
             "CREATE_CM":             'CM_RECORD_CREATE',
             "SAVE_CM":               'CM_RECORD_SAVE',
             "CM_RECORD_CHANGED":     'CM_RECORD_CHANGED',
-            "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY"
+            "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY",
+            "CM_TYPE_RECORD_EDITED": "CM_TYPE_RECORD_EDITED"
         };
         this.domain.userHasEditAccess = this.userData.menuAccessMap.CMfrmCmProcess1130.accessType == 'E';
         this.findFormLoaded = {};
@@ -99,8 +101,7 @@ class ChangeManagementController extends ComponentController {
             (
                 (this.domain.currentTab == "cmProcessing" && this.canProcessCmRecordOnProcessingTab())
                 || (this.domain.currentTab == "cmApproval" && this.getCmRecordToRead().cmStatus == "WA")
-                // ||
-                // (this.domain.currentTab == "cmClosure" && this.canProcessCmRecordOnClosureTab())
+                || (this.domain.currentTab == "cmClosure" && this.canProcessCmRecordOnClosureTab())
             );
     }
 
@@ -109,15 +110,15 @@ class ChangeManagementController extends ComponentController {
             || (this.getCmRecordToRead().cmStatus == "WP" && lodash.get(this, "domain.cmPwadmin.allowProcWp", "F") == "T");
     }
 
-    // canProcessCmRecordOnClosureTab() {
-    //     return (this.getCmRecordToRead().cmStatus == "WCL" && lodash.get(this, "domain.cmPwadmin.allowProcWcl", "F") == "T" && !this.isClsAssignedToUser(this.getCmRecordToRead(), this.domain.getCmType()));
-    // }
+    canProcessCmRecordOnClosureTab() {
+        return (this.getCmRecordToRead().cmStatus == "WCL" && lodash.get(this, "domain.cmPwadmin.allowProcWcl", "F") == "T" ) && !this.isClsAssignedToUser(this.getCmRecordToRead(), this.domain.getCmType());
+    }
 
-    // isClsAssignedToUser(cmRecord, cmType) {
-    //     return (cmType && cmType.restrictCls && cmType.restrictCls == "T" &&
-    //      cmRecord && cmRecord.cmWhoResp &&
-    //      !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, cmRecord.cmWhoResp, this.enums.MODULE_NAME.CM));
-    // }
+    isClsAssignedToUser(cmRecord, cmType) {
+        return (cmType && cmType.restrictCls && cmType.restrictCls == "T" &&
+         cmRecord && cmRecord.cmWhoResp &&
+         !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, cmRecord.cmWhoResp, this.enums.MODULE_NAME.CM));
+    }
 
     saveOrCancelEnabled() {
         return this.isEditingRecord();
@@ -331,9 +332,9 @@ class ChangeManagementController extends ComponentController {
         this.$state.go('app.changemanagement.cmapprovals');
     }
 
-    // navigateToClosure() {
-    //     this.$state.go('app.changemanagement.cmclosure');
-    // }
+    navigateToClosure() {
+        this.$state.go('app.changemanagement.cmclosure');
+    }
 
     showCmTypeModal() {
         angular.element( '#cmTypeSelectId' ).modal( 'show' );
@@ -405,7 +406,6 @@ class ChangeManagementController extends ComponentController {
         });
     }
 
-    //TODO: Refactor
     navigateCmRecord(indexMove) {
         if (this.domain.currentGridResults) {
             if (indexMove == 0) {
@@ -584,6 +584,7 @@ class ChangeManagementController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.scope.$broadcast(this.BROADCAST_MESSAGES.CM_TYPE_RECORD_EDITED);
                 }
             }
         }
@@ -1230,7 +1231,10 @@ class ChangeManagementController extends ComponentController {
         switch ( eventType ) {
             case "stateChange":
                 if (event) {
-                    if (!this.isFromUIConfig && (this.isEditingRecord() || this.domain.processingGridDataEdited) && !this.isGoingToIdentificationToCreate()) {
+                    let typeRecordEdited = this.isFromUIConfig && this.cmTypeDomain.recordEdited;
+                    let processRecordEdited = !this.isFromUIConfig && (this.isEditingRecord() || this.domain.processingGridDataEdited)
+                        && !this.isGoingToIdentificationToCreate();
+                    if (typeRecordEdited || processRecordEdited) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -1290,6 +1294,21 @@ class ChangeManagementController extends ComponentController {
                     };
                 }
                 break;
+            case "WA":
+                if (!this.isNullOrEmpty(cmType.loginApprWclAssignee)) {
+                    reassignInfo = {
+                        ...reassignInfo,
+                        "reassignCmRecord":    true,
+                        "reassignTo":          cmType.loginApprWclAssignee,
+                        "reassignToCcLoginId": cmType.loginApprWclCcEmail
+                    };
+                } else {
+                    reassignInfo = {
+                        ...reassignInfo,
+                        "reassignCmRecord": false
+                    };
+                }
+                break;
             default:
                 break;
         }
@@ -1316,7 +1335,11 @@ class ChangeManagementController extends ComponentController {
                     this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
                     openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
                 } else if (data.message) {
-                    this.showWarningMessage(data.message);
+                    let message = data.message;
+                    if (data.message == "THE_CM_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_CM_RECORD") {
+                        message = this.getVariMessage(message).replace("%1%", this.domain.getCmRecord().caNum);
+                    }
+                    this.showWarningMessage(message);
                 } else {
                     this.saveDataCompleted(data.cmData, data.cmListRow, false);
                     this.scope.$broadcast( this.BROADCAST_MESSAGES.CM_RECORD_CHANGED );
@@ -1338,7 +1361,7 @@ class ChangeManagementController extends ComponentController {
         if (this.getCmRecordToRead().cmStatus == "WA") {
             this.navigateToApproval();
         } else if (this.getCmRecordToRead().cmStatus == "WCL") {
-            // this.navigateToClosure();
+            this.navigateToClosure();
         }
     }
 

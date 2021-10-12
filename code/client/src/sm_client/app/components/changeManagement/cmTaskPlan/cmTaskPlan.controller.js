@@ -1,4 +1,4 @@
-// LINT_TAG B8999FC6BC00628CAF063CA2535F97B7852363A42814F1282D4BE8578E1C0ECD
+// LINT_TAG 1615AC49955DB07D2394CB35F55163EC8BC49A14A3F72F8C50187125AA5EFAAF
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -12,8 +12,8 @@ import { saveAttachmentBars, cancelAttachmentBars } from "../../attachmentBar/at
 import lodash from 'lodash';
 
 class CmTaskPlanController extends ChangeManagementController {
-    constructor(dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, $compile, $filter, messageDialogBoxService, notificationService, cmTaskPlanService) {
-        super('cmTaskPlan', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+    constructor(dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, $compile, $filter, messageDialogBoxService, notificationService, cmTaskPlanService, cmTypeDomain) {
+        super('cmTaskPlan', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain);
 
         let self = this;
         this.filter = $filter;
