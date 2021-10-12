@@ -1,4 +1,4 @@
-// LINT_TAG 63116783F781112A11B4C264482FBC673E81B1350192E4E1CE9F52A5D26F842E
+// LINT_TAG AF06B2EB5A8EB80EC4084A064E4A8B4C5CB83114994133A2AF18F481225AAF65
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -38,6 +38,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.savedDataWarningMsgs = [];
         this.userAcceptedAllWarnings = false;
         this.warningMessage = '';
+        this.deleteTaskplanData = false;
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
@@ -83,8 +84,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         } );
 
         $scope.$on( 'CA_RECORD_CHANGED', function () {
-            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             self.activate();
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
         $scope.$on( 'CA_RECORD_SAVE', function () {
             self.saveData();
@@ -133,6 +134,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.initAttachmentBars();
         this.initUISortingOptions();
         this.loadCaData();
+        this.loadMemoTextForLetter();
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -1184,6 +1186,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                                 if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                                     this.unlockCa(this.domain.getCaRecord().casn);
                                 }
+                                if (this.deleteTaskplanData) {
+                                    this.deleteAllTaskPlanData();
+                                    this.deleteTaskplanData = false;
+                                }
                                 // this.formatDate();
                                 // this.domain.setCAList(this.caListGridData);
                                 resolve([]);
@@ -1248,6 +1254,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     clickCancel () {
         $log.info( 'clickCancel' );
         this.caLineItem = this.caData.calineCaCo[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+        this.deleteTaskplanData = false;
         this.updateViews();
     }
 
@@ -1262,7 +1269,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.preventiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpPa;
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
-        this.activateTaskPlanning();
+        if (this.caLineItem.detailTaskPlanReq == 'T') {
+            this.activateTaskPlanning();
+        }
         this.assingViewDataSources( this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView );
         this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
@@ -1435,7 +1444,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                             this.enableDisableFields();
                             this.caLineItem.correctiveActionDescription = '';
                             this.caLineItem.preventiveActionDescription = '';
-                            this.deleteAllTaskPlanData();
+                            this.deleteTaskplanData = true;
                         } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                             this.caLineItem.detailTaskPlanReq = "T";
                         }
