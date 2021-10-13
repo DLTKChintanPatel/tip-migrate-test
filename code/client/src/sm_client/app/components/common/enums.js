@@ -1,4 +1,4 @@
-// LINT_TAG D18A8E17A025142C76FA58221BD474DC03A1C32205950402913421A77AD1EE93
+// LINT_TAG B6730E5605C1C9CD8A0DAC31595724E729C687011E23AE634BC963C21BF0A4FD
 'use strict';
 
 class Enums {
@@ -47,7 +47,8 @@ class Enums {
         this.SOURCE_INSPECTION_LIST_GENERIC_NAME = 'silist';
         this.SOURCE_INSPECTION_RESULT_GENERIC_NAME = 'siresult';
         this.SOURCE_NC_GENERIC_NAME = 'sourcenccriteriaselect';
-        this.SUPPLIER_MASTER_QUERY_GENERIC_NAME = 'smquery';
+        this.SUPPLIER_MASTER_QUERY_GENERIC_NAME_SITE_MANAGED = 'smquerysitemanaged';
+        this.SUPPLIER_MASTER_QUERY_GENERIC_NAME_NON_SITE_MANAGED = 'smquerynonsitemanaged';
         this.SUPPLIER_MASTER_RATINGHIST_GENERIC_NAME = 'smratehist';
         this.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME = 'smqualanalysis';
         this.SUPPLIER_MASTER_PARTS_STATUS_GENERIC_NAME = 'smpartstatus';
@@ -231,6 +232,9 @@ class Enums {
         this.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME = "gtCalibStdToolNumHistListGenericName";
         this.GAGE_R_R_LIST_GRID_CONTAINER = "gageRRListGridContainer";
         this.GAGE_R_R_LIST_GENERIC_NAME = "gageRRListGenericName";
+
+        this.DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER = "dmViewertBusinessunitListGridContainer";
+
         // MRU
         this.MRUWORKORDER = "workorder";
         this.MRUPARTNUMBER = "partnumber";
@@ -1997,8 +2001,8 @@ class Enums {
         // CM Approvals
         this.CM_APPROVALS_GRID_CONTAINER = "cmApprovalsGridContainer";
         this.CM_APPROVALS_GRID_GENERIC_NAME = "cmApprovalsGridGenericName";
-
-        //CM Subscription Grid
+        
+	//CM Subscription Grid
         this.CM_SUBSCRIPTION_GRID_CONTAINER = "cmSubscriptionGridContainer";
         this.CM_SUBSCRIPTION_GRID_GENERIC_NAME = "cmSubscriptionGridGenericName";
 

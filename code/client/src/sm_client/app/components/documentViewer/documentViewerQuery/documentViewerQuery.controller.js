@@ -1,4 +1,4 @@
-// LINT_TAG B336838919DE2377BA8BA1B3B0173493D5BADC11A1457F2339974131A101D782
+// LINT_TAG BF10EFA3FDE3F2C8ABC75F5E9630C04F4C15EBA741383031D33B3AAA46B3C1FC
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -29,7 +29,12 @@ class DocumentViewerQueryController extends DocumentViewerController {
         this.service = documentViewerQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.initMiscProperties();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.currentSelectedBusinessUnits = [];
+        this.dmViewerBusinessUnitListGridContainer = this.enums.DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER;
+        this.vari = this.dataService.returnLanguage();
+        if ( !this.vari ) {
+            this.initLanguage( $timeout );
+        }
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -47,6 +52,9 @@ class DocumentViewerQueryController extends DocumentViewerController {
         });
 
         this.activate();
+        if (this.userData) {
+            this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        }
     }
 
     initMiscProperties() {
@@ -56,11 +64,37 @@ class DocumentViewerQueryController extends DocumentViewerController {
 
     activate() {
         super.activate();
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.dataService.getUser() ? this.dataService.getUser().getUserData() :  null;
         if (this.domain.getDmPwadmin()) {
             this.dmPwadmin = this.domain.getDmPwadmin();
         } else {
             this.getPwadmin();
+        }
+        if (!this.userData) {
+            this.getAllBusinessUnitList();
+        }
+    }
+
+    queryButtonClick(lang) {
+        if (this.userData) {
+            this.queryApply(lang);
+        } else {
+            this.openBusinessUnitModal();
+        }
+    }
+
+    openBusinessUnitModal() {
+        this.dmViewerBusinessUnitListGridConfig = this.getBusinessUnitGridConfig();
+        angular.element( '#dmViewerBusinessUnitModal' ).modal( 'show' );
+    }
+
+    businessUnitModalClickOk() {
+        if (!this.currentSelectedBusinessUnits || this.currentSelectedBusinessUnits.length == 0) {
+            this.warningMessage = this.vari[0].PLEASE_SELECT_AT_LEAST_ONE_BUSINESS_UNIT;
+            angular.element( '#warningMess' ).modal( 'show' );
+        } else {
+            angular.element( '#dmViewerBusinessUnitModal' ).modal( 'hide' );
+            this.queryApply(this.vari[0]);
         }
     }
 
@@ -80,7 +114,7 @@ class DocumentViewerQueryController extends DocumentViewerController {
                 angular.element( '#warningMess' ).modal( 'show' );
             } else {
                 self.domain.dmViewerListGridData = data.resultList;
-                this.$state.go("app.documentviewer.documentviewerlist");
+                this.$state.go(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist");
             }
         });
     }
@@ -251,21 +285,23 @@ class DocumentViewerQueryController extends DocumentViewerController {
     }
 
     getPwadmin () {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
+        if (this.userData) {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
 
-        this.dataService.getDmPwAdmin( params )
-            .then( data => {
-                $log.info( 'get pwadmin: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.domain.setDmPwadmin( data.data.dmPwadmin );
-                    this.dmPwadmin = data.data.dmPwadmin;
-                }
-            } );
+            this.dataService.getDmPwAdmin(params)
+                .then(data => {
+                    $log.info('get pwadmin: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { "data": data.message });
+                    } else {
+                        this.domain.setDmPwadmin(data.data.dmPwadmin);
+                        this.dmPwadmin = data.data.dmPwadmin;
+                    }
+                });
+        }
     }
 
     setBaseParams() {
@@ -298,8 +334,8 @@ class DocumentViewerQueryController extends DocumentViewerController {
         dateReleasedTo = dateReleasedTo ? moment(new Date(dateReleasedTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
         docReviewDateTo = docReviewDateTo ? moment(new Date(docReviewDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
         return {
-            "loginId":            this.userData.loginId ? this.userData.loginId : null,
-            "businessUnit":       this.userData.businessUnit ? this.userData.businessUnit : null,
+            "loginId":            this.userData ? this.userData.loginId : null,
+            "businessUnit":       this.userData ? this.userData.businessUnit : null,
             "dmsn":               this.dataObject.dmDocumentNumber ? this.dataObject.dmDocumentNumber : null,
             "documentIdentifier": this.dataObject.identifier ? this.dataObject.identifier : null,
             "docTitle":           this.dataObject.title ? this.dataObject.title : null,
@@ -332,7 +368,9 @@ class DocumentViewerQueryController extends DocumentViewerController {
             "showWhereUsed":      this.dataObject.showWhereUsed == true ? 'T' : (this.dataObject.showWhereUsed == false ? 'F' : this.dataObject.showWhereUsed),
             "isParentDocument":   this.dataObject.parentDoc == true ? 'T' : (this.dataObject.parentDoc == false ? 'F' : this.dataObject.parentDoc),
             "isOwnedByParent":    this.dataObject.isOwnedByparent == true ? 'T' : (this.dataObject.isOwnedByparent == false ? 'F' : this.dataObject.isOwnedByparent),
-            "assignedTo":         this.dataObject.assignedTo ? this.dataObject.assignedTo : null
+            "assignedTo":         this.dataObject.assignedTo ? this.dataObject.assignedTo : null,
+            "authenticated":      !!this.userData,
+            "businessUnits":      this.currentSelectedBusinessUnits
         };
     }
 
@@ -373,6 +411,58 @@ class DocumentViewerQueryController extends DocumentViewerController {
         this.dataObject.dateReleasedTo = undefined;
         this.dataObject.docReviewDateFrom = undefined;
         this.dataObject.docReviewDateTo = undefined;
+    }
+
+    getAllBusinessUnitList() {
+        if (!this.domain.businessUnitList || this.domain.businessUnitList.length == 0) {
+            this.service.getAllBusinessUnitList()
+                .then(data => {
+                    if (data.data.message) {
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMess' ).modal( 'show' );
+                    } else {
+                        this.domain.businessUnitList = data.data.businessUnitList;
+                    }
+                });
+        }
+    }
+
+    getBusinessUnitGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.service.getBusinessUnitListGridColumns(this.vari[0]);
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.selection = {
+            "mode": "multiple"
+        };
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 320;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        //  gridConfig.height = 320;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            let businessUnitGridData = e.component.getVisibleRows().map(row => row.data);
+            if (businessUnitGridData.length > 0) {
+                let keys = e.component.getSelectedRowKeys();
+                if (keys.length == 0) {
+                    e.component.selectRowsByIndexes(0);
+                }
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            if ( e.selectedRowsData &&  e.selectedRowsData.length > 0) {
+                this.currentSelectedBusinessUnits = e.selectedRowsData.map(businessUnitObj => businessUnitObj.businessUnit);
+            } else {
+                this.currentSelectedBusinessUnits = [];
+            }
+        };
+        return gridConfig;
     }
 }
 export default DocumentViewerQueryController;
