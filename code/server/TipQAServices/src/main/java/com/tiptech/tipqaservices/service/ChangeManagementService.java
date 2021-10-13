@@ -1,4 +1,4 @@
-// LINT_TAG 8979DB502EE9CB8917D5F450027735B8366606AAC006A774625AD680AF984B8B
+// LINT_TAG 8F6CD2142AF0CF6E9C3216A5794F3211AA44E1816CC36E25703B7DD61D1A9F25
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -112,6 +112,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -1540,10 +1541,10 @@ public class ChangeManagementService {
         return response;
     }
 
+    @Transactional
     public ResultDTO voidCmDocument(CmVoidRequestDTO req) throws Exception {
         ResultDTO response = new ResultDTO();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        List<String> businessUnitList = Arrays.asList(req.getBusinessUnit());
 
         CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(req.getCmType(), req.getTypeRev(), businessUnitList);
 
@@ -1560,11 +1561,11 @@ public class ChangeManagementService {
             return response;
         }
 
-        List<CmAging> actionList = changeManagementDAO.getCmActionHistoryList(req.getCmsn(), req.getBusinessUnit());
+        CmAging lastCmAgingRecord = changeManagementDAO.getCmActionHistoryLatest(req.getCmsn(), req.getBusinessUnit());
 
         Date now = dateUtils.getCurrentUTCDate();
-        CmAging last = actionList.get(0);
-        long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        long delay = agingService.calcAgingDelay(lastCmAgingRecord.getActionDate(), now, req.getBusinessUnit());
+        Session session = sessionFactory.getCurrentSession();
         try {
             CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
             cmRecord.setCmStatus("VD");
@@ -1572,15 +1573,16 @@ public class ChangeManagementService {
             cmRecord.setDateModified(now);
             cmRecord.setRevision(cmRecord.getRevision()+1);
 
-            changeManagementDAO.saveOrUpdateCmRecord(cmRecord);
+            changeManagementDAO.saveOrUpdateCmRecord(session, cmRecord);
 
             // save memo text if present
-            long mtsn = memosDAO.updateMemo("CM", req.getVoidComment(), req.getBusinessUnit(), 0L);
+            long mtsn = memosDAO.updateMemo(session,"CM", req.getVoidComment(), req.getBusinessUnit(), 0L);
 
-            agingDAO.saveAgingInfo("CM", req.getCmsn(), last.getAfterStat(), "VD", last.getAfterResp(),
-                    last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
-                    now, last.getActionDate(), mtsn, delay, req.getVoidAttachmentGrp());
+            agingDAO.saveAgingInfo("CM", req.getCmsn(), lastCmAgingRecord.getAfterStat(), "VD", lastCmAgingRecord.getAfterResp(),
+                    lastCmAgingRecord.getAfterDept(), lastCmAgingRecord.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
+                    now, lastCmAgingRecord.getActionDate(), mtsn, delay, req.getVoidAttachmentGrp(), session);
 
+            session.flush();
             response.setSuccess(true);
         } catch (Throwable e) {
             logger.error(e.getMessage());

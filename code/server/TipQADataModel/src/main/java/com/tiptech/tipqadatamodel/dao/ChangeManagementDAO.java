@@ -1,4 +1,4 @@
-// LINT_TAG 6E92528D16B1AD9F7BEF7C7279590828B101C0B1EC948F6E569A96B70D7BCD91
+// LINT_TAG A2F5D57B92D7F7781DE0CE65FD5C0CF972B7873DA2DA787CF0A07E65DF143296
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -284,6 +284,17 @@ public class ChangeManagementDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "actionDate"));
         return queryList(CmAging.class, conditions, orders);
+    }
+
+    public CmAging getCmActionHistoryLatest(long cmsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmsn", cmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "actionDate"));
+        List<CmAging> cmAgingList = queryList(CmAging.class, conditions, orders, 1);
+
+        return cmAgingList.isEmpty() || cmAgingList.get(0) == null ? null: cmAgingList.get(0);
     }
 
     public void deleteCm(String businessUnit, long cmsn) {
