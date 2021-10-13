@@ -1,4 +1,4 @@
-// LINT_TAG 534EEFE809EF79628FDE04125E351EA42FAC24DAB111248357539E17B8FE82C3
+// LINT_TAG 2F4AE17825EDBF265E5D49C4C6A998E09EBFA2B56AC538C99E76314AAA81DFC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -128,11 +128,15 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "  DM_DOCUMENT.DATE_MODIFIED, \n" );
         sql.append( "  DM_DOCUMENT.FILENAME, \n" );
         sql.append( "  DM_DOCUMENT.DOC_REVIEW_DATE, \n" );
-        sql.append( "  DM_DOCUMENT.DMRSN \n" );
+        sql.append( "  DM_DOCUMENT.DMRSN, \n" );
+        sql.append( "  DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL, \n" );
+        sql.append( "  G_DM_VENDOR_REL.SUPPLIER \n" );
         if(!StringHelper.isNullorEmpty(extraSelects)) {
             sql.append(",").append(extraSelects);
         }
         sql.append( " FROM DM_DOCUMENT \n" );
+        sql.append( "LEFT JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n" );
+        sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
         sql.append( "INNER JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "  AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
         sql.append( "WHERE DM_DOCUMENT.BUSINESS_UNIT = :").append(businessUnitParam).append(" \n" );
@@ -155,7 +159,9 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "       DM_DOCUMENT.DATE_MODIFIED, \n" );
         sql.append( "       DM_DOCUMENT.FILENAME, \n" );
         sql.append( "       DM_DOCUMENT.DOC_REVIEW_DATE, \n" );
-        sql.append( "       DM_DOCUMENT.DMRSN \n" );
+        sql.append( "       DM_DOCUMENT.DMRSN, \n" );
+        sql.append( "       DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL, \n" );
+        sql.append( "       G_DM_VENDOR_REL.SUPPLIER \n" );
         sql.append( "FROM DM_DOCUMENT \n" );
         sql.append( "INNER JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
@@ -196,7 +202,8 @@ public class DMDocumentDAO extends BaseDAO {
             document.setFilename( (String) item[11] );
             document.setDocReviewDate( (Timestamp) item[12] );
             document.setDmrsn( ( (BigDecimal) item[13] ).longValueExact() );
-
+            document.setAllowViewFromPortal( (String) item[14]);
+            document.setAssociatedSupplier((String) item[15]);
             response.add( document );
         }
 
