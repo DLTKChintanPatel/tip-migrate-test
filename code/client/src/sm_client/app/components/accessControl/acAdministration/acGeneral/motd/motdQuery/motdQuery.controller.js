@@ -1,4 +1,4 @@
-// LINT_TAG C7EA5DA3BCE19AE708DB1142B940F27D0A9F426ABFFC3073CC336AA75AB18677
+// LINT_TAG 4ECAB3BE9832412A771A4713DBCD7F324890559922C5980CDC500B63C3E68283
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -58,33 +58,13 @@ class MotdQueryController extends MotdController {
         }
 
         let params = {
-            "motdTitle":       this.domain.queryData.motdTitle,
-            "expireDateFrom":  expireDateFrom,
-            "expireDateTo":    expireDateTo,
-            "readEveryLogin":  this.convertBooleanQueryDataToString("readEveryLogin"),
-            "appliesToAc":     this.convertBooleanQueryDataToString("appliesToAc"),
-            "appliesToCa":     this.convertBooleanQueryDataToString("appliesToCa"),
-            "appliesToGt":     this.convertBooleanQueryDataToString("appliesToGt"),
-            "appliesToIp":     this.convertBooleanQueryDataToString("appliesToIp"),
-            "appliesToNc":     this.convertBooleanQueryDataToString("appliesToNc"),
-            "appliesToRi":     this.convertBooleanQueryDataToString("appliesToRi"),
-            "appliesToSn":     this.convertBooleanQueryDataToString("appliesToSn"),
-            "appliesToSpc":    this.convertBooleanQueryDataToString("appliesToSpc"),
-            "appliesToSr":     this.convertBooleanQueryDataToString("appliesToSr"),
-            "appliesToAm":     this.convertBooleanQueryDataToString("appliesToAm"),
-            "appliesToCh":     this.convertBooleanQueryDataToString("appliesToCh"),
-            "appliesToTm":     this.convertBooleanQueryDataToString("appliesToTm"),
-            "appliesToDm":     this.convertBooleanQueryDataToString("appliesToDm"),
-            "appliesToDmv":    this.convertBooleanQueryDataToString("appliesToDmv"),
-            "appliesToSpr":    null,
-            "appliesToSfe":    this.convertBooleanQueryDataToString("appliesToSfe"),
-            "appliesToApq":    this.convertBooleanQueryDataToString("appliesToApq"),
-            "appliesToRsk":    this.convertBooleanQueryDataToString("appliesToRsk"),
-            "appliesToFme":    this.convertBooleanQueryDataToString("appliesToFme"),
-            "appliesToCm":     this.convertBooleanQueryDataToString("appliesToCm"),
-            "dmvUnrestricted": this.convertBooleanQueryDataToString("dmvUnrestricted"),
-            "businessUnit":    this.userData.businessUnit
+            "motdTitle":      this.domain.queryData.motdTitle,
+            "expireDateFrom": expireDateFrom,
+            "expireDateTo":   expireDateTo,
+            "businessUnit":   this.userData.businessUnit
         };
+
+        this.convertBooleanQueryDataToString(params, this.domain.booleanFields, this.domain.booleanExtFields);
 
         this.motdQueryService.getMotdQueryResult( params ).then( data => {
             $log.info( 'motdList: ', data );
@@ -93,28 +73,7 @@ class MotdQueryController extends MotdController {
             } else {
                 let modifiedData = data.motdList.map(row => {
                     row.expireDateValue = this.dateToFrmtDate(row.expireDate);
-                    row.readEveryLogin = row.readEveryLogin == 'T' ? true : false;
-                    row.appliesToAc = row.appliesToAc == 'T' ? true : false;
-                    row.appliesToCa = row.appliesToCa == 'T' ? true : false;
-                    row.appliesToGt = row.appliesToGt == 'T' ? true : false;
-                    row.appliesToIp = row.appliesToIp == 'T' ? true : false;
-                    row.appliesToNc = row.appliesToNc == 'T' ? true : false;
-                    row.appliesToRi = row.appliesToRi == 'T' ? true : false;
-                    row.appliesToSn = row.appliesToSn == 'T' ? true : false;
-                    row.appliesToSpc = row.appliesToSpc == 'T' ? true : false;
-                    row.appliesToSr = row.appliesToSr == 'T' ? true : false;
-                    row.appliesToAm = row.appliesToAm == 'T' ? true : false;
-                    row.appliesToCh = row.appliesToCh == 'T' ? true : false;
-                    row.appliesToTm = row.appliesToTm == 'T' ? true : false;
-                    row.appliesToDm = row.appliesToDm == 'T' ? true : false;
-                    row.appliesToDmv = row.appliesToDmv == 'T' ? true : false;
-                    row.appliesToSpr = row.appliesToSpr == 'T' ? true : false;
-                    row.appliesToSfe = row.appliesToSfe == 'T' ? true : false;
-                    row.dmvUnrestricted = row.dmvUnrestricted == 'T' ? true : false;
-                    row.gMotdExt.appliesToApq = row.gMotdExt.appliesToApq == 'T' ? true : false;
-                    row.gMotdExt.appliesToRsk = row.gMotdExt.appliesToRsk == 'T' ? true : false;
-                    row.gMotdExt.appliesToFme = row.gMotdExt.appliesToFme == 'T' ? true : false ;
-                    row.gMotdExt.appliesToCm = row.gMotdExt.appliesToCm == 'T' ? true : false;
+                    this.convertStringToBoolean(row, this.domain.booleanFields, this.domain.booleanExtFields);
                     return row;
                 });
                 this.domain.originalGridData = modifiedData;
@@ -125,8 +84,24 @@ class MotdQueryController extends MotdController {
         } );
     }
 
-    convertBooleanQueryDataToString(dataField) {
-        return this.domain.queryData[dataField] == null ? null : (this.domain.queryData[dataField] ? 'T' : 'F');
+    convertBooleanQueryDataToString(params, booleanFields, booleanExtFields) {
+        booleanFields.forEach(dataField => {
+            params[dataField] = this.domain.queryData[dataField] == null ? null : (this.domain.queryData[dataField] ? 'T' : 'F');
+        });
+
+        booleanExtFields.forEach(dataField => {
+            params[dataField] = this.domain.queryData[dataField] == null ? null : (this.domain.queryData[dataField] ? 'T' : 'F');
+        });
+    }
+
+    convertStringToBoolean(row,  booleanFields, booleanExtFields) {
+        booleanFields.forEach(dataField => {
+            row[dataField] = row[dataField] == 'T' ? true : false;
+        });
+
+        booleanExtFields.forEach(dataField => {
+            row.gMotdExt[dataField] = row.gMotdExt[dataField] == 'T' ? true : false;
+        });
     }
 
     checkAll() {
