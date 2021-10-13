@@ -1,4 +1,4 @@
-// LINT_TAG 612E1461DC50112F53E526B29634606914FCD64B3FE10E8CA3A8274B8EE35706
+// LINT_TAG 5549A691DD801EF6F005AA74B0C7ABE09497A1EA91B9B23874119575A4F31AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,8 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.GanttChartDataDTO;
 import com.tiptech.tipqaservices.dto.GanttChartExportRequestDTO;
+import com.tiptech.tipqaservices.dto.GenericCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.GenericCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -1577,5 +1579,23 @@ public class ReportService {
         List<UiElemRecDTO> temp = custRec.stream().filter(item -> ((item.getScreenName().equals(screenName)) && (!finalExcludeCustom.contains(item.getElementId())))).collect(
                 Collectors.toList());
         return temp;
+    }
+
+    public List<DataSegmentForReportDTO> getDataSegmentFieldsListForReport(CustomElementGetResponseDTO customElementResponse,
+                                                                           long moduleSn, String moduleName, String screenName, String businessUnit, List <Long> attachmentList) throws Exception {
+        List<Long> elementIdList = customElementResponse.getElements().stream()
+                .map(object -> object.getElementId())
+                .collect(Collectors.toList());
+        GenericCustomDataGetRequestDTO requestDTO = new GenericCustomDataGetRequestDTO();
+        requestDTO.setElementIdList(elementIdList);
+        requestDTO.setBusinessUnit(businessUnit);
+        requestDTO.setModuleSn(moduleSn);
+        requestDTO.setModuleName(moduleName);
+        requestDTO.setScreenName(screenName);
+        GenericCustomDataGetResponseDTO genericCustomDataResponse = customDataCaptureService.getGenericCustomElementsData(requestDTO);
+        if (!isNull(genericCustomDataResponse) && !isNull(genericCustomDataResponse.getCustomElementsData()) && genericCustomDataResponse.getCustomElementsData().size() > 0) {
+            return fillDataSegmentData(customElementResponse.getElements(), genericCustomDataResponse.getInterfaceCustomData(), attachmentList, moduleName);
+        }
+        return new ArrayList<>();
     }
 }

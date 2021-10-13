@@ -1,11 +1,28 @@
-// LINT_TAG CE26A521701C540C438DDA5634B9956AA9F7FD8EFDDD1888A19862C3C63AA49A
+// LINT_TAG BC11C12F66A17015FDBB969CAF72E61E507CDB86BF43326B07951E31DA29FDF3
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
+import com.tiptech.tipqadatamodel.dao.CmProcessReportDAO;
+import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.domain.CmProcessReport;
+import com.tiptech.tipqadatamodel.domain.CmRecord;
+import com.tiptech.tipqadatamodel.domain.CmTypeHist;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.dto.ApqProcessreportHeaderContentDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
@@ -19,10 +36,15 @@ import org.springframework.stereotype.Service;
 
 import javax.servlet.ServletContext;
 import java.io.File;
+import java.io.IOException;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
+import static org.springframework.beans.BeanUtils.copyProperties;
 
 @Service(value = "ChangeManagementReportService")
 public class ChangeManagementReportService extends BaseDAO {
@@ -41,6 +63,24 @@ public class ChangeManagementReportService extends BaseDAO {
     @Autowired
     private ChangeManagementDAO changeManagementDAO;
 
+    @Autowired
+    private AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private ItemDAO itemDAO;
+
+    @Autowired
+    private GVendorDAO gVendorDAO;
+
+    @Autowired
+    private CmTypeDAO cmTypeDAO;
+
+    @Autowired
+    private CmProcessReportDAO cmProcessReportDAO;
+
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
+
     public ReportResponseDTO generateCmReportFromUI(CmReportRequestDTO request) throws Throwable {
         List<ReportRequestToWriteDTO> reportToWriteList = new ArrayList<>();
         ReportResponseDTO response = new ReportResponseDTO();
@@ -48,29 +88,28 @@ public class ChangeManagementReportService extends BaseDAO {
         if ("listOfAllCm".equals(request.getReportOption())) {
             response = fillJasperReportForAllCm(request.getCmsnList(), request.getBusinessUnit(), request.isHeaderImage());
             reportToWriteList.add(new ReportRequestToWriteDTO(response, null));
+        } else {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"cmProcessReport" + File.separator + "cmProcessReport.jasper";
+            List<Long> cmsnList = request.getCmsnList();
+            for(Long cmsn : cmsnList) {
+                List <Long> attachmentList = new ArrayList<>();
+                CmReportRequestDTO req = new CmReportRequestDTO();
+                PropertyHelper.copyProperties(request, req);
+                req.setCmsn(cmsn);
+                ReportResponseDTO responsePdf =  this.fillJasperReportFromUI(compiledReportFilePath, req, attachmentList);
+                List<AttachmentRequestDTO> attachmentRequestDTOList = new ArrayList<>();
+                for (Long attachmentGroup : attachmentList) {
+                    AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
+                    attachmentRequest.setAttachmentGrp(attachmentGroup);
+                    attachmentRequest.setBusinessUnit(request.getBusinessUnit());
+                    attachmentRequest.setrStatus("A");
+                    attachmentRequest.setModuleType("CM");
+                    attachmentRequestDTOList.add(attachmentRequest);
+                }
+                reportToWriteList.add(new ReportRequestToWriteDTO(responsePdf, request.isPrintRelatedAttachments() && attachmentRequestDTOList.size() > 0 ? attachmentRequestDTOList : null));
+            }
         }
-//        else {
-//            String webAppContextPath = context.getRealPath("");
-//            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"apqProcessReport" + File.separator + "apqProcessReport.jasper";
-//            List<Long> apqsnList = request.getApqsnList();
-//            for(Long apqsn : apqsnList) {
-//                List <Long> attachmentList = new ArrayList<>();
-//                ApqReportRequestDTO req = new ApqReportRequestDTO();
-//                PropertyHelper.copyProperties(request, req);
-//                req.setApqsn(apqsn);
-//                ReportResponseDTO responsePdf =  this.fillJasperReportFromUI(compiledReportFilePath, req, attachmentList);
-//                List<AttachmentRequestDTO> attachmentRequestDTOList = new ArrayList<>();
-//                for (Long attachmentGroup : attachmentList) {
-//                    AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
-//                    attachmentRequest.setAttachmentGrp(attachmentGroup);
-//                    attachmentRequest.setBusinessUnit(request.getBusinessUnit());
-//                    attachmentRequest.setrStatus("A");
-//                    attachmentRequest.setModuleType("CM");
-//                    attachmentRequestDTOList.add(attachmentRequest);
-//                }
-//                reportToWriteList.add(new ReportRequestToWriteDTO(responsePdf, request.isPrintRelatedAttachments() && attachmentRequestDTOList.size() > 0 ? attachmentRequestDTOList : null));
-//            }
-//        }
         response = reportService.generateZipReport(reportToWriteList, "CmProcessReport", request.getBusinessUnit(), request.isPrintRelatedAttachments());
         return response;
     }
@@ -102,5 +141,144 @@ public class ChangeManagementReportService extends BaseDAO {
         reportService.exportToPdf(jasperPrint, response, "CM Process Report For CM LIST.pdf");
 
         return response;
+    }
+
+    private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, CmReportRequestDTO request, List<Long> attachmentList) throws IOException, JRException, IllegalArgumentException, SQLException, Exception{
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(request.getCmsn(), request.getBusinessUnit());
+        timeZoneConvertService.convertTimeZoneForCmRecord(cmRecord);
+        CmListResultDTO cmData = new CmListResultDTO();
+
+        copyProperties(cmRecord, cmData);
+        cmData.setWhoModified(cmRecord.getWhoModified() + "  " + accessControlDAO.getLoginIdFullName(cmRecord.getWhoModified()));
+        cmData.setCmWhoResp(cmRecord.getCmWhoResp() + "  " + accessControlDAO.getLoginIdFullName(cmRecord.getCmWhoResp()));
+
+        GItemMaster itemMaster = itemDAO.getItemMaster(cmRecord.getCmPn(), buList);
+        if (itemMaster != null) {
+            cmData.setPartDescription(itemMaster.getPartDesc());
+        }
+
+        if(!isNullorEmpty(cmRecord.getCmSupplier())){
+            GVendor vendor = gVendorDAO.getGVendor(cmRecord.getCmSupplier(), buList);
+            if(vendor != null) {
+                cmData.setSupplierName(vendor.getVName());
+            }
+        }
+
+        CmTypeHist cmTypeHist = new CmTypeHist();
+        if (!isNull(cmRecord)) {
+            cmTypeHist = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), buList);
+            if (isNull(cmTypeHist)) {
+                cmTypeHist = new CmTypeHist();
+            }
+            timeZoneConvertService.convertTimeZoneForCmTypeHist(cmTypeHist);
+        }
+
+        ArrayList<ApqProcessreportHeaderContentDTO> headerContents = new ArrayList<>();
+        List <CmProcessReport> cmProcessReportTypeDataSource = new ArrayList<>();
+        ArrayList<CmListResultDTO> cmIdentificationData = new ArrayList<>();
+        List <DataSegmentForReportDTO> identificationDataSegmentList = new ArrayList<>();
+//        ArrayList<ApqProcessingReportDTO> cmProcessingData = new ArrayList<>();
+//        ArrayList<ApqTaskPlanDataSourceDTO> apqTaskPlanData = new ArrayList<>();
+        List<String> approvalAttachments = new ArrayList<>();
+//        List<ApqAppr> approvalRows = new ArrayList<>();
+        List<String> approvalComments = new ArrayList<>();
+//        ArrayList<ApqClosureReportDTO> apqClosureData = new ArrayList<>();
+//        ArrayList<ApqAging> apqHistoryData = new ArrayList<>();
+
+        List<String> singleBuList = new ArrayList();
+        singleBuList.add(request.getBusinessUnit());
+        CmProcessReport cmProcessReportType = cmProcessReportDAO.getCmProcessReportRecordData(request.getReportType(), singleBuList);
+//        fillHeaderContents(headerContents, cmRecord);
+
+        //APQ Identification Data
+        fillIdentificationData(cmIdentificationData, cmData, cmTypeHist.getCmTypePk(), cmTypeHist.getTypeRev(),
+                identificationDataSegmentList, attachmentList);
+        JRBeanCollectionDataSource cmIdentificationDataSource = new JRBeanCollectionDataSource(cmIdentificationData);
+
+        Map parameters = new HashMap();
+        parameters.put("companyLogo", reportService.getCompanyLogo());
+        parameters.put("showGraphicHeader", request.isHeaderImage() ? "T": "F");
+        parameters.put("identificationDataSegmentList", identificationDataSegmentList);
+
+//        parameters.put("introText", getTextForApqReport(cmProcessReportType.getIntroMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getIntroMtsn())));
+        parameters.put("introText", "DEMO Intro Text");
+//        parameters.put("attentionText", cmProcessReportType.getAttention());
+        parameters.put("attentionText", "No attention");
+
+//        parameters.put("headerText",
+//                reportService.getBlankLines(cmProcessReportType.getDfltLinesHeader()) +
+//                        getTextForApqReport(cmProcessReportType.getPageHeaderMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getPageHeaderMtsn())));
+        parameters.put("headerText", "DEMO Header Text. Testting header texts");
+
+//        parameters.put("bodyLines", reportService.getBlankLines(cmProcessReportType.getDfltLinesBody()));
+        parameters.put("bodyLines", reportService.getBlankLines(1L));
+
+//        parameters.put("footerText",
+//                getTextForApqReport(cmProcessReportType.getPageFooterMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getPageFooterMtsn())) +
+//                        reportService.getBlankLines(cmProcessReportType.getDfltLinesFooter()));
+        parameters.put("footerText", "Demo Footer text");
+
+//        parameters.put("closingText", getTextForApqReport(cmProcessReportType.getCloseMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getCloseMtsn())));
+        parameters.put("closingText", "Demo Closing text");
+
+//        parameters.put("author", "T".equals(cmProcessReportType.getShowAuthor()) ? cmProcessReportType.getAuthor() : null);
+//        parameters.put("authTitle", "T".equals(cmProcessReportType.getShowAuthTitle()) ? cmProcessReportType.getAuthTitle() : null);
+        parameters.put("author", cmProcessReportType != null ? cmProcessReportType.getAuthor() : null);
+        parameters.put("authTitle", cmProcessReportType != null ? cmProcessReportType.getAuthTitle() : null);
+
+        parameters.put("reportHeader", "APQ Process Report");
+        parameters.put("apqNumber", cmRecord.getCmnumber());
+        parameters.put("revision", String.valueOf(cmRecord.getCmRev()));
+        parameters.put("assignedTo", cmRecord.getCmWhoResp());
+        parameters.put("createdBy", cmRecord.getCmInspector());
+//        parameters.put("status", getConvertedCmStatus(cmRecord.getCmStatus()));
+        parameters.put("status", "NEW");
+        parameters.put("businessUnit", cmRecord.getBusinessUnit());
+
+        parameters.put("headerDataSource", headerContents);
+        parameters.put("cmIdentificationDataSource", cmIdentificationDataSource);
+//        parameters.put("apqProcessingDataSource", apqProcessingDataSource);
+        parameters.put("apqProcessingDataSource", new JRBeanCollectionDataSource(null));
+
+//        parameters.put("apqApprovalsDataSource", apqApprovalDataSource);
+        parameters.put("apqApprovalsDataSource", new JRBeanCollectionDataSource(null));
+        parameters.put("apqApprovalComments", approvalComments.size() > 0 ? approvalComments.get(0) : null);
+        parameters.put("apqApprovalAttachments", approvalAttachments);
+
+//        parameters.put("apqClosureDataSource", apqClosureDataSource);
+//        parameters.put("apqActionHistoryDataSource", apqActionHistoryDataSource);
+//        parameters.put("apqTaskPlanDataSource", apqTaskPlanDataSource
+        parameters.put("apqClosureDataSource", new JRBeanCollectionDataSource(null));
+        parameters.put("apqActionHistoryDataSource", new JRBeanCollectionDataSource(null));
+        parameters.put("apqTaskPlanDataSource", new JRBeanCollectionDataSource(null));
+
+        cmProcessReportTypeDataSource.add(cmProcessReportType);
+        JRBeanCollectionDataSource cmProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(cmProcessReportTypeDataSource);
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, cmProcessReportTypeDataSourceForReport);
+        System.out.println(cmRecord.getCmnumber()+"_"+"CM Process Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, cmRecord.getCmnumber()+"_"+"CM Process Report.pdf");
+
+        return response;
+    }
+
+    private void fillIdentificationData(List<CmListResultDTO> cmIdentificationData, CmListResultDTO cmData, long cmTypePk, long typeRev,
+                                        List <DataSegmentForReportDTO> identificationDataSegmentList, List<Long> attachmentList) throws Exception {
+        cmIdentificationData.add(cmData);
+        identificationDataSegmentList.addAll(getCustomDataForCmScreen(cmTypePk, typeRev,
+                EnumTypes.CM_SCREEN_NAME.CM_IDENTIFICATION.getValue(), cmData.getCmsn(), cmData.getBusinessUnit(), attachmentList));
+    }
+
+    private List<DataSegmentForReportDTO> getCustomDataForCmScreen(long cmTypePk, long typeRev, String screenName, long cmSn,
+                                                                    String businessUnit, List<Long> attachmentList) throws Exception {
+        CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
+                new CustomElementGetRequestDTO(cmTypePk, typeRev, "CM",
+                        screenName, cmSn, businessUnit));
+        if (!isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && customElementResponse.getElements().size() > 0) {
+            return reportService.getDataSegmentFieldsListForReport(customElementResponse, cmSn, "CM", screenName, businessUnit, attachmentList);
+        }
+        return new ArrayList<>();
     }
 }
