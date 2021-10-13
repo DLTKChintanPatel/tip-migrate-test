@@ -544,25 +544,6 @@
     </div>
 </div>
 
-<!-- Complete select modal -->
-<div class="modal" id="completeModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h5 class="modal-title text-center">{{vm.vari[0].CREATE_IP_OR_RI_INSPECTION_CRITERIA}}</h5>
-            </div>
-            <div class="modal-footer">
-                <div class="col-sm-12 text-center">
-                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.completeOk('RI')" data-dismiss="modal">{{vm.vari[0].RECEIVING_INSPECTION}}</button>
-                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.completeOk('IP')" data-dismiss="modal">{{vm.vari[0].INPROCESS_INSPECTION}}</button>
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>   
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Created Criteria List modal -->
 <div class="modal" id="criteriaListModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="width: 70%;">
@@ -725,7 +706,6 @@
     <div class="modal-dialog" role="document" style="margin-top: 60px; width: 80%;">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{vm.vari[0].SPECIFIC_CRITERIA}}</h5>
             </div>
             <div class="modal-body">
@@ -737,7 +717,10 @@
                             ng-click="vm.criteriaClickCancel()" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
                     </div>
                 </div>
-                <rispecificcriteriadetail on-content-ready="vm.getCriteriaScope(childScope)"></rispecificcriteriadetail>
+                <rispecificcriteriadetail ng-show="vm.criteriaModalOpened && vm.charManagementRecord.inspectionType == 'RI'" 
+                    on-content-ready="vm.getRiCriteriaScope(childScope)"></rispecificcriteriadetail>
+                <specificcriteriadetail ng-show="vm.criteriaModalOpened && vm.charManagementRecord.inspectionType == 'IP'" 
+                    on-content-ready="vm.getIpCriteriaScope(childScope)"></specificcriteriadetail>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG CB4B0C54FCAF60B15BDF925744ECECD93542151956E6FEF39939B52C611434DD
+// LINT_TAG D1A63D8DCD5CADF74E97309D80826B7915B95FA14D85122E1BDAA236B5BC486
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,6 +13,7 @@ import charManagementFormView from './charManagementFormView/charManagementFormV
 import tipAdminUIDrawer from '../common/adminUiDrawer/adminUIDrawer';
 import PartNumberFindForm from '../common/partNumberFindForm/partNumberFindForm';
 import riSpecificCriteriaDetails from '../riAdministration/riSpecificCritreria/riSpecificCriteriaDetails/riSpecificCriteriaDetails';
+import specificCriteriaDetail from '../codeMaintenance/specificCriteria/specificCriteriaDetail/specificCriteriaDetail';
 
 import 'angular-ui-sortable';
 
@@ -24,7 +25,8 @@ let charManagement = angular.module('app.charmanagement', [
     charManagementFormView.name,
     tipAdminUIDrawer.name,
     PartNumberFindForm.name,
-    riSpecificCriteriaDetails.name
+    riSpecificCriteriaDetails.name,
+    specificCriteriaDetail.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

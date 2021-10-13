@@ -1,4 +1,4 @@
-// LINT_TAG FD888E6CC26C5723ED84A9EDEE58E20A5A45C5353122858702182DF1456AC239
+// LINT_TAG C278E16971FDD1DFB076592672C6BD9B9A4B55D0C8AFC37A2EF76EF1F4C6E03D
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -15,7 +15,6 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import GridController from './../../grid/grid.controller';
 import { initGridStateStoring, getToolBarConfig } from './../../grid/grid.controller';
 import lodash from 'lodash';
-import { openCriteriaFromExternal } from '../../riAdministration/riSpecificCritreria/riSpecificCriteriaDetails/riSpecificCriteriaDetails.controller';
 
 class CharManagementFormViewController extends CharManagementController {
     constructor(charManagementFormViewService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, charManagementService, messageDialogBoxService) {
@@ -177,6 +176,8 @@ class CharManagementFormViewController extends CharManagementController {
         this.charDimStage = new createjs.Stage("charDim");
         this.originalCanvas = document.getElementById("original");
         this.namePlateCanvas = document.getElementById("namePlate");
+        this.minResolutionWidth = 1024;
+        this.minResolutionHeight = 768;
 
         if (!this.pageChanging) {
             this.bubbleElements = [];
@@ -208,10 +209,10 @@ class CharManagementFormViewController extends CharManagementController {
             }
         });
         this.panZoomInstance.on('panstart', function() {
-            $("#myLoadPanel").dxLoadPanel("instance").show();
+            this.showLoadPanel();
         });
         this.panZoomInstance.on('panend', function() {
-            $("#myLoadPanel").dxLoadPanel("instance").hide();
+            this.hideLoadPanel();
         });
     }
 
@@ -442,6 +443,10 @@ class CharManagementFormViewController extends CharManagementController {
             {
                 "id":   "angleTolX",
                 "name": this.getVariMessage("ANGLE_TOL_X")
+            },
+            {
+                "id":   "units2",
+                "name": this.getVariMessage("UOM")
             }
         ];
 
@@ -474,15 +479,15 @@ class CharManagementFormViewController extends CharManagementController {
         };
         this.nameplateDetectionParams = {
             "whiteSpaceParam":       20,
-            "maxFontLineWidthParam": 10,
-            "minTextWidthParam":     40,
+            "maxFontLineWidthParam": 20,
+            "minTextWidthParam":     20,
             "greyScaleParam":        100
         };
         this.drawingSegmentsDetectionParams = {
-            "whiteSpaceParam":       20,
-            "maxFontLineWidthParam": 10,
-            "minTextWidthParam":     40,
-            "greyScaleParam":        100
+            "whiteSpaceParam":       18,
+            "maxFontLineWidthParam": 20,
+            "minTextWidthParam":     20,
+            "greyScaleParam":        150
         };
     }
 
@@ -515,14 +520,8 @@ class CharManagementFormViewController extends CharManagementController {
                 x = event.stageX;
                 y = event.stageY;
                 if (self.manualMode) {
-                    rectangle = new createjs.Shape();
-                    self.stage.addChild(rectangle);
-                    rectangle.graphics.beginStroke("black").setStrokeStyle(2);
-                    rectangle.alpha = .05;
-                    rectangle.graphics.beginFill('#EBBB39');
-                    selectCommand = rectangle.graphics
-                        .drawRect(x - 1, y - 1, 0 + 1, 0 + 1).command;
-                    self.stage.addChild(rectangle);
+                    let newRectangle = new createjs.Shape();
+                    selectCommand = self.prepareNewRectangle(newRectangle, x - 1, y - 1, 1, 1);
                     self.stage.update();
                 }
             }
@@ -568,22 +567,11 @@ class CharManagementFormViewController extends CharManagementController {
             return;
         }
 
-        let bufferCanvas = document.getElementById('cropped');
-        let bufferContext = bufferCanvas.getContext('2d');
-        bufferCanvas.width = Math.max(height, width);
-        bufferCanvas.height = Math.max(height, width);
-        bufferContext.clearRect(0, 0, bufferCanvas.width, bufferCanvas.height);
         x = width >= 0 ? x : x + width;
         y = height >= 0 ? y : y + height;
         width = Math.abs(width);
         height = Math.abs(height);
-
-        if (scan.fromNamePlate) {
-            console.log("here");
-        }
-
-        bufferContext.drawImage(scan.fromNamePlate ? this.namePlateCanvas : this.originalCanvas, x - 1, y - 1,
-            width + 1, height + 1, 0, 0, (width + 1), (height + 1));
+        this.cropInBufferCanvas(x, y, height, width, scan.fromNamePlate ? this.namePlateCanvas : this.originalCanvas);
 
         this.detectionParams = {
             "x":             scan.fromNamePlate ? (x / this.namePlateScale) + scan.namePlateX : x,
@@ -620,16 +608,10 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     postDetection(text, loading) {
-        let newRectangle = new createjs.Shape();
         this.removeRectangle(this.detectionParams.rectangle);
-        newRectangle.graphics.beginStroke("black").setStrokeStyle(2);
-        newRectangle.alpha = .1;
-        newRectangle.graphics.beginFill('#EBBB39');
-        newRectangle.text = text;
-        this.detectionParams.selectCommand = newRectangle.graphics.drawRect(this.detectionParams.x,
-            this.detectionParams.y, this.detectionParams.width, this.detectionParams.height).command;
-        this.detectionParams.selectCommand.alpha = .1;
-        this.stage.addChild(newRectangle);
+        let newRectangle = new createjs.Shape();
+        this.detectionParams.selectCommand = this.prepareNewRectangle(newRectangle, this.detectionParams.x,
+            this.detectionParams.y, this.detectionParams.height, this.detectionParams.width);
 
         if (!loading && !this.combineMode) {
             this.checkToleranceText(text);
@@ -766,28 +748,21 @@ class CharManagementFormViewController extends CharManagementController {
 
     renderImage(url) {
         let self = this;
-        $("#myLoadPanel").dxLoadPanel("instance").show();
+        this.showLoadPanel();
         let image = new Image();
         let originalContext = self.originalCanvas.getContext('2d');
         image.onload = function() {
-            if (image.height < 750 && image.width < 1150) {
-                self.showWarningMessage("THE_IMPORTED_IMAGE_RESOLUTION_NOT_SUPPORTED");
-                self.cancelChanges();
-                $("#myLoadPanel").dxLoadPanel("instance").hide();
+            if (self.checkMinResolution(image.height, image.width)) {
                 return;
             }
 
-            self.scale = 3000 / image.width;
+            self.setScale(image.width);
 
-            if (self.scale < 2) {
-                self.greyScaleParam = 200;
-                self.whiteSpaceParam = 35;
-            } else {
-                self.scale = 2.5;
-            }
             self.originalCanvas.height = image.height;
             self.originalCanvas.width = image.width;
             originalContext.drawImage(image, 0, 0, self.originalCanvas.width, self.originalCanvas.height);
+
+            self.updatePage(1);
             self.initPanCanvas();
             self.prepareEaselCanvas();
         };
@@ -797,7 +772,6 @@ class CharManagementFormViewController extends CharManagementController {
     renderPdf(typedarray) {
         let self = this;
 
-        $("#myLoadPanel").dxLoadPanel("instance").show();
         let pdfjsLib = window['pdfjs-dist/build/pdf'];
         pdfjsLib.GlobalWorkerOptions.workerSrc = './scripts/pdf.worker.min.js';
 
@@ -884,12 +858,7 @@ class CharManagementFormViewController extends CharManagementController {
         if (this.autoScans.length > 0) {
             return;
         }
-        for (let i in segments) {
-            let seg = segments[i];
-            // Skip segments that are too small
-            // if (seg.x1 > 2900) {
-            //     continue;
-            // }
+        for (let seg of segments) {
             if (seg.height >= 12) {
                 let newSeg = {
                     "x":             seg.x1 - 3,
@@ -907,12 +876,7 @@ class CharManagementFormViewController extends CharManagementController {
                     let existingSeg = this.autoScans[j];
                     if ((existingSeg.fromNamePlate == newSeg.fromNamePlate) &&
                         (this.checkIfOverlap(existingSeg, newSeg) || this.checkIfOverlap(newSeg, existingSeg))) {
-                        let newx = Math.min(existingSeg.x, newSeg.x);
-                        let newy = Math.min(existingSeg.y, newSeg.y);
-                        existingSeg.width =  Math.max(existingSeg.x + existingSeg.width, newSeg.x + newSeg.width) - newx;
-                        existingSeg.height = Math.max(existingSeg.y + existingSeg.height, newSeg.y + newSeg.height) - newy;
-                        existingSeg.x = newx;
-                        existingSeg.y = newy;
+                        this.mergeTwoSegments(existingSeg, newSeg);
                         merged = true;
                         break;
                     }
@@ -1040,6 +1004,7 @@ class CharManagementFormViewController extends CharManagementController {
         image.scaleX = this.cornerScale;
         image.scaleY = this.cornerScale;
         this.panStage.addChild(image);
+
         let rectangle = new createjs.Shape();
         rectangle.graphics.beginStroke("black").setStrokeStyle(2);
         rectangle.graphics.drawRect(0, 0, panCanvas.width, panCanvas.height);
@@ -1091,7 +1056,6 @@ class CharManagementFormViewController extends CharManagementController {
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "drawingNo",
-                "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         30,
             },
@@ -1104,7 +1068,6 @@ class CharManagementFormViewController extends CharManagementController {
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "drawingRev",
-                "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         10,
             },
@@ -1118,7 +1081,6 @@ class CharManagementFormViewController extends CharManagementController {
                 "dataSourceName":    "charManagementRecord",
                 "ngClickEventName":  "insertPartNumber",
                 "bindValue":         "partNumber",
-                "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         50,
             },
@@ -1131,7 +1093,6 @@ class CharManagementFormViewController extends CharManagementController {
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "partRevision",
-                "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         20,
             },
@@ -1144,7 +1105,6 @@ class CharManagementFormViewController extends CharManagementController {
                 "dataSourceName":    "charManagementRecord",
                 "ngClickEventName":  "openSupplierFindForm",
                 "bindValue":         "supplier",
-                "width":             "col-md-12",
                 "ngChangeEventName": "supplierUpdated",
                 "maxlength":         30,
             },
@@ -1156,7 +1116,6 @@ class CharManagementFormViewController extends CharManagementController {
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "siteCode",
-                "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
                 "dropdownselection": "siteCodeList",
             },
@@ -1169,7 +1128,6 @@ class CharManagementFormViewController extends CharManagementController {
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "customerNumber",
                 "ngClickEventName":  "openCustomerFindForm",
-                "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         30,
             },
@@ -1182,7 +1140,6 @@ class CharManagementFormViewController extends CharManagementController {
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "manufacturer",
                 "ngClickEventName":  "openManufacturerFindForm",
-                "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         25,
             },
@@ -1195,7 +1152,6 @@ class CharManagementFormViewController extends CharManagementController {
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "poNumber",
                 "ngClickEventName":  "insertPoNumber",
-                "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         20,
             },
@@ -1220,7 +1176,6 @@ class CharManagementFormViewController extends CharManagementController {
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "operationCode",
                 "ngClickEventName":  "openOperationFindForm",
-                "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         15,
             },
@@ -1506,18 +1461,18 @@ class CharManagementFormViewController extends CharManagementController {
                             self.domain.bubbleList = data.bubblesList;
                             self.drawBubbles(self);
                         }
-                        $("#myLoadPanel").dxLoadPanel("instance").hide();
+                        this.hideLoadPanel();
                     }
                 });
         } else if (this.pageChanging) {
-            $("#myLoadPanel").dxLoadPanel("instance").hide();
+            this.hideLoadPanel();
             this.drawBubbles(this);
             if (this.autoScanOngoing) {
                 this.autoScan(this.pageChanging);
             }
             this.pageChanging = false;
-        } else {
-            $("#myLoadPanel").dxLoadPanel("instance").hide();
+        } else if (!this.domain.newRecord) {
+            this.hideLoadPanel();
         }
     }
 
@@ -1711,13 +1666,7 @@ class CharManagementFormViewController extends CharManagementController {
         for (let i = index; i < this.bubbleElements.length; i++) {
             let bubble = this.bubbleElements[i];
             let findIndex = removeList.findIndex(b => b.id == bubble.id);
-            if (findIndex > -1) {
-                this.stage.removeChild(bubble.rectangle);
-                this.stage.removeChild(bubble.container);
-                removeIndexList.push(i);
-                this.bubbleUpdated(bubble.id, 0, true);
-                decr++;
-            } else if (bubble.rStatus == 'I') {
+            if (findIndex > -1 || bubble.rStatus == 'I') {
                 this.stage.removeChild(bubble.rectangle);
                 this.stage.removeChild(bubble.container);
                 removeIndexList.push(i);
@@ -2078,13 +2027,6 @@ class CharManagementFormViewController extends CharManagementController {
         let bubble = self.getBubbleElement(self.currentBubbleId);
 
         if (self.charDimEnabled) {
-            if (self.isNullOrEmptyString(self.currentBubbleRow.critCode)) {
-                let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
-                message = message.replace("%1%", this.getVariMessage("CRITERIA_CODE"));
-                this.showWarningMessage(message);
-                return;
-            }
-
             let message = self.preAcceptValidations();
             if (!self.isNullOrEmptyString(message)) {
                 self.showWarningMessage(message)
@@ -2255,10 +2197,16 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     complete() {
-        angular.element("#completeModal").modal("show");
+        let message = this.getVariMessage("BEGIN_THE_CRITERIA_CREATION_PROCESS");
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    completeYes();
+                }
+            });
     }
 
-    completeOk() {
+    completeYes() {
         let self = this;
         let params = {
             "charManagement": this.charManagementRecord,
@@ -2470,29 +2418,18 @@ class CharManagementFormViewController extends CharManagementController {
 
     loadPage(pageNumber) {
         let self = this;
+        this.showLoadPanel();
         this.pdf.getPage(pageNumber).then(function(page) {
             let testViewport = page.getViewport({ "scale": 1 });
 
-            if (testViewport.height < 750 && testViewport.width < 1150) {
-                self.showWarningMessage("THE_IMPORTED_IMAGE_RESOLUTION_NOT_SUPPORTED");
-                self.cancelChanges();
-                $("#myLoadPanel").dxLoadPanel("instance").hide();
+            if (self.checkMinResolution(testViewport.height, testViewport.width)) {
                 return;
             }
 
-            console.log('Page loaded');
-            self.scale = 3000 / page.getViewport().viewBox[3];
-
-            if (self.scale < 2) {
-                self.greyScaleParam = 200;
-                self.whiteSpaceParam = 35;
-            } else {
-                self.scale = 2.5;
-            }
+            self.setScale(page.getViewport().viewBox[3]);
 
             let viewport = page.getViewport({ "scale": self.scale });
 
-            // Prepare canvas using PDF page dimensions
             let context = self.originalCanvas.getContext('2d');
             self.originalCanvas.height = viewport.height;
             self.originalCanvas.width = viewport.width;
@@ -2506,8 +2443,7 @@ class CharManagementFormViewController extends CharManagementController {
 
             renderTask.promise.then(function () {
                 console.log('Page rendered');
-                self.currentPage = pageNumber;
-                self.pageLabel = "Page " + self.currentPage + " of " + self.totalPage;
+                self.updatePage(pageNumber);
                 //preparing easel canvus when pdf render complete
                 self.initPanCanvas();
                 self.prepareEaselCanvas();
@@ -2642,6 +2578,8 @@ class CharManagementFormViewController extends CharManagementController {
             self.detectingHighestSegments = false;
             self.determineHighestSeg(self.segX, true);
             self.determineHighestSeg(self.segY, false);
+            self.hideLoadPanel();
+            angular.element('#drawingSegmentsModal').modal('show');
             return;
         } else {
             self.stopAutoScan(false);
@@ -2674,7 +2612,7 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     determineHighestSeg(segs, xAxis) {
-        let counts = [];
+        let totalSegCntMap = [];
         let total = xAxis ? this.originalCanvas.width : this.originalCanvas.height;
         let posDirCnt = 0;
         let negDirCnt = 0;
@@ -2684,41 +2622,60 @@ class CharManagementFormViewController extends CharManagementController {
         }
         for (let i = 0; i < length; i++) {
             for (let j = i + 1; j < length; j++) {
-                let diff = segs[i].val.charCodeAt(0) - segs[j].val.charCodeAt(0);
-                let dist = segs[i].coord - segs[j].coord;
-                if ((diff < 0 && dist > 0) || (diff > 0 && dist < 0)) {
-                    negDirCnt++;
-                } else {
+                let charDifference = segs[i].val.charCodeAt(0) - segs[j].val.charCodeAt(0);
+                let coordDistance = segs[i].coord - segs[j].coord;
+
+                let totalSegCnt = this.getSegmentCount(total, coordDistance, charDifference);
+
+                if (this.isSegmentsInPositiveDirection(coordDistance, charDifference)) {
                     posDirCnt++;
+                } else {
+                    negDirCnt++;
                 }
 
-                let segCnt = Math.round(total / (Math.abs(dist) / Math.abs(diff)));
-                let index = counts.findIndex(rec => rec.val == segCnt);
-                if (index > -1) {
-                    counts[index].count++;
-                } else {
-                    counts.push({
-                        "val":   segCnt,
-                        "count": 1
-                    });
-                }
+                this.updateTotalSegCntMap(totalSegCntMap, totalSegCnt);
             }
         }
-        counts.sort((a, b) => b.count - a.count);
+
+        this.setSegmentStartEnd(totalSegCntMap[0].val, posDirCnt > negDirCnt, xAxis);
+    }
+
+    getSegmentCount(total, dist, diff) {
+        return Math.round(total / (Math.abs(dist) / Math.abs(diff)));
+    }
+
+    isSegmentsInPositiveDirection(dist, diff) {
+        return (dist > 0 && diff > 0) || (dist > 0 && diff > 0);
+    }
+
+    setSegmentStartEnd(totalSegCnt, positiveDirection, xAxis) {
+        let start = xAxis ? "1" : "A";
+        let end = String.fromCharCode(start.charCodeAt(0) + totalSegCnt - 1);
         if (xAxis) {
-            this.xAxisSegCnt = counts[0].val;
-            this.charManagementRecord.xAxisSegmentStart = negDirCnt > posDirCnt ?
-                (counts[0].val + "") : "1";
-            this.charManagementRecord.xAxisSegmentEnd = negDirCnt > posDirCnt ?
-                "1" : (counts[0].val + "");
+            this.xAxisSegCnt = totalSegCnt;
+            this.charManagementRecord.xAxisSegmentStart = positiveDirection ?
+                start : end;
+            this.charManagementRecord.xAxisSegmentEnd = positiveDirection ?
+                end : start;
         } else {
-            this.yAxisSegCnt = counts[0].val;
-            this.charManagementRecord.yAxisSegmentStart = negDirCnt > posDirCnt ?
-                String.fromCharCode(64 + counts[0].val) : "A";
-            this.charManagementRecord.yAxisSegmentEnd = negDirCnt > posDirCnt ?
-                "A" : String.fromCharCode(64 + counts[0].val);
+            this.yAxisSegCnt = totalSegCnt;
+            this.charManagementRecord.yAxisSegmentStart = positiveDirection ?
+                start : end;
+            this.charManagementRecord.yAxisSegmentEnd = positiveDirection ?
+                end : start;
         }
-        angular.element('#drawingSegmentsModal').modal('show');
+    }
+
+    updateTotalSegCntMap(totalSegCntMap, segCnt) {
+        let index = totalSegCntMap.findIndex(rec => rec.val == segCnt);
+        if (index > -1) {
+            totalSegCntMap[index].count++;
+        } else {
+            totalSegCntMap.push({
+                "val":   segCnt,
+                "count": 1
+            });
+        }
     }
 
     cropAndScanNamePlate(segments) {
@@ -2854,15 +2811,9 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     saveVisibleAttachment(bubbleLocation, moduleType) {
-        let bufferCanvas = document.getElementById('cropped');
-        let bufferContext = bufferCanvas.getContext('2d');
-        bufferCanvas.width = this.attachmentSize * this.scale;
-        bufferCanvas.height = this.attachmentSize * this.scale;
-        bufferContext.clearRect(0, 0, bufferCanvas.width, bufferCanvas.height);
         let x = Math.max((bubbleLocation.x + bubbleLocation.width / 2) - 0.5 * this.attachmentSize * this.scale, 0);
         let y = Math.max((bubbleLocation.y + bubbleLocation.height / 2) - 0.5 * this.attachmentSize * this.scale, 0);
-        bufferContext.drawImage(this.originalCanvas, x - 1, y - 1,
-            bufferCanvas.width, bufferCanvas.height, 0, 0, bufferCanvas.width, bufferCanvas.height);
+        this.cropInBufferCanvas(x, y, this.attachmentSize * this.scale, this.attachmentSize * this.scale, this.originalCanvas);
         return this.saveAttachment(this, bufferCanvas, moduleType).then(data => data);
     }
 
@@ -2908,11 +2859,14 @@ class CharManagementFormViewController extends CharManagementController {
         this.critRecordList[this.currentBubbleRowIndex] = this.currentCritRecord;
         this.updateBubbleCritRecordList(this.currentBubbleRecord, this.critRecordList);
         this.dataModified();
+        this.criteriaModalOpened = false;
         angular.element('#openCriteriaModal').modal('hide');
     }
 
     criteriaClickCancel() {
+        this.currentCriteriaModalScope.cancelEdit();
         this.critRecordList = JSON.parse(this.currentBubbleRecord.critRecordList);
+        this.criteriaModalOpened = false;
     }
 
     getReferenceLocation() {
@@ -2948,6 +2902,8 @@ class CharManagementFormViewController extends CharManagementController {
 
     showCriteriaModal() {
         this.updateCritRecordWithCharDimProperties(this.currentCritRecord, this.currentBubbleRow);
+        this.criteriaModalOpened = true;
+        this.currentCriteriaModalScope = this.charManagementRecord.inspectionType == "IP" ? this.ipCriteriaModalScope : this.riCriteriaModalScope;
         if (!this.currentCritRecord.attachmentGrpViewable) {
             this.saveVisibleAttachment(JSON.parse(this.currentBubbleRecord.bubbleLocation),
                 this.charManagementRecord.inspectionType).then(data => {
@@ -2955,10 +2911,12 @@ class CharManagementFormViewController extends CharManagementController {
                     this.currentCritRecord.attachmentGrpViewable = data;
                     this.critRecordEdited = true;
                 }
-                this.initializeCriteria();
+                this.initCriteriaModal(this.currentCriteriaModalScope);
+                angular.element('#openCriteriaModal').modal('show');
             });
         } else {
-            this.initializeCriteria();
+            this.initCriteriaModal(this.currentCriteriaModalScope);
+            angular.element('#openCriteriaModal').modal('show');
         }
     }
 
@@ -3002,32 +2960,103 @@ class CharManagementFormViewController extends CharManagementController {
         }
     }
 
-    getCriteriaScope(criteriaScope) {
-        this.criteriaScope = criteriaScope;
+    getIpCriteriaScope(criteriaScope) {
+        this.ipCriteriaModalScope = criteriaScope;
     }
 
-    initializeCriteria() {
-        this.criteriaScope.externalScope = this;
-        this.criteriaScope.critRecord = this.currentCritRecord;
-        this.criteriaScope.isDataModified = false;
-        this.criteriaScope.requiredToolChanged = false;
-        this.criteriaScope.domain.customDataEdited = false;
+    getRiCriteriaScope(criteriaScope) {
+        this.riCriteriaModalScope = criteriaScope;
+    }
 
-        if (!this.criteriaScope.rispecificcriteriadomain) {
-            this.criteriaScope.rispecificcriteriadomain = {};
+    initCriteriaModal(criteriaScope) {
+        criteriaScope.externalScope = this;
+        criteriaScope.critRecord = this.currentCritRecord;
+        criteriaScope.isDataModified = false;
+        criteriaScope.requiredToolChanged = false;
+        criteriaScope.domain.customDataEdited = false;
+
+        if (this.charManagementRecord.inspectionType == "RI") {
+            this.prepareRiDomain(criteriaScope);
+        } else {
+            this.prepareIpDomain(criteriaScope);
         }
 
-        this.criteriaScope.rispecificcriteriadomain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
+        criteriaScope.initializeCustomDataVariables();
+        criteriaScope.emptyDescriptionFields();
+        criteriaScope.loadDataOnScreen(true);
+    }
 
-        this.criteriaScope.initializeCustomDataVariables();
-        this.criteriaScope.emptyDescriptionFields();
-        this.criteriaScope.loadDataOnScreen(true);
-        angular.element('#openCriteriaModal').modal('show');
+    prepareRiDomain(criteriaScope) {
+        if (!criteriaScope.rispecificcriteriadomain) {
+            criteriaScope.rispecificcriteriadomain = {};
+        }
+        criteriaScope.rispecificcriteriadomain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
+    }
+
+    prepareIpDomain(criteriaScope) {
+        if (!criteriaScope.specificcriteriadomain) {
+            criteriaScope.specificcriteriadomain = {};
+        }
+        criteriaScope.specificcriteriadomain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
     }
 
     scopeApply() {
         this.timeout(() => {
         }, 0);
+    }
+
+    checkMinResolution(height, width) {
+        if (height < this.minResolutionHeight || width < this.minResolutionWidth) {
+            this.showWarningMessage("THE_IMPORTED_IMAGE_RESOLUTION_NOT_SUPPORTED");
+            this.cancelChanges();
+            this.hideLoadPanel();
+        }
+    }
+
+    cropInBufferCanvas(x, y, height, width, originalCanvas) {
+        let bufferCanvas = document.getElementById('cropped');
+        let bufferContext = bufferCanvas.getContext('2d');
+        bufferCanvas.width = Math.max(height, width);
+        bufferCanvas.height = Math.max(height, width);
+        bufferContext.clearRect(0, 0, bufferCanvas.width, bufferCanvas.height);
+        bufferContext.drawImage(originalCanvas, x - 1, y - 1,
+            width + 1, height + 1, 0, 0, (width + 1), (height + 1));
+    }
+
+    prepareNewRectangle(newRectangle, x, y, height, width) {
+        newRectangle.graphics.beginStroke("black").setStrokeStyle(2);
+        newRectangle.alpha = .1;
+        newRectangle.graphics.beginFill('#EBBB39');
+        let selectCommand = newRectangle.graphics.drawRect(x,
+            y, width, height).command;
+        selectCommand.alpha = .1;
+        this.stage.addChild(newRectangle);
+        return newRectangle;
+    }
+
+    setScale(width) {
+        this.scale = 3000 / width;
+
+        if (this.scale < 2) {
+            this.autoScanDetectionParams.greyScaleParam = 200;
+            this.autoScanDetectionParams.whiteSpaceParam = 35;
+        } else {
+            this.scale = 2.5;
+        }
+    }
+
+    updatePage(pageNumber) {
+        this.currentPage = pageNumber;
+        this.pageLabel = "Page " + this.currentPage + " of " + this.totalPage;
+    }
+
+    mergeTwoSegments(existingSeg, newSeg) {
+        let newx = Math.min(existingSeg.x, newSeg.x);
+        let newy = Math.min(existingSeg.y, newSeg.y);
+        existingSeg.width =  Math.max(existingSeg.x + existingSeg.width, newSeg.x + newSeg.width) - newx;
+        existingSeg.height = Math.max(existingSeg.y + existingSeg.height, newSeg.y + newSeg.height) - newy;
+        existingSeg.x = newx;
+        existingSeg.y = newy;
     }
 }
 

@@ -697,7 +697,7 @@
 				<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
 			</div>
 			<div class="row">
-				<div class="form-group col-xs-12 col-sm-6 col-md-6" ng-repeat="option in vm.element.radioGroupOptions">
+				<div class="form-group col-xs-12 col-sm-6 col-md-6 {{vm.element.cssClass}} " ng-repeat="option in vm.element.radioGroupOptions">
 					<input type="radio" ng-click="vm.element.ngClickEvent(vm.element)" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-change="vm.element.ngChangeEvent()" ng-value="option.displayKey || option" ng-disabled="vm.element.isReadOnly" ng-focus="vm.helpModalListener(vm.element.displayLabelID, vm.element.helpdoc_key, vm.element.helpdoc_key)"/>{{option.displayValue || option}}
 				</div>
 			</div>

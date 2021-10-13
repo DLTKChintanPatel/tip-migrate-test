@@ -1,4 +1,4 @@
-// LINT_TAG 881FE6548B943558767F16A8E1F7BB270D15E43854646F4CCF79514BF5FCEDA8
+// LINT_TAG 7B8260C9B1D3E45853D32BC63F9D7D739CB1A2B06AD792C18CED27B19FD7155A
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -59,11 +59,11 @@ class CharManagementController extends ComponentController {
         });
 
         (async () => {
-            $("#myLoadPanel").dxLoadPanel("instance").show();
+            this.showLoadPanel();
             await self.domain.tesseractWorker.load();
             await self.domain.tesseractWorker.loadLanguage('gdt_model_16');
             await self.domain.tesseractWorker.initialize('gdt_model_16');
-            $("#myLoadPanel").dxLoadPanel("instance").hide();
+            this.hideLoadPanel();
         })();
     }
 
@@ -395,6 +395,14 @@ class CharManagementController extends ComponentController {
 
     showWarningMessage(messageKey) {
         return this.messageDialogBoxService.show(this.getVariMessage(messageKey), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    showLoadPanel() {
+        $("#myLoadPanel").dxLoadPanel("instance").show();
+    }
+
+    hideLoadPanel() {
+        $("#myLoadPanel").dxLoadPanel("instance").hide();
     }
 }
 

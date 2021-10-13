@@ -1,4 +1,4 @@
-// LINT_TAG 2F7526957344A28A1F76371CB2AE562678E7F8EE47BCC42B89A865CFAF9B78AB
+// LINT_TAG 86F851972F977594D03D697450A9E526FC4F6F076EF0E575C866C502E47E8961
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -159,7 +159,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
         this.$onInit = () => {
             if (this.onContentReady) {
-                this.onContentReady( { "childScope": this } );
+                this.onContentReady({ "childScope": this });
             }
         };
     }
@@ -283,7 +283,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.pepareCharDimProperties();
         }
         if (!this.rispecificcriteriadomain.recordCreationInProcess) {
-            this.manageScreenAccess(fromExternal);
+            this.manageScreenAccess();
             setTimeout( function () {
                 self.dataLoading = false;
             }, 300 );
