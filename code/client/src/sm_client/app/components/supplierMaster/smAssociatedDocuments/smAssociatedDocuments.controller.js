@@ -1,4 +1,4 @@
-// LINT_TAG 576DE2A3A2E6DD031CAB8009E47615FFC95AB518E8E3804356811EA293173C7A
+// LINT_TAG A68B4B9BFAB77EACC16818AD1ECB9B188E0D677E51F8C4F91AA802332EBD06EF
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -155,6 +155,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            this.smRowData = e.selectedRowsData[0];
             /*   if (e.selectedRowsData.length) {
                   this.currentIndex = this.smAssociatedDocumentsGridData.indexOf(e.selectedRowsData[0]);
               } */
@@ -337,13 +338,23 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             "supplierNumber": this.domain.currentSupplierNumber,
             "siteCode":       this.domain.currentSiteCode
         };
-        this.smAssociatedDocumentsGridData = this.dataService.getDmDocumentList( associatedDocumentsRequestDTO )
+        this.dataService.getDmDocumentList( associatedDocumentsRequestDTO )
             .then( data => {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
-                    this.smAssociatedDocumentsGridData = data.data.resultList;
+                    this.smAssociatedDocumentsGridData = [];
+                    data.data.resultList.forEach(element => {
+                        let index = this.smAssociatedDocumentsGridData.findIndex(obj => obj.dmsn === element.dmsn);
+                        if (index === -1) {
+                            this.smAssociatedDocumentsGridData.push(element);
+                        } else {
+                            if (element.associatedSupplier === this.domain.currentSupplierNumber) {
+                                this.smAssociatedDocumentsGridData[index] = element;
+                            }
+                        }
+                    });
                 }
             } );
     }
@@ -379,6 +390,12 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     }
 
     addVendorRel ( dmsn ) {
+        let index = this.smAssociatedDocumentsGridData.findIndex(obj => obj.dmsn === dmsn);
+        if (index > -1) {
+            let warningMessage = this.vari[0].DUPLICATE_DM_DOCUMENT_FOR_SUPPLIER;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         let associatedDocumentsRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "dmsn":         dmsn,
@@ -1088,7 +1105,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     }
 
     disableDeleteButton() {
-        return !(this.smAssociatedDocumentsGridData && this.smAssociatedDocumentsGridData.length > 0);
+        return !(this.smAssociatedDocumentsGridData && this.smAssociatedDocumentsGridData.length > 0) || (this.smRowData && this.domain.currentSupplierNumber != this.smRowData.associatedSupplier && this.smRowData.allowViewFromPortal === 'T');
     }
 
     cleanup(eventType, event) {
