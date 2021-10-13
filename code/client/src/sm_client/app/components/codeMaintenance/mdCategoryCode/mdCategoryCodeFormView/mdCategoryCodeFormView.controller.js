@@ -1,4 +1,4 @@
-// LINT_TAG D3EDA9A912C06689A22C6AEFDA934A57112F897AD2AF2BBF09360C2B56178DBC
+// LINT_TAG D7F39A582543E4BFB814FB6686B1782608E71DACDA11DD26CE6B639720684031
 'use strict';
 
 import $log from 'hlog';
@@ -76,16 +76,18 @@ class MDCategoryCodeFormViewController extends MDCategoryCodeController {
     loadData() {
         if (this.domain.currentSelectedRecord) {
             this.segmentRecord = angular.copy(this.domain.currentSelectedRecord);
-            this.segmentRecord.appliesToCa = this.segmentRecord.appliesToCa == "T";
-            this.segmentRecord.appliesToApq = this.segmentRecord.appliesToApq == "T";
-            this.segmentRecord.appliesToFme = this.segmentRecord.appliesToFme == "T";
-            this.segmentRecord.appliesToRsk = this.segmentRecord.appliesToRsk == "T";
-            this.segmentRecord.appliesToCm = this.segmentRecord.appliesToCm == "T";
+            this.convertStringtoBoolean(this.segmentRecord, this.domain.booleanFields);
         } else {
             this.segmentRecord = null;
         }
         this.domain.saveDataDisable = true;
         this.dataChanged = false;
+    }
+
+    convertStringtoBoolean(record, booleanFields) {
+        booleanFields.forEach(dataField => {
+            record[dataField] = record[dataField] == "T";
+        });
     }
 
     initNew() {

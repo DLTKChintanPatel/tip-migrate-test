@@ -1,4 +1,4 @@
-// LINT_TAG 35A7CBE7922BA1840BA326FE590DD3C32E49BCAB051B0F1FFFE317DD340F5BC5
+// LINT_TAG 46110DD5DBB74F4CFD96AC6937AFD8AB7B5B15668A04FA769B363FB80A9C26C1
 'use strict';
 
 import MDCategoryCodeController from './../mdCategoryCode.controller';
@@ -41,12 +41,9 @@ class MDCategoryCodeQueryController extends MDCategoryCodeController {
             "categoryDesc": this.domain.queryData.categoryDesc,
             "businessUnit": this.userData.businessUnit,
             "RStatus":      this.domain.active ? "A" : "I",
-            "appliesToCa":  this.convertBooleanQueryDataToString("appliesToCa"),
-            "appliesToApq": this.convertBooleanQueryDataToString("appliesToApq"),
-            "appliesToFme": this.convertBooleanQueryDataToString("appliesToFme"),
-            "appliesToRsk": this.convertBooleanQueryDataToString("appliesToRsk"),
-            "appliesToCm":  this.convertBooleanQueryDataToString("appliesToCm"),
         };
+
+        this.convertBooleanQueryDataToString(params, this.domain.booleanFields);
         this.mdCategoryCodeQueryService.getGCategoryList(params).then(data =>{
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -59,8 +56,10 @@ class MDCategoryCodeQueryController extends MDCategoryCodeController {
         });
     }
 
-    convertBooleanQueryDataToString(dataField) {
-        return this.domain.queryData[dataField] != null ?  (this.domain.queryData[dataField] ? 'T' : 'F') : null;
+    convertBooleanQueryDataToString(params, booleanFields) {
+        booleanFields.forEach(dataField => {
+            params[dataField] = this.domain.queryData[dataField] != null ?  (this.domain.queryData[dataField] ? 'T' : 'F') : null;
+        });
     }
 
     clear() {
