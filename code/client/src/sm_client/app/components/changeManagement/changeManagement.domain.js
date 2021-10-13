@@ -32,7 +32,8 @@ class ChangeManagementDomain {
                 "Header":         "changemanagement",
                 "List":           "cmList",
                 "Identification": "cmIdentification",
-                "Approvals":      "cmApproval"
+                "Approvals":      "cmApproval",
+                "Closure":        "cmClosure"
             },
             "ModuleShortName":         "CM",
             "CustomDataSegmentModule": "CM",

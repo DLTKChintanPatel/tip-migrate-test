@@ -1,4 +1,4 @@
-// LINT_TAG B9A5330E051ABF7FDF635264306150D236AC901226242B11E93938DDFA1D82C9
+// LINT_TAG 267D7CF9C94D1BFA5FE698CAC5137CB7B49D54BD08380CCE920A3301F3A05D29
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -35,7 +35,7 @@ class WONotesController extends MasterDataController {
         });
 
         this.workOrderAttachSettings = {
-            "isViewOnly":          this.domain.screenIsViewOnly || !this.domain.active,
+            "isViewOnly":          this.domain.screenIsViewOnly || !this.domain.active || (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit),
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,

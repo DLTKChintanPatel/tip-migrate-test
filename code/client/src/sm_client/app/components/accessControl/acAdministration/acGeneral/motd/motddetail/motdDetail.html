@@ -143,6 +143,8 @@
                     <div id="appliesToApq" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || !vm.appliesToModuleProperties.APQ.enabled || vm.domain.readOnly || vm.recordIsReadOnly'}}"
                     ng-model="vm.record.gMotdExt.appliesToApq" ng-change="vm.appliesToValueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].APQ_MODULE, 'Modules_MOTD_Applies_to')"></div>
                 </div>
+            </div>
+            <div class="col-sm-2">
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="rsk" ng-attr-title="{{vm.vari[0].RISK_MANAGEMENT}}">{{vm.vari[0].RSK_MODULE}}</label>
                     <div id="appliesToRsk" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || !vm.appliesToModuleProperties.RSK.enabled || vm.domain.readOnly || vm.recordIsReadOnly'}}"
@@ -153,10 +155,11 @@
                     <div id="appliesToFme" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || !vm.appliesToModuleProperties.FME.enabled || vm.domain.readOnly || vm.recordIsReadOnly'}}"
                     ng-model="vm.record.gMotdExt.appliesToFme" ng-change="vm.appliesToValueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].FME_MODULE, 'Modules_MOTD_Applies_to')"></div>
                 </div>
-                <!-- <div class="row margin-btn-rows">
-                    <label for="tm">{{vm.vari[0].SPR_MODULE}}</label>
-                    <div id="appliesToSpr" dx-check-box="{value: false, onValueChanged: checkBoxToggled}" ng-model="vm.record.appliesToSpr" ng-change="vm.valueChanged()"></div>
-                </div> -->
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for=cm ng-attr-title="{{vm.vari[0].CHANGE_MANAGEMENT}}">{{vm.vari[0].CM_MODULE}}</label>
+                    <div id="appliesToCm" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || !vm.appliesToModuleProperties.CM.enabled || vm.domain.readOnly || vm.recordIsReadOnly'}}"
+                    ng-model="vm.record.gMotdExt.appliesToCm" ng-change="vm.appliesToValueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].CM_MODULE, 'Modules_MOTD_Applies_to')"></div>
+                </div>
             </div>
             <div ng-repeat="element in vm.selectionView">
                 <div class="col-sm-3">

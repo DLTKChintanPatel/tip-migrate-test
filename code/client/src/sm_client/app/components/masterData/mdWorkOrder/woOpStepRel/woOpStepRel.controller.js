@@ -1,4 +1,4 @@
-// LINT_TAG F78A2F17EC9B9D4B347E1E6DAE41C9E5208DF09594B7345B1683DAAE36242916
+// LINT_TAG 23BB1483122773CB0547BAEB750AA2A7A21C055E4C9BB905BD2013CDF1D6EB9A
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -26,11 +26,16 @@ class WOOpStepRelController extends MasterDataController {
         this.vari = this.dataService.returnLanguage();
         this.parentScope = $scope.$parent.$parent.vm;
         this.isScreenReadOnly = true;
+        this.viewOnly = false;
         this.findFormLoaded = {};
 
         if (this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS'
                 && this.domain.selectedListRow.manufacturingPlanRequired != 'T') {
             this.isScreenReadOnly = false;
+        }
+
+        if (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit) {
+            this.viewOnly = true;
         }
 
         if (!this.vari) {
@@ -71,7 +76,7 @@ class WOOpStepRelController extends MasterDataController {
         // }
 
         this.stepOrderAttachSettings = {
-            "isViewOnly":          this.domain.screenIsViewOnly,
+            "isViewOnly":          this.domain.screenIsViewOnly || this.viewOnly,
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -420,7 +425,7 @@ class WOOpStepRelController extends MasterDataController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": self.domain.active && !this.domain.screenIsViewOnly && this.canEditSteps(),
+            "allowUpdating": self.domain.active && !this.domain.screenIsViewOnly && this.canEditSteps() && !this.viewOnly,
         };
         //"allowUpdating": self.domain.active && !this.isScreenReadOnly,
         let superOnContentReady = gridConfig.onContentReady;
@@ -1135,7 +1140,7 @@ class WOOpStepRelController extends MasterDataController {
         $log.info("getOperationNotesData: ", data);
 
         if (data) {
-            this.stepOrderAttachSettings.isViewOnly = this.domain.screenIsViewOnly || (data.fromHost == 'T' && !this.allowEditRouteFromHost) || !this.canEditSteps();
+            this.stepOrderAttachSettings.isViewOnly = this.domain.screenIsViewOnly || (data.fromHost == 'T' && !this.allowEditRouteFromHost) || !this.canEditSteps() || this.viewOnly;
             this.stepOrderAttachSettings.attachmentGrp = data.stepOrderAttachmentGrp;
             this.operationNotes = data.text;
         }

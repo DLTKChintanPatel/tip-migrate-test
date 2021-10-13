@@ -1,4 +1,4 @@
-// LINT_TAG 14FD04FB06DA87B3CB2178DEB1063FC20E25916ECE279E973130ECE6C0DE462E
+// LINT_TAG B6730E5605C1C9CD8A0DAC31595724E729C687011E23AE634BC963C21BF0A4FD
 'use strict';
 
 class Enums {
@@ -47,7 +47,8 @@ class Enums {
         this.SOURCE_INSPECTION_LIST_GENERIC_NAME = 'silist';
         this.SOURCE_INSPECTION_RESULT_GENERIC_NAME = 'siresult';
         this.SOURCE_NC_GENERIC_NAME = 'sourcenccriteriaselect';
-        this.SUPPLIER_MASTER_QUERY_GENERIC_NAME = 'smquery';
+        this.SUPPLIER_MASTER_QUERY_GENERIC_NAME_SITE_MANAGED = 'smquerysitemanaged';
+        this.SUPPLIER_MASTER_QUERY_GENERIC_NAME_NON_SITE_MANAGED = 'smquerynonsitemanaged';
         this.SUPPLIER_MASTER_RATINGHIST_GENERIC_NAME = 'smratehist';
         this.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME = 'smqualanalysis';
         this.SUPPLIER_MASTER_PARTS_STATUS_GENERIC_NAME = 'smpartstatus';
@@ -231,6 +232,9 @@ class Enums {
         this.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME = "gtCalibStdToolNumHistListGenericName";
         this.GAGE_R_R_LIST_GRID_CONTAINER = "gageRRListGridContainer";
         this.GAGE_R_R_LIST_GENERIC_NAME = "gageRRListGenericName";
+
+        this.DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER = "dmViewertBusinessunitListGridContainer";
+
         // MRU
         this.MRUWORKORDER = "workorder";
         this.MRUPARTNUMBER = "partnumber";
@@ -1839,6 +1843,10 @@ class Enums {
         this.CM_TYPE_LIST_GRID_CONTAINER = 'cmTypeListGridContainer';
         this.CM_TYPE_LIST_GRID_GENERIC_NAME = 'cmTypeListGridGenericName';
 
+        // CM Void Grid
+        this.CM_VOID_LIST_GRID_CONTAINER = 'cmVoidGridContainer';
+        this.CM_VOID_LIST_GENERIC_NAME =  "cmVoidListGenericName";
+
         //RSK LIST
         this.RSK_PRODUCT_QUALITY_LIST_GRID_CONTAINER = 'rskProductQualityListGridContainer';
         this.RSK_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME = 'rskProductQualityListGridGenericName';
@@ -1899,6 +1907,10 @@ class Enums {
         // Event Segment Relation Related Part Number List grid
         this.EVENT_SEGMENT_REL_PARTS_LIST_GRID_CONTAINER = "eventSegmentRelPartsListGridContainer";
         this.EVENT_SEGMENT_REL_PARTS_LIST_GENERIC_NAME = "eventSegmentRelPartsListGenericName";
+
+        // CM Processsing List Grid
+        this.CM_PROCESSING_GRID_CONTAINER = 'cmProcessingGridContainer';
+        this.CM_PROCESSING_GRID_GENERIC_NAME = 'cmProcessingGridGenericName';
 
         this.DEFUALT_FROM_EMAIL = "donotreply@tipqa.com";
 
@@ -1993,6 +2005,14 @@ class Enums {
 	//CM Subscription Grid
         this.CM_SUBSCRIPTION_GRID_CONTAINER = "cmSubscriptionGridContainer";
         this.CM_SUBSCRIPTION_GRID_GENERIC_NAME = "cmSubscriptionGridGenericName";
+
+        //CM Process Report Type
+        this.CM_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "cmProcessReportTypeListGridContainer";
+        this.CM_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "cmProcessReportTypeListGridGenericName";
+        
+	//CM Escalation Grid
+        this.CM_ESCALATION_LIST_GENERIC_NAME =  "cmEscalationListGenericName";
+        this.CM_ESCALATION_LIST_GRID_CONTAINER =  "cmEscalationListContainer";
     }
 }
 

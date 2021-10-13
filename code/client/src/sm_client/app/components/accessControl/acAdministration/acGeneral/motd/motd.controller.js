@@ -1,4 +1,4 @@
-// LINT_TAG 12132F850888B7A1C9EDC1929452B109061E741DCF1FD13D217A744CBA80E936
+// LINT_TAG 2C0966DD8C7179EFD53F9922319BE22BE1689772215AB272960A47FD0CE84D0A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -138,7 +138,8 @@ class MotdController extends ComponentController {
             "gmotdPk":      motdData.gmotdPk,
             "appliesToApq": false,
             "appliesToRsk": false,
-            "appliesToFme": false
+            "appliesToFme": false,
+            "appliesToCm":  false,
         };
     }
 
@@ -151,6 +152,7 @@ class MotdController extends ComponentController {
             "appliesToApq":          record.gMotdExt.appliesToApq == true ? 'T' : 'F',
             "appliesToRsk":          record.gMotdExt.appliesToRsk == true ? 'T' : 'F',
             "appliesToFme":          record.gMotdExt.appliesToFme == true ? 'T' : 'F',
+            "appliesToCm":           record.gMotdExt.appliesToCm == true ? 'T' : 'F',
             "appliesToGtStockRooms": this.getSelectedAppliesToGtStockRooms(gtDataSource),
         };
     }
@@ -181,6 +183,7 @@ class MotdController extends ComponentController {
         motd.gMotdExt.appliesToApq = motd.gMotdExt.appliesToApq == 'T' ? true : false;
         motd.gMotdExt.appliesToRsk = motd.gMotdExt.appliesToRsk == 'T' ? true : false;
         motd.gMotdExt.appliesToFme = motd.gMotdExt.appliesToFme == 'T' ? true : false;
+        motd.gMotdExt.appliesToCm = motd.gMotdExt.appliesToCm == 'T' ? true : false;
     }
 
     addMotd() {

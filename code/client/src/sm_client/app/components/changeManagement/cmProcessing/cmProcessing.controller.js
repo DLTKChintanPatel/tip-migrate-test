@@ -1,8 +1,10 @@
-// LINT_TAG B8DD9A99452C5E61D8832D8E76C741E2A8740D5CA7CF58BA0AC7A06D339E53BA
+// LINT_TAG 11D03033F654A0A15F65E58715AD9E4288FFDEF1E5E4DA8C4E6E5CD81D0C5B67
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import moment from 'moment';
+import GridController from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, getAllSortOptions, gridGetSelectedRowsData, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import ChangeManagementController from '../changeManagement.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openDmNumberFindForm } from '../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
@@ -11,19 +13,32 @@ import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindF
 import { openChangeManagementFindForm } from '../../common/changeManagementFindForm/changeManagementFindForm.controller';
 import { openComplaintFindForm } from '../../common/complaintFindForm/complaintFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class CmProcessingController extends ChangeManagementController {
-    constructor(cmProcessingService, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain) {
-        super('cmProcessing', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+    constructor(cmProcessingService, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService, notificationService, cmTypeDomain) {
+        super('cmProcessing', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain);
         this.state = $state;
         this.fromState = $stateParams.fromState;
         this.scope = $scope;
+        this.compile = $compile;
         this.parentScope = $scope.$parent.$parent.vm;
         this.cmProcessingService = cmProcessingService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.findFormLoaded = {};
         this.stateName = $state.current.name;
         this.isFromUIConfig = false;
+
+        // CM Process Grid
+        this.cmProcessingGridData = [];
+        this.cmProcessingGridContainer = this.enums.CM_PROCESSING_GRID_CONTAINER;
+        this.cmProcessingGridGenericName = this.enums.CM_PROCESSING_GRID_GENERIC_NAME;
+        this.currentProcessingGridRecord = null;
+        this.currentProcessingGridOriginalRecord = null;
+        this.currentProcessingGridRecordIndex = null;
+        this.domain.processingGridDataEdited = false;
+        this.isCreatingNewGridRecord = false;
+
         let self = this;
         if (this.stateName.includes('cmtypeuiconfig')) {
             this.isFromUIConfig = true;
@@ -76,6 +91,10 @@ class CmProcessingController extends ChangeManagementController {
             this.saveData();
         });
 
+        $scope.$on(this.BROADCAST_MESSAGES.CM_TYPE_RECORD_EDITED, () => {
+            this.updateCmType(this);
+        });
+
         this.initializeCmProcessingFields();
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CMProcessingParentId", displayAdminPane);
@@ -99,6 +118,7 @@ class CmProcessingController extends ChangeManagementController {
                     this.loadCustomElementsData(this.cmRecord);
                     this.loadMemoTextOfProcessingTab();
                     this.getAllAttachments();
+                    this.initCmProcessingGrid();
                 }
                 if (this.isProcessingViewOnly()) {
                     this.setScreenViewOnly();
@@ -975,37 +995,51 @@ class CmProcessingController extends ChangeManagementController {
         }
     }
 
-    openDmNumberFindForm() {
-        if (!this.isViewOnlyForNewStatus()) {
+    openDmNumberFindForm(processingGridRowIndex) {
+        if (this.isFindFormValidlyOpenedFromInputField(processingGridRowIndex)) {
             openDmNumberFindForm(this);
+        } else if (this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
+            openDmNumberFindForm(this, { 'dmStatus': 'REL' });
         }
+        this.currentProcessingGridRecordIndex = processingGridRowIndex;
     }
 
     dmNumberFindFormGridClickOK(data) {
         if (data) {
-            this.cmRecord.dmNum = data.dmsn;
-            this.cmRecord.dmStatus = data.dmStatus;
-            this.dataModified();
+            if (this.currentProcessingGridRecordIndex >= 0) {
+                this.setProcessingGridRowValuesFromFindForm(data, [ 'dmsn', 'dmTypeCode', 'docRev', 'dmCategory' ], [ 'dmNum', 'dmTypeCode', 'docRev', 'dmCategoryCode' ]);
+            } else {
+                this.cmRecord.dmNum = data.dmsn;
+                this.cmRecord.dmStatus = data.dmStatus;
+                this.dataModified();
+            }
         }
     }
 
-    openNcNumberFindForm() {
-        if (!this.isViewOnlyForNewStatus()) {
+    openNcNumberFindForm(processingGridRowIndex) {
+        if (this.isFindFormValidlyOpenedFromInputField(processingGridRowIndex) || this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
+            this.currentProcessingGridRecordIndex = processingGridRowIndex;
             angular.element('#nonconformanceQuery').modal('show');
             openNonconformanceFindForm(this);
         }
     }
+
     nonconformanceFindFormGridClickOK(rowData) {
         angular.element('#nonconformanceQuery').modal('hide');
         if (rowData) {
-            this.cmRecord.ncNum = rowData.ncnumber;
-            this.cmRecord.ncStatus = rowData.ncStatus;
-            this.dataModified();
+            if (this.currentProcessingGridRecordIndex >= 0) {
+                this.setProcessingGridRowValuesFromFindForm(rowData, [ 'ncnumber', 'ncStatus' ], [ 'ncNum', 'ncStatus' ]);
+            } else {
+                this.cmRecord.ncNum = rowData.ncnumber;
+                this.cmRecord.ncStatus = rowData.ncStatus;
+                this.dataModified();
+            }
         }
     }
 
-    openCaNumberFindForm () {
-        if (!this.isViewOnlyForNewStatus()) {
+    openCaNumberFindForm (processingGridRowIndex) {
+        if (this.isFindFormValidlyOpenedFromInputField(processingGridRowIndex) || this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
+            this.currentProcessingGridRecordIndex = processingGridRowIndex;
             angular.element( '#correctiveActionQuery' ).modal( 'show' );
             openCorrectiveActionFindForm(this, 'CM', null);
         }
@@ -1014,38 +1048,74 @@ class CmProcessingController extends ChangeManagementController {
     correctiveActionFindFormGridClickOK ( row ) {
         angular.element( '#correctiveActionQuery' ).modal( 'hide' );
         if ( row) {
-            this.cmRecord.caNum = row.canumber;
-            this.cmRecord.caStatus = row.caStatus;
-            this.dataModified();
+            if (this.currentProcessingGridRecordIndex >= 0) {
+                this.setProcessingGridRowValuesFromFindForm(row, [ 'canumber', 'caStatus' ], [ 'caNum', 'caStatus' ]);
+            } else {
+                this.cmRecord.caNum = row.canumber;
+                this.cmRecord.caStatus = row.caStatus;
+                this.dataModified();
+            }
         }
     }
 
-    openChNumberFindForm() {
-        if (!this.isViewOnlyForNewStatus()) {
+    openChNumberFindForm(processingGridRowIndex) {
+        if (this.isFindFormValidlyOpenedFromInputField(processingGridRowIndex) || this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
+            this.currentProcessingGridRecordIndex = processingGridRowIndex;
             openComplaintFindForm(this);
         }
     }
 
     complaintFindFormGridClickOK(selectedRow) {
         if (selectedRow) {
-            this.cmRecord.chNum = selectedRow.chnumber;
-            this.cmRecord.chStatus = selectedRow.chStatus;
-            this.dataModified();
+            if (this.currentProcessingGridRecordIndex >= 0) {
+                this.setProcessingGridRowValuesFromFindForm(selectedRow, [ 'chnumber', 'chStatus' ], [ 'chNum', 'chStatus' ]);
+            } else {
+                this.cmRecord.chNum = selectedRow.chnumber;
+                this.cmRecord.chStatus = selectedRow.chStatus;
+                this.dataModified();
+            }
         }
     }
 
-    openChangeManagementFindForm() {
-        if (!this.isViewOnlyForNewStatus()) {
+    openChangeManagementFindForm(processingGridRowIndex) {
+        if (this.isFindFormValidlyOpenedFromInputField(processingGridRowIndex) || this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
+            this.currentProcessingGridRecordIndex = processingGridRowIndex;
             openChangeManagementFindForm(this);
         }
     }
 
     changeManagementFindFormGridClickOK(selectedRow) {
         if (selectedRow) {
-            this.cmRecord.cmNum = selectedRow.cmnumber;
-            this.cmRecord.cmNumStatus = selectedRow.cmStatus;
-            this.dataModified();
+            if (this.currentProcessingGridRecordIndex >= 0) {
+                this.setProcessingGridRowValuesFromFindForm(selectedRow, [ 'cmnumber', 'cmStatus' ], [ 'cmNum', 'cmStatus' ]);
+            } else {
+                this.cmRecord.cmNum = selectedRow.cmnumber;
+                this.cmRecord.cmNumStatus = selectedRow.cmStatus;
+                this.dataModified();
+            }
         }
+    }
+
+    openPartNumberFindForm(processingGridRowIndex) {
+        if (this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
+            this.currentProcessingGridRecordIndex = processingGridRowIndex;
+            openPartNumberFindForm(this, true);
+        }
+    }
+
+    partNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#partNumberQuery').modal('hide');
+        if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
+            this.setProcessingGridRowValuesFromFindForm(selectedRow[0], [ 'partNumber' ], [ 'partNumber' ]);
+        }
+    }
+
+    isFindFormValidlyOpenedFromInputField(processingGridRowIndex) {
+        return this.isNullOrUndefined(processingGridRowIndex) && !this.isViewOnlyForNewStatus();
+    }
+
+    isFindFormValidlyOpenedFromGridCell(processingGridRowIndex) {
+        return processingGridRowIndex >= 0 && (this.domain.processingGridDataEdited == false || processingGridRowIndex == this.currentProcessingGridRecordIndex) && this.canEditCmProcessingGrid();
     }
 
     populateDmStatus() {
@@ -1145,6 +1215,521 @@ class CmProcessingController extends ChangeManagementController {
         } else {
             this.messageDialogBoxService.show("NOT_AUTHORIZED_CA_NEW", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
+    }
+
+    setProcessingGridRowValuesFromFindForm(recordCopyFrom, copyFromFields, copyToFields) {
+        this.currentProcessingGridRecordIndex = this.cmProcessingGridData.findIndex(row => row.cmEngChngReqRelPk == this.currentProcessingGridRecord.cmEngChngReqRelPk);
+        if (recordCopyFrom && copyFromFields && copyFromFields.length > 0) {
+            for (let i = 0; i < copyFromFields.length; ++i) {
+                let copyFrom = copyFromFields[i];
+                let copyTo = copyToFields[i];
+                this.cmProcessingGridData[this.currentProcessingGridRecordIndex][copyTo] = recordCopyFrom[copyFrom];
+            }
+
+            let datagrid = getGridInstance(this.cmProcessingGridContainer);
+            datagrid.refresh();
+            datagrid.repaint();
+
+            this.processingGridDataModified();
+        }
+    }
+
+    showCmProcessingGrid() {
+        return !this.isFromUIConfig && this.domain.getCmType() && this.domain.getCmType().cmStyle == 'engineeringChangeRequest';
+    }
+
+    canEditCmProcessingGrid() {
+        return !this.isProcessingViewOnly() && this.isCmStatusWp();
+    }
+
+    initCmProcessingGrid() {
+        if (this.showCmProcessingGrid()) {
+            this.cmProcessingGridConfig = this.getCmProcessingGridConfig();
+
+            this.cmProcessingGridData = [];
+            this.clearGridSelection();
+            this.loadCmProcessingGridList();
+        }
+    }
+
+    processingGridDataModified() {
+        this.domain.processingGridDataEdited = true;
+        this.lockCm(this.cmRecord.cmsn);
+    }
+
+    getCmProcessingGridConfig() {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.cmProcessingService.getCmProcessingGridColumns(this, this.vari[0], this.scope, this.compile);
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": true
+        };
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.height = 400;
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            if (self.cmProcessingGridData.length > 0) {
+                let selectedKeys = e.component.getSelectedRowKeys();
+                if (selectedKeys.length == 0 && this.isNullOrUndefined(self.currentProcessingGridRecordIndex)) {
+                    e.component.selectRowsByIndexes(0);
+                    self.currentProcessingGridRecordIndex = 0;
+                } else {
+                    e.component.selectRowsByIndexes(self.currentProcessingGridRecordIndex);
+                }
+
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    e.component.selectRowsByIndexes(0);
+                }
+            }
+        };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            superOnRowScroll(e);
+            if (self.domain.processingGridDataEdited == false) {
+                self.currentProcessingGridRecordIndex = self.cmProcessingGridData.indexOf(e.selectedRowsData[0]);
+                self.currentProcessingGridRecord = self.cmProcessingGridData[self.currentProcessingGridRecordIndex];
+            } else {
+                e.component.selectRows(self.currentProcessingGridRecord);
+            }
+        };
+
+        gridConfig.onCellClick = (e) => {
+            if (self.domain.processingGridDataEdited == false) {
+                if (e.data) {
+                    self.currentProcessingGridRecordIndex = self.cmProcessingGridData.indexOf(e.data);
+                    e.component.selectRows(self.currentProcessingGridRecord);
+                }
+                self.currentProcessingGridOriginalRecord = angular.copy(self.currentProcessingGridRecord);
+            } else {
+                e.cancel = true;
+            }
+        };
+
+        gridConfig.onEditorPreparing = (e) => {
+            e.editorOptions.onValueChanged = function(args) {
+                if (self.domain.processingGridDataEdited == false) {
+                    if (e.row.data) {
+                        self.currentProcessingGridRecordIndex = self.cmProcessingGridData.indexOf(e.row.data);
+                        e.component.selectRows(self.currentProcessingGridRecord);
+                    }
+                    self.currentProcessingGridOriginalRecord = angular.copy(self.currentProcessingGridRecord);
+                }
+                e.row.data[e.dataField] = args.value;
+                self.processingGridDataModified();
+            };
+        };
+
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            let index = self.cmProcessingGridData.indexOf(e.data);
+            if (self.domain.processingGridDataEdited == true && index != self.currentProcessingGridRecordIndex) {
+                e.cancel = true;
+            }
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.cmProcessingGridContainer, self.cmProcessingGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.cmProcessingGridContainer, self.cmProcessingGridGenericName, self.gridConfigList, self.vari[0]);
+        };
+
+        return gridConfig;
+    }
+
+    clearGridSelection() {
+        this.currentProcessingGridRecord = null;
+        this.currentProcessingGridRecordIndex = null;
+        let dataGrid = getGridInstance(this.cmProcessingGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    getElementIdList() {
+        let elementIdList = [];
+        if (this.lookUpUIElementById) {
+            for (let key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+                    elementIdList.push(this.lookUpUIElementById[key].elementId);
+                }
+            }
+        }
+        return elementIdList;
+    }
+
+    loadCmProcessingGridList() {
+        let elementIdList = this.getElementIdList();
+
+        if (this.cmRecord && this.cmRecord.cmsn && elementIdList.length > 0) {
+            let params = {
+                "cmsn":          this.cmRecord.cmsn,
+                "businessUnit":  this.userData.businessUnit,
+                "screenName":    this.name,
+                "elementIdList": elementIdList
+            };
+
+            this.cmProcessingService.getCmProcessingGridList(params).then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else if (data.cmEngChngReqRelList) {
+                    this.cmProcessingGridData = data.cmEngChngReqRelList;
+                    this.addCustomElementDataToCmProcessingGridRecords();
+                    this.addCustomElementColumnsToCmProcessingGrid();
+                }
+            });
+        }
+    }
+
+    saveCmProcessingRelationChanges() {
+        let record = angular.copy(this.currentProcessingGridRecord);
+        if (this.validateGridRecordBeforeSave(record)) {
+            let params = {
+                "cmEngChngReqRel": this.prepareProcessingRecordCustomElementDataBeforeSave(record),
+                "businessUnit":    this.userData.businessUnit
+            };
+
+            this.cmProcessingService.saveDeleteCmEngChngReqRel(params).then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else if (data.cmEngChngReqRel) {
+                    let index = this.cmProcessingGridData.indexOf(this.currentProcessingGridRecord);
+                    if (index != -1) {
+                        this.cmProcessingGridData[index] = data.cmEngChngReqRel;
+                    }
+                    this.clearFlags();
+                    this.addCustomElementDataToCmProcessingGridRecords();
+                }
+            });
+        }
+    }
+
+    openDeleteRelationConfirmation() {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteCmProcessingRelationRecord();
+            }
+        });
+    }
+
+    deleteCmProcessingRelationRecord() {
+        let record = angular.copy(this.currentProcessingGridRecord);
+        let params = {
+            "cmEngChngReqRel": this.prepareProcessingRecordCustomElementDataBeforeSave(record),
+            "businessUnit":    this.userData.businessUnit,
+            "isDeleting":      "T"
+        };
+
+        this.cmProcessingService.saveDeleteCmEngChngReqRel(params).then(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.removeFromRelationGrid();
+            }
+        });
+    }
+
+    getSelectedRow() {
+        let selectedRow = gridGetSelectedRowsData(this.cmProcessingGridContainer);
+        return selectedRow;
+    }
+
+    getSelectedRowIndex() {
+        let selectedKey = this.getSelectedRow();
+        return gridGetRowIndexByKey(this.cmProcessingGridContainer, selectedKey);
+    }
+
+    removeFromRelationGrid() {
+        if (this.cmProcessingGridData && this.cmProcessingGridData.length > 0) {
+            let index = this.cmProcessingGridData.indexOf(this.currentProcessingGridRecord);
+            if (index != -1) {
+                this.cmProcessingGridData.splice(index, 1);
+                if (this.cmProcessingGridData.length > 0) {
+                    let selectedIndex = this.getSelectedRowIndex();
+                    if (selectedIndex > 0) {
+                        selectedIndex--;
+                    }
+                    let dataGrid = getGridInstance(this.cmProcessingGridContainer);
+                    dataGrid.selectRowsByIndexes(selectedIndex);
+                } else {
+                    this.currentProcessingGridRecordIndex = null;
+                    this.currentProcessingGridRecord = null;
+                }
+            }
+        }
+    }
+
+    addNewRecordIntoProcessingGrid() {
+        this.isCreatingNewGridRecord = true;
+        this.processingGridDataModified();
+
+        let nullFields = [
+            "partNumber", "newRevision", "oldRevision", "dmNum", "dmTypeCode", "docRev", "ncNum", "caNum", "chNum", "cmNum",
+            "whoModified", "dateModified"
+        ];
+
+        let newRecord = {
+            "cmEngChngReqRelPk": 0,
+            "cmsn":              this.cmRecord.cmsn,
+            "businessUnit":      this.userData.businessUnit
+        };
+
+        nullFields.forEach(field => newRecord[field] = null);
+
+        let elementIdList = this.getElementIdList();
+        elementIdList.forEach(elementId => {
+            newRecord[elementId] = null;
+        });
+
+        this.cmProcessingGridData.push(newRecord);
+        this.currentProcessingGridRecord = newRecord;
+        this.currentProcessingGridRecordIndex = this.cmProcessingGridData.length - 1;
+        let dataGrid = getGridInstance(this.cmProcessingGridContainer);
+        dataGrid.selectRows(this.currentProcessingGridRecord);
+    }
+
+    cancelProcessingGridChanges() {
+        if (this.isCreatingNewGridRecord) {
+            this.cmProcessingGridData.splice(this.cmProcessingGridData.length - 1, 1);
+            if (this.cmProcessingGridData.length > 0) {
+                this.currentProcessingGridRecordIndex = 0;
+                let dataGrid = getGridInstance(this.cmProcessingGridContainer);
+                dataGrid.selectRowsByIndexes(this.currentProcessingGridRecordIndex);
+            } else {
+                this.currentProcessingGridRecordIndex = null;
+                this.currentProcessingGridRecord = null;
+            }
+        } else {
+            this.currentProcessingGridRecord = this.currentProcessingGridOriginalRecord;
+            this.cmProcessingGridData[this.currentProcessingGridRecordIndex] = this.currentProcessingGridOriginalRecord;
+        }
+
+        this.clearFlags();
+    }
+
+    clearFlags() {
+        this.isCreatingNewGridRecord = false;
+        this.domain.processingGridDataEdited = false;
+        this.unlockCm(this.cmRecord.cmsn);
+    }
+
+    addCustomElementDataToCmProcessingGridRecords() {
+        let elementIds = this.getElementIdList();
+        for (let i = 0; i < this.cmProcessingGridData.length; i++) {
+            elementIds.forEach(key => {
+                switch (this.lookUpUIElementById[key].elementType) {
+                    case 'input':
+                    case 'checkbox':
+                    case 'dropdown':
+                        this.cmProcessingGridData[i][key] = this.cmProcessingGridData[i].customElementDataMap[key].textValue;
+                        break;
+                    case 'number':
+                        this.cmProcessingGridData[i][key] = this.cmProcessingGridData[i].customElementDataMap[key].numberValue;
+                        break;
+                    case 'date':
+                        this.cmProcessingGridData[i][key] = this.cmProcessingGridData[i].customElementDataMap[key].dateValue;
+                        break;
+                    default:
+                        break;
+                }
+            });
+        }
+    }
+
+    addCustomElementColumnsToCmProcessingGrid() {
+        let dataGrid = getGridInstance(this.cmProcessingGridContainer);
+        let columns = this.cmProcessingService.getCmProcessingGridColumns(this, this.vari[0], this.scope, this.compile);
+
+        let elementIdList = this.getElementIdList();
+        elementIdList.forEach(key => {
+            let columnObj = null;
+            switch (this.lookUpUIElementById[key].elementType) {
+                case 'input':
+                    columnObj = {
+                        "alignment":    'center',
+                        "minWidth":     120,
+                        "dataField":    this.lookUpUIElementById[key].elementId.toString(),
+                        "caption":      this.lookUpUIElementById[key].label,
+                        "allowEditing": this.canEditCmProcessingGrid(),
+                        "visible":      true
+                    };
+                    break;
+                case 'number':
+                    columnObj = {
+                        "alignment":    'center',
+                        "minWidth":     120,
+                        "dataType":     'number',
+                        "dataField":    this.lookUpUIElementById[key].elementId.toString(),
+                        "caption":      this.lookUpUIElementById[key].label,
+                        "allowEditing": this.canEditCmProcessingGrid(),
+                        "visible":      true
+                    };
+                    break;
+                case 'date':
+                    columnObj = {
+                        "alignment":    'center',
+                        "minWidth":     120,
+                        "dataType":     'date',
+                        "dataField":    this.lookUpUIElementById[key].elementId.toString(),
+                        "caption":      this.lookUpUIElementById[key].label,
+                        "allowEditing": this.canEditCmProcessingGrid(),
+                        "visible":      true
+                    };
+                    break;
+                case 'dropdown':
+                    columnObj = {
+                        "alignment":    'center',
+                        "minWidth":     120,
+                        "dataField":    this.lookUpUIElementById[key].elementId.toString(),
+                        "caption":      this.lookUpUIElementById[key].label,
+                        "allowEditing": this.canEditCmProcessingGrid(),
+                        "visible":      true,
+                        "lookup":       {
+                            "dataSource": this.lookUpUIElementById[key].dropdownselection
+                        }
+                    };
+                    break;
+                case 'checkbox':
+                    columnObj = {
+                        "alignment":          'center',
+                        "minWidth":           120,
+                        "dataType":           'boolean',
+                        "dataField":          this.lookUpUIElementById[key].elementId.toString(),
+                        "caption":            this.lookUpUIElementById[key].label,
+                        "allowEditing":       this.canEditCmProcessingGrid(),
+                        "visible":            true,
+                        "calculateCellValue": function (data) {
+                            let cellvalue = (data[key] == 'T' || data[key] == true) ? true : false;
+                            return cellvalue;
+                        }
+                    };
+                    break;
+                default:
+                    break;
+            }
+            let editorOptions = {};
+            if (!this.isNullOrUndefined(this.lookUpUIElementById[key].maxlength)) {
+                editorOptions.maxLength = this.lookUpUIElementById[key].maxlength;
+            }
+            if (!this.isNullOrUndefined(this.lookUpUIElementById[key].numMinValue)) {
+                editorOptions.min = Number(this.lookUpUIElementById[key].numMinValue);
+            }
+            if (!this.isNullOrUndefined(this.lookUpUIElementById[key].numMaxValue)) {
+                editorOptions.max = Number(this.lookUpUIElementById[key].numMaxValue);
+            }
+            if (columnObj) {
+                if (!this.objectIsEmpty(editorOptions)) {
+                    columnObj = {
+                        ...columnObj,
+                        "editorOptions": editorOptions
+                    };
+                }
+                columns.push(columnObj);
+            }
+        });
+
+        let state = dataGrid.state();
+        dataGrid.option("columns", columns);
+        dataGrid.state(state);
+        dataGrid.refresh();
+    }
+
+    prepareProcessingRecordCustomElementDataBeforeSave(record) {
+        if (!record.customElementDataMap) {
+            record.customElementDataMap = {};
+        }
+        let elementIds = this.getElementIdList();
+        elementIds.forEach(key => {
+            if (!record.customElementDataMap[key]) {
+                record.customElementDataMap[key] = {};
+            }
+            switch (this.lookUpUIElementById[key].elementType) {
+                case 'input':
+                case 'dropdown':
+                    record.customElementDataMap[key].textValue = record[key];
+                    break;
+                case 'checkbox':
+                    record.customElementDataMap[key].textValue = (record[key] == true || record[key] == 'T') ? 'T' : 'F';
+                    break;
+                case 'number':
+                    record.customElementDataMap[key].numberValue = record[key];
+                    break;
+                case 'date':
+                    record.customElementDataMap[key].dateValue = this.frmtDateDetailedToDate(record[key], true);
+                    break;
+                default:
+                    break;
+            }
+            record.customElementDataMap[key].screenName = this.name;
+            record.customElementDataMap[key].businessUnit = this.userData.businessUnit;
+            record.customElementDataMap[key].elementId = this.lookUpUIElementById[key].elementId;
+            record.customElementDataMap[key].guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
+        });
+        return record;
+    }
+
+    setRequiredCustomElementFieldLabelForWarning(key, value) {
+        if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isRequired && this.isNullOrEmptyZeroAsNotNull(value)) {
+            let message = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD").replace("%1%", this.lookUpUIElementById[key].label);
+            if (!this.validationWarningMessage.includes(message)) {
+                this.validationWarningMessage += message + '\n';
+            }
+        }
+    }
+
+    validateGridRequiredCustomFields(record) {
+        let elementIds = this.getElementIdList();
+        elementIds.forEach(id => {
+            if (this.lookUpUIElementById[id].elementType != 'checkbox') {
+                this.setRequiredCustomElementFieldLabelForWarning(id, record[id]);
+            }
+        });
+    }
+
+    validateGridRequiredNonCustomFields(record) {
+        let fieldsToValidate = [
+            { 'field': 'dmNum', 'typeParam': 'reqDmNumber', 'lang': 'DM_NUMBER' },
+            { 'field': 'changeClassification', 'typeParam': 'reqChangeClassification', 'lang': 'CHANGE_CLASSIFICATION' },
+            { 'field': 'category', 'typeParam': 'reqCategoryCode', 'lang': 'CATEGORY_CODE' },
+            { 'field': 'changeDisposition', 'typeParam': 'forceChangeDisposition', 'lang': 'CHANGE_DISPOSITION' },
+            { 'field': 'changeEffectivity', 'typeParam': 'reqChangeEffectivity', 'lang': 'CHANGE_EFFECTIVITY' }
+        ];
+
+        let cmType = this.domain.getCmType();
+
+        fieldsToValidate.forEach(element => {
+            if (this.isNullOrEmptyString(record[element.field]) && cmType && cmType[element.typeParam] == 'T') {
+                let message = this.getVariMessage("ENTER_VALID_VARIABLE").replace("%1%", this.getVariMessage(element.lang));
+                this.validationWarningMessage += message + '\n';
+            }
+        });
+    }
+
+    validateGridRecordBeforeSave(record) {
+        this.validationWarningMessage = "";
+
+        this.validateGridRequiredCustomFields(record);
+        this.validateGridRequiredNonCustomFields(record);
+
+        if (!this.isNullOrEmptyString(this.validationWarningMessage)) {
+            this.showWarningMessage(this.validationWarningMessage);
+            return false;
+        }
+
+        return true;
     }
 }
 
