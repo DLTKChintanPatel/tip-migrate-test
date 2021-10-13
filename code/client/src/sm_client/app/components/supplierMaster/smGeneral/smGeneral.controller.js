@@ -1,4 +1,4 @@
-// LINT_TAG 30A9F00E118F92B5C0FA33CDB98D9D4B7F0083A2AFEF043DD5E414EBC921085C
+// LINT_TAG 5444A266A03F662D8B258337D2100AA6460D5D3039C834961A9480F71ECFC103
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -32,6 +32,7 @@ class SmGeneralController extends SupplierMasterController {
             this.domain.setSupplierReadOnly(true);
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.setLanguageFromUiConfiguration();
         }
         $log.info("tsGeneralInfo7: " + this.domain.accessMap.tsGeneralInfo7);
         if (!this.domain.accessMap.tsGeneralInfo7) {
@@ -151,8 +152,19 @@ class SmGeneralController extends SupplierMasterController {
             self.clickAdd();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("SMGeneralParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     populateCodes() {
@@ -632,6 +644,18 @@ class SmGeneralController extends SupplierMasterController {
                 "helpdoc_key":             "COMMENTS_GLOBAL"
             }
         ];
+        if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
+            [ ...this.criticalView,
+                ...this.standardView,
+                ...this.quantityView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "supplierCategoryDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     dataModified() {

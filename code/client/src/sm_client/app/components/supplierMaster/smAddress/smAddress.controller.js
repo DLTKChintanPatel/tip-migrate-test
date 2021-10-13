@@ -1,4 +1,4 @@
-// LINT_TAG 8806FCA9D67443A2056E560D3FA748D90E82CE6C1DE1C8E546D066B04428899A
+// LINT_TAG 6EB7427855AA06F90CE8DC0499D00CBB09EEC1EF9A4686E8433A7E1238AFC238
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -24,6 +24,7 @@ class SmAddressController extends SupplierMasterController {
             this.domain.setSupplierReadOnly(true);
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.setLanguageFromUiConfiguration();
         }
         if (!this.domain.accessMap.tsAddress7) {
             // should never get here as this tab should have been hidden
@@ -140,9 +141,20 @@ class SmAddressController extends SupplierMasterController {
             this.loadUILayout();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.loginIdFindFromData = '';
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("SMAddressParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate() {
@@ -692,6 +704,16 @@ class SmAddressController extends SupplierMasterController {
             },
 
         ];
+        if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
+            [ ...this.criticalView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "supplierCategoryDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
         this.viewlooker = this.criticalView;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 6769D4E08889CE8E3D3B6B8B8851B399A2B876C37EEF2F850839EC1ADD3A316
+// LINT_TAG 3CD356FABFFC366FF8544805D20DCA87DC7E31751A2CDBEC487E4C68FD64DC9D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -26,6 +26,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             this.domain.setSupplierReadOnly(true);
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.setLanguageFromUiConfiguration();
         }
         this.initUISortingOptions();
         if (!this.domain.accessMap.tsSurveyResults7) {
@@ -94,6 +95,10 @@ class SmSurveyResultsController extends SupplierMasterController {
             this.loadUILayout();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("SMSurveyResultsParentId", displayAdminPane);
 
@@ -110,6 +115,13 @@ class SmSurveyResultsController extends SupplierMasterController {
                 this.springlogout();
             }
         });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate() {
@@ -512,6 +524,17 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "helpdoc_key":       "PERCENT_QUANTITY_PASSED"
             },
         ];
+        if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
+            [ ...this.criticalView,
+                ...this.auditResultsView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "supplierCategoryDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     dataModified() {
