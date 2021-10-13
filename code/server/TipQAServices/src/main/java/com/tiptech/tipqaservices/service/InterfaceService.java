@@ -1,4 +1,4 @@
-// LINT_TAG DFEF70FE3E6C31214E88A599E92F51F82935614891C2E685343AADA1ABAEF645
+// LINT_TAG 45DBE315FB3F0FCCE9F1329CA7495297C7C69E2267A0CF8D39F3C7055312740B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3365,8 +3365,14 @@ public class InterfaceService {
         BaseDTO response = new BaseDTO();
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
                 request.getMrpType(), request.getAgentType(), request.getInterfaceType());
-        com.tiptech.tipqadatamodel.util.AgentUtil.forceStopAgent(agentInfo);
-        response.setMessage("AGENT_WILL_STOP_AFTER_CURRENT_RECORD");
+        GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
+        if(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) ||
+                EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue().equals(status.getAgentStatus())) {
+            com.tiptech.tipqadatamodel.util.AgentUtil.forceStopAgent(agentInfo);
+            response.setMessage("AGENT_WILL_STOP_AFTER_CURRENT_RECORD");
+        } else {
+            response.setMessage("AGENT_ALREADY_STOPPED");
+        }
         return response;
     }
 

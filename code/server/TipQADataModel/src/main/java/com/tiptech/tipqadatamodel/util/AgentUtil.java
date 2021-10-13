@@ -1,4 +1,4 @@
-// LINT_TAG 6BD4EA58D820C20BD8947171C0326A7072BF20C5C9A5504062A6B8055742411B
+// LINT_TAG E0F33B0B66E874EF56BA39962916F8CBC4C2110811128C01B8AB2C9219177468
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,8 +142,8 @@ public class AgentUtil {
     }
 
     private static String getForceStopMapKey(AgentInfoDTO agentInfo) {
-        return agentInfo.getMrpType() + "#" + agentInfo.getBusinessUnit() + "#"
-                + agentInfo.getAgentType() + "#" + agentInfo.getMrpVersion();
+        return  agentInfo.getBusinessUnit() + "#" + agentInfo.getMrpType() + "#"
+                + agentInfo.getAgentType() + "#" + agentInfo.getInterfaceType();
     }
 
     public static boolean shouldForceStopAgent(AgentInfoDTO agentInfo) {
