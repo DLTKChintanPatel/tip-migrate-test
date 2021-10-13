@@ -1,4 +1,4 @@
-// LINT_TAG F05EDD8AEEDAAACA9ACE5CB61878FABAA827EDDA925026E2BA7E8EC295E4CBA
+// LINT_TAG 880EA88D72C669E53121666652B77CD627F0B1B6C53FB3B9B1F45535F14965C1
 'use strict';
 
 import $log from 'hlog';
@@ -61,10 +61,11 @@ class MDCategoryCodeController extends ComponentController {
     }
 
     updateRecord(record, newStatus, deleteOrReactivate) {
-        record.appliesToCa = record.appliesToCa != null ? (record.appliesToCa ? "T" : "F") : "F";
-        record.appliesToApq = record.appliesToApq != null ? (record.appliesToApq ? "T" : "F") : "F";
-        record.appliesToFme = record.appliesToFme != null ? (record.appliesToFme ? "T" : "F") : "F";
-        record.appliesToRsk = record.appliesToRsk != null ? (record.appliesToRsk ? "T" : "F") : "F";
+        record.appliesToCa = this.convertBooleanParamsToString(record, "appliesToCa");
+        record.appliesToApq = this.convertBooleanParamsToString(record, "appliesToApq");
+        record.appliesToFme = this.convertBooleanParamsToString(record, "appliesToFme");
+        record.appliesToRsk = this.convertBooleanParamsToString(record, "appliesToRsk");
+        record.appliesToCm = this.convertBooleanParamsToString(record, "appliesToCm");
         record.RStatus = newStatus;
         let params = {
             "gCategory":    angular.copy(record),
@@ -82,6 +83,10 @@ class MDCategoryCodeController extends ComponentController {
                 }
             }
         });
+    }
+
+    convertBooleanParamsToString(record, dataField) {
+        return record[dataField] != null ? (record[dataField] ? "T" : "F") : "F";
     }
 
     updateList(record) {
