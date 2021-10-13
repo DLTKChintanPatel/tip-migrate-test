@@ -1,4 +1,4 @@
-// LINT_TAG 63CFA8B1021B54F6A27AB49DF04C7815E375D19465F9C27520A20DFA2EC9C0C6
+// LINT_TAG E4FAD613D9D3B6FEECF852FAB8F5207945D53ACB65F9A18E81F8525FA05D18A4
 'use strict';
 
 class RskProcessingService {
@@ -8,6 +8,10 @@ class RskProcessingService {
 
     getRskTaskPlanList( params ) {
         return this.dataService.getRskTaskPlanList( params ).then( result => result.data );
+    }
+
+    validateAssignToData ( request ) {
+        return this.dataService.validateAssignToData( request ).then( result => result.data );
     }
 
     static factory ( dataService ) {

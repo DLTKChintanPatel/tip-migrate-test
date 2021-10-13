@@ -1,4 +1,4 @@
-// LINT_TAG 284486E626D964EE1E6A437325110AC8D7D063BD2C1B633D460758C5B45DD26A
+// LINT_TAG 9BE59A20B30CA61B09C4FA7B86175DDC6C4490B0CB5D9B2FD2D888F8E60BC416
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1648,7 +1648,7 @@ class ChangeManagementController extends ComponentController {
         return response;
     }
 
-    reverseClicked () {
+    reverseClicked() {
         if (this.isEditingRecord()) {
             this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
@@ -1661,13 +1661,13 @@ class ChangeManagementController extends ComponentController {
         }
     }
 
-    documentReversalClickRestore () {
+    documentReversalClickRestore() {
         this.documentReversalComment = "";
     }
 
-    documentReversalClickOk () {
+    documentReversalClickOk() {
         if (this.domain.getCmType() && this.domain.getCmType().rvrsCmntPrmpt === 'T'
-                && this.domain.getCmType().forceReverseComment === 'T' && this.documentReversalComment.trim() === '') {
+            && this.domain.getCmType().forceReverseComment === 'T' && this.documentReversalComment.trim() === '') {
             this.showMessageBox("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 setTimeout(() => {
                     this.reverseCommentEditorInstance.focus();
@@ -1694,14 +1694,14 @@ class ChangeManagementController extends ComponentController {
         return editorConfig;
     }
 
-    targetCmStatusForPage () {
-        if ( this.checkCurrentPage([ 'identification' ]) ) {
+    targetCmStatusForPage() {
+        if (this.checkCurrentPage([ 'identification' ])) {
             return 'NEW';
-        } else if ( this.checkCurrentPage([ 'processing' ]) ) {
+        } else if (this.checkCurrentPage([ 'processing' ])) {
             return 'WP';
-        } else if ( this.checkCurrentPage([ 'approvals' ]) ) {
+        } else if (this.checkCurrentPage([ 'approvals' ])) {
             return 'WA';
-        } else if ( this.checkCurrentPage([ 'closure' ]) ) {
+        } else if (this.checkCurrentPage([ 'closure' ])) {
             return 'WCL';
         } else {
             return null;

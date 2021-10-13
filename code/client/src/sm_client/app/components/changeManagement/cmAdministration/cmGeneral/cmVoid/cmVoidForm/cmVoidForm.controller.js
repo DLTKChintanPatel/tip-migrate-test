@@ -1,4 +1,4 @@
-// LINT_TAG 566B56B7E098C8161B0CC69532EEAE31CE254D484E59C738548E0358530CA60A
+// LINT_TAG 2C0C2A75689891339BB5CC5056EDAE118AA1EDEF60194C48938850938062771F
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
@@ -6,10 +6,9 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../../../../attachm
 
 class CmVoidFormController extends CmVoidController {
     constructor(cmVoidFormService, dataService, $state, cmVoidDomain, cmVoidService, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('cmVoidForm', dataService, cmVoidDomain, cmVoidService, $state, $stateParams, $q, $scope, $timeout);
+        super('cmVoidForm', dataService, cmVoidDomain, cmVoidService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.cmVoidFormService = cmVoidFormService;
-        this.messageDialogBoxService = messageDialogBoxService;
 
         this.initialize();
 
@@ -21,11 +20,7 @@ class CmVoidFormController extends CmVoidController {
 
     initialize() {
         $log.info("initialize domain", this.domain);
-        if ( this.domain ) {
-            this.query = angular.copy(this.domain.currentVoidRecord);
-        } else {
-            this.query = {};
-        }
+        this.changeSelectedRow();
 
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.criticalView ];
@@ -44,8 +39,8 @@ class CmVoidFormController extends CmVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
-                "maxlength":      10,
+                "dataSourceName": "voidData",
+                "maxlength":      12,
                 "bindValue":      "cmnumber",
                 "helpdoc_key":    "CM_NUMBER"
             },
@@ -58,8 +53,8 @@ class CmVoidFormController extends CmVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
-                "maxlength":      10,
+                "dataSourceName": "voidData",
+                "maxlength":      4,
                 "bindValue":      "cmType",
                 "helpdoc_key":    "CM_TYPE"
             },
@@ -72,7 +67,7 @@ class CmVoidFormController extends CmVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSourceName": "voidData",
                 "maxlength":      3,
                 "bindValue":      "cmStatus",
                 "helpdoc_key":    "CM_STATUS"
@@ -86,7 +81,7 @@ class CmVoidFormController extends CmVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSourceName": "voidData",
                 "maxlength":      50,
                 "bindValue":      "cmPn",
                 "helpdoc_key":    "PART_NUMBER"
@@ -100,7 +95,7 @@ class CmVoidFormController extends CmVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSourceName": "voidData",
                 "maxlength":      20,
                 "bindValue":      "cmPo",
                 "helpdoc_key":    "PO_NUMBER"
@@ -114,7 +109,7 @@ class CmVoidFormController extends CmVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSourceName": "voidData",
                 "maxlength":      255,
                 "bindValue":      "cmSummary",
                 "helpdoc_key":    "SUMMARY"
@@ -128,7 +123,7 @@ class CmVoidFormController extends CmVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSourceName": "voidData",
                 "maxlength":      10,
                 "bindValue":      "cmWhoResp",
                 "helpdoc_key":    "ASSIGNED_TO"
@@ -142,8 +137,8 @@ class CmVoidFormController extends CmVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
-                "maxlength":      10,
+                "dataSourceName": "voidData",
+                "maxlength":      8,
                 "bindValue":      "whoModified",
                 "helpdoc_key":    "REVISED_BY_OR_REVIEWED_BY"
             },
@@ -156,7 +151,7 @@ class CmVoidFormController extends CmVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSourceName": "voidData",
                 "bindValue":      "dateModified",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
@@ -169,7 +164,7 @@ class CmVoidFormController extends CmVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSourceName": "voidData",
                 "maxlength":      3,
                 "bindValue":      "businessUnit",
                 "helpdoc_key":    "BUSINESS_UNIT"
@@ -182,13 +177,13 @@ class CmVoidFormController extends CmVoidController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.getVoidAttachmentSetting();
+                    this.setVoidAttachmentSetting();
                     angular.element('#voidCommentModal').modal('show');
                 }
             });
     }
 
-    getVoidAttachmentSetting() {
+    setVoidAttachmentSetting() {
         this.commentsAttachSettings = {
             "isViewOnly":          false,
             "moduleType":          "CM",
@@ -204,13 +199,13 @@ class CmVoidFormController extends CmVoidController {
     }
 
     commentsAttachmentSaveEvent(grp) {
-        this.query.voidAttachmentGrp = grp;
+        this.voidData.voidAttachmentGrp = grp;
     }
 
     voidCommentCancel() {
         cancelAttachmentBars([ this.commentsAttachSettings ]).then(() => {
             angular.element('#voidCommentModal').modal('hide');
-            this.query.voidComment = "";
+            this.voidData.voidComment = "";
         });
     }
 
@@ -222,29 +217,43 @@ class CmVoidFormController extends CmVoidController {
     }
 
     removeCurrentRecord() {
-        this.domain.voidGridData.splice(this.domain.currentVoidIndex, 1);
+        this.domain.currentGridResults.splice(this.domain.currentVoidIndex, 1);
         if ( this.domain.voidGridData.length > 0 ) {
+            let index = this.domain.voidGridData.findIndex((obj) => {
+                return obj.cmsn == this.domain.currentVoidRecord.cmsn
+                    && obj.businessUnit == this.domain.currentVoidRecord.businessUnit;
+            });
+
+            if (index > -1) {
+                this.domain.voidGridData.splice(index, 1);
+            }
+
             this.domain.currentVoidIndex = 0;
-            this.domain.currentVoidRecord = this.domain.voidGridData[this.domain.currentVoidIndex];
-            this.query = angular.copy(this.domain.currentVoidRecord);
+            this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
+            this.voidData = angular.copy(this.domain.currentVoidRecord);
         } else {
             this.domain.currentVoidIndex = -1;
             this.domain.currentVoidRecord = {};
-            this.query = {};
+            this.voidData = {};
         }
     }
 
     changeSelectedRow() {
-        this.initialize();
+        if ( this.domain ) {
+            this.voidData = angular.copy(this.domain.currentVoidRecord);
+            this.assignUILayoutDataSources(this.criticalView);
+        } else {
+            this.voidData = {};
+        }
     }
 
     doVoid() {
         let self = this;
-        this.cmVoidFormService.voidCm(this.query).then( data=>{
+        this.cmVoidFormService.voidCm(this.voidData).then( data=>{
             if ( data.message ) {
                 let msg = self.getVariMessage(data.message);
                 if (data.message == "CM_TYPE_VOID_STATUS_WARN") {
-                    msg = msg.replace("%1%", this.query.cmStatus);
+                    msg = msg.replace("%1%", this.voidData.cmStatus);
                 }
 
                 this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -262,12 +271,11 @@ class CmVoidFormController extends CmVoidController {
     }
 
     getEditorConfig() {
-        let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.readOnly = 'false';
         editorConfig.bindingOptions = {
-            "value":    'vm.query.voidComment',
+            "value":    'vm.voidData.voidComment',
             "readOnly": 'false',
             "disabled": 'false'
         };

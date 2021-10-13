@@ -1,4 +1,4 @@
-// LINT_TAG 8FF8833C4C7EBD491D7D89A45E0416FD6101AE28BCD30B6B0F9DE188B1D17523
+// LINT_TAG 5C62D94E59C6B9B93A161174107676C9BC2B2D608BAAA5199220DB417B2CEAE4
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -217,11 +217,11 @@ import failureMode from './codeMaintenance/failureMode/failureMode';
 import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
 import changeManagement from './changeManagement/changeManagement';
 import events from './codeMaintenance/events/events';
-import cmVoid from './changeManagement/cmAdministration/cmGeneral/cmVoid/cmVoid';
 
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
 import './charManagement/charManagement';
+import dmViewer from './unAuthorized/dmViewer/dmViewer';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -439,6 +439,7 @@ export default angular.module('app.components', [
     cmType.name,
     changeManagement.name,
     events.name,
-    cmVoid.name
+    dmViewer.name,
+    dmViewer.name
 ])
     .controller('ComponentController', ComponentController);

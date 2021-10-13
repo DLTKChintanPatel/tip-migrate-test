@@ -141,7 +141,7 @@ class SfeDashboardController extends ComponentController {
             superOnContentReady(e);
         };
 
-        gridConfig.height = 400;
+        gridConfig.height = 300;
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -234,7 +234,7 @@ class SfeDashboardController extends ComponentController {
             $log.info('onContentReady', e);
             superOnContentReady(e);
         };
-        gridConfig.height = 400;
+        gridConfig.height = 300;
         gridConfig.stateStoring = initGridStateStoring(self, self.operatorSkillsGridContainter, self.operatorSkillsGridGenericName);
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.operatorSkillsGridContainter, self.operatorSkillsGridGenericName, self.gridConfigList, self.vari[0] );
@@ -280,7 +280,7 @@ class SfeDashboardController extends ComponentController {
                 e.component.columnOption("operator", "allowEditing", false);
             }
         };
-        gridConfig.height = 400;
+        gridConfig.height = 300;
         gridConfig.stateStoring = initGridStateStoring(self, self.workAssignmentsGridContainer, self.workAssignmentsGridGenericName);
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.workAssignmentsGridContainer, self.workAssignmentsGridGenericName, self.gridConfigList, self.vari[0] );
