@@ -1,4 +1,4 @@
-// LINT_TAG 1E06120704D500E17BEF5DCED9CB667A029E385CC1A23C449B4DA762664CA624
+// LINT_TAG 1224A81682DBF31E31E89CCCE35EA533216AD665B0B6528CA11D117813AC6E4B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -449,7 +449,7 @@ public class FailureModeEffectsService extends BaseDAO {
 
     private void setEscalationFields(FmeTypeHist typeHist, FmeRecord fmeRecord) {
         Long warnDays = getWarnUserDays(typeHist, fmeRecord.getFmeStatus());
-        if(isNull(warnDays)) {
+        if(isNull(warnDays) || warnDays == 0 || (!"WP".equals(fmeRecord.getFmeStatus()) && warnDays < 1)) {
             resetFmeEscalationFields(fmeRecord);
         } else {
             fmeRecord.setLastEscLoginid(null);
