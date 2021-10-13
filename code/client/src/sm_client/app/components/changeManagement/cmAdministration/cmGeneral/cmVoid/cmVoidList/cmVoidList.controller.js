@@ -1,4 +1,4 @@
-// LINT_TAG 5D0D4FE2D6ED27E319B5D3C0BF4A517ACB95EC0718F151D19DD831883BA9BB79
+// LINT_TAG C985E775DE77A22F52A0B45B4F78B1DE896E797EC7906C52593D3168E182A713
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
@@ -94,8 +94,6 @@ class CmVoidListController extends CmVoidController {
                     self.sortOptions = newSortOptions;
                     self.domain.mapSource.filter(self.filter ? self.filter : null);
                     self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-
-                    self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
 
                     self.domain.mapSource.load().done((items) => {
                         $log.info('My filtered datasource', items);

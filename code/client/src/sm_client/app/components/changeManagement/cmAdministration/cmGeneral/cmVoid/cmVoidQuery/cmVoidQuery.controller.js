@@ -1,4 +1,4 @@
-// LINT_TAG C7CAA67B38514BF67E798BB372CDC37E03AD79EE8DCA7D24169FEA286E1DEAFF
+// LINT_TAG 6342A493805C110491B8F662E9647D8746D3191A4A8ED40CB9059CA8B93624C8
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
@@ -183,7 +183,7 @@ class CmVoidQueryController extends CmVoidController {
 
     poNumberFindFormGridClickOK(selectedRow) {
         angular.element('#poNumberQuery').modal('hide');
-        if (selectedRow) {
+        if (selectedRow && selectedRow[0]) {
             this.query.cmPo = selectedRow[0].poNumber;
         }
     }
