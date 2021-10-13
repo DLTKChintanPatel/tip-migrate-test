@@ -1,4 +1,4 @@
-// LINT_TAG 2C78706687419914BBC150E9A0EE25F1F3C3CA82D2461920BE0E4A12419709FE
+// LINT_TAG A32244FD7FD4B84F5E4AA7E4B8A0C26B3F910F99803625917691236821C07356
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.domain.CmEngChngReqRelHist;
 import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmTaskPlan;
+import com.tiptech.tipqadatamodel.domain.CmType;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
@@ -77,6 +78,7 @@ import com.tiptech.tipqaservices.dto.CmApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmApprovalsListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
+import com.tiptech.tipqaservices.dto.CmChangeInfoForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
@@ -119,6 +121,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.IncRevLetter;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -1679,5 +1682,57 @@ public class ChangeManagementService {
                 break;
         }
     }
+
+    public CmChangeInfoForReportResponseDTO getCmClassificationsForReport(BaseRequestDTO request) {
+        CmChangeInfoForReportResponseDTO response = new CmChangeInfoForReportResponseDTO();
+        response.setChangeClassificationList(getCmChangeClassificationList(request.getBusinessUnit()));
+        response.setChangeDispositionList(getCmChangeDispositionList(request.getBusinessUnit()));
+        response.setChangePriorityList(getCmChangePriorityList(request.getBusinessUnit()));
+        return response;
+    }
+
+    public List<String> getCmChangeClassificationList(String businessUnit) {
+        List<String> changeClassificationsList = new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<CmChangeClassification> listOfCmChangeClassification = cmChangeClassificationDAO.getChangeClassifications("", "", "A", businessUnits);
+        if(!isNull(listOfCmChangeClassification) && listOfCmChangeClassification.size() > 0) {
+            changeClassificationsList = listOfCmChangeClassification.stream()
+                    .map(CmChangeClassification::getChangeClassification)
+                    .distinct()
+                    .sorted()
+                    .collect(Collectors.toList());
+        }
+        return  changeClassificationsList;
+    }
+
+    public List<String> getCmChangeDispositionList(String businessUnit) {
+        List<String> changeDispositionList = new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<CmChangeDisposition> listOfCmChangeDisposition = cmChangeDispositionDAO.getChangeDispositions("", "", "A", businessUnits);
+        if(!isNull(listOfCmChangeDisposition) && listOfCmChangeDisposition.size() > 0) {
+            changeDispositionList = listOfCmChangeDisposition.stream()
+                    .map(CmChangeDisposition::getChangeDisposition)
+                    .distinct()
+                    .sorted()
+                    .collect(Collectors.toList());
+        }
+        return  changeDispositionList;
+    }
+
+    public List<String> getCmChangePriorityList(String businessUnit) {
+        List<String> changePriorityList= new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<CmChangePriority> listOfCmChangePriority = cmChangePriorityDAO.getChangePrioritys("", "", "A", businessUnits);
+        if(!isNull(listOfCmChangePriority) && listOfCmChangePriority.size() > 0) {
+            changePriorityList = listOfCmChangePriority.stream()
+                    .map(CmChangePriority::getChangePriority)
+                    .distinct()
+                    .sorted()
+                    .collect(Collectors.toList());
+        }
+
+        return  changePriorityList;
+    }
+
 
 }

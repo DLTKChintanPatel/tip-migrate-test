@@ -1,4 +1,4 @@
-// LINT_TAG 296A65E48B430E0172923597711D069E13E946EAC2350D2C3E04A6A19B0CDC06
+// LINT_TAG 21D9CD10331CB4569AF2C41F13B58490E4BBA5829BE10BEFB4E3A43C8AF249FE
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -23,6 +23,7 @@ import com.tiptech.tipqaservices.dto.CmTypeSaveOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.service.CmTypeService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -313,4 +314,21 @@ public class CmTypeController {
         }
         return response;
     }
+
+    @RequestMapping(value = "cm/getCmTypesForReport", method = RequestMethod.PUT)
+    public CmTypesForReportResponseDTO getCmTypesForReport(@RequestBody BaseRequestDTO request) {
+        CmTypesForReportResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = cmTypeService.getCmTypesForReport(request);
+            }
+        } catch(Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new CmTypesForReportResponseDTO();
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
 }

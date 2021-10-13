@@ -1,4 +1,4 @@
-// LINT_TAG E6452D407ED800C6E26DFFD35F6C155E74300B17B329D0D6E6DF5F4264D1806E
+// LINT_TAG 718CF6685AA3A3ABB294AB4299DEC47B61E4A8E760D60978096D763E19DE8A1E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -25,6 +25,7 @@ import com.tiptech.tipqaservices.dto.CmApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmApprovalsListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
+import com.tiptech.tipqaservices.dto.CmChangeInfoForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
@@ -460,6 +461,21 @@ public class ChangeManagementController {
             response = new CmCreateOrUpdateResponseDTO();
             logger.error(ex.getMessage(), ex);
             response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+    @RequestMapping(value = "cm/getChangeInfoForReport", method = RequestMethod.PUT)
+    public CmChangeInfoForReportResponseDTO getClassificationInfoForReport(@RequestBody BaseRequestDTO request) {
+        CmChangeInfoForReportResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = changeManagementService.getCmClassificationsForReport(request);
+            }
+        } catch(Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new CmChangeInfoForReportResponseDTO();
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
