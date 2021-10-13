@@ -1,4 +1,4 @@
-// LINT_TAG C77F992576B5A5FBF4D7D12AED3DC1C20958F87FE72706A30018E5A4519EBFD3
+// LINT_TAG DCA1A2FA3EAC8B0D5880F5F751BBF2602E121009824E4E3BC6FC5355FF920D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -254,26 +254,26 @@ public class SupplierMasterDAO {
         sql.append("G_VENDOR.PO_ACTIVITY, \n");         // 48
         sql.append("G_VENDOR.NC_ACTIVITY, \n");         // 49
         sql.append("SR_STAT.NEW_STATUS, \n");           // 50
-        sql.append("G_VENDOR_SITES.ENTID_D_CAGE_CODE, \n");    //51
-        sql.append("G_VENDOR_SITES.ENTID_LD_DO_DAAC, \n");     //52
-        sql.append("G_VENDOR_SITES.ENTID_UN_DUNS, \n");         //53
 
         //For ratings
-        sql.append("       vr.overall, \n");    //54
-        sql.append("       vr.o_3_month,  \n");    //55
-        sql.append("       vr.o_6_month,  \n");    //56
-        sql.append("       vr.o_12_month,  \n");    //57
-        sql.append("       vr.q_overall,  \n");    //58
-        sql.append("       vr.q_3_month,  \n");    //59
-        sql.append("       vr.q_6_month,  \n");    //60
-        sql.append("       vr.q_12_month,  \n");    //61
-        sql.append("       vrqm.delivery_1_month,  \n");    //62
-        sql.append("       vrqm.delivery_3_month,  \n");    //63
-        sql.append("       vrqm.delivery_6_month,  \n");    //64
-        sql.append("       vrqm.delivery_12_month  \n");    //65
+        sql.append("       vr.overall, \n");    //51
+        sql.append("       vr.o_3_month,  \n");    //52
+        sql.append("       vr.o_6_month,  \n");    //53
+        sql.append("       vr.o_12_month,  \n");    //54
+        sql.append("       vr.q_overall,  \n");    //55
+        sql.append("       vr.q_3_month,  \n");    //56
+        sql.append("       vr.q_6_month,  \n");    //57
+        sql.append("       vr.q_12_month,  \n");    //58
+        sql.append("       vrqm.delivery_1_month,  \n");    //59
+        sql.append("       vrqm.delivery_3_month,  \n");    //60
+        sql.append("       vrqm.delivery_6_month,  \n");    //61
+        sql.append("       vrqm.delivery_12_month  \n");    //62
 
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
-            sql.append(", G_VENDOR_SITES.CONTACT1, \n");      //66
+            sql.append(", G_VENDOR_SITES.ENTID_D_CAGE_CODE, \n");    //63
+            sql.append("G_VENDOR_SITES.ENTID_LD_DO_DAAC, \n");     //64
+            sql.append("G_VENDOR_SITES.ENTID_UN_DUNS, \n");         //65
+            sql.append("G_VENDOR_SITES.CONTACT1, \n");      //66
             sql.append("G_VENDOR_SITES.CONTACT1_PHONE, \n");// 67
             sql.append("G_VENDOR_SITES.CONTACT1_EMAIL, \n");// 68
             sql.append("G_VENDOR_SITES.SITE_CODE ");      // 69
@@ -428,26 +428,26 @@ public class SupplierMasterDAO {
             supplier.setSupplierLimitedToToolManufacturing((String)item[44]);
             supplier.setSubtierType((String)item[46]);
             supplier.setMRP_Status((String)item[50]);
-            supplier.setEntidDCageCode((String)item[51]);
-            supplier.setEntidLdDoDaac((String)item[52]);
-            supplier.setEntidUnDuns((String)item[53]);
 
             //getRatingInfo(supplier, buInfo);
-            supplier.setOverall1Month((item[54] != null)?((BigDecimal)item[54]) : null);
-            supplier.setOverall3Month((item[55] != null)?((BigDecimal)item[55]) : null);
-            supplier.setOverall6Month((item[56] != null)?((BigDecimal)item[56]) : null);
-            supplier.setOverall12Month((item[57] != null)?((BigDecimal)item[57]) : null);
-            supplier.setQuality1Month((item[58] != null)?((BigDecimal)item[58]) : null);
-            supplier.setQuality3Month((item[59] != null)?((BigDecimal)item[59]) : null);
-            supplier.setQuality6Month((item[60] != null)?((BigDecimal)item[60]) : null);
-            supplier.setQuality12Month((item[61] != null)?((BigDecimal)item[61]) : null);
-            supplier.setDelivery1Month((item[62] != null)?((BigDecimal)item[62]) : null);
-            supplier.setDelivery3Month((item[63] != null)?((BigDecimal)item[63]) : null);
-            supplier.setDelivery6Month((item[64] != null)?((BigDecimal)item[64]) : null);
-            supplier.setDelivery12Month((item[65] != null)?((BigDecimal)item[65]) : null);
-            int startIndexForAdditionalFields = 66;
+            supplier.setOverall1Month((item[51] != null)?((BigDecimal)item[51]) : null);
+            supplier.setOverall3Month((item[52] != null)?((BigDecimal)item[52]) : null);
+            supplier.setOverall6Month((item[53] != null)?((BigDecimal)item[53]) : null);
+            supplier.setOverall12Month((item[54] != null)?((BigDecimal)item[54]) : null);
+            supplier.setQuality1Month((item[55] != null)?((BigDecimal)item[55]) : null);
+            supplier.setQuality3Month((item[56] != null)?((BigDecimal)item[56]) : null);
+            supplier.setQuality6Month((item[57] != null)?((BigDecimal)item[57]) : null);
+            supplier.setQuality12Month((item[58] != null)?((BigDecimal)item[58]) : null);
+            supplier.setDelivery1Month((item[59] != null)?((BigDecimal)item[59]) : null);
+            supplier.setDelivery3Month((item[60] != null)?((BigDecimal)item[60]) : null);
+            supplier.setDelivery6Month((item[61] != null)?((BigDecimal)item[61]) : null);
+            supplier.setDelivery12Month((item[62] != null)?((BigDecimal)item[62]) : null);
+            int startIndexForAdditionalFields = 63;
 
             if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
+                supplier.setEntidDCageCode((String)item[63]);
+                supplier.setEntidLdDoDaac((String)item[64]);
+                supplier.setEntidUnDuns((String)item[65]);
                 supplier.setQualityContact((String) item[66]);
                 supplier.setQualityContactPhone((String) item[67]);
                 supplier.setQualityContactEmail((String) item[68]);
