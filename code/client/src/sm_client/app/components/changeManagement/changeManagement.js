@@ -16,6 +16,7 @@ import cmList from './cmList/cmList';
 import cmActionHistory from './cmActionHistory/cmActionHistory';
 import cmProcessing from './cmProcessing/cmProcessing';
 import cmApprovals from './cmApprovals/cmApprovals';
+import cmClosure from './cmClosure/cmClosure';
 import dmNumberFindForm  from '../common/dmNumberFindForm/dmNumberFindForm';
 import nonconformanceFindFormModule  from '../common/nonconformanceFindForm/nonconformanceFindForm';
 import correctiveActionFindForm from '../common/correctiveActionFindForm/correctiveActionFindForm';
@@ -49,6 +50,7 @@ let changeManagement = angular.module('app.changemanagement', [
     cmApprovals.name,
     cmNotificationTemplate.name,
     cmTaskPlan.name,
+    cmClosure.name,
     cmProcessReportType.name,
     cmEscalation.name,
     cmVoid.name,

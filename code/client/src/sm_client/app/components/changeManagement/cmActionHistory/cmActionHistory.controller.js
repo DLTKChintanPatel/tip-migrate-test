@@ -1,4 +1,4 @@
-// LINT_TAG 9EBFA1B6C550416AD021205AC597BCB62C8D3D3F2E605AB7CD98D05797ADEBC7
+// LINT_TAG A110DEB4B32BB9BBBA54498F6F2AFBD4FF0C70E1B49BDCA84768EA1E1892E5FD
 'use strict';
 
 import $log from 'hlog';
@@ -7,8 +7,8 @@ import ChangeManagementController from '../changeManagement.controller';
 import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../grid/grid.controller';
 
 class CmActionHistoryController extends ChangeManagementController {
-    constructor (cmActionHistoryService, dataService, changeManagementDomain, $state, $stateParams, $q, $scope, $compile, $timeout, changeManagementService, notificationService, messageDialogBoxService) {
-        super('cmActionHistory', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+    constructor (cmActionHistoryService, dataService, changeManagementDomain, $state, $stateParams, $q, $scope, $compile, $timeout, changeManagementService, notificationService, messageDialogBoxService, cmTypeDomain) {
+        super('cmActionHistory', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain);
         this.cmActionHistoryService = cmActionHistoryService;
         this.cmActionHistoryGridContainer = this.enums.CM_ACTION_HISTORY_GRID_CONTAINER;
         this.cmActionHistoryGenericName = this.enums.CM_ACTION_HISTORY_GENERIC_NAME;

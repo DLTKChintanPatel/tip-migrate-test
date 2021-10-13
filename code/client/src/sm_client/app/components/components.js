@@ -1,4 +1,4 @@
-// LINT_TAG 21C1DDF13F6EDF3FF183AD45917CC51D06D8E31DF3CBB984190F51333B52D24B
+// LINT_TAG 5C62D94E59C6B9B93A161174107676C9BC2B2D608BAAA5199220DB417B2CEAE4
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -221,6 +221,7 @@ import events from './codeMaintenance/events/events';
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
 import './charManagement/charManagement';
+import dmViewer from './unAuthorized/dmViewer/dmViewer';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -438,5 +439,7 @@ export default angular.module('app.components', [
     cmType.name,
     changeManagement.name,
     events.name,
+    dmViewer.name,
+    dmViewer.name
 ])
     .controller('ComponentController', ComponentController);

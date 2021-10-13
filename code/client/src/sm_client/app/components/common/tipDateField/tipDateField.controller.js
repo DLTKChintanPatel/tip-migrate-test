@@ -1,4 +1,4 @@
-// LINT_TAG 665BAAB8C86B8CE2BAE9C9FF551D9511E6A26ED81465F7C5B07CFA1687E8914C
+// LINT_TAG 4B8DA986C718712F2E1B5303C11646E1090AFE83FBC5A98822CB66AA7DCA8929
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9,7 +9,6 @@ class TipDateFieldController {
     constructor($scope, dataService, $timeout, messageDialogBoxService) {
         this.scope = $scope;
         this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.$timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -18,12 +17,21 @@ class TipDateFieldController {
         this.$onInit = () => {
             this.initialize();
         };
+        let self = this;
+        this.scope.$on('LANGUAGE_READY', () => {
+            self.vari = self.dataService.returnLanguage();
+            if (self.dateBoxConfiguration) {
+                self.setMinMaxForDateBoxConfiguration(self.dateBoxConfiguration);
+            }
+        });
     }
 
     initialize() {
         this.setDefaultRequiredValues();
         this.dateBoxConfiguration = getDefaultDateBoxConfiguration(this.type);
-        this.setMinMaxForDateBoxConfiguration(this.dateBoxConfiguration);
+        if (this.vari) {
+            this.setMinMaxForDateBoxConfiguration(this.dateBoxConfiguration);
+        }
         this.setEventsInConfiguration(this.dateBoxConfiguration);
         this.setReadOnlyAttribute(this.dateBoxConfiguration);
         this.setCss(this.dateBoxConfiguration);

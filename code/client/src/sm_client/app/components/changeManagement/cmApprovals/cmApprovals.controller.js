@@ -1,4 +1,4 @@
-// LINT_TAG A111CD227E99075B2DF24E4A06C34E36C5486252E96109A4A00DB4E5FA138941
+// LINT_TAG 646870BAD3FD4EE574F4225B2B23D7D4A0BC60F5E423BDFA1DDAD7BF3C0A01D7
 'use strict';
 
 import $log from 'hlog';
@@ -9,8 +9,8 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/at
 import ChangeMangementController from '../changeManagement.controller';
 
 class CmApprovalsController extends ChangeMangementController {
-    constructor(cmApprovalsService, changeManagementDomain, dataService, $state, $stateParams, $q, $scope, $compile, $timeout, changeManagementService, messageDialogBoxService, notificationService) {
-        super('cmApproval', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+    constructor(cmApprovalsService, changeManagementDomain, dataService, $state, $stateParams, $q, $scope, $compile, $timeout, changeManagementService, messageDialogBoxService, notificationService, cmTypeDomain) {
+        super('cmApproval', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain);
         this.$compile = $compile;
         this.cmApprovalsService = cmApprovalsService;
         this.cmApprovalsGridContainer = this.enums.CM_APPROVALS_GRID_CONTAINER;
