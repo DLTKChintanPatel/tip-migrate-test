@@ -1,4 +1,4 @@
-// LINT_TAG 8C9EB4DF7658CA8D844EB9FFD913291542B44C084E3C73222549024F57E5D8F2
+// LINT_TAG 4892285BB5DCEBEB5E682868A6CBBB60B83FD1A5DA85C8A3EC21DB5B8999498B
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -113,55 +113,7 @@ class AuditResultController extends AuditProcessController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
-
-        this.sortableObptions = {
-            "connectWith": '#parentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
-            "stop":        function (e, ui) {
-                var logEntry = self.adminDrawerView.map(function (i) {
-                    return i.id;
-                }).join(', ');
-                console.log('After: ' + logEntry);
-                self.updateAmType(self);
-            }
-        };
-        this.sortableObptions2 = {
-            "connectWith": '#parentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
-            "stop":        function (e, ui) {
-                var logEntry2 = self.criteriaSectionElements.map(function (i) {
-                    return i.id;
-                }).join(', ');
-                console.log('After: ' + logEntry2);
-                self.updateAmType(self);
-            }
-        };
-        this.sortableObptions3 = {
-            "connectWith": '#parentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
-            "stop":        function (e, ui) {
-                var logEntry3 = self.resultSectionElements.map(function (i) {
-                    return i.id;
-                }).join(', ');
-                console.log('After: ' + logEntry3);
-                self.updateAmType(self);
-            }
-        };
-
-        if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration || (this.amTypeDomain && this.amTypeDomain.isScreenReadOnly)) {
-            this.sortableObptions = {
-                "disabled": true
-            };
-            this.sortableObptions2 = {
-                "disabled": true
-            };
-            this.sortableObptions3 = {
-                "disabled": true
-            };
-        }
+        this.initUISortingOptions();
 
         //If auditTypeCode is present in parameter that means, User is in UI config mode so we do not need to load data
         if (!this.params.auditTypeCode) {
@@ -226,6 +178,7 @@ class AuditResultController extends AuditProcessController {
         $scope.$on('AM_TYPE_RECORD_CHANGED', () =>{
             self.domain.setAmType(self.amTypeDomain.currentSelectedRecord);
             self.uiDataSource = self.amTypeDomain.currentSelectedRecord;
+            self.initUISortingOptions();
             self.loadUILayout(self.domain.getAmType().auditTypeCode, self.domain.getAmType().typeRev);
         });
 
@@ -258,6 +211,58 @@ class AuditResultController extends AuditProcessController {
     activate(self) {
         super.activate();
         self.isFirstLoad = true;
+    }
+
+    /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
+    initUISortingOptions() {
+        this.sortableObptions = {
+            "connectWith": '#parentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "stop":        function (e, ui) {
+                var logEntry = self.adminDrawerView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+                console.log('After: ' + logEntry);
+                self.updateAmType(self);
+            }
+        };
+        this.sortableObptions2 = {
+            "connectWith": '#parentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "stop":        function (e, ui) {
+                var logEntry2 = self.criteriaSectionElements.map(function (i) {
+                    return i.id;
+                }).join(', ');
+                console.log('After: ' + logEntry2);
+                self.updateAmType(self);
+            }
+        };
+        this.sortableObptions3 = {
+            "connectWith": '#parentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "stop":        function (e, ui) {
+                var logEntry3 = self.resultSectionElements.map(function (i) {
+                    return i.id;
+                }).join(', ');
+                console.log('After: ' + logEntry3);
+                self.updateAmType(self);
+            }
+        };
+
+        if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration || (this.amTypeDomain && this.amTypeDomain.isScreenReadOnly)) {
+            this.sortableObptions = {
+                "disabled": true
+            };
+            this.sortableObptions2 = {
+                "disabled": true
+            };
+            this.sortableObptions3 = {
+                "disabled": true
+            };
+        }
     }
 
     setGridConfigForCriteriaGrid() {
