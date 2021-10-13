@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 10/12/2021
+       date: 10/13/2021
    versions: 10.0.0.16
       issue: TWJ-5823
        desc: Add choice VOID for CMStatus in query builder and 
@@ -17,7 +17,7 @@ DECLARE
   table_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 BEGIN
-  filename := 'o211012a';
+  filename := 'o211013a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

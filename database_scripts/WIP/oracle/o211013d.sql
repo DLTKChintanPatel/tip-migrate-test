@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 10/12/2021
+       date: 10/13/2021
    versions: 10.0.0.16
       issue: TWJ-5830
        desc: Add new column CM_ENG_CHNG_REQ_REL_PK in CM_CUSTOM_DATA table
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o211012d';
+  filename := 'o211013d';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

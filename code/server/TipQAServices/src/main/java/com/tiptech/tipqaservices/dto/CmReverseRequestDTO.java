@@ -1,4 +1,4 @@
-// LINT_TAG 5AC5D35A369969917CC430E1FAEAE6EA0003170DE8760923F50469AB1F49FA16
+// LINT_TAG 1F47FD4F1F7B77C40C15CC8F114EF88375270F0980419545DCC18857ECF34A1
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -14,8 +14,8 @@ public class CmReverseRequestDTO extends BaseRequestDTO {
         return cmsn;
     }
 
-    public void setCmsn(long apqsn) {
-        this.cmsn = apqsn;
+    public void setCmsn(long cmsn) {
+        this.cmsn = cmsn;
     }
 
     public String getReverseToStatus() {
@@ -50,7 +50,7 @@ public class CmReverseRequestDTO extends BaseRequestDTO {
             throw new IllegalArgumentException(message);
         }
         if (this.getCmsn() == 0L ) {
-            String message = "Request expects a value for the following : \nReceived the values :\nApqsn : " + getCmsn();
+            String message = "Request expects a value for the following : \nReceived the values :\nCmsn : " + getCmsn();
             throw new IllegalArgumentException(message);
         }
 

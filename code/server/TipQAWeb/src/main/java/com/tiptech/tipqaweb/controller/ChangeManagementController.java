@@ -1,4 +1,4 @@
-// LINT_TAG 1F4722276C7E77D1DEB0454D7FFE74A7C1B6F5B384BC69089572F3BA49088C87
+// LINT_TAG E6452D407ED800C6E26DFFD35F6C155E74300B17B329D0D6E6DF5F4264D1806E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -425,10 +425,10 @@ public class ChangeManagementController {
             if (req != null && req.validate()) {
                 response = changeManagementService.getCmVoidList(req);
             }
-        } catch (Throwable e) {
-            logger.error(e.getMessage(), e);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
             response = new CmVoidListResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage(ex.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
