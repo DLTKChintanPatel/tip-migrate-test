@@ -1,4 +1,4 @@
-// LINT_TAG 6148F4FE2A062E8F301D45390447BBC3744B6D76ECACF7EA744FB52B8276C58C
+// LINT_TAG AE99C11582B3AEEEAC472E080D7F5E4AA61D3D7B58DF5B2624C128A226F75329
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -402,6 +402,12 @@ class ReassigneeFindFormController {
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
             }
+        } else if (fromModuleScreen == "CM" && thisScope.parentType.forceReassignComment == 'T') {
+            if (!this.reassignComntText || this.reassignComntText.length == 0) {
+                this.showReassignCommentRequired = true;
+                $("#reassignCmntTextArea").css("border-color", "red");
+                return;
+            }
         }
         if (!this.userData.restrictSupplier && !this.newWhoResp) {
             $("#newAssigneeId").css("border-color", "red");
@@ -604,7 +610,7 @@ class ReassigneeFindFormController {
         this.isFromCC = false;
         $("#newAssigneeId").css("border-color", "");
         angular.element('#reassignModel').modal('hide');
-        if (this.fromModuleScreen == "MASS_CA_NC_COMM" || this.fromModuleScreen == "APQ" || this.fromModuleScreen == "FME") {
+        if (this.fromModuleScreen == "MASS_CA_NC_COMM" || this.fromModuleScreen == "APQ" || this.fromModuleScreen == "FME" || this.fromModuleScreen == "CM") {
             parentScope.cancelReassignModal();
         } else if (parentScope.cancelReassignModal) {
             parentScope.cancelReassignModal();
@@ -798,6 +804,9 @@ class ReassigneeFindFormController {
             case "FME":
                 parentScope.reassignFme(this.newWhoResp, this.reassignComntText, this.ccLoginId);
                 break;
+            case "CM":
+                parentScope.reassignCm(this.newWhoResp, this.reassignComntText, this.ccLoginId);
+                break;
         }
     }
 
@@ -944,7 +953,8 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     thisScope.parentType = parentType ? angular.copy(parentType) : {};
     thisScope.showCCLoginFld = false;
     thisScope.clearFields();
-    if (fromModuleScreen == "NC" || fromModuleScreen == "CA" || fromModuleScreen == "APQ" || fromModuleScreen == "RSK" || fromModuleScreen == "FME" || fromModuleScreen == "CH") {
+    let modules = [ 'NC', 'CA', 'APQ', 'RSK', 'FME', 'CH', 'CM' ];
+    if (modules.includes(fromModuleScreen)) {
         thisScope.showCCLoginFld = showCCLoginFld ? true : false;
     }
     thisScope.timeout(() => {
@@ -992,6 +1002,13 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
             }
             break;
         case "FME":
+            if (thisScope.parentType.reasCmntPrmpt == 'T') {
+                $('#commentSection').show();
+            } else {
+                $('#commentSection').hide();
+            }
+            break;
+        case "CM":
             if (thisScope.parentType.reasCmntPrmpt == 'T') {
                 $('#commentSection').show();
             } else {

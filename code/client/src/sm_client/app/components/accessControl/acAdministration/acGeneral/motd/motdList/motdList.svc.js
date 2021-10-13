@@ -1,4 +1,4 @@
-// LINT_TAG 316A6C2AF032179A777F703F9A3DFCE0192298AA199C9B2679B6FB57907DF58C
+// LINT_TAG F1DD7F45F78991722445C5A83B18466A2C3A683E9E8B5261F394386D20D013BE
 'use strict';
 import $log from 'hlog';
 
@@ -116,11 +116,11 @@ class motdListService {
                 "dataField": 'gMotdExt.appliesToFme',
                 "caption":   lang.APPLIES_TO_FME
             },
-            // {
-            //     "alignment": "center",
-            //     "dataField": 'appliesToSpr',
-            //     "caption":   lang.APPLIES_TO_SPR
-            // },
+            {
+                "alignment": "center",
+                "dataField": 'gMotdExt.appliesToCm',
+                "caption":   lang.APPLIES_TO_CM
+            },
             {
                 "alignment": "center",
                 "dataField": 'businessUnit',
