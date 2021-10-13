@@ -1,4 +1,4 @@
-// LINT_TAG 784D978453A814ABBC1485B25CC66EF1EFE754480E8B6B0C46F760DAA5113DD8
+// LINT_TAG 2C78706687419914BBC150E9A0EE25F1F3C3CA82D2461920BE0E4A12419709FE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -781,6 +781,7 @@ public class ChangeManagementService {
         List<CmChangePriority> changePriorityList = cmChangePriorityDAO.getChangePrioritys(null, null, "A", buList);
 
         response.setCmPwadmin(cmPwadmin);
+        response.setCategoryList(categoryList);
         response.setChangeDispositionList(changeDispositionList);
         response.setChangeClassificationList(changeClassificationList);
         response.setChangePriorityList(changePriorityList);
