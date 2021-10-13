@@ -1,4 +1,4 @@
-// LINT_TAG 8ED658BDE898A747BE0888C02107F0BDDDA0D27F0F432E3C28941DEB5E7BDE22
+// LINT_TAG F1DD7F45F78991722445C5A83B18466A2C3A683E9E8B5261F394386D20D013BE
 'use strict';
 import $log from 'hlog';
 
@@ -118,7 +118,7 @@ class motdListService {
             },
             {
                 "alignment": "center",
-                "dataField": 'appliesToCm',
+                "dataField": 'gMotdExt.appliesToCm',
                 "caption":   lang.APPLIES_TO_CM
             },
             {
