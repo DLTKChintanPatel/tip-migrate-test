@@ -1,4 +1,4 @@
-// LINT_TAG C7AE99000C6A973C80842F67F6F6B75214091FF385A751492F34F810F331FC88
+// LINT_TAG FDBB999FCFC58D7B4275613A1F3CA05DE7CC01BA928EAB16AB763F89983144B4
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -165,7 +165,7 @@ class ApqClosureController extends AdvProductQualityController {
     initUISortingOptions () {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsGeneralView = this.getSortableOptionsProperties('generalView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
             this.disableSortableOptions();
         }
     }
@@ -436,7 +436,7 @@ class ApqClosureController extends AdvProductQualityController {
                 "helpdoc_key":             "CLOSURE_COMMENTS"
             }
         ];
-        if (this.isViewOnlyUIConfig()) {
+        if (this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.generalView);
         }
