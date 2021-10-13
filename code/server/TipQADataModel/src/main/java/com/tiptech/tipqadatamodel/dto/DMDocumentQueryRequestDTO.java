@@ -1,4 +1,4 @@
-// LINT_TAG 66F76A6028DE948493FB2EAE95D82833F108D3D508060E91C676F561F1AF8F4E
+// LINT_TAG 252CEE8A6CEC46F779DB78827E959FAF805ED8CFA90A4B901E43DAAC2C2E002E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -51,6 +52,8 @@ public class DMDocumentQueryRequestDTO {
     private String isParentDocument;
     private String isOwnedByParent;
     private String isForAttachmentBar;
+    private boolean authenticated;
+    private List<String> businessUnits;
 
     public String getAssignedTo() {
         return assignedTo;
@@ -325,12 +328,26 @@ public class DMDocumentQueryRequestDTO {
     public void setIsObsoleteDocument(String isObsoleteDocument) {
         this.isObsoleteDocument = isObsoleteDocument;
     }
-    
-    
-    
+
+    public boolean isAuthenticated() {
+        return authenticated;
+    }
+
+    public void setAuthenticated(boolean authenticated) {
+        this.authenticated = authenticated;
+    }
+
+    public List<String> getBusinessUnits() {
+        return businessUnits;
+    }
+
+    public void setBusinessUnits(List<String> businessUnits) {
+        this.businessUnits = businessUnits;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getBusinessUnit() == null) {
+        if (this.getBusinessUnit() == null && this.getBusinessUnits().isEmpty()) {
             String message = "DM Document request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
                     //+ ":\nDMSN : " + getDmsn();
                     //+ ":\nSite Code : " + getSiteCode()

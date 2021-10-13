@@ -1,4 +1,4 @@
-// LINT_TAG 16E802791858AFD72DF3C24F5CAF7B08993554B3E8AE77192C55E12AAB285058
+// LINT_TAG AC566C5BDD175795D35392AE8056A4CB6C870B8CB01D42C8E7ECB1924AE9E078
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
@@ -69,7 +69,7 @@ public class TrainingManagementReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         List<TmSkillsExpirationReportSubGroupDTO> skillsExpirationRecords = trainingManagementDAO.getSkillsExpirationRecords(request);
         if(skillsExpirationRecords.isEmpty()) {
-            response.setFilename("Skills Expiration.pdf");
+            response.setMessage("NOT_RESULT_EXIST_FOR_VALUE_SPECIFIED");
             return response;
         }
 
