@@ -1,4 +1,4 @@
-// LINT_TAG 705B2CD6FD1F026018EC6910E645B02BDE56337E4E173AEB56E604E10D16D55F
+// LINT_TAG B9FF732701F636C45A850BD06DA13F7F5806F3AD5ABF03741550F854362CA175
 'use strict';
 import $log from 'hlog';
 
@@ -17,7 +17,6 @@ class CmVoidDomain {
         this.currentVoidRecord = {};
         this.currentVoidIndex = -1;
         this.query = null;
-        this.firstCmVoidLoad = true;
         this.gridSettings = {};
     }
 
