@@ -1,4 +1,4 @@
-// LINT_TAG CE691811AEEE5A2CC6A5652F37671F133E5CDC0EA291564E0FE593488B8C7552
+// LINT_TAG FC58BC75842FB214CB8DC254252578528F6CD48B9C1FF02A32371A39B04D891E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,11 @@ package com.tiptech.tipqadatamodel.dto;
 //import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 //import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 //import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Map;
@@ -96,8 +101,14 @@ public class WorkOrderOperationsResponseDTO {
     private Date coolerExpirationDate;
     private Long remainingCoolerMinutes;
     private String inventoryItemNumber;
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date shelfLifeExpirationDate;
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date shelfLifeWipExpirationDate;
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date roomTemperatureExpirationDate;
     private Long imMaterialAllocationPk;
 

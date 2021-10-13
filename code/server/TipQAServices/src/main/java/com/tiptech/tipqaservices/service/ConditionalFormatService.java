@@ -1,4 +1,4 @@
-// LINT_TAG A0E81F8A161D37796FA1F07C2915AAC4928213440F74BAE65A1F68853E0776F2
+// LINT_TAG 70BD97690C6870C4B1FB2EC14565F2B19378ECA0CFAE74DF3CBDBC96999B8802
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.dto.ConditionalFieldDTO;
 import com.tiptech.tipqadatamodel.dto.ConditionalFormatEmailRecipientDTO;
 import com.tiptech.tipqadatamodel.dto.ConditionalOperationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
-import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.ConditionalFormatDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ConditionalFormatListRequestDTO;
 import com.tiptech.tipqaservices.dto.ConditionalFormatListResultDTO;
@@ -44,8 +43,6 @@ public class ConditionalFormatService {
 
     @Autowired
     private ConditionalFormatDAO conditionalFormatDAO;
-    @Autowired
-    private DateUtils dateUtils;
 
     @Autowired
     private UserInfo userInfo;
@@ -202,17 +199,17 @@ public class ConditionalFormatService {
                         request.getModuleType());
         conditionalFormatDAO.deleteObjects(oldList);
 
-        //Prepare List conditionalFormat list
-        List<ConditionalFormatEmailRecipient> list = request.getRecipientList();
+        if ("T".equals(request.getSendEmail())) {
+            //Prepare List conditionalFormat list
+            List<ConditionalFormatEmailRecipient> list = request.getRecipientList();
 
-        for (ConditionalFormatEmailRecipient object : list) {
-            object.setDateRevised(dateUtils.getCurrentUTCDate());
-            object.setRevisedBy(userId);
-            object.setModuleType(request.getModuleType());
-            object.setFormatName(request.getFormatName());
-            object.setOwnerId(userId);
+            for (ConditionalFormatEmailRecipient object : list) {
+                object.setModuleType(request.getModuleType());
+                object.setFormatName(request.getFormatName());
+                object.setOwnerId(userId);
+            }
+            conditionalFormatDAO.saveOrUpdateObjects(list);
         }
-        conditionalFormatDAO.saveOrUpdateObjects(list);
 
         response.setRecipientList(getRecipientMap(userId, request.getModuleType()));
 
