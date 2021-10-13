@@ -1,4 +1,4 @@
-// LINT_TAG 263F8EB86284862B8F2E1D04788B71139E9BE42E2E5F713E49634710BFE15EA
+// LINT_TAG 5D0D4FE2D6ED27E319B5D3C0BF4A517ACB95EC0718F151D19DD831883BA9BB79
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
@@ -6,14 +6,14 @@ import GridController, {
     getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
-    gridDoubleClick
+    gridDoubleClick,
+    getAllSortOptions,
 } from '../../../../../grid/grid.controller';
 
 class CmVoidListController extends CmVoidController {
     constructor(cmVoidListService, dataService, $state, cmVoidDomain, cmVoidService, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('cmVoidList', dataService, cmVoidDomain, cmVoidService, $state, $stateParams, $q, $scope, $timeout);
+        super('cmVoidList', dataService, cmVoidDomain, cmVoidService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.cmVoidListService = cmVoidListService;
-        this.messageDialogBoxService = messageDialogBoxService;
 
         this.cmVoidGridContainer = this.enums.CM_VOID_LIST_GRID_CONTAINER;
         this.cmVoidListGenericName = this.enums.CM_VOID_LIST_GENERIC_NAME;
@@ -24,6 +24,10 @@ class CmVoidListController extends CmVoidController {
             "paginate": false
         });
 
+        this.sortOptions = null;
+        this.filter = null;
+        this.domain.firstCmVoidLoad = true;
+
         let self = this;
         $scope.$on('CM_VOID_CHANGED', function () {
             self.changeSelectedRow();
@@ -32,8 +36,7 @@ class CmVoidListController extends CmVoidController {
 
     getCmVoidGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.cmVoidListService.getListGridColumns(self.vari[0]);
-        self.baseColumnCount = gridConfig.columns.length;
+        gridConfig.columns = self.cmVoidListService.getListGridColumns(self.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -58,44 +61,57 @@ class CmVoidListController extends CmVoidController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            e.component.beginUpdate();
             $log.info('onContentReady', e);
             superOnContentReady(e);
             if (self.domain.voidGridData.length > 0) {
-                let filter = e.component.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                if (self.domain.firstCmVoidLoad) {
+                    self.domain.firstCmVoidLoad = false;
+                    self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
 
-                if (self.domain.currentVoidIndex < 0) {
-                    e.component.selectRowsByIndexes([ 0 ]);
-                    self.domain.currentVoidIndex = 0;
-                    self.domain.currentVoidRecord = self.domain.voidGridData[0];
-                } else {
-                    $log.info("currentVoidIndex:", self.domain.currentVoidIndex);
-                    e.component.selectRows([ self.domain.currentVoidRecord ]);
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                    }
+
+                    let keys = e.component.getSelectedRowKeys();
+                    if (keys.length == 0 && (self.domain.currentVoidRecord == null || angular.equals(self.domain.currentVoidRecord, {}))) {
+                        self.domain.currentVoidRecord = self.domain.currentGridResults[0];
+                    }
+                    self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(self.domain.currentVoidRecord);
+                    if (self.domain.currentVoidIndex >= 0) {
+                        self.changeSelectedRow();
+                    }
                 }
 
-                self.domain.mapSource.filter(filter ? filter : null);
-                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.domain.mapSource.store()._array;
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
 
-                if (filter || sortOptions || self.isFilteredOrSorted) {
-                    self.isFilteredOrSorted = filter || sortOptions;
-                    self.domain.mapSource.load().done(items => {
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+
+                    self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
+
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
                         self.domain.currentGridResults = items;
-                        self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(self.domain.currentVoidRecord);
-                        if (self.domain.currentVoidIndex < 0) {
-                            self.domain.currentVoidIndex = 0;
-                        }
-                        self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
+                        self.setRecordAfterSortOrFilterChanged();
                     });
                 }
             }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    self.navToFormViewTab(e);
+                    self.navigateToPage("cmvoidform", null, false);
                 } else {
                     self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(e.data);
                     self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
@@ -103,12 +119,34 @@ class CmVoidListController extends CmVoidController {
             }
         };
 
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if (self.domain.currentGridResults.length > 0) {
+                self.changeSelectedRow();
+            } else {
+                self.clearGridSelection();
+            }
+        };
+
         gridConfig.stateStoring = initGridStateStoring(self, self.cmVoidGridContainer, self.cmVoidListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.cmVoidGridContainer, self.cmVoidListGenericName, self.gridConfigList, self.vari[0], false);
+            getToolBarConfig(e, self, self.cmVoidGridContainer, self.cmVoidListGenericName, self.gridConfigList, self.vari[0], false, gridConfig.columns);
         };
 
         return gridConfig;
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentVoidIndex = this.domain.currentGridResults.indexOf(this.domain.currentVoidRecord);
+        if (this.domain.currentVoidIndex == -1) {
+            if (this.domain.currentGridResults.length > 0) {
+                this.domain.currentVoidIndex = 0;
+                this.domain.currentVoidRecord = this.domain.currentGridResults[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.changeSelectedRow();
     }
 
     changeSelectedRow() {
@@ -119,8 +157,14 @@ class CmVoidListController extends CmVoidController {
         });
     }
 
-    navToFormViewTab() {
-        this.navigateToPage("cmvoidform", null, false);
+    clearGridSelection() {
+        this.domain.currentVoidIndex = -1;
+        this.domain.currentVoidRecord = null;
+        let dataGrid = getGridInstance(this.cmVoidGridContainer);
+        if (dataGrid) {
+            let keys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(keys);
+        }
     }
 }
 

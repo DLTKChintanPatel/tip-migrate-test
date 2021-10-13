@@ -217,7 +217,6 @@ import failureMode from './codeMaintenance/failureMode/failureMode';
 import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
 import changeManagement from './changeManagement/changeManagement';
 import events from './codeMaintenance/events/events';
-import cmVoid from './changeManagement/cmAdministration/cmGeneral/cmVoid/cmVoid';
 
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
