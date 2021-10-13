@@ -2,19 +2,31 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 10/06/2021
+       date: 10/13/2021
    versions: 10.0.0.16
       issue: TWJ-2322
-       desc: Added DECIMAL_TOL_XX, DECIMAL_TOL_XXX, ANGLE_TOL fields to G_CHAR_MANAGEMENT and G_CHARMANAGEMENT_HIST
- New Fields: DECIMAL_TOL_XX
-             DECIMAL_TOL_XXX
+       desc: Added DECIMAL_TOL, DECIMAL_TOL_X, DECIMAL_TOL_XX, DECIMAL_TOL_XXX, ANGLE_TOL, ANGLE_TOL_X, X_AXIS_SEGMENT_START, 
+	   			X_AXIS_SEGMENT_END, Y_AXIS_SEGMENT_START, Y_AXIS_SEGMENT_END fields to G_CHAR_MANAGEMENT and G_CHAR_MANAGEMENT_HIST
+			 Added CRIT_RECORD_LIST to G_CHAR_MNGMNT_BUBBLES and G_CHAR_MNGMNT_BUBBLES_HIST
+ New Fields: DECIMAL_TOL
+             DECIMAL_TOL_X
+			 DECIMAL_TOL_XX
+			 DECIMAL_TOL_XXX
+			 ANGLE_TOL_X
              ANGLE_TOL
+             X_AXIS_SEGMENT_START
+             X_AXIS_SEGMENT_END
+             Y_AXIS_SEGMENT_START
+             Y_AXIS_SEGMENT_END
+			 CRIT_RECORD_LIST
+			 
 */
+
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm211006a'
+select @filename = 'm211013a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
