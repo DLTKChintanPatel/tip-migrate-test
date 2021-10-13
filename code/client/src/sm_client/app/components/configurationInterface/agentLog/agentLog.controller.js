@@ -1,4 +1,4 @@
-// LINT_TAG 9CCA4A131868E5A51326B4B83363EDCEA4B3B44EA4037F3F038B91853F2AA305
+// LINT_TAG D8BA1165C3934D920D66022976C43209B2AC481AEBD8C9941911CE3017F98366
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -198,7 +198,7 @@ class agentLogController extends configurationInterface {
         }
     }
 
-    hideForceStopButton() {
+    disableForceStopButton() {
         return !( this.domain.currentSelectedAgent.agentStatus  == 'RunOnce' ||  this.domain.currentSelectedAgent.agentStatus == 'Running');
     }
 
