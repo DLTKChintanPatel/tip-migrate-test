@@ -7408,8 +7408,8 @@ public class InterfaceToTipQaDataService {
                         //ACIDS UPDATE BEGINS
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Updating Login Record : " + getLoginIdRecordLog(loginIdLowercase, loginAliasLowercase, stgPersonnel.getPersonnelId()), logs);
-                        AcIds acIds = acIdsDAO.getAcIds(agentInfo, logId, logs,
-                                loginIdLowercase);
+                        AcIds acIds = acIdsDAO.getAcIds(stgPersonnel.getPersonnelId(), agentInfo, logId, logs,
+                                loginIdLowercase, loginAliasLowercase);
                         Boolean newRecord = Boolean.FALSE;
                         if (acIds == null) {
                             acIds = new AcIds();
