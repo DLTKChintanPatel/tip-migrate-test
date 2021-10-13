@@ -14,6 +14,7 @@ public class GMotdExt extends DomainBase {
     private String appliesToRsk;
     private String appliesToFme;
     private String appliesToGtStockRooms;
+    private String appliesToCm;
 
      @JsonIgnore
      GMotd gMotd;
@@ -85,6 +86,13 @@ public class GMotdExt extends DomainBase {
         this.appliesToGtStockRooms = appliesToGtStockRooms;
     }
 
+    public String getAppliesToCm() {
+        return appliesToCm;
+    }
+
+    public void setAppliesToCm(String appliesToCm) {
+        this.appliesToCm = appliesToCm;
+    }
 }
 
 
