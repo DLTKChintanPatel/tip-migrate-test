@@ -1,4 +1,4 @@
-// LINT_TAG 6D30A41BCC07F0CEF84BC946A7CB03E612CF1C3AAE8E4998DFBFA9241864FEE0
+// LINT_TAG B6730E5605C1C9CD8A0DAC31595724E729C687011E23AE634BC963C21BF0A4FD
 'use strict';
 
 class Enums {
@@ -47,7 +47,8 @@ class Enums {
         this.SOURCE_INSPECTION_LIST_GENERIC_NAME = 'silist';
         this.SOURCE_INSPECTION_RESULT_GENERIC_NAME = 'siresult';
         this.SOURCE_NC_GENERIC_NAME = 'sourcenccriteriaselect';
-        this.SUPPLIER_MASTER_QUERY_GENERIC_NAME = 'smquery';
+        this.SUPPLIER_MASTER_QUERY_GENERIC_NAME_SITE_MANAGED = 'smquerysitemanaged';
+        this.SUPPLIER_MASTER_QUERY_GENERIC_NAME_NON_SITE_MANAGED = 'smquerynonsitemanaged';
         this.SUPPLIER_MASTER_RATINGHIST_GENERIC_NAME = 'smratehist';
         this.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME = 'smqualanalysis';
         this.SUPPLIER_MASTER_PARTS_STATUS_GENERIC_NAME = 'smpartstatus';
@@ -1993,7 +1994,7 @@ class Enums {
         this.CM_APPROVALS_GRID_CONTAINER = "cmApprovalsGridContainer";
         this.CM_APPROVALS_GRID_GENERIC_NAME = "cmApprovalsGridGenericName";
         
-	//CM Subscription Grid
+        //CM Subscription Grid
         this.CM_SUBSCRIPTION_GRID_CONTAINER = "cmSubscriptionGridContainer";
         this.CM_SUBSCRIPTION_GRID_GENERIC_NAME = "cmSubscriptionGridGenericName";
     }
