@@ -1,4 +1,4 @@
-// LINT_TAG 534EEFE809EF79628FDE04125E351EA42FAC24DAB111248357539E17B8FE82C3
+// LINT_TAG B45A8E394A5C9E926C047E454CABDB28DCC87F51D85E9DFC4114CB69A23DC6D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1993,6 +1993,15 @@ public class DMDocumentDAO extends BaseDAO {
                 sql.append("AND ( UPPER(DM_DOCUMENT_TO_KEYWORD.KEYWORD) = :keyword)");
             }
         }
+
+        if (StringUtils.isNotEmpty(request.getDmStatus())) {
+            if (request.getDmStatus().contains("%") || request.getDmStatus().contains("_")) {
+                sql.append("AND (DM_DOCUMENT.DM_STATUS like :dmStatus)");
+            } else {
+                sql.append("AND (DM_DOCUMENT.DM_STATUS = :dmStatus)");
+            }
+        }
+
         sql.append(" AND DM_DOCUMENT.DM_TYPE_CODE IN (SELECT DISTINCT DM_TYPE_CODE FROM DM_TYPE_HIST WHERE BUSINESS_UNIT in (:businessUnitListWithMBU)) ");
         sql.append(" ORDER BY DM_DOCUMENT.DMSN ASC \n");
         Session session = sessionFactory.getCurrentSession();
@@ -2031,6 +2040,10 @@ public class DMDocumentDAO extends BaseDAO {
 
         if (StringUtils.isNotEmpty(request.getKeyword())) {
             query.setParameter("keyword", request.getKeyword());
+        }
+
+        if (StringUtils.isNotEmpty(request.getDmStatus())) {
+            query.setParameter("dmStatus", request.getDmStatus());
         }
         
         List<Object[]> queryResult = query.list();

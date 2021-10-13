@@ -1,4 +1,4 @@
-// LINT_TAG 76295379E110779055FE24E68A32756916D570554D4D8A91BD523B89C57366ED
+// LINT_TAG 33FE8C1CEDEA7462C2B581C3BEADD75DBD715F2A07C3CCE11A6684F7D2754484
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -26,6 +26,8 @@ import javax.persistence.criteria.Root;
 import javax.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.List;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "AcIdsDAO")
 public class AcIdsDAO extends BaseDAO {
@@ -68,31 +70,45 @@ public class AcIdsDAO extends BaseDAO {
                     " WHERE\n" +
                     " R_STATUS IN ('A', 'I')\n" +
                     " AND ( 1=0 \n");
-            if(!StringHelper.isNullorEmpty(personnelId)){
-                sql.append(" OR AC.PERSONNEL_ID = :personnelId");
-            }
             if(!StringHelper.isNullorEmpty(loginid)) {
                 sql.append("  OR AC.LOGINID = :loginid");
-            }
-            if(!StringHelper.isNullorEmpty(loginAlias)){
-                sql.append(" OR AC.LOGINID_ALIAS = :loginAlias");
             }
             sql.append(" )");
 
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-            if(!StringHelper.isNullorEmpty(personnelId)){
-                sqlQuery.setParameter("personnelId", personnelId);
-            }
             if(!StringHelper.isNullorEmpty(loginid)) {
                 sqlQuery.setParameter("loginid", loginid);
-            }
-            if(!StringHelper.isNullorEmpty(loginAlias)){
-                sqlQuery.setParameter("loginAlias", loginAlias);
             }
 
             sqlQuery.addEntity(AcIds.class);
             sqlQuery.setMaxResults(1);
             acIds = (AcIds) sqlQuery.uniqueResult();
+
+            // First look for matching loginId if none exist look to loginAlias
+            if(acIds == null || isNull(acIds)) {
+                session = sessionFactory.openSession();
+                sql = new StringBuilder(1024);
+                sql.append("Select\n" +
+                        " *\n" +
+                        " FROM\n" +
+                        " AC_IDS AC\n" +
+                        " WHERE\n" +
+                        " R_STATUS IN ('A', 'I')\n" +
+                        " AND ( 1=0 \n");
+                if(!StringHelper.isNullorEmpty(loginAlias)){
+                    sql.append(" OR AC.LOGINID_ALIAS = :loginAlias");
+                }
+                sql.append(" )");
+
+                sqlQuery = session.createSQLQuery(sql.toString());
+                if(!StringHelper.isNullorEmpty(loginAlias)){
+                    sqlQuery.setParameter("loginAlias", loginAlias);
+                }
+
+                sqlQuery.addEntity(AcIds.class);
+                sqlQuery.setMaxResults(1);
+                acIds = (AcIds) sqlQuery.uniqueResult();
+            }
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,

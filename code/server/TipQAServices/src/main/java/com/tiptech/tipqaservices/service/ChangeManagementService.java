@@ -1,4 +1,4 @@
-// LINT_TAG 8C73774FFAA25A7386E11FC0F320AC86DBA1C5EDB115DC053896975DF3FDCF57
+// LINT_TAG 748336C1AB1645603A74B355AD9C51A22AEB5D14294FFFA7347162D02EB49CF5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -112,6 +112,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -774,12 +775,13 @@ public class ChangeManagementService {
 
         CmPwadmin cmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CmPwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, "T",null, null), buList); // TODO: need to fetch category for appliesToCM
+                "A", null, null,null, null, "T"), buList);
         List<CmChangeDisposition> changeDispositionList = cmChangeDispositionDAO.getChangeDispositions(null, null, "A", buList);
         List<CmChangeClassification> changeClassificationList = cmChangeClassificationDAO.getChangeClassifications(null, null, "A", buList);
         List<CmChangePriority> changePriorityList = cmChangePriorityDAO.getChangePrioritys(null, null, "A", buList);
 
         response.setCmPwadmin(cmPwadmin);
+        response.setCategoryList(categoryList);
         response.setChangeDispositionList(changeDispositionList);
         response.setChangeClassificationList(changeClassificationList);
         response.setChangePriorityList(changePriorityList);
@@ -1540,10 +1542,10 @@ public class ChangeManagementService {
         return response;
     }
 
+    @Transactional
     public ResultDTO voidCmDocument(CmVoidRequestDTO req) throws Exception {
         ResultDTO response = new ResultDTO();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        List<String> businessUnitList = Arrays.asList(req.getBusinessUnit());
 
         CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(req.getCmType(), req.getTypeRev(), businessUnitList);
 
@@ -1560,11 +1562,11 @@ public class ChangeManagementService {
             return response;
         }
 
-        List<CmAging> actionList = changeManagementDAO.getCmActionHistoryList(req.getCmsn(), req.getBusinessUnit());
+        CmAging lastCmAgingRecord = changeManagementDAO.getCmActionHistoryLatest(req.getCmsn(), req.getBusinessUnit());
 
         Date now = dateUtils.getCurrentUTCDate();
-        CmAging last = actionList.get(0);
-        long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        long delay = agingService.calcAgingDelay(lastCmAgingRecord.getActionDate(), now, req.getBusinessUnit());
+        Session session = sessionFactory.getCurrentSession();
         try {
             CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
             cmRecord.setCmStatus("VD");
@@ -1572,15 +1574,16 @@ public class ChangeManagementService {
             cmRecord.setDateModified(now);
             cmRecord.setRevision(cmRecord.getRevision()+1);
 
-            changeManagementDAO.saveOrUpdateCmRecord(cmRecord);
+            changeManagementDAO.saveOrUpdateCmRecord(session, cmRecord);
 
             // save memo text if present
-            long mtsn = memosDAO.updateMemo("CM", req.getVoidComment(), req.getBusinessUnit(), 0L);
+            long mtsn = memosDAO.updateMemo(session,"CM", req.getVoidComment(), req.getBusinessUnit(), 0L);
 
-            agingDAO.saveAgingInfo("CM", req.getCmsn(), last.getAfterStat(), "VD", last.getAfterResp(),
-                    last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
-                    now, last.getActionDate(), mtsn, delay, req.getVoidAttachmentGrp());
+            agingDAO.saveAgingInfo("CM", req.getCmsn(), lastCmAgingRecord.getAfterStat(), "VD", lastCmAgingRecord.getAfterResp(),
+                    lastCmAgingRecord.getAfterDept(), lastCmAgingRecord.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
+                    now, lastCmAgingRecord.getActionDate(), mtsn, delay, req.getVoidAttachmentGrp(), session);
 
+            session.flush();
             response.setSuccess(true);
         } catch (Throwable e) {
             logger.error(e.getMessage());
@@ -1636,7 +1639,7 @@ public class ChangeManagementService {
                 setEscalationFields(typeHist, cmRecord);
                 clearProcessDateUntilStatus(cmRecord, newStatus);
 
-                changeManagementDAO.saveOrUpdateCmRecord(cmRecord);
+                changeManagementDAO.saveOrUpdateCmRecord(session, cmRecord);
                 updateActionHistory(session, cmRecord, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), newStatus,
                         currentStatus, req.getComments(), 0L);
 

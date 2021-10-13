@@ -1,4 +1,4 @@
-// LINT_TAG EEC13EB9F6C5E98FF56D22BACE09AD219CE379B10DDBB2F20843103B672A0EDA
+// LINT_TAG 8CC6FA2B146ED45DEC879D1B16940FF1D94A805B133CD9AA7812720B7916783D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -717,7 +717,7 @@ public class RiskManagementService extends BaseDAO {
         buList.add(request.getBusinessUnit());
         RskPwadmin rskPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), RskPwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, null, "T",null), buList);
+                "A", null, null, "T", null, null), buList);
         response.setRskPwadmin(rskPwAdmin);
         response.setCategoryList(categoryList);
         return response;

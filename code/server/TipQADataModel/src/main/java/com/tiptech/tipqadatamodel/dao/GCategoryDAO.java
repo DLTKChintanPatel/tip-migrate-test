@@ -1,4 +1,4 @@
-// LINT_TAG 8B5865A21DF49F6CF2A1B825FDF0E6649733669BDF28479947AC3409D40AFDF8
+// LINT_TAG 2DD697DC9DAC711ACA5DEA089CB7802D89C259CFBA589BB1B82D9F438B189D27
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCategory;
@@ -37,6 +37,9 @@ public class GCategoryDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(request.getAppliesToRsk())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToRsk", request.getAppliesToRsk()));
+        }
+        if (!StringHelper.isNullorEmpty(request.getAppliesToCm())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCm", request.getAppliesToCm()));
         }
         if (!StringHelper.isNullorEmpty(request.getRStatus())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", request.getRStatus()));

@@ -11219,3 +11219,4 @@ PRINT_CURRENTLY_SELECTED_CM_RECORD = Print Currently Selected CM Record
 PRINT_LIST_OF_ALL_CM_RECORDS_IN_THE_CURRENT_QUERY = Print List of all CM Records in the Current Query
 PRINT_ALL_CM_RECORDS_IN_THE_CURRENT_QUERY = Print all CM Records in the Current Query
 PRINT_SELECTED_CM_RECORDS = Print selected CM Records
+UNAUTHORIZED_CM_VOID_ACCESS = You are not authorized to access CM Void
