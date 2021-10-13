@@ -1,4 +1,4 @@
-// LINT_TAG 61C2C5BDBD956120A28A1EAE27FCBC384F2699B69712F83E3E9452D413145A5A
+// LINT_TAG 9FDC6740557054412980CA6C713C6EDB457F6B7AEC0B8480B6AC71F56E3135CF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10867,6 +10867,14 @@ class DataService {
 
     reverseCmRecord(params) {
         return this.doPut('cm/reverseCmRecord', params);
+    }
+
+    getCmTypesForReport(params) {
+        return this.doPut('cm/getCmTypesForReport', params);
+    }
+
+    getCmChangeInfoForReport(params) {
+        return this.doPut('cm/getChangeInfoForReport', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG E3E221C0BB256A12E647D65CD09AB452BE19F631FA84CFF2D5969F1BB7BBFD1C
+// LINT_TAG 32A789EFAB4192A12B9391DA6E682FEB13A57DF9F90E75BCBC391E94B63C4E3B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6022,6 +6022,18 @@ class AppController extends ComponentController {
                     {
                         "menuName": lang.REPORTS,
                         "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmTracking1131'),
+                                        "name":       lang.CM_TRACKING,
+                                        "url":        "app.cmreports.cmtrackingreport",
+                                        "parentName": "app.cmreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmTracking1131 ? this.userData.menuAccessMap.CMfrmCmTracking1131.accessType : "N",
+                                        "module":     "CM"
+                                    }
+                                ]
+                            }
                         ]
                     },
                     {

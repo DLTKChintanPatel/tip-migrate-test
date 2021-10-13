@@ -1,4 +1,4 @@
-// LINT_TAG 5C62D94E59C6B9B93A161174107676C9BC2B2D608BAAA5199220DB417B2CEAE4
+// LINT_TAG DBA0F1B304026FA60EBE89C110D409360C1E115D222E180BA150EEB04F4427F4
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -216,6 +216,7 @@ import preventionControl from './codeMaintenance/preventionControl/preventionCon
 import failureMode from './codeMaintenance/failureMode/failureMode';
 import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
 import changeManagement from './changeManagement/changeManagement';
+import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
 
 import './dataSegmentExport/dataSegmentExport';
@@ -440,6 +441,7 @@ export default angular.module('app.components', [
     changeManagement.name,
     events.name,
     dmViewer.name,
-    dmViewer.name
+    dmViewer.name,
+    cmReports.name
 ])
     .controller('ComponentController', ComponentController);
