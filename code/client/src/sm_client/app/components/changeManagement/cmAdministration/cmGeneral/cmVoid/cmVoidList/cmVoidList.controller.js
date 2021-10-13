@@ -1,4 +1,4 @@
-// LINT_TAG C985E775DE77A22F52A0B45B4F78B1DE896E797EC7906C52593D3168E182A713
+// LINT_TAG BFCC0594D35A38FEAF61F5AFA2277787A48916AF5291E7C145582138B2BFA88
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
@@ -26,7 +26,7 @@ class CmVoidListController extends CmVoidController {
 
         this.sortOptions = null;
         this.filter = null;
-        this.domain.firstCmVoidLoad = true;
+        this.firstCmVoidLoad = true;
 
         let self = this;
         $scope.$on('CM_VOID_CHANGED', function () {
@@ -65,8 +65,8 @@ class CmVoidListController extends CmVoidController {
             $log.info('onContentReady', e);
             superOnContentReady(e);
             if (self.domain.voidGridData.length > 0) {
-                if (self.domain.firstCmVoidLoad) {
-                    self.domain.firstCmVoidLoad = false;
+                if (self.firstCmVoidLoad) {
+                    self.firstCmVoidLoad = false;
                     self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
 
                     if (!angular.equals(self.domain.gridSettings, {})) {
@@ -113,14 +113,16 @@ class CmVoidListController extends CmVoidController {
                 } else {
                     self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(e.data);
                     self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
+                    self.changeSelectedRow();
                 }
             }
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            if (self.domain.currentGridResults.length > 0) {
-                self.changeSelectedRow();
+            if (e.selectedRowsData.length > 0) {
+                self.domain.currentVoidRecord = e.selectedRowsData[0];
+                self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
             } else {
                 self.clearGridSelection();
             }
