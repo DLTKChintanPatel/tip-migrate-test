@@ -17,7 +17,7 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 
 class CmProcessingController extends ChangeManagementController {
     constructor(cmProcessingService, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService, notificationService, cmTypeDomain) {
-        super('cmProcessing', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+        super('cmProcessing', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain);
         this.state = $state;
         this.fromState = $stateParams.fromState;
         this.scope = $scope;
@@ -89,6 +89,10 @@ class CmProcessingController extends ChangeManagementController {
 
         $scope.$on(this.BROADCAST_MESSAGES.SAVE_CM, () => {
             this.saveData();
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.CM_TYPE_RECORD_EDITED, () => {
+            this.updateCmType(this);
         });
 
         this.initializeCmProcessingFields();

@@ -31,7 +31,8 @@
             <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
         </div>
         <div class="pull-right">
-            <button class="btn btn-primary" ng-disabled="vm.isEditingRecord()" ng-hide="!vm.isCurrentRecordLocked()" ng-attr-title="{{vm.getRecordLockStatusMessage()}}"><i class="fa fa-lock fa-lg"></i></button>
+            <!-- <button class="btn btn-primary" ng-disabled="vm.isEditingRecord()" ng-hide="!vm.isCurrentRecordLocked()" ng-attr-title="{{vm.getRecordLockStatusMessage()}}"><i class="fa fa-lock fa-lg"></i></button> -->
+            <button class="btn btn-primary" ng-hide="!vm.isCurrentRecordLocked()" ng-attr-title="{{vm.getRecordLockStatusMessage()}}"><i class="fa fa-lock fa-lg"></i></button>
             <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-hide="vm.isCurrentRecordLocked()"><i class="fa fa-unlock fa-lg"></i></button>
             <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>

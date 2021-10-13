@@ -1,4 +1,4 @@
-// LINT_TAG 38A97FE21B25743337D18B7E5242D4921C9DC64921F9E219A617EFA66524E2CD
+// LINT_TAG BCC861F829C3E75C26EBC43ED7A52153DB50FE8A4E58064984B8BDD1304E44DD
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -16,7 +16,11 @@ class SupplierQueryController extends SupplierMasterController {
         this.supplierQueryService = supplierQueryService;
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.smListGridContainer = 'smListGridContainer';
-        this.smListGenericName = this.enums.SUPPLIER_MASTER_QUERY_GENERIC_NAME;
+        if (this.userData.activateSupplierBySiteCode) {
+            this.smListGenericName = this.enums.SUPPLIER_MASTER_QUERY_GENERIC_NAME_SITE_MANAGED;
+        } else {
+            this.smListGenericName = this.enums.SUPPLIER_MASTER_QUERY_GENERIC_NAME_NON_SITE_MANAGED;
+        }
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.vnumbers = this.userData.suppliers;
         this.firstLoad = true;
@@ -105,7 +109,7 @@ class SupplierQueryController extends SupplierMasterController {
     getListGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0]);
+        gridConfig.columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0], this.userData.activateSupplierBySiteCode);
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -114,10 +118,6 @@ class SupplierQueryController extends SupplierMasterController {
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
-        };
-        gridConfig.customizeColumns = (columns) => {
-            console.log(columns);
-            columns[1].visible = this.userData.activateSupplierBySiteCode;
         };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -803,7 +803,7 @@ class SupplierQueryController extends SupplierMasterController {
 
     buildAdditionalGridColumns() {
         let dataGrid = getGridInstance(this.smListGridContainer);
-        let columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0]);
+        let columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0], this.userData.activateSupplierBySiteCode);
 
         let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.domain.currentGridResults, columns, []);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;

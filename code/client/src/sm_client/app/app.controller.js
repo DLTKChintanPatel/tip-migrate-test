@@ -235,15 +235,17 @@ class AppController extends ComponentController {
                 }
             }
         });
-
         this.waitForUserData = () => {
-            if (typeof (this.dataService.getUser()) == 'object') {
+            if (typeof (this.dataService.getUser()) == 'object' || this.dataService.getUser() === null) {
                 //variable exists, do what you want
-                this.userData = this.dataService.getUser().getUserData();
+                this.userData = this.dataService.getUser() ? this.dataService.getUser().getUserData() : null;
                 this.vari = this.dataService.returnLanguage();
 
                 if (!this.vari) {
                     this.initLanguage($timeout);
+                }
+                if (!this.userData) {
+                    return;
                 }
                 this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
                 this.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
@@ -321,8 +323,10 @@ class AppController extends ComponentController {
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.disableGT = true;
             self.loadGtAllAccessItem = true;
-            self.getUserFavorites();
-            self.updateAssetTypeStockRoom();
+            if (self.dataService.getUser()) {
+                self.getUserFavorites();
+                self.updateAssetTypeStockRoom();
+            }
         });
 
         $scope.$on('UPDATE_LANG', function (event, arg) {
@@ -1665,6 +1669,9 @@ class AppController extends ComponentController {
     }
 
     getUserFavorites() {
+        if (!this.dataService.getUser()) {
+            return;
+        }
         let loginId = this.dataService.getUser().getUserData().loginId;
         let params = {
             "loginId": loginId
@@ -6075,13 +6082,13 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmTaskPlanTemplate1134 ? this.userData.menuAccessMap.CMfrmCmTaskPlanTemplate1134.accessType : "N",
                                         "module":     "CM"
                                     },
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('CMfrmVoidCm1134'),
-                                    //     "name":       lang.VOID_CM,
-                                    //     "url":        "app.apqvoid.apqvoidquery",
-                                    //     "parentName": "app.apqvoid",
-                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmVoidCm1134 ? this.userData.menuAccessMap.CMfrmVoidCm1134.accessType : "N"
-                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmVoidCm1134'),
+                                        "name":       lang.VOID_CM,
+                                        "url":        "app.cmvoid.cmvoidquery",
+                                        "parentName": "app.cmvoid",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmVoidCm1134 ? this.userData.menuAccessMap.CMfrmVoidCm1134.accessType : "N"
+                                    },
 
                                 ]
                             },
@@ -6567,6 +6574,10 @@ class AppController extends ComponentController {
         } else if (this.sfePreventCheckFrom == "changeBu") {
             this.changeBU();
         }
+    }
+
+    loginButtonClick() {
+        window.location.replace("login.html");
     }
 }
 
