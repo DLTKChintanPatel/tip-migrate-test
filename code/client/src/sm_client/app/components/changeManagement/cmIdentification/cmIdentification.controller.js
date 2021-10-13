@@ -1,4 +1,4 @@
-// LINT_TAG C7F3D4F9270796C8A7FC10ADC41849D43DBA8B303AD0F78608F4259EBCBDF516
+// LINT_TAG 1B9AF2369B360FF8C663B9B5014EE44965B37BB6C21DE49F1B8E07AF3E4889A5
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -19,7 +19,7 @@ import lodash from 'lodash';
 
 class ChangeManagementIdentificationController extends ChangeManagementController {
     constructor(cmIdentificationService, dataService, $state, changeManagementDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, cmTypeDomain, changeManagementService, notificationService) {
-        super("cmIdentification", dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+        super("cmIdentification", dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain);
         this.state = $state;
         this.fromState = $stateParams.fromState;
         this.scope = $scope;
@@ -95,6 +95,10 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         $scope.$on(this.BROADCAST_MESSAGES.CM_RECORD_CHANGED, () => {
             this.subscribeForRecordLockNotification();
             this.initializeCmIdentificationFields();
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.CM_TYPE_RECORD_EDITED, () => {
+            this.updateCmType(this);
         });
 
         this.initializeCmIdentificationFields();

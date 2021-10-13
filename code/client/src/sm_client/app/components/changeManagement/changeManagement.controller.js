@@ -1,4 +1,4 @@
-// LINT_TAG 23AD5ECCF29C99E4F5C5C0BF6896450574D807B5A282CFBF7F8C36FAE2896DD8
+// LINT_TAG 9BE59A20B30CA61B09C4FA7B86175DDC6C4490B0CB5D9B2FD2D888F8E60BC416
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -9,7 +9,7 @@ import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reass
 import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 // import { openCmSubscriptionPrompt } from './cmSubscription/cmSubscription.controller';
-// import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 // import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 import { openDmDocumentFindForm } from '../common/dmDocumentFindForm/dmDocumentFindForm.controller';
 import { openMfgPlanFindForm } from '../common/mfgPlanFindForm/mfgPlanFindForm.controller';
@@ -18,7 +18,7 @@ import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/l
 import { openCmSubscriptionPrompt } from './cmSubscription/cmSubscription.controller';
 
 class ChangeManagementController extends ComponentController {
-    constructor ( name, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
+    constructor ( name, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain) {
         super( name, dataService, $state, $q, $scope, changeManagementDomain);
         this.scope = $scope;
         this.vari = this.dataService.returnLanguage();
@@ -29,11 +29,13 @@ class ChangeManagementController extends ComponentController {
         this.notificationService = notificationService;
         this.userData = this.dataService.getUser().getUserData();
         this.timeout = $timeout;
+        this.cmTypeDomain = cmTypeDomain;
         this.BROADCAST_MESSAGES = {
             "CREATE_CM":             'CM_RECORD_CREATE',
             "SAVE_CM":               'CM_RECORD_SAVE',
             "CM_RECORD_CHANGED":     'CM_RECORD_CHANGED',
-            "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY"
+            "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY",
+            "CM_TYPE_RECORD_EDITED": "CM_TYPE_RECORD_EDITED"
         };
         this.domain.userHasEditAccess = this.userData.menuAccessMap.CMfrmCmProcess1130.accessType == 'E';
         this.findFormLoaded = {};
@@ -99,8 +101,7 @@ class ChangeManagementController extends ComponentController {
             (
                 (this.domain.currentTab == "cmProcessing" && this.canProcessCmRecordOnProcessingTab())
                 || (this.domain.currentTab == "cmApproval" && this.getCmRecordToRead().cmStatus == "WA")
-                // ||
-                // (this.domain.currentTab == "cmClosure" && this.canProcessCmRecordOnClosureTab())
+                || (this.domain.currentTab == "cmClosure" && this.canProcessCmRecordOnClosureTab())
             );
     }
 
@@ -109,15 +110,15 @@ class ChangeManagementController extends ComponentController {
             || (this.getCmRecordToRead().cmStatus == "WP" && lodash.get(this, "domain.cmPwadmin.allowProcWp", "F") == "T");
     }
 
-    // canProcessCmRecordOnClosureTab() {
-    //     return (this.getCmRecordToRead().cmStatus == "WCL" && lodash.get(this, "domain.cmPwadmin.allowProcWcl", "F") == "T" && !this.isClsAssignedToUser(this.getCmRecordToRead(), this.domain.getCmType()));
-    // }
+    canProcessCmRecordOnClosureTab() {
+        return (this.getCmRecordToRead().cmStatus == "WCL" && lodash.get(this, "domain.cmPwadmin.allowProcWcl", "F") == "T" ) && !this.isClsAssignedToUser(this.getCmRecordToRead(), this.domain.getCmType());
+    }
 
-    // isClsAssignedToUser(cmRecord, cmType) {
-    //     return (cmType && cmType.restrictCls && cmType.restrictCls == "T" &&
-    //      cmRecord && cmRecord.cmWhoResp &&
-    //      !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, cmRecord.cmWhoResp, this.enums.MODULE_NAME.CM));
-    // }
+    isClsAssignedToUser(cmRecord, cmType) {
+        return (cmType && cmType.restrictCls && cmType.restrictCls == "T" &&
+         cmRecord && cmRecord.cmWhoResp &&
+         !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, cmRecord.cmWhoResp, this.enums.MODULE_NAME.CM));
+    }
 
     saveOrCancelEnabled() {
         return this.isEditingRecord();
@@ -331,9 +332,9 @@ class ChangeManagementController extends ComponentController {
         this.$state.go('app.changemanagement.cmapprovals');
     }
 
-    // navigateToClosure() {
-    //     this.$state.go('app.changemanagement.cmclosure');
-    // }
+    navigateToClosure() {
+        this.$state.go('app.changemanagement.cmclosure');
+    }
 
     showCmTypeModal() {
         angular.element( '#cmTypeSelectId' ).modal( 'show' );
@@ -405,7 +406,6 @@ class ChangeManagementController extends ComponentController {
         });
     }
 
-    //TODO: Refactor
     navigateCmRecord(indexMove) {
         if (this.domain.currentGridResults) {
             if (indexMove == 0) {
@@ -584,6 +584,7 @@ class ChangeManagementController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.scope.$broadcast(this.BROADCAST_MESSAGES.CM_TYPE_RECORD_EDITED);
                 }
             }
         }
@@ -1230,7 +1231,10 @@ class ChangeManagementController extends ComponentController {
         switch ( eventType ) {
             case "stateChange":
                 if (event) {
-                    if (!this.isFromUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate()) {
+                    let typeRecordEdited = this.isFromUIConfig && this.cmTypeDomain.recordEdited;
+                    let processRecordEdited = !this.isFromUIConfig && (this.isEditingRecord() || this.domain.processingGridDataEdited)
+                        && !this.isGoingToIdentificationToCreate();
+                    if (typeRecordEdited || processRecordEdited) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -1290,6 +1294,21 @@ class ChangeManagementController extends ComponentController {
                     };
                 }
                 break;
+            case "WA":
+                if (!this.isNullOrEmpty(cmType.loginApprWclAssignee)) {
+                    reassignInfo = {
+                        ...reassignInfo,
+                        "reassignCmRecord":    true,
+                        "reassignTo":          cmType.loginApprWclAssignee,
+                        "reassignToCcLoginId": cmType.loginApprWclCcEmail
+                    };
+                } else {
+                    reassignInfo = {
+                        ...reassignInfo,
+                        "reassignCmRecord": false
+                    };
+                }
+                break;
             default:
                 break;
         }
@@ -1316,7 +1335,11 @@ class ChangeManagementController extends ComponentController {
                     this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
                     openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
                 } else if (data.message) {
-                    this.showWarningMessage(data.message);
+                    let message = data.message;
+                    if (data.message == "THE_CM_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_CM_RECORD") {
+                        message = this.getVariMessage(message).replace("%1%", this.domain.getCmRecord().caNum);
+                    }
+                    this.showWarningMessage(message);
                 } else {
                     this.saveDataCompleted(data.cmData, data.cmListRow, false);
                     this.scope.$broadcast( this.BROADCAST_MESSAGES.CM_RECORD_CHANGED );
@@ -1338,7 +1361,7 @@ class ChangeManagementController extends ComponentController {
         if (this.getCmRecordToRead().cmStatus == "WA") {
             this.navigateToApproval();
         } else if (this.getCmRecordToRead().cmStatus == "WCL") {
-            // this.navigateToClosure();
+            this.navigateToClosure();
         }
     }
 
@@ -1581,190 +1604,197 @@ class ChangeManagementController extends ComponentController {
         return ( !thisScope.objectIsEmpty( screen ) && screen.accessType != 'N' );
     }
 
-    // allowReverse() {
-    //     let row = this.domain.getCmRecord();
-    //     if (!row) {
-    //         return false;
-    //     }
-    //     if (this.domain.currentRecordLockedByOther) {
-    //         return false;
-    //     }
-    //     if (row.cmStatus === 'NEW' || row.cmStatus === 'VD') {
-    //         return false;
-    //     }
-    //     if ((this.domain.cmPwadmin.alwRvrsRvsCls !== 'T' || (this.domain.getCmType() && this.domain.getCmType().alwRvrsFromCls !== 'T')) && row.cmStatus === 'CLS') {
-    //         return false;
-    //     }
-    //     let tabList = [ 'list', 'actionhistory', 'closure', 'approvals', 'processing' ];
+    allowReverse() {
+        let row = this.domain.getCmRecord();
+        if (!row) {
+            return false;
+        }
+        if (this.domain.currentRecordLockedByOther) {
+            return false;
+        }
+        if (row.cmStatus === 'NEW' || row.cmStatus === 'VD') {
+            return false;
+        }
 
-    //     if (this.domain.cmPwadmin.alwRvrsRvsOther === 'T' && row.cmStatus === 'WCL' && !this.checkCurrentPage(tabList.splice(0, 3))) {
-    //         return true;
-    //     }
-    //     if (this.domain.cmPwadmin.alwRvrsRvsOther === 'T' && row.cmStatus === 'WA' && !this.checkCurrentPage(tabList.splice(0, 4))) {
-    //         return true;
-    //     }
-    //     if (this.domain.cmPwadmin.alwRvrsRvsOther === 'T' && row.cmStatus === 'WP'  && !this.checkCurrentPage(tabList)) {
-    //         return true;
-    //     }
-    //     if ( this.domain.cmPwadmin.alwRvrsRvsCls === 'T' && row.cmStatus === 'CLS' &&
-    //             !this.checkCurrentPage(tabList.splice(0, 2)) &&
-    //             this.domain.getCmType() && this.domain.getCmType().alwRvrsFromCls === 'T' ) {
-    //         return true;
-    //     }
-    //     return false;
-    // }
+        let cmType = this.domain.getCmType();
+        if ((this.domain.cmPwadmin.alwReverseRevisionClose !== 'T' || lodash.get(cmType, "alwRvrsFromCls", 'F') !== 'T') && row.cmStatus === 'CLS') {
+            return false;
+        }
 
-    // checkCurrentPage(list) {
-    //     let response = false;
-    //     list.forEach(pageName => {
-    //         if (this.$state.current.name.includes(pageName)) {
-    //             response = true;
-    //         }
-    //     });
-    //     return response;
-    // }
+        let tabList = [ 'list', 'actionhistory', 'closure', 'approvals', 'processing' ];
+        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WCL' && !this.checkCurrentPage(tabList.splice(0, 3))) {
+            return true;
+        }
+        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WA' && !this.checkCurrentPage(tabList.splice(0, 4))) {
+            return true;
+        }
+        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WP'  && !this.checkCurrentPage(tabList)) {
+            return true;
+        }
+        if ( this.domain.cmPwadmin.alwReverseRevisionClose === 'T' && row.cmStatus === 'CLS' &&
+                !this.checkCurrentPage(tabList.splice(0, 2)) && lodash.get(cmType, "alwRvrsFromCls", 'F') === 'T' ) {
+            return true;
+        }
+        return false;
+    }
 
-    // reverseClicked () {
-    //     if (this.isEditingRecord()) {
-    //         this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
-    //         return;
-    //     }
-    //     this.documentReversalCmStatus = this.targetCmStatusForPage();
-    //     if (this.documentReversalCmStatus) {
-    //         this.documentReversalComment = "";
-    //         this.documentReversalAskComments = this.domain.getCmType() && this.domain.getCmType().rvrsCmntPrmpt === 'T';
-    //         angular.element('#documentReversalMess').modal('show');
-    //     }
-    // }
+    checkCurrentPage(list) {
+        let response = false;
+        list.forEach(pageName => {
+            if (this.$state.current.name.includes(pageName)) {
+                response = true;
+            }
+        });
+        return response;
+    }
 
-    // documentReversalClickRestore () {
-    //     this.documentReversalComment = "";
-    // }
+    reverseClicked() {
+        if (this.isEditingRecord()) {
+            this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        this.documentReversalCmStatus = this.targetCmStatusForPage();
+        if (this.documentReversalCmStatus) {
+            this.documentReversalComment = "";
+            this.documentReversalAskComments = this.domain.getCmType() && this.domain.getCmType().rvrsCmntPrmpt === 'T';
+            angular.element('#documentReversalMess').modal('show');
+        }
+    }
 
-    // documentReversalClickOk () {
-    //     if (this.domain.getCmType() && this.domain.getCmType().rvrsCmntPrmpt === 'T'
-    //             && this.domain.getCmType().forceReverseComment === 'T' && this.documentReversalComment.trim() === '') {
-    //         this.showMessageBox("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-    //             setTimeout(() => {
-    //                 this.reverseCommentEditorInstance.focus();
-    //             }, 0);
-    //         });
-    //         return;
-    //     }
-    //     angular.element('#documentReversalMess').modal('hide');
-    //     this.reverseCmRecord();
-    // }
+    documentReversalClickRestore() {
+        this.documentReversalComment = "";
+    }
 
-    // getEditorConfigDocRev() {
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = 300;
-    //     editorConfig.readOnly = 'false';
-    //     editorConfig.bindingOptions = {
-    //         "value":    'vm.documentReversalComment',
-    //         "readOnly": 'false',
-    //         "disabled": 'false'
-    //     };
-    //     editorConfig.onInitialized = (e) => {
-    //         this.reverseCommentEditorInstance = e.component;
-    //     };
-    //     return editorConfig;
-    // }
+    documentReversalClickOk() {
+        if (this.domain.getCmType() && this.domain.getCmType().rvrsCmntPrmpt === 'T'
+            && this.domain.getCmType().forceReverseComment === 'T' && this.documentReversalComment.trim() === '') {
+            this.showMessageBox("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                setTimeout(() => {
+                    this.reverseCommentEditorInstance.focus();
+                }, 0);
+            });
+            return;
+        }
+        angular.element('#documentReversalMess').modal('hide');
+        this.reverseCmRecord();
+    }
 
-    // targetCmStatusForPage () {
-    //     if ( this.checkCurrentPage([ 'identification' ]) ) {
-    //         return 'NEW';
-    //     } else if ( this.checkCurrentPage([ 'processing' ]) ) {
-    //         return 'WP';
-    //     } else if ( this.checkCurrentPage([ 'approvals' ]) ) {
-    //         return 'WA';
-    //     } else if ( this.checkCurrentPage([ 'closure' ]) ) {
-    //         return 'WCL';
-    //     } else {
-    //         return null;
-    //     }
-    // }
+    getEditorConfigDocRev() {
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 300;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.documentReversalComment',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        editorConfig.onInitialized = (e) => {
+            this.reverseCommentEditorInstance = e.component;
+        };
+        return editorConfig;
+    }
 
-    // reverseCmRecord() {
-    //     let params = {
-    //         "cmsn":           this.domain.selectedCmListRow.cmsn,
-    //         "businessUnit":    this.domain.selectedCmListRow.businessUnit ? this.domain.selectedCmListRow.businessUnit : this.userData.businessUnit,
-    //         "reverseToStatus": this.documentReversalCmStatus,
-    //         "comments":        this.documentReversalComment,
-    //         "conditions":      this.getListQueryConditions()
-    //     };
-    //     this.changeManagementService.reverseCmRecord(params).then( data => {
-    //         if ( data.message ) {
-    //             this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //         } else {
-    //             this.saveDataCompleted(data.cmData, data.cmListRow, false);
-    //             this.scope.$broadcast( this.BROADCAST_MESSAGES.CM_RECORD_CHANGED );
-    //         }
-    //     } );
-    // }
+    targetCmStatusForPage() {
+        if (this.checkCurrentPage([ 'identification' ])) {
+            return 'NEW';
+        } else if (this.checkCurrentPage([ 'processing' ])) {
+            return 'WP';
+        } else if (this.checkCurrentPage([ 'approvals' ])) {
+            return 'WA';
+        } else if (this.checkCurrentPage([ 'closure' ])) {
+            return 'WCL';
+        } else {
+            return null;
+        }
+    }
 
-    // canReassign() {
-    //     return (
-    //         this.domain.cmPwadmin && this.domain.cmPwadmin.alwReassign == 'T' &&
-    //         this.domain.selectedCmListRow && this.domain.selectedCmListRow.cmsn > 0 &&
-    //         !this.isEditingRecord() && this.isReassignAuthorOnly()
-    //     );
-    // }
+    reverseCmRecord() {
+        let params = {
+            "cmsn":         this.domain.selectedCmListRow.cmsn,
+            "businessUnit": this.domain.selectedCmListRow.businessUnit
+                ? this.domain.selectedCmListRow.businessUnit
+                : this.userData.businessUnit,
+            "reverseToStatus": this.documentReversalCmStatus,
+            "comments":        this.documentReversalComment,
+            "conditions":      this.getListQueryConditions()
+        };
+        this.changeManagementService.reverseCmRecord(params).then( data => {
+            if ( data.message ) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.saveDataCompleted(data.cmData, data.cmListRow, false);
+                this.scope.$broadcast( this.BROADCAST_MESSAGES.CM_RECORD_CHANGED );
+            }
+        } );
+    }
 
-    // isReassignAuthorOnly() {
-    //     return (
-    //         this.domain.getCmType() && this.domain.getCmType().limitReassignToAuthor && ( this.domain.getCmType().limitReassignToAuthor != "T" ||
-    //          (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getCmRecord().cmInspector, this.enums.MODULE_NAME.CM)) )
-    //     );
-    // }
+    canReassign() {
+        return (
+            this.domain.cmPwadmin && this.domain.cmPwadmin.alwReassign == 'T' &&
+            this.domain.selectedCmListRow && this.domain.selectedCmListRow.cmsn > 0 &&
+            !this.isEditingRecord() && this.isReassignAuthorOnly()
+        );
+    }
 
-    // reassignCmPrompt() {
-    //     let cmRecord = this.domain.getCmRecord();
-    //     let cmType = angular.copy(this.domain.cmData.cmType);
-    //     if (!this.isNullOrEmpty(cmRecord.cmsn)) {
-    //         this.lockCm(cmRecord.cmsn).then(() => {
-    //             if (this.getRecordLockedInCurrentSession() == cmRecord.cmsn) {
-    //                 setTimeout(() => {
-    //                     angular.element('#reassignModel').modal('show');
-    //                     openReassignModal(cmType, this, "CM", this.domain.cmPwadmin.allowReassignEmailCc == 'T');
-    //                 }, 0);
-    //             }
-    //         });
-    //     }
-    // }
+    isReassignAuthorOnly() {
+        return (
+            this.domain.getCmType() &&
+            this.domain.getCmType().limitReassignToAuthor &&
+            (
+                this.domain.getCmType().limitReassignToAuthor != "T" ||
+                this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getCmRecord().cmInspector, this.enums.MODULE_NAME.CM)
+            )
+        );
+    }
 
-    // reassignCm(newWhoResp, reassignComntText, ccLoginId) {
-    //     let cmRecord = this.domain.getCmRecord();
-    //     if (!this.isNullOrEmpty(cmRecord.cmsn)) {
-    //         let params = {
-    //             "cmsn":               cmRecord.cmsn,
-    //             "businessUnit":        cmRecord.businessUnit,
-    //             "newCmWhoResp":       newWhoResp,
-    //             "ccLoginId":           ccLoginId ? ccLoginId : "",
-    //             "reassignCommentText": reassignComntText ? reassignComntText : null,
-    //             "conditions":          this.getListQueryConditions()
-    //         };
-    //         this.changeManagementService.reassignCmRecord(params).then(data => {
-    //             if (data.message) {
-    //                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //             } else if (data.cmData) {
-    //                 let message = this.vari[0].CM_REASSIGNED_TO + " " + data.cmData.cmRecord.cmWhoResp;
-    //                 this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //                 this.domain.setCmData(data.cmData);
-    //                 this.domain.setSelectedListRow(data.cmData.cmRecord);
-    //                 this.domain.currentGridResults[this.domain.currentCmRecordIndex] = data.cmData.cmRecord;
-    //                 this.domain.setHeaderInfo(data.cmData.cmRecord);
-    //                 this.scope.$broadcast( this.BROADCAST_MESSAGES.CM_RECORD_CHANGED );
-    //             }
-    //             this.cancelReassignModal();
-    //         });
-    //     } else {
-    //         this.cancelReassignModal();
-    //     }
-    // }
+    reassignCmPrompt() {
+        let cmRecord = this.domain.getCmRecord();
+        let cmType = angular.copy(this.domain.cmData.cmType);
+        if (!this.isNullOrEmpty(cmRecord.cmsn)) {
+            this.lockCm(cmRecord.cmsn).then(() => {
+                if (this.getRecordLockedInCurrentSession() == cmRecord.cmsn) {
+                    this.timeout(() => {
+                        angular.element('#reassignModel').modal('show');
+                        openReassignModal(cmType, this, "CM");
+                    }, 0);
+                }
+            });
+        }
+    }
 
-    // cancelReassignModal() {
-    //     this.unlockCm(this.domain.cmData.cmRecord.cmsn);
-    // }
+    reassignCm(newWhoResp, reassignComntText, ccLoginId) {
+        let cmRecord = this.domain.getCmRecord();
+        if (!this.isNullOrEmpty(cmRecord.cmsn)) {
+            let params = {
+                "cmsn":                cmRecord.cmsn,
+                "businessUnit":        cmRecord.businessUnit,
+                "newCmWhoResp":        newWhoResp,
+                "ccLoginId":           ccLoginId ? ccLoginId : "",
+                "reassignCommentText": reassignComntText ? reassignComntText : null,
+                "conditions":          this.getListQueryConditions()
+            };
+            this.changeManagementService.reassignCmRecord(params).then(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.cmData) {
+                    let message = this.vari[0].CM_REASSIGNED_TO + " " + data.cmData.cmRecord.cmWhoResp;
+                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.domain.setCmData(data.cmData);
+                    this.domain.setSelectedListRow(data.cmData.cmRecord);
+                    this.domain.currentGridResults[this.domain.currentCmRecordIndex] = data.cmData.cmRecord;
+                    this.domain.setHeaderInfo(data.cmData.cmRecord);
+                    this.scope.$broadcast(this.BROADCAST_MESSAGES.CM_RECORD_CHANGED);
+                }
+                this.cancelReassignModal();
+            });
+        } else {
+            this.cancelReassignModal();
+        }
+    }
+
+    cancelReassignModal() {
+        this.unlockCm(this.domain.getCmRecord().cmsn);
+    }
 
     // updateTaskPlanData () {
     //     let params = {
