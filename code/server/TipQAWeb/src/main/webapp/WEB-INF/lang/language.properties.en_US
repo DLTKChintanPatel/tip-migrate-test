@@ -11215,3 +11215,6 @@ CM_TYPE_CODE = CM Type Code
 CM_TYPE_VOID_STATUS_WARN = This CM Type does not allow you to void a record when the status = '%1%'
 CHANGE_MANAGEMENT_RECORD = Change Management Record
 UNAUTHORIZED_CM_VOID_ACCESS = You are not authorized to access CM Void
+CM_ASSIGNED = CM Assigned
+CM_APPR = CM Approval
+CM_TASKS = CM Tasks
