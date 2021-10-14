@@ -1,4 +1,4 @@
-// LINT_TAG 76295379E110779055FE24E68A32756916D570554D4D8A91BD523B89C57366ED
+// LINT_TAG 941BA80817B28D831EFA85AFA99E3190E9D6C764B97870BBEAF39340DF5F0C04
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -57,7 +57,7 @@ public class AcIdsDAO extends BaseDAO {
         return acIds;
     }
     
-    public AcIds getAcIds(String personnelId, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs, String loginid, String loginAlias) throws Exception {
+    public AcIds getAcIds(AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs, String loginid, String loginAlias) throws Exception {
         AcIds acIds = new AcIds();
         Session session = null;
         try{
@@ -86,7 +86,6 @@ public class AcIdsDAO extends BaseDAO {
 
             // First look for matching loginId if none exist look to loginAlias
             if(acIds == null || isNull(acIds)) {
-                session = sessionFactory.openSession();
                 sql = new StringBuilder(1024);
                 sql.append("Select\n" +
                         " *\n" +
