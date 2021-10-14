@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 10/08/2021
+       date: 10/13/2021
    versions: 10.0.0.16
       issue: TWJ-5830
        desc: New CM Processing Relation Table CM_ENG_CHNG_REQ_REL
@@ -14,7 +14,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o211008a';
+  filename := 'o211013b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

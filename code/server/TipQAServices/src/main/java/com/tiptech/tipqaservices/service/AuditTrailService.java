@@ -1,4 +1,4 @@
-// LINT_TAG 3D938F8EBA118206EECC40B65D3BEA4B568781841F59DD459ECE6367B283E906
+// LINT_TAG 622F87D66F4FE5D898D443703ABC6246E28DB10ECBF38E6599D8906616721AEC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -48,6 +48,8 @@ import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.RiResultAudit;
 import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
+import com.tiptech.tipqadatamodel.domain.RskRecordHist;
+import com.tiptech.tipqadatamodel.domain.RskTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -249,6 +251,10 @@ public class AuditTrailService {
 
         if ("APQ".equals(moduleName)) {
             return getApqAuditTrailRecords(moduleParam, businessUnit);
+        }
+
+        if ("RSK".equals(moduleName)) {
+            return getRskAuditTrailRecords(moduleParam, businessUnit);
         }
 
         if ("FME".equals(moduleName)) {
@@ -478,6 +484,148 @@ public class AuditTrailService {
             case "TASK_PLANNING":
                 memoAttachDTO.add(new AuditTrailMemoAttachDTO("TASK_PLAN_COMMENTS", "taskPlanMtsn", "attachGrpTaskPlan"));
                 memoAttachDTO.add(new AuditTrailMemoAttachDTO("RESULTS", "resultMtsn", "attachGrpResult"));
+                break;
+            default:
+                break;
+        }
+        return memoAttachDTO;
+    }
+
+    public AuditTrailResponseDTO getRskAuditTrailRecords(String rsksn, String businessUnit) throws Exception {
+        AuditTrailResponseDTO response = new AuditTrailResponseDTO();
+        String[] tableNames = {"FAILURE_MODE_EFFECTS", "PROCESSING", "TASK_PLANNING", "CLOSURE"};
+        List<AuditTrailRecordDTO> records = new ArrayList<>();
+        Map<String, List<AuditTrailColumnDTO>> rskAuditTrailColumns = getRskAuditTrailColumns();
+        List<Object> rskRecordHist = null;
+        for (String tableName : tableNames) {
+            AuditTrailRecordDTO auditTrailRecord = new AuditTrailRecordDTO();
+            auditTrailRecord.setTableName(tableName);
+            auditTrailRecord.setColumnNames(rskAuditTrailColumns.get(tableName));
+            if(tableName == "TASK_PLANNING") {
+                auditTrailRecord.setRowData(getRskAuditTrailRowData(tableName, rsksn, businessUnit));
+            } else {
+                if(rskRecordHist == null) {
+                    rskRecordHist = getRskAuditTrailRowData(tableName, rsksn, businessUnit);
+                }
+                auditTrailRecord.setRowData(rskRecordHist);
+            }
+
+            auditTrailRecord.setMemoAttachments(getRskAuditTrailMemoAttachment(tableName));
+            records.add(auditTrailRecord);
+        }
+        response.setAuditTrailRecords(records);
+        return response;
+    }
+
+    private Map<String, List<AuditTrailColumnDTO>> getRskAuditTrailColumns() {
+        Map<String, List<AuditTrailColumnDTO>> columnResponse = new HashMap<>();
+        List<Field> allFields;
+        List<String> processingColumns = Arrays.asList(
+                "rsksn",
+                "dueDate",
+                "rskExtension",
+                "scheduleStatus",
+                "category",
+                "owner",
+                "processingMtsn",
+                "processingAttachGrp",
+                "isProcessingTextRevised",
+                "isProcessingAttachRevised",
+                "taskPlanComplete",
+                "whoModified",
+                "dateModified"
+        );
+        List<String> closureColumns = Arrays.asList(
+                "rsksn",
+                "rskDocumentCompleted",
+                "closureMtsn",
+                "closureAttachmentGrp",
+                "isClosureTextRevised",
+                "isClosureAttachmentRevised",
+                "whoModified",
+                "dateModified"
+        );
+        List<String> commonColumns = Arrays.asList(
+                "rsksn",
+                "whoModified",
+                "dateModified"
+        );
+
+        allFields = getAllFields(new ArrayList(), RskRecordHist.class);
+        List<AuditTrailColumnDTO> columnDtos = allFields.stream().
+                filter(item -> (((!processingColumns.contains(item.getName()) && !closureColumns.contains(item.getName()))
+                        || commonColumns.contains(item.getName())) && !item.getName().toUpperCase().endsWith("PK"))).
+                map(column -> {
+                    AuditTrailColumnDTO auditTrailColumn = new AuditTrailColumnDTO();
+                    auditTrailColumn.setDataField(column.getName());
+                    return auditTrailColumn;
+                }).
+                collect(Collectors.toList());
+        columnResponse.put("FAILURE_MODE_EFFECTS", columnDtos);
+
+        columnDtos = processingColumns.stream().
+                map(column -> {
+                    AuditTrailColumnDTO auditTrailColumn = new AuditTrailColumnDTO();
+                    auditTrailColumn.setDataField(column);
+                    return auditTrailColumn;
+                }).
+                collect(Collectors.toList());
+        columnResponse.put("PROCESSING", columnDtos);
+
+        columnDtos = closureColumns.stream().
+                map(column -> {
+                    AuditTrailColumnDTO auditTrailColumn = new AuditTrailColumnDTO();
+                    auditTrailColumn.setDataField(column);
+                    return auditTrailColumn;
+                }).
+                collect(Collectors.toList());
+        columnResponse.put("CLOSURE", columnDtos);
+
+        allFields = getAllFields(new ArrayList(), RskTaskPlanHist.class);
+        columnDtos = allFields.stream().
+                filter(item -> (!item.getName().toUpperCase().endsWith("PK"))).
+                map(column -> {
+                    AuditTrailColumnDTO auditTrailColumn = new AuditTrailColumnDTO();
+                    auditTrailColumn.setDataField(column.getName());
+                    return auditTrailColumn;
+                }).
+                collect(Collectors.toList());
+        columnResponse.put("TASK_PLANNING", columnDtos);
+
+        return columnResponse;
+    }
+
+    private List<Object> getRskAuditTrailRowData(String tableName, String rsksn, String businessUnit) throws Exception {
+        List<Object> rowData = null;
+        Map<String, Object> criteria = new HashMap<>();
+        criteria.put("rsksn", Long.parseLong(rsksn));
+        switch (tableName) {
+            case "FAILURE_MODE_EFFECTS":
+            case "PROCESSING":
+            case "CLOSURE":
+                rowData = auditTrailDao.getAuditTrail((Class)RskRecordHist.class, criteria, businessUnit);
+                break;
+            case "TASK_PLANNING":
+                rowData = auditTrailDao.getAuditTrail((Class)RskTaskPlanHist.class, criteria, businessUnit);
+                break;
+            default:
+                break;
+        }
+        return rowData;
+    }
+
+    private List<AuditTrailMemoAttachDTO> getRskAuditTrailMemoAttachment(String tableName) {
+        List<AuditTrailMemoAttachDTO> memoAttachDTO = new ArrayList<>();
+        switch (tableName) {
+            case "FAILURE_MODE_EFFECTS":
+                memoAttachDTO.add(new AuditTrailMemoAttachDTO("APPROVALS_COMMENTS", "approvalMtsn", "attachGrpAppr"));
+                break;
+            case "PROCESSING":
+                memoAttachDTO.add(new AuditTrailMemoAttachDTO("PROCESSING_COMMENTS", "processingMtsn", "processingAttachGrp"));
+                memoAttachDTO.add(new AuditTrailMemoAttachDTO("RISK_ASSESSMENT_COMMENTS", "riskMtsn", "riskAttachmentGrp"));
+                break;
+            case "CLOSURE":
+                memoAttachDTO.add(new AuditTrailMemoAttachDTO("CLOSURE_COMMENTS", "closureMtsn", "closureAttachmentGrp"));
                 break;
             default:
                 break;
