@@ -1,4 +1,4 @@
-// LINT_TAG D0FFC830CB178F4754218E0DA9CD0A35965D4199747BBD32C604A78928E8C28E
+// LINT_TAG 64EBD5424A024B990EFFD5D78E92BE98463A1069B84B35A6F24D03D087D6FFB3
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -2943,7 +2943,7 @@ class CharManagementFormViewController extends CharManagementController {
 
     updateBubbleCritRecordList(bubble, critRecordList) {
         bubble.critRecordList = JSON.stringify(critRecordList);
-        let updatedIndex = this.getBubbleIndex(this.currentBubbleId, this.domain.updatedBubbleList);
+        let updatedIndex = this.getBubbleIndex(bubble.bubbleNo, this.domain.updatedBubbleList);
         if (updatedIndex > -1) {
             this.domain.updatedBubbleList[updatedIndex] = lodash.cloneDeep(bubble);
         } else {
