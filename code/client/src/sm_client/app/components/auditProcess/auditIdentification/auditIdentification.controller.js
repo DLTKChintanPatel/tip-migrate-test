@@ -1,4 +1,4 @@
-// LINT_TAG 6CFFA2724B52F0DFE2F5CEF3282192B5061B47CA25B8A3C164C5E7F019E0993A
+// LINT_TAG B3105305276EC69E852EE0A94652DD6F3C652C2A35AF4E8AC2AA5BDFB8C7CEBD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -157,6 +157,7 @@ class AuditIdentificationController extends AuditProcessController {
             self.domain.setAmType(self.amTypeDomain.currentSelectedRecord);
             self.domain.setAuditIdentificationParams(self.amTypeDomain.currentSelectedRecord);
             self.setIsStatusViewOnly(true);
+            self.activate(self);
             self.loadUILayout(self.domain.getAmType().auditTypeCode, self.domain.getAmType().typeRev);
         });
 
@@ -1233,6 +1234,11 @@ class AuditIdentificationController extends AuditProcessController {
                 "helpdoc_key":             "SEQUENCE_NUMBER"
             },
         ];
+        if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration || (this.amTypeDomain && this.amTypeDomain.isScreenReadOnly)) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.criticalView);
+            this.disableValidationIcons(this.standardView);
+        }
     }
 
     loadAuditIdentificationData(auditParams) {
@@ -2793,25 +2799,27 @@ class AuditIdentificationController extends AuditProcessController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateAmType(scope) {
         let self = scope;
-        self.updateCustomElementValidations(self);
-        self.amTypeDomain.currentSelectedRecord.forceSummary = self.lookUpUIElementById["1"].forceRequired ? "T" : "F";
-        self.amTypeDomain.currentSelectedRecord.supplierValidate = self.lookUpUIElementById["4"].validationType;
-        self.lookUpUIElementById["6"].forceRequired = true;
-        self.amTypeDomain.currentSelectedRecord.lockSiteCode = self.lookUpUIElementById["5"].isLocked ? "T" : "F";
-        self.amTypeDomain.currentSelectedRecord.siteCodeValidate = self.lookUpUIElementById["5"].validationType;
-        self.amTypeDomain.currentSelectedRecord.lockDateCompleted = self.lookUpUIElementById["8"].isLocked ? "T" : "F";
-        self.amTypeDomain.currentSelectedRecord.locationValidate = self.lookUpUIElementById["10"].validationType;
-        self.amTypeDomain.currentSelectedRecord.lockFactoryFld = self.lookUpUIElementById["11"].isLocked ? "T" : "F";
-        self.amTypeDomain.currentSelectedRecord.factoryValidate = self.lookUpUIElementById["11"].validationType;
-        self.amTypeDomain.currentSelectedRecord.programValidate = self.lookUpUIElementById["12"].validationType;
-        self.amTypeDomain.currentSelectedRecord.lockProjectFld = self.lookUpUIElementById["15"].isLocked ? "T" : "F";
-        self.amTypeDomain.currentSelectedRecord.projectValidate = self.lookUpUIElementById["15"].validationType;
-        self.amTypeDomain.currentSelectedRecord.fracasValidate = self.lookUpUIElementById["16"].validationType;
-        self.amTypeDomain.currentSelectedRecord.customerValidate = self.lookUpUIElementById["20"].validationType;
+        if (self.amTypeDomain && !self.amTypeDomain.isScreenReadOnly) {
+            self.updateCustomElementValidations(self);
+            self.amTypeDomain.currentSelectedRecord.forceSummary = self.lookUpUIElementById["1"].forceRequired ? "T" : "F";
+            self.amTypeDomain.currentSelectedRecord.supplierValidate = self.lookUpUIElementById["4"].validationType;
+            self.lookUpUIElementById["6"].forceRequired = true;
+            self.amTypeDomain.currentSelectedRecord.lockSiteCode = self.lookUpUIElementById["5"].isLocked ? "T" : "F";
+            self.amTypeDomain.currentSelectedRecord.siteCodeValidate = self.lookUpUIElementById["5"].validationType;
+            self.amTypeDomain.currentSelectedRecord.lockDateCompleted = self.lookUpUIElementById["8"].isLocked ? "T" : "F";
+            self.amTypeDomain.currentSelectedRecord.locationValidate = self.lookUpUIElementById["10"].validationType;
+            self.amTypeDomain.currentSelectedRecord.lockFactoryFld = self.lookUpUIElementById["11"].isLocked ? "T" : "F";
+            self.amTypeDomain.currentSelectedRecord.factoryValidate = self.lookUpUIElementById["11"].validationType;
+            self.amTypeDomain.currentSelectedRecord.programValidate = self.lookUpUIElementById["12"].validationType;
+            self.amTypeDomain.currentSelectedRecord.lockProjectFld = self.lookUpUIElementById["15"].isLocked ? "T" : "F";
+            self.amTypeDomain.currentSelectedRecord.projectValidate = self.lookUpUIElementById["15"].validationType;
+            self.amTypeDomain.currentSelectedRecord.fracasValidate = self.lookUpUIElementById["16"].validationType;
+            self.amTypeDomain.currentSelectedRecord.customerValidate = self.lookUpUIElementById["20"].validationType;
 
-        //set auditType record to edited
-        self.amTypeDomain.recordEdited = true;
-        self.amTypeDomain.saveDataDisable = false;
+            //set auditType record to edited
+            self.amTypeDomain.recordEdited = true;
+            self.amTypeDomain.saveDataDisable = false;
+        }
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */

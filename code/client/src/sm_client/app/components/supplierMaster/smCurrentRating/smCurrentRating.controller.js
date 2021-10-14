@@ -1,4 +1,4 @@
-// LINT_TAG AFACAC53C706316B444AF26E8300F857CC22D1FDB99AEC6BD2CA8B1293BD877C
+// LINT_TAG AED44D1EA4CA50ABAD8FEF2FC96F52CCB2D5D20F49F396E369FD8A341B78B4DB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -599,7 +599,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                         "siteCode":     this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
                         "businessUnit": this.domain.supplierBusinessUnit
                     };
-                    this.loadCustomElementsData(params1);
+                    this.loadCustomElementsData(params1, true);
                 }
                 // this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
@@ -795,7 +795,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                         "supplier": this.domain.currentSupplierNumber,
                         "siteCode": this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
                     };
-                    this.saveCustomElementsData(params1).then(() => {
+                    this.saveCustomElementsData(params1, true).then(() => {
                         this.loadCurrentRatings();
                         this.domain.dataEdited = false;
                         // this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);

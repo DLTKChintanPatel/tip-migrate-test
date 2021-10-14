@@ -1,4 +1,4 @@
-// LINT_TAG 97784B2DE2D489BB21EC6E61749C2BD48A658C001D6460E94C95865301B9298A
+// LINT_TAG F4ADA0FB55D27B28B188111B1A9603131781B82A2D3AC04207AD284EE300146C
 'use strict';
 import $log from 'hlog';
 
@@ -22,6 +22,8 @@ class MotdDomain {
         this.assetTypeStockRoomList = [];
         this.gtAccessList = [];
         this.hideCheckAllBtn = false;
+        this.booleanFields = this.getBooleanFields();
+        this.booleanExtFields = this.getBooleanExtFields();
     }
 
     clear () {
@@ -34,6 +36,38 @@ class MotdDomain {
 
     getStockRoomDetailDescription(gtAccess) {
         return gtAccess.gtype + " " + gtAccess.stockRoom + " - " + (gtAccess.gtTypeDesc != null ? gtAccess.gtTypeDesc : "");
+    }
+
+    getBooleanFields() {
+        return [
+            "readEveryLogin",
+            "appliesToAc",
+            "appliesToCa",
+            "appliesToGt",
+            "appliesToIp",
+            "appliesToNc",
+            "appliesToRi",
+            "appliesToSn",
+            "appliesToSpc",
+            "appliesToSr",
+            "appliesToAm",
+            "appliesToCh",
+            "appliesToTm",
+            "appliesToDm",
+            "appliesToDmv",
+            "appliesToSpr",
+            "appliesToSfe",
+            "dmvUnrestricted",
+        ];
+    }
+
+    getBooleanExtFields() {
+        return [
+            "appliesToApq",
+            "appliesToRsk",
+            "appliesToFme",
+            "appliesToCm",
+        ];
     }
 
     static factory () {

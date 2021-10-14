@@ -92,6 +92,10 @@ class ChangeManagementService {
         return this.dataService.processToNextCMStatus(params).then(result => result.data);
     }
 
+    reverseCmRecord(params) {
+        return this.dataService.reverseCmRecord(params).then(result => result.data);
+    }
+
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new ChangeManagementService( dataService );
