@@ -400,7 +400,7 @@
             </column>
         </property>
         <property name="cmNum" type="string">
-            <column name="CM_NUM" length="10">
+            <column name="CM_NUM" length="12">
                 <comment>Associated CM number </comment>
             </column>
         </property>
