@@ -54,7 +54,6 @@ public class MotdQueryRequestDTO extends BaseRequestDTO {
     private String appliesToApq;
     private String appliesToRsk;
     private String appliesToFme;
-    private String appliesToCm;
 
     public long getGMotdPk() {
         return GMotdPk;
@@ -286,13 +285,5 @@ public class MotdQueryRequestDTO extends BaseRequestDTO {
 
     public void setAppliesToFme(String appliesToFme) {
         this.appliesToFme = appliesToFme;
-    }
-
-    public String getAppliesToCm() {
-        return appliesToCm;
-    }
-
-    public void setAppliesToCm(String appliesToCm) {
-        this.appliesToCm = appliesToCm;
     }
 }

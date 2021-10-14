@@ -2,19 +2,21 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 10/13/2021
+       date: 10/14/2021
    versions: 10.0.0.16
-      issue: TWJ-5856
-       desc: New column APPLIES_TO_CM in Table G_MOTD_EXT and G_CATEGORY
+      issue: TWJ-2322
+       desc: Added INSPECTION_TYPE, UOM_TYPE fields to G_CHAR_MANAGEMENT and G_CHARMANAGEMENT_HIST
+ New Fields: INSPECTION_TYPE
+             UOM_TYPE
 */
 
-DECLARE 
+DECLARE
   filename varchar(10);
   res NUMBER;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'm211013f';
+  filename := 'o211014a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -27,16 +29,32 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  
+
+
 	  BEGIN
-		Execute Immediate 'ALTER TABLE G_MOTD_EXT ADD APPLIES_TO_CM VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT ADD INSPECTION_TYPE VARCHAR2(2 CHAR)';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
 	  END;
 	  
+	   BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD INSPECTION_TYPE VARCHAR2(2 CHAR)';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+
+
 	  BEGIN
-		Execute Immediate 'ALTER TABLE G_CATEGORY ADD APPLIES_TO_CM VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT ADD UOM_TYPE VARCHAR2(1 CHAR)';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+	  
+	   BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD UOM_TYPE VARCHAR2(1 CHAR)';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
@@ -47,9 +65,9 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
       commit;
-	  
+
     end;
-  End If;	 
+  End If;
 END;
 /
 Exit;
