@@ -1,4 +1,4 @@
-// LINT_TAG 9122BB197A03513B9AD0BA6A57EB96EA0BA0B6F8F7590F0C9710356C261362B7
+// LINT_TAG 7111CD9C4940EDDAF366DFC8B27DDEDD8A4F43DBD8AA041D977F6F5AD4063C0C
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -395,11 +395,11 @@ class CharManagementController extends ComponentController {
     }
 
     showLoadPanel() {
-        $("#myLoadPanel").dxLoadPanel("instance").show();
+        this.dataService.showLoadPanel();
     }
 
     hideLoadPanel() {
-        $("#myLoadPanel").dxLoadPanel("instance").hide();
+        this.dataService.hideLoadPanel();
     }
 }
 

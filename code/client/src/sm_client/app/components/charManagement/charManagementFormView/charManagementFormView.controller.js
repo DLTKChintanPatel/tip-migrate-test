@@ -1,4 +1,4 @@
-// LINT_TAG 64EBD5424A024B990EFFD5D78E92BE98463A1069B84B35A6F24D03D087D6FFB3
+// LINT_TAG E88AF29E45A36C908987D0C015CB2244728811BF03991BFA661CF928B59015BF
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -181,6 +181,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.minResolutionHeight = 768;
         this.xAxisStartLetter = "1";
         this.yAxisStartLetter = "A";
+        this.textDetectAreaPadding = 7;
 
         if (!this.pageChanging) {
             this.bubbleElements = [];
@@ -2190,12 +2191,13 @@ class CharManagementFormViewController extends CharManagementController {
 
     completeYes() {
         let self = this;
-        this.prepareCritRecordListForComplete();
+        let bubbleList = lodash.cloneDeep(this.domain.bubbleList);
+        this.prepareCritRecordListForComplete(bubbleList);
         let params = {
             "charManagement": this.charManagementRecord,
             "newRecord":      false,
             "businessUnit":   this.userData.businessUnit,
-            "bubbles":        this.domain.bubbleList,
+            "bubbles":        bubbleList,
             "moduleType":     this.charManagementRecord.inspectionType
         };
         this.charManagementFormViewService.completeCharManagement(params)
@@ -2521,10 +2523,10 @@ class CharManagementFormViewController extends CharManagementController {
             for (let seg of segments) {
                 if (seg.height >= 10 && seg.height < 200) {
                     let newSeg = {
-                        "x":             seg.x1 - 7,
-                        "y":             seg.y1 - 7,
-                        "height":        seg.height + 7,
-                        "width":         seg.width + 7,
+                        "x":             seg.x1 - self.textDetectAreaPadding,
+                        "y":             seg.y1 - self.textDetectAreaPadding,
+                        "height":        seg.height + self.textDetectAreaPadding,
+                        "width":         seg.width + self.textDetectAreaPadding,
                         "rectangle":     null,
                         "selectCommand": null
                     };
@@ -2615,11 +2617,12 @@ class CharManagementFormViewController extends CharManagementController {
                 } else {
                     negDirCnt++;
                 }
-
+                totalSegCntMap.sort((a, b) => b.count - a.count);
                 this.updateTotalSegCntMap(totalSegCntMap, totalSegCnt);
             }
         }
 
+        totalSegCntMap;
         this.setSegmentStartEnd(totalSegCntMap[0].val, posDirCnt > negDirCnt, xAxis);
     }
 
@@ -3051,8 +3054,8 @@ class CharManagementFormViewController extends CharManagementController {
         existingSeg.y = newy;
     }
 
-    prepareCritRecordListForComplete() {
-        this.domain.bubbleList.forEach(bubble => {
+    prepareCritRecordListForComplete(bubbleList) {
+        bubbleList.forEach(bubble => {
             let critRecordList = JSON.parse(bubble.critRecordList);
             if (critRecordList && critRecordList.length > 0) {
                 critRecordList = critRecordList.map(record => {

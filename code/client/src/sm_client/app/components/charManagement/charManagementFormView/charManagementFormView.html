@@ -4,7 +4,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-sm-3" style="margin-left: 0px;margin-right: 0px">
                         <i id="autoScanCircle" class="fa fa-circle" style="font-size:24px;color:red;margin-top: 10px;"></i>
-                       <button class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.manualMode" type="button" name="button" ng-click="vm.autoScan()">
+                       <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.isScreenReadOnly || vm.manualMode" type="button" name="button" ng-click="vm.autoScan()">
                             {{vm.autoScanLabel}}</button>
                         <button id="manualScan" class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.autoScanOngoing" type="button" name="button" ng-click="vm.manualScanToggle()">
                             {{vm.manualScanLabel}}</button>
@@ -28,17 +28,17 @@
                     </fieldset>
                 </div>
                 <div class="col-sm-7" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly" type="button" name="button" ng-click="vm.resetBubbles()">
+                    <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly" type="button" name="button" ng-click="vm.resetBubbles()">
                         {{vm.vari[0].RESET}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.globalTolerances()">
+                    <button class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" ng-click="vm.globalTolerances()">
                         {{vm.vari[0].GLOBAL_TOLERANCES}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.default()">
+                    <button class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" ng-click="vm.default()">
                         {{vm.vari[0].DEFAULT}}</button>
-                    <button class="btn btn-sm btn-primary" ng-disabled="vm.completeDisabled()" type="button" name="button" ng-click="vm.complete()">
+                    <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.completeDisabled()" type="button" name="button" ng-click="vm.complete()">
                         {{vm.vari[0].COMPLETE}}</button>
-                    <button class="btn btn-sm btn-primary" ng-disabled="vm.domain.recordEdited" type="button" name="button" ng-click="vm.toggleOverlay()">
+                    <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.domain.recordEdited" type="button" name="button" ng-click="vm.toggleOverlay()">
                         {{vm.vari[0].TOGGLE_OVERLAY}}</button>
-                    <button class="btn btn-sm btn-primary" ng-disabled="vm.domain.recordEdited" type="button" name="button" ng-click="vm.openDrawingSegments()">
+                    <button class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" ng-click="vm.openDrawingSegments()">
                         {{vm.vari[0].DRAWING_SEGMENTS}}</button>
                 </div>
             </div>
@@ -676,14 +676,14 @@
                         <label class="text-center">{{vm.vari[0].X_AXIS}} {{vm.vari[0].SEGMENTS}}: </label>
                     </div>
                     <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
-                        <input type="text" ng-model="vm.charManagementRecord.xAxisSegmentStart" 
+                        <input type="text" ng-model="vm.charManagementRecord.xAxisSegmentStart" ng-disabled="vm.isScreenReadOnly" 
                             maxlength="2" class="form-control" ng-change="vm.drawingSegmentChanged()"/>
                     </div>
                     <div class="col-sm-1 col-md-1">
                         <label class="text-center">{{vm.vari[0].TO}}</label>
                     </div>
                     <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
-                        <input type="text" ng-model="vm.charManagementRecord.xAxisSegmentEnd" 
+                        <input type="text" ng-model="vm.charManagementRecord.xAxisSegmentEnd" ng-disabled="vm.isScreenReadOnly"
                             maxlength="2" class="form-control" ng-change="vm.drawingSegmentChanged()"/>
                     </div>
                 </div>
@@ -692,14 +692,14 @@
                         <label class="text-center">{{vm.vari[0].Y_AXIS}} {{vm.vari[0].SEGMENTS}}: </label>
                     </div>
                     <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
-                        <input type="text" ng-model="vm.charManagementRecord.yAxisSegmentStart" 
+                        <input type="text" ng-model="vm.charManagementRecord.yAxisSegmentStart" ng-disabled="vm.isScreenReadOnly"
                             maxlength="2" class="form-control" ng-change="vm.drawingSegmentChanged()"/>
                     </div>
                     <div class="col-sm-1 col-md-1">
                         <label class="text-center">{{vm.vari[0].TO}}</label>
                     </div>
                     <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
-                        <input type="text" ng-model="vm.charManagementRecord.yAxisSegmentEnd" 
+                        <input type="text" ng-model="vm.charManagementRecord.yAxisSegmentEnd" ng-disabled="vm.isScreenReadOnly" 
                             maxlength="2" class="form-control" ng-change="vm.drawingSegmentChanged()"/>
                     </div>
                 </div>
