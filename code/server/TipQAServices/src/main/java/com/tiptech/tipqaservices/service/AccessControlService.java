@@ -1279,8 +1279,7 @@ public class AccessControlService {
                 request.getDmvUnrestricted(),
                 request.getAppliesToApq(),
                 request.getAppliesToFme(),
-                request.getAppliesToRsk(),
-                request.getAppliesToCm()
+                request.getAppliesToRsk()
                 ));
         return response;
     }
