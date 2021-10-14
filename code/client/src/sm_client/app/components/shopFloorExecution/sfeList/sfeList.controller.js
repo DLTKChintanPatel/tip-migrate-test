@@ -1,4 +1,4 @@
-// LINT_TAG 96C06BEF4CB3B17277C822065A4794411EE322C84F43E7CFF97F4FAE8FA9699C
+// LINT_TAG EFB4FF6522C86E2F44126B64C2B989BC7235CDF1251969EE1F5F7A772F0698E5
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -164,7 +164,7 @@ class SfeListController extends ShopFloorExecutionController {
             if (data.message) {
                 this.currentDate = new Date();
             } else {
-                this.currentDate = moment(data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
+                this.currentDate = moment(data.data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
             }
         });
     }
@@ -703,6 +703,18 @@ class SfeListController extends ShopFloorExecutionController {
         return res;
     }
 
+    dayRemainProcess(expDate, val) {
+        let currentDbDate = moment(this.currentDate).startOf('day');
+        let expirationDate = moment(this.frmtDateToDate(expDate)).startOf('day');
+        let dayRemain = expirationDate.diff(currentDbDate, 'days');
+
+        if (val == 0) {
+            return dayRemain < val;
+        } else {
+            return dayRemain <= val;
+        }
+    }
+
     processFormatCriteria(crit, data) {
         $log.info("processFormatCriteria: ", crit, data);
         let arr = crit.criteriaValue;
@@ -878,11 +890,7 @@ class SfeListController extends ShopFloorExecutionController {
                     for (let i = 0; i < arr.length; i++) {
                         let val = arr[i];
                         if (crit.operationValue == "DAYREMAIN" && data.customDataSegments.timeLapseWarning.elementValue) {
-                            let updatedDate = moment(this.currentDate);
-                            let expirationDate = moment(this.dateToFrmtDate(data.customDataSegments.timeLapseWarning.elementValue));
-                            if (updatedDate.add(val, 'days').isSame(expirationDate, 'day')) {
-                                return true;
-                            }
+                            return this.dayRemainProcess(data.customDataSegments.timeLapseWarning.elementValue, val);
                         }
                     }
                 }
@@ -892,11 +900,7 @@ class SfeListController extends ShopFloorExecutionController {
                     for (let i = 0; i < arr.length; i++) {
                         let val = arr[i];
                         if (crit.operationValue == "DAYREMAIN" && data.customDataSegments.timeLapseExpirationDate.elementValue) {
-                            let updatedDate = moment(this.currentDate);
-                            let expirationDate = moment(this.dateToFrmtDate(data.customDataSegments.timeLapseExpirationDate.elementValue));
-                            if (updatedDate.add(val, 'days').isSame(expirationDate, 'day')) {
-                                return true;
-                            }
+                            return this.dayRemainProcess(data.customDataSegments.timeLapseExpirationDate.elementValue, val);
                         }
                     }
                 }
@@ -910,12 +914,7 @@ class SfeListController extends ShopFloorExecutionController {
                                 data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
                             }
                             let matchedItems = data.matchedSfeMaterialAllocationList.filter(item => {
-                                let updatedDate = moment(this.currentDate);
-                                let expirationDate = this.frmtDateToDate(item.shelfLifeExpirationDate);
-                                if (updatedDate.add(val, 'days').isSame(expirationDate, 'day')) {
-                                    return true;
-                                }
-                                return false;
+                                return this.dayRemainProcess(item.shelfLifeExpirationDate, val);
                             });
                             data.matchedSfeMaterialAllocationList = matchedItems;
                             return data.matchedSfeMaterialAllocationList.length > 0;
@@ -932,12 +931,7 @@ class SfeListController extends ShopFloorExecutionController {
                                 data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
                             }
                             let matchedItems = data.matchedSfeMaterialAllocationList.filter(item => {
-                                let updatedDate = moment(this.currentDate);
-                                let expirationDate = this.frmtDateToDate(item.roomTemperatureExpirationDate);
-                                if (updatedDate.add(val, 'days').isSame(expirationDate, 'day')) {
-                                    return true;
-                                }
-                                return false;
+                                return this.dayRemainProcess(item.roomTemperatureExpirationDate, val);
                             });
                             data.matchedSfeMaterialAllocationList = matchedItems;
                             return data.matchedSfeMaterialAllocationList.length > 0;
@@ -954,12 +948,7 @@ class SfeListController extends ShopFloorExecutionController {
                                 data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
                             }
                             let matchedItems = data.matchedSfeMaterialAllocationList.filter(item => {
-                                let updatedDate = moment(this.currentDate);
-                                let expirationDate = this.frmtDateToDate(item.coolerExpirationDate);
-                                if (updatedDate.add(val, 'days').isSame(expirationDate, 'day')) {
-                                    return true;
-                                }
-                                return false;
+                                return this.dayRemainProcess(item.coolerExpirationDate, val);
                             });
                             data.matchedSfeMaterialAllocationList = matchedItems;
                             return data.matchedSfeMaterialAllocationList.length > 0;

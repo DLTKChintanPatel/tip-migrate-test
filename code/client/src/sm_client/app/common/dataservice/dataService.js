@@ -1,4 +1,4 @@
-// LINT_TAG 61C2C5BDBD956120A28A1EAE27FCBC384F2699B69712F83E3E9452D413145A5A
+// LINT_TAG EE2B0FCA6C3FDB2ADDD0333B89F31F7A6B0E7A0A4329C0BDE408F0AAFB0105A0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -344,7 +344,7 @@ class DataService {
     updateRequests(hideLoadPanel) {
         if (this.isUndefinedOrNull(hideLoadPanel) || (angular.isDefined(hideLoadPanel) && hideLoadPanel == false)) {
             this.xhr++;
-            $("#myLoadPanel").dxLoadPanel("instance").show();
+            this.showLoadPanel();
         }
     }
     updateReponses(hideLoadPanel) {
@@ -354,9 +354,17 @@ class DataService {
                 this.xhr = 0;
             }
             if (this.xhr == 0) {
-                $("#myLoadPanel").dxLoadPanel("instance").hide();
+                this.hideLoadPanel();
             }
         }
+    }
+
+    showLoadPanel() {
+        $("#myLoadPanel").dxLoadPanel("instance").show();
+    }
+
+    hideLoadPanel() {
+        $("#myLoadPanel").dxLoadPanel("instance").hide();
     }
 
     forceHideLoadingModal() {
@@ -9405,11 +9413,11 @@ class DataService {
         return this.uploadFileMultipart('dm/uploadDmDocument', file, { documentStoredAs });
     }
 
-    updateAttachmentWithMultipart(file, additionalAttributes) {
+    updateAttachmentWithMultipart(file, additionalAttributes, hideLoadPanel) {
         if (!additionalAttributes.attachmentGrp) {
             additionalAttributes.attachmentGrp = 0;
         }
-        return this.uploadFileMultipart('updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile");
+        return this.uploadFileMultipart('updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile", hideLoadPanel ? hideLoadPanel : false);
     }
 
     copyStepsToWorkOrder(params) {
@@ -10749,10 +10757,6 @@ class DataService {
         return this.doPut('cm/deleteCmTypeTaskPlanTempRelRecord', params);
     }
 
-    getCmProcessReportList(params) {
-        return this.doPut('apq/getApqProcessReportList', params);   // Need to replace this with CM Process Report
-    }
-
     getCmTypeReportTypeRelList(params) {
         return this.doPut('cm/getCmTypeReportTypeRelList', params);
     }
@@ -10819,6 +10823,58 @@ class DataService {
 
     deleteCmSubscriptionRelation(params) {
         return this.doPut('subscription/deleteCmSubscriptionRelation', params);
+    }
+
+    getCmProcessingGridList(params) {
+        return this.doPut('cm/getCmEngChngReqRelList', params);
+    }
+
+    saveDeleteCmEngChngReqRel(params) {
+        return this.doPut('cm/saveDeleteCmEngChngReqRel', params);
+    }
+
+    getDMCategoryListByDmTypeList(params) {
+        return this.doPut('dm/getDMCategoryListByDmTypeList', params);
+    }
+
+    reassignCmRecord(params) {
+        return this.doPut('cm/reassignCmRecord', params);
+    }
+
+    getCmProcessReportList(params) {
+        return this.doPut('cm/getCmProcessReportList', params);
+    }
+
+    updateSaveCmProcessReportRecord(params) {
+        return this.doPut('cm/updateSaveCmProcessReportRecord', params);
+    }
+
+    deleteCmProcessReportRecord(params) {
+        return this.doPut('cm/deleteCmProcessReportRecord', params);
+    }
+
+    saveCmEscalationData(params) {
+        return this.doPut('cm/saveCmEscalationData', params);
+    }
+
+    getCmListForEscCm(params) {
+        return this.doPut('cm/getCmListForEscCm', params);
+    }
+
+    getCmTypeListforCurrentBu(params) {
+        return this.doPut('cm/getCmTypeListForEscCm', params);
+    }
+
+    getCmVoidList(params) {
+        return this.doPut('cm/getCmVoidList', params);
+    }
+
+    voidCm(params) {
+        return this.doPut('cm/voidCmDocument', params);
+    }
+
+    reverseCmRecord(params) {
+        return this.doPut('cm/reverseCmRecord', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 6ABADA8DC2F86961DE83494BBE7553424E8A8571EA4F1F0096FA765D3F175D17
+// LINT_TAG 2AE341FE8F853C046CF1A697DF5E53C4CB72F5FA9CE3E89B9F86B4B67BEB9000
 'use strict';
 
 import { result } from "lodash";
@@ -34,6 +34,10 @@ class ChangeManagementService {
 
     saveCustomElementDataForCm(params) {
         return this.dataService.saveCustomElementDataForCm(params).then(result => result.data);
+    }
+
+    reassignCmRecord(params) {
+        return this.dataService.reassignCmRecord(params).then(result => result.data);
     }
 
     getCmTypeListGridColumns(lang) {
@@ -86,6 +90,10 @@ class ChangeManagementService {
 
     processToNextStatus(params) {
         return this.dataService.processToNextCMStatus(params).then(result => result.data);
+    }
+
+    reverseCmRecord(params) {
+        return this.dataService.reverseCmRecord(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

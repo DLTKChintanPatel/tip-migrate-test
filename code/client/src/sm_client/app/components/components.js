@@ -439,6 +439,7 @@ export default angular.module('app.components', [
     cmType.name,
     changeManagement.name,
     events.name,
+    dmViewer.name,
     dmViewer.name
 ])
     .controller('ComponentController', ComponentController);

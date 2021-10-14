@@ -1,9 +1,9 @@
-// LINT_TAG 50B4FFED5F3EB878F6CF8B03635E3DBB4B35E69097FD2686F58A43F87ECE6D4A
+// LINT_TAG 1EF89710425458E9FB331C91FAD878754A8C30BB2A9CC138CEB678C53B9A320C
 'use strict';
 import $log from 'hlog';
 import GridController, { gridDoubleClick, getGridInstance } from '../../grid/grid.controller';
 var parentScope = {};
-
+var customQueryParams = {};
 class openDmNumberFindFormController {
     constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'dmNumberFindForm';
@@ -49,6 +49,7 @@ class openDmNumberFindFormController {
             "location":       this.findForm.location ? this.findForm.location : null,
             "keyword":        this.findForm.keyword ? this.findForm.keyword : null,
             "businessUnit":   this.userData.businessUnit,
+            ...customQueryParams
         };
 
         this.dataService.findDmNumberList(params).then(data => {
@@ -174,9 +175,10 @@ class openDmNumberFindFormController {
     }
 }
 
-export function openDmNumberFindForm(pageScope) {
+export function openDmNumberFindForm(pageScope, queryParams) {
     angular.element('#dmNumberQuery').modal('show');
     parentScope = pageScope;
+    customQueryParams = queryParams ? queryParams : {};
     angular.element('#dmNumberQueryTab').trigger('click');
 }
 
