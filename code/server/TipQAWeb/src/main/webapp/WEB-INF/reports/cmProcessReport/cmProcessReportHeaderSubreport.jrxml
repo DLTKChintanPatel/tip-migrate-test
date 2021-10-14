@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncProcessReportHeaderSubreport1" printOrder="Horizontal" pageWidth="555" pageHeight="752" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="5" bottomMargin="0" uuid="ad275c86-9364-4439-8ccc-635fbf659135">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="cmProcessReportHeaderSubreport" printOrder="Horizontal" pageWidth="555" pageHeight="752" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="5" bottomMargin="0" uuid="ad275c86-9364-4439-8ccc-635fbf659135">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.4641000000000006"/>
 	<property name="ireport.x" value="0"/>
@@ -8,8 +8,8 @@
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
-	<field name="apqNumber" class="java.lang.String"/>
-	<field name="apqStatus" class="java.lang.String"/>
+	<field name="cmNumber" class="java.lang.String"/>
+	<field name="cmStatus" class="java.lang.String"/>
 	<field name="assignedTo" class="java.lang.String"/>
 	<field name="createdBy" class="java.lang.String"/>
 	<field name="revision" class="java.lang.String"/>
@@ -22,7 +22,7 @@
 				<textElement>
 					<font size="9"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{apqNumber}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{cmNumber}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="263" y="0" width="39" height="20" isPrintWhenDetailOverflows="true" uuid="b1e88756-0a4f-4cb6-a59e-ac6508971f60">
@@ -47,7 +47,7 @@
 				<textElement>
 					<font size="9"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{apqStatus}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{cmStatus}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="120" y="26" width="182" height="19" isPrintWhenDetailOverflows="true" uuid="60b4c07b-64e5-4ac5-a94c-e225ddb5852d"/>
@@ -63,48 +63,48 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{createdBy}]]></textFieldExpression>
 			</textField>
-			<staticText>
-				<reportElement x="2" y="0" width="114" height="20" uuid="73cc403d-bca0-44c6-86d1-f65bc2ce9551"/>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="2" y="0" width="114" height="20" uuid="80e2cbcd-3164-45fe-ae0c-06a0be351ff1"/>
 				<textElement textAlignment="Right">
 					<font isBold="true" isStrikeThrough="false"/>
 				</textElement>
-				<text><![CDATA[Document Number]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="210" y="0" width="50" height="20" uuid="e60c392a-a022-4995-af11-e9e0650490f7"/>
+				<textFieldExpression><![CDATA["Document Number"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="210" y="0" width="50" height="20" uuid="79ded558-dd3e-4dee-abd5-6e8c8c513865"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Revision]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="445" y="0" width="80" height="20" uuid="fc5b31d2-f23b-4c60-8bf8-d1c98e40dc73"/>
+				<textFieldExpression><![CDATA["Revision"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="445" y="0" width="80" height="20" uuid="6eda1803-9026-4218-a4b1-9e81c6197ec9"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Business Unit]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="306" y="0" width="44" height="20" uuid="0b904f90-59cf-44a9-8015-a7217852f05a"/>
+				<textFieldExpression><![CDATA["Business Unit"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="306" y="0" width="44" height="20" uuid="715cfabd-9f3a-47ff-8a34-e02a01f369cf"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Status]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="46" y="25" width="70" height="20" uuid="b377b56f-6786-4e80-b441-ac8e176d5dca"/>
+				<textFieldExpression><![CDATA["Status"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="46" y="25" width="70" height="20" uuid="f336e34c-379d-4bd7-9b41-d669c569c54f"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Assigned To]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="46" y="49" width="70" height="20" uuid="49b87704-3c44-4ed2-b2ff-4d118e5300d9"/>
+				<textFieldExpression><![CDATA["Assigned To"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="46" y="49" width="70" height="20" uuid="86a2d200-cb38-4a8c-aa11-6a10418c0427"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Created By]]></text>
-			</staticText>
+				<textFieldExpression><![CDATA["Created By"]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 </jasperReport>

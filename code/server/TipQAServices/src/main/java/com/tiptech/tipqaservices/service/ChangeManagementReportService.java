@@ -1,4 +1,4 @@
-// LINT_TAG E01C4C43BBD75DE7E6CDD36B49D6CE19D771034E57A4A675C9088CDA76800895
+// LINT_TAG 5F930245F1652F84BA4182BAF15B1EA735D07FE1938B46A2DA218ABAE34E6915
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -244,19 +244,19 @@ public class ChangeManagementReportService extends BaseDAO {
 
         parameters.put("headerDataSource", headerContents);
         parameters.put("cmIdentificationDataSource", cmIdentificationDataSource);
-        parameters.put("apqProcessingDataSource", cmProcessingDataSource);
+        parameters.put("cmProcessingDataSource", cmProcessingDataSource);
 
 //        parameters.put("apqApprovalsDataSource", apqApprovalDataSource);
-        parameters.put("apqApprovalsDataSource", new JRBeanCollectionDataSource(null));
-        parameters.put("apqApprovalComments", approvalComments.size() > 0 ? approvalComments.get(0) : null);
-        parameters.put("apqApprovalAttachments", approvalAttachments);
+        parameters.put("cmApprovalsDataSource", new JRBeanCollectionDataSource(null));
+        parameters.put("cmApprovalComments", approvalComments.size() > 0 ? approvalComments.get(0) : null);
+        parameters.put("cmApprovalAttachments", approvalAttachments);
 
-//        parameters.put("apqClosureDataSource", apqClosureDataSource);
-//        parameters.put("apqActionHistoryDataSource", apqActionHistoryDataSource);
-//        parameters.put("apqTaskPlanDataSource", apqTaskPlanDataSource
-        parameters.put("apqClosureDataSource", new JRBeanCollectionDataSource(null));
-        parameters.put("apqActionHistoryDataSource", new JRBeanCollectionDataSource(null));
-        parameters.put("apqTaskPlanDataSource", new JRBeanCollectionDataSource(null));
+//        parameters.put("cmClosureDataSource", apqClosureDataSource);
+//        parameters.put("cmActionHistoryDataSource", apqActionHistoryDataSource);
+//        parameters.put("cmTaskPlanDataSource", apqTaskPlanDataSource
+        parameters.put("cmClosureDataSource", new JRBeanCollectionDataSource(null));
+        parameters.put("cmActionHistoryDataSource", new JRBeanCollectionDataSource(null));
+        parameters.put("cmTaskPlanDataSource", new JRBeanCollectionDataSource(null));
 
         cmProcessReportTypeDataSource.add(cmProcessReportType);
         JRBeanCollectionDataSource cmProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(cmProcessReportTypeDataSource);

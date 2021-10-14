@@ -13,15 +13,15 @@
 	<parameter name="companyDetails" class="java.lang.String"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
 	<parameter name="cmNumber" class="java.lang.String"/>
-	<parameter name="apqApprovalComments" class="java.lang.String"/>
-	<parameter name="apqApprovalAttachments" class="java.util.List"/>
+	<parameter name="cmApprovalComments" class="java.lang.String"/>
+	<parameter name="cmApprovalAttachments" class="java.util.List"/>
 	<parameter name="headerDataSource" class="java.util.ArrayList"/>
 	<parameter name="cmIdentificationDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<parameter name="apqProcessingDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<parameter name="apqApprovalsDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<parameter name="apqClosureDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<parameter name="apqActionHistoryDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<parameter name="apqTaskPlanDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="cmProcessingDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="cmApprovalsDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="cmClosureDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="cmActionHistoryDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="cmTaskPlanDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="headerText" class="java.lang.String"/>
 	<parameter name="footerText" class="java.lang.String"/>
 	<parameter name="introText" class="java.lang.String"/>
@@ -66,12 +66,14 @@
 				<textElement textAlignment="Center" markup="html"/>
 				<textFieldExpression><![CDATA[$P{headerText}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="0" y="30" width="554" height="17" backcolor="#A1A1A1" uuid="407cfbe5-6bb6-4f7f-9abc-9bdc7fb2256a">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="30" width="555" height="17" backcolor="#A1A1A1" uuid="adfc0d33-769d-47ca-b325-1c7892b83a2e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showReportTitle}))]]></printWhenExpression>
 				</reportElement>
-				<textElement textAlignment="Center">
-					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
+				<textElement textAlignment="Center" markup="none">
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{reportTitle}]]></textFieldExpression>
 			</textField>
@@ -119,17 +121,17 @@
 				<reportElement positionType="Float" x="0" y="0" width="555" height="19" uuid="b52fc52c-6f3e-4aac-bca9-00d6a07d0e02">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<dataSourceExpression><![CDATA[$P{apqProcessingDataSource}]]></dataSourceExpression>
+				<dataSourceExpression><![CDATA[$P{cmProcessingDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["cmProcessing.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="21" splitType="Stretch">
-			<printWhenExpression><![CDATA[$P{apqTaskPlanDataSource} != null]]></printWhenExpression>
+			<printWhenExpression><![CDATA[$P{cmTaskPlanDataSource} != null]]></printWhenExpression>
 			<subreport>
 				<reportElement style="BoldFont" positionType="Float" x="1" y="1" width="553" height="19" uuid="63983dfb-a32e-4fee-898b-1fd2ef72f061">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<dataSourceExpression><![CDATA[$P{apqTaskPlanDataSource}]]></dataSourceExpression>
+				<dataSourceExpression><![CDATA[$P{cmTaskPlanDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["cmTaskPlanDetails.jasper"]]></subreportExpression>
 			</subreport>
 			<break>
@@ -143,12 +145,12 @@
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showApprovals}))]]></printWhenExpression>
 				</reportElement>
 				<subreportParameter name="apqApprovalComments">
-					<subreportParameterExpression><![CDATA[$P{apqApprovalComments}]]></subreportParameterExpression>
+					<subreportParameterExpression><![CDATA[$P{cmApprovalComments}]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="apqApprovalAttachments">
-					<subreportParameterExpression><![CDATA[$P{apqApprovalAttachments}]]></subreportParameterExpression>
+					<subreportParameterExpression><![CDATA[$P{cmApprovalAttachments}]]></subreportParameterExpression>
 				</subreportParameter>
-				<dataSourceExpression><![CDATA[$P{apqApprovalsDataSource}]]></dataSourceExpression>
+				<dataSourceExpression><![CDATA[$P{cmApprovalsDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["cmApprovalsSubreport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
@@ -165,7 +167,7 @@
 				<subreportParameter name="attachmentLabel1">
 					<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
 				</subreportParameter>
-				<dataSourceExpression><![CDATA[$P{apqClosureDataSource}]]></dataSourceExpression>
+				<dataSourceExpression><![CDATA[$P{cmClosureDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["cmClosureSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
@@ -176,7 +178,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showActionHist}))]]></printWhenExpression>
 				</reportElement>
-				<dataSourceExpression><![CDATA[$P{apqActionHistoryDataSource}]]></dataSourceExpression>
+				<dataSourceExpression><![CDATA[$P{cmActionHistoryDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["actionHistorySubreport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
