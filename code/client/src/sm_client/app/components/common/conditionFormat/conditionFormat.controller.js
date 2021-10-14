@@ -1,4 +1,4 @@
-// LINT_TAG 1585BE3C1C5543D669FF257876D35E5DD0FD869ED9CA16EF39A1CFF33D4BF764
+// LINT_TAG AAEBEF49440050634016C37C94C43C5C4E22CAD2CF28A7D20B790F5551414278
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -164,7 +164,7 @@ class ConditionFormatController extends ComponentController {
                         } else {
                             currentDbDate = moment(data.data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
                         }
-                        item.dateRevised = parentScope.dateToFrmtDate(currentDbDate);
+                        item.dateRevised = parentScope.dateToFrmtDateDetailedWithoutAmPm(currentDbDate);
                         this.emailRecipientList.push(item);
                         this.cancelDisable = false;
                     });
