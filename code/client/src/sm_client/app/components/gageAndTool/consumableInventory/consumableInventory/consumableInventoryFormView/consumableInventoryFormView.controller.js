@@ -1,4 +1,4 @@
-// LINT_TAG E1B9D73453C8645D25494D46B9C0B8D573AF5D46EDAD422C07F1B6D763C80771
+// LINT_TAG D449AEF08E9A50EA7A24A3C26DDFF026DCC1DD58552FA50FC67DC8773B36C55D
 'use strict';
 
 import ConsumableInventoryController from '../consumableInventory.controller';
@@ -13,6 +13,7 @@ class ConsumableInventoryFormViewController extends ConsumableInventoryControlle
             this.record = {};
         } else if (this.domain.currentSelectedRecord) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
+            this.record.lastActivity = this.frmtDateToDate(this.record.lastActivity);
         } else {
             this.record = null;
         }
@@ -28,6 +29,7 @@ class ConsumableInventoryFormViewController extends ConsumableInventoryControlle
         });
         $scope.$on('RECORD_CHANGED', (event, arg) => {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.record.lastActivity = self.frmtDateToDate(self.record.lastActivity);
             self.activateAttachmentAndComments();
         });
     }

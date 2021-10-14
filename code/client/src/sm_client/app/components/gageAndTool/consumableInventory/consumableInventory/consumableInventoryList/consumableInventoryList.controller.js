@@ -1,4 +1,4 @@
-// LINT_TAG 2717E4D3AF04616B78643136F4C38A5EE0C1CDE9583BC784FEC7AD06516227D2
+// LINT_TAG 512B081702E658DB1CD192E28689F0A1894A311B13F8E20CCA9FD884E8E71A3C
 'use strict';
 
 import $log from 'hlog';
@@ -186,7 +186,7 @@ class ConsumableInventoryListController extends ConsumableInventoryController {
                 "alignment": 'center',
                 "dataType":  'date',
                 "dataField": 'lastActivity',
-                "format":    'MM/dd/yyyy HH:mm:ss',
+                "format":    'MM/dd/yyyy',
                 "caption":   lang.DATE_LAST_ACTIVE
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG 3047866888D61CF2050B7AAECD290C11126DB46035F6BD737258CEF1FB1AFFBE
+// LINT_TAG 475C46E8CC29ED6B263A6CD17145F1BFA553C5B31F8554F2ECD2F00B6CC173AF
 'use strict';
 
 import 'angular-sanitize';
@@ -18,7 +18,7 @@ let consumableItemFormView = angular.module('consumableItemFormView', [
         $stateProvider
             .state('app.consumableitem.consumableitemformview', {
                 "url":      '/consumableitemformview',
-                "template": '<consumableitemformview></binlocationformview>'
+                "template": '<consumableitemformview></consumableitemformview>'
             });
     })
     .directive('consumableitemformview', consumableItemFormViewComponent)
