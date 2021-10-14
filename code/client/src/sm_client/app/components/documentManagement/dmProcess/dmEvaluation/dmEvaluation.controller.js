@@ -1,4 +1,4 @@
-// LINT_TAG 16FDD7752EB3F710ECB384C41C8D594123FEE93621858C5B72B8C510A7CD72E0
+// LINT_TAG E63908EB92160A15083B0CC044963AB8F25179A999F2ACE6F282BC4847FC50EA
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -86,6 +86,7 @@ class DmEvaluationController extends dmProcessController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.updateDMType(this);
                 }
             }
         }
