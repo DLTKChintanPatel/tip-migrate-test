@@ -1,4 +1,4 @@
-// LINT_TAG 96074BB76D8D4CBA84D15C5A616F843F61D0CD1C77CE0715AC58FFCBF742D663
+// LINT_TAG 64F8D5CE6BD79509006458BC062372643F4E0B2898259363EE0723008185CFE8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -61,6 +61,16 @@ class GTTypeController extends ComponentController {
                 self.domain.toolFamilyList = data.toolFamilyList;
             }
         });
+    }
+
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveData());
+        }
     }
 
     // save data
@@ -161,6 +171,7 @@ class GTTypeController extends ComponentController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.resetGTType();
             this.isGTTypeModuleViewOnly();
+            this.domain.localizationService.cancelChanges();
             this.dmscope.$broadcast('CANCEL_DATA');
             this.dmscope.$broadcast('CANCEL_DATA_CHILD');
         });
@@ -247,11 +258,11 @@ class GTTypeController extends ComponentController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && !this.isLanguageEdited() && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && !this.isLanguageEdited() && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
     dataModified() {
@@ -332,6 +343,14 @@ class GTTypeController extends ComponentController {
             this.$state.go( 'app.gttype.gttypecodeusage.force');
         };
         return false;
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 
