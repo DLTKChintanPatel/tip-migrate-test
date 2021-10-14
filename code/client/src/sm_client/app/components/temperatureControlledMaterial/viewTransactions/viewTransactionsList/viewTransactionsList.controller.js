@@ -1,4 +1,4 @@
-// LINT_TAG 164D55520655F57020032455E633F208311AA549D5517457EB45B98CFBF61107
+// LINT_TAG F3D994FBBBC20395E4063AD81BE6C8B9080DE9B1B692FB1FAAA6C5A6B63B9786
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -86,7 +86,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
             if (data.message) {
                 this.currentDate = new Date();
             } else {
-                this.currentDate = moment(data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
+                this.currentDate = moment(data.data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
             }
         });
     }
@@ -103,7 +103,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
         getterMap[conditionalFormatMap.shelfLifeExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.shelfLifeExpirationDate);
         getterMap[conditionalFormatMap.roomTemperatureExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.roomTemperatureExpirationDate);
 
-        formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap, this);
+        formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap);
     }
 
     updateGridRow() {
