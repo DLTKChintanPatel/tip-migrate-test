@@ -1,4 +1,4 @@
-// LINT_TAG A68B4B9BFAB77EACC16818AD1ECB9B188E0D677E51F8C4F91AA802332EBD06EF
+// LINT_TAG C46306B60F0969BAB2C0B098B82AD734EB4DB1FA3C88C05FDFFB24F0F8B82DDC
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -390,12 +390,6 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     }
 
     addVendorRel ( dmsn ) {
-        let index = this.smAssociatedDocumentsGridData.findIndex(obj => obj.dmsn === dmsn);
-        if (index > -1) {
-            let warningMessage = this.vari[0].DUPLICATE_DM_DOCUMENT_FOR_SUPPLIER;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return;
-        }
         let associatedDocumentsRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "dmsn":         dmsn,
