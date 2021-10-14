@@ -1880,7 +1880,8 @@ public class AccessControlDAO extends BaseDAO {
             String dmvUnrestricted,
             String appliesToApq,
             String appliesToFme,
-            String appliesToRsk
+            String appliesToRsk,
+            String appliesToCm
             ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GMotd.class, "GMotd");
@@ -1981,6 +1982,10 @@ public class AccessControlDAO extends BaseDAO {
 
         if (!isNullorEmpty(appliesToRsk)) {
             cr.add(Restrictions.eq("gMotdExt.appliesToRsk", appliesToRsk));
+        }
+        
+        if (!isNullorEmpty(appliesToCm)) {
+            cr.add(Restrictions.eq("gMotdExt.appliesToCm", appliesToCm));
         }
 
         List<GMotd> response = cr.list();

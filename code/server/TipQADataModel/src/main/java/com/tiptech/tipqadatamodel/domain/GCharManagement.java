@@ -1,4 +1,4 @@
-// LINT_TAG B3D81C1B233C6E09F088A03B8CB48D725224F53F2162A414E5D4B1767284D574
+// LINT_TAG 1AECE520E02D33A78E0E33C312800FF393EEC3BF5D86C3CEE80AC5B1BFEDD87C
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -70,8 +70,6 @@ public class GCharManagement  extends DomainBase {
     private String xAxisSegmentEnd;
     private String yAxisSegmentStart;
     private String yAxisSegmentEnd;
-    private String inspectionType;
-    private String uomType;
 
     public long getgCharManagementPk() {
         return gCharManagementPk;
@@ -487,22 +485,6 @@ public class GCharManagement  extends DomainBase {
 
     public void setAngleTolX(BigDecimal angleTolX) {
         this.angleTolX = angleTolX;
-    }
-
-    public String getInspectionType() {
-        return inspectionType;
-    }
-
-    public void setInspectionType(String inspectionType) {
-        this.inspectionType = inspectionType;
-    }
-
-    public String getUomType() {
-        return uomType;
-    }
-
-    public void setUomType(String uomType) {
-        this.uomType = uomType;
     }
 }
 

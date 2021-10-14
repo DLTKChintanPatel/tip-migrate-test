@@ -1,4 +1,4 @@
-// LINT_TAG 8DD96995C94E92B63DB541239FFE4212FAB7C101574679E25ECD20008ED47D79
+// LINT_TAG FAD1DAAB811E0BB112C10A5DB4AB138C8A403755BCA46CD0FCE5445050704266
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
@@ -706,8 +706,14 @@ public class RiCriteriaDAO extends BaseDAO{
                 session.update( riSpecCriteria );
             }
 
-            if(!isNull(requiredToolsList) && !requiredToolsList.isEmpty()){
-                saveRequiredToolList(session, riSpecCriteria, requiredToolsList);
+            if(requiredToolsList != null){
+                for(RiCritRequiredTools item: requiredToolsList){
+                    item.setCritCode(riSpecCriteria.getCritCode());
+                    item.setCritSn(riSpecCriteria.getCritSn());
+                    item.setCritRev(riSpecCriteria.getCritRev());
+                    item.setBusinessUnit(riSpecCriteria.getBusinessUnit());
+                    session.save(item);
+                }
             }
 
             tx.commit();
@@ -1109,15 +1115,12 @@ public class RiCriteriaDAO extends BaseDAO{
         return recordList;
     }
 
-    public void saveRiSpecCriteria(Session session, RiCriteria riSpecCriteria, List<RiCritRequiredTools> requiredToolsList) {
+    public void saveRiSpecCriteria(Session session, RiCriteria riSpecCriteria) {
         if (isNull(riSpecCriteria.getCritSn()) || riSpecCriteria.getCritSn() == 0L) {
             ZNextId zNextIdRiCrit = getNext("RI_CRITERIA", riSpecCriteria.getBusinessUnit(), "CRIT_SN");
             riSpecCriteria.setCritSn(zNextIdRiCrit.getNextId());
         }
-        if (!isNull(requiredToolsList) && !requiredToolsList.isEmpty()) {
-            saveRequiredToolList(session, riSpecCriteria, requiredToolsList);
-        }
-        session.save(riSpecCriteria);
+        session.saveOrUpdate(riSpecCriteria);
     }
 
     public List<RiCriteria> getRiSpecificCritByCritSnList(Session session, List<Long> critSnList, String businessUnit){
@@ -1137,16 +1140,6 @@ public class RiCriteriaDAO extends BaseDAO{
         List<RiCriteria> riCriteriaList =  query.list();
 
         return riCriteriaList;
-    }
-
-    private void saveRequiredToolList(Session session, RiCriteria riSpecCriteria, List<RiCritRequiredTools> requiredToolsList) {
-            for(RiCritRequiredTools item: requiredToolsList){
-                item.setCritCode(riSpecCriteria.getCritCode());
-                item.setCritSn(riSpecCriteria.getCritSn());
-                item.setCritRev(riSpecCriteria.getCritRev());
-                item.setBusinessUnit(riSpecCriteria.getBusinessUnit());
-                session.save(item);
-            }
     }
     
 }
