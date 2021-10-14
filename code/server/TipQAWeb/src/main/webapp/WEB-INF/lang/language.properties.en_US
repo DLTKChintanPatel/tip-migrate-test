@@ -11203,3 +11203,5 @@ OPEN_CRITERIA=Open Criteria
 SUPPLIER_CHANGE_REQUEST = Supplier Change Request
 RSK_REASSIGNED_TO=RSK record has been reassigned to
 IN_PROCESS=In-Process
+BEGIN_THE_CRITERIA_CREATION_PROCESS=Begin the criteria creation process?
+PLEASE_ENTER_INSPECTION_TYPE_BEFORE_EDITING_CRITERIA=Please Enter an Inspection Type before editing a criteria.
