@@ -1,7 +1,9 @@
-// LINT_TAG 622F87D66F4FE5D898D443703ABC6246E28DB10ECBF38E6599D8906616721AEC
+// LINT_TAG 34144D65EDFF9320ACF43969E94ABC403555E6F26412B781D0ACE793F7FB164F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
+import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
+import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResultHist;
 import com.tiptech.tipqadatamodel.domain.ApqRecordHist;
@@ -22,8 +24,11 @@ import com.tiptech.tipqadatamodel.domain.ChEvaluationStdAudit;
 import com.tiptech.tipqadatamodel.domain.ChIdentificationAudit;
 import com.tiptech.tipqadatamodel.domain.ChProductAudit;
 import com.tiptech.tipqadatamodel.domain.ChProductStdAudit;
+import com.tiptech.tipqadatamodel.domain.CmEngChngReqRelHist;
+import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmRecordHist;
 import com.tiptech.tipqadatamodel.domain.CmTaskPlanHist;
+import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
@@ -79,6 +84,12 @@ public class AuditTrailService {
 
     @Autowired
     private AuditTrailDAO auditTrailDao;
+
+    @Autowired
+    private ChangeManagementDAO changeManagementDAO;
+
+    @Autowired
+    private CmTypeDAO cmTypeDAO;
 
     private Map<String, Map<Class, String>> auditTrailTableByModule = new HashMap<>();
     private Map<String, ArrayList<AuditTrailMemoAttachDTO>> auditTrailMemoAttachByTable = new HashMap<>();
@@ -783,15 +794,28 @@ public class AuditTrailService {
 
     public AuditTrailResponseDTO getCmAuditTrailRecords(String cmsn, String businessUnit) throws Exception {
         AuditTrailResponseDTO response = new AuditTrailResponseDTO();
-        String[] tableNames = {"CHANGE_MANAGEMENT", "PROCESSING", "TASK_PLANNING", "CLOSURE"};
+        List<String> tableNames = new ArrayList<>(Arrays.asList("CHANGE_MANAGEMENT", "PROCESSING", "TASK_PLANNING", "CLOSURE"));
+
+        if (!StringHelper.isNullorEmpty(cmsn)) {
+            CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(Long.parseLong(cmsn), businessUnit);
+            CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), Arrays.asList(businessUnit));
+
+            if("engineeringChangeRequest".equals(typeHist.getCmStyle())) {
+                // Inserting Process related table after exisiting Process related tables (PROCESSING, TASK_PLANNING)
+                tableNames.add(3, "ENGINEERING_CHANGE_REQUEST_RELATION");
+            }
+        }
+
         List<AuditTrailRecordDTO> records = new ArrayList<>();
-        Map<String, List<AuditTrailColumnDTO>> cmAuditTrailClumns = getCmAuditTrailColumns();
+        Map<String, List<AuditTrailColumnDTO>> cmAuditTrailColumns = getCmAuditTrailColumns();
         List<Object> cmRecordHist = null;
         for (String tableName : tableNames) {
             AuditTrailRecordDTO auditTrailRecord = new AuditTrailRecordDTO();
             auditTrailRecord.setTableName(tableName);
-            auditTrailRecord.setColumnNames(cmAuditTrailClumns.get(tableName));
-            if(tableName == "TASK_PLANNING") {
+            auditTrailRecord.setColumnNames(cmAuditTrailColumns.get(tableName));
+            if ("TASK_PLANNING".equals(tableName)) {
+                auditTrailRecord.setRowData(getCmAuditTrailRowData(tableName, cmsn, businessUnit));
+            } else if ("ENGINEERING_CHANGE_REQUEST_RELATION".equals(tableName)) {
                 auditTrailRecord.setRowData(getCmAuditTrailRowData(tableName, cmsn, businessUnit));
             } else {
                 if(cmRecordHist == null) {
@@ -881,6 +905,17 @@ public class AuditTrailService {
                 collect(Collectors.toList());
         columnResponse.put("TASK_PLANNING", columnDtos);
 
+        allFields = getAllFields(new ArrayList(), CmEngChngReqRelHist.class);
+        columnDtos = allFields.stream().
+                filter(item -> (!item.getName().toUpperCase().endsWith("PK"))).
+                map(column -> {
+                    AuditTrailColumnDTO auditTrailColumn = new AuditTrailColumnDTO();
+                    auditTrailColumn.setDataField(column.getName());
+                    return auditTrailColumn;
+                }).
+                collect(Collectors.toList());
+        columnResponse.put("ENGINEERING_CHANGE_REQUEST_RELATION", columnDtos);
+
         return columnResponse;
     }
 
@@ -896,6 +931,9 @@ public class AuditTrailService {
                 break;
             case "TASK_PLANNING":
                 rowData = auditTrailDao.getAuditTrail((Class)CmTaskPlanHist.class, criteria, businessUnit);
+                break;
+            case "ENGINEERING_CHANGE_REQUEST_RELATION":
+                rowData = auditTrailDao.getAuditTrail((Class) CmEngChngReqRelHist.class, criteria, businessUnit);
                 break;
             default:
                 break;
