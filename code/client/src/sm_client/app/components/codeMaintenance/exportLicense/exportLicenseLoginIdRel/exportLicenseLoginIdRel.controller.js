@@ -1,4 +1,4 @@
-// LINT_TAG 86A8CB5D38D1353ED864900A0855112EA2C8648B5A86EB84EFD7ACF70157923
+// LINT_TAG A71ED9E2E0E5FA68F99BA87A622FF23B6C8EDD983E22E215D9683D76355CA1D1
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -305,10 +305,10 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
             $log.info('onRowInserted', e);
             this.updateDomainRelationRecords();
         };
-        // gridConfig.stateStoring = initGridStateStoring( self, self.loginIdRelationListGridContainer, self.loginIdRelationListGenericName );
-        // gridConfig.onToolbarPreparing = ( e ) => {
-        //     getToolBarConfig( e, self, self.loginIdRelationListGridContainer, self.loginIdRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-        // };
+        gridConfig.stateStoring = initGridStateStoring( self, self.loginIdRelationListGridContainer, self.loginIdRelationListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.loginIdRelationListGridContainer, self.loginIdRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+        };
         return gridConfig;
     }
 
