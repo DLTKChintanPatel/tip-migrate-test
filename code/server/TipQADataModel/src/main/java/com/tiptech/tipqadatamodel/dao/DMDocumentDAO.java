@@ -1,4 +1,4 @@
-// LINT_TAG C26346263CB9910E3CC59DD60E03CDA0CD56A30D54D1273F51C2F14E1208E718
+// LINT_TAG 979E4294DE149A0B4847AFA6C6049D107C0EAAAA4BD15306E11BED19AB923D32
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -113,7 +113,7 @@ public class DMDocumentDAO extends BaseDAO {
         return result;
     }
 
-    public static String getSQLForReleasesDocumentForPortal(String businessUnitParam, String extraSelects) {
+    public static String getSQLForReleasesDocumentForPortal(String businessUnitParam, String extraSelects, boolean isFromDMDocument) {
         StringBuilder sql = new StringBuilder(  );
         sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
         sql.append( "  DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
@@ -129,10 +129,20 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "  DM_DOCUMENT.FILENAME, \n" );
         sql.append( "  DM_DOCUMENT.DOC_REVIEW_DATE, \n" );
         sql.append( "  DM_DOCUMENT.DMRSN \n" );
+        if (isFromDMDocument) {
+            sql.append(",");
+            sql.append( "  DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL, \n" );
+            sql.append( "  G_DM_VENDOR_REL.SUPPLIER \n" );
+        }
+
         if(!StringHelper.isNullorEmpty(extraSelects)) {
             sql.append(",").append(extraSelects);
         }
         sql.append( " FROM DM_DOCUMENT \n" );
+        if (isFromDMDocument) {
+            sql.append( "LEFT JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n" );
+            sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
+        }
         sql.append( "INNER JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "  AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
         sql.append( "WHERE DM_DOCUMENT.BUSINESS_UNIT = :").append(businessUnitParam).append(" \n" );
@@ -155,7 +165,9 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "       DM_DOCUMENT.DATE_MODIFIED, \n" );
         sql.append( "       DM_DOCUMENT.FILENAME, \n" );
         sql.append( "       DM_DOCUMENT.DOC_REVIEW_DATE, \n" );
-        sql.append( "       DM_DOCUMENT.DMRSN \n" );
+        sql.append( "       DM_DOCUMENT.DMRSN, \n" );
+        sql.append( "       DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL, \n" );
+        sql.append( "       G_DM_VENDOR_REL.SUPPLIER \n" );
         sql.append( "FROM DM_DOCUMENT \n" );
         sql.append( "INNER JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
@@ -165,7 +177,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( "AND G_DM_VENDOR_REL.SITE_CODE = :siteCode\n" );
         }
         sql.append( "UNION \n" );
-        sql.append(getSQLForReleasesDocumentForPortal("businessUnit", null));
+        sql.append(getSQLForReleasesDocumentForPortal("businessUnit", null,true));
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );
@@ -196,7 +208,8 @@ public class DMDocumentDAO extends BaseDAO {
             document.setFilename( (String) item[11] );
             document.setDocReviewDate( (Timestamp) item[12] );
             document.setDmrsn( ( (BigDecimal) item[13] ).longValueExact() );
-
+            document.setAllowViewFromPortal( (String) item[14]);
+            document.setAssociatedSupplier((String) item[15]);
             response.add( document );
         }
 
