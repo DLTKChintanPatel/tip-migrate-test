@@ -1,4 +1,4 @@
-// LINT_TAG 7B8260C9B1D3E45853D32BC63F9D7D739CB1A2B06AD792C18CED27B19FD7155A
+// LINT_TAG 9122BB197A03513B9AD0BA6A57EB96EA0BA0B6F8F7590F0C9710356C261362B7
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -109,8 +109,6 @@ class CharManagementController extends ComponentController {
             "periodType":       "N",
             "rStatus":          "A",
             "fileName":         fileName,
-            "inspectionType":   "RI",
-            "units2":           this.domain.riSetup.defUnits ? this.domain.riSetup.defUnits : "",
             "businessUnit":     self.userData.businessUnit
         };
 
@@ -279,8 +277,7 @@ class CharManagementController extends ComponentController {
                                     } else if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
                                         self.compareDrawings(data.bubbles);
                                     } else {
-                                        let messageUpdate = self.getVariMessage("PLEASE_UPDATE_THE_DRAWING_REV_BEFORE_SAVING");
-                                        self.showWarningMessage(messageUpdate);
+                                        self.showWarningMessage("PLEASE_UPDATE_THE_DRAWING_REV_BEFORE_SAVING");
                                     }
                                 });
                         } else {

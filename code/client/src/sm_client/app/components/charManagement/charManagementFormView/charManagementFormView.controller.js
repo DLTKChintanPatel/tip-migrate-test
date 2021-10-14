@@ -1,4 +1,4 @@
-// LINT_TAG C278E16971FDD1DFB076592672C6BD9B9A4B55D0C8AFC37A2EF76EF1F4C6E03D
+// LINT_TAG D0FFC830CB178F4754218E0DA9CD0A35965D4199747BBD32C604A78928E8C28E
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -76,6 +76,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.setOriginalSelectedRecord(this.domain.currentSelectedRecord);
         this.charManagementRecord = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : {};
         this.charManagementRecord.dateExpires = this.frmtDateToDateWithoutTime(this.charManagementRecord.dateExpires);
+        this.initInspectionType();
         if (this.stage) {
             this.stage.enableDOMEvents(false);
         }
@@ -178,6 +179,8 @@ class CharManagementFormViewController extends CharManagementController {
         this.namePlateCanvas = document.getElementById("namePlate");
         this.minResolutionWidth = 1024;
         this.minResolutionHeight = 768;
+        this.xAxisStartLetter = "1";
+        this.yAxisStartLetter = "A";
 
         if (!this.pageChanging) {
             this.bubbleElements = [];
@@ -209,10 +212,10 @@ class CharManagementFormViewController extends CharManagementController {
             }
         });
         this.panZoomInstance.on('panstart', function() {
-            this.showLoadPanel();
+            self.showLoadPanel();
         });
         this.panZoomInstance.on('panend', function() {
-            this.hideLoadPanel();
+            self.hideLoadPanel();
         });
     }
 
@@ -457,17 +460,6 @@ class CharManagementFormViewController extends CharManagementController {
             { "label": "F - Functional Test", "value": "F" },
             { "label": "P - Product", "value": "P" }
         ];
-
-        this.inspectionTypeOptions = [
-            {
-                "displayValue": this.getVariMessage('RECEIVING'),
-                "displayKey":   'RI'
-            },
-            {
-                "displayValue": this.getVariMessage('IN_PROCESS'),
-                "displayKey":   'IP'
-            }
-        ];
     }
 
     initDetectionParams() {
@@ -563,7 +555,7 @@ class CharManagementFormViewController extends CharManagementController {
             width = scan.width;
         } else if (!x) {
             this.stopAutoScan(false);
-            this.sc;
+            this.scopeApply();
             return;
         }
 
@@ -849,9 +841,9 @@ class CharManagementFormViewController extends CharManagementController {
         });
     }
 
-    imageToAutoScanLoaded(detectionParams) {
-        return Marvin.findTextRegions(this.imageToAutoScan, detectionParams.whiteSpaceParam, detectionParams.maxFontLineWidthParam,
-            detectionParams.minTextWidthParam, detectionParams.greyScaleParam);
+    imageToAutoScanLoaded(textSegmentDetectionParams) {
+        return Marvin.findTextRegions(this.imageToAutoScan, textSegmentDetectionParams.whiteSpaceParam, textSegmentDetectionParams.maxFontLineWidthParam,
+            textSegmentDetectionParams.minTextWidthParam, textSegmentDetectionParams.greyScaleParam);
     }
 
     prepareSegments(segments) {
@@ -1261,20 +1253,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "bindValue":         "units2",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         4
-            },
-            {
-                "id":                "inspectionType",
-                "elementType":       "radiogroup",
-                "displayLabelID":    "INSPECTION_TYPE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "charManagementRecord",
-                "bindValue":         "inspectionType",
-                "ngChangeEventName": "dataModified",
-                "radioGroupOptions": this.inspectionTypeOptions,
-                "cssClass":          "no-border"
             }
-
         ];
     }
 
@@ -2197,17 +2176,21 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     complete() {
+        if (!this.checkInspectionTypePopulated()) {
+            return;
+        }
         let message = this.getVariMessage("BEGIN_THE_CRITERIA_CREATION_PROCESS");
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    completeYes();
+                    this.completeYes();
                 }
             });
     }
 
     completeYes() {
         let self = this;
+        this.prepareCritRecordListForComplete();
         let params = {
             "charManagement": this.charManagementRecord,
             "newRecord":      false,
@@ -2283,6 +2266,7 @@ class CharManagementFormViewController extends CharManagementController {
 
     preAcceptValidations() {
         let record = this.critRecordList[this.currentBubbleRowIndex];
+
         if (this.isNullOrEmptyString(this.currentBubbleRow.critCode)) {
             let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
             message = message.replace("%1%", this.getVariMessage("CRITERIA_CODE"));
@@ -2534,9 +2518,7 @@ class CharManagementFormViewController extends CharManagementController {
             segments = self.imageToAutoScanLoaded(self.drawingSegmentsDetectionParams);
             self.minTop = 10000;
             self.minLeft = 10000;
-            for (let i in segments) {
-                let seg = segments[i];
-
+            for (let seg of segments) {
                 if (seg.height >= 10 && seg.height < 200) {
                     let newSeg = {
                         "x":             seg.x1 - 7,
@@ -2560,7 +2542,7 @@ class CharManagementFormViewController extends CharManagementController {
             self.autoScans = self.autoScans.filter(seg => seg.x < self.minLeft || seg.y < self.minTop);
             if (self.autoScans.length == 0) {
                 self.detectingHighestSegments = false;
-                angular.element('#drawingSegmentsModal').modal('show');
+                self.openDrawingSegments();
             } else {
                 self.cropAndDetect();
             }
@@ -2579,7 +2561,8 @@ class CharManagementFormViewController extends CharManagementController {
             self.determineHighestSeg(self.segX, true);
             self.determineHighestSeg(self.segY, false);
             self.hideLoadPanel();
-            angular.element('#drawingSegmentsModal').modal('show');
+            self.openDrawingSegments();
+            self.scopeApply();
             return;
         } else {
             self.stopAutoScan(false);
@@ -2649,7 +2632,7 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     setSegmentStartEnd(totalSegCnt, positiveDirection, xAxis) {
-        let start = xAxis ? "1" : "A";
+        let start = xAxis ? this.xAxisStartLetter : this.yAxisStartLetter;
         let end = String.fromCharCode(start.charCodeAt(0) + totalSegCnt - 1);
         if (xAxis) {
             this.xAxisSegCnt = totalSegCnt;
@@ -2784,6 +2767,7 @@ class CharManagementFormViewController extends CharManagementController {
         critRecord.machineCapable = "F";
         critRecord.machineDataRetrievalMethod = "S";
         critRecord.critDate = null;
+        critRecord.attachmentCreated = false;
         this.updateCritRecordWithSessionDefault(critRecord);
         this.updateCritRecordWithCharDimProperties(critRecord, charDimProperties);
         return critRecord;
@@ -2813,7 +2797,7 @@ class CharManagementFormViewController extends CharManagementController {
     saveVisibleAttachment(bubbleLocation, moduleType) {
         let x = Math.max((bubbleLocation.x + bubbleLocation.width / 2) - 0.5 * this.attachmentSize * this.scale, 0);
         let y = Math.max((bubbleLocation.y + bubbleLocation.height / 2) - 0.5 * this.attachmentSize * this.scale, 0);
-        this.cropInBufferCanvas(x, y, this.attachmentSize * this.scale, this.attachmentSize * this.scale, this.originalCanvas);
+        let bufferCanvas = this.cropInBufferCanvas(x, y, this.attachmentSize * this.scale, this.attachmentSize * this.scale, this.originalCanvas);
         return this.saveAttachment(this, bufferCanvas, moduleType).then(data => data);
     }
 
@@ -2846,6 +2830,9 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     openCriteria() {
+        if (!this.checkInspectionTypePopulated()) {
+            return;
+        }
         this.critRecordEdited = false;
         this.currentCritRecord = this.critRecordList[this.currentBubbleRowIndex];
         if (this.currentCritRecord.critSn) {
@@ -2856,9 +2843,11 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     criteriaClickOk() {
-        this.critRecordList[this.currentBubbleRowIndex] = this.currentCritRecord;
-        this.updateBubbleCritRecordList(this.currentBubbleRecord, this.critRecordList);
-        this.dataModified();
+        if (this.critRecordEdited) {
+            this.critRecordList[this.currentBubbleRowIndex] = this.currentCritRecord;
+            this.updateBubbleCritRecordList(this.currentBubbleRecord, this.critRecordList);
+            this.dataModified();
+        }
         this.criteriaModalOpened = false;
         angular.element('#openCriteriaModal').modal('hide');
     }
@@ -2904,12 +2893,14 @@ class CharManagementFormViewController extends CharManagementController {
         this.updateCritRecordWithCharDimProperties(this.currentCritRecord, this.currentBubbleRow);
         this.criteriaModalOpened = true;
         this.currentCriteriaModalScope = this.charManagementRecord.inspectionType == "IP" ? this.ipCriteriaModalScope : this.riCriteriaModalScope;
-        if (!this.currentCritRecord.attachmentGrpViewable) {
+        if (this.currentBubbleRecord.bubbleState != "C" && !this.currentCritRecord.attachmentCreated) {
             this.saveVisibleAttachment(JSON.parse(this.currentBubbleRecord.bubbleLocation),
                 this.charManagementRecord.inspectionType).then(data => {
                 if (data) {
                     this.currentCritRecord.attachmentGrpViewable = data;
-                    this.critRecordEdited = true;
+                    this.currentCritRecord.attachmentCreated = true;
+                    this.critRecordList[this.currentBubbleRowIndex] = this.currentCritRecord;
+                    this.updateBubbleCritRecordList(this.currentBubbleRecord, this.critRecordList);
                 }
                 this.initCriteriaModal(this.currentCriteriaModalScope);
                 angular.element('#openCriteriaModal').modal('show');
@@ -3021,6 +3012,7 @@ class CharManagementFormViewController extends CharManagementController {
         bufferContext.clearRect(0, 0, bufferCanvas.width, bufferCanvas.height);
         bufferContext.drawImage(originalCanvas, x - 1, y - 1,
             width + 1, height + 1, 0, 0, (width + 1), (height + 1));
+        return bufferCanvas;
     }
 
     prepareNewRectangle(newRectangle, x, y, height, width) {
@@ -3031,7 +3023,7 @@ class CharManagementFormViewController extends CharManagementController {
             y, width, height).command;
         selectCommand.alpha = .1;
         this.stage.addChild(newRectangle);
-        return newRectangle;
+        return selectCommand;
     }
 
     setScale(width) {
@@ -3057,6 +3049,53 @@ class CharManagementFormViewController extends CharManagementController {
         existingSeg.height = Math.max(existingSeg.y + existingSeg.height, newSeg.y + newSeg.height) - newy;
         existingSeg.x = newx;
         existingSeg.y = newy;
+    }
+
+    prepareCritRecordListForComplete() {
+        this.domain.bubbleList.forEach(bubble => {
+            let critRecordList = JSON.parse(bubble.critRecordList);
+            if (critRecordList && critRecordList.length > 0) {
+                critRecordList = critRecordList.map(record => {
+                    let keys = Object.keys(record);
+                    keys.forEach(key => {
+                        if (key.endsWith("Revised")) {
+                            delete record[key];
+                        }
+                    });
+                    delete record.attachmentCreated;
+                    return record;
+                });
+                bubble.critRecordList = JSON.stringify(critRecordList);
+            }
+        });
+    }
+
+    initInspectionType() {
+        this.inspectionTypeRi = !this.domain.newRecord && this.charManagementRecord.inspectionType == "RI";
+        this.inspectionTypeIp = !this.domain.newRecord && this.charManagementRecord.inspectionType == "IP";
+    }
+
+    inspectionTypeChanged(type) {
+        if (type == "RI" && this.inspectionTypeRi) {
+            this.inspectionTypeIp = false;
+            this.charManagementRecord.inspectionType = "RI";
+        } else if (type == "IP" && this.inspectionTypeIp) {
+            this.inspectionTypeRi = false;
+            this.charManagementRecord.inspectionType = "IP";
+        }
+        if (!this.inspectionTypeRi && !this.inspectionTypeIp) {
+            this.charManagementRecord.inspectionType = null;
+        }
+        this.dataModified();
+    }
+
+    checkInspectionTypePopulated() {
+        if (!this.charManagementRecord.inspectionType) {
+            this.showWarningMessage("PLEASE_ENTER_INSPECTION_TYPE_BEFORE_EDITING_CRITERIA");
+            return false;
+        } else {
+            return true;
+        }
     }
 }
 

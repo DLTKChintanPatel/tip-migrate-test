@@ -2,30 +2,40 @@
     <div class="row">
         <div class="col-sm-12 pull-right">
             <div class="row margin-btn-rows">
-                <div class="col-sm-4" style="margin-left: 0px;margin-right: 0px">
-                    <div class="col-sm-2">
-                        <i id="autoScanCircle" class="fa fa-circle pull-right" style="font-size:24px;color:red;margin-top: 10px;"></i>
-                    </div>
-                    <div class="col-sm-10">
-                        <button class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.manualMode" type="button" name="button" ng-click="vm.autoScan()">
+                <div class="col-sm-3" style="margin-left: 0px;margin-right: 0px">
+                        <i id="autoScanCircle" class="fa fa-circle" style="font-size:24px;color:red;margin-top: 10px;"></i>
+                       <button class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.manualMode" type="button" name="button" ng-click="vm.autoScan()">
                             {{vm.autoScanLabel}}</button>
                         <button id="manualScan" class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.autoScanOngoing" type="button" name="button" ng-click="vm.manualScanToggle()">
                             {{vm.manualScanLabel}}</button>
-                    </div>
                 </div>
-                <div class="col-sm-1" style="margin-left: 0px;margin-right: 0px">
+                <div class="col-sm-2">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INSPECTION_TYPE}}">
+                            {{vm.vari[0].INSPECTION_TYPE}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div dx-check-box="{text: vm.vari[0].RECEIVING, bindingOptions: {disabled: 'vm.isScreenReadOnly'}}"
+                                    ng-change="vm.inspectionTypeChanged('RI')" ng-model="vm.inspectionTypeRi">
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div dx-check-box="{text: vm.vari[0].IN_PROCESS, bindingOptions: {disabled: 'vm.isScreenReadOnly'}}"
+                                    ng-change="vm.inspectionTypeChanged('IP')" ng-model="vm.inspectionTypeIp">
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-sm-7" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly" type="button" name="button" ng-click="vm.resetBubbles()">
                         {{vm.vari[0].RESET}}</button>
-                </div>
-                <div class="col-sm-4" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.globalTolerances()">
                         {{vm.vari[0].GLOBAL_TOLERANCES}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.default()">
                         {{vm.vari[0].DEFAULT}}</button>
                     <button class="btn btn-sm btn-primary" ng-disabled="vm.completeDisabled()" type="button" name="button" ng-click="vm.complete()">
                         {{vm.vari[0].COMPLETE}}</button>
-                </div>
-                <div class="col-sm-3" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" ng-disabled="vm.domain.recordEdited" type="button" name="button" ng-click="vm.toggleOverlay()">
                         {{vm.vari[0].TOGGLE_OVERLAY}}</button>
                     <button class="btn btn-sm btn-primary" ng-disabled="vm.domain.recordEdited" type="button" name="button" ng-click="vm.openDrawingSegments()">
@@ -84,7 +94,7 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-sm-4">
+                <div class="col-sm-5">
                     <label class="pull-right"> {{ vm.vari[0].CRITERIA_CODE}}</label>
                 </div>
                 <div class="col-sm-6">
@@ -93,19 +103,19 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-sm-4">
+                <div class="col-sm-5">
                     <label class="pull-right"> {{ vm.vari[0].CHARECTERISTICS}}</label>
                 </div>
                 <div class="col-sm-5">
                     <select ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.characteristic" class="form-control" 
                     ng-options="temp.fontSymbol as temp.name for temp in vm.charDropDownList" ng-disabled="!vm.charDimEnabled"></select>
                 </div>
-                <div class="col-sm-3">
+                <div class="col-sm-2">
                     <label class="gdtSymbolSpan" style="background-color: white; font-size:20px;margin-top:2.5px"> {{vm.currentBubbleRow.characteristic}}</label>
                 </div>
             </div>
             <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.characteristic == ''">
-                <div class="col-sm-4">
+                <div class="col-sm-5">
                     
                 </div>
                 <div class="col-sm-6">
@@ -114,7 +124,7 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-sm-4">
+                <div class="col-sm-5">
                     <label class="pull-right"> {{ vm.vari[0].TOLERANCE_CONTROL}}</label>
                 </div>
                 <div class="col-sm-6">
@@ -123,7 +133,7 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-sm-4">
+                <div class="col-sm-5">
                     <label class="pull-right"> {{ vm.vari[0].MULTI}}</label>
                 </div>
                 <div class="col-sm-6">
@@ -131,13 +141,13 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-sm-6">
+                <div class="col-sm-5">
                     <label ng-attr-title="{{vm.vari[0].ATTRIBUTE }}">
                     <input type="radio" ng-change="vm.charDimModified()" ng-disabled="!vm.charDimEnabled" ng-model="vm.currentBubbleRow.valueType" value="A">
                         {{ vm.vari[0].ATTRIBUTE }}
                     </label> 
                 </div>
-                <div class="col-sm-6">   
+                <div class="col-sm-5">   
                     <label ng-attr-title="{{vm.vari[0].VARIABLE }}">
                     <input type="radio" ng-change="vm.charDimModified()"  ng-disabled="!vm.charDimEnabled" ng-model="vm.currentBubbleRow.valueType" value="V">
                         {{ vm.vari[0].VARIABLE }}
@@ -148,7 +158,7 @@
                 <div class="tipitem margin-betn-divs">
                     <label class="section-font-size-header">{{ vm.vari[0].TOLERANCE }}</label>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'B' || vm.currentBubbleRow.toleranceType == 'U' || vm.currentBubbleRow.toleranceType == 'T'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right"> {{ vm.vari[0].TARGET}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -156,7 +166,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'B' || vm.currentBubbleRow.toleranceType == 'U' || vm.currentBubbleRow.toleranceType == 'T'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right"> {{ vm.vari[0].BILETERAL_TOLERANCE}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -164,7 +174,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'M' || vm.currentBubbleRow.toleranceType == 'N'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right"> {{ vm.vari[0].MINIMUM}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -172,7 +182,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'M' || vm.currentBubbleRow.toleranceType == 'N'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right"> {{ vm.vari[0].NEGATIVE_TOLERANCE}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -180,7 +190,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'M' || vm.currentBubbleRow.toleranceType == 'X'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].MAXIMUM}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -188,7 +198,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'M' || vm.currentBubbleRow.toleranceType == 'X'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].POSITIVE_TOLERANCE}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -196,7 +206,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].HOLE_DIA_MAX}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -204,7 +214,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].HOLE_DIA_MIN}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -212,7 +222,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].DIM_Y_MAX}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -220,7 +230,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].DIM_Y_MIN}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -228,7 +238,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].DIM_X_MAX}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -236,7 +246,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].DIM_X_MIN}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -246,12 +256,12 @@
                 </div>
             </div>
             <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
-                <div class="col-sm-4">
+                <div class="col-sm-5">
                     <label > {{ vm.vari[0].DATUM}}</label>
                 </div>
             </div>
             <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
-                <div class="col-sm-4">
+                <div class="col-sm-5">
                     <label class="pull-right">{{vm.vari[0].PRIMARY}}</label>
                 </div>
                 <div class="col-sm-6">
@@ -259,7 +269,7 @@
                 </div>
             </div>
             <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
-                <div class="col-sm-4">
+                <div class="col-sm-5">
                     <label class="pull-right">{{vm.vari[0].SECONDARY}}</label>
                 </div>
                 <div class="col-sm-6">
@@ -267,7 +277,7 @@
                 </div>
             </div>
             <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
-                <div class="col-sm-4">
+                <div class="col-sm-5">
                     <label class="pull-right">{{vm.vari[0].TERTIARY}}</label>
                 </div>
                 <div class="col-sm-6">
@@ -275,7 +285,7 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-sm-4">
+                <div class="col-sm-5">
                     <label class="pull-right">{{vm.vari[0].ACCOUNTABILITY_TYPE}}</label>
                 </div>
                 <div class="col-sm-6">
@@ -284,7 +294,7 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-sm-4">
+                <div class="col-sm-5">
                     <label class="pull-right">{{vm.vari[0].REFERENCE_LOCATION}}</label>
                 </div>
                 <div class="col-sm-6">
