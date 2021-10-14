@@ -1,4 +1,4 @@
-// LINT_TAG 9BE59A20B30CA61B09C4FA7B86175DDC6C4490B0CB5D9B2FD2D888F8E60BC416
+// LINT_TAG 91F7C4156599DA8A7EAAB834E11D89158364A9C97C3940A5153F4F4A4CFA96C1
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -584,7 +584,7 @@ class ChangeManagementController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
-                    this.scope.$broadcast(this.BROADCAST_MESSAGES.CM_TYPE_RECORD_EDITED);
+                    this.updateCmType(this);
                 }
             }
         }
@@ -1231,10 +1231,9 @@ class ChangeManagementController extends ComponentController {
         switch ( eventType ) {
             case "stateChange":
                 if (event) {
-                    let typeRecordEdited = this.isFromUIConfig && this.cmTypeDomain.recordEdited;
                     let processRecordEdited = !this.isFromUIConfig && (this.isEditingRecord() || this.domain.processingGridDataEdited)
                         && !this.isGoingToIdentificationToCreate();
-                    if (typeRecordEdited || processRecordEdited) {
+                    if (processRecordEdited) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
