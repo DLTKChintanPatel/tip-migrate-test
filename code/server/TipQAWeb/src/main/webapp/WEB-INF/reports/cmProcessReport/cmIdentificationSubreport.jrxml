@@ -46,13 +46,14 @@
 	<field name="cmModelNumber" class="java.lang.String"/>
 	<field name="cmExtension" class="java.util.Date"/>
 	<columnHeader>
-		<band height="16">
-			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#A1A1A1" uuid="1f95f697-b8ef-4336-b6f5-79922186953a">
+		<band height="18">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField textAdjust="ScaleFont">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="1" width="555" height="16" backcolor="#A1A1A1" uuid="20de6f87-5081-463a-8b8a-fd5c3e297cf8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				<textElement textAlignment="Center" markup="none">
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Identification"]]></textFieldExpression>
 			</textField>

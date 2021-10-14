@@ -12,7 +12,7 @@
 	<parameter name="companyLogo" class="java.awt.Image"/>
 	<parameter name="companyDetails" class="java.lang.String"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
-	<parameter name="apqNumber" class="java.lang.String"/>
+	<parameter name="cmNumber" class="java.lang.String"/>
 	<parameter name="apqApprovalComments" class="java.lang.String"/>
 	<parameter name="apqApprovalAttachments" class="java.util.List"/>
 	<parameter name="headerDataSource" class="java.util.ArrayList"/>
@@ -240,11 +240,11 @@
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[APQ Number]]></text>
+				<text><![CDATA[CM Number]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="270" y="0" width="100" height="13" uuid="af2525d3-f76e-4914-90a3-dd3cd113fba1"/>
-				<textFieldExpression><![CDATA[$P{apqNumber}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{cmNumber}]]></textFieldExpression>
 			</textField>
 		</band>
 	</columnFooter>

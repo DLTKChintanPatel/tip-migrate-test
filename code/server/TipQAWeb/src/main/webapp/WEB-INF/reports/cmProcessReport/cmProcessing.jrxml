@@ -15,9 +15,9 @@
 	<field name="cmWhoResp" class="java.lang.String"/>
 	<field name="changeClassification" class="java.lang.String"/>
 	<field name="category" class="java.lang.String"/>
-	<field name="commentText" class="java.lang.String"/>
+	<field name="processingText" class="java.lang.String"/>
 	<field name="changePriority" class="java.lang.String"/>
-	<field name="changeDescText" class="java.lang.String"/>
+	<field name="changeDesc" class="java.lang.String"/>
 	<field name="reasonForChange" class="java.lang.String"/>
 	<field name="changeDisposition" class="java.lang.String"/>
 	<field name="cmProcessingEngChangeList" class="java.util.ArrayList"/>
@@ -195,7 +195,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement markup="html"/>
-				<textFieldExpression><![CDATA[$F{changeDescText}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{changeDesc}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
 				<reportElement x="20" y="122" width="110" height="30" uuid="c1271851-65d5-42e3-81a4-244c1a6a8080">
@@ -213,7 +213,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement markup="html"/>
-				<textFieldExpression><![CDATA[$F{commentText}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{processingText}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
 				<reportElement x="20" y="152" width="110" height="30" uuid="fbe19d22-5b94-40e7-8c1e-d0bb179366a2">
@@ -255,7 +255,7 @@
 					<printWhenExpression><![CDATA[$F{dataSegmentList} != null && $F{dataSegmentList}.size() > 0]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{dataSegmentList})]]></dataSourceExpression>
-				<subreportExpression><![CDATA["apqDataSegmentSubReport.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["cmDataSegmentSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>
