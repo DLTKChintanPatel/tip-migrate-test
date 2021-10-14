@@ -1,4 +1,4 @@
-// LINT_TAG 8806FCA9D67443A2056E560D3FA748D90E82CE6C1DE1C8E546D066B04428899A
+// LINT_TAG A35318C429C8A35AD4B639249608EE521E10FC78EB30FA4ED42EBD69CED82771
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -789,7 +789,7 @@ class SmAddressController extends SupplierMasterController {
                     let newrec = data.smRecord;
                     let customDataParam = angular.copy(newrec);
                     customDataParam.supplier = customDataParam.vnumber;
-                    self.saveCustomElementsData(customDataParam).then(() => {
+                    self.saveCustomElementsData(customDataParam, false).then(() => {
                         if (self.smRecord.isSmCreating === "T") {
                             if (self.activateBySiteCode) {
                                 self.domain.currentSupplier.siteCode = newrec.siteCode;
@@ -825,7 +825,7 @@ class SmAddressController extends SupplierMasterController {
                     let newrec = data.smRecord;
                     let customDataParam = angular.copy(newrec);
                     customDataParam.supplier = customDataParam.vnumber;
-                    this.saveCustomElementsData(customDataParam).then(() => {
+                    this.saveCustomElementsData(customDataParam, false).then(() => {
                         if (this.activateBySiteCode) {
                             this.domain.currentSupplier.siteCode = newrec.siteCode;
                             this.domain.setCurrentSiteCode(newrec.siteCode);
@@ -1000,7 +1000,7 @@ class SmAddressController extends SupplierMasterController {
                 if (this.smRecord) {
                     let customDataParam = angular.copy(this.smRecord);
                     customDataParam.supplier = customDataParam.vnumber;
-                    this.loadCustomElementsData(customDataParam);
+                    this.loadCustomElementsData(customDataParam, false);
                 }
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             });
@@ -1162,6 +1162,11 @@ class SmAddressController extends SupplierMasterController {
             } else {
                 this.enableFields();
             }
+        }
+        if (this.smRecord) {
+            let customDataParam = angular.copy(this.smRecord);
+            customDataParam.supplier = customDataParam.vnumber;
+            this.loadCustomElementsData(customDataParam, false);
         }
     }
 
