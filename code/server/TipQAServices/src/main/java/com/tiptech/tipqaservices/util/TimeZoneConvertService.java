@@ -1,4 +1,4 @@
-// LINT_TAG 9F8BDD1E5027D776C132BCCA05FBACB6880C4F087B13C193C1D1920CC503FB29
+// LINT_TAG 6F17ED7B10CE8C97644F415CF0ED515C8961BFB5478A44E51CF70C8C50CB8020
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -446,7 +446,7 @@ public class TimeZoneConvertService {
 
     public void convertTimeZoneForCmTypeHist(CmTypeHist record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
-        String [] fields = {"dateModified", "nextRunDate"};
+        String [] fields = {"dateModified"};
         convertToBuTimeZoneForObject(record, fields, targetTimeZone);
     }
 }

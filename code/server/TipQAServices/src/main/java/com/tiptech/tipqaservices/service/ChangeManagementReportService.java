@@ -1,4 +1,4 @@
-// LINT_TAG BC11C12F66A17015FDBB969CAF72E61E507CDB86BF43326B07951E31DA29FDF3
+// LINT_TAG E01C4C43BBD75DE7E6CDD36B49D6CE19D771034E57A4A675C9088CDA76800895
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dao.CmProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.domain.CmEngChngReqRelDTO;
 import com.tiptech.tipqadatamodel.domain.CmProcessReport;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
@@ -16,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dto.ApqProcessreportHeaderContentDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CmProcessingReportDTO;
 import com.tiptech.tipqadatamodel.dto.CmReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -178,7 +180,7 @@ public class ChangeManagementReportService extends BaseDAO {
         List <CmProcessReport> cmProcessReportTypeDataSource = new ArrayList<>();
         ArrayList<CmListResultDTO> cmIdentificationData = new ArrayList<>();
         List <DataSegmentForReportDTO> identificationDataSegmentList = new ArrayList<>();
-//        ArrayList<ApqProcessingReportDTO> cmProcessingData = new ArrayList<>();
+        ArrayList<CmProcessingReportDTO> cmProcessingData = new ArrayList<>();
 //        ArrayList<ApqTaskPlanDataSourceDTO> apqTaskPlanData = new ArrayList<>();
         List<String> approvalAttachments = new ArrayList<>();
 //        List<ApqAppr> approvalRows = new ArrayList<>();
@@ -191,10 +193,14 @@ public class ChangeManagementReportService extends BaseDAO {
         CmProcessReport cmProcessReportType = cmProcessReportDAO.getCmProcessReportRecordData(request.getReportType(), singleBuList);
 //        fillHeaderContents(headerContents, cmRecord);
 
-        //APQ Identification Data
+        //CM Identification Data
         fillIdentificationData(cmIdentificationData, cmData, cmTypeHist.getCmTypePk(), cmTypeHist.getTypeRev(),
                 identificationDataSegmentList, attachmentList);
         JRBeanCollectionDataSource cmIdentificationDataSource = new JRBeanCollectionDataSource(cmIdentificationData);
+
+        //CM Processing Data
+        fillProcessingData(cmProcessingData, cmRecord, cmTypeHist.getCmTypePk(), "engineeringChangeRequest".equals(cmTypeHist.getCmStyle()), attachmentList);
+        JRBeanCollectionDataSource cmProcessingDataSource = new JRBeanCollectionDataSource(cmProcessingData);
 
         Map parameters = new HashMap();
         parameters.put("companyLogo", reportService.getCompanyLogo());
@@ -228,7 +234,7 @@ public class ChangeManagementReportService extends BaseDAO {
         parameters.put("authTitle", cmProcessReportType != null ? cmProcessReportType.getAuthTitle() : null);
 
         parameters.put("reportHeader", "APQ Process Report");
-        parameters.put("apqNumber", cmRecord.getCmnumber());
+        parameters.put("cmNumber", cmRecord.getCmnumber());
         parameters.put("revision", String.valueOf(cmRecord.getCmRev()));
         parameters.put("assignedTo", cmRecord.getCmWhoResp());
         parameters.put("createdBy", cmRecord.getCmInspector());
@@ -238,8 +244,7 @@ public class ChangeManagementReportService extends BaseDAO {
 
         parameters.put("headerDataSource", headerContents);
         parameters.put("cmIdentificationDataSource", cmIdentificationDataSource);
-//        parameters.put("apqProcessingDataSource", apqProcessingDataSource);
-        parameters.put("apqProcessingDataSource", new JRBeanCollectionDataSource(null));
+        parameters.put("apqProcessingDataSource", cmProcessingDataSource);
 
 //        parameters.put("apqApprovalsDataSource", apqApprovalDataSource);
         parameters.put("apqApprovalsDataSource", new JRBeanCollectionDataSource(null));
@@ -271,6 +276,36 @@ public class ChangeManagementReportService extends BaseDAO {
                 EnumTypes.CM_SCREEN_NAME.CM_IDENTIFICATION.getValue(), cmData.getCmsn(), cmData.getBusinessUnit(), attachmentList));
     }
 
+    private void fillProcessingData(List<CmProcessingReportDTO> cmProcessingData, CmRecord cmRecord, long cmTypePk, boolean isCmStyleEngChng,
+                                    List<Long> attachmentList) throws Exception {
+        CmProcessingReportDTO cmProcess = new CmProcessingReportDTO();
+        copyProperties(cmRecord, cmProcess);
+
+        cmProcess.setChangeDesc(getTextForCmReport(cmRecord.getChangeDescMtsn(), cmRecord.getBusinessUnit(), true));
+        cmProcess.setProcessingText(getTextForCmReport(cmRecord.getProcessingMtsn(), cmRecord.getBusinessUnit(), true));
+        cmProcess.setReasonForChange(getTextForCmReport(cmRecord.getReasonChangeMtsn(), cmRecord.getBusinessUnit(), true));
+
+        if (cmRecord.getChangeDescAttachGrp() > 0) {
+            attachmentList.add(cmRecord.getChangeDescAttachGrp());
+        }
+        if (cmRecord.getProcessingAttachGrp() > 0) {
+            attachmentList.add(cmRecord.getProcessingAttachGrp());
+        }
+        if (cmRecord.getReasonChangeAttachGrp() > 0) {
+            attachmentList.add(cmRecord.getReasonChangeAttachGrp());
+        }
+
+        List<CmEngChngReqRelDTO> cmEngChngReqRelList = new ArrayList<>();
+        if (isCmStyleEngChng) {
+            cmEngChngReqRelList = changeManagementDAO.getCmEngChngReqRelList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
+        }
+        cmProcess.setCmProcessingEngChangeList(cmEngChngReqRelList);
+        List <DataSegmentForReportDTO> dataSegmentList = getCustomDataForCmScreen(cmTypePk, cmRecord.getTypeRev(),
+                EnumTypes.CM_SCREEN_NAME.CM_PROCESSING.getValue(), cmRecord.getCmsn(), cmRecord.getBusinessUnit(), attachmentList);
+        cmProcess.setDataSegmentList(dataSegmentList);
+        cmProcessingData.add(cmProcess);
+    }
+
     private List<DataSegmentForReportDTO> getCustomDataForCmScreen(long cmTypePk, long typeRev, String screenName, long cmSn,
                                                                     String businessUnit, List<Long> attachmentList) throws Exception {
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -280,5 +315,9 @@ public class ChangeManagementReportService extends BaseDAO {
             return reportService.getDataSegmentFieldsListForReport(customElementResponse, cmSn, "CM", screenName, businessUnit, attachmentList);
         }
         return new ArrayList<>();
+    }
+
+    private String getTextForCmReport(Long mtsn, String businessUnit, boolean shouldPrint) {
+        return reportService.getTextForReport(mtsn, businessUnit, shouldPrint, "CM", "A");
     }
 }

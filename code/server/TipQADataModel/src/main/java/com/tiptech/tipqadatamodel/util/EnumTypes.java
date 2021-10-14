@@ -1,4 +1,4 @@
-// LINT_TAG 459545A7AA676BF00A473843E0543FDC52BC5952FC7EF1034F2B003D8BE08EDA
+// LINT_TAG 63C318D65430C9938B2EF43F65F2BA4867A270D1328290C009EEAFCE7E7FB0D2
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -957,7 +957,9 @@ public final class EnumTypes {
     }
 
     public static enum CM_SCREEN_NAME {
-        CM_IDENTIFICATION("cmIdentification");
+        CM_IDENTIFICATION("cmIdentification"),
+        CM_PROCESSING("cmProcessing"),
+        CM_CLOSURE("cmClosure");
 
         private final String value;
 
