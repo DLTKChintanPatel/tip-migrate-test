@@ -713,7 +713,7 @@ public class FailureModeEffectsService extends BaseDAO {
         buList.add(request.getBusinessUnit());
         FmePwadmin fmePwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), FmePwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, null, null,"T"), buList);
+                "A", null, null, null, "T", null), buList);
         response.setFmePwadmin(fmePwAdmin);
         response.setCategoryList(categoryList);
         return response;
