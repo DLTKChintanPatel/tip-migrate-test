@@ -1,4 +1,4 @@
-// LINT_TAG D14DEAF70EB83D78DBAF90800F434635F38D51859793E4FD32B1165F5166EC0
+// LINT_TAG 2A02B51BA2075993C35B03668577C4A191D45327ADAD1D278AA30971FC900158
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -301,7 +301,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                 }
             }
         };
-        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
             this.sortableOptionsCHDrawer = {
                 "disabled": true
             };
@@ -616,6 +616,12 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "helpdoc_key":             "CLOSURE_COMMENTS"
             },
         ];
+
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
+            this.disableValidationIcons(this.generalView);
+            this.disableValidationIcons(this.standardView);
+            this.disableValidationIcons(this.commentView);
+        }
     }
 
     loadCHEvaluationData () {
@@ -737,11 +743,13 @@ class ChEvaluationController extends ComplaintHandlingController {
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType( scope ) {
         let self = scope;
-        self.chType.complaintValidate = self.lookUpUIElementById.complaintCode.validationType;
-        self.chType.forceCostWorkType = self.lookUpUIElementById.costWorkType.forceRequired ? "T" : "F";
-        self.chType.reqDefectCode = self.lookUpUIElementById.defectCode.forceRequired ? "T" : "F";
-        self.chType.reqRmaNumber = self.lookUpUIElementById.returnAuthNumber.forceRequired ? "T" : "F";
-        self.chTypeDomain.recordEdited = true;
+        if (self.chTypeDomain && !self.chTypeDomain.isScreenReadOnly) {
+            self.chType.complaintValidate = self.lookUpUIElementById.complaintCode.validationType;
+            self.chType.forceCostWorkType = self.lookUpUIElementById.costWorkType.forceRequired ? "T" : "F";
+            self.chType.reqDefectCode = self.lookUpUIElementById.defectCode.forceRequired ? "T" : "F";
+            self.chType.reqRmaNumber = self.lookUpUIElementById.returnAuthNumber.forceRequired ? "T" : "F";
+            self.chTypeDomain.recordEdited = true;
+        }
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
