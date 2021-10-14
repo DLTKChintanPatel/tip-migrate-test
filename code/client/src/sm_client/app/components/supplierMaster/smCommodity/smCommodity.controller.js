@@ -1,4 +1,4 @@
-// LINT_TAG 4FCF85836FE4C565B6B8EC57D2020B5E1B83E0144EA74E5C318799ECD50174B0
+// LINT_TAG 94DF858AD93C09385C089A8B920AB669E904BF7532F244901AF3D542EBD8010B
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -104,6 +104,7 @@ class SmCommodityController extends SupplierMasterController {
         $scope.$on('SR_RECORD_CANCEL', function () {
             self.gridCancelDisable = true;
             $log.info("cancel");
+            self.clickCancel();
         });
 
         this.checkPrerequisites();
