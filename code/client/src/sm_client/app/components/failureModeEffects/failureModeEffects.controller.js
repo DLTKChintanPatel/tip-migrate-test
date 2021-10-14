@@ -1,4 +1,4 @@
-// LINT_TAG 5B138C22F2EB78F4DDABA2F3CE266B26F9892A11669CD04C3409445B36C0AF46
+// LINT_TAG FCBFCE9E651BC7D4B1062D286BBAD29A17640B8E0EFDC4096BE55F9C33816B81
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -630,6 +630,7 @@ class FailureModeEffectsController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.updateFmeType(this);
                 }
             }
         }

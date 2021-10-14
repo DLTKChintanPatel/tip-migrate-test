@@ -1,4 +1,4 @@
-// LINT_TAG A551879CD83DC47CDB5C53ECEA5EE5A38748795913EFC4FB638E5D54B76A24A9
+// LINT_TAG 3651454ABD83EB7E931C13463C1F172B9AAEA7E3BDF1338CDE6CE106906C48E1
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1292,6 +1292,7 @@ class CorrectiveActionController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.updateCaType(this);
                 }
             }
         }
