@@ -1,4 +1,4 @@
-// LINT_TAG B6730E5605C1C9CD8A0DAC31595724E729C687011E23AE634BC963C21BF0A4FD
+// LINT_TAG 286F805CEAA95F7E341F25F956C05F7210B25B0A941BD32C5A9DD38C75C8650D
 'use strict';
 
 class Enums {
@@ -14,6 +14,7 @@ class Enums {
         this.MODULE_NAME.APQ = 'APQ';
         this.MODULE_NAME.FME = 'FME';
         this.MODULE_NAME.RSK = 'RSK';
+        this.MODULE_NAME.CM = 'CM';
 
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'AuditResultGridContainer';
