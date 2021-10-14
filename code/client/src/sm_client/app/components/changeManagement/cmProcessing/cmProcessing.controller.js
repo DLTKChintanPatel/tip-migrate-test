@@ -1,4 +1,4 @@
-// LINT_TAG 6D0BBC07DD16AB482D10B2783845CE9646769FDDB8534C18463E95B897C032BC
+// LINT_TAG 11D03033F654A0A15F65E58715AD9E4288FFDEF1E5E4DA8C4E6E5CD81D0C5B67
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,7 +17,7 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 
 class CmProcessingController extends ChangeManagementController {
     constructor(cmProcessingService, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService, notificationService, cmTypeDomain) {
-        super('cmProcessing', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+        super('cmProcessing', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain);
         this.state = $state;
         this.fromState = $stateParams.fromState;
         this.scope = $scope;
@@ -89,6 +89,10 @@ class CmProcessingController extends ChangeManagementController {
 
         $scope.$on(this.BROADCAST_MESSAGES.SAVE_CM, () => {
             this.saveData();
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.CM_TYPE_RECORD_EDITED, () => {
+            this.updateCmType(this);
         });
 
         this.initializeCmProcessingFields();
@@ -992,10 +996,12 @@ class CmProcessingController extends ChangeManagementController {
     }
 
     openDmNumberFindForm(processingGridRowIndex) {
-        if (this.isFindFormValidlyOpenedFromInputField(processingGridRowIndex) || this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
-            this.currentProcessingGridRecordIndex = processingGridRowIndex;
+        if (this.isFindFormValidlyOpenedFromInputField(processingGridRowIndex)) {
             openDmNumberFindForm(this);
+        } else if (this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
+            openDmNumberFindForm(this, { 'dmStatus': 'REL' });
         }
+        this.currentProcessingGridRecordIndex = processingGridRowIndex;
     }
 
     dmNumberFindFormGridClickOK(data) {

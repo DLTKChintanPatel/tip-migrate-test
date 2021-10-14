@@ -1,4 +1,4 @@
-// LINT_TAG 1EE6CB17E4A82C7B23517966A6E6E8348E80C931DC58B9B7EBFB0B118E95F965
+// LINT_TAG 62ABDB3B49CBCBC6AF0813A47D612697FA56ADA524DFFEF1A3C7E47AD64B51FB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,6 +16,7 @@ import cmList from './cmList/cmList';
 import cmActionHistory from './cmActionHistory/cmActionHistory';
 import cmProcessing from './cmProcessing/cmProcessing';
 import cmApprovals from './cmApprovals/cmApprovals';
+import cmClosure from './cmClosure/cmClosure';
 import dmNumberFindForm  from '../common/dmNumberFindForm/dmNumberFindForm';
 import nonconformanceFindFormModule  from '../common/nonconformanceFindForm/nonconformanceFindForm';
 import correctiveActionFindForm from '../common/correctiveActionFindForm/correctiveActionFindForm';
@@ -27,6 +28,7 @@ import cmTaskPlan from './cmTaskPlan/cmTaskPlan';
 import cmSubscription from './cmSubscription/cmSubscription';
 import cmProcessReportType from './cmAdministration/cmModuleSetup/cmProcessReportType/cmProcessReportType';
 import cmEscalation from './cmAdministration/cmGeneral/cmEscalation/cmEscalation';
+import cmVoid from './cmAdministration/cmGeneral/cmVoid/cmVoid';
 
 let changeManagement = angular.module('app.changemanagement', [
     'ui.router',
@@ -48,8 +50,10 @@ let changeManagement = angular.module('app.changemanagement', [
     cmApprovals.name,
     cmNotificationTemplate.name,
     cmTaskPlan.name,
+    cmClosure.name,
     cmProcessReportType.name,
     cmEscalation.name,
+    cmVoid.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

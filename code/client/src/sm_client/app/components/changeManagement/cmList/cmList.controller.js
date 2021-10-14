@@ -6,8 +6,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, getAllSortOpti
 import ChangeManagementController from '../changeManagement.controller';
 
 class CmListController extends ChangeManagementController {
-    constructor(cmListService, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
-        super('cmList', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+    constructor(cmListService, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain) {
+        super('cmList', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain);
 
         if ($stateParams.data) {
             this.passedQuery = $stateParams.data.params;
