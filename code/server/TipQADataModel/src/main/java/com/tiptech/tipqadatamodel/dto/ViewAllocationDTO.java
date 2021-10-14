@@ -1,10 +1,10 @@
-// LINT_TAG 1560FF598328C754738778E616347D586AEC0A2D9888BDA3BC7EB6221469FB96
+// LINT_TAG AE6634167B9015FBB21EB7E4CD52F09BE0BD02DA9DD348E1BF89F6D6D88AD8B7
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -33,8 +33,8 @@ public class ViewAllocationDTO {
     private long poLine;
     private Date dateOfInventory;
     private String receivedBy;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeExpirationDate;
     private long requalificationPerformed;
     private Long remainingRoomMinutes;
@@ -44,16 +44,16 @@ public class ViewAllocationDTO {
     private String receiverDisposition;
     private String certificateNumber;
     private String preReleaseNumber;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private String inventoryItemNumber;
     private Long remainingCoolerMinutes;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date coolerExpirationDate;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date roomTemperatureExpirationDate;
 
     //RI_PO_LINE_ITEM

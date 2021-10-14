@@ -1,4 +1,4 @@
-// LINT_TAG 70BD97690C6870C4B1FB2EC14565F2B19378ECA0CFAE74DF3CBDBC96999B8802
+// LINT_TAG 3A3D604D741751E9B43FD4DED387DD7C2C50AE7FE87EF43219468EBFC3ABB4B2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.ConditionalFieldDTO;
 import com.tiptech.tipqadatamodel.dto.ConditionalFormatEmailRecipientDTO;
 import com.tiptech.tipqadatamodel.dto.ConditionalOperationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.ConditionalFormatDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ConditionalFormatListRequestDTO;
 import com.tiptech.tipqaservices.dto.ConditionalFormatListResultDTO;
@@ -43,6 +44,9 @@ public class ConditionalFormatService {
 
     @Autowired
     private ConditionalFormatDAO conditionalFormatDAO;
+    
+    @Autowired
+    private DateUtils dateUtils;
 
     @Autowired
     private UserInfo userInfo;
@@ -190,25 +194,40 @@ public class ConditionalFormatService {
         if (isSuccess && isConditionChanged) {
             emailHistoryDAO.deleteAllHistoryByFormatId(conditionalFormatId, null);
         }
+        
+        List<ConditionalFormatEmailRecipient> originalList = conditionalFormatDAO
+                .getEmailRecipientList(userId, request.getFormatName(), request.getModuleType());
 
-        //Delete Previous list
-        List<ConditionalFormatEmailRecipient> oldList
-                = conditionalFormatDAO.getEmailRecipientList(
-                        userId,
-                        request.getFormatName(),
-                        request.getModuleType());
-        conditionalFormatDAO.deleteObjects(oldList);
-
+        List<ConditionalFormatEmailRecipient> toBeDeleted = new ArrayList<>();
+        List<ConditionalFormatEmailRecipient> toBeAdded = new ArrayList<>();
+        
         if ("T".equals(request.getSendEmail())) {
-            //Prepare List conditionalFormat list
-            List<ConditionalFormatEmailRecipient> list = request.getRecipientList();
-
-            for (ConditionalFormatEmailRecipient object : list) {
-                object.setModuleType(request.getModuleType());
-                object.setFormatName(request.getFormatName());
-                object.setOwnerId(userId);
+            List<ConditionalFormatEmailRecipient> updatedList = request.getRecipientList();
+            for (ConditionalFormatEmailRecipient item : originalList) {
+                if (updatedList.stream().noneMatch(e -> e.getLoginId().equals(item.getLoginId()))) {
+                    toBeDeleted.add(item);
+                }
             }
-            conditionalFormatDAO.saveOrUpdateObjects(list);
+            if (toBeDeleted.size() > 0) {
+                conditionalFormatDAO.deleteObjects(toBeDeleted);
+            }
+            
+            for (ConditionalFormatEmailRecipient item : updatedList) {
+                if (originalList.stream().noneMatch(e -> e.getLoginId().equals(item.getLoginId()))) {
+                    item.setDateRevised(dateUtils.getCurrentUTCDate());
+                    item.setRevisedBy(userId);
+                    item.setModuleType(request.getModuleType());
+                    item.setFormatName(request.getFormatName());
+                    item.setOwnerId(userId);
+                    
+                    toBeAdded.add(item);
+                }
+            }
+            if (toBeAdded.size() > 0) {
+                conditionalFormatDAO.saveOrUpdateObjects(toBeAdded);
+            }
+        } else if (originalList.size() > 0) {
+            conditionalFormatDAO.deleteObjects(originalList);
         }
 
         response.setRecipientList(getRecipientMap(userId, request.getModuleType()));
