@@ -1,4 +1,4 @@
-// LINT_TAG B1891D4889DB118C395F249BC4462E33E738AE9B13C3B846C4C2CB5E3664C10E
+// LINT_TAG 91C2BDE04D33F957C1159B45CC91B227B3DC36F5209F32A61C22B7F724E89159
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -193,7 +193,7 @@ class ApqProcessingController extends AdvProductQualityController {
 
     updateApqType(scope) {
         let self = scope;
-        if (self.isWebAdminAndFromUiConfig()) {
+        if (self.isWebAdminAndFromUiConfig() && self.apqTypeDomain && !self.apqTypeDomain.isScreenReadOnly) {
             self.removeFieldsFromAdminDrawerView();
             self.updateCustomElementsValidations(self);
             self.apqTypeDomain.recordEdited = true;
@@ -318,7 +318,7 @@ class ApqProcessingController extends AdvProductQualityController {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
         this.sortableOptionsRiskAssessmentView = this.getSortableOptionsProperties('riskAssessmentView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
             this.disableSortableOptions();
         }
     }
@@ -859,7 +859,7 @@ class ApqProcessingController extends AdvProductQualityController {
             },
 
         ];
-        if (this.isViewOnlyUIConfig()) {
+        if (this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.riskAssessmentView);
             this.disableValidationIcons(this.standardView);

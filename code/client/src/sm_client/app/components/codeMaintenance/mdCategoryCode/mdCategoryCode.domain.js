@@ -1,4 +1,4 @@
-// LINT_TAG A9D715AB6787DB86005B1F5B6B25BF3F839F6AC84F066DFD57A9614985833067
+// LINT_TAG A11E8273312775FD584EE60608F7DDEAF8E2D35147DA584CAF88E06EB6046EA4
 'use strict';
 
 import $log from 'hlog';
@@ -24,6 +24,17 @@ class MDCategoryCodeDomain {
         this.approvalGroupGridData = [];
         this.originalGridData = [];
         this.mdCategoryCodeGridData = [];
+        this.booleanFields = this.getBooleanFields();
+    }
+
+    getBooleanFields() {
+        return [
+            "appliesToCa",
+            "appliesToApq",
+            "appliesToFme",
+            "appliesToRsk",
+            "appliesToCm",
+        ];
     }
 
     createMapSource() {

@@ -1,4 +1,4 @@
-// LINT_TAG 83AF87CC882712BA17884547C21ED2105EE8A8EE76873011FE9C1B7512DCEE2F
+// LINT_TAG FC68495972A7130621EA611BEA40D20CFA3BBE04C41EFB5F20E350BFA9CD373A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -285,10 +285,8 @@ class SupplierMasterController extends ComponentController {
     createSupplier() {
         this.domain.isCreating = true;
         if (this.$state.current.name.includes('smgeneral')) {
-            this.domain.dataEdited = true;
             this.scope.$broadcast('SR_RECORD_CREATE');
         } else {
-            this.domain.dataEdited = true;
             this.$state.go("app.suppliermaster.smgeneral");
         }
 
@@ -536,7 +534,7 @@ class SupplierMasterController extends ComponentController {
     }
 
     /**Get custom element data from DB */
-    loadCustomElementsData(smRecord) {
+    loadCustomElementsData(smRecord, isVendorLevelSegment) {
         let elementIdList = [];
         if ( this.lookUpUIElementById ) {
             for ( let key in this.lookUpUIElementById ) {
@@ -549,8 +547,7 @@ class SupplierMasterController extends ComponentController {
         if (!this.isNullOrEmpty(smRecord) && !this.isNullOrEmpty(smRecord.supplier) && elementIdList.length > 0) {
             let params = {
                 "elementIdList": elementIdList,
-                "vnumber":       smRecord.supplier + '|' + (smRecord.siteCode ? smRecord.siteCode : ""),
-                // "siteCode":      smRecord.siteCode,
+                "vnumber":       isVendorLevelSegment ? smRecord.supplier : smRecord.supplier + '|' + (smRecord.siteCode ? smRecord.siteCode : ""),
                 "screenName":    this.name,
                 "businessUnit":  smRecord.businessUnit
             };
@@ -631,7 +628,7 @@ class SupplierMasterController extends ComponentController {
     }
 
     /**Save custom element data in DB*/
-    saveCustomElementsData (smRecord) {
+    saveCustomElementsData (smRecord, isVendorLevelSegment) {
         let dataToSave = this.createCustomElemenetDataDto();
         return this.$q((resolve, reject) => {
             if (smRecord && !this.isNullOrEmpty(smRecord.supplier)) {
@@ -639,8 +636,7 @@ class SupplierMasterController extends ComponentController {
                     "customElementsData": dataToSave,
                     "loginId":            this.userData.loginId,
                     "businessUnit":       this.userData.businessUnit,
-                    "vnumber":            smRecord.supplier + '|' + smRecord.siteCode,
-                    //                    "siteCode":           smRecord.siteCode,
+                    "vnumber":            isVendorLevelSegment ? smRecord.supplier : smRecord.supplier + '|' + smRecord.siteCode,
                     "screenName":         this.name
                 };
                 this.dataService.saveCustomElementDataForSr(params).then(result => result.data).then(data => {

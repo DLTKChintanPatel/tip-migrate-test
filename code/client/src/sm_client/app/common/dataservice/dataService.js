@@ -10749,10 +10749,6 @@ class DataService {
         return this.doPut('cm/deleteCmTypeTaskPlanTempRelRecord', params);
     }
 
-    getCmProcessReportList(params) {
-        return this.doPut('apq/getApqProcessReportList', params);   // Need to replace this with CM Process Report
-    }
-
     getCmTypeReportTypeRelList(params) {
         return this.doPut('cm/getCmTypeReportTypeRelList', params);
     }
@@ -10819,6 +10815,58 @@ class DataService {
 
     deleteCmSubscriptionRelation(params) {
         return this.doPut('subscription/deleteCmSubscriptionRelation', params);
+    }
+
+    getCmProcessingGridList(params) {
+        return this.doPut('cm/getCmEngChngReqRelList', params);
+    }
+
+    saveDeleteCmEngChngReqRel(params) {
+        return this.doPut('cm/saveDeleteCmEngChngReqRel', params);
+    }
+
+    getDMCategoryListByDmTypeList(params) {
+        return this.doPut('dm/getDMCategoryListByDmTypeList', params);
+    }
+
+    reassignCmRecord(params) {
+        return this.doPut('cm/reassignCmRecord', params);
+    }
+
+    getCmProcessReportList(params) {
+        return this.doPut('cm/getCmProcessReportList', params);
+    }
+
+    updateSaveCmProcessReportRecord(params) {
+        return this.doPut('cm/updateSaveCmProcessReportRecord', params);
+    }
+
+    deleteCmProcessReportRecord(params) {
+        return this.doPut('cm/deleteCmProcessReportRecord', params);
+    }
+
+    saveCmEscalationData(params) {
+        return this.doPut('cm/saveCmEscalationData', params);
+    }
+
+    getCmListForEscCm(params) {
+        return this.doPut('cm/getCmListForEscCm', params);
+    }
+
+    getCmTypeListforCurrentBu(params) {
+        return this.doPut('cm/getCmTypeListForEscCm', params);
+    }
+
+    getCmVoidList(params) {
+        return this.doPut('cm/getCmVoidList', params);
+    }
+
+    voidCm(params) {
+        return this.doPut('cm/voidCmDocument', params);
+    }
+
+    reverseCmRecord(params) {
+        return this.doPut('cm/reverseCmRecord', params);
     }
 
     static factory($q, $http, restService) {
