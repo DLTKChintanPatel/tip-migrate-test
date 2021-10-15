@@ -1,4 +1,4 @@
-// LINT_TAG 779ED494211BFBF8A70570EA841C3140A209ABC27D9EF3F88D68E595905AC0D8
+// LINT_TAG 12D70A99254230E4A7653253F57861BE90E6A4C5F492F19BF17D470BF324D68D
 package com.tiptech.tipqadatamodel.dto;
 
 public class DeltekRestConnectionRequestDTO extends BaseDTO {
@@ -6,6 +6,7 @@ public class DeltekRestConnectionRequestDTO extends BaseDTO {
     private String webServiceUrl;
     private String username;
     private String password;
+    private String authorizationType;
     private String sessionTokenRequestUrl;
     private String samlTokenRequestUrl;
     private String redirectUrl;
@@ -56,5 +57,13 @@ public class DeltekRestConnectionRequestDTO extends BaseDTO {
 
     public void setRedirectUrl(String redirectUrl) {
         this.redirectUrl = redirectUrl;
+    }
+
+    public String getAuthorizationType() {
+        return authorizationType;
+    }
+
+    public void setAuthorizationType(String authorizationType) {
+        this.authorizationType = authorizationType;
     }
 }

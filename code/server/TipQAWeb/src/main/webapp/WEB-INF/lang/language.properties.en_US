@@ -11215,3 +11215,6 @@ CM_TYPE_CODE = CM Type Code
 CM_TYPE_VOID_STATUS_WARN = This CM Type does not allow you to void a record when the status = '%1%'
 CHANGE_MANAGEMENT_RECORD = Change Management Record
 UNAUTHORIZED_CM_VOID_ACCESS = You are not authorized to access CM Void
+AUTHORIZATION_TYPE = Authorization Type
+BEARER_SAML_TOKEN = Bearer SAML Token
+BASIC_AUTH = Basic Auth
