@@ -1,4 +1,4 @@
-// LINT_TAG DB07FB659C2123120CCF0B8B1B8872647362B8FEEDFDA42EF20CCE397342FD21
+// LINT_TAG 86F851972F977594D03D697450A9E526FC4F6F076EF0E575C866C502E47E8961
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -34,6 +34,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         var self = this;
         this.timeout = $timeout;
         this.searchOnAssetType = "assetNumber";
+        this.moduleType = "RI";
 
         this.requiredToolsEdit = false;
         this.requiredToolChanged = false;
@@ -155,6 +156,12 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
 
         this.initializeCustomDataVariables();
+
+        this.$onInit = () => {
+            if (this.onContentReady) {
+                this.onContentReady({ "childScope": this });
+            }
+        };
     }
 
     initAttachmentBars () {
@@ -221,11 +228,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.scope.$emit('SET_ATTACHMENT_BARS_TO_SAVE', [ this.dmTemplateAttachmentSettings, this.visibleAttachmentSettings, this.instructionAttachSettings ]);
     }
 
-    loadDataOnScreen () {
+    loadDataOnScreen (fromExternal) {
         let self = this;
         this.dataLoading = true;
         this.isToleranceTypeCustom = false;
-        this.critRecord = this.rispecificcriteriadomain.modifiedCritRecord ? angular.copy( this.rispecificcriteriadomain.modifiedCritRecord ) : angular.copy( this.rispecificcriteriadomain.selectedListRow );
+        if (!fromExternal) {
+            this.critRecord = this.rispecificcriteriadomain.modifiedCritRecord ? angular.copy( this.rispecificcriteriadomain.modifiedCritRecord ) : angular.copy( this.rispecificcriteriadomain.selectedListRow );
+        }
         if ( this.critRecord ) {
             this.oldMethod = this.critRecord.planCode;
             this.oldClassification = this.critRecord.classification;
@@ -259,14 +268,16 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.handleTolearenceTypeSelection();
             this.isToleranceControlCustom = this.critRecord.toleranceType == "C";
             this.methodChanged();
-            if (!this.rispecificcriteriadomain.recordCreationInProcess) {
+            if (!this.rispecificcriteriadomain.recordCreationInProcess && this.critRecord.critSn) {
                 if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
                     this.loadInstructionMemoText();
                 }
             }
             this.updateHeaderInfo(this.critRecord);
             // if (this.rispecificcriteriadomain.requiredToolsListNeedsLoading) {
-            this.getRequiredToolsGridList(this.critRecord);
+            if (!fromExternal) {
+                this.getRequiredToolsGridList(this.critRecord);
+            }
             // }
             this.handleRequiredToolChanged (true);
             this.pepareCharDimProperties();
@@ -286,7 +297,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
         this.rispecificcriteriadomain.saveDataDisable = this.rispecificcriteriadomain.recordCreationInProcess ? false : true;
-        if ( !this.critRecord || this.rispecificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( !this.critRecord || (!this.externalScope && this.rispecificcriteriadomain.accessType != "E")
+            || (this.externalScope && !this.externalScope.charDimEnabled)
+            || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
             this.isToolNumberDisable = true;
             this.rispecificcriteriadomain.deleteDisable = true;
@@ -369,7 +382,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
     enableDisableMeasurmentReq () {
         this.measurementReqDisable = this.critRecord.measurementType == 'A';
-        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementType;
+        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementReq;
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }
@@ -837,6 +850,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.rispecificcriteriadomain.saveDataDisable = false;
             this.rispecificcriteriadomain.createNewDisable = true;
             this.rispecificcriteriadomain.deleteDisable = true;
+            if (this.externalScope) {
+                this.externalScope.critRecordEdited = true;
+            }
         }
         this.critRecord.dateExpires = this.dateExpires;
     }
@@ -1328,6 +1344,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
     openSearchOnTypeFindForm(showOrHide) {
         if (showOrHide == "hideOkay") {
+            angular.element('#assetTypeModal').modal('hide');
             if (this.searchOnAssetType == "assetNumber") {
                 angular.element("#assetNumberQuery").modal("show");
                 openAssetNumberFindForm(this, false);
@@ -1335,8 +1352,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 angular.element("#assetFamilyQuery").modal("show");
                 openAssetFamilyFindForm(this, false);
             }
-
-            angular.element('#assetTypeModal').modal('hide');
         } else {
             angular.element('#assetTypeModal').modal(showOrHide);
         }
@@ -1459,6 +1474,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.requiredToolsEdit = false;
             this.rispecificcriteriadomain.requiredToolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
             this.rispecificcriteriadomain.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
+        }
+        if (this.externalScope) {
+            this.critRecord.requiredToolsList = this.rispecificcriteriadomain.requiredToolsList;
         }
 
         this.cancelEdit();

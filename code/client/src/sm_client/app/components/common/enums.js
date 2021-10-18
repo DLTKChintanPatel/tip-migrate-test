@@ -1,4 +1,4 @@
-// LINT_TAG B6730E5605C1C9CD8A0DAC31595724E729C687011E23AE634BC963C21BF0A4FD
+// LINT_TAG 5DC1C757E5BA54CF55F0BF87F6C8DD30FE6D02D3B0D97F60AA1D9EA61A718016
 'use strict';
 
 class Enums {
@@ -14,6 +14,7 @@ class Enums {
         this.MODULE_NAME.APQ = 'APQ';
         this.MODULE_NAME.FME = 'FME';
         this.MODULE_NAME.RSK = 'RSK';
+        this.MODULE_NAME.CM = 'CM';
 
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'AuditResultGridContainer';
@@ -708,6 +709,8 @@ class Enums {
         this.PN_EXPORT_REL_LIST_GRID_GENERIC_NAME = "pnExportRelListGridGenericName";
         this.LOWER_PN_EXPORT_REL_LIST_GRID_CONTAINER = "lowerPnExportRelListGridContainer";
         this.LOWER_PN_EXPORT_REL_LIST_GRID_GENERIC_NAME = "lowerPnExportRelListGridGenericName";
+        this.EXPORT_LICENSE_LIST_GRID_GENERIC_NAME = 'exportLicenseListGridGenericName';
+        this.EXPORT_LICENSE_LIST_GRID_CONTAINER = 'exortLicenseListGridContainer';
 
         //Message Dialog Box
         this.MESSAGE_DIALOG_BOX = {
@@ -2002,7 +2005,7 @@ class Enums {
         this.CM_APPROVALS_GRID_CONTAINER = "cmApprovalsGridContainer";
         this.CM_APPROVALS_GRID_GENERIC_NAME = "cmApprovalsGridGenericName";
         
-	//CM Subscription Grid
+        //CM Subscription Grid
         this.CM_SUBSCRIPTION_GRID_CONTAINER = "cmSubscriptionGridContainer";
         this.CM_SUBSCRIPTION_GRID_GENERIC_NAME = "cmSubscriptionGridGenericName";
 
@@ -2010,7 +2013,7 @@ class Enums {
         this.CM_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "cmProcessReportTypeListGridContainer";
         this.CM_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "cmProcessReportTypeListGridGenericName";
         
-	//CM Escalation Grid
+        //CM Escalation Grid
         this.CM_ESCALATION_LIST_GENERIC_NAME =  "cmEscalationListGenericName";
         this.CM_ESCALATION_LIST_GRID_CONTAINER =  "cmEscalationListContainer";
     }

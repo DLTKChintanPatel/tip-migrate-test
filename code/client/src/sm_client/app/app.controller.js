@@ -6591,6 +6591,10 @@ class AppController extends ComponentController {
     loginButtonClick() {
         window.location.replace("login.html");
     }
+
+    openApplicationHelp() {
+        window.open('../mchelp/helpDoc/WHP/Default.htm', '_blank');
+    }
 }
 
 export default AppController;

@@ -344,7 +344,7 @@ class DataService {
     updateRequests(hideLoadPanel) {
         if (this.isUndefinedOrNull(hideLoadPanel) || (angular.isDefined(hideLoadPanel) && hideLoadPanel == false)) {
             this.xhr++;
-            $("#myLoadPanel").dxLoadPanel("instance").show();
+            this.showLoadPanel();
         }
     }
     updateReponses(hideLoadPanel) {
@@ -354,9 +354,17 @@ class DataService {
                 this.xhr = 0;
             }
             if (this.xhr == 0) {
-                $("#myLoadPanel").dxLoadPanel("instance").hide();
+                this.hideLoadPanel();
             }
         }
+    }
+
+    showLoadPanel() {
+        $("#myLoadPanel").dxLoadPanel("instance").show();
+    }
+
+    hideLoadPanel() {
+        $("#myLoadPanel").dxLoadPanel("instance").hide();
     }
 
     forceHideLoadingModal() {
@@ -9405,11 +9413,11 @@ class DataService {
         return this.uploadFileMultipart('dm/uploadDmDocument', file, { documentStoredAs });
     }
 
-    updateAttachmentWithMultipart(file, additionalAttributes) {
+    updateAttachmentWithMultipart(file, additionalAttributes, hideLoadPanel) {
         if (!additionalAttributes.attachmentGrp) {
             additionalAttributes.attachmentGrp = 0;
         }
-        return this.uploadFileMultipart('updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile");
+        return this.uploadFileMultipart('updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile", hideLoadPanel ? hideLoadPanel : false);
     }
 
     copyStepsToWorkOrder(params) {

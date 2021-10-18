@@ -1,4 +1,4 @@
-// LINT_TAG AF06B2EB5A8EB80EC4084A064E4A8B4C5CB83114994133A2AF18F481225AAF65
+// LINT_TAG F004CB3282CB5C9635CB31B8F433EBCB66B4568901163E7D96267AD2649668CF
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1950,7 +1950,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateCaType(scope) {
         let self = scope;
-        if (self.userData.isWebAdmin) {
+        if (self.userData.isWebAdmin && self.caTypeDomain && !self.caTypeDomain.isScreenReadOnly) {
             self.updateCustomElementsValidations(self);
             self.caType.lockHumanFactorCategory = self.lookUpUIElementById.humanFactorCategory.isLocked ? "T" : "F";
             self.caType.validateHumanFactorCategory = self.lookUpUIElementById.humanFactorCategory.validationType;

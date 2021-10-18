@@ -1,4 +1,4 @@
-// LINT_TAG 31905006051841D83C9987310AB808314B13BA4EC563B5BE4264A369C4C66536
+// LINT_TAG D955BDAA3D917F1E82A730811CD16D8E9471FE9A4B8C69535DF9CEE55D456920
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -132,6 +132,7 @@ class AssetFamilyFindFormController {
     }
 
     assetFamilyGridClickCancel() {
+        angular.element('#assetFamilyQuery').modal('hide');
         this.clearFields();
     }
 
@@ -185,6 +186,10 @@ class AssetFamilyFindFormController {
             };
             showInfoDrilldown(this, caption, params);
         }
+    }
+
+    assetFamilyFindFormClickCancel() {
+        angular.element('#assetFamilyQuery').modal('hide');
     }
 }
 

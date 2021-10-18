@@ -1,4 +1,4 @@
-// LINT_TAG 3122B964CE94BA42197816D23645D9D242E251632ED156F6F1C7A5928A4F4FB9
+// LINT_TAG 423A6C84BEB5A82923CB4255FE13622BFF615B7EFFC87AFE7D8340D5ED710811
 
 'use strict';
 import $log from 'hlog';
@@ -2075,7 +2075,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     /**When user click on validation icons for CaType setup, it doesn't update the actual value in CaType object. So we have to manualy update the CaType in domain object */
     updateCaType(scope) {
         let self = scope;
-        if (self.userData.isWebAdmin) {
+        if (self.userData.isWebAdmin && self.caTypeDomain && !self.caTypeDomain.isScreenReadOnly) {
             self.updateCustomElementsValidations(self);
             self.caType.categoryValidate = self.lookUpUIElementById.caCategory.validationType;
             self.caType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
