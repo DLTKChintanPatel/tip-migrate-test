@@ -1,31 +1,45 @@
 <div class="white-bk" style="padding:20px">
     <div class="row">
-        <div class="col-sm-10 pull-right">
+        <div class="col-sm-12 pull-right">
             <div class="row margin-btn-rows">
-                <div class="col-sm-5" style="margin-left: 0px;margin-right: 0px">
-                    <div class="col-sm-3">
-                        <i id="autoScanCircle" class="fa fa-circle pull-right" style="font-size:24px;color:red;margin-top: 10px;"></i>
-                    </div>
-                    <div class="col-sm-9">
-                        <button class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.manualMode" type="button" name="button" ng-click="vm.autoScan()">
+                <div class="col-sm-3" style="margin-left: 0px;margin-right: 0px">
+                        <i id="autoScanCircle" class="fa fa-circle" style="font-size:24px;color:red;margin-top: 10px;"></i>
+                       <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.isScreenReadOnly || vm.manualMode" type="button" name="button" ng-click="vm.autoScan()">
                             {{vm.autoScanLabel}}</button>
                         <button id="manualScan" class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.autoScanOngoing" type="button" name="button" ng-click="vm.manualScanToggle()">
                             {{vm.manualScanLabel}}</button>
-                    </div>
                 </div>
-                <div class="col-sm-2" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly" type="button" name="button" ng-click="vm.resetBubbles()">
+                <div class="col-sm-2">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INSPECTION_TYPE}}">
+                            {{vm.vari[0].INSPECTION_TYPE}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div dx-check-box="{text: vm.vari[0].RECEIVING, bindingOptions: {disabled: 'vm.isScreenReadOnly'}}"
+                                    ng-change="vm.inspectionTypeChanged('RI')" ng-model="vm.inspectionTypeRi">
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div dx-check-box="{text: vm.vari[0].IN_PROCESS, bindingOptions: {disabled: 'vm.isScreenReadOnly'}}"
+                                    ng-change="vm.inspectionTypeChanged('IP')" ng-model="vm.inspectionTypeIp">
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-sm-7" style="margin-left: 0px;margin-right: 0px">
+                    <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly" type="button" name="button" ng-click="vm.resetBubbles()">
                         {{vm.vari[0].RESET}}</button>
-                </div>
-                <div class="col-sm-3" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.default()">
+                    <button class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" ng-click="vm.globalTolerances()">
+                        {{vm.vari[0].GLOBAL_TOLERANCES}}</button>
+                    <button class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" ng-click="vm.default()">
                         {{vm.vari[0].DEFAULT}}</button>
-                    <button class="btn btn-sm btn-primary" ng-disabled="vm.completeDisabled()" type="button" name="button" ng-click="vm.complete()">
+                    <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.completeDisabled()" type="button" name="button" ng-click="vm.complete()">
                         {{vm.vari[0].COMPLETE}}</button>
-                </div>
-                <div class="col-sm-2" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" ng-disabled="vm.domain.recordEdited" type="button" name="button" ng-click="vm.toggleOverlay()">
+                    <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.domain.recordEdited" type="button" name="button" ng-click="vm.toggleOverlay()">
                         {{vm.vari[0].TOGGLE_OVERLAY}}</button>
+                    <button class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" ng-click="vm.openDrawingSegments()">
+                        {{vm.vari[0].DRAWING_SEGMENTS}}</button>
                 </div>
             </div>
         </div>   
@@ -41,7 +55,7 @@
             
             <div style="overflow: hidden;">
                 <ul id="rightClickMenu" class="bubbleRightClickOptions">
-                    <li ng-click="vm.mapToHeaderField()" ng-if="vm.showAllListItem">{{vm.vari[0].MAP_TO_HEADER}}</li>
+                    <li ng-click="vm.mapToHeaderField()" ng-if="vm.showAllListItem">{{vm.mapHeaderLabel}}</li>
                     <li ng-click="vm.changeCombineMode()" ng-if="vm.showAllListItem">{{vm.mergeLabel}}</li>
                     <li ng-click="vm.removeBubbles()" ng-if="vm.showAllListItem">{{vm.vari[0].DELETE}}</li>
                     <li ng-click="vm.resetCanvasSize()">{{vm.vari[0].RESET_CANVAS_SIZE}}</li>
@@ -64,7 +78,11 @@
             <div>
                 <canvas id="cropped" style="visibility: hidden;display:none;"></canvas>
             </div>
-            <tipadminuidrawer ng-show="!vm.charDimensionPaneVisible" elements-array="vm.charManageDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+            <div>
+                <canvas id="namePlate" style="visibility: hidden;display:none;"></canvas>
+            </div>
+            <tipadminuidrawer ng-show="!vm.charDimensionPaneVisible" elements-array="vm.charManageDrawerView" 
+                sortable-obptions="vm.sortableOptionsHeaderDrawer" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         </div>
         <div id="charDimensionPane" class="char-dimension-pane">
             <div class="row">
@@ -76,7 +94,7 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-sm-4">
+                <div class="col-sm-5">
                     <label class="pull-right"> {{ vm.vari[0].CRITERIA_CODE}}</label>
                 </div>
                 <div class="col-sm-6">
@@ -85,19 +103,19 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-sm-4">
+                <div class="col-sm-5">
                     <label class="pull-right"> {{ vm.vari[0].CHARECTERISTICS}}</label>
                 </div>
                 <div class="col-sm-5">
                     <select ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.characteristic" class="form-control" 
                     ng-options="temp.fontSymbol as temp.name for temp in vm.charDropDownList" ng-disabled="!vm.charDimEnabled"></select>
                 </div>
-                <div class="col-sm-3">
+                <div class="col-sm-2">
                     <label class="gdtSymbolSpan" style="background-color: white; font-size:20px;margin-top:2.5px"> {{vm.currentBubbleRow.characteristic}}</label>
                 </div>
             </div>
             <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.characteristic == ''">
-                <div class="col-sm-4">
+                <div class="col-sm-5">
                     
                 </div>
                 <div class="col-sm-6">
@@ -106,8 +124,8 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-sm-4">
-                    <label class="pull-right"> {{ vm.vari[0].TOLERANCE_TYPE}}</label>
+                <div class="col-sm-5">
+                    <label class="pull-right"> {{ vm.vari[0].TOLERANCE_CONTROL}}</label>
                 </div>
                 <div class="col-sm-6">
                     <select ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.toleranceType" class="form-control" 
@@ -115,7 +133,7 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-sm-4">
+                <div class="col-sm-5">
                     <label class="pull-right"> {{ vm.vari[0].MULTI}}</label>
                 </div>
                 <div class="col-sm-6">
@@ -123,13 +141,13 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-sm-6">
+                <div class="col-sm-5">
                     <label ng-attr-title="{{vm.vari[0].ATTRIBUTE }}">
                     <input type="radio" ng-change="vm.charDimModified()" ng-disabled="!vm.charDimEnabled" ng-model="vm.currentBubbleRow.valueType" value="A">
                         {{ vm.vari[0].ATTRIBUTE }}
                     </label> 
                 </div>
-                <div class="col-sm-6">   
+                <div class="col-sm-5">   
                     <label ng-attr-title="{{vm.vari[0].VARIABLE }}">
                     <input type="radio" ng-change="vm.charDimModified()"  ng-disabled="!vm.charDimEnabled" ng-model="vm.currentBubbleRow.valueType" value="V">
                         {{ vm.vari[0].VARIABLE }}
@@ -140,7 +158,7 @@
                 <div class="tipitem margin-betn-divs">
                     <label class="section-font-size-header">{{ vm.vari[0].TOLERANCE }}</label>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'B' || vm.currentBubbleRow.toleranceType == 'U' || vm.currentBubbleRow.toleranceType == 'T'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right"> {{ vm.vari[0].TARGET}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -148,7 +166,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'B' || vm.currentBubbleRow.toleranceType == 'U' || vm.currentBubbleRow.toleranceType == 'T'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right"> {{ vm.vari[0].BILETERAL_TOLERANCE}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -156,7 +174,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'M' || vm.currentBubbleRow.toleranceType == 'N'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right"> {{ vm.vari[0].MINIMUM}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -164,7 +182,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'M' || vm.currentBubbleRow.toleranceType == 'N'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right"> {{ vm.vari[0].NEGATIVE_TOLERANCE}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -172,7 +190,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'M' || vm.currentBubbleRow.toleranceType == 'X'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].MAXIMUM}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -180,7 +198,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'M' || vm.currentBubbleRow.toleranceType == 'X'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].POSITIVE_TOLERANCE}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -188,7 +206,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].HOLE_DIA_MAX}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -196,7 +214,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].HOLE_DIA_MIN}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -204,7 +222,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].DIM_Y_MAX}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -212,7 +230,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].DIM_Y_MIN}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -220,7 +238,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].DIM_X_MAX}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -228,7 +246,7 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
-                        <div class="col-sm-4">
+                        <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].DIM_X_MIN}}</label>
                         </div>
                         <div class="col-sm-6">
@@ -237,41 +255,50 @@
                     </div>
                 </div>
             </div>
-            <div class="row margin-btn-rows">
-                <div class="col-sm-4">
-                    <label class="pull-right"> {{ vm.vari[0].UOM}}</label>
-                </div>
-                <div class="col-sm-6">
-                    <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.UoM" ng-disabled="!vm.charDimEnabled" class="form-control"/>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-sm-4">
+            <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
+                <div class="col-sm-5">
                     <label > {{ vm.vari[0].DATUM}}</label>
                 </div>
             </div>
-            <div class="row margin-btn-rows">
-                <div class="col-sm-4">
+            <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
+                <div class="col-sm-5">
                     <label class="pull-right">{{vm.vari[0].PRIMARY}}</label>
                 </div>
                 <div class="col-sm-6">
                     <input type="text" maxlength="1" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.primary" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                 </div>
             </div>
-            <div class="row margin-btn-rows">
-                <div class="col-sm-4">
+            <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
+                <div class="col-sm-5">
                     <label class="pull-right">{{vm.vari[0].SECONDARY}}</label>
                 </div>
                 <div class="col-sm-6">
                     <input type="text" maxlength="1" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.secondary" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                 </div>
             </div>
-            <div class="row margin-btn-rows">
-                <div class="col-sm-4">
+            <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
+                <div class="col-sm-5">
                     <label class="pull-right">{{vm.vari[0].TERTIARY}}</label>
                 </div>
                 <div class="col-sm-6">
                     <input type="text" maxlength="1" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.tertiary" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-5">
+                    <label class="pull-right">{{vm.vari[0].ACCOUNTABILITY_TYPE}}</label>
+                </div>
+                <div class="col-sm-6">
+                    <select class="form-control" ng-model="vm.currentBubbleRow.accountability" ng-disabled="!vm.charDimEnabled" ng-change="vm.charDimModified()"
+                    ng-options="temp.value as temp.label for temp in vm.accountabilityValues"></select> 
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-5">
+                    <label class="pull-right">{{vm.vari[0].REFERENCE_LOCATION}}</label>
+                </div>
+                <div class="col-sm-6">
+                    <input type="text" maxlength="1" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.referenceLocation" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -287,10 +314,14 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-6">
+                    <button class="btn btn-sm btn-primary" ng-disabled="" type="button" name="button" ng-click="vm.openCriteria()">
+                        {{vm.vari[0].OPEN_CRITERIA}}</button>
+                </div>
+                <div class="col-sm-3">
                     <button class="btn btn-sm btn-primary pull-right" ng-disabled="" type="button" name="button" ng-click="vm.deleteBubble()">
                         {{vm.vari[0].DELETE}}</button>
                 </div>
-                <div class="col-sm-6">
+                <div class="col-sm-3">
                     <button class="btn btn-sm btn-primary pull-right" ng-disabled="" type="button" name="button" ng-click="vm.bubbleAcceptEdit()">
                         {{vm.acceptEditLabel}}</button>
                 </div>
@@ -308,7 +339,7 @@
             <div class="modal-body">
                 <div class='row margin-btn-rows'>
                     <div class="pull-right">
-                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.lang.OK}}" data-dismiss="modal" >{{vm.vari[0].OK}}</button>
+                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.lang.OK}}" ng-click="vm.defaultModalOkClicked()" data-dismiss="modal" >{{vm.vari[0].OK}}</button>
                     </div>
                 </div>
                 <div class='row'>
@@ -523,25 +554,6 @@
     </div>
 </div>
 
-<!-- Complete select modal -->
-<div class="modal" id="completeModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h5 class="modal-title text-center">{{vm.vari[0].CREATE_IP_OR_RI_INSPECTION_CRITERIA}}</h5>
-            </div>
-            <div class="modal-footer">
-                <div class="col-sm-12 text-center">
-                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.completeOk('RI')" data-dismiss="modal">{{vm.vari[0].RECEIVING_INSPECTION}}</button>
-                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.completeOk('IP')" data-dismiss="modal">{{vm.vari[0].INPROCESS_INSPECTION}}</button>
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>   
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Created Criteria List modal -->
 <div class="modal" id="criteriaListModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="width: 70%;">
@@ -569,6 +581,156 @@
                 <div class="col-sm-12 text-center">
                     <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>   
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Global Tolerances modal -->
+<div class="modal" id="globalTolerancesModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="width: 40%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vm.vari[0].GLOBAL_TOLERANCES}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="col-sm-6">
+                    <div class="row" style="padding-bottom:10px;">
+                        <div class="col-sm-7">
+                            <label class="text-center">{{vm.vari[0].DECIMAL_TOL}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="text" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.decimalTol" 
+                                ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="row" style="padding-bottom:10px;">
+                        <div class="col-sm-7">
+                            <label class="text-center">{{vm.vari[0].DECIMAL_TOL_X}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="text" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.decimalTolX" 
+                                ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="row" style="padding-bottom:10px;">
+                        <div class="col-sm-7">
+                            <label class="text-center">{{vm.vari[0].DECIMAL_TOL_XX}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="text" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.decimalTolXX" 
+                                ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-7">
+                            <label class="text-center">{{vm.vari[0].DECIMAL_TOL_XXX}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="text" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.decimalTolXXX" 
+                                ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="row" style="padding-bottom:10px;">
+                        <div class="col-sm-7">
+                            <label class="text-center">{{vm.vari[0].ANGLE_TOL}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="text" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.angleTol" 
+                                ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-7">
+                            <label class="text-center">{{vm.vari[0].ANGLE_TOL_X}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="text" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.angleTolX" 
+                                ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.applyGlobalTolerances()" data-dismiss="modal">{{vm.vari[0].APPLY}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Drawing Segment modal -->
+<div class="modal" id="drawingSegmentsModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vm.vari[0].DRAWING_SEGMENTS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row" style="padding-bottom:10px;">
+                    <div class="col-sm-3 col-md-3">
+                        <label class="text-center">{{vm.vari[0].X_AXIS}} {{vm.vari[0].SEGMENTS}}: </label>
+                    </div>
+                    <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
+                        <input type="text" ng-model="vm.charManagementRecord.xAxisSegmentStart" ng-disabled="vm.isScreenReadOnly" 
+                            maxlength="2" class="form-control" ng-change="vm.drawingSegmentChanged()"/>
+                    </div>
+                    <div class="col-sm-1 col-md-1">
+                        <label class="text-center">{{vm.vari[0].TO}}</label>
+                    </div>
+                    <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
+                        <input type="text" ng-model="vm.charManagementRecord.xAxisSegmentEnd" ng-disabled="vm.isScreenReadOnly"
+                            maxlength="2" class="form-control" ng-change="vm.drawingSegmentChanged()"/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3 col-md-3">
+                        <label class="text-center">{{vm.vari[0].Y_AXIS}} {{vm.vari[0].SEGMENTS}}: </label>
+                    </div>
+                    <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
+                        <input type="text" ng-model="vm.charManagementRecord.yAxisSegmentStart" ng-disabled="vm.isScreenReadOnly"
+                            maxlength="2" class="form-control" ng-change="vm.drawingSegmentChanged()"/>
+                    </div>
+                    <div class="col-sm-1 col-md-1">
+                        <label class="text-center">{{vm.vari[0].TO}}</label>
+                    </div>
+                    <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
+                        <input type="text" ng-model="vm.charManagementRecord.yAxisSegmentEnd" ng-disabled="vm.isScreenReadOnly" 
+                            maxlength="2" class="form-control" ng-change="vm.drawingSegmentChanged()"/>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.drawingSegmentAccept()">{{vm.vari[0].ACCEPT}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Open Criteria modal -->
+<div class="modal2" id="openCriteriaModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow-y: auto">
+    <div class="modal-dialog" role="document" style="margin-top: 60px; width: 80%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].SPECIFIC_CRITERIA}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class='row margin-btn-rows'>
+                    <div class="pull-right">
+                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.lang.OK}}" 
+                            ng-disabled="!vm.critRecordEdited" ng-click="vm.criteriaClickOk()">{{vm.vari[0].OK}}</button>
+                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.lang.CANCEL}}" 
+                            ng-click="vm.criteriaClickCancel()" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
+                    </div>
+                </div>
+                <rispecificcriteriadetail ng-show="vm.criteriaModalOpened && vm.charManagementRecord.inspectionType == 'RI'" 
+                    on-content-ready="vm.getRiCriteriaScope(childScope)"></rispecificcriteriadetail>
+                <specificcriteriadetail ng-show="vm.criteriaModalOpened && vm.charManagementRecord.inspectionType == 'IP'" 
+                    on-content-ready="vm.getIpCriteriaScope(childScope)"></specificcriteriadetail>
             </div>
         </div>
     </div>

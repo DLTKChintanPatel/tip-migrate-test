@@ -1,4 +1,4 @@
-// LINT_TAG 480000565959CACB168286BE51B90DFE9D9F35B154075EC2780F12831CD545C0
+// LINT_TAG A35A0009EDFA77D8E712C849D7A547EE5D93C37615EB8E94E99153ABBBDD1F6C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2315,6 +2315,11 @@ class ComplaintHandlingController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    if (this.name == "chClosure") {
+                        this.chTypeDomain.recordEdited = true;
+                    } else {
+                        this.updateChType(this);
+                    }
                 }
             }
         }

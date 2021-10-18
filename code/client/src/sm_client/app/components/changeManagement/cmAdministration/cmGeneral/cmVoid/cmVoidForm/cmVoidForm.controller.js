@@ -1,4 +1,4 @@
-// LINT_TAG 2C0C2A75689891339BB5CC5056EDAE118AA1EDEF60194C48938850938062771F
+// LINT_TAG FD553B89B3ED15B3D7F995DD1E3C430E792BD07A2CD089724133C1AA54BAE98B
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
@@ -218,16 +218,17 @@ class CmVoidFormController extends CmVoidController {
 
     removeCurrentRecord() {
         this.domain.currentGridResults.splice(this.domain.currentVoidIndex, 1);
-        if ( this.domain.voidGridData.length > 0 ) {
-            let index = this.domain.voidGridData.findIndex((obj) => {
-                return obj.cmsn == this.domain.currentVoidRecord.cmsn
-                    && obj.businessUnit == this.domain.currentVoidRecord.businessUnit;
-            });
 
-            if (index > -1) {
-                this.domain.voidGridData.splice(index, 1);
-            }
+        let index = this.domain.voidGridData.findIndex((obj) => {
+            return obj.cmsn == this.domain.currentVoidRecord.cmsn
+                && obj.businessUnit == this.domain.currentVoidRecord.businessUnit;
+        });
 
+        if (index > -1) {
+            this.domain.voidGridData.splice(index, 1);
+        }
+
+        if ( this.domain.currentGridResults.length > 0 ) {
             this.domain.currentVoidIndex = 0;
             this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
             this.voidData = angular.copy(this.domain.currentVoidRecord);

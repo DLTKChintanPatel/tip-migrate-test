@@ -1,4 +1,4 @@
-// LINT_TAG 86A8CB5D38D1353ED864900A0855112EA2C8648B5A86EB84EFD7ACF70157923
+// LINT_TAG E70CFDD6BC7905C674AD405F76517107591C425A261439E53E20F57DC1BD2BB9
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -112,9 +112,6 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
         gridConfig.columns = this.exportLicenseLoginIdRelService.getListGridColumns( this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.paging = {
             "enabled": false
         };
@@ -305,10 +302,10 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
             $log.info('onRowInserted', e);
             this.updateDomainRelationRecords();
         };
-        // gridConfig.stateStoring = initGridStateStoring( self, self.loginIdRelationListGridContainer, self.loginIdRelationListGenericName );
-        // gridConfig.onToolbarPreparing = ( e ) => {
-        //     getToolBarConfig( e, self, self.loginIdRelationListGridContainer, self.loginIdRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-        // };
+        gridConfig.stateStoring = initGridStateStoring( self, self.loginIdRelationListGridContainer, self.loginIdRelationListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.loginIdRelationListGridContainer, self.loginIdRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+        };
         return gridConfig;
     }
 

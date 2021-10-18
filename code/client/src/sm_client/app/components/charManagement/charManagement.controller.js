@@ -1,4 +1,4 @@
-// LINT_TAG AEEBE16D74C278D7FB230C067AE4812BD8DB53C66F5644D086E6FD1BDD1C02F7
+// LINT_TAG 7111CD9C4940EDDAF366DFC8B27DDEDD8A4F43DBD8AA041D977F6F5AD4063C0C
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -29,6 +29,8 @@ class CharManagementController extends ComponentController {
             this.validateUnAuthorizedAccess("IPfrmIpCharacteristicManagement4");
         }
 
+        this.getRiSetup();
+
         let self = this;
         this.scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -57,11 +59,11 @@ class CharManagementController extends ComponentController {
         });
 
         (async () => {
-            $("#myLoadPanel").dxLoadPanel("instance").show();
+            this.showLoadPanel();
             await self.domain.tesseractWorker.load();
             await self.domain.tesseractWorker.loadLanguage('gdt_model_16');
             await self.domain.tesseractWorker.initialize('gdt_model_16');
-            $("#myLoadPanel").dxLoadPanel("instance").hide();
+            this.hideLoadPanel();
         })();
     }
 
@@ -77,6 +79,11 @@ class CharManagementController extends ComponentController {
             this.inputElem.setAttribute("multiple", "true");
             this.inputElem.addEventListener('change', function (evt) {
                 self.domain.fileRef = evt.target.files[0];
+                if (!self.domain.fileRef.name.endsWith("pdf") && !self.domain.fileRef.name.endsWith("png")) {
+                    self.showWarningMessage("SELECTED_FILE_TYPE_NOT_SUPPORTED_SELECT_PDF_PNG");
+                    self.cancelChanges();
+                    return;
+                }
                 self.initNewRecord(self, self.domain.fileRef.name);
                 self.inputElem.value = '';
             }, false);
@@ -88,18 +95,23 @@ class CharManagementController extends ComponentController {
         self.charManagementRecord = {
             "drawingNo":        "",
             "drawingRev":       "",
-            "firstarticle":     "F",
-            "lotByLot":         "T",
-            "engineering":      "F",
-            "periodicInsp":     "F",
+            "firstarticle":     this.domain.riSetup.inspTypeDflt == "F" ? "T" : "F",
+            "lotByLot":         this.domain.riSetup.inspTypeDflt == "F" ? "T" : "F",
+            "engineering":      this.domain.riSetup.inspTypeDflt == "E" ? "T" : "F",
+            "periodicInsp":     this.domain.riSetup.inspTypeDflt == "P" ? "T" : "F",
             "appliesToCertify": "F",
             "sourceInsp":       "F",
+            "planCode":         this.domain.riSetup.sampMthdDflt ? this.domain.riSetup.sampMthdDflt : "",
+            "classification":   this.domain.riSetup.dfltClassification ? this.domain.riSetup.dfltClassification : "",
+            "aql":              this.domain.riSetup.aqlDflt ? this.domain.riSetup.aqlDflt : "",
+            "inspectionLevel":  this.domain.riSetup.inspLevelDflt ? this.domain.riSetup.inspLevelDflt : "",
             "isComplete":       "F",
             "periodType":       "N",
             "rStatus":          "A",
             "fileName":         fileName,
             "businessUnit":     self.userData.businessUnit
         };
+
         self.setOriginalSelectedRecord(self.domain.currentSelectedRecord);
         self.domain.currentSelectedRecord = angular.copy(self.charManagementRecord);
         self.domain.newRecord = true;
@@ -265,12 +277,11 @@ class CharManagementController extends ComponentController {
                                     } else if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
                                         self.compareDrawings(data.bubbles);
                                     } else {
-                                        let messageUpdate = self.getVariMessage("PLEASE_UPDATE_THE_DRAWING_REV_BEFORE_SAVING");
-                                        self.messageDialogBoxService.show(messageUpdate, self.enums.MESSAGE_DIALOG_BOX.OK);
+                                        self.showWarningMessage("PLEASE_UPDATE_THE_DRAWING_REV_BEFORE_SAVING");
                                     }
                                 });
                         } else {
-                            self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                            self.showWarningMessage(data.message);
                         }
                     } else {
                         if (data.charManagement) {
@@ -283,7 +294,7 @@ class CharManagementController extends ComponentController {
                                 self.dataService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using dataService to enable the loading screen
                                     .then(response => {
                                         if (response.data.message) {
-                                            self.messageDialogBoxService.show(self.getVariMessage(response.data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                                            self.showWarningMessage(response.data.message);
                                         }
                                         self.saveDataCompleted(data.charManagement, self.domain.newRecord);
                                         self.domain.fileRef = null;
@@ -291,6 +302,7 @@ class CharManagementController extends ComponentController {
                             } else {
                                 self.saveDataCompleted(data.charManagement, self.domain.newRecord);
                             }
+                            self.setOriginalSelectedRecord(data.charManagement);
                         }
                         this.domain.updatedBubbleList = [];
                         this.domain.bubbleList = data.bubbles ? data.bubbles : [];
@@ -358,11 +370,36 @@ class CharManagementController extends ComponentController {
             if (this.isNullOrEmptyString(record[fields[i]])) {
                 let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
                 message = message.replace("%1%", this.getVariMessage(displayKey[i]));
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(message);
                 return false;
             }
         }
         return true;
+    }
+
+    getRiSetup() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getRiSetup(params).then(data => {
+            if (data.data.message) {
+                this.showWarningMessage(data.data.message);
+            } else {
+                this.domain.riSetup = data.data.riSetup;
+            }
+        });
+    }
+
+    showWarningMessage(messageKey) {
+        return this.messageDialogBoxService.show(this.getVariMessage(messageKey), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    showLoadPanel() {
+        this.dataService.showLoadPanel();
+    }
+
+    hideLoadPanel() {
+        this.dataService.hideLoadPanel();
     }
 }
 

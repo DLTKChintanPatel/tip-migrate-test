@@ -1,5 +1,5 @@
 
-// LINT_TAG BC24CED5C39C72170A5EB08A8F99B53FD1AEC9AA1970A5F3D493BEA82E336EAA
+// LINT_TAG 32771903F10C6E8DE98A2634DE5F8A97543DB6CD73286A7AE0B98B97FC63A4E4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -467,6 +467,7 @@ class AssetNumberFindFormController {
     }
 
     assetNumberGridClickCancel() {
+        angular.element('#assetNumberQuery').modal('hide');
         this.clearFields();
         if (parentScope.assetNumberGridClickCancel) {
             parentScope.assetNumberGridClickCancel();
