@@ -1,4 +1,4 @@
-// LINT_TAG E3B3410B25FF2EE4385D0CEC15793A0F07EAC2D693F3F36C0C0C083795CA2F84
+// LINT_TAG 3587E929258C464F9B0336189D1E6A091DF14C244B7C979EFBE23A107C0F2C35
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -178,7 +178,7 @@ public class CharManagementService {
         List<GCharMngmntBubbles> bubblesToSave = new ArrayList<>();
         if (!isNull(bubblesList) && !bubblesList.isEmpty()) {
             for (GCharMngmntBubbles bubble : bubblesList) {
-                bubblesToSave.add(prepareBubbleToSave(bubble, curDate));
+                bubblesToSave.add(prepareBubbleToSave(bubble, curDate, record.getInspectionType()));
             }
         }
         charManagementDAO.saveOrUpdateCharManagement(record, newRecord, bubblesToSave);
@@ -269,7 +269,7 @@ public class CharManagementService {
                     if (i == critRows.size() - 1) {
                         bubble.setBubbleState("C");
                         bubble.setCritRecordList(critRows.toString());
-                        charManagementDAO.saveOrUpdateBubble(session, prepareBubbleToSave(bubble, curDate));
+                        charManagementDAO.saveOrUpdateBubble(session, prepareBubbleToSave(bubble, curDate, record.getInspectionType()));
                     }
                 }
             }
@@ -322,7 +322,7 @@ public class CharManagementService {
                     if (i == critRows.size() - 1) {
                         bubble.setBubbleState("C");
                         bubble.setCritRecordList(critRows.toString());
-                        charManagementDAO.saveOrUpdateBubble(session, prepareBubbleToSave(bubble, curDate));
+                        charManagementDAO.saveOrUpdateBubble(session, prepareBubbleToSave(bubble, curDate, record.getInspectionType()));
                     }
                 }
             }
@@ -497,7 +497,7 @@ public class CharManagementService {
         }
     }
 
-    private GCharMngmntBubbles prepareBubbleToSave(GCharMngmntBubbles bubble, Date curDate) throws Exception {
+    private GCharMngmntBubbles prepareBubbleToSave(GCharMngmntBubbles bubble, Date curDate, String moduleType) throws Exception {
         bubble.setRevision(bubble.getgCharMngmntBubblesPk() == 0L ? 1L : bubble.getRevision() + 1L);
         bubble.setWhoModified(userInfo.getLoginId());
         bubble.setDateModified(curDate);
@@ -506,7 +506,7 @@ public class CharManagementService {
             for (int i = 0; i < critRows.size(); i++) {
                 JsonNode critRow = critRows.get(i);
                 if (critRow.has("attachmentGrpViewable")) {
-                    attachmentsDAO.deleteHardAttachments("RI", critRow.get("attachmentGrpViewable").asLong(),
+                    attachmentsDAO.deleteHardAttachments(moduleType, critRow.get("attachmentGrpViewable").asLong(),
                             bubble.getBusinessUnit());
                 }
             }
