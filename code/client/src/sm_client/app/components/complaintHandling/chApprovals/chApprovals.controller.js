@@ -1,4 +1,4 @@
-// LINT_TAG CAEC06880AE419FD47E3B304EF0AA85DDFFDDD2F32C96743B93CA4D67BFE7EB7
+// LINT_TAG A13CC69FB13930E264C04230DAB4DF0535F8DDA7932B7E1C446A82958F95BC8A
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -950,13 +950,8 @@ class ChApprovalsController extends ComplaintHandlingController {
     }
 
     checkAllApproved() {
-        for ( let i = 0; i < this.chApprovalsGridData.length; i++ ) {
-            if (this.chApprovalsGridData[i].revision == this.chRecord.chRev &&
-                    this.isNullOrEmpty(this.chApprovalsGridData[i].datetimeAppr)) {
-                return false;
-            }
-        }
-        return true;
+        return this.chApprovalsGridData.every(record =>
+            !(record.revision == this.chRecord.chRev && this.isNullOrEmpty(record.datetimeAppr)));
     }
 }
 export default ChApprovalsController;
