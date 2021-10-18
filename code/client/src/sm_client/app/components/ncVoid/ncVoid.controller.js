@@ -1,4 +1,4 @@
-// LINT_TAG 1E021F8F111AEE640910FBDC3BAB79B8135BFCE52DDA296AB51FB95870425CC3
+// LINT_TAG CEA0061591BA26A46AC05B71920ACB132730AEC49D43FB25F09A925A3568AFCD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -91,7 +91,7 @@ class NcVoidController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentVoidRecord = record;
-        this.scope.$broadcast('NC_VOID_CHANGED');
+        this.Scope.$broadcast('NC_VOID_CHANGED');
     }
 }
 export default NcVoidController;
