@@ -1,4 +1,4 @@
-// LINT_TAG D4183AF51223332411F22C8A8C5D11797A81ED8EBB24A21CEFD257D4D4BC65ED
+// LINT_TAG 72A726B18DD8C37D66442ACDA5530575D7FEA252FE1EC4159612F4AEE14D5F50
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2277,6 +2277,7 @@ public class CorrectiveActionService extends BaseDAO {
                     return response;
                 }
                 correctObj.setProcessDateFlw(dateUtils.getCurrentUTCDate());
+                updateCaRecordObjFields(correctObj, req.getNextState());
                 String assignedToWcl = null;
                 ccLoginId = "";
                 if ("T".equals(caTypeObj.getAutoAssignAuthorWcl())) {
@@ -2337,7 +2338,6 @@ public class CorrectiveActionService extends BaseDAO {
                     correctObj.setNextEscDate(currentDate);
                     correctObj.setLastEscLoginid(null);
                 }
-                updateCaRecordObjFields(correctObj, req.getNextState());
                 break;
             case "CLS":
                 Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();

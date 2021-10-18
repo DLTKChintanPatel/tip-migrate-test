@@ -278,6 +278,16 @@
               <comment>Y Axis Segment End: Stores ending segment value through y axis.</comment>
           </column>
       </property>
+      <property name="inspectionType" type="string">
+          <column length="2" name="INSPECTION_TYPE" not-null="true" default="'RI'">
+              <comment>Inspection Type: which type of inspection criteria are created from the bubbles.</comment>
+          </column>
+      </property>
+      <property name="uomType" type="string">
+          <column length="1" name="UOM_TYPE">
+              <comment>UoM Type: Denotes if UoM type is Metric or Imperial.</comment>
+          </column>
+      </property>
   </class>
 
   <database-object>
