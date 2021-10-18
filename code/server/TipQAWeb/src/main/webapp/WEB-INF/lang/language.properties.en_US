@@ -11246,3 +11246,12 @@ USE_LIFE_LIMIT = Use Life Limit
 USE_LIFE_LIMIT_WARN_AT = Use Life Limit Warn At
 TOTAL_HOURS_INTERVAL = Total Hours Interval
 TOTAL_USE_INTERVAL = Total Use Interval
+IN_PROCESS=In-Process
+BEGIN_THE_CRITERIA_CREATION_PROCESS=Begin the criteria creation process?
+PLEASE_ENTER_INSPECTION_TYPE_BEFORE_EDITING_CRITERIA=Please enter an Inspection Type before editing a Criteria.
+CM_ASSIGNED = CM Assigned
+CM_APPR = CM Approval
+CM_TASKS = CM Tasks
+APPLICATION_HELP=Application Help
+ENGINEERING_CHANGE_REQUEST_RELATION = Engineering Change Request Relation
+
