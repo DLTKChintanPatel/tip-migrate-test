@@ -1,4 +1,4 @@
-// LINT_TAG A1912FE837CD0996F7A1FF3B22B9FB8FD746E09D6D90C87F8BE88358F3F7BFCD
+// LINT_TAG FFD72A2E6ACECBA964185D6DCE62F96760FE568D008C26D6A9A809360C783A9D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4605,6 +4605,15 @@ class AppController extends ComponentController {
                         "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmConsumableInventory1150 ? this.userData.gtData.gtAccessMap.GTfrmConsumableInventory1150.accessType : "N",
                         "moduleName":   "GT",
                         "moduleAccess": 'GTfrmConsumableInventory1150'
+                    },
+                    {
+                        "isVisible":    this.userCanViewPageForGt('GTfrmViewConsumableTransactions1150'),
+                        "name":         lang.VIEW_CONSUMABLE_TRANSACTIONS,
+                        "url":          "app.viewconsumabletransactions.viewconsumabletransactionsquery",
+                        "parentName":   "app.viewconsumabletransactions",
+                        "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmViewConsumableTransactions1150 ? this.userData.gtData.gtAccessMap.GTfrmViewConsumableTransactions1150.accessType : "N",
+                        "moduleName":   "GT",
+                        "moduleAccess": 'GTfrmViewConsumableTransactions1150'
                     }
                 ]
             });

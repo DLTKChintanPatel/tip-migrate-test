@@ -1,4 +1,4 @@
-// LINT_TAG 5C62D94E59C6B9B93A161174107676C9BC2B2D608BAAA5199220DB417B2CEAE4
+// LINT_TAG A985CE55D59F8ADE39393DF4B99AFA8051A774DFC08CFA369013DCA916E2BE1C
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -219,6 +219,7 @@ import changeManagement from './changeManagement/changeManagement';
 import events from './codeMaintenance/events/events';
 import consumableItem from './gageAndTool/consumableInventory/consumableItem/consumableItem';
 import consumableInventory from './gageAndTool/consumableInventory/consumableInventory/consumableInventory';
+import viewConsumableTransactions from './gageAndTool/consumableInventory/viewConsumableTransactions/viewConsumableTransactions';
 
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
@@ -444,6 +445,7 @@ export default angular.module('app.components', [
     dmViewer.name,
     dmViewer.name,
     consumableItem.name,
-    consumableInventory.name
+    consumableInventory.name,
+    viewConsumableTransactions.name
 ])
     .controller('ComponentController', ComponentController);

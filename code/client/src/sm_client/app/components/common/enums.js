@@ -1,4 +1,4 @@
-// LINT_TAG 5DC1C757E5BA54CF55F0BF87F6C8DD30FE6D02D3B0D97F60AA1D9EA61A718016
+// LINT_TAG 7F3CE00C57C39497259C0883A24EDFEEC7C61A8017F423F06B53FE1EEE7C4957
 'use strict';
 
 class Enums {
@@ -2024,6 +2024,10 @@ class Enums {
         // Consumable Inventory Grid
         this.CONSUMABLE_INV_LIST_GRID_CONTAINER = "consumableItemListGridContainer";
         this.CONSUMABLE_INV_LIST_GENERIC_NAME = "consumableItemListGenericName";
+
+        // View Consumable Transactions Grid
+        this.VIEW_CONSUMABLE_TRANSACTIONS_GRID_CONTAINER = "viewConsumableTransactionsListGridContainer";
+        this.VIEW_CONSUMABLE_TRANSACTIONS_GENERIC_NAME = "viewConsumableTransactionsListGenericName";
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG EE2B0FCA6C3FDB2ADDD0333B89F31F7A6B0E7A0A4329C0BDE408F0AAFB0105A0
+// LINT_TAG B2BD8DFCA6ED9FCC2EA23B9771824948D43E5B0AD9A183100C827275734BCEAA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10891,6 +10891,10 @@ class DataService {
 
     saveOrUpdateConsumableInventory(params) {
         return this.doPut('gt/saveOrUpdateConsumableInventory', params);
+    }
+
+    getViewConsumableTransactionsList(params) {
+        return this.doPut('gt/getViewConsumableTransactionsList', params);
     }
 
     static factory($q, $http, restService) {
