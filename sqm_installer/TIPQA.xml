@@ -53,6 +53,27 @@
                         </isTrue>
                     </ruleList>
                 </linkShortcut>
+				<linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>DMVIEWER Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>https://localhost:${sslPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <text>443</text>
+                            <value>${sslPort}</value>
+                        </compareText>
+                        <isTrue>
+                            <value>${useHttps}</value>
+                        </isTrue>
+                    </ruleList>
+                </linkShortcut>
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
@@ -81,6 +102,26 @@
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
                     <url>https://localhost/TipQAWeb/sfe/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <text>443</text>
+                            <value>${sslPort}</value>
+                        </compareText>
+                        <isTrue>
+                            <value>${useHttps}</value>
+                        </isTrue>
+                    </ruleList>
+                </linkShortcut>
+				<linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>DMVIEWER Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>https://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <compareText>
@@ -133,6 +174,26 @@
                         </isFalse>
                     </ruleList>
                 </linkShortcut>
+				<linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>DMVIEWER Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>http://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <text>80</text>
+                            <value>${tomcatPort}</value>
+                        </compareText>
+                        <isFalse>
+                            <value>${useHttps}</value>
+                        </isFalse>
+                    </ruleList>
+                </linkShortcut>
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
@@ -172,6 +233,37 @@
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
                     <url>http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <ruleGroup>
+                            <ruleList>
+                                <compareText>
+                                    <logic>contains</logic>
+                                    <negate>1</negate>
+                                    <text>Unknown variable</text>
+                                    <value>${tomcatPort}</value>
+                                </compareText>
+                                <compareText>
+                                    <logic>equals</logic>
+                                    <negate>1</negate>
+                                    <text>80</text>
+                                    <value>${tomcatPort}</value>
+                                </compareText>
+                                <isFalse>
+                                    <value>${useHttps}</value>
+                                </isFalse>
+                            </ruleList>
+                        </ruleGroup>
+                    </ruleList>
+                </linkShortcut>
+				<linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>DMVIEWER Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>http://localhost:${tomcatPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <ruleGroup>
@@ -2656,7 +2748,7 @@ The installer found Java at = ${javaw_executable}</text>
     <finalPageActionList>
         <showText>
             <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  https://localhost:${sslPort}/TipQAWeb/views/home.html or https://localhost:${sslPort}/TipQAWeb/sfe/home.html</text>
+            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  https://localhost:${sslPort}/TipQAWeb/views/home.html or https://localhost:${sslPort}/TipQAWeb/sfe/home.html or https://localhost:${sslPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
@@ -2675,7 +2767,7 @@ The installer found Java at = ${javaw_executable}</text>
         </showText>
         <showText>
             <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPQA Web has been installed.  To start TIPWEB on this computer use this URL:  https://localhost/TipQAWeb/views/home.html or https://localhost/TipQAWeb/sfe/home.html</text>
+            <text>TIPQA Web has been installed.  To start TIPWEB on this computer use this URL:  https://localhost/TipQAWeb/views/home.html or https://localhost/TipQAWeb/sfe/home.html or https://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
@@ -2711,7 +2803,7 @@ The installer found Java at = ${javaw_executable}</text>
         </showText>
         <showText>
             <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html</text>
+            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html or http://localhost:${tomcatPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerqueryW</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>

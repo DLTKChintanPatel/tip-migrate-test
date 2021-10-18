@@ -1,4 +1,4 @@
-// LINT_TAG 21A52174C4DBC4E975952C4FFD90B125836F874F706FFE171F8BB618488CA108
+// LINT_TAG 8190AD44746ACB1CD3B2E3DF630CACCFFAFABAF190E442E159FC4CEC42A0E631
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -296,6 +296,8 @@ import com.tiptech.tipqaservices.dto.EnvironmentListRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentListResponseDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventAuditAtRevisionRequestDTO;
+import com.tiptech.tipqaservices.dto.EventAuditAtRevisionResponseDTO;
 import com.tiptech.tipqaservices.dto.EventAuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventListRequestDTO;
 import com.tiptech.tipqaservices.dto.EventListResponseDTO;
@@ -925,6 +927,22 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new EventAuditListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getEventAuditAtRevision", method = RequestMethod.PUT)
+    public EventAuditAtRevisionResponseDTO getEventAuditAtRevision(@RequestBody EventAuditAtRevisionRequestDTO request) {
+        EventAuditAtRevisionResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getEventAuditAtRevision(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EventAuditAtRevisionResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }
