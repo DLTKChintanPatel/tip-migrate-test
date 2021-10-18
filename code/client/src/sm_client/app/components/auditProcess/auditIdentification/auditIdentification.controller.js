@@ -1,4 +1,4 @@
-// LINT_TAG B3105305276EC69E852EE0A94652DD6F3C652C2A35AF4E8AC2AA5BDFB8C7CEBD
+// LINT_TAG C0175ECFA28B9BD2D2D8CE0AB0A82F6819944CB3C45DE3F99680678A5116D5A1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1257,10 +1257,10 @@ class AuditIdentificationController extends AuditProcessController {
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        self.warningMessage = data.message;
+                        self.warningMessage = self.getVariMessage(data.message);
                         angular.element('#warningMess').modal('show');
                     } else if (data.message && data.messageType == 'INFO') {
-                        self.warningMessage = data.message;
+                        self.warningMessage = self.getVariMessage(data.message);
                         angular.element('#warningMess').modal('show');
                         /*Make read only screen when record is locked*/
                         self.isAmSchedulingDisabled = true;

@@ -584,7 +584,7 @@ class ChangeManagementController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
-                    this.scope.$broadcast(this.BROADCAST_MESSAGES.CM_TYPE_RECORD_EDITED);
+                    this.updateCmType(this);
                 }
             }
         }
@@ -1231,10 +1231,9 @@ class ChangeManagementController extends ComponentController {
         switch ( eventType ) {
             case "stateChange":
                 if (event) {
-                    let typeRecordEdited = this.isFromUIConfig && this.cmTypeDomain.recordEdited;
                     let processRecordEdited = !this.isFromUIConfig && (this.isEditingRecord() || this.domain.processingGridDataEdited)
                         && !this.isGoingToIdentificationToCreate();
-                    if (typeRecordEdited || processRecordEdited) {
+                    if (processRecordEdited) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
