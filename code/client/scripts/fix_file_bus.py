@@ -44,6 +44,7 @@ def copy_file(old_bu, new_bu, old_filename, new_filename, base_path):
             print('%s: file already exists' % new_path)
             with open(old_path, 'rb') as old_file:
                 data = old_file.read()
+                old_file.close()
                 crc = '%08x' % (binascii.crc32(data) & 0xFFFFFFFF)
                 return [old_bu, new_bu, old_filename, new_filename, crc]
     else:
