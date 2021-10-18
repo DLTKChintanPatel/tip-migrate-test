@@ -11218,3 +11218,6 @@ UNAUTHORIZED_CM_VOID_ACCESS = You are not authorized to access CM Void
 AUTHORIZATION_TYPE = Authorization Type
 BEARER_SAML_TOKEN = Bearer SAML Token
 BASIC_AUTH = Basic Auth
+IN_PROCESS=In-Process
+BEGIN_THE_CRITERIA_CREATION_PROCESS=Begin the criteria creation process?
+PLEASE_ENTER_INSPECTION_TYPE_BEFORE_EDITING_CRITERIA=Please enter an Inspection Type before editing a Criteria.
