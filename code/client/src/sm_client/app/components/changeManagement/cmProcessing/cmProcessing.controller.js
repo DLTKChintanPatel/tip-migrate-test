@@ -1,4 +1,4 @@
-// LINT_TAG 11D03033F654A0A15F65E58715AD9E4288FFDEF1E5E4DA8C4E6E5CD81D0C5B67
+// LINT_TAG 7234B6CE824A3DA2D887B3635986CD4CC33B53C0C36C21CBA7E220F6ABFD9E78
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -89,10 +89,6 @@ class CmProcessingController extends ChangeManagementController {
 
         $scope.$on(this.BROADCAST_MESSAGES.SAVE_CM, () => {
             this.saveData();
-        });
-
-        $scope.$on(this.BROADCAST_MESSAGES.CM_TYPE_RECORD_EDITED, () => {
-            this.updateCmType(this);
         });
 
         this.initializeCmProcessingFields();

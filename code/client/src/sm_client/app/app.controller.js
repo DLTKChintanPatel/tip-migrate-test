@@ -1,4 +1,4 @@
-// LINT_TAG E3E221C0BB256A12E647D65CD09AB452BE19F631FA84CFF2D5969F1BB7BBFD1C
+// LINT_TAG 11F9BB4D4CEF18075E77BF56FC170738540CD68877ECFC26184841E2523C0446
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6578,6 +6578,10 @@ class AppController extends ComponentController {
 
     loginButtonClick() {
         window.location.replace("login.html");
+    }
+
+    openApplicationHelp() {
+        window.open('../mchelp/helpDoc/WHP/Default.htm', '_blank');
     }
 }
 

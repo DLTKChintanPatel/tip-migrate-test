@@ -1,4 +1,4 @@
-// LINT_TAG A71ED9E2E0E5FA68F99BA87A622FF23B6C8EDD983E22E215D9683D76355CA1D1
+// LINT_TAG E70CFDD6BC7905C674AD405F76517107591C425A261439E53E20F57DC1BD2BB9
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -112,9 +112,6 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
         gridConfig.columns = this.exportLicenseLoginIdRelService.getListGridColumns( this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.paging = {
             "enabled": false
         };

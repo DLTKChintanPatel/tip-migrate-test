@@ -1,4 +1,4 @@
-// LINT_TAG B79D2FB2A25C19C672E838D86C7F62DA1473EB2EB3877C74BFCE09723407F54A
+// LINT_TAG 8E2C7E3DD501D75ECB49B306C815974B1A844B2774C17845EC9E376C8B5CA19
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -614,7 +614,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (!goingToState.startsWith('app.shopfloorexecution')) {
                     this.domain.clockMode = null;
                     if (!this.domain.sfeClockWarningShownOnStateChange
-                        && this.sfeEntryStateParams.fromState != "app.testinspect.testinspectcreate") {
+                        && !(this.sfeEntryStateParams && this.sfeEntryStateParams.fromState == "app.testinspect.testinspectcreate")) {
                         this.domain.stateChangeGoingState = goingToState;
                         this.domain.sfeClockWarningShownOnStateChange = true;
                         event.preventDefault();
@@ -14160,7 +14160,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     disableSelectSerialButton(groupManagementInfo) {
-        return (this.domain.sfeViewOnly && this.domain.selectedWorkOrderData.workOrderStatus != 'CLS') || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.batchLockedByOther;
+        return (this.domain.sfeViewOnly && ((!this.domain.selectedWorkOrderData) || (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrderStatus != 'CLS'))) || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.batchLockedByOther;
     }
 
     disableSaveDataCollection() {
