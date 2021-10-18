@@ -1,4 +1,4 @@
-// LINT_TAG 34144D65EDFF9320ACF43969E94ABC403555E6F26412B781D0ACE793F7FB164F
+// LINT_TAG E9C2562E8AC9537727916839D455689B64CC3DF211DD9D22085FBB1FD8C9D1D5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -77,6 +77,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 @Service(value = "AuditTrailService")
 @Scope("singleton")
@@ -796,18 +798,18 @@ public class AuditTrailService {
         AuditTrailResponseDTO response = new AuditTrailResponseDTO();
         List<String> tableNames = new ArrayList<>(Arrays.asList("CHANGE_MANAGEMENT", "PROCESSING", "TASK_PLANNING", "CLOSURE"));
 
+        CmTypeHist typeHist = null;
         if (!StringHelper.isNullorEmpty(cmsn)) {
             CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(Long.parseLong(cmsn), businessUnit);
-            CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), Arrays.asList(businessUnit));
-
-            if("engineeringChangeRequest".equals(typeHist.getCmStyle())) {
+            typeHist = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), Arrays.asList(businessUnit));
+            if(isCmEngineeringChangeRequest(typeHist)) {
                 // Inserting Process related table after exisiting Process related tables (PROCESSING, TASK_PLANNING)
                 tableNames.add(3, "ENGINEERING_CHANGE_REQUEST_RELATION");
             }
         }
 
         List<AuditTrailRecordDTO> records = new ArrayList<>();
-        Map<String, List<AuditTrailColumnDTO>> cmAuditTrailColumns = getCmAuditTrailColumns();
+        Map<String, List<AuditTrailColumnDTO>> cmAuditTrailColumns = getCmAuditTrailColumns(typeHist);
         List<Object> cmRecordHist = null;
         for (String tableName : tableNames) {
             AuditTrailRecordDTO auditTrailRecord = new AuditTrailRecordDTO();
@@ -831,10 +833,14 @@ public class AuditTrailService {
         return response;
     }
 
-    private Map<String, List<AuditTrailColumnDTO>> getCmAuditTrailColumns() {
+    private Boolean isCmEngineeringChangeRequest(CmTypeHist cmTypeHist) {
+        return !isNull(cmTypeHist) && "engineeringChangeRequest".equals(cmTypeHist.getCmStyle());
+    }
+
+    private Map<String, List<AuditTrailColumnDTO>> getCmAuditTrailColumns(CmTypeHist cmTypeHist) {
         Map<String, List<AuditTrailColumnDTO>> columnResponse = new HashMap<>();
         List<Field> allFields;
-        List<String> processingColumns = Arrays.asList(
+        List<String> processingColumns = new ArrayList<>(Arrays.asList(
                 "cmsn",
                 "dueDate",
                 "cmExtension",
@@ -844,10 +850,27 @@ public class AuditTrailService {
                 "processingAttachGrp",
                 "isProcessingTextRevised",
                 "isProcessingAttachRevised",
+                "isChangeDescTextRevised",
+                "isChangeDescAttachRevised",
+                "isReasonChangeTextRevised",
+                "isReasonChangeAttachRevised",
                 "taskPlanComplete",
                 "whoModified",
                 "dateModified"
-        );
+        ));
+        if (!isCmEngineeringChangeRequest(cmTypeHist)) {
+            List<String> nonEngineeringColumns = Arrays.asList(
+                    "changeClassification",
+                    "changeDisposition",
+                    "category",
+                    "dmNum",
+                    "ncNum",
+                    "caNum",
+                    "chNum",
+                    "cmNum"
+            );
+            processingColumns.addAll(nonEngineeringColumns);
+        }
         List<String> closureColumns = Arrays.asList(
                 "cmsn",
                 "cmDocumentCompleted",
@@ -949,6 +972,8 @@ public class AuditTrailService {
                 break;
             case "PROCESSING":
                 memoAttachDTO.add(new AuditTrailMemoAttachDTO("PROCESSING_COMMENTS", "processingMtsn", "processingAttachGrp"));
+                memoAttachDTO.add(new AuditTrailMemoAttachDTO("CHANGE_DESC", "changeDescMtsn", "changeDescAttachGrp"));
+                memoAttachDTO.add(new AuditTrailMemoAttachDTO("REASON_FOR_CHANGE", "reasonChangeMtsn", "reasonChangeAttachGrp"));
                 break;
             case "CLOSURE":
                 memoAttachDTO.add(new AuditTrailMemoAttachDTO("CLOSURE_COMMENTS", "closureMtsn", "closureAttachmentGrp"));
