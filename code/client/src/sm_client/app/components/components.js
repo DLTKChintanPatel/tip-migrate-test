@@ -1,4 +1,4 @@
-// LINT_TAG 1D772F320B62A9C2DFECD0D7868CFE094F644CEA780A3B81F3912ED78707629
+// LINT_TAG 5C62D94E59C6B9B93A161174107676C9BC2B2D608BAAA5199220DB417B2CEAE4
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -223,6 +223,7 @@ import consumableInventory from './gageAndTool/consumableInventory/consumableInv
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
 import './charManagement/charManagement';
+import dmViewer from './unAuthorized/dmViewer/dmViewer';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -440,6 +441,8 @@ export default angular.module('app.components', [
     cmType.name,
     changeManagement.name,
     events.name,
+    dmViewer.name,
+    dmViewer.name,
     consumableItem.name,
     consumableInventory.name
 ])

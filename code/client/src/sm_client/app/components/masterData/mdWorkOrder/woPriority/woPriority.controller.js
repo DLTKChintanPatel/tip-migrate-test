@@ -1,4 +1,4 @@
-// LINT_TAG F0434BC602934417B267E15862AE2119E5B80EC68E5F44176E9BFEC24FFA51FF
+// LINT_TAG 4E090C8F01C863A55D64327AA2B429A5B1A220767C0FDB42F5D561552F35A02C
 'use strict';
 import MasterDataController from '../../masterData.controller';
 
@@ -158,7 +158,7 @@ class WoPriorityController extends  MasterDataController {
         if (this.domain.fromSfeWoPriorty) {
             return this.domain.isReadOnlyFromSfeWoPriority;
         }
-        return this.domain.screenIsViewOnly;
+        return this.domain.screenIsViewOnly || (this.workOrderData && this.workOrderData.businessUnit && this.workOrderData.businessUnit != this.userData.businessUnit);
     }
 }
 

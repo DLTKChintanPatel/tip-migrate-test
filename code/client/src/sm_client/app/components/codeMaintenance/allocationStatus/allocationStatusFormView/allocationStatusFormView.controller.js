@@ -1,4 +1,4 @@
-// LINT_TAG B62320984A3EC36575B3CF818FDEEB7EBA4DD8FC5FE4A6C2B06AB72BC5895A42
+// LINT_TAG 4C9EEE55FA927BD3538CA7D91963466DF53B75BF5C0C81224D082DB719B25B84
 'use strict';
 import $log from 'hlog';
 import AllocationStatusController from '../allocationStatus.controller';
@@ -128,8 +128,8 @@ class AllocationStatusFormViewController extends AllocationStatusController {
                     }
                 });
                 this.clearDomainFlags();
+                this.domain.setBrowseModeBtnState();
             }
-            this.domain.setBrowseModeBtnState();
         });
     }
 

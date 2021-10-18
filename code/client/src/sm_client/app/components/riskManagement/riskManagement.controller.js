@@ -1,4 +1,4 @@
-// LINT_TAG EAD78208402CDF161280394F8C4D158288A4FF9B5F37904B374ADD5D5B943000
+// LINT_TAG 13516F245A352654AB68678F4CA8651BBB1F184A418F0264033BA329308A24A0
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -632,6 +632,7 @@ class RiskManagementController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.updateRskType(this);
                 }
             }
         }

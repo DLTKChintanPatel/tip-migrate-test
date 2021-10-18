@@ -1,9 +1,13 @@
-// LINT_TAG 7F982DC62F0B5D159C92BA75B4D1F2B31CDA1AC6C1117C38F1E57DC9843D0ACE
+// LINT_TAG 8C1327624CB6CC26142453562F07A6EF60B87281DE63D117CC951BA7FC4FA692
 'use strict';
 
 class cmListService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    queryCmList(params) {
+        return this.dataService.queryCmList(params).then(result => result.data);
     }
 
     getListGridColumns(lang) {

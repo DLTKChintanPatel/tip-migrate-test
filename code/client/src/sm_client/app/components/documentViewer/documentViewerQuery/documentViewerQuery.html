@@ -9,7 +9,7 @@
             </div>
             <div class="col-sm-12 col-md-3 col-lg-2">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearAllFields()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.queryApply(vm.vari[0])">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.queryButtonClick(vm.vari[0])" >{{vm.vari[0].OK}}</button>
             </div>
 
         </div>
@@ -25,27 +25,33 @@
                 <input class="form-control   input-sm" maxlength="30" ng-model="vm.dataObject.referenceDocument">
                 <div class="has-feedback">
                     <label for="dmType">{{vm.vari[0].DM_TYPE}}</label>
-                    <input class="form-control   input-sm" ng-model="vm.dataObject.dmType" maxlength="30" capitalize="true"><span ng-click="vm.openDmTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" ng-model="vm.dataObject.dmType" maxlength="30" capitalize="true">
+                    <span ng-if="vm.userData" ng-click="vm.openDmTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="dmCategoryCode">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
-                    <input class="form-control   input-sm" ng-model="vm.dataObject.dmCategoryCode" maxlength="30" capitalize="true"><span ng-click="vm.openDMCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" ng-model="vm.dataObject.dmCategoryCode" maxlength="30" capitalize="true">
+                    <span ng-if="vm.userData" ng-click="vm.openDMCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="departmentNumber">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-                    <input class="form-control   input-sm" ng-model="vm.dataObject.departmentNumber" maxlength="20" capitalize="true"><span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" ng-model="vm.dataObject.departmentNumber" maxlength="20" capitalize="true">
+                    <span ng-if="vm.userData"  ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="customer">{{vm.vari[0].CUSTOMER}}</label>
-                    <input class="form-control   input-sm" id="customer" ng-model="vm.dataObject.customer" maxlength="30" capitalize="true"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" id="customer" ng-model="vm.dataObject.customer" maxlength="30" capitalize="true">
+                    <span ng-if="vm.userData" ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="author">{{vm.vari[0].AUTHOR}}</label>
-                    <input class="form-control   input-sm" ng-model="vm.dataObject.author" maxlength="8"><span ng-click="vm.openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" ng-model="vm.dataObject.author" maxlength="8">
+                    <span ng-if="vm.userData" ng-click="vm.openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="owner">{{vm.vari[0].OWNER}}</label>
-                    <input class="form-control   input-sm" ng-model="vm.dataObject.owner" maxlength="8"><span ng-click="vm.openOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" ng-model="vm.dataObject.owner" maxlength="8">
+                    <span ng-if="vm.userData" ng-click="vm.openOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <label for="dateCreatedFrom">{{vm.vari[0].DATE_CREATED_FROM}}</label>
                 <tip-date-field
@@ -99,33 +105,40 @@
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <div class="has-feedback">
                     <label for="factoryCode">{{vm.vari[0].FACTORY_CODE}}</label>
-                    <input class="form-control   input-sm" ng-model="vm.dataObject.factoryCode" maxlength="10" capitalize="true"><span ng-click="vm.openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" ng-model="vm.dataObject.factoryCode" maxlength="10" capitalize="true">
+                    <span ng-if="vm.userData"  ng-click="vm.openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="locationCode">{{vm.vari[0].LOCATION_CODE}}</label>
-                    <input class="form-control   input-sm" ng-model="vm.dataObject.locationCode" maxlength="60" capitalize="true"><span ng-click="vm.openLocationForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" ng-model="vm.dataObject.locationCode" maxlength="60" capitalize="true">
+                    <span ng-if="vm.userData"  ng-click="vm.openLocationForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="programCode">{{vm.vari[0].PROGRAM_CODE}}</label>
-                    <input class="form-control   input-sm" ng-model="vm.dataObject.programCode" maxlength="20" capitalize="true"><span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" ng-model="vm.dataObject.programCode" maxlength="20" capitalize="true">
+                    <span ng-if="vm.userData" ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="keyword">{{vm.vari[0].KEYWORD}}</label>
-                    <input class="form-control   input-sm" ng-model="vm.dataObject.keyword" maxlength="30" capitalize="true"><span ng-click="vm.openKeywordFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" ng-model="vm.dataObject.keyword" maxlength="30" capitalize="true">
+                    <span ng-if="vm.userData"  ng-click="vm.openKeywordFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="contract">{{vm.vari[0].CONTRACT}}</label>
-                    <input class="form-control   input-sm" ng-model="vm.dataObject.contract" maxlength="130" capitalize="true"><span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" ng-model="vm.dataObject.contract" maxlength="130" capitalize="true">
+                    <span ng-if="vm.userData"  ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="project">{{vm.vari[0].PROJECT}}</label>
-                    <input class="form-control   input-sm" id="project" ng-model="vm.dataObject.project" maxlength="50" capitalize="true"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" id="project" ng-model="vm.dataObject.project" maxlength="50" capitalize="true">
+                    <span ng-if="vm.userData"  ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <label for="priorityRating">{{vm.vari[0].PRIORITY_RATING}}</label>
                 <input class="form-control   input-sm" ng-model="vm.dataObject.priorityRating" maxlength="30" capitalize="true">
                 <div class="has-feedback">
                     <label for="assignedTo">{{vm.vari[0].ASSIGNED_TO}}</label>
-                    <input class="form-control   input-sm" id="assignedTo" ng-model="vm.dataObject.assignedTo" maxlength="8"><span ng-click="vm.openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" id="assignedTo" ng-model="vm.dataObject.assignedTo" maxlength="8">
+                    <span ng-if="vm.userData"  ng-click="vm.openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div style="margin-top: 10px;">
                     <input id="docSuperseded" type="checkbox" ng-disabled="vm.dmPwadmin.alwSupersededDocPrint == 'F'" ng-model="vm.dataObject.docSuperseded"></input><label style="margin-left:5px;">{{vm.vari[0].SHOW_SUPERSEDED_DOC}}</label>
@@ -144,11 +157,12 @@
                     <datalist id="partNumberMRUList">
                         <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>
-                    <span ng-click="vm.insertPartNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <span ng-if="vm.userData" ng-click="vm.insertPartNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
-                    <input class="form-control   input-sm" ng-model="vm.dataObject.supplier" maxlength="30" capitalize="true"><span ng-click="vm.openCaSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" ng-model="vm.dataObject.supplier" maxlength="30" capitalize="true">
+                    <span ng-if="vm.userData"  ng-click="vm.openCaSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <label for="siteCode">{{vm.vari[0].SITE_CODE}}</label>
                 <input class="form-control   input-sm" ng-model="vm.dataObject.siteCode" maxlength="15" capitalize="true">
@@ -171,6 +185,32 @@
     </div>
 </div>
 
+
+<div class="modal" id="dmViewerBusinessUnitModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].SELECT_BUSINESS_UNIT}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class='col-xs-12 margin-btn-rows'>
+                        <tipgrid gridcontainer="vm.dmViewerBusinessUnitListGridContainer"
+                                 gridconfig="vm.dmViewerBusinessUnitListGridConfig"
+                                 results="vm.domain.businessUnitList"
+                                 pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.businessUnitModalClickOk(vm.vari[0])">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <!-- General warning model -->
 <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -187,15 +227,15 @@
 
 
 <!--Find Forms -->
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ></tippartnumberfindform>
-<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
-<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
-<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
-<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
-<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tipdepartmentfindform lang="vm.vari[0]" pagescope="vm"></tipdepartmentfindform>
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
-<tipdmtypefindform lang="vm.vari[0]" pagescope="vm"></tipdmtypefindform>
-<tipdmcategoryfindform lang="vm.vari[0]" pagescope="vm"></tipdmcategoryfindform>
-<tipkeywordfindform lang="vm.vari[0]" pagescope="vm"></tipkeywordfindform>
+<tippartnumberfindform ng-if="vm.userData" lang="vm.vari[0]" pagescope="vm" ></tippartnumberfindform>
+<tipcustomerfindform  ng-if="vm.userData" lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
+<tipsupplierfindform ng-if="vm.userData" lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+<tipprojectfindform ng-if="vm.userData" lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
+<tipcontractfindform ng-if="vm.userData" lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+<tipprogramfindform ng-if="vm.userData" lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
+<tiplocationfindform ng-if="vm.userData" lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+<tipdepartmentfindform ng-if="vm.userData" lang="vm.vari[0]" pagescope="vm"></tipdepartmentfindform>
+<tipfactoryfindform ng-if="vm.userData" lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
+<tipdmtypefindform ng-if="vm.userData" lang="vm.vari[0]" pagescope="vm"></tipdmtypefindform>
+<tipdmcategoryfindform ng-if="vm.userData" lang="vm.vari[0]" pagescope="vm"></tipdmcategoryfindform>
+<tipkeywordfindform ng-if="vm.userData" lang="vm.vari[0]" pagescope="vm"></tipkeywordfindform>
