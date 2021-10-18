@@ -11221,3 +11221,6 @@ BASIC_AUTH = Basic Auth
 IN_PROCESS=In-Process
 BEGIN_THE_CRITERIA_CREATION_PROCESS=Begin the criteria creation process?
 PLEASE_ENTER_INSPECTION_TYPE_BEFORE_EDITING_CRITERIA=Please enter an Inspection Type before editing a Criteria.
+CM_ASSIGNED = CM Assigned
+CM_APPR = CM Approval
+CM_TASKS = CM Tasks
