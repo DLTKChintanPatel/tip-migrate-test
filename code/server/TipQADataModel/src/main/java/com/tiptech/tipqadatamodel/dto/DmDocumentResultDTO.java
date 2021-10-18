@@ -1,4 +1,4 @@
-// LINT_TAG A9BE115B940882BCB0A1A7EDEED98A2AC51C32CE9F57A242B05E4E289FA41BDC
+// LINT_TAG A453381BAEF2568CB0FFB2EEF9ABBDB3B6C105AF60F6B95FFF18ED3A37D1952
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -140,6 +140,7 @@ public class DmDocumentResultDTO {
     private String alwViewObsDoc;
     private String typeRestricted;
     private String docRevIndex;
+    private String associatedSupplier;
     
     private List<CustomDataDTO> additionalFields;
     
@@ -881,5 +882,13 @@ public class DmDocumentResultDTO {
 
     public void setCheckedoutDocPath(String checkedoutDocPath) {
         this.checkedoutDocPath = checkedoutDocPath;
+    }
+
+    public String getAssociatedSupplier() {
+        return associatedSupplier;
+    }
+
+    public void setAssociatedSupplier(String associatedSupplier) {
+        this.associatedSupplier = associatedSupplier;
     }
 }
