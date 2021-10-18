@@ -1,4 +1,4 @@
-// LINT_TAG 97442EA142A8A5499E98AC9590FDFB452ED5ADAAA05D98F311C8CDE70BAC9E53
+// LINT_TAG 20D515B92B57AE0281693258321B07968225E94F2468D54D71BB069D54E9A857
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,6 +84,8 @@ import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtInventoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtInventoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.GtInventoryTransListRequestDTO;
+import com.tiptech.tipqaservices.dto.GtInventoryTransListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
@@ -1582,6 +1584,21 @@ public class GageAndToolController {
         try {
             if (request != null && request.validate()) {
                 response = gageAndToolService.saveOrUpdateConsumableInventory(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/getViewConsumableTransactionsList", method = RequestMethod.PUT)
+    public GtInventoryTransListResponseDTO getViewConsumableTransactionsList(@RequestBody GtInventoryTransListRequestDTO request) {
+        GtInventoryTransListResponseDTO response = new GtInventoryTransListResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getViewConsumableTransactionsList(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

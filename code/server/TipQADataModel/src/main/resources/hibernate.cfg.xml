@@ -985,5 +985,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmEngChngReqRelHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmProcessReport.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtConsumables.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtInventoryTrans.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>

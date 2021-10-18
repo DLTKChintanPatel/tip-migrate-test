@@ -1,4 +1,4 @@
-// LINT_TAG 19306C32BAC6EAE462E1FA636AB7CEA79FC6B4C05D0751107DBB2213CD1CD824
+// LINT_TAG A87AEFD4B0F5677CAAA94EC47ECE5584959F8F716ED8F3F76FB2BA1A3D6E65FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,9 +70,9 @@ public final class HostConnectionUtils {
                 logger.log(Level.DEBUG, "The INTERFACE PROFILE IS :"+ interfaceProfile);
                 if (!isNullorEmpty(interfaceProfile.getDbConnUrl()) && !isNullorEmpty(interfaceProfile.getSchemaName()) && !isNullorEmpty(interfaceProfile.getSchemaPassword())) {
                     if(!interfaceProfile.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
-                        SessionFactory sessionFactoryHost = getSessionFactoryForConfiguration(interfaceProfile.getInterfaceDbType(),
+                        /*SessionFactory sessionFactoryHost = getSessionFactoryForConfiguration(interfaceProfile.getInterfaceDbType(),
                                 interfaceProfile.getDbConnUrl(), interfaceProfile.getSchemaName(), interfaceProfile.getSchemaPassword());
-                        sessionFactories.put(sessionFactoryKey, sessionFactoryHost);
+                        sessionFactories.put(sessionFactoryKey, sessionFactoryHost);*/
                     }
                     interfaceProfilesForERP.put(sessionFactoryKey, interfaceProfile);
                     response = true;

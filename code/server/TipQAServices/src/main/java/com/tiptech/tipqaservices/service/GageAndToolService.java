@@ -1,4 +1,4 @@
-// LINT_TAG D404DAE462723463BA27ED6CCC0D8D9997F7B36840A1C1F522264A656A19CA32
+// LINT_TAG AEC0BE4E4A4D9DAB1FE3F59D5B65C10D783F28D07E1D71EC496B1C2FC6833E9B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,6 +63,7 @@ import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.GtCustTrans;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
 import com.tiptech.tipqadatamodel.domain.GtInventory;
+import com.tiptech.tipqadatamodel.domain.GtInventoryTrans;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
@@ -192,6 +193,8 @@ import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtInventoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtInventoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.GtInventoryTransListRequestDTO;
+import com.tiptech.tipqaservices.dto.GtInventoryTransListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportToolsStatusDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
@@ -5979,4 +5982,22 @@ public class GageAndToolService {
         return response;
     }
 
+    public GtInventoryTransListResponseDTO getViewConsumableTransactionsList(GtInventoryTransListRequestDTO request) {
+        GtInventoryTransListResponseDTO response = new GtInventoryTransListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<GtInventoryTrans> viewConsumableTransactionsList = gtInventoryDAO.getViewConsumableTransactionsList(
+                request.getItemNumber(),
+                request.getTransDate(),
+                request.getTransQty(),
+                request.getUnitOfMeasure(),
+                request.getTransBy(),
+                request.getWorkOrder(),
+                request.getCost(),
+                request.getExtendedCost(),
+                request.getTransStatus(),
+                businessUnitList
+        );
+        response.setViewConsumableTransactionsList(viewConsumableTransactionsList);
+        return response;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG ECD60B1EC303F33D9ACF56FAF838BDA4BF21B14EB4D3E71AF0C5A876C29789A3
+// LINT_TAG B86AEEB586693686509532FE1EA121CBD6367014FB79994389296CDEF807E913
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtInventory;
 import com.tiptech.tipqadatamodel.domain.GtInventoryRequestDTO;
+import com.tiptech.tipqadatamodel.domain.GtInventoryTrans;
 import com.tiptech.tipqadatamodel.dto.assetInventoryDTO;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -36,7 +37,7 @@ public class GtInventoryDAO extends BaseDAO {
     private SessionFactory sessionFactory;
 
     public List<GtInventory> getConsumableInventoryList(String itemNumber, String location, Long reorder, Long qtyOnHand, Date lastActivity, Long reorderQty,
-                                                        String unitOfMeausre, BigDecimal cost, BigDecimal extendedCost, String RStatus, List<String> businessUnitList) {
+                                                        String unitOfMeasure, BigDecimal cost, BigDecimal extendedCost, String RStatus, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         if (!isNullorEmpty(itemNumber)) {
             conditions.add(new QueryCondition(ConditionType.LIKE, "itemNumber", itemNumber));
@@ -56,8 +57,8 @@ public class GtInventoryDAO extends BaseDAO {
         if (!isNull(reorderQty)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "reorderQty", reorderQty));
         }
-        if (!isNullorEmpty(unitOfMeausre)) {
-            conditions.add(new QueryCondition(ConditionType.LIKE, "unitOfMeausre", unitOfMeausre));
+        if (!isNullorEmpty(unitOfMeasure)) {
+            conditions.add(new QueryCondition(ConditionType.LIKE, "unitOfMeasure", unitOfMeasure));
         }
         if (!isNull(cost)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "cost", cost));
@@ -70,6 +71,40 @@ public class GtInventoryDAO extends BaseDAO {
         }
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(GtInventory.class, conditions);
+    }
+
+    public List<GtInventoryTrans> getViewConsumableTransactionsList(String itemNumber, Date transDate, Long transQty, String unitOfMeasure, String transBy, String workOrder,
+                                                                    BigDecimal cost, BigDecimal extendedCost, String transStatus, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        if (!isNullorEmpty(itemNumber)) {
+            conditions.add(new QueryCondition(ConditionType.LIKE, "itemNumber", itemNumber));
+        }
+        if (!isNull(transDate)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "transDate", transDate));
+        }
+        if (!isNull(transQty)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "transQty", transQty));
+        }
+        if (!isNullorEmpty(unitOfMeasure)) {
+            conditions.add(new QueryCondition(ConditionType.LIKE, "unitOfMeasure", unitOfMeasure));
+        }
+        if (!isNullorEmpty(transBy)) {
+            conditions.add(new QueryCondition(ConditionType.LIKE, "transBy", transBy));
+        }
+        if (!isNullorEmpty(workOrder)) {
+            conditions.add(new QueryCondition(ConditionType.LIKE, "workOrder", workOrder));
+        }
+        if (!isNull(cost)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "cost", cost));
+        }
+        if (!isNull(extendedCost)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "extendedCost", extendedCost));
+        }
+        if (!isNullorEmpty(transStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "transStatus", transStatus));
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GtInventoryTrans.class, conditions);
     }
 
     public GtInventory getConsumableInventoryByItemNumber(String itemNumber, List<String> businessUnitList) {
