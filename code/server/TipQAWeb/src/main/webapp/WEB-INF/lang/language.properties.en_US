@@ -11225,5 +11225,6 @@ CM_ASSIGNED = CM Assigned
 CM_APPR = CM Approval
 CM_TASKS = CM Tasks
 APPLICATION_HELP=Application Help
+ENGINEERING_CHANGE_REQUEST_RELATION = Engineering Change Request Relation
 CM_TRACKING = CM Tracking
 CHANGE_MANAGEMENT_TRACKING = Change Management Tracking
