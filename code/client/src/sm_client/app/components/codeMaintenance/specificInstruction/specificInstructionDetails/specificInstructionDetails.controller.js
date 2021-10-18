@@ -1,4 +1,4 @@
-// LINT_TAG D539D324EC18D02E9323F2E0BF8F0D402D7641C8C8584B7EA82B65DE6A232D02
+// LINT_TAG DA4EF2BB90B5E8FE58E265E7342FACF0CB6154F4D3725382EE3EB2FD5C71FD25
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -402,10 +402,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';
             this.screenIsViewOnly |= condition;
         }
-        this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || this.specificInstructionRecord.businessUnit != this.userData.businessUnit;
+        this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit);
         this.specificInstructionAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || this.specificInstructionRecord.businessUnit != this.userData.businessUnit;
         this.timeout(() => {
-            if (this.screenIsViewOnly || this.specificInstructionRecord.businessUnit != this.userData.businessUnit) {
+            if (this.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
                 $('.note-editable').attr('contenteditable', false);
                 $('#summernote').summernote('disable');
                 this.enableSummerNoteFullScreenButton();
@@ -746,7 +746,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 self.domain.cancelDataModified(self);
             }
             this.timeout(() => {
-                if (this.screenIsViewOnly || this.specificInstructionRecord.businessUnit != this.userData.businessUnit) {
+                if (this.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
                     $('.note-editable').attr('contenteditable', false);
                     $('#summernote').summernote('disable');
                     this.enableSummerNoteFullScreenButton();

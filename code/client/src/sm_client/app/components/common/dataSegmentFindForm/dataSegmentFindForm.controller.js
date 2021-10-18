@@ -1,4 +1,4 @@
-// LINT_TAG 5C4F31634C1E03E1A6DCFCB8849B8EEA0E3AE842ED0D683D20F49457F69274FF
+// LINT_TAG 745B44444FF1BE53523A69D261371770AC851AF42217145F3181895A39C77FB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -114,6 +114,7 @@ class DataSegmentFindFormController {
             "appliesToAPQ":             self.appliesToAPQ == true ? "T" : (self.appliesToAPQ == false ? 'F' : self.appliesToAPQ),
             "appliesToRSK":             self.appliesToRSK == true ? "T" : (self.appliesToRSK == false ? 'F' : self.appliesToRSK),
             "appliesToFME":             self.appliesToFME == true ? "T" : (self.appliesToFME == false ? 'F' : self.appliesToFME),
+            "appliesToCM":              self.appliesToCM == true ? "T" : (self.appliesToCM == false ? 'F' : self.appliesToCM),
             "appliesToFleetManagement": self.appliesToFleetManagement == true ? "T" : (self.appliesToFleetManagement == false ? 'F' : self.appliesToFleetManagement),
             "forEventType":             self.forEventType,
             "forEventBusinessUnit":     self.forEventBusinessUnit,
@@ -389,16 +390,17 @@ class DataSegmentFindFormController {
         this.appliesToIP = self.isFromIP ? true : undefined;
         this.appliesToSR = self.isFromSR ? true : undefined;
         this.appliesToAPQ = self.isFromAPQ ? true : undefined;
+        this.appliesToCM = self.isFromCM ? true : undefined;
         this.appliesToRSK = self.isFromRSK ? true : undefined;
         this.appliesToFME = self.isFromFME ? true : undefined;
         this.appliesToFleetManagement = self.isFromFleetManagement ? true : undefined;
         this.disableAppliesToOperation = self.disableAppliesToOperation;
-        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ || this.appliesToRSK || this.appliesToFME || this.appliesToFleetManagement || this.forEventType) {
+        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ || this.appliesToRSK || this.appliesToFME || this.appliesToFleetManagement || this.forEventType || this.appliesToCM) {
             this.appliesToOperation = undefined;
         } else if (self.isFromIM) {
             this.appliesToOperation = false;
         }
-        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ || this.appliesToRSK || this.appliesToFME || this.appliesToOperation || this.forEventType) {
+        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ || this.appliesToRSK || this.appliesToFME || this.appliesToOperation || this.forEventType || this.appliesToCM) {
             this.appliesToFleetManagement = undefined;
         } else if (self.isFromIM) {
             this.appliesToFleetManagement = false;
@@ -445,6 +447,7 @@ export function openDataSegmentFindForm( pageScope, selectionModeSingle, params,
         self.isFromRSK = params && params.appliesTo == 'RSK';
         self.isFromFME = params && params.appliesTo == 'FME';
         self.isFromIM = params && params.appliesTo == 'IM';
+        self.isFromCM = params && params.appliesTo == 'CM';
         self.isFromFleetManagement = params && params.appliesTo == 'fleetManagement';
         self.disableAppliesToOperation = params && params.disableAppliesToOperation;
         self.forEventType = params && params.forEventType ? params.forEventType : null;

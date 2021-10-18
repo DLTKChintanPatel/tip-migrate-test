@@ -600,22 +600,22 @@
 	</div>
 </div>
 <div ng-if="vm.element.elementType == 'searchableInputWithStatus'" ng-show="vm.element.isVisible">
-	<div class="row input-group">
+	<div class="row">
 		<div class="col-sm-12 has-feedback">
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder || vm.element.isRequired}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}" ng-focus="vm.helpModalListener(vm.element.displayLabelID, vm.element.helpdoc_key, vm.element.helpdoc_key)"/>
-			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback">
+			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder || vm.element.isRequired}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}" ng-focus="vm.helpModalListener(vm.element.displayLabelID, vm.element.helpdoc_key, vm.element.helpdoc_key)" style="width: 75%;"/>
+			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(75% - 63px)" class="form-control-feedback">
 				<i class="glyphicon glyphicon-info-sign"></i>
 			</span>
-			<span ng-click="vm.element.ngClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+			<span ng-click="vm.element.ngClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(75% - 37px);" class="form-control-feedback">
 				<i class="fa fa-ellipsis-v"></i>
 			</span>
-			<span ng-hide="vm.element.isDrilldown || !vm.element.externalLinkEventName || !vm.element.dataSource[vm.element.bindValue]"  ng-click="vm.element.externalLinkEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px);" class="form-control-feedback">
+			<span ng-hide="vm.element.isDrilldown || !vm.element.externalLinkEventName || !vm.element.dataSource[vm.element.bindValue]"  ng-click="vm.element.externalLinkEvent()" style="pointer-events: auto;cursor:pointer;left: calc(75% - 63px);" class="form-control-feedback">
 				<i class="fa fa-external-link"></i>
 			</span>
 			<span style="width:0px;"></span>
-			<input type="text" readonly class="form-control-feedback" style="width:120px; left: calc(100% - 15px); margin-top: -1px;" value="{{vm.element.dataSource[vm.element.bindValue2]}}" />
+			<input type="text" readonly class="form-control form-control-feedback" style="padding: 0px; width:23%; left: calc(73%); margin-top: -1px;" value="{{vm.element.dataSource[vm.element.bindValue2]}}" />
 		</div>
 	</div>
 </div>
