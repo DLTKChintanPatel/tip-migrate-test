@@ -1,4 +1,4 @@
-// LINT_TAG 46597A8CE0B885EB5A2BA764997D8328DBCF87698B8F2E12E43AF124402D6B8E
+// LINT_TAG F64CEFA83F83DCB20D71C8D460813CAF9E3CAAF96335A076E555BC1ADDC9F042
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2839,6 +2839,7 @@ class NonconformanceController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.nctypesetupdomain.saveDataDisable = false;
                 }
             }
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 8D97D765CDFA25D8F07DEEFF404B5CBE469800280709030B85B2DF6153C64C5F
+// LINT_TAG 3CFE592E3B154E03E1EB7B2BF363AD38A8E8FEB8E91A76AD24A0E6DAC3CCE20A
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2761,6 +2761,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.defaultAllSelectedEdit = false;
             this.domain.isRowUpdated = false;
             this.latestSnUpperLevel = null;
+            this.haveChangesBeenMade = true;
         });
     }
 
@@ -2967,57 +2968,58 @@ class TcDetailController extends TraceableConfigurationController {
         var self = this;
         if ( this.massDataEntry || this.configurationComplete != true ) {
             if (!this.massDataEntry) {
-                if (this.validateCustomElementRequiredFields()) {
-                    return;
-                }
-                this.completeValidations(self, self.snUpperLevel, false, true).then( e => {
-                    console.log( self.snUpperLevel );
-                    let params = {
-                        "snUpperLevel": self.snUpperLevel,
-                        "businessUnit": self.userData.businessUnit
-                    };
-                    self.tcDetailService.completeTraceableConfigureation( params ).then( data => {
-                        $log.info( "getTcLowerLevelList: ", data );
-                        let message = data.message;
-                        if ( message ) {
-                            self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
-                            angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-                        } else {
-                            self.tcLowerLevelList = data.lowerConfigurationList;
-                            self.tcLowerLevelList.forEach( row => {
-                                row.id = self.nextId++;
-                            });
-                            self.mapSource = new DevExpress.data.DataSource( {
-                                "store":    self.tcLowerLevelList,
-                                "paginate": false
+                this.validateCustomElementRequiredFields().then(result => {
+                    if (result) {
+                        this.completeValidations(self, self.snUpperLevel, false, true).then( e => {
+                            console.log( self.snUpperLevel );
+                            let params = {
+                                "snUpperLevel": self.snUpperLevel,
+                                "businessUnit": self.userData.businessUnit
+                            };
+                            self.tcDetailService.completeTraceableConfigureation( params ).then( data => {
+                                $log.info( "getTcLowerLevelList: ", data );
+                                let message = data.message;
+                                if ( message ) {
+                                    self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                                    angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                                } else {
+                                    self.tcLowerLevelList = data.lowerConfigurationList;
+                                    self.tcLowerLevelList.forEach( row => {
+                                        row.id = self.nextId++;
+                                    });
+                                    self.mapSource = new DevExpress.data.DataSource( {
+                                        "store":    self.tcLowerLevelList,
+                                        "paginate": false
+                                    } );
+                                    self.snUpperLevel = angular.merge(self.snUpperLevel, data.snUpperLevel);
+                                    self.domain.tcSelectedRow = angular.merge(self.domain.tcSelectedRow, data.snUpperLevel);
+                                    if ( self.snUpperLevel.isConfigComplete == 'T' ) {
+                                        self.userCanEditLower = false;
+                                        self.configurationComplete = true;
+                                        self.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;
+                                        self.gridCanEdit = self.userCanEditLower;
+                                        self.domain.snUpperLevel = self.snUpperLevel;
+                                    }
+                                    this.domain.listRefreshForDetail = true;
+                                    self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
+                                    this.userCanEditLower = !this.configurationComplete;
+                                    // self.isScreenViewOnly = true;
+                                    // wait to apply filter so all is prepped before we do
+                                    self.$timeout( self.filterChange, 1000, true, self );
+                                    // this.deviceApproveClick();
+                                    if (!this.isNullOrEmpty(this.snUpperLevel.inventoryItemNumber) &&
+                                        !this.isNullOrEmpty(this.snUpperLevel.ulPartNumber)) {
+                                        this.triggerShelfLifeUpdateFromTcDetail(this.snUpperLevel);
+                                    } else {
+                                        this.triggerDeviceApprovalAfterTcComplete();
+                                    }
+                                }
                             } );
-                            self.snUpperLevel = angular.merge(self.snUpperLevel, data.snUpperLevel);
-                            self.domain.tcSelectedRow = angular.merge(self.domain.tcSelectedRow, data.snUpperLevel);
-                            if ( self.snUpperLevel.isConfigComplete == 'T' ) {
-                                self.userCanEditLower = false;
-                                self.configurationComplete = true;
-                                self.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;
-                                self.gridCanEdit = self.userCanEditLower;
-                                self.domain.snUpperLevel = self.snUpperLevel;
-                            }
-                            this.domain.listRefreshForDetail = true;
-                            self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
-                            this.userCanEditLower = !this.configurationComplete;
-                            // self.isScreenViewOnly = true;
-                            // wait to apply filter so all is prepped before we do
-                            self.$timeout( self.filterChange, 1000, true, self );
-                            // this.deviceApproveClick();
-                            if (!this.isNullOrEmpty(this.snUpperLevel.inventoryItemNumber) &&
-                                !this.isNullOrEmpty(this.snUpperLevel.ulPartNumber)) {
-                                this.triggerShelfLifeUpdateFromTcDetail(this.snUpperLevel);
-                            } else {
-                                this.triggerDeviceApprovalAfterTcComplete();
-                            }
-                        }
-                    } );
-                }, reason => {
-                    self.warningMessage = reason;
-                } );
+                        }, reason => {
+                            self.warningMessage = reason;
+                        });
+                    }
+                });
             } else {
                 this.getRealSelectedUpperLevels(true).then(results => {
                     let promises = results.map(upperLevel => {
@@ -3315,6 +3317,18 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     clickApplyChanges () {
+        if (this.domain.snSetup.validateConfigAfterChange == 'T') {
+            return this.validateCustomElementRequiredFields(true).then(result => {
+                if (result) {
+                    return this.clickApplyChangesAction();
+                }
+            });
+        } else {
+            return this.clickApplyChangesAction();
+        }
+    }
+
+    clickApplyChangesAction() {
         return saveAttachmentBars([ this.lowerLevelAttachSettings ]).then(() => {
             // 40219 - remove sub step order validation and allow null.
             // if (this.validateStepOrderSub()) {
@@ -3333,10 +3347,7 @@ class TcDetailController extends TraceableConfigurationController {
         });
     }
 
-    saveGridChanges(onlyLowerLevel) {
-        if (onlyLowerLevel && this.domain.snSetup.validateConfigAfterChange == 'T' && this.validateCustomElementRequiredFields(onlyLowerLevel)) {
-            return;
-        }
+    saveGridChanges() {
         return saveAttachmentBars([ this.lowerLevelAttachSettings ]).then(() => {
             return getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
                 this.isApplyClicked = true;
@@ -5114,6 +5125,11 @@ class TcDetailController extends TraceableConfigurationController {
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
+            // Doing this so that validation is done based on Tolerance
+            lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
+            lData.tempNumMinValue = angular.copy(lData.numMinValue);
+            lData.numMaxValue = null;
+            lData.numMinValue = null;
             for (let key in lData) {
                 elementToView[key] = lData[key];
             }
@@ -5640,6 +5656,7 @@ class TcDetailController extends TraceableConfigurationController {
                         case 'number':
                             data.numberValue = Number(this.customElementData[key]);
                             this.setRequiredCustomElementFieldLabelForWarning(data.numberValue, key);
+                            this.toleranceValidation(data.numberValue, key);
                             break;
                         case 'date':
                         case 'datetime':
@@ -5731,12 +5748,6 @@ class TcDetailController extends TraceableConfigurationController {
                 if (!this.isNullOrUndefined(this.lookUpUIElementById[key].maxlength)) {
                     editorOptions.maxLength = this.lookUpUIElementById[key].maxlength;
                 }
-                if (!this.isNullOrUndefined(this.lookUpUIElementById[key].numMinValue)) {
-                    editorOptions.min = Number(this.lookUpUIElementById[key].numMinValue);
-                }
-                if (!this.isNullOrUndefined(this.lookUpUIElementById[key].numMaxValue)) {
-                    editorOptions.max = Number(this.lookUpUIElementById[key].numMaxValue);
-                }
                 if (columnObj) {
                     if (!this.objectIsEmpty(editorOptions)) {
                         columnObj = {
@@ -5826,7 +5837,43 @@ class TcDetailController extends TraceableConfigurationController {
         }
     }
 
+    toleranceValidation(value, key) {
+        if (!this.validateToleranceLevel(value, this.lookUpUIElementById[key].tempNumMinValue, this.lookUpUIElementById[key].tempNumMaxValue)) {
+            if (this.lookUpUIElementById[key].toleranceValidation === 'P') {
+                let msg = this.vari[0].PREVENT_ACCEPTABLE_TOLERANCE_MESSAGE;
+                let replaceString = "for Data Segment " + this.lookUpUIElementById[key].label;
+                msg = msg.replace("(%1%)", replaceString);
+                if (!this.requiredCustomElementWarningMessage.includes(msg)) {
+                    this.requiredCustomElementWarningMessage += msg + '\n';
+                }
+            } else if (this.lookUpUIElementById[key].toleranceValidation === 'M') {
+                let msg = this.vari[0].WARN_ACCEPTABLE_TOLERANCE_MESSAGE;
+                let replaceString = "for Data Segment " + this.lookUpUIElementById[key].label;
+                msg = msg.replace("(%1%)", replaceString);
+                if (!this.toleranceValidationWarningMessages.includes(msg)) {
+                    this.toleranceValidationWarningMessages.push(msg);
+                }
+            } else {
+                return;
+            }
+        }
+    }
+
+    validateToleranceLevel(inputValue, minTolerance, maxTolerance) {
+        let validated = true;
+        if (inputValue === 0 || inputValue ) {
+            if ((minTolerance === 0 || minTolerance) &&  inputValue <  minTolerance) {
+                validated = false;
+            }
+            if ((maxTolerance === 0 || maxTolerance) &&  inputValue >  maxTolerance) {
+                validated = false;
+            }
+        }
+        return validated;
+    }
+
     validateCustomElementRequiredFields(onlyLowerLevel) {
+        this.toleranceValidationWarningMessages = [];
         this.requiredCustomElementWarningMessage = "";
         if (!onlyLowerLevel) {
             // Check Upper Level
@@ -5836,13 +5883,31 @@ class TcDetailController extends TraceableConfigurationController {
         for (let id in this.tcLowerLevelList) {
             for (let key in this.tcLowerLevelList[id]) {
                 this.setRequiredCustomElementFieldLabelForWarning(this.tcLowerLevelList[id][key], key);
+                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].elementType == "number") {
+                    this.toleranceValidation(this.tcLowerLevelList[id][key], key);
+                }
             }
         }
         if (this.isNullOrEmptyString(this.requiredCustomElementWarningMessage)) {
-            return false;
+            return this.showToleranceWarningMessages();
         } else {
             this.showWarningMessage(this.requiredCustomElementWarningMessage);
-            return true;
+            return Promise.resolve(false);
+        }
+    }
+
+    showToleranceWarningMessages() {
+        if (this.toleranceValidationWarningMessages.length == 0) {
+            return Promise.resolve(true);
+        } else {
+            return this.messageDialogBoxService.show(this.toleranceValidationWarningMessages[0], this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.toleranceValidationWarningMessages.shift();
+                    return this.showToleranceWarningMessages();
+                } else {
+                    return Promise.resolve(false);
+                }
+            });
         }
     }
 }

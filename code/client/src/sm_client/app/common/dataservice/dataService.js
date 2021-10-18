@@ -1,4 +1,4 @@
-// LINT_TAG 61C2C5BDBD956120A28A1EAE27FCBC384F2699B69712F83E3E9452D413145A5A
+// LINT_TAG EE2B0FCA6C3FDB2ADDD0333B89F31F7A6B0E7A0A4329C0BDE408F0AAFB0105A0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -289,7 +289,7 @@ class DataService {
     }
 
     getLanguagePreferanceFromDB(loginIdObj) {
-        return this.doPut('getLanguagePreferance', loginIdObj);
+        return this.doPut('getLanguagePreferance', loginIdObj, true);
     }
 
     setLanguage(lang) {
@@ -344,7 +344,7 @@ class DataService {
     updateRequests(hideLoadPanel) {
         if (this.isUndefinedOrNull(hideLoadPanel) || (angular.isDefined(hideLoadPanel) && hideLoadPanel == false)) {
             this.xhr++;
-            $("#myLoadPanel").dxLoadPanel("instance").show();
+            this.showLoadPanel();
         }
     }
     updateReponses(hideLoadPanel) {
@@ -354,9 +354,17 @@ class DataService {
                 this.xhr = 0;
             }
             if (this.xhr == 0) {
-                $("#myLoadPanel").dxLoadPanel("instance").hide();
+                this.hideLoadPanel();
             }
         }
+    }
+
+    showLoadPanel() {
+        $("#myLoadPanel").dxLoadPanel("instance").show();
+    }
+
+    hideLoadPanel() {
+        $("#myLoadPanel").dxLoadPanel("instance").hide();
     }
 
     forceHideLoadingModal() {
@@ -1566,7 +1574,7 @@ class DataService {
         let state = {};
         if (gridName) {
             const params = {
-                "loginId":    user.getLoginId(),
+                "loginId":    user ? user.getLoginId() : null,
                 "moduleId":   'WEB',
                 "screenName": gridName,
                 "configName": configName
@@ -1586,7 +1594,7 @@ class DataService {
     }
 
     setGridLayout(user, gridName, configName, gridSetting) {
-        if (gridName) {
+        if (gridName && user) {
             let gridSettingDeepCopy = angular.copy(gridSetting);
             if (gridSettingDeepCopy.selectedRowKeys) {
                 delete gridSettingDeepCopy.selectedRowKeys;
@@ -1656,10 +1664,10 @@ class DataService {
     getGridLayoutConfigList(user, gridName, whereFrom) {
         let d = $.Deferred();
         const params = {
-            "loginId":      user.getLoginId(),
+            "loginId":      user ? user.getLoginId() : null,
             "moduleId":     'WEB',
             "screenName":   gridName,
-            "businessUnit": user.getUserData().businessUnit,
+            "businessUnit": user ? user.getUserData().businessUnit : null,
             "whereFrom":    whereFrom
         };
         if (gridName) {
@@ -9405,11 +9413,11 @@ class DataService {
         return this.uploadFileMultipart('dm/uploadDmDocument', file, { documentStoredAs });
     }
 
-    updateAttachmentWithMultipart(file, additionalAttributes) {
+    updateAttachmentWithMultipart(file, additionalAttributes, hideLoadPanel) {
         if (!additionalAttributes.attachmentGrp) {
             additionalAttributes.attachmentGrp = 0;
         }
-        return this.uploadFileMultipart('updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile");
+        return this.uploadFileMultipart('updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile", hideLoadPanel ? hideLoadPanel : false);
     }
 
     copyStepsToWorkOrder(params) {
@@ -10855,6 +10863,18 @@ class DataService {
 
     getCmTypeListforCurrentBu(params) {
         return this.doPut('cm/getCmTypeListForEscCm', params);
+    }
+
+    getCmVoidList(params) {
+        return this.doPut('cm/getCmVoidList', params);
+    }
+
+    voidCm(params) {
+        return this.doPut('cm/voidCmDocument', params);
+    }
+
+    reverseCmRecord(params) {
+        return this.doPut('cm/reverseCmRecord', params);
     }
 
     static factory($q, $http, restService) {

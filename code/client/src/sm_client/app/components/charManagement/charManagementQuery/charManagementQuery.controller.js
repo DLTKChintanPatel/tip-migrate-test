@@ -1,4 +1,4 @@
-// LINT_TAG C8E79A30B788556A7662B35926D864110DC1B96454FF8B4D5F1128F3D6463036
+// LINT_TAG 8568C629D8CEC7D1B9AAA851646E0508A45D27B1337C50E830B4932B1D1EE91E
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -49,10 +49,7 @@ class CharManagementQueryController extends CharManagementController {
     }
 
     openPartNumberFindForm() {
-        this.domain.findFormLoaded.partNumber = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openPartNumberFindForm(this, true);
-        }, 0);
+        openPartNumberFindForm(this, true);
     }
 
     partNumberFindFormGridClickOK(rowData) {

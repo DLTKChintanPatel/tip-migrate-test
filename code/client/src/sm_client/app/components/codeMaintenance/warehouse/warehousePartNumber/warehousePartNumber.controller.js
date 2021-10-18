@@ -1,4 +1,4 @@
-// LINT_TAG 375034DBC2FA51863B8F360C7248A74D52C26B6F12BD01D4BB270E49334926F3
+// LINT_TAG 7E227DD1CC1B809711F64038E0D695D8F1F15B98229C2E224688A26960315D44
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -75,6 +75,10 @@ class WarehousePartNumberController extends WarehouseController {
     changePartSelectedRow() {
         let dataGrid = getGridInstance(this.warehouseGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedPartRelation, false);
+    }
+
+    isReadOnly() {
+        return this.readOnly || (this.domain.currentSelectedRecord && (this.domain.currentSelectedRecord.rstatus === 'I' || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit)));
     }
 
     getListGridConfig(self) {

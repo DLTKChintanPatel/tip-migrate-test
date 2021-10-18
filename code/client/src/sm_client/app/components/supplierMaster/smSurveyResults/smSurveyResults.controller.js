@@ -1,4 +1,4 @@
-// LINT_TAG 6769D4E08889CE8E3D3B6B8B8851B399A2B876C37EEF2F850839EC1ADD3A316
+// LINT_TAG 5BA5BBC7050C195BF8D2BEAF3A02E4D0FFE634E18E7BA40C181153AFC80F674E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -562,7 +562,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                     } else {
                         //this.smRecord = this.smAddressData.smResults = angular.copy(data.smRecord);
                         //this.formatDate();
-                        this.saveCustomElementsData(data.smRecord).then(() => {
+                        this.saveCustomElementsData(data.smRecord, false).then(() => {
                             this.eraseRedBorders();
                             this.assingViewDataSources(this.criticalView, this.adminDrawerView);
                             this.domain.dataEdited = false;
@@ -670,7 +670,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 if (this.isFromSupplierCategoryUIConfig) {
                     this.uiConfigSetup();
                 }
-                this.loadCustomElementsData(this.smRecord);
+                this.loadCustomElementsData(this.smRecord, false);
                 this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             });
