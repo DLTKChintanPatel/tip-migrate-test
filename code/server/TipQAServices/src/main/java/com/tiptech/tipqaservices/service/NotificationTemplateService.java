@@ -1,4 +1,4 @@
-// LINT_TAG 729570CD4878DDDA6A75F010008C37A0C61B127599EE0406BBA20873DC76E8C6
+// LINT_TAG CBDF4842FD50B03BD74E4D6DFCD0B425CBF1844C1BCE57B34518BE1E66368297
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1058,7 +1058,7 @@ public class NotificationTemplateService {
     }
 
     private String sanitizeRecordLink(String url) {
-        if(StringHelper.isNullorEmpty(url)) {
+        if(isNullorEmpty(url)) {
             return "";
         }
         StringBuilder urlSb = new StringBuilder();
@@ -1066,6 +1066,8 @@ public class NotificationTemplateService {
         //Append everything which is before TipQAWeb
         if(url.indexOf("TipQAWeb") > -1) {
             urlSb.append(url, 0, url.indexOf("TipQAWeb"));
+        } else {
+            urlSb.append(url);
         }
 
         //if last character is not / then append /

@@ -33,6 +33,9 @@
         <property name="appliesToEvent" type="string">
             <column name="APPLIES_TO_EVENT" length="1" not-null="true" default="'T'" />
         </property>
+        <property name="revision" type="long">
+            <column name="REVISION" precision="10" scale="0" not-null="true" default="0" />
+        </property>
    </class>
 
   <database-object>
@@ -45,7 +48,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "SN_EVENT_SEGMENT_REL001" ON "SN_EVENT_SEGMENT_REL" ("EVENT_TYPE", "BUSINESS_UNIT", "ELEMENT_ID", "ORIG_BUSINESS_UNIT")
+      CREATE UNIQUE INDEX "SN_EVENT_SEGMENT_REL001" ON "SN_EVENT_SEGMENT_REL" ("EVENT_TYPE", "BUSINESS_UNIT", "ELEMENT_ID", "ORIG_BUSINESS_UNIT", "REVISION")
     </create>
     <drop></drop>
   </database-object>
