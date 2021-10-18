@@ -1,4 +1,4 @@
-// LINT_TAG 41C6E4BDCA91033D426535EA645A5D4EAA8C81A57C6B8A548547C7D9806FE687
+// LINT_TAG 42E58AF9F9D685FCBD85F3B258A517C738B20ACE5ACA8108025DE6B1DD989C34
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2518,6 +2518,20 @@ public class TraceableConfigurationListService {
         upperLevel.setIsConfigComplete("T");
         itemDAO.insertSnUpperLevel(upperLevel);
 
+        // Upper Level Data Segments
+        List<TraceableCustomData> upperLevelCustomData = customElementDAO.getTraceableConfigCustomData(
+                orgUpperLevelDTO.getUlsn(),
+                orgUpperLevelDTO.getUlRev(),
+                orgUpperLevelDTO.getBusinessUnit(),
+                null,
+                true
+        );
+        for (TraceableCustomData customData : upperLevelCustomData) {
+            customData.setTraceableCustomDataPk(0);
+            customData.setUlRev(upperLevel.getUlRev());
+            customElementDAO.saveOrUpdate(customData);
+        }
+
         //insert new llRecords
         List<LowerLevelResponseDTO> lowerLevelDTO = itemDAO.getSnLowerLevel(orgUpperLevel.getBusinessUnit(), orgUpperLevel.getUlsn(), orgUpperLevel.getUlRev(), businessUnits, null);
         for(LowerLevelResponseDTO lowerLevel1 : lowerLevelDTO) {
@@ -2531,6 +2545,21 @@ public class TraceableConfigurationListService {
             lowerRecord.setSnLowerLevelPk(0);
             lowerRecordExt.setSnLowerLevelPk(0);
             itemDAO.insertSnLowerLevel(lowerRecord);
+
+            // Lower Level Data Segments
+            List<TraceableCustomData> lowerLevelCustomData = customElementDAO.getTraceableConfigCustomData(
+                    lowerLevel1.getLlUlsn(),
+                    lowerLevel1.getUlRev(),
+                    lowerLevel1.getBusinessUnit(),
+                    null,
+                    true
+            );
+            for (TraceableCustomData customData : lowerLevelCustomData) {
+                customData.setTraceableCustomDataPk(0);
+                customData.setLlsn(lowerRecord.getLlsn());
+                customData.setUlRev(lowerRecord.getUlRev());
+                customElementDAO.saveOrUpdate(customData);
+            }
         }
 
         //return new tc

@@ -1,4 +1,4 @@
-// LINT_TAG 8702B9B8D5BB82B4A7FDBE10FE18E6390C8739911E5F810D73A12FD66BFB1040
+// LINT_TAG 477878A2D9947D028EE7E823EC88E0764FA28C295D933CEBA5D27F8E8BA6A084
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -36,9 +36,9 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<ImSetup> getImSetupRevisionList(List<String> buList) {
+    public List<ImSetup> getImSetupRevisionList(String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<ImSetup> response = queryList(ImSetup.class, conditions);
         response.sort((ImSetup u1, ImSetup u2) -> (u2.getRevision() - u1.getRevision()) < 0 ? -1 : 1);
         return response;

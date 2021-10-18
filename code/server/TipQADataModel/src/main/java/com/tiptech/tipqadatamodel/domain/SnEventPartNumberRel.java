@@ -1,4 +1,4 @@
-// LINT_TAG DC360746267F19B314F1CFC36543A243C3CBA6B52ED768CD731AB6A94AC890E1
+// LINT_TAG 971F3D283A85C555EAE97120E9AADFCE2097E970F8876EE293C4818C8972247A
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -24,6 +24,7 @@ public class SnEventPartNumberRel extends DomainBase {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
+    private long revision;
 
     public SnEventPartNumberRel() {
     }
@@ -90,5 +91,13 @@ public class SnEventPartNumberRel extends DomainBase {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
     }
 }
