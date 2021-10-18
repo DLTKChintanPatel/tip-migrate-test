@@ -1,4 +1,4 @@
-// LINT_TAG 75693959EAEB6973AB2015F8F2A7A07D3D148206329A2760197D665921B29AB6
+// LINT_TAG 18EAB356D8F717D949F8519CD15E2BAF59A9279C3D44F8C7FBE48CC9CB9C4922
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -762,6 +762,7 @@ class CaClosureController extends CorrectiveActionController {
         }
         this.closureAttachSettings.attachmentGrp = this.caRecord ? this.caLineItem.attachmentGrp : 0;
         if (this.caRecord && this.caLineItem) {
+            this.caRecord.dateEffectivenessDue = this.caRecord.dateEffectivenessDue ? this.dateToFrmtDate( this.caRecord.dateEffectivenessDue ) : null;
             this.resetMemoTextFlags();
             this.timeout(() => {
                 this.loadMemoTextForLetter();

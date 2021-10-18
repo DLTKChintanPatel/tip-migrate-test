@@ -1,4 +1,4 @@
-// LINT_TAG 4FCF85836FE4C565B6B8EC57D2020B5E1B83E0144EA74E5C318799ECD50174B0
+// LINT_TAG 385C412464D1D9F9ED2748D1F49F70DAB7DCAC77EF165264D2198D4C7FBC40C5
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -104,6 +104,7 @@ class SmCommodityController extends SupplierMasterController {
         $scope.$on('SR_RECORD_CANCEL', function () {
             self.gridCancelDisable = true;
             $log.info("cancel");
+            self.clickCancel();
         });
 
         this.checkPrerequisites();
@@ -532,11 +533,12 @@ class SmCommodityController extends SupplierMasterController {
                             angular.element('#warningMess').modal('show');
                             if (data.data.messageType == 'INFO') {
                                 this.smCommodityGridData = data.data.smRecord;
+                                this.originalCommodityGridData = this.smCommodityGridData;
                                 this.domain.dataEdited = false;
                             }
                         } else {
                             this.smCommodityGridData[this.currentIndex] = data.data.smRecord;
-                            //this.smCommodityGridData = data.data.smRecord;
+                            this.originalCommodityGridData = this.smCommodityGridData;
                             this.domain.dataEdited = false;
                         }
                     });
@@ -585,6 +587,8 @@ class SmCommodityController extends SupplierMasterController {
                             $log.info('clickDelete row', row);
                             let index = self.smCommodityGridData.indexOf(row);
                             self.smCommodityGridData.splice(index, 1);
+                            let orignalIndex = self.originalCommodityGridData.indexOf(row);
+                            self.originalCommodityGridData.splice(orignalIndex, 1);
                             self.deleteGridRows(row);
                         });
                     }

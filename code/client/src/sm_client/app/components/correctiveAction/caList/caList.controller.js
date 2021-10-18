@@ -1,4 +1,4 @@
-// LINT_TAG 4C772D9F19330C519CDD8412C16CFB435AF0C287A84760B0B83F4C81469B2E35
+// LINT_TAG B11BD0F4ADF15AF9B2E7FA467D37E41068B87D8C5903DBD3A58153DDD5A7C3E2
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -502,6 +502,8 @@ class CaListController extends CorrectiveActionController {
         let caData = this.domain.getCaData();
         let caRecordRec = caData ? caData.caResults : {};
         super.setHeaderInfo(caRecordRec, this.parentScope);
+        dataGrid.refresh();
+        dataGrid.repaint();
     }
 
     scrollToSelectedListRow(dataGrid, rowIndex) {
@@ -748,6 +750,9 @@ class CaListController extends CorrectiveActionController {
     processFormatCriteria(crit, data) {
         $log.info("processFormatCriteria: ", crit, data);
         let arr = crit.criteriaValue;
+        if (this.isNullOrUndefined(arr)) {
+            return false;
+        }
         switch (crit.columnValue) {
             case "caNextEscDate":
                 if (data.nextEscDate ) {

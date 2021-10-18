@@ -1,4 +1,4 @@
-// LINT_TAG 91F7C4156599DA8A7EAAB834E11D89158364A9C97C3940A5153F4F4A4CFA96C1
+// LINT_TAG BE931FE84429C4514588C6571F8D067B93E10C1D1741F9F827B25C8CAB74C9BF
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -68,12 +68,12 @@ class ChangeManagementController extends ComponentController {
         }, 0);
     }
 
-    // drilldownRevisedBy() {
-    //     this.findFormLoaded.infoDrillDown = true;
-    //     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-    //         this.viewInfoDrilldown(this.domain.getCmRecord().whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-    //     }, 0);
-    // }
+    drilldownRevisedBy() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.domain.getCmRecord().whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
+    }
 
     isEditingRecord() {
         return (this.domain.isCmCreating || this.domain.isCmUpdating);
