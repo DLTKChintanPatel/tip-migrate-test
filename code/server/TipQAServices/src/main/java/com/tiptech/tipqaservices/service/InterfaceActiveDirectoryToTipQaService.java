@@ -1,4 +1,4 @@
-// LINT_TAG 7662FB55B8F8AD3502AA8DA146D64CB8188B9D962E0DE6CB8DAC6393BE66486F
+// LINT_TAG 172CF1A089A246E0F4309840726F94959F4E2CF8E053BDB1FB2B9CBD925A6E77
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
@@ -31,6 +31,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.StringTokenizer;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -256,6 +257,21 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         return personnelBum;
     }
 
+    void populatePhoneNumberAndExtension(StgPersonnel personnel, Attributes userInfo, Map<String, String> activeDirToStgTableMap) throws Exception{
+        String phoneNumberWithExtension = getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PHONE"));
+        if(isNullorEmpty(phoneNumberWithExtension)) {
+            return;
+        }
+        StringTokenizer tokenizedPhoneAndExt = new StringTokenizer(phoneNumberWithExtension,"xX,;");
+        while(tokenizedPhoneAndExt.hasMoreTokens()){
+            if(isNullorEmpty(personnel.getPhone())) {
+                personnel.setPhone(tokenizedPhoneAndExt.nextToken().trim());
+            } else {
+                personnel.setPhoneExtension(tokenizedPhoneAndExt.nextToken().trim());
+            }
+        }
+    }
+
     StgPersonnel populateStgPersonnelFromActiveDir(Attributes userInfo, Map<String, String> activeDirToStgTableMap, AgentInfoDTO agentInfo, Map<String, String> securityGrpNameAndDnMap) throws Exception {
         StgPersonnel personnel = new StgPersonnel();
         personnel.setPersonnelId(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_ID")));
@@ -264,8 +280,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         personnel.setFirstname(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("FIRSTNAME")));
         personnel.setMiddleInitial(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("MIDDLE_INITIAL")));
         personnel.setLastname(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("LASTNAME")));
-        personnel.setPhone(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PHONE")));
-        personnel.setPhoneExtension(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PHONE_EXTENSION")));
+        populatePhoneNumberAndExtension(personnel, userInfo, activeDirToStgTableMap);
         personnel.setEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("EMAIL")));
         personnel.setPersonnelType(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_TYPE")));
         personnel.setPersonnelClass(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_CLASS")));
