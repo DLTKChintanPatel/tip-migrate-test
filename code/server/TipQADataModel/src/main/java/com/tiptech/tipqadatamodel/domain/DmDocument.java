@@ -1,4 +1,4 @@
-// LINT_TAG 1250789946B9335C8DDFA2EC969901D82947D1C8D64461CDFD5072FE7544C59F
+// LINT_TAG C53614F96BD464C6C50EE23BAB7E856648B8FDF9BE45955162895F35FAA02792
  // LINT_TAG 2D93DF2BD653E2F465DC229309B1C9FE19FA87F9412DFC53C84738D9ED2DA6B4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
@@ -117,6 +117,7 @@ public class DmDocument extends DomainBase {
     private Long releaseNum;
     private String detailTaskPlanReq;
     private String taskPlanReadyToExecute;
+    private Long cmRecordPk;
     private List<DmDocumentToKeyword> dmDocumentToKeywordList;
     
     private String ncnumber;
@@ -992,6 +993,14 @@ public class DmDocument extends DomainBase {
 
     public void setCmDateClosed(Date cmDateClosed) {
         this.cmDateClosed = cmDateClosed;
+    }
+
+    public Long getCmRecordPk() {
+        return cmRecordPk;
+    }
+
+    public void setCmRecordPk(Long cmRecordPk) {
+        this.cmRecordPk = cmRecordPk;
     }
     
 }
