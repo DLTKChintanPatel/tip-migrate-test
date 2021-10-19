@@ -11226,3 +11226,4 @@ CM_APPR = CM Approval
 CM_TASKS = CM Tasks
 APPLICATION_HELP=Application Help
 ENGINEERING_CHANGE_REQUEST_RELATION = Engineering Change Request Relation
+OPERATION_ALREADY_EXISTS_FOR_PLAN = Operation already exists as part of manufacturing plan.

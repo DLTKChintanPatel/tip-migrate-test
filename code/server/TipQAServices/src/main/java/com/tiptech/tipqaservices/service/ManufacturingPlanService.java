@@ -1,4 +1,4 @@
-// LINT_TAG B67E1ED71390A68DF8D506DD70486416A30490A093115C180A2782CD08B5186C
+// LINT_TAG 28B9B94D9871187FF96C79AF390DD062B21EAAD15B246FD7FDB87DC0D2252709
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2043,6 +2043,11 @@ public class ManufacturingPlanService {
         // We will clone the operation code when add to plan as per discussion on 10 Sept 2019 (TQ-592)
         operation = operationDAO.cloneOperationCodeForPlan(operation, businessUnitList, planNumber, planRevision, userInfo.getLoginId(), true, saveObjectList, captureList);
         if(operation != null) {
+            List<GOperation> existingList = operationDAO.getOperationCodeListByPlanNumber(businessUnitList, planNumber, planRevision, operation.getOperationCode());
+            if(existingList != null && existingList.size() > 0) {
+                response.setMessage("OPERATION_ALREADY_EXISTS_FOR_PLAN");
+                return response;
+            }
             List<GOperation> operationList = new ArrayList<>();
             operation.setDateModified(dateModified);
             operationList.add(operation);
