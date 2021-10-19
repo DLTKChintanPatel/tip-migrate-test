@@ -1,4 +1,4 @@
-// LINT_TAG AAEBEF49440050634016C37C94C43C5C4E22CAD2CF28A7D20B790F5551414278
+// LINT_TAG CA8C3412BA82D1BDC7EA9FBDDECA18883E7425B96D46E5DD252282991FCA27A7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -262,6 +262,10 @@ class ConditionFormatController extends ComponentController {
                         if (item2.displayKey == "EQUALS") {
                             self.ogDefaults[item2.opGroupName] = item2.id;
                         }
+                    } else if (item2.opGroupName.startsWith("tcmDate")) {
+                        if (item2.displayKey == "DAYS_REMAINING") {
+                            self.ogDefaults[item2.opGroupName] = item2.id;
+                        }
                     } else {
                         if (item2.displayKey == "TEXT_CONTAINED_IN_LIST") {
                             self.ogDefaults[item2.opGroupName] = item2.id;
@@ -408,6 +412,7 @@ class ConditionFormatController extends ComponentController {
         if (oid) {
             let op = this.getOpById(oid);
             var element = this.lookUpUIElementById[id + 1];
+            element.dataSource[element.bindValue] = "";
             if (op.valAllowed == "F") {
                 element.isReadOnly = true;
                 element.bindValue = "";
