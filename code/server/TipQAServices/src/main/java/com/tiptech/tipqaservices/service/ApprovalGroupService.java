@@ -1,4 +1,4 @@
-// LINT_TAG A7310C9DE9512A91FB5E80CA4237DC036291FE76F591CD892443C9CEC8F097E5
+// LINT_TAG 7D637ED8A4C7F86EB32C4B9D795BC5818C33432847EB7A4F381158D81CCA7DA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -397,6 +397,11 @@ public class ApprovalGroupService {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;
+                case APQ:
+                    if ( "T".equals( acidsRec.getReceiveApqEmail() ) ) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
                 default:
                     throw new IllegalStateException( "Unsupported module name :" + moduleName.toString() );
 
@@ -459,7 +464,7 @@ public class ApprovalGroupService {
     public ApprGroupsListResponseDTO getApprovalGroupsList(ApprGroupsRequestDTO req) {
         ApprGroupsListResponseDTO response = new ApprGroupsListResponseDTO();
 
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         String rstat = req.getRStatus();
         if(StringUtils.isEmpty(rstat)) {
             rstat = "A";
@@ -506,9 +511,18 @@ public class ApprovalGroupService {
             PropertyHelper.copyProperties(req, group);
             isNew = true;
         } else {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setMessage("Duplicate Approval Group Already Exists.");
-            return response;
+            if(req.getBeingUpdatedFromAgent()) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("Duplicate Approval Group Already Exists.");
+                return response;
+            }
+            group.setGroupName(req.getGroupName());
+            if(req.getForceLoginidUse() != null) {
+                group.setForceLoginidUse(req.getForceLoginidUse());
+            }
+            if(req.getSendReminderEmail() != null) {
+                group.setSendReminderEmail(req.getSendReminderEmail());
+            }
         }
         if(req.getRStatus() == null || isNew) {
             group.setRStatus("A");
@@ -581,7 +595,7 @@ public class ApprovalGroupService {
                 result = loginIdObj.getReceiveGtEmail();
                 break;
             case "APQ":
-                result = "T";
+                result = loginIdObj.getReceiveApqEmail();
                 break;
             case "RSK":
                 result = loginIdObj.getReceiveRskEmail();

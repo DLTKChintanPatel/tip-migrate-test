@@ -1,4 +1,4 @@
-// LINT_TAG A81A03D1214D99C1162AAE8137828631B9216D07F474DA1DD2FF7D0FD84147EA
+// LINT_TAG 85731B1B77E2653414E2A19A3E94ECD4F2DABC4B637040E221C0E2B48B498B52
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -152,6 +152,7 @@ import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.RICriteriaRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RIIdentificationRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RIMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ReceiverAutomationStatus;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
@@ -1972,7 +1973,8 @@ public class ReceivingInspectionService {
                     }
                 }
             }
-            if (shouldExistTraceableElement(sourceInspRec, part.getTraceBySerialNumber(), traceBySerial)) {
+
+            if (!isValidationTurnedOffForSi(traceBySerial, sourceInspRec) && shouldExistTraceableElement(sourceInspRec, part.getTraceBySerialNumber(), traceBySerial)) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getBeginningSn())) {
@@ -1989,7 +1991,8 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("SERIAL_NUMBER");
                 }
             }
-            if(shouldExistTraceableElement(sourceInspRec, part.getTraceByLotCode(), traceability)) {
+
+            if(!isValidationTurnedOffForSi(traceability, sourceInspRec) && "T".equals(part.getTraceByLotCode())) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getLotCode())) {
@@ -2006,7 +2009,8 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("LOT_CODE");
                 }
             }
-            if(shouldExistTraceableElement(sourceInspRec, part.getTraceByDateCode(), traceability)) {
+
+            if(!isValidationTurnedOffForSi(traceability, sourceInspRec) && "T".equals(part.getTraceByDateCode())) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getDateCode())) {
@@ -2023,7 +2027,8 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("DATE_CODE");
                 }
             }
-            if(shouldExistTraceableElement(sourceInspRec, part.getTraceByHeatCode(), traceability)) {
+            
+            if(!isValidationTurnedOffForSi(traceability, sourceInspRec) && "T".equals(part.getTraceByHeatCode())) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getHeatCode())) {
@@ -2040,6 +2045,9 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("HEAT_CODE");
                 }
             }
+
+            sourceInspectionTraceabilityValidate(traceability, sourceInspRec, part, tList, fkey);
+
             if("T".equals(part.getTraceByShelfLife())) {
                 found = true;
                 for(RiTransact rt : tList) {
@@ -2077,6 +2085,37 @@ public class ReceivingInspectionService {
             }
         }
         return fkey.toString();
+    }
+
+    private void sourceInspectionTraceabilityValidate(boolean isTraceable, boolean isSourceInsp, GItemMaster part, List<RiTransact> riTransacts, StringBuilder warningMessages) {
+        if(skipTraceableValidationForSourceInsp(isTraceable, isSourceInsp, part)) {
+            return;
+        }
+        if(riTransacts == null || riTransacts.size() == 0) {
+            populateTraceabilityMissingMsg(warningMessages);
+            return;
+        }
+        for(RiTransact rt : riTransacts) {
+            if(StringUtils.isEmpty(rt.getLotCode()) && StringUtils.isEmpty(rt.getDateCode()) && StringUtils.isEmpty(rt.getHeatCode())) {
+                populateTraceabilityMissingMsg(warningMessages);
+                return;
+            }
+        }
+    }
+
+    private void populateTraceabilityMissingMsg(StringBuilder warningMessages) {
+        warningMessages.append((warningMessages.length() > 0 ? ", " : "")).append("HEAT_CODE");
+        warningMessages.append(", ").append("DATE_CODE");
+        warningMessages.append(", ").append("LOT_CODE");
+    }
+
+    private boolean skipTraceableValidationForSourceInsp(boolean isTraceable, boolean isSourceInsp, GItemMaster part) {
+        return !isSourceInsp || isValidationTurnedOffForSi(isTraceable, isSourceInsp)
+                || "T".equals(part.getTraceByHeatCode()) || "T".equals(part.getTraceByDateCode()) || "T".equals(part.getTraceByLotCode());
+    }
+
+    private boolean isValidationTurnedOffForSi(boolean isTraceable, boolean isSourceInsp) {
+        return !isTraceable && isSourceInsp;
     }
 
     private String validateInitialization(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req, GItemMaster itemMaster, boolean isFromInterface) throws Exception {
@@ -3660,7 +3699,11 @@ public class ReceivingInspectionService {
                             sumSquares = sumSquares.add(inr.getMeasure().subtract(fXBar).multiply(inr.getMeasure().subtract(fXBar)));
                         }
                     }
-                    BigDecimal stdDev = SpcService.bigSqrt(sumSquares.divide(new BigDecimal(numMeasurements), 6,  RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);
+                    int numVarianceMeasurements = numMeasurements;
+                    if (numVarianceMeasurements > 1) {
+                        numVarianceMeasurements--;
+                    }
+                    BigDecimal stdDev = SpcService.bigSqrt(sumSquares.divide(new BigDecimal(numVarianceMeasurements), 6,  RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);
                     BigDecimal sampleMean = sumMeasures.divide(receiverResult.getSampleSize(),6, RoundingMode.HALF_UP);
                     BigDecimal specMin = criteriaDTO.getSpecMin();
                     BigDecimal specMax = criteriaDTO.getSpecMax();
@@ -3671,14 +3714,22 @@ public class ReceivingInspectionService {
 
                     if (stdDev.compareTo(BigDecimal.ZERO) > 0) {
                         String toleranceType = criteriaDTO.getToleranceType();
-                        BigDecimal minQualityIndex = sampleMean.subtract(specMin).divide(stdDev,6, RoundingMode.HALF_UP);
-                        BigDecimal maxQualityIndex = specMax.subtract(sampleMean).divide(stdDev,6, RoundingMode.HALF_UP);
+                        BigDecimal minQualityIndex = BigDecimal.ZERO;
+                        if (specMin != null) {
+                            minQualityIndex = sampleMean.subtract(specMin).divide(stdDev, 6, RoundingMode.HALF_UP);
+                        }
+                        BigDecimal maxQualityIndex = BigDecimal.ZERO;
+                        if (specMax != null) {
+                            maxQualityIndex = specMax.subtract(sampleMean).divide(stdDev, 6, RoundingMode.HALF_UP);
+                        }
                         switch ( toleranceType ) {
                             case "N":
                                 kQualityIndex = minQualityIndex;
+                                kQualityFailed = receiverResult.getkCriterion().compareTo(kQualityIndex) > 0;
                                 break;
                             case "X":
                                 kQualityIndex = maxQualityIndex;
+                                kQualityFailed = receiverResult.getkCriterion().compareTo(kQualityIndex) > 0;
                                 break;
                             case "M":
                             case "B":
@@ -3686,11 +3737,11 @@ public class ReceivingInspectionService {
                                 kQualityIndex = minQualityIndex.min(maxQualityIndex);
                                 fValue = stdDev.divide(specMax.subtract(specMin),6, RoundingMode.HALF_UP);
                                 fValueFailed = receiverResult.getfCriterion().compareTo(fValue) < 0;
+                                kQualityFailed = receiverResult.getkCriterion().compareTo(kQualityIndex) > 0;
                                 break;
                             default:
                                 break;
                         }
-                        kQualityFailed = receiverResult.getkCriterion().compareTo(kQualityIndex) > 0;
                     }
                     receiverResult.setStddev(stdDev);
                     receiverResult.setkQualityIndex(kQualityIndex.compareTo(BigDecimal.ZERO) > 0 ? kQualityIndex : BigDecimal.ZERO);
@@ -6624,23 +6675,25 @@ public class ReceivingInspectionService {
             riRecord.setApprovedBy(null);
             riRecord.setDateApproved(null);
             riRecord.setRiApproved("F");
-            if(!isNullorEmpty(riRecord.getTraceFromHost())){
-                if(riRecord.getTraceFromHost().contains("SERIAL") && riRecord.getTraceFromHost().contains("LOT")){
-                    riRecord.setIsSerialized("T");
-                    riRecord.setIsLotSerial("T");
-                } else if(riRecord.getTraceFromHost().contains("LOT")){
-                    riRecord.setIsSerialized("F");
-                    riRecord.setIsLotSerial("T");
-                } else if(riRecord.getTraceFromHost().contains("SERIAL")){
-                    riRecord.setIsSerialized("T");
-                    riRecord.setIsLotSerial("F");
+            if(!"S".equals(riRecord.getInspOrigin())) {
+                if (!isNullorEmpty(riRecord.getTraceFromHost())) {
+                    if (riRecord.getTraceFromHost().contains("SERIAL") && riRecord.getTraceFromHost().contains("LOT")) {
+                        riRecord.setIsSerialized("T");
+                        riRecord.setIsLotSerial("T");
+                    } else if (riRecord.getTraceFromHost().contains("LOT")) {
+                        riRecord.setIsSerialized("F");
+                        riRecord.setIsLotSerial("T");
+                    } else if (riRecord.getTraceFromHost().contains("SERIAL")) {
+                        riRecord.setIsSerialized("T");
+                        riRecord.setIsLotSerial("F");
+                    } else {
+                        riRecord.setIsSerialized("F");
+                        riRecord.setIsLotSerial("F");
+                    }
                 } else {
                     riRecord.setIsSerialized("F");
                     riRecord.setIsLotSerial("F");
                 }
-            } else {
-                riRecord.setIsSerialized("F");
-                riRecord.setIsLotSerial("F");
             }
             riRecord.setQtyAccepted(BigDecimal.ZERO);
             riRecord.setQtyDestroyed(BigDecimal.ZERO);
@@ -9452,49 +9505,58 @@ public class ReceivingInspectionService {
             return false;
         }
 
+        ReceiverAutomationStatus automationStatus = null;
         if("T".equals(gBusinessUnit.getAutoProcessRiWarehouse())) {
-            receiverAutomated = automateReceiverWithWareHouse(riRecord, gBusinessUnit, automationLogs, isFromInterface);
+            automationStatus = automateReceiverWithWareHouse(riRecord, gBusinessUnit, automationLogs, isFromInterface);
+            receiverAutomated = automationStatus.isReceiverAutomated();
         }
 
-        if(!receiverAutomated && "T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
-            receiverAutomated = automateReceiverWithCertifiedSupplierOrPart(riRecord, gBusinessUnit, riSetup, automationLogs, isFromInterface);
+        if(automationStatus == null || automationStatus.isContinueAutomation()) {
+            if(!receiverAutomated && "T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
+                receiverAutomated = automateReceiverWithCertifiedSupplierOrPart(riRecord, gBusinessUnit, riSetup, automationLogs, isFromInterface);
+            }
+
+            if(!receiverAutomated && "T".equals(gBusinessUnit.getAutoProcessRiSrcClose())) {
+                receiverAutomated = automateReceiversByMatchingSourceInspection(riRecord, gBusinessUnit, riSetup, automationLogs, isFromInterface);
+            }
+            if(!receiverAutomated && "T".equals(gBusinessUnit.getAutoProcessRiSkipClose())) {
+                receiverAutomated = automateReceiverForSkipLot(riRecord.getReceiverNum(), gBusinessUnit, riSetup, automationLogs, isFromInterface);
+            }
         }
 
-        if(!receiverAutomated && "T".equals(gBusinessUnit.getAutoProcessRiSrcClose())) {
-            receiverAutomated = automateReceiversByMatchingSourceInspection(riRecord, gBusinessUnit, riSetup, automationLogs, isFromInterface);
-        }
-        if(!receiverAutomated && "T".equals(gBusinessUnit.getAutoProcessRiSkipClose())) {
-            receiverAutomated = automateReceiverForSkipLot(riRecord.getReceiverNum(), gBusinessUnit, riSetup, automationLogs, isFromInterface);
-        }
         return receiverAutomated;
     }
 
-    private boolean  automateReceiverWithWareHouse(RiRecord riRecord, GBusinessUnit gBusinessUnit,
+    private ReceiverAutomationStatus  automateReceiverWithWareHouse(RiRecord riRecord, GBusinessUnit gBusinessUnit,
                                                    List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs, boolean isFromInterface) throws Throwable {
+        ReceiverAutomationStatus status = new ReceiverAutomationStatus();
+        status.setReceiverAutomated(false);
+        status.setContinueAutomation(false);
+
         List<String> businessUnitList = getBusinessUnitList(gBusinessUnit);
         List<GWarehouse> warehouseList = warehouseDAO.getWarehouse(riRecord.getWarehouse(), businessUnitList);
         if(!warehouseList.isEmpty()) {
             GWarehouse gWarehouse = warehouseList.get(0);
-            if(!"T".equals(gWarehouse.getReqBaanAutomation())) {
-                return false;
-            }
             boolean shouldBypassValidationCheck = "T".equals(gWarehouse.getAutoCompleteReceiver());
-            if(!shouldBypassValidationCheck) {
-                boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
-                boolean partCertified = isReceiverPartCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()),
-                        "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()), supplierCertified);
-
-                List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(),
-                        riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty(), "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
-                boolean sourceInspected = !matchedSourceInspections.isEmpty();
-                boolean lotSkippable = isLotSkippable(riRecord, gBusinessUnit);
-                if(!(supplierCertified && partCertified && sourceInspected && lotSkippable)) {
-                    return false;
-                }
+            if(!"T".equals(gWarehouse.getReqBaanAutomation()) && !shouldBypassValidationCheck) {
+                //No further automation
+                return status;
             }
-            return completeAndCloseReceiver(riRecord, null, gBusinessUnit, automationLogs, isFromInterface, shouldBypassValidationCheck);
+
+            if(!shouldBypassValidationCheck) {
+                //automate if receiver is eligible for automation based on BU parameters
+                status.setContinueAutomation(true);
+                return status;
+            }
+            //automate all receiver for this warehouse (regardless of BU parameters)
+            boolean receiverAutomated = completeAndCloseReceiver(riRecord, null, gBusinessUnit, automationLogs, isFromInterface, shouldBypassValidationCheck);
+            status.setReceiverAutomated(receiverAutomated);
+            return status;
+        } else {
+            //If warehouse not found then automate if receiver is eligible for automation based on BU parameters
+            status.setContinueAutomation(true);
         }
-        return false;
+        return status;
     }
 
     private boolean automateReceiversByMatchingSourceInspection(RiRecord riRecord, GBusinessUnit gBusinessUnit, RiSetup riSetup,

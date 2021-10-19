@@ -1,4 +1,4 @@
-// LINT_TAG 15EB92C777959011308FF0A053D4D890891DEF9C5E9FABF801BDD07FC9C5CA22
+// LINT_TAG 5AF9401A319DFACDBB44E892E9EB900481A94867BB290AF156853F66E3CBA901
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -338,23 +338,31 @@ public class DMDocumentService {
 //    private GDepartmentToAprovalsDAO gDepartmentToAprovalsDAO;
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
-
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        if ( isNull( allowDenyMap ) ) {
-            throw new IllegalArgumentException( DebugUtility.objToString( allowDenyMap, Map.class ) );
-        }
-        List<String> dmTypes = allowDenyMap.get( "DMTypesView" );
-        DmPwadmin dmPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(),
-                DmPwadmin.class);
-        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), req.getBusinessUnit());
-        List<DmDocumentResultDTO> responseList = null;
+        Map<String, List<String>> allowDenyMap = new HashMap<>();
+        List<String> businessUnitList = new ArrayList<>();
+        DmPwadmin dmPwAdmin = null;
         boolean limitedTypes = false;
-        if(acIdsBum != null && !isNullorEmpty(acIdsBum.getDmViewerOnly()) && "T".equals(acIdsBum.getDmViewerOnly())) {
+        List<String> dmTypes = new ArrayList<>();
+        List<DmDocumentResultDTO> responseList = null;
+        if(req.isAuthenticated()) {
+            allowDenyMap = userInfo.getAllowDenyMap();
+            if (isNull(allowDenyMap)) {
+                throw new IllegalArgumentException(DebugUtility.objToString(allowDenyMap, Map.class));
+            }
+            dmTypes = allowDenyMap.get("DMTypesView");
+            dmPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(),
+                    DmPwadmin.class);
+            AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), req.getBusinessUnit());
+
+            if (acIdsBum != null && !isNullorEmpty(acIdsBum.getDmViewerOnly()) && "T".equals(acIdsBum.getDmViewerOnly())) {
+                limitedTypes = true;
+            }
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            businessUnitList = req.getBusinessUnits();
             limitedTypes = true;
         }
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits( req.getBusinessUnit() );
-        responseList = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes );
-
+        responseList = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes);
         return responseList;
     }
 
@@ -3324,7 +3332,7 @@ public class DMDocumentService {
 
     public DMTypeRespListResponseDTO getDMTypesToCreate(DmTypeListRequestDTO req) {
         DMTypeRespListResponseDTO response = new DMTypeRespListResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
 
         //Update the allow deny map in userInfo
         Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), buList,

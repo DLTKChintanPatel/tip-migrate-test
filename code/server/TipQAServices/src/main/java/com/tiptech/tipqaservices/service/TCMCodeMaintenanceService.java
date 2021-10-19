@@ -1,4 +1,4 @@
-// LINT_TAG AED69F660C93C5A3340B7EE2CB125A2ECC0785D45B105C3CB2605B0AE32C6AE3
+// LINT_TAG 87D618B33288B64E5E4F3092CD361B7D9050F60C933FD5F7A6B31C3CDBB29027
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -51,7 +51,7 @@ public class TCMCodeMaintenanceService {
    
     public TCMInventoryStatusListResponseDTO getInventoryStatusList(TCMInventoryStatusListRequestDTO request) {
         TCMInventoryStatusListResponseDTO response = new TCMInventoryStatusListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<TCMInventoryStatus> tcmInventoryStatusList = TCMInventoryStatusDAO.getInventoryRecords(businessUnitList, request.getrStatus());
         response.setTcmInventoryStatusList(tcmInventoryStatusList);
         return response;
@@ -241,7 +241,7 @@ public class TCMCodeMaintenanceService {
     
     public TCMAllocationStatusListResponseDTO getAllocationStatusList(TCMAllocationStatusListRequestDTO request) {
         TCMAllocationStatusListResponseDTO response = new TCMAllocationStatusListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<TCMAllocationStatus> tcmAllocationStatusList = TCMAllocationStatusDAO.getAllocRecords(businessUnitList, request.getrStatus());
         response.setAllocationStatusList(tcmAllocationStatusList);
         response.setIsDefaultNewAllocInParent("F");
@@ -261,7 +261,7 @@ public class TCMCodeMaintenanceService {
         TCMAllocationStatusResponseDTO response =  new TCMAllocationStatusResponseDTO();
         List<TCMAllocationStatus> changedRecords = new ArrayList<TCMAllocationStatus>();
 
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         TCMAllocationStatus existingAllocationStatus = TCMAllocationStatusDAO.findTCMAllocationStatus(request.getTitle(), businessUnitList);
         if (existingAllocationStatus != null) {
             if ("A".equals(existingAllocationStatus.getActive())) {

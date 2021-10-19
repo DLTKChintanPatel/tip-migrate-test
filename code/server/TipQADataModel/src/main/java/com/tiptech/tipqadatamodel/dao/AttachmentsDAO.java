@@ -1,4 +1,4 @@
-// LINT_TAG FA3D7A863F55FA0BD35C8FA371DBC115E9088DED18F34CAD4A8E0D9F7710D894
+// LINT_TAG 8C01F2CD6B887D2A8D41FA62D519010B91C7903B291553AFB8B0777D668FF15F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -1654,7 +1654,13 @@ public class AttachmentsDAO extends BaseDAO {
         }
         return newAtGrp;
     }
-    
+
+    @Transactional
+    public int deleteHardAttachments(String moduleType, long attachGrp, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return deleteHardAttachments(session, moduleType, attachGrp, businessUnit);
+    }
+
     public int deleteHardAttachments(Session session, String moduleType, long attachGrp, String businessUnit) {
         if(!isSupportedAttachmentModuleType(moduleType)) {
             return 0;

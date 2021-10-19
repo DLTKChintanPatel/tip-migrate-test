@@ -1,14 +1,16 @@
-// LINT_TAG A002AAC4D18EB7670FD88F759CD15C14F0D03AA146F616DDFD2CE80B12341F4A
+// LINT_TAG CE80CD396453DA480D512489FBF6DE2C688A4055754B876B01B34C1C4E3980EE
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.Map;
 import java.util.Objects;
 
 public class LowerConfigurationDTO {
@@ -125,6 +127,9 @@ public class LowerConfigurationDTO {
     private Long stepOrderSub;
     private Long cureStepOrder;
     private Long cureSubStepOrder;
+
+    // Custom Element Data
+    private Map<Long, TraceableCustomData> customElementDataMap;
 
     public void setContainer(String container) {
         this.container = container;
@@ -1042,6 +1047,12 @@ public class LowerConfigurationDTO {
         }
         return true;
     }
-      
 
+    public Map<Long, TraceableCustomData> getCustomElementDataMap() {
+        return customElementDataMap;
+    }
+
+    public void setCustomElementDataMap(Map<Long, TraceableCustomData> customElementDataMap) {
+        this.customElementDataMap = customElementDataMap;
+    }
 }

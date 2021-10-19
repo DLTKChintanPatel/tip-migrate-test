@@ -1,4 +1,4 @@
-// LINT_TAG DEC5D8495A6021BEAADD71328E9ADBA9A70D2F11CDAE18C17371277548DD485B
+// LINT_TAG DC60F263695415779C6783A4E3C167AFA7F554AD55ADE522A842080F624CE505
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
@@ -706,14 +706,8 @@ public class RiCriteriaDAO extends BaseDAO{
                 session.update( riSpecCriteria );
             }
 
-            if(requiredToolsList != null){
-                for(RiCritRequiredTools item: requiredToolsList){
-                    item.setCritCode(riSpecCriteria.getCritCode());
-                    item.setCritSn(riSpecCriteria.getCritSn());
-                    item.setCritRev(riSpecCriteria.getCritRev());
-                    item.setBusinessUnit(riSpecCriteria.getBusinessUnit());
-                    session.save(item);
-                }
+            if(!isNull(requiredToolsList) && !requiredToolsList.isEmpty()){
+                saveRequiredToolList(session, riSpecCriteria, requiredToolsList);
             }
 
             tx.commit();
@@ -1115,12 +1109,44 @@ public class RiCriteriaDAO extends BaseDAO{
         return recordList;
     }
 
-    public void saveRiSpecCriteria(Session session, RiCriteria riSpecCriteria) {
+    public void saveRiSpecCriteria(Session session, RiCriteria riSpecCriteria, List<RiCritRequiredTools> requiredToolsList) {
         if (isNull(riSpecCriteria.getCritSn()) || riSpecCriteria.getCritSn() == 0L) {
             ZNextId zNextIdRiCrit = getNext("RI_CRITERIA", riSpecCriteria.getBusinessUnit(), "CRIT_SN");
             riSpecCriteria.setCritSn(zNextIdRiCrit.getNextId());
         }
-        session.saveOrUpdate(riSpecCriteria);
+        if (!isNull(requiredToolsList) && !requiredToolsList.isEmpty()) {
+            saveRequiredToolList(session, riSpecCriteria, requiredToolsList);
+        }
+        session.save(riSpecCriteria);
+    }
+
+    public List<RiCriteria> getRiSpecificCritByCritSnList(Session session, List<Long> critSnList, String businessUnit){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT * \n");
+        sql.append(" FROM RI_CRITERIA ric \n" );
+        sql.append("   WHERE CRIT_SN in :critSnList \n" );
+        sql.append("    AND CRIT_REV = (SELECT MAX(CRIT_REV) FROM RI_CRITERIA ric2\n");
+        sql.append("                    WHERE ric.CRIT_SN = ric2.CRIT_SN)\n");
+        sql.append( "   AND BUSINESS_UNIT = :businessUnit \n" );
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("critSnList", critSnList);
+        query.addEntity(RiCriteria.class);
+
+        List<RiCriteria> riCriteriaList =  query.list();
+
+        return riCriteriaList;
+    }
+
+    private void saveRequiredToolList(Session session, RiCriteria riSpecCriteria, List<RiCritRequiredTools> requiredToolsList) {
+            for(RiCritRequiredTools item: requiredToolsList){
+                item.setCritCode(riSpecCriteria.getCritCode());
+                item.setCritSn(riSpecCriteria.getCritSn());
+                item.setCritRev(riSpecCriteria.getCritRev());
+                item.setBusinessUnit(riSpecCriteria.getBusinessUnit());
+                session.save(item);
+            }
     }
     
 }

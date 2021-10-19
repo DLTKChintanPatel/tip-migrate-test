@@ -1,15 +1,20 @@
-// LINT_TAG DAE2F88DB25D0FEA176D71FA1F19C1C4DE7C1617B27A2433E0B975AE13C854F0
+// LINT_TAG 2C78706687419914BBC150E9A0EE25F1F3C3CA82D2461920BE0E4A12419709FE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mchange.v1.util.ArrayUtils;
+import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeClassificationDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeDispositionDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
-import com.tiptech.tipqadatamodel.dao.CmRecordDAO;
+import com.tiptech.tipqadatamodel.dao.CmEscalationDAO;
+import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CmTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
+import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
@@ -18,28 +23,42 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.CmType;
+import com.tiptech.tipqadatamodel.domain.CmAging;
 import com.tiptech.tipqadatamodel.domain.CmAppr;
 import com.tiptech.tipqadatamodel.domain.CmChangeClassification;
 import com.tiptech.tipqadatamodel.domain.CmChangeDisposition;
 import com.tiptech.tipqadatamodel.domain.CmChangePriority;
+import com.tiptech.tipqadatamodel.domain.CmCustomData;
+import com.tiptech.tipqadatamodel.domain.CmEngChngReqRel;
+import com.tiptech.tipqadatamodel.domain.CmEngChngReqRelDTO;
+import com.tiptech.tipqadatamodel.domain.CmEngChngReqRelHist;
 import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
+import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.dto.CmListEscalationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmListForEscResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.CmVoidListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmVoidListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CmVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveCmEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -50,18 +69,33 @@ import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.CmActionHistoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmAdditionalInfoDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalCommentsAttachRequestDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalCommentsAttachResponseDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalsCreateOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalsCreateOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalsListRequestDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalsListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalsListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.CmEngChngReqRelListRequestDTO;
+import com.tiptech.tipqaservices.dto.CmEngChngReqRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmEngChngReqRelSaveDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.CmEngChngReqRelSaveDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.CmReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignCmRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -78,6 +112,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -85,6 +120,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.IncRevLetter;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.TipUtils.dateEqual;
 import static java.util.Objects.isNull;
@@ -120,7 +156,7 @@ public class ChangeManagementService {
     private SessionFactory sessionFactory;
 
     @Autowired
-    private CmRecordDAO cmRecordDAO;
+    private ChangeManagementDAO changeManagementDAO;
 
     @Autowired
     private AgingService agingService;
@@ -177,7 +213,26 @@ public class ChangeManagementService {
     MemoService memoService;
 
     @Autowired
+    private CustomElementDAO customElementDAO;
+
+    @Autowired
+    DMCategoryDAO dmCategoryDAO;
+
+    @Autowired
     private DmTaskCodeDAO dmTaskCodeDAO;
+
+    @Autowired
+    private CorrectiveActionDAO correctiveActionDAO;
+
+    @Autowired
+    private CmEscalationDAO cmEscalationDAO;
+
+    @Autowired
+    private RecordLockingService recordLockingService;
+
+    @Autowired
+    private AgingDAO agingDAO;
+    
     
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
@@ -199,7 +254,7 @@ public class ChangeManagementService {
         List<String> cmTypesToView = allowDenyMap.get("CMTypesView");
         List<String> cmTypesToEdit = allowDenyMap.get("CMTypesEdit");
 
-        List<CmListResultDTO> cmRecords = cmRecordDAO.getCmList(userInfo.getSuppliers(),
+        List<CmListResultDTO> cmRecords = changeManagementDAO.getCmList(userInfo.getSuppliers(),
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, cmTypesToView, qOptions,
                 maxplus, request.getShowDetail());
         if (!cmRecords.isEmpty() && max > 0 && cmRecords.size() > max) {
@@ -236,7 +291,7 @@ public class ChangeManagementService {
 
     public CmActionHistoryListResponseDTO getCmActionHistoryList(CmActionHistoryListRequestDTO request) {
         CmActionHistoryListResponseDTO response = new CmActionHistoryListResponseDTO();
-        response.setCmAgingList(cmRecordDAO.getCmActionHistoryList(request.getCmsn(), request.getBusinessUnit()));
+        response.setCmAgingList(changeManagementDAO.getCmActionHistoryList(request.getCmsn(), request.getBusinessUnit()));
         return response;
     }
 
@@ -332,7 +387,7 @@ public class ChangeManagementService {
     }
 
     private String validateCmRecord(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist,
-                                    boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException {
+                                    boolean userAcceptAllWarning, boolean fromIdentification, boolean fromProcessing) throws JsonProcessingException {
         Map<String, String> fails = new HashMap<>();
         String businessUnit = cmRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
@@ -351,8 +406,8 @@ public class ChangeManagementService {
 
         this.validateCmRecordIdentification(session, cmRecord, cmTypeHist, userAcceptAllWarning || !fromIdentification, fails, businessUnitList);
         if(!fromIdentification) { // While creating there will be no owner field in identification
-            this.validateCmRecordAtNew(session, cmRecord, cmTypeHist, userAcceptAllWarning, fails);
-            if ("WP".equals(cmRecord.getCmStatus())) {
+            this.validateCmRecordAtNew(session, cmRecord, cmTypeHist, userAcceptAllWarning, fails, fromProcessing);
+            if ("WP".equals(cmRecord.getCmStatus()) && fromProcessing) {
                 this.validateCmRecordAtWp(cmRecord, cmTypeHist, fails);
             }
         }
@@ -365,7 +420,7 @@ public class ChangeManagementService {
         return tempMessage.trim();
     }
 
-    private void validateCmRecordAtNew(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist, boolean userAcceptAllWarning, Map<String, String> fails) {
+    private void validateCmRecordAtNew(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist, boolean userAcceptAllWarning, Map<String, String> fails, boolean fromProcessing) {
         ResultAndMessage resultPair;
         ValidationType validation;
         validation = ValidationType.fromString(cmTypeHist.getOwnerValidate());
@@ -373,29 +428,34 @@ public class ChangeManagementService {
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("owner", validation.getText());
         }
-        if (cmRecord.getDueDate() == null) {
-            fails.put("dueDate", "V");
-        }
-        if ("T".equals(cmTypeHist.getReqChangePriority()) && isNullorEmpty(cmRecord.getChangePriority())) {
-            fails.put("changePriority", "V");
-        }
-        if("T".equals(cmTypeHist.getReqChangeDesc()) && (cmRecord.getChangeDescMtsn() == 0)) {
-            fails.put("changeDescComment", "V");
+        if(fromProcessing) {
+            if (cmRecord.getDueDate() == null) {
+                fails.put("dueDate", "V");
+            }
+            if ("T".equals(cmTypeHist.getReqChangePriority()) && isNullorEmpty(cmRecord.getChangePriority())) {
+                fails.put("changePriority", "V");
+            }
+            if("T".equals(cmTypeHist.getReqChangeDesc()) && (cmRecord.getChangeDescMtsn() == 0)) {
+                fails.put("changeDescComment", "V");
+            }
         }
     }
 
     private void validateCmRecordAtWp(CmRecord cmRecord, CmTypeHist cmTypeHist, Map<String, String> fails) {
-        if ("T".equals(cmTypeHist.getReqCategoryCode()) && isNullorEmpty(cmRecord.getCategory())
-                && !"engineeringChangeRequest".equals(cmTypeHist.getCmStyle())) {
-            fails.put("category", "V");
-        }
-        if ("T".equals(cmTypeHist.getReqChangeClassification()) && isNullorEmpty(cmRecord.getChangeClassification())
-                && !"engineeringChangeRequest".equals(cmTypeHist.getCmStyle())) {
-            fails.put("changeClassification", "V");
-        }
-        if ("T".equals(cmTypeHist.getForceChangeDisposition()) && isNullorEmpty(cmRecord.getChangeDisposition())
-                && !"engineeringChangeRequest".equals(cmTypeHist.getCmStyle())) {
-            fails.put("changeDisposition", "V");
+        EnumTypes.CM_TYPE_STYLE cmStyle = EnumTypes.CM_TYPE_STYLE.from(cmTypeHist.getCmStyle());
+        if(cmStyle != EnumTypes.CM_TYPE_STYLE.ENGINEERING_CHANGE_REQUEST) {
+            if ("T".equals(cmTypeHist.getReqCategoryCode()) && isNullorEmpty(cmRecord.getCategory())) {
+                fails.put("category", "V");
+            }
+            if ("T".equals(cmTypeHist.getReqChangeClassification()) && isNullorEmpty(cmRecord.getChangeClassification())) {
+                fails.put("changeClassification", "V");
+            }
+            if ("T".equals(cmTypeHist.getForceChangeDisposition()) && isNullorEmpty(cmRecord.getChangeDisposition())) {
+                fails.put("changeDisposition", "V");
+            }
+            if ("T".equals(cmTypeHist.getReqDmNumber()) && cmRecord.getDmNum() == null) {
+                fails.put("dmNum", "V");
+            }
         }
         if ("T".equals(cmTypeHist.getReqReasonForChange()) && (cmRecord.getReasonChangeMtsn() == 0)) {
             fails.put("reasonForChangeComment", "V");
@@ -404,10 +464,6 @@ public class ChangeManagementService {
 //        if ("T".equals(cmTypeHist.getReqChangeEffectivity()) && isNullorEmpty(cmRecord.getChangeEffectivity())) {
 //            fails.put("reasonForChangeComment", "V");
 //        }
-        if ("T".equals(cmTypeHist.getReqDmNumber()) && cmRecord.getDmNum() == null
-                && !"engineeringChangeRequest".equals(cmTypeHist.getCmStyle())) {
-            fails.put("dmNum", "V");
-        }
 
     }
 
@@ -436,7 +492,6 @@ public class ChangeManagementService {
         final EnumTypes.CM_RECORD_STATUS status = EnumTypes.CM_RECORD_STATUS.from(cmRecord.getCmStatus());
         return switch (status) {
             case WP -> cmRecord.getDueDate();
-            // TODO: add cases for other status
             default -> dateUtils.getCurrentUTCDate();
         };
     }
@@ -473,7 +528,7 @@ public class ChangeManagementService {
         if(requestCmRecord == null) {
             invalidCmRecord = true;
         } else if (!req.isIsCreating()) {
-            originalCmRecordInDB = cmRecordDAO.getCmRecordByCmsn(session, requestCmRecord.getCmsn(), businessUnit);
+            originalCmRecordInDB = changeManagementDAO.getCmRecordByCmsn(session, requestCmRecord.getCmsn(), businessUnit);
             if(!isNull(originalCmRecordInDB)) {
                 invalidCmRecord = false;
                 //Eviction is necessary because going forward the application tries to save the same cmRecord with same session
@@ -500,7 +555,7 @@ public class ChangeManagementService {
                 this.updateMemoTextsForCmRecord(session, req, cmRecordToSave);
                 canSave = req.isIsCreating() || (req.isIsUpdating() && this.isCmRecordModified(originalCmRecordInDB, cmRecordToSave));
                 boolean fromIdentification = !isNullorEmpty(req.getScreenName()) && EnumTypes.CM_SCREEN_NAME.CM_IDENTIFICATION.getValue().equals(req.getScreenName());
-                String errorMsg = this.validateCmRecord(session, cmRecordToSave, cmTypeHist, req.isUserAcceptedAllWarnings(), fromIdentification);
+                String errorMsg = this.validateCmRecord(session, cmRecordToSave, cmTypeHist, req.isUserAcceptedAllWarnings(), fromIdentification, false);
                 if (!isNullorEmpty(errorMsg)) {
                     response.setMessage(errorMsg);
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -509,7 +564,7 @@ public class ChangeManagementService {
                     if(req.isIsCreating() || shouldUpdateEscalationFields(originalCmRecordInDB, cmRecordToSave)) {
                         setEscalationFields(cmTypeHist, cmRecordToSave);
                     }
-                    cmRecordDAO.saveOrUpdateCmRecord(session, cmRecordToSave);
+                    changeManagementDAO.saveOrUpdateCmRecord(session, cmRecordToSave);
                     if(req.isIsCreating()) {
                         this.updateActionHistory(session, cmRecordToSave, businessUnit, userInfo.getLoginId(), cmRecordToSave.getCmStatus(),
                                 "-", "", 0);
@@ -575,6 +630,12 @@ public class ChangeManagementService {
                     memosDAO.updateMemo(session, moduleShortName, req.getReasonForChangeCommentText(), cmRecordToSave.getBusinessUnit(), 0L)
             );
         }
+        if ("T".equals(cmRecordToSave.getIsClosureTextRevised())) {
+            cmRecordToSave.setClosureMtsn(
+                    memosDAO.updateMemo(session, moduleShortName, req.getClosureCommentText(), cmRecordToSave.getBusinessUnit(), 0L)
+            );
+        }
+
     }
 
     private ChangeManagementResponseDTO getCmDataForCmRecord(Session session, CmRecord cmRecord, CmTypeHist typeHist, List<String> businessUnitList) {
@@ -600,7 +661,7 @@ public class ChangeManagementService {
         QueryOptionsDTO qOptions = isNullorEmpty(conditions)
                 ? new QueryOptionsDTO()
                 : queryService.processQuery(moduleShortName, conditions);
-        List<CmListResultDTO> cmResultList = cmRecordDAO.getCmList(session, null, null,
+        List<CmListResultDTO> cmResultList = changeManagementDAO.getCmList(session, null, null,
                 businessUnit, businessUnitList, null, qOptions, 1, cmRecord.getCmsn(), null, false);
         CmListResultDTO cmListRow = new CmListResultDTO();
         if(cmResultList != null && !cmResultList.isEmpty()) {
@@ -698,7 +759,7 @@ public class ChangeManagementService {
 
     public ChangeManagementResponseDTO getChangeManagementData(ChangeManagementRequestDTO request) {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(request.getCmsn(), request.getBusinessUnit());
+        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(request.getCmsn(), request.getBusinessUnit());
         CmTypeHist cmType = null;
         if (!isNull(cmRecord)) {
             cmType = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
@@ -714,12 +775,13 @@ public class ChangeManagementService {
 
         CmPwadmin cmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CmPwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, "T",null, null), buList); // TODO: need to fetch category for appliesToCM
+                "A", null, null,null, null, "T"), buList);
         List<CmChangeDisposition> changeDispositionList = cmChangeDispositionDAO.getChangeDispositions(null, null, "A", buList);
         List<CmChangeClassification> changeClassificationList = cmChangeClassificationDAO.getChangeClassifications(null, null, "A", buList);
         List<CmChangePriority> changePriorityList = cmChangePriorityDAO.getChangePrioritys(null, null, "A", buList);
 
         response.setCmPwadmin(cmPwadmin);
+        response.setCategoryList(categoryList);
         response.setChangeDispositionList(changeDispositionList);
         response.setChangeClassificationList(changeClassificationList);
         response.setChangePriorityList(changePriorityList);
@@ -727,7 +789,7 @@ public class ChangeManagementService {
     }
 
     public void deleteCm(CmDeleteRequestDTO req) {
-        cmRecordDAO.deleteCm(req.getBusinessUnit(), req.getCmsn());
+        changeManagementDAO.deleteCm(req.getBusinessUnit(), req.getCmsn());
     }
 
     public CmTaskPlanListResponseDTO getCmTaskPlanList(CmTaskPlanListRequestDTO request) {
@@ -746,7 +808,7 @@ public class ChangeManagementService {
         CmCreateOrUpdateResponseDTO response = new CmCreateOrUpdateResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
         CmPwadmin cmPwadmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), req.getBusinessUnit(), CmPwadmin.class);
-        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(session, req.getCmsn(), req.getBusinessUnit());
+        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(session, req.getCmsn(), req.getBusinessUnit());
         CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), buList);
         Date currentDate = dateUtils.getCurrentUTCDate();
         String currentStatus = cmRecord.getCmStatus();
@@ -755,7 +817,8 @@ public class ChangeManagementService {
         List<CmTypeApprGroupRelDTO> approvalsList = new ArrayList<>();
         List<CmTaskPlan> cmTaskPlanList = cmTaskPlanDAO.getCmTaskPlanListByCmsn(session, req.getBusinessUnit(), req.getCmsn());
         if(!isTaskPlansComplete(cmTaskPlanList) && "WP".equals(cmRecord.getCmStatus())) {
-            validationFailMessage = "RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_TASK_PLANNING_RECORDS_HAVE_NOT_BEEN_COMPLETED";
+            response.setMessage("RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_TASK_PLANNING_RECORDS_HAVE_NOT_BEEN_COMPLETED");
+            return response;
         }
         if ("WA".equals(nextStatus)) {
             approvalsList = cmTypeDAO.getCmTypeApprGroupRelList(typeHist.getType(), buList);
@@ -764,21 +827,20 @@ public class ChangeManagementService {
             if(!isNullorEmpty(validationFailMessage)) {
                 response.setValidationFailed(true);
             } else {
-                validationFailMessage = this.validateCmRecord(session, cmRecord, typeHist, true, false);
+                validationFailMessage = this.validateCmRecord(session, cmRecord, typeHist, true, false, true);
             }
 
             if (!isNullorEmpty(validationFailMessage)) {
                 response.setValidationFailed(true);
             } else {
                 validationFailMessage = this.validateCmRecordProcessToNextStatus(session, nextStatus, cmRecord, req,
-                        (approvalsList == null || approvalsList.isEmpty()));
+                        (approvalsList == null || approvalsList.isEmpty()), typeHist);
             }
 
             if (!isNullorEmpty(validationFailMessage)) {
                 response.setMessage(validationFailMessage);
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                //TODO: uncomment or remove based on requirement on TWJ-5833
-//                response.setApprovalOrLoginIdRequired("REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS".equals(validationFailMessage));
+                response.setApprovalOrLoginIdRequired("REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS".equals(validationFailMessage));
             } else {
                 prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), currentDate);
                 cmRecord.setCmStatus(nextStatus);
@@ -786,21 +848,20 @@ public class ChangeManagementService {
                 populateProcessDateBasedOnStatus(cmRecord, nextStatus, currentDate);
                 populateDataForNextCmStatus(session, cmRecord, typeHist, req, nextStatus, approvalsList);
                 if (req.getCmApprList() == null || req.getCmApprList().isEmpty()) {
-                    req.setCmApprList(cmRecordDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), false));
+                    req.setCmApprList(changeManagementDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), false));
                 }
                 Set<String> emailSentToLogins = new HashSet<>();
                 if (req.isReassignCmRecord()) {
                     emailSentToLogins = populateReassignFieldsAndSendEmail(cmRecord, typeHist, req.getReassignTo(), req.getReassignToCcLoginId(),
-                            req.getReassignCommentText(), true, true, req.getCmApprList());
+                            req.getReassignCommentText(), "T".equals(typeHist.getSendEmailReassigned()), true, req.getCmApprList());
                 } else {
                     setEscalationFields(typeHist, cmRecord);
                 }
-                cmRecordDAO.saveOrUpdateCmRecord(session, cmRecord);
+                changeManagementDAO.saveOrUpdateCmRecord(session, cmRecord);
                 updateActionHistory(session, cmRecord, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), nextStatus,
                         currentStatus, req.getReassignCommentText(), req.getReassignCommentAttachmentGrp());
                 session.flush();
-                //TODO: uncomment or remove based on requirement while implementing subscription function
-//                notificationTemplateService.sendCmSubscriptionEmailsWhileProcessing(cmRecord, "", nextStatus, emailSentToLogins);
+                notificationTemplateService.sendCmSubscriptionEmailsWhileProcessing(cmRecord, "", nextStatus, emailSentToLogins);
                 if (populateResponse) {
                     response.setCmData(getCmDataForCmRecord(session, cmRecord, typeHist, buList));
                     response.setCmListRow(getCmListResultDTOForCmsn(session, cmRecord, req.getConditions(), cmRecord.getBusinessUnit(), buList));
@@ -851,22 +912,52 @@ public class ChangeManagementService {
     }
 
     public String validateCmRecordProcessToNextStatus(Session session, String nextStatus, CmRecord cmRecord,
-                                                       CmProcessStatusRequestDTO req, boolean noApprovalsExists) {
-        //TODO: This is currently a dummy method, need to add cases based on requirement, and if there is no such requirement need to delete this method
+                                                       CmProcessStatusRequestDTO req, boolean noApprovalsExists, CmTypeHist typeHist) {
         switch (nextStatus) {
-//            case "WCL":
-//                List<ApqAppr> openApprovals = advProductQualityDAO.getApprovalsForApqRecord(session, cmRecord.getApqsn(), cmRecord.getBusinessUnit(), true);
-//                if(!openApprovals.isEmpty()) {
-//                    return "THIS_DOCUMENT_CANNOT_BE_PROCESSED_TO_WAITING_CLOSURE_AS_ONE_OR_MORE_OPEN_APPROVALS_EXIST";
-//                }
-//                break;
-//            case "CLS":
-//                if(!"T".equals(cmRecord.getApqDocumentCompleted())) {
-//                    return "THIS_DOCUMENT_CANNOT_BE_CLOSED_AS_APQP_DOCUMENT_COMPLETE_IS_NOT_CHECKED";
-//                }
-//                break;
+            case "WA":
+                return validateCmRecordBeforeProcessingToWA(req, noApprovalsExists);
+            case "WCL":
+               return validateCmRecordBeforeProcessingToWCL(session, cmRecord);
+            case "CLS":
+                return validateCmRecordBeforeProcessingToCLS(cmRecord, typeHist);
             default:
                 break;
+        }
+        return null;
+    }
+
+    private String validateCmRecordBeforeProcessingToWA(CmProcessStatusRequestDTO req, boolean noApprovalsExists) {
+        if(noApprovalsExists && isNullorEmpty(req.getApprovalOrLoginId())) {
+            return "REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS"; // special message that will prompt for reassign form
+        }
+        return null;
+    }
+
+    private String validateCmRecordBeforeProcessingToWCL(Session session, CmRecord cmRecord) {
+        List<CmAppr> openApprovals = changeManagementDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), true);
+        if(!openApprovals.isEmpty()) {
+            return "THIS_DOCUMENT_CANNOT_BE_PROCESSED_TO_WAITING_CLOSURE_AS_ONE_OR_MORE_OPEN_APPROVALS_EXIST";
+        }
+        return null;
+    }
+
+    private String validateCmRecordBeforeProcessingToCLS(CmRecord cmRecord, CmTypeHist typeHist) {
+        if(!"T".equals(cmRecord.getCmDocumentCompleted())) {
+            return "THIS_DOCUMENT_CANNOT_BE_CLOSED_AS_CMP_DOCUMENT_COMPLETE_IS_NOT_CHECKED";
+        }
+        if("T".equals(typeHist.getReqlinkedCaClsBefCompCm())) {
+            return validateCaCompletiongBeforeMovingToCls(cmRecord);
+        }
+        return null;
+    }
+
+
+    private String validateCaCompletiongBeforeMovingToCls(CmRecord cmRecord) {
+        if(cmRecord.getCaNum() != null) {
+            Correct caRecord = correctiveActionDAO.getCaRecordByCaNumber(cmRecord.getBusinessUnit(), cmRecord.getCaNum());
+            if(caRecord != null && !"CLS".equals(caRecord.getCaStatus())) {
+                return "THE_CM_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_CM_RECORD";
+            }
         }
         return null;
     }
@@ -891,19 +982,17 @@ public class ChangeManagementService {
         }
     }
 
-    //TODO: Currently not being used, will be used on TWJ-5833 and TWJ-5834
     private void populateDataForNextCmStatus(Session session, CmRecord cmRecord, CmTypeHist typeHist,
                                               CmProcessStatusRequestDTO req,
                                               String nextStatus, List<CmTypeApprGroupRelDTO> approvalsList) {
         String reassignGroupId = req.getReassignTo();
         switch (nextStatus) {
             case "WA":
-                //TODO: need to do in TWJ-5833
-//                reassignGroupId = populateDataForWaitingApprovals(session, cmRecord, typeHist, req, approvalsList);
+                reassignGroupId = populateDataForWaitingApprovals(session, cmRecord, typeHist, req, approvalsList);
                 break;
-//            case "WCL":
-//                reassignGroupId = populateDataForWaitingClosure(cmRecord, typeHist, req);
-//                break;
+            case "WCL":
+                reassignGroupId = populateDataForWaitingClosure(cmRecord, typeHist, req);
+                break;
             default:
                 break;
         }
@@ -911,10 +1000,8 @@ public class ChangeManagementService {
             reassignGroupId = cmRecord.getCmWhoResp();
         }
         req.setReassignTo(reassignGroupId);
-        req.setReassignCmRecord(true);
     }
 
-    //TODO: Currently not being used, will be used on TWJ-5833 and TWJ-5834
     private String populateDataForWaitingApprovals(Session session, CmRecord cmRecord, CmTypeHist typeHist,
                                                    CmProcessStatusRequestDTO req,
                                                    List<CmTypeApprGroupRelDTO> approvalsList) {
@@ -933,17 +1020,24 @@ public class ChangeManagementService {
             cmApprList.add(addNewRequirementInApqApprovals(session, cmRecord, relation.getGroupId(), order));
             order = order + 1;
         }
-        if (!cmApprList.isEmpty()) {
-            reassignGroupId = cmApprList.get(0).getPresp();
-        }
-        if ("T".equals(typeHist.getAutoAssignAuthorWa())) {
-            reassignGroupId = cmRecord.getCmInspector();
-        }
+
+        reassignGroupId = "T".equals(typeHist.getAutoAssignAuthorWa()) ? cmRecord.getCmInspector()
+                : !cmApprList.isEmpty() ? cmApprList.get(0).getPresp() : reassignGroupId;
+
         req.setCmApprList(cmApprList);
         return reassignGroupId;
     }
 
-    //TODO: Currently not being used, will be used on TWJ-5833 and TWJ-5834
+    private String populateDataForWaitingClosure(CmRecord cmRecord, CmTypeHist typeHist, CmProcessStatusRequestDTO req) {
+        String reassignTo = req.getReassignTo();
+        if ("T".equals(typeHist.getAutoAssignAuthorWcl())) {
+            req.setReassignCmRecord(true);
+            reassignTo = cmRecord.getCmInspector();
+        }
+        return reassignTo;
+    }
+
+
     private CmAppr addNewRequirementInApqApprovals(Session session, CmRecord cmRecord, String groupOrLoginId, long asmntOrder) {
         CmAppr cmAppr = new CmAppr();
         cmAppr.setCmsn(cmRecord.getCmsn());
@@ -951,7 +1045,7 @@ public class ChangeManagementService {
         cmAppr.setBusinessUnit(cmRecord.getBusinessUnit());
         cmAppr.setPresp(groupOrLoginId);
         cmAppr.setAsmntOrder(asmntOrder);
-        cmRecordDAO.saveObject(session, cmAppr);
+        changeManagementDAO.saveObject(session, cmAppr);
         return cmAppr;
     }
 
@@ -1000,7 +1094,7 @@ public class ChangeManagementService {
 
     public CmTaskPlanListResponseDTO saveCmTaskPlans(CmTaskPlanSaveRequestDTO req) throws Exception {
         CmTaskPlanListResponseDTO response = new CmTaskPlanListResponseDTO();
-        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(req.getCmsn(), req.getRecordBusinessUnit());
+        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getRecordBusinessUnit());
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(req.getBusinessUnit());
         CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
@@ -1181,6 +1275,408 @@ public class ChangeManagementService {
                 notificationTemplateService.writeEmailRecordForCm(session, cmRecord, cmType.getNotifiTempltReassigned(),
                         "", taskPlan.getAssignTo(), "", false, true, taskPlan, false);
             }
+        }
+    }
+
+    public CmApprovalsListResponseDTO getCmApprovalsList(CmApprovalsListRequestDTO request) {
+        CmApprovalsListResponseDTO response = new CmApprovalsListResponseDTO();
+        List<CmAppr> approvalsList = changeManagementDAO.getCmApprovalsList(request.getCmsn(), request.getBusinessUnit());
+        response.setCmApprList(approvalsList);
+        return response;
+    }
+
+    public CmApprovalsCreateOrUpdateResponseDTO createOrUpdateCmApproval(CmApprovalsCreateOrUpdateRequestDTO request) throws Exception {
+        CmApprovalsCreateOrUpdateResponseDTO response = new CmApprovalsCreateOrUpdateResponseDTO();
+        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(request.getCmAppr().getCmsn(), request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        CmAppr cmAppr = request.getCmAppr();
+        if (request.getCmAppr().getCmApprPk() == 0) {
+            //new approval row
+            List<CmAppr> existingRecord = changeManagementDAO.getCmApprovalsByPresp(cmAppr.getCmsn(), cmAppr.getPresp(), cmAppr.getBusinessUnit());
+            if (existingRecord.stream().filter(row -> isNullorEmpty(row.getApprovalStatus())).count() >= 1) {
+                response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
+                return response;
+            }
+            List<CmAppr> existingApprovalsRows = changeManagementDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
+            for(CmAppr approvalRow : existingApprovalsRows) {
+                //As new row will be prepended, all the other rows need to be updated to have incremented order
+                approvalRow.setAsmntOrder(approvalRow.getAsmntOrder() + 1);
+            }
+            cmAppr.setRevision(cmRecord.getCmRev());
+            existingApprovalsRows.add(cmAppr);
+            changeManagementDAO.saveOrUpdateObjects(existingApprovalsRows);
+        } else {
+            if ("REJ".equals(cmAppr.getApprovalStatus())) {
+                String[] exclude = {"approvedby", "approvalStatus", "datetimeAppr", "revision", "cmApprPk"};
+                CmAppr cmApprNew = new CmAppr();
+                BeanUtils.copyProperties(cmAppr, cmApprNew, exclude);
+                cmApprNew.setRevision(cmRecord.getCmRev());
+                changeManagementDAO.saveOrUpdate(cmApprNew);
+            }
+            Date now = dateUtils.getCurrentUTCDate();
+            cmAppr.setDatetimeAppr(now);
+            cmAppr.setApprovedby(userInfo.getLoginId());
+            changeManagementDAO.saveOrUpdate(cmAppr);
+            if (!cmAppr.getApprovalStatus().equals("REJ")) {
+                CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
+                if (!isNullorEmpty(request.getReassignTo())) {
+                    List<CmAppr> cmApprList = changeManagementDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
+                    populateReassignFieldsAndSendEmail(cmRecord, typeHist, request.getReassignTo(), null, null, true, false, cmApprList);
+                    changeManagementDAO.saveOrUpdate(prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), now));
+                }
+                response.setCmRecord(cmRecord);
+            }
+        }
+        response.setCmApprList(changeManagementDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit()));
+        return response;
+    }
+
+    public CmApprovalsListResponseDTO saveCmApprovalList(CmApprovalsListSaveRequestDTO request) {
+        CmApprovalsListResponseDTO response = new CmApprovalsListResponseDTO();
+        changeManagementDAO.saveOrUpdateObjects(request.getCmApprList());
+        response.setCmApprList(changeManagementDAO.getCmApprovalsList(request.getCmsn(),request.getBusinessUnit()));
+        return response;
+    }
+
+    public CmApprovalCommentsAttachResponseDTO updateCmApprovalCommentsAndAttach(CmApprovalCommentsAttachRequestDTO request) {
+        CmApprovalCommentsAttachResponseDTO response = new CmApprovalCommentsAttachResponseDTO();
+        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(request.getCmsn(), request.getBusinessUnit());
+        if (request.getCommentsText() != null) {
+            cmRecord.setApprovalMtsn(memoService.saveMemo("CM", request.getBusinessUnit(), request.getCommentsText(), request.getCommentsMtsn()));
+            cmRecord.setIsApprovalTextRevised("T");
+        }
+        if (request.getAttachGrp() != null) {
+            cmRecord.setAttachGrpAppr(request.getAttachGrp());
+        }
+        changeManagementDAO.saveOrUpdateCmRecord(prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), dateUtils.getCurrentUTCDate()));
+        response.setCmRecord(cmRecord);
+        return response;
+    }
+
+    public CmEngChngReqRelListResponseDTO getCmEngChngReqRelList(CmEngChngReqRelListRequestDTO req) throws Exception {
+        CmEngChngReqRelListResponseDTO response = new CmEngChngReqRelListResponseDTO();
+        List<Long> elementIdList = req.getElementIdList();
+
+        List<CmEngChngReqRelDTO> cmEngChngReqRelList = changeManagementDAO.getCmEngChngReqRelList(req.getCmsn(), req.getBusinessUnit());
+
+        if (cmEngChngReqRelList != null && !cmEngChngReqRelList.isEmpty()) {
+            // preparing customData for each record
+            Map<String, CmCustomData> customDataMapByElementIdRelPk = new HashMap<>();
+            if (!elementIdList.isEmpty()) {
+                List<Long> cmEngChngReqRelPkList = cmEngChngReqRelList.stream().map(CmEngChngReqRel::getCmEngChngReqRelPk).toList();
+                List<CmCustomData> customDataList = customElementDAO.getCmCustomElementsDataList(
+                        req.getCmsn(),
+                        req.getScreenName(),
+                        elementIdList,
+                        cmEngChngReqRelPkList,
+                        req.getBusinessUnit()
+                );
+
+                if (customDataList != null && !customDataList.isEmpty()) {
+                    for (CmCustomData customData : customDataList) {
+                        String key = customData.getElementId() + "." + customData.getCmEngChngReqRelPk();
+                        customDataMapByElementIdRelPk.put(key, customData);
+                    }
+                }
+            }
+
+            for (CmEngChngReqRelDTO cmEngChngReqRel : cmEngChngReqRelList) {
+                Map<Long, CmCustomData> customDataMapByElementId = new HashMap<>();
+                for (Long elementId : elementIdList) {
+                    String key = elementId + "." + cmEngChngReqRel.getCmEngChngReqRelPk();
+                    CmCustomData cmCustomData = customDataMapByElementIdRelPk.get(key);
+                    if (cmCustomData == null) {
+                        cmCustomData = new CmCustomData();
+                    }
+                    customDataMapByElementId.put(elementId, cmCustomData);
+                }
+                cmEngChngReqRel.setCustomElementDataMap(customDataMapByElementId);
+            }
+        }
+
+        response.setCmEngChngReqRelList(cmEngChngReqRelList);
+
+        return response;
+    }
+
+    @Transactional
+    public CmEngChngReqRelSaveDeleteResponseDTO saveDeleteEngChngReqRelRecord(CmEngChngReqRelSaveDeleteRequestDTO req) {
+        CmEngChngReqRelSaveDeleteResponseDTO response = new CmEngChngReqRelSaveDeleteResponseDTO();
+
+        Session session = sessionFactory.getCurrentSession();
+        CmEngChngReqRelDTO cmEngChngReqRelFromRequest = req.getCmEngChngReqRel();
+
+        Date currentDate = dateUtils.getCurrentUTCDate();
+        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(cmEngChngReqRelFromRequest.getCmsn(), req.getBusinessUnit());
+        CmEngChngReqRel cmEngChngReqRel = new CmEngChngReqRel();
+        BeanUtils.copyProperties(cmEngChngReqRelFromRequest, cmEngChngReqRel);
+
+        if ("T".equals(req.getIsDeleting())) {
+            changeManagementDAO.deleteObject(session, cmEngChngReqRel);
+        } else {
+            cmEngChngReqRel.setWhoModified(userInfo.getLoginId());
+            cmEngChngReqRel.setDateModified(currentDate);
+            cmEngChngReqRel.setRevision(cmEngChngReqRel.getRevision() + 1);
+
+            changeManagementDAO.saveOrUpdate(session, cmEngChngReqRel);
+
+            // saving the hist record
+            CmEngChngReqRelHist cmEngChngReqRelHist = new CmEngChngReqRelHist();
+            BeanUtils.copyProperties(cmEngChngReqRel, cmEngChngReqRelHist);
+            changeManagementDAO.saveObject(session, cmEngChngReqRelHist);
+
+            Map<Long, CmCustomData> customDataMapByElementId = new HashMap<>();
+            for (Map.Entry<Long, CmCustomData> entry : cmEngChngReqRelFromRequest.getCustomElementDataMap().entrySet()) {
+                CmCustomData customData = entry.getValue();
+                customData.setCmCustomDataPk(0);
+                customData.setCmEngChngReqRelPk(cmEngChngReqRel.getCmEngChngReqRelPk());
+                customData.setCmsn(cmEngChngReqRel.getCmsn());
+                customData.setWhoModified(userInfo.getLoginId());
+                customData.setDateModified(currentDate);
+                customData.setRevision(customData.getRevision() + 1);
+
+                customElementDAO.saveOrUpdate(session, customData);
+
+                customDataMapByElementId.put(entry.getKey(), customData);
+            }
+
+            BeanUtils.copyProperties(cmEngChngReqRel, cmEngChngReqRelFromRequest);
+            cmEngChngReqRelFromRequest.setCustomElementDataMap(customDataMapByElementId);
+
+            response.setCmEngChngReqRel(cmEngChngReqRelFromRequest);
+        }
+
+        cmRecord.setWhoModified(userInfo.getLoginId());
+        cmRecord.setDateModified(currentDate);
+        cmRecord.setRevision(cmRecord.getRevision() + 1);
+
+        changeManagementDAO.saveOrUpdate(session, cmRecord);
+        response.setCmRecord(cmRecord);
+
+        return response;
+    }
+
+    @Transactional
+    public CmCreateOrUpdateResponseDTO reassignCmRecord(ReassignCmRequestDTO req) throws Exception {
+        CmCreateOrUpdateResponseDTO response = new CmCreateOrUpdateResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+        CmPwadmin cmPwAdmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), req.getBusinessUnit(), CmPwadmin.class);
+        if ("T".equals(cmPwAdmin.getAlwReassign())) {
+            CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(session, req.getCmsn(), req.getBusinessUnit());
+            CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(session, cmRecord.getCmType(), cmRecord.getTypeRev(), buList);
+            if ("T".equals(typeHist.getForceReassignComment()) && isNullorEmpty(req.getReassignCommentText())) {
+                response.setMessage("PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING");
+            } else {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+
+                prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), currentDate);
+                cmRecord.setLastEscLoginid(null);
+
+                List<CmAppr> cmApprList = changeManagementDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), false);
+                populateReassignFieldsAndSendEmail(cmRecord, typeHist, req.getNewCmWhoResp(), req.getCcLoginId(),
+                        req.getReassignCommentText(), "T".equals(typeHist.getUseEmailForCm()), false, cmApprList);
+
+                changeManagementDAO.saveOrUpdateCmRecord(session, cmRecord);
+
+                updateActionHistory(session, cmRecord, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), cmRecord.getCmStatus(),
+                        cmRecord.getCmStatus(), req.getReassignCommentText(), 0L);
+
+                session.flush();
+
+                response.setCmData(getCmDataForCmRecord(session, cmRecord, typeHist, buList));
+                response.setCmListRow(getCmListResultDTOForCmsn(session, cmRecord, req.getConditions(), cmRecord.getBusinessUnit(), buList));
+            }
+        } else {
+            response.setMessage("NOT_AUTHORIZED");
+        }
+        return response;
+    }
+
+    public CmListForEscResponseDTO getCmListForEscCm(CmListEscalationRequestDTO request) {
+        CmListForEscResponseDTO response = new CmListForEscResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        if(request.getSelectedCMType() == null || request.getSelectedCMType().isEmpty()) {
+            List<CmType> types = cmEscalationDAO.getCmTypeListForBU(buList);
+            List<String> typeList = new ArrayList<>();
+            for (CmType item : types) {
+                typeList.add(item.getType());
+            }
+            request.setSelectedCMType(typeList);
+        }
+        List<CmRecord> getCmListForEscCm = cmEscalationDAO.getCmListForEscCm(request, buList);
+        response.setCmList(getCmListForEscCm);
+
+        return response;
+    }
+
+    public CmTypeListResponseDTO getCmTypeListForEscCm(BaseRequestDTO request) {
+        CmTypeListResponseDTO responseDTO = new CmTypeListResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        responseDTO.setCmTypeList(cmEscalationDAO.getCmTypeListForBU(buList));
+        return responseDTO;
+    }
+
+    @Transactional
+    public CmListForEscResponseDTO saveCmEscalationData(SaveCmEscalationDataRequestDTO request) throws Exception {
+        CmListForEscResponseDTO response;
+        CmListEscalationRequestDTO req = new CmListEscalationRequestDTO();
+
+        request.getCmRecord().setDateModified(dateUtils.getCurrentUTCDate());
+        request.getCmRecord().setWhoModified(userInfo.getLoginId());
+
+        Session session = sessionFactory.getCurrentSession();
+        changeManagementDAO.saveOrUpdateCmRecord(session,request.getCmRecord());
+
+        PropertyHelper.copyProperties(request, req);
+        req.setSelectedCMStatus(request.getSelectedStatus());
+        req.setSelectedCMType(request.getCmType());
+        response = getCmListForEscCm(req);
+
+        return response;
+    }
+
+    public CmVoidListResponseDTO getCmVoidList(CmVoidListRequestDTO request) {
+        CmVoidListResponseDTO response = new CmVoidListResponseDTO();
+        response.setCmList(changeManagementDAO.getCmVoidList(request));
+        return response;
+    }
+
+    @Transactional
+    public ResultDTO voidCmDocument(CmVoidRequestDTO req) throws Exception {
+        ResultDTO response = new ResultDTO();
+        List<String> businessUnitList = Arrays.asList(req.getBusinessUnit());
+
+        CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(req.getCmType(), req.getTypeRev(), businessUnitList);
+
+        if (!checkVoidAllowedForCmStatus(req.getCmStatus(), cmType)) {
+            response.setSuccess(false);
+            response.setMessage("CM_TYPE_VOID_STATUS_WARN");
+            return response;
+        }
+
+        RecordLockingResponseDTO lock = recordLockingService.lockRecord(req.getCmsn(), "CM", userInfo.getLoginId(), req.getBusinessUnit(), false);
+        if (!lock.isSuccess()) {
+            response.setSuccess(false);
+            response.setMessage(lock.getMessage());
+            return response;
+        }
+
+        CmAging lastCmAgingRecord = changeManagementDAO.getCmActionHistoryLatest(req.getCmsn(), req.getBusinessUnit());
+
+        Date now = dateUtils.getCurrentUTCDate();
+        long delay = agingService.calcAgingDelay(lastCmAgingRecord.getActionDate(), now, req.getBusinessUnit());
+        Session session = sessionFactory.getCurrentSession();
+        try {
+            CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
+            cmRecord.setCmStatus("VD");
+            cmRecord.setWhoModified(userInfo.getLoginId());
+            cmRecord.setDateModified(now);
+            cmRecord.setRevision(cmRecord.getRevision()+1);
+
+            changeManagementDAO.saveOrUpdateCmRecord(session, cmRecord);
+
+            // save memo text if present
+            long mtsn = memosDAO.updateMemo(session,"CM", req.getVoidComment(), req.getBusinessUnit(), 0L);
+
+            agingDAO.saveAgingInfo("CM", req.getCmsn(), lastCmAgingRecord.getAfterStat(), "VD", lastCmAgingRecord.getAfterResp(),
+                    lastCmAgingRecord.getAfterDept(), lastCmAgingRecord.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
+                    now, lastCmAgingRecord.getActionDate(), mtsn, delay, req.getVoidAttachmentGrp(), session);
+
+            session.flush();
+            response.setSuccess(true);
+        } catch (Throwable e) {
+            logger.error(e.getMessage());
+            throw (e);
+        } finally {
+            if (lock.isSuccess()) {
+                recordLockingService.unLockRecord(req.getCmsn(), "CM", userInfo.getLoginId(), req.getBusinessUnit());
+            }
+        }
+        return response;
+    }
+
+    private boolean checkVoidAllowedForCmStatus(String cmStatus, CmTypeHist cmType) {
+        boolean isValid = false;
+        if("NEW".equals(cmStatus) && "T".equals(cmType.getAlwVdFromNew())){
+            isValid = true;
+        } else if("WP".equals(cmStatus) && "T".equals(cmType.getAlwVdFromWp())){
+            isValid = true;
+        } else if("WA".equals(cmStatus) && "T".equals(cmType.getAlwVdFromWa())){
+            isValid = true;
+        } else if("WCL".equals(cmStatus) && "T".equals(cmType.getAlwVdFromWcl())){
+            isValid = true;
+        } else if("CLS".equals(cmStatus) && "T".equals(cmType.getAlwVdFromCls())){
+            isValid = true;
+        }
+
+        return isValid;
+    }
+
+    @Transactional
+    public CmCreateOrUpdateResponseDTO reverseCmRecord(CmReverseRequestDTO req) throws Exception {
+        CmCreateOrUpdateResponseDTO response = new CmCreateOrUpdateResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        CmPwadmin cmPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), CmPwadmin.class);
+        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
+
+        String currentStatus = cmRecord.getCmStatus();
+        String newStatus = req.getReverseToStatus();
+
+        if(isReverseAllowed(cmPwAdmin, cmRecord) && !isNullorEmpty(newStatus)) {
+            CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), buList);
+            if("T".equals(typeHist.getForceReverseComment()) && isNullorEmpty(req.getComments())) {
+                response.setMessage("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING");
+            } else {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+
+                prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), currentDate);
+
+                cmRecord.setCmStatus(newStatus);
+                cmRecord.setCmRev(IncRevLetter(cmRecord.getCmRev()));
+                setEscalationFields(typeHist, cmRecord);
+                clearProcessDateUntilStatus(cmRecord, newStatus);
+
+                changeManagementDAO.saveOrUpdateCmRecord(session, cmRecord);
+                updateActionHistory(session, cmRecord, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), newStatus,
+                        currentStatus, req.getComments(), 0L);
+
+                session.flush();
+
+                if ("T".equals(typeHist.getUseEmailForCm())) {
+                    notificationTemplateService.sendCmSubscriptionEmailsWhileProcessing(cmRecord, req.getComments(), newStatus, null);
+                }
+
+                response.setCmData(getCmDataForCmRecord(session, cmRecord, typeHist, buList));
+                response.setCmListRow(getCmListResultDTOForCmsn(session, cmRecord, req.getConditions(), cmRecord.getBusinessUnit(), buList));
+            }
+        } else {
+            response.setMessage("NOT_AUTHORIZED");
+        }
+        return response;
+    }
+
+    private boolean isReverseAllowed(CmPwadmin cmPwadmin, CmRecord cmRecord) {
+        return !("VD".equals(cmRecord.getCmStatus()) || "NEW".equals(cmRecord.getCmStatus()))
+                && (("T".equals(cmPwadmin.getAlwReverseRevisionOther()) && !"CLS".equals(cmRecord.getCmStatus()))
+                || ("T".equals(cmPwadmin.getAlwReverseRevisionClose()) && "CLS".equals(cmRecord.getCmStatus())));
+    }
+
+    private void clearProcessDateUntilStatus(CmRecord cmRecord, String status) {
+        switch (status) {
+            case "NEW":
+                cmRecord.setProcessDateWp(null);
+            case "WP":
+                cmRecord.setProcessDateAppr(null);
+            case "WA":
+                cmRecord.setProcessDateWcl(null);
+            case "WCL":
+                cmRecord.setProcessDateCls(null);
+                break;
+            default:
+                break;
         }
     }
 

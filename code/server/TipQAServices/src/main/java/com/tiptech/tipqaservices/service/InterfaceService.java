@@ -1,4 +1,4 @@
-// LINT_TAG 324400107B8B2F1B9D50681DA292A847AFB38E47B2D678E8B9CEDF7B0904C7FC
+// LINT_TAG A3D13B41FCEEF1E729CFBAC2EA6CE95056C19A54516711BA3A39980B88DC9717
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -362,7 +362,7 @@ public class InterfaceService {
         HttpStatus statusCode = null;
         boolean authenticationSuccess = false;
         try {
-            authenticationSuccess = restService.addAuthentication(request.getSessionTokenRequestUrl(), request.getUsername(), request.getPassword(), request.getSamlTokenRequestUrl(), request.getRedirectUrl());
+            authenticationSuccess = restService.addAuthentication(request.getAuthorizationType(), request.getSessionTokenRequestUrl(), request.getUsername(), request.getPassword(), request.getSamlTokenRequestUrl(), request.getRedirectUrl());
         } catch (HttpStatusCodeException ex) {
             response.setMessage(ex.getMessage());
         } catch (IOException ex) {
@@ -1919,7 +1919,8 @@ public class InterfaceService {
                     if(!stgPersonnelData.isEmpty()) {
                         List <FilterOptionsDTO> personnelChildTableFilterOptions = new ArrayList<>();
                         FilterOptionsDTO childFilter = new FilterOptionsDTO("personnelId", "=", "string");
-                        List<String> filterChildValues = stgPersonnelData.stream().map(StgPersonnel::getPersonnelId).collect(Collectors.toList());
+                        List<String> filterChildValues = stgPersonnelData.stream().filter( stgPersonnel -> stgPersonnel.getPersonnelId() != null).
+                                map(StgPersonnel::getPersonnelId).collect(Collectors.toList());
                         childFilter.setStringValues(filterChildValues);
                         AgentMaintenanceGridDataQueryDTO<StgPersonnelBum> personnelBumGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgPersonnelBum.class, request, false);
                         personnelBumGridDataQueryDTO.setHostMrpType(null);

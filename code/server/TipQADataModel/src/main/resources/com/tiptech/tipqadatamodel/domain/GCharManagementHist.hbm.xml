@@ -228,6 +228,66 @@
           <comment>Is Complete: A flag that denotes if the record is completed or not.</comment>
       </column>
     </property>
+      <property name="decimalTol" type="big_decimal">
+          <column name="DECIMAL_TOL" precision="13" scale="6">
+              <comment>Global Tol: Stores global tolerance for the drawing.</comment>
+          </column>
+      </property>
+      <property name="decimalTolX" type="big_decimal">
+          <column name="DECIMAL_TOL_X" precision="13" scale="6">
+              <comment>Global Tol X: Stores global .X tolerance for the drawing.</comment>
+          </column>
+      </property>
+      <property name="decimalTolXX" type="big_decimal">
+          <column name="DECIMAL_TOL_XX" precision="13" scale="6">
+              <comment>Global Tol XX: Stores global .XX tolerance for the drawing.</comment>
+          </column>
+      </property>
+      <property name="decimalTolXXX" type="big_decimal">
+          <column name="DECIMAL_TOL_XXX" precision="13" scale="6">
+              <comment>Global Tol XXX: Stores global .XXX tolerance for the drawing.</comment>
+          </column>
+      </property>
+      <property name="angleTol" type="big_decimal">
+          <column name="ANGLE_TOL" precision="13" scale="6">
+              <comment>Angle Tol: Stores global Angle tolerance for the drawing.</comment>
+          </column>
+      </property>
+      <property name="angleTolX" type="big_decimal">
+          <column name="ANGLE_TOL_X" precision="13" scale="6">
+              <comment>Angle Tol X: Stores global .X Angle tolerance for the drawing.</comment>
+          </column>
+      </property>
+      <property name="xAxisSegmentStart" type="string">
+          <column length="2" name="X_AXIS_SEGMENT_START">
+              <comment>X Axis Segment Start: Stores starting segment value through x axis.</comment>
+          </column>
+      </property>
+      <property name="xAxisSegmentEnd" type="string">
+          <column length="2" name="X_AXIS_SEGMENT_END">
+              <comment>X Axis Segment End: Stores ending segment value through x axis.</comment>
+          </column>
+      </property>
+      <property name="yAxisSegmentStart" type="string">
+          <column length="2" name="Y_AXIS_SEGMENT_START">
+              <comment>Y Axis Segment Start: Stores starting segment value through y axis.</comment>
+          </column>
+      </property>
+      <property name="yAxisSegmentEnd" type="string">
+          <column length="2" name="Y_AXIS_SEGMENT_END">
+              <comment>Y Axis Segment End: Stores ending segment value through y axis.</comment>
+          </column>
+      </property>
+      <property name="inspectionType" type="string">
+          <column length="2" name="INSPECTION_TYPE" not-null="true" default="'RI'">
+              <comment>Inspection Type: which type of inspection criteria are created from the bubbles.</comment>
+          </column>
+      </property>
+      <property name="uomType" type="string">
+          <column length="1" name="UOM_TYPE">
+              <comment>UoM Type: Denotes if UoM type is Metric or Imperial.</comment>
+          </column>
+      </property>
   </class>
 
   <database-object>

@@ -1,4 +1,4 @@
-// LINT_TAG B02611CC5049BCF020BF5E051A47D31CE6A2869FAE7A069E9323686FED79EE28
+// LINT_TAG 93B2CB991D8C232F0326B678AF334C4270F9066B2A8B817EC53A45A5FF803C34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 
 package com.tiptech.tipqaservices.dto;
 
+
+import java.util.List;
 
 public class TcFilterRequestDTO {
     
@@ -21,6 +23,7 @@ public class TcFilterRequestDTO {
     private Long stepOrder;
     private String ulPartNumber;
     private boolean excludeCompletedConfigurations;
+    private List<Long> lowerLevelElementIdList;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -121,4 +124,11 @@ public class TcFilterRequestDTO {
         return true;
     }
 
+    public List<Long> getLowerLevelElementIdList() {
+        return lowerLevelElementIdList;
+    }
+
+    public void setLowerLevelElementIdList(List<Long> lowerLevelElementIdList) {
+        this.lowerLevelElementIdList = lowerLevelElementIdList;
+    }
 }

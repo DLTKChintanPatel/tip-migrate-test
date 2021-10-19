@@ -1,4 +1,4 @@
-// LINT_TAG F4A91184FBE906D265D85087D48BC5DDEBBE2A84C0BB66039AAE2E1A612575AE
+// LINT_TAG 3656A76FA1FEA813596A2BA9BEE28A33498F6C2559A8A14C70BD935200DE13CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -369,6 +369,9 @@ public class AuditService {
 
     @Autowired
     private SupplierStatusCodesDAO supplierStatusCodesDao;
+
+    @Autowired
+    private UserService userService;
 
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         return getAuditIdentification(req, false);
@@ -3624,6 +3627,8 @@ public class AuditService {
                    return response;
                 }
             }
+            Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+            userInfo.setAllowDenyMap(allowDenyMap);
         }
         else if(request.isIsDeleting()){
             AmType saveType = new AmType();

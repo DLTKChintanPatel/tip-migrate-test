@@ -1,4 +1,4 @@
-// LINT_TAG 585EE23C8D655628A2615341BBC4C921412B5B46F7E1B631F1703110FFA17A1B
+// LINT_TAG B709E5908C8E65E9FBE70F467247358105760615A9D45E5CDB45142D6685FFD5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1820,7 +1820,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append(" JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID \n");
         sql.append(
                 " LEFT JOIN G_DEPARTMENTS GD ON (AB.DEPT_NUM = GD.DEPT_NUMBER AND GD.BUSINESS_UNIT IN (:businessUnitList)) \n");
-        sql.append(" WHERE AB.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" WHERE AB.BUSINESS_UNIT IN (:businessUnitList) \n");
         sql.append(" AND AB.ALLOW_BU_ACCESS = 'T' \n");
         sql.append(" AND AC.R_STATUS = 'A' \n");
 
@@ -1845,7 +1845,6 @@ public class ComplaintHandlingDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("businessUnit", businessUnit);
 
 
         if (!isNullorEmpty(loginid)) {
@@ -2109,7 +2108,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return chTypeObjects.get(0);
     }
 
-    public ChType getChType(Session session, String chType, String businessUnit, String rStatus) {
+    public ChType getChType(Session session, String chType, List<String> businessUnitList, String rStatus) {
         if (session == null) {
             session = sessionFactory.getCurrentSession();
         }
@@ -2118,7 +2117,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         Root<ChType> root = criteria.from(ChType.class);
         List<Predicate> predicates = new ArrayList<>(2);
 
-        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.equal(root.get("chType"), chType));
 
         if (!isNullorEmpty(rStatus)) {

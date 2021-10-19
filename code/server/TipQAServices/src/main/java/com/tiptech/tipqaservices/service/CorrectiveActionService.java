@@ -1,4 +1,4 @@
-// LINT_TAG A49446B1A1584C9B4C0BAA2BA382E2FDD1EFAE29872C642267AAE9896DA87906
+// LINT_TAG 72A726B18DD8C37D66442ACDA5530575D7FEA252FE1EC4159612F4AEE14D5F50
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CalineCaCoDAO;
 import com.tiptech.tipqadatamodel.dao.CalineClsDAO;
 import com.tiptech.tipqadatamodel.dao.CalineDDAO;
+import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -71,6 +72,7 @@ import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
+import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
@@ -425,6 +427,9 @@ public class CorrectiveActionService extends BaseDAO {
     
     @Autowired
     private AccessControlDAO accessControlDao;
+
+    @Autowired
+    private ChangeManagementDAO changeManagementDAO;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -2272,6 +2277,7 @@ public class CorrectiveActionService extends BaseDAO {
                     return response;
                 }
                 correctObj.setProcessDateFlw(dateUtils.getCurrentUTCDate());
+                updateCaRecordObjFields(correctObj, req.getNextState());
                 String assignedToWcl = null;
                 ccLoginId = "";
                 if ("T".equals(caTypeObj.getAutoAssignAuthorWcl())) {
@@ -2332,7 +2338,6 @@ public class CorrectiveActionService extends BaseDAO {
                     correctObj.setNextEscDate(currentDate);
                     correctObj.setLastEscLoginid(null);
                 }
-                updateCaRecordObjFields(correctObj, req.getNextState());
                 break;
             case "CLS":
                 Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
@@ -3671,6 +3676,17 @@ public class CorrectiveActionService extends BaseDAO {
                         riskManagementDAO.updateOrSaveObject(result);
                     }
                 }
+            } else if("CM".equals(ca.getModLinkFrom())) {
+                CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(ca.getModLinkSn(), req.getBusinessUnit());
+                if (!isNull(cmRecord) && !isNullorEmpty(cmRecord.getCaNum()) && cmRecord.getCaNum().equals(ca.getCanumber())) {
+                    cmRecord.setCaNum(null);
+                    changeManagementDAO.saveOrUpdateCmRecord(cmRecord);
+                }
+
+                List<CaLinkedDocuments> results = correctiveActionDAO.getCaLinkedDocumentList(ca.getCasn(), ca.getModLinkFrom(), null, businessUnitList);
+                for(CaLinkedDocuments result : results) {
+                    correctiveActionDAO.deleteCaLinkedDocument(result);
+                }
             }
 
             if (ca.getModLinkSn() != null) {
@@ -3880,6 +3896,13 @@ public class CorrectiveActionService extends BaseDAO {
         } else if ("RSK".equals(request.getLinkedDocument().getModLinkFrom())) {
             RskRecord rskRecord = riskManagementDAO.getRskRecordByRskSn(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
             if (isNull(rskRecord)) {
+                response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        } else if ("CM".equals(request.getLinkedDocument().getModLinkFrom())) {
+            CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
+            if (isNull(cmRecord)) {
                 response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;

@@ -1,4 +1,4 @@
-// LINT_TAG 7DE72C5C88A6859D5CA30543D8D394998F17CE0981C82E3CDAB004E710DB6A6C
+// LINT_TAG CAB566C310AAD874C3088ECD234FFB3E46DAF3CB3D78EE3B62C70C8303AC5303
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ public class CmCustomData extends DomainBase implements CustomData {
     private long GUiElementsFk;
     private long elementId;
     private String businessUnit;
+    private Long cmEngChngReqRelPk;
 
     public CmCustomData() {
     }
@@ -208,5 +209,13 @@ public class CmCustomData extends DomainBase implements CustomData {
     }
 
     public void setLine(Long line) {
+    }
+
+    public Long getCmEngChngReqRelPk() {
+        return cmEngChngReqRelPk;
+    }
+
+    public void setCmEngChngReqRelPk(Long cmEngChngReqRelPk) {
+        this.cmEngChngReqRelPk = cmEngChngReqRelPk;
     }
 }

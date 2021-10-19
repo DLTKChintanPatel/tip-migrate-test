@@ -1,4 +1,4 @@
-// LINT_TAG 1E11F5B1679832D68C03435B94BED4702FD3F6531FCD2B3C9B0C64499B7BCFF1
+// LINT_TAG 4072865013F3834A56C3CF32A803C36052BDB201FF2F0F8968FE569C6F6BA876
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,27 +67,28 @@ public class InspectionUtilService {
             String businessUnit,
             String masterBusinessUnit,
             String operationCode,
-            int stepOrder,
-            int subStepOrder,
+            long stepOrder,
+            long subStepOrder,
             boolean updateQty,
             BigDecimal inspectionQty, BigDecimal scrapQty, String whoModified, Date modifiedDate) throws Exception {
         return updateWOAndWOOperationStepRecords(workOrder, businessUnit, masterBusinessUnit, operationCode, stepOrder, subStepOrder,
-                updateQty, inspectionQty, scrapQty, whoModified, modifiedDate, BigDecimal.ZERO, BigDecimal.ZERO);
+                updateQty, inspectionQty, scrapQty, whoModified, modifiedDate, BigDecimal.ZERO, BigDecimal.ZERO, false);
     }
     public String updateWOAndWOOperationStepRecords(
             String workOrder,
             String businessUnit,
             String masterBusinessUnit,
             String operationCode,
-            int stepOrder,
-            int subStepOrder,
+            long stepOrder,
+            long subStepOrder,
             boolean updateQty,
             BigDecimal inspectionQty,
             BigDecimal scrapQty,
             String whoModified,
             Date modifiedDate,
             BigDecimal acceptedMrbQty,
-            BigDecimal ncrQtyToReduce) throws Exception {
+            BigDecimal ncrQtyToReduce,
+            boolean donotExceedWoQty) throws Exception {
 
         String woCloseVerificationMsg = null;
         if (StringHelper.isNullorEmpty(workOrder)
@@ -101,7 +102,7 @@ public class InspectionUtilService {
 
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
         if(gWorkOrders != null){
-            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(workOrder, operationCode, Integer.toString(stepOrder), Integer.toString(subStepOrder),businessUnit, "");
+            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(workOrder, operationCode, Long.toString(stepOrder), Long.toString(subStepOrder),businessUnit, "");
             if(gWorkOrderOperationSteps != null){
                 if("REL".equals(gWorkOrders.getWorkOrderStatus())){
                     gWorkOrders.setWorkOrderStatus("WIP");
@@ -115,7 +116,7 @@ public class InspectionUtilService {
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
                 woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrders.getOrderQty(),
-                        gWorkOrderOperationSteps, acceptedMrbQty, ncrQtyToReduce);
+                        gWorkOrderOperationSteps, acceptedMrbQty, ncrQtyToReduce, donotExceedWoQty);
             }
         }
         return woCloseVerificationMsg;
@@ -128,7 +129,8 @@ public class InspectionUtilService {
             BigDecimal orderQty,
             GWorkOrderOperationSteps gWorkOrderOperationSteps,
             BigDecimal acceptedMrbQty,
-            BigDecimal ncrQtyToReduce) throws Exception {
+            BigDecimal ncrQtyToReduce,
+            boolean donotExceedWoQty) throws Exception {
         String woCloseVerificationMsg = null;
         if (updateQty) {
             BigDecimal qtyInspected = ((inspQty != null) ? inspQty : BigDecimal.ZERO);
@@ -137,6 +139,9 @@ public class InspectionUtilService {
                 gWorkOrderOperationSteps.setQtyAccepted(gWorkOrderOperationSteps.getQtyAccepted().add(qtyInspected));
             } else {
                 gWorkOrderOperationSteps.setQtyAccepted(qtyInspected);
+            }
+            if (donotExceedWoQty && gWorkOrderOperationSteps.getQtyAccepted().compareTo(orderQty) > 0) {
+                gWorkOrderOperationSteps.setQtyAccepted(orderQty);
             }
             BigDecimal qtyScrapped = ((scrapQty != null) ? scrapQty : BigDecimal.ZERO);
             if (gWorkOrderOperationSteps.getQtyScrap()!= null) {
@@ -221,8 +226,8 @@ public class InspectionUtilService {
             String workOrder,
             String businessUnit,
             String operationCode,
-            int stepOrder,
-            int subStepOrder,
+            long stepOrder,
+            long subStepOrder,
             BigDecimal inspectionQty, BigDecimal rejectQuantity, BigDecimal ncrQuantity, String whoModified, Date modifiedDate) throws Exception {
 
         if (StringHelper.isNullorEmpty(workOrder)
@@ -236,7 +241,7 @@ public class InspectionUtilService {
 
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
         if(gWorkOrders != null){
-            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(workOrder, operationCode, Integer.toString(stepOrder), Integer.toString(subStepOrder),businessUnit, "");
+            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(workOrder, operationCode, Long.toString(stepOrder), Long.toString(subStepOrder),businessUnit, "");
             if(gWorkOrderOperationSteps != null){
                 if("REL".equals(gWorkOrders.getWorkOrderStatus())){
                     gWorkOrders.setWorkOrderStatus("WIP");

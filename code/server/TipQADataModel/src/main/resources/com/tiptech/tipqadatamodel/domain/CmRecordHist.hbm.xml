@@ -2,7 +2,7 @@
 <!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.CmRecordHist" optimistic-lock="version" table="CM_RECORD_HIST">
-        <comment>Advance Product quality planning master Table</comment>
+        <comment>Change Management planning master Table</comment>
         <id name="cmRecordHistPk" type="long">
             <column name="CM_RECORD_HIST_PK" precision="10" scale="0"/>
             <generator class="native">
@@ -19,7 +19,7 @@
         </property>
         <property name="cmnumber" type="string">
             <column name="CMNUMBER" length="12" not-null="true">
-                <comment>CM Number: The Advance Product quality Document number based on the CM Type and system
+                <comment>CM Number: The Change Management Document number based on the CM Type and system
                     generated sequence number within the CM module.
                 </comment>
             </column>
@@ -267,9 +267,9 @@
                 <comment>Reference document sequence</comment>
             </column>
         </property>
-        <property name="refDocRevision" type="java.lang.Long">
-            <column name="REF_DOC_REV" precision="10" scale="0">
-                <comment>Plan revision: Revision of plan number that has been used as a reference document</comment>
+        <property name="refDocRevision" type="string">
+            <column name="REF_DOC_REV" length="5">
+                <comment>Reference document revision: Revision of associated document</comment>
             </column>
         </property>
         <property name="dueDate" type="timestamp">
@@ -400,7 +400,7 @@
             </column>
         </property>
         <property name="cmNum" type="string">
-            <column name="CM_NUM" length="10">
+            <column name="CM_NUM" length="12">
                 <comment>Associated CM number </comment>
             </column>
         </property>

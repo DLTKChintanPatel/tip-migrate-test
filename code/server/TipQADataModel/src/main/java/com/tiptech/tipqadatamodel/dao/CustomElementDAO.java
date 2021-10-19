@@ -1,4 +1,4 @@
-// LINT_TAG F6FEB19C0F3E945777B22EE7A43025C3C20A626B20984F04FB3D7D981E354422
+// LINT_TAG F46DE7658987009DDA624646811F572C817B16002E020A13DE04B3F4088B4668
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.RskCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SrCustomData;
+import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
 import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
 import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
@@ -1043,13 +1044,13 @@ public class CustomElementDAO extends BaseDAO {
     public List<GUiElements> findCustomElements(
             Session session, String label, String elementType, String businessUnit, String appliesToOperation,
             String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, 
-            String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq,String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit) {
-        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq,appliesToRsk, appliesToFme, appliesToCm, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, "A");
+            String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq,String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit) {
+        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq,appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, "A");
     }
 
     public List<GUiElements> findCustomElements(
             Session session, String label, String elementType, String businessUnit, String appliesToOperation, 
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus) {
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                     "FROM G_UI_ELEMENTS A\n");
@@ -1111,6 +1112,9 @@ public class CustomElementDAO extends BaseDAO {
         }
         if (!isNullorEmpty(appliesToCm)) {
             sql.append(" AND APPLIES_TO_CM = :appliesToCm \n");
+        }
+        if (!isNullorEmpty(appliesToSn)) {
+            sql.append(" AND APPLIES_TO_SN = :appliesToSn \n");
         }
         if (!isNullorEmpty(appliesToFleetManagement)) {
             sql.append(" AND APPLIES_TO_FLEET_MANAGEMENT = :appliesToFleetManagement \n");
@@ -1212,10 +1216,13 @@ public class CustomElementDAO extends BaseDAO {
         if (!isNullorEmpty(appliesToCm)) {
             query.setParameter("appliesToCm", appliesToCm);
         }
+        if (!isNullorEmpty(appliesToSn)) {
+            query.setParameter("appliesToSn", appliesToSn);
+        }
         if (!isNullorEmpty(appliesToFleetManagement)) {
             query.setParameter("appliesToFleetManagement", appliesToFleetManagement);
         }
-        if(!isNullorEmpty(dataCaptureLevel)){
+        if (!isNullorEmpty(dataCaptureLevel)){
             query.setParameter("dataCaptureLevel", dataCaptureLevel);
         }
         if (!isNullorEmpty(RStatus)) {
@@ -1999,7 +2006,7 @@ public class CustomElementDAO extends BaseDAO {
         maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
         maxRevisionQuery.setProjection(proj);
 
-        Criteria cr = session.createCriteria(ApqCustomData.class);
+        Criteria cr = session.createCriteria(RskCustomData.class);
         cr.add(Restrictions.eq("elementId", elementId));
         cr.add(Restrictions.eq("rsksn", rsksn));
         cr.add(Restrictions.eq("screenName", screenName));
@@ -2229,7 +2236,6 @@ public class CustomElementDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery<T> query = session.createNativeQuery(sql.toString(), className);
-        query.addEntity(className);
         query.setParameter("sn", sn);
         query.setParameter("screenName", screenName);
         query.setParameter("businessUnit", businessUnit);
@@ -2254,5 +2260,78 @@ public class CustomElementDAO extends BaseDAO {
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         return (T) cr.uniqueResult();
+    }
+
+    public List<TraceableCustomData> getTraceableConfigCustomData(Long ulsn, BigDecimal ulRev, String businessUnit, List<Long> elementIds, boolean isUpperLevel) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        if (elementIds != null && !elementIds.isEmpty()) {
+            conditions.add(new QueryCondition(ConditionType.IN, "elementId", elementIds));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulsn", ulsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", ulRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(isUpperLevel ? ConditionType.EQ : ConditionType.GT, "llsn", 0));
+        return queryList(TraceableCustomData.class, conditions);
+    }
+
+    public List<TraceableCustomData> getUpperAndLowerLevelCustomDataByUlsn(List<Long> ulsnList, String businessUnit) {
+        StringBuilder sql = new StringBuilder(6144);
+        sql.append(" SELECT A.* \n");
+        sql.append(" FROM \n");
+        sql.append(" 	TRACEABLE_CUSTOM_DATA A \n");
+        sql.append(" INNER JOIN ( \n");
+        sql.append(" 	SELECT \n");
+        sql.append(" 		ULSN, \n");
+        sql.append(" 		MAX(UL_REV) UL_REV, \n");
+        sql.append(" 		BUSINESS_UNIT \n");
+        sql.append(" 	FROM \n");
+        sql.append(" 		TRACEABLE_CUSTOM_DATA \n");
+        sql.append(" 	GROUP BY \n");
+        sql.append(" 		ULSN, \n");
+        sql.append(" 		BUSINESS_UNIT) B \n");
+        sql.append(" ON \n");
+        sql.append(" 	A.ULSN = B.ULSN \n");
+        sql.append(" 	AND A.UL_REV = B.UL_REV \n");
+        sql.append(" 	AND A.BUSINESS_UNIT = B.BUSINESS_UNIT \n");
+        sql.append(" WHERE  \n");
+        sql.append(" 	A.ULSN IN :ulsnList  \n");
+        sql.append(" 	AND A.BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), TraceableCustomData.class);
+        query.setParameterList("ulsnList", ulsnList);
+        query.setParameter("businessUnit", businessUnit);
+        return query.list();
+    }
+
+    public List<CmCustomData> getCmCustomElementsDataList(long cmsn, String screenName, List<Long> elementIdList, List<Long> cmEngChngReqRelPkList, String businessUnit) throws Exception {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT A.* \n");
+        sql.append("FROM CM_CUSTOM_DATA A \n");
+
+        sql.append("INNER JOIN ( \n");
+        sql.append("	SELECT CM_ENG_CHNG_REQ_REL_PK, MAX(REVISION) REVISION , BUSINESS_UNIT \n");
+        sql.append("	FROM CM_CUSTOM_DATA \n");
+        sql.append("	GROUP BY CMSN, CM_ENG_CHNG_REQ_REL_PK, BUSINESS_UNIT  \n");
+        sql.append(") B \n");
+        sql.append("ON A.CM_ENG_CHNG_REQ_REL_PK = B.CM_ENG_CHNG_REQ_REL_PK \n");
+        sql.append("AND A.REVISION = B.REVISION \n");
+        sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT \n");
+
+        sql.append("WHERE A.ELEMENT_ID IN (:elementIdList) \n");
+        sql.append("	AND A.CM_ENG_CHNG_REQ_REL_PK IN (:cmEngChngReqRelPkList) \n");
+        sql.append("	AND A.CMSN = :cmsn \n");
+        sql.append("	AND A.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("	AND (A.SCREEN_NAME = :screenName) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(CmCustomData.class);
+        query.setParameter("cmsn", cmsn);
+        query.setParameter("screenName", screenName);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("elementIdList", elementIdList);
+        query.setParameterList("cmEngChngReqRelPkList", cmEngChngReqRelPkList);
+        return query.list();
     }
 }

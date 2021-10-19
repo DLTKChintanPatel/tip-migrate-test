@@ -1,12 +1,10 @@
-// LINT_TAG 2E6B71E4036492D60A3F3E0A809F213025B352065BEFE06F526A3BDE1B27AF0C
+// LINT_TAG 8549B77628499CF693FD5E2AB4876DBF5E14F6DBFE6DD6F3905B536A8EE336D8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.dto.ChildBUDTO;
-import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCustomElement;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.commons.lang3.time.DateUtils;
@@ -19,6 +17,7 @@ import java.util.Map;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public abstract class ConditionalFormatQueryProcessingService<T> {
 
@@ -54,20 +53,8 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     }
     
     public List<String> getBusinessUnitList(String ownerId) throws Exception {
-        Set<String> businessUnitList = new HashSet<>();
-        
-        List<MasterBUDTO> masterBUDTOList = businessUnitDao.getBU(ownerId, true);
-        for (MasterBUDTO item : masterBUDTOList) {
-            if (item.getBusinessUnit() != null && !item.getBusinessUnit().trim().isEmpty()) {
-                businessUnitList.add(item.getBusinessUnit());
-            }
-            for (ChildBUDTO chileItem : item.getChildBU()) {
-                if (chileItem.getChildBU() != null && !chileItem.getChildBU().trim().isEmpty()) {
-                    businessUnitList.add(chileItem.getChildBU());
-                }
-            }
-        }
-        
+        List<String> businessUnitList;
+        businessUnitList = businessUnitDao.getUserAllowedBU(ownerId).stream().distinct().collect(Collectors.toList());
         return securityDAO.getConditionalFormatAllowedBUList(ownerId, businessUnitList.stream().toList());
     }
     
@@ -185,10 +172,15 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     public String processMatchTcmDate(String recordColumnName, String operation, int conditionValue) {
         String result = "";
         if ("DAYREMAIN".equals(operation)) {
+            String comparator = "<";
+            if (conditionValue != 0) {
+                comparator = "<=";
+            } 
+            
             if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                result = "DATEDIFF(day, CAST(GETDATE() AS DATE), CAST(" + recordColumnName + " AS DATE)) = " + conditionValue;
+                result = "DATEDIFF(day, CAST(GETDATE() AS DATE), CAST(" + recordColumnName + " AS DATE)) " + comparator + " " + conditionValue;
             } else {
-                result = "(TRUNC(" + recordColumnName + ") - TRUNC(CURRENT_DATE)) = " + conditionValue;
+                result = "(TRUNC(" + recordColumnName + ") - TRUNC(CURRENT_DATE)) " + comparator + " "  + conditionValue;
             }
         }
 
@@ -352,8 +344,12 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         if (operation.equals("DAYREMAIN") && recordValue != null) {
             Date currentDate = DateUtils.truncate(dateUtils.getCurrentUTCDate(), Calendar.DAY_OF_MONTH);
             currentDate = dateUtils.addDay(currentDate, conditionValue);
-            if (currentDate.compareTo(DateUtils.truncate(recordValue, Calendar.DAY_OF_MONTH)) == 0){
-                result = true;
+            
+            int dayDiff = currentDate.compareTo(DateUtils.truncate(recordValue, Calendar.DAY_OF_MONTH));
+            if (conditionValue == 0) {
+                return dayDiff < 0;
+            } else {
+                return dayDiff <= 0;
             }
         }
 
