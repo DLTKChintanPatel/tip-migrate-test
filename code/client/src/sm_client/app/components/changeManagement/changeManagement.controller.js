@@ -1,4 +1,4 @@
-// LINT_TAG BE931FE84429C4514588C6571F8D067B93E10C1D1741F9F827B25C8CAB74C9BF
+// LINT_TAG 100D65C73B585ADC525C5F7F907B877E052C1DCA0A40B12C2C135AA5C41EB163
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -228,14 +228,16 @@ class ChangeManagementController extends ComponentController {
                 case "documentManagementChangeRequest":
                     this.findFormLoaded.dmTemplateFindForm = true;
                     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                        openDmDocumentFindForm(this, null);
+                        openDmDocumentFindForm(this, null, {
+                            "useCase": "cmTypeSelect"
+                        });
                     }, 0);
                     break;
                 case "manufacturingPlanChangeRequest":
                     this.findFormLoaded.mfgPlanFindForm = true;
                     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                         openMfgPlanFindForm(this, {
-                            "planApprovalStatus": "APPROVED"
+                            "useCase": "cmTypeSelect"
                         });
                     }, 0);
                     break;
@@ -257,7 +259,7 @@ class ChangeManagementController extends ComponentController {
             let refDocObj = {
                 "refDocModuleCode": "DM",
                 "refDocSequence":   row.dmsn,
-                "refDocRevision":   row.revision
+                "refDocRevision":   row.docRev
             };
             this.initializeCmCreation(refDocObj);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG DD7B4D369E4D86AF4D051BF82DAC67850BD358257B371EDD77B48C679737AF3B
+// LINT_TAG 4BBAE4EF612BF80F0D3508008805C55CD67F2D2F23BBB329D018BA8A5661A477
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1030,7 +1030,7 @@ class dmProcessController extends ComponentController {
                         this.processDm(loginId);
                     });
                 } else {
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element("#warningMessDm").modal("show");
                 }
             } else {
