@@ -87,6 +87,17 @@
                     <div style="clear: both;"></div>
                 </fieldset>
             </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <fieldset class="scheduler-border tipitem" ng-show="vm.isFromUIConfiguration || (vm.confManagementView && vm.confManagementView.length > 0)" ui-sortable="vm.sortableOptionsconfManagementView" ng-model="vm.confManagementView">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CONFIGURATION_MANAGEMENT}}">{{vm.vari[0].CONFIGURATION_MANAGEMENT}}</legend>
+                    <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-if="element.isVisible" ng-repeat="element in vm.confManagementView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </fieldset>
+            </div>
             <div class="col-md-6">
                 <fieldset class="scheduler-border tipitem" ng-show="vm.isFromUIConfiguration || (vm.nonconfomView && vm.nonconfomView.length > 0)" ui-sortable="vm.sortableOptionsNonconformView" ng-model="vm.nonconfomView">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}">{{vm.vari[0].NONCONFORMANCE}}</legend>

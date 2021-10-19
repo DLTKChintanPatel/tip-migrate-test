@@ -228,14 +228,16 @@ class ChangeManagementController extends ComponentController {
                 case "documentManagementChangeRequest":
                     this.findFormLoaded.dmTemplateFindForm = true;
                     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                        openDmDocumentFindForm(this, null);
+                        openDmDocumentFindForm(this, null, {
+                            "useCase": this.enums.FIND_FORM_USE_CASES.CM_TYPE_SELECT
+                        });
                     }, 0);
                     break;
                 case "manufacturingPlanChangeRequest":
                     this.findFormLoaded.mfgPlanFindForm = true;
                     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                         openMfgPlanFindForm(this, {
-                            "planApprovalStatus": "APPROVED"
+                            "useCase": this.enums.FIND_FORM_USE_CASES.CM_TYPE_SELECT
                         });
                     }, 0);
                     break;
@@ -257,7 +259,7 @@ class ChangeManagementController extends ComponentController {
             let refDocObj = {
                 "refDocModuleCode": "DM",
                 "refDocSequence":   row.dmsn,
-                "refDocRevision":   row.revision
+                "refDocRevision":   row.docRev
             };
             this.initializeCmCreation(refDocObj);
         }
