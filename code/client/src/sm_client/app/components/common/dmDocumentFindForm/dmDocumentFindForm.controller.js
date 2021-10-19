@@ -1,4 +1,4 @@
-// LINT_TAG 9A8296D1F9AB8B62DB0D6360933C38F278BC8A1EEF2B80913DEE581125ECFCE5
+// LINT_TAG A712F2DA030825864504EDC507DE6BEE1D66BC1B60B27ED2FE2550F5D43A5917
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -160,7 +160,8 @@ class DmDocumentFindFormController extends ComponentController {
             "datePeriodicReviewFrom": this.findForm.datePeriodicReviewFrom ? this.dateToFrmtDate(this.findForm.datePeriodicReviewFrom) : null,
             "datePeriodicReviewTo":   this.findForm.datePeriodicReviewTo ? this.dateToFrmtDate(this.findForm.datePeriodicReviewTo) : null,
             "dateReleasedFrom":       this.findForm.dateReleasedFrom ? this.dateToFrmtDate(this.findForm.dateReleasedFrom) : null,
-            "dateReleasedTo":         this.findForm.dateReleasedTo ? this.dateToFrmtDate(this.findForm.dateReleasedTo) : null
+            "dateReleasedTo":         this.findForm.dateReleasedTo ? this.dateToFrmtDate(this.findForm.dateReleasedTo) : null,
+            "useCase":                this.additionalInfo.useCase
         };
 
         this.dataService.findDmDocumentList( params ).then( data => {
@@ -548,11 +549,12 @@ class DmDocumentFindFormController extends ComponentController {
     }
 }
 
-export function openDmDocumentFindForm ( pageScope, findFillInTemplates ) {
+export function openDmDocumentFindForm ( pageScope, findFillInTemplates, additionalInfo = {}) {
     angular.element('#dmDocumentFindFormModal').modal('show');
     dmTemp.findDmDocumentQuery = true;
     dmTemp.findDmDocumentQueryResult = false;
     dmTemp.findFillInTemplates = findFillInTemplates;
+    dmTemp.additionalInfo = additionalInfo;
     $log.info( "openDmDocumentFindForm" );
     parentScope = pageScope;
     dmTemp.setup();
