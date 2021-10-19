@@ -1,4 +1,4 @@
-// LINT_TAG 3822AA58E37CE738FA4CADF883F9F487A7AB8914FA9981154F6FFC633022EB6
+// LINT_TAG E3A82AEEE53DA4ECA89E8D1BAE49A74999FD9A64D402D343C4967284C44B9F56
 'use strict';
 
 import ComponentController from '../../../components.controller';
@@ -113,24 +113,17 @@ class ConsumableInventoryController extends ComponentController {
     deleteRecord() {
         this.messageDialogBoxService.show(this.getVariMessage("DELETE_REC_YES_NO"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.domain.currentSelectedRecord.rstatus = 'I';
-                let params = {
-                    "consumableInventory": this.domain.currentSelectedRecord,
-                    "businessUnit":        this.userData.businessUnit
-                };
-                this.consumableInventoryService.saveOrUpdateConsumableInventory(params).then(data => {
-                    if (data.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.removeFromGrid();
-                    }
-                });
+                this.deleteOrReactivateRecord("I");
             }
         });
     }
 
     reactivate() {
-        this.domain.currentSelectedRecord.rstatus = 'A';
+        this.deleteOrReactivateRecord("A");
+    }
+
+    deleteOrReactivateRecord(status) {
+        this.domain.currentSelectedRecord.rstatus = status;
         let params = {
             "consumableInventory": this.domain.currentSelectedRecord,
             "businessUnit":        this.userData.businessUnit

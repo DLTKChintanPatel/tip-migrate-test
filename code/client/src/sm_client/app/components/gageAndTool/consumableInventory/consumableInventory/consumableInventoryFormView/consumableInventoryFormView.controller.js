@@ -1,4 +1,4 @@
-// LINT_TAG D449AEF08E9A50EA7A24A3C26DDFF026DCC1DD58552FA50FC67DC8773B36C55D
+// LINT_TAG FD0F42B5F77F973C85F0FD1F95E11B3D994947500DE2EE0028B4B4FC60BAEC66
 'use strict';
 
 import ConsumableInventoryController from '../consumableInventory.controller';
@@ -157,6 +157,7 @@ class ConsumableInventoryFormViewController extends ConsumableInventoryControlle
     }
 
     loadComments() {
+        this.domain.comments = "";
         if (this.record) {
             let params = {
                 "moduleType":   "GT",
@@ -172,8 +173,6 @@ class ConsumableInventoryFormViewController extends ConsumableInventoryControlle
                         this.domain.comments = data.memoHtml;
                     }
                 });
-            } else {
-                this.domain.comments = "";
             }
         }
         this.domain.commentsUpdated = false;

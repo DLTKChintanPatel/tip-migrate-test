@@ -1,4 +1,4 @@
-// LINT_TAG DDFE07F8BA935CC242FD4032E418D57236FD1982618FCF47B873F002080E1CD2
+// LINT_TAG D1A95A76689FE0B88C95A75A63C3FD871DA4F25051CFC5E7C85DD247E5B5C7B4
 'use strict';
 
 import $log from 'hlog';
@@ -43,9 +43,6 @@ class ViewConsumableTransactionsListController extends ViewConsumableTransaction
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
         gridConfig.paging = {
             "pageSize": 8
         };

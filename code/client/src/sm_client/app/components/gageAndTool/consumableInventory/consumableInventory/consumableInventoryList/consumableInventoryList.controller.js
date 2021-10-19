@@ -1,4 +1,4 @@
-// LINT_TAG 512B081702E658DB1CD192E28689F0A1894A311B13F8E20CCA9FD884E8E71A3C
+// LINT_TAG 446012032E8227999DE31D6C47C03E110D1D0F11154AC30AEA3866E2D7D3ED02
 'use strict';
 
 import $log from 'hlog';
@@ -47,9 +47,6 @@ class ConsumableInventoryListController extends ConsumableInventoryController {
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
         gridConfig.paging = {
             "pageSize": 8
         };

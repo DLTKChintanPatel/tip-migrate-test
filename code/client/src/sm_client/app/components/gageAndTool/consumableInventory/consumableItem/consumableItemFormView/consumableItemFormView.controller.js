@@ -1,4 +1,4 @@
-// LINT_TAG 3FDB05E01D329A383714E0AB101A665457E7C2166401A4ABE7F7150B40BF1272
+// LINT_TAG 91A981BE6DE3272DCBF691692DFD9F4D8B1C2644EAEF782DA3F3CB34B7C99D56
 'use strict';
 
 import ConsumableItemController from '../consumableItem.controller';
@@ -52,6 +52,7 @@ class ConsumableItemFormViewController extends ConsumableItemController {
     manufacturerFindFormGridClickOK(rows) {
         if (rows) {
             this.record.manufacturer = rows[0].manufacturer;
+            this.valueChanged();
         }
     }
 
@@ -142,6 +143,7 @@ class ConsumableItemFormViewController extends ConsumableItemController {
     }
 
     loadComments() {
+        this.domain.comments = "";
         if (this.record) {
             let params = {
                 "moduleType":   "GT",
@@ -157,8 +159,6 @@ class ConsumableItemFormViewController extends ConsumableItemController {
                         this.domain.comments = data.memoHtml;
                     }
                 });
-            } else {
-                this.domain.comments = "";
             }
         }
         this.domain.commentsUpdated = false;
