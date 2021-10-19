@@ -1,4 +1,4 @@
-// LINT_TAG DA52E02FC882D02DC6F2C98248691AB3496FEBC1519F64B5CD5107613C0E5D00
+// LINT_TAG B89DAC00B008C677BAB5DABC990D1F08EB0FC03526DD9357FEF6B02A53A3E45C
 'use strict';
 
 import $log from 'hlog';
@@ -43,9 +43,9 @@ class CmTypeRelProcessReportController extends CmTypeController {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (!isNull(data.apqProcessReportList)) {   // Need to change when CM Process Report is done
-                    this.processReportList = data.apqProcessReportList.map(function(abc) {
-                        return abc.apqRptType;
+                if (!isNull(data.cmProcessReportList)) {
+                    this.processReportList = data.cmProcessReportList.map(function(abc) {
+                        return abc.cmRptType;
                     });
                 } else {
                     this.processReportList = [];
