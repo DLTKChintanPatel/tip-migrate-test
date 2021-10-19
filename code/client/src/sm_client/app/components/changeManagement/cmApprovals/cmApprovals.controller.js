@@ -1,4 +1,4 @@
-// LINT_TAG 646870BAD3FD4EE574F4225B2B23D7D4A0BC60F5E423BDFA1DDAD7BF3C0A01D7
+// LINT_TAG 8C3D0E52093BB2792E6AF2D633BCD9B150F1650A18842626F86C641D82E6CCE7
 'use strict';
 
 import $log from 'hlog';
@@ -49,6 +49,7 @@ class CmApprovalsController extends ChangeMangementController {
         this.cmApprovalsGridData = [];
         this.cmType = this.cmData ? this.cmData.cmType : null;
         this.isStatusViewOnly = !this.domain.userHasEditAccess || !this.cmRecord || this.cmRecord.cmStatus != "WA";
+        this.approvalGridFirstLoad = true;
         this.cmApprovalsGridConfig = this.getApprovalsGridConfig();
 
         if (this.cmRecord) {
@@ -421,7 +422,8 @@ class CmApprovalsController extends ChangeMangementController {
                 let dataGrid =  e.component;
                 if (dataGrid) {
                     let keys = dataGrid.getSelectedRowKeys();
-                    if (keys.length == 0) {
+                    if (keys.length == 0 || this.approvalGridFirstLoad) {
+                        this.approvalGridFirstLoad = false;
                         dataGrid.selectRowsByIndexes(0);
                         this.selectedRowData = dataGrid.getSelectedRowsData(0)[0];
                     }
