@@ -1,4 +1,4 @@
-// LINT_TAG EC98DBAA1A543B3E00CEE1E84F09B5B02894C5F82E925E0FE942593E3B499026
+// LINT_TAG 87D618B33288B64E5E4F3092CD361B7D9050F60C933FD5F7A6B31C3CDBB29027
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -261,7 +261,7 @@ public class TCMCodeMaintenanceService {
         TCMAllocationStatusResponseDTO response =  new TCMAllocationStatusResponseDTO();
         List<TCMAllocationStatus> changedRecords = new ArrayList<TCMAllocationStatus>();
 
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         TCMAllocationStatus existingAllocationStatus = TCMAllocationStatusDAO.findTCMAllocationStatus(request.getTitle(), businessUnitList);
         if (existingAllocationStatus != null) {
             if ("A".equals(existingAllocationStatus.getActive())) {

@@ -107,6 +107,7 @@ License: You must have a valid license purchased only from themeforest(the above
 				</div>
 				
 				<a class="signin-btn" href="#"  id="login" name="login">Sign In</a>
+				<a href="#" onclick="dmViewerClick()" id="DMViewer" name="DMViewer">DMViewer</a> 
 				<!-- <a class="forgot-link" href="#">Forgot your password? Click here to reset</a>-->
 			</div>
 		</div>
@@ -230,6 +231,10 @@ License: You must have a valid license purchased only from themeforest(the above
 					);
 				}
 			});
+			
+			function dmViewerClick() {
+				window.location.replace("index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery");
+			}
 		</script>
         <!-- END APP LEVEL JQUERY SCRIPTS -->
         <!-- END JAVASCRIPTS -->

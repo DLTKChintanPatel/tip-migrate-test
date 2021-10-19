@@ -1,4 +1,4 @@
-// LINT_TAG 41C6E4BDCA91033D426535EA645A5D4EAA8C81A57C6B8A548547C7D9806FE687
+// LINT_TAG 709E09868898307CC23571E4912D2230F2E471278E06CB8C6712ADEC66ADA7A8
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2518,6 +2518,20 @@ public class TraceableConfigurationListService {
         upperLevel.setIsConfigComplete("T");
         itemDAO.insertSnUpperLevel(upperLevel);
 
+        // Upper Level Data Segments
+        List<TraceableCustomData> upperLevelCustomData = customElementDAO.getTraceableConfigCustomData(
+                orgUpperLevelDTO.getUlsn(),
+                orgUpperLevelDTO.getUlRev(),
+                orgUpperLevelDTO.getBusinessUnit(),
+                null,
+                true
+        );
+        for (TraceableCustomData customData : upperLevelCustomData) {
+            customData.setTraceableCustomDataPk(0);
+            customData.setUlRev(upperLevel.getUlRev());
+            customElementDAO.saveOrUpdate(customData);
+        }
+
         //insert new llRecords
         List<LowerLevelResponseDTO> lowerLevelDTO = itemDAO.getSnLowerLevel(orgUpperLevel.getBusinessUnit(), orgUpperLevel.getUlsn(), orgUpperLevel.getUlRev(), businessUnits, null);
         for(LowerLevelResponseDTO lowerLevel1 : lowerLevelDTO) {
@@ -2531,6 +2545,21 @@ public class TraceableConfigurationListService {
             lowerRecord.setSnLowerLevelPk(0);
             lowerRecordExt.setSnLowerLevelPk(0);
             itemDAO.insertSnLowerLevel(lowerRecord);
+
+            // Lower Level Data Segments
+            List<TraceableCustomData> lowerLevelCustomData = customElementDAO.getTraceableConfigCustomData(
+                    lowerLevel1.getLlUlsn(),
+                    lowerLevel1.getUlRev(),
+                    lowerLevel1.getBusinessUnit(),
+                    null,
+                    false
+            );
+            for (TraceableCustomData customData : lowerLevelCustomData) {
+                customData.setTraceableCustomDataPk(0);
+                customData.setLlsn(lowerRecord.getLlsn());
+                customData.setUlRev(lowerRecord.getUlRev());
+                customElementDAO.saveOrUpdate(customData);
+            }
         }
 
         //return new tc
@@ -3764,7 +3793,7 @@ public class TraceableConfigurationListService {
             if(printableItem.getLeft().getLlPartRevision()!= null) {
                 entry.put("llPartRevision", printableItem.getLeft().getLlPartRevision());
             }
-            entry.put("llOrder", printableItem.getLeft().getPartNumber());
+            entry.put("llOrder", String.valueOf(printableItem.getLeft().getLlOrder()));
             if(printableItem.getLeft().getLlRefDesignator()!= null) {
                 entry.put("llRefDesignator", printableItem.getLeft().getLlRefDesignator());
             }
@@ -4676,7 +4705,7 @@ public class TraceableConfigurationListService {
                     List<TraceableCustomData> upperLevelCustomData = ulsnToCustomData.getOrDefault(upperLevel.getUlsn(), new ArrayList<>());
                     Map<Long, TraceableCustomData> customDataMap = ListUtils.listToMap(upperLevelCustomData, TraceableCustomData::getElementId);
                     for (Long elementId : request.getCustomElementIds()) {
-                        TraceableCustomData customData = customDataMap.get(elementId);
+                        TraceableCustomData customData = customDataMap.getOrDefault(elementId, new TraceableCustomData());
                         GUiRecordsToElements recToElem = recordsToElementsMap.get(customData.getElementId());
                         if (!isNull(recToElem) && "T".equals(recToElem.getIsRequired()) && (isNull(customData) ||
                                 (isNullorEmpty(customData.getTextValue()) && isNull(customData.getDateValue()) && isNull(customData.getNumberValue())))) {

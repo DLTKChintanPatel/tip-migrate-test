@@ -1,4 +1,4 @@
-// LINT_TAG AEF9EC02687F0195C81EFAB09322CD4F1B8CF406537E3F0762AC316C76467547
+// LINT_TAG 42547706CF10AB3F7D3D100D20F88C5EC17604471C2CEE78C3FFE015E565A1B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5304,8 +5304,6 @@ public class ShopFloorService {
             upperLevelWorkOrderPartNumber = snTransactionDetails.getUpperLevelWorkOrderPartNumber();
             lowerLevelPartNumber = snTransactionDetails.getLowerLevelPartNumber();
         }
-        List<String> buList = new ArrayList();
-        buList.add(businessUnit);
         GItemMasterExt itemExt = itemDAO.getItemMasterExt(lowerLevelPartNumber, businessUnit);
         if(itemExt != null && itemExt.getSendBuyerMatOverConsNotif().equals("T")) {
             GItemMaster partDetails = itemDAO.getItemMaster(upperLevelWorkOrderPartNumber,
@@ -5317,7 +5315,7 @@ public class ShopFloorService {
                     planner = accessControlDAO.getLoginId(acIdAssociation.getLoginid());
                 }
                 if(planner != null){
-                    List<ImSetup> imSetup = temperatureControlledMaterialDAO.getImSetupRevisionList(buList);
+                    List<ImSetup> imSetup = temperatureControlledMaterialDAO.getImSetupRevisionList(businessUnit);
                     if(imSetup != null && imSetup.size() > 0) {
                         String notificationTemplate = imSetup.get(0).getMatlOverConsNotifTemplate();
                         notificationTemplateService.sendEmailNotificationForTransactedComponent(partDetails, notificationTemplate,

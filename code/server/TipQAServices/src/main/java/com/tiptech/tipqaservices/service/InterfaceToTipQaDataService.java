@@ -1,4 +1,4 @@
-// LINT_TAG 181F9E91508B3EB8990C1DC790647225B06AE687CD4A42380C50A65FB1ED72FA
+// LINT_TAG 62DA742D9F1813781CFE3E48698B4CC62E7FED768D0529C40C950C2C8DD077A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7254,14 +7254,6 @@ public class InterfaceToTipQaDataService {
         }
         return response;
     }
-
-    private String getLoginIdForSAP(long id) {
-        String loginId = String.valueOf(id);
-        while(loginId.length() < 4) {
-            loginId = "0" + loginId;
-        }
-        return loginId;
-    }
     
     public Boolean isIntegratingActiveDirectory (AgentInfoDTO agentInfo) {
         return EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
@@ -7320,15 +7312,14 @@ public class InterfaceToTipQaDataService {
                     }
 
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
+                    if(newRecord) {
+                        tmPersonnel.setLoginid(loginIdLowercase);
+                        tmPersonnel.setPersonnelId(stgPersonnel.getPersonnelId());
+                    }
 
                     String[] defaultAuditPropToSkip = {"commentsTextString", "loginid"};
                     applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord, new HashMap<>(),
                             defaultAuditPropToSkip);
-                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && newRecord) {
-                        tmPersonnel.setLoginid(getLoginIdForSAP(stgPersonnel.getStgPersonnelId()));
-                    } else if(!agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())){
-                        tmPersonnel.setLoginid(loginIdLowercase);
-                    }
                     tmPersonnel.setRStatus("A");
                     if ("D".equals(stgPersonnel.getTransType())) {
                         tmPersonnel.setRStatus("I");
@@ -7432,21 +7423,20 @@ public class InterfaceToTipQaDataService {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Updating Login Record : " + getLoginIdRecordLog(loginIdLowercase, loginAliasLowercase, stgPersonnel.getPersonnelId()), logs);
                         AcIds acIds = acIdsDAO.getAcIds(agentInfo, logId, logs,
-                                loginIdLowercase);
+                                loginIdLowercase, loginAliasLowercase);
                         Boolean newRecord = Boolean.FALSE;
                         if (acIds == null) {
                             acIds = new AcIds();
                             acIds.setRStatus("A");
                             newRecord = Boolean.TRUE;
+                            acIds.setLoginid(loginIdLowercase);
+                            acIds.setPersonnelId(stgPersonnel.getPersonnelId());
+                            acIds.setLoginidAlias(stgPersonnel.getLoginidAlias());
                         }
-                        String[] defaultAuditPropToSkip = {"revision", "dateModified", "whoModified", "RStatus", "loginid"};
+                        String[] defaultAuditPropToSkip = {"revision", "dateModified", "whoModified", "RStatus", "loginid",
+                                "personnelId", "loginidAlias"};
                         applyOverwriteSettings(logId, agentInfo, stgPersonnel, acIds, newRecord, new HashMap<>(),
                                 defaultAuditPropToSkip);
-                        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && newRecord) {
-                            acIds.setLoginid(getLoginIdForSAP(stgPersonnel.getStgPersonnelId()));
-                        } else if(!agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())){
-                            acIds.setLoginid(loginIdLowercase);
-                        }
                         acIds.setFirstInitial(stgPersonnel.getMiddleInitial());
                         acIds.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         acIds.setDateModified(dateUtils.getCurrentUTCDate());
