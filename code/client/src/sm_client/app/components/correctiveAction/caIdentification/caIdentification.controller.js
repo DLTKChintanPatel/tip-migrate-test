@@ -1,4 +1,4 @@
-// LINT_TAG F64D120B4B185EDFACF6452C5C02DBEE49945AAEB5167498C37D3263B16D9257
+// LINT_TAG AE219B702299AED5DB99D20B7FB9D3FB652409B84BE9D4B49EE1F24941BE75BE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3347,6 +3347,14 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
             }
         };
+
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            if (e.data && this.conditionalModules.includes(e.data.modLinkFrom) && e.data.ismaster == "T") {
+                e.cancel = true;
+            }
+        };
+
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, index) => {
             superCustomizeColumns(columns, index);
@@ -3375,10 +3383,10 @@ class CaIdentificationController extends CorrectiveActionController {
                                     "onValueChanged": function(e) {
                                         cellInfo.setValue(e.value.toUpperCase());
                                         if (!self.caLinkedDocumentModified && !self.caLinkedDocumentSavedRow) {
-                                            self.caLinkedDocumentSavedRow = angular.copy(e.row.data);
+                                            self.caLinkedDocumentSavedRow = angular.copy(cellInfo.row.oldData);
                                         }
                                         self.caLinkedDocumentModified = true;
-                                        self.caLinkedDocumentModifiedRow = e.row.data;
+                                        self.caLinkedDocumentModifiedRow = cellInfo.row.data;
                                     },
                                 })
                                 .appendTo(cellElement);
