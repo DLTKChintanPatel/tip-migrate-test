@@ -1,4 +1,4 @@
-// LINT_TAG A2F5D57B92D7F7781DE0CE65FD5C0CF972B7873DA2DA787CF0A07E65DF143296
+// LINT_TAG E83CAE4A3E0BC3EAFFD2F69F1FAB459206C69BF49C3FFC4798D23E0DEC288F08
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -313,16 +313,13 @@ public class ChangeManagementDAO extends BaseDAO{
         deleteRecordFromCmTableForCmsnAndBu(session, "CM_CUSTOM_DATA", cmsn, businessUnit);
 
         //Delete from CM_SUBSCRIPTION_RELATION
-        //TODO: need to uncomment this when subscription relation is done with implementation
-//        deleteRecordFromCmTableForCmsnAndBu(session, "CM_SUBSCRIPTION_RELATION", cmsn, businessUnit);
+        deleteRecordFromCmTableForCmsnAndBu(session, "CM_SUBSCRIPTION_RELATION", cmsn, businessUnit);
 
         //Delete from CM_TASK_PLAN
-        //TODO: need to uncomment this when task plan is done with implementation
-//        deleteRecordFromCmTableForCmsnAndBu(session, "CM_TASK_PLAN", cmsn, businessUnit);
+        deleteRecordFromCmTableForCmsnAndBu(session, "CM_TASK_PLAN", cmsn, businessUnit);
 
         //Delete from CM_TASK_PLAN_HIST
-        //TODO: need to uncomment this when task plan is done with implementation
-//        deleteRecordFromCmTableForCmsnAndBu(session, "CM_TASK_PLAN_HIST", cmsn, businessUnit);
+        deleteRecordFromCmTableForCmsnAndBu(session, "CM_TASK_PLAN_HIST", cmsn, businessUnit);
     }
 
     private void deleteRecordFromCmTableForCmsnAndBu(Session session, String tableName, long cmsn, String businessUnit) {
