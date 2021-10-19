@@ -1,4 +1,4 @@
-// LINT_TAG 7F1E817AE92A63A18A17984A389B452592378F63E773E28902D811A8B82124AB
+// LINT_TAG F3888744F6ADB8B463C90536698121E416191D76941E582583196E2B32AA771
 package com.tiptech.tipqadatamodel.dto;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -47,6 +47,7 @@ public class EventSegmentRelDTO extends SnEventSegmentRel {
         setSegmentFormData((String) data[i++]);
         setSegmentStyleHours((String) data[i++]);
         setSegmentStyleUse((String) data[i++]);
+        setRevision(((Number) data[i++]).longValue());
     }
 
     public String getLabel() {

@@ -1,4 +1,4 @@
-// LINT_TAG F828EDF921EACCCF0E51C5EB8126F421BC28A9FF31304B8C0B4853F34CD0188F
+// LINT_TAG F1EF3E6F028A9CACECEEB4E254156AC722863816BFB03A6767D49F9EC87133C4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
@@ -259,7 +259,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
     StgPersonnel populateStgPersonnelFromActiveDir(Attributes userInfo, Map<String, String> activeDirToStgTableMap, AgentInfoDTO agentInfo, Map<String, String> securityGrpNameAndDnMap) throws Exception {
         StgPersonnel personnel = new StgPersonnel();
         personnel.setPersonnelId(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_ID")));
-        personnel.setLoginid(stgPersonnelDAO.generateLoginId(agentInfo.getBusinessUnit(), 7));
+        personnel.setLoginid(stgPersonnelDAO.generateLoginId(7));
         personnel.setLoginidAlias(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("LOGINID")));
         personnel.setFirstname(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("FIRSTNAME")));
         personnel.setMiddleInitial(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("MIDDLE_INITIAL")));

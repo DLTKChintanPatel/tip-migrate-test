@@ -1,10 +1,10 @@
-// LINT_TAG 258D79B8673D680556F675C0C614E23EA9F7B8D54E06D95F58DED9B9F4300698
+// LINT_TAG EFA59598BB247C9493DA5349C2E4BF215A7B6F7FDD925D09E32D42E42594F8FE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ZGlobalId;
 import org.hibernate.Criteria;
+import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.StatelessSession;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,16 +28,21 @@ public class ZGlobalIdDAO {
         Transaction tx = null;
         long id = 0;
         
-        StatelessSession session = sessionFactory.openStatelessSession();
+        Session session = sessionFactory.openSession();
 
         try {
             tx = session.beginTransaction();
             Criteria cr = session.createCriteria(ZGlobalId.class);
             cr.add(Restrictions.eq("name", name));
             ZGlobalId zGlobal = (ZGlobalId) cr.uniqueResult();
+            if(zGlobal == null) {
+                zGlobal = new ZGlobalId();
+                zGlobal.setName(name);
+                zGlobal.setNextId(1);
+            }
             id = zGlobal.getNextId();
             zGlobal.setNextId(id + increment);
-            session.update(zGlobal);
+            session.saveOrUpdate(zGlobal);
             tx.commit();
         } catch (Throwable e) {
             if(tx != null) {

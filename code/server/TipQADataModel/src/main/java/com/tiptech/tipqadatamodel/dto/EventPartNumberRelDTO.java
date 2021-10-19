@@ -1,4 +1,4 @@
-// LINT_TAG D2EBF62CE250AF0DAD722105D2D265F1CBF7222BF6E33907126227AFB6A5756A
+// LINT_TAG BEA689D3B9E0036A501F435108634EF25CA324031375297BB91390C59B5E2982
 package com.tiptech.tipqadatamodel.dto;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -44,6 +44,7 @@ public class EventPartNumberRelDTO extends SnEventPartNumberRel {
         setControlTypeUse((String) data[i++]);
         setLifeLimitHours((String) data[i++]);
         setLifeLimitUse((String) data[i++]);
+        setRevision(((Number) data[i++]).longValue());
     }
 
     public String getPartDesc() {

@@ -1,4 +1,4 @@
-// LINT_TAG 366B3BBC876BB99A8992FB56367A15CD119C2A121F8710AE2D5DB2EF0789F6CA
+// LINT_TAG C615179F464148433263A3D2674FFCF51096DF1E4F0358EB019C54DB53DCFE4C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -140,8 +140,7 @@ public class TemperatureControlledMaterialService {
 
     public ImSetupListResponseDTO getImSetupRevisionList(BaseRequestDTO req) {
         ImSetupListResponseDTO response = new ImSetupListResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        response.setImSetupList(temperatureControlledMaterialDAO.getImSetupRevisionList(buList));
+        response.setImSetupList(temperatureControlledMaterialDAO.getImSetupRevisionList(req.getBusinessUnit()));
         return response;
     }
 

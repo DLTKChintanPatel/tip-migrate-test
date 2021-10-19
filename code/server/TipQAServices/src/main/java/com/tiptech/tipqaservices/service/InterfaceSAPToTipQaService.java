@@ -1,4 +1,4 @@
-// LINT_TAG 74056BB85138446EBCAF41B3D77534BED5808DE4F5D3A8F9ADEA99872CE5CADC
+// LINT_TAG F715C7BD442356422916C8E1764402F9C1A60A729EB2AEB46EF0E7AF502DD49F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -287,6 +287,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         personnel.setLoginidAlias(personnelObject.get("Usrid").asText());
         personnel.setTmAcRecord(isNullorEmpty(personnel.getLoginidAlias()) ? "T" : "B");
         personnel.setHostLastModifiedDate(parseDateFromJSON(personnelObject.get("Aedtm").asText()));
+        personnel.setLoginid(stgPersonnelDAO.generateLoginId(7));
         return personnel;
     }
 
@@ -530,7 +531,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
             stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
 
-            processSubAgentPersonnelBum(personnelObject, logDTO);
+            processSubAgentPersonnelBum(personnelObject, stgPersonnel, logDTO);
 
             processSubAgentPersonnelBumJob(personnelObject, logDTO);
 
@@ -584,12 +585,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return response;
     }
 
-    private Boolean processSubAgentPersonnelBum(JsonNode personnelObject, InterfaceAgentLogDTO logDTO) throws Exception {
+    private Boolean processSubAgentPersonnelBum(JsonNode personnelObject, StgPersonnel stgPersonnel, InterfaceAgentLogDTO logDTO) throws Exception {
         Boolean response = true;
         try {
             StgPersonnelBum stgPersonnelBum = populatePersonnelBumFromJSON(personnelObject, logDTO.getAgentInfo());
             agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Personnel Bum ID: " + stgPersonnelBum.getPersonnelBumId());
+            stgPersonnelBum.setLoginid(stgPersonnel.getLoginid());
             response = stgPersonnelBumDAO.saveOrUpdatePersonnelBum(stgPersonnelBum, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentPersonnelBum", logDTO);

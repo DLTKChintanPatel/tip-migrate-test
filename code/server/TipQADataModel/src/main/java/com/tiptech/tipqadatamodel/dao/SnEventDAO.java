@@ -1,4 +1,4 @@
-// LINT_TAG E667B967DE02597E86EE1DB76C9B8611413825C5DC74E25E1B0B7BB8233652F9
+// LINT_TAG 1438097F2BEC92F297B204A6FC0BADB98C2F33C2A1BA24E00E544B8D25EE82AB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -12,8 +12,12 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projection;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -93,6 +97,17 @@ public class SnEventDAO extends BaseDAO{
         return events;
     }
 
+    public SnEventHist getEventAuditAtRevision(String eventType, String businessUnit, long revision) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnEventHist.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("eventType", eventType));
+        cr.add(Restrictions.eq("revision", revision));
+        cr.addOrder(Order.desc("revision"));
+        SnEventHist event = (SnEventHist) cr.uniqueResult();
+        return event;
+    }
+
     public void updateSaveEvent(SnEvent event, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -125,17 +140,26 @@ public class SnEventDAO extends BaseDAO{
 
     @Transactional
     public List<SnEventPartNumberRel> getActualEventPartNumberRelList(String businessUnit, String eventType, String rStatus) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "eventType", eventType));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        Session session = sessionFactory.getCurrentSession();
+
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnEventPartNumberRel.class);
+        Projection proj = Projections.max("revision");
+        maxRevisionQuery.add(Restrictions.eq("eventType", eventType));
+        maxRevisionQuery.add(Restrictions.le("businessUnit", businessUnit));
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(SnEventPartNumberRel.class);
+        cr.add(Restrictions.eq("eventType", eventType));
+        cr.add(Restrictions.le("businessUnit", businessUnit));
         if (!isNullorEmpty(rStatus)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+            cr.add(Restrictions.le("RStatus", rStatus));
         }
-        return queryList(SnEventPartNumberRel.class, conditions);
+        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        return cr.list();
     }
 
     @Transactional
-    public List<EventPartNumberRelDTO> getEventPartNumberRelList(String businessUnit, String eventType, String rStatus) {
+    public List<EventPartNumberRelDTO> getEventPartNumberRelList(String businessUnit, String eventType, String rStatus, Long revision) {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("SELECT \n");
@@ -151,7 +175,8 @@ public class SnEventDAO extends BaseDAO{
         sql.append("(SELECT CASE WHEN IH.CONTROL_TYPE = 'Hours' THEN 'T' ELSE 'F' END) AS CONTROL_TYPE_HOURS, \n");
         sql.append("(SELECT CASE WHEN IU.CONTROL_TYPE = 'Use' THEN 'T' ELSE 'F' END) AS CONTROL_TYPE_USE, \n");
         sql.append("(SELECT CASE WHEN IH.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END) AS LIFE_LIMIT_HOURS, \n");
-        sql.append("(SELECT CASE WHEN IU.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END) AS LIFE_LIMIT_USE \n");
+        sql.append("(SELECT CASE WHEN IU.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END) AS LIFE_LIMIT_USE, \n");
+        sql.append("R.REVISION \n");
 
         sql.append("FROM SN_EVENT_PART_NUMBER_REL R \n");
         sql.append("INNER JOIN G_ITEM_MASTER IM \n");
@@ -170,6 +195,16 @@ public class SnEventDAO extends BaseDAO{
             sql.append("AND R.R_STATUS = :rStatus \n");
         }
 
+        sql.append("AND (SELECT MAX(RM.REVISION) FROM SN_EVENT_PART_NUMBER_REL RM \n");
+        sql.append("     WHERE RM.EVENT_TYPE = :eventType \n");
+        sql.append("     AND RM.BUSINESS_UNIT = :businessUnit \n");
+
+        if (!isNull(revision)) {
+            sql.append("     AND RM.REVISION <= :revision \n");
+        }
+
+        sql.append("    ) = R.REVISION \n");
+
         Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -178,6 +213,10 @@ public class SnEventDAO extends BaseDAO{
 
         if(!isNullorEmpty(rStatus)) {
             query.setParameter("rStatus", rStatus);
+        }
+
+        if(!isNull(revision)) {
+            query.setParameter("revision", revision);
         }
 
         List<Object[]> objList = query.list();
@@ -191,17 +230,26 @@ public class SnEventDAO extends BaseDAO{
 
     @Transactional
     public List<SnEventSegmentRel> getActualEventSegmentRelList(String businessUnit, String eventType, String rStatus) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "eventType", eventType));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        Session session = sessionFactory.getCurrentSession();
+
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnEventSegmentRel.class);
+        Projection proj = Projections.max("revision");
+        maxRevisionQuery.add(Restrictions.eq("eventType", eventType));
+        maxRevisionQuery.add(Restrictions.le("businessUnit", businessUnit));
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(SnEventSegmentRel.class);
+        cr.add(Restrictions.eq("eventType", eventType));
+        cr.add(Restrictions.le("businessUnit", businessUnit));
         if (!isNullorEmpty(rStatus)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+            cr.add(Restrictions.le("RStatus", rStatus));
         }
-        return queryList(SnEventSegmentRel.class, conditions);
+        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        return cr.list();
     }
 
     @Transactional
-    public List<EventSegmentRelDTO> getEventSegmentRelList(String businessUnit, String eventType, String rStatus) {
+    public List<EventSegmentRelDTO> getEventSegmentRelList(String businessUnit, String eventType, String rStatus, Long revision) {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("SELECT \n");
@@ -219,7 +267,8 @@ public class SnEventDAO extends BaseDAO{
         sql.append("UE.SEGMENT_STYLE, \n");
         sql.append("UE.SEGMENT_STYLE_FORM_DATA, \n");
         sql.append("UE.SEGMENT_STYLE_HOURS, \n");
-        sql.append("UE.SEGMENT_STYLE_USE \n");
+        sql.append("UE.SEGMENT_STYLE_USE, \n");
+        sql.append("R.REVISION \n");
         sql.append("FROM SN_EVENT_SEGMENT_REL R \n");
         sql.append("INNER JOIN G_UI_ELEMENTS UE \n");
         sql.append("    ON R.ELEMENT_ID = UE.ELEMENT_ID AND R.ORIG_BUSINESS_UNIT = UE.BUSINESS_UNIT \n");
@@ -233,6 +282,16 @@ public class SnEventDAO extends BaseDAO{
             sql.append("AND R.R_STATUS = :rStatus \n");
         }
 
+        sql.append("AND (SELECT MAX(RM.REVISION) FROM SN_EVENT_SEGMENT_REL RM \n");
+        sql.append("     WHERE RM.EVENT_TYPE = :eventType \n");
+        sql.append("     AND RM.BUSINESS_UNIT = :businessUnit \n");
+
+        if (!isNull(revision)) {
+            sql.append("     AND RM.REVISION <= :revision \n");
+        }
+
+        sql.append("    ) = R.REVISION \n");
+
         Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -241,6 +300,10 @@ public class SnEventDAO extends BaseDAO{
 
         if(!isNullorEmpty(rStatus)) {
             query.setParameter("rStatus", rStatus);
+        }
+
+        if(!isNull(rStatus)) {
+            query.setParameter("revision", revision);
         }
 
         List<Object[]> objList = query.list();

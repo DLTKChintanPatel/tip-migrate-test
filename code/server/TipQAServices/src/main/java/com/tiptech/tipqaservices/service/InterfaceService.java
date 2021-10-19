@@ -1,4 +1,4 @@
-// LINT_TAG 9C9A04B26486B34D6CB12664418591570429FA6FFDF0BD8013A1A1B521375549
+// LINT_TAG 953A13FE7E76FC70B023230125F3068C838262CAC949D223135F66CED1051ECD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -362,7 +362,7 @@ public class InterfaceService {
         HttpStatus statusCode = null;
         boolean authenticationSuccess = false;
         try {
-            authenticationSuccess = restService.addAuthentication(request.getSessionTokenRequestUrl(), request.getUsername(), request.getPassword(), request.getSamlTokenRequestUrl(), request.getRedirectUrl());
+            authenticationSuccess = restService.addAuthentication(request.getAuthorizationType(), request.getSessionTokenRequestUrl(), request.getUsername(), request.getPassword(), request.getSamlTokenRequestUrl(), request.getRedirectUrl());
         } catch (HttpStatusCodeException ex) {
             response.setMessage(ex.getMessage());
         } catch (IOException ex) {

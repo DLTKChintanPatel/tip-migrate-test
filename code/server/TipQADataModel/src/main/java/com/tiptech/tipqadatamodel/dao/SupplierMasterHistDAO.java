@@ -1,4 +1,4 @@
-// LINT_TAG 88AB93BABD74C804A7197CA7872549D6B504858C45A1265696622206D5D0194
+// LINT_TAG 4FAFA7FFA9BFA474AB9C30DA3ECA17BBB944AA27A1240C4E34EEFB8242E0B3D0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorHist;
@@ -205,7 +205,7 @@ public class SupplierMasterHistDAO extends BaseDAO {
                 ));
         String extraSelects = " 0 as G_DM_VENDOR_REL_HIST_PK, 'A' as R_STATUS, 0 as SUPPLIER_REVISION";
         sql.append(" UNION ")
-                .append(DMDocumentDAO.getSQLForReleasesDocumentForPortal("BUSINESS_UNIT", extraSelects));
+                .append(DMDocumentDAO.getSQLForReleasesDocumentForPortal("BUSINESS_UNIT", extraSelects,false));
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("SUPPLIER", supplierNumber);
