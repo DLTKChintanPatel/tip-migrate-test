@@ -1,4 +1,4 @@
-// LINT_TAG 1979F3AB5BFB166828E8F109419D19CDC5511A89D5379C14281DD1A0919986CA
+// LINT_TAG F909110C52A6FCB9646525055ABEF608692CF5EC22047F2D3975118886F0C321
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -3169,12 +3169,11 @@ public class ManufacturingPlanService {
         SavePlanApprovalCommentsRequestDTO response = new SavePlanApprovalCommentsRequestDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null);
-        GOperation operation = operationDAO.getGOperationByPlanNumber(
-                    null,
+        GOperation operation = operationCodeService.getPlanSpecificOperation(
                     request.getOperationCode(),
                     request.getPlanNumber(),
                     request.getPlanRevision(),
-                    request.getBusinessUnit()
+                    businessUnitList
             );
         GOperationExt oldExt = operationDAO.getOperationCodeExtensionForPlanNumber(operation,null);
         if(oldExt != null) {

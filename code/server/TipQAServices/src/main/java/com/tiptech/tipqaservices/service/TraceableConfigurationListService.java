@@ -1,4 +1,4 @@
-// LINT_TAG D2A43A3D217CE7F250F101374E3607A388B8C6DC5E950C7759C0AB2086E7E6E3
+// LINT_TAG 709E09868898307CC23571E4912D2230F2E471278E06CB8C6712ADEC66ADA7A8
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -4705,7 +4705,7 @@ public class TraceableConfigurationListService {
                     List<TraceableCustomData> upperLevelCustomData = ulsnToCustomData.getOrDefault(upperLevel.getUlsn(), new ArrayList<>());
                     Map<Long, TraceableCustomData> customDataMap = ListUtils.listToMap(upperLevelCustomData, TraceableCustomData::getElementId);
                     for (Long elementId : request.getCustomElementIds()) {
-                        TraceableCustomData customData = customDataMap.get(elementId);
+                        TraceableCustomData customData = customDataMap.getOrDefault(elementId, new TraceableCustomData());
                         GUiRecordsToElements recToElem = recordsToElementsMap.get(customData.getElementId());
                         if (!isNull(recToElem) && "T".equals(recToElem.getIsRequired()) && (isNull(customData) ||
                                 (isNullorEmpty(customData.getTextValue()) && isNull(customData.getDateValue()) && isNull(customData.getNumberValue())))) {
