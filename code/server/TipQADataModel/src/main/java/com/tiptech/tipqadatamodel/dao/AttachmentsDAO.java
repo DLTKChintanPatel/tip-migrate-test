@@ -1,4 +1,4 @@
-// LINT_TAG 8C01F2CD6B887D2A8D41FA62D519010B91C7903B291553AFB8B0777D668FF15F
+// LINT_TAG 2EB71DB2961476806DF6871F81AD3D49161B6A12F7EC68B7FAEE4347C3377174
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -683,14 +683,23 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("d.PROGRAM_CODE, ");
         sql.append("dr.FILENAME rfn, ");
         sql.append("d.REVISION ");
-        sql.append("FROM DM_DOCUMENT d, DM_TYPE t, DM_RELEASED dr ");
-        sql.append("WHERE d.DM_STATUS = 'REL' ");
-        sql.append("  AND dr.DMSN = d.DMSN ");
-        sql.append("  AND dr.BUSINESS_UNIT = d.BUSINESS_UNIT ");
-        sql.append("  AND dr.DOC_REV = d.DOC_REV ");
-        sql.append("  AND t.DM_TYPE_CODE = d.DM_TYPE_CODE ");
-        sql.append("  AND t.BUSINESS_UNIT IN :businessUnits ");
-        sql.append("  AND d.DM_TYPE_CODE NOT IN ");
+        sql.append("FROM DM_DOCUMENT d \n");
+        sql.append(" JOIN DM_TYPE t\n");
+        sql.append(" ON t.DM_TYPE_CODE = d.DM_TYPE_CODE\n");
+        sql.append(" AND t.BUSINESS_UNIT IN :businessUnits\n");
+        if(req.getUseCase() != null && "cmTypeSelect".equals(req.getUseCase())) {
+            sql.append("LEFT ");
+        }
+        sql.append(" JOIN DM_RELEASED dr\n");
+        sql.append(" ON dr.DMSN = d.DMSN\n");
+        sql.append(" AND dr.BUSINESS_UNIT = d.BUSINESS_UNIT\n");
+        sql.append(" AND dr.DOC_REV = d.DOC_REV\n");
+        sql.append("WHERE  \n");
+        if(req.getUseCase() == null || !"cmTypeSelect".equals(req.getUseCase())) {
+            sql.append("d.DM_STATUS = 'REL'\n");
+            sql.append("AND ");
+        }
+        sql.append("   d.DM_TYPE_CODE NOT IN ");
         sql.append("      (SELECT DM_TYPE_CODE ");
         sql.append("       FROM G_SEC_TO_DM_TYPE ");
         sql.append("       WHERE SECURITY_GROUP IN ");
@@ -707,6 +716,15 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("        OR ((d.DOC_REVIEW_DATE IS NULL) AND (t.REQ_REVIEW_SCHEDULED = 'F')))");
         sql.append("  AND ((t.ALW_VIEW_SUPERSEDED_DOC <> 'P') OR (d.DOC_SUPERSEDED = 'F')) ");
         sql.append("  AND (d.BUSINESS_UNIT IN :businessUnits) ");
+        if(req.getUseCase() != null && "cmTypeSelect".equals(req.getUseCase())) {
+            sql.append(" AND d.DOC_REV NOT IN (\n");
+            sql.append(" SELECT DOC_REV\n");
+            sql.append(" FROM DM_DOCUMENT_HIST d2\n");
+            sql.append(" WHERE d.DMSN = d2.DMSN\n");
+            sql.append(" AND d.BUSINESS_UNIT = d2.BUSINESS_UNIT\n");
+            sql.append(" AND d2.REVISION = 1)\n");
+            sql.append(" AND d.CM_RECORD_PK IS NULL\n");
+        }
         if(req.getDmsn() != null) {
             sql.append("  AND (D.DMSN = :dmsn) ");
         }

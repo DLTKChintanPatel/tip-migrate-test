@@ -1,8 +1,10 @@
-// LINT_TAG B67E1ED71390A68DF8D506DD70486416A30490A093115C180A2782CD08B5186C
+// LINT_TAG F2E18137832D1A2FE6DCFA12378A0F958A27DC3CB77366251977D2252D5B07D2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.GPlanningApprovalTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteOperationStepsDAO;
@@ -22,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -34,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
 import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
+import com.tiptech.tipqadatamodel.domain.GPlanningApprovalType;
 import com.tiptech.tipqadatamodel.domain.GPlanningType;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
@@ -296,6 +300,12 @@ public class ManufacturingPlanService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private GPlanningApprovalTypeDAO gPlanningApprovalTypeDAO;
+
+    @Autowired
+    private ChangeManagementDAO changeManagementDAO;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -1509,6 +1519,7 @@ public class ManufacturingPlanService {
             latestPlan.setgManufacturingPlanPk(0);
             latestPlan.setChangeCommentsMtsn(0);
             latestPlan.setChangeCommentsAttachmentGrp(0);
+            latestPlan.setCmRecordPk(null);
             
             GManufacturingPlanAudit audit = new GManufacturingPlanAudit();
             saveObjectList.add(latestPlan);
@@ -1731,9 +1742,17 @@ public class ManufacturingPlanService {
         ManufacturingPlanListResponseDTO response = new ManufacturingPlanListResponseDTO();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(req.getBusinessUnit());
-        response.setManufacturingPlanList(manufacturingPlanDAO.getManufacturingPlans(req.getPlanNumber(), req.getPlanRevision(),
-                req.getPartNumber(), req.getPartRevision(), req.getMrbRevision(), req.getAlternate(), req.getPlanningApprovalType(), req.getrStatus(), businessUnitList,  req.getPlanApprovalStatus()));
+        boolean fetchLatestRevision = decideWhetherToFetchLatestRevision(req.getUseCase());
+        boolean ignoreFirstPlanRevision = req.getUseCase() != null && "cmTypeSelect".equals(req.getUseCase());
+        List<GManufacturingPlan> mfgPlanList = manufacturingPlanDAO.getManufacturingPlans(req.getPlanNumber(), req.getPlanRevision(), req.getPartNumber(), req.getPartRevision(), req.getMrbRevision(),
+                req.getAlternate(), req.getPlanningApprovalType(), req.getrStatus(), businessUnitList,  req.getPlanApprovalStatus(), fetchLatestRevision, ignoreFirstPlanRevision);
+        response.setManufacturingPlanList(mfgPlanList);
         return response;
+    }
+
+    private boolean decideWhetherToFetchLatestRevision(String useCase) {
+        //Currently, only cmTypeSelect demands for latest revision, conditions need to be updated if any other use case demands the same
+        return useCase != null && "cmTypeSelect".equals(useCase);
     }
     
     public ManufacturingPlanQueryListResponseDTO getManufacturingPlanQueryList(QueryRequestDTO request) throws Throwable {
@@ -3273,7 +3292,7 @@ public class ManufacturingPlanService {
             session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(3000);
-            
+
             String responseMessage = null;
 
             GManufacturingPlan gManufactoringPlanResponse
@@ -3283,7 +3302,14 @@ public class ManufacturingPlanService {
                     businessUnitList,
                     null,
                     session);
-            
+
+            String associatedCmValidationMessage = validateManufacturingPlanForAssociatedCompletedCm(gManufactoringPlanResponse);
+            if(associatedCmValidationMessage != null) {
+                session.close();
+                response.setMessage(associatedCmValidationMessage);
+                return response;
+            }
+
             gManufactoringPlanResponse.setWhoModified(userInfo.getLoginId());
             revision = String.valueOf(gManufactoringPlanResponse.getAuditRevision() + 1);
             gPlanAppr.setApprovedBy(gManufactoringPlanResponse.getWhoModified());
@@ -3474,6 +3500,22 @@ public class ManufacturingPlanService {
         sortPlanApprovals(sortReqDto); 
         return response;
     }
+
+    private String validateManufacturingPlanForAssociatedCompletedCm(GManufacturingPlan mfgPlan) {
+        GPlanningApprovalType planningApprovalType = gPlanningApprovalTypeDAO.getGPlanningApprovalType(mfgPlan.getPlanningApprovalType(), mfgPlan.getBusinessUnit());
+        if("T".equals(planningApprovalType.getRequireCompleteCm()) && mfgPlan.getPlanRevision() > 1) {
+            String message = "THE_MANUFACTURING_PLAN_CANNOT_BE_MOVED_TO_APPROVAL_STATUS_WAITING_AT_THIS_TIME_AS_ASSOCIATED_CM_IS_NOT_COMPLETE";
+            if(mfgPlan.getCmRecordPk() != null) {
+                CmRecord cmRecord = changeManagementDAO.getCmRecordByCmRecordPk(mfgPlan.getCmRecordPk());
+                if("CLS".equals(cmRecord.getCmStatus())) {
+                    return null;
+                }
+            }
+            return message;
+        }
+        return null;
+    }
+
     
     public void updateSnInstructionsDataSegments(SnSpecInstructions inst, SnSpecInstructions origInst) throws Throwable{
         EnableCustomDataCaptureRequestDTO dataCapture = new EnableCustomDataCaptureRequestDTO(inst.getSnSpecInstructionsPk(), inst.getSpecInstRev(), "SNS", "specificInstructions", true, inst.getWhoModified(), inst.getBusinessUnit());
