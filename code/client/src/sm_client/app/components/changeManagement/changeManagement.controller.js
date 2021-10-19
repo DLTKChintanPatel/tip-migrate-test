@@ -1,4 +1,4 @@
-// LINT_TAG BE931FE84429C4514588C6571F8D067B93E10C1D1741F9F827B25C8CAB74C9BF
+// LINT_TAG 6D089AA14D20AF8BCF981DAD17A2FB4ED3A68927C8C0B3228EB9870FCC394E9B
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -80,19 +80,19 @@ class ChangeManagementController extends ComponentController {
     }
 
     allowPrev() {
-        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentCmRecordIndex > 0 );
+        return ( this.domain.currentGridResults && !this.isEditingRecord() && !this.domain.processingGridDataEdited && this.domain.currentCmRecordIndex > 0 );
     }
 
     allowNext() {
-        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentCmRecordIndex < ( this.domain.currentGridResults.length - 1 ) );
+        return ( this.domain.currentGridResults && !this.isEditingRecord() && !this.domain.processingGridDataEdited && this.domain.currentCmRecordIndex < ( this.domain.currentGridResults.length - 1 ) );
     }
 
     canCreateCmRecord() {
-        return !this.isEditingRecord() && this.domain.userHasEditAccess && lodash.get(this, "domain.cmPwadmin.allowDocumentCreation", "F") == "T";
+        return !this.isEditingRecord() && !this.domain.processingGridDataEdited && this.domain.userHasEditAccess && lodash.get(this, "domain.cmPwadmin.allowDocumentCreation", "F") == "T";
     }
 
     canDeleteCmRecord() {
-        return !this.isEditingRecord() && !this.isScreenReadOnly();
+        return !this.isEditingRecord() && !this.domain.processingGridDataEdited && !this.isScreenReadOnly();
     }
 
     canProcessCmRecord() {
