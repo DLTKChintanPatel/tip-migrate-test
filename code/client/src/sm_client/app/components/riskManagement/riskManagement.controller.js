@@ -1,4 +1,4 @@
-// LINT_TAG D04181E4C7407707AC42B3E4E74E5F9FE3BFF1D319A7E4CD711C7B1F46783C70
+// LINT_TAG 13516F245A352654AB68678F4CA8651BBB1F184A418F0264033BA329308A24A0
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -632,6 +632,7 @@ class RiskManagementController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.updateRskType(this);
                 }
             }
         }
@@ -685,6 +686,8 @@ class RiskManagementController extends ComponentController {
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
             this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -1000,7 +1003,7 @@ class RiskManagementController extends ComponentController {
             if (rskData.isRskViewOnly) {
                 this.makeScreenViewOnly();
             }
-            this.scope.$broadcast( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED );
+            // this.scope.$broadcast( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED );
         } else {
             this.setRskDataInScreen(this.getEmptyRskData());
         }
@@ -1672,7 +1675,7 @@ class RiskManagementController extends ComponentController {
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.rskData) {
-                    let message = this.vari[0].RSK_REASSIGNED_TO + " " + data.rskData.rskRecord.rskWhoResp;
+                    let message = this.getVariMessage('RSK_REASSIGNED_TO') + " " + data.rskData.rskRecord.rskWhoResp;
                     this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.domain.setRskData(data.rskData);
                     this.domain.setSelectedListRow(data.rskData.rskRecord);

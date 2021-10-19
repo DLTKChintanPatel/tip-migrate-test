@@ -1,4 +1,4 @@
-// LINT_TAG 5444A266A03F662D8B258337D2100AA6460D5D3039C834961A9480F71ECFC103
+// LINT_TAG 9F991C8ADE6CE5C7E78D9A3CC0A9DCC7C8BD8BB77867FAA11829984C992CDC44
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -844,15 +844,9 @@ class SmGeneralController extends SupplierMasterController {
                             this.domain.setSupplierReadOnly(false);
                             let dataSegmentsToSave = this.createCustomElemenetDataDto();
                             if (dataSegmentsToSave && dataSegmentsToSave.length > 0) {
-                                if (this.domain.currentSiteCode || !this.activateBySiteCode) {
-                                    this.saveCustomElementsData(this.smRecord).then(() => {
-                                        this.stepsToPerformAfterCustomDataHandled();
-                                    });
-                                } else {
-                                    this.warningMessage = this.vari[0].CUSTOM_DATA_NOT_SAVED_FOR_SITE_CODE_MANAGED_SUPPLIER_WITH_MISSING_SITE_CODE;
-                                    this.performClickOk = this.navToAddressTab;
-                                    angular.element('#warningMess').modal('show');
-                                }
+                                this.saveCustomElementsData(this.smRecord, true).then(() => {
+                                    this.stepsToPerformAfterCustomDataHandled();
+                                });
                             } else {
                                 this.stepsToPerformAfterCustomDataHandled();
                             }
@@ -1063,7 +1057,7 @@ class SmGeneralController extends SupplierMasterController {
                 if (this.isFromSupplierCategoryUIConfig) {
                     this.uiConfigSetup();
                 }
-                this.loadCustomElementsData(this.smRecord);
+                this.loadCustomElementsData(this.smRecord, true);
                 this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             });
@@ -1519,6 +1513,7 @@ class SmGeneralController extends SupplierMasterController {
 
     clickAdd() {
         $log.info('clickAdd');
+        this.domain.dataEdited = true;
         this.clearFields();
         this.loadUILayout();
         this.smRecord.isSmUpdating = "F";

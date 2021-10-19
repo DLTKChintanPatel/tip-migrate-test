@@ -1,4 +1,4 @@
-// LINT_TAG 4EA58830EBFD12FCBE9416746D4280F11CD5F2B6CD21D59C0F528F219E973887
+// LINT_TAG 8C2880C1EBDFB574B9B1D57D77AB2C036FA19D563579ACEEB4FD28A97DE9B8B8
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -360,7 +360,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 }
             }
         };
-        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
             this.sortableOptionsCHDrawer = {
                 "disabled": true
             };
@@ -1254,6 +1254,13 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
         ];
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
+            this.disableValidationIcons(this.generalView);
+            this.disableValidationIcons(this.productInfoView);
+            this.disableValidationIcons(this.productCommentView);
+            this.disableValidationIcons(this.problemDescriptionView);
+            this.disableValidationIcons(this.complaintView);
+        } 
     }
 
     handleChProductComplaintPartNumberBarcode () {
@@ -1467,31 +1474,32 @@ class ChProductComplaintController extends ComplaintHandlingController {
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType( scope ) {
         let self = scope;
-        self.chType.forceLotQty = self.lookUpUIElementById.lineQty.forceRequired ? 'T' : 'F';
-        self.chType.reqDeviceType = self.lookUpUIElementById.deviceType.forceRequired ? 'T' : 'F';
-        self.chType.reqModelNumber = self.lookUpUIElementById.productModelNum.forceRequired ? 'T' : 'F';
-        self.chType.reqLotCode = self.lookUpUIElementById.lotNumber.forceRequired ? 'T' : 'F';
-        self.chType.reqRmaNumber = self.lookUpUIElementById.returnAuthNumber.forceRequired ? 'T' : 'F';
-        self.chType.reqCustQarNumber = self.lookUpUIElementById.customerQarNumber.forceRequired ? 'T' : 'F';
-        self.chType.reqValue = self.lookUpUIElementById.value.forceRequired ? 'T' : 'F';
-        self.chType.reqEventDescription = self.lookUpUIElementById.eventProblemDescription.forceRequired ? 'P' : 'M';
-        self.chType.locationValidate = self.lookUpUIElementById.locateCode.validationType;
-        self.chType.contractValidate = self.lookUpUIElementById.contract.validationType;
-        self.chType.projectValidate = self.lookUpUIElementById.project.validationType;
-        self.chType.woValidate = self.lookUpUIElementById.workOrder.validationType;
-        self.chType.pnValidate = self.lookUpUIElementById.partNumber.validationType;
-        self.chType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
-        self.chType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
-        self.chType.manSiteValidate = self.lookUpUIElementById.manufactureSite.validationType;
-        self.chType.programValidate = self.lookUpUIElementById.programCode.validationType;
+        if (self.chTypeDomain && !self.chTypeDomain.isScreenReadOnly) {
+            self.chType.forceLotQty = self.lookUpUIElementById.lineQty.forceRequired ? 'T' : 'F';
+            self.chType.reqDeviceType = self.lookUpUIElementById.deviceType.forceRequired ? 'T' : 'F';
+            self.chType.reqModelNumber = self.lookUpUIElementById.productModelNum.forceRequired ? 'T' : 'F';
+            self.chType.reqLotCode = self.lookUpUIElementById.lotNumber.forceRequired ? 'T' : 'F';
+            self.chType.reqRmaNumber = self.lookUpUIElementById.returnAuthNumber.forceRequired ? 'T' : 'F';
+            self.chType.reqCustQarNumber = self.lookUpUIElementById.customerQarNumber.forceRequired ? 'T' : 'F';
+            self.chType.reqValue = self.lookUpUIElementById.value.forceRequired ? 'T' : 'F';
+            self.chType.reqEventDescription = self.lookUpUIElementById.eventProblemDescription.forceRequired ? 'P' : 'M';
+            self.chType.locationValidate = self.lookUpUIElementById.locateCode.validationType;
+            self.chType.contractValidate = self.lookUpUIElementById.contract.validationType;
+            self.chType.projectValidate = self.lookUpUIElementById.project.validationType;
+            self.chType.woValidate = self.lookUpUIElementById.workOrder.validationType;
+            self.chType.pnValidate = self.lookUpUIElementById.partNumber.validationType;
+            self.chType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
+            self.chType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
+            self.chType.manSiteValidate = self.lookUpUIElementById.manufactureSite.validationType;
+            self.chType.programValidate = self.lookUpUIElementById.programCode.validationType;
 
-        self.chType.complaintValidate = self.lookUpUIElementById.complaintCode.validationType;
-        self.chType.environmentCodeValidate = self.lookUpUIElementById.environment.validationType;
-        self.chType.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
-        self.chType.productSubGroupValidate = self.lookUpUIElementById.productSubGroup.validationType;
+            self.chType.complaintValidate = self.lookUpUIElementById.complaintCode.validationType;
+            self.chType.environmentCodeValidate = self.lookUpUIElementById.environment.validationType;
+            self.chType.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
+            self.chType.productSubGroupValidate = self.lookUpUIElementById.productSubGroup.validationType;
 
-        self.chTypeDomain.recordEdited = true;
-
+            self.chTypeDomain.recordEdited = true;
+        }
         // self.chType.forceDefectQty = self.lookUpUIElementById.defectQty.forceRequired? "T" : "F";
         // self.chType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
         // self.chType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked? "T" : "F";

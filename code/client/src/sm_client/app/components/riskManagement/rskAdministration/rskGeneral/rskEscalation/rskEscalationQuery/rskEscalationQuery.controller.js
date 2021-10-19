@@ -1,4 +1,4 @@
-// LINT_TAG 6DA3E385F36787F73F4DF848B5279C6EF026CB86B143625F7F335F00ED96C663
+// LINT_TAG 4703C7B3893440BB5DC8F9239EEF67243134A105D39D233BCE715D6E6EBDE3B7
 'use strict';
 import $log from 'hlog';
 import rskEscalationController from '../rskEscalation.controller';
@@ -9,7 +9,7 @@ class rskEscalationQueryController extends rskEscalationController {
         this.rskEscalationQueryService = rskEscalationQueryService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.queryData = [];
-        this.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
+        this.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         var self = this;

@@ -56,6 +56,21 @@
         </div>
     </div>
 
+    <div style="clear:both;">
+        <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+            <p>{{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.domain.headerInfo.cmsn}}</span></p>
+            <p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.domain.headerInfo.revision}}</span></p>
+            <p>{{vm.vari[0].REVISION_LETTER}}: <span class="blue-text">{{vm.domain.headerInfo.cmRev}}</span></p>
+            <p>{{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.domain.headerInfo.cmStatus}}</span></p>
+            <p>{{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.domain.headerInfo.whoModified}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy()"></i></p>
+            <p>{{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.dateToFrmtDateDetailedCorrectHours(vm.domain.headerInfo.dateModified)}}</span></p>
+            <p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.domain.headerInfo.cmWhoResp}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo()"></i></p>
+            <p>{{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.domain.headerInfo.cmSupplier}}</span></p>
+            <p>{{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.domain.headerInfo.siteCode}}</span></p>
+            <p>{{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.domain.headerInfo.businessUnit}}</span></p>
+        </div>
+    </div>
+
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="cmList" role="presentation" ui-sref-active="active" style="max-width:7em">
@@ -136,15 +151,15 @@
     </div>
 </div>
 
-<!-- Warning Model -->
-<!-- <div class="modal" id="documentReversalMess" tabindex="-1" role="dialog" data-backdrop="static">
+<!-- Process Reverse Warning Modal -->
+<div class="modal" id="documentReversalMess" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.vari[0].DOCUMENT_REVERSALS}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
-                <div class="row">{{vm.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', vm.vari[0].ADV_PRODUCT_QUALITY_RECORD).replace('%2%', vm.documentReversalCmStatus)}}</div>
+                <div class="row">{{vm.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', vm.vari[0].CHANGE_MANAGEMENT_RECORD).replace('%2%', vm.documentReversalCmStatus)}}</div>
                 <div class="row" ng-show="vm.documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
                     <div class="row">{{vm.vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
@@ -160,10 +175,10 @@
             </div>
         </div>
     </div>
-</div> -->
+</div>
 
 <!-- Audit Trail modal -->
-<!-- <div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -208,7 +223,7 @@
             </div>
         </div>
     </div>
-</div> -->
+</div>
 
 <!-- CM Process Print -->
 <!-- <div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">

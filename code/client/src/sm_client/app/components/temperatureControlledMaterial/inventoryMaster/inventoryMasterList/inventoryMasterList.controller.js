@@ -1,4 +1,4 @@
-// LINT_TAG 9711A5331B3FCB24EDC9F71103F58C26CFB57ED13A4C14EBA0E7FFA0B6F2FC1E
+// LINT_TAG B4F770D6834D96067FC731C08F257802E4224B6769111089F080BD6F66E24ED6
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -11,7 +11,7 @@ import {
 } from './../../../grid/grid.controller';
 
 import { setupConditionFormat, openConditionFormat, formatGridRows } from './../../../common/conditionFormat/conditionFormat.controller';
-
+import moment from 'moment';
 class InventoryMasterListController extends InventoryMasterController {
     constructor(inventoryMasterListService, dataService, $state, inventoryMasterDomain, inventoryMasterService, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
         super('inventoryMasterList', dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService);
@@ -65,6 +65,17 @@ class InventoryMasterListController extends InventoryMasterController {
         });
 
         this.loadAttachmentSettings();
+        this.getCurrentDate();
+    }
+
+    getCurrentDate() {
+        this.dataService.getCurrentDBTime().then(data => {
+            if (data.message) {
+                this.currentDate = new Date();
+            } else {
+                this.currentDate = moment(data.data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
+            }
+        });
     }
 
     loadAttachmentSettings() {
@@ -551,7 +562,7 @@ class InventoryMasterListController extends InventoryMasterController {
         getterMap[conditionalFormatMap.partNumber.columnValue] = (data) => data.partNumber;
         getterMap[conditionalFormatMap.shelfLifeExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.shelfLifeExpirationDate);
 
-        formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap, this);
+        formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap);
     }
 }
 

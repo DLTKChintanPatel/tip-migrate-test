@@ -1,4 +1,4 @@
-// LINT_TAG 3FF4027B3B7EFD8DD6B9E363480B682F8F94FC58DD94BB91F69DE9DEC97B06D6
+// LINT_TAG F64D120B4B185EDFACF6452C5C02DBEE49945AAEB5167498C37D3263B16D9257
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2492,7 +2492,7 @@ class CaIdentificationController extends CorrectiveActionController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateCaType(scope) {
         let self = scope;
-        if (self.userData.isWebAdmin) {
+        if (self.userData.isWebAdmin && self.caTypeDomain && !self.caTypeDomain.isScreenReadOnly) {
             self.updateCustomElementsValidations(self);
             self.caType.contractValidate = self.lookUpUIElementById.caContract.validationType;
             self.caType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;

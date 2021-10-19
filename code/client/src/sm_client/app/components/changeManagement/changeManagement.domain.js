@@ -1,4 +1,4 @@
-// LINT_TAG 95B1331EFF5193DE4383BD8AC61676E11E63C9096BFD73F8FA13E1E7FAD0101
+// LINT_TAG 4F886666A146DED7CB316BEDB3AFB294E3005D51947EF4C95DD5D3972AF3C33D
 'use strict';
 import $log from 'hlog';
 
@@ -32,10 +32,19 @@ class ChangeManagementDomain {
                 "Header":         "changemanagement",
                 "List":           "cmList",
                 "Identification": "cmIdentification",
-                "Approvals":      "cmApproval"
+                "Approvals":      "cmApproval",
+                "Closure":        "cmClosure"
             },
             "ModuleShortName":         "CM",
-            "CustomDataSegmentModule": "CM"
+            "CustomDataSegmentModule": "CM",
+            "cmStyles":                {
+                "documentManagementChangeRequest":     "DOCUMENT_MANAGEMENT_CHANGE_REQUEST",
+                "engineeringChangeRequest":            "ENGINEERING_CHANGE_REQUEST",
+                "manufacturingOrQualityChangeRequest": "MANUFACTUING_OR_QUALITY_CHANGE_REQUEST",
+                "manufacturingPlanChangeRequest":      "MANUFACTURING_PLAN_CHANGE_REQUEST",
+                "standardChangeRequest":               "STANDARD_CHANGE_REQUEST",
+                "supplierChangeRequest":               "SUPPLIER_CHANGE_REQUEST"
+            }
         };
         this.clear ();
     }

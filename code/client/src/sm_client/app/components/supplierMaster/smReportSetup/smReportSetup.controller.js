@@ -1,4 +1,4 @@
-// LINT_TAG 7BEF8B6EAF5AD0624B09626B68052720B0A41200BEA2AE6C0143C2A361EC4EF6
+// LINT_TAG D3319717C2D00A11D49DAE740BBA25F915107547C4E525A42549E0E05DD3ACB2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -741,7 +741,7 @@ class SmReportSetupController extends SupplierMasterController {
                         self.warningMessage = self.getVariMessage(message);
                         angular.element('#warningMess').modal('show');
                     } else {
-                        this.saveCustomElementsData(data.data.smRecord).then(() => {
+                        this.saveCustomElementsData(data.data.smRecord, false).then(() => {
                             self.smRecord = data.data.smRecord;
                             self.updateOrCreate();
                             self.eraseRedBorders();
@@ -936,7 +936,7 @@ class SmReportSetupController extends SupplierMasterController {
                     this.setScreenViewOnly();
                     this.uiConfigSetup();
                 } else {
-                    this.loadCustomElementsData(this.smRecord);
+                    this.loadCustomElementsData(this.smRecord, false);
                 }
                 this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();

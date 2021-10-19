@@ -1,4 +1,4 @@
-// LINT_TAG 64DBC88B800D12874EC77A6130CD0A397320792334B81A1C680D990D678A318D
+// LINT_TAG 56D8E58939D77DA977DC62F3D1AEDDDAFDD5CF4A76D9672296DC34D3B5687F95
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -89,9 +89,9 @@ class CmTypeController extends ComponentController {
 
     createNewCmType() {
         this.domain.newRecord = true;
-        this.dataModified();
         this.domain.currentSelectedRecord = this.getNewCmType();
         this.navigateToActivationTab();
+        this.dataModified();
     }
 
     navigateToActivationTab() {
@@ -408,10 +408,8 @@ class CmTypeController extends ComponentController {
         let notificationTabList = [ 'cmNotification', 'cmEscalation' ];
         let relationTabList = [ 'cmTypeRelApprovalGroup', 'cmTypeRelCaType', 'cmTypeRelProcessReport', 'cmTypeRelTaskPlanTemplate' ];
         let cmTypeTabListWithoutListAndUiConfigTab = [ 'cmTypeActivation', 'cmIntegration', 'cmValidation', 'cmVoidRevisionReassignment', 'cmTypeComments' ];
-        if (notificationTabList.indexOf(this.name) != -1) {
+        if (notificationTabList.indexOf(this.name) != -1 || relationTabList.indexOf(this.name) != -1 || this.name == "cmTypeUiConfig") {
             shouldPreventStateChange = this.domain.recordEdited;
-        } else if (relationTabList.indexOf(this.name) != -1) {
-            shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (cmTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
             let allowedState = [ 'app.cmtype.cmtypeactivation', 'app.cmtype.cmintegration.cmintegrationintegration', 'app.cmtype.cmintegration.cmmoduleintegration', 'app.cmtype.cmvalidation', 'app.cmtype.cmvoidrevisionreassignment', 'app.cmtype.cmtypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);

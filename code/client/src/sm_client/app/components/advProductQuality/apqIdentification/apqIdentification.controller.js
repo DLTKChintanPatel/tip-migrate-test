@@ -1,4 +1,4 @@
-// LINT_TAG A275C79157E1090BAAD5D932DDB0D1B575534F2607F42BEDC7D0BBD7EB5F37F9
+// LINT_TAG FC1A6E09E752A9840B9EBE74C029BF27B5BAAA3ACD9646B987A0FA37044A6F7D
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -213,7 +213,7 @@ class ApqIdentificationController extends AdvProductQualityController {
 
     updateApqType(scope) {
         let self = scope;
-        if (self.isWebAdminAndFromUiConfig()) {
+        if (self.isWebAdminAndFromUiConfig() && self.apqTypeDomain && !self.apqTypeDomain.isScreenReadOnly) {
             self.updateCustomElementsValidations(self);
             self.apqTypeDomain.recordEdited = true;
             self.apqTypeDomain.saveDataDisable = false;
@@ -360,7 +360,7 @@ class ApqIdentificationController extends AdvProductQualityController {
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties('criticalView');
         this.sortableOptionsPartView = this.getSortableOptionsProperties('partView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
             this.disableSortableOptions();
         }
     }
@@ -1545,7 +1545,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
-        if (this.isViewOnlyUIConfig()) {
+        if (this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);

@@ -1,4 +1,4 @@
-// LINT_TAG F05EDD8AEEDAAACA9ACE5CB61878FABAA827EDDA925026E2BA7E8EC295E4CBA
+// LINT_TAG 45BFB1582EB45510726304C0014E29995A4285CC99DD432EB5933B8B804BED87
 'use strict';
 
 import $log from 'hlog';
@@ -61,11 +61,9 @@ class MDCategoryCodeController extends ComponentController {
     }
 
     updateRecord(record, newStatus, deleteOrReactivate) {
-        record.appliesToCa = record.appliesToCa != null ? (record.appliesToCa ? "T" : "F") : "F";
-        record.appliesToApq = record.appliesToApq != null ? (record.appliesToApq ? "T" : "F") : "F";
-        record.appliesToFme = record.appliesToFme != null ? (record.appliesToFme ? "T" : "F") : "F";
-        record.appliesToRsk = record.appliesToRsk != null ? (record.appliesToRsk ? "T" : "F") : "F";
         record.RStatus = newStatus;
+        this.convertBooleanParamsToString(record, this.domain.booleanFields);
+
         let params = {
             "gCategory":    angular.copy(record),
             "businessUnit": this.userData.businessUnit
@@ -81,6 +79,12 @@ class MDCategoryCodeController extends ComponentController {
                     this.updateList(data.gCategory);
                 }
             }
+        });
+    }
+
+    convertBooleanParamsToString(record, booleanFields) {
+        booleanFields.forEach(dataField => {
+            record[dataField] = record[dataField] != null ? (record[dataField] ? "T" : "F") : "F";
         });
     }
 

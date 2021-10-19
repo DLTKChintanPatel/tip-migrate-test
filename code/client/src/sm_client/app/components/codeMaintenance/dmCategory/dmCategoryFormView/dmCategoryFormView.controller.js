@@ -1,4 +1,4 @@
-// LINT_TAG 78EEB74142DE2BF56C771A7AE0403E1DCC8B6F49FAED3CE7889FB37D9C13C3D9
+// LINT_TAG 25E56D2DB1B411EFE5890683428E8AC3AEAB4787AA67D9D780EA0D9AC199B6A5
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -68,6 +68,7 @@ class DMCategoryFormViewController extends DMCategoryController {
         }
         $scope.$on('DM_CATEGORY_RECORD_CHANGED', function (event, arg) {
             self.setFormBrowseMode();
+            self.setApprovalsBrowseModeBtnState();
         });
 
         //EDIT MODE/NEW MODE
@@ -382,7 +383,9 @@ class DMCategoryFormViewController extends DMCategoryController {
                         } else {
                             container.append(`${""} `);
                         }
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        if (self.domain.currentSelectedRecord && self.domain.currentSelectedRecord.businessUnit && self.domain.currentSelectedRecord.businessUnit == self.userData.businessUnit ) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
@@ -394,11 +397,13 @@ class DMCategoryFormViewController extends DMCategoryController {
                                     self.gridValueChanged('approvalGroup', e.value);
                                 }
                             });
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right" 
+                        if (self.domain.currentSelectedRecord && self.domain.currentSelectedRecord.businessUnit && self.domain.currentSelectedRecord.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right" 
                             style="position: relative;pointer-events: auto;cursor: pointer;margin-top: -20px; width: 20.57px; height: 0px; padding-right: 6px" ng-click="vm.openFindForm(${options.rowIndex})">`;
-                        template += `</i>`;
-                        cellElement.append(self.$compile(template)(self.scope));
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
                     };
                 }
             });
@@ -500,7 +505,7 @@ class DMCategoryFormViewController extends DMCategoryController {
             self.selectRow(e.data);
 
             //On double click enable, editing, check if its eligible to edit
-            if (self.isReadOnly()) {
+            if (self.isReadOnly(self.domain.currentSelectedRecord)) {
                 return;
             }
 
@@ -736,7 +741,7 @@ class DMCategoryFormViewController extends DMCategoryController {
             "Prev":   true,
             "Next":   true,
             "Last":   true,
-            "New":    this.isReadOnly(),
+            "New":    this.isReadOnly(this.domain.currentSelectedRecord),
             "Delete": true,
             "Accept": true,
             "Cancel": true
@@ -783,11 +788,11 @@ class DMCategoryFormViewController extends DMCategoryController {
                 "Next":  index == (this.visibleItems.length - 1),
                 "Last":  index == (this.visibleItems.length - 1),
 
-                "New": this.isReadOnly(),
+                "New": this.isReadOnly(this.domain.currentSelectedRecord),
 
                 "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
-                    || this.isReadOnly(this.currentSelectedRecord),
+                    || this.isReadOnly(this.domain.currentSelectedRecord),
 
                 "Accept": true,
                 "Cancel": true
@@ -799,11 +804,11 @@ class DMCategoryFormViewController extends DMCategoryController {
                 "Next":  true,
                 "Last":  true,
 
-                "New": this.isReadOnly(),
+                "New": this.isReadOnly(this.domain.currentSelectedRecord),
 
                 "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
-                    || this.isReadOnly(this.currentSelectedRecord),
+                    || this.isReadOnly(this.domain.currentSelectedRecord),
                 "Accept": true,
                 "Cancel": true
             };

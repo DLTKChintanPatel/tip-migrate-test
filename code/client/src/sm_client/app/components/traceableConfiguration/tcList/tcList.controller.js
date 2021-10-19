@@ -1,4 +1,4 @@
-// LINT_TAG 70AE2411B77A84C76CBA4AA929256EC7B1EBF62A2BDB396F3D3B634499E86108
+// LINT_TAG A39E29C09D53A7388D4486D51A300401857B81B89861ED20A66A55F58859F633
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -102,7 +102,7 @@ class TcListController extends TraceableConfigurationController {
 
         if (this.domain.externalDomain) {
             this.getTcList();
-        } else if (this.domain.tcList && !this.domain.listRefreshForDetail) {
+        } else if (this.domain.tcList.length && !this.domain.listRefreshForDetail) {
             this.queryArg.autoLoad = false;
             this.traceableConfigList = this.domain.tcList;
         } else if (this.domain.lastQuery) {

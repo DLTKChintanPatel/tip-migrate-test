@@ -1,4 +1,4 @@
-// LINT_TAG 2FD890D5D0B8346CEC86F7F0632D010B1E6A66CC5E316DB0CAE5B4E41687F471
+// LINT_TAG AFB0F096F0BAF53D377A8B3636C199017296C7B2CEFBDBDF8EDEA7BDA61778C6
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -628,6 +628,7 @@ class AdvProductQualityController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.updateApqType(this);
                 }
             }
         }
@@ -1747,6 +1748,14 @@ class AdvProductQualityController extends ComponentController {
         }
 
         return deferred.promise;
+    }
+
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            dataGrid.pageIndex(pageIndex);
+        }
     }
 }
 

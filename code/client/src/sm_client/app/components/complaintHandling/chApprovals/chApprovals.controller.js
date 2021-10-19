@@ -1,4 +1,4 @@
-// LINT_TAG 921EDC2E10CED12FFC99FC95A67CF38ABC1435518CB5137985895CBD9522E794
+// LINT_TAG A13CC69FB13930E264C04230DAB4DF0535F8DDA7932B7E1C446A82958F95BC8A
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -268,6 +268,7 @@ class ChApprovalsController extends ComplaintHandlingController {
                 } else {
                     this.chApprovalsGridData = data.approvalsResponseDTO;
                     this.getCurruntRevision( this.chApprovalsGridData );
+                    this.domain.setProcessEnabled(!this.isStatusViewOnly && this.checkAllApproved());
                 }
             } );
     }
@@ -343,22 +344,8 @@ class ChApprovalsController extends ComplaintHandlingController {
     }
 
     process ( canAutoProcess ) {
-        if (canAutoProcess) {
-            let approvedList = [];
-            for ( let i = 0; i < this.chApprovalsGridData.length; i++ ) {
-                if (this.chApprovalsGridData[i].revision == this.chRecord.chRev) {
-                    approvedList.push( this.chApprovalsGridData[i].datetimeAppr );
-                }
-            }
-            let count = 0;
-            for ( let j = 0; j < approvedList.length; j++ ) {
-                if ( approvedList[j] == null ) {
-                    count = count + 1;
-                }
-            }
-            if ( count == 0 && approvedList.length > 0) { //approvedList should have atleast one item
-                this.processToNextChStatus();
-            }
+        if (canAutoProcess && this.checkAllApproved()) {
+            this.processToNextChStatus();
         }
     }
 
@@ -960,6 +947,11 @@ class ChApprovalsController extends ComplaintHandlingController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    checkAllApproved() {
+        return this.chApprovalsGridData.every(record =>
+            !(record.revision == this.chRecord.chRev && this.isNullOrEmpty(record.datetimeAppr)));
     }
 }
 export default ChApprovalsController;

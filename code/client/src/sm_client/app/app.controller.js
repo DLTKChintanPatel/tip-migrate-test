@@ -1,4 +1,4 @@
-// LINT_TAG 71AB43FD4F5048090D07A02B764867D5787A392903C6FC5FEDF126CBA2605C08
+// LINT_TAG 11F9BB4D4CEF18075E77BF56FC170738540CD68877ECFC26184841E2523C0446
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -38,7 +38,7 @@ class AppController extends ComponentController {
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
         context = this;
-        this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SN", "SPC", "SM", "TM", "TCM", "RSK" ];
+        this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SN", "SPC", "SM", "TM", "TCM", "RSK", "CM" ];
         this.selectedModule = this.module[0];
         this.getFavoriteTreeView = function (selectedModule) {
             console.log("selectedModule", selectedModule);
@@ -96,6 +96,9 @@ class AppController extends ComponentController {
                     break;
                 case 'TCM':
                     self.dmTreeGridList = self.favorite.tcmMenu;
+                    break;
+                case 'CM':
+                    self.dmTreeGridList = self.favorite.cmMenu;
                     break;
                 default:
                     self.dmTreeGridList = [];
@@ -232,15 +235,17 @@ class AppController extends ComponentController {
                 }
             }
         });
-
         this.waitForUserData = () => {
-            if (typeof (this.dataService.getUser()) == 'object') {
+            if (typeof (this.dataService.getUser()) == 'object' || this.dataService.getUser() === null) {
                 //variable exists, do what you want
-                this.userData = this.dataService.getUser().getUserData();
+                this.userData = this.dataService.getUser() ? this.dataService.getUser().getUserData() : null;
                 this.vari = this.dataService.returnLanguage();
 
                 if (!this.vari) {
                     this.initLanguage($timeout);
+                }
+                if (!this.userData) {
+                    return;
                 }
                 this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
                 this.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
@@ -318,8 +323,10 @@ class AppController extends ComponentController {
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.disableGT = true;
             self.loadGtAllAccessItem = true;
-            self.getUserFavorites();
-            self.updateAssetTypeStockRoom();
+            if (self.dataService.getUser()) {
+                self.getUserFavorites();
+                self.updateAssetTypeStockRoom();
+            }
         });
 
         $scope.$on('UPDATE_LANG', function (event, arg) {
@@ -1662,6 +1669,9 @@ class AppController extends ComponentController {
     }
 
     getUserFavorites() {
+        if (!this.dataService.getUser()) {
+            return;
+        }
         let loginId = this.dataService.getUser().getUserData().loginId;
         let params = {
             "loginId": loginId
@@ -1794,7 +1804,7 @@ class AppController extends ComponentController {
     getDefaultFavoriteMenu() {
         this.favorite.acMenu = this.favorite.amMenu = this.favorite.caMenu = this.favorite.chMenu = this.favorite.dmMenu = this.favorite.fmeMenu = this.favorite.gtMenu =
             this.favorite.ipMenu = this.favorite.ncMenu = this.favorite.riMenu = this.favorite.rskMenu = this.favorite.smMenu = this.favorite.snMenu =
-            this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.tcmMenu = this.favorite.mdMenu = this.favorite.apqMenu = [];
+            this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.tcmMenu = this.favorite.mdMenu = this.favorite.apqMenu = this.favorite.cmMenu = [];
         if (this.vari) {
             this.favorite.acMenu = this.getACMenu();
             this.favorite.amMenu = this.getAMMenu();
@@ -1814,6 +1824,7 @@ class AppController extends ComponentController {
             this.favorite.mdMenu = this.getMDMenu();
             this.favorite.apqMenu = this.getAPQMenu();
             this.favorite.tcmMenu = this.getTCMMenu();
+            this.favorite.cmMenu = this.getCMMenu();
         }
     }
 
@@ -5572,7 +5583,7 @@ class AppController extends ComponentController {
                                         "url":        "app.codemaintenance.workcenter.workcenterquery",
                                         "parentName": "app.codemaintenance.workcenter",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
-                                    }                                   
+                                    }
                                 ]
                             }
                         ]
@@ -6019,14 +6030,14 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
-                                    // {
-                                    //     "isVisible":  true,
-                                    //     "name":       lang.CATEGORY_CODE,
-                                    //     "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
-                                    //     "parentName": "app.codemaintenance.mdcategorycode",
-                                    //     "accessType": this.userData && this.userData.menuAccessMap.MDfrmGCategoryCode953 ? this.userData.menuAccessMap.MDfrmGCategoryCode953.accessType : "N",
-                                    //     "module":     "CM"
-                                    // },
+                                    {
+                                        "isVisible":  true,
+                                        "name":       lang.CATEGORY_CODE,
+                                        "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
+                                        "parentName": "app.codemaintenance.mdcategorycode",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGCategoryCode953 ? this.userData.menuAccessMap.MDfrmGCategoryCode953.accessType : "N",
+                                        "module":     "CM"
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmChangeClassification1133'),
                                         "name":       lang.CHANGE_CLASSIFICATION,
@@ -6056,13 +6067,13 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.GENERAL,
                                 "li":   [
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('CMfrmCmEscalation1134'),
-                                    //     "name":       lang.ESCALATION,
-                                    //     "url":        "app.apqescalation.apqescalationquery",
-                                    //     "parentName": "app.apqescalation",
-                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmEscalation1134 ? this.userData.menuAccessMap.CMfrmCmEscalation1134.accessType : "N"
-                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmEscalation1134'),
+                                        "name":       lang.ESCALATION,
+                                        "url":        "app.cmescalation.cmescalationquery",
+                                        "parentName": "app.cmescalation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmEscalation1134 ? this.userData.menuAccessMap.CMfrmCmEscalation1134.accessType : "N"
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmCmTaskPlanTemplate1134'),
                                         "name":       lang.TASK_PLAN_TEMPLATE,
@@ -6071,13 +6082,13 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmTaskPlanTemplate1134 ? this.userData.menuAccessMap.CMfrmCmTaskPlanTemplate1134.accessType : "N",
                                         "module":     "CM"
                                     },
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('CMfrmVoidCm1134'),
-                                    //     "name":       lang.VOID_CM,
-                                    //     "url":        "app.apqvoid.apqvoidquery",
-                                    //     "parentName": "app.apqvoid",
-                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmVoidCm1134 ? this.userData.menuAccessMap.CMfrmVoidCm1134.accessType : "N"
-                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmVoidCm1134'),
+                                        "name":       lang.VOID_CM,
+                                        "url":        "app.cmvoid.cmvoidquery",
+                                        "parentName": "app.cmvoid",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmVoidCm1134 ? this.userData.menuAccessMap.CMfrmVoidCm1134.accessType : "N"
+                                    },
 
                                 ]
                             },
@@ -6091,13 +6102,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.cmtype",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmType1135 ? this.userData.menuAccessMap.CMfrmCmType1135.accessType : "N"
                                     },
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('CMfrmCmProcessReportType1135'),
-                                    //     "name":       lang.CM_PROCESS_REPORT_TYPE,
-                                    //     "url":        "app.apqprocessreporttype.apqprocessreporttypelist",
-                                    //     "parentName": "app.apqprocessreporttype",
-                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcessReportType1135 ? this.userData.menuAccessMap.CMfrmCmProcessReportType1135.accessType : "N"
-                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmProcessReportType1135'),
+                                        "name":       lang.CM_PROCESS_REPORT_TYPE,
+                                        "url":        "app.cmprocessreporttype.cmprocessreporttypelist",
+                                        "parentName": "app.cmprocessreporttype",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcessReportType1135 ? this.userData.menuAccessMap.CMfrmCmProcessReportType1135.accessType : "N"
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmCmNotificationTemplate1135'),
                                         "name":       lang.NOTIFICATION_TEMPLATE,
@@ -6400,13 +6411,13 @@ class AppController extends ComponentController {
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getRiskManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
-            if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
-                modList = modList.filter(row => row.appliesToRsk === "T");
-                this.openedModules.push("RSK");
-            } else {
-                modList = [];
-            }
+        // } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getRiskManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        //     if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
+        //         modList = modList.filter(row => row.appliesToRsk === "T");
+        //         this.openedModules.push("RSK");
+        //     } else {
+        //         modList = [];
+        //     }
         } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getShopFloorExecution(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "SFE")).length == 0) {
                 modList = modList.filter(row => row.appliesToSfe === "T");
@@ -6467,6 +6478,13 @@ class AppController extends ComponentController {
             if ((this.openedModules.filter(row => row === "TM")).length == 0) {
                 modList = modList.filter(row => row.appliesToTm === "T");
                 this.openedModules.push("TM");
+            } else {
+                modList = [];
+            }
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getChangeManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "CM")).length == 0) {
+                modList = modList.filter(row => row.gMotdExt.appliesToCm === "T");
+                this.openedModules.push("CM");
             } else {
                 modList = [];
             }
@@ -6556,6 +6574,14 @@ class AppController extends ComponentController {
         } else if (this.sfePreventCheckFrom == "changeBu") {
             this.changeBU();
         }
+    }
+
+    loginButtonClick() {
+        window.location.replace("login.html");
+    }
+
+    openApplicationHelp() {
+        window.open('../mchelp/helpDoc/WHP/Default.htm', '_blank');
     }
 }
 
