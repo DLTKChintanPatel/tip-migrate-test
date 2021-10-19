@@ -1,4 +1,4 @@
-// LINT_TAG 100D65C73B585ADC525C5F7F907B877E052C1DCA0A40B12C2C135AA5C41EB163
+// LINT_TAG AAC9D28D1227BF13EF34873782BBFF459F3F3381C93C218166D6B00728D3FDD9
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -229,7 +229,7 @@ class ChangeManagementController extends ComponentController {
                     this.findFormLoaded.dmTemplateFindForm = true;
                     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                         openDmDocumentFindForm(this, null, {
-                            "useCase": "cmTypeSelect"
+                            "useCase": this.enums.FIND_FORM_USE_CASES.CM_TYPE_SELECT
                         });
                     }, 0);
                     break;
@@ -237,7 +237,7 @@ class ChangeManagementController extends ComponentController {
                     this.findFormLoaded.mfgPlanFindForm = true;
                     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                         openMfgPlanFindForm(this, {
-                            "useCase": "cmTypeSelect"
+                            "useCase": this.enums.FIND_FORM_USE_CASES.CM_TYPE_SELECT
                         });
                     }, 0);
                     break;
