@@ -1,4 +1,4 @@
-// LINT_TAG 8187A374779117E3A782B3ACBC6F5C6363469DE0B8231D6E13C51AF1DEB5F1AE
+// LINT_TAG 83F58D424FEFC9E042FC794F2D4ADC81F1F96C05D502774CA902591C1FA8AA4F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dao.CmProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.domain.CmAppr;
 import com.tiptech.tipqadatamodel.domain.CmEngChngReqRelDTO;
 import com.tiptech.tipqadatamodel.domain.CmProcessReport;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
@@ -182,7 +183,7 @@ public class ChangeManagementReportService extends BaseDAO {
         List <DataSegmentForReportDTO> identificationDataSegmentList = new ArrayList<>();
         ArrayList<CmProcessingReportDTO> cmProcessingData = new ArrayList<>();
         List<String> approvalAttachments = new ArrayList<>();
-//        List<ApqAppr> approvalRows = new ArrayList<>();
+        List<CmAppr> approvalRows = new ArrayList<>();
         List<String> approvalComments = new ArrayList<>();
 //        ArrayList<ApqClosureReportDTO> apqClosureData = new ArrayList<>();
 //        ArrayList<ApqAging> apqHistoryData = new ArrayList<>();
@@ -200,6 +201,10 @@ public class ChangeManagementReportService extends BaseDAO {
         //CM Processing Data
         fillProcessingData(cmProcessingData, cmRecord, cmTypeHist.getCmTypePk(), "engineeringChangeRequest".equals(cmTypeHist.getCmStyle()), attachmentList);
         JRBeanCollectionDataSource cmProcessingDataSource = new JRBeanCollectionDataSource(cmProcessingData);
+
+        //CM Approval
+        fillApprovalData(approvalRows, cmRecord, "T".equals(cmProcessReportType.getShowBlankApproval()), approvalComments, approvalAttachments, attachmentList);
+        JRBeanCollectionDataSource cmApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
 
         Map parameters = new HashMap();
         parameters.put("companyLogo", reportService.getCompanyLogo());
@@ -243,9 +248,7 @@ public class ChangeManagementReportService extends BaseDAO {
         parameters.put("headerDataSource", headerContents);
         parameters.put("cmIdentificationDataSource", cmIdentificationDataSource);
         parameters.put("cmProcessingDataSource", cmProcessingDataSource);
-
-//        parameters.put("apqApprovalsDataSource", apqApprovalDataSource);
-        parameters.put("cmApprovalsDataSource", new JRBeanCollectionDataSource(null));
+        parameters.put("cmApprovalsDataSource", cmApprovalDataSource);
         parameters.put("cmApprovalComments", approvalComments.size() > 0 ? approvalComments.get(0) : null);
         parameters.put("cmApprovalAttachments", approvalAttachments);
 
@@ -319,6 +322,28 @@ public class ChangeManagementReportService extends BaseDAO {
             headerContent.setCreatedBy(cmRecord.getCmInspector() + "  " + accessControlDAO.getLoginIdFullName(cmRecord.getCmInspector()));
         }
         headerContentDataSource.add(headerContent);
+    }
+
+    private void fillApprovalData(List<CmAppr> approvalRows, CmRecord cmRecord, boolean showBlankApproval,
+                                  List<String> approvalCommentDataSource, List<String> attachmentNames, List<Long> attachments) throws SQLException, Exception {
+        approvalRows.addAll(changeManagementDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit()));
+        for (CmAppr item : approvalRows) {
+            timeZoneConvertService.convertTimeZoneForCmAppr(item);
+        }
+
+        if (showBlankApproval && approvalRows.isEmpty()) {
+            approvalRows.add(new CmAppr());
+        }
+
+        String approvalComment = getTextForCmReport(cmRecord.getApprovalMtsn(), cmRecord.getBusinessUnit(), true);
+        if (!isNullorEmpty(approvalComment)) {
+            approvalCommentDataSource.add(approvalComment);
+        }
+
+        if (cmRecord.getAttachGrpAppr() > 0) {
+            attachments.add(cmRecord.getAttachGrpAppr());
+            attachmentNames.addAll(reportService.getAttachmentFileNameList(cmRecord.getAttachGrpAppr(), cmRecord.getBusinessUnit(), "A","CM"));
+        }
     }
 
     private List<DataSegmentForReportDTO> getCustomDataForCmScreen(long cmTypePk, long typeRev, String screenName, long cmSn,

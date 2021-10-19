@@ -1,4 +1,4 @@
-// LINT_TAG 6F17ED7B10CE8C97644F415CF0ED515C8961BFB5478A44E51CF70C8C50CB8020
+// LINT_TAG 8348A125782404F2889B4A70245EAD9A110C7F105492F4FC12F6B0ED086E2809
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
 import com.tiptech.tipqadatamodel.domain.ChCustomData;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
+import com.tiptech.tipqadatamodel.domain.CmAppr;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
@@ -447,6 +448,12 @@ public class TimeZoneConvertService {
     public void convertTimeZoneForCmTypeHist(CmTypeHist record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"dateModified"};
+        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+    }
+
+    public void convertTimeZoneForCmAppr(CmAppr record) throws Exception {
+        String targetTimeZone = getBusinessUnitTimeZoneID();
+        String [] fields = {"datetimeAppr"};
         convertToBuTimeZoneForObject(record, fields, targetTimeZone);
     }
 }

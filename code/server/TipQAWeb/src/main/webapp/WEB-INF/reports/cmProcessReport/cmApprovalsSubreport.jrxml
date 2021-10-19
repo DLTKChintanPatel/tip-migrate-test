@@ -5,8 +5,8 @@
 	<property name="ireport.zoom" value="2.143588810000004"/>
 	<property name="ireport.x" value="390"/>
 	<property name="ireport.y" value="0"/>
-	<parameter name="apqApprovalComments" class="java.lang.String"/>
-	<parameter name="apqApprovalAttachments" class="java.util.List"/>
+	<parameter name="cmApprovalComments" class="java.lang.String"/>
+	<parameter name="cmApprovalAttachments" class="java.util.List"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -82,15 +82,14 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 			</line>
-			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#A1A1A1" uuid="08722087-635b-4acb-b0a3-ea11b7f52c07">
+			<textField textAdjust="ScaleFont">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="16" backcolor="#A1A1A1" uuid="85ba4ade-2031-4aa3-b0a1-203720d958dd">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				<textElement textAlignment="Center" markup="none">
+					<font size="12" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["APQ Approvals"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["CM Approvals"]]></textFieldExpression>
 			</textField>
 		</band>
 	</columnHeader>
@@ -138,7 +137,7 @@
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="026612a4-2e48-4fbc-af99-c18900b11291">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($P{apqApprovalComments} != null || $P{apqApprovalComments} != "")]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($P{cmApprovalComments} != null || $P{cmApprovalComments} != "")]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA["Approval Comments"]]></textFieldExpression>
 			</textField>
@@ -148,7 +147,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement markup="html"/>
-				<textFieldExpression><![CDATA[$P{apqApprovalComments}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{cmApprovalComments}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="30" width="555" height="15" backcolor="#F0F0F0" uuid="e1a451ce-2af8-4eb4-b4ef-df731f031bf7">
@@ -160,7 +159,7 @@
 				<reportElement positionType="Float" x="1" y="45" width="554" height="20" uuid="25a344df-761f-4756-bce7-818d55b38ed1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{apqApprovalAttachments})]]></dataSourceExpression>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{cmApprovalAttachments})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["TextFieldListSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
