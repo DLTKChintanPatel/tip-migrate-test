@@ -1,4 +1,4 @@
-// LINT_TAG 36E6222F0402363F1D08C385A9A1E2696E767A36535064A9DEDD851568FD32D2
+// LINT_TAG 47E82E9B395DFAB7B3AB8A09C4E8AC2D455F6235F7FDBD3FB9443771AAF7DCEF
 'use strict';
 import ImSetupController from '../imSetup.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
@@ -16,6 +16,7 @@ class CommentsController extends ImSetupController {
         this.hasSavedAttachmentBars = false;
 
         let self = this;
+        this.memoLoading = false;
         this.setCommentsAttachSettings();
         this.loadMemoText(this.domain.currentSelectedRecord.commentsMtsn);
 
@@ -77,8 +78,11 @@ class CommentsController extends ImSetupController {
 
     setMemoText(mtsn, text) {
         if (mtsn == this.domain.currentSelectedRecord.commentsMtsn) {
+            this.memoLoading = true;
             this.$timeout(()=> {
                 this.domain.currentSelectedRecord.commentText = text;
+                this.actualCommentsText = text;
+                this.memoLoading = false;
             }, 0);
         }
     }
@@ -93,12 +97,28 @@ class CommentsController extends ImSetupController {
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.readOnly = 'vm.isFieldReadOnly()';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateTcmParamsCommentsText();
+                }
+            });
+        };
         editorConfig.bindingOptions = {
             "value":    'vm.domain.currentSelectedRecord.commentText',
             "readOnly": 'vm.isFieldReadOnly()',
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    updateTcmParamsCommentsText() {
+        if (!this.memoLoading && this.domain.actualCommentsText != this.domain.currentSelectedRecord.commentText) {
+            this.domain.commentsTextUpdated = true;
+            this.domain.recordEdited = true;
+        }
     }
 
     cleanup(eventType, event) {
