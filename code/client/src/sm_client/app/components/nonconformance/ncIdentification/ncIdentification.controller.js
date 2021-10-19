@@ -5596,8 +5596,9 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    operationCodeBlurred () {
-        if (this.ncRecord.operationCode) {
+    operationCodeBlurred () { //V or N - throws Error. L - OK to continue.
+        //this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+        if (this.ncRecord.operationCode && this.ncType.operValidate == 'V') {
             let params = {
                 "operation":    this.ncRecord.operationCode,
                 "businessUnit": this.userData.businessUnit
