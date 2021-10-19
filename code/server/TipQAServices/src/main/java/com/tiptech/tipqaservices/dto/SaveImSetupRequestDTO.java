@@ -1,4 +1,4 @@
-// LINT_TAG 9FE595A894EC5C185874032A5CB19EA31696B082FF1D63D5CA0BDBA68AD44952
+// LINT_TAG 772A1F5A42C17167FEF4713130C5D09F7C5826C5130CB6BB9A8524DD0361A53A
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class SaveImSetupRequestDTO extends BaseRequestDTO{
     private ImSetup imSetup;
     private String commentText;
+    private boolean commentsChanged;
     public SaveImSetupRequestDTO() {
     }
 
@@ -24,5 +25,13 @@ public class SaveImSetupRequestDTO extends BaseRequestDTO{
 
     public void setCommentText(String commentText) {
         this.commentText = commentText;
+    }
+
+    public boolean isCommentsChanged() {
+        return commentsChanged;
+    }
+
+    public void setCommentsChanged(boolean commentsChanged) {
+        this.commentsChanged = commentsChanged;
     }
 }
