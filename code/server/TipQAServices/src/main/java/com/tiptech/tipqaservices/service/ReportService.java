@@ -1,4 +1,4 @@
-// LINT_TAG 5549A691DD801EF6F005AA74B0C7ABE09497A1EA91B9B23874119575A4F31AD
+// LINT_TAG AF38FE6E63E866C125D4F77E2498D7E375022EB06BA23678D828B70F9D23501
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1597,5 +1597,24 @@ public class ReportService {
             return fillDataSegmentData(customElementResponse.getElements(), genericCustomDataResponse.getInterfaceCustomData(), attachmentList, moduleName);
         }
         return new ArrayList<>();
+    }
+
+    public String getConvertedStatusForReport(String status) {
+        switch (status) {
+            case "NEW":
+                return "New";
+            case "VD":
+                return "Void";
+            case "WP":
+                return "Processing";
+            case "WA":
+                return "Waiting Approval";
+            case "WCL":
+                return "Waiting Closure";
+            case "CLS":
+                return "Closed";
+            default:
+                return status;
+        }
     }
 }
