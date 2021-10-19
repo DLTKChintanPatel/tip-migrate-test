@@ -1,4 +1,4 @@
-// LINT_TAG CA8C3412BA82D1BDC7EA9FBDDECA18883E7425B96D46E5DD252282991FCA27A7
+// LINT_TAG 90D10ADAE2775E729BEB91FC1FFA67800C321A0637A2C8BEA91614A17C658796
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -415,7 +415,6 @@ class ConditionFormatController extends ComponentController {
             element.dataSource[element.bindValue] = "";
             if (op.valAllowed == "F") {
                 element.isReadOnly = true;
-                element.bindValue = "";
                 element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;
