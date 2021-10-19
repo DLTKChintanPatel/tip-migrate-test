@@ -1,4 +1,4 @@
-// LINT_TAG 2EB71DB2961476806DF6871F81AD3D49161B6A12F7EC68B7FAEE4347C3377174
+// LINT_TAG D62EFD8E0C7F4B51F7F2455269FC7A5EBFB1360A3C618A079906CB17187AAFA8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -653,6 +653,7 @@ public class AttachmentsDAO extends BaseDAO {
     @Transactional
     public List<DMDocumentDTO> listDMDocuments(List<String> businessUnits, ListDMDocumentsRequestDTO req) {
         StringBuilder sql = new StringBuilder(1000);
+        EnumTypes.FIND_FORM_USE_CASE useCase = req.getUseCase() != null ? EnumTypes.FIND_FORM_USE_CASE.from(req.getUseCase()) : null;
         sql.append("SELECT d.DMSN, ");
         sql.append("d.DOC_TITLE, ");
         sql.append("d.DOC_REV, ");
@@ -687,19 +688,19 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append(" JOIN DM_TYPE t\n");
         sql.append(" ON t.DM_TYPE_CODE = d.DM_TYPE_CODE\n");
         sql.append(" AND t.BUSINESS_UNIT IN :businessUnits\n");
-        if(req.getUseCase() != null && "cmTypeSelect".equals(req.getUseCase())) {
+        if(useCase != null && useCase == EnumTypes.FIND_FORM_USE_CASE.CM_TYPE_SELECT) {
             sql.append("LEFT ");
         }
         sql.append(" JOIN DM_RELEASED dr\n");
         sql.append(" ON dr.DMSN = d.DMSN\n");
         sql.append(" AND dr.BUSINESS_UNIT = d.BUSINESS_UNIT\n");
         sql.append(" AND dr.DOC_REV = d.DOC_REV\n");
-        sql.append("WHERE  \n");
-        if(req.getUseCase() == null || !"cmTypeSelect".equals(req.getUseCase())) {
-            sql.append("d.DM_STATUS = 'REL'\n");
-            sql.append("AND ");
+        sql.append("WHERE  1 = 1 \n");
+        if(useCase == null || useCase != EnumTypes.FIND_FORM_USE_CASE.CM_TYPE_SELECT) {
+            //For cm type select use case, the find form should not restrict the qurey result to only released documents
+            sql.append("AND d.DM_STATUS = 'REL'\n");
         }
-        sql.append("   d.DM_TYPE_CODE NOT IN ");
+        sql.append(" AND  d.DM_TYPE_CODE NOT IN ");
         sql.append("      (SELECT DM_TYPE_CODE ");
         sql.append("       FROM G_SEC_TO_DM_TYPE ");
         sql.append("       WHERE SECURITY_GROUP IN ");
@@ -716,7 +717,10 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("        OR ((d.DOC_REVIEW_DATE IS NULL) AND (t.REQ_REVIEW_SCHEDULED = 'F')))");
         sql.append("  AND ((t.ALW_VIEW_SUPERSEDED_DOC <> 'P') OR (d.DOC_SUPERSEDED = 'F')) ");
         sql.append("  AND (d.BUSINESS_UNIT IN :businessUnits) ");
-        if(req.getUseCase() != null && "cmTypeSelect".equals(req.getUseCase())) {
+        if(useCase != null && useCase == EnumTypes.FIND_FORM_USE_CASE.CM_TYPE_SELECT) {
+            //For cm type select use case, the application will fetch the documents which have been updated at least once
+            //and do not have any cm record associated, that's why we are filtering out documents by matching doc_rev with
+            // hist table's revision one record's doc rev.
             sql.append(" AND d.DOC_REV NOT IN (\n");
             sql.append(" SELECT DOC_REV\n");
             sql.append(" FROM DM_DOCUMENT_HIST d2\n");

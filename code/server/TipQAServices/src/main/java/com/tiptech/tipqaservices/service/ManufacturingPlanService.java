@@ -1,4 +1,4 @@
-// LINT_TAG F2E18137832D1A2FE6DCFA12378A0F958A27DC3CB77366251977D2252D5B07D2
+// LINT_TAG 1979F3AB5BFB166828E8F109419D19CDC5511A89D5379C14281DD1A0919986CA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1742,17 +1742,18 @@ public class ManufacturingPlanService {
         ManufacturingPlanListResponseDTO response = new ManufacturingPlanListResponseDTO();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(req.getBusinessUnit());
-        boolean fetchLatestRevision = decideWhetherToFetchLatestRevision(req.getUseCase());
-        boolean ignoreFirstPlanRevision = req.getUseCase() != null && "cmTypeSelect".equals(req.getUseCase());
+        EnumTypes.FIND_FORM_USE_CASE useCase = req.getUseCase() != null ? EnumTypes.FIND_FORM_USE_CASE.from(req.getUseCase()) : null;
+        boolean fetchLatestRevision = decideWhetherToFetchLatestRevision(useCase);
+        boolean ignoreFirstPlanRevisionForCm = useCase != null && useCase == EnumTypes.FIND_FORM_USE_CASE.CM_TYPE_SELECT;
         List<GManufacturingPlan> mfgPlanList = manufacturingPlanDAO.getManufacturingPlans(req.getPlanNumber(), req.getPlanRevision(), req.getPartNumber(), req.getPartRevision(), req.getMrbRevision(),
-                req.getAlternate(), req.getPlanningApprovalType(), req.getrStatus(), businessUnitList,  req.getPlanApprovalStatus(), fetchLatestRevision, ignoreFirstPlanRevision);
+                req.getAlternate(), req.getPlanningApprovalType(), req.getrStatus(), businessUnitList,  req.getPlanApprovalStatus(), fetchLatestRevision, ignoreFirstPlanRevisionForCm);
         response.setManufacturingPlanList(mfgPlanList);
         return response;
     }
 
-    private boolean decideWhetherToFetchLatestRevision(String useCase) {
+    private boolean decideWhetherToFetchLatestRevision(EnumTypes.FIND_FORM_USE_CASE useCase) {
         //Currently, only cmTypeSelect demands for latest revision, conditions need to be updated if any other use case demands the same
-        return useCase != null && "cmTypeSelect".equals(useCase);
+        return useCase != null && useCase == EnumTypes.FIND_FORM_USE_CASE.CM_TYPE_SELECT;
     }
     
     public ManufacturingPlanQueryListResponseDTO getManufacturingPlanQueryList(QueryRequestDTO request) throws Throwable {

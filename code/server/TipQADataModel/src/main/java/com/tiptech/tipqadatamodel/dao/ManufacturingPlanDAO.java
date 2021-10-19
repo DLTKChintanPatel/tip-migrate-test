@@ -1,4 +1,4 @@
-// LINT_TAG 6ED296A84FF63C46BEC9EFDD5792A42A78F81EF1F4F00AE5F5F5F6F056E922E8
+// LINT_TAG 8890F72D59935C01FBF052FE1CF7F4145BDC4502483A808208155D2364D4F05A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -258,7 +258,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     }
     
     public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList,
-                                                          String planApprovalStatus, boolean fetchLatestRevision, boolean ignoreFirstPlanRevision) {
+                                                          String planApprovalStatus, boolean fetchLatestRevision, boolean ignoreFirstPlanRevisionForCm) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(4096);
         addGManufacturingPlanDomainSelectString(sql);
@@ -267,7 +267,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("WHERE gmp.BUSINESS_UNIT in (:businessUnitList)\n");
 
         addConditionalChecksForGetManufacturingPlan(sql, planNumber, planRevision, partNumber, partRevision, mrbRevision, alternate, planningApprovalType,
-                rStatus, planApprovalStatus, fetchLatestRevision, ignoreFirstPlanRevision);
+                rStatus, planApprovalStatus, fetchLatestRevision, ignoreFirstPlanRevisionForCm);
 
         NativeQuery query = session.createNativeQuery(sql.toString(), GManufacturingPlan.class);
 
@@ -311,7 +311,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     }
 
     private void addConditionalChecksForGetManufacturingPlan(StringBuilder sql, Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String planningApprovalType, String rStatus,
-                                                             String planApprovalStatus, boolean fetchLatestRevision, boolean ignoreFirstPlanRevision) {
+                                                             String planApprovalStatus, boolean fetchLatestRevision, boolean ignoreFirstPlanRevisionForCm) {
         if(planNumber != null) {
             sql.append(" AND gmp.PLAN_NUMBER = :planNumber");
         }
@@ -367,7 +367,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             sql.append(" WHERE gmp.PLAN_NUMBER = gmp2.PLAN_NUMBER\n");
             sql.append(" and gmp.BUSINESS_UNIT = gmp2.BUSINESS_UNIT)\n");
         }
-        if(ignoreFirstPlanRevision) {
+        if(ignoreFirstPlanRevisionForCm) {
             sql.append("  AND gmp.PLAN_REVISION > 1\n");
             sql.append(" AND gmp.CM_RECORD_PK IS NULL\n");
         }
