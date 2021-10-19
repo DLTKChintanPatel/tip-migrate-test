@@ -1,4 +1,4 @@
-// LINT_TAG 20EB522997260748152E09D34794A8541C4ECF062FA6BE21DB6D28C59AB5372D
+// LINT_TAG 51A5B78312C1F74FD83BDF1C004F74B97A413DAEBDDEEBE73CE33A7E871C716
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -179,7 +179,7 @@ class chClosureController extends ComplaintHandlingController {
             },
         };
 
-        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
             this.sortableOptionsCHDrawer = {
                 "disabled": true
             };

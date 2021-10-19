@@ -1,4 +1,4 @@
-// LINT_TAG A111CD227E99075B2DF24E4A06C34E36C5486252E96109A4A00DB4E5FA138941
+// LINT_TAG 8C3D0E52093BB2792E6AF2D633BCD9B150F1650A18842626F86C641D82E6CCE7
 'use strict';
 
 import $log from 'hlog';
@@ -9,8 +9,8 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/at
 import ChangeMangementController from '../changeManagement.controller';
 
 class CmApprovalsController extends ChangeMangementController {
-    constructor(cmApprovalsService, changeManagementDomain, dataService, $state, $stateParams, $q, $scope, $compile, $timeout, changeManagementService, messageDialogBoxService, notificationService) {
-        super('cmApproval', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+    constructor(cmApprovalsService, changeManagementDomain, dataService, $state, $stateParams, $q, $scope, $compile, $timeout, changeManagementService, messageDialogBoxService, notificationService, cmTypeDomain) {
+        super('cmApproval', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain);
         this.$compile = $compile;
         this.cmApprovalsService = cmApprovalsService;
         this.cmApprovalsGridContainer = this.enums.CM_APPROVALS_GRID_CONTAINER;
@@ -49,6 +49,7 @@ class CmApprovalsController extends ChangeMangementController {
         this.cmApprovalsGridData = [];
         this.cmType = this.cmData ? this.cmData.cmType : null;
         this.isStatusViewOnly = !this.domain.userHasEditAccess || !this.cmRecord || this.cmRecord.cmStatus != "WA";
+        this.approvalGridFirstLoad = true;
         this.cmApprovalsGridConfig = this.getApprovalsGridConfig();
 
         if (this.cmRecord) {
@@ -421,7 +422,8 @@ class CmApprovalsController extends ChangeMangementController {
                 let dataGrid =  e.component;
                 if (dataGrid) {
                     let keys = dataGrid.getSelectedRowKeys();
-                    if (keys.length == 0) {
+                    if (keys.length == 0 || this.approvalGridFirstLoad) {
+                        this.approvalGridFirstLoad = false;
                         dataGrid.selectRowsByIndexes(0);
                         this.selectedRowData = dataGrid.getSelectedRowsData(0)[0];
                     }

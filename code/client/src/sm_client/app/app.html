@@ -84,7 +84,7 @@
     </div>
     <div class="page-header navbar navbar-fixed-top page-content-white" style="z-index:100;">
         <!-- BEGIN HEADER INNER -->
-        <div class="page-header-inner ng-scope">
+        <div class="page-header-inner ng-scope" ng-if="vm.userData">
             <!-- BEGIN LOGO -->
             <div class="page-logo">
                 <a href="#" ng-if="!vm.userData.dmViewerOnly" class="sidebar-toggler">
@@ -165,6 +165,9 @@
                                 <a href="#" ng-click="vm.openAboutModal()">{{vm.vari[0].ABOUT}}</a>
                             </li>
                             <li>
+                                <a href="#" ng-click="vm.openApplicationHelp()">{{vm.vari[0].APPLICATION_HELP}}</a>
+                            </li>
+                            <li>
                                 <a href="#" data-toggle="modal" ng-click="vm.initiateChangeBU()">{{vm.vari[0].CHANGE_BUSINESS_UNIT}}</a>
                             </li>
 
@@ -190,6 +193,9 @@
             </div>
             <!-- END TOP NAVIGATION MENU -->
         </div>
+        <div class="top-menu" id="loginButton" style="margin-top: 5px" ng-if="!vm.userData">
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.loginButtonClick()">{{vm.vari[0].LOGIN_AS_NEW_USER}}</button>
+        </div>
         <!-- END HEADER INNER -->
     </div>
     <!-- END HEADER -->
@@ -199,8 +205,8 @@
     <!-- BEGIN CONTAINER -->
     <div class="page-container">
         <!-- BEGIN SIDEBAR -->
-        <div class="page-sidebar-wrapper main-page-sidebar-wrapper ng-scope" style="position:fixed; z-index: 1000;" id="stickySidebar">
-            <div class="page-sidebar navbar-collapse ng-scope collapse" style="width: 235px;  background-color: var(--mega-color);" id="leftnavbar" ng-if="vm.userData">
+        <div class="page-sidebar-wrapper main-page-sidebar-wrapper ng-scope" style="position:fixed; z-index: 1000;" id="stickySidebar" ng-if="vm.userData">
+            <div class="page-sidebar navbar-collapse ng-scope collapse" style="width: 235px;  background-color: var(--mega-color);" id="leftnavbar" >
                 <!-- BEGIN SIDEBAR MENU -->
                 <!-- DOC: Apply "page-sidebar-menu-light" class right after "page-sidebar-menu" to enable light sidebar menu style(without borders) -->
                 <!-- DOC: Apply "page-sidebar-menu-hover-submenu" class right after "page-sidebar-menu" to enable hoverable(hover vs accordion) sub menu mode -->
@@ -530,7 +536,7 @@
         <!-- BEGIN CONTENT -->
         <div class="inner-scroll target-scroll">
             <div class="page-break page-content-wrapper">
-                <div id="pageContent" class="page-content gray">
+                <div id="pageContent" ng-class="{'page-content gray': vm.userData}">
                     <!-- Added in attempt to fix chrome autofill -->
                     <input type="password" autocomplete="new-password" style="visibility: hidden; position: absolute; top: -10000px" />
                     <!-- BEGIN ACTUAL CONTENT -->

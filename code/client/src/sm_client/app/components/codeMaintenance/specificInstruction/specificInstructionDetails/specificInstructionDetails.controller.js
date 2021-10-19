@@ -1,4 +1,4 @@
-// LINT_TAG D539D324EC18D02E9323F2E0BF8F0D402D7641C8C8584B7EA82B65DE6A232D02
+// LINT_TAG 82BA334EACB8610B502A244AE253412B5345311C26FAB5151F9A090FBEDB7C1C
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -402,10 +402,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';
             this.screenIsViewOnly |= condition;
         }
-        this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || this.specificInstructionRecord.businessUnit != this.userData.businessUnit;
+        this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit);
         this.specificInstructionAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || this.specificInstructionRecord.businessUnit != this.userData.businessUnit;
         this.timeout(() => {
-            if (this.screenIsViewOnly || this.specificInstructionRecord.businessUnit != this.userData.businessUnit) {
+            if (this.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
                 $('.note-editable').attr('contenteditable', false);
                 $('#summernote').summernote('disable');
                 this.enableSummerNoteFullScreenButton();
@@ -746,7 +746,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 self.domain.cancelDataModified(self);
             }
             this.timeout(() => {
-                if (this.screenIsViewOnly || this.specificInstructionRecord.businessUnit != this.userData.businessUnit) {
+                if (this.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
                     $('.note-editable').attr('contenteditable', false);
                     $('#summernote').summernote('disable');
                     this.enableSummerNoteFullScreenButton();
@@ -937,7 +937,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 };
                 this.dataService.getOperationCodeByPlanAndOperation(params).then(result1 => result1.data).then(data1 => {
                     if (data1.message) {
-                        console.log(data1.message);
+                        this.warningMessage = this.getVariMessage(data1.message);
+                        angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
                     } else {
                         if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
                             this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {

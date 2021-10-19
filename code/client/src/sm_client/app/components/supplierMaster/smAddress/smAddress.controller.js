@@ -1,4 +1,4 @@
-// LINT_TAG 8806FCA9D67443A2056E560D3FA748D90E82CE6C1DE1C8E546D066B04428899A
+// LINT_TAG E9382C8C23DFB1515B421ED7473CA86ACB4617DF73511346B4F1DF707F476EF7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -35,7 +35,7 @@ class SmAddressController extends SupplierMasterController {
         } else {
             this.userCanEdit = false;
         }
-        this.isSmAddressViewOnly = (!this.userCanEdit || this.isFromSupplierCategoryUIConfig);  //(this.domain.getSupplierReadOnly() || !this.userCanEdit)
+        this.isSmAddressViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || this.isFromSupplierCategoryUIConfig );  //(this.domain.getSupplierReadOnly() || !this.userCanEdit)
         this.activate();
         this.loadUILayout();
         this.addressList = [];
@@ -68,14 +68,15 @@ class SmAddressController extends SupplierMasterController {
                 self.setScreenViewOnly();
             } else {
                 self.domain.setSupplierReadOnly(false);
-                self.isSmGeneralViewOnly = !self.userCanEdit;
-                if ( self.isSmGeneralViewOnly ) {
+                self.isSmAddressViewOnly = !self.userCanEdit;
+                if ( self.isSmAddressViewOnly ) {
                     self.setScreenViewOnly();
                 }
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, { "reload": self.stateName });
                 }
             }
+            self.gotoAddress();
         });
 
         $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
@@ -96,20 +97,20 @@ class SmAddressController extends SupplierMasterController {
                 self.smRecord.isSmCreating = "F";
                 self.assignViewDataSources(self.criticalView, self.adminDrawerView);
             }
-
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
             } else {
                 self.domain.setSupplierReadOnly(false);
-                self.isSmGeneralViewOnly = !self.userCanEdit;
-                if ( self.isSmGeneralViewOnly ) {
+                self.isSmAddressViewOnly = !self.userCanEdit;
+                if ( self.isSmAddressViewOnly ) {
                     self.setScreenViewOnly();
                 }
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, { "reload": self.stateName });
                 }
             }
+            self.gotoAddress();
         });
 
         $scope.$on('SR_RECORD_SAVE', function () {
@@ -789,7 +790,7 @@ class SmAddressController extends SupplierMasterController {
                     let newrec = data.smRecord;
                     let customDataParam = angular.copy(newrec);
                     customDataParam.supplier = customDataParam.vnumber;
-                    self.saveCustomElementsData(customDataParam).then(() => {
+                    self.saveCustomElementsData(customDataParam, false).then(() => {
                         if (self.smRecord.isSmCreating === "T") {
                             if (self.activateBySiteCode) {
                                 self.domain.currentSupplier.siteCode = newrec.siteCode;
@@ -825,7 +826,7 @@ class SmAddressController extends SupplierMasterController {
                     let newrec = data.smRecord;
                     let customDataParam = angular.copy(newrec);
                     customDataParam.supplier = customDataParam.vnumber;
-                    this.saveCustomElementsData(customDataParam).then(() => {
+                    this.saveCustomElementsData(customDataParam, false).then(() => {
                         if (this.activateBySiteCode) {
                             this.domain.currentSupplier.siteCode = newrec.siteCode;
                             this.domain.setCurrentSiteCode(newrec.siteCode);
@@ -1000,7 +1001,7 @@ class SmAddressController extends SupplierMasterController {
                 if (this.smRecord) {
                     let customDataParam = angular.copy(this.smRecord);
                     customDataParam.supplier = customDataParam.vnumber;
-                    this.loadCustomElementsData(customDataParam);
+                    this.loadCustomElementsData(customDataParam, false);
                 }
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             });
@@ -1162,6 +1163,11 @@ class SmAddressController extends SupplierMasterController {
             } else {
                 this.enableFields();
             }
+        }
+        if (this.smRecord) {
+            let customDataParam = angular.copy(this.smRecord);
+            customDataParam.supplier = customDataParam.vnumber;
+            this.loadCustomElementsData(customDataParam, false);
         }
     }
 

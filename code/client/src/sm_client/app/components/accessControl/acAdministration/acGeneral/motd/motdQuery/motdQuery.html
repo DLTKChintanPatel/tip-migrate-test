@@ -127,6 +127,8 @@
                     <label style="width: 30px" for="apq" ng-attr-title="{{vm.vari[0].ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APQ_MODULE}}</label>
                     <div id="appliesToApq" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToApq" ng-focus="vm.helpModalListener(vm.vari[0].APQ_MODULE, 'Modules_MOTD_Applies_to')"></div>
                 </div>
+            </div>
+            <div class="col-sm-2">
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="rsk" ng-attr-title="{{vm.vari[0].RISK_MANAGEMENT}}">{{vm.vari[0].RSK_MODULE}}</label>
                     <div id="appliesToRsk" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToRsk" ng-focus="vm.helpModalListener(vm.vari[0].RSK_MODULE, 'Modules_MOTD_Applies_to')"></div>
@@ -135,10 +137,10 @@
                     <label style="width: 30px" for="rsk" ng-attr-title="{{vm.vari[0].FAILURE_MODE_EFFECTS}}">{{vm.vari[0].FME_MODULE}}</label>
                     <div id="appliesToFme" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToFme" ng-focus="vm.helpModalListener(vm.vari[0].FME_MODULE, 'Modules_MOTD_Applies_to')"></div>
                 </div>
-                <!-- <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="spr">{{vm.vari[0].SPR_MODULE}}</label>
-                    <div id="appliesToSpr" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSpr"></div>
-                </div> -->
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="cm" ng-attr-title="{{vm.vari[0].CHANGE_MANAGEMENT}}">{{vm.vari[0].CM_MODULE}}</label>
+                    <div id="appliesToCm" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCm" ng-focus="vm.helpModalListener(vm.vari[0].CM_MODULE, 'Modules_MOTD_Applies_to')"></div>
+                </div>
             </div>
         </div>
     </fieldset>

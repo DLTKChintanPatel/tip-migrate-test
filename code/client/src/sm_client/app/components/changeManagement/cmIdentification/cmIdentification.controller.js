@@ -1,4 +1,4 @@
-// LINT_TAG C7F3D4F9270796C8A7FC10ADC41849D43DBA8B303AD0F78608F4259EBCBDF516
+// LINT_TAG F797BE941B0518EDE6B42D411FDB17760E94F110B91210D99BABFFC62C8D4C36
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -19,7 +19,7 @@ import lodash from 'lodash';
 
 class ChangeManagementIdentificationController extends ChangeManagementController {
     constructor(cmIdentificationService, dataService, $state, changeManagementDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, cmTypeDomain, changeManagementService, notificationService) {
-        super("cmIdentification", dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+        super("cmIdentification", dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain);
         this.state = $state;
         this.fromState = $stateParams.fromState;
         this.scope = $scope;

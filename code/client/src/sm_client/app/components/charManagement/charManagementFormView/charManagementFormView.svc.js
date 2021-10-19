@@ -1,4 +1,4 @@
-// LINT_TAG 7709FD66573482445B6E26D438FA1DD99B29D3567A27D642DB088FE95D4E0146
+// LINT_TAG F6B79DA463A0715185F2F137F32D113E8175EC7851E01241E0B36EE8DC0C8328
 'use strict';
 
 class CharManagementFormViewService {
@@ -28,6 +28,14 @@ class CharManagementFormViewService {
 
     updateCriteriaListAttachments(params) {
         return this.dataService.updateCriteriaListAttachments(params).then(result => result.data);
+    }
+
+    getCriteriaByCritSn(params, moduleType) {
+        if (moduleType == "RI") {
+            return this.dataService.getRiDefaultCriteria(params).then(result => result.data);
+        } else {
+            return this.dataService.getIpDefaultCriteria(params).then(result => result.data);
+        }
     }
 
     getCritListGridColumns(lang) {

@@ -1,4 +1,4 @@
-// LINT_TAG AFACAC53C706316B444AF26E8300F857CC22D1FDB99AEC6BD2CA8B1293BD877C
+// LINT_TAG 90C83A0311701627504F93027D560D16D64E331BA49C61E7CCAF33B348C4444A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -27,19 +27,7 @@ class SmCurrentRatingController extends SupplierMasterController {
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
         }
-
-        if (!this.domain.accessMap.tsCurrentRatings7) {
-            // should never get here as this tab should have been hidden
-            this.userCanEdit = false;
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.$state.go('error', { "data": this.warningMessage });
-        } else if (this.domain.accessMap.tsCurrentRatings7 == "E") {
-            this.userCanEdit = true;
-        } else {
-            this.userCanEdit = false;
-        }
-        this.isSmCurrentRatingViewOnly = (!this.userCanEdit);
-
+        this.isSmCurrentRatingViewOnly();
         this.activate();
         this.initUISortingOptions();
         this.loadSMCurrentRatingData();
@@ -48,6 +36,7 @@ class SmCurrentRatingController extends SupplierMasterController {
         $scope.$on('SITE_CODE_CHANGED', function(event, arg) {
             //self variable is a workaround to access scope variable in events
             if (self.suppliermasterSelectedRow) {
+                self.isSmCurrentRatingViewOnly();
                 self.loadCurrentRatings();
             }
         });
@@ -55,6 +44,7 @@ class SmCurrentRatingController extends SupplierMasterController {
         $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
             //self variable is a workaround to access scope variable in events
             if (self.suppliermasterSelectedRow) {
+                self.isSmCurrentRatingViewOnly();
                 self.loadCurrentRatings();
             }
         });
@@ -125,6 +115,23 @@ class SmCurrentRatingController extends SupplierMasterController {
         super.activate();
         this.lookUp = {};
         this.orignalSmRecord = {};
+    }
+
+    isSmCurrentRatingViewOnly() {
+        if (!this.domain.accessMap.tsCurrentRatings7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { "data": this.warningMessage });
+        } else if (this.domain.accessMap.tsCurrentRatings7 == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+        if (this.domain.currentSupplier && this.domain.currentSupplier.businessUnit && this.domain.currentSupplier.businessUnit != this.userData.businessUnit) {
+            this.userCanEdit = false;
+        }
+        this.smCurrentRatingViewOnly = (!this.userCanEdit);
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -587,7 +594,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 }
                 this.drawAsterisks();
                 this.applyMenuItemAccess();
-                if ( this.isSmCurrentRatingViewOnly ) {
+                if ( this.smCurrentRatingViewOnly ) {
                     this.setScreenViewOnly();
                 }
                 if (this.isFromSupplierCategoryUIConfig) {
@@ -599,7 +606,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                         "siteCode":     this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
                         "businessUnit": this.domain.supplierBusinessUnit
                     };
-                    this.loadCustomElementsData(params1);
+                    this.loadCustomElementsData(params1, true);
                 }
                 // this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
@@ -719,7 +726,7 @@ class SmCurrentRatingController extends SupplierMasterController {
 
     /**Set screen in view only mode */
     setScreenViewOnly() {
-        this.isSmCurrentRatingViewOnly = true;
+        this.smCurrentRatingViewOnly = true;
         let combinedArrayOfAllSection = [ this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
     }
@@ -795,7 +802,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                         "supplier": this.domain.currentSupplierNumber,
                         "siteCode": this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
                     };
-                    this.saveCustomElementsData(params1).then(() => {
+                    this.saveCustomElementsData(params1, true).then(() => {
                         this.loadCurrentRatings();
                         this.domain.dataEdited = false;
                         // this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
