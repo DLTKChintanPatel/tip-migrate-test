@@ -1,4 +1,4 @@
-// LINT_TAG 54538416983C3F14C98A8989886819DC10FF33A91495F7610F2FE5AD4D200623
+// LINT_TAG 4885104B7928AE06B54F1A2D8ECF3EA2FE698214F7A32E53EB4BBD8A076AE6A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1515,7 +1515,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                 }
                 EmailResponseDTO emailResponse = null;
                 Date dateEscalationDue = null;
-                Integer taskEscOverdue = caTypeHist.getEscNotifyWfl();
+                Integer taskEscOverdue = caTypeHist.getEscOverdueWfl();
                 if ( taskEscOverdue != null && taskEscOverdue != 0 ) {
                     dateEscalationDue = dateUtils.addDay(currentDate, taskEscOverdue.intValue());
                 }
