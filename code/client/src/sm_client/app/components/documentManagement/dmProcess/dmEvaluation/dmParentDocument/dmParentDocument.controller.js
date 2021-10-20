@@ -1,4 +1,4 @@
-// LINT_TAG 876BFCDA85B170C3D5270463D87EB68B156032821E07A6161DFA6182D912D7E7
+// LINT_TAG 2E5F4DBC6DBABE1F5836DC0E71FDC9FDFD34DE08A58CE38055B68B071926CE8B
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -2461,7 +2461,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.setElementState("dmCategory", "F", this.domain.dmData.dmType.categoryValidate, "F");
             }
             if (this.domain.dmData.dmRecord) {
-                this.lookUpUIElementById["dataUpdated"].isReadOnly = this.useSecuredFileSystemAccess() && this.domain.dmData.dmRecord.dateCheckedout ? false :  true;
+                this.lookUpUIElementById["checkedOutLocation"].isReadOnly = this.useSecuredFileSystemAccess() && this.domain.dmData.dmRecord.dateCheckedout && !this.screenIsViewOnly ? false :  true;
             }
         }
     }
@@ -2872,7 +2872,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "helpdoc_key":             "CHECKED_OUT_BY"
             },
             {
-                "id":                      "dataUpdated",
+                "id":                      "checkedOutLocation",
                 "elementType":             "mixedcaseinput",
                 "displayLabelID":          "CHECKED_OUT_LOCATION",
                 "isVisible":               true,

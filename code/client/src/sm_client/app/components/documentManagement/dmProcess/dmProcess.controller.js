@@ -1,4 +1,4 @@
-// LINT_TAG 4BBAE4EF612BF80F0D3508008805C55CD67F2D2F23BBB329D018BA8A5661A477
+// LINT_TAG B49452689745C0645160725D18A6FD6178F558EFAB68902CF6025A083631E5C
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -52,7 +52,8 @@ class dmProcessController extends ComponentController {
         this.inputElem = null;
         this.messageDialogBoxService = messageDialogBoxService;
         this.notificationService = notificationService;
-        this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true );
+        this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" &&
+         this.domain.selectedListRow && this.domain.selectedListRow.businessUnit === this.userData.businessUnit ? false : true );
         if (!this.domain.getPwadmin() || !this.$state.previousState.name.includes("app.documentmanagement.dmprocess")) {
             this.getPwadmin();
         } else {
