@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="cmClosureSubreport" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="2.000000000000002"/>
 	<property name="ireport.x" value="0"/>
@@ -33,18 +33,19 @@
 	</queryString>
 	<field name="dateRev" class="java.util.Date"/>
 	<field name="revisedBy" class="java.lang.String"/>
-	<field name="apqDocumentCompleted" class="java.lang.String"/>
+	<field name="cmDocumentCompleted" class="java.lang.String"/>
 	<field name="closCom" class="java.lang.String"/>
 	<field name="attachment" class="java.lang.String"/>
 	<field name="dataSegmentList" class="java.util.ArrayList"/>
 	<columnHeader>
-		<band height="15">
-			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#A1A1A1" uuid="136bf4df-6ea0-4f3f-b92a-e536853e84f5">
+		<band height="16">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField textAdjust="ScaleFont">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="16" backcolor="#A1A1A1" uuid="19d7958b-aaae-4eaa-a01f-92024fc4a20f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				<textElement textAlignment="Center" markup="none">
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Closure Information"]]></textFieldExpression>
 			</textField>
@@ -52,20 +53,20 @@
 	</columnHeader>
 	<detail>
 		<band height="43" splitType="Stretch">
-			<staticText>
-				<reportElement x="300" y="0" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="300" y="0" width="79" height="14" uuid="4e1b2799-0975-4a7d-adce-626b715d2763"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Date Revised:]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="70" y="0" width="70" height="14" uuid="fab9a4db-a33b-4a15-866b-948413b25227"/>
+				<textFieldExpression><![CDATA["Date Revised:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="70" y="0" width="70" height="14" uuid="d0fa1bf4-d830-417b-906e-ade1961666ad"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Revised By:]]></text>
-			</staticText>
+				<textFieldExpression><![CDATA["Revised By:"]]></textFieldExpression>
+			</textField>
 			<textField>
 				<reportElement x="389" y="0" width="166" height="14" uuid="397d5b9d-77a2-47c4-9734-0a434b676d49">
 					<printWhenExpression><![CDATA[new Boolean($F{dateRev}!= null)]]></printWhenExpression>
@@ -78,18 +79,18 @@
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{revisedBy}]]></textFieldExpression>
 			</textField>
-			<staticText>
-				<reportElement x="0" y="20" width="139" height="14" uuid="abfd44c6-5172-4696-b375-b5eb77abea5d"/>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="0" y="20" width="139" height="14" uuid="04e27e97-932d-4344-a60c-b419bf71a91d"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[APQ Document Complete:]]></text>
-			</staticText>
+				<textFieldExpression><![CDATA["CM Document Complete:"]]></textFieldExpression>
+			</textField>
 			<textField>
 				<reportElement x="150" y="20" width="150" height="14" uuid="241137d9-52f2-45f8-8b33-3eaefdc97c7a">
 					<printWhenExpression><![CDATA[new Boolean($F{revisedBy}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{apqDocumentCompleted}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{cmDocumentCompleted}]]></textFieldExpression>
 			</textField>
 		</band>
 		<band height="32" splitType="Stretch">
@@ -100,15 +101,15 @@
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$F{closCom}]]></textFieldExpression>
 			</textField>
-			<staticText>
-				<reportElement x="77" y="0" width="63" height="14" uuid="b0c807fa-50ca-452e-9113-81260e30eec2">
+			<textField textAdjust="ScaleFont">
+				<reportElement x="77" y="0" width="63" height="14" uuid="587ac6e2-fbab-4b58-9238-e0d7376fe269">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Comments:]]></text>
-			</staticText>
+				<textFieldExpression><![CDATA["Comments:"]]></textFieldExpression>
+			</textField>
 		</band>
 		<band height="40" splitType="Stretch">
 			<printWhenExpression><![CDATA[!$F{attachment}.trim().isEmpty()]]></printWhenExpression>

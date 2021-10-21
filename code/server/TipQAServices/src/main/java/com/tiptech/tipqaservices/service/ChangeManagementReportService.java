@@ -1,4 +1,4 @@
-// LINT_TAG 83F58D424FEFC9E042FC794F2D4ADC81F1F96C05D502774CA902591C1FA8AA4F
+// LINT_TAG DB6F17A460932E57415F74DD7A79DCDF83662CA8854B53E9737382CA2CF28695
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -24,6 +24,8 @@ import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.CmClosureReportDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
@@ -185,11 +187,12 @@ public class ChangeManagementReportService extends BaseDAO {
         List<String> approvalAttachments = new ArrayList<>();
         List<CmAppr> approvalRows = new ArrayList<>();
         List<String> approvalComments = new ArrayList<>();
-//        ArrayList<ApqClosureReportDTO> apqClosureData = new ArrayList<>();
+        ArrayList<CmClosureReportDTO> cmClosureData = new ArrayList<>();
 //        ArrayList<ApqAging> apqHistoryData = new ArrayList<>();
 
         List<String> singleBuList = new ArrayList();
         singleBuList.add(request.getBusinessUnit());
+        request.setReportType("FIRST");
         CmProcessReport cmProcessReportType = cmProcessReportDAO.getCmProcessReportRecordData(request.getReportType(), singleBuList);
         fillHeaderContents(headerContents, cmRecord);
 
@@ -203,8 +206,13 @@ public class ChangeManagementReportService extends BaseDAO {
         JRBeanCollectionDataSource cmProcessingDataSource = new JRBeanCollectionDataSource(cmProcessingData);
 
         //CM Approval
-        fillApprovalData(approvalRows, cmRecord, "T".equals(cmProcessReportType.getShowBlankApproval()), approvalComments, approvalAttachments, attachmentList);
+        fillApprovalData(approvalRows, cmRecord, "T".equals(cmProcessReportType.getShowBlankApproval()), approvalComments,
+                approvalAttachments, attachmentList);
         JRBeanCollectionDataSource cmApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
+
+        //CM Closure Data
+        fillCmClosureDataFromUI(cmClosureData, cmRecord, "T".equals(cmProcessReportType.getShowBlankClosure()), attachmentList, cmTypeHist.getCmTypePk());
+        JRBeanCollectionDataSource cmClosureDataSource = new JRBeanCollectionDataSource(cmClosureData);
 
         Map parameters = new HashMap();
         parameters.put("companyLogo", reportService.getCompanyLogo());
@@ -244,7 +252,8 @@ public class ChangeManagementReportService extends BaseDAO {
         parameters.put("createdBy", cmRecord.getCmInspector());
         parameters.put("status", reportService.getConvertedStatusForReport(cmRecord.getCmStatus()));
         parameters.put("businessUnit", cmRecord.getBusinessUnit());
-
+        parameters.put("showApprovals");
+        parameters.put("showClosure");
         parameters.put("headerDataSource", headerContents);
         parameters.put("cmIdentificationDataSource", cmIdentificationDataSource);
         parameters.put("cmProcessingDataSource", cmProcessingDataSource);
@@ -252,10 +261,9 @@ public class ChangeManagementReportService extends BaseDAO {
         parameters.put("cmApprovalComments", approvalComments.size() > 0 ? approvalComments.get(0) : null);
         parameters.put("cmApprovalAttachments", approvalAttachments);
 
-//        parameters.put("cmClosureDataSource", apqClosureDataSource);
+        parameters.put("cmClosureDataSource", cmClosureDataSource);
 //        parameters.put("cmActionHistoryDataSource", apqActionHistoryDataSource);
 //        parameters.put("cmTaskPlanDataSource", apqTaskPlanDataSource
-        parameters.put("cmClosureDataSource", new JRBeanCollectionDataSource(null));
         parameters.put("cmActionHistoryDataSource", new JRBeanCollectionDataSource(null));
         parameters.put("cmTaskPlanDataSource", new JRBeanCollectionDataSource(null));
 
@@ -343,6 +351,36 @@ public class ChangeManagementReportService extends BaseDAO {
         if (cmRecord.getAttachGrpAppr() > 0) {
             attachments.add(cmRecord.getAttachGrpAppr());
             attachmentNames.addAll(reportService.getAttachmentFileNameList(cmRecord.getAttachGrpAppr(), cmRecord.getBusinessUnit(), "A","CM"));
+        }
+    }
+
+    private void fillCmClosureDataFromUI(List<CmClosureReportDTO> closureData, CmRecord cmRecord, boolean printIfNoData,
+                                         List<Long> attachmentList, long cmTypePk) throws Exception {
+        CmClosureReportDTO closure = new CmClosureReportDTO();
+        closure.setDateRev(cmRecord.getDateModified());
+        closure.setRevision(cmRecord.getRevision());
+        closure.setRevisedBy(cmRecord.getWhoModified() + "  " + accessControlDAO.getLoginIdFullName(cmRecord.getWhoModified()));
+        closure.setCmDocumentCompleted(cmRecord.getCmDocumentCompleted());
+        closure.setClosCom(getTextForCmReport(cmRecord.getClosureMtsn(), cmRecord.getBusinessUnit(), true));
+        closure.setClosCom(StringHelper.filterMemoTextForPdf(closure.getClosCom()));
+
+        //attachments
+        if (cmRecord.getClosureAttachmentGrp() > 0) {
+            List<String> attachments = reportService.getAttachmentFileNameList(cmRecord.getClosureAttachmentGrp(), cmRecord.getBusinessUnit(), "A","CM");
+            String closureAttachments = "";
+            for(String attachment : attachments) {
+                closureAttachments += attachment + "  ";
+            }
+            closure.setAttachment(isNullorEmpty(closureAttachments) ? null: closureAttachments);
+            attachmentList.add(cmRecord.getClosureAttachmentGrp());
+        }
+        List <DataSegmentForReportDTO> dataSegmentList = getCustomDataForCmScreen(cmTypePk, cmRecord.getTypeRev(),
+                EnumTypes.CM_SCREEN_NAME.CM_CLOSURE.getValue(), cmRecord.getCmsn(), cmRecord.getBusinessUnit(), attachmentList);
+        closure.setDataSegmentList(dataSegmentList);
+        closureData.add(closure);
+        if (printIfNoData && closureData.isEmpty()) {
+            CmClosureReportDTO emptyRecord = new CmClosureReportDTO();
+            closureData.add(emptyRecord);
         }
     }
 
