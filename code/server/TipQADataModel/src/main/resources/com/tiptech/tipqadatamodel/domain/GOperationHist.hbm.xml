@@ -46,7 +46,7 @@
       <column length="1" name="APPLIES_TO_ROUTING" not-null="true"/>
     </property>
     <property name="appliesToNc" type="string">
-      <column length="1" name="APPLIES_TO_NC" not-null="true"/>
+      <column length="1" name="APPLIES_TO_NC" not-null="true" default="'T'"/>
     </property>
     <property name="appliesToSpc" type="string">
       <column length="1" name="APPLIES_TO_SPC" not-null="true"/>
