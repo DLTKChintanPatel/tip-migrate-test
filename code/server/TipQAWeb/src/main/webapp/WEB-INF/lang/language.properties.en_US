@@ -11256,3 +11256,6 @@ APPLICATION_HELP=Application Help
 ENGINEERING_CHANGE_REQUEST_RELATION = Engineering Change Request Relation
 CM_TRACKING = CM Tracking
 CHANGE_MANAGEMENT_TRACKING = Change Management Tracking
+PLEASE_SELECT_CM_TYPE_BEFORE_CONTINUING = Please select CM Type before continuing
+PLEASE_SELECT_CM_STATUS_BEFORE_CONTINUING = Please select CM Status before continuing
+CM_NEW_MULTI_SELECT=NEW | New CM Document
