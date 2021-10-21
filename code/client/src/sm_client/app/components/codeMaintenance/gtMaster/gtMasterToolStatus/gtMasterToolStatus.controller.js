@@ -1,4 +1,4 @@
-// LINT_TAG DAF070664F6E93776AABC6B754F2B9C6BB5F4018209153E79DFA589A3C6BABF2
+// LINT_TAG 84F6736614EDE22C4B79E6E5A7E34F3FAC77B445A30E77518987599444EC37A4
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -773,7 +773,6 @@ class GTMasterToolStatusController extends GTMasterController {
                 "dataSourceName":          "domain.gtMaster",
                 "bindValue":               "recalcCalStatusDate",
                 "ngChangeEventName":       "dataModified",
-                "ngClickEventName":        "openDepartmentFindForm",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
