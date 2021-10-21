@@ -1,4 +1,4 @@
-// LINT_TAG 98236CFC0FA51AC8DB371BAD1864BDAF9748D6D7028F2782D9CB5B63347A2626
+// LINT_TAG 91DE52240C32FBD4F4C4A0FC39B0EB169303EA62F5120889A0E31CB1A67D7FE5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,7 +56,8 @@ public class ListDMDocumentsRequestDTO extends BaseRequestDTO {
     private Date dateReleasedFrom;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date dateReleasedTo; 
+    private Date dateReleasedTo;
+    private String useCase;
 
     public String getLoginId() {
         return loginId;
@@ -273,7 +274,14 @@ public class ListDMDocumentsRequestDTO extends BaseRequestDTO {
     public void setDateReleasedTo(Date dateReleasedTo) {
         this.dateReleasedTo = dateReleasedTo;
     }
-    
+
+    public String getUseCase() {
+        return useCase;
+    }
+
+    public void setUseCase(String useCase) {
+        this.useCase = useCase;
+    }
     
     
 }
