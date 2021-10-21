@@ -1,4 +1,4 @@
-// LINT_TAG DA4EF2BB90B5E8FE58E265E7342FACF0CB6154F4D3725382EE3EB2FD5C71FD25
+// LINT_TAG 82BA334EACB8610B502A244AE253412B5345311C26FAB5151F9A090FBEDB7C1C
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -937,7 +937,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 };
                 this.dataService.getOperationCodeByPlanAndOperation(params).then(result1 => result1.data).then(data1 => {
                     if (data1.message) {
-                        console.log(data1.message);
+                        this.warningMessage = this.getVariMessage(data1.message);
+                        angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
                     } else {
                         if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
                             this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
