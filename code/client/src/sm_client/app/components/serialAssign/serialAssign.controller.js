@@ -1,4 +1,4 @@
-// LINT_TAG 77CAE4D10AF77405B4786BD386A7724A0286FF22B15DC0807831B518681EDCCA
+// LINT_TAG EC3489042545F34A7680358950327D0610B492B986B69E799537838CC26B00E6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -21,8 +21,8 @@ class SerialAssignController extends ComponentController {
         this.serialAssignService = serialAssignService;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.findFormLoaded = {};
         this.seeAutoCustAssign = false;
-
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
 
