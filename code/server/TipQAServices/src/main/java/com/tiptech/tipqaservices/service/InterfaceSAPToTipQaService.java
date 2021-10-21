@@ -1,4 +1,4 @@
-// LINT_TAG C796C743B8A8B149F8BDF6165E6C11E447BF4CD45D6351BB1DC37C341945478C
+// LINT_TAG 8ED514EBBD4EFA6ADD7795E5AB4AFEF74619C93317412BE5906854F6B70B617E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -76,6 +76,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
@@ -662,6 +663,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 String [] materials = sapOptions.commodityAllowableMaterials.split(";");
                 originalUrl = originalUrl.replace("%materialFilter%","Matkl eq '%materialNo%'and ");
                 for(String materialNo : materials) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     String url = originalUrl.replace("%materialNo%", materialNo);
                     ArrayNode hostCommodity = getHostRecords(restService, url, logDTO);
                     response = processCommodity(hostCommodity, logDTO);
@@ -1048,6 +1052,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             originalUrl = originalUrl.replace("%purchaseTypeParam%", getMultiOrConditionalParamForAgentsRequestUrl("Bsart", purchaseType));
             try{
                 for(String plantCode: plantCodes) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     Date maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostPoLineItems = getHostRecords(restService, url, logDTO);
@@ -1345,6 +1352,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for (String plantCode : plantCodes) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostProjects = getHostRecords(restService, url, logDTO);
@@ -1412,6 +1422,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for (String plantCode : plantCodes) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostWorkCenters = getHostRecords(restService, url, logDTO);
@@ -1516,6 +1529,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for (String plantCode : plantCodes) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostRoutings = getHostRecords(restService, url, logDTO);
@@ -1635,6 +1651,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             InterfaceRestService restService = getSAPRestService(agentInfo);
             try {
                 for(String plantCode : plantCodes) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     Date maxDateForCurrentPlantCode = lastRan;
                     ArrayNode hostBomUpperList = getHostRecords(restService, url, logDTO);
@@ -1774,11 +1793,17 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.INVENTORY, sapOptions.sapAgentServiceNames, agentInfo);
             for (String plantCode : plantCodes) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 String url = originalUrl.replace("%plantCode%", plantCode);
                 ArrayNode hostInventoryTrans = getHostRecords(restService, url, logDTO);
                 for (JsonNode inventoryObject : hostInventoryTrans) {
                     List<STGInventoryTransaction> stgInventoryList = populateInventoryFromJSON(inventoryObject, agentInfo);
                     for(STGInventoryTransaction stgInventory : stgInventoryList) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         stgInventory.setHostOrganization(plantCode);
                         stgInventory.setHostLastImportDate(hostLastImportDate);
 
@@ -2304,6 +2329,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for(String plantCode : plantCodes) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostRepairOrders = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostRepairOrderList = sortJSONByDate(hostRepairOrders, "Aedat", "Erdat");

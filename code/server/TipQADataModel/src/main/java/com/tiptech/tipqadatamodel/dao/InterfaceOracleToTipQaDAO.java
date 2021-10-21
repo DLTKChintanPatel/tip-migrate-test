@@ -1,4 +1,4 @@
-// LINT_TAG D5108679F9C55AD90CC268FDFE67EBD6A0A8505C8B72B883068A3DC9E099D0FE
+// LINT_TAG B772AC632A60C4F3F422057986298D6B39917945FC9BFFF5B85AB1036CC1F604
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1943,6 +1943,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<IntSnTransTmp> newSnList = new ArrayList<>();
         String lastSn = itemFamily.getLastSerialNumberUsed();
         for (String serialSn : autoAssignSerials) {
+            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                break;
+            }
             if(lastSerialNumberExist && startingSn != null && serialSn.equals(startingSn)) {
                 continue;
             }
@@ -3063,6 +3066,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostCustomer = getHostCustomers(session, mainViewName, lastRan, agentOptions, operatingUnits);
                     currentDate = lastRan;
                     for (Object[] queryResult : hostCustomer) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Customer record: " + queryResult[1], logs);
                         hostRecordDate = (Date) queryResult[6];
@@ -5129,6 +5135,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             if (!isNull(agentOptions.activateRISerials) && agentOptions.activateRISerials) {
                 for (TipqaHostSerialNumberDTO hostSerialInfo : hostSerialNumbers) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     StgSerialNum serialNum = new StgSerialNum();
                     serialNum.setReceiverNum(receiver.getReceiverNum());
                     serialNum.setSerialNumber(hostSerialInfo.getSerialNumber());
@@ -5229,6 +5238,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("hostOrderNumber", receiver.getHostOrderNumber());
             List<Object[]> hostPoDistributions = query.list();
             for(Object[] queryResult : hostPoDistributions) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 StgPoDistributions stgPoDistribution = new StgPoDistributions();
                 stgPoDistribution.setBusinessUnit(agentInfo.getBusinessUnit());
                 Date hostRecordDate = (Date) queryResult[0];
@@ -5355,6 +5367,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     currentDate = lastRan;
                     List<Object[]> hostSnTransactions = query.list();
                     for(Object[] queryResult : hostSnTransactions) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
 
                         String logMessage = String.format("SN Transaction Record: Part Number: %s, Quantity: %s, " +
                                 "Serial Number : %s, Lot Expiration Date: %s, Warehouse: %s, " +
@@ -5517,6 +5533,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 //                    Long previousProcessedCreateTransactionId = null;
 //                    int prevStgInvTransactionHashCode = Integer.MIN_VALUE;
                     for(Object[] queryResult : inventoryTransactions) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         stgInventoryTransaction = new STGInventoryTransaction();
                         int index = 0;
                         stgInventoryTransaction.setTransType("A");
@@ -5675,6 +5694,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     currentDate = lastRan;
                     List<Object[]> hostLotTransactions = query.list();
                     for(Object[] queryResult : hostLotTransactions) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         String logMessage = String.format("Lot Transaction Record: Part Number: %s, Quantity: %s, " +
                                 "Lot Code: %s, Lot Expiration Date: %s, Warehouse: %s, " +
                                 "Subinventory: %s",String.valueOf(queryResult[3]), String.valueOf(queryResult[24]),String.valueOf(queryResult[19]),

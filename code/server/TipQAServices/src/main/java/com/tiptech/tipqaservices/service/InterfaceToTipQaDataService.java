@@ -1,4 +1,4 @@
-// LINT_TAG 77C37342B244602E21CEF7DF32765D8C5F75D082166B91146093DD3C861FAC5C
+// LINT_TAG 40B25E8F76445BEA610F1C64836FF77C5F67CF744DE6B4D21FB4D77F31CE6008
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6189,9 +6189,6 @@ public class InterfaceToTipQaDataService {
                     List<Object[]> resultList = query1.list();
 
                     for (Object[] result : resultList) {
-                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                            break;
-                        }
                         Number poDistID = (Number)result[0];
                         long poDistributionId = (poDistID != null ? poDistID.longValue() : 0L);
                         Number shipLineID = (Number)result[1];
@@ -7348,6 +7345,9 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgPersonnelList.size();
             }
             for (StgPersonnel stgPersonnel : stgPersonnelList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 String loginIdLowercase = "";
                 String loginAliasLowercase = stgPersonnel.getLoginidAlias();
                 if (!isNullorEmpty(stgPersonnel.getLoginid())) {
@@ -7633,9 +7633,6 @@ public class InterfaceToTipQaDataService {
 
         List<StgPersonnelBumJob> stgPersonnelBumJobList = tmPersonnelBumDAO.getPersonnelBumJobs(personnelId, businessUnit);
         for (StgPersonnelBumJob stgPersonnelBumJob : stgPersonnelBumJobList) {
-            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                break;
-            }
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Personnel Bum Job Record, Personnnel ID :" + personnelId + " Job Code :" + stgPersonnelBumJob.getJobCode(),
                     logs);
@@ -8817,9 +8814,6 @@ stgSpecificCriteria.getSiteCode() : null,
                 agentRecordProcessCount = stgCalibrationToBeProcessedList.size();
             }
             for (StgGtCalRecord stgCalRecord : stgCalibrationToBeProcessedList) {
-                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                    break;
-                }
                 uniqueIdentifier = "GT Calibration record - Tool Num: " + stgCalRecord.getToolNum();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
                 processStgCalItem(stgCalRecord, businessUnit, agentInfo, logId, logs);
@@ -8917,6 +8911,9 @@ stgSpecificCriteria.getSiteCode() : null,
         String errorMessage = "";
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         for (StgGtCalResult stgCalResult : stgGtCalResultList) {
+            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                break;
+            }
             try {
                 GtCalResult gtCalResult = new GtCalResult();
                 copyProperties(stgCalResult, gtCalResult);
@@ -8945,6 +8942,9 @@ stgSpecificCriteria.getSiteCode() : null,
                                                         long gtsn) throws IOException, SQLException {
         String errorMessage = "";
         for (StgGtCalStdUsed stgCalStdUsed : stgGtCalStdUsedList) {
+            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                break;
+            }
             try {
                 GtCalStdUsed gtCalStdUsed = new GtCalStdUsed();
                 copyProperties(stgCalStdUsed, gtCalStdUsed);
@@ -10138,9 +10138,6 @@ stgSpecificCriteria.getSiteCode() : null,
                     "Started Automation Process");
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
             for (RiRecord receiver : receiverRecords) {
-                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                    break;
-                }
                 try {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Starting automation for receiver  "+ receiver.getReceiverNum() , logs);
