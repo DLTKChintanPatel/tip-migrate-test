@@ -1,4 +1,4 @@
-// LINT_TAG 42E58AF9F9D685FCBD85F3B258A517C738B20ACE5ACA8108025DE6B1DD989C34
+// LINT_TAG 709E09868898307CC23571E4912D2230F2E471278E06CB8C6712ADEC66ADA7A8
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2552,7 +2552,7 @@ public class TraceableConfigurationListService {
                     lowerLevel1.getUlRev(),
                     lowerLevel1.getBusinessUnit(),
                     null,
-                    true
+                    false
             );
             for (TraceableCustomData customData : lowerLevelCustomData) {
                 customData.setTraceableCustomDataPk(0);
@@ -3793,7 +3793,7 @@ public class TraceableConfigurationListService {
             if(printableItem.getLeft().getLlPartRevision()!= null) {
                 entry.put("llPartRevision", printableItem.getLeft().getLlPartRevision());
             }
-            entry.put("llOrder", printableItem.getLeft().getPartNumber());
+            entry.put("llOrder", String.valueOf(printableItem.getLeft().getLlOrder()));
             if(printableItem.getLeft().getLlRefDesignator()!= null) {
                 entry.put("llRefDesignator", printableItem.getLeft().getLlRefDesignator());
             }
@@ -4705,7 +4705,7 @@ public class TraceableConfigurationListService {
                     List<TraceableCustomData> upperLevelCustomData = ulsnToCustomData.getOrDefault(upperLevel.getUlsn(), new ArrayList<>());
                     Map<Long, TraceableCustomData> customDataMap = ListUtils.listToMap(upperLevelCustomData, TraceableCustomData::getElementId);
                     for (Long elementId : request.getCustomElementIds()) {
-                        TraceableCustomData customData = customDataMap.get(elementId);
+                        TraceableCustomData customData = customDataMap.getOrDefault(elementId, new TraceableCustomData());
                         GUiRecordsToElements recToElem = recordsToElementsMap.get(customData.getElementId());
                         if (!isNull(recToElem) && "T".equals(recToElem.getIsRequired()) && (isNull(customData) ||
                                 (isNullorEmpty(customData.getTextValue()) && isNull(customData.getDateValue()) && isNull(customData.getNumberValue())))) {

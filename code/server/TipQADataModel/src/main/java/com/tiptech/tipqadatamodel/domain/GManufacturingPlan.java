@@ -1,4 +1,4 @@
-// LINT_TAG 843C74037A03E40EBCC8E7F6E98A192EC212C97433E8D861BBA5B7B9E3012775
+// LINT_TAG F0FC6864581489100309E0A599B1E347FD7749F6FA9D218E833B0493E0BF3671
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -36,6 +36,7 @@ public class GManufacturingPlan extends DomainBase{
     private Long approvalMtsn;
     private Long attachGrpAppr;
     private String mrpRouteRev;
+    private Long cmRecordPk;
     private String cmNumber;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
@@ -251,6 +252,14 @@ public class GManufacturingPlan extends DomainBase{
 
     public void setCmDateClosed(Date cmDateClosed) {
         this.cmDateClosed = cmDateClosed;
+    }
+
+    public Long getCmRecordPk() {
+        return cmRecordPk;
+    }
+
+    public void setCmRecordPk(Long cmRecordPk) {
+        this.cmRecordPk = cmRecordPk;
     }
 
 

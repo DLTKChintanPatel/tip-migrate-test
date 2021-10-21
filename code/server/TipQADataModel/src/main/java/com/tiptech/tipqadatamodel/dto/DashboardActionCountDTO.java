@@ -1,4 +1,4 @@
-// LINT_TAG 94F4ADE36B32C67861E8CCCB282AC043540DA0377AF0A97C7E04B2A5EAF0ACCD
+// LINT_TAG B18B4D9F42A13E076A7A79964188B7D6EDDE733CF70BBFB989CD1B17E99BFA2B
 package com.tiptech.tipqadatamodel.dto;
 
 /**
@@ -31,6 +31,9 @@ public class DashboardActionCountDTO {
     private int fmeAssignedCount;
     private int fmeApprCount;
     private int fmeTaskCount;
+    private int cmAssignedCount;
+    private int cmApprCount;
+    private int cmTaskCount;
     /*private int ipCriteriaCount;
     private int ipCommCritCount;
     private int riCriteriaCount;
@@ -299,5 +302,29 @@ public class DashboardActionCountDTO {
 
     public void setFmeTaskCount(int fmeTaskCount) {
         this.fmeTaskCount = fmeTaskCount;
+    }
+
+    public int getCmAssignedCount() {
+        return cmAssignedCount;
+    }
+
+    public void setCmAssignedCount(int cmAssignedCount) {
+        this.cmAssignedCount = cmAssignedCount;
+    }
+
+    public int getCmApprCount() {
+        return cmApprCount;
+    }
+
+    public void setCmApprCount(int cmApprCount) {
+        this.cmApprCount = cmApprCount;
+    }
+
+    public int getCmTaskCount() {
+        return cmTaskCount;
+    }
+
+    public void setCmTaskCount(int cmTaskCount) {
+        this.cmTaskCount = cmTaskCount;
     }
 }
