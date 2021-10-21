@@ -1,4 +1,4 @@
-// LINT_TAG 6EEBD383279D1537CA5EB34BD43CBBD86D4DBC4D0824ED2218CE6D26606B2A67
+// LINT_TAG 6A5596672040F2AB7EB5734DE1114A4CFD901FCC8ED366351878C8D9D3418209
 'use strict';
 import $log from 'hlog';
 
@@ -57,7 +57,7 @@ class CmTrackingReportController extends CmReportsController {
 
         this.getCmChangeInfoForReport();
         this.cmStatuses = [
-            { "value": 'NEW', "text": this.vari[0].APQ_NEW_MULTI_SELECT },
+            { "value": 'NEW', "text": this.vari[0].CM_NEW_MULTI_SELECT },
             { "value": 'WP', "text": this.vari[0].WP_MULTI_SELECT },
             { "value": 'WA', "text": this.vari[0].WA_MULTI_SELECT },
             { "value": 'WCL', "text": this.vari[0].WCL_MULTI_SELECT },
@@ -103,12 +103,12 @@ class CmTrackingReportController extends CmReportsController {
 
         if (!this.record.cmType || this.record.cmType.length < 1) {
             result.success = false;
-            result.messages.push(this.vari[0].PLEASE_SELECT_APQ_TYPE_BEFORE_CONTINUING);
+            result.messages.push(this.vari[0].PLEASE_SELECT_CM_TYPE_BEFORE_CONTINUING);
         }
 
         if (!this.record.cmStatus || this.record.cmStatus.length < 1) {
             result.success = false;
-            result.messages.push(this.vari[0].PLEASE_SELECT_APQ_STATUS_BEFORE_CONTINUING);
+            result.messages.push(this.vari[0].PLEASE_SELECT_CM_STATUS_BEFORE_CONTINUING);
         }
 
         return result;
@@ -136,26 +136,18 @@ class CmTrackingReportController extends CmReportsController {
             status.push(this.record.cmStatus[i].value);
         }
 
-        let upperCaseFields = [
-            "partBuyer", "planner", "partNumber", "modelNumber", "customer", "supplierNumber", "siteCode", "poNumber", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "cmDrawNum", "riskAssessmentLevel"
-        ];
-
         let dateFields = [
             "dateCreatedFrom", "dateCreatedTo", "dateDueFrom", "dateDueTo"
         ];
 
         let params = {
+            ...this.record,
             "cmStatusList": status,
             "cmTypeList":   this.record.cmType,
-            "whoModified":  this.record.whoModified ? this.record.whoModified : null,
             "poLine":       this.record.poLine ? this.record.poLine : null,
             "groupBy":      this.record.groupBy,
             "businessUnit": this.userData.businessUnit,
         };
-
-        upperCaseFields.forEach(fieldName => {
-            params[fieldName] = this.record[fieldName] ? this.record[fieldName].toUpperCase() : null;
-        });
 
         dateFields.forEach(fieldName => {
             params[fieldName] = this.record[fieldName] ? this.dateToFrmtDate(this.record[fieldName]) : null;
@@ -166,7 +158,10 @@ class CmTrackingReportController extends CmReportsController {
 
     resetFields() {
         let nullableFields = [
-            "cmType", "partBuyer", "planner", "partNumber", "modelNumber", "whoModified", "customer", "supplierNumber", "siteCode", "poNumber", "dateCreatedFrom", "dateCreatedTo", "dateDueFrom", "dateDueTo", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "poLine", "riskAssessmentLevel", "cmDrawNum"
+            "cmType", "partBuyer", "planner", "partNumber", "modelNumber", "owner", "customer", "supplierNumber",
+            "siteCode", "poNumber", "dateCreatedFrom", "dateCreatedTo", "dateDueFrom", "dateDueTo",
+            "partCriticalityCode", "commRefNum", "productGroup", "programCode", "project",
+            "poLine", "cmDrawNum", "changeClassification", "changeDisposition", "changePriority"
         ];
 
         nullableFields.forEach(fieldName => {

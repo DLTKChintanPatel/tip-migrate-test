@@ -51,7 +51,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].BUYER}}">{{vm.vari[0].BUYER}}</label>
-                                <input type="text" class="form-control uppercase" ng-model="vm.record.partBuyer"
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.partBuyer"
                                     name="none" autocomplete="off"/>
                             </div>
                         </div>
@@ -59,7 +59,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PLANNER}}">{{vm.vari[0].PLANNER}}</label>
-                                <input type="text" class="form-control uppercase" ng-model="vm.record.planner"
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.planner"
                                     name="none" autocomplete="off"/>
                             </div>
                         </div>
@@ -67,7 +67,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                                <input type="text" class="form-control uppercase" ng-model="vm.record.partNumber"
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.partNumber"
                                     name="none" autocomplete="off"/>
                                 <span ng-click="vm.openPartFind()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -78,7 +78,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].END_USE_PART_MODEL_NUM}}">{{vm.vari[0].END_USE_PART_MODEL_NUM}}</label>
-                                <input type="text" class="form-control uppercase" ng-model="vm.record.modelNumber"
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.modelNumber"
                                     name="none" autocomplete="off"/>
                                 <span ng-click="vm.OpenModelNumberFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -89,7 +89,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].OWNER}}">{{vm.vari[0].OWNER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.whoModified" name="none"
+                                <input type="text" class="form-control" ng-model="vm.record.owner" name="none"
                                     autocomplete="off"/>
                                 <span ng-click="vm.openLoginIdForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -100,7 +100,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                                <input type="text" class="form-control uppercase" ng-model="vm.record.customer"
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.customer"
                                     name="none" autocomplete="off"/>
                                 <span ng-click="vm.openCustomerFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -111,7 +111,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                                <input type="text" class="form-control uppercase" ng-model="vm.record.supplierNumber"
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.supplierNumber"
                                     name="none" autocomplete="off" ng-blur="vm.getSiteCodeList()"/>
                                 <span ng-click="vm.openSupplierFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -131,7 +131,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
-                                <input type="text" class="form-control uppercase" ng-model="vm.record.poNumber"
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.poNumber"
                                     name="none" autocomplete="off"/>
                                 <span ng-click="vm.openPoNumberFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -142,7 +142,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE}}">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
-                                <input type="text" class="form-control uppercase"
+                                <input type="text" class="form-control" capitalize="true"
                                     ng-model="vm.record.partCriticalityCode" name="none" autocomplete="off"/>
                                 <span ng-click="vm.openPartCriticalityForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -177,7 +177,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
-                                <input type="text" class="form-control uppercase" ng-model="vm.record.commRefNum"
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.commRefNum"
                                     name="none" autocomplete="off"/>
                                 <span ng-click="vm.openCommodityFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -188,7 +188,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PRODUCT_GROUP}}">{{vm.vari[0].PRODUCT_GROUP}}</label>
-                                <input type="text" class="form-control uppercase" ng-model="vm.record.productGroup"
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.productGroup"
                                     name="none" autocomplete="off"/>
                                 <span ng-click="vm.openProdGroupFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -199,7 +199,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
-                                <input type="text" class="form-control uppercase" ng-model="vm.record.programCode"
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.programCode"
                                     name="none" autocomplete="off"/>
                                 <span ng-click="vm.openProgramFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -210,7 +210,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-                                <input type="text" class="form-control uppercase" ng-model="vm.record.project"
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.project"
                                     name="none" autocomplete="off"/>
                                 <span ng-click="vm.openProjectFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -221,7 +221,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].DRAWING_NUMBER}}">{{vm.vari[0].DRAWING_NUMBER}}</label>
-                                <input type="text" class="form-control uppercase" ng-model="vm.record.cmDrawNum"
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.cmDrawNum"
                                     name="none" autocomplete="off"/>
                             </div>
                         </div>
@@ -332,8 +332,8 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APQ_STATUS}}">
-                                        {{vm.vari[0].APQ_STATUS}}</legend>
+                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CM_STATUS}}">
+                                        {{vm.vari[0].CM_STATUS}}</legend>
                                     <div class="row">
                                         <div class="col-md-12">
                                             <button class="btn btn-md" ng-click="vm.setCmStatus()"
