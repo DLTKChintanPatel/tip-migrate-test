@@ -1,4 +1,4 @@
-// LINT_TAG 15B487AD8442FB1FAE7BB22DE566D6035A947C9FFC7346B75DE5C3F5A239646A
+// LINT_TAG F57C5847A79031F3231C77ADBF6070980C89E208B0A7ACE2EBB45FB11868269B
 'use strict';
 
 import $log from 'hlog';
@@ -306,6 +306,24 @@ class CmTypeRelTaskPlanTemplateController extends CmTypeController {
                 }
             }
         }
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.relationDataEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 32161784DEDF65A5BEB210D6FD08651F4FD1A3A550AA96A5AEBA3B330E39EA4B
+// LINT_TAG EA2DFED915D376C9526B17F75B4A887EEEC14403D7E0E60B6063E6852F95E9AF
 'use strict';
 
 import $log from 'hlog';
@@ -409,6 +409,24 @@ class CmTypeRelApprovalGroupController extends CmTypeController {
                 }
             }
         }
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.relationDataEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 
