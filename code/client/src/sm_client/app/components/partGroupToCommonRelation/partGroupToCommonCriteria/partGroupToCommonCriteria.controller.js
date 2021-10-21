@@ -1,4 +1,4 @@
-// LINT_TAG 4CBF3EC6D2F4778A8A3BB031121865A0FD895B69DC6B2EC30505A4D6357DB3B2
+// LINT_TAG 6E29B98923480935A63EEEC0AB09E9F95928D5E519F8DABFA80830A4831C086C
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -73,8 +73,6 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
     loadData () {
         if (this.domain.accessType != 'E' || !this.domain.currentSelectedPartGroupRecord) {
             this.screenIsViewOnly = true;
-        } else {
-            this.screenIsViewOnly = !(this.userData.businessUnit == this.domain.currentSelectedPartGroupRecord.businessUnit);
         }
         this.currentCriteriaRecord = {};
         this.gridClean = true;

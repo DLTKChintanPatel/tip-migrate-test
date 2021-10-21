@@ -1,4 +1,4 @@
-// LINT_TAG E09C19F3D9B64B022DCF0BE5501DD7F18AF0FC8D16B84CDB53E08DD9F1664A04
+// LINT_TAG 2E5F4DBC6DBABE1F5836DC0E71FDC9FDFD34DE08A58CE38055B68B071926CE8B
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -2107,7 +2107,7 @@ class DmParentDocumentController extends dmEvaluationController {
             }
         };
         //Disable drag and drop when user not webAdmin
-        if (!this.userData.isWebAdmin || !this.isFromUIConfiguration) {
+        if (!this.userData.isWebAdmin || !this.isFromUIConfiguration || (this.dmtypedomain && this.dmtypedomain.screenIsViewOnly)) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
@@ -2209,6 +2209,16 @@ class DmParentDocumentController extends dmEvaluationController {
                         });
                     }
                 }
+                if (this.isFromUIConfiguration) {
+                    if (!this.userData.isWebAdmin || (this.dmtypedomain && this.dmtypedomain.screenIsViewOnly)) {
+                        this.disableValidationIcons(this.criticalView);
+                        this.disableValidationIcons(this.projectView);
+                        this.disableValidationIcons(this.classificationView);
+                        this.disableValidationIcons(this.linkView);
+                        this.disableValidationIcons(this.nonconfomView);
+                        this.disableValidationIcons(this.confManagementView);
+                    }
+                }
                 this.enableLink();
                 this.drawAsterisks();
                 this.loadCustomElementsData();
@@ -2261,31 +2271,33 @@ class DmParentDocumentController extends dmEvaluationController {
     }
     updateDMType(scope) {
         let self = scope;
-        self.updateCustomElementValidations(self);
-        //self.dmType.partNumber = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
-        if (self.lookUpUIElementById["contract"]) {
-            self.dmtypedomain.dmType.contractValidate = self.lookUpUIElementById["contract"].validationType;
-            self.dmtypedomain.dmType.lockContractFld = self.lookUpUIElementById["contract"].isLocked ? "T" : "F";
-        }
-        if (self.lookUpUIElementById["project"]) {
-            self.dmtypedomain.dmType.projectValidate = self.lookUpUIElementById["project"].validationType;
-            self.dmtypedomain.dmType.lockProjectFld = self.lookUpUIElementById["project"].isLocked ? "T" : "F";
-        }
-        if (self.lookUpUIElementById["dmCategory"]) {
-            self.dmtypedomain.dmType.categoryValidate = self.lookUpUIElementById["dmCategory"].validationType;
-        }
-        if (self.lookUpUIElementById["priorityRating"]) {
-            self.dmtypedomain.dmType.priorityValidate = self.lookUpUIElementById["priorityRating"].validationType;
-            self.dmtypedomain.dmType.lockPriorityFld = self.lookUpUIElementById["priorityRating"].isLocked ? "T" : "F";
-        }
-        if (self.lookUpUIElementById["factoryCode"]) {
-            self.dmtypedomain.dmType.factoryValidate = self.lookUpUIElementById["factoryCode"].validationType;
-        }
+        if (self.dmtypedomain && !self.dmtypedomain.screenIsViewOnly) {
+            self.updateCustomElementValidations(self);
+            //self.dmType.partNumber = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
+            if (self.lookUpUIElementById["contract"]) {
+                self.dmtypedomain.dmType.contractValidate = self.lookUpUIElementById["contract"].validationType;
+                self.dmtypedomain.dmType.lockContractFld = self.lookUpUIElementById["contract"].isLocked ? "T" : "F";
+            }
+            if (self.lookUpUIElementById["project"]) {
+                self.dmtypedomain.dmType.projectValidate = self.lookUpUIElementById["project"].validationType;
+                self.dmtypedomain.dmType.lockProjectFld = self.lookUpUIElementById["project"].isLocked ? "T" : "F";
+            }
+            if (self.lookUpUIElementById["dmCategory"]) {
+                self.dmtypedomain.dmType.categoryValidate = self.lookUpUIElementById["dmCategory"].validationType;
+            }
+            if (self.lookUpUIElementById["priorityRating"]) {
+                self.dmtypedomain.dmType.priorityValidate = self.lookUpUIElementById["priorityRating"].validationType;
+                self.dmtypedomain.dmType.lockPriorityFld = self.lookUpUIElementById["priorityRating"].isLocked ? "T" : "F";
+            }
+            if (self.lookUpUIElementById["factoryCode"]) {
+                self.dmtypedomain.dmType.factoryValidate = self.lookUpUIElementById["factoryCode"].validationType;
+            }
 
-        self.dmtypedomain.createNewDisable = true;
-        self.dmtypedomain.deleteDisable = true;
-        self.dmtypedomain.saveDataDisable = false;
-        self.dmtypedomain.edited = true;
+            self.dmtypedomain.createNewDisable = true;
+            self.dmtypedomain.deleteDisable = true;
+            self.dmtypedomain.saveDataDisable = false;
+            self.dmtypedomain.edited = true;
+        }
     }
 
     //
@@ -2449,7 +2461,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.setElementState("dmCategory", "F", this.domain.dmData.dmType.categoryValidate, "F");
             }
             if (this.domain.dmData.dmRecord) {
-                this.lookUpUIElementById["dataUpdated"].isReadOnly = this.useSecuredFileSystemAccess() && this.domain.dmData.dmRecord.dateCheckedout ? false :  true;
+                this.lookUpUIElementById["checkedOutLocation"].isReadOnly = this.useSecuredFileSystemAccess() && this.domain.dmData.dmRecord.dateCheckedout && !this.screenIsViewOnly ? false :  true;
             }
         }
     }
@@ -2860,7 +2872,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "helpdoc_key":             "CHECKED_OUT_BY"
             },
             {
-                "id":                      "dataUpdated",
+                "id":                      "checkedOutLocation",
                 "elementType":             "mixedcaseinput",
                 "displayLabelID":          "CHECKED_OUT_LOCATION",
                 "isVisible":               true,
