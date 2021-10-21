@@ -1759,6 +1759,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append(" G_MANUFACTURING_PLAN.PRIOR_PLAN_ON_HOLD,");
         sql.append(" G_MANUFACTURING_PLAN.AUDIT_REVISION,");
         sql.append(" G_MANUFACTURING_PLAN.R_STATUS,");
+        sql.append(" G_MANUFACTURING_PLAN.CM_RECORD_PK,");
         sql.append(" G_MANUFACTURING_PLAN.CHANGE_COMMENTS_MTSN,");
         sql.append(" G_MANUFACTURING_PLAN.CHANGE_COMMENTS_ATTACHMENT_GRP,");
         sql.append(" G_MANUFACTURING_PLAN.PLAN_COMMENTS_MTSN,");
@@ -1780,7 +1781,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append(" G_ITEM_MASTER.COMM_REF_NUM,");
         sql.append(" G_ITEM_MASTER.MSDS_NUMBER,");
         sql.append(" G_ROUTE_CODE.ROUTE_CODE,");
-        sql.append(" G_ROUTE_CODE.ROUTE_NUMBER");
+        sql.append(" G_ROUTE_CODE.ROUTE_NUMBER, ");
+        sql.append(" CM_RECORD.CMNUMBER,");
+        sql.append(" CM_RECORD.CM_DATE_CREAT,");
+        sql.append(" CM_RECORD.CM_STATUS,");
+        sql.append(" CM_RECORD.PROCESS_DATE_CLS");
     }
     
    public List<SnSpecInstructions> getSpecificInstructionsByOperationCodeAndPlanNumber(String operationCode, Long planNumber, Long PlanRevision, List<String> businessUnits) {
