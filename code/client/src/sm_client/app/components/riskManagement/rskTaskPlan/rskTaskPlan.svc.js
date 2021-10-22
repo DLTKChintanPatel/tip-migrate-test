@@ -1,4 +1,4 @@
-// LINT_TAG D85873E8398293F2E8482B6FDFB52E90D6F4A659D693C44ECE4B9A0FCDCDCE0
+// LINT_TAG C7E1E9A8CEB76E7B3125BE1EE4AF1E8345F483FF09C61EA1A9F21F22B4E71F50
 'use strict';
 
 class RskTaskPlanService {
@@ -52,7 +52,8 @@ class RskTaskPlanService {
             { "value": 'Acceptable', "label": lang.ACCEPTABLE },
             { "value": 'Tolerable', "label": lang.TOLERABLE },
             { "value": 'Undesirable', "label": lang.UNDESIRABLE },
-            { "value": 'Intolerable', "label": lang.INTOLERABLE }
+            { "value": 'Intolerable', "label": lang.INTOLERABLE },
+            { "value": '', "label": '' }
         ];
         this.likelihoodList = [
             { "value": 'Rare', "label": lang.RARE },
@@ -71,17 +72,25 @@ class RskTaskPlanService {
                 "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'risk',
-                "caption":   lang.RISK,
-                "width":     300
+                "alignment":          'center',
+                "dataField":          'risk',
+                "caption":            lang.RISK,
+                "width":              300,
+                "headerCellTemplate": (columnHeader, headerInfo) => {
+                    columnHeader.addClass("red-color");
+                    columnHeader.append(`${lang.RISK} *`);
+                },
             },
             {
-                "alignment": 'center',
-                "dataField": 'ptAreasOfImp',
-                "caption":   lang.POTENTIAL_AREAS_OF_IMPACT,
-                "width":     300,
-                "lookup":    {
+                "alignment":          'center',
+                "dataField":          'ptAreasOfImp',
+                "caption":            lang.POTENTIAL_AREAS_OF_IMPACT,
+                "width":              300,
+                "headerCellTemplate": (columnHeader, headerInfo) => {
+                    columnHeader.addClass("red-color");
+                    columnHeader.append(`${lang.POTENTIAL_AREAS_OF_IMPACT} *`);
+                },
+                "lookup": {
                     "dataSource":  this.potentialAreasOfImpactList,
                     "valueExpr":   "potAreaOfImpactName",
                     "displayExpr": "potAreaOfImpactName"

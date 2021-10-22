@@ -1,4 +1,4 @@
-// LINT_TAG D91B471613C17329A9AB486CB8CD76870CBD18CE86BD90FA5FAE6E4AB60D62D1
+// LINT_TAG 2868135828641AC788E6CE391B1EBAEEB3D68CC6553B9445E9201D4AB1536214
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -149,12 +149,16 @@ class RskTaskPlanController extends RiskManagementController {
         };
         gridConfig.onEditorPreparing = ( e ) => {
             if (e.parentType == "dataRow") {
-                let limitLengthFields = [
-                    'risk', 'action'
-                ];
-                if (limitLengthFields.indexOf(e.dataField) != -1) {
+                if (e.dataField == "risk") {
+                    e.editorOptions.maxLength = 30;
+                }
+                if (e.dataField == "ptAreasOfImp") {
+                    e.editorOptions.maxLength = 25;
+                }
+                if (e.dataField == "action") {
                     e.editorOptions.maxLength = 255;
                 }
+
                 if (e.dataField == "severity") {
                     e.editorOptions.onValueChanged = function ( args ) {
                         e.row.data.severity = args.value;
@@ -370,7 +374,7 @@ class RskTaskPlanController extends RiskManagementController {
     calculateRiskRatio (severity, likelihood) {
         let severityValue = this.mapSeverityToValue(severity);
         let likelihoodValue = this.mapLikelihoodToValue(likelihood);
-        return severityValue != null && likelihoodValue != null ? severityValue * likelihoodValue : 0;
+        return severityValue != null && likelihoodValue != null ? severityValue * likelihoodValue : null;
     }
 
     getRiskImpactLabel (riskRatio) {
@@ -803,7 +807,7 @@ class RskTaskPlanController extends RiskManagementController {
         let taskObject = {
             "rsksn":           this.rskRecord.rsksn,
             "businessUnit":    this.userData.businessUnit,
-            "riskRatio":       0,
+            "riskRatio":       null,
             "reEvalRiskRatio": 0,
             "whoModified":     this.userData.loginId,
             "taskSequence":    this.getLastSequence() + 1,
