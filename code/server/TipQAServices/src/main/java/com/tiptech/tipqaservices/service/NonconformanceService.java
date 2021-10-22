@@ -1,4 +1,4 @@
-// LINT_TAG 2F34DD70780F367822034E0D61E435DECDC118A7AEC3875FFEC6C949C3C3F802
+// LINT_TAG 1AC9E4CF1BED4E9FF3DE971EF51D41D8600352744FB1FC91C9E08DE1EDDD24C0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2689,16 +2689,21 @@ public class NonconformanceService {
                     //physical accountability checked in/out/released updating. setting exact server time.
                     if(req.getPaDateCheckedStatus() != null){
                         String checkedStatus = req.getPaDateCheckedStatus();
+                        GBusinessUnit buSettings = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
                         if(checkedStatus.compareTo("I") == 0){
                             ncRecord.setDateCheckedIn(dateUtils.getCurrentUTCDate());
-                            ncRecord.setDateCheckedOut(null);
-                            ncRecord.setCheckedOutBy(null);
+                            if ("T".equals(buSettings.getClearDatesOnChkinoutModify())) {
+                                ncRecord.setDateCheckedOut(null);
+                                ncRecord.setCheckedOutBy(null);
+                            }
                             ncRecord.setDateReleased(null);
                             ncRecord.setReleasedBy(null);
                         } else if(checkedStatus.compareTo("O") == 0) {
                             ncRecord.setDateCheckedOut(dateUtils.getCurrentUTCDate());
-                            ncRecord.setDateCheckedIn(null);
-                            ncRecord.setCheckedInBy(null);
+                            if ("T".equals(buSettings.getClearDatesOnChkinoutModify())) {
+                                ncRecord.setDateCheckedIn(null);
+                                ncRecord.setCheckedInBy(null);
+                            }
                             ncRecord.setDateReleased(null);
                             ncRecord.setReleasedBy(null);
                         } else if(checkedStatus.compareTo("R") == 0) {
@@ -6237,7 +6242,7 @@ public class NonconformanceService {
                                 0L, ncRecord.getNcsn(), nclineD.getNcLetter(), nclineD.getLineNumber(), nclineD.getBusinessUnit(), temp.getTaskCode(),
                                 temp.getTaskDesc(), temp.getTaskPlanMtsn(), temp.getAttachGrpTaskPlan(), isNullorEmpty(taskPlanText.getMemoHtml()) ? "F" : "T" , "F",
                                 "F", 1L, loginId, 1L, 0L, 0L,
-                                new Long(sequenceNumber), 0L, 0L, "F", temp.getSkillLevel());
+                                new Long(sequenceNumber), 0L, 0L, "F", temp.getSkillLevel(), temp.getAssignTo());
                         ncTaskPlans.add(task);
                         sequenceNumber++;
                      }
@@ -7358,6 +7363,7 @@ public class NonconformanceService {
     public BaseDTO updatePhysicalAccountability(NcMultipleNcsnRequestDTO req) throws Exception{
         BaseDTO response = new BaseDTO();
         String checkedStatus = "";
+        GBusinessUnit buSettings = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         Date checkedDate = dateUtils.getCurrentUTCDate();
         for (Long ncsn : req.getNcsn()) {
             Nonconform record = nonconformanceDAO.getNonconformance(ncsn, req.getBusinessUnit());
@@ -7378,8 +7384,10 @@ public class NonconformanceService {
             record.setPhysAccountMtsn(mtsn);
             switch (checkedStatus) {
                 case "O":
-                    record.setCheckedInBy(null);
-                    record.setDateCheckedIn(null);
+                    if ("T".equals(buSettings.getClearDatesOnChkinoutModify())) {
+                        record.setCheckedInBy(null);
+                        record.setDateCheckedIn(null);
+                    }
                     record.setCheckedOutBy(req.getLoginId());
                     record.setDateCheckedOut(checkedDate);
                     record.setNcLocation(req.getLocationCode());
@@ -7388,8 +7396,10 @@ public class NonconformanceService {
                     record.setCheckedInBy(req.getLoginId());
                     record.setDateCheckedIn(checkedDate);
                     record.setNcLocation(req.getLocationCode());
-                    record.setCheckedOutBy(null);
-                    record.setDateCheckedOut(null);
+                    if ("T".equals(buSettings.getClearDatesOnChkinoutModify())) {
+                        record.setCheckedOutBy(null);
+                        record.setDateCheckedOut(null);
+                    }
                     break;
                 case "R":
                     record.setCheckedInBy(null);

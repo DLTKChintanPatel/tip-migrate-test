@@ -1,4 +1,4 @@
-// LINT_TAG 62DA742D9F1813781CFE3E48698B4CC62E7FED768D0529C40C950C2C8DD077A8
+// LINT_TAG B47AD9753C8AE2AAADA7DC229AFB6C34A11B6DF8CC7B0CE2ACC1D4FB0A9D4B3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7264,7 +7264,6 @@ public class InterfaceToTipQaDataService {
                 if (!isNullorEmpty(loginAliasLowercase)) {
                     loginAliasLowercase = loginAliasLowercase.toLowerCase();
                 }
-                uniqueIdentifier = isNullorEmpty(stgPersonnel.getPersonnelId()) ? "login Id "+ loginIdLowercase : " Personnel Id " + stgPersonnel.getPersonnelId();
                 boolean personnelIdSkipped = false;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
                 List<StgPersonnelBum> stgPersonnelBums = null;
@@ -7274,7 +7273,6 @@ public class InterfaceToTipQaDataService {
                 String errorMessage = null;
                 if (!("A".equals(stgPersonnel.getTmAcRecord())) && !isNullorEmpty(stgPersonnel.getPersonnelId())) {
                     //Should be T or B - Update TM Personnel
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Updating TM " + uniqueIdentifier, logs);
                     //TM Personnel UPDATE Begins
                     TmPersonnel tmPersonnel = null;
                     if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
@@ -7293,6 +7291,8 @@ public class InterfaceToTipQaDataService {
                         tmPersonnel.setLoginid(loginIdLowercase);
                         tmPersonnel.setPersonnelId(stgPersonnel.getPersonnelId());
                     }
+                    uniqueIdentifier = "Personnel Id " + tmPersonnel.getPersonnelId();
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Updating TM " + uniqueIdentifier, logs);
 
                     String[] defaultAuditPropToSkip = {"commentsTextString", "loginid"};
                     applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord, new HashMap<>(),
@@ -7397,8 +7397,6 @@ public class InterfaceToTipQaDataService {
                         savePersonnelOrAcidsBum = false;
                     } else {
                         //ACIDS UPDATE BEGINS
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Updating Login Record : " + getLoginIdRecordLog(loginIdLowercase, loginAliasLowercase, stgPersonnel.getPersonnelId()), logs);
                         AcIds acIds = acIdsDAO.getAcIds(agentInfo, logId, logs,
                                 loginIdLowercase, loginAliasLowercase);
                         Boolean newRecord = Boolean.FALSE;
@@ -7410,6 +7408,11 @@ public class InterfaceToTipQaDataService {
                             acIds.setPersonnelId(stgPersonnel.getPersonnelId());
                             acIds.setLoginidAlias(stgPersonnel.getLoginidAlias());
                         }
+
+                        uniqueIdentifier =  "login Id "+ acIds.getLoginid().toLowerCase() + " Personnel Id " + acIds.getPersonnelId();
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Updating Login Record : " + getLoginIdRecordLog(acIds), logs);
+
                         String[] defaultAuditPropToSkip = {"revision", "dateModified", "whoModified", "RStatus", "loginid",
                                 "personnelId", "loginidAlias"};
                         applyOverwriteSettings(logId, agentInfo, stgPersonnel, acIds, newRecord, new HashMap<>(),
@@ -7443,7 +7446,7 @@ public class InterfaceToTipQaDataService {
 
                         } catch (Exception ex) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "Error saving Ac Ids record. Login Id " + loginIdLowercase
+                                    "Error saving Ac Ids record. Login Id " + acIds.getLoginid().toLowerCase()
                                             , logs);
                             savePersonnelOrAcids = false;
                             errorMessage = ex.getMessage();
@@ -7499,10 +7502,10 @@ public class InterfaceToTipQaDataService {
                                 }
                                 if ("D".equals(stgPersonnel.getTransType())) {
                                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Removing Approval group to Login Relation for : " + loginIdLowercase, logs);
+                                            "Removing Approval group to Login Relation for : " + acIds.getLoginid().toLowerCase() , logs);
                                     List<String> businessUnitList = new ArrayList<>();
                                     businessUnitList.add(businessUnit);
-                                    gApprGroupsToLoginRelDAO.deleteGApprGroupsToLoginRelByLoginId(loginIdLowercase,
+                                    gApprGroupsToLoginRelDAO.deleteGApprGroupsToLoginRelByLoginId(acIds.getLoginid().toLowerCase(),
                                             businessUnitList, agentInfo, logId, logs);
                                 }
                             }
@@ -7525,9 +7528,10 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
-    String getLoginIdRecordLog(String loginId, String loginIdAlias, String personnelId) {
-        return "Login Id : " + loginId + (!isNullorEmpty(loginIdAlias) ? (" LoginIdAlias : " + loginIdAlias) : "")
-                    + " Personnel Id : " + personnelId;
+    String getLoginIdRecordLog(AcIds acIds) {
+        return "Login Id : " + acIds.getLoginid().toLowerCase() + (!isNullorEmpty(acIds.getLoginidAlias()) ?
+                (" LoginIdAlias : " + acIds.getLoginidAlias().toLowerCase()) : "")
+                    + " Personnel Id : " + acIds.getPersonnelId();
     }
 
     private void processPersonnelBumJob(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String personnelId,

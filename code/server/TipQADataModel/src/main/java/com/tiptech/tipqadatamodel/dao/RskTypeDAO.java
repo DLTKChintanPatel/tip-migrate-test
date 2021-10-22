@@ -9,15 +9,19 @@ import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.dto.RskCaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,7 +31,9 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -479,4 +485,81 @@ public class RskTypeDAO extends BaseDAO {
         return response;
     }
 
+    public <T> List<T> getRskRelDataList(List<String> businessUnitList, List<String> fieldValues, String fieldName, Class<T> className) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, fieldName, fieldValues));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(className, conditions);
+    }
+
+    public Map<String, RecordIdentityInfo> getRskTypeIdentityInfo(List<String> rskTypes, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT TYPE_REV, TYPE, BUSINESS_UNIT, RSK_TYPE_PK FROM RSK_TYPE WHERE TYPE IN :rskTypes AND BUSINESS_UNIT IN :businessUnitList");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("rskTypes", rskTypes);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.addScalar("TYPE_REV", StandardBasicTypes.LONG);
+        query.addScalar("TYPE", StandardBasicTypes.STRING);
+        query.addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING);
+        query.addScalar("RSK_TYPE_PK", StandardBasicTypes.LONG);
+        List<Object[]> list = query.list();
+        Map<String, RecordIdentityInfo> recordMap = new HashMap<>();
+        for (Object[] element: list) {
+            RecordIdentityInfo identityInfo = new RecordIdentityInfo();
+            identityInfo.setRevision(element[0] == null ? 0L : (Long)element[0]);
+            identityInfo.setCode(StringHelper.getStringValueFromQueryResult(element[1]));
+            identityInfo.setBusinessUnit(StringHelper.getStringValueFromQueryResult(element[2]));
+            identityInfo.setPk(element[3] == null ? 0L : (Long)element[3]);
+            recordMap.put(identityInfo.getCode(), identityInfo);
+        }
+        return recordMap;
+    }
+
+    public Map<String, RecordIdentityInfo> getRskTypeHistIdentityInfo(List<String> rskTypes, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT MAX(TYPE_REV) AS MAXREV, TYPE, BUSINESS_UNIT FROM RSK_TYPE_HIST WHERE TYPE IN :rskTypes AND BUSINESS_UNIT IN :businessUnitList GROUP BY TYPE, BUSINESS_UNIT");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("MAXREV", StandardBasicTypes.LONG);
+        query.addScalar("TYPE", StandardBasicTypes.STRING);
+        query.addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING);
+        query.setParameterList("rskTypes", rskTypes);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> list = query.list();
+        Map<String, RecordIdentityInfo> recordMap = new HashMap<>();
+        for (Object[] element: list) {
+            RecordIdentityInfo identityInfo = new RecordIdentityInfo();
+            identityInfo.setRevision(element[0] == null ? 0L : (Long)element[0]);
+            identityInfo.setCode(StringHelper.getStringValueFromQueryResult(element[1]));
+            identityInfo.setBusinessUnit(StringHelper.getStringValueFromQueryResult(element[2]));
+            recordMap.put(identityInfo.getCode(), identityInfo);
+        }
+        return recordMap;
+    }
+
+    public <T> void deleteRskTypeRelations(List<String> businessUnitList, String rskType, String typeField, Class<T> className) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, typeField, rskType));
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+            List<T> relations = queryList(className, conditions, session);
+            if (relations != null && !relations.isEmpty()) {
+                for (T record: relations) {
+                    session.delete(record);
+                }
+            }
+            tx.commit();
+        } catch (Exception ex) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            ex.printStackTrace();
+        } finally {
+            session.close();
+        }
+    }
 }

@@ -40,6 +40,8 @@ import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.RskProcessReport;
+import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
@@ -128,6 +130,8 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<SnSetupDTO>> snSetupMap = new HashMap<>();
     private Map<String, RecordAndStatus<GtStockRoom>> gtStockRoomMap = new HashMap<>();
     private Map<String, RecordAndStatus<SpcSetupDTO>> spcParameterMap = new HashMap<>();
+    private Map<String, RecordAndStatus<RskTypeMigrationDTO>> rskTypeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<RskProcessReport>> rskProcessReportMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -687,5 +691,21 @@ public class RecordMapForImport {
 
     public void setSpcParameterMap(Map<String, RecordAndStatus<SpcSetupDTO>> spcParameterMap) {
         this.spcParameterMap = spcParameterMap;
+    }
+
+    public Map<String, RecordAndStatus<RskTypeMigrationDTO>> getRskTypeMap() {
+        return rskTypeMap;
+    }
+
+    public void setRskTypeMap(Map<String, RecordAndStatus<RskTypeMigrationDTO>> rskTypeMap) {
+        this.rskTypeMap = rskTypeMap;
+    }
+
+    public Map<String, RecordAndStatus<RskProcessReport>> getRskProcessReportMap() {
+        return rskProcessReportMap;
+    }
+
+    public void setRskProcessReportMap(Map<String, RecordAndStatus<RskProcessReport>> rskProcessReportMap) {
+        this.rskProcessReportMap = rskProcessReportMap;
     }
 }
