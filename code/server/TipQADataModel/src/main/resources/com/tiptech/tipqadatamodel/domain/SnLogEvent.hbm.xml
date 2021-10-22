@@ -10,6 +10,9 @@
           <param name="sequence">SN_LOG_EVENT_SEQ</param>
       </generator>
     </id>
+    <property name="uuid" type="string">
+      <column length="36" name="UUID" not-null="true"/>
+    </property>
     <property name="partNumber" type="string">
       <column length="50" name="PART_NUMBER" not-null="true"/>
     </property>
