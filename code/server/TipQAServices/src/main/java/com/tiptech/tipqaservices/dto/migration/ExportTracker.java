@@ -80,6 +80,8 @@ public class ExportTracker {
     private Set<String> ncTypeSet = new HashSet<>();
     private Set<String> fmeTypeSet = new HashSet<>();
     private Set<String> srCategorySet = new HashSet<>();
+    private Set<String> rskTypeSet = new HashSet<>();
+    private Set<String> rskProcessReportSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService;
 
@@ -672,5 +674,21 @@ public class ExportTracker {
 
     public void setSrCategorySet(Set<String> srCategorySet) {
         this.srCategorySet = srCategorySet;
+    }
+
+    public Set<String> getRskTypeSet() {
+        return rskTypeSet;
+    }
+
+    public void setRskTypeSet(Set<String> rskTypeSet) {
+        this.rskTypeSet = rskTypeSet;
+    }
+
+    public Set<String> getRskProcessReportSet() {
+        return rskProcessReportSet;
+    }
+
+    public void setRskProcessReportSet(Set<String> rskProcessReportSet) {
+        this.rskProcessReportSet = rskProcessReportSet;
     }
 }

@@ -18,10 +18,7 @@ import com.tiptech.dbupdaterapplication.DatabaseConnection;
 import com.tiptech.dbupdaterapplication.Log;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.StatelessSession;
-import org.hibernate.Transaction;
+import org.hibernate.*;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
@@ -30,6 +27,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import java.sql.Connection;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -193,11 +191,12 @@ public class ConvertRiResult {
 
         System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
 
-        SessionFactory sessionFactoryHost = new Configuration()
-                .addResource("hibernate.cfg.xml")
-                .addProperties(prop)
-                .configure()
-                .buildSessionFactory();
+        Configuration config = new Configuration();
+        config.addResource("hibernate.cfg.xml");
+        config.addProperties(prop);
+        config = config.configure();
+        config.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_REPEATABLE_READ));
+        SessionFactory sessionFactoryHost = config.buildSessionFactory();
         return sessionFactoryHost;
     }
 

@@ -269,7 +269,7 @@ public class ChangeManagementController {
     }
 
     @RequestMapping(value = "cm/updateCmApprovalCommentsAndAttach", method = RequestMethod.PUT)
-    public CmApprovalCommentsAttachResponseDTO updateApqApprovalCommentsAndAttach(@RequestBody CmApprovalCommentsAttachRequestDTO request) {
+    public CmApprovalCommentsAttachResponseDTO updateCmApprovalCommentsAndAttach(@RequestBody CmApprovalCommentsAttachRequestDTO request) {
         CmApprovalCommentsAttachResponseDTO response = null;
         try {
             if (request != null && request.validate()) {

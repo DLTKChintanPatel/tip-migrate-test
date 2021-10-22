@@ -1,4 +1,4 @@
-// LINT_TAG A453381BAEF2568CB0FFB2EEF9ABBDB3B6C105AF60F6B95FFF18ED3A37D1952
+// LINT_TAG AE05EF686D1D9363761822D60D858627FE289E4433BAA88631C0F33B966552F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -141,6 +141,7 @@ public class DmDocumentResultDTO {
     private String typeRestricted;
     private String docRevIndex;
     private String associatedSupplier;
+    private Long cmRecordPk;
     
     private List<CustomDataDTO> additionalFields;
     
@@ -890,5 +891,13 @@ public class DmDocumentResultDTO {
 
     public void setAssociatedSupplier(String associatedSupplier) {
         this.associatedSupplier = associatedSupplier;
+    }
+
+    public Long getCmRecordPk() {
+        return cmRecordPk;
+    }
+
+    public void setCmRecordPk(Long cmRecordPk) {
+        this.cmRecordPk = cmRecordPk;
     }
 }

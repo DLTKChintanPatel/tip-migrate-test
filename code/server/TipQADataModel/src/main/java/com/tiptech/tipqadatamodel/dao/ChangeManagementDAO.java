@@ -49,6 +49,13 @@ public class ChangeManagementDAO extends BaseDAO{
         return querySingle(session, CmRecord.class, conditions);
     }
 
+    public CmRecord getCmRecordByCmRecordPk(long cmRecordPk) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmRecordPk", cmRecordPk));
+        return querySingle(session, CmRecord.class, conditions);
+    }
+
     public Boolean saveOrUpdateCmRecord(CmRecord cmRecord) {
         Session session = sessionFactory.getCurrentSession();
         return saveOrUpdateCmRecord(session, cmRecord);
