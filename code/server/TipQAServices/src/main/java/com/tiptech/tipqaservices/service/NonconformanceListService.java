@@ -1,4 +1,4 @@
-// LINT_TAG CF9CB809435B9AF0D8BB2BAC1163904404ABC5B7CCF0B6E8E0B0A58A1F275989
+// LINT_TAG B4B14F175288E299092C9CCEF558C35C7F731701A852ED3FFB98B557EEC5497F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
+import com.tiptech.tipqadatamodel.dto.NcCauseCodePortableParametersDTO;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
@@ -39,6 +40,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -1072,16 +1074,39 @@ public class NonconformanceListService {
             ncRecords = ncRecordsWithCauseCode;
         }
         else{
+            List<Long> ncsnList = ncRecordsWithCauseCode.stream()
+                    .map(NcSQMListDTO::getNcsn)
+                    .collect(Collectors.toList());
+            List<NcCauseCodePortableParametersDTO> causeCodeParamsList = nonconformanceListDAO.getCauseCodePortableParametersByNcsnList(
+                    ncsnList, userInfo.getBusinessUnit());
+
             for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
                 boolean hasSite = utilService.hasSupplierSiteCodeAccess(ncRecord.getNcSupplier(), ncRecord.getSiteCode());
                 if(!hasSite) {
                     continue;
                 }
-                if( ("T".equalsIgnoreCase(ncRecord.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(ncRecord.getNcWhoResp())) && 
-                    !isNullorEmpty(userInfo.getRestrictSupplier())) {
+                if(userInfo.getLoginId().equals(ncRecord.getNcWhoResp())) {
                     ncRecords.add(ncRecord);
-                } else if("T".equals(ncRecord.getHasCause()) && hasSite) {
-                    ncRecords.add(ncRecord);
+                } else {
+                    List<NcCauseCodePortableParametersDTO> causeCodeParamsForNcsn = new ArrayList<>();
+
+                    if (!isNull(causeCodeParamsList) && !causeCodeParamsList.isEmpty()) {
+                        if ("T".equals(ncRecord.getTypeSrRate())) {
+                            causeCodeParamsForNcsn = causeCodeParamsList.stream().filter(param ->
+                                    param.getNcsn() == ncRecord.getNcsn() &&
+                                        param.getTabCode().equals(ncRecord.getSrCauseCodeUsedFromTab())
+                            ).collect(Collectors.toList());
+                        } else {
+                            causeCodeParamsForNcsn = causeCodeParamsList.stream().filter(param ->
+                                    param.getNcsn() == ncRecord.getNcsn()).collect(Collectors.toList());
+                        }
+                    }
+
+                    if ((!causeCodeParamsForNcsn.isEmpty()
+                            && causeCodeParamsForNcsn.stream().noneMatch(param -> "F".equals(param.getAllowPortableView()) && "F".equals(param.getChargeV())))
+                            || (causeCodeParamsForNcsn.isEmpty() && "T".equals(ncRecord.getAllowPortalViewWoCause()))) {
+                        ncRecords.add(ncRecord);
+                    }
                 }
 
             }

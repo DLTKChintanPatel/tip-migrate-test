@@ -1,4 +1,4 @@
-// LINT_TAG F62888AD5FDB9B11A47E0CCEB153C7EC8A575C5CDE71D6EC318CABE03D56F81E
+// LINT_TAG B1BF677E963FE6E5C3A0C88D1563CB65B9B7079F2739B751DD8F4406BF9D9B5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,7 +105,6 @@ public class NcSQMListDTO {
     private String checkedStatus;
     private Boolean physicalAccountability;
     private Long delayMin;
-    private String hasCause;
     private String allowPortalViewWoCause;
     private List<CustomDataDTO> additionalFields;
     private BigDecimal ncPnCost;
@@ -126,6 +125,8 @@ public class NcSQMListDTO {
     private String productGroup;
     private String productSubgroup;
     private String owner;
+    private String srCauseCodeUsedFromTab;
+    private String typeSrRate;
 
     public String getOwner() {
         return owner;
@@ -614,14 +615,6 @@ public class NcSQMListDTO {
         this.delayMin = delayMin;
     }
 
-    public String getHasCause() {
-        return hasCause;
-    }
-
-    public void setHasCause(String hasCause) {
-        this.hasCause = hasCause;
-    }
-
     public String getAllowPortalViewWoCause() {
         return allowPortalViewWoCause;
     }
@@ -771,5 +764,21 @@ public class NcSQMListDTO {
 
     public void setProductSubgroup(String productSubgroup) {
         this.productSubgroup = productSubgroup;
+    }
+
+    public String getSrCauseCodeUsedFromTab() {
+        return srCauseCodeUsedFromTab;
+    }
+
+    public void setSrCauseCodeUsedFromTab(String srCauseCodeUsedFromTab) {
+        this.srCauseCodeUsedFromTab = srCauseCodeUsedFromTab;
+    }
+
+    public String getTypeSrRate() {
+        return typeSrRate;
+    }
+
+    public void setTypeSrRate(String typeSrRate) {
+        this.typeSrRate = typeSrRate;
     }
 }
