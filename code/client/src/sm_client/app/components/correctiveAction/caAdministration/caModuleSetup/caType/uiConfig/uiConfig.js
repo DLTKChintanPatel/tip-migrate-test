@@ -1,4 +1,4 @@
-// LINT_TAG F512D2DFFF09E00C6048C3C7110C0EFF78DE477925AD354313AFD37B7AD52F55
+// LINT_TAG A8D67DE5E6B1590C107A30B5D703DE8D18F794034CE9205E5AFF8B027351ED1B
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,16 +13,16 @@ import uiConfigCaClosure from './uiConfigCaClosure/uiConfigCaClosure';
 import template from './uiConfig.html!text';
 import controller from '../caTypeState.controller';
 
-let caTypeUiConfigComponent = function(){
+let caTypeUiConfigComponent = function() {
     return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-        scope: {},
-        bindToController: true
-	};
-}
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
+};
 
 let catypeuiconfig = angular.module( 'catypeuiconfig', [
     'ui.router',
@@ -43,5 +43,5 @@ let catypeuiconfig = angular.module( 'catypeuiconfig', [
                 "template": '<catypeuiconfig></catypeuiconfig>'
             } );
     } )
-    .directive( 'catypeuiconfig', caTypeUiConfigComponent )
+    .directive( 'catypeuiconfig', caTypeUiConfigComponent );
 export default catypeuiconfig;

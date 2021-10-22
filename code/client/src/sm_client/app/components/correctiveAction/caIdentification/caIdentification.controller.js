@@ -1,4 +1,4 @@
-// LINT_TAG F64D120B4B185EDFACF6452C5C02DBEE49945AAEB5167498C37D3263B16D9257
+// LINT_TAG 6ADDA44EF5AD27EA4685F45AC3B7F417ABC052CF09B591DAB1E5D64B8F57429C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1592,11 +1592,11 @@ class CaIdentificationController extends CorrectiveActionController {
         } else {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "rStatus":      "A" 
+                "rStatus":      "A"
             };
             this.dataService.listPartCriticalities(params).then(result => result.data).then(data => {
                 if (data.partCriticalityList) {
-                    this.caData.gpartCriticalityList = data.partCriticalityList; 
+                    this.caData.gpartCriticalityList = data.partCriticalityList;
                     data.partCriticalityList.forEach(code => {
                         self.caRecord.partCriticalityList.push(code.partCriticalityCode);
                     });
@@ -4356,7 +4356,7 @@ class CaIdentificationController extends CorrectiveActionController {
                         if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
                             this.$state.go('app.correctiveaction.cadiscrepancy');
                         }
-                    });                    
+                    });
                 }
             });
     }
