@@ -1,4 +1,4 @@
-// LINT_TAG 9604E5680A56EC4B81BDB49DD5BC3DB3C21F7513E39AC78BCA51908F242D9EB8
+// LINT_TAG 938FFBBAFBE783721A23D4B71321F427D810248B9EF14D4A73A7EAA3A4F375AD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4652,11 +4652,12 @@ class NcIdentificationController extends NonconformanceController {
             this.currentPhysAccountability.dateCheckedOut = this.dateToFrmtDate(result.data.currentDate);
         });
         this.currentPhysAccountability.checkedOutBy = this.userData.loginId;
-        this.currentPhysAccountability.dateCheckedIn = null;
-        this.currentPhysAccountability.checkedInBy = null;
+        if (this.userData.businessUnitObj.clearDatesOnChkinoutModify == "T") {
+            this.currentPhysAccountability.dateCheckedIn = null;
+            this.currentPhysAccountability.checkedInBy = null;
+        }
 
         this.paDateCheckedStatus = "O";
-        this.currentPhysAccountability.checkedInBy = null;
         this.currentPhysUpdate = true;
     }
 
@@ -4666,8 +4667,10 @@ class NcIdentificationController extends NonconformanceController {
             this.currentPhysAccountability.dateCheckedIn = this.dateToFrmtDate(result.data.currentDate);
         });
         this.currentPhysAccountability.checkedInBy = this.userData.loginId;
-        this.currentPhysAccountability.dateCheckedOut = null;
-        this.currentPhysAccountability.checkedOutBy = null;
+        if (this.userData.businessUnitObj.clearDatesOnChkinoutModify == "T") {
+            this.currentPhysAccountability.dateCheckedOut = null;
+            this.currentPhysAccountability.checkedOutBy = null;
+        }
         this.paDateCheckedStatus = "I";
         this.currentPhysUpdate = true;
     }
@@ -5596,8 +5599,9 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    operationCodeBlurred () {
-        if (this.ncRecord.operationCode) {
+    operationCodeBlurred () { //V or N - throws Error. L - OK to continue.
+        //this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+        if (this.ncRecord.operationCode && this.ncType.operValidate == 'V') {
             let params = {
                 "operation":    this.ncRecord.operationCode,
                 "businessUnit": this.userData.businessUnit

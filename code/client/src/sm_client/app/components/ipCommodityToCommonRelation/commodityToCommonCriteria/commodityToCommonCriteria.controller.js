@@ -1,4 +1,4 @@
-// LINT_TAG 485B915D9763CBE5F6989057A0D3E73AC8E12721BD8D151E4C88FD4779800380
+// LINT_TAG 1BB1370A597AB50FACA4EC118E0E25363D8519F94D7693664642070B61515B54
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -82,8 +82,6 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
     loadData () {
         if (this.domain.accessType != 'E' || !this.domain.currentSelectedCommodityRecord) {
             this.screenIsViewOnly = true;
-        } else {
-            this.screenIsViewOnly = (this.userData.businessUnit != this.domain.currentSelectedCommodityRecord.businessUnit);
         }
 
         this.gridCanEdit = !this.screenIsViewOnly;

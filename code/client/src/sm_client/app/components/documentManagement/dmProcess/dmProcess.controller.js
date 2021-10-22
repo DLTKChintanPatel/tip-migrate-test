@@ -1,4 +1,4 @@
-// LINT_TAG DD7B4D369E4D86AF4D051BF82DAC67850BD358257B371EDD77B48C679737AF3B
+// LINT_TAG B49452689745C0645160725D18A6FD6178F558EFAB68902CF6025A083631E5C
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -52,7 +52,8 @@ class dmProcessController extends ComponentController {
         this.inputElem = null;
         this.messageDialogBoxService = messageDialogBoxService;
         this.notificationService = notificationService;
-        this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true );
+        this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" &&
+         this.domain.selectedListRow && this.domain.selectedListRow.businessUnit === this.userData.businessUnit ? false : true );
         if (!this.domain.getPwadmin() || !this.$state.previousState.name.includes("app.documentmanagement.dmprocess")) {
             this.getPwadmin();
         } else {
@@ -1030,7 +1031,7 @@ class dmProcessController extends ComponentController {
                         this.processDm(loginId);
                     });
                 } else {
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element("#warningMessDm").modal("show");
                 }
             } else {

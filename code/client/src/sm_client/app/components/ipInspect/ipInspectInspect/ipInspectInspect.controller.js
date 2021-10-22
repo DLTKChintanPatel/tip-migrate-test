@@ -1,4 +1,4 @@
-// LINT_TAG 7CD845261E68C03F8C0459172EEA50D9CBDDCA8AE3C3106AF6B170C942B46CD3
+// LINT_TAG 32DA391F1CB2127F04B5DC584077219B165F01E33A52697E7CE571BAE5839A1F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -12,6 +12,7 @@ import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetN
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { openCritRecMeasurementPopUp } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.controller';
+import { openSkillLevelOverride } from "../../common/skillLevelOverride/skillLevelOverride.controller";
 
 var inputElem = null;
 

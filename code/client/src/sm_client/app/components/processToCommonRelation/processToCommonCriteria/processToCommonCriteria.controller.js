@@ -1,4 +1,4 @@
-// LINT_TAG 308D63F5EA5629B43C9419F1868734E3F8AD6C82A33C779435C61F558937CD0E
+// LINT_TAG 64FDD20CEFCE0F71848862354AE5D431CC1F63A901458A4086625301300CE848
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -31,8 +31,6 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         //this.screenIsViewOnly = this.domain.accessType != "E";
         if (this.domain.accessType != 'E') {
             this.relationIsScreenReadOnly = true;
-        } else {
-            this.relationIsScreenReadOnly = !(this.userData.businessUnit === this.domain.currentSelectedProcessRecord.businessUnit);
         }
 
         this.currentRowIndex = null;

@@ -1,4 +1,4 @@
-// LINT_TAG 37AD875C174BC1B689BA1C9999BD000BCC24AE0512C2338FC3F8591A8314CC44
+// LINT_TAG 790097F84C79B3B24B692435B776C1FFA2BC7A08E972913A728C6DF9D08FD5AA
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3017,6 +3017,7 @@ class TcDetailController extends TraceableConfigurationController {
                                     } else {
                                         this.triggerDeviceApprovalAfterTcComplete();
                                     }
+                                    this.loadCustomElementsData();
                                 }
                             } );
                         }, reason => {

@@ -1,4 +1,4 @@
-// LINT_TAG E279CBDBF573DAA11D97A7F25DCA7D4DCC0FC7C0783D55F5D9DEB26354D99E7F
+// LINT_TAG 16881488E8F172155784045FAD409219A4E90A37584273579AB4F4D177DCEDCA
 'use strict';
 import $log from 'hlog';
 import CmTypeController from '../../cmType.controller';
@@ -24,10 +24,8 @@ class CmTypeRelCaTypeController extends CmTypeController {
         this.gridGenericName = this.enums.CM_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME;
         this.relationIsScreenReadOnly = this.domain.isScreenReadOnly;
         this.caTypeLookUpData = [];
-        this.scope.$on('CM_TYPE_RECORD_CMANGED', function(event, arg) {
-            if (!self.domain.showHistory) {
-                self.loadGridData.call(self);
-            }
+        this.scope.$on('CM_TYPE_RECORD_CHANGED', () => {
+            self.loadGridData.call(self);
         });
         this.loadGridData();
     }
@@ -192,7 +190,14 @@ class CmTypeRelCaTypeController extends CmTypeController {
         this.domain.relationDataEdited = false;
     }
 
-    saveRelationCmanges() {
+    saveRelationChanges() {
+        let dataGrid = getGridInstance( this.gridContainer );
+        dataGrid.saveEditData().then(() => {
+            this.saveRelation();
+        });
+    }
+
+    saveRelation() {
         let params = {
             "cmTypeCaTypeRelRecord": this.selectedRelation,
             "businessUnit":          this.userData.businessUnit
@@ -257,6 +262,24 @@ class CmTypeRelCaTypeController extends CmTypeController {
                 }
             }
         }
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.relationDataEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 
