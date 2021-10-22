@@ -1,4 +1,4 @@
-// LINT_TAG 8ED514EBBD4EFA6ADD7795E5AB4AFEF74619C93317412BE5906854F6B70B617E
+// LINT_TAG B10E14AD59ECF725E6BA6B5C9E7FC409007B7B747396A8C8AFB8CBC3AFBD1119
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -1060,6 +1060,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     ArrayNode hostPoLineItems = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostPoLineItemList = sortJSONByDate(hostPoLineItems, "Aedat", null);
                     for(JsonNode hostPoLineObject : hostPoLineItemList) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         StgPoLineItem stgPoLineItem = populatePoLineItemFormJSON(hostPoLineObject, agentInfo);
                         stgPoLineItem.setHostLastImportDate(hostLastImportDate);
                         agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -1360,6 +1363,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     ArrayNode hostProjects = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostProjectList = sortJSONByDate(hostProjects, "Aedat", "Erdat");
                     for (JsonNode projectObject : hostProjectList) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         StgProject stgProject = populateProjectFromJSON(projectObject, agentInfo);
                         stgProject.setHostOrganization(plantCode);
                         stgProject.setHostLastImportDate(hostLastImportDate);
@@ -1430,6 +1436,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     ArrayNode hostWorkCenters = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostWorkCenterList = sortJSONByDate(hostWorkCenters, "Aedat", null);
                     for (JsonNode workCenterObject : hostWorkCenterList) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         StgWorkCenter stgWorkCenter = populateWorkCenterFromJSON(workCenterObject, agentInfo);
                         stgWorkCenter.setHostLastImportDate(hostLastImportDate);
                         stgWorkCenter.setHostOrganization(plantCode);
@@ -1537,9 +1546,15 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     ArrayNode hostRoutings = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostRoutingLost = sortJSONByDate(hostRoutings, "Andat", "Aedat");
                     for (JsonNode routeHeader : hostRoutingLost) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         Date hostRecordDate = new Date(routeHeader.get("hostLastModifiedDate").asLong());
                         ArrayNode routeItems = (ArrayNode) routeHeader.get("RouteHeaderToItem").get("results");
                         for(JsonNode routing : routeItems) {
+                            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                                break;
+                            }
                             StgRouting stgRouting = populateRoutingFromJSON(routing, agentInfo);
                             stgRouting.setHostOrganization(plantCode);
                             stgRouting.setHostLastModifiedDate(hostRecordDate);
@@ -1659,7 +1674,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     ArrayNode hostBomUpperList = getHostRecords(restService, url, logDTO);
                     Date hostLastImportDate = dateUtils.getDateTime();
                     for (JsonNode bomUpper : hostBomUpperList) {
-
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         StgBomUpper stgBomUpper = populateBomUpperFromJSON(bomUpper, agentInfo, hostLastImportDate);
                         stgBomUpper.setHostOrganization(plantCode);
                         agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -1799,6 +1816,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 String url = originalUrl.replace("%plantCode%", plantCode);
                 ArrayNode hostInventoryTrans = getHostRecords(restService, url, logDTO);
                 for (JsonNode inventoryObject : hostInventoryTrans) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     List<STGInventoryTransaction> stgInventoryList = populateInventoryFromJSON(inventoryObject, agentInfo);
                     for(STGInventoryTransaction stgInventory : stgInventoryList) {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -2336,6 +2356,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     ArrayNode hostRepairOrders = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostRepairOrderList = sortJSONByDate(hostRepairOrders, "Aedat", "Erdat");
                     for(JsonNode repairOrderObject : hostRepairOrderList) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         StgRepairOrder stgRepairOrder = populateRepairOrderFromJSON(repairOrderObject, agentInfo);
                         stgRepairOrder.setHostLastImportDate(hostLastImportDate);
                         stgRepairOrder.setHostOrganization(plantCode);

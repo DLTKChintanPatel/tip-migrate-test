@@ -1,4 +1,4 @@
-// LINT_TAG FACE47A38AC112F827C156BBB25429EFEF8A4375A2D21DAC8F265CEA20EBDD3D
+// LINT_TAG B6FCBF7D6F9BBB343DFAE05CACE25A2C65D538075AC74CD15EE71ADB21AB673F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -797,6 +797,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentDate = lastRan;
                     Date hostRecordDate = null;
                     for (Object[] upperQueryResult : hostWoBomUpperList) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         StgBomUpper bomUpper = new StgBomUpper();
                         boolean shouldProcessRecord = populateBomUpperFormView(bomUpper, upperQueryResult, agentInfo, logId, logs);
                         if(shouldProcessRecord) {
@@ -893,9 +896,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             if (!isNull(sessionFactoryDeltek)) {
                 List<Object[]> hostWoBomLowerList = interfaceDeltekToTipQaDAO.getHostWorkOrderBomLowers(sessionFactoryDeltek, agentOptions, viewName, workOrder);
                 for (Object[] lowerQueryResult : hostWoBomLowerList) {
-                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                        break;
-                    }
                     StgBomLower stgBomLower = new StgBomLower();
                     stgBomLower.generateDefaultValues(agentInfo);
                     stgBomLower.setBomUpperId(bomUpperId);
@@ -1161,9 +1161,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         List<IntSnTransTmp> newSnList = new ArrayList<>();
         String lastSn = itemMasterForGeneration.getLastSerialNumberUsed();
         for (String serialSn : autoAssignSerials) {
-            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                break;
-            }
             IntSnTransTmp newSn = new IntSnTransTmp();
             newSn.setSerialnum(serialSn);
             newSn.setPartNumber(workOrder.getPartNumber());
