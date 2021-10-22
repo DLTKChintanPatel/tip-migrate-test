@@ -1,4 +1,4 @@
-// LINT_TAG 72A726B18DD8C37D66442ACDA5530575D7FEA252FE1EC4159612F4AEE14D5F50
+// LINT_TAG B6F291681AC67734079E9FD3021D02B2943F8AC35BF6E5815A44FB441B798E38
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3676,6 +3676,8 @@ public class CorrectiveActionService extends BaseDAO {
                         riskManagementDAO.updateOrSaveObject(result);
                     }
                 }
+
+                deleteCaLinkedDocuments(ca, businessUnitList);
             } else if("CM".equals(ca.getModLinkFrom())) {
                 CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(ca.getModLinkSn(), req.getBusinessUnit());
                 if (!isNull(cmRecord) && !isNullorEmpty(cmRecord.getCaNum()) && cmRecord.getCaNum().equals(ca.getCanumber())) {
@@ -3683,10 +3685,7 @@ public class CorrectiveActionService extends BaseDAO {
                     changeManagementDAO.saveOrUpdateCmRecord(cmRecord);
                 }
 
-                List<CaLinkedDocuments> results = correctiveActionDAO.getCaLinkedDocumentList(ca.getCasn(), ca.getModLinkFrom(), null, businessUnitList);
-                for(CaLinkedDocuments result : results) {
-                    correctiveActionDAO.deleteCaLinkedDocument(result);
-                }
+                deleteCaLinkedDocuments(ca, businessUnitList);
             }
 
             if (ca.getModLinkSn() != null) {
@@ -3720,6 +3719,13 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         return response;
+    }
+
+    private void deleteCaLinkedDocuments(Correct ca, List<String> businessUnitList) {
+        List<CaLinkedDocuments> results = correctiveActionDAO.getCaLinkedDocumentList(ca.getCasn(), ca.getModLinkFrom(), null, businessUnitList);
+        for(CaLinkedDocuments result : results) {
+            correctiveActionDAO.deleteCaLinkedDocument(result);
+        }
     }
 
     public BaseDTO reverseCa(CaReverseRequestDTO req) throws Exception {
