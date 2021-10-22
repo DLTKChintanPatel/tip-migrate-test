@@ -1,4 +1,4 @@
-// LINT_TAG D55FCA4924BF630E8CAB3AA3E0312CC97CFC8053310865A9C54B3788039BC911
+// LINT_TAG E97BF1331D86EE7CD05F4354C09D56E68673E07B87426BFF16EB84DB5373A6FD
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -141,6 +141,7 @@ import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcReverseResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialDataDTO;
@@ -3086,12 +3087,12 @@ public class NonconformanceService {
         return req;
     }
 
-    public BaseDTO reverseNc(NcReverseRequestDTO req) throws Exception {
+    public NcReverseResponseDTO reverseNc(NcReverseRequestDTO req) throws Exception {
         return reverseNc(req, null);
     }
     
-    public BaseDTO reverseNc(NcReverseRequestDTO req, Session session) throws Exception {
-        BaseDTO response = new BaseDTO();
+    public NcReverseResponseDTO reverseNc(NcReverseRequestDTO req, Session session) throws Exception {
+        NcReverseResponseDTO response = new NcReverseResponseDTO();
         String newNcStatus = req.getNewNcStatus();
         String businessUnit = req.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
@@ -3148,6 +3149,20 @@ public class NonconformanceService {
             default:
                 whoResp = userInfo.getLoginId();
                 break;
+        }
+        if(!whoResp.equals(whoResp.toLowerCase()) && isNullorEmpty(req.getForceReassignTo())) {
+            ApprovalGroupResponseDTO approvalReassignResp = getApprovalGroupData(new ApprovalGroupRequestDTO(whoResp, "NC", businessUnit));
+            if(!isNullorEmpty(approvalReassignResp.getMessage())) {
+                response.setMessage(approvalReassignResp.getMessage());
+                return response;
+            } else if(approvalReassignResp.getLoginIdList() != null && approvalReassignResp.getLoginIdList().size() > 1) {
+                response.setLoginIdList(approvalReassignResp.getLoginIdList());
+                return response;
+            } else if(approvalReassignResp.getLoginIdList() != null && approvalReassignResp.getLoginIdList().size() == 1) {
+                whoResp = approvalReassignResp.getLoginIdList().get(0).getLoginid();
+            }
+        } else if (!isNullorEmpty(req.getForceReassignTo())) {
+            whoResp = req.getForceReassignTo();
         }
         if(isNullorEmpty(whoResp) || whoResp.trim().length() == 0) {
             whoResp = userInfo.getLoginId();
