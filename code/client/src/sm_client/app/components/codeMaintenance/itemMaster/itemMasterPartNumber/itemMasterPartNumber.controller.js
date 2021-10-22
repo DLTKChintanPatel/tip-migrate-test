@@ -1,4 +1,4 @@
-// LINT_TAG 3ECA554321D7EC81E0C2F539AAE5488D53F2AD195435C862CDD330369FC2C1CD
+// LINT_TAG 850EB484A4AB26A17D26B8CA560C425C493E3163ED517D18F5290B6924A6FD89
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -189,8 +189,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true
+            "mode": 'cell'
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',

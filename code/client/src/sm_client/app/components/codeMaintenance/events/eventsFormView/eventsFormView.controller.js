@@ -1,4 +1,4 @@
-// LINT_TAG 648AB4E1C2C012C67CE5E2C923BEDD47B531BDAF7FD0685A3556FF739A34DD8A
+// LINT_TAG 6841DD0119F55210958B5729C922330BDA838D89F8DD51B95CF7535F9E2F6EC0
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -66,6 +66,14 @@ class EventsFormViewController extends EventsController {
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
+        });
+
+        $('#auditTrail').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
+        $('#auditTrail').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#auditTrail').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
         });
     }
 
