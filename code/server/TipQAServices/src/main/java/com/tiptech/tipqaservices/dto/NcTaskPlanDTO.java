@@ -1,4 +1,4 @@
-// LINT_TAG 858D2E7FEA3179395BBD63F5C82296483A372D96705066ABB2CAE60223D826AC
+// LINT_TAG C0296FBE25C7CDE67D69E005068EDE05E1C481AEE38E10F84359ABEECA3B485C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,7 +78,7 @@ public class NcTaskPlanDTO {
     private Long escsn;
     private String preventPriorTaskEditSeq;
 
-    public NcTaskPlanDTO(int index, String taskPlanText, String taskPlanType, long tpsn, long parentTpsn, long ncsn, String ncLetter, long lineNumber, String businessUnit, String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String isTaskPlanTextRevised, String taskComplete, String inspectComplete, long revision, String whoModified, Long taskId, Long predecessorId, Long ncLetterOrd, Long taskSequence, Long resultMtsn, long attachGrpResult, String isResultTextRevised, String skillLevel) {
+    public NcTaskPlanDTO(int index, String taskPlanText, String taskPlanType, long tpsn, long parentTpsn, long ncsn, String ncLetter, long lineNumber, String businessUnit, String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String isTaskPlanTextRevised, String taskComplete, String inspectComplete, long revision, String whoModified, Long taskId, Long predecessorId, Long ncLetterOrd, Long taskSequence, Long resultMtsn, long attachGrpResult, String isResultTextRevised, String skillLevel, String assignTo) {
         this.index = index;
         this.taskPlanText = taskPlanText;
         this.taskPlanType = taskPlanType;
@@ -105,6 +105,7 @@ public class NcTaskPlanDTO {
         this.attachGrpResult = attachGrpResult;
         this.isResultTextRevised = isResultTextRevised;
         this.skillLevel = skillLevel;
+        this.assignTo = assignTo;
     }
 
     public NcTaskPlanDTO() {
