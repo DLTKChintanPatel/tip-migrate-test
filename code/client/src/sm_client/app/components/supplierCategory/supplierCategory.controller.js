@@ -1,4 +1,4 @@
-// LINT_TAG F01F28C5F45E94CF8BF9799BC7BB7BCBF66BFCDDD6B60009E1294974F9A6432B
+// LINT_TAG 6B27DEA43C63500F5B23A360E575C7C0B22C97D85F9F27F38519A20F86E7E921
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -514,6 +514,7 @@ class SupplierCategoryController extends ComponentController {
         this.useNcScales = this.srCategorySpecificData.supplierCategory.useNcScales;
         this.includeDpmoCalc = this.srCategorySpecificData.supplierCategory.includeDpmoCalc;
         this.ncDispositionCodes = this.srCategorySpecificData.dispositionCodes;
+        this.alwNcpcsGtNcqty = this.srCategorySpecificData.supplierCategory.alwNcpcsGtNcqty;
 
         //Comments
         this.comment = this.srCategorySpecificData.srCategoryComment;
@@ -638,6 +639,7 @@ class SupplierCategoryController extends ComponentController {
         this.ncWeightLots = "";
         this.useNcScales = "F";
         this.includeDpmoCalc = "F";
+        this.alwNcpcsGtNcqty = "F";
 
         //Comments
         this.comment = "";
@@ -1169,7 +1171,8 @@ class SupplierCategoryController extends ComponentController {
             "carryoverForNoRecpt":              this.carryoverForNoRecpt,
             "valueForNoRecpt":                  this.valueForNoRecpt,
             "qualUsesDateRec":                  this.qualUsesDateRec,
-            "useWorkDays":                      this.useWorkDays
+            "useWorkDays":                      this.useWorkDays,
+            "alwNcpcsGtNcqty":                  this.alwNcpcsGtNcqty
         };
 
         let isValidSrCategory = this.validateSrcategorySetup();

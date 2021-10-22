@@ -534,7 +534,10 @@
                         pagescope="vm" >
                     </tipgrid>
                 </div>
-                <div class="col-md-7 col-sm-12">  
+                <div class="col-md-7 col-sm-12"> 
+                    <div class="row">
+                        <label ng-attr-title="{{vm.vari[0].NC_ALLOW_LINE_QTY_EXCEED}}"><input type="checkbox" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.alwNcpcsGtNcqty" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"/>{{vm.vari[0].NC_ALLOW_LINE_QTY_EXCEED}}</label>
+                    </div> 
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:200px" ng-attr-title="{{vm.vari[0].NONCONFORMANCE_WEIGHT}}">{{vm.vari[0].NONCONFORMANCE_WEIGHT}}</label>
                     <hr class="sqm-hr">
                     <div class="form-inline" style="margin:10px 0">
