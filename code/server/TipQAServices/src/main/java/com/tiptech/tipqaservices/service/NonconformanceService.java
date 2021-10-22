@@ -1,4 +1,4 @@
-// LINT_TAG D55FCA4924BF630E8CAB3AA3E0312CC97CFC8053310865A9C54B3788039BC911
+// LINT_TAG 1AC9E4CF1BED4E9FF3DE971EF51D41D8600352744FB1FC91C9E08DE1EDDD24C0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6242,7 +6242,7 @@ public class NonconformanceService {
                                 0L, ncRecord.getNcsn(), nclineD.getNcLetter(), nclineD.getLineNumber(), nclineD.getBusinessUnit(), temp.getTaskCode(),
                                 temp.getTaskDesc(), temp.getTaskPlanMtsn(), temp.getAttachGrpTaskPlan(), isNullorEmpty(taskPlanText.getMemoHtml()) ? "F" : "T" , "F",
                                 "F", 1L, loginId, 1L, 0L, 0L,
-                                new Long(sequenceNumber), 0L, 0L, "F", temp.getSkillLevel());
+                                new Long(sequenceNumber), 0L, 0L, "F", temp.getSkillLevel(), temp.getAssignTo());
                         ncTaskPlans.add(task);
                         sequenceNumber++;
                      }
