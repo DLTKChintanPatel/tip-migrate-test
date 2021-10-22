@@ -1,4 +1,4 @@
-// LINT_TAG 3A79B1429840309E841BE2E36DD13C0ECCE0FFD3CCA51A6180165B41E2FA6931
+// LINT_TAG 9FB28AE5BDA7726A9DA1692A8D92F8C4D4BFAB6EA9EED69673240931D9AF483F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dto.CmListForEscResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidRequestDTO;
@@ -498,6 +499,22 @@ public class ChangeManagementController {
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getCmTypeToRptTypeRelList", method = RequestMethod.PUT)
+    public CmTypeToRptTypeRelListResponseDTO getCmTypeToRptTypeRelList(@RequestBody BaseRequestDTO req) {
+        CmTypeToRptTypeRelListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.getCmTypeToRptTypeRelList(req);
+            }
+        } catch (Exception e) {
+            response = new CmTypeToRptTypeRelListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
         }
         return response;
     }

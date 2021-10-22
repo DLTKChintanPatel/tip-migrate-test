@@ -1,4 +1,4 @@
-// LINT_TAG D16C4F682D59C71FDDFFD7903345C2A1383571273CBD7501D3ED2D1AEC10813B
+// LINT_TAG 98EDC97F7FBB71725FCC19854F779BADC8CD76FB2D7BA1745834EB844647BA6B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidRequestDTO;
@@ -1676,4 +1677,10 @@ public class ChangeManagementService {
         }
     }
 
+    public CmTypeToRptTypeRelListResponseDTO getCmTypeToRptTypeRelList(BaseRequestDTO req) {
+        CmTypeToRptTypeRelListResponseDTO response = new CmTypeToRptTypeRelListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        response.setCmTypeToCmProcessReportList(changeManagementDAO.getCmTypeToRptTypeRelList(businessUnits));
+        return response;
+    }
 }

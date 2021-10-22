@@ -1,4 +1,4 @@
-// LINT_TAG 6E4734348EA1374821E81FBF650D2E7FACF00E32561AA1B0529F6EBFF12E72C8
+// LINT_TAG 756246E836D813C9F233CF8A9F47A8C2A7195BD9C3105EE0B4DD8C279C36D4EF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.CmAppr;
 import com.tiptech.tipqadatamodel.domain.CmEngChngReqRelDTO;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmRecordHist;
+import com.tiptech.tipqadatamodel.domain.CmTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementRequestDTO;
@@ -607,5 +608,11 @@ public class ChangeManagementDAO extends BaseDAO{
             response.add(changeManagement);
         }
         return response;
+    }
+
+    public List<CmTypeRptTypeRel> getCmTypeToRptTypeRelList(List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CmTypeRptTypeRel.class, conditions);
     }
 }
