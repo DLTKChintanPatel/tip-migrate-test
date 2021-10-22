@@ -1,15 +1,15 @@
-// LINT_TAG 430152AFB4D63FD544663D6BA433A312D28A6B1CE6F032E6699689E9CF66C374
+// LINT_TAG F713229BCBF26FD74D8A05EC5C8FF8B124DCA58395C028E0BAB08ED88CB5D046
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
+import com.tiptech.tipqadatamodel.dao.CmProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CmApprovals;
+import com.tiptech.tipqadatamodel.domain.CmProcessReport;
 import com.tiptech.tipqadatamodel.domain.CmTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.CmType;
 import com.tiptech.tipqadatamodel.domain.CmTypeCaTypeRel;
@@ -92,7 +92,7 @@ public class CmTypeService {
     private CaTypeDAO caTypeDAO;
     
     @Autowired
-    private ApqProcessReportDAO apqProcessReportDAO;  // Need to change this to CmProcessReportDAO
+    private CmProcessReportDAO cmProcessReportDAO;
     
     @Autowired
     private MemoService memoService;
@@ -322,9 +322,8 @@ public class CmTypeService {
             response.setMessage("CM_TYPE_PROCESS_REPORT_REL_NOT_FOUND");
             return response;
         }
-        // Need to change this to cmType
-        ApqProcessReport apqProcessReport = apqProcessReportDAO.getApqProcessReportRecordData(cmTypeRptTypeRel.getCmRptType(), businessUnitList);
-        if (isNull(apqProcessReport)) {
+        CmProcessReport cmProcessReport = cmProcessReportDAO.getCmProcessReportRecordData(cmTypeRptTypeRel.getCmRptType(), businessUnitList);
+        if (isNull(cmProcessReport)) {
             response.setMessage("PLEASE_ENTER_VALID_PROCESS_REPORT");
             return response;
         }

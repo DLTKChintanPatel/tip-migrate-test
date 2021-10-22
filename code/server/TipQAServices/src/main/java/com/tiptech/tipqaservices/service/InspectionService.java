@@ -1,4 +1,4 @@
-// LINT_TAG 734571BC253E672B6E86073552F17715526755A9823921EBFB9FC03B8B8825F5
+// LINT_TAG 8C7F7D0535CACB3DF8AD0FDBF01EB50A147755A6E400F75B74CCD25525568CA7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3686,7 +3686,11 @@ public class InspectionService {
                             sumSquares = sumSquares.add(inr.getMeasure().subtract(fXBar).multiply(inr.getMeasure().subtract(fXBar)));
                         }
                     }
-                    BigDecimal stdDev = SpcService.bigSqrt(sumSquares.divide(new BigDecimal(numMeasurements),6, RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);;
+                    int numVarianceMeasurements = numMeasurements;
+                    if (numVarianceMeasurements > 1) {
+                        numVarianceMeasurements--;
+                    }
+                    BigDecimal stdDev = SpcService.bigSqrt(sumSquares.divide(new BigDecimal(numVarianceMeasurements),6, RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);;
                     BigDecimal sampleMean = sumMeasures.divide(milStdIpResult.getSampleSize(),6, RoundingMode.HALF_UP);
                     BigDecimal specMin = criteriaDTO.getSpecMin();
                     BigDecimal specMax = criteriaDTO.getSpecMax();
@@ -3697,14 +3701,22 @@ public class InspectionService {
 
                     if (stdDev.compareTo(BigDecimal.ZERO) > 0) {
                         String toleranceType = criteriaDTO.getToleranceType();
-                        BigDecimal minQualityIndex = sampleMean.subtract(specMin).divide(stdDev,6, RoundingMode.HALF_UP);
-                        BigDecimal maxQualityIndex = specMax.subtract(sampleMean).divide(stdDev,6, RoundingMode.HALF_UP);
+                        BigDecimal minQualityIndex = BigDecimal.ZERO;
+                        if (specMin != null) {
+                            minQualityIndex = sampleMean.subtract(specMin).divide(stdDev, 6, RoundingMode.HALF_UP);
+                        }
+                        BigDecimal maxQualityIndex = BigDecimal.ZERO;
+                        if (specMax != null) {
+                            maxQualityIndex = specMax.subtract(sampleMean).divide(stdDev, 6, RoundingMode.HALF_UP);
+                        }
                         switch ( toleranceType ) {
                             case "N":
                                 kQualityIndex = minQualityIndex;
+                                kQualityFailed = milStdIpResult.getkCriterion().compareTo(kQualityIndex) > 0;
                                 break;
                             case "X":
                                 kQualityIndex = maxQualityIndex;
+                                kQualityFailed = milStdIpResult.getkCriterion().compareTo(kQualityIndex) > 0;
                                 break;
                             case "M":
                             case "B":
@@ -3712,11 +3724,11 @@ public class InspectionService {
                                 kQualityIndex = minQualityIndex.min(maxQualityIndex);
                                 fValue = stdDev.divide(specMax.subtract(specMin),6, RoundingMode.HALF_UP);
                                 fValueFailed = milStdIpResult.getfCriterion().compareTo(fValue) < 0;
+                                kQualityFailed = milStdIpResult.getkCriterion().compareTo(kQualityIndex) > 0;
                                 break;
                             default:
                                 break;
                         }
-                        kQualityFailed = milStdIpResult.getkCriterion().compareTo(kQualityIndex) > 0;
                     }
                     milStdIpResult.setStddev(stdDev);
                     milStdIpResult.setkQualityIndex(kQualityIndex.compareTo(BigDecimal.ZERO) > 0 ? kQualityIndex : BigDecimal.ZERO);

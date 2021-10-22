@@ -1,4 +1,4 @@
-// LINT_TAG 3F988E1F24AE713BD61009AFAEDF8F240E7AEE9E8AD8C7B28B436FDBBE8F2C6B
+// LINT_TAG 275D93D98124A32ABEE5F081ED98DC40E5C7B7B1621FD24096EA1DA83C0C3B74
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,7 @@ import javax.persistence.NoResultException;
 import javax.persistence.TypedQuery;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.io.InputStream;
 import java.io.StringWriter;
@@ -546,19 +547,26 @@ public class QueryDAO extends BaseDAO {
                 CriteriaBuilder builder = session.getCriteriaBuilder();
                 CriteriaQuery<QSavedQuery> criteria = builder.createQuery(QSavedQuery.class);
                 Root<QSavedQuery> root = criteria.from(QSavedQuery.class);
-                criteria.select(root).where(
-                        builder.equal(root.get("id"), id),
-                        builder.equal(root.get("ownerId"), login),
-                        builder.equal(root.get("qType"), qType),
-                        builder.or(builder.equal(root.get("businessUnit"), businessUnit),
-                                builder.isNull(root.get("businessUnit"))));
+
+                List<Predicate> predicates = new ArrayList<>(4);
+                predicates.add(builder.equal(root.get("id"), id));
+                if (savePublic != null && "T".equals(savePublic)) {
+                    predicates.add(builder.equal(root.get("ownerId"), login));
+                }
+                predicates.add(builder.equal(root.get("qType"), qType));
+                predicates.add(builder.or(builder.equal(root.get("businessUnit"), businessUnit),
+                        builder.isNull(root.get("businessUnit"))));
+
+                criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
                 myq = session.createQuery(criteria).getSingleResult();
-                myq.setConditions(conditions);
-                myq.setName(name);
-                myq.setqDefault(qDefault);
-                if (savePublic != null) {
-                    myq.setSavePublic(savePublic);
+                if(myq != null) {
+                    myq.setConditions(conditions);
+                    myq.setName(name);
+                    myq.setqDefault(qDefault);
+                    if (savePublic != null) {
+                        myq.setSavePublic(savePublic);
+                    }
                 }
                 //session.save(myq);
             } catch (NoResultException e) {

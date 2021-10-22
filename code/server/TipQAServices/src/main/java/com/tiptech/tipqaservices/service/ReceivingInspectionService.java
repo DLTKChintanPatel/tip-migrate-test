@@ -1,4 +1,4 @@
-// LINT_TAG 75941F31385C809707F2BFE7A52129505D8910D02D00E73DE52519D912599AD8
+// LINT_TAG EE46759A2EADBA074619D8A120EBE22E159068960E4D2D1765B2A5BA66C65004
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1973,7 +1973,8 @@ public class ReceivingInspectionService {
                     }
                 }
             }
-            if (shouldExistTraceableElement(sourceInspRec, part.getTraceBySerialNumber(), traceBySerial)) {
+
+            if (!isValidationTurnedOffForSi(traceBySerial, sourceInspRec) && shouldExistTraceableElement(sourceInspRec, part.getTraceBySerialNumber(), traceBySerial)) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getBeginningSn())) {
@@ -1990,7 +1991,8 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("SERIAL_NUMBER");
                 }
             }
-            if(shouldExistTraceableElement(sourceInspRec, part.getTraceByLotCode(), traceability)) {
+
+            if(!isValidationTurnedOffForSi(traceability, sourceInspRec) && "T".equals(part.getTraceByLotCode())) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getLotCode())) {
@@ -2007,7 +2009,8 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("LOT_CODE");
                 }
             }
-            if(shouldExistTraceableElement(sourceInspRec, part.getTraceByDateCode(), traceability)) {
+
+            if(!isValidationTurnedOffForSi(traceability, sourceInspRec) && "T".equals(part.getTraceByDateCode())) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getDateCode())) {
@@ -2024,7 +2027,8 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("DATE_CODE");
                 }
             }
-            if(shouldExistTraceableElement(sourceInspRec, part.getTraceByHeatCode(), traceability)) {
+            
+            if(!isValidationTurnedOffForSi(traceability, sourceInspRec) && "T".equals(part.getTraceByHeatCode())) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getHeatCode())) {
@@ -2041,6 +2045,9 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("HEAT_CODE");
                 }
             }
+
+            sourceInspectionTraceabilityValidate(traceability, sourceInspRec, part, tList, fkey);
+
             if("T".equals(part.getTraceByShelfLife())) {
                 found = true;
                 for(RiTransact rt : tList) {
@@ -2078,6 +2085,37 @@ public class ReceivingInspectionService {
             }
         }
         return fkey.toString();
+    }
+
+    private void sourceInspectionTraceabilityValidate(boolean isTraceable, boolean isSourceInsp, GItemMaster part, List<RiTransact> riTransacts, StringBuilder warningMessages) {
+        if(skipTraceableValidationForSourceInsp(isTraceable, isSourceInsp, part)) {
+            return;
+        }
+        if(riTransacts == null || riTransacts.size() == 0) {
+            populateTraceabilityMissingMsg(warningMessages);
+            return;
+        }
+        for(RiTransact rt : riTransacts) {
+            if(StringUtils.isEmpty(rt.getLotCode()) && StringUtils.isEmpty(rt.getDateCode()) && StringUtils.isEmpty(rt.getHeatCode())) {
+                populateTraceabilityMissingMsg(warningMessages);
+                return;
+            }
+        }
+    }
+
+    private void populateTraceabilityMissingMsg(StringBuilder warningMessages) {
+        warningMessages.append((warningMessages.length() > 0 ? ", " : "")).append("HEAT_CODE");
+        warningMessages.append(", ").append("DATE_CODE");
+        warningMessages.append(", ").append("LOT_CODE");
+    }
+
+    private boolean skipTraceableValidationForSourceInsp(boolean isTraceable, boolean isSourceInsp, GItemMaster part) {
+        return !isSourceInsp || isValidationTurnedOffForSi(isTraceable, isSourceInsp)
+                || "T".equals(part.getTraceByHeatCode()) || "T".equals(part.getTraceByDateCode()) || "T".equals(part.getTraceByLotCode());
+    }
+
+    private boolean isValidationTurnedOffForSi(boolean isTraceable, boolean isSourceInsp) {
+        return !isTraceable && isSourceInsp;
     }
 
     private String validateInitialization(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req, GItemMaster itemMaster, boolean isFromInterface) throws Exception {
@@ -3661,7 +3699,11 @@ public class ReceivingInspectionService {
                             sumSquares = sumSquares.add(inr.getMeasure().subtract(fXBar).multiply(inr.getMeasure().subtract(fXBar)));
                         }
                     }
-                    BigDecimal stdDev = SpcService.bigSqrt(sumSquares.divide(new BigDecimal(numMeasurements), 6,  RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);
+                    int numVarianceMeasurements = numMeasurements;
+                    if (numVarianceMeasurements > 1) {
+                        numVarianceMeasurements--;
+                    }
+                    BigDecimal stdDev = SpcService.bigSqrt(sumSquares.divide(new BigDecimal(numVarianceMeasurements), 6,  RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);
                     BigDecimal sampleMean = sumMeasures.divide(receiverResult.getSampleSize(),6, RoundingMode.HALF_UP);
                     BigDecimal specMin = criteriaDTO.getSpecMin();
                     BigDecimal specMax = criteriaDTO.getSpecMax();
@@ -3672,14 +3714,22 @@ public class ReceivingInspectionService {
 
                     if (stdDev.compareTo(BigDecimal.ZERO) > 0) {
                         String toleranceType = criteriaDTO.getToleranceType();
-                        BigDecimal minQualityIndex = sampleMean.subtract(specMin).divide(stdDev,6, RoundingMode.HALF_UP);
-                        BigDecimal maxQualityIndex = specMax.subtract(sampleMean).divide(stdDev,6, RoundingMode.HALF_UP);
+                        BigDecimal minQualityIndex = BigDecimal.ZERO;
+                        if (specMin != null) {
+                            minQualityIndex = sampleMean.subtract(specMin).divide(stdDev, 6, RoundingMode.HALF_UP);
+                        }
+                        BigDecimal maxQualityIndex = BigDecimal.ZERO;
+                        if (specMax != null) {
+                            maxQualityIndex = specMax.subtract(sampleMean).divide(stdDev, 6, RoundingMode.HALF_UP);
+                        }
                         switch ( toleranceType ) {
                             case "N":
                                 kQualityIndex = minQualityIndex;
+                                kQualityFailed = receiverResult.getkCriterion().compareTo(kQualityIndex) > 0;
                                 break;
                             case "X":
                                 kQualityIndex = maxQualityIndex;
+                                kQualityFailed = receiverResult.getkCriterion().compareTo(kQualityIndex) > 0;
                                 break;
                             case "M":
                             case "B":
@@ -3687,11 +3737,11 @@ public class ReceivingInspectionService {
                                 kQualityIndex = minQualityIndex.min(maxQualityIndex);
                                 fValue = stdDev.divide(specMax.subtract(specMin),6, RoundingMode.HALF_UP);
                                 fValueFailed = receiverResult.getfCriterion().compareTo(fValue) < 0;
+                                kQualityFailed = receiverResult.getkCriterion().compareTo(kQualityIndex) > 0;
                                 break;
                             default:
                                 break;
                         }
-                        kQualityFailed = receiverResult.getkCriterion().compareTo(kQualityIndex) > 0;
                     }
                     receiverResult.setStddev(stdDev);
                     receiverResult.setkQualityIndex(kQualityIndex.compareTo(BigDecimal.ZERO) > 0 ? kQualityIndex : BigDecimal.ZERO);
@@ -6625,23 +6675,25 @@ public class ReceivingInspectionService {
             riRecord.setApprovedBy(null);
             riRecord.setDateApproved(null);
             riRecord.setRiApproved("F");
-            if(!isNullorEmpty(riRecord.getTraceFromHost())){
-                if(riRecord.getTraceFromHost().contains("SERIAL") && riRecord.getTraceFromHost().contains("LOT")){
-                    riRecord.setIsSerialized("T");
-                    riRecord.setIsLotSerial("T");
-                } else if(riRecord.getTraceFromHost().contains("LOT")){
-                    riRecord.setIsSerialized("F");
-                    riRecord.setIsLotSerial("T");
-                } else if(riRecord.getTraceFromHost().contains("SERIAL")){
-                    riRecord.setIsSerialized("T");
-                    riRecord.setIsLotSerial("F");
+            if(!"S".equals(riRecord.getInspOrigin())) {
+                if (!isNullorEmpty(riRecord.getTraceFromHost())) {
+                    if (riRecord.getTraceFromHost().contains("SERIAL") && riRecord.getTraceFromHost().contains("LOT")) {
+                        riRecord.setIsSerialized("T");
+                        riRecord.setIsLotSerial("T");
+                    } else if (riRecord.getTraceFromHost().contains("LOT")) {
+                        riRecord.setIsSerialized("F");
+                        riRecord.setIsLotSerial("T");
+                    } else if (riRecord.getTraceFromHost().contains("SERIAL")) {
+                        riRecord.setIsSerialized("T");
+                        riRecord.setIsLotSerial("F");
+                    } else {
+                        riRecord.setIsSerialized("F");
+                        riRecord.setIsLotSerial("F");
+                    }
                 } else {
                     riRecord.setIsSerialized("F");
                     riRecord.setIsLotSerial("F");
                 }
-            } else {
-                riRecord.setIsSerialized("F");
-                riRecord.setIsLotSerial("F");
             }
             riRecord.setQtyAccepted(BigDecimal.ZERO);
             riRecord.setQtyDestroyed(BigDecimal.ZERO);

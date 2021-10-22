@@ -1,4 +1,4 @@
-// LINT_TAG 63C318D65430C9938B2EF43F65F2BA4867A270D1328290C009EEAFCE7E7FB0D2
+// LINT_TAG F8B3428EA032F7C4EF77FDFE61D8B50777AC1615564FEE7D86FF81F98F698985
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -1029,5 +1029,25 @@ public final class EnumTypes {
                     .orElse(null);
         }
 
+    };
+
+    public static enum FIND_FORM_USE_CASE {
+        CM_TYPE_SELECT ("cmTypeSelect");
+
+        private final String value;
+        private FIND_FORM_USE_CASE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        public static FIND_FORM_USE_CASE from(String value) {
+            return Arrays.stream(FIND_FORM_USE_CASE.values())
+                    .filter(r -> r.getValue().equals(value))
+                    .findFirst()
+                    .orElse(null);
+        }
     };
 }

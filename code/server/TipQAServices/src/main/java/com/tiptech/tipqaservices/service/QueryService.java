@@ -1,4 +1,4 @@
-// LINT_TAG FB29F8A8A2324491B2B3DF7423DB71AF8CE2FD111513D9F06DD8405DA0F07A0A
+// LINT_TAG 909651ED47259F74AB6ADD4B2A9AFA289C41D96E5A586034167521565445F0A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -227,57 +227,69 @@ public class QueryService {
         QuerySaveResponseDTO response = new QuerySaveResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         
-        QSavedQuery sq = queryDAO.saveQuery(userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(), req.getqDefault(), req.getConditions(), req.getSavePublic(), userInfo.getBusinessUnit());
-        List<QSavedQuerySecGrpRel> existingSecGroups = queryDAO.getActiveQSavedQuerySecGrpRelList(sq.getId());
-        List<Long> updatedSecGroups = req.getSecurityGroups();
-        if ("T".equals(req.getSavePublic())) {
-            // Deactivate secGroups
-            
-            List<QSavedQuerySecGrpRel> needUpdate = existingSecGroups.stream()
-                    .filter(item -> updatedSecGroups.stream().filter(item2 -> item2 == item.getAcSecurityGroupPk()).collect(Collectors.toList()).size() < 1)
-                    .collect(Collectors.toList());
-            
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            
-            needUpdate.forEach(item -> {
-                item.setrStatus("I");
-                item.setDateModified(currentDate);
-                item.setWhoModified(userInfo.getLoginId());
-            });
-            
-            for (int i = 0; i < updatedSecGroups.size(); i++) {
-                boolean found = false;
-                for (int j = 0; j < existingSecGroups.size(); j++) {
-                    if (updatedSecGroups.get(i) == existingSecGroups.get(j).getAcSecurityGroupPk()) {
-                        found = true;
-                        break;
+        QSavedQuery sq = queryDAO.saveQuery(
+                userInfo.getLoginId(),
+                req.getId(),
+                req.getName(),
+                req.getQueryType(),
+                req.getqDefault(),
+                req.getConditions(),
+                req.getSavePublic(),
+                userInfo.getBusinessUnit());
+        
+        if(sq != null) {
+            List<QSavedQuerySecGrpRel> existingSecGroups = queryDAO.getActiveQSavedQuerySecGrpRelList(sq.getId());
+
+            List<Long> updatedSecGroups = req.getSecurityGroups();
+            if ("T".equals(req.getSavePublic())) {
+                // Deactivate secGroups
+
+                List<QSavedQuerySecGrpRel> needUpdate = existingSecGroups.stream()
+                        .filter(item -> updatedSecGroups.stream().filter(item2 -> item2 == item.getAcSecurityGroupPk()).collect(Collectors.toList()).size() < 1)
+                        .collect(Collectors.toList());
+
+                Date currentDate = dateUtils.getCurrentUTCDate();
+
+                needUpdate.forEach(item -> {
+                    item.setrStatus("I");
+                    item.setDateModified(currentDate);
+                    item.setWhoModified(userInfo.getLoginId());
+                });
+
+                for (int i = 0; i < updatedSecGroups.size(); i++) {
+                    boolean found = false;
+                    for (int j = 0; j < existingSecGroups.size(); j++) {
+                        if (updatedSecGroups.get(i) == existingSecGroups.get(j).getAcSecurityGroupPk()) {
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        QSavedQuerySecGrpRel newSecGrpRel = new QSavedQuerySecGrpRel();
+                        newSecGrpRel.setqSavedQueryId(sq.getId());
+                        newSecGrpRel.setrStatus("A");
+                        newSecGrpRel.setAcSecurityGroupPk(updatedSecGroups.get(i));
+                        newSecGrpRel.setWhoModified(userInfo.getLoginId());
+                        newSecGrpRel.setDateModified(currentDate);
+                        needUpdate.add(newSecGrpRel);
                     }
                 }
-                if (!found) {
-                    QSavedQuerySecGrpRel newSecGrpRel = new QSavedQuerySecGrpRel();
-                    newSecGrpRel.setqSavedQueryId(sq.getId());
-                    newSecGrpRel.setrStatus("A");
-                    newSecGrpRel.setAcSecurityGroupPk(updatedSecGroups.get(i));
-                    newSecGrpRel.setWhoModified(userInfo.getLoginId());
-                    newSecGrpRel.setDateModified(currentDate);
-                    needUpdate.add(newSecGrpRel);
+
+                if (needUpdate.size() > 0) {
+                    queryDAO.saveOrUpdateObjects(needUpdate);
                 }
+
+            } else if (req.getId() != 0) {
+                queryDAO.saveOrUpdateObjects(existingSecGroups);
             }
-            
-            if(needUpdate.size() > 0) {
-                queryDAO.saveOrUpdateObjects(needUpdate);
+            if ("SM".equals(req.getQueryType()) && "T".equals(req.getqDefault())) {
+                // run VNumber and put into userInfo
+                QueryOptionsDTO qOptions = processQuery(sq);
+                List<String> temp = supplierMasterDAO.getVNumbers(businessUnits, qOptions);
+                userInfo.setSuppliers(temp);
             }
-            
-        } else if (req.getId() != 0) {
-            queryDAO.saveOrUpdateObjects(existingSecGroups);
+            response.setId(sq.getId());
         }
-        if("SM".equals(req.getQueryType()) && "T".equals(req.getqDefault())) {
-            // run VNumber and put into userInfo
-            QueryOptionsDTO qOptions = processQuery(sq);
-            List<String> temp = supplierMasterDAO.getVNumbers(businessUnits, qOptions);
-            userInfo.setSuppliers(temp);
-        }
-        response.setId(sq.getId());
         return response;
     }
 
@@ -641,7 +653,7 @@ public class QueryService {
         List<SelectDTO> selects = dto.getSelects();
         List<QuerySpecificDTO> specialRequests = dto.getSpecialRequests();
 
-        Long fieldId = new Long(crit.getColumnValue());
+        Long fieldId = Long.parseLong(crit.getColumnValue());
         QField field = queryDAO.getFieldById(fieldId);
         SelectDTO newSelect = null;
         if(fieldId >= 100000) {

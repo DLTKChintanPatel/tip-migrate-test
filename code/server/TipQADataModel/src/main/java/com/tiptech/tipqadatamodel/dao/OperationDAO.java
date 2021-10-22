@@ -1,4 +1,4 @@
-// LINT_TAG 892C8A0A2EE615CFF283DEB81D1CD19C018B8CBB53FA0F8C398F3394ABA81501
+// LINT_TAG 9016E01A1D549D2CB0083E6EDD328937EF45C10CD4887A26CCB68C597A651B42
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1446,6 +1446,10 @@ public class OperationDAO extends BaseDAO {
     
     public List<GOperation> getOperationCodeListByPlanNumber(Session session, List<String> businessUnitList, Long planNumber, Long planRevision){
         return getOperationCodeListByPlanNumber(session, businessUnitList, planNumber, planRevision, null);
+    }
+    public List<GOperation> getOperationCodeListByPlanNumber(List<String> businessUnitList, Long planNumber, Long planRevision, String operationCode){
+        Session session = sessionFactory.openSession();
+        return getOperationCodeListByPlanNumber(session, businessUnitList, planNumber, planRevision, operationCode);
     }
     public List<GOperation> getOperationCodeListByPlanNumber(Session session, List<String> businessUnitList,
            Long planNumber, Long planRevision,

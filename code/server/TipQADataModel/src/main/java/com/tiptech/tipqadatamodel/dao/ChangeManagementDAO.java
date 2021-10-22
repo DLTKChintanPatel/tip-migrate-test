@@ -1,4 +1,4 @@
-// LINT_TAG AEFF76F353DB3893829703EA2BC49F63D72633990C38F63C081EFC0390FB863C
+// LINT_TAG 6E4734348EA1374821E81FBF650D2E7FACF00E32561AA1B0529F6EBFF12E72C8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -43,6 +43,13 @@ public class ChangeManagementDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "cmsn", cmsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(session, CmRecord.class, conditions);
+    }
+
+    public CmRecord getCmRecordByCmRecordPk(long cmRecordPk) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmRecordPk", cmRecordPk));
         return querySingle(session, CmRecord.class, conditions);
     }
 
@@ -313,16 +320,13 @@ public class ChangeManagementDAO extends BaseDAO{
         deleteRecordFromCmTableForCmsnAndBu(session, "CM_CUSTOM_DATA", cmsn, businessUnit);
 
         //Delete from CM_SUBSCRIPTION_RELATION
-        //TODO: need to uncomment this when subscription relation is done with implementation
-//        deleteRecordFromCmTableForCmsnAndBu(session, "CM_SUBSCRIPTION_RELATION", cmsn, businessUnit);
+        deleteRecordFromCmTableForCmsnAndBu(session, "CM_SUBSCRIPTION_RELATION", cmsn, businessUnit);
 
         //Delete from CM_TASK_PLAN
-        //TODO: need to uncomment this when task plan is done with implementation
-//        deleteRecordFromCmTableForCmsnAndBu(session, "CM_TASK_PLAN", cmsn, businessUnit);
+        deleteRecordFromCmTableForCmsnAndBu(session, "CM_TASK_PLAN", cmsn, businessUnit);
 
         //Delete from CM_TASK_PLAN_HIST
-        //TODO: need to uncomment this when task plan is done with implementation
-//        deleteRecordFromCmTableForCmsnAndBu(session, "CM_TASK_PLAN_HIST", cmsn, businessUnit);
+        deleteRecordFromCmTableForCmsnAndBu(session, "CM_TASK_PLAN_HIST", cmsn, businessUnit);
     }
 
     private void deleteRecordFromCmTableForCmsnAndBu(Session session, String tableName, long cmsn, String businessUnit) {

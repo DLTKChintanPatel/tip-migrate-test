@@ -1,4 +1,4 @@
-// LINT_TAG C615179F464148433263A3D2674FFCF51096DF1E4F0358EB019C54DB53DCFE4C
+// LINT_TAG CECA38D3DD98716AA2DCDA5ECB1D44B2A3634672342B321CA15833B7CB3884E6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -153,7 +153,7 @@ public class TemperatureControlledMaterialService {
         imSetup.setBusinessUnit(req.getBusinessUnit());
         imSetup.setRevisedBy(userInfo.getLoginId());
         imSetup.setRevisionDate(dateUtils.getCurrentUTCDate());
-        if (!isNullorEmpty(req.getCommentText())) {
+        if (req.isCommentsChanged()) {
             imSetup.setCommentsMtsn(memoService.saveMemoHtml("TCM", req.getBusinessUnit(), req.getCommentText(), null));
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG DB6F17A460932E57415F74DD7A79DCDF83662CA8854B53E9737382CA2CF28695
+// LINT_TAG 3284A39973FA13075697DDEAFA16F53FC236C105175873E17C08DE4C59FF6B3F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -252,8 +252,8 @@ public class ChangeManagementReportService extends BaseDAO {
         parameters.put("createdBy", cmRecord.getCmInspector());
         parameters.put("status", reportService.getConvertedStatusForReport(cmRecord.getCmStatus()));
         parameters.put("businessUnit", cmRecord.getBusinessUnit());
-        parameters.put("showApprovals");
-        parameters.put("showClosure");
+//        parameters.put("showApprovals");
+//        parameters.put("showClosure");
         parameters.put("headerDataSource", headerContents);
         parameters.put("cmIdentificationDataSource", cmIdentificationDataSource);
         parameters.put("cmProcessingDataSource", cmProcessingDataSource);

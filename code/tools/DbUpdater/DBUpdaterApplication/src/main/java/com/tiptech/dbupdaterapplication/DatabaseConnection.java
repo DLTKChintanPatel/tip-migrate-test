@@ -1,4 +1,4 @@
-// LINT_TAG 9B205440DEF309170CF62A367BF0A7F9F8C25E93689FD92754F49719DAD47544
+// LINT_TAG 18785F1D3952AFB9896BA0A9FB1C629137E86FB39CD594B2A385CA49778EC4FB
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
@@ -367,11 +367,15 @@ public class DatabaseConnection {
 
         System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
 
-        SessionFactory sessionFactoryHost = new Configuration().configure("hibernate.cfg.xml")
-                .addPackage("com.tiptech.dbupdaterapplication")
-                .addProperties(prop)
-                .buildSessionFactory();
 
+        Configuration config = new Configuration();
+        config.addResource("hibernate.cfg.xml");
+        config.addProperties(prop);
+        config = config.configure();
+        config.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_REPEATABLE_READ));
+        config.addPackage("com.tiptech.dbupdaterapplication");
+        SessionFactory sessionFactoryHost = config.buildSessionFactory();
+        
         return sessionFactoryHost;
     }
 

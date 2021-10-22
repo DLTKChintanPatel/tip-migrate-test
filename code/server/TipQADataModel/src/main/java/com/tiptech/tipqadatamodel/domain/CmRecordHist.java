@@ -1,4 +1,4 @@
-// LINT_TAG 8F6A1A03516767C2B6C7B71544B6CD11644F34BB04DCDB0DECBC4653BF8C5ECC
+// LINT_TAG F551535F75C6470F01FD2404C2EF8883A5F7A7E0C7F8CB17EAA2E642CD8EEA28
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -57,7 +57,7 @@ public class CmRecordHist extends DomainBase {
     private Long planRevision;
     private String refDocModuleCode;
     private Long refDocSequence;
-    private Long refDocRevision;
+    private String refDocRevision;
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date dueDate;
@@ -469,11 +469,11 @@ public class CmRecordHist extends DomainBase {
         this.refDocSequence = refDocSequence;
     }
 
-    public Long getRefDocRevision() {
+    public String getRefDocRevision() {
         return refDocRevision;
     }
 
-    public void setRefDocRevision(Long refDocRevision) {
+    public void setRefDocRevision(String refDocRevision) {
         this.refDocRevision = refDocRevision;
     }
 

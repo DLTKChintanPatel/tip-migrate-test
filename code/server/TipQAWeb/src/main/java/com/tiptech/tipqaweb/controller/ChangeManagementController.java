@@ -1,4 +1,4 @@
-// LINT_TAG D2C431AFC8A0FF8F8F8477CBBB3BABB6883D5B36598C747BAFB743CFD80E3A20
+// LINT_TAG 3A79B1429840309E841BE2E36DD13C0ECCE0FFD3CCA51A6180165B41E2FA6931
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -271,7 +271,7 @@ public class ChangeManagementController {
     }
 
     @RequestMapping(value = "cm/updateCmApprovalCommentsAndAttach", method = RequestMethod.PUT)
-    public CmApprovalCommentsAttachResponseDTO updateApqApprovalCommentsAndAttach(@RequestBody CmApprovalCommentsAttachRequestDTO request) {
+    public CmApprovalCommentsAttachResponseDTO updateCmApprovalCommentsAndAttach(@RequestBody CmApprovalCommentsAttachRequestDTO request) {
         CmApprovalCommentsAttachResponseDTO response = null;
         try {
             if (request != null && request.validate()) {

@@ -1,4 +1,4 @@
-// LINT_TAG 748336C1AB1645603A74B355AD9C51A22AEB5D14294FFFA7347162D02EB49CF5
+// LINT_TAG D16C4F682D59C71FDDFFD7903345C2A1383571273CBD7501D3ED2D1AEC10813B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -588,9 +588,7 @@ public class ChangeManagementService {
             DmDocument referenceDmDoc = dmDocumentDAO.getDmDocument(cmRecord.getBusinessUnit(), cmRecord.getRefDocSequence());
             //if the dm document already has a CM record associated to it, do not overwrite it
             if(!isNull(referenceDmDoc) && isNullorEmpty(referenceDmDoc.getCmNumber())) {
-                referenceDmDoc.setCmNumber(cmRecord.getCmnumber());
-                referenceDmDoc.setCmDateCreated(cmRecord.getCmDateCreat());
-                referenceDmDoc.setCmStatus(cmRecord.getCmStatus());
+                referenceDmDoc.setCmRecordPk(cmRecord.getCmRecordPk());
                 referenceDmDoc.setRevision(referenceDmDoc.getRevision() + 1);
                 referenceDmDoc.setWhoModified(userInfo.getLoginId());
                 referenceDmDoc.setDateModified(dateUtils.getCurrentUTCDate());
@@ -603,9 +601,7 @@ public class ChangeManagementService {
             GManufacturingPlan referenceMfgPlan = manufacturingPlanDAO.getManufacturingPlan(cmRecord.getPlanNumber(), cmRecord.getPlanRevision(),businessUnitList, null);
             //if the plan already has a CM record associated to it, do not overwrite it
             if(!isNull(referenceMfgPlan) && isNullorEmpty(referenceMfgPlan.getCmNumber())) {
-                referenceMfgPlan.setCmNumber(cmRecord.getCmnumber());
-                referenceMfgPlan.setCmDateCreated(cmRecord.getCmDateCreat());
-                referenceMfgPlan.setCmStatus(cmRecord.getCmStatus());
+                referenceMfgPlan.setCmRecordPk(cmRecord.getCmRecordPk());
                 referenceMfgPlan.setAuditRevision(referenceMfgPlan.getAuditRevision() + 1);
                 referenceMfgPlan.setWhoModified(userInfo.getLoginId());
                 referenceMfgPlan.setDateModified(dateUtils.getCurrentUTCDate());
