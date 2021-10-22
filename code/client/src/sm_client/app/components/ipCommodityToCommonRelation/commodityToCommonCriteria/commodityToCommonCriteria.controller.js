@@ -1,4 +1,4 @@
-// LINT_TAG 1BB1370A597AB50FACA4EC118E0E25363D8519F94D7693664642070B61515B54
+// LINT_TAG 90226D1ADEC2F32948C3D46FC056D66BF78F451AB75A44118BA7397A0EEBBAA
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -95,7 +95,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         if ( this.domain.currentSelectedCommodityRecord ) {
             let params = {
                 "commRefNum":   this.domain.currentSelectedCommodityRecord.commRefNum,
-                "businessUnit": this.domain.currentSelectedCommodityRecord.businessUnit,
+                "businessUnit": this.userData.businessUnit,
             };
             this.commodityToCommonCriteriaService.getIpCommodityToCommonCriteriaList( params ).then( data =>{
                 if ( data.message ) {
