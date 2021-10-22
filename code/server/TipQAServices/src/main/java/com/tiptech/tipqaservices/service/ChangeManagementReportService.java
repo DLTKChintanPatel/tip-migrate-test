@@ -1,4 +1,4 @@
-// LINT_TAG 3284A39973FA13075697DDEAFA16F53FC236C105175873E17C08DE4C59FF6B3F
+// LINT_TAG 235E09AECD2D41325768AAB789994B9798AD79FF0471B3D9B556FE45C7071459
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dao.CmProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.domain.CmAging;
 import com.tiptech.tipqadatamodel.domain.CmAppr;
 import com.tiptech.tipqadatamodel.domain.CmEngChngReqRelDTO;
 import com.tiptech.tipqadatamodel.domain.CmProcessReport;
@@ -37,6 +38,7 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.ServletContext;
@@ -52,6 +54,7 @@ import static java.util.Objects.isNull;
 import static org.springframework.beans.BeanUtils.copyProperties;
 
 @Service(value = "ChangeManagementReportService")
+@Scope("singleton")
 public class ChangeManagementReportService extends BaseDAO {
     @Autowired
     private ServletContext context;
@@ -188,11 +191,10 @@ public class ChangeManagementReportService extends BaseDAO {
         List<CmAppr> approvalRows = new ArrayList<>();
         List<String> approvalComments = new ArrayList<>();
         ArrayList<CmClosureReportDTO> cmClosureData = new ArrayList<>();
-//        ArrayList<ApqAging> apqHistoryData = new ArrayList<>();
+        ArrayList<CmAging> cmHistoryData = new ArrayList<>();
 
         List<String> singleBuList = new ArrayList();
         singleBuList.add(request.getBusinessUnit());
-        request.setReportType("FIRST");
         CmProcessReport cmProcessReportType = cmProcessReportDAO.getCmProcessReportRecordData(request.getReportType(), singleBuList);
         fillHeaderContents(headerContents, cmRecord);
 
@@ -214,36 +216,31 @@ public class ChangeManagementReportService extends BaseDAO {
         fillCmClosureDataFromUI(cmClosureData, cmRecord, "T".equals(cmProcessReportType.getShowBlankClosure()), attachmentList, cmTypeHist.getCmTypePk());
         JRBeanCollectionDataSource cmClosureDataSource = new JRBeanCollectionDataSource(cmClosureData);
 
+        //CM Action History Data
+        fillCmActionHistory(cmHistoryData, cmRecord, attachmentList);
+        JRBeanCollectionDataSource cmActionHistoryDataSource = new JRBeanCollectionDataSource(cmHistoryData);
+
         Map parameters = new HashMap();
         parameters.put("companyLogo", reportService.getCompanyLogo());
         parameters.put("showGraphicHeader", request.isHeaderImage() ? "T": "F");
         parameters.put("identificationDataSegmentList", identificationDataSegmentList);
 
-//        parameters.put("introText", getTextForApqReport(cmProcessReportType.getIntroMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getIntroMtsn())));
-        parameters.put("introText", "DEMO Intro Text");
-//        parameters.put("attentionText", cmProcessReportType.getAttention());
-        parameters.put("attentionText", "No attention");
+        parameters.put("introText", getTextForCmReport(cmProcessReportType.getIntroMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getIntroMtsn())));
+        parameters.put("attentionText", cmProcessReportType.getAttention());
 
-//        parameters.put("headerText",
-//                reportService.getBlankLines(cmProcessReportType.getDfltLinesHeader()) +
-//                        getTextForApqReport(cmProcessReportType.getPageHeaderMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getPageHeaderMtsn())));
-        parameters.put("headerText", "DEMO Header Text. Testting header texts");
+        parameters.put("headerText",
+                reportService.getBlankLines(cmProcessReportType.getDfltLinesHeader()) +
+                        getTextForCmReport(cmProcessReportType.getPageHeaderMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getPageHeaderMtsn())));
 
-//        parameters.put("bodyLines", reportService.getBlankLines(cmProcessReportType.getDfltLinesBody()));
-        parameters.put("bodyLines", reportService.getBlankLines(1L));
+        parameters.put("bodyLines", reportService.getBlankLines(cmProcessReportType.getDfltLinesBody()));
 
-//        parameters.put("footerText",
-//                getTextForApqReport(cmProcessReportType.getPageFooterMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getPageFooterMtsn())) +
-//                        reportService.getBlankLines(cmProcessReportType.getDfltLinesFooter()));
-        parameters.put("footerText", "Demo Footer text");
+        parameters.put("footerText",
+                getTextForCmReport(cmProcessReportType.getPageFooterMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getPageFooterMtsn())) +
+                        reportService.getBlankLines(cmProcessReportType.getDfltLinesFooter()));
 
-//        parameters.put("closingText", getTextForApqReport(cmProcessReportType.getCloseMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getCloseMtsn())));
-        parameters.put("closingText", "Demo Closing text");
-
-//        parameters.put("author", "T".equals(cmProcessReportType.getShowAuthor()) ? cmProcessReportType.getAuthor() : null);
-//        parameters.put("authTitle", "T".equals(cmProcessReportType.getShowAuthTitle()) ? cmProcessReportType.getAuthTitle() : null);
-        parameters.put("author", cmProcessReportType != null ? cmProcessReportType.getAuthor() : null);
-        parameters.put("authTitle", cmProcessReportType != null ? cmProcessReportType.getAuthTitle() : null);
+        parameters.put("closingText", getTextForCmReport(cmProcessReportType.getCloseMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getCloseMtsn())));
+        parameters.put("author", "T".equals(cmProcessReportType.getShowAuthor()) ? cmProcessReportType.getAuthor() : null);
+        parameters.put("authTitle", "T".equals(cmProcessReportType.getShowAuthTitle()) ? cmProcessReportType.getAuthTitle() : null);
 
         parameters.put("reportHeader", "CM Process Report");
         parameters.put("cmNumber", cmRecord.getCmnumber());
@@ -262,9 +259,7 @@ public class ChangeManagementReportService extends BaseDAO {
         parameters.put("cmApprovalAttachments", approvalAttachments);
 
         parameters.put("cmClosureDataSource", cmClosureDataSource);
-//        parameters.put("cmActionHistoryDataSource", apqActionHistoryDataSource);
-//        parameters.put("cmTaskPlanDataSource", apqTaskPlanDataSource
-        parameters.put("cmActionHistoryDataSource", new JRBeanCollectionDataSource(null));
+        parameters.put("cmActionHistoryDataSource", cmActionHistoryDataSource);
         parameters.put("cmTaskPlanDataSource", new JRBeanCollectionDataSource(null));
 
         cmProcessReportTypeDataSource.add(cmProcessReportType);
@@ -381,6 +376,16 @@ public class ChangeManagementReportService extends BaseDAO {
         if (printIfNoData && closureData.isEmpty()) {
             CmClosureReportDTO emptyRecord = new CmClosureReportDTO();
             closureData.add(emptyRecord);
+        }
+    }
+
+    private void fillCmActionHistory(List<CmAging> cmHistoryData, CmRecord cmRecord, List<Long> attachmentList) throws Exception {
+        cmHistoryData.addAll(changeManagementDAO.getCmActionHistoryList(cmRecord.getCmsn(), cmRecord.getBusinessUnit()));
+        for (CmAging actionHistory : cmHistoryData) {
+            timeZoneConvertService.convertTimeZoneForCmAging(actionHistory);
+            if (!isNull(actionHistory.getAttachmentGrp()) && actionHistory.getAttachmentGrp() > 0) {
+                attachmentList.add(actionHistory.getAttachmentGrp());
+            }
         }
     }
 
