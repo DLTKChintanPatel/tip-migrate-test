@@ -1,4 +1,4 @@
-// LINT_TAG 8E6627D5BB2E4EFBA8D0300B48BE46052F82DAEC8800165D5C991C0608C468D7
+// LINT_TAG 6DDC93F963DAE2AD2F9A3416AA7411440BC54E99187FB39CF38847C8918E1A3D
 'use strict';
 
 class Enums {
@@ -1716,6 +1716,10 @@ class Enums {
         this.RSK_TASK_CODE_GRID_CONTAINER = "rskTaskCodeGridContainer";
         this.RSK_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "rskTaskPlanTemplateUpperGridContainer";
         this.RSK_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "rskTaskPlanTemplateLowerGridContainer";
+
+        //RSK Task Plan Records for CA Grid
+        this.RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = "rskTaskPlanRecordsForCaGridContainer";
+        this.RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = "rskTaskPlanRecordsForCaGridGenericName";
 
         // RSK Type List
         this.RSK_TYPE_LIST_GRID_CONTAINER = "rskTypeListGridContainer";
