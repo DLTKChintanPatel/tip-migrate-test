@@ -1,4 +1,4 @@
-// LINT_TAG 66048AB55B4D3A6F7BCD7CC3B94C8903351E647601EC4EAEB76EA921FBDA73DE
+// LINT_TAG FB4C4FAD382B915876AB8C6D93FB2A8AED294871E647BBDACB4428479B35E101
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,6 +137,8 @@ public class SrCategoryUpdateRequestDTO {
     private String defaultInternalContact2;
 
     private String includeDpmoCalc;
+
+    private String alwNcpcsGtNcqty;
 
     public String getIncludeDpmoCalc() {
         return includeDpmoCalc;
@@ -928,6 +930,14 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setUseWorkDays(String useWorkDays) {
         this.useWorkDays = useWorkDays;
+    }
+
+    public String getAlwNcpcsGtNcqty() {
+        return alwNcpcsGtNcqty;
+    }
+
+    public void setAlwNcpcsGtNcqty(String alwNcpcsGtNcqty) {
+        this.alwNcpcsGtNcqty = alwNcpcsGtNcqty;
     }
 
     public boolean validate() throws Exception {
