@@ -1,4 +1,4 @@
-// LINT_TAG 356E84F315440D5793AD616E22ED7379E2AB45292E80610592689FDDA5CF1382
+// LINT_TAG B5D61538A5261D8914C7B54E100C965090D10BB2A3B1CE0598EDC7AF1CA13995
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,7 +27,6 @@ import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -399,6 +398,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     }
                     
                     for( GHostTrans gHostTrans : gHostTransList){
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         uniqueIdentifier = "TCM Material Allocation - G Host Trans Pk :" + gHostTrans.getGHostTransPk() + ", Transaction Type Id :" + gHostTrans.getHostOrderNumber()
                                 + " Work Order " + gHostTrans.getQaOrderNumber() + ", Component Part Number " + gHostTrans.getPartNumber() + ", Quantity:  " + gHostTrans.getQtyAccepted();
 
@@ -629,6 +631,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         agentRecordProcessCount = agentRecordProcessCount + statuses.size();
                     }
                     for (GHostVendorCommodityStatus status : statuses) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         uniqueIndentifier = "GHostVendorCommodityStatus Trans ID: " + status.getTransId();
                         Transaction tx = null;
                         Date now = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
@@ -896,6 +901,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         agentRecordProcessCount = agentRecordProcessCount + partStatuses.size();
                     }
                     for (GHostVendorPartStatus status : partStatuses) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         uniqueIndentifier = "GHostVendorPartStatus Trans ID: " + status.getTransId();
                         Transaction tx = null;
                         Date now = new Date();
@@ -3918,6 +3926,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 agentRecordProcessCount = gHostTrans.size();
             }
             for (GHostTrans gHostTransItem : gHostTrans) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Host Transaction - Trans Id: " + gHostTransItem.getTransId() + ", QA Order Number: " + gHostTransItem.getQaOrderNumber();
 
                 Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItem.getHostOrganization(), logId, logs);
@@ -3964,6 +3975,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             });
             
             for (GHostTrans gHostTransItemForCorrection : gHostTrans) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 if (!anyQtyHasNegativeValue(agentInfo, gHostTransItemForCorrection, logId, logs) && "R".equals(gHostTransItemForCorrection.getTranstat())) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             "Skipping process as Material Transaction and Oracle Transaction is not set correctly", logs);
@@ -4099,6 +4113,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             Boolean isHighest = false;
 
             for (GHostTrans record: gHostTrans) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Operation Record: Interface Transaction ID " + record.getTransId() + ", Work Order " + record.getQaOrderNumber() + " Step Order " + record.getStepOrder();
 
                 if (canSendToHost(record)) {
@@ -4126,6 +4143,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
             gHostTrans = getGHostTransRecords(agentInfo, Arrays.asList("WO"), "R", logId, logs);
             for (GHostTrans record: gHostTrans) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 GWorkOrders gWorkOrders = gWorkOrderDAO.getWorkOrder(record.getQaOrderNumber(), record.getBusinessUnit());
 
                 if ((notNull(gWorkOrders) && notNull(gWorkOrders.getCompletionSubinventory())) == false) {
@@ -4297,8 +4317,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
 //            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'RCV_LOTS_INTERFACE'");
             sql.append(" SELECT * FROM APPS.RCV_LOTS_INTERFACE WHERE ROWNUM=1");
-            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-            List<Object[]> resultList = sqlQuery.list();
+//            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+ //           List<Object[]> resultList = sqlQuery.list();
 //            if(resultList.size() != 0) {
                 return true;
 //            }
@@ -4316,8 +4336,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
 //            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'RCV_SERIALS_INTERFACE'");
             sql.append(" SELECT * FROM APPS.RCV_SERIALS_INTERFACE WHERE ROWNUM=1");
-            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-            List<Object[]> resultList = sqlQuery.list();
+ //           SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+ //           List<Object[]> resultList = sqlQuery.list();
 //            if(resultList.size() != 0) {
                 return true;
 //            }
@@ -4336,8 +4356,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
 //            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'MTL_TRANSACTION_LOTS_INTERFACE'");
             sql.append(" SELECT * FROM APPS.MTL_TRANSACTION_LOTS_INTERFACE WHERE ROWNUM=1");
-            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-            List<Object[]> resultList = sqlQuery.list();
+ //           SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+ //           List<Object[]> resultList = sqlQuery.list();
 //            if(resultList.size() != 0) {
                 return true;
 //            }
@@ -4355,8 +4375,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
 //            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'MTL_SERIAL_NUMBERS_INTERFACE'");
             sql.append(" SELECT * FROM APPS.MTL_SERIAL_NUMBERS_INTERFACE WHERE ROWNUM=1");
-            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-            List<Object[]> resultList = sqlQuery.list();
+ //           SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+//            List<Object[]> resultList = sqlQuery.list();
 //            if(resultList.size() != 0) {
                 return true;
 //            }
