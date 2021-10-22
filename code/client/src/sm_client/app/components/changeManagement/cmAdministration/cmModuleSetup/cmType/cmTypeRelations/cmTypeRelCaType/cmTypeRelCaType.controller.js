@@ -1,4 +1,4 @@
-// LINT_TAG EED9F140F0D729A77E1EE96DFA5E2CF620757204FECE56F79A7471BE207015CB
+// LINT_TAG 16881488E8F172155784045FAD409219A4E90A37584273579AB4F4D177DCEDCA
 'use strict';
 import $log from 'hlog';
 import CmTypeController from '../../cmType.controller';
@@ -190,7 +190,14 @@ class CmTypeRelCaTypeController extends CmTypeController {
         this.domain.relationDataEdited = false;
     }
 
-    saveRelationCmanges() {
+    saveRelationChanges() {
+        let dataGrid = getGridInstance( this.gridContainer );
+        dataGrid.saveEditData().then(() => {
+            this.saveRelation();
+        });
+    }
+
+    saveRelation() {
         let params = {
             "cmTypeCaTypeRelRecord": this.selectedRelation,
             "businessUnit":          this.userData.businessUnit
@@ -255,6 +262,24 @@ class CmTypeRelCaTypeController extends CmTypeController {
                 }
             }
         }
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.relationDataEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 
