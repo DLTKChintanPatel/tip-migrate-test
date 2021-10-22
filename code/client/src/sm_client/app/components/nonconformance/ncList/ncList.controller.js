@@ -1,4 +1,4 @@
-// LINT_TAG FF719BF0089E2B1E12D901DFA6E1E0BEECF57FADFDC271392085CF7979EE62F4
+// LINT_TAG 326CF1DEE714F6BDEAD0873BC6F0BA646F6B59105493F586BFB4F2E6987C0547
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -409,7 +409,7 @@ class NcListController extends NonconformanceController {
                 }
             }
             this.domain.allSelectedListRows = e.selectedRowsData;
-            self.setPhysAcctButtons(e);
+            self.setPhysAcctButtons(this.domain.allSelectedListRows);
             self.listGridSelect(e.currentSelectedRowKeys[0], false, true);
         };
         gridConfig.onRowClick = (e) => {
@@ -697,7 +697,7 @@ class NcListController extends NonconformanceController {
         this.selectedCheckedStatus = null;
         let elStatus = "";
         this.hidePhysicalAccountability = false;
-        e.selectedRowsData.forEach(element => {
+        e.forEach(element => {
             // check status
             elStatus = (element.checkedStatus == null) ? "" : element.checkedStatus.toUpperCase();
             if (this.selectedCheckedStatus == null && element.physicalAccountability) {
@@ -1050,8 +1050,13 @@ class NcListController extends NonconformanceController {
                     this.$state.go('error', { "data": data.message });
                 } else {
                     this.ncTypeKeyList = [];
+                    let typesProcessed = 0;
                     data.ncTypeList.forEach(code => {
+                        typesProcessed++;
                         this.ncTypeKeyList[code.typeCode] = code;
+                        if (typesProcessed == data.ncTypeList.length && this.domain.allSelectedListRows && this.domain.allSelectedListRows.length > 0) {
+                            this.setPhysAcctButtons(this.domain.allSelectedListRows);
+                        }
                     });
                 }
             });

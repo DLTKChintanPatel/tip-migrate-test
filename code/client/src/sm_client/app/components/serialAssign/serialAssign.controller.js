@@ -1,4 +1,4 @@
-// LINT_TAG 91CCA6FF58258F73C96BFECC7824243A875A05BC4CBAC0B0A52AC433365F3DF7
+// LINT_TAG EC3489042545F34A7680358950327D0610B492B986B69E799537838CC26B00E6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -22,20 +22,22 @@ class SerialAssignController extends ComponentController {
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.findFormLoaded = {};
-        if ($stateParams && $stateParams.accessType) {
-            this.accessType = $stateParams.accessType;
-        }
-
         this.seeAutoCustAssign = false;
-
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+
+        let sfeMenuAccess = this.userData && this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ?
+            this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType : "N";
+        let tipQaMenuAccess = this.userData && this.userData.menuAccessMap.SNfrmGSerialAssign214 ?
+            this.userData && this.userData.menuAccessMap.SNfrmGSerialAssign214.accessType : "N";
+        this.accessType = this.userData.moduleId === 'SFE' ? sfeMenuAccess : tipQaMenuAccess;
+
         this.customerData = {};
         this.getSnSetup().then(() => {
             this.getPwadmin().then(() => {
                 this.choice = "B";
                 this.reassignCount = 0;
-                if (!this.accessType) {
+                if (this.accessType == "N") {
                     this.warningMessage = "You are not authorized to access serial assignment";
                     this.$state.go('error', { "data": this.warningMessage });
                 } else if (this.accessType == "E") {

@@ -1,4 +1,4 @@
-// LINT_TAG 707AA043A4FF6F0558901967AAF1A00B623EC4774B34301E6A9063ED1E2996A0
+// LINT_TAG A8768938460C4DD182C9E8B7EC36EBAE353131957C8D52EECC355EFA500518A7
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,7 +8,7 @@ import uiConfigCmIdentification from './uiConfigCmIdentification/uiConfigCmIdent
 import uiConfigCmProcessing from './uiConfigCmProcessing/uiConfigCmProcessing';
 import uiConfigCmClosure from './uiConfigCmClosure/uiConfigCmClosure';
 import template from './uiConfig.html!text';
-import controller from '../cmTypeState.controller';
+import controller from './uiConfig.controller';
 
 let cmTypeUiConfigComponent = function() {
     return {

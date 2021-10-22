@@ -1,4 +1,4 @@
-// LINT_TAG 8D48F699618E3A797EF37C26F2DB112F2B2157D6DF819511EFF03B59D7F7A84C
+// LINT_TAG 6F73F2C30433DD9D552071FD16C0BD7359CAED12CBA35BA1847073A61882F2F
 'use strict';
 import $log from 'hlog';
 import { last } from 'lodash';
@@ -8,7 +8,8 @@ import {
     getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
-    gridDoubleClick
+    gridDoubleClick,
+    getAllSortOptions
 } from './../../../../../grid/grid.controller';
 
 class CmProcessReportTypeListController extends CmProcessReportTypeController {
@@ -18,7 +19,6 @@ class CmProcessReportTypeListController extends CmProcessReportTypeController {
         this.cmProcessReportTypeListGridContainer = this.enums.CM_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER;
         this.cmProcessReportTypeListGridGenericName = this.enums.CM_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME;
         this.cmProcessReportMapSource = null;
-        this.firstLoad = true;
         this.filter = null;
         this.sortOptions = null;
         let self = this;
@@ -50,7 +50,6 @@ class CmProcessReportTypeListController extends CmProcessReportTypeController {
                     } else {
                         this.domain.cmProcessReportTypeGridData = [];
                     }
-                    this.firstLoad = true;
                     this.setMapSource();
                 }
             });
@@ -80,8 +79,6 @@ class CmProcessReportTypeListController extends CmProcessReportTypeController {
             superOnContentReady(e);
 
             if (this.domain.cmProcessReportTypeGridData.length > 0) {
-                let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && this.objectIsEmpty(lastSelectedRow)) {
@@ -99,7 +96,11 @@ class CmProcessReportTypeListController extends CmProcessReportTypeController {
                     self.changeSelectedRow();
                 }
 
-                if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+                if (isFilterOrSortChanged) {
                     self.sortOptions = newSortOptions;
                     self.filter = newFilter;
                     if (self.cmProcessReportMapSource) {
@@ -109,28 +110,27 @@ class CmProcessReportTypeListController extends CmProcessReportTypeController {
                         self.domain.cmProcessReportTypeGridResults = self.cmProcessReportMapSource.store() ?
                             self.cmProcessReportMapSource.store()._array : [];
 
-                        if (self.filter || self.sortOptions) {
-                            self.cmProcessReportMapSource.load()
-                                .done(function (items) {
-                                    $log.info('My filtered datasource', items);
-                                    self.domain.cmProcessReportTypeGridResults = items;
-                                    if (!self.firstLoad) {
-                                        let newCurrentRecordIndex = items.findIndex(row => row.cmRptType === self.domain.currentSelectedRecord.cmRptType);
-                                        if (newCurrentRecordIndex === -1) {
-                                            self.domain.currentRecordIndex = 0;
-                                            self.setRecord(self.domain.cmProcessReportTypeGridResults[self.domain.currentRecordIndex]);
-                                            self.changeSelectedRow();
-                                        } else {
-                                            self.domain.currentRecordIndex = newCurrentRecordIndex;
-                                            self.setRecord(self.domain.cmProcessReportTypeGridResults[self.domain.currentRecordIndex]);
-                                            self.changeSelectedRow();
-                                        }
-                                    } else {
-                                        self.firstLoad = false;
-                                    }
-                                });
-                        }
+                        self.cmProcessReportMapSource.load().done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.cmProcessReportTypeGridResults = items;
+                            let newCurrentRecordIndex = items.findIndex(row => row.cmRptType === self.domain.currentSelectedRecord.cmRptType);
+                            self.domain.currentRecordIndex = newCurrentRecordIndex;
+                            if (newCurrentRecordIndex === -1) {
+                                self.domain.currentRecordIndex = 0;
+                            }
+                            self.setRecord(self.domain.cmProcessReportTypeGridResults[self.domain.currentRecordIndex]);
+                        });
                     }
+                }
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.cmprocessreporttype.cmprocessreporttypegeneral');
+                } else {
+                    this.domain.currentRecordIndex = self.domain.cmProcessReportTypeGridResults.findIndex(row => row.cmRptType === e.data.cmRptType);
+                    this.setRecord(self.domain.cmProcessReportTypeGridResults[self.domain.currentRecordIndex]);
                 }
             }
         };
@@ -138,19 +138,6 @@ class CmProcessReportTypeListController extends CmProcessReportTypeController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.cmProcessReportTypeListGridContainer, self.cmProcessReportTypeListGridGenericName, self.cmProcessReportTypeListGridConfig, self.vari[0]);
         };
-        gridConfig.onRowClick = (e) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (gridDoubleClick(e)) {
-                    this.$state.go('app.cmprocessreporttype.cmprocessreporttypegeneral');
-                } else {
-                    this.domain.currentSelectedRecord = e.data;
-                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                    this.domain.currentRecordIndex = this.domain.cmProcessReportTypeGridResults.indexOf(e.data);
-                    this.changeSelectedRow();
-                }
-            }
-        };
-
         return gridConfig;
     }
 
