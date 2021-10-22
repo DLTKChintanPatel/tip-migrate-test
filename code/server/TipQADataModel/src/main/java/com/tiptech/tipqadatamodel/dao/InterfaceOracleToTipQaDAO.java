@@ -1,4 +1,4 @@
-// LINT_TAG B772AC632A60C4F3F422057986298D6B39917945FC9BFFF5B85AB1036CC1F604
+// LINT_TAG 3B3D6F3315D96D504ED8D6FB35F2D4D518171E25409D4A7FDAAF9ED3F7AD1259
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1519,10 +1519,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (viewSnList != null && !viewSnList.isEmpty()) {
                         oracleSnViewToIntDomainList(viewSnList, oracleSnList, workOrder, workOrderType, buObject, snSetup, itemMaster);
                         for (IntSnTransTmp serialSn : oracleSnList) {
-
-                            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                                break;
-                            }
                             GSerialAssign existingSn = serialAssignDAO.getGSerialAssignRecord(serialSn.getSerialnum(), serialSn.getPartNumber(), workOrder.getBusinessUnit());
                             if (existingSn == null) {
                                 finalSnList.add(serialSn);
@@ -1539,10 +1535,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (viewSnList != null && !viewSnList.isEmpty()) {
                         oracleSnViewToIntDomainList(viewSnList, oracleSnList, workOrder, workOrderType, buObject, snSetup, itemMaster);
                         for (IntSnTransTmp serialSn : oracleSnList) {
-
-                            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                                break;
-                            }
                             GSerialAssign existingSn = serialAssignDAO.getGSerialAssignRecord(serialSn.getSerialnum(), serialSn.getPartNumber(), workOrder.getBusinessUnit());
                             if (existingSn != null) {
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -1943,9 +1935,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<IntSnTransTmp> newSnList = new ArrayList<>();
         String lastSn = itemFamily.getLastSerialNumberUsed();
         for (String serialSn : autoAssignSerials) {
-            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                break;
-            }
             if(lastSerialNumberExist && startingSn != null && serialSn.equals(startingSn)) {
                 continue;
             }
@@ -4665,6 +4654,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 List<Object[]> hostReceivers = getHostReceiver(sessionFactoryORA, viewName, orgIds, lastRan);
                 currentDate = lastRan;
                 for(Object[] queryResult : hostReceivers) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     StgReceiver stgReceiver = new StgReceiver();
                     stgReceiver.setrStatus("A");
 
@@ -5135,9 +5127,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             if (!isNull(agentOptions.activateRISerials) && agentOptions.activateRISerials) {
                 for (TipqaHostSerialNumberDTO hostSerialInfo : hostSerialNumbers) {
-                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                        break;
-                    }
                     StgSerialNum serialNum = new StgSerialNum();
                     serialNum.setReceiverNum(receiver.getReceiverNum());
                     serialNum.setSerialNumber(hostSerialInfo.getSerialNumber());
@@ -5238,9 +5227,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("hostOrderNumber", receiver.getHostOrderNumber());
             List<Object[]> hostPoDistributions = query.list();
             for(Object[] queryResult : hostPoDistributions) {
-                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                    break;
-                }
                 StgPoDistributions stgPoDistribution = new StgPoDistributions();
                 stgPoDistribution.setBusinessUnit(agentInfo.getBusinessUnit());
                 Date hostRecordDate = (Date) queryResult[0];
