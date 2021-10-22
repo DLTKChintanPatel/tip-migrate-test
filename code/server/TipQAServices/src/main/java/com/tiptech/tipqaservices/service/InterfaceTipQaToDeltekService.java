@@ -1,4 +1,4 @@
-// LINT_TAG B131D91AC8E33AF4EED4ED73114423AB5B56CD842A845683B7ACAEDCECF60AFA
+// LINT_TAG 469E94650576ACC69A0D647EFF4822EF346805ED90487F583FBB0E852DD4677F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -519,6 +519,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + hostSerialAssignmentsList.size() + " records.", logs);
 
             for( int index = 0; index < hostSerialAssignmentsList.size(); index++){
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 hostSnAssignmentsQueue.add(hostSerialAssignmentsList.get(index));
                 if(shouldSendSnAssignmentRecords(index, hostSerialAssignmentsList)){
                     processSerialAssignRecords(hostSnAssignmentsQueue, interfaceAgentLogDTO);

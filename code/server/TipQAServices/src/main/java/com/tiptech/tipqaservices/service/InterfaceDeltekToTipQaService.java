@@ -1,4 +1,4 @@
-// LINT_TAG B6FCBF7D6F9BBB343DFAE05CACE25A2C65D538075AC74CD15EE71ADB21AB673F
+// LINT_TAG C18E8CD27F9ADD187C024766D9F29CE0D9AC85017B83A771B0F044D727AE8155
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -677,6 +677,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                     currentDate = lastRan;
                     for (Object[] queryResult : hostWorkOrders) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         hostRecordDate = (Date) queryResult[9];
                         StgWorkOrder stgWorkOrder = new StgWorkOrder();
                         populateWorkOrderFromView(stgWorkOrder, queryResult, agentInfo.getBusinessUnit());
@@ -1370,9 +1373,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         Boolean response = false;
         List<Object[]> hostOperationSteps = interfaceDeltekToTipQaDAO.getHostOperationSteps(sessionFactory, viewName, workOrder, hostOrganization);
         for(Object queryResult[] : hostOperationSteps) {
-            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                break;
-            }
             StgWorkOrderOperationSteps stgWorkOrderOperationSteps = new StgWorkOrderOperationSteps();
             stgWorkOrderOperationSteps.generateDefaultValues(agentInfo);
             populateWoOperationStepsFromView(stgWorkOrderOperationSteps, queryResult);
@@ -1432,6 +1432,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     long routeHeaderId = 0;
 
                     for (Object[] queryResult : hostWoRouting) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Work Order Routing record: " + queryResult[3].toString(), logs);
                         StgWorkOrderRouteHeader stgWoRouteHeader = new StgWorkOrderRouteHeader();
@@ -2665,6 +2668,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                    currentDate = lastRan;
                    for (Object[] queryResult : hostReceivers) {
+                       if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                           break;
+                       }
                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                "Receiver Record : " + (String) queryResult[6], logs);
                        StgReceiver stgReceiver = new StgReceiver();
@@ -2725,9 +2731,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             List<Object[]> hostSerialNumbers = interfaceDeltekToTipQaDAO.getHostSerialNumbers(sessionFactoryDel, stgReceiver.getHostOrganization(),
                     viewName, stgReceiver.getReceiverNum());
             for (Object[] queryResult : hostSerialNumbers) {
-                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                    break;
-                }
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Serial Number Record: Serial Number: " + (String) queryResult[5] , logs);
                 StgSerialNum serialNum = new StgSerialNum();
