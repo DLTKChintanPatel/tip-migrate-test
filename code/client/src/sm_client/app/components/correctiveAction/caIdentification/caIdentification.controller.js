@@ -1,4 +1,4 @@
-// LINT_TAG 6ADDA44EF5AD27EA4685F45AC3B7F417ABC052CF09B591DAB1E5D64B8F57429C
+// LINT_TAG A98D4E72C58B44351C3BD5BA3E3412F21AD76C51FF0F17ACE1D7100CC8776F97
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -115,6 +115,8 @@ class CaIdentificationController extends CorrectiveActionController {
             $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
+
+            this.setLanguageFromUiConfiguration();
         }
 
         if (this.stateParams.isCreateFromOtherMod) {
@@ -172,11 +174,22 @@ class CaIdentificationController extends CorrectiveActionController {
 
         }, 0);
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CAIdentificationParentId", displayAdminPane);
 
         this.activate();
         this.$compile = $compile;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "caTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate() {
@@ -1434,6 +1447,20 @@ class CaIdentificationController extends CorrectiveActionController {
                 "helpdoc_key":             "OWNER"
             }
         ];
+
+        if (this.isFromCaUIConfig && this.caTypeDomain) {
+            [ ...this.criticalView,
+                ...this.quantityView,
+                ...this.partView,
+                ...this.standardView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "caTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     drilldownCaInspector() {

@@ -1,4 +1,4 @@
-// LINT_TAG A8D67DE5E6B1590C107A30B5D703DE8D18F794034CE9205E5AFF8B027351ED1B
+// LINT_TAG 715E30E2F10B547311C6427477EC59C1BEA8FA17D2646F62DF9C91274107B6F3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,6 +12,7 @@ import uiConfigCaClosure from './uiConfigCaClosure/uiConfigCaClosure';
 
 import template from './uiConfig.html!text';
 import controller from '../caTypeState.controller';
+import languageOptions from "../../../../../common/languageOptions/languageOptions";
 
 let caTypeUiConfigComponent = function() {
     return {
@@ -31,7 +32,8 @@ let catypeuiconfig = angular.module( 'catypeuiconfig', [
     uiConfigCaDiscrepancy.name,
     uiConfigCaCauseCorrectiveAction.name,
     uiConfigCaFollowup.name,
-    uiConfigCaClosure.name
+    uiConfigCaClosure.name,
+    languageOptions.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

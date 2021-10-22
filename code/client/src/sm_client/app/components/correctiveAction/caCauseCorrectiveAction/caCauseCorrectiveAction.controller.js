@@ -1,4 +1,4 @@
-// LINT_TAG F004CB3282CB5C9635CB31B8F433EBCB66B4568901163E7D96267AD2649668CF
+// LINT_TAG C113D8EF798BA452E700BB38733000F3D92B792851749F3F2F59F378578B6390
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -9,6 +9,7 @@ import CorrectiveActionController from '../correctiveAction.controller';
 import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
 import { openCaSupplierRecoveryPopUp } from '../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class caCauseCorrectiveActionController extends CorrectiveActionController {
     constructor ( caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -66,6 +67,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
+
+            this.setLanguageFromUiConfiguration();
         }
 
         let self = this;
@@ -112,6 +115,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             }
         } );
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.activate();
 
         this.stdTextElement = {
@@ -126,6 +133,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
         if ($stateParams.caTaskPlanSaved) {
             this.saveData();
+        }
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "caTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
         }
     }
 
@@ -951,6 +965,25 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             },
 
         ];
+
+        if (this.isFromCaUIConfig && this.caTypeDomain) {
+            [ ...this.generalView,
+                ...this.subTierSupplierView,
+                ...this.firstPassYieldView,
+                ...this.causeDescriptionView,
+                ...this.correctiveActionDescView,
+                ...this.preventiveActionDescView,
+                ...this.rootCauseView,
+                ...this.humanFactorView,
+                ...this.permanentView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "caTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     drilldownRevisedBy () {

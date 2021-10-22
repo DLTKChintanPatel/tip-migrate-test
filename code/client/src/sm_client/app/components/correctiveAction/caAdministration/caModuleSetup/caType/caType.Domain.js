@@ -1,4 +1,4 @@
-// LINT_TAG AF9D3F0F9C56641A3CBA2C93F53C3423F8159AF2B9DA3BB6287F3A64F37879E8
+// LINT_TAG 9C16FA8E8C88184D9434F153482E12CFB2D9F8DA32603DAC430412B3419F8460
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +6,8 @@ const AP = new WeakMap();
 class CaTypeDomain {
     constructor () {
         this.clear();
+        this.localizationService = {};
+        this.saveDataWarningModalActive = false;
     }
 
     clear () {

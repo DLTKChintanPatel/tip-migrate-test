@@ -1,4 +1,4 @@
-// LINT_TAG 423A6C84BEB5A82923CB4255FE13622BFF615B7EFFC87AFE7D8340D5ED710811
+// LINT_TAG 5AFEDC72768F49878752CF27F0F7A753D819B7E70BBCDE36B9AF663AD755952B
 
 'use strict';
 import $log from 'hlog';
@@ -10,6 +10,7 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
 import { openCaSupplierRecoveryPopUp } from '../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class caDiscrepancyController extends CorrectiveActionController {
     constructor ( caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -62,6 +63,8 @@ class caDiscrepancyController extends CorrectiveActionController {
             $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
+
+            this.setLanguageFromUiConfiguration();
         }
 
         let self = this;
@@ -100,6 +103,10 @@ class caDiscrepancyController extends CorrectiveActionController {
             self.saveConfiguration();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.activate();
 
         this.disStdTextElement = {
@@ -112,6 +119,13 @@ class caDiscrepancyController extends CorrectiveActionController {
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CADiscrepancyParentId", displayAdminPane);
         this.userAcceptedAllWarnings = false;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "caTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate () {
@@ -727,6 +741,20 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "helpdoc_key":             "DATE_COMPLETED"
             },
         ];
+
+        if (this.isFromCaUIConfig && this.caTypeDomain) {
+            [ ...this.generalView,
+                ...this.responseActionView,
+                ...this.containmentActionView,
+                ...this.riskAssessmentView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "caTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     drilldownRevisedBy () {
