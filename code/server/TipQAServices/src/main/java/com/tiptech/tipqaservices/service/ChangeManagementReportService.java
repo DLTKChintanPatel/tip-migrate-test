@@ -1,4 +1,4 @@
-// LINT_TAG 5ACE679C8FBA57FF471B25B28035C3D981D7B5A5D7543A7D2A4A0EF580749CAA
+// LINT_TAG BBC4BD9CB434D56ACB9551D65C0E13F55F24A6E43633A29B13E4AD1502BD39
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -228,13 +228,11 @@ public class ChangeManagementReportService extends BaseDAO {
 
         parameters.put("introText", getTextForCmReport(cmProcessReportType.getIntroMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getIntroMtsn())));
         parameters.put("attentionText", cmProcessReportType.getAttention());
-
         parameters.put("headerText",
                 reportService.getBlankLines(cmProcessReportType.getDfltLinesHeader()) +
                         getTextForCmReport(cmProcessReportType.getPageHeaderMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getPageHeaderMtsn())));
 
         parameters.put("bodyLines", reportService.getBlankLines(cmProcessReportType.getDfltLinesBody()));
-
         parameters.put("footerText",
                 getTextForCmReport(cmProcessReportType.getPageFooterMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getPageFooterMtsn())) +
                         reportService.getBlankLines(cmProcessReportType.getDfltLinesFooter()));
@@ -243,23 +241,15 @@ public class ChangeManagementReportService extends BaseDAO {
         parameters.put("author", "T".equals(cmProcessReportType.getShowAuthor()) ? cmProcessReportType.getAuthor() : null);
         parameters.put("authTitle", "T".equals(cmProcessReportType.getShowAuthTitle()) ? cmProcessReportType.getAuthTitle() : null);
 
-        parameters.put("reportHeader", "CM Process Report");
         parameters.put("cmNumber", cmRecord.getCmnumber());
-        parameters.put("revision", String.valueOf(cmRecord.getCmRev()));
-        parameters.put("assignedTo", cmRecord.getCmWhoResp());
-        parameters.put("createdBy", cmRecord.getCmInspector());
-        parameters.put("status", reportService.getConvertedStatusForReport(cmRecord.getCmStatus()));
-        parameters.put("businessUnit", cmRecord.getBusinessUnit());
         parameters.put("headerDataSource", headerContents);
         parameters.put("cmIdentificationDataSource", cmIdentificationDataSource);
         parameters.put("cmProcessingDataSource", cmProcessingDataSource);
         parameters.put("cmApprovalsDataSource", cmApprovalDataSource);
         parameters.put("cmApprovalComments", approvalComments.size() > 0 ? approvalComments.get(0) : null);
         parameters.put("cmApprovalAttachments", approvalAttachments);
-
         parameters.put("cmClosureDataSource", cmClosureDataSource);
         parameters.put("cmActionHistoryDataSource", cmActionHistoryDataSource);
-        parameters.put("cmTaskPlanDataSource", new JRBeanCollectionDataSource(null));
 
         cmProcessReportTypeDataSource.add(cmProcessReportType);
         JRBeanCollectionDataSource cmProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(cmProcessReportTypeDataSource);

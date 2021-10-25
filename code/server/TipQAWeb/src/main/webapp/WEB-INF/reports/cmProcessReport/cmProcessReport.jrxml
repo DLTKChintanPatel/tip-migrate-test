@@ -11,7 +11,6 @@
 	<style name="BoldFont" isBold="true"/>
 	<parameter name="companyLogo" class="java.awt.Image"/>
 	<parameter name="companyDetails" class="java.lang.String"/>
-	<parameter name="reportHeader" class="java.lang.String"/>
 	<parameter name="cmNumber" class="java.lang.String"/>
 	<parameter name="cmApprovalComments" class="java.lang.String"/>
 	<parameter name="cmApprovalAttachments" class="java.util.List"/>
@@ -21,7 +20,6 @@
 	<parameter name="cmApprovalsDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="cmClosureDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="cmActionHistoryDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<parameter name="cmTaskPlanDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="headerText" class="java.lang.String"/>
 	<parameter name="footerText" class="java.lang.String"/>
 	<parameter name="introText" class="java.lang.String"/>
@@ -124,19 +122,6 @@
 				<dataSourceExpression><![CDATA[$P{cmProcessingDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["cmProcessing.jasper"]]></subreportExpression>
 			</subreport>
-		</band>
-		<band height="21" splitType="Stretch">
-			<printWhenExpression><![CDATA[$P{cmTaskPlanDataSource} != null]]></printWhenExpression>
-			<subreport>
-				<reportElement style="BoldFont" positionType="Float" x="1" y="1" width="553" height="19" uuid="63983dfb-a32e-4fee-898b-1fd2ef72f061">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<dataSourceExpression><![CDATA[$P{cmTaskPlanDataSource}]]></dataSourceExpression>
-				<subreportExpression><![CDATA["cmTaskPlanDetails.jasper"]]></subreportExpression>
-			</subreport>
-			<break>
-				<reportElement x="0" y="0" width="100" height="1" uuid="bf74473f-b075-49d9-8ff5-5ce7e1595552"/>
-			</break>
 		</band>
 		<band height="24">
 			<printWhenExpression><![CDATA[new Boolean("T".equals($F{showApprovals}))]]></printWhenExpression>
