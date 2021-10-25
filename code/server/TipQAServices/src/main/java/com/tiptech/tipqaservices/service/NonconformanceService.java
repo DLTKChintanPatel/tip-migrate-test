@@ -7891,10 +7891,7 @@ public class NonconformanceService {
         long delay = 0L;
         Date prevDate = null;
         if(actionList != null && actionList.size() > 0) {
-        long delay = 0L;
-        Date prevDate = null;
-        if(actionList != null && actionList.size() > 0) {
-        NcAging last = actionList.get(0);
+            NcAging last = actionList.get(0);
             prevDate = last.getPrevActionDate();
             delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
         }
