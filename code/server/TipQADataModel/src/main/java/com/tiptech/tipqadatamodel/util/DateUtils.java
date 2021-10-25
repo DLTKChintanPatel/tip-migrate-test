@@ -1,4 +1,4 @@
-// LINT_TAG BEE55F83F6EC5E3E1A4E95165D6C17E9EFE44E3C12EB8AA96D8E9115F83ED18C
+// LINT_TAG F064E8DFB59638ABF93845F66886C640C9A8EA368A863871B14305242C38E38F
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -531,6 +531,13 @@ public class DateUtils {
                 noOfDaysToAdd++;
             }
         }
+        return cal.getTime();
+    }
+
+    public static Date addDays(Date date, int noOfDaysToAdd) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        cal.add(Calendar.DAY_OF_YEAR, noOfDaysToAdd);
         return cal.getTime();
     }
     

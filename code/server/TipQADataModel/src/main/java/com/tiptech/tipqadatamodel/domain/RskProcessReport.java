@@ -33,6 +33,12 @@ public class RskProcessReport extends DomainBase {
     private String addPageHeader;
     private String addPageFooter;
 
+    // Non-DB Fields
+    private String introMtsnText;
+    private String closeMtsnText;
+    private String pageHeaderMtsnText;
+    private String pageFooterMtsnText;
+
     public RskProcessReport() {
     }
 
@@ -266,5 +272,37 @@ public class RskProcessReport extends DomainBase {
 
     public void setAddPageFooter(String addPageFooter) {
         this.addPageFooter = addPageFooter;
+    }
+
+    public String getIntroMtsnText() {
+        return introMtsnText;
+    }
+
+    public void setIntroMtsnText(String introMtsnText) {
+        this.introMtsnText = introMtsnText;
+    }
+
+    public String getCloseMtsnText() {
+        return closeMtsnText;
+    }
+
+    public void setCloseMtsnText(String closeMtsnText) {
+        this.closeMtsnText = closeMtsnText;
+    }
+
+    public String getPageHeaderMtsnText() {
+        return pageHeaderMtsnText;
+    }
+
+    public void setPageHeaderMtsnText(String pageHeaderMtsnText) {
+        this.pageHeaderMtsnText = pageHeaderMtsnText;
+    }
+
+    public String getPageFooterMtsnText() {
+        return pageFooterMtsnText;
+    }
+
+    public void setPageFooterMtsnText(String pageFooterMtsnText) {
+        this.pageFooterMtsnText = pageFooterMtsnText;
     }
 }

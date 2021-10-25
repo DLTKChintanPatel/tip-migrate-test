@@ -31,6 +31,7 @@ Begin
 	begin
 
         CREATE TABLE SN_LOG_EVENT (
+            UUID nvarchar(36) NOT NULL,
 			PART_NUMBER nvarchar(50) NOT NULL,
 			SERIAL_NUMBER nvarchar(40) NOT NULL,
 			WORK_ORDER nvarchar(50),

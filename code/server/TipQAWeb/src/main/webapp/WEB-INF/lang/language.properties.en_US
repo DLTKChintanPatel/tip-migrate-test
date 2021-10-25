@@ -11256,6 +11256,11 @@ APPLICATION_HELP=Application Help
 ENGINEERING_CHANGE_REQUEST_RELATION = Engineering Change Request Relation
 THE_DM_DOCUMENT_CANNOT_BE_RELEASED_AT_THIS_TIME_AS_ASSOCIATED_CONFIGURATION_MANAGEMENT_IS_NOT_COMPLETE = The DM Document cannot be Released at this time as the associated Configuration Management CM Change Request is not complete
 THE_MANUFACTURING_PLAN_CANNOT_BE_MOVED_TO_APPROVAL_STATUS_WAITING_AT_THIS_TIME_AS_ASSOCIATED_CM_IS_NOT_COMPLETE = The Manufacturing Plan cannot be moved to an Approval Status of Waiting at this time as the associated Configuration Management CM Change Request is not complete
+SUMMARY_CHANGE_ITEMS_FOR_THIS_REVISION = Summary Change Items For This Revision
+OPERATION_ALREADY_EXISTS_FOR_PLAN = Operation already exists as part of manufacturing plan.
+SHOW_EVENT_INTERVAL_SEGMENTS = Show Event Interval Segments
+EVENT_HISTORY = Event History
+LOG_EVENT = Log Event
 SUMMARY_CHANGE_ITEMS_FOR_THIS_REVISION = Summary Change Items For This RevisionOPERATION_ALREADY_EXISTS_FOR_PLAN = Operation already exists as part of manufacturing plan.
 DUPLICATE_CONSUMABLE_ITEM_EXISTS = A duplicate Consumable Item Record already exists in the database
 PLEASE_ENTER_CONSUMABLE_ITEM_NUM = Please enter a valid Consumable Item value before continuing

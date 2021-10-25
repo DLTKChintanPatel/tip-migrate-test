@@ -74,8 +74,9 @@ public final class MigrationEnums {
         SrCategory("srcategorylist"),
         IpParameters("ipParameters"),
         SnParameters("snparameters"),
-        SpcParameters("spcParameters");
-
+        SpcParameters("spcParameters"),
+        RskType("rskTypelist"),
+        RskProcessReport("rskprocessreport");
         private final String fileName;
         BU_MIGRATION_OBJECTS (String fileName) {
             this.fileName = fileName;
