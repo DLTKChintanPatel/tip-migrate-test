@@ -1,4 +1,4 @@
-// LINT_TAG 10CF2EA211C4D4076793324A03E22CB2C2F7F04FB12824E1301D96F6D624FCBA
+// LINT_TAG AA1AC1619A017738C53D1375D4265304291909A0836082DD24B37DAA3B562948
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3203,39 +3203,132 @@ public class ValidationService {
                 performPmvalidation = "M".equals(gtType.getPmDueBfCkOut()) || "P".equals(gtType.getPmDueBfCkOut());
                 validClibType = gtType.getCalDueBfCkOut();
                 validPmType = gtType.getPmDueBfCkOut();
+                // For Calib
+                if(performCalibvalidation && gtMaster.getCalDueDate() != null) {
+                    GtStatus gtStatusCode = new GtStatus();
+                    if (gtMaster.getGtStatusCode() != null) {
+                        gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", buList);
+                    }
+                    if (gtStatusCode.getRecalcCalDueChkOutEmp() != null && "T".equals(gtMaster.getRecalcCalDue()) && "T".equals(gtStatusCode.getRecalcCalDueChkOutEmp())) {
+                        Long numberOfDays = gtMaster.getRecalcCalStatusDate() != null ? DateUtils.differenceInDays(gtMaster.getRecalcCalStatusDate(),currentDate) : 0;
+                        int numOfDays = numberOfDays.intValue();
+                        Date newCalDueDate = numOfDays > 0 ? DateUtils.addDays(gtMaster.getCalDueDate(),numOfDays) : gtMaster.getCalDueDate();
+                        if (currentDate.after(newCalDueDate)) {
+                            GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
+                            failedToolInfo.setToolNum(gtMaster.getToolNum());
+                            failedToolInfo.setFailureType(validClibType);
+                            failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+                            failedToolInfo.setCalibDueDate(newCalDueDate);
+                            failedToolInfo.setFailureInfo("CALIB_DUE_DATE_IS_PASS");
+                            listOfFailedTools.add(failedToolInfo);
+                            isValid = false;
+                        }
+                    } else if (currentDate.after(gtMaster.getCalDueDate())) {
+                        GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
+                        failedToolInfo.setToolNum(gtMaster.getToolNum());
+                        failedToolInfo.setFailureType(validClibType);
+                        failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+                        failedToolInfo.setCalibDueDate(gtMaster.getCalDueDate());
+                        failedToolInfo.setFailureInfo("CALIB_DUE_DATE_IS_PASS");
+                        listOfFailedTools.add(failedToolInfo);
+                        isValid = false;
+                    }
+                }
                 break;
             case CHECK_OUT_SUUPLIER:
                 performCalibvalidation = "M".equals(gtType.getChkOutVCaldue()) || "P".equals(gtType.getChkOutVCaldue());
                 performPmvalidation = "M".equals(gtType.getChkOutVPmdue()) || "P".equals(gtType.getChkOutVPmdue());
                 validClibType = gtType.getChkOutVCaldue();
                 validPmType = gtType.getChkOutVPmdue();
+                // For Calib
+                if(performCalibvalidation && gtMaster.getCalDueDate() != null) {
+                    GtStatus gtStatusCode = new GtStatus();
+                    if (gtMaster.getGtStatusCode() != null) {
+                        gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", buList);
+                    }
+                    if (gtStatusCode.getRecalcCalDueChkOutSup() != null && "T".equals(gtMaster.getRecalcCalDue()) && "T".equals(gtStatusCode.getRecalcCalDueChkOutSup())) {
+                        Long numberOfDays = gtMaster.getRecalcCalStatusDate() != null ? DateUtils.differenceInDays(gtMaster.getRecalcCalStatusDate(),currentDate) : 0;
+                        int numOfDays = numberOfDays.intValue();
+                        Date newCalDueDate = numOfDays > 0 ? DateUtils.addDays(gtMaster.getCalDueDate(),numOfDays) : gtMaster.getCalDueDate();
+                        if (currentDate.after(newCalDueDate)) {
+                            GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
+                            failedToolInfo.setToolNum(gtMaster.getToolNum());
+                            failedToolInfo.setFailureType(validClibType);
+                            failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+                            failedToolInfo.setCalibDueDate(newCalDueDate);
+                            failedToolInfo.setFailureInfo("CALIB_DUE_DATE_IS_PASS");
+                            listOfFailedTools.add(failedToolInfo);
+                            isValid = false;
+                        }
+                    } else if (currentDate.after(gtMaster.getCalDueDate())) {
+                        GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
+                        failedToolInfo.setToolNum(gtMaster.getToolNum());
+                        failedToolInfo.setFailureType(validClibType);
+                        failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+                        failedToolInfo.setCalibDueDate(gtMaster.getCalDueDate());
+                        failedToolInfo.setFailureInfo("CALIB_DUE_DATE_IS_PASS");
+                        listOfFailedTools.add(failedToolInfo);
+                        isValid = false;
+                    }
+                }
                 break;
             case CHECK_OUT_TRANSFER:
                 performCalibvalidation = "M".equals(gtType.getTransOutCaldue()) || "P".equals(gtType.getTransOutCaldue());
                 performPmvalidation = "M".equals(gtType.getTransOutPmdue()) || "P".equals(gtType.getTransOutPmdue());
                 validClibType = gtType.getTransOutCaldue();
                 validPmType = gtType.getTransOutPmdue();
+                // For Calib
+                if(performCalibvalidation && gtMaster.getCalDueDate() != null) {
+                    GtStatus gtStatusCode = new GtStatus();
+                    if (gtMaster.getGtStatusCode() != null) {
+                        gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", buList);
+                    }
+                    if (gtStatusCode.getRecalcCalDueTransOut() != null && "T".equals(gtMaster.getRecalcCalDue()) && "T".equals(gtStatusCode.getRecalcCalDueTransOut())) {
+                        Long numberOfDays = gtMaster.getRecalcCalStatusDate() != null ? DateUtils.differenceInDays(gtMaster.getRecalcCalStatusDate(),currentDate) : 0;
+                        int numOfDays = numberOfDays.intValue();
+                        Date newCalDueDate = numOfDays > 0 ? DateUtils.addDays(gtMaster.getCalDueDate(),numOfDays) : gtMaster.getCalDueDate();
+                        if (currentDate.after(newCalDueDate)) {
+                            GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
+                            failedToolInfo.setToolNum(gtMaster.getToolNum());
+                            failedToolInfo.setFailureType(validClibType);
+                            failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+                            failedToolInfo.setCalibDueDate(newCalDueDate);
+                            failedToolInfo.setFailureInfo("CALIB_DUE_DATE_IS_PASS");
+                            listOfFailedTools.add(failedToolInfo);
+                            isValid = false;
+                        }
+                    } else if (currentDate.after(gtMaster.getCalDueDate())) {
+                        GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
+                        failedToolInfo.setToolNum(gtMaster.getToolNum());
+                        failedToolInfo.setFailureType(validClibType);
+                        failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+                        failedToolInfo.setCalibDueDate(gtMaster.getCalDueDate());
+                        failedToolInfo.setFailureInfo("CALIB_DUE_DATE_IS_PASS");
+                        listOfFailedTools.add(failedToolInfo);
+                        isValid = false;
+                    }
+                }
                 break;
             case CHECK_OUT_CUSTOMER:
                 performCalibvalidation = "M".equals(gtType.getChkOutCustomerCalDue()) || "P".equals(gtType.getChkOutCustomerCalDue());
                 performPmvalidation = "M".equals(gtType.getChkOutCustomerPmDue()) || "P".equals(gtType.getChkOutCustomerPmDue());
                 validClibType = gtType.getChkOutCustomerCalDue();
                 validPmType = gtType.getChkOutCustomerPmDue();
+                // For Calib
+                if(performCalibvalidation && gtMaster.getCalDueDate() != null && currentDate.after(gtMaster.getCalDueDate())){
+                    GtCheckoutPreventValidInfo failedToolInfo =  new GtCheckoutPreventValidInfo();
+                    failedToolInfo.setToolNum(gtMaster.getToolNum());
+                    failedToolInfo.setFailureType(validClibType);
+                    failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+                    failedToolInfo.setCalibDueDate(gtMaster.getCalDueDate());
+                    failedToolInfo.setFailureInfo("CALIB_DUE_DATE_IS_PASS");
+                    listOfFailedTools.add(failedToolInfo);
+                    isValid = false;
+                }
+
                 break;
             default:
                 break;
-        }
-        
-        // For Calib
-        if(performCalibvalidation && gtMaster.getCalDueDate() != null && currentDate.after(gtMaster.getCalDueDate())){
-            GtCheckoutPreventValidInfo failedToolInfo =  new GtCheckoutPreventValidInfo();
-            failedToolInfo.setToolNum(gtMaster.getToolNum());
-            failedToolInfo.setFailureType(validClibType);
-            failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
-            failedToolInfo.setCalibDueDate(gtMaster.getCalDueDate());
-            failedToolInfo.setFailureInfo("CALIB_DUE_DATE_IS_PASS");
-            listOfFailedTools.add(failedToolInfo);
-            isValid = false;
         }
             
         // For PM
