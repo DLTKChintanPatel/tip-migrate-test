@@ -1,4 +1,4 @@
-// LINT_TAG 5796848440E466E8C5BADA1932AC1074380FA37B50BCF9EB7AEF03C6B8D54552
+// LINT_TAG 96645A778450E2A76F89BF25F0EF9D172D1DCF320CC0A321C77E11B5DC5D8C21
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -112,6 +112,7 @@ class dmTypeListController extends dmTypeController {
                 this.domain.currentRecordIndex = this.domain.dmTypeListGridData.indexOf(e.data);
                 this.domain.dmType = this.domain.dmTypeListGridData[this.domain.currentRecordIndex];
                 this.domain.dmTypeOriginal = angular.copy(this.domain.dmType);
+                this.manageScreenAccess();
                 this.formatDate();
                 if (gridDoubleClick(e)) {
                     this.$state.go("app.dmtype.dmtypeactivation");
@@ -126,6 +127,13 @@ class dmTypeListController extends dmTypeController {
         dataGrid.selectRows(this.domain.dmType, false);
         this.getDispositionCodes();
         this.isDMTypeModuleViewOnly();
+    }
+
+    manageScreenAccess() {
+        this.screenIsViewOnly = false;
+        if (this.isDMTypeModuleViewOnly()) {
+            this.screenIsViewOnly = true;
+        }
     }
 
     getDispositionCodes() {

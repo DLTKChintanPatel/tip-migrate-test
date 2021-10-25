@@ -1,4 +1,4 @@
-// LINT_TAG 577F77AE58A605B604D1422FBA160E93BC067FB80897CC0B08BC6B16A5D1B46B
+// LINT_TAG 850EB484A4AB26A17D26B8CA560C425C493E3163ED517D18F5290B6924A6FD89
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -189,8 +189,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true
+            "mode": 'cell'
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
@@ -1056,7 +1055,8 @@ class ItemMasterPartNumber extends ItemMasterController {
 
     /** Set element state based on NC type */
     setElementStateSyncField(element, readOnlyValue, validateValue, forceRequired) {
-        if (readOnlyValue == 'T' || (this.isScreenReadOnly && !this.syncFieldEnabled) || !this.itemMasterRecord || Object.keys(this.itemMasterRecord).length == 0) {
+        if (readOnlyValue == 'T' || (this.isScreenReadOnly && !this.syncFieldEnabled) || !this.itemMasterRecord || Object.keys(this.itemMasterRecord).length == 0
+            || (this.itemMasterRecord && this.itemMasterRecord.businessUnit && this.itemMasterRecord.businessUnit != this.userData.businessUnit)) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             this.lookUpUIElementById[element].isReadOnly = false;
