@@ -1068,7 +1068,6 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     };
 
     this.getFiles = (settings) => {
-        return new Promise((resolve, reject) => {
         if ( settings &&
             settings.moduleType &&
             settings.businessUnit) {
