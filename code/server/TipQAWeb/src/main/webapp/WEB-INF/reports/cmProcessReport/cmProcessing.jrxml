@@ -238,7 +238,7 @@
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{cmProcessingEngChangeList} != null && $F{cmProcessingEngChangeList}.size() > 0]]></printWhenExpression>
 			<subreport>
-				<reportElement x="0" y="0" width="554" height="15" uuid="1a2a6e93-3b19-4dbe-bb5f-f5d0c98381ad">
+				<reportElement x="0" y="0" width="554" height="15" isRemoveLineWhenBlank="true" uuid="1a2a6e93-3b19-4dbe-bb5f-f5d0c98381ad">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[$F{dataSegmentList} != null && $F{dataSegmentList}.size() > 0]]></printWhenExpression>
 				</reportElement>
@@ -250,7 +250,7 @@
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{dataSegmentList} != null && $F{dataSegmentList}.size() > 0]]></printWhenExpression>
 			<subreport>
-				<reportElement x="0" y="0" width="554" height="15" uuid="cb1d1765-a0a5-4038-85fc-4b6278dd2852">
+				<reportElement x="0" y="0" width="554" height="15" isRemoveLineWhenBlank="true" uuid="cb1d1765-a0a5-4038-85fc-4b6278dd2852">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[$F{dataSegmentList} != null && $F{dataSegmentList}.size() > 0]]></printWhenExpression>
 				</reportElement>

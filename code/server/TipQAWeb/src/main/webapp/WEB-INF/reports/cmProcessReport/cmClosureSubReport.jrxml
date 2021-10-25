@@ -130,11 +130,13 @@
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{dataSegmentList}.size() > 0]]></printWhenExpression>
 			<subreport>
-				<reportElement positionType="Float" x="1" y="0" width="554" height="17" uuid="95461f86-5c59-4ac2-9d52-2edba1959335">
+				<reportElement positionType="Float" x="0" y="0" width="555" height="17" isRemoveLineWhenBlank="true" uuid="95461f86-5c59-4ac2-9d52-2edba1959335">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{dataSegmentList} != null)]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{dataSegmentList})]]></dataSourceExpression>
-				<subreportExpression><![CDATA["apqDataSegmentSubReport.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["cmDataSegmentSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>

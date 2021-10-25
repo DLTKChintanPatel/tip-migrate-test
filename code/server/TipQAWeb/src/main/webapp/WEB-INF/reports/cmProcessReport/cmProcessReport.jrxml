@@ -50,7 +50,7 @@
 	<pageHeader>
 		<band height="50">
 			<image>
-				<reportElement positionType="Float" x="0" y="0" width="130" height="30" uuid="09bb24c7-f437-4b2f-90e1-e2792374d726">
+				<reportElement positionType="Float" x="0" y="0" width="130" height="30" isRemoveLineWhenBlank="true" uuid="09bb24c7-f437-4b2f-90e1-e2792374d726">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showGraphicHeader}))]]></printWhenExpression>
@@ -58,7 +58,7 @@
 				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
 			</image>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="130" y="0" width="424" height="30" uuid="1e24b48b-84c1-49e1-ad95-7fdf0d14e7bb">
+				<reportElement x="130" y="0" width="424" height="30" isRemoveLineWhenBlank="true" uuid="1e24b48b-84c1-49e1-ad95-7fdf0d14e7bb">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{addPageHeader}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center" markup="html"/>
@@ -116,7 +116,7 @@
 		</band>
 		<band height="21">
 			<subreport isUsingCache="true">
-				<reportElement positionType="Float" x="0" y="0" width="555" height="19" uuid="b52fc52c-6f3e-4aac-bca9-00d6a07d0e02">
+				<reportElement positionType="Float" x="0" y="0" width="555" height="19" isRemoveLineWhenBlank="true" uuid="b52fc52c-6f3e-4aac-bca9-00d6a07d0e02">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[$P{cmProcessingDataSource}]]></dataSourceExpression>
@@ -126,7 +126,7 @@
 		<band height="24">
 			<printWhenExpression><![CDATA[new Boolean("T".equals($F{showApprovals}))]]></printWhenExpression>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="0" width="556" height="22" uuid="9c6975a4-b216-47aa-99a2-30034a4c25a4">
+				<reportElement positionType="Float" x="0" y="0" width="556" height="22" isRemoveLineWhenBlank="true" uuid="9c6975a4-b216-47aa-99a2-30034a4c25a4">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showApprovals}))]]></printWhenExpression>
 				</reportElement>
 				<subreportParameter name="apqApprovalComments">
@@ -139,10 +139,11 @@
 				<subreportExpression><![CDATA["cmApprovalsSubreport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="23">
+		<band height="20">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[new Boolean("T".equals($F{showClosure}))]]></printWhenExpression>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="0" width="555" height="20" uuid="c80d5c3a-08c9-4e84-abb1-46fd44c6be4e">
+				<reportElement positionType="Float" x="0" y="0" width="555" height="20" isRemoveLineWhenBlank="true" uuid="c80d5c3a-08c9-4e84-abb1-46fd44c6be4e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showClosure}))]]></printWhenExpression>
 				</reportElement>
@@ -159,7 +160,7 @@
 		<band height="23">
 			<printWhenExpression><![CDATA[new Boolean("T".equals($F{showActionHist}))]]></printWhenExpression>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="0" width="555" height="20" uuid="235a6e84-254a-4fe0-b794-b4af259b021a">
+				<reportElement positionType="Float" x="0" y="0" width="555" height="20" isRemoveLineWhenBlank="true" uuid="235a6e84-254a-4fe0-b794-b4af259b021a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showActionHist}))]]></printWhenExpression>
 				</reportElement>
@@ -216,7 +217,7 @@
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="1" y="16" width="555" height="14" uuid="76659cad-67e5-4356-b823-9a44fe2a8e4d">
+				<reportElement stretchType="RelativeToBandHeight" x="1" y="16" width="555" height="14" isRemoveLineWhenBlank="true" uuid="76659cad-67e5-4356-b823-9a44fe2a8e4d">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{addPageFooter}))]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="html"/>
@@ -238,7 +239,7 @@
 	<summary>
 		<band height="18">
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="3" y="0" width="552" height="14" uuid="06debca4-43c5-48df-a652-b771f4263a09">
+				<reportElement x="3" y="0" width="552" height="14" isRemoveLineWhenBlank="true" uuid="06debca4-43c5-48df-a652-b771f4263a09">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{addPageFooter}))]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="html"/>
