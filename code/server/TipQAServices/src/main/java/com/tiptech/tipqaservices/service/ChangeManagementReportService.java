@@ -1,4 +1,4 @@
-// LINT_TAG 36C0FC6D4571AE4A7A8994E033AF10D4F17C0C58C515F31693FFD18ECEFEDCDF
+// LINT_TAG 5ACE679C8FBA57FF471B25B28035C3D981D7B5A5D7543A7D2A4A0EF580749CAA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -134,9 +134,9 @@ public class ChangeManagementReportService extends BaseDAO {
             }
         }
 
-        JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(cmDataList);
+        JRBeanCollectionDataSource cmListDataSource = new JRBeanCollectionDataSource(cmDataList);
         Map<String, Object> parameters = new HashMap<>();
-        parameters.put("ItemDataSource", itemsJRBean);
+        parameters.put("cmListDataSource", cmListDataSource);
         parameters.put("companyLogo", reportService.getCompanyLogo());
         parameters.put("showGraphicHeader", showHeaderImage);
 

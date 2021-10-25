@@ -43,7 +43,7 @@
 		<field name="owner" class="java.lang.String"/>
 		<field name="cmSummary" class="java.lang.String"/>
 	</subDataset>
-	<parameter name="ItemDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="cmListDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="showGraphicHeader" class="java.lang.Boolean"/>
 	<parameter name="companyLogo" class="java.awt.Image"/>
 	<queryString>
@@ -90,7 +90,7 @@
 				</reportElement>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
 					<datasetRun subDataset="ItemDataset" uuid="d3e1e03a-2c83-4436-9e50-79518bc3d337">
-						<dataSourceExpression><![CDATA[$P{ItemDataSource}]]></dataSourceExpression>
+						<dataSourceExpression><![CDATA[$P{cmListDataSource}]]></dataSourceExpression>
 					</datasetRun>
 					<jr:column width="98" uuid="dca8961f-ce2d-47ac-879c-b15847d170a9">
 						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
