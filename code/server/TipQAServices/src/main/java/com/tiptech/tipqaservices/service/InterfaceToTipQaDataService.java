@@ -1,4 +1,4 @@
-// LINT_TAG 40B25E8F76445BEA610F1C64836FF77C5F67CF744DE6B4D21FB4D77F31CE6008
+// LINT_TAG CEFF76B1751CF0F842F358EF2E6CB080C415DB690298E8B934870E5F0AE8BC3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5411,9 +5411,6 @@ public class InterfaceToTipQaDataService {
             Map<String, List<StgRouting>> routingMap = new HashMap<>();
 
             for(StgRouting stgRouting : stgRoutingList) {
-                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                    break;
-                }
                 if(routingMap.containsKey(stgRouting.getRouteCode())) {
                     List<StgRouting> stgRoutingList1 = routingMap.get(stgRouting.getRouteCode());
                     stgRoutingList1.add(stgRouting);
@@ -6019,6 +6016,9 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgReceivers.size();
             }
             for (StgReceiver stgReceiver : stgReceivers) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Reciever record - Reciever Num: " + stgReceiver.getReceiverNum() + ", Transaction Type : "
                         + (isNullorEmpty(stgReceiver.getTransactionType()) ? EnumTypes.RECEIVER_TRANSACTION_TYPE.RECEIVE.getValue() : stgReceiver.getTransactionType());
 
@@ -6081,9 +6081,6 @@ public class InterfaceToTipQaDataService {
             stgReceiverDAO.deleteExistingReceiverDatesRecord(receiver.getReceiverNum(), businessUnit);
         }
         for (StgReceiverDates receiverDate : stgReceiverDates) {
-            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                break;
-            }
             String uniqueIdentifier = "Receiver Dates Record -  Receiver Num: " + receiver.getReceiverNum();
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
             SrReceiver srReceiver = getDefaultSrReceiver();
@@ -6396,9 +6393,6 @@ public class InterfaceToTipQaDataService {
         List<Object[]> receiverDistRecords = receiverDistQuery.list();
 
         for (Object[] receiverDistRecord : receiverDistRecords) {
-            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                break;
-            }
             //get the lot quantity related to this distribution
             StringBuilder lotQtySql = new StringBuilder(1024);
             lotQtySql.append("select QUANTITY ");
@@ -7145,9 +7139,6 @@ public class InterfaceToTipQaDataService {
             return;
         }
         for (StgPoDistributions stgPoDistributions : stgPoDistributionsList) {
-            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                break;
-            }
             uniqueIdentifier = "Po Distributions - Reciever Num: " + stgPoDistributions.getReceiverNum() + ", Po Distributions Id: " + stgPoDistributions.getPoDistributionsId();
 
             RiPoDistributions existingRiPoDistribution = null;
@@ -7424,9 +7415,6 @@ public class InterfaceToTipQaDataService {
                     } else if(savePersonnelOrAcids) {
                         String bumIdentifer = "";
                         for (StgPersonnelBum stgPersonnelBum : stgPersonnelBums) {
-                            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                                break;
-                            }
                             bumIdentifer = "TM Personnel BUM record - Personnel ID: " + stgPersonnelBum.getPersonnelId();
 
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -8814,6 +8802,9 @@ stgSpecificCriteria.getSiteCode() : null,
                 agentRecordProcessCount = stgCalibrationToBeProcessedList.size();
             }
             for (StgGtCalRecord stgCalRecord : stgCalibrationToBeProcessedList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "GT Calibration record - Tool Num: " + stgCalRecord.getToolNum();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
                 processStgCalItem(stgCalRecord, businessUnit, agentInfo, logId, logs);
