@@ -1,4 +1,4 @@
-// LINT_TAG 54F7148B7F58FDF99080191B0C7BF13C0025674D92439C46DE959EE5886AA83B
+// LINT_TAG 44D6E3BE7598F1B2429D66572533A6D0A1CDE7B86157D55269DE6EDE96C1291B
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -25,18 +25,17 @@ class EventsQueryController extends EventsController {
             "rStatus":      this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getEventList( params )
-            .then( data => {
-                if ( data.data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.activeQuery = this.domain.active;
-                    this.domain.originalGridData = data.data.eventList;
-                    this.domain.currentRecordIndex = null;
-                    this.domain.currentSelectedRecord = null;
-                    this.navToListTab();
-                }
-            } );
+        this.dataService.getEventList(params).then( data => {
+            if (data.data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.activeQuery = this.domain.active;
+                this.domain.originalGridData = data.data.eventList;
+                this.domain.currentRecordIndex = null;
+                this.domain.currentSelectedRecord = null;
+                this.navToListTab();
+            }
+        });
     }
 }
 

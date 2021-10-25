@@ -50,7 +50,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="header" dx-check-box='{value: false, onValueChanged: checkBoxToggled, bindingOptions: {disabled: "vm.domain.isScreenReadOnly"}}' ng-model="vm.record.header" ng-change="vm.headerChanged()" ng-focus="vm.helpModalListener(vm.vari[0].HEADER, 'In_Header', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:5')"></div>&nbsp;
+                        <div id="header" dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.header" ng-change="vm.headerChanged()" ng-focus="vm.helpModalListener(vm.vari[0].HEADER, 'In_Header', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:5')"></div>&nbsp;
                         <label ng-attr-title="{{vm.vari[0].HEADER}}">{{vm.vari[0].HEADER}}</label>
                     </div>
                 </div>
@@ -58,7 +58,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="riskAssesmentRequired" dx-check-box='{value: false, onValueChanged: checkBoxToggled, bindingOptions: {disabled: "vm.domain.isScreenReadOnly || !vm.record.appliesToAPQ || vm.record.header"}}' ng-model="vm.record.riskAssesmentRequired" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].RISK_ASSESMENT_REQUIRED, 'Risk_Assessment_Required', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:6')"></div>&nbsp;
+                        <div id="riskAssesmentRequired" dx-check-box='{bindingOptions: {disabled: "vm.domain.isScreenReadOnly || !vm.record.appliesToAPQ || vm.record.header"}}' ng-model="vm.record.riskAssesmentRequired" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].RISK_ASSESMENT_REQUIRED, 'Risk_Assessment_Required', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:6')"></div>&nbsp;
                         <label ng-attr-title="{{vm.vari[0].RISK_ASSESMENT_REQUIRED}}">{{vm.vari[0].RISK_ASSESMENT_REQUIRED}}</label>
                     </div>
                 </div>
@@ -67,20 +67,20 @@
             <div class="row">
                 <div class="col-md-4 col-sm-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="appliesToDmViewer" dx-check-box="{value: undifined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToDM"
+                        <div id="appliesToDmViewer" dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToDM"
                         ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_DM, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:7')" ></div>&nbsp;
                         <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DOCUMENT_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_DM}}</label>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="appliesToApqViewer" dx-check-box="{value: false, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToAPQ" ng-change="vm.appliesToAPQChanged()" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_APQ, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:8')" ></div>&nbsp;
+                        <div id="appliesToApqViewer" dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToAPQ" ng-change="vm.appliesToAPQChanged()" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_APQ, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:8')" ></div>&nbsp;
                         <label ng-attr-title="{{vm.vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APPLIES_TO_APQ}}</label>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="appliesToCmViewer" dx-check-box="{value: false, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToCM" ng-change="vm.appliesToCMChanged()"></div>&nbsp;
+                        <div id="appliesToCmViewer" dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToCM" ng-change="vm.appliesToCMChanged()"></div>&nbsp;
                         <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CHANGE_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_CM}}</label>
                     </div>
                 </div>
@@ -114,7 +114,7 @@
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin form-group-checkbox pl128 active-box">
                 <div id="alwScheduleStatImpactApq" ng-model="vm.record.alwScheduleStatImpactApq" ng-change="vm.dataModified()"
-                    dx-check-box='{value: false, onValueChanged: checkBoxToggled, bindingOptions: {disabled: "vm.domain.isScreenReadOnly || !vm.record.appliesToAPQ"}}'></div>&nbsp;
+                    dx-check-box='{bindingOptions: {disabled: "vm.domain.isScreenReadOnly || !vm.record.appliesToAPQ"}}'></div>&nbsp;
                 <label ng-attr-title="{{vm.vari[0].ALLOW_PENDING_OR_LATE_SCHEDULE_STATUS_IMPACT_APQ_SCHEDULE_STATUS}}">{{vm.vari[0].ALLOW_PENDING_OR_LATE_SCHEDULE_STATUS_IMPACT_APQ_SCHEDULE_STATUS}}</label>
             </div>
         </div>
