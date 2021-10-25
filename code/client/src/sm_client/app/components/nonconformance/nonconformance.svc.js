@@ -1,4 +1,4 @@
-// LINT_TAG FB6750D9C1332A440BE05C70D9CE13566EFF95AC47CA2564BB151C394FD26DA1
+// LINT_TAG 69599013BC22176694946F693DAD383037C9FF7908A836DFE9871291BB2A249A
 'use strict';
 
 class NonconformanceService {
@@ -212,6 +212,49 @@ class NonconformanceService {
                 "dataField": '',
                 "caption":   lang.STATUS
             }
+        ];
+        return columns;
+    }
+
+    getForceReassignGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang.APPROVAL_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_MODIFIED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.WHO_MODIFIED
+            }
+
         ];
         return columns;
     }

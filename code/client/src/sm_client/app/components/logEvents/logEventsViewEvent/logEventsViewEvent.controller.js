@@ -1,30 +1,27 @@
-// LINT_TAG D4CC2CB827B10713029814ABE8BCB34975C9A723A3AF041272073A4753490563
+// LINT_TAG B281B833ACD8584340C13D9F36416620F0902B1D83E6D805B9371A56E37913C3
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
 import GridController from '../../grid/grid.controller';
 import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openSerialAssignFindForm } from '../../common/serialAssignFindForm/serialAssignFindForm.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 
-class LogEventsCreateViewController extends LogEventsController {
-    constructor(logEventsCreateViewService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
-        super(logEventsCreateViewService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile);
+var controller = null;
+
+class LogEventsViewEventController extends LogEventsController {
+    constructor(logEventsViewEventService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
+        super(logEventsViewEventService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile);
         this.scope = $scope;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
-        this.logEventsCreateViewService = logEventsCreateViewService;
+        this.logEventsViewEventService = logEventsViewEventService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = logeventsdomain;
         this.findFormLoaded = {};
-
-        this.record = {};
-        if (this.record && this.domain.recordEdited == false) {
-            this.record = angular.copy(this.record);
-        }
-
-        if (this.domain.recordEdited) {
-            this.createRecord();
-        }
+        controller = this;
 
         if (this.isFromUIConfig && this.userData.isWebAdmin) {
             let menuAccess = this.getMenuAccess('SNfrmSnEvents');
@@ -71,9 +68,6 @@ class LogEventsCreateViewController extends LogEventsController {
         $scope.$on('SAVE_CONFIGURATION', () => {
             this.saveConfiguration();
         });
-        $scope.$on('SAVE_CUSTOM_ELEMENT_DATA', (event, arg) => {
-            this.saveCustomElementsData(arg);
-        });
 
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
             if (this.domain.recordEdited) {
@@ -90,15 +84,31 @@ class LogEventsCreateViewController extends LogEventsController {
             this.uiconfigdomain = eventsdomain;
             this.eventRecord = this.uiconfigdomain.currentSelectedRecord;
             this.updateUiConfigFromUiConfig();
+            this.manageAccess(this.record);
+            this.initAttachmentBars();
+            this.loadDataOnScreen();
+            let displayAdminPane = false;
+            this.handleAdminUIPaneOpenClose("LogEventsViewEventParentId", displayAdminPane);
+            this.initUISortingOptions();
         }
+    }
 
+    initialize (logEvent, event, newRecord, partNumber, serialNumber, workOrder) {
+        this.domain.newRecord = newRecord;
+        this.isFromUIConfig = false;
+        this.uiconfigdomain = null;
+        this.eventRecord = event;
+        if (!newRecord) {
+            this.record = logEvent;
+        } else {
+            this.createNewRecord(partNumber, serialNumber, workOrder);
+        }
+        this.lockTraceability = newRecord && (partNumber != undefined || serialNumber != undefined || workOrder != undefined);
         this.manageAccess(this.record);
         this.initAttachmentBars();
         this.loadDataOnScreen();
-
         let displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("LogEventsCreateViewParentId", displayAdminPane);
-
+        this.handleAdminUIPaneOpenClose("LogEventsViewEventParentId", displayAdminPane);
         this.initUISortingOptions();
     }
 
@@ -106,7 +116,7 @@ class LogEventsCreateViewController extends LogEventsController {
         if (this.isFromUIConfig) {
             this.recordViewOnly = true;
         } else {
-            super.manageAccess(record);
+            this.recordViewOnly = !this.domain.newRecord;
         }
     }
 
@@ -228,10 +238,14 @@ class LogEventsCreateViewController extends LogEventsController {
         self.scope.$emit('UI_CONFIG_EDITED');
     }
 
-    handleUiResize(width, height) {
-        this.eventRecord.uiConfigWidth = width;
-        this.eventRecord.uiConfigHeight = height;
-        this.scope.$emit('UI_CONFIG_EDITED');
+    handleUiResize() {
+        let width = angular.element('#eventSegmentCapture').innerWidth();
+        let height = angular.element('#eventSegmentCapture').innerHeight();
+        if (!this.dataLoading && this.eventRecord && (this.eventRecord.uiConfigWidth != width || this.eventRecord.uiConfigHeight != height)) {
+            this.eventRecord.uiConfigWidth = width;
+            this.eventRecord.uiConfigHeight = height;
+            this.scope.$emit('UI_CONFIG_EDITED');
+        }
     }
 
     updateUiConfigFromUiConfig () {
@@ -244,9 +258,15 @@ class LogEventsCreateViewController extends LogEventsController {
 
     loadDataOnScreen() {
         this.dataLoading = true;
-        this.record = this.domain.currentSelectedRecord ? angular.copy(this.domain.currentSelectedRecord) : {};
-        if (this.domain.recordCreationInProcess) {
-            this.createNewRecord();
+        if (this.eventRecord && this.eventRecord.uiConfigWidth) {
+            document.getElementById('eventSegmentCapture').style.width = `${this.eventRecord.uiConfigWidth}px`;
+        } else {
+            document.getElementById('eventSegmentCapture').style.width = '100%';
+        }
+        if (this.eventRecord && this.eventRecord.uiConfigHeight) {
+            document.getElementById('eventSegmentCapture').style.height = `${this.eventRecord.uiConfigHeight}px`;
+        } else {
+            document.getElementById('eventSegmentCapture').style.height = 'auto';
         }
         this.loadUILayout();
         this.manageAccess(this.record);
@@ -255,33 +275,54 @@ class LogEventsCreateViewController extends LogEventsController {
         }, 300);
     }
 
-    /**Save custom element data in DB*/
-    saveCustomElementsData () {
-        return this.$q((resolve, reject) => {
-            let dataToSave = this.createCustomElementDataDto();
-            if (this.record) {
-                let params = {
-                    "customElementsData": dataToSave,
-                    "loginId":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
-                    "casn":               this.record.lesn,
-                    "screenName":         this.name,
-                    "snTransHistSn":      0
-                };
-                this.dataService.saveCustomElementDataForSn( params ).then( data => {
-                    data = data.data;
-                    let message = data.message;
-                    if ( message ) {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        this.displayErrorMessage(this.warningMessage);
-                    }
-                    resolve([]);
-                } );
-            } else {
-                resolve([]);
-            }
-        });
+    saveLogEvent () {
+        if (this.record) {
+            let params = {
+                "logEvent":           this.record,
+                "customElementsData": this.createCustomElementDataDto(),
+                "businessUnit":       this.record.businessUnit
+            };
+            return this.dataService.createLogEvent(params).then(result => result.data).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX);
+                    return false;
+                } else {
+                    return true;
+                }
+            });
+        } else {
+            return this.$q.resolve(true);
+        }
     }
+
+    // /**Save custom element data in DB*/
+    // saveCustomElementsData () {
+    //     return this.$q((resolve, reject) => {
+    //         let dataToSave = this.createCustomElementDataDto();
+    //         if (this.record) {
+    //             let params = {
+    //                 "customElementsData": dataToSave,
+    //                 "loginId":            this.userData.loginId,
+    //                 "businessUnit":       this.userData.businessUnit,
+    //                 "moduleSn":           this.record.snLogEventPk,
+    //                 "screenName":         this.name,
+    //                 "customDataEdited":   true,
+    //                 "snTransHistSn":      0
+    //             };
+    //             this.dataService.saveCustomElementDataForSn( params ).then( data => {
+    //                 data = data.data;
+    //                 let message = data.message;
+    //                 if ( message ) {
+    //                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+    //                     this.displayErrorMessage(this.warningMessage);
+    //                 }
+    //                 resolve([]);
+    //             } );
+    //         } else {
+    //             resolve([]);
+    //         }
+    //     });
+    // }
 
     /**Creat custom element data dto for save request*/
     createCustomElementDataDto () {
@@ -514,21 +555,52 @@ class LogEventsCreateViewController extends LogEventsController {
             // this.customDataCaptureView = [];
             this.customElementData = {};
             if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-                return this.dataService.getAllCustomElements(params).then(result => {
-                    let data = result.data;
-                    let message = data.message;
-                    if (message) {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        this.displayErrorMessage(this.warningMessage);
+                return this.dataService.getAllCustomElements(params).then(result => result.data).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        let elements = data.elements ? data.elements : [];
+                        if (!this.isFromUIConfig && !this.domain.newRecord) {
+                            let params1 = {
+                                "partNumber":   this.record.partNumber,
+                                "businessUnit": this.record.businessUnit,
+                                "rstatus":      'A'
+                            };
+                            this.dataService.getRelatedSegmentList(params1).then(result => result.data).then(data1 => {
+                                if (data1.message) {
+                                    elements = [];
+                                    this.messageDialogBoxService.show(this.getVariMessage(data1.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                } else {
+                                    let params2 = {
+                                        "businessUnit": this.userData.businessUnit,
+                                        "eventType":    this.eventRecord.eventType,
+                                        "revision":     this.eventRecord.revision,
+                                        "rstatus":      'A'
+                                    };
+                                    this.dataService.getEventSegmentRelList(params2).then(result => result.data).then(data2 =>{
+                                        if (data2.message) {
+                                            elements = [];
+                                            this.messageDialogBoxService.show(this.getVariMessage(data2.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                        } else {
+                                            let relatedSegments = data1.relatedSegmentList.filter(segment => {
+                                                return data2.eventSegmentRelList.findIndex(segment1 => segment.elementId == segment1.elementId && segment.origBusinessUnit == segment1.origBusinessUnit) != -1;
+                                            });
+                                            elements = elements.filter(element => {
+                                                return relatedSegments.findIndex(segment1 => element.elementId == segment1.elementId && element.businessUnit == segment1.origBusinessUnit) != -1;
+                                            });
+                                        }
+                                    });
+                                }
+                            });
+                        }
                         this.customDataDivArray = [];
-                        if (data.elements && data.elements.length > 0) {
+                        if (elements && elements.length > 0) {
                             this.hasCustomElement = true;
                             this.isCustomElementUpdated = false;
-                            for (let i = 0; i < data.elements.length; i++) {
-                                data.elements[i].isCustomElement = true;
-                                this.prepareElementToDisplay(data.elements[i]);
-                                this.adminDrawerView.push(data.elements[i]);
+                            for (let i = 0; i < elements.length; i++) {
+                                elements[i].isCustomElement = true;
+                                this.prepareElementToDisplay(elements[i]);
+                                this.adminDrawerView.push(elements[i]);
                             }
                         }
                     }
@@ -559,7 +631,7 @@ class LogEventsCreateViewController extends LogEventsController {
         if ( this.record && this.record.lesn && elementIdList.length > 0) {
             let params = {
                 "elementId":     elementIdList,
-                "casn":          this.record.lesn,
+                "moduleSn":      this.record.snLogEventPk,
                 "screenName":    this.name,
                 "snTransHistSn": 0,
                 "businessUnit":  this.record.businessUnit
@@ -744,7 +816,7 @@ class LogEventsCreateViewController extends LogEventsController {
     initUISortingOptions() {
         let self = this;
         this.sortableOptionsAdminDrawer = {
-            "connectWith": '#LogEventsCreateViewParentId .tipitem',
+            "connectWith": '#LogEventsViewEventParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -760,7 +832,7 @@ class LogEventsCreateViewController extends LogEventsController {
             }
         };
         this.sortableOptionsGeneralView = {
-            "connectWith": '#LogEventsCreateViewParentId .tipitem',
+            "connectWith": '#LogEventsViewEventParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -813,10 +885,132 @@ class LogEventsCreateViewController extends LogEventsController {
         }
     }
 
-    createNewRecord () {
-        this.record = {
+    partNumberChanged () {
+        this.lookUpPartNumber();
+        this.dataChanged();
+    }
+
+    workOrderChanged () {
+        this.lookUpWorkOrder();
+        this.dataChanged();
+    }
+
+    lookUpPartNumber () {
+        if (this.record.partNumber) {
+            let params = {
+                "partNumber":   this.record.partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params).then(data => {
+                if (data.data.itemMaster) {
+                    this.updateFromItemMaster(data.data.itemMaster);
+                }
+            });
+        }
+    }
+
+    lookUpWorkOrder () {
+        if (this.record.workOrder) {
+            let params = {
+                "workOrder":    this.record.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.record.getWorkOrder(params).then(data => {
+                if (data.data.workOrder) {
+                    this.updateFromWorkOrder(data.data.workOrder);
+                }
+            });
+        }
+    }
+
+    updateFromItemMaster (itemMaster) {
+        this.record.partNumber = itemMaster.partNumber;
+        this.record.partDesc = itemMaster.partDesc;
+    }
+
+    updateFromWorkOrder (workOrder) {
+        this.record.workOrder = workOrder.workOrder;
+        this.record.partNumber = workOrder.partNumber;
+        this.lookUpPartNumber();
+    }
+
+    updateFromSerialAssign (serialAssign) {
+        this.record.serialNumber = serialAssign.serialnum;
+        this.record.workOrder = serialAssign.workOrder;
+        this.record.ulPartNumber = serialAssign.partNumber;
+        this.lookUpPartNumber();
+    }
+
+    openPartNumberFindForm() {
+        this.findFormLoaded.partNumber = true;
+        let params = {
+            "intervalControlledItem": true
         };
-        this.domain.recordCreationInProcess = false;
+        this.timeout(() => {
+            openPartNumberFindForm(this, true, params);
+        }, 0);
+    }
+
+    partNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#partNumberQuery').modal('hide');
+        if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
+            this.updateFromItemMaster(selectedRow[0]);
+            this.dataModified();
+        }
+    }
+
+    openWorkOrderFindForm() {
+        this.findFormLoaded.workOrder = true;
+        this.timeout(() => {
+            openWorkOrderFindForm(this, null, null);
+            angular.element('#WorkOrderFind').modal('show');
+        }, 0);
+    }
+
+    selectWorkOrderFind(row) {
+        angular.element('#WorkOrderFind').modal('hide');
+        if (row && row.workOrder) {
+            this.updateFromWorkOrder(row);
+            this.dataModified();
+        }
+    }
+
+    openSerialAssignFindForm() {
+        this.findFormLoaded.serialAssign = true;
+        this.timeout(() => {
+            angular.element("#serialAssignQuery").modal("show");
+            openSerialAssignFindForm(this);
+        }, 0);
+    }
+
+    serialAssignFindFormGridClickOK(selectedRow) {
+        if (selectedRow && selectedRow.serialnum) {
+            this.updateFromSerialAssign(selectedRow);
+        }
+    }
+
+    getCurrentDbDate() {
+        return this.dataService.getCurrentDBTime().then(result => result.data).then(data => {
+            return new Date(data.currentDate);
+        });
+    }
+
+    createNewRecord (partNumber, serialNumber, workOrder) {
+        this.record = {
+            "eventType":        this.eventRecord.eventType,
+            "eventRevision":    this.eventRecord.eventRevision,
+            "eventDescription": this.eventRecord.description,
+            "partNumber":       partNumber ? partNumber : null,
+            "serialNumber":     serialNumber ? serialNumber : null,
+            "workOrder":        workOrder ? workOrder : null,
+            "businessUnit":     this.userData.businessUnit
+        };
+        if (partNumber) {
+            this.lookUpPartNumber();
+        }
+        this.getCurrentDbDate().then(date => {
+            this.record.eventDate = date;
+        });
     }
 
     validateLogEvent () {
@@ -867,6 +1061,22 @@ class LogEventsCreateViewController extends LogEventsController {
         };
         return editorConfig;
     }
+
+    showEventInfo () {
+        angular.element("#infoModal").modal('show');
+    }
 }
 
-export default LogEventsCreateViewController;
+export function openViewLogEvent (logEvent, event) {
+    controller.initialize(logEvent, event, false);
+}
+
+export function openNewLogEvent (event, partNumber = undefined, serialNumber = undefined, workOrder = undefined) {
+    controller.initialize({}, event, true, partNumber, serialNumber, workOrder);
+}
+
+export function saveLogEvent () {
+    return controller.saveLogEvent();
+}
+
+export default LogEventsViewEventController;
