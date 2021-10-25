@@ -31,6 +31,7 @@ BEGIN
 	BEGIN
 	  Execute Immediate
 		'CREATE TABLE SN_LOG_EVENT_HIST (
+            UUID varchar2(36 char) NOT NULL,
 			PART_NUMBER varchar2(50 char) NOT NULL,
 			SERIAL_NUMBER varchar2(40 char) NOT NULL,
 			WORK_ORDER varchar2(50 char),

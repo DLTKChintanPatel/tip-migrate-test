@@ -13,6 +13,9 @@
     <property name="snLogEventPk" type="long">
       <column name="SN_LOG_EVENT_PK" precision="10" scale="0" not-null="true"/>
     </property>
+    <property name="uuid" type="string">
+      <column length="36" name="UUID" not-null="true"/>
+    </property>
     <property name="partNumber" type="string">
       <column length="50" name="PART_NUMBER" not-null="true"/>
     </property>
