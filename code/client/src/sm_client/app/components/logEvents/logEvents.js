@@ -1,4 +1,4 @@
-// LINT_TAG B10BB9EF783E0276E40CF5D4B95FF9F905ACD29C12E6B25B5FBEB36BF1A88BC0
+// LINT_TAG E8F7081629188348D4A3F7F34D9DB0379007416A74B275EFDB21CB08A96DD863
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,9 +12,8 @@ import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 import logEventsService from './logEvents.svc';
 import logEventsQuery from './logEventsQuery/logEventsQuery';
 import logEventsList from './logEventsList/logEventsList';
-import logEventsFormView from './logEventsFormView/logEventsFormView';
-import logEventsPartNumberRelation from './logEventsPartNumberRelation/logEventsPartNumberRelation';
-import logEventsSegmentRelation from './logEventsSegmentRelation/logEventsSegmentRelation';
+import logEventsLogEvent from './logEventsLogEvent/logEventsLogEvent';
+import logEventsViewEvent from './logEventsViewEvent/logEventsViewEvent';
 import logEventsDomain from './logEvents.domain';
 
 import 'angular-ui-sortable';
@@ -25,9 +24,8 @@ let logEvents = angular.module('logEvents', [
     messageDialogBox.name,
     logEventsQuery.name,
     logEventsList.name,
-    logEventsFormView.name,
-    logEventsPartNumberRelation.name,
-    logEventsSegmentRelation.name
+    logEventsLogEvent.name,
+    logEventsViewEvent.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -43,6 +41,6 @@ let logEvents = angular.module('logEvents', [
             });
     })
     .directive('logEvents', logEventsComponent)
-    .factory('logEventsdomain', logEventsDomain.factory)
-    .factory('logEventsservice', logEventsService.factory);
+    .factory('logEventsDomain', logEventsDomain.factory)
+    .factory('logEventsService', logEventsService.factory);
 export default logEvents;

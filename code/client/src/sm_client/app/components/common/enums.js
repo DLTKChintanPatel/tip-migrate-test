@@ -1,4 +1,4 @@
-// LINT_TAG 8E6627D5BB2E4EFBA8D0300B48BE46052F82DAEC8800165D5C991C0608C468D7
+// LINT_TAG 35BAF60B164C86CF84588E2E1143A723A114CBFADBE812AE7F981AE02C9CF681
 'use strict';
 
 class Enums {
@@ -1891,6 +1891,18 @@ class Enums {
         this.INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'intervalControlListGridContainer';
         this.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'intervalControlListGridGenericName';
 
+        // Log Events Header Interval Control List Grid
+        this.HEADER_INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'headerIntervalControlListGridContainer';
+        this.HEADER_INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'headerIntervalControlListGridGenericName';
+
+        // Event Type List Grid
+        this.EVENT_TYPE_LIST_GRID_CONTAINER = 'eventTypeListGridContainer';
+        this.EVENT_TYPE_LIST_GRID_GENERIC_NAME = 'eventTypeListGridGenericName';
+
+        // Traceable Configuration Event Type List Grid
+        this.TC_EVENT_TYPE_LIST_GRID_CONTAINER = 'tcEventTypeListGridContainer';
+        this.TC_EVENT_TYPE_LIST_GRID_GENERIC_NAME = 'tcEventTypeListGridGenericName';
+
         // Events List grid
         this.EVENTS_LIST_GRID_CONTAINER = "eventsListGridContainer";
         this.EVENTS_LIST_GENERIC_NAME = "eventsListGenericName";
@@ -1914,6 +1926,14 @@ class Enums {
         // CM Processsing List Grid
         this.CM_PROCESSING_GRID_CONTAINER = 'cmProcessingGridContainer';
         this.CM_PROCESSING_GRID_GENERIC_NAME = 'cmProcessingGridGenericName';
+
+        // Log Events List grid
+        this.LOG_EVENTS_LIST_GRID_CONTAINER = "logEventsListGridContainer";
+        this.LOG_EVENTS_LIST_GENERIC_NAME = "logEventsListGenericName";
+
+        // Log Events Log Event List grid
+        this.LOG_EVENTS_LOG_EVENT_LIST_GRID_CONTAINER = "logEventsLogEventListGridContainer";
+        this.LOG_EVENTS_LOG_EVENT_LIST_GENERIC_NAME = "logEventsLogEventListGenericName";
 
         this.DEFUALT_FROM_EMAIL = "donotreply@tipqa.com";
 

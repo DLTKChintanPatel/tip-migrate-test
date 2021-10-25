@@ -1,4 +1,4 @@
-// LINT_TAG 2CA820F9F62F5414F5C6D28E6EDCC8D64C3D1713814E7094923C89E62E856C51
+// LINT_TAG 45D47CFA519D4FF16BE6B533A115CBC680DBBF159C098D73105E8045271E3AC9
 'use strict';
 
 class tcManageIndentureService {
@@ -17,6 +17,21 @@ class tcManageIndentureService {
     getIndentureGridColumns(lang) {
         let columns = [
             //When Adding to this list please also add columns to snParamsTraceableConfigReport.controller
+            {
+                "dataField":    "warningLimit",
+                "caption":      "TC",
+                "alignment":    "center",
+                "cellTemplate": (container, options) => {
+                    if ((options.data.hoursLifeLimited && options.data.currentHoursInterval >= options.data.hoursLifeLimitWarnAt) ||
+                        (options.data.useLifeLimited && options.data.currentUseInterval >= options.data.useLifeLimitWarnAt)) {
+                        container.css("background-color", "#FF7F00");
+                        container.append('L');
+                    } else if (options.data.currentHoursInterval > options.data.hoursWarnAt || options.data.currentUseInterval > options.data.useWarnAt) {
+                        container.css("background-color", "#FFFF00");
+                        container.append('W');
+                    }
+                }
+            },
             {
                 "dataField": "partNumber",
                 "caption":   lang.PART_NUMBER,
@@ -499,7 +514,120 @@ class tcManageIndentureService {
                 "alignment": 'center',
                 "dataField": 'llWorkOrder',
                 "caption":   lang.LOWER_LEVEL_WORK_ORDER
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'intervalControlledItem',
+                "caption":   lang.INTERVAL_CONTROLLED_ITEM
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'intervalControlledItem',
+                "dataType":           'boolean',
+                "caption":            lang.INTERVAL_CONTROLLED_ITEM,
+                "calculateCellValue": function(data) {
+                    let cellvalue = (data.intervalControlledItem == 'T' || data.intervalControlledItem == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'controlType',
+            //     "dataType":  'string',
+            //     "caption":   lang.CONTROL_TYPE
+            // },
+            {
+                "alignment": 'center',
+                "dataField": 'hoursInterval',
+                "dataType":  'number',
+                "caption":   lang.HOURS_INTERVAL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'currentHoursInterval',
+                "dataType":  'number',
+                "caption":   lang.CURRENT_HOURS_INTERVAL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hoursWarnAt',
+                "dataType":  'number',
+                "caption":   lang.HOURS_WARN_AT
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'hoursLifeLimited',
+                "dataType":           'boolean',
+                "caption":            lang.HOURS_LIFE_LIMITED,
+                "calculateCellValue": function(data) {
+                    let cellvalue = (data.hoursLifeLimited == 'T' || data.hoursLifeLimited == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hoursLifeLimit',
+                "dataType":  'number',
+                "caption":   lang.HOURS_LIFE_LIMIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hoursLifeLimitWarnAt',
+                "dataType":  'number',
+                "caption":   lang.HOURS_LIFE_LIMIT_WARN_AT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'useInterval',
+                "dataType":  'number',
+                "caption":   lang.USE_INTERVAL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'currentUseInterval',
+                "dataType":  'number',
+                "caption":   lang.CURRENT_USE_INTERVAL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'useWarnAt',
+                "dataType":  'number',
+                "caption":   lang.USE_WARN_AT
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'useLifeLimited',
+                "dataType":           'boolean',
+                "caption":            lang.USE_LIFE_LIMITED,
+                "calculateCellValue": function(data) {
+                    let cellvalue = (data.useLifeLimited == 'T' || data.useLifeLimited == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'useLifeLimit',
+                "dataType":  'number',
+                "caption":   lang.USE_LIFE_LIMIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'useLifeLimitWarnAt',
+                "dataType":  'number',
+                "caption":   lang.USE_LIFE_LIMIT_WARN_AT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'totalHoursInterval',
+                "dataType":  'number',
+                "caption":   lang.TOTAL_HOURS_INTERVAL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'totalUseInterval',
+                "dataType":  'number',
+                "caption":   lang.TOTAL_USE_INTERVAL
+            },
             //When Adding to this list please also add columns to snParamsTraceableConfigReport.controller
         ];
         return columns;

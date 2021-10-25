@@ -1,4 +1,4 @@
-// LINT_TAG D85D3C891EA811E80CEE46BCDA9B3321A465ED941604A4A3ABF7D4D5D5492CF4
+// LINT_TAG 3D0BF069BB15E4FD35E9B0A653847FA063AB1201BF836D028DEBE784BA1F058A
 import angular from 'angular';
 import RestServiceProvider from './dataservice/restServiceProvider';
 import DataService from './dataservice/dataService';
@@ -181,9 +181,9 @@ export default angular.module('app.common', [
     .factory('sizeWatcher', [ '$interval', function ($interval) {
         return function (element, rate) {
             (this.update = () => {
-                this.dimensions = [ element.offsetWidth, element.offsetHeight ];
+                this.dimensions = [ element.clientWidth, element.clientHeight ];
             })();
-            this.monitor = $interval(this.update, rate, 0, false);
+            this.monitor = $interval(this.update, rate, 0, true);
             this.group = [ () => this.dimensions[0], () => this.dimensions[1] ];
             this.cancel = () => $interval.cancel(this.monitor);
         };
@@ -192,11 +192,15 @@ export default angular.module('app.common', [
         return {
             "restrict": 'A',
             "scope":    { "onResize": '&' },
+            // "scope":    { "onResize": '&' },
             "link":     function ($scope, $element, $attrs) {
                 let container = $element[0];
-                let watcher = new sizeWatcher(container, 200);
+                let watcher = new sizeWatcher(container, 250);
                 $scope.$watchGroup(watcher.group, values => {
-                    $scope.onResize(container.offsetWidth, container.offsetHeight);
+                    $scope.onResize({
+                        "width":  container.clientWidth,
+                        "height": container.clientHeight
+                    });
                 });
                 $scope.$on('$destroy', watcher.cancel);
             }

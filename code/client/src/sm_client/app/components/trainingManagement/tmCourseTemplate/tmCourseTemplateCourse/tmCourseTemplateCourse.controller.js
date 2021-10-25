@@ -1,4 +1,4 @@
-// LINT_TAG 6840E4D94F939B85825D0675E18F3F7F5FAB8ACA1698C89B541A2F47F1E53738
+// LINT_TAG AABF4638CF30E1633B5FB610BAF595A7FEDE729EACB13EF0486775E5DB01EE39
 
 'use strict';
 import $log from 'hlog';
@@ -76,7 +76,7 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
     loadInstructionMemoText () {
         if (this.domain.currentSelectedRecord) {
             this.coursePurposeAttachmentSettings.attachmentGrp = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.attachmentGrp : 0;
-            this.coursePurposeAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly  || this.domain.currentSelectedRecord.rstatus == 'I';
+            this.coursePurposeAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly  || this.domain.currentSelectedRecord.rstatus == 'I' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
             // crit instruction
             let memoTextReqDto = {
                 "moduleType":   "TM",
@@ -235,7 +235,7 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
     }
 
     isMemoReadOnly() {
-        return this.domain.isScreenReadOnly  || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.rstatus == 'I';
+        return this.domain.isScreenReadOnly  || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.rstatus == 'I' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 }
 
