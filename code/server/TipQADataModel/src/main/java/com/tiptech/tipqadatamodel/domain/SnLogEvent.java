@@ -1,4 +1,4 @@
-// LINT_TAG EF385932AB441B26D14CB74F5E35E92ABFD8BC0CAB91B52215CBF6C52B888091
+// LINT_TAG E9A568DC6263253E5C3628BEEEF64E72BEDA047DF25180368AC7E35D6FDC9566
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -11,6 +11,7 @@ import java.util.Date;
 
 public class SnLogEvent extends DomainBase {
     private long snLogEventPk;
+    private String uuid;
     private String partNumber;
     private String serialNumber;
     private String workOrder;
@@ -39,6 +40,14 @@ public class SnLogEvent extends DomainBase {
 
     public void setSnLogEventPk(long snLogEventPk) {
         this.snLogEventPk = snLogEventPk;
+    }
+
+    public String getUuid() {
+        return uuid;
+    }
+
+    public void setUuid(String uuid) {
+        this.uuid = uuid;
     }
 
     public String getPartNumber() {

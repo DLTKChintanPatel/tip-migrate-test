@@ -1,4 +1,4 @@
-// LINT_TAG 43339ACA661CBAE45948129DB98C524E3C857B58B6F1CD27F15BEE34FD22296D
+// LINT_TAG B5D2FB56AA1E73EE6DE4BCA12DD879C0A9A9CD516186749F14C097BF9105A7E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -276,6 +276,7 @@ import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.CreateLogEventRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomerTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomerTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomerTypeUpdateRequestDTO;
@@ -383,6 +384,10 @@ import com.tiptech.tipqaservices.dto.GtTstStationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtVendUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GtVendUseResponseListDTO;
+import com.tiptech.tipqaservices.dto.LogEventListRequestDTO;
+import com.tiptech.tipqaservices.dto.LogEventListResponseDTO;
+import com.tiptech.tipqaservices.dto.LogEventSummaryListRequestDTO;
+import com.tiptech.tipqaservices.dto.LogEventSummaryListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateRequestDTO;
@@ -885,6 +890,38 @@ public class CommonCodeMaintController {
         return response;
     }
 
+    @RequestMapping(value = "/cm/getLogEventSummaryList", method = RequestMethod.PUT)
+    public LogEventSummaryListResponseDTO getLogEventSummaryList(@RequestBody LogEventSummaryListRequestDTO request) {
+        LogEventSummaryListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getLogEventSummaryList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LogEventSummaryListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getLogEventList", method = RequestMethod.PUT)
+    public LogEventListResponseDTO getLogEventList(@RequestBody LogEventListRequestDTO request) {
+        LogEventListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getLogEventList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LogEventListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/cm/getEventList", method = RequestMethod.PUT)
     public EventListResponseDTO getEventList(@RequestBody EventListRequestDTO request) {
         EventListResponseDTO response = null;
@@ -943,6 +980,22 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new EventAuditAtRevisionResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/createLogEvent", method = RequestMethod.PUT)
+    public BaseDTO createLogEvent(@RequestBody CreateLogEventRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.createLogEvent(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             return response;
         }

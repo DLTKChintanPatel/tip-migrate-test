@@ -1,4 +1,4 @@
-// LINT_TAG EA5B932B829315505B96F1CE6376B48421510F5705AB729F7EE432F9FC36F0F1
+// LINT_TAG 2E90FEB2B0B0CE0628550D48D4ED85BA34D8F08259178EEB319412238CBACC44
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1434,7 +1434,7 @@ public class TrainingManagementService {
     public TmCourseTemplateResponseDTO queryCourseTemplate(QueryRequestDTO req) throws Throwable {
         TmCourseTemplateResponseDTO response = new TmCourseTemplateResponseDTO();
         
-        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
 
         String rs = null;
