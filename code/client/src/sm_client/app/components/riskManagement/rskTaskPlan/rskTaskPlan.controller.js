@@ -1,4 +1,4 @@
-// LINT_TAG 38C379EB3967AC0F3FC2F0929EC6BE6BEC67296B7E14E6472E229410CB6E9BC4
+// LINT_TAG BE251C7FE42D77422A20C601760C07685333EBD5FF256CEE734A3E522B0E330C
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -156,7 +156,7 @@ class RskTaskPlanController extends RiskManagementController {
                     e.editorOptions.maxLength = 30;
                 }
                 if (e.dataField == "ptAreasOfImp") {
-                    e.editorOptions.maxLength = 25;
+                    e.editorOptions.maxLength = 50;
                 }
                 if (e.dataField == "action") {
                     e.editorOptions.maxLength = 255;
@@ -592,20 +592,22 @@ class RskTaskPlanController extends RiskManagementController {
     }
 
     clickComplete() {
-        let row = this.getSelectedRow();
-        if (row) {
-            let promise = this.$q.resolve(true);
-            if (!row.dateCompleted) {
-                promise = this.validateTaskPlan(row);
-            }
-            promise.then(success => {
-                if (success) {
-                    row.taskReopening = row.taskComplete;
-                    row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
-                    this.saveTaskPlans();
+        gridSaveEditData(this.rskTaskPlanGridContainer).then(() => {
+            let row = this.getSelectedRow();
+            if (row) {
+                let promise = this.$q.resolve(true);
+                if (!row.dateCompleted) {
+                    promise = this.validateTaskPlan(row);
                 }
-            });
-        }
+                promise.then(success => {
+                    if (success) {
+                        row.taskReopening = row.taskComplete;
+                        row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
+                        this.saveTaskPlans();
+                    }
+                });
+            }
+        });
     }
 
     focusCellByTaskPlan(field, taskPlan) {
@@ -720,14 +722,20 @@ class RskTaskPlanController extends RiskManagementController {
 
     validateTaskPlan (taskPlan) {
         return this.$q((resolve, reject) => {
-            this.validateRestrictTaskComplete(taskPlan).then(success => {
+            this.validateTaskPlanNonEmptyFields(taskPlan).then(success => {
                 if (success) {
-                    this.validateCaRequired(taskPlan).then(success => {
+                    this.validateRestrictTaskComplete(taskPlan).then(success => {
                         if (success) {
-                            this.validateCaClosed(taskPlan).then(success => {
+                            this.validateCaRequired(taskPlan).then(success => {
                                 if (success) {
-                                    this.validateReEvalRpn(taskPlan).then(success => {
-                                        resolve(success);
+                                    this.validateCaClosed(taskPlan).then(success => {
+                                        if (success) {
+                                            this.validateReEvalRpn(taskPlan).then(success => {
+                                                resolve(success);
+                                            });
+                                        } else {
+                                            resolve(false);
+                                        }
                                     });
                                 } else {
                                     resolve(false);
@@ -741,6 +749,36 @@ class RskTaskPlanController extends RiskManagementController {
                     resolve(false);
                 }
             });
+        });
+    }
+
+    validateTaskPlanNonEmptyFields (taskPlan) {
+        return this.$q((resolve, reject) => {
+            let fieldName = null;
+            let msgKey = null;
+            if (this.isNullOrEmptyString(taskPlan.risk)) {
+                fieldName = "risk";
+                msgKey = "ENTER_RISK_VALUE";
+            } else if (this.isNullOrEmptyString(taskPlan.ptAreasOfImp)) {
+                fieldName = "ptAreasOfImp";
+                msgKey = "ENTER_POTENTIAL_AREA_OF_IMPACT";
+            } else if (this.isNullOrEmptyString(taskPlan.severity)) {
+                fieldName = "severity";
+                msgKey = "ENTER_SEVERITY_VALUE";
+            } else if (this.isNullOrEmptyString(taskPlan.likelihood)) {
+                fieldName = "likelihood";
+                msgKey = "ENTER_LIKELIHOOD_VALUE";
+            }
+
+            if (!this.isNullOrEmptyString(fieldName)) {
+                this.showMessageBox(msgKey, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.focusCellByTaskPlan(fieldName, taskPlan);
+                    reject(this.getVariMessage(msgKey));
+                });
+                resolve(false);
+            } else {
+                resolve(true);
+            }
         });
     }
 
