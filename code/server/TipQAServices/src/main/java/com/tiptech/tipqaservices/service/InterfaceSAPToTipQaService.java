@@ -1,4 +1,4 @@
-// LINT_TAG 3E772403280C54712B9C44528524EFE922FF089DBE83C5BBD6D18C397C3DDE33
+// LINT_TAG 37B56AB1A5CD9854E5D970EA5B83B519BCFCD6EBEB898C74F1FF179F7FB556C9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -525,12 +525,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return stgAltItem;
     }
 
-    private Date processPersonnel(InterfaceRestService restService, String url, InterfaceAgentLogDTO logDTO, Date hostLastImportDate, Date lastRanDate, AgentInfoDTO agentInfo) throws Exception {
+    private Date processPersonnel(InterfaceRestService restService, String url, InterfaceAgentLogDTO logDTO, Date hostLastImportDate, Date lastRanDate) throws Exception {
         Date maxDateForCurrentPersonnel = lastRanDate;
         ArrayNode hostPersonnel = getHostRecords(restService, url, logDTO);
         List<JsonNode> hostPersonnelList = sortJSONByDate(hostPersonnel, "Aedtm", null);
         for (JsonNode personnelObject : hostPersonnelList) {
-            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+            if(AgentUtil.shouldForceStopAgent(logDTO.getAgentInfo())) {
                 break;
             }
             StgPersonnel stgPersonnel = populatePersonnelFromJSON(personnelObject, logDTO.getAgentInfo());
@@ -577,12 +577,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     originalUrl = originalUrl.replace("%personnelNumberFilter%", "and Pernr eq '%personnelNumber%'");
                     for(String personnelNumber : personnelNumbers) {
                         String url = originalUrl.replace("%personnelNumber%", personnelNumber);
-                        Date maxDateForCurrentPersonnel = processPersonnel(restService, url, logDTO, hostLastImportDate, lastRan, agentInfo);
+                        Date maxDateForCurrentPersonnel = processPersonnel(restService, url, logDTO, hostLastImportDate, lastRan);
                         currentDate = getMinimumHostDate(currentDate, maxDateForCurrentPersonnel);
                     }
                 } else {
                     originalUrl = originalUrl.replace("%personnelNumberFilter%", "");
-                    currentDate = processPersonnel(restService, originalUrl, logDTO, hostLastImportDate, lastRan, agentInfo);
+                    currentDate = processPersonnel(restService, originalUrl, logDTO, hostLastImportDate, lastRan);
                 }
             }  finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
@@ -638,10 +638,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return stgCommCode;
     }
 
-    private Boolean processCommodity(ArrayNode hostCommodity, InterfaceAgentLogDTO logDTO, AgentInfoDTO agentInfo) throws Exception{
+    private Boolean processCommodity(ArrayNode hostCommodity, InterfaceAgentLogDTO logDTO) throws Exception{
         Boolean response = false;
         for(JsonNode commodityObject : hostCommodity) {
-            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+            if(AgentUtil.shouldForceStopAgent(logDTO.getAgentInfo())) {
                 break;
             }
             StgCommCode stgCommCode = populateCommodityFromJSON(commodityObject, logDTO.getAgentInfo());
@@ -670,14 +670,14 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 originalUrl = originalUrl.replace("%materialFilter%", "");
 
                 ArrayNode hostCommodity = getHostRecords(restService, originalUrl, logDTO);
-                response = processCommodity(hostCommodity, logDTO, agentInfo);
+                response = processCommodity(hostCommodity, logDTO);
             } else {
                 String [] materials = sapOptions.commodityAllowableMaterials.split(";");
                 originalUrl = originalUrl.replace("%materialFilter%","Matkl eq '%materialNo%'and ");
                 for(String materialNo : materials) {
                     String url = originalUrl.replace("%materialNo%", materialNo);
                     ArrayNode hostCommodity = getHostRecords(restService, url, logDTO);
-                    response = processCommodity(hostCommodity, logDTO, agentInfo);
+                    response = processCommodity(hostCommodity, logDTO);
                 }
             }
 
@@ -714,6 +714,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             try {
                 for(String companyCode : companyCodeList) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     String url = originalUrl.replace("%companyCode%", companyCode);
                     ArrayNode hostCustomer = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostCustomerList = sortJSONByDate(hostCustomer, "Updat", "Erdat");
@@ -1576,9 +1579,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         Date hostRecordDate = new Date(routeHeader.get("hostLastModifiedDate").asLong());
                         ArrayNode routeItems = (ArrayNode) routeHeader.get("RouteHeaderToItem").get("results");
                         for(JsonNode routing : routeItems) {
-                            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                                break;
-                            }
                             StgRouting stgRouting = populateRoutingFromJSON(routing, agentInfo);
                             stgRouting.setHostOrganization(plantCode);
                             stgRouting.setHostLastModifiedDate(hostRecordDate);
