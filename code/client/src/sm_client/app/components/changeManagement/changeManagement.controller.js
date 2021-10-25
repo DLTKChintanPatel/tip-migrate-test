@@ -1,4 +1,4 @@
-// LINT_TAG 6D089AA14D20AF8BCF981DAD17A2FB4ED3A68927C8C0B3228EB9870FCC394E9B
+// LINT_TAG 97C89FC832A71F99F9D345B41DDF57C492BB943C168D7C0DFB2EF7E8056EB252
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -10,7 +10,7 @@ import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 // import { openCmSubscriptionPrompt } from './cmSubscription/cmSubscription.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
-// import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 import { openDmDocumentFindForm } from '../common/dmDocumentFindForm/dmDocumentFindForm.controller';
 import { openMfgPlanFindForm } from '../common/mfgPlanFindForm/mfgPlanFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
@@ -1819,150 +1819,142 @@ class ChangeManagementController extends ComponentController {
     //     openCmStatusPresentationModal(this.domain.headerInfo.taskPlanData, this.domain.headerInfo);
     // }
 
-    // allowPrintReport() {
-    //     //ToDo
-    //     return true;
-    // }
+    allowPrintReport() {
+        return this.domain.allSelectedCmListRows && this.domain.allSelectedCmListRows.length > 0;
+    }
 
-    // openReportModal() {
-    //     this.processReport = {
-    //         'reportOption':            'selectedCurCm',
-    //         'printRelatedAttachments': false,
-    //         'headerImage':             true,
-    //         'includeTaskPlanning':     true,
-    //     };
-    //     this.cmReportOptionChanged();
-    //     angular.element('#processReport').modal('show');
-    // }
+    openReportModal() {
+        this.processReport = {
+            'reportOption':            'selectedCurCm',
+            'printRelatedAttachments': false,
+            'headerImage':             true
+        };
+        this.cmReportOptionChanged();
+        angular.element('#processReport').modal('show');
+    }
 
-    // cmReportOptionChanged() {
-    //     console.log("ncReportOptionChanged");
-    //     this.reportTypeList = [];
-    //     if (this.processReport.reportOption == "listOfAllCm") {
-    //         this.reportTypeDisable = true;
-    //         this.printRelAttachDisable = true;
-    //         this.taskPlanningDisable = true;
-    //         this.processReport.includeTaskPlanning = false;
-    //         this.processReport.reportType = null;
-    //     } else {
-    //         this.reportTypeDisable = false;
-    //         this.printRelAttachDisable = false;
-    //         this.taskPlanningDisable = false;
-    //         this.processReport.includeTaskPlanning = true;
-    //         this.setCmTypeToCmProcessReportType();
-    //     }
-    // }
+    cmReportOptionChanged() {
+        console.log("ReportOptionChanged");
+        this.reportTypeList = [];
+        if (this.processReport.reportOption == "listOfAllCm") {
+            this.reportTypeDisable = true;
+            this.processReport.printRelatedAttachments = false;
+            this.printRelAttachDisable = true;
+            this.processReport.reportType = null;
+        } else {
+            this.reportTypeDisable = false;
+            this.printRelAttachDisable = false;
+            this.setCmTypeToCmProcessReportType();
+        }
+    }
 
-    // setCmTypeToCmProcessReportType() {
-    //     this.getCmReportTypeByBU().then(()=> {
-    //         if (this.cmTypeToCmProcessReportList == null || this.cmTypeToCmProcessReportList.length < 1) {
-    //             let params = {
-    //                 "businessUnit": this.userData.businessUnit
-    //             };
-    //             this.changeManagementService.getCmTypeToRptTypeRelList(params).then(data => {
-    //                 console.log(data);
-    //                 if (data.message) {
-    //                     let warningMessage = data.message;
-    //                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //                 } else {
-    //                     this.cmTypeToCmProcessReportList = data.cmTypeToCmProcessReportList;
-    //                     this.filterReportSetup();
-    //                 }
-    //             });
-    //         } else {
-    //             this.filterReportSetup();
-    //         }
-    //     });
-    // }
+    setCmTypeToCmProcessReportType() {
+        this.getCmReportTypeByBU().then(()=> {
+            if (this.objectIsEmpty(this.cmTypeToCmProcessReportList)) {
+                let params = {
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.changeManagementService.getCmTypeToRptTypeRelList(params).then(data => {
+                    console.log(data);
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.cmTypeToCmProcessReportList = data.cmTypeToCmProcessReportList;
+                        this.filterReportSetup();
+                    }
+                });
+            } else {
+                this.filterReportSetup();
+            }
+        });
+    }
 
-    // filterReportSetup() {
-    //     let selectedCmType = [];
-    //     if (this.processReport.reportOption == "selectedCurCm") {
-    //         selectedCmType.push(this.domain.cmData.cmType.type);
-    //     } else if (this.processReport.reportOption == "selectedCm") {
-    //         selectedCmType = this.domain.allSelectedCmListRows.map(item => item.cmType);
-    //     } else {
-    //         selectedCmType = this.domain.originalCmGridData.map(item => item.cmType);
-    //     }
+    filterReportSetup() {
+        this.reportTypeList = this.cmProcessReportTypeList.map(item => item.cmRptType);
+        if (this.processReport.reportOption == "selectedCurCm") {
+            let reportTypeRelList = this.getReportTypeRelListForCurrentlySelectedCm();
+            if (reportTypeRelList != null && reportTypeRelList.length > 0) {
+                this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
+            }
+        }
 
-    //     let reportTypeRelList = this.cmTypeToCmProcessReportList
-    //         .filter(item => selectedCmType.includes(item.cmType))
-    //         .map(item => item.cmRptType);
+        if (this.reportTypeList != null && this.reportTypeList.length > 0
+            && (!this.processReport.reportType
+                 || (this.processReport.reportType
+                    && this.reportTypeList.indexOf(this.processReport.reportType) < 0)
+            )) {
+            this.processReport.reportType = this.reportTypeList[0];
+        }
+        this.cmProcessReportTypeChanged();
+    }
 
-    //     this.reportTypeList = this.cmProcessReportTypeList.map(item => item.cmRptType);
-    //     if (reportTypeRelList != null && reportTypeRelList.length > 0) {
-    //         this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
-    //     }
+    cmProcessReportTypeChanged() {
+        let processReportSetup = this.cmProcessReportTypeList.find(item => item.cmRptType == this.processReport.reportType);
+        this.cmProcessReport = processReportSetup ? processReportSetup : {};
+    }
 
-    //     if (this.reportTypeList != null && this.reportTypeList.length > 0
-    //         && (!this.processReport.reportType
-    //              || (this.processReport.reportType
-    //                 && this.reportTypeList.indexOf(this.processReport.reportType) < 0)
-    //         )) {
-    //         this.processReport.reportType = this.reportTypeList[0];
-    //     }
-    //     this.cmProcessReportTypeChanged();
-    // }
+    downloadReport (reportType) {
+        angular.element('#processReport').modal('hide');
+        downloadFileFromServer('PUT', 'cm/cmProcessReport', this.prepParamsForReport());
+    }
 
-    // cmProcessReportTypeChanged() {
-    //     let processReportSetup = this.cmProcessReportTypeList.find(item => item.cmRptType == this.processReport.reportType);
-    //     this.cmProcessReport = processReportSetup ? processReportSetup : {};
-    // }
+    prepParamsForReport() {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (this.processReport.reportOption == "selectedCurCm") {
+            params.cmsnList = [];
+            if (this.domain.selectedCmListRow && this.domain.selectedCmListRow.cmsn) {
+                params.cmsnList.push(this.domain.selectedCmListRow.cmsn);
+            }
+        } else if (this.processReport.reportOption == "selectedCm") {
+            let selectedRows = this.domain.allSelectedCmListRows;
+            params.cmsnList = selectedRows.map(item => item.cmsn);
+        } else if (!this.processReport || !this.processReport.reportOption) {
+            params.cmsn = this.cmsn;
+        } else {
+            params.cmsnList = this.domain.originalCmGridData.map(item => item.cmsn);
+        }
+        params.cmsn = this.cmsn;
+        return params;
+    }
 
-    // downloadReport (reportType) {
-    //     angular.element('#processReport').modal('hide');
-    //     downloadFileFromServer('PUT', 'cm/cmProcessReport', this.prepParamsForReport());
-    // }
+    getCmReportTypeByBU() {
+        let deferred = this.$q.defer();
+        if (this.objectIsEmpty(this.cmProcessReportTypeList)) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.changeManagementService.getCmProcessReportTypeList(params).then(data => {
+                console.log(data);
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    deferred.reject();
+                } else {
+                    let tempCmProcessTypeList = [];
+                    if (data.cmProcessReportList) {
+                        tempCmProcessTypeList = data.cmProcessReportList.sort((a, b) => a.cmRptTypeOrder - b.cmRptTypeOrder);
+                    }
+                    this.cmProcessReportTypeList = tempCmProcessTypeList;
+                    deferred.resolve();
+                }
+            });
+        } else {
+            deferred.resolve();
+        }
 
-    // prepParamsForReport() {
-    //     let params = {
-    //         ...this.processReport,
-    //         'businessUnit': this.userData.businessUnit
-    //     };
-    //     if (this.processReport.reportOption == "selectedCurCm") {
-    //         params.cmsnList = [];
-    //         if (this.domain.selectedCmListRow && this.domain.selectedCmListRow.cmsn) {
-    //             params.cmsnList.push(this.domain.selectedCmListRow.cmsn);
-    //         }
-    //     } else if (this.processReport.reportOption == "selectedCm") {
-    //         let selectedRows = this.domain.allSelectedCmListRows;
-    //         params.cmsnList = selectedRows.map(item => item.cmsn);
-    //     } else if (!this.processReport || !this.processReport.reportOption) {
-    //         params.cmsn = this.cmsn;
-    //     } else {
-    //         params.cmsnList = this.domain.originalCmGridData.map(item => item.cmsn);
-    //     }
-    //     params.cmsn = this.cmsn;
-    //     return params;
-    // }
+        return deferred.promise;
+    }
 
-    // getCmReportTypeByBU() {
-    //     var deferred = this.$q.defer();
-    //     if (this.cmProcessReportTypeList == null || this.cmProcessReportTypeList.length < 1) {
-    //         let params = {
-    //             "businessUnit": this.userData.businessUnit
-    //         };
-    //         this.changeManagementService.getCmProcessReportTypeList(params).then(data => {
-    //             console.log(data);
-    //             if (data.message) {
-    //                 let warningMessage = data.message;
-    //                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //                 deferred.reject();
-    //             } else {
-    //                 let tempCmProcessTypeList = [];
-    //                 if (data.cmProcessReportList) {
-    //                     tempCmProcessTypeList = data.cmProcessReportList.sort((a, b) => a.cmRptTypeOrder - b.cmRptTypeOrder);
-    //                 }
-    //                 this.cmProcessReportTypeList = tempCmProcessTypeList;
-    //                 deferred.resolve();
-    //             }
-    //         });
-    //     } else {
-    //         deferred.resolve();
-    //     }
-
-    //     return deferred.promise;
-    // }
+    getReportTypeRelListForCurrentlySelectedCm() {
+        let selectedCmType = [];
+        selectedCmType.push(this.domain.cmData.cmType.type);
+        let reportTypeRelListForCurCm = this.cmTypeToCmProcessReportList
+            .filter(item => selectedCmType.includes(item.cmType))
+            .map(item => item.cmRptType);
+        return reportTypeRelListForCurCm;
+    }
 }
 
 export default ChangeManagementController;
