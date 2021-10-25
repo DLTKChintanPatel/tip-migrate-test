@@ -1,4 +1,4 @@
-// LINT_TAG 31B46DCB058DE9A5977F0EA6870C73572C0900BC703B108B7C4F84C35917703B
+// LINT_TAG D7BFBCAE02382F0241A39D0F13C98EB518229FD35A267A9F46BE0AC6CD856B41
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5762,13 +5762,6 @@ class AppController extends ComponentController {
                                         "isVisible":  this.userCanViewPage('MDfrmWarehouse953'),
                                         "parentName": "app.codemaintenance.warehouse",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmWarehouse953 ? this.userData.menuAccessMap.MDfrmWarehouse953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmWorkCenter953'),
-                                        "name":       lang.WORK_CENTER,
-                                        "url":        "app.codemaintenance.workcenter.workcenterquery",
-                                        "parentName": "app.codemaintenance.workcenter",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmWorkOrder953'),
