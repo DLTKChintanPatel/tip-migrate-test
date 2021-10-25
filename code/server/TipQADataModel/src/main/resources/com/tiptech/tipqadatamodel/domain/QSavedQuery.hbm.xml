@@ -78,6 +78,11 @@ Contributor(s):
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT"/>
     </property>
+    <property name="supervisedLoginId" type="string">
+      <column length="1" name="SUPERVISED_LOGIN_ID" not-null="true" default="'F'">
+        <comment>Supervised Login Id: Denotes whether the query has associated login ids.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
