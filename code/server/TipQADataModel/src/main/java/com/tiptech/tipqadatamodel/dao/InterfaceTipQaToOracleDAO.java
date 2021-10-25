@@ -3975,9 +3975,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             });
             
             for (GHostTrans gHostTransItemForCorrection : gHostTrans) {
-                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                    break;
-                }
                 if (!anyQtyHasNegativeValue(agentInfo, gHostTransItemForCorrection, logId, logs) && "R".equals(gHostTransItemForCorrection.getTranstat())) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             "Skipping process as Material Transaction and Oracle Transaction is not set correctly", logs);
@@ -4317,8 +4314,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
 //            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'RCV_LOTS_INTERFACE'");
             sql.append(" SELECT * FROM APPS.RCV_LOTS_INTERFACE WHERE ROWNUM=1");
-//            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
- //           List<Object[]> resultList = sqlQuery.list();
+            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            List<Object[]> resultList = sqlQuery.list();
 //            if(resultList.size() != 0) {
                 return true;
 //            }
@@ -4336,8 +4333,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
 //            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'RCV_SERIALS_INTERFACE'");
             sql.append(" SELECT * FROM APPS.RCV_SERIALS_INTERFACE WHERE ROWNUM=1");
- //           SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
- //           List<Object[]> resultList = sqlQuery.list();
+            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            List<Object[]> resultList = sqlQuery.list();
 //            if(resultList.size() != 0) {
                 return true;
 //            }
@@ -4356,8 +4353,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
 //            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'MTL_TRANSACTION_LOTS_INTERFACE'");
             sql.append(" SELECT * FROM APPS.MTL_TRANSACTION_LOTS_INTERFACE WHERE ROWNUM=1");
- //           SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
- //           List<Object[]> resultList = sqlQuery.list();
+            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            List<Object[]> resultList = sqlQuery.list();
 //            if(resultList.size() != 0) {
                 return true;
 //            }
@@ -4375,8 +4372,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
 //            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'MTL_SERIAL_NUMBERS_INTERFACE'");
             sql.append(" SELECT * FROM APPS.MTL_SERIAL_NUMBERS_INTERFACE WHERE ROWNUM=1");
- //           SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-//            List<Object[]> resultList = sqlQuery.list();
+            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            List<Object[]> resultList = sqlQuery.list();
 //            if(resultList.size() != 0) {
                 return true;
 //            }
