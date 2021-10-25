@@ -1,4 +1,4 @@
-// LINT_TAG 2868135828641AC788E6CE391B1EBAEEB3D68CC6553B9445E9201D4AB1536214
+// LINT_TAG 38C379EB3967AC0F3FC2F0929EC6BE6BEC67296B7E14E6472E229410CB6E9BC4
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -76,6 +76,7 @@ class RskTaskPlanController extends RiskManagementController {
         this.isScreenViewOnly = !this.gridCanEdit;
         this.isTaskPlanRestrictToClose = false;
         this.enableRskTaskPlanRecordsForCaOk = false;
+        this.assignToField = "assignTo";
 
         if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.rskRecord.rsksn) {
             this.lockRsk(this.rskRecord.rsksn);
@@ -136,6 +137,7 @@ class RskTaskPlanController extends RiskManagementController {
         };
         gridConfig.height = 400;
         gridConfig.wordWrapOption = true;
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e );
@@ -147,6 +149,7 @@ class RskTaskPlanController extends RiskManagementController {
                 }
             }
         };
+
         gridConfig.onEditorPreparing = ( e ) => {
             if (e.parentType == "dataRow") {
                 if (e.dataField == "risk") {
@@ -182,7 +185,10 @@ class RskTaskPlanController extends RiskManagementController {
                 }
             }
         };
+
         gridConfig.onEditingStart = ( e ) => {
+            $log.info( 'onEditingStart', e );
+
             if ( e.data ) {
                 // e.component.selectRows(e.key, false);
                 if (e.column.dataField == 'dateExtended' && !e.data.dateActionDue) {
@@ -194,29 +200,26 @@ class RskTaskPlanController extends RiskManagementController {
                 }
             }
         };
+
         gridConfig.onSelectionChanged = ( e ) => {
-            // $log.info( 'onSelectionChanged', e );
+            $log.info( 'onSelectionChanged', e );
             //On grid data update this event is getting fired with null selected data
             if ( e.selectedRowKeys.length > 0 ) {
                 let currentRow = e.component.getRowIndexByKey(e.selectedRowKeys[0]);
-                // console.log("Selection Changed: ", currentRow, self.selectedRskTaskPlanRowIndex);
                 if ( ( self.selectedRskTaskPlanRowIndex !== currentRow ) && ( currentRow != -1 ) ) {
                     self.selectedRskTaskPlanRowIndex = currentRow;
                     if (self.isModified) {
                         self.isModified = false;
                         e.component.saveEditData().then( () => {
                             self.saveTaskPlans().then( () => {
-                                // console.log("selecting from selectionChanged", self.selectedRskTaskPlanRowIndex);
                                 e.component.selectRowsByIndexes(currentRow);
-                                // self.updateViews();
                             });
                         } );
-                    } else {
-                        // self.updateViews();
                     }
                 }
             }
         };
+
         gridConfig.onRowRemoved = ( e ) => {
             // $log.info( 'onRowRemoved', e );
             gridSaveEditData( self.rskTaskPlanGridContainer );
@@ -237,42 +240,33 @@ class RskTaskPlanController extends RiskManagementController {
             e.component.selectRowsByIndexes(e.rowIndex);
         };
 
-        gridConfig.onRowUpdated = ( e ) =>{
-            // $log.info( 'onRowUpdated', e );
-            // let rowNeedsToBeUpdate = self.rskTaskPlanGridData.find(taskPlan == e.data);
-            // if (rowNeedsToBeUpdate) {
-            //     lodash.merge(rowNeedsToBeUpdate, e.data);
-            // }
-            // if (self.indexNeedsToBeSelectedAfterUpdate != -1) {
-            // console.log("selecting from Row Updated", self.selectedRskTaskPlanRowIndex);
-            // e.component.selectRowsByIndexes(self.indexNeedsToBeSelectedAfterUpdate);
-            // }
-            // self.indexNeedsToBeSelectedAfterUpdate = -1;
-            // self.isTaskPlanGridCellUpdating = false;
-        };
         gridConfig.onRowUpdating = ( e ) =>{
             // $log.info( 'onRowUpdating', e );
             self.isModified = true;
-            // self.isTaskPlanGridCellUpdating = true;
+            self.isTaskPlanGridCellUpdating = true;
             e.cancel = self.$q((resolve, reject) => {
-                if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
+                if ((e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo))
+                    || (e.newData.owner && (e.oldData.owner != e.newData.owner))) {
+                    let field = (e.newData.assignTo && e.oldData.assignTo != e.newData.assignTo) ? "assignTo" : "owner";
                     let params = {
-                        "loginId":      e.newData.assignTo,
+                        "loginId":      e.newData[field],
                         "businessUnit": self.userData.businessUnit
                     };
+
                     self.rskTaskPlanService.validateAssignToData( params ).then( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
                                 e.component.cancelEditData();
-                                self.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    this.timeout(() => {
-                                        this.focusCellByTaskPlan("assignTo", e.key);
-                                        reject(this.getVariMessage(data.message ? data.message : 'ENTER_VALID_LOGINID'));
-                                    });
+                                let msgKey = field == "assignTo" ?
+                                    "ENTER_VALID_LOGINID_OR_APPROVAL_GROUP" :
+                                    "THE_LOGIN_ID_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID";
+                                self.showMessageBox(msgKey, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                    self.focusCellByTaskPlan(field, e.key);
+                                    reject(self.getVariMessage(msgKey));
                                 });
                             } else {
                                 self.showMessageBox(data.message, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    reject(this.getVariMessage(data.message));
+                                    reject(self.getVariMessage(data.message));
                                 });
                             }
                         } else {
@@ -298,6 +292,17 @@ class RskTaskPlanController extends RiskManagementController {
         };
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
+    }
+
+    drillDownInfoForAssignTo(index, dataField) {
+        let datagrid = getGridInstance(this.rskTaskPlanGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            this.findFormLoaded.infoDrillDown = true;
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data[dataField], this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
     }
 
     getRskTaskPlanRecordsForCaGridConfig ( self ) {
@@ -609,6 +614,7 @@ class RskTaskPlanController extends RiskManagementController {
         if (rowIndex >= 0) {
             dataGrid.focus(dataGrid.getCellElement(rowIndex, field));
             dataGrid.editCell(rowIndex, field);
+            dataGrid.selectRowsByIndexes(rowIndex);
         }
     }
 
@@ -874,9 +880,10 @@ class RskTaskPlanController extends RiskManagementController {
         });
     }
 
-    openPersonApprovalGroupModal(index) {
+    openPersonApprovalGroupModal(index, field) {
         this.loginIdFindFormClickIndex = index;
         this.findFormLoaded.loginId = true;
+        this.assignToField = field;
         this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
         }, 0);
@@ -891,9 +898,9 @@ class RskTaskPlanController extends RiskManagementController {
             let index = this.rskTaskPlanGridData.findIndex(row => row.rskTaskPlanPk === key.rskTaskPlanPk);
             if (index > -1) {
                 if (rows[0].apprGrp || rows[0].description) {
-                    this.rskTaskPlanGridData[index].assignTo = rows[0].apprGrp;
+                    this.rskTaskPlanGridData[index][this.assignToField] = rows[0].apprGrp;
                 } else if (rows[0].loginId) {
-                    this.rskTaskPlanGridData[index].assignTo = rows[0].loginId;
+                    this.rskTaskPlanGridData[index][this.assignToField] = rows[0].loginId;
                 }
             }
         }
