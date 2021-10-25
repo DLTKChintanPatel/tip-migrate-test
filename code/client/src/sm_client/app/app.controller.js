@@ -6292,7 +6292,9 @@ class AppController extends ComponentController {
         }
         let activeMenuObj = {
             "activeMenus":          activeMenus,
-            "singleActiveMenupath": activeMenus == 1 ? singleActiveMenuPath : ""
+            "singleActiveMenupath": activeMenus == 1 ? singleActiveMenuPath : "",
+            "singleActiveMenuAccessType": activeMenus == 1 ? singleActiveMenuAccessType : "",
+            "singleActiveMenuModule": activeMenus == 1 ? singleActiveMenuModule : ""
         };
         return activeMenuObj;
     }
