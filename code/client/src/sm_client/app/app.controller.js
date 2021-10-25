@@ -2477,7 +2477,7 @@ class AppController extends ComponentController {
                                         "name":       lang.SERIALNUM_ASSIGNMENT,
                                         "url":        "app.serialassign",
                                         "parentName": "app.serialassign",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmGSerialAssign214 ? this.userData.menuAccessMap.SNfrmGSerialAssign214.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmGSerialAssignments5 ? this.userData.menuAccessMap.SNfrmGSerialAssignments5.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('SNfrmSnSessionVars5') && this.userData.businessUnitObj.buIsMasterBu == 'F',
