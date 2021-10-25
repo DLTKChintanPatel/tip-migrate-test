@@ -1,4 +1,4 @@
-// LINT_TAG F9019CDD1E09E8EC95512AA6A7C2046A2E9B10EF27E47FC4BAB93E96B5B645DD
+// LINT_TAG A22A17CE4278C7DA52D001FD7E5BF00B0B8FF4DDF2E3287BD56EF2777A862B07
 'use strict';
 
 import $log from 'hlog';
@@ -585,6 +585,27 @@ class RskTypeController extends ComponentController {
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_RSK_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
+
+        let riskImpactThresFields = [ "riskPriorityMedThres", "riskPriorityHighThres", "riskPriorityExtrThres" ];
+        let emptyRiskImpactThresField = null;
+
+        riskImpactThresFields.some(field => {
+            if (this.isNullOrEmptyString(emptyRiskImpactThresField)
+                && this.isNullOrEmptyZeroAsNotNull(params.rskType[field])) {
+                emptyRiskImpactThresField = field;
+                return true;
+            }
+            return false;
+        });
+
+        if (!this.isNullOrEmpty(emptyRiskImpactThresField)) {
+            this.messageDialogBoxService.show(this.getVariMessage("SET_NUMERIC_VALUE_FOR_RISK_IMPACT_THRESHOLD"),
+                this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+                this.doFocus(emptyRiskImpactThresField);
+            });
+            return false;
+        }
+
         if (params.rskType.scheduleAutomation == "A" && this.isNullOrEmpty(params.rskType.nextRunDate)) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SET_A_TIME_OF_DAY_TO_RUN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 if (!this.$state.current.name.includes('rsktypeactivation')) {
@@ -596,13 +617,8 @@ class RskTypeController extends ComponentController {
             });
             return false;
         }
-        return true;
-    }
 
-    doFocus(focusId) {
-        if (focusId) {
-            $('#' + focusId).focus();
-        }
+        return true;
     }
 
     prepareDataForUi(record) {
