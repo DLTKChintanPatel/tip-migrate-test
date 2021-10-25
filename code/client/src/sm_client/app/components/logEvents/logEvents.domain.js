@@ -1,4 +1,4 @@
-// LINT_TAG 8B087D6151542E316866F78244B0F2E870DF62B8A199058AE567C26BF6C1649F
+// LINT_TAG 2C1F4F27DF30AD0A1780C1E04CEA5054F8074AB99FD26B8756C20C4F7E70B491
 'use strict';
 import $log from 'hlog';
 
@@ -16,6 +16,12 @@ class LogEventsDomain {
         this.currentGridResults = [];
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = null;
+        this.originalLogEventGridData = [];
+        this.currentLogEventGridResults = [];
+        this.currentLogEventIndex = 0;
+        this.currentSelectedLogEvent = null;
+        this.recordMapSource = null;
+        this.logEventMapSource = null;
 
         this.allAttachmentBarSettings = [];
     }
