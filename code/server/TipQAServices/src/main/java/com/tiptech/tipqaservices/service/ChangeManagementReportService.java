@@ -1,4 +1,4 @@
-// LINT_TAG BBC4BD9CB434D56ACB9551D65C0E13F55F24A6E43633A29B13E4AD1502BD39
+// LINT_TAG 610D9FC23D49CB3CD6CBEC3E5446906580A2B57F21FD8E9456788F2057737B6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -250,6 +250,8 @@ public class ChangeManagementReportService extends BaseDAO {
         parameters.put("cmApprovalAttachments", approvalAttachments);
         parameters.put("cmClosureDataSource", cmClosureDataSource);
         parameters.put("cmActionHistoryDataSource", cmActionHistoryDataSource);
+        parameters.put("showApprovalSection", isEligibleToShowApproval(approvalRows, cmProcessReportType));
+        parameters.put("showClosureSection", isEligibleToShowClosure(cmProcessReportType));
 
         cmProcessReportTypeDataSource.add(cmProcessReportType);
         JRBeanCollectionDataSource cmProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(cmProcessReportTypeDataSource);
@@ -391,5 +393,13 @@ public class ChangeManagementReportService extends BaseDAO {
 
     private String getTextForCmReport(Long mtsn, String businessUnit, boolean shouldPrint) {
         return reportService.getTextForReport(mtsn, businessUnit, shouldPrint, "CM", "A");
+    }
+
+    private boolean isEligibleToShowApproval(List<CmAppr> approvalRows, CmProcessReport cmProcessReportType) {
+        return ("T".equals(cmProcessReportType.getShowApprovals()) && !approvalRows.isEmpty()) || "T".equals(cmProcessReportType.getShowBlankApproval());
+    }
+
+    private boolean isEligibleToShowClosure(CmProcessReport cmProcessReportType) {
+        return "T".equals(cmProcessReportType.getShowClosure()) || "T".equals(cmProcessReportType.getShowBlankClosure());
     }
 }

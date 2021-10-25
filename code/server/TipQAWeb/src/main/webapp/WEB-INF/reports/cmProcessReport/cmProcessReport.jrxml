@@ -30,6 +30,8 @@
 	<parameter name="identificationDataSegmentList" class="java.util.List"/>
 	<parameter name="attentionText" class="java.lang.String"/>
 	<parameter name="bodyLines" class="java.lang.String"/>
+	<parameter name="showApprovalSection" class="java.lang.Boolean"/>
+	<parameter name="showClosureSection" class="java.lang.Boolean"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -124,10 +126,10 @@
 			</subreport>
 		</band>
 		<band height="24">
-			<printWhenExpression><![CDATA[new Boolean("T".equals($F{showApprovals}))]]></printWhenExpression>
+			<printWhenExpression><![CDATA[$P{showApprovalSection} == true]]></printWhenExpression>
 			<subreport>
 				<reportElement positionType="Float" x="0" y="0" width="556" height="22" isRemoveLineWhenBlank="true" uuid="9c6975a4-b216-47aa-99a2-30034a4c25a4">
-					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showApprovals}))]]></printWhenExpression>
+					<printWhenExpression><![CDATA[$P{showApprovalSection} == true]]></printWhenExpression>
 				</reportElement>
 				<subreportParameter name="apqApprovalComments">
 					<subreportParameterExpression><![CDATA[$P{cmApprovalComments}]]></subreportParameterExpression>
@@ -141,11 +143,11 @@
 		</band>
 		<band height="20">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<printWhenExpression><![CDATA[new Boolean("T".equals($F{showClosure}))]]></printWhenExpression>
+			<printWhenExpression><![CDATA[$P{showClosureSection} == true]]></printWhenExpression>
 			<subreport>
 				<reportElement positionType="Float" x="0" y="0" width="555" height="20" isRemoveLineWhenBlank="true" uuid="c80d5c3a-08c9-4e84-abb1-46fd44c6be4e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showClosure}))]]></printWhenExpression>
+					<printWhenExpression><![CDATA[$P{showClosureSection} == true]]></printWhenExpression>
 				</reportElement>
 				<subreportParameter name="descriptionLabel1">
 					<subreportParameterExpression><![CDATA["Closure Comments"]]></subreportParameterExpression>
