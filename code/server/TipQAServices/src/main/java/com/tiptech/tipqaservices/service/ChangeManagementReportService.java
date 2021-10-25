@@ -1,4 +1,4 @@
-// LINT_TAG 235E09AECD2D41325768AAB789994B9798AD79FF0471B3D9B556FE45C7071459
+// LINT_TAG 36C0FC6D4571AE4A7A8994E033AF10D4F17C0C58C515F31693FFD18ECEFEDCDF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -204,7 +204,8 @@ public class ChangeManagementReportService extends BaseDAO {
         JRBeanCollectionDataSource cmIdentificationDataSource = new JRBeanCollectionDataSource(cmIdentificationData);
 
         //CM Processing Data
-        fillProcessingData(cmProcessingData, cmRecord, cmTypeHist.getCmTypePk(), "engineeringChangeRequest".equals(cmTypeHist.getCmStyle()), attachmentList);
+        fillProcessingData(cmProcessingData, cmRecord, cmTypeHist.getCmTypePk(),
+                EnumTypes.CM_TYPE_STYLE.ENGINEERING_CHANGE_REQUEST.getValue().equals(cmTypeHist.getCmStyle()), attachmentList);
         JRBeanCollectionDataSource cmProcessingDataSource = new JRBeanCollectionDataSource(cmProcessingData);
 
         //CM Approval
@@ -249,8 +250,6 @@ public class ChangeManagementReportService extends BaseDAO {
         parameters.put("createdBy", cmRecord.getCmInspector());
         parameters.put("status", reportService.getConvertedStatusForReport(cmRecord.getCmStatus()));
         parameters.put("businessUnit", cmRecord.getBusinessUnit());
-//        parameters.put("showApprovals");
-//        parameters.put("showClosure");
         parameters.put("headerDataSource", headerContents);
         parameters.put("cmIdentificationDataSource", cmIdentificationDataSource);
         parameters.put("cmProcessingDataSource", cmProcessingDataSource);

@@ -1,4 +1,4 @@
-// LINT_TAG 756246E836D813C9F233CF8A9F47A8C2A7195BD9C3105EE0B4DD8C279C36D4EF
+// LINT_TAG 7FC5A3D5EEF6B99A6A603BD955484AD94646980CE1CF8EBF736E4C948B1CFDEB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -410,7 +410,8 @@ public class ChangeManagementDAO extends BaseDAO{
         sql.append("    CORRECT.CA_STATUS, \n");
         sql.append("    CH_IDENTIFICATION.CH_STATUS, \n");
         sql.append("    CM_RECORD.CM_STATUS, \n");
-        sql.append("    NONCONFORM.NC_STATUS \n");
+        sql.append("    NONCONFORM.NC_STATUS, \n");
+        sql.append("    G_ITEM_MASTER.PART_DESC \n");
 
         sql.append("    FROM CM_ENG_CHNG_REQ_REL CHNG_REL \n");
 
@@ -418,6 +419,7 @@ public class ChangeManagementDAO extends BaseDAO{
         sql.append("    LEFT JOIN CORRECT ON (CORRECT.CANUMBER = CHNG_REL.CA_NUM AND CORRECT.BUSINESS_UNIT = CHNG_REL.BUSINESS_UNIT) \n");
         sql.append("    LEFT JOIN CH_IDENTIFICATION ON (CH_IDENTIFICATION.CHNUMBER = CHNG_REL.CH_NUM AND CH_IDENTIFICATION.BUSINESS_UNIT = CHNG_REL.BUSINESS_UNIT) \n");
         sql.append("    LEFT JOIN CM_RECORD ON (CM_RECORD.CMNUMBER = CHNG_REL.CM_NUM AND CM_RECORD.BUSINESS_UNIT = CHNG_REL.BUSINESS_UNIT) \n");
+        sql.append("    LEFT JOIN G_ITEM_MASTER ON (G_ITEM_MASTER.PART_NUMBER = CHNG_REL.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT = CHNG_REL.BUSINESS_UNIT) \n");
 
         sql.append("    WHERE CHNG_REL.CMSN = :cmsn \n");
         sql.append("    AND CHNG_REL.BUSINESS_UNIT = :businessUnit \n");
