@@ -2224,7 +2224,7 @@ class AppController extends ComponentController {
             if (getActiveMenuObj.activeMenus == 1 && getActiveMenuObj.singleActiveMenupath.includes("app") && !this.isGtMenu) {
                 angular.element('#favoritesMenu').modal('hide');
                 angular.element('#selectFavoriteModal').modal('hide');
-                this.$state.go(getActiveMenuObj.singleActiveMenupath);
+                this.$state.go(getActiveMenuObj.singleActiveMenupath, { "accessType": getActiveMenuObj.singleActiveMenuAccessType, "module" : getActiveMenuObj.singleActiveMenuModule});
             } else if (getActiveMenuObj.activeMenus == 0 && !this.isGtMenu) {
                 angular.element('#favoritesMenu').modal('hide');
                 angular.element('#selectFavoriteModal').modal('hide');
@@ -6277,6 +6277,8 @@ class AppController extends ComponentController {
     getActiveMenuObjForMegaMennPerModule(megaMenuItemObj) {
         let activeMenus = 0;
         let singleActiveMenuPath = "";
+        let singleActiveMenuAccessType = "";
+        let singleActiveMenuModule = "";
         if (megaMenuItemObj.megaMenu) {
             for (let i = 0; i < megaMenuItemObj.megaMenu.menuItem.length; i++) {
                 for (let j = 0; megaMenuItemObj.megaMenu.menuItem[i].ul && j < megaMenuItemObj.megaMenu.menuItem[i].ul.length; j++) {
@@ -6284,6 +6286,12 @@ class AppController extends ComponentController {
                         if (megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].isVisible) {
                             activeMenus++;
                             singleActiveMenuPath = megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].url;
+                            if(megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].accessType) {
+                                singleActiveMenuAccessType = megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].accessType;
+                            }
+                            if(megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].module) {
+                                singleActiveMenuModule =  megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].module;
+                            }
                         }
                     }
                 }
