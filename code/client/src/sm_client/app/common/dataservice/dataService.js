@@ -1,4 +1,4 @@
-// LINT_TAG EE2B0FCA6C3FDB2ADDD0333B89F31F7A6B0E7A0A4329C0BDE408F0AAFB0105A0
+// LINT_TAG 19C5CB29675B862EC58BD1B2321FD9872150908B020292898FB61FC74089DAEA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10875,6 +10875,10 @@ class DataService {
 
     reverseCmRecord(params) {
         return this.doPut('cm/reverseCmRecord', params);
+    }
+
+    getCmTypeToRptTypeRelList(params) {
+        return this.doPut('cm/getCmTypeToRptTypeRelList', params);
     }
 
     static factory($q, $http, restService) {
