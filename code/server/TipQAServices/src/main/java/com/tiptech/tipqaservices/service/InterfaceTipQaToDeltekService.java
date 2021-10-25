@@ -6,7 +6,7 @@ import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
 import com.tiptech.tipqadatamodel.dao.GHostTransDispDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
-import com.tiptech.tipqadatamodel.dao.InterfaceDeltekToTipQaDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDeltekViewsToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
@@ -99,7 +99,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     private RiTransactDAO riTransactDAO;
 
     @Autowired
-    private InterfaceDeltekToTipQaDAO interfaceDeltekToTipQaDAO;
+    private InterfaceDeltekViewsToTipQaDAO interfaceDeltekToTipQaDAO;
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;

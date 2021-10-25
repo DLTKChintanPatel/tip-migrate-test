@@ -1,4 +1,4 @@
-// LINT_TAG 9DE6E438A83EF5AB5FC6347DB34AB293DF7F58838441F4EA40099F9FBAA92B3D
+// LINT_TAG 12B98DF6D63F713C7B0FFC527C01A1694A6959EC7961628AD2D90C022A057317
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
-import com.tiptech.tipqadatamodel.dao.InterfaceDeltekToTipQaDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDeltekViewsToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.StgAltItemDAO;
 import com.tiptech.tipqadatamodel.dao.StgAslDAO;
@@ -49,7 +49,6 @@ import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgClauseCode;
-import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
@@ -83,6 +82,7 @@ import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
+import com.tiptech.tipqaservices.util.DeltekServiceFactory;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -108,11 +108,11 @@ import static java.util.Objects.isNull;
 /**
  * @author muntasir
  */
-@Repository(value = "InterfaceDeltekToTipQaService")
+@Repository(value = "InterfaceDeltekViewsToTipQaService")
 @Scope("singleton")
-public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
+public class InterfaceDeltekViewsToTipQaService extends InterfaceDeltekService {
 
-    final static Logger logger = LogManager.getLogger(InterfaceDeltekToTipQaDAO.class);
+    final static Logger logger = LogManager.getLogger(InterfaceDeltekViewsToTipQaService.class);
 
     @Autowired
     private StgRoutingDAO stgRoutingDAO;
@@ -194,7 +194,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     private StgPersonnelBumDAO stgPersonnelBumDAO;
 
     @Autowired
-    private InterfaceDeltekToTipQaDAO interfaceDeltekToTipQaDAO;
+    private InterfaceDeltekViewsToTipQaDAO interfaceDeltekToTipQaDAO;
 
     @Autowired
     private StgAltItemDAO stgAltItemDAO;

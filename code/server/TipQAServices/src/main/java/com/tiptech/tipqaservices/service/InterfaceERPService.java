@@ -1,4 +1,4 @@
-// LINT_TAG 526A8B42C69AF1EF57B68FD0479F6BCD7A8F392FE51BEE00659395091BEB090A
+// LINT_TAG 94FF41B48DCE2CA70D131C3178AC3A413CB94B89A895037E6AE4D40302ACD350
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.DeltekRestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -156,8 +157,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         int reConnectTry = 0;
         boolean canOpen = false;
         while (reConnectTry < 3) {
-            if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue()) ||
-                    agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOSAP.getValue())) {
+            if(com.tiptech.tipqadatamodel.util.AgentUtil.isAgentUsingRestService(agentInfo.getMrpType(), agentInfo.getMrpVersion())) {
                 canOpen = checkRestConnection(agentInfo);
             } else {
                 canOpen = checkDbConnection(agentInfo);
@@ -182,6 +182,44 @@ public class InterfaceERPService extends BaseBackgroundService {
         if(interfaceProfile == null) {
             return false;
         }
+        boolean response = false;
+        switch (agentInfo.getMrpType()) {
+            case "SAP":
+                response = checkRestConnectionForSAP(agentInfo, interfaceProfile);
+                break;
+            case "DELTEK":
+                response = checkRestConnectionForDeltek(agentInfo, interfaceProfile);
+                break;
+            default:
+                break;
+
+        }
+        return response;
+    }
+
+    private Boolean checkRestConnectionForDeltek(AgentInfoDTO agentInfo, InterfaceProfileToBuDTO interfaceProfile) throws Exception {
+        DeltekRestConnectionRequestDTO restConnectionRequestDTO = new DeltekRestConnectionRequestDTO();
+        restConnectionRequestDTO.setUsername(interfaceProfile.getSchemaName());
+        restConnectionRequestDTO.setPassword(interfaceProfile.getSchemaPassword());
+        restConnectionRequestDTO.setWebServiceUrl(interfaceProfile.getDbConnUrl());
+        JsonNode erpProperties = JsonHelper.stringToJSON(interfaceProfile.getErpPropertiesString());
+        if(!erpProperties.isNull()) {
+            restConnectionRequestDTO.setAuthorizationType(erpProperties.has("authorizationType") ?  erpProperties.get("authorizationType").asText() : null);
+            restConnectionRequestDTO.setSessionTokenRequestUrl(erpProperties.has("sessionTokenRequestUrl") ? erpProperties.get("sessionTokenRequestUrl").asText() : null);
+            restConnectionRequestDTO.setSamlTokenRequestUrl(erpProperties.has("samlTokenRequestUrl") ?  erpProperties.get("samlTokenRequestUrl").asText() : null);
+            restConnectionRequestDTO.setRedirectUrl( erpProperties.has("redirectUrl") ? erpProperties.get("redirectUrl").asText() : null);
+        }
+        BaseDTO response = interfaceService.testRestConnection(restConnectionRequestDTO);
+        if(!"Connection Success!".equals(response.getMessage())) {
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    "Can not connect to host :" + response.getMessage()+"\n Trying To Reconnect ");
+            return false;
+        }
+        return true;
+    }
+
+    private boolean checkRestConnectionForSAP(AgentInfoDTO agentInfo, InterfaceProfileToBuDTO interfaceProfile) throws Exception {
+
         RestConnectionRequestDTO restConnectionRequestDTO = new RestConnectionRequestDTO();
         restConnectionRequestDTO.setUsername(interfaceProfile.getSchemaName());
         restConnectionRequestDTO.setPassword(interfaceProfile.getSchemaPassword());

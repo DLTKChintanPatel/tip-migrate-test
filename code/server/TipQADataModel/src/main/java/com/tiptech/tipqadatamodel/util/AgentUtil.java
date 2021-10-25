@@ -1,4 +1,4 @@
-// LINT_TAG C603403157568500B81FD546EEF9C7280A45D2F206B57B7E2D46D4D46B6D5AC8
+// LINT_TAG C9FCAF0656C57E645C9F2655A1F8FF0AEAD26F568CA4A3CBD67C46B9D6DB881B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
-import java.io.PrintWriter;
-import java.io.StringWriter;
 import org.hibernate.SQLQuery;
 
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -134,5 +134,10 @@ public class AgentUtil {
         e.printStackTrace(new PrintWriter(errors));
         stackTraceMessage = errors.toString();
         return stackTraceMessage;
+    }
+
+    public static boolean isAgentUsingRestService(String mrpType, String mrpVersion) {
+        return mrpType.equals(EnumTypes.MRP_TYPE.SAP.getValue()) ||
+                (mrpType.equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && mrpVersion.startsWith("V8"));
     }
 }
