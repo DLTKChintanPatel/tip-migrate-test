@@ -1,4 +1,4 @@
-// LINT_TAG 2A02B51BA2075993C35B03668577C4A191D45327ADAD1D278AA30971FC900158
+// LINT_TAG 6B0442E7CFDE1F51ABA90EADE198438D23E2353D5C72FE27419F05584849B1C0
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -9,6 +9,7 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
 import { openDefectCodeFindForm } from '../../common/defectCodeFindForm/defectCodeFindForm.controller';
 import { openCorrectiveActionFindForm } from "../../common/correctiveActionFindForm/correctiveActionFindForm.controller";
+import lodash from 'lodash';
 
 class ChEvaluationController extends ComplaintHandlingController {
     constructor ( chEvaluationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain, messageDialogBoxService, notificationService ) {
@@ -61,6 +62,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
+            this.setLanguageFromUiConfiguration();
         }
         this.creatingCH = false;
         this.caChanged = new Set();
@@ -170,6 +172,17 @@ class ChEvaluationController extends ComplaintHandlingController {
                 angular.element( '#warningMessChDiscrep' ).modal( 'show' );
             }
         });
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     loadData ( self ) {
@@ -621,6 +634,19 @@ class ChEvaluationController extends ComplaintHandlingController {
             this.disableValidationIcons(this.generalView);
             this.disableValidationIcons(this.standardView);
             this.disableValidationIcons(this.commentView);
+        }
+
+        if (this.isFromChUIConfig && this.chTypeDomain) {
+            [ ...this.generalView,
+                ...this.standardView,
+                ...this.commentView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "chTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG F877E41CAAA69DD22DCE07CE7F1AA90B47DD3E626B0E6CE70E1A5774F7F198E9
+// LINT_TAG 8536269CC007C7A3D8AE01E3A9A763B8F1AF2199C61FF86C0B01E72F902AF8DD
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,6 +11,7 @@ import chTypeUiConfigCauseCorrectiveAction from './chTypeUiConfigCauseCorrective
 import chTypeUiConfigClosure from './chTypeUiConfigClosure/chTypeUiConfigClosure';
 import template from './chTypeUiConfig.html!text';
 import controller from '../chTypeState.controller';
+import languageOptions from "../../../../../common/languageOptions/languageOptions";
 
 let chTypeUiConfigComponent = function() {
     return {
@@ -30,7 +31,8 @@ let chTypeUiConfig = angular.module('chTypeUiConfig', [
     chTypeUiConfigEvaluation.name,
     chTypeUiConfigProductComplaint.name,
     chTypeUiConfigCauseCorrectiveAction.name,
-    chTypeUiConfigClosure.name
+    chTypeUiConfigClosure.name,
+    languageOptions.name
 ])
     .config(($stateProvider, $urlRouterProvider ) => {
         $urlRouterProvider.otherwise('/');
