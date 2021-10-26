@@ -1,4 +1,4 @@
-// LINT_TAG 4B73AE329714AAC033287AC111834F944F5F95EEF7652001271462EEFFB0B97F
+// LINT_TAG D14D2586E8CFEED82C03DF657F4581BB7DA2B04461A683B740B72B1FCC35A291
 'use strict';
 import $log from 'hlog';
 import ComponentsController from '../components.controller';
@@ -79,14 +79,6 @@ class LogEventsController extends ComponentsController {
             } else {
                 this.springlogout();
             }
-        });
-
-        $('#eventDetails').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });
-        $('#eventDetails').find('.modal-dialog').draggable({ "handle": '.modal-header' });
-        $('#eventDetails').on('show.bs.modal', function () {
-            $(this).find('.modal-body').css({
-                'max-height': '100%'
-            });
         });
 
         $('#eventTypeModal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
@@ -466,10 +458,10 @@ class LogEventsController extends ComponentsController {
     }
 
     loadIntervalControl () {
-        if (this.domain.currentSelectedRecord && this.currentSelectedRecord.partNumber && this.currentSelectedRecord.businessUnit) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partNumber && this.domain.currentSelectedRecord.businessUnit) {
             let params = {
-                "businessUnit": this.currentSelectedRecord.businessUnit,
-                "partNumber":   this.currentSelectedRecord.partNumber
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                "partNumber":   this.domain.currentSelectedRecord.partNumber
             };
             this.dataService.getIntervalControl(params).then(result => result.data).then(data => {
                 if (data.message) {

@@ -1,4 +1,4 @@
-// LINT_TAG 66D1E5089BECF04FA9E7739F4053EA42A2A6C2A66F2A6557EE435AEF4727EB5B
+// LINT_TAG A77F5A1F780F03A041728C2AFB3A1A0349CB5C5E987F9A768C31CD8FBE2B1F85
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -31,14 +31,6 @@ class TcManageIndentureEventHistoryController extends TcManageIndentureControlle
         });
         $scope.$on( 'tcManageIndentureRowChange', () => {
             this.selectedRow = this.convertRow(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
-        });
-
-        $('#eventDetails').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });
-        $('#eventDetails').find('.modal-dialog').draggable({ "handle": '.modal-header' });
-        $('#eventDetails').on('show.bs.modal', function () {
-            $(this).find('.modal-body').css({
-                'max-height': '100%'
-            });
         });
 
         $('#eventTypeModal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });

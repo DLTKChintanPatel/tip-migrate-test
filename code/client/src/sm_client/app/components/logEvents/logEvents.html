@@ -4,34 +4,28 @@
             <div class="row">
                 <div class="col-md-4 col-sm-4">
                     <div class="row">
-                        <div class="col-md-12 col-sm-12"></div>
-                            <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.partNumber" readonly name="none">
-                            </div>
+                        <div class="col-md-12 col-sm-12">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                            <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.partNumber" readonly name="none">
                         </div>
                     </div>
                     <div class="row" ng-if="vm.domain.currentSelectedRecord && vm.domain.currentSelectedRecord.partDesc">
                         <div class="col-md-12 col-sm-12">
-                            <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.domain.currentSelectedRecord.partDesc}}">{{vm.domain.currentSelectedRecord.partDesc}}</label>
-                            </div>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.domain.currentSelectedRecord.partDesc}}">{{vm.domain.currentSelectedRecord.partDesc}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
-                            <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.serialNumber" readonly name="none">
-                            </div>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}</label>
+                            <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.serialNumber" readonly name="none">
                         </div>
                     </div>
                 </div>
                 <div class="col-md-5 col-sm-5" ng-if="vm.domain.currentSelectedRecord">
                     <div class="row">
                         <div class="col-sm-12">
-                            <input type="checkbox" ng-model="vm.domain.currentSelectedRecord.intervalControlledItem" readonly ng-true-value="'T'" ng-false-value="'F'" ng-click="vm.element.ngClickEvent()" ng-attr-title="{{vm.vari[0].INTERVAL_CONTROLLED_ITEM}}">
-    						<label>{{vm.lang.INTERVAL_CONTROLLED_ITEM}}</label>
+                            <input type="checkbox" ng-model="vm.domain.currentSelectedRecord.intervalControlledItem" ng-disabled="true" readonly ng-true-value="'T'" ng-false-value="'F'" ng-attr-title="{{vm.vari[0].INTERVAL_CONTROLLED_ITEM}}">
+    						<label>{{vm.vari[0].INTERVAL_CONTROLLED_ITEM}}</label>
                         </div>
                     </div>
                     <div class="row">
@@ -54,26 +48,26 @@
                 <div class="col-md-3 col-sm-3" ng-if="vm.domain.currentSelectedRecord">
                     <div class="row">
                         <div class="col-sm-12">
-    						<label>{{vm.lang.CURRENT_INTERVAL_HOURS}}</label>
-                            <input type="text" ng-model="vm.domain.currentSelectedRecord.currentIntervalHours" readonly ng-attr-title="{{vm.vari[0].CURRENT_INTERVAL_HOURS}}">
+    						<label>{{vm.vari[0].CURRENT_INTERVAL_HOURS}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.currentIntervalHours" readonly ng-attr-title="{{vm.vari[0].CURRENT_INTERVAL_HOURS}}">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-    						<label>{{vm.lang.TOTAL_INTERVAL_HOURS}}</label>
-                            <input type="text" ng-model="vm.domain.currentSelectedRecord.totalIntervalHours" readonly ng-attr-title="{{vm.vari[0].TOTAL_INTERVAL_HOURS}}">
+    						<label>{{vm.vari[0].TOTAL_INTERVAL_HOURS}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.totalIntervalHours" readonly ng-attr-title="{{vm.vari[0].TOTAL_INTERVAL_HOURS}}">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-    						<label>{{vm.lang.CURRENT_INTERVAL_USE}}</label>
-                            <input type="text" ng-model="vm.domain.currentSelectedRecord.currentIntervalUse" readonly ng-attr-title="{{vm.vari[0].CURRENT_INTERVAL_USE}}">
+    						<label>{{vm.vari[0].CURRENT_INTERVAL_USE}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.currentIntervalUse" readonly ng-attr-title="{{vm.vari[0].CURRENT_INTERVAL_USE}}">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-    						<label>{{vm.lang.TOTAL_INTERVAL_USE}}</label>
-                            <input type="text" ng-model="vm.domain.currentSelectedRecord.totalIntervalUse" readonly ng-attr-title="{{vm.vari[0].TOTAL_INTERVAL_USE}}">
+    						<label>{{vm.vari[0].TOTAL_INTERVAL_USE}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.totalIntervalUse" readonly ng-attr-title="{{vm.vari[0].TOTAL_INTERVAL_USE}}">
                         </div>
                     </div>
                 </div>
