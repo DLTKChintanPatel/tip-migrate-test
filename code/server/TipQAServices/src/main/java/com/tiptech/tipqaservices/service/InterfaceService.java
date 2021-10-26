@@ -1,4 +1,4 @@
-// LINT_TAG A3D13B41FCEEF1E729CFBAC2EA6CE95056C19A54516711BA3A39980B88DC9717
+// LINT_TAG 953A13FE7E76FC70B023230125F3068C838262CAC949D223135F66CED1051ECD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,6 +98,7 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentMaintenanceGridDataQueryDTO;
+import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentTEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentTRIRoutingsOptions;
@@ -3356,6 +3357,21 @@ public class InterfaceService {
         } catch (Throwable ex) {
             logger.error(ex.getMessage(), ex);
             response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    public BaseDTO forceStopAgent(AgentProcessRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
+                request.getMrpType(), request.getAgentType(), request.getInterfaceType());
+        GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
+        if(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) ||
+                EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue().equals(status.getAgentStatus())) {
+            com.tiptech.tipqadatamodel.util.AgentUtil.forceStopAgent(agentInfo);
+            response.setMessage("AGENT_WILL_STOP_AFTER_CURRENT_RECORD");
+        } else {
+            response.setMessage("AGENT_ALREADY_STOPPED");
         }
         return response;
     }

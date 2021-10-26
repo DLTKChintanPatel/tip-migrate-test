@@ -10,6 +10,9 @@
           <param name="sequence">SN_LOG_EVENT_SEQ</param>
       </generator>
     </id>
+    <property name="uuid" type="string">
+      <column length="36" name="UUID" not-null="true"/>
+    </property>
     <property name="partNumber" type="string">
       <column length="50" name="PART_NUMBER" not-null="true"/>
     </property>
@@ -23,7 +26,7 @@
       <column length="50" name="EVENT_TYPE" not-null="true"/>
     </property>
     <property name="eventRevision" type="long">
-      <column name="INTERVAL_ITEM_HOURS" precision="10" scale="0" not-null="true"/>
+      <column name="EVENT_REVISION" precision="10" scale="0" not-null="true"/>
     </property>
     <property name="eventDate" type="timestamp">
       <column length="7" name="EVENT_DATE" not-null="true">

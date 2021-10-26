@@ -1,4 +1,4 @@
-// LINT_TAG F46DE7658987009DDA624646811F572C817B16002E020A13DE04B3F4088B4668
+// LINT_TAG EEBEE5E15EF13E73CA9C33A4781E774664B26FBE58891889F3162BE93B70209D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -357,7 +357,7 @@ public class CustomElementDAO extends BaseDAO {
         List<SnCustomData> response = session.createQuery(criteria).list();
         return response;
     }
-    
+
      public List<SnCustomData> getSnCustomElementsData(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName, String rStatus) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +

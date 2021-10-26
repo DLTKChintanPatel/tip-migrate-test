@@ -1,4 +1,4 @@
-// LINT_TAG CF9A5FD557A05176F2A5BA9D39C16C019FDE4ABEC158841F2BB4EB348CB946DA
+// LINT_TAG 75A1C4CE6890BF9A153CF012A00D17A337C1B0A936A69D47281BEDF711C2B591
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.CmChangeDispositionDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
@@ -107,6 +108,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeWorkOrderPriorityDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnEventDAO;
+import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
@@ -171,6 +173,8 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GFindingCodes;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GItemMasterIntControl;
 import com.tiptech.tipqadatamodel.domain.GItemMasterRelSegment;
 import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
@@ -200,6 +204,7 @@ import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
+import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
@@ -260,9 +265,14 @@ import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentRes
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
+import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SnEvent;
 import com.tiptech.tipqadatamodel.domain.SnEventPartNumberRel;
 import com.tiptech.tipqadatamodel.domain.SnEventSegmentRel;
+import com.tiptech.tipqadatamodel.domain.SnLogEvent;
+import com.tiptech.tipqadatamodel.domain.SnLogEventSummary;
+import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryDTO;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.dto.ActionCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ActionCodeListRequestDTO;
@@ -483,6 +493,7 @@ import com.tiptech.tipqadatamodel.dto.SfeWorkOrderPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeWorkOrderPriorityListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SfeWorkOrderPriorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeWorkOrderPriorityUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnLogEventDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateRequestDTO;
@@ -499,6 +510,7 @@ import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WarehouseItemRelationDTO;
 import com.tiptech.tipqadatamodel.dto.WarehouseMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
@@ -547,6 +559,10 @@ import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CountryCodeQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.CreateLogEventRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateLogEventStateDTO;
+import com.tiptech.tipqaservices.dto.CustomElementSaveRequestDto;
+import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomerTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomerTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomerTypeUpdateRequestDTO;
@@ -663,6 +679,14 @@ import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtVendUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GtVendUseResponseListDTO;
 import com.tiptech.tipqaservices.dto.IPInspectResultCSVGenerateRequestDTO;
+import com.tiptech.tipqaservices.dto.LogEventListRequestDTO;
+import com.tiptech.tipqaservices.dto.LogEventListResponseDTO;
+import com.tiptech.tipqaservices.dto.LogEventSummaryListRequestDTO;
+import com.tiptech.tipqaservices.dto.LogEventSummaryListResponseDTO;
+import com.tiptech.tipqaservices.dto.LogEventSummaryUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.LogEventSummaryUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.LogEventUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.LogEventUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateRequestDTO;
@@ -691,6 +715,8 @@ import com.tiptech.tipqaservices.dto.SaveLabelDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateEventPartNumberRelRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateEventSegmentRelRequestDTO;
+import com.tiptech.tipqaservices.dto.SnCustomElementDataDTO;
+import com.tiptech.tipqaservices.dto.SnLogEventWithSegmentsDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeUpdateRequestDTO;
@@ -698,10 +724,13 @@ import com.tiptech.tipqaservices.dto.SourceCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.collections.map.MultiKeyMap;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -729,6 +758,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -773,7 +803,7 @@ public class CommonCodeMaintService {
 
     @Autowired
     private ProjectDAO projectDAO;
-    
+
     @Autowired
     private CmChangeDispositionDAO cmChangeDispositionDAO;
 
@@ -839,10 +869,10 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GComplaintCodeDAO gComplaintCodeDAO;
-    
+
     @Autowired
     private CmChangeClassificationDAO cmChangeClassificationDAO;
-    
+
     @Autowired
     private CmChangePriorityDAO cmChangePriorityDAO;
 
@@ -1114,12 +1144,24 @@ public class CommonCodeMaintService {
 
     @Autowired
     private CaTypeDAO caTypeDao;
-    
+
     @Autowired
     private UtilService utilService;
 
     @Autowired
     private SnEventDAO snEventDAO;
+
+    @Autowired
+    private TraceableConfigurationListService traceableConfigurationListService;
+
+    @Autowired
+    private SnUpperLevelDAO snUpperLevelDAO;
+
+    @Autowired
+    private CustomElementDAO customElementDAO;
+
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -1226,9 +1268,58 @@ public class CommonCodeMaintService {
         return response;
     }
 
+    public LogEventSummaryListResponseDTO getLogEventSummaryList(LogEventSummaryListRequestDTO request) {
+        LogEventSummaryListResponseDTO response = new LogEventSummaryListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setSummaryList(snEventDAO.getLogEventSummaries(
+                request.getPartNumber(),
+                request.getSerialNumber(),
+                request.getWorkOrder(),
+                request.getEventType(),
+                request.getBusinessUnit(),
+                businessUnits,
+                request.getrStatus()));
+        return response;
+    }
+
+    public LogEventListResponseDTO getLogEventList(LogEventListRequestDTO request) {
+        LogEventListResponseDTO response = new LogEventListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setLogEventList(snEventDAO.getLogEvents(
+                request.getPartNumber(),
+                request.getSerialNumber(),
+                request.getWorkOrder(),
+                request.getEventType(),
+                request.getBusinessUnit(),
+                businessUnits,
+                request.getrStatus()));
+        List<SnLogEventWithSegmentsDTO> logEventWithSegmentsList = new ArrayList<>();
+        Map<Long, GUiElements> gUiElementMap = new HashMap<>();
+        for(SnLogEventDTO logEvent : response.getLogEventList()) {
+            List<SnCustomData> customDataElements =
+                    customElementDAO.getSnCustomElementsDataAll(
+                            logEvent.getSnLogEventPk(), 0, null, logEvent.getBusinessUnit(), "logEvents", "A");
+            for(SnCustomData customDataElement : customDataElements) {
+                if(!gUiElementMap.containsKey(customDataElement.getElementId())) {
+                    GUiElements element = customElementDAO.getUiElementByElementId(customDataElement.getElementId());
+                    if(!isNull(element)) {
+                        gUiElementMap.put(customDataElement.getElementId(), element);
+                    }
+                }
+            }
+            SnLogEventWithSegmentsDTO logEventWithSegments = new SnLogEventWithSegmentsDTO();
+            logEventWithSegments.setLogEvent(logEvent);
+            logEventWithSegments.setCustomDataSegments(customDataElements);
+            logEventWithSegmentsList.add(logEventWithSegments);
+        }
+        response.setLogEventWithSegmentsList(logEventWithSegmentsList);
+        response.setgUiElementsList(new ArrayList<>(gUiElementMap.values()));
+        return response;
+    }
+
     public EventListResponseDTO getEventList(EventListRequestDTO request) throws Exception {
         EventListResponseDTO response = new EventListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setEventList(snEventDAO.getEventList(request.getEventType(), request.getDescription(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -1250,6 +1341,333 @@ public class CommonCodeMaintService {
     public EventAuditAtRevisionResponseDTO getEventAuditAtRevision(EventAuditAtRevisionRequestDTO request) throws Exception {
         EventAuditAtRevisionResponseDTO response = new EventAuditAtRevisionResponseDTO();
         response.setEventAudit(snEventDAO.getEventAuditAtRevision(request.getEventType(), request.getBusinessUnit(), request.getRevision()));
+        return response;
+    }
+
+    public BaseDTO createLogEvent(CreateLogEventRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        SnLogEvent createLogEvent = request.getLogEvent();
+        createLogEvent.setUuid(UUID.randomUUID().toString());
+        if(isNullorEmpty(createLogEvent.getPartNumber()) || isNullorEmpty(createLogEvent.getSerialNumber())) {
+            response.setMessage("PLEASE_FILL_IN_ALL_REQUIRED_FIELDS");
+            return response;
+        }
+        List<String> singleBusinessUnit = new ArrayList<>();
+        singleBusinessUnit.add(createLogEvent.getBusinessUnit());
+        if(isNull(itemDAO.getItemMaster(createLogEvent.getPartNumber(), singleBusinessUnit))) {
+           response.setMessage("INVALID_TC_PN");
+           return response;
+        }
+        if(!isNullorEmpty(createLogEvent.getWorkOrder()) && isNull(workOrderDAO.getGWorkOrder(createLogEvent.getWorkOrder(), createLogEvent.getBusinessUnit()))) {
+            response.setMessage("INVALID_WO_VALUE");
+            return response;
+        }
+        List<String> businessUnits = businessUnitDAO.getBusinessUnitList(createLogEvent.getBusinessUnit());
+        SnEvent event = snEventDAO.getEvent(createLogEvent.getEventType(), null, businessUnits);
+        if (isNull(event)) {
+            response.setMessage("EVENT_NOT_FOUND");
+            return response;
+        }
+        List<SnUpperLevel> upperLevels = snUpperLevelDAO.getSnUpperLevelByTraceability(
+                null, null, null, null, null, null,
+                null, createLogEvent.getBusinessUnit(), createLogEvent.getPartNumber(), createLogEvent.getSerialNumber());
+        List<CreateLogEventStateDTO> items = new ArrayList<>();
+        if (upperLevels.size() > 0) {
+            TraceableIndenturedViewRequestDTO viewRequest = new TraceableIndenturedViewRequestDTO();
+            viewRequest.setUlsn(upperLevels.get(0).getUlsn());
+            viewRequest.setBusinessUnit(upperLevels.get(0).getBusinessUnit());
+            TraceableIndenturedViewResponseDTO viewResponse = traceableConfigurationListService.getTraceableIndenturedView(viewRequest, upperLevels.get(0));
+            if (!isNull(viewResponse)) {
+                items = viewResponse.getTraceableIndenturedTreeView().stream().map(node ->
+                                new CreateLogEventStateDTO(node.getPartNumber(), node.getSerialNumber(), node.getBusinessUnit()))
+                        .collect(Collectors.toList());
+            }
+        }
+        if (items.isEmpty()) {
+            items.add(new CreateLogEventStateDTO(
+                    createLogEvent.getPartNumber(), createLogEvent.getSerialNumber(), createLogEvent.getBusinessUnit()));
+        }
+        if (!"T".equals(event.getCascadeEvent())) {
+            List<SnEventPartNumberRel> partNumberRelList =
+                    snEventDAO.getActualEventPartNumberRelList(createLogEvent.getBusinessUnit(), createLogEvent.getEventType(),
+                            "A", createLogEvent.getEventRevision());
+            List<CreateLogEventStateDTO> filteredItems = new ArrayList<>();
+            for (CreateLogEventStateDTO item : items) {
+                for (SnEventPartNumberRel partNumberRel : partNumberRelList) {
+                    if (item.getPartNumber().equals(partNumberRel.getPartNumber())
+                            && item.getBusinessUnit().equals(partNumberRel.getOrigBusinessUnit())) {
+                        filteredItems.add(item);
+                        break;
+                    }
+                }
+            }
+            items = filteredItems;
+        }
+        Map<Pair<String, String>, List<GUiElements>> relatedSegmentMap = new HashMap<>();
+        Map<Pair<String, String>, String> intervalControlledMap = new HashMap<>();
+        Map<Pair<String, String>, List<GItemMasterIntControl>> intervalControlMap = new HashMap<>();
+        for (CreateLogEventStateDTO item : items) {
+            Pair<String, String> key = new ImmutablePair<>(item.getPartNumber(), item.getBusinessUnit());
+            if (!relatedSegmentMap.containsKey(key)) {
+                List<GItemMasterRelSegment> relatedSegmentsForItemMaster = itemDAO.getActualRelatedSegmentList(item.getBusinessUnit(), item.getPartNumber(), "A");
+                List<GUiElements> elements = new ArrayList<>();
+                for (GItemMasterRelSegment relatedSegment : relatedSegmentsForItemMaster) {
+                    GUiElements element = customElementDAO.getUiElementByElementId(relatedSegment.getElementId());
+                    if (!isNull(element)) {
+                        elements.add(element);
+                    }
+                }
+                relatedSegmentMap.put(key, elements);
+            }
+            List<String> itemBusinessUnits = new ArrayList<>();
+            itemBusinessUnits.add(item.getBusinessUnit());
+            if (!intervalControlledMap.containsKey(key)) {
+                GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(item.getPartNumber(), itemBusinessUnits);
+                if (!isNull(gItemMasterExt)) {
+                    intervalControlledMap.put(key, gItemMasterExt.getIntervalControlledItem());
+                }
+            }
+            if (!intervalControlMap.containsKey(key)) {
+                List<GItemMasterIntControl> intervalControl = itemDAO.getIntervalControl(item.getPartNumber(), item.getBusinessUnit());
+                if (!isNull(intervalControl) && !intervalControl.isEmpty()) {
+                    intervalControlMap.put(key, intervalControl);
+                } else {
+                    intervalControlMap.put(key, new ArrayList<>());
+                }
+            }
+        }
+        for (CreateLogEventStateDTO item : items) {
+            Pair<String, String> key = new ImmutablePair<>(item.getPartNumber(), item.getBusinessUnit());
+            List<GUiElements> relatedSegments = relatedSegmentMap.get(key);
+            String intervalControlled = intervalControlledMap.get(key);
+            List<GItemMasterIntControl> intervalControl = intervalControlMap.get(key);
+            BaseDTO createResponse = actuallyCreateLogEvent(
+                    request, item, event, createLogEvent, relatedSegments, intervalControlled, intervalControl);
+            if(!isNullorEmpty(createResponse.getMessage())) {
+                response.setMessage(createResponse.getMessage());
+                return response;
+            }
+        }
+        return response;
+    }
+
+    private BaseDTO actuallyCreateLogEvent(CreateLogEventRequestDTO request, CreateLogEventStateDTO item, SnEvent event,
+                                           SnLogEvent createLogEvent, List<GUiElements> relatedSegments,
+                                           String intervalControlled, List<GItemMasterIntControl> intervalControl) throws Exception {
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(item.getBusinessUnit());
+        List<SnLogEventDTO> oldLogEvents = snEventDAO.getLogEvents(item.getPartNumber(), item.getSerialNumber(), null, null, item.getBusinessUnit(), businessUnits, "A");
+        if(!oldLogEvents.isEmpty()) {
+            SnLogEvent oldLogEvent = new SnLogEvent();
+            oldLogEvents.sort((a, b) -> a.getSnLogEventPk() < b.getSnLogEventPk() ? -1 : 1);
+            copyProperties(oldLogEvents.get(0), oldLogEvent);
+            item.setOldLogEvent(oldLogEvent);
+        }
+        LogEventSummaryUpdateRequestDTO summaryRequest = new LogEventSummaryUpdateRequestDTO();
+        copyProperties(event, summaryRequest, new String[] { "businessUnit" });
+        copyProperties(createLogEvent, summaryRequest, new String[] { "businessUnit" });
+        summaryRequest.setPartNumber(item.getPartNumber());
+        summaryRequest.setSerialNumber(item.getSerialNumber());
+        summaryRequest.setBusinessUnit(item.getBusinessUnit());
+        LogEventSummaryUpdateResponseDTO logEventSummaryResponse =
+                updateSaveLogEventSummary(summaryRequest, intervalControlled, intervalControl);
+        if (!isNull(logEventSummaryResponse) && !isNullorEmpty(logEventSummaryResponse.getMessage())) {
+            response.setMessage(logEventSummaryResponse.getMessage());
+            return response;
+        }
+        LogEventUpdateRequestDTO logEventRequest = new LogEventUpdateRequestDTO();
+        SnLogEvent newLogEvent = new SnLogEvent();
+        copyProperties(createLogEvent, newLogEvent, new String[] { "snLogEventPk", "partNumber", "serialNumber", "businessUnit" });
+        newLogEvent.setSnLogEventPk(0);
+        newLogEvent.setPartNumber(item.getPartNumber());
+        newLogEvent.setSerialNumber(item.getSerialNumber());
+        newLogEvent.setBusinessUnit(item.getBusinessUnit());
+        logEventRequest.setIsNew(true);
+        LogEventUpdateResponseDTO logEventResponse = updateSaveLogEvent(logEventRequest);
+        if (!isNull(logEventResponse)) {
+            if(!isNullorEmpty(logEventResponse.getMessage())) {
+                response.setMessage(logEventResponse.getMessage());
+                return response;
+            }
+            SnLogEvent createdLogEvent = logEventResponse.getLogEvent();
+            if (!isNull(createdLogEvent)) {
+                item.setSnLogEventPk(createdLogEvent.getSnLogEventPk());
+            }
+        }
+        if (!isNull(relatedSegments) && item.getSnLogEventPk() != 0) {
+            List<GUiElements> formDataRelatedSegments = relatedSegments.stream()
+                    .filter(relatedSegment -> "F".equals(relatedSegment.getSegmentStyle())).collect(Collectors.toList());
+            List<GUiElements> incrementalRelatedSegments = relatedSegments.stream()
+                    .filter(relatedSegment -> "I".equals(relatedSegment.getSegmentStyle()))
+                    .filter(relatedSegment -> "number".equals(relatedSegment.getElementType()))
+                    .collect(Collectors.toList());
+            List<SnCustomElementDataDTO> newCustomElementsData = new ArrayList<>();
+            for(GUiElements relatedSegment : formDataRelatedSegments) {
+                for(SnCustomElementDataDTO customElementData : request.getCustomElementsData()) {
+                    if (relatedSegment.getElementId() == customElementData.getElementId()) {
+                        newCustomElementsData.add(customElementData);
+                    }
+                }
+            }
+            List<Long> incrementalElementsIds = incrementalRelatedSegments.stream()
+                    .map(element -> element.getElementId()).collect(Collectors.toList());
+            List<SnCustomData> incrementalData = new ArrayList<>();
+            if(!isNull(item.getOldLogEvent())) {
+                incrementalData = customElementDAO.getSnCustomElementsData(
+                        item.getOldLogEvent().getSnLogEventPk(), 0, incrementalElementsIds, item.getBusinessUnit(), "logEvents", "A");
+            }
+            for(GUiElements segment : incrementalRelatedSegments) {
+                long elementId = segment.getElementId();
+                boolean found = false;
+                SnCustomData datum = null;
+                for(SnCustomData currentDatum : incrementalData) {
+                    if(currentDatum.getElementId() == elementId) {
+                        datum = currentDatum;
+                        found = true;
+                        break;
+                    }
+                }
+                if(!found) {
+                    datum = new SnCustomData();
+                    datum.setElementId(elementId);
+                    datum.setBusinessUnit(item.getBusinessUnit());
+                    datum.setTextValue("");
+                    datum.setTextMtsn(0);
+                    datum.setAttachmentGrp(0);
+                    datum.setDateValue(null);
+                    datum.setStartTime(null);
+                    datum.setElapsedTime(null);
+                    datum.setEndTime(null);
+                    datum.setNumberValue(BigDecimal.ZERO);
+                    datum.setGUiElementsFk(segment.getGUiElementsPk());
+                    datum.setPieceSequence(null);
+                }
+                datum.setSnCustomDataPk(0);
+                if ("T".equals(segment.getSegmentStyleHours())) {
+                    if ("T".equals(event.getIncrHoursSegAdvInterval())) {
+                        for (SnCustomElementDataDTO customElementData : request.getCustomElementsData()) {
+                            if (datum.getElementId() == customElementData.getElementId() && !isNull(customElementData.getNumberValue())) {
+                                datum.setNumberValue(datum.getNumberValue().add(customElementData.getNumberValue()));
+                            }
+                        }
+                    }
+                    if ("T".equals(event.getIncrHoursSegResetInterval())) {
+                        datum.setNumberValue(BigDecimal.ZERO);
+                    }
+                }
+                if ("T".equals(segment.getSegmentStyleUse())) {
+                    if ("T".equals(event.getIncrUseSegAdvInterval())) {
+                        for (SnCustomElementDataDTO customElementData : request.getCustomElementsData()) {
+                            if (datum.getElementId() == customElementData.getElementId() && !isNull(customElementData.getNumberValue())) {
+                                datum.setNumberValue(datum.getNumberValue().add(customElementData.getNumberValue()).add(BigDecimal.ONE));
+                            }
+                        }
+                    }
+                    if ("T".equals(event.getIncrUseSegResetInterval())) {
+                        datum.setNumberValue(BigDecimal.ZERO);
+                    }
+                }
+                SnCustomElementDataDTO newCustomElementDatum = new SnCustomElementDataDTO();
+                copyProperties(datum, newCustomElementDatum);
+                newCustomElementsData.add(newCustomElementDatum);
+            }
+            CustomElementSaveRequestDto customElementSaveRequest = new CustomElementSaveRequestDto();
+            customElementSaveRequest.setLoginId(userInfo.getLoginId());
+            customElementSaveRequest.setModuleSn(item.getSnLogEventPk());
+            customElementSaveRequest.setScreenName("logEvents");
+            customElementSaveRequest.setModuleFk(event.getSnEventPk());
+            customElementSaveRequest.setModuleRev(event.getRevision());
+            customElementSaveRequest.setCustomDataEdited(true);
+            customElementSaveRequest.setModuleType("SN");
+            customElementSaveRequest.setCustomElementsData(newCustomElementsData);
+            CustomElementSaveResponseDTO customElementSaveResponseDTO = customDataCaptureService.saveSnCustomData(customElementSaveRequest);
+            if(!isNullorEmpty(customElementSaveResponseDTO.getMessage())) {
+                response.setMessage(customElementSaveResponseDTO.getMessage());
+                return response;
+            }
+        }
+        return response;
+    }
+
+    public LogEventUpdateResponseDTO updateSaveLogEvent(LogEventUpdateRequestDTO request) throws Exception {
+        LogEventUpdateResponseDTO response = new LogEventUpdateResponseDTO();
+        SnLogEvent updateLogEvent = request.getLogEvent();
+        if (!isNull(request.getIsNew()) && request.getIsNew()) {
+            updateLogEvent.setSnLogEventPk(0);
+        }
+        updateLogEvent.setRevision(updateLogEvent.getRevision() + 1);
+        updateLogEvent.setDateModified(dateUtils.getCurrentUTCDate());
+        updateLogEvent.setWhoModified(userInfo.getLoginId());
+        snEventDAO.updateSaveLogEvent(updateLogEvent, request.getIsNew());
+        response.setLogEvent(updateLogEvent);
+        return response;
+    }
+
+    private boolean hasHoursIntervalControl(List<GItemMasterIntControl> intervalControl) {
+        for(GItemMasterIntControl item : intervalControl) {
+            if ("Hours".equals(item.getControlType())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean hasUseIntervalControl(List<GItemMasterIntControl> intervalControl) {
+        for(GItemMasterIntControl item : intervalControl) {
+            if ("Use".equals(item.getControlType())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public LogEventSummaryUpdateResponseDTO updateSaveLogEventSummary(
+            LogEventSummaryUpdateRequestDTO request, String intervalControlled, List<GItemMasterIntControl> intervalControl) throws Exception {
+        LogEventSummaryUpdateResponseDTO response = new LogEventSummaryUpdateResponseDTO();
+        List<String> businessUnits = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+        List<SnLogEventSummaryDTO> summaryList = snEventDAO.getLogEventSummaries(request.getPartNumber(), request.getSerialNumber(), null, null, request.getBusinessUnit(), businessUnits, null);
+        SnLogEventSummary summary = new SnLogEventSummary();
+        if (summaryList.size() > 0) {
+            copyProperties(summaryList.get(0), summary);
+        } else {
+            summary.setSnLogEventSummaryPk(0);
+            summary.setBusinessUnit(request.getBusinessUnit());
+            summary.setPartNumber(request.getPartNumber());
+            summary.setSerialNumber(request.getSerialNumber());
+            summary.setCurrentIntervalHours(0);
+            summary.setCurrentIntervalUse(0);
+            summary.setTotalIntervalHours(0);
+            summary.setTotalIntervalUse(0);
+        }
+        Date now = dateUtils.getCurrentUTCDate();
+        summary.setDateModified(now);
+        summary.setWhoModified(userInfo.getLoginId());
+        summary.setRevision(summary.getRevision() + 1);
+        if ("T".equals(intervalControlled)) {
+            if (hasHoursIntervalControl(intervalControl)) {
+                if (!"T".equals(request.getResetIntervalHours())) {
+                    summary.setCurrentIntervalHours(summary.getCurrentIntervalHours() + request.getIntervalItemHours());
+                } else {
+                    summary.setCurrentIntervalHours(0);
+                }
+                summary.setTotalIntervalHours(summary.getTotalIntervalHours() + request.getIntervalItemHours());
+            }
+            if (hasUseIntervalControl(intervalControl)) {
+                if (!"T".equals(request.getResetIntervalUse())) {
+                    if ("T".equals(request.getIncrIntervalItemUse())) {
+                        summary.setCurrentIntervalUse(summary.getCurrentIntervalUse() + 1);
+                    }
+                } else {
+                    summary.setCurrentIntervalUse(0);
+                }
+                if ("T".equals(request.getIncrIntervalItemUse())) {
+                    summary.setTotalIntervalUse(summary.getTotalIntervalUse() + 1);
+                }
+            }
+        }
+        snEventDAO.updateSaveLogEventSummary(summary, summary.getSnLogEventSummaryPk() == 0);
+        response.setLogEventSummary(summary);
         return response;
     }
 

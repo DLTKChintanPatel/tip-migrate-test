@@ -8,9 +8,11 @@ import com.tiptech.tipqadatamodel.dto.CmTrackingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCmEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -47,6 +49,8 @@ import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCmRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.service.ChangeManagementReportService;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
 import com.tiptech.tipqaservices.service.CmProductQualityReportService;
 import org.apache.commons.lang.StringUtils;
@@ -78,7 +82,9 @@ public class ChangeManagementController {
 
     @Autowired
     private CmProductQualityReportService cmProductQualityReportService;
-
+    
+    @Autowired
+    private ChangeManagementReportService changeManagementReportService;
 
     @LoggableList
     @RequestMapping(value = "/cm/queryCmList", method = RequestMethod.PUT)
@@ -471,6 +477,51 @@ public class ChangeManagementController {
         }
         return response;
     }
+
+    @RequestMapping(value = "cm/cmProcessReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadCmProcessReport(@RequestBody CmReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null) {
+                ReportResponseDTO attachment = changeManagementReportService.generateCmReportFromUI(req);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getCmTypeToRptTypeRelList", method = RequestMethod.PUT)
+    public CmTypeToRptTypeRelListResponseDTO getCmTypeToRptTypeRelList(@RequestBody BaseRequestDTO req) {
+        CmTypeToRptTypeRelListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.getCmTypeToRptTypeRelList(req);
+            }
+        } catch (Exception e) {
+            response = new CmTypeToRptTypeRelListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "cm/getChangeInfoForReport", method = RequestMethod.PUT)
     public CmChangeInfoForReportResponseDTO getClassificationInfoForReport(@RequestBody BaseRequestDTO request) {
         CmChangeInfoForReportResponseDTO response = null;

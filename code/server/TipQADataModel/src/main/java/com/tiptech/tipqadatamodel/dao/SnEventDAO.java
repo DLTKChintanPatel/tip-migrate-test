@@ -1,4 +1,4 @@
-// LINT_TAG 4A4930AF98DDB5344E894D0E837D7A7FC4D787DF9B9C871ADF7E24F5B26053B5
+// LINT_TAG CA5A15F27D36F44B42134382436BC99F7A13BB022CF6DCC1B4779037C87212FF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -6,8 +6,14 @@ import com.tiptech.tipqadatamodel.domain.SnEvent;
 import com.tiptech.tipqadatamodel.domain.SnEventHist;
 import com.tiptech.tipqadatamodel.domain.SnEventPartNumberRel;
 import com.tiptech.tipqadatamodel.domain.SnEventSegmentRel;
+import com.tiptech.tipqadatamodel.domain.SnLogEvent;
+import com.tiptech.tipqadatamodel.domain.SnLogEventHist;
+import com.tiptech.tipqadatamodel.domain.SnLogEventSummary;
+import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryDTO;
+import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryHist;
 import com.tiptech.tipqadatamodel.dto.EventPartNumberRelDTO;
 import com.tiptech.tipqadatamodel.dto.EventSegmentRelDTO;
+import com.tiptech.tipqadatamodel.dto.SnLogEventDTO;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -108,6 +114,67 @@ public class SnEventDAO extends BaseDAO{
         return event;
     }
 
+    public void updateSaveLogEventSummary(SnLogEventSummary logEventSummary, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                logEventSummary.setRStatus("A");
+                session.save(logEventSummary);
+            }
+            else{
+                session.update(logEventSummary);
+            }
+
+            SnLogEventSummaryHist hist = new SnLogEventSummaryHist();
+            copyProperties(logEventSummary, hist);
+            session.save(hist);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+
+
+    public void updateSaveLogEvent(SnLogEvent logEvent, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                logEvent.setRStatus("A");
+                session.save(logEvent);
+            }
+            else{
+                session.update(logEvent);
+            }
+
+            SnLogEventHist hist = new SnLogEventHist();
+            copyProperties(logEvent, hist);
+            session.save(hist);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+
     public void updateSaveEvent(SnEvent event, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -146,6 +213,27 @@ public class SnEventDAO extends BaseDAO{
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("eventType", eventType));
         maxRevisionQuery.add(Restrictions.le("businessUnit", businessUnit));
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(SnEventPartNumberRel.class);
+        cr.add(Restrictions.eq("eventType", eventType));
+        cr.add(Restrictions.le("businessUnit", businessUnit));
+        if (!isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.le("RStatus", rStatus));
+        }
+        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        return cr.list();
+    }
+
+    @Transactional
+    public List<SnEventPartNumberRel> getActualEventPartNumberRelList(String businessUnit, String eventType, String rStatus, long revision) {
+        Session session = sessionFactory.getCurrentSession();
+
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnEventPartNumberRel.class);
+        Projection proj = Projections.max("revision");
+        maxRevisionQuery.add(Restrictions.eq("eventType", eventType));
+        maxRevisionQuery.add(Restrictions.le("businessUnit", businessUnit));
+        maxRevisionQuery.add(Restrictions.le("revision", revision));
         maxRevisionQuery.setProjection(proj);
 
         Criteria cr = session.createCriteria(SnEventPartNumberRel.class);
@@ -335,4 +423,218 @@ public class SnEventDAO extends BaseDAO{
         return query.list();
     }
 
+    @Transactional
+    public List<SnLogEventSummaryDTO> getLogEventSummaries(String partNumber, String serialNumber, String workOrder, String eventType, String businessUnit, List<String> businessUnits, String rStatus) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT DISTINCT \n");
+        sql.append("S.SN_LOG_EVENT_SUMMARY_PK, \n");
+        sql.append("S.PART_NUMBER, \n");
+        sql.append("S.SERIAL_NUMBER, \n");
+        sql.append("S.CURRENT_INTERVAL_HOURS, \n");
+        sql.append("S.TOTAL_INTERVAL_HOURS, \n");
+        sql.append("S.CURRENT_INTERVAL_USE, \n");
+        sql.append("S.TOTAL_INTERVAL_USE, \n");
+        sql.append("S.BUSINESS_UNIT, \n");
+        sql.append("S.R_STATUS, \n");
+        sql.append("S.WHO_MODIFIED, \n");
+        sql.append("S.DATE_MODIFIED, \n");
+        sql.append("S.REVISION, \n");
+        sql.append("I.PART_DESC, \n");
+        sql.append("I.TRACE_BY_SERIAL_NUMBER, \n");
+        sql.append("I.PART_PLANNER, \n");
+        sql.append("I.COMM_REF_NUM, \n");
+        sql.append("I.PROD_GROUP \n");
+        sql.append("FROM SN_LOG_EVENT_SUMMARY S \n");
+        sql.append("INNER JOIN SN_LOG_EVENT L \n");
+        sql.append("ON L.PART_NUMBER = S.PART_NUMBER \n");
+        sql.append("AND L.SERIAL_NUMBER = S.SERIAL_NUMBER \n");
+        sql.append("AND L.BUSINESS_UNIT = S.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN G_ITEM_MASTER I \n");
+        sql.append("ON I.PART_NUMBER = S.PART_NUMBER \n");
+        sql.append("AND I.BUSINESS_UNIT IN :businessUnits \n");
+        sql.append("WHERE \n");
+        sql.append("S.BUSINESS_UNIT = :businessUnit \n");
+
+        if(!isNullorEmpty(partNumber)) {
+            if(partNumber.contains("%") || partNumber.contains("_")) {
+                sql.append("AND S.PART_NUMBER LIKE :partNumber \n");
+            } else {
+                sql.append("AND S.PART_NUMBER = :partNumber \n");
+            }
+        }
+
+        if(!isNullorEmpty(serialNumber)) {
+            if(serialNumber.contains("%") || serialNumber.contains("_")) {
+                sql.append("AND S.SERIAL_NUMBER LIKE :serialNumber \n");
+            } else {
+                sql.append("AND S.SERIAL_NUMBER = :serialNumber \n");
+            }
+        }
+
+        if(!isNullorEmpty(workOrder)) {
+            if(workOrder.contains("%") || workOrder.contains("_")) {
+                sql.append("AND L.WORK_ORDER LIKE :workOrder \n");
+            } else {
+                sql.append("AND L.WORK_ORDER = :workOrder \n");
+            }
+        }
+
+        if(!isNullorEmpty(eventType)) {
+            if(eventType.contains("%") || eventType.contains("_")) {
+                sql.append("AND L.EVENT_TYPE LIKE :eventType \n");
+            } else {
+                sql.append("AND L.EVENT_TYPE = :eventType \n");
+            }
+        }
+
+        if(!isNullorEmpty(rStatus)) {
+            sql.append("AND L.R_STATUS = :rStatus \n");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnits", businessUnits);
+
+        if(!isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+
+        if(!isNullorEmpty(serialNumber)) {
+            query.setParameter("serialNumber", serialNumber);
+        }
+
+        if(!isNullorEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
+        }
+
+        if(!isNullorEmpty(eventType)) {
+            query.setParameter("eventType", eventType);
+        }
+
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+
+        List<Object[]> data = query.list();
+        return data.stream().map(item -> new SnLogEventSummaryDTO(item)).collect(Collectors.toList());
+    }
+
+    @Transactional
+    public List<SnLogEventDTO> getLogEvents(String partNumber, String serialNumber, String workOrder, String eventType, String businessUnit, List<String> businessUnits, String rStatus) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT DISTINCT \n");
+        sql.append("L.SN_LOG_EVENT_PK, \n");
+        sql.append("L.UUID, \n");
+        sql.append("L.PART_NUMBER, \n");
+        sql.append("L.SERIAL_NUMBER, \n");
+        sql.append("L.WORK_ORDER, \n");
+        sql.append("L.EVENT_TYPE, \n");
+        sql.append("L.EVENT_REVISION, \n");
+        sql.append("L.EVENT_DATE, \n");
+        sql.append("L.INTERVAL_ITEM_HOURS, \n");
+        sql.append("L.INCR_INTERVAL_ITEM_USE, \n");
+        sql.append("L.BUSINESS_UNIT, \n");
+        sql.append("L.R_STATUS, \n");
+        sql.append("L.WHO_MODIFIED, \n");
+        sql.append("L.DATE_MODIFIED, \n");
+        sql.append("L.REVISION, \n");
+        sql.append("E.SN_EVENT_PK, \n");
+        sql.append("E.BUSINESS_UNIT AS EVENT_BUSINESS_UNIT, ");
+        sql.append("E.DESCRIPTION AS EVENT_DESCRIPTION, \n");
+        sql.append("E.CASCADE_EVENT, \n");
+        sql.append("E.INCR_INTERVAL_ITEMS, \n");
+        sql.append("E.INCR_INT_ITEM_HOURS, \n");
+        sql.append("E.INCR_INT_ITEM_USE, \n");
+        sql.append("E.RESET_INTERVAL_ITEMS, \n");
+        sql.append("E.RESET_INT_ITEM_HOURS, \n");
+        sql.append("E.RESET_INT_ITEM_USE, \n");
+        sql.append("E.INCR_USE_SEG_ADV_INTERVAL, \n");
+        sql.append("E.INCR_USE_SEG_RESET_INTERVAL, \n");
+        sql.append("E.INCR_HOURS_SEG_ADV_INTERVAL, \n");
+        sql.append("E.INCR_HOURS_SEG_RESET_INTERVAL, \n");
+        sql.append("S.CURRENT_INTERVAL_HOURS, \n");
+        sql.append("S.TOTAL_INTERVAL_HOURS, \n");
+        sql.append("S.CURRENT_INTERVAL_USE, \n");
+        sql.append("S.TOTAL_INTERVAL_USE \n");
+        sql.append("FROM SN_LOG_EVENT L \n");
+        sql.append("INNER JOIN SN_EVENT E \n");
+        sql.append("ON L.EVENT_TYPE = E.EVENT_TYPE \n");
+        sql.append("AND L.EVENT_REVISION = E.REVISION \n");
+        sql.append("AND E.BUSINESS_UNIT IN :businessUnits \n");
+        sql.append("INNER JOIN SN_LOG_EVENT_SUMMARY S \n");
+        sql.append("ON S.PART_NUMBER = L.PART_NUMBER \n");
+        sql.append("AND S.SERIAL_NUMBER = L.SERIAL_NUMBER \n");
+        sql.append("AND S.BUSINESS_UNIT = L.BUSINESS_UNIT \n");
+        sql.append("WHERE \n");
+        sql.append("L.BUSINESS_UNIT = :businessUnit \n");
+
+        if (!isNullorEmpty(partNumber)) {
+            if (partNumber.contains("%") || partNumber.contains("_")) {
+                sql.append("AND L.PART_NUMBER LIKE :partNumber \n");
+            } else {
+                sql.append("AND L.PART_NUMBER = :partNumber \n");
+            }
+        }
+
+        if (!isNullorEmpty(serialNumber)) {
+            if (serialNumber.contains("%") || serialNumber.contains("_")) {
+                sql.append("AND L.SERIAL_NUMBER LIKE :serialNumber \n");
+            } else {
+                sql.append("AND L.SERIAL_NUMBER = :serialNumber \n");
+            }
+        }
+
+        if (!isNullorEmpty(workOrder)) {
+            if (workOrder.contains("%") || workOrder.contains("_")) {
+                sql.append("AND L.WORK_ORDER LIKE :workOrder \n");
+            } else {
+                sql.append("AND L.WORK_ORDER = :workOrder \n");
+            }
+        }
+
+        if (!isNullorEmpty(eventType)) {
+            if (eventType.contains("%") || eventType.contains("_")) {
+                sql.append("AND L.EVENT_TYPE LIKE :eventType \n");
+            } else {
+                sql.append("AND L.EVENT_TYPE = :eventType \n");
+            }
+        }
+
+        if (!isNullorEmpty(rStatus)) {
+            sql.append("AND L.R_STATUS = :rStatus \n");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnits", businessUnits);
+
+        if (!isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+
+        if (!isNullorEmpty(serialNumber)) {
+            query.setParameter("serialNumber", serialNumber);
+        }
+
+        if (!isNullorEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
+        }
+
+        if (!isNullorEmpty(eventType)) {
+            query.setParameter("eventType", eventType);
+        }
+
+        if (!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+
+        List<Object[]> data = query.list();
+        return data.stream().map(item -> new SnLogEventDTO(item)).collect(Collectors.toList());
+    }
 }

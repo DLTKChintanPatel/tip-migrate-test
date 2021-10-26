@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidRequestDTO;
@@ -1700,7 +1701,14 @@ public class ChangeManagementService {
         }
     }
 
-    public CmChangeInfoForReportResponseDTO getCmClassificationsForReport(BaseRequestDTO request) {
+    public CmTypeToRptTypeRelListResponseDTO getCmTypeToRptTypeRelList(BaseRequestDTO req) {
+        CmTypeToRptTypeRelListResponseDTO response = new CmTypeToRptTypeRelListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        response.setCmTypeToCmProcessReportList(changeManagementDAO.getCmTypeToRptTypeRelList(businessUnits));
+        return response;
+    }
+
+   public CmChangeInfoForReportResponseDTO getCmClassificationsForReport(BaseRequestDTO request) {
         CmChangeInfoForReportResponseDTO response = new CmChangeInfoForReportResponseDTO();
         response.setChangeClassificationList(getCmChangeClassificationList(request.getBusinessUnit()));
         response.setChangeDispositionList(getCmChangeDispositionList(request.getBusinessUnit()));

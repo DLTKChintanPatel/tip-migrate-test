@@ -1,4 +1,4 @@
-// LINT_TAG 50C0FE8B6ECDFA979E28AD46797463FA0621995001323852534CF87A9977A96A
+// LINT_TAG F17BBD487ED92214FDA94F0960748480BE4FF4915580687413DBDD7713B41BD5
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -42,7 +42,6 @@ import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;
-import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
