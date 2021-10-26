@@ -10897,6 +10897,10 @@ class DataService {
         return this.doPut('cm/reverseCmRecord', params);
     }
 
+    getCmTypeToRptTypeRelList(params) {
+        return this.doPut('cm/getCmTypeToRptTypeRelList', params);
+    }
+
     getCmTypesForReport(params) {
         return this.doPut('cm/getCmTypesForReport', params);
     }
