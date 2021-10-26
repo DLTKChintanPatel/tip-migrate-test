@@ -1,4 +1,4 @@
-// LINT_TAG D7BFBCAE02382F0241A39D0F13C98EB518229FD35A267A9F46BE0AC6CD856B41
+// LINT_TAG FC62D614E9D976861404461BAA24019844DA5467B49C1630059B1584C8E8C976
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2514,6 +2514,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.viewdpmresults",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmViewDPMResults5 ? this.userData.menuAccessMap.SNfrmViewDPMResults5.accessType : "N"
                                     },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SNfrmSnLogEvents5') && this.userData.licenseInfo.fleetManagement,
+                                        "name":       lang.LOG_EVENTS,
+                                        "url":        "app.logevents.logeventsquery",
+                                        "parentName": "app.logevents",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnLogEvents5 ? this.userData.menuAccessMap.SNfrmSnLogEvents5.accessType : "N"
+                                    }
                                 ]
                             }
                         ]

@@ -1,4 +1,4 @@
-// LINT_TAG 2C1F4F27DF30AD0A1780C1E04CEA5054F8074AB99FD26B8756C20C4F7E70B491
+// LINT_TAG 87697C774A1857F814C030E7FDF56D51A6640FF7D3E43B36CF7B7984E2944097
 'use strict';
 import $log from 'hlog';
 
@@ -7,6 +7,7 @@ class LogEventsDomain {
     constructor () {
         AP.set( this, {} );
         this.mapSource = [];
+        this.queryData = {};
         this.active = true;
         this.activeQuery = true;
         this.recordEdited = false;
@@ -47,6 +48,7 @@ class LogEventsDomain {
     clear () {
         AP.set( this, {} );
         this.mapSource = [];
+        this.queryData = {};
         this.active = true;
         this.activeQuery = true;
         this.recordEdited = false;

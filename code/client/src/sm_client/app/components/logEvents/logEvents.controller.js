@@ -1,9 +1,10 @@
-// LINT_TAG 7907E3F53E0B0892A7B5CC105BE3C7EEA7868724008316EC36343B00B9AD813C
+// LINT_TAG EEAC53DD81F2A000BE253B8F88839085EA091A536F93A73D3DA6E766C60F15CF
 'use strict';
 import $log from 'hlog';
 import ComponentsController from '../components.controller';
-import { openNewLogEvent, openViewLogEvent, saveLogEvent } from './logEventsViewEvent/logEventsViewEvent.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
+import GridController from '../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, getAllSortOptions } from '../grid/grid.controller';
+import { openNewLogEvent, openViewLogEvent, saveLogEvent, cancelLogEvent } from './logEventsViewEvent/logEventsViewEvent.controller';
 
 class LogEventsController extends ComponentsController {
     constructor(logEventsService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
@@ -31,7 +32,7 @@ class LogEventsController extends ComponentsController {
         this.eventTypeListGridGenericName = this.enums.EVENT_TYPE_LIST_GRID_GENERIC_NAME;
         this.eventTypeListGridData = [];
         this.eventTypeListGridResults = [];
-        this.eventTypeListGridConfig = this.getIntervalControlListGridConfig();
+        this.eventTypeListGridConfig = this.getEventTypeListGridConfig();
         this.eventTypeFilter = null;
         this.eventTypeSortOptions = null;
         this.eventTypeFirstLoad = true;
@@ -80,7 +81,7 @@ class LogEventsController extends ComponentsController {
             }
         });
 
-        $('#eventDetails').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
+        $('#eventDetails').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });
         $('#eventDetails').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#eventDetails').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -255,9 +256,6 @@ class LogEventsController extends ComponentsController {
         let rows = getGridInstance(this.eventTypeListGridContainer).getSelectedRowKeys();
         if (rows && rows.length > 0) {
             openNewLogEvent(rows[0]);
-            this.timeout(() => {
-                angular.element("#eventDetails").modal('show');
-            }, 100);
         }
     }
 
@@ -458,7 +456,7 @@ class LogEventsController extends ComponentsController {
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            self.eventTypeOkDisabled = e.selectedRowsData.length > 0;
+            self.eventTypeOkDisabled = e.selectedRowsData.length == 0;
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.eventTypeListGridContainer, self.eventTypeListGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
@@ -530,15 +528,6 @@ class LogEventsController extends ComponentsController {
                 this.timeout(() => {
                     angular.element("#eventDetails").modal('show');
                 }, 100);
-            }
-        });
-    }
-
-    saveLogEvent () {
-        saveLogEvent().then(success => {
-            if (success) {
-                angular.element('#eventDetails').modal('hide');
-                this.segmentScope.$broadcast('RELOAD_EVENT_HISTORY');
             }
         });
     }
