@@ -1,4 +1,4 @@
-// LINT_TAG D1A95A76689FE0B88C95A75A63C3FD871DA4F25051CFC5E7C85DD247E5B5C7B4
+// LINT_TAG A09F52BA82E947BF760FA1BBAEAE4E91B4ECB156C064FB2E6E2C9E5811C38CAD
 'use strict';
 
 import $log from 'hlog';
@@ -41,8 +41,6 @@ class ViewConsumableTransactionsListController extends ViewConsumableTransaction
     getListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
         gridConfig.paging = {
             "pageSize": 8
         };

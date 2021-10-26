@@ -1,4 +1,4 @@
-// LINT_TAG 51A07C3D9C29766FB4FDE68AA0993A24F3BC8D94A6B9240296AB252480A2D577
+// LINT_TAG B8B572260BAC8CE687F16780E1765C2209F5C319C19DF33691B78F61367F4F60
 'use strict';
 
 import $log from 'hlog';
@@ -8,6 +8,7 @@ import Enums from '../enums';
 
 var parentScope = {};
 var currentScope = {};
+var multiSelect = false;
 
 class ConsumableInventoryFindFormController {
     constructor($state, $timeout, dataService, messageDialogBoxService) {
@@ -21,6 +22,7 @@ class ConsumableInventoryFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.consumableInventoryListGridContainer = 'consumableInventoryListGridContainer';
         this.initialize();
+        this.qtyOnHandGreaterThanZero = false;
         currentScope = this;
     }
 
@@ -35,15 +37,15 @@ class ConsumableInventoryFindFormController {
         this.consumableInventoryListGridConfig = this.getConsumableInventoryListGridConfig();
         this.consumableInventoryListGridData = [];
         this.findForm = {};
-        this.consumableInventoryRowData = {};
     }
 
     findConsumableInventory() {
         this.consumableInventoryListGridData = [];
         let params = {
             ...this.findForm,
-            "rStatus":      "A",
-            "businessUnit": this.userData.businessUnit
+            "rStatus":                  "A",
+            "qtyOnHandGreaterThanZero": this.qtyOnHandGreaterThanZero,
+            "businessUnit":             this.userData.businessUnit
         };
         this.dataService.getConsumableInventoryList(params).then(data => data.data).then(data => {
             if (data.message) {
@@ -68,17 +70,20 @@ class ConsumableInventoryFindFormController {
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            var dataGrid = getGridInstance(this.consumableInventoryListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
+            if (multiSelect) {
+                getGridInstance(this.consumableInventoryListGridContainer).option('selection.mode', 'multiple');
+            } else {
+                getGridInstance(this.consumableInventoryListGridContainer).option('selection.mode', 'single');
+            }
+            let dataGrid = getGridInstance(this.consumableInventoryListGridContainer);
+            let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                this.consumableInventoryRowData = e.component.getSelectedRowsData(0)[0];
             }
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.consumableInventoryRowData = e.data;
                 if (gridDoubleClick(e)) {
                     this.timeout(() => {
                         this.consumableInventoryGridClickOK();
@@ -134,7 +139,12 @@ class ConsumableInventoryFindFormController {
     }
 
     consumableInventoryGridClickOK() {
-        parentScope.consumableInventoryFindFormGridClickOK(this.consumableInventoryRowData);
+        let rows = getGridInstance(this.consumableInventoryListGridContainer).getSelectedRowsData();
+        if (multiSelect) {
+            parentScope.consumableInventoryFindFormGridClickOK(rows);
+        } else {
+            parentScope.consumableInventoryFindFormGridClickOK(rows[0]);
+        }
         angular.element('#consumableInventoryQuery').modal('hide');
     }
 
@@ -144,7 +154,6 @@ class ConsumableInventoryFindFormController {
 
     clearFields() {
         this.findForm = {};
-        this.consumableInventoryRowData = {};
     }
 
     getVariMessage(message) {
@@ -152,7 +161,9 @@ class ConsumableInventoryFindFormController {
     }
 }
 
-export function openConsumableInventoryFindForm(pageScope) {
+export function openConsumableInventoryFindForm(pageScope, selectMultiple, qtyOnHand) {
+    multiSelect = selectMultiple;
+    currentScope.qtyOnHandGreaterThanZero = qtyOnHand;
     angular.element('#consumableInventoryQuery').modal('show');
     angular.element('#consumableInventoryQueryTab').trigger('click');
     parentScope = pageScope;

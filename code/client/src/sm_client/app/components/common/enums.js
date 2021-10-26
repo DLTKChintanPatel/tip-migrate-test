@@ -1,4 +1,4 @@
-// LINT_TAG DCFC0DA59E8B13580DBF95150C2E3F824EBD897E42504B6D83ECAE6E28077F14
+// LINT_TAG 77A93BD98B2E375F03D74A2558AD6A3BEC7F7DF3782B5B9DFF25D890F2B1847C
 'use strict';
 
 class Enums {
@@ -2040,7 +2040,7 @@ class Enums {
         //find form use cases
         this.FIND_FORM_USE_CASES = {};
         this.FIND_FORM_USE_CASES.CM_TYPE_SELECT = "cmTypeSelect";
-        
+
         // Consumable Item Grid
         this.CONSUMABLE_ITEM_LIST_GRID_CONTAINER = "consumableItemListGridContainer";
         this.CONSUMABLE_ITEM_LIST_GENERIC_NAME = "consumableItemListGenericName";
@@ -2052,6 +2052,10 @@ class Enums {
         // View Consumable Transactions Grid
         this.VIEW_CONSUMABLE_TRANSACTIONS_GRID_CONTAINER = "viewConsumableTransactionsListGridContainer";
         this.VIEW_CONSUMABLE_TRANSACTIONS_GENERIC_NAME = "viewConsumableTransactionsListGenericName";
+
+        // Consumable Transaction Out Grid
+        this.CONSUMABLE_TRANSACTION_OUT_GRID_CONTAINER = "consumableTransactionOutListGridContainer";
+        this.CONSUMABLE_TRANSACTION_OUT_GENERIC_NAME = "consumableTransactionOutListGenericName";
     }
 }
 

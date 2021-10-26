@@ -1,4 +1,4 @@
-// LINT_TAG FC62D614E9D976861404461BAA24019844DA5467B49C1630059B1584C8E8C976
+// LINT_TAG 83B8C2C076A1DB684306B1ED3AC01C1E4D602378ECA230E2B7F53C9D56C89C37
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4306,6 +4306,15 @@ class AppController extends ComponentController {
                                 "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmViewToolGTTransactions233 ? this.userData.gtData.gtAccessMap.GTfrmViewToolGTTransactions233.accessType : "N",
                                 "moduleName":   "GT",
                                 "moduleAccess": 'GTfrmViewToolGTTransactions233'
+                            },
+                            {
+                                "isVisible":    this.userCanViewPageForGt('GTfrmConsumableTransaction231') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                "name":         lang.CONSUMABLE_TRANSACTION,
+                                "url":          "app.consumabletransaction.outtransaction",
+                                "parentName":   "app.consumabletransaction",
+                                "accessType":   this.userData && this.userData.menuAccessMap.GTfrmConsumableTransaction231 ? this.userData.menuAccessMap.GTfrmConsumableTransaction231.accessType : "N",
+                                "moduleName":   "GT",
+                                "moduleAccess": 'GTfrmConsumableTransaction231'
                             },
                             {
                                 "isVisible":    this.userCanViewPageForGt('GTfrmGageRRAnalysis231'),

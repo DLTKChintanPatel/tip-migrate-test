@@ -1,4 +1,4 @@
-// LINT_TAG 66995B0CCE3B9E1F40FFFB7CED542475C7BF50D53A426572EDC16AF8A39858C
+// LINT_TAG 372FF54B07E82DC82E6E117166A04B4682CC0C3A2141B524310DED6A2FE4BF55
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10915,6 +10915,10 @@ class DataService {
 
     getViewConsumableTransactionsList(params) {
         return this.doPut('gt/getViewConsumableTransactionsList', params);
+    }
+
+    checkOutConsumableTransaction(params) {
+        return this.doPut('gt/checkOutConsumableTransaction', params);
     }
 
     static factory($q, $http, restService) {

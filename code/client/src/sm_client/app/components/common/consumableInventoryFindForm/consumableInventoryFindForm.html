@@ -66,7 +66,7 @@
                             <label for="ConsumableInventory">{{vm.vari[0].QUANTITY_ON_HAND}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" validate-number class="form-control input-sm" ng-model="vm.findForm.qtyOnHand" name="none" autocomplete="off" />
+                            <input type="text" validate-number class="form-control input-sm" ng-disabled="vm.qtyOnHandGreaterThanZero" ng-model="vm.findForm.qtyOnHand" name="none" autocomplete="off" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

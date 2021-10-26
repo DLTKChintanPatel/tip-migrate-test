@@ -1,4 +1,4 @@
-// LINT_TAG ECEDB9F19D9D1DFECF3B1AC224FCEEE4A8FA92AA2E898F96B4F5AB840067D936
+// LINT_TAG 2828C8375FE99C02659DFD5B37751AD2C2CEC86DD62A7E7FE8E49ED50F9EA19F
 'use strict';
 
 import $log from 'hlog';
@@ -45,8 +45,6 @@ class ConsumableItemListController extends ConsumableItemController {
     getListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
         gridConfig.paging = {
             "pageSize": 8
         };
