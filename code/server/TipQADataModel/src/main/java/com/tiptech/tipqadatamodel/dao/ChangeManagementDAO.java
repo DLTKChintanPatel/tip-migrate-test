@@ -1,4 +1,4 @@
-// LINT_TAG E83CAE4A3E0BC3EAFFD2F69F1FAB459206C69BF49C3FFC4798D23E0DEC288F08
+// LINT_TAG 7FC5A3D5EEF6B99A6A603BD955484AD94646980CE1CF8EBF736E4C948B1CFDEB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.CmAppr;
 import com.tiptech.tipqadatamodel.domain.CmEngChngReqRelDTO;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmRecordHist;
+import com.tiptech.tipqadatamodel.domain.CmTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementRequestDTO;
@@ -153,18 +154,18 @@ public class ChangeManagementDAO extends BaseDAO{
             sql.append("    CM_RECORD.CM_DOCUMENT_COMPLETED, \n");
             sql.append("    CM_RECORD.CM_MSL_LEVEL, \n");
             sql.append("    CM_RECORD.REF_DOC_MODULE_CODE, \n");
-            sql.append("    CM_RECORD.REF_DOC_SEQUENCE \n");
+            sql.append("    CM_RECORD.REF_DOC_SEQUENCE, \n");
+            sql.append("    CM_RECORD.CATEGORY, \n");
+            sql.append("    CM_RECORD.CA_NUM, \n");
+            sql.append("    CM_RECORD.CH_NUM, \n");
+            sql.append("    CM_RECORD.DM_NUM, \n");
+            sql.append("    CM_RECORD.NC_NUM, \n");
+            sql.append("    CM_RECORD.CHANGE_CLASSIFICATION, \n");
+            sql.append("    CM_RECORD.CHANGE_DISPOSITION, \n");
+            sql.append("    CM_RECORD.CHANGE_PRIORITY \n");
 
             if (showDetail) {
                 sql.append(", \n");
-                sql.append("    CM_RECORD.CATEGORY, \n");
-                sql.append("    CM_RECORD.CA_NUM, \n");
-                sql.append("    CM_RECORD.CH_NUM, \n");
-                sql.append("    CM_RECORD.DM_NUM, \n");
-                sql.append("    CM_RECORD.NC_NUM, \n");
-                sql.append("    CM_RECORD.CHANGE_CLASSIFICATION, \n");
-                sql.append("    CM_RECORD.CHANGE_DISPOSITION, \n");
-                sql.append("    CM_RECORD.CHANGE_PRIORITY, \n");
                 sql.append("    CM_TASK_PLAN.DATE_COMPLETED, \n");
                 sql.append("    CM_TASK_PLAN.DATE_EXTENDED, \n");
                 sql.append("    CM_TASK_PLAN.NEXT_ESC_DATE AS TASK_PLAN_NEXT_ESC_DATE, \n");
@@ -409,7 +410,8 @@ public class ChangeManagementDAO extends BaseDAO{
         sql.append("    CORRECT.CA_STATUS, \n");
         sql.append("    CH_IDENTIFICATION.CH_STATUS, \n");
         sql.append("    CM_RECORD.CM_STATUS, \n");
-        sql.append("    NONCONFORM.NC_STATUS \n");
+        sql.append("    NONCONFORM.NC_STATUS, \n");
+        sql.append("    G_ITEM_MASTER.PART_DESC \n");
 
         sql.append("    FROM CM_ENG_CHNG_REQ_REL CHNG_REL \n");
 
@@ -417,6 +419,7 @@ public class ChangeManagementDAO extends BaseDAO{
         sql.append("    LEFT JOIN CORRECT ON (CORRECT.CANUMBER = CHNG_REL.CA_NUM AND CORRECT.BUSINESS_UNIT = CHNG_REL.BUSINESS_UNIT) \n");
         sql.append("    LEFT JOIN CH_IDENTIFICATION ON (CH_IDENTIFICATION.CHNUMBER = CHNG_REL.CH_NUM AND CH_IDENTIFICATION.BUSINESS_UNIT = CHNG_REL.BUSINESS_UNIT) \n");
         sql.append("    LEFT JOIN CM_RECORD ON (CM_RECORD.CMNUMBER = CHNG_REL.CM_NUM AND CM_RECORD.BUSINESS_UNIT = CHNG_REL.BUSINESS_UNIT) \n");
+        sql.append("    LEFT JOIN G_ITEM_MASTER ON (G_ITEM_MASTER.PART_NUMBER = CHNG_REL.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT = CHNG_REL.BUSINESS_UNIT) \n");
 
         sql.append("    WHERE CHNG_REL.CMSN = :cmsn \n");
         sql.append("    AND CHNG_REL.BUSINESS_UNIT = :businessUnit \n");
@@ -607,5 +610,11 @@ public class ChangeManagementDAO extends BaseDAO{
             response.add(changeManagement);
         }
         return response;
+    }
+
+    public List<CmTypeRptTypeRel> getCmTypeToRptTypeRelList(List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CmTypeRptTypeRel.class, conditions);
     }
 }

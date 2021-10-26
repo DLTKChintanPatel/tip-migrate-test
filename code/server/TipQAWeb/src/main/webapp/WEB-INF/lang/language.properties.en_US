@@ -11214,6 +11214,11 @@ DUPLICATE_CM_PROCESS_REPORT = A duplicate CM Process Report Type already exists.
 CM_TYPE_CODE = CM Type Code
 CM_TYPE_VOID_STATUS_WARN = This CM Type does not allow you to void a record when the status = '%1%'
 CHANGE_MANAGEMENT_RECORD = Change Management Record
+CHANGE_MANAGEMENT_REPORT = Change Management Report
+PRINT_CURRENTLY_SELECTED_CM_RECORD = Print Currently Selected CM Record
+PRINT_LIST_OF_ALL_CM_RECORDS_IN_THE_CURRENT_QUERY = Print List of all CM Records in the Current Query
+PRINT_ALL_CM_RECORDS_IN_THE_CURRENT_QUERY = Print all CM Records in the Current Query
+PRINT_SELECTED_CM_RECORDS = Print selected CM Records
 UNAUTHORIZED_CM_VOID_ACCESS = You are not authorized to access CM Void
 AUTHORIZATION_TYPE = Authorization Type
 BEARER_SAML_TOKEN = Bearer SAML Token
