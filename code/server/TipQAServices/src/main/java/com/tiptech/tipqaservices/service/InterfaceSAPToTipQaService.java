@@ -1,4 +1,4 @@
-// LINT_TAG 37B56AB1A5CD9854E5D970EA5B83B519BCFCD6EBEB898C74F1FF179F7FB556C9
+// LINT_TAG 6B37FA40A7403D3F5EA154984B4783705553049554EAA5B488316166D5081F79
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -2152,9 +2152,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         Date hostRecordDate = parseDateFromJSON(workOrderObject.get("Aedat").asText());
                         StgWorkOrderRouteHeader stgWorkOrderRouteHeader = null;
                         for(JsonNode hostWoOperations : hostWoOperationList) {
-                            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                                break;
-                            }
                             if(stgWorkOrderRouteHeader == null) {
                                 stgWorkOrderRouteHeader = populateRouteHeaderFromJSON(hostWoOperations, logDTO.getAgentInfo());
                                 stgWorkOrderRouteHeader.setHostLastImportDate(hostLastImportDate);
@@ -2266,9 +2263,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         Date hostRecordDate = parseDateFromJSON(workOrderObject.get("Aedat").asText());
                         StgBomUpper previouslyProcessedBomUpper = null;
                         for(JsonNode hostWoBOM : hostWorkOrderBOMList) {
-                            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                                break;
-                            }
                             StgBomUpper stgBomUpper = populateWOBomUpperFromJSON(workOrderObject, logDTO.getAgentInfo());
                             stgBomUpper.setHostOrganization(plantCode);
                             stgBomUpper.setHostLastImportDate(hostLastImportDate);
@@ -2331,9 +2325,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         ArrayNode hostWorkOrderPickLists = (ArrayNode) workOrderObject.get("NavWOPlistAssociation").get("results");
                         Date hostRecordDate = parseDateFromJSON(workOrderObject.get("Aedat").asText());
                         for(JsonNode hostWoPickList : hostWorkOrderPickLists) {
-                            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                                break;
-                            }
                             StgWoPickList stgWoPickList = populateWOPickListFromJSON(hostWoPickList, logDTO.getAgentInfo());
                             stgWoPickList.setHostOrganization(plantCode);
                             stgWoPickList.setHostLastImportDate(hostLastImportDate);
