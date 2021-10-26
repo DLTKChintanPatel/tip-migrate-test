@@ -1,5 +1,5 @@
 
-// LINT_TAG 63DEA3564F1298CAAABE791266003CAF5FC8E66EFF904E2B545C671FE89E9E66
+// LINT_TAG 3FFCFDD14AA7212376DAC81B923FC14A2F272B05FBFB58D1D0D73FCDB2350F10
 'use strict';
 import ComponentController from '../../components.controller';
 import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
@@ -266,6 +266,7 @@ class ImSetupController extends ComponentController {
                             this.domain.revisionHistoryData.unshift(data.imSetup);
                             this.domain.currentSelectedRecord = data.imSetup;
                             this.domain.recordEdited = false;
+                            this.domain.commentsTextUpdated = false;
                             this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
                         }
                     });
