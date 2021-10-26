@@ -1,4 +1,4 @@
-// LINT_TAG 715D9084BD5E57B867440428BE37CC7ADCDCCA174CB2BC9EFE4BCF54C3425312
+// LINT_TAG A9AD10D0759F63DD0B40A6B32BC305C93138D2DF58B5FD5F94A9B2082AE8DAD9
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -724,20 +724,18 @@ class RskTaskPlanController extends RiskManagementController {
 
     validateTaskPlan (taskPlan) {
         return this.$q((resolve, reject) => {
-            this.validateTaskPlanNonEmptyFields(taskPlan).then(success => {
+            if (!this.validateTaskPlanNonEmptyFields(taskPlan)) {
+                resolve(false);
+            }
+
+            this.validateRestrictTaskComplete(taskPlan).then(success => {
                 if (success) {
-                    this.validateRestrictTaskComplete(taskPlan).then(success => {
+                    this.validateCaRequired(taskPlan).then(success => {
                         if (success) {
-                            this.validateCaRequired(taskPlan).then(success => {
+                            this.validateCaClosed(taskPlan).then(success => {
                                 if (success) {
-                                    this.validateCaClosed(taskPlan).then(success => {
-                                        if (success) {
-                                            this.validateReEvalRpn(taskPlan).then(success => {
-                                                resolve(success);
-                                            });
-                                        } else {
-                                            resolve(false);
-                                        }
+                                    this.validateReEvalRpn(taskPlan).then(success => {
+                                        resolve(success);
                                     });
                                 } else {
                                     resolve(false);
@@ -755,33 +753,30 @@ class RskTaskPlanController extends RiskManagementController {
     }
 
     validateTaskPlanNonEmptyFields (taskPlan) {
-        return this.$q((resolve, reject) => {
-            let fieldName = null;
-            let msgKey = null;
-            if (this.isNullOrEmptyString(taskPlan.risk)) {
-                fieldName = "risk";
-                msgKey = "ENTER_RISK_VALUE";
-            } else if (this.isNullOrEmptyString(taskPlan.ptAreasOfImp)) {
-                fieldName = "ptAreasOfImp";
-                msgKey = "ENTER_POTENTIAL_AREA_OF_IMPACT";
-            } else if (this.isNullOrEmptyString(taskPlan.severity)) {
-                fieldName = "severity";
-                msgKey = "ENTER_SEVERITY_VALUE";
-            } else if (this.isNullOrEmptyString(taskPlan.likelihood)) {
-                fieldName = "likelihood";
-                msgKey = "ENTER_LIKELIHOOD_VALUE";
-            }
+        let fieldName = null;
+        let msgKey = null;
+        if (this.isNullOrEmptyString(taskPlan.risk)) {
+            fieldName = "risk";
+            msgKey = "ENTER_RISK_VALUE";
+        } else if (this.isNullOrEmptyString(taskPlan.ptAreasOfImp)) {
+            fieldName = "ptAreasOfImp";
+            msgKey = "ENTER_POTENTIAL_AREA_OF_IMPACT";
+        } else if (this.isNullOrEmptyString(taskPlan.severity)) {
+            fieldName = "severity";
+            msgKey = "ENTER_SEVERITY_VALUE";
+        } else if (this.isNullOrEmptyString(taskPlan.likelihood)) {
+            fieldName = "likelihood";
+            msgKey = "ENTER_LIKELIHOOD_VALUE";
+        }
 
-            if (!this.isNullOrEmptyString(fieldName)) {
-                this.showMessageBox(msgKey, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.focusCellByTaskPlan(fieldName, taskPlan);
-                    reject(this.getVariMessage(msgKey));
-                });
-                resolve(false);
-            } else {
-                resolve(true);
-            }
-        });
+        if (!this.isNullOrEmptyString(fieldName)) {
+            this.showMessageBox(msgKey, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.focusCellByTaskPlan(fieldName, taskPlan);
+            });
+            return false;
+        }
+
+        return true;
     }
 
     saveTaskPlans() {
