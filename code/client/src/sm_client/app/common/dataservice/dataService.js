@@ -8918,6 +8918,10 @@ class DataService {
         return this.doPut("interface/processAgent", params, true);
     }
 
+    forStopBackgroundProcessdAgent(params) {
+        return this.doPut("interface/forceStopAgent", params, true);
+    }
+
     runOnceAgentBackgroundProcessSendEmail(params) {
         return this.doPut("interface/processAgent", params);
     }
