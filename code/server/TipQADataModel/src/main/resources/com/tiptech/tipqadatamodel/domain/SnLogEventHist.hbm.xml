@@ -29,7 +29,7 @@
       <column length="50" name="EVENT_TYPE" not-null="true"/>
     </property>
     <property name="eventRevision" type="long">
-      <column name="INTERVAL_ITEM_HOURS" precision="10" scale="0" not-null="true"/>
+      <column name="EVENT_REVISION" precision="10" scale="0" not-null="true"/>
     </property>
     <property name="eventDate" type="timestamp">
       <column length="7" name="EVENT_DATE" not-null="true">
