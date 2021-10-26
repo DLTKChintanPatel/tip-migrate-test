@@ -1,4 +1,4 @@
-// LINT_TAG 97C89FC832A71F99F9D345B41DDF57C492BB943C168D7C0DFB2EF7E8056EB252
+// LINT_TAG A5543163D7A20E9C25BDCC2B7EBE7D9DCD4AF5C7D808167A2A66370487624711
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1893,7 +1893,7 @@ class ChangeManagementController extends ComponentController {
         this.cmProcessReport = processReportSetup ? processReportSetup : {};
     }
 
-    downloadReport (reportType) {
+    downloadReport () {
         angular.element('#processReport').modal('hide');
         downloadFileFromServer('PUT', 'cm/cmProcessReport', this.prepParamsForReport());
     }
