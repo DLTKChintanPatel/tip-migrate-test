@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 10/21/2021
+       date: 10/26/2021
    versions: 10.0.0.16
       issue: TWJ-5326
        desc: Adding menu item for CM Tracking Report
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm211022a'
+select @filename = 'm211026a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
