@@ -1,4 +1,4 @@
-// LINT_TAG F56D2FA6515D7869A685C8F1CA00D6DC6284011B8447FD69AD50A927D4DB7A65
+// LINT_TAG 18FE8834474B70C0059AEE16D3122325645C2D8E0F3EFF59F0C0A2C7B1881B56
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -321,16 +321,15 @@ class NonTraceableResultController extends RIResultController {
             "helpdoc_key":    "QUANTITY_OPEN_GLOBAL"
         },
         {
-            "id":              "qtyOpenChanged",
-            "elementType":     "number",
-            "displayLabelID":  "OPEN_QUANTITY_CHANGED",
-            "isVisible":       true,
-            "isReadOnly":      true,
-            "dataSourceName":  "quantities",
-            "bindValue":       "qtyOpenChanged",
-            "ngBlurEventName": "updateNewOpenQuantity",
-            "defaultValue":    0,
-            "helpdoc_key":     "CHANGED_OPEN_QTY"
+            "id":             "qtyOpenChanged",
+            "elementType":    "number",
+            "displayLabelID": "OPEN_QUANTITY_CHANGED",
+            "isVisible":      true,
+            "isReadOnly":     true,
+            "dataSourceName": "quantities",
+            "bindValue":      "qtyOpenChanged",
+            "defaultValue":   0,
+            "helpdoc_key":    "CHANGED_OPEN_QTY"
         },
         {
             "id":             "qtyOpenNew",
@@ -602,23 +601,33 @@ class NonTraceableResultController extends RIResultController {
     // change events for quantity view
 
     updateNewAcceptedQuantity() {
-        this.updateNewQuantity('qtyAccepted', 'qtyAcceptedChanged', 'qtyAcceptedNew');
+        if (document.getElementById('qtyAcceptedChanged').readOnly == false) {
+            this.updateNewQuantity('qtyAccepted', 'qtyAcceptedChanged', 'qtyAcceptedNew');
+        }
     }
 
     updateNewRejectedQuantity() {
-        this.updateNewQuantity('qtyRejected', 'qtyRejectedChanged', 'qtyRejectedNew');
+        if (document.getElementById('qtyRejectedChanged').readOnly == false) {
+            this.updateNewQuantity('qtyRejected', 'qtyRejectedChanged', 'qtyRejectedNew');
+        }
     }
 
     updateNewMrbQuantity() {
-        this.updateNewQuantity('qtyMrb', 'qtyMrbChanged', 'qtyMrbNew');
+        if (document.getElementById('qtyMrbChanged').readOnly == false) {
+            this.updateNewQuantity('qtyMrb', 'qtyMrbChanged', 'qtyMrbNew');
+        }
     }
 
     updateNewScrapQuantity() {
-        this.updateNewQuantity('qtyScrap', 'qtyScrapChanged', 'qtyScrapNew');
+        if (document.getElementById('qtyScrapChanged').readOnly == false) {
+            this.updateNewQuantity('qtyScrap', 'qtyScrapChanged', 'qtyScrapNew');
+        }
     }
 
     updateNewDestroyedQuantity() {
-        this.updateNewQuantity('qtyDestroyed', 'qtyDestroyedChanged', 'qtyDestroyedNew');
+        if (document.getElementById('qtyDestroyedChanged').readOnly == false) {
+            this.updateNewQuantity('qtyDestroyed', 'qtyDestroyedChanged', 'qtyDestroyedNew');
+        }
     }
 
     getMrbSerials () {
