@@ -1,4 +1,4 @@
-// LINT_TAG 682159043E35972A0A242D8BDDCA63A949BFBCA10F456A6D05569B018B08C2C
+// LINT_TAG 303374CF6FC53D273278559539040873D504B4AFEBDCDBFFB76959F816F5F272
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -66,6 +66,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.nctypesetupdomain = nctypesetupdomain;
             this.domain.setNcType( this.nctypesetupdomain.ncType );
             this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
+            this.setLanguageFromUiConfiguration();
         }
         this.creatingNC = false;
         this.caChanged = new Set();
@@ -169,10 +170,22 @@ class ncDiscrepancyController extends NonconformanceController {
             self.vari = self.dataService.returnLanguage();
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         });
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         if ( self.vari ) {
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         }
         this.acceptedWarning = false;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "nctypesetupdomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     loadData ( self ) {
@@ -782,6 +795,19 @@ class ncDiscrepancyController extends NonconformanceController {
                 "helpdoc_key":    "SPLIT_FROM_NC_NUMBER"
             }
         ];
+
+        if (this.isFromNcUIConfig && this.nctypesetupdomain) {
+            [ ...this.generalView,
+                ...this.subAssyView,
+                ...this.standardView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "nctypesetupdomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     handleNcLineItemPartNumberBarcode () {

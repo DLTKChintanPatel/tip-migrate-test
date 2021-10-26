@@ -1,4 +1,4 @@
-// LINT_TAG 9604E5680A56EC4B81BDB49DD5BC3DB3C21F7513E39AC78BCA51908F242D9EB8
+// LINT_TAG EB812834C2791A641FB7F82D581DE013CA6052876D1610D2A0894B308DEDB380
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -114,6 +114,7 @@ class NcIdentificationController extends NonconformanceController {
             this.nctypesetupdomain = nctypesetupdomain;
             this.domain.setNcType(this.nctypesetupdomain.ncType);
             this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
+            this.setLanguageFromUiConfiguration();
         }
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
@@ -199,6 +200,10 @@ class NcIdentificationController extends NonconformanceController {
             self.vari = self.dataService.returnLanguage();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         $('#workflowModal').on('shown.bs.modal', function () {
             $('#' + self.focusId).focus();
         });
@@ -220,6 +225,13 @@ class NcIdentificationController extends NonconformanceController {
         //         // $('html').css('cursor', 'auto');
         //     }
         // });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "nctypesetupdomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     // updateScrollPos(e) {
@@ -4170,6 +4182,20 @@ class NcIdentificationController extends NonconformanceController {
             "helpdoc_key":             "OWNER"
         }
         ];
+
+        if (this.isFromNcUIConfig && this.nctypesetupdomain) {
+            [ ...this.criticalView,
+                ...this.quantityView,
+                ...this.partView,
+                ...this.standardView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "nctypesetupdomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadNcIdentificationData() {

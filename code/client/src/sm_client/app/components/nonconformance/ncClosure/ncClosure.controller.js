@@ -1,4 +1,4 @@
-// LINT_TAG 762996A98630DA780D0FE2E102936A3FA649ABBA2BFB44451C859961C891976F
+// LINT_TAG AC5D647919A1A023EB06C30F18574E409E966C142D50EACFF6973E7B441FBBB8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -42,6 +42,7 @@ class ncClosureController extends NonconformanceController {
             this.nctypesetupdomain = nctypesetupdomain;
             this.domain.setNcType( this.nctypesetupdomain.ncType );
             this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
+            this.setLanguageFromUiConfiguration();
         }
         this.defaultContacts = [];
         this.traceGridData = [];
@@ -122,8 +123,19 @@ class ncClosureController extends NonconformanceController {
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         }
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         if ($stateParams.reverse) {
             this.handleReverse();
+        }
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "nctypesetupdomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
         }
     }
 
@@ -403,6 +415,18 @@ class ncClosureController extends NonconformanceController {
                 "helpdoc_key":             "CLOSURE_COMMENTS"
             },
         ];
+
+        if (this.isFromNcUIConfig && this.nctypesetupdomain) {
+            [ ...this.generalView,
+                ...this.standardView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "nctypesetupdomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadNCClosureData () {

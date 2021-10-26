@@ -1,4 +1,4 @@
-// LINT_TAG 900D73E126D9D39699A0BD27964B525AC84B90C413601E7D711307A3F9D6EE7C
+// LINT_TAG 15EEE32E59FE34DAFD10190823AC7ABAB5845AB4BC333A7DA1CAEC2282C7861F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -51,6 +51,7 @@ class ncDispositionController extends NonconformanceController {
             this.nctypesetupdomain = nctypesetupdomain;
             this.domain.setNcType( this.nctypesetupdomain.ncType );
             this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
+            this.setLanguageFromUiConfiguration();
         }
         this.defaultContacts = [];
         this.traceGridData = [];
@@ -189,6 +190,10 @@ class ncDispositionController extends NonconformanceController {
             }
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         if ($stateParams.reverse) {
             this.handleReverse();
         }
@@ -196,6 +201,13 @@ class ncDispositionController extends NonconformanceController {
         this.saveParentDispositionData();
         this.forceNavigate = false;
         this.finishedLoadingDefDispDesc = true;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "nctypesetupdomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     updateProcessEnabled () {
@@ -1052,6 +1064,20 @@ class ncDispositionController extends NonconformanceController {
 
             },
         ];
+
+        if (this.isFromNcUIConfig && this.nctypesetupdomain) {
+            [ ...this.generalView,
+                ...this.subAssyView,
+                ...this.standardView,
+                ...this.childView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "nctypesetupdomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadNCDispositionData () {
