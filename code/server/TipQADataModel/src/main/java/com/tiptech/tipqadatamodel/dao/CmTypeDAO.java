@@ -1,4 +1,4 @@
-// LINT_TAG 21E51D6D1E2EBD3E0D003B6E68BA719BD0141C0B660503898548E7D4DB08D0E8
+// LINT_TAG 262916DBA6A8F1F1F5675569351ED8E19AE3FB13E30DD5EA293F1F80A50035F0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmApprovals;
@@ -351,6 +351,22 @@ public class CmTypeDAO extends BaseDAO {
             temp.setBusinessUnit((String) item[2]);
             response.add(temp);
         }
+        return response;
+    }
+
+    public List<String> getAllCmTypeHist(List<String> buList) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT DISTINCT TYPE \n");
+        sql.append("FROM CM_TYPE_HIST \n");
+        sql.append("WHERE BUSINESS_UNIT IN (:buList) \n");
+        sql.append("ORDER BY TYPE \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("buList", buList);
+
+        List<String> response = query.list();
         return response;
     }
 }
