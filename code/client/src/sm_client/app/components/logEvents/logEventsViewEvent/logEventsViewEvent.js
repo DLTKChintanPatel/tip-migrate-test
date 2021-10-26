@@ -1,4 +1,4 @@
-// LINT_TAG C01535804110210E7BB618AC578A7F7C4484CB6963E93BA1043AD1BA702F7AB4
+// LINT_TAG E33C2517E5ED493C2B3ED9F91B5BFBA2112194A3C9DB74E781C8773759D980DC
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -24,7 +24,7 @@ let logEventsViewEvent = angular.module('logEventsViewEvent', [
                 "template": '<logeventsviewevent></logeventsviewevent>'
             });
     })
-    .directive('logEventsviewevent', logEventsViewEventComponent)
+    .directive('logeventsviewevent', logEventsViewEventComponent)
     .factory('logEventsViewEventService', logEventsViewEventService.factory);
 
 export default logEventsViewEvent;

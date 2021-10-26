@@ -1,4 +1,4 @@
-// LINT_TAG A79FFAA10CBC827A25825D471508752D66B5AD4AD3970EC53B127A18B2838D8D
+// LINT_TAG BA802CF39F182FE5A3867031B6F261E086C8378BF2192DD98D91AB9E7BDF3E5D
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
-import Grid from '../../../grid/grid';
+import Grid from '../../grid/grid';
 import logEventsLogEventComponent from './logEventsLogEvent.component';
 import logEventsLogEventService from './logEventsLogEvent.svc';
 
@@ -18,11 +18,11 @@ let logEventsLogEvent = angular.module('logEventsLogEvent', [
 
         $stateProvider
             .state('app.logevents.logeventslogevent', {
-                "url":      '/logEventslist',
-                "template": '<logEventslist></logEventslist>'
+                "url":      '/logeventslogevent',
+                "template": '<logeventslogevent></logeventslogevent>'
             });
     })
-    .directive('logEventslist', logEventsLogEventComponent)
+    .directive('logeventslogevent', logEventsLogEventComponent)
     .factory('logEventsLogEventService', logEventsLogEventService.factory);
 
 export default logEventsLogEvent;

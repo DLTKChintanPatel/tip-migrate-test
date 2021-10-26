@@ -38,7 +38,7 @@
                         <div class="col-sm-12">
                             <tipgrid
                                 gridcontainer="vm.intervalControlListGridContainer"
-                                gridconfig="vm.intervalControlListGridContainer"
+                                gridconfig="vm.intervalControlListGridConfig"
                                 results="vm.intervalControlListGridData"
                                 stategenericname="vm.intervalControlListGridGenericName"
                                 selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.intervalControlListGridContainer]"
@@ -79,7 +79,7 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-5 col-sm-5">
+                <div class="col-md-12 col-sm-12">
                     <div class="pull-right">
                         <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.allowAddLogEvent()" ng-click="vm.addLogEvent()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                         <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -108,7 +108,7 @@
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
-                <a id="tab_3" ng-attr-title="{{vm.vari[0].LOG_EVENTS}}" class="inner_tab wrap-lablel" ui-sref="app.logevents.logeventsformview" aria-controls="tab_disposition"
+                <a id="tab_3" ng-attr-title="{{vm.vari[0].LOG_EVENTS}}" class="inner_tab wrap-lablel" ui-sref="app.logevents.logeventslogevent" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].LOG_EVENTS}}
                 </a>
@@ -128,7 +128,7 @@
             <div class="modal-body">
                 <tipgrid
                     gridcontainer="vm.eventTypeListGridContainer"
-                    gridconfig="vm.eventTypeListGridContainer"
+                    gridconfig="vm.eventTypeListGridConfig"
                     results="vm.eventTypeListGridData"
                     stategenericname="vm.eventTypeListGridGenericName"
                     selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.eventTypeListGridContainer]"
@@ -147,21 +147,4 @@
     </div>
 </div>
 
-<!--View Event modal-->
-<div class="modal" id="eventDetails" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header text-center">
-                <h4 class="modal-title">{{vm.vari[0].EVENT_DETAILS}}</h4>
-            </div>
-            <div class="modal-body">
-                <logeventsviewevent></logeventsviewevent>
-            </div>
-            <div class="modal-footer">
-                <button type="button" ng-show="vm.domain.newRecord" class="btn btn-sm btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-                <button type="button" ng-show="vm.domain.newRecord" class="btn btn-sm btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.saveLogEvent()">{{vm.vari[0].OK}}</button>
-                <button type="button" ng-show="!vm.domain.newRecord" class="btn btn-sm btn-primary" ng-attr-title="{{vm.vari[0].OK}}" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
+<logeventsviewevent></logeventsviewevent>

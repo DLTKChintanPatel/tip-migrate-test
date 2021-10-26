@@ -1,4 +1,4 @@
-// LINT_TAG B281B833ACD8584340C13D9F36416620F0902B1D83E6D805B9371A56E37913C3
+// LINT_TAG 9BF5674CB83333D50F7818007A3082B69057462F9246D4AA359A936CB26E5CE3
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -8,6 +8,7 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openSerialAssignFindForm } from '../../common/serialAssignFindForm/serialAssignFindForm.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 var controller = null;
 
@@ -20,21 +21,9 @@ class LogEventsViewEventController extends LogEventsController {
         this.logEventsViewEventService = logEventsViewEventService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = logeventsdomain;
+        this.allAttachmentBarSettings = [];
         this.findFormLoaded = {};
         controller = this;
-
-        if (this.isFromUIConfig && this.userData.isWebAdmin) {
-            let menuAccess = this.getMenuAccess('SNfrmSnEvents');
-            this.domain.accessType = menuAccess.accessType;
-            if (menuAccess.accessType != 'N') {
-                this.domain.viewOnly = menuAccess.accessType != 'E';
-            } else {
-                // access state error, you shouldn't have gotten here
-                this.domain.viewOnly = true;
-                this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
-                this.$state.go('error', { "data": this.warningMessage });
-            }
-        }
 
         $scope.$on('RECORD_CHANGED', (event, arg) => {
             if (this.$state.current.name.includes('uiconfig')) {
@@ -91,9 +80,40 @@ class LogEventsViewEventController extends LogEventsController {
             this.handleAdminUIPaneOpenClose("LogEventsViewEventParentId", displayAdminPane);
             this.initUISortingOptions();
         }
+
+        this.standalone = this.isFromUIConfig;
+
+        if (this.isFromUIConfig && this.userData.isWebAdmin) {
+            let menuAccess = this.getMenuAccess('SNfrmSnEvents');
+            this.domain.accessType = menuAccess.accessType;
+            if (menuAccess.accessType != 'N') {
+                this.domain.viewOnly = menuAccess.accessType != 'E';
+            } else {
+                // access state error, you shouldn't have gotten here
+                this.domain.viewOnly = true;
+                this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
+                this.$state.go('error', { "data": this.warningMessage });
+            }
+        }
+
+        $('#eventDetails').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });
+        $('#eventDetails').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#eventDetails').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
+
+        $('#infoModal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
+        $('#infoModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#infoModal').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
     }
 
-    initialize (logEvent, event, newRecord, partNumber, serialNumber, workOrder) {
+    setup (logEvent, event, newRecord, partNumber, serialNumber, workOrder) {
         this.domain.newRecord = newRecord;
         this.isFromUIConfig = false;
         this.uiconfigdomain = null;
@@ -275,24 +295,56 @@ class LogEventsViewEventController extends LogEventsController {
         }, 300);
     }
 
+    cancelLogEvent () {
+        return cancelAttachmentBars(this.allAttachmentBarSettings).then(() => {
+            angular.element('#eventDetails').modal('hide');
+        });
+    }
+
     saveLogEvent () {
-        if (this.record) {
-            let params = {
-                "logEvent":           this.record,
-                "customElementsData": this.createCustomElementDataDto(),
-                "businessUnit":       this.record.businessUnit
-            };
-            return this.dataService.createLogEvent(params).then(result => result.data).then(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX);
-                    return false;
-                } else {
-                    return true;
-                }
-            });
-        } else {
-            return this.$q.resolve(true);
-        }
+        return saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
+            if (this.record) {
+                let record = angular.copy(this.record);
+                record.eventDate = this.dateToFrmtDateDetailedWithoutAmPm(record.eventDate);
+                let params = {
+                    "logEvent":           record,
+                    "customElementsData": this.createCustomElementDataDto(),
+                    "businessUnit":       this.record.businessUnit
+                };
+                return this.dataService.createLogEvent(params).then(result => result.data).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.timeout(() => {
+                                switch (data.message) {
+                                    case "PLEASE_FILL_IN_ALL_REQUIRED_FIELDS": {
+                                        if (!this.record.partNumber) {
+                                            angular.element('#logEventPartNumber').focus();
+                                        } else if (!this.record.serialNumber) {
+                                            angular.element('#logEventSerialNumber').focus();
+                                        }
+                                        break;
+                                    }
+                                    case "INVALID_TC_PN": {
+                                        angular.element('#logEventPartNumber').focus();
+                                        break;
+                                    }
+                                    case "INVALID_WO_VALUE": {
+                                        angular.element('#logEventWorkOrder').focus();
+                                        break;
+                                    }
+                                }
+                                return false;
+                            }, 100);
+                        });
+                    } else {
+                        this.scope.$broadcast('RELOAD_EVENT_HISTORY');
+                        return true;
+                    }
+                });
+            } else {
+                return this.$q.resolve(true);
+            }
+        });
     }
 
     // /**Save custom element data in DB*/
@@ -613,7 +665,7 @@ class LogEventsViewEventController extends LogEventsController {
         this.loadCustomElementsData();
         this.timeout(() => {
             this.assignViewDataSources(this.generalView, this.adminDrawerView);
-            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+            this.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         }, 500);
     }
 
@@ -955,7 +1007,6 @@ class LogEventsViewEventController extends LogEventsController {
         angular.element('#partNumberQuery').modal('hide');
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.updateFromItemMaster(selectedRow[0]);
-            this.dataModified();
         }
     }
 
@@ -971,7 +1022,6 @@ class LogEventsViewEventController extends LogEventsController {
         angular.element('#WorkOrderFind').modal('hide');
         if (row && row.workOrder) {
             this.updateFromWorkOrder(row);
-            this.dataModified();
         }
     }
 
@@ -1050,6 +1100,10 @@ class LogEventsViewEventController extends LogEventsController {
         this.setupAttachBars(this.commentsAttachSettings);
     }
 
+    commentAttachmentSaveEvent (attachmentGrp) {
+        this.record.attachmentGrp = attachmentGrp;
+    }
+
     getEditorConfigForComments(forUpdating) {
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
@@ -1068,15 +1122,13 @@ class LogEventsViewEventController extends LogEventsController {
 }
 
 export function openViewLogEvent (logEvent, event) {
-    controller.initialize(logEvent, event, false);
+    angular.element('#eventDetails').modal('show');
+    controller.setup(logEvent, event, false);
 }
 
 export function openNewLogEvent (event, partNumber = undefined, serialNumber = undefined, workOrder = undefined) {
-    controller.initialize({}, event, true, partNumber, serialNumber, workOrder);
-}
-
-export function saveLogEvent () {
-    return controller.saveLogEvent();
+    angular.element('#eventDetails').modal('show');
+    controller.setup({}, event, true, partNumber, serialNumber, workOrder);
 }
 
 export default LogEventsViewEventController;

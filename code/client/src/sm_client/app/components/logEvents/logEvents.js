@@ -1,4 +1,4 @@
-// LINT_TAG E8F7081629188348D4A3F7F34D9DB0379007416A74B275EFDB21CB08A96DD863
+// LINT_TAG 4FE69F29B640BB4E54DF4189C1BB62FDEE561F49139FEF5FF098F1275AD79F8B
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,7 +8,8 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
-import messageDialogBox from '../../messageDialogBox/messageDialogBox';
+import Grid from '../grid/grid';
+import messageDialogBox from '../messageDialogBox/messageDialogBox';
 import logEventsService from './logEvents.svc';
 import logEventsQuery from './logEventsQuery/logEventsQuery';
 import logEventsList from './logEventsList/logEventsList';
@@ -21,6 +22,7 @@ import 'angular-ui-sortable';
 let logEvents = angular.module('logEvents', [
     'ui.router',
     'ui.bootstrap',
+    'grid',
     messageDialogBox.name,
     logEventsQuery.name,
     logEventsList.name,
@@ -31,16 +33,16 @@ let logEvents = angular.module('logEvents', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.codemaintenance.logEvents', {
+            .state('app.logevents', {
                 "abstract": false,
-                "url":      '/logEvents',
+                "url":      '/logevents',
                 "params":   {
                     "accessType": null,
                 },
-                "template": '<logEvents></logEvents>'
+                "template": '<logevents></logevents>'
             });
     })
-    .directive('logEvents', logEventsComponent)
-    .factory('logEventsDomain', logEventsDomain.factory)
+    .directive('logevents', logEventsComponent)
+    .factory('logeventsdomain', logEventsDomain.factory)
     .factory('logEventsService', logEventsService.factory);
 export default logEvents;

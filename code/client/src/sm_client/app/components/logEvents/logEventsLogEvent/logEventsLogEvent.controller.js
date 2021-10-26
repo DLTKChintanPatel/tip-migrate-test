@@ -1,9 +1,9 @@
-// LINT_TAG 5AE16502037DC72539A728F3224C7CB0E3D1363544DFE626215486A00F14C17
+// LINT_TAG 91329A590CDB71E556BAEF69CDFAD6965AD20E682E415A6FF9C1427147E42B51
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
-import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../grid/grid.controller';
+import GridController from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 
 class LogEventsLogEventController extends LogEventsController {
     constructor(logEventsLogEventService, dataService, $state, logEventsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
