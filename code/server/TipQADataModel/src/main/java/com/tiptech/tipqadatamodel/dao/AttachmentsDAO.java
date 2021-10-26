@@ -1,4 +1,4 @@
-// LINT_TAG AC787B2032CC624FAFFEB31F1178E80C36A206E39AB359384446DA6CBFE34940
+// LINT_TAG D597F1243B32D392C46792B8D9339EDAC6A3FCF53AC8E5A3BC24ABC64E523AF7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -1269,7 +1269,13 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, PAGE) ");
         sql.append(" values (:AT_SN, :AT_REV, :FILENAME, :STORE_FILE, :ATTACHMENT, ");
         sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
-        sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED, :PAGE)");
+        sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED,");
+        if (aRequest.getPage() != null) {
+            sql.append(" :PAGE)");
+        } else {
+            sql.append(" NULL)");
+        }
+
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("AT_SN", aRequest.getAtSn());
@@ -1284,7 +1290,9 @@ public class AttachmentsDAO extends BaseDAO {
         query.setParameter("DMSN_BUSINESS_UNIT", aRequest.getDmsnBusinessUnit());
         query.setParameter("DOC_REV", aRequest.getDocRev());
         query.setParameter("DOC_VIEWED", aRequest.getDocViewed());
-        query.setParameter("PAGE", aRequest.getPage());
+        if (aRequest.getPage() != null) {
+            query.setParameter("PAGE", aRequest.getPage());
+        }
         int rowCount = query.executeUpdate();
         if (rowCount == 1) {
 //            sql = new StringBuilder(200);
