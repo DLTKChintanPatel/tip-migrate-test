@@ -1,4 +1,4 @@
-// LINT_TAG 20D515B92B57AE0281693258321B07968225E94F2468D54D71BB069D54E9A857
+// LINT_TAG 5BD758E0BD84BC057221EC76A451AD7331E03FE28CA93B352588123BBD9DE3BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,8 @@ import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ConsumableTransactionOutRequestDTO;
+import com.tiptech.tipqaservices.dto.ConsumableTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.CopyGtCalCritsRequestDTO;
 import com.tiptech.tipqaservices.dto.CopyWizardGtmasterRecordsSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
@@ -1599,6 +1601,21 @@ public class GageAndToolController {
         try {
             if (request != null && request.validate()) {
                 response = gageAndToolService.getViewConsumableTransactionsList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/checkOutConsumableTransaction", method = RequestMethod.PUT)
+    public ConsumableTransactionOutResponseDTO checkOutConsumableTransaction(@RequestBody ConsumableTransactionOutRequestDTO request) {
+        ConsumableTransactionOutResponseDTO response = new ConsumableTransactionOutResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.checkOutConsumableTransaction(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

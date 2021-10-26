@@ -1,4 +1,4 @@
-// LINT_TAG B86AEEB586693686509532FE1EA121CBD6367014FB79994389296CDEF807E913
+// LINT_TAG 97FBAC695CCB68E78459AC0D367DB8572260F17C5F882370AE2ACFB2A0C04831
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,8 +36,8 @@ public class GtInventoryDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GtInventory> getConsumableInventoryList(String itemNumber, String location, Long reorder, Long qtyOnHand, Date lastActivity, Long reorderQty,
-                                                        String unitOfMeasure, BigDecimal cost, BigDecimal extendedCost, String RStatus, List<String> businessUnitList) {
+    public List<GtInventory> getConsumableInventoryList(String itemNumber, String location, Long reorder, Long qtyOnHand, Date lastActivity, Long reorderQty, String unitOfMeasure,
+                                                        BigDecimal cost, BigDecimal extendedCost, String RStatus, boolean qtyOnHandGreaterThanZero, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         if (!isNullorEmpty(itemNumber)) {
             conditions.add(new QueryCondition(ConditionType.LIKE, "itemNumber", itemNumber));
@@ -48,7 +48,9 @@ public class GtInventoryDAO extends BaseDAO {
         if (!isNull(reorder)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "reorder", reorder));
         }
-        if (!isNull(qtyOnHand)) {
+        if (qtyOnHandGreaterThanZero) {
+            conditions.add(new QueryCondition(ConditionType.GT, "qtyOnHand", 0));
+        } else if (!isNull(qtyOnHand)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "qtyOnHand", qtyOnHand));
         }
         if (!isNull(lastActivity)) {
@@ -112,6 +114,13 @@ public class GtInventoryDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "itemNumber", itemNumber));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(GtInventory.class, conditions);
+    }
+
+    public List<GtInventory> getConsumableInventoryListByItemNumbers(List<String> itemNumberList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "itemNumber", itemNumberList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GtInventory.class, conditions);
     }
 
     public List<assetInventoryDTO> getAssetInventoryList(List<String> businessUnit, GtInventoryRequestDTO req, int limit){

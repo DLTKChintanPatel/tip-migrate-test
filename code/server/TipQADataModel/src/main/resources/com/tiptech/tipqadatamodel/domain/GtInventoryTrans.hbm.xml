@@ -3,7 +3,6 @@
 
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GtInventoryTrans" optimistic-lock="version" table="GT_INVENTORY_TRANS">
-        <comment>Global table for country codes.</comment>
         <id name="gtInventoryTransPk" type="long">
             <column name="GT_INVENTORY_TRANS_PK" precision="10" scale="0"/>
             <generator class="native">

@@ -1,4 +1,4 @@
-// LINT_TAG F21C970AA5F75649865D65A96B3F4F40D814C733632461E225352750F2F33C58
+// LINT_TAG 938EAC70D0C48C62BA085AFCCEEFAB647AB83FEB42362D1791A8394213F86ACE
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -16,6 +16,7 @@ public class GtInventoryListRequestDTO extends BaseRequestDTO {
     private String unitOfMeasure;
     private BigDecimal cost;
     private BigDecimal extendedCost;
+    private boolean qtyOnHandGreaterThanZero;
 
     public String getItemNumber() {
         return itemNumber;
@@ -87,5 +88,13 @@ public class GtInventoryListRequestDTO extends BaseRequestDTO {
 
     public void setExtendedCost(BigDecimal extendedCost) {
         this.extendedCost = extendedCost;
+    }
+
+    public boolean isQtyOnHandGreaterThanZero() {
+        return qtyOnHandGreaterThanZero;
+    }
+
+    public void setQtyOnHandGreaterThanZero(boolean qtyOnHandGreaterThanZero) {
+        this.qtyOnHandGreaterThanZero = qtyOnHandGreaterThanZero;
     }
 }

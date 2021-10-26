@@ -11278,3 +11278,11 @@ FIND_ITEM_NUMBER = Find Item Number
 VIEW_CONSUMABLE_TRANSACTIONS = View Consumable Transactions
 TRANSACTION_BY = Transaction By
 REORDER = Reorder
+CONSUMABLE_TRANSACTION = Consumable Transaction
+OUT_TRANSACTION = Out Transaction
+IN_TRANSACTION = In Transaction
+DUPLICATE_CONSUMABLE_TRANSACTION = A duplicate Consumable Item (data) already exists in the Transaction Listing
+ENTER_VALID_CONSUMABLE_ITEM = Please enter a valid Consumable Item value before continuing
+PLEASE_ENTER_POS_QTY = Please enter a positive Quantity value before continuing
+NO_QTY_AVAIL = There is no quantity available for the requested Consumable Item
+
