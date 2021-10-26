@@ -1,4 +1,4 @@
-// LINT_TAG 5A1A111C9F246C746D984BF7CE31381E75286CB643CAC9B73404FE251C944813
+// LINT_TAG D5D0701615A40A663A68CE7F1BD65C965659989FDB9237261C3933860F481BAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -509,7 +509,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     public RiCommonCritUsageListResponseDTO getRiCommonCriteriaUsageList(CriteriaBaseRequestDTO request){
         RiCommonCritUsageListResponseDTO response = new RiCommonCritUsageListResponseDTO();
         List<RiCommonCritUsageResponse> resultList = new ArrayList<>();
-        List<String> businessUnitList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         List<Object[]> objectArrayList =  riCommCritDAO.getCommonCritUsageList(request.getCritCode(), businessUnitList);
         for(Object[] record: objectArrayList){
             RiCommonCritUsageResponse element = new RiCommonCritUsageResponse();
