@@ -201,6 +201,26 @@ class agentLogController extends configurationInterface {
             this.messageDialogBoxService.show(this.getVariMessage("THIS_AGENT_IS_NOT_AVAILABLE"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
+
+    disableForceStopButton() {
+        return !( this.domain.currentSelectedAgent.agentStatus  == 'RunOnce' ||  this.domain.currentSelectedAgent.agentStatus == 'Running');
+    }
+
+    forceStop() {
+        if (this.queryData && this.queryData.agentType) {
+            let params = {
+                "mrpType":       this.queryData.mrpType,
+                "agentType":     this.queryData.agentType,
+                "interfaceType": this.queryData.interfaceType,
+                "businessUnit":  this.queryData.businessUnit
+            };
+            this.dataService.forStopBackgroundProcessdAgent(params)
+                .then(result => result.data)
+                .then(data => {
+                    this.showWarningMessage(data.message);
+                });
+        }
+    }
 }
 
 export default agentLogController;
