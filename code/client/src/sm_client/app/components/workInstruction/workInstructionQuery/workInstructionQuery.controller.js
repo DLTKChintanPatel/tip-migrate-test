@@ -1,4 +1,4 @@
-// LINT_TAG 40F2CEDB8826154AA595AF90A64E7E7E2882E0CF32310FAF96C29D1EE23BA2C8
+// LINT_TAG D5E1E6B250F3DF7A2B643924F45716976922B0DECB631E718BD4CE9A82A90511
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -43,6 +43,8 @@ class WorkInstructionQueryController extends WorkInstructionController {
 
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
+        } else {
+            this.domain.accessType = this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType;
         }
         this.loadDropDownInfo();
 
