@@ -1,23 +1,44 @@
-// LINT_TAG 187433C16DF981ED1857A39CADE299B1364157AFDD7173D0A306837F957CC68D
+// LINT_TAG 4B73AE329714AAC033287AC111834F944F5F95EEF7652001271462EEFFB0B97F
 'use strict';
 import $log from 'hlog';
 import ComponentsController from '../components.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
+import GridController from '../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, getAllSortOptions } from '../grid/grid.controller';
+import { openNewLogEvent, openViewLogEvent, saveLogEvent, cancelLogEvent } from './logEventsViewEvent/logEventsViewEvent.controller';
 
 class LogEventsController extends ComponentsController {
-    constructor(logEventsservice, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
+    constructor(logEventsService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
         super('logEvents', dataService, $state, $q, $scope, logeventsdomain);
         this.domain = logeventsdomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.logEventsService = logEventsservice;
+        this.logEventsService = logEventsService;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.timeout = $timeout;
         this.$compile = $compile;
         this.domain.allAttachmentBarSettings = [];
+        this.intervalControlListGridContainer = this.enums.HEADER_INTERVAL_CONTROL_LIST_GRID_CONTAINER;
+        this.intervalControlListGridGenericName = this.enums.HEADER_INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME;
+        this.intervalControlListGridData = [];
+        this.intervalControlListGridResults = [];
+        this.intervalControlListGridConfig = this.getIntervalControlListGridConfig();
+        this.intervalControlFilter = null;
+        this.intervalControlSortOptions = null;
+        this.intervalControlFirstLoad = true;
+        this.eventTypeListGridContainer = this.enums.EVENT_TYPE_LIST_GRID_CONTAINER;
+        this.eventTypeListGridGenericName = this.enums.EVENT_TYPE_LIST_GRID_GENERIC_NAME;
+        this.eventTypeListGridData = [];
+        this.eventTypeListGridResults = [];
+        this.eventTypeListGridConfig = this.getEventTypeListGridConfig();
+        this.eventTypeFilter = null;
+        this.eventTypeSortOptions = null;
+        this.eventTypeFirstLoad = true;
+        this.eventTypeOkDisabled = true;
+        this.updateIntervalControlMapSource();
+        this.updateEventTypeMapSource();
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -40,6 +61,12 @@ class LogEventsController extends ComponentsController {
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
+        $scope.$on('UPDATE_HEADER', (event, args) => {
+            this.updateHeader();
+        });
+        $scope.$on('OPEN_VIEW_EVENT', (event, arg) => {
+            this.openViewLogEvent(arg);
+        });
         $scope.$on('tip:logout', (event) => {
             $log.info("OperationController tip:logout");
             this.removeOrAddListeners(false);
@@ -52,6 +79,22 @@ class LogEventsController extends ComponentsController {
             } else {
                 this.springlogout();
             }
+        });
+
+        $('#eventDetails').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });
+        $('#eventDetails').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#eventDetails').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
+
+        $('#eventTypeModal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
+        $('#eventTypeModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#eventTypeModal').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
         });
     }
 
@@ -188,6 +231,34 @@ class LogEventsController extends ComponentsController {
         });
     }
 
+    addLogEvent () {
+        let params = {
+            "eventType":    null,
+            "description":  null,
+            "rStatus":      'A',
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getEventList(params).then( data => {
+            if (data.data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.eventTypeListGridData = data.data.eventList;
+                this.eventTypeOkDisabled = true;
+                this.eventTypeFirstLoad = true;
+                getGridInstance(this.eventTypeListGridContainer).selectRows([], false);
+                this.updateEventTypeMapSource();
+                angular.element('#eventTypeModal').modal('show');
+            }
+        });
+    }
+
+    selectEventType () {
+        let rows = getGridInstance(this.eventTypeListGridContainer).getSelectedRowKeys();
+        if (rows && rows.length > 0) {
+            openNewLogEvent(rows[0]);
+        }
+    }
+
     prevRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
@@ -219,14 +290,216 @@ class LogEventsController extends ComponentsController {
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         this.segmentScope.$broadcast('RECORD_CHANGED');
+        updateHeader();
+    }
+
+    updateHeader () {
+        this.loadIntervalControl();
+    }
+
+    updateIntervalControlMapSource () {
+        this.intervalControlMapSource = new DevExpress.data.DataSource({
+            "store":    this.intervalControlListGridData.slice(),
+            "paginate": false
+        });
+    }
+
+    updateEventTypeMapSource () {
+        this.eventTypeMapSource = new DevExpress.data.DataSource({
+            "store":    this.eventTypeListGridData.slice(),
+            "paginate": false
+        });
+    }
+
+    getIntervalControlListGridColumns (lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'controlType',
+                "dataType":  'string',
+                "caption":   lang.CONTROL_TYPE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'interval',
+                "dataType":  'number',
+                "caption":   lang.INTERVAL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'warnAt',
+                "dataType":  'number',
+                "caption":   lang.WARN_AT
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'lifeLimited',
+                "dataType":           'boolean',
+                "caption":            lang.LIFE_LIMITED,
+                "calculateCellValue": function(data) {
+                    let cellvalue = (data.lifeLimited == 'T' || data.lifeLimited == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'lifeLimit',
+                "dataType":     'number',
+                "caption":      lang.LIFE_LIMIT,
+                "cellTemplate": (container, options) => {
+                    container.append(`${options.data.lifeLimit || options.data.lifeLimit == 0 ? options.data.lifeLimit : ''}`);
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'lifeLimitWarnAt',
+                "dataType":     'number',
+                "caption":      lang.LIFE_LIMIT_WARN_AT,
+                "cellTemplate": (container, options) => {
+                    container.append(`${options.data.lifeLimitWarnAt || options.data.lifeLimitWarnAt == 0 ? options.data.lifeLimitWarnAt : ''}`);
+                }
+            },
+        ];
+        return columns;
+    }
+
+    getEventTypeListGridColumns (lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'eventType',
+                "dataType":  'string',
+                "caption":   lang.EVENT_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'description',
+                "dataType":  'string',
+                "caption":   lang.DESCRIPTION
+            },
+        ];
+        return columns;
+    }
+
+    getIntervalControlListGridConfig () {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getIntervalControlListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 200;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            if (self.intervalControlListGridData.length > 0) {
+                if (self.intervalControlFirstLoad) {
+                    self.intervalControlFirstLoad = false;
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0) {
+                        e.component.selectRowsByIndexes(0);
+                    }
+                }
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.intervalControlFilter, newFilter, self.intervalControlSortOptions, newSortOptions);
+                if (isFilterOrSortChanged) {
+                    self.intervalControlFilter = newFilter;
+                    self.intervalControlSortOptions = newSortOptions;
+                    self.intervalControlMapSource.filter(self.filter ? self.filter : null);
+                    self.intervalControlMapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.intervalControlMapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.intervalControlListGridResults = items;
+                    });
+                }
+            }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.intervalControlListGridContainer, self.intervalControlListGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.intervalControlListGridContainer, self.intervalControlListGridGenericName, self.gridConfigList, self.vari[0]);
+        };
+        return gridConfig;
+    }
+
+    getEventTypeListGridConfig () {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getEventTypeListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            if (self.eventTypeListGridData.length > 0) {
+                if (self.eventTypeFirstLoad) {
+                    self.eventTypeFirstLoad = false;
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0) {
+                        e.component.selectRowsByIndexes(0);
+                    }
+                }
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.eventTypeFilter, newFilter, self.eventTypeSortOptions, newSortOptions);
+                if (isFilterOrSortChanged) {
+                    self.eventTypeFilter = newFilter;
+                    self.eventTypeSortOptions = newSortOptions;
+                    self.eventTypeMapSource.filter(self.filter ? self.filter : null);
+                    self.eventTypeMapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.eventTypeMapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.eventTypeListGridResults = items;
+                    });
+                }
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            self.eventTypeOkDisabled = e.selectedRowsData.length == 0;
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.eventTypeListGridContainer, self.eventTypeListGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.eventTypeListGridContainer, self.eventTypeListGridGenericName, self.gridConfigList, self.vari[0]);
+        };
+        return gridConfig;
+    }
+
+    loadIntervalControl () {
+        if (this.domain.currentSelectedRecord && this.currentSelectedRecord.partNumber && this.currentSelectedRecord.businessUnit) {
+            let params = {
+                "businessUnit": this.currentSelectedRecord.businessUnit,
+                "partNumber":   this.currentSelectedRecord.partNumber
+            };
+            this.dataService.getIntervalControl(params).then(result => result.data).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    data.intervalControlList.forEach(intervalControl => {
+                        intervalControl.lifeLimited = intervalControl.lifeLimited == 'T';
+                    });
+                    this.intervalControlListGridData.splice(0, this.intervalControlListGridData.length, ...data.intervalControlList);
+                    this.updateIntervalControlMapSource();
+                    this.intervalControlFirstLoad = true;
+                }
+            });
+        } else {
+            this.intervalControlListGridData.splice(0, this.intervalControlListGridData.length);
+            this.updateIntervalControlMapSource();
+            this.intervalControlFirstLoad = true;
+        }
+    }
+
+    allowAddLogEvent () {
+        return !this.domain.viewOnly;
     }
 
     allowPrev () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.currentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {
@@ -239,6 +512,24 @@ class LogEventsController extends ComponentsController {
 
     navToFormViewTab() {
         this.$state.go('app.logevents.logeventsformview');
+    }
+
+    openViewLogEvent (logEvent) {
+        let params = {
+            "eventType":    logEvent.eventType,
+            "revision":     logEvent.eventRevision,
+            "businessUnit": logEvent.eventBusinessUnit
+        };
+        this.dataService.getEventAuditAtRevision(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.eventAudit) {
+                openViewLogEvent(logEvent, data.eventAudit);
+                this.timeout(() => {
+                    angular.element("#eventDetails").modal('show');
+                }, 100);
+            }
+        });
     }
 }
 

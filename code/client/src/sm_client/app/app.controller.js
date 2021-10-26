@@ -1,4 +1,4 @@
-// LINT_TAG 32A789EFAB4192A12B9391DA6E682FEB13A57DF9F90E75BCBC391E94B63C4E3B
+// LINT_TAG F4F550F153BE8975297B2B20B270E4F57B2605BD901D3FB27AB4984AA0E85B8F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2224,7 +2224,7 @@ class AppController extends ComponentController {
             if (getActiveMenuObj.activeMenus == 1 && getActiveMenuObj.singleActiveMenupath.includes("app") && !this.isGtMenu) {
                 angular.element('#favoritesMenu').modal('hide');
                 angular.element('#selectFavoriteModal').modal('hide');
-                this.$state.go(getActiveMenuObj.singleActiveMenupath);
+                this.$state.go(getActiveMenuObj.singleActiveMenupath, { "accessType": getActiveMenuObj.singleActiveMenuAccessType, "module": getActiveMenuObj.singleActiveMenuModule });
             } else if (getActiveMenuObj.activeMenus == 0 && !this.isGtMenu) {
                 angular.element('#favoritesMenu').modal('hide');
                 angular.element('#selectFavoriteModal').modal('hide');
@@ -2477,7 +2477,7 @@ class AppController extends ComponentController {
                                         "name":       lang.SERIALNUM_ASSIGNMENT,
                                         "url":        "app.serialassign",
                                         "parentName": "app.serialassign",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmGSerialAssign214 ? this.userData.menuAccessMap.SNfrmGSerialAssign214.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmGSerialAssignments5 ? this.userData.menuAccessMap.SNfrmGSerialAssignments5.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('SNfrmSnSessionVars5') && this.userData.businessUnitObj.buIsMasterBu == 'F',
@@ -2514,6 +2514,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.viewdpmresults",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmViewDPMResults5 ? this.userData.menuAccessMap.SNfrmViewDPMResults5.accessType : "N"
                                     },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SNfrmSnLogEvents5') && this.userData.licenseInfo.fleetManagement,
+                                        "name":       lang.LOG_EVENTS,
+                                        "url":        "app.logevents.logeventsquery",
+                                        "parentName": "app.logevents",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnLogEvents5 ? this.userData.menuAccessMap.SNfrmSnLogEvents5.accessType : "N"
+                                    }
                                 ]
                             }
                         ]
@@ -5764,13 +5771,6 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmWarehouse953 ? this.userData.menuAccessMap.MDfrmWarehouse953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('MDfrmWorkCenter953'),
-                                        "name":       lang.WORK_CENTER,
-                                        "url":        "app.codemaintenance.workcenter.workcenterquery",
-                                        "parentName": "app.codemaintenance.workcenter",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
-                                    },
-                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmWorkOrder953'),
                                         "name":       lang.WORK_ORDER,
                                         "url":        "app.masterdata.mdworkorder.woquery",
@@ -6289,6 +6289,8 @@ class AppController extends ComponentController {
     getActiveMenuObjForMegaMennPerModule(megaMenuItemObj) {
         let activeMenus = 0;
         let singleActiveMenuPath = "";
+        let singleActiveMenuAccessType = "";
+        let singleActiveMenuModule = "";
         if (megaMenuItemObj.megaMenu) {
             for (let i = 0; i < megaMenuItemObj.megaMenu.menuItem.length; i++) {
                 for (let j = 0; megaMenuItemObj.megaMenu.menuItem[i].ul && j < megaMenuItemObj.megaMenu.menuItem[i].ul.length; j++) {
@@ -6296,14 +6298,22 @@ class AppController extends ComponentController {
                         if (megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].isVisible) {
                             activeMenus++;
                             singleActiveMenuPath = megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].url;
+                            if (megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].accessType) {
+                                singleActiveMenuAccessType = megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].accessType;
+                            }
+                            if (megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].module) {
+                                singleActiveMenuModule =  megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].module;
+                            }
                         }
                     }
                 }
             }
         }
         let activeMenuObj = {
-            "activeMenus":          activeMenus,
-            "singleActiveMenupath": activeMenus == 1 ? singleActiveMenuPath : ""
+            "activeMenus":                activeMenus,
+            "singleActiveMenupath":       activeMenus == 1 ? singleActiveMenuPath : "",
+            "singleActiveMenuAccessType": activeMenus == 1 ? singleActiveMenuAccessType : "",
+            "singleActiveMenuModule":     activeMenus == 1 ? singleActiveMenuModule : ""
         };
         return activeMenuObj;
     }

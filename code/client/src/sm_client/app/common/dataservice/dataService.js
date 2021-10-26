@@ -1,4 +1,4 @@
-// LINT_TAG 9FDC6740557054412980CA6C713C6EDB457F6B7AEC0B8480B6AC71F56E3135CF
+// LINT_TAG DA415A01A1459DCFF8670DAFF94EC2B03F60D15BFFE64C005A8257083594C64B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5515,6 +5515,18 @@ class DataService {
         return this.doPut('cm/updateSaveFailureMode', params);
     }
 
+    createLogEvent (params) {
+        return this.doPut('cm/createLogEvent', params);
+    }
+
+    getLogEventSummaryList (params) {
+        return this.doPut('cm/getLogEventSummaryList', params);
+    }
+
+    getLogEventList (params) {
+        return this.doPut('cm/getLogEventList', params);
+    }
+
     getEvent (params) {
         return this.doPut('cm/getEvent', params);
     }
@@ -5525,6 +5537,10 @@ class DataService {
 
     getEventAudit (params) {
         return this.doPut('cm/getEventAudit', params);
+    }
+
+    getEventAuditAtRevision (params) {
+        return this.doPut('cm/getEventAuditAtRevsion', params);
     }
 
     saveUpdateEvent (params) {
@@ -8900,6 +8916,10 @@ class DataService {
 
     runOnceAgentBackgroundProcessHostToStg(params) {
         return this.doPut("interface/processAgent", params, true);
+    }
+
+    forStopBackgroundProcessdAgent(params) {
+        return this.doPut("interface/forceStopAgent", params, true);
     }
 
     runOnceAgentBackgroundProcessSendEmail(params) {

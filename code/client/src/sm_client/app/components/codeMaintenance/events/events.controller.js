@@ -1,4 +1,4 @@
-// LINT_TAG D0E013BB1938A262B5AA7DEB3F03E3F6D0A8300229A8E3930BB73CB2CACD5741
+// LINT_TAG 20B7F9788680ADFBA60028B5B1FB89C8F681A134F3D87A77A44347936F4E2575
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
@@ -67,11 +67,7 @@ class EventsController extends MaintenanceController {
         if (!this.$state.current.name.includes('uiconfig')) {
             this.segmentScope.$broadcast('SAVE_DATA');
         } else {
-            this.saveData(this.domain.currentSelectedRecord).then(success => {
-                if (success) {
-                    this.segmentScope.$broadcast('SAVE_CONFIGURATION');
-                }
-            });
+            this.saveData(this.domain.currentSelectedRecord);
         }
     }
 
@@ -111,6 +107,9 @@ class EventsController extends MaintenanceController {
                     }
                     this.domain.currentSelectedRecord = data.data.event;
                     this.domain.saveCancel();
+                    if (!this.$state.current.name.includes('uiconfig')) {
+                        this.segmentScope.$broadcast('SAVE_CONFIGURATION');
+                    }
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                     return true;
                 }
