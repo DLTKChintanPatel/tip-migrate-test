@@ -1,9 +1,9 @@
-// LINT_TAG E0EF02F8087EABB0D13D94C82BEF808CCF58F57B8C7B9005B195C3667AAE56BA
+// LINT_TAG F6A8FE1D473862D6E19A5FB472AE29C8EF829C574DA24D2CD228F0F44E65BCE7
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
 import GridController from '../../../grid/grid.controller';
-import { openNewLogEvent, openViewLogEvent, saveLogEvent } from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.controller';
+import { openNewLogEvent, openViewLogEvent, saveLogEvent, cancelLogEvent } from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../grid/grid.controller';
 
 class TcManageIndentureEventHistoryController extends TcManageIndentureController {
@@ -33,7 +33,7 @@ class TcManageIndentureEventHistoryController extends TcManageIndentureControlle
             this.selectedRow = this.convertRow(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
         });
 
-        $('#eventDetails').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
+        $('#eventDetails').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });
         $('#eventDetails').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#eventDetails').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -89,10 +89,7 @@ class TcManageIndentureEventHistoryController extends TcManageIndentureControlle
     selectEventType () {
         let rows = getGridInstance(this.eventTypeListGridContainer).getSelectedRowKeys();
         if (rows && rows.length > 0) {
-            openNewLogEvent(rows[0]);
-            this.timeout(() => {
-                angular.element("#eventDetails").modal('show');
-            }, 100);
+            openNewLogEvent(rows[0], this.selectedRow.partNumber, this.selectedRow.serialNumber, this.selectedRow.workOrder);
         }
     }
 
@@ -182,6 +179,10 @@ class TcManageIndentureEventHistoryController extends TcManageIndentureControlle
                 this.scope.$broadcast('RELOAD_EVENT_HISTORY');
             }
         });
+    }
+
+    cancelLogEvent () {
+        cancelLogEvent();
     }
 }
 
