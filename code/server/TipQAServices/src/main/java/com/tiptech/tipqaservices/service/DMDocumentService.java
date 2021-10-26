@@ -1,4 +1,4 @@
-// LINT_TAG CEE88EB3DD9065577ABDE08C49D905BDD3CE42E6DF0CF4AB39089E5DE54092C4
+// LINT_TAG 1F0DB611FE5E1CA24A8046E61A9A23ADF933C237EB73D4ED9AC786D2380B182F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -394,20 +394,20 @@ public class DMDocumentService {
         //Get a parent level dm document
         DmDocument upperLevel = dmDocumentDAO.getupperLevelDocument(req.getBusinessUnit(), req.getDmsn(),
                 req.isShowAll());
+        if (upperLevel != null) {
+            DocumentFamilyViewResponseDTO tempResponse = documentFamilyViews(upperLevel, req.isShowAll());
 
-        DocumentFamilyViewResponseDTO tempResponse = documentFamilyViews( upperLevel, req.isShowAll() );
+            //setting parent record for tree view with parentId of 0(top node)
+            List<DocumentFamilyTreeView> tempTree = tempResponse.getDocumentFamilyTreeView();
+            DocumentFamilyTreeView parentTree = new DocumentFamilyTreeView();
+            BeanUtils.copyProperties(parentTree, upperLevel);
+            parentTree.setKeyId(upperLevel.getDmsn());
+            parentTree.setParentId(0L);
+            tempTree.add(parentTree);
+            tempResponse.setDocumentFamilyTreeView(tempTree);
 
-        //setting parent record for tree view with parentId of 0(top node)
-        List<DocumentFamilyTreeView> tempTree = tempResponse.getDocumentFamilyTreeView();
-        DocumentFamilyTreeView parentTree = new DocumentFamilyTreeView();
-        BeanUtils.copyProperties( parentTree, upperLevel );
-        parentTree.setKeyId( upperLevel.getDmsn() );
-        parentTree.setParentId( 0L );
-        tempTree.add( parentTree );
-        tempResponse.setDocumentFamilyTreeView( tempTree );
-
-        response = tempResponse;
-
+            response = tempResponse;
+        }
         return response;
     }
 
