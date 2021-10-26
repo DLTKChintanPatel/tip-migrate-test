@@ -1,4 +1,4 @@
-// LINT_TAG E9A568DC6263253E5C3628BEEEF64E72BEDA047DF25180368AC7E35D6FDC9566
+// LINT_TAG BAF3303CF7CA902E05D082B7FB3AD244AB2839597DA63EE3FC166928626F388D
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -22,6 +22,8 @@ public class SnLogEvent extends DomainBase {
     private Date eventDate;
     private Long intervalItemHours;
     private String incrIntervalItemUse;
+//    private Long commentsMtsn;
+//    private Long attachmentGrp;
     private String businessUnit;
     @JsonProperty("RStatus")
     private String RStatus;

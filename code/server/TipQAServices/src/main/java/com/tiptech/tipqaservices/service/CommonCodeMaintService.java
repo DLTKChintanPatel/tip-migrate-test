@@ -1,4 +1,4 @@
-// LINT_TAG BFFFF8A7EB073FB7B1C4D7389E6458F12B1AA679DFD6A987E488E5225FB26587
+// LINT_TAG 75A1C4CE6890BF9A153CF012A00D17A337C1B0A936A69D47281BEDF711C2B591
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1348,6 +1348,20 @@ public class CommonCodeMaintService {
         BaseDTO response = new BaseDTO();
         SnLogEvent createLogEvent = request.getLogEvent();
         createLogEvent.setUuid(UUID.randomUUID().toString());
+        if(isNullorEmpty(createLogEvent.getPartNumber()) || isNullorEmpty(createLogEvent.getSerialNumber())) {
+            response.setMessage("PLEASE_FILL_IN_ALL_REQUIRED_FIELDS");
+            return response;
+        }
+        List<String> singleBusinessUnit = new ArrayList<>();
+        singleBusinessUnit.add(createLogEvent.getBusinessUnit());
+        if(isNull(itemDAO.getItemMaster(createLogEvent.getPartNumber(), singleBusinessUnit))) {
+           response.setMessage("INVALID_TC_PN");
+           return response;
+        }
+        if(!isNullorEmpty(createLogEvent.getWorkOrder()) && isNull(workOrderDAO.getGWorkOrder(createLogEvent.getWorkOrder(), createLogEvent.getBusinessUnit()))) {
+            response.setMessage("INVALID_WO_VALUE");
+            return response;
+        }
         List<String> businessUnits = businessUnitDAO.getBusinessUnitList(createLogEvent.getBusinessUnit());
         SnEvent event = snEventDAO.getEvent(createLogEvent.getEventType(), null, businessUnits);
         if (isNull(event)) {
