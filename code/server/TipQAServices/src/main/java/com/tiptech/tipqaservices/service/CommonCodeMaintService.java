@@ -1,4 +1,4 @@
-// LINT_TAG 75A1C4CE6890BF9A153CF012A00D17A337C1B0A936A69D47281BEDF711C2B591
+// LINT_TAG 294DD46DABAF1C42884B3CD4E54EBD7798EFF2AC5F23D3DE6AD245DD1DFFC847
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1348,6 +1348,12 @@ public class CommonCodeMaintService {
         BaseDTO response = new BaseDTO();
         SnLogEvent createLogEvent = request.getLogEvent();
         createLogEvent.setUuid(UUID.randomUUID().toString());
+        if (isNull(createLogEvent.getIntervalItemHours())) {
+            createLogEvent.setIntervalItemHours(0L);
+        }
+        if (isNullorEmpty(createLogEvent.getIncrIntervalItemUse())) {
+            createLogEvent.setIncrIntervalItemUse("F");
+        }
         if(isNullorEmpty(createLogEvent.getPartNumber()) || isNullorEmpty(createLogEvent.getSerialNumber())) {
             response.setMessage("PLEASE_FILL_IN_ALL_REQUIRED_FIELDS");
             return response;
@@ -1483,6 +1489,7 @@ public class CommonCodeMaintService {
         newLogEvent.setPartNumber(item.getPartNumber());
         newLogEvent.setSerialNumber(item.getSerialNumber());
         newLogEvent.setBusinessUnit(item.getBusinessUnit());
+        logEventRequest.setLogEvent(newLogEvent);
         logEventRequest.setIsNew(true);
         LogEventUpdateResponseDTO logEventResponse = updateSaveLogEvent(logEventRequest);
         if (!isNull(logEventResponse)) {
