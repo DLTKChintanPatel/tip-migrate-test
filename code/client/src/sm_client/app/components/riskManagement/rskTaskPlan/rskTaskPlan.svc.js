@@ -1,4 +1,4 @@
-// LINT_TAG 918566FC687F2DE31BC05BAA255EC744A064A70F6D8713E8A584DA2027F9A2C8
+// LINT_TAG BD45CC9F3D621EF21DF89412FABA22D9B747DCE2A5467EA57BD6ADEB91C80FB4
 'use strict';
 
 class RskTaskPlanService {
@@ -240,12 +240,7 @@ class RskTaskPlanService {
                                     "value":          options.data.assignTo,
                                     "maxLength":      8,
                                     "onValueChanged": (e) => {
-                                        if (self.validateAssignTo(e.value, options.data, options.rowIndex, cellElement, self)) {
-                                            if (!e.value && options.data.assignTo) {
-                                                self.clearEscalation(options.data);
-                                            }
-                                            options.setValue(e.value);
-                                        }
+                                        options.setValue(e.value);
                                     }
                                 });
                             if (!self.isScreenReadOnly()) {

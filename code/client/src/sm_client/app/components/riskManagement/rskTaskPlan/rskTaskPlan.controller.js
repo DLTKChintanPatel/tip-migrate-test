@@ -1,4 +1,4 @@
-// LINT_TAG BE251C7FE42D77422A20C601760C07685333EBD5FF256CEE734A3E522B0E330C
+// LINT_TAG 715D9084BD5E57B867440428BE37CC7ADCDCCA174CB2BC9EFE4BCF54C3425312
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -210,9 +210,11 @@ class RskTaskPlanController extends RiskManagementController {
                     self.selectedRskTaskPlanRowIndex = currentRow;
                     if (self.isModified) {
                         self.isModified = false;
-                        e.component.saveEditData().then( () => {
-                            self.saveTaskPlans().then( () => {
-                                e.component.selectRowsByIndexes(currentRow);
+                        e.component.saveEditData().then(() => {
+                            self.saveTaskPlans().then((success) => {
+                                if (success) {
+                                    e.component.selectRowsByIndexes(currentRow);
+                                }
                             });
                         } );
                     }
@@ -783,24 +785,30 @@ class RskTaskPlanController extends RiskManagementController {
     }
 
     saveTaskPlans() {
-        let request = {
-            "rsksn":              this.rskRecord.rsksn,
-            "loginId":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
-            "recordBusinessUnit": this.rskRecord.businessUnit,
-            "rskTaskPlans":       this.rskTaskPlanGridData,
-        };
+        return this.validateDateActionDue().then(success => {
+            if (success) {
+                let request = {
+                    "rsksn":              this.rskRecord.rsksn,
+                    "loginId":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "recordBusinessUnit": this.rskRecord.businessUnit,
+                    "rskTaskPlans":       this.rskTaskPlanGridData,
+                };
 
-        return this.rskTaskPlanService.saveRskTaskPlans(request).then(data => {
-            if (data.message) {
-                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
+                return this.rskTaskPlanService.saveRskTaskPlans(request).then(data => {
+                    if (data.message) {
+                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return false;
+                    } else {
+                        this.isModified = false;
+                        this.rskTaskPlanGridData.splice(0, this.rskTaskPlanGridData.length,
+                            ...(data.rskTaskPlanList ? data.rskTaskPlanList : []));
+                        this.resequence();
+                        return true;
+                    }
+                });
             } else {
-                this.isModified = false;
-                this.rskTaskPlanGridData.splice(0, this.rskTaskPlanGridData.length, ...(data.rskTaskPlanList ? data.rskTaskPlanList : []));
-                this.resequence();
-                // this.resetTextRevisedFields();
-                return true;
+                return false;
             }
         });
     }
@@ -808,13 +816,9 @@ class RskTaskPlanController extends RiskManagementController {
     saveAndNavBack() {
         let dataGrid = getGridInstance(this.rskTaskPlanGridContainer);
         dataGrid.saveEditData().then(() => {
-            this.validateDateActionDue().then(success => {
-                if (success) {
-                    this.saveTaskPlans().then((data) => {
-                        if (data) {
-                            this.navBackToRskProcessing();
-                        }
-                    });
+            this.saveTaskPlans().then((data) => {
+                if (data) {
+                    this.navBackToRskProcessing();
                 }
             });
         });
@@ -852,7 +856,7 @@ class RskTaskPlanController extends RiskManagementController {
             "rsksn":           this.rskRecord.rsksn,
             "businessUnit":    this.userData.businessUnit,
             "riskRatio":       null,
-            "reEvalRiskRatio": 0,
+            "reEvalRiskRatio": null,
             "whoModified":     this.userData.loginId,
             "taskSequence":    this.getLastSequence() + 1,
             "taskComplete":    "F",
@@ -952,6 +956,7 @@ class RskTaskPlanController extends RiskManagementController {
                 if (taskPlans.length > 0) {
                     let riskString = taskPlans.map(item => item.risk || `${item.taskSequence}`).join(', ');
                     this.messageDialogBoxService.show(this.getVariMessage('AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_ITEM').replace('%1%', riskString), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.focusCellByTaskPlan("dateActionDue", taskPlans[0]);
                         resolve(false);
                     });
                 } else {
@@ -961,22 +966,6 @@ class RskTaskPlanController extends RiskManagementController {
                 resolve(true);
             }
         });
-    }
-
-    validateAssignTo(value, data, rowIndex, cellElement, self) {
-        let rskType = self.domain.getRskType();
-        if (rskType && rskType.reqTaskActionDueDate == 'T' && self.isNullOrEmpty(data.dateActionDue) && !self.isNullOrEmpty(value)) {
-            self.showMessageBox('INVALID_DATE_ACTION_DUE', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.timeout(() => {
-                    let dataGrid = getGridInstance(self.rskTaskPlanGridContainer);
-                    dataGrid.focus(cellElement);
-                    dataGrid.editCell(rowIndex, "assignTo");
-                }, 100);
-            });
-            return false;
-        } else {
-            return true;
-        }
     }
 
     getRiskRatioColor(riskRatio) {
@@ -998,13 +987,6 @@ class RskTaskPlanController extends RiskManagementController {
         } else {
             return '#00ff00';
         }
-    }
-
-    clearEscalation(taskPlan) {
-        taskPlan.nextEscDate = null;
-        taskPlan.lastEscLoginid = null;
-        taskPlan.escsn = null;
-        this.isModified = true;
     }
 }
 
