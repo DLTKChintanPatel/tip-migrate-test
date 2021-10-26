@@ -1,4 +1,4 @@
-// LINT_TAG 11B61C83BFF69F5AE265D7F1BA44AFAEA59F9ABF93C646656FFD3DB873231862
+// LINT_TAG CE6FEF6E7732582578391403F95177AB1B5103FE901C2D637978A238126ECBD2
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -117,6 +117,10 @@ class agentLogController extends configurationInterface {
         gridConfig.scrolling = {
             "mode": 'none'
         };
+        gridConfig.export = {
+            "enabled":                 false,
+            "allowExportSelectedData": false
+        };
         gridConfig.height = 500;
         gridConfig.paging = {
             "enabled":  true,
@@ -195,6 +199,26 @@ class agentLogController extends configurationInterface {
                 });
         } else {
             this.messageDialogBoxService.show(this.getVariMessage("THIS_AGENT_IS_NOT_AVAILABLE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    disableForceStopButton() {
+        return !( this.domain.currentSelectedAgent.agentStatus  == 'RunOnce' ||  this.domain.currentSelectedAgent.agentStatus == 'Running');
+    }
+
+    forceStop() {
+        if (this.queryData && this.queryData.agentType) {
+            let params = {
+                "mrpType":       this.queryData.mrpType,
+                "agentType":     this.queryData.agentType,
+                "interfaceType": this.queryData.interfaceType,
+                "businessUnit":  this.queryData.businessUnit
+            };
+            this.dataService.forStopBackgroundProcessdAgent(params)
+                .then(result => result.data)
+                .then(data => {
+                    this.showWarningMessage(data.message);
+                });
         }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A985CE55D59F8ADE39393DF4B99AFA8051A774DFC08CFA369013DCA916E2BE1C
+// LINT_TAG 1A25C365D85B71790211002946AF0195E843AFE9C0614B46665B2C0647315F7
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -217,6 +217,7 @@ import failureMode from './codeMaintenance/failureMode/failureMode';
 import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
 import changeManagement from './changeManagement/changeManagement';
 import events from './codeMaintenance/events/events';
+import logEvents from './logEvents/logEvents';
 import consumableItem from './gageAndTool/consumableInventory/consumableItem/consumableItem';
 import consumableInventory from './gageAndTool/consumableInventory/consumableInventory/consumableInventory';
 import viewConsumableTransactions from './gageAndTool/consumableInventory/viewConsumableTransactions/viewConsumableTransactions';
@@ -443,7 +444,7 @@ export default angular.module('app.components', [
     changeManagement.name,
     events.name,
     dmViewer.name,
-    dmViewer.name,
+    logEvents.name,
     consumableItem.name,
     consumableInventory.name,
     viewConsumableTransactions.name
