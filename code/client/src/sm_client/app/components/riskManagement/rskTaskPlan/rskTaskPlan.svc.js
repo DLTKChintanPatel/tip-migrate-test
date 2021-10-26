@@ -1,4 +1,4 @@
-// LINT_TAG 16E17ECA49701C3B1FA52F913B1B6DEB13F69E51463AB76C112ED770F6524C7D
+// LINT_TAG F92012DD0D9E79451022D149947F3F0E350ADDC053BAEE7DD968347A7E8B2EBF
 'use strict';
 
 class RskTaskPlanService {
@@ -337,12 +337,12 @@ class RskTaskPlanService {
                 "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'dateCompleted',
-                "caption":   lang.DATE_COMPLETED,
-                "dataType":  "date"
+                "alignment":    'center',
+                "dataField":    'dateCompleted',
+                "caption":      lang.DATE_COMPLETED,
                 "allowEditing": false,
                 "cssClass":     'readonly',
+                "dataType":     "date"
             },
             {
                 "alignment":    'center',
