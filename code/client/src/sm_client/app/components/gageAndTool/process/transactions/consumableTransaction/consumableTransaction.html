@@ -1,0 +1,127 @@
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vm.vari[0].CONSUMABLE_TRANSACTION}}</h4>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-2 has-feedback"> 
+            <label ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
+            <span ng-show="vm.domain.gtSetup.employeeValidate == 'V'" class="required">*</span>
+            <input id="requestingEmployee" tabindex=1 type="text" class="form-control" 
+                ng-class="{'required-field': (vm.domain.gtSetup.employeeValidateTrans == 'T')}" 
+                maxlength="8" ng-model="vm.domain.header.loginId" ng-disable="!vm.getEditAccess()"
+                ng-blur="vm.getRequestEmployee()" ng-change="vm.requestEmployeeChanged()" autocomplete="off">
+            <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                <i class="fa fa-ellipsis-v"></i>
+            </span>
+        </div>
+        <div class="col-md-2">
+            <label ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.header.firstName" readonly autocomplete="off">
+        </div>
+        <div class="col-md-2">
+            <label ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.header.lastName" readonly autocomplete="off">
+        </div>
+        <div class="col-md-2">
+            <label ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.header.deptNum" readonly autocomplete="off">
+        </div>
+        <div class="col-md-4">
+            <label ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.header.workShift" readonly autocomplete="off">
+        </div>
+    </div>
+    <div class="row margin-btn-rows" style="margin-top:5px">
+        <div class="col-xs-6 has-feedback">
+            <div class="equal-margin form-group">
+                <button type="button" class="btn btn-primary" ng-disabled="!vm.getEditAccess() || vm.domain.recordEdited" ng-click="vm.openConsumableInventoryFindForm(true)">{{vm.vari[0].FIND_MULTIPLE}}</button>
+            </div>
+        </div>
+        <div class="col-xs-6">
+            <label ng-attr-title="{{vm.vari[0].CONSUMABLE_ITEM}}">{{vm.vari[0].CONSUMABLE_ITEM}}</label>
+            <div>
+                <div class="row">
+                    <div class="col-xs-11 col-md-11 col-sm-11 has-feedback ">
+                        <input type="text" id="consumableItem" tabindex=2 class="form-control" capitalize="true" 
+                        ng-model="vm.domain.header.itemNumber" autocomplete="off" ng-keydown="vm.keypressOnItemNumber($event)" ng-disabled="!vm.getEditAccess() || vm.domain.recordEdited" capitalize="true">
+                        <span ng-if="vm.getEditAccess() && !vm.domain.recordEdited" ng-click="vm.openConsumableInventoryFindForm(false)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                    <span class="input-group-btn">
+                        <button class="btn btn-default" style="line-height: inherit;margin-left:-17px" title="New" ng-disabled="!vm.allowCreate()" ng-click="vm.createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" ui-sref-active="active">
+                <a ng-attr-title="{{vm.vari[0].OUT_TRANSACTION}}" class="inner_tab wrap-lablel" ui-sref="app.consumabletransaction.outtransaction" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].OUT_TRANSACTION}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a ng-attr-title="{{vm.vari[0].IN_TRANSACTION}}" class="inner_tab wrap-lablel" ui-sref="app.consumabletransaction.intransaction" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].IN_TRANSACTION}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>
+
+<!-- Authentication Modal -->
+<div class="modal" id="authenticationModal" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 165px;">
+        <div class="modal-content" style="height:220px;width:500px;">
+            <div class="modal-header">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].CHANGE_APPROVAL}}">
+                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].CHANGE_APPROVAL}}</div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div id="repo" class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-5" align="right">
+                                <label for="userId">{{vm.vari[0].USER_ID}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="text" id="userId" ng-model="vm.domain.requestingEmployee.loginId" readonly  name="userId" name="userId" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].USER_ID, 'USER_ID', 'f40c76c4948607051eb3eb81667b954d8f80e577591543007480b792dcefd13a:2')" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-5" align="right">
+                                <label for="password">{{vm.vari[0].PASSWORD}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="password" id="password" ng-model="vm.domain.requestingEmployee.password" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div style="margin-top:10px" align="center">
+                    <button class="btn btn-primary" type="button" ng-click="vm.validatePassword()" ng-attr-title="{{vm.vari[0].OK}}">
+                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].OK}} </div>
+                    </button>
+                    <button class="btn btn-default" type="button" ng-click="vm.closePasswordValidationModal()" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"> </tiploginidfindform>
+<tipconsumableinventoryfindform lang="vm.vari[0]" pagescope="vm"> </tipconsumableinventoryfindform>
