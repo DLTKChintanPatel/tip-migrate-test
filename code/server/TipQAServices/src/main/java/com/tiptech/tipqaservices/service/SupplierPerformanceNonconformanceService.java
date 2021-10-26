@@ -86,7 +86,7 @@ public class SupplierPerformanceNonconformanceService {
                         nonconformance.setNcStatus(dto.getNcStatus());
                         nonconformance.setTypeSrClass(dto.getTypeSrClass());
                         nonconformance.setNcPn(dto.getNcPn());
-                        nonconformance.setLotsRated(dto.getNcQtyNc().divide(dto.getNcLotQty(), 2, BigDecimal.ROUND_HALF_UP));
+                        nonconformance.setLotsRated(ncLineDetails.getLineQty().divide(dto.getNcLotQty(), 2, BigDecimal.ROUND_HALF_UP));
                         nonconformance.setNcQtyNc(dto.getNcQtyNc());
                         nonconformance.setPiecesRated(ncLineDetails.getLineQty());
                         nonconformance.setNcLotQty(dto.getNcLotQty());
