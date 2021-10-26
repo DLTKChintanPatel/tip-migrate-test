@@ -1,4 +1,4 @@
-// LINT_TAG 2661C12D72EA44F9B519FFACD23F2D7D47EE07FA499DB95BAC15893086965AD1
+// LINT_TAG BFC4895B735C674DFBA701087C2E0EB351ECCD9AA8AD672CA1AC80F98BDFE708
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -926,7 +926,7 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("UNION (\n");
         sql.append(queryStringForCauseCodeFromLineTables("NCLINE_C", "C") + " ) \n");
         sql.append("UNION (\n");
-        sql.append(queryStringForCauseCodeFromLineTables("NCLINE_D", "D") + " )) AS LINES \n");
+        sql.append(queryStringForCauseCodeFromLineTables("NCLINE_D", "D") + " )) LINES \n");
         sql.append("INNER JOIN G_CAUSE_CODES ON\n");
         sql.append("    LINES.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE\n");
         sql.append("    AND LINES.BUSINESS_UNIT = G_CAUSE_CODES.BUSINESS_UNIT\n");
