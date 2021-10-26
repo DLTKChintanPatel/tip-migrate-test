@@ -1,4 +1,4 @@
-// LINT_TAG 5B92FAF0370858CEB32A854862C32DFE6803197F6AC0E48247F268928A0B0EFD
+// LINT_TAG 3B46292F3987E4580D36E6C9AEB5AB2701413B459D349B534C625410C2E405B5
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -17,6 +17,7 @@ class LogEventsQueryController extends LogEventsController {
         this.domain = logEventsDomain;
         this.partNumberMRUValues = this.dataService.getMRUList( "partNumberMRU" );
         this.workOrderMRUValues = this.dataService.getMRUList( "workOrderMRU" );
+        this.findFormLoaded = {};
     }
 
     clearQuery() {
@@ -42,10 +43,10 @@ class LogEventsQueryController extends LogEventsController {
         };
         return this.dataService.getLogEventSummaryList(params).then(result => result.data).then(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.activeQuery = this.domain.active;
-                this.domain.originalGridData = data.data.logEventList;
+                this.domain.originalGridData = data.summaryList;
                 this.domain.currentRecordIndex = null;
                 this.domain.currentSelectedRecord = null;
                 this.scope.$emit('UPDATE_INTERVAL_CONTROL_GRID');
@@ -61,7 +62,7 @@ class LogEventsQueryController extends LogEventsController {
         }, 0);
     }
 
-    partNumberFindFormGridClickOK ( rowData ) {
+    partNumberFindFormGridClickOK ( selectedRows ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryData.partNumber = selectedRows[0].partNumber;
@@ -69,15 +70,17 @@ class LogEventsQueryController extends LogEventsController {
     }
 
     openWorkOrderFindForm () {
-        openWorkOrderFindForm( this );
-        angular.element( '#WorkOrderFind' ).modal( 'show' );
+        this.findFormLoaded.workOrderFindForm = true;
+        this.timeout(() => {
+            openWorkOrderFindForm( this );
+            angular.element( '#WorkOrderFind' ).modal( 'show' );
+        }, 0);
     }
 
     selectWorkOrderFind ( rowData ) {
         angular.element( '#WorkOrderFind' ).modal( 'hide' );
         if (rowData) {
             this.domain.queryData.workOrder = rowData.workOrder;
-            this.valChanged();
         }
     }
 
