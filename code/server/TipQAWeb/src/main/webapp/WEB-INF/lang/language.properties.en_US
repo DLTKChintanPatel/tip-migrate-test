@@ -11265,3 +11265,6 @@ LOG_EVENTS = Log Events
 SEGMENT = Segment
 SEGMENT_RESULT = Segment Result
 PLEASE_FILL_IN_ALL_REQUIRED_FIELDS = Please fill in all required fields
+AGENT_WILL_STOP_AFTER_CURRENT_RECORD = Agent Will Stop After Processing Current Record
+AGENT_ALREADY_STOPPED = Agent Already Processed All Records and Stopped
+FORCE_STOP = Force Stop

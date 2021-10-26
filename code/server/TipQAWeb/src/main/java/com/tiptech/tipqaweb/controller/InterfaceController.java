@@ -1,4 +1,4 @@
-// LINT_TAG 55363DC33349053BADE3EBBAC9242A2EF1769C317BD619F511B69CB5EE66325
+// LINT_TAG C5CD1949B5E7DB43A379E7B9A35124F246E0649520C3D66900E42555E3E41679
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,12 +9,12 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentsInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeltekRestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailMsgRequestDTO;
@@ -38,6 +38,7 @@ import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapRespDTO;
 import com.tiptech.tipqaservices.dto.AgentLogUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AgentLogUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsresponseDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridDataRequestDTO;
@@ -50,22 +51,19 @@ import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
-import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
-import com.tiptech.tipqaservices.service.InterfaceOracleToTipQaService;
+import com.tiptech.tipqaservices.service.InterfaceCronsService;
 import com.tiptech.tipqaservices.service.InterfaceDeltekToTipQaService;
+import com.tiptech.tipqaservices.service.InterfaceERPService;
+import com.tiptech.tipqaservices.service.InterfaceOracleToTipQaService;
+import com.tiptech.tipqaservices.service.InterfaceReportsService;
 import com.tiptech.tipqaservices.service.InterfaceSAPToTipQaService;
-import com.tiptech.tipqaservices.service.InterfaceTipQaToOracleService;
 import com.tiptech.tipqaservices.service.InterfaceService;
+import com.tiptech.tipqaservices.service.InterfaceTipQaToDeltekService;
+import com.tiptech.tipqaservices.service.InterfaceTipQaToOracleService;
 import com.tiptech.tipqaservices.service.InterfaceTipQaToSAPService;
 import com.tiptech.tipqaservices.service.InterfaceToTipQaService;
-import com.tiptech.tipqaservices.service.TipQaCommodityAgent;
-import com.tiptech.tipqaservices.service.InterfaceCronsService;
-import com.tiptech.tipqaservices.service.InterfaceERPService;
 import com.tiptech.tipqaservices.service.ProcessAgentService;
-import com.tiptech.tipqaservices.service.InterfaceReportsService;
-import com.tiptech.tipqaservices.service.InterfaceTipQaToDeltekService;
-import java.util.ArrayList;
-import java.util.List;
+import com.tiptech.tipqaservices.service.TipQaCommodityAgent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -74,6 +72,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -517,6 +518,19 @@ public class InterfaceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage("Error processing agent " + request.getAgentType() + ": "+ e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/forceStopAgent", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO forceStopAgent(@RequestBody AgentProcessRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            response = interfaceService.forceStopAgent(request);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage("Error force stopping agent " + request.getAgentType() + ": "+ ex.getMessage());
         }
         return response;
     }
