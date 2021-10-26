@@ -1,4 +1,4 @@
-// LINT_TAG C94E44DA7FDFE58270142CF3366220A2D23313D7C01FC35B8245DC274C9D4B6C
+// LINT_TAG CA5A15F27D36F44B42134382436BC99F7A13BB022CF6DCC1B4779037C87212FF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -458,38 +458,38 @@ public class SnEventDAO extends BaseDAO{
 
         if(!isNullorEmpty(partNumber)) {
             if(partNumber.contains("%") || partNumber.contains("_")) {
-                sql.append("AND S.PART_NUMBER LIKE :partNumber");
+                sql.append("AND S.PART_NUMBER LIKE :partNumber \n");
             } else {
-                sql.append("AND S.PART_NUMBER = :partNumber");
+                sql.append("AND S.PART_NUMBER = :partNumber \n");
             }
         }
 
         if(!isNullorEmpty(serialNumber)) {
             if(serialNumber.contains("%") || serialNumber.contains("_")) {
-                sql.append("AND S.SERIAL_NUMBER LIKE :serialNumber");
+                sql.append("AND S.SERIAL_NUMBER LIKE :serialNumber \n");
             } else {
-                sql.append("AND S.SERIAL_NUMBER = :serialNumber");
+                sql.append("AND S.SERIAL_NUMBER = :serialNumber \n");
             }
         }
 
         if(!isNullorEmpty(workOrder)) {
             if(workOrder.contains("%") || workOrder.contains("_")) {
-                sql.append("AND L.WORK_ORDER LIKE :workOrder");
+                sql.append("AND L.WORK_ORDER LIKE :workOrder \n");
             } else {
-                sql.append("AND L.WORK_ORDER = :workOrder");
+                sql.append("AND L.WORK_ORDER = :workOrder \n");
             }
         }
 
         if(!isNullorEmpty(eventType)) {
             if(eventType.contains("%") || eventType.contains("_")) {
-                sql.append("AND L.EVENT_TYPE LIKE :eventType");
+                sql.append("AND L.EVENT_TYPE LIKE :eventType \n");
             } else {
-                sql.append("AND L.EVENT_TYPE = :eventType");
+                sql.append("AND L.EVENT_TYPE = :eventType \n");
             }
         }
 
         if(!isNullorEmpty(rStatus)) {
-            sql.append("AND L.R_STATUS = :rStatus");
+            sql.append("AND L.R_STATUS = :rStatus \n");
         }
 
         Session session = sessionFactory.getCurrentSession();
@@ -563,7 +563,7 @@ public class SnEventDAO extends BaseDAO{
         sql.append("FROM SN_LOG_EVENT L \n");
         sql.append("INNER JOIN SN_EVENT E \n");
         sql.append("ON L.EVENT_TYPE = E.EVENT_TYPE \n");
-        sql.append("AND L.EVENT_REVISION = E.EVENT_REVISION \n");
+        sql.append("AND L.EVENT_REVISION = E.REVISION \n");
         sql.append("AND E.BUSINESS_UNIT IN :businessUnits \n");
         sql.append("INNER JOIN SN_LOG_EVENT_SUMMARY S \n");
         sql.append("ON S.PART_NUMBER = L.PART_NUMBER \n");
@@ -574,38 +574,38 @@ public class SnEventDAO extends BaseDAO{
 
         if (!isNullorEmpty(partNumber)) {
             if (partNumber.contains("%") || partNumber.contains("_")) {
-                sql.append("AND L.PART_NUMBER LIKE :partNumber");
+                sql.append("AND L.PART_NUMBER LIKE :partNumber \n");
             } else {
-                sql.append("AND L.PART_NUMBER = :partNumber");
+                sql.append("AND L.PART_NUMBER = :partNumber \n");
             }
         }
 
         if (!isNullorEmpty(serialNumber)) {
             if (serialNumber.contains("%") || serialNumber.contains("_")) {
-                sql.append("AND L.SERIAL_NUMBER LIKE :serialNumber");
+                sql.append("AND L.SERIAL_NUMBER LIKE :serialNumber \n");
             } else {
-                sql.append("AND L.SERIAL_NUMBER = :serialNumber");
+                sql.append("AND L.SERIAL_NUMBER = :serialNumber \n");
             }
         }
 
         if (!isNullorEmpty(workOrder)) {
             if (workOrder.contains("%") || workOrder.contains("_")) {
-                sql.append("AND L.WORK_ORDER LIKE :workOrder");
+                sql.append("AND L.WORK_ORDER LIKE :workOrder \n");
             } else {
-                sql.append("AND L.WORK_ORDER = :workOrder");
+                sql.append("AND L.WORK_ORDER = :workOrder \n");
             }
         }
 
         if (!isNullorEmpty(eventType)) {
             if (eventType.contains("%") || eventType.contains("_")) {
-                sql.append("AND L.EVENT_TYPE LIKE :eventType");
+                sql.append("AND L.EVENT_TYPE LIKE :eventType \n");
             } else {
-                sql.append("AND L.EVENT_TYPE = :eventType");
+                sql.append("AND L.EVENT_TYPE = :eventType \n");
             }
         }
 
         if (!isNullorEmpty(rStatus)) {
-            sql.append("AND L.R_STATUS = :rStatus");
+            sql.append("AND L.R_STATUS = :rStatus \n");
         }
 
         Session session = sessionFactory.getCurrentSession();

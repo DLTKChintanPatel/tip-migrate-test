@@ -972,7 +972,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnEventPartNumberRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnEventSegmentRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ConditionalFormatEmailHistory.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/CmTaskPlan.hbm.xml"/>
+	<mapping resource="com/tiptech/tipqadatamodel/domain/CmTaskPlan.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmTaskPlanHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmApprovals.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmTaskPlanTmplt.hbm.xml"/>
@@ -984,6 +984,10 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmEngChngReqRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmEngChngReqRelHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmProcessReport.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SnLogEvent.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SnLogEventHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SnLogEventSummary.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SnLogEventSummaryHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtConsumables.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtInventoryTrans.hbm.xml"/>
 	</session-factory>
