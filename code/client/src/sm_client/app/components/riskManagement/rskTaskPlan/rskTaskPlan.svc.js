@@ -1,4 +1,4 @@
-// LINT_TAG BD45CC9F3D621EF21DF89412FABA22D9B747DCE2A5467EA57BD6ADEB91C80FB4
+// LINT_TAG 16E17ECA49701C3B1FA52F913B1B6DEB13F69E51463AB76C112ED770F6524C7D
 'use strict';
 
 class RskTaskPlanService {
@@ -341,6 +341,8 @@ class RskTaskPlanService {
                 "dataField": 'dateCompleted',
                 "caption":   lang.DATE_COMPLETED,
                 "dataType":  "date"
+                "allowEditing": false,
+                "cssClass":     'readonly',
             },
             {
                 "alignment":    'center',
