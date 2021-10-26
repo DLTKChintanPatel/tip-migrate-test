@@ -32,24 +32,7 @@
     </div>
 </div>
 
-<!--View Event modal-->
-<div class="modal" id="eventDetails" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header text-center">
-                <h4 class="modal-title">{{vm.vari[0].EVENT_DETAILS}}</h4>
-            </div>
-            <div class="modal-body">
-                <logeventsviewevent></logeventsviewevent>
-            </div>
-            <div class="modal-footer">
-                <button type="button" ng-show="vm.newRecord" class="btn btn-sm btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-                <button type="button" ng-show="vm.newRecord" class="btn btn-sm btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.saveLogEvent()">{{vm.vari[0].OK}}</button>
-                <button type="button" ng-show="!vm.newRecord" class="btn btn-sm btn-primary" ng-attr-title="{{vm.vari[0].OK}}" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
+<logeventsviewevent></logeventsviewevent>
 
 <!--Event Type prompt modal-->
 <div class="modal" id="eventTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

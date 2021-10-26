@@ -1,4 +1,4 @@
-// LINT_TAG D8BA1165C3934D920D66022976C43209B2AC481AEBD8C9941911CE3017F98366
+// LINT_TAG CE6FEF6E7732582578391403F95177AB1B5103FE901C2D637978A238126ECBD2
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -116,6 +116,10 @@ class agentLogController extends configurationInterface {
         };
         gridConfig.scrolling = {
             "mode": 'none'
+        };
+        gridConfig.export = {
+            "enabled":                 false,
+            "allowExportSelectedData": false
         };
         gridConfig.height = 500;
         gridConfig.paging = {
