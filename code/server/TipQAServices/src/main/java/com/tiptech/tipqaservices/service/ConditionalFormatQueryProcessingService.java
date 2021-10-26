@@ -55,7 +55,7 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     public List<String> getBusinessUnitList(String ownerId) throws Exception {
         List<String> businessUnitList;
         businessUnitList = businessUnitDao.getUserAllowedBU(ownerId).stream().distinct().collect(Collectors.toList());
-        return securityDAO.getConditionalFormatAllowedBUList(ownerId, businessUnitList.stream().toList());
+        return businessUnitList;
     }
     
     

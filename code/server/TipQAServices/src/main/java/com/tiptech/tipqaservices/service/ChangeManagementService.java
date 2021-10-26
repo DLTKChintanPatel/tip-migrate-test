@@ -1,4 +1,4 @@
-// LINT_TAG 94A6357FEDD0437D81DB291E674D9ECE0AF2C803A00287AA5274B6400BEF43EA
+// LINT_TAG 8CCD0C36256D35A7AED028B08DF0132D7B8BA8976C65EA3B8EB9B3199112EB39
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1384,21 +1384,21 @@ public class ChangeManagementService {
             // preparing customData for each record
             Map<String, CmCustomData> customDataMapByElementIdRelPk = new HashMap<>();
             if (!elementIdList.isEmpty()) {
-                List<Long> cmEngChngReqRelPkList = cmEngChngReqRelList.stream().map(CmEngChngReqRel::getCmEngChngReqRelPk).toList();
-                List<CmCustomData> customDataList = customElementDAO.getCmCustomElementsDataList(
-                        req.getCmsn(),
-                        req.getScreenName(),
-                        elementIdList,
-                        cmEngChngReqRelPkList,
-                        req.getBusinessUnit()
-                );
-
-                if (customDataList != null && !customDataList.isEmpty()) {
-                    for (CmCustomData customData : customDataList) {
-                        String key = customData.getElementId() + "." + customData.getCmEngChngReqRelPk();
-                        customDataMapByElementIdRelPk.put(key, customData);
-                    }
-                }
+//                List<Long> cmEngChngReqRelPkList = cmEngChngReqRelList.stream().map(CmEngChngReqRel::getCmEngChngReqRelPk).toList();
+//                List<CmCustomData> customDataList = customElementDAO.getCmCustomElementsDataList(
+//                        req.getCmsn(),
+//                        req.getScreenName(),
+//                        elementIdList,
+//                        cmEngChngReqRelPkList,
+//                        req.getBusinessUnit()
+//                );
+//
+//                if (customDataList != null && !customDataList.isEmpty()) {
+//                    for (CmCustomData customData : customDataList) {
+//                        String key = customData.getElementId() + "." + customData.getCmEngChngReqRelPk();
+//                        customDataMapByElementIdRelPk.put(key, customData);
+//                    }
+//                }
             }
 
             for (CmEngChngReqRelDTO cmEngChngReqRel : cmEngChngReqRelList) {
