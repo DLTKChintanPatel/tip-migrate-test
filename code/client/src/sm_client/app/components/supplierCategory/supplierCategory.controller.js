@@ -1,4 +1,4 @@
-// LINT_TAG 6B27DEA43C63500F5B23A360E575C7C0B22C97D85F9F27F38519A20F86E7E921
+// LINT_TAG 97A2F09FADFF6F7D437AE11158E41CCCEF2742BAB246A7FDDECB0A6903D88684
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -639,7 +639,7 @@ class SupplierCategoryController extends ComponentController {
         this.ncWeightLots = "";
         this.useNcScales = "F";
         this.includeDpmoCalc = "F";
-        this.alwNcpcsGtNcqty = "F";
+        this.alwNcpcsGtNcqty = "T";
 
         //Comments
         this.comment = "";
