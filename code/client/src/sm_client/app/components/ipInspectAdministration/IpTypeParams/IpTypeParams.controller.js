@@ -1,4 +1,4 @@
-// LINT_TAG ED6AD8BD7BD7FCADF7BC879A8303A4666FE7D405D8B2173D367E6383C6E72CA
+// LINT_TAG D5C9FA4B7870D9D3E75EA96BEA240D90167F30C3C551C30D6286F9DFFB052B37
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -104,7 +104,7 @@ class IpTypeParamsController extends ComponentController {
     }
 
     checkIfUnsavedDataAvailable () {
-        if ( this.domain.dataChanged) {
+        if ( this.domain.dataChanged || this.isLanguageEdited() ) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element( "#ipTypeParamsParentWarningModal" ).modal( "show" );
             return true;
@@ -131,6 +131,7 @@ class IpTypeParamsController extends ComponentController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.resetFlags();
             this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+            this.domain.localizationService.cancelChanges();
             this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
             this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_CHILD' );
         });
@@ -173,6 +174,16 @@ class IpTypeParamsController extends ComponentController {
             angular.element( "#ipTypeParamsParentWarningModal" ).modal( "show" );
         } else {
             this.saveDataToDb(true);
+        }
+    }
+
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveRecord());
         }
     }
 
@@ -471,10 +482,15 @@ class IpTypeParamsController extends ComponentController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.domain.dataChanged && !super.getGoingToState().includes("iptypeparams")) {
+                if ( (this.domain.dataChanged || this.isLanguageEdited()) && (!super.getGoingToState().startsWith('app.iptypeparams.iptypeparamsuiconfig') && !super.getGoingToState().includes("iptypeparams"))) {
                     event.preventDefault();
-                    this.parentScope.ipTypeParamsScope.vm.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#ipTypeParamsParentWarningModal' ).modal( 'show' );
+                    /*this.parentScope.ipTypeParamsScope.vm.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#ipTypeParamsParentWarningModal' ).modal( 'show' );*/
+                    if (!this.domain.saveDataWarningModalActive) {
+                        this.domain.saveDataWarningModalActive = true;
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => this.domain.saveDataWarningModalActive = false);
+                    }
                 } else {
                     if (!this.hasSavedAttachmentBars) {
                         event.preventDefault();
@@ -501,6 +517,14 @@ class IpTypeParamsController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

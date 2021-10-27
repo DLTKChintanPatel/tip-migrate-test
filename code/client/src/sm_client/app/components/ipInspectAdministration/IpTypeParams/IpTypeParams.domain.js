@@ -1,4 +1,4 @@
-// LINT_TAG 9C7AE6FD760F1DE14C9FE83692D70CF5866D25397D2E705027AE9CB229360018
+// LINT_TAG ED7C07F6D85A72467B45CA9FFC69D07241D0B94FD503121FBC5EA0AF1E506FA8
 'use strict';
 import $log from 'hlog';
 
@@ -24,6 +24,9 @@ class IpTypeParamsDomain {
         this.currentRecordReportMemoFetched = false;
         this.currentRecordCommentMemoFetched = false;
         this.allAttachmentBarSettings = [];
+
+        this.localizationService = {};
+        this.saveDataWarningModalActive = false;
     }
 
     clear () {
