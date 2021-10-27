@@ -110,7 +110,7 @@
                                 <label ng-attr-title="{{vm.vari[0].MEDIUM}}">{{vm.vari[0].MEDIUM}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityMedThres">
+                                <input type="text" id="riskPriorityMedThres" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityMedThres">
                             </div>
                             <div class="col-sm-3">
                                 <input type="color" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityMedColor">
@@ -125,7 +125,7 @@
                                 <label ng-attr-title="{{vm.vari[0].HIGH}}">{{vm.vari[0].HIGH}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityHighThres">
+                                <input type="text" id="riskPriorityHighThres" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityHighThres">
                             </div>
                             <div class="col-sm-3">
                                 <input type="color" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityHighColor">
@@ -140,7 +140,7 @@
                                 <label ng-attr-title="{{vm.vari[0].EXTREME}}">{{vm.vari[0].EXTREME}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityExtrThres">
+                                <input type="text" id="riskPriorityExtrThres" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityExtrThres">
                             </div>
                             <div class="col-sm-3">
                                 <input type="color" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityExtrColor">

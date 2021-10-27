@@ -1,4 +1,4 @@
-// LINT_TAG FC43791F93A14C1C73148A3B276003B6D2DE8C38774FB15B6CED9E78A9B8783A
+// LINT_TAG BFEAF65623D850B242792BC24B3436C162486FF76C80D5B7D57D3F2C876343F3
 'use strict';
 import $log from 'hlog';
 import CaVoidController from '../caVoid.controller';
@@ -34,7 +34,7 @@ class CaVoidQueryController extends CaVoidController {
     newQuery() {
         let obj = {};
         obj.statusList = this.buildStatusList();
-        obj.modLinkFromList = [ "", "AM", "CH", "NC", "SPC", "FME", "CM" ];
+        obj.modLinkFromList = [ "", "AM", "CH", "CM", "FME", "NC", "RSK", "SPC" ];
         obj.modLinkFrom = "";
         return obj;
     }
