@@ -1,4 +1,4 @@
-// LINT_TAG BAF3303CF7CA902E05D082B7FB3AD244AB2839597DA63EE3FC166928626F388D
+// LINT_TAG FB78B976B93BF518C103FA00ABCB5D1159751DE463138820DF408F33A313BC01
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -22,8 +22,8 @@ public class SnLogEvent extends DomainBase {
     private Date eventDate;
     private Long intervalItemHours;
     private String incrIntervalItemUse;
-//    private Long commentsMtsn;
-//    private Long attachmentGrp;
+    private Long commentsMtsn;
+    private long attachmentGrp;
     private String businessUnit;
     @JsonProperty("RStatus")
     private String RStatus;
@@ -154,5 +154,21 @@ public class SnLogEvent extends DomainBase {
 
     public void setRevision(long revision) {
         this.revision = revision;
+    }
+
+    public Long getCommentsMtsn() {
+        return commentsMtsn;
+    }
+
+    public void setCommentsMtsn(Long commentsMtsn) {
+        this.commentsMtsn = commentsMtsn;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
     }
 }

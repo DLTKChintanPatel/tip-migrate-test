@@ -1,4 +1,4 @@
-// LINT_TAG 68F76CCEBFA999E09EBC0CC020C1E3CC7AAD0D987BA341FCD2BA5C331172235B
+// LINT_TAG 8707B43C14371D69830ADC9CA83D77CA8B8A3CC2C5E4AEB38E208D8928BED623
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -368,6 +368,7 @@ import com.tiptech.tipqadatamodel.dto.GSampleLevelsDTO;
 import com.tiptech.tipqadatamodel.dto.GSamplePlansDTO;
 import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GTransactLogRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GUiElementsDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSampleMethodToSampleSizeListRequestDTO;
@@ -1292,6 +1293,8 @@ public class CommonCodeMaintService {
                 request.getSerialNumber(),
                 request.getWorkOrder(),
                 request.getEventType(),
+                request.getSegment(),
+                request.getSegmentResult(),
                 request.getBusinessUnit(),
                 businessUnits,
                 request.getrStatus()));
@@ -1310,12 +1313,14 @@ public class CommonCodeMaintService {
                 }
             }
             SnLogEventWithSegmentsDTO logEventWithSegments = new SnLogEventWithSegmentsDTO();
-            logEventWithSegments.setLogEvent(logEvent);
+            SnLogEventDTO copiedLogEvent = new SnLogEventDTO();
+            copyProperties(logEvent, copiedLogEvent);
+            logEventWithSegments.setLogEvent(copiedLogEvent);
             logEventWithSegments.setCustomDataSegments(customDataElements);
             logEventWithSegmentsList.add(logEventWithSegments);
         }
         response.setLogEventWithSegmentsList(logEventWithSegmentsList);
-        response.setgUiElementsList(new ArrayList<>(gUiElementMap.values()));
+        response.setgUiElementsList(gUiElementMap.values().stream().map(item -> new GUiElementsDTO(item)).collect(Collectors.toList()));
         return response;
     }
 
@@ -1465,7 +1470,7 @@ public class CommonCodeMaintService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(item.getBusinessUnit());
-        List<SnLogEventDTO> oldLogEvents = snEventDAO.getLogEvents(item.getPartNumber(), item.getSerialNumber(), null, null, item.getBusinessUnit(), businessUnits, "A");
+        List<SnLogEventDTO> oldLogEvents = snEventDAO.getLogEvents(item.getPartNumber(), item.getSerialNumber(), null, null, null, null, item.getBusinessUnit(), businessUnits, "A");
         if(!oldLogEvents.isEmpty()) {
             SnLogEvent oldLogEvent = new SnLogEvent();
             oldLogEvents.sort((a, b) -> a.getSnLogEventPk() < b.getSnLogEventPk() ? -1 : 1);
@@ -1522,7 +1527,7 @@ public class CommonCodeMaintService {
             List<Long> incrementalElementsIds = incrementalRelatedSegments.stream()
                     .map(element -> element.getElementId()).collect(Collectors.toList());
             List<SnCustomData> incrementalData = new ArrayList<>();
-            if(!isNull(item.getOldLogEvent())) {
+            if(!isNull(item.getOldLogEvent()) && !incrementalElementsIds.isEmpty()) {
                 incrementalData = customElementDAO.getSnCustomElementsData(
                         item.getOldLogEvent().getSnLogEventPk(), 0, incrementalElementsIds, item.getBusinessUnit(), "logEvents", "A");
             }

@@ -39,6 +39,12 @@
     <property name="incrIntervalItemUse" type="string">
       <column length="1" name="INCR_INTERVAL_ITEM_USE" not-null="true" default="'F'"/>
     </property>
+    <property name="commentsMtsn" type="java.lang.Long">
+      <column name="COMMENTS_MTSN" precision="10" scale="0"/>
+    </property>
+    <property name="attachmentGrp" type="long">
+      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0" default="0"/>
+    </property>
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true" default="'A'"/>
     </property>
