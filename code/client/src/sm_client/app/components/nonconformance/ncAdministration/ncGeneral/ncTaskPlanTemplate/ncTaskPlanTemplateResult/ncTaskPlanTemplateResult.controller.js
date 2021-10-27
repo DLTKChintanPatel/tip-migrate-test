@@ -1,4 +1,4 @@
-// LINT_TAG 7B0C73C0456A72FC614C38204E4F0671D8EE181BD4BD07A15EBC68AE6D380FC
+// LINT_TAG D68D4747B6C988E32415E205F8CBF4124BDB82CD86D94B233F82C1E00481C94
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -36,7 +36,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         // } else if (this.domain.selectedTemplateName) {
         //     this.loadTaskCodeTemplateData();
         // }
-        if (this.domain.selectedTemplateName) {
+        if (this.domain.selectedTemplateName && !this.domain.addNewTemplate) {
             this.loadTaskCodeTemplateData();
         } else {
             this.templateTaskCodeGridData = [];
@@ -73,7 +73,11 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         });
 
         $scope.$on('CANCEL_NEW_TEMPLATE', function (event, arg) {
-            self.templateTaskCodeGridData = self.curruntGridDataCopy;
+            if (self.curruntGridDataCopy && self.curruntGridDataCopy.length > 0) {
+                self.templateTaskCodeGridData = self.curruntGridDataCopy;
+            } else {
+                self.loadTaskCodeTemplateData();
+            }
             self.dataObject = self.curruntDataObjectCopy;
             self.taskCodeNotes = self.currunTaskCodeNotesCopy;
             self.disabledLowerDataField = false;

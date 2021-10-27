@@ -1,4 +1,4 @@
-// LINT_TAG 9BF5674CB83333D50F7818007A3082B69057462F9246D4AA359A936CB26E5CE3
+// LINT_TAG B2F3B0BA6322A6C02816AF99E6801394978C311BA2D9001D391034361B30A2FB
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -96,21 +96,23 @@ class LogEventsViewEventController extends LogEventsController {
             }
         }
 
-        $('#eventDetails').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });
-        $('#eventDetails').find('.modal-dialog').draggable({ "handle": '.modal-header' });
-        $('#eventDetails').on('show.bs.modal', function () {
-            $(this).find('.modal-body').css({
-                'max-height': '100%'
+        this.timeout(() => {
+            $('#eventDetails').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });
+            $('#eventDetails').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+            $('#eventDetails').on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
             });
-        });
 
-        $('#infoModal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
-        $('#infoModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
-        $('#infoModal').on('show.bs.modal', function () {
-            $(this).find('.modal-body').css({
-                'max-height': '100%'
+            $('#infoModal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
+            $('#infoModal').find('.modal-dialog').draggable({ "handle": '.modal-body' });
+            $('#infoModal').on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
             });
-        });
+        }, 0);
     }
 
     setup (logEvent, event, newRecord, partNumber, serialNumber, workOrder) {
@@ -337,11 +339,13 @@ class LogEventsViewEventController extends LogEventsController {
                             }, 100);
                         });
                     } else {
+                        angular.modal('#eventDetails').modal('hide');
                         this.scope.$broadcast('RELOAD_EVENT_HISTORY');
                         return true;
                     }
                 });
             } else {
+                angular.modal('#eventDetails').modal('hide');
                 return this.$q.resolve(true);
             }
         });
@@ -1106,7 +1110,7 @@ class LogEventsViewEventController extends LogEventsController {
 
     getEditorConfigForComments(forUpdating) {
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 350;
+        editorConfig.height = 200;
         editorConfig.readOnly = this.recordViewOnly;
         editorConfig.bindingOptions = {
             "value":    'vm.record.commentsText',
