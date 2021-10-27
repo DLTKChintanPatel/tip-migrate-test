@@ -5,7 +5,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 import java.util.Map;
 
-public class ConsumableTransactionOutResponseDTO extends BaseDTO {
+public class ConsumableTransactionResponseDTO extends BaseDTO {
     Map<String, String> fails;
 
     public Map<String, String> getFails() {

@@ -7,7 +7,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import java.util.Date;
 import java.util.List;
 
-public class ConsumableTransactionOutRequestDTO extends BaseRequestDTO {
+public class ConsumableTransactionRequestDTO extends BaseRequestDTO {
     private String gtType;
     private String stockRoom;
     private String loginId;

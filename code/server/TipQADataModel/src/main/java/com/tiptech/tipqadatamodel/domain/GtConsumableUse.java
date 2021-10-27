@@ -1,4 +1,4 @@
-// LINT_TAG F94E545AE421A87ED113A0F339A8294B773D19A39999C7A0E344943AD3E7BCCB
+// LINT_TAG 9098A75B368C61FB42A4FB5DAC6E5208AE0CDFA8FE600C7CCD0BD8C07F9D4EFA
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -9,10 +9,10 @@ public class GtConsumableUse extends DomainBase {
     private String stockRoom;
     private String gtype;
     private String outEmployee;
-    private String outQty;
+    private Long outQty;
     private Date outDate;
     private String inEmployee;
-    private String inQty;
+    private Long inQty;
     private Date inDate;
     private Long consumeMtsn;
     private String workOrder;
@@ -65,11 +65,11 @@ public class GtConsumableUse extends DomainBase {
         this.outEmployee = outEmployee;
     }
 
-    public String getOutQty() {
+    public Long getOutQty() {
         return outQty;
     }
 
-    public void setOutQty(String outQty) {
+    public void setOutQty(Long outQty) {
         this.outQty = outQty;
     }
 
@@ -89,11 +89,11 @@ public class GtConsumableUse extends DomainBase {
         this.inEmployee = inEmployee;
     }
 
-    public String getInQty() {
+    public Long getInQty() {
         return inQty;
     }
 
-    public void setInQty(String inQty) {
+    public void setInQty(Long inQty) {
         this.inQty = inQty;
     }
 

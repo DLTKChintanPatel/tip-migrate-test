@@ -1,4 +1,4 @@
-// LINT_TAG 9EBDD20F9FEFAC92B0A9A01A14A4AE314924B790518AA827EA3F03FA631CD0A9
+// LINT_TAG 8CEADDBEC7FE3E02F29AC98084E76F1C94252C941C8928BC6181EAD93FA0940F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -161,8 +161,8 @@ import com.tiptech.tipqaservices.dto.CheckOutByEmpScreenInfoObj;
 import com.tiptech.tipqaservices.dto.CheckOutToCustScreenInfoObj;
 import com.tiptech.tipqaservices.dto.CheckOutToSupScreenInfoObj;
 import com.tiptech.tipqaservices.dto.CheckOutToolDisplayMessageDTO;
-import com.tiptech.tipqaservices.dto.ConsumableTransactionOutRequestDTO;
-import com.tiptech.tipqaservices.dto.ConsumableTransactionOutResponseDTO;
+import com.tiptech.tipqaservices.dto.ConsumableTransactionRequestDTO;
+import com.tiptech.tipqaservices.dto.ConsumableTransactionResponseDTO;
 import com.tiptech.tipqaservices.dto.CopyGtCalCritsRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutResponseDTO;
@@ -6005,8 +6005,8 @@ public class GageAndToolService {
         return response;
     }
 
-    public ConsumableTransactionOutResponseDTO checkOutConsumableTransaction(ConsumableTransactionOutRequestDTO request) {
-        ConsumableTransactionOutResponseDTO response = new ConsumableTransactionOutResponseDTO();
+    public ConsumableTransactionResponseDTO checkOutConsumableTransaction(ConsumableTransactionRequestDTO request) {
+        ConsumableTransactionResponseDTO response = new ConsumableTransactionResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         Map<String, String> fails = validateConsumableTransactionOut(gtType, businessUnitList, request);
@@ -6017,13 +6017,13 @@ public class GageAndToolService {
             );
             for (GtInventoryTrans inventoryTrans : request.getGtInventoryTransList()) {
                 GtConsumableUse consumableUse = new GtConsumableUse();
-                populateDataInConsumableUseForCheckOut(consumableUse, inventoryTrans, request);
+                populateDataInConsumableUse(consumableUse, inventoryTrans, "O", request);
                 gtInventoryDAO.saveOrUpdate(consumableUse);
 
                 copyProperties(request, inventoryTrans);
                 inventoryTrans.setTransStatus("O");
                 inventoryTrans.setTransBy(request.getLoginId());
-                inventoryTrans.setTransDate(request.getDateTaken());
+                inventoryTrans.setTransDate(dateUtils.getCurrentUTCDate());
                 gtInventoryDAO.saveOrUpdate(inventoryTrans);
 
                 GtInventory consumableInventory = consumableInventoryList.stream().
@@ -6032,7 +6032,7 @@ public class GageAndToolService {
                         orElse(null);
                 if (consumableInventory != null) {
                     consumableInventory.setQtyOnHand(consumableInventory.getQtyOnHand() - inventoryTrans.getTransQty());
-                    consumableInventory.setLastActivity(request.getDateTaken());
+                    consumableInventory.setLastActivity(dateUtils.getCurrentUTCDate());
                     consumableInventory.setWhoModified(userInfo.getLoginId());
                     consumableInventory.setDateModified(dateUtils.getCurrentUTCDate());
                     gtInventoryDAO.saveOrUpdate(consumableInventory);
@@ -6045,20 +6045,7 @@ public class GageAndToolService {
         return response;
     }
 
-    private void populateDataInConsumableUseForCheckOut(GtConsumableUse consumableUse, GtInventoryTrans inventoryTrans, ConsumableTransactionOutRequestDTO request) {
-        copyProperties(inventoryTrans, consumableUse);
-        copyProperties(request, consumableUse);
-        consumableUse.setConsumableStatus("O");
-        consumableUse.setOutEmployee(request.getLoginId());
-        consumableUse.setOutDate(request.getDateTaken());
-        if (!isNullorEmpty(request.getComments())) {
-            consumableUse.setConsumeMtsn(memoService.saveMemo("GT", request.getBusinessUnit(), request.getComments(), 0L));
-        }
-        ZNextId nextId = gtInventoryDAO.getNext("GT_CONSUMABLE_USE", request.getBusinessUnit(), "CONS_USE_SN");
-        consumableUse.setConsUseSn(nextId.getNextId());
-    }
-
-    private Map<String, String> validateConsumableTransactionOut(GtType gtType, List<String> businessUnitList, ConsumableTransactionOutRequestDTO request) {
+    private Map<String, String> validateConsumableTransactionOut(GtType gtType, List<String> businessUnitList, ConsumableTransactionRequestDTO request) {
         Map<String, String> fails = new HashMap();
         List<String> warningAccepted = request.getWarningAccepted();
         if (!warningAccepted.contains("location")) {
@@ -6090,5 +6077,58 @@ public class GageAndToolService {
             }
         }
         return fails;
+    }
+
+    public ConsumableTransactionResponseDTO checkInConsumableTransaction(ConsumableTransactionRequestDTO request) {
+        ConsumableTransactionResponseDTO response = new ConsumableTransactionResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<GtInventory> consumableInventoryList = gtInventoryDAO.getConsumableInventoryListByItemNumbers(
+                request.getGtInventoryTransList().stream().map(GtInventoryTrans::getItemNumber).collect(Collectors.toList()),
+                businessUnitList
+        );
+        for (GtInventoryTrans inventoryTrans : request.getGtInventoryTransList()) {
+            GtConsumableUse consumableUse = new GtConsumableUse();
+            populateDataInConsumableUse(consumableUse, inventoryTrans, "I", request);
+            gtInventoryDAO.saveOrUpdate(consumableUse);
+
+            copyProperties(request, inventoryTrans);
+            inventoryTrans.setTransStatus("I");
+            inventoryTrans.setTransBy(request.getLoginId());
+            inventoryTrans.setTransDate(dateUtils.getCurrentUTCDate());
+            gtInventoryDAO.saveOrUpdate(inventoryTrans);
+
+            GtInventory consumableInventory = consumableInventoryList.stream().
+                    filter(x -> x.getItemNumber().equals(inventoryTrans.getItemNumber())).
+                    findFirst().
+                    orElse(null);
+            if (consumableInventory != null) {
+                consumableInventory.setQtyOnHand(consumableInventory.getQtyOnHand() + inventoryTrans.getTransQty());
+                consumableInventory.setLastActivity(dateUtils.getCurrentUTCDate());
+                consumableInventory.setWhoModified(userInfo.getLoginId());
+                consumableInventory.setDateModified(dateUtils.getCurrentUTCDate());
+                gtInventoryDAO.saveOrUpdate(consumableInventory);
+            }
+        }
+        return response;
+    }
+
+    private void populateDataInConsumableUse(GtConsumableUse consumableUse, GtInventoryTrans inventoryTrans, String status, ConsumableTransactionRequestDTO request) {
+        copyProperties(inventoryTrans, consumableUse);
+        copyProperties(request, consumableUse);
+        consumableUse.setConsumableStatus(status);
+        if ("O".equals(status)) {
+            consumableUse.setOutQty(inventoryTrans.getTransQty());
+            consumableUse.setOutEmployee(request.getLoginId());
+            consumableUse.setOutDate(dateUtils.getCurrentUTCDate());
+        } else {
+            consumableUse.setInQty(inventoryTrans.getTransQty());
+            consumableUse.setInEmployee(request.getLoginId());
+            consumableUse.setInDate(dateUtils.getCurrentUTCDate());
+        }
+        if (!isNullorEmpty(request.getComments())) {
+            consumableUse.setConsumeMtsn(memoService.saveMemo("GT", request.getBusinessUnit(), request.getComments(), 0L));
+        }
+        ZNextId nextId = gtInventoryDAO.getNext("GT_CONSUMABLE_USE", request.getBusinessUnit(), "CONS_USE_SN");
+        consumableUse.setConsUseSn(nextId.getNextId());
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 5BD758E0BD84BC057221EC76A451AD7331E03FE28CA93B352588123BBD9DE3BF
+// LINT_TAG 6B75EAAEA135CCB6DA25B6FCB1146F371580CAFEF67B431582B56168F6B1D3EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,8 +52,8 @@ import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.ConsumableTransactionOutRequestDTO;
-import com.tiptech.tipqaservices.dto.ConsumableTransactionOutResponseDTO;
+import com.tiptech.tipqaservices.dto.ConsumableTransactionRequestDTO;
+import com.tiptech.tipqaservices.dto.ConsumableTransactionResponseDTO;
 import com.tiptech.tipqaservices.dto.CopyGtCalCritsRequestDTO;
 import com.tiptech.tipqaservices.dto.CopyWizardGtmasterRecordsSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
@@ -1611,11 +1611,26 @@ public class GageAndToolController {
     }
 
     @RequestMapping(value = "gt/checkOutConsumableTransaction", method = RequestMethod.PUT)
-    public ConsumableTransactionOutResponseDTO checkOutConsumableTransaction(@RequestBody ConsumableTransactionOutRequestDTO request) {
-        ConsumableTransactionOutResponseDTO response = new ConsumableTransactionOutResponseDTO();
+    public ConsumableTransactionResponseDTO checkOutConsumableTransaction(@RequestBody ConsumableTransactionRequestDTO request) {
+        ConsumableTransactionResponseDTO response = new ConsumableTransactionResponseDTO();
         try {
             if (request != null && request.validate()) {
                 response = gageAndToolService.checkOutConsumableTransaction(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/checkInConsumableTransaction", method = RequestMethod.PUT)
+    public ConsumableTransactionResponseDTO checkInConsumableTransaction(@RequestBody ConsumableTransactionRequestDTO request) {
+        ConsumableTransactionResponseDTO response = new ConsumableTransactionResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.checkInConsumableTransaction(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
