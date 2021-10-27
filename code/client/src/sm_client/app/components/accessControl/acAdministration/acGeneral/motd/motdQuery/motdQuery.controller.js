@@ -1,8 +1,7 @@
-// LINT_TAG 4ECAB3BE9832412A771A4713DBCD7F324890559922C5980CDC500B63C3E68283
+// LINT_TAG 41B7FCD6B6550DE1276060A80AF60034B106604CCD736DB24A2B17664D213FBC
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
-import moment from 'moment';
 
 class MotdQueryController extends MotdController {
     constructor(motdQueryService, dataService, $state, motdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -144,6 +143,7 @@ class MotdQueryController extends MotdController {
         this.domain.queryData.appliesToApq = false;
         this.domain.queryData.appliesToRsk = false;
         this.domain.queryData.appliesToCm = false;
+        this.domain.queryData.appliesToFme = false;
         this.domain.queryData.toggledCheck = true;
     }
 
