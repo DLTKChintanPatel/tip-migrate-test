@@ -1,4 +1,4 @@
-// LINT_TAG FB14215660776D25D6DBE9AC036865B275AD9165F7996E287A48D38268640D2B
+// LINT_TAG E9A9008A48987482A1139F91CE7B78DFFCF5B559FA066FD20005CBAB748496D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,7 +86,7 @@ public class SupplierPerformanceNonconformanceService {
                         nonconformance.setNcStatus(dto.getNcStatus());
                         nonconformance.setTypeSrClass(dto.getTypeSrClass());
                         nonconformance.setNcPn(dto.getNcPn());
-                        nonconformance.setLotsRated(dto.getNcQtyNc().divide(dto.getNcLotQty(), 2, BigDecimal.ROUND_HALF_UP));
+                        nonconformance.setLotsRated(ncLineDetails.getLineQty().divide(dto.getNcLotQty(), 2, BigDecimal.ROUND_HALF_UP));
                         nonconformance.setNcQtyNc(dto.getNcQtyNc());
                         nonconformance.setPiecesRated(ncLineDetails.getLineQty());
                         nonconformance.setNcLotQty(dto.getNcLotQty());

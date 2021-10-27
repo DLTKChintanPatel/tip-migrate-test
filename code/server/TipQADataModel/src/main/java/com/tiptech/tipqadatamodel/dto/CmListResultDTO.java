@@ -1,4 +1,4 @@
-// LINT_TAG 6005564558C611525DEAFC4CEC7C603E4D8DC71547E31022F9E98F40313733C3
+// LINT_TAG 293575596973439C025F4DCC9BFB27BE0ED1A73558C73479E0AB5498E7920EFE
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -121,17 +121,17 @@ public class CmListResultDTO extends CmRecord {
         this.setRefDocModuleCode((String) item[index++]);
         this.setRefDocSequence((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
         index++;
+        this.setCategory((String) item[index++]);
+        this.setCaNum((String) item[index++]);
+        this.setChNum((String) item[index++]);
+        this.setDmNum((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
+        index++;
+        this.setNcNum((String) item[index++]);
+        this.setChangeClassification((String) item[index++]);
+        this.setChangeDisposition((String) item[index++]);
+        this.setChangePriority((String) item[index++]);
 
         if (showDetail) {
-            this.setCategory((String) item[index++]);
-            this.setCaNum((String) item[index++]);
-            this.setChNum((String) item[index++]);
-            this.setDmNum((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
-            index++;
-            this.setNcNum((String) item[index++]);
-            this.setChangeClassification((String) item[index++]);
-            this.setChangeDisposition((String) item[index++]);
-            this.setChangePriority((String) item[index++]);
             this.setDateCompleted((Date) item[index++]);
             this.setDateExtended((Date) item[index++]);
             this.setTaskPlanNextEscDate((Date) item[index++]);

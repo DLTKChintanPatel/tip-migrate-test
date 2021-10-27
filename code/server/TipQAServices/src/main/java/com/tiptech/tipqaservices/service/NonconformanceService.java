@@ -1,4 +1,4 @@
-// LINT_TAG 1AC9E4CF1BED4E9FF3DE971EF51D41D8600352744FB1FC91C9E08DE1EDDD24C0
+// LINT_TAG E2E9BFC51BDA6C598A894CFDBD541EB28BC5CF46FEB516AE028A982F84110B27
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3565,6 +3565,8 @@ public class NonconformanceService {
                     nonconformance.setWorkCenterDesc(wcRec.getWcDesc());
                 }
             }
+
+            nonconformance.setPhysicalAccountability("T".equals(ncType.getPhysicalAccountability()));
         }
 
         ncResponse.setNcRecord(nonconformance);
@@ -4439,6 +4441,8 @@ public class NonconformanceService {
                 agingMemo = PropertyUtil.getString("THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED");
             }
             Nonconform nonconformRes = updateNc(nonconformObj , agingMemo, true, "PROCESS", "", true, req.isFromInterface(), true);
+
+            nonconformRes.setPhysicalAccountability("T".equals(ncTypeHistObj.getPhysicalAccountability()));
 
             if (NonconformanceStatus.NEW.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.07
                 doMrbUploadHold(nonconformRes);   //JPC 12/27/15

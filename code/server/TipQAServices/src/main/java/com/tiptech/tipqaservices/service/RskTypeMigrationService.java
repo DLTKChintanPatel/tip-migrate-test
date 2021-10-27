@@ -1,3 +1,4 @@
+// LINT_TAG C1E102C4932F7F505D5616B0253E340C0E446B0EA45F7A3159677A7813AF29B1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;

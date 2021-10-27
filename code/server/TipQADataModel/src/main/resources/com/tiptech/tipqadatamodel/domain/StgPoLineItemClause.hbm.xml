@@ -68,8 +68,12 @@
     <drop></drop>
   </database-object>
 
-
-
+  <database-object>
+      <create>
+          CREATE INDEX "STG_PO_LINE_ITEM_CLAUSE001" ON "STG_PO_LINE_ITEM_CLAUSE" ("BUSINESS_UNIT", "R_STATUS", "TRANS_TYPE", "HOST_LAST_IMPORT_DATE")
+      </create>
+      <drop></drop>
+  </database-object>
 
   <database-object>
     <create>

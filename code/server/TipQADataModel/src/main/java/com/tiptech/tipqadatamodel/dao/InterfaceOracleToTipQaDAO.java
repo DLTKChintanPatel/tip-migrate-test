@@ -1,4 +1,4 @@
-// LINT_TAG 598CC8BFF6B3458569250208F0C858438E6D7F5E47398A4576706D06C569E3D4
+// LINT_TAG 3B3D6F3315D96D504ED8D6FB35F2D4D518171E25409D4A7FDAAF9ED3F7AD1259
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -349,6 +349,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostBomList = query.list();
                     for (Object[] queryResult : hostBomList) {
 
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
+
                         hostRecordDate = (Date) queryResult[0];
                         String transType = queryResult[1] == null ? null: queryResult[1].toString();
                         String typeRecord = queryResult[2].toString();
@@ -482,6 +486,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     currentDate = lastRan;
 
                     for (Object[] queryResult : hostCommodities) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         String commRefNum = (String) queryResult[3];
                         hostRecordDate = (Date) queryResult[0];
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Commodity record: " + commRefNum, logs);
@@ -590,6 +598,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> hostItemMasters = query.list();
                     for (Object[] queryResult : hostItemMasters) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
 
                         String partNumber = (String) queryResult[4];
                         String warehouse = (String) queryResult[1];
@@ -883,6 +895,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> hostWorkOrders = query.list();
                     for (Object[] queryResult : hostWorkOrders) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         hostRecordDate = (Date) queryResult[0];
                         Long projectId = (queryResult[9] != null) ? ((BigDecimal) queryResult[9]).longValue() : null;
                         Long taskId = (queryResult[10] != null) ? ((BigDecimal) queryResult[10]).longValue() : null;
@@ -1105,6 +1120,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
                 for (Object[] queryResult : hostWoRouting) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     hostRecordDate = (Date) queryResult[0];
 
                     String organizationId = queryResult[2].toString();
@@ -1326,6 +1344,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     ProcessSubAgentDTO processAgentDTO = new ProcessSubAgentDTO(agentInfo, logId, logs, orgIdCodeMap, currentDate, lastStgUpperProcessed);
                     Map<String, Boolean> processedWorkOrderMap = convertListToMap(processedWorkOrder);
                     for (Object[] queryResult: hostWoBomList) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         String workOrder = (String) queryResult[5];
                         if(!processedWorkOrderMap.containsKey(workOrder)) {
                             needToValidateWoBomList.add(queryResult);
@@ -1345,6 +1367,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     Map<String, Boolean> validatedWorkOrderMap = convertListToMap(validatedWorkOrders);
 
                     for(Object[] queryResult: needToValidateWoBomList) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         String workOrder = (String) queryResult[5];
                         if (!validatedWorkOrderMap.containsKey(workOrder)) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM record coming to the interface before Work Order, Work Order :" + workOrder, logs);
@@ -1614,6 +1640,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             List<Object[]> viewSnList = query.list();
             for (Object[] element : viewSnList) {
+
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
 
                 GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo((String) element[3], agentInfo.getBusinessUnit());
                 GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), (String) element[2]);
@@ -2022,6 +2052,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 List<Object[]> hostWoPickLists = query.list();
                 for (Object[] queryResult : hostWoPickLists) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     int index = 0;
                     hostRecordDate = (Date) queryResult[index++];
                     currentWorkOrder = (String) queryResult[2];
@@ -2233,6 +2266,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     try {
                         for (Object[] aslQueryResult : host) {
+
+                            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                                break;
+                            }
                             String aslLogTrace = String.format(" (%s, %s, %s)",
                                     String.valueOf(aslQueryResult[12]),
                                     String.valueOf(aslQueryResult[13]),
@@ -2379,6 +2416,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if(!hostAslStatusList.isEmpty()) {
                         for(Object[] element: hostAslStatusList) {
 
+                            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                                break;
+                            }
+
                             Date hostRecordDate =(Date) element[4];
                             StgAslStatus stgAslStatus = new StgAslStatus();
                             stgAslStatus.setStatusCode(element[1] != null ? ("" + element[1]): null);
@@ -2513,6 +2554,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostVendor = getHostVendorsFromView(session, mainViewName, lastRan, gBusinessUnit, operatingUnits);
                     currentDate = lastRan;
                     for (Object[] queryResult : hostVendor) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         hostRecordDate = (Date) queryResult[2];
                         String vNumber = (String) queryResult[4];
                         String vType = (String) queryResult[6];
@@ -2643,6 +2687,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 currentDate = lastRan;
 
                 for (Object[] queryResult : hostVendorSites) {
+
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     hostRecordDate = (Date) queryResult[2];
                     Date endDateActive= (Date) queryResult[20];
                     StgVendorSites vendorSites = new StgVendorSites();
@@ -2752,6 +2800,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 currentDate = lastRan;
 
                 for(Object[] queryResult : hostVendorSitesContacts) {
+
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     hostRecordDate = (Date) queryResult[8];
                     BigDecimal vendorSiteId = (BigDecimal) queryResult[0];
                     String vNumber = (String) queryResult[2];
@@ -2865,6 +2917,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostProjects = getHostProjects(session, mainViewName, lastRan, orgIds);
                     currentDate = lastRan;
                      for (Object[] queryResult : hostProjects) {
+
+                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                             break;
+                         }
                         hostRecordDate = (Date) queryResult[0];
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Project record: " + (String)queryResult[3] + "; Task: " + (String)queryResult[7], logs);
@@ -2999,6 +3055,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostCustomer = getHostCustomers(session, mainViewName, lastRan, agentOptions, operatingUnits);
                     currentDate = lastRan;
                     for (Object[] queryResult : hostCustomer) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Customer record: " + queryResult[1], logs);
                         hostRecordDate = (Date) queryResult[6];
@@ -3103,6 +3162,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 currentDate = lastRan;
 
                 for (Object[] queryResult : hostCustomerSites) {
+
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Sites record: " + queryResult[2], logs);
 
                     hostRecordDate = (Date) queryResult[20];
@@ -3213,6 +3276,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 currentDate = lastRan;
 
                 for (Object[] queryResult : hostCustomerSiteContacts) {
+
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
 
                     hostRecordDate = (Date) queryResult[0];
                     String viewPhoneType = (String) queryResult[12];
@@ -3442,6 +3509,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 for (Object[] queryResult : hostQualityClause) {
 
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+
                     StgClauseCode stgClauseCode = new StgClauseCode();
                     stgClauseCode.setClauseCode(queryResult[1].toString());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -3566,6 +3637,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     currentDate = lastRan;
 
                     for (Object[] queryResult : poLines) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
 
                         String poNumber = (String) queryResult[3];
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -3777,6 +3852,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 for (Object[] queryResults : hostQualityClause) {
 
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+
                     String clauseCode = queryResults[10] == null ? null : queryResults[10].toString();
 
                     GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(agentInfo.getBusinessUnit(), clauseCode);
@@ -3923,6 +4002,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     currentDate = lastRan;
                     for (Object[] queryResult : hostRouting) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         
                         String operationCodeValue = (queryResult[8] != null)? queryResult[8].toString().toUpperCase() : "  ";
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -4047,6 +4130,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     currentDate = lastRan;
 
                     for (Object[] queryResult : hostOperations) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
+
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + (String) queryResult[2], logs);
 
                         hostRecordDate = (Date) queryResult[0];
@@ -4136,6 +4224,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> hostWoCustomer = query.list();
                     for (Object[] queryResult : hostWoCustomer) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         hostRecordDate = (Date) queryResult[0];
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + (String) queryResult[3], logs);
@@ -4250,6 +4341,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     currentDate = lastRan;
 
                     for (Object[] queryResult : hostRepairOrders) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "repairOrder record: " + (String) queryResult[1], logs);
 
@@ -4429,6 +4524,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 currentDate = lastRan;
                 List<Object[]> hostLocationCodes = getHostLocationCodes(session, mainViewName, lastRan);
                 for(Object[] queryResult : hostLocationCodes) {
+
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     StgLocationCodes stgLocationCodes = new StgLocationCodes();
                     hostRecordDate = (Date) queryResult[0];
                     String hostOrganization =  queryResult[1] == null ? null: queryResult[1].toString();
@@ -4555,6 +4654,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 List<Object[]> hostReceivers = getHostReceiver(sessionFactoryORA, viewName, orgIds, lastRan);
                 currentDate = lastRan;
                 for(Object[] queryResult : hostReceivers) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     StgReceiver stgReceiver = new StgReceiver();
                     stgReceiver.setrStatus("A");
 
@@ -5252,6 +5354,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostSnTransactions = query.list();
                     for(Object[] queryResult : hostSnTransactions) {
 
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
+
                         String logMessage = String.format("SN Transaction Record: Part Number: %s, Quantity: %s, " +
                                 "Serial Number : %s, Lot Expiration Date: %s, Warehouse: %s, " +
                                 "Subinventory: %s",String.valueOf(queryResult[3]), String.valueOf(queryResult[24]),String.valueOf(queryResult[18]),
@@ -5413,6 +5519,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 //                    Long previousProcessedCreateTransactionId = null;
 //                    int prevStgInvTransactionHashCode = Integer.MIN_VALUE;
                     for(Object[] queryResult : inventoryTransactions) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         stgInventoryTransaction = new STGInventoryTransaction();
                         int index = 0;
                         stgInventoryTransaction.setTransType("A");
@@ -5571,6 +5680,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     currentDate = lastRan;
                     List<Object[]> hostLotTransactions = query.list();
                     for(Object[] queryResult : hostLotTransactions) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         String logMessage = String.format("Lot Transaction Record: Part Number: %s, Quantity: %s, " +
                                 "Lot Code: %s, Lot Expiration Date: %s, Warehouse: %s, " +
                                 "Subinventory: %s",String.valueOf(queryResult[3]), String.valueOf(queryResult[24]),String.valueOf(queryResult[19]),

@@ -1020,6 +1020,10 @@ public class InterfaceToTipQaDataService {
                 OracleToQAOptions oracleAgentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
                 boolean shouldExplodeBom = !isNull(oracleAgentOptions) && oracleAgentOptions.explodeBOM && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue());
                 for (StgBomUpper stgBomUpper : stgBomUppers) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+
                     uniqueIdentifier = "BOM Upper record - UL Part Number: " + stgBomUpper.getUlPartNumber();
 
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -2282,6 +2286,9 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgCommodities.size();
             }
             for (StgCommCode stgCommodity : stgCommodities) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Commodity Code record - Comm Ref Num: " + stgCommodity.getCommRefNum();
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -2353,6 +2360,9 @@ public class InterfaceToTipQaDataService {
             }
             List<String> projectList = new ArrayList<>();
             for (StgProject stgProject : stgProjects) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Project record - Project: " + stgProject.getProject();
                 String errorMessage = null;
                 boolean errorFound = false;
@@ -2482,6 +2492,9 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgRepairOrders.size();
             }
             for (StgRepairOrder stgRepairOrder : stgRepairOrders) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Repair Order record - Repair Number: " + stgRepairOrder.getRepairNumber();
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -2570,6 +2583,9 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgItemMasters.size();
             }
             for (StgItemMaster stgItemMaster : stgItemMasters) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIndentifier = "Item Master record - Part Number: " + stgItemMaster.getPartNumber() + "; Warehouse: " + stgItemMaster.getWarehouse();
                 String errorMessage = null;
 
@@ -2799,6 +2815,9 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgWorkOrders.size();
             }
             for (StgWorkOrder stgWorkOrder : stgWorkOrders) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Work Order record - workOrder: " + stgWorkOrder.getWorkOrder();
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -2974,6 +2993,9 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgWorkOrderRouteHeaders.size();
             }
             for (StgWorkOrderRouteHeader stgWorkOrderRouteHeader : stgWorkOrderRouteHeaders) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Work Order Routing record - Router Header Id: " + stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId();
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -3276,6 +3298,9 @@ public class InterfaceToTipQaDataService {
             }
             List<String> processedPickListWorkOrderList = new ArrayList<>();
             for (StgWoPickList stgWoPickList : stgWoPickLists) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = getWoPickListIdentifier(stgWoPickList);
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Picklist record: " + stgWoPickList.getWoPickListId(), logs);
@@ -4120,6 +4145,9 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = intSnList.size();
             }
             for (IntSnTransTmp intSn : intSnList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Started Serial/Lot assignments: " + intSn.getLoggableString(), logs);
                 SnProcRequestDTO snReqDto = getSnProcRequestDtoFromIntSn(intSn, snSetup);
@@ -4167,6 +4195,9 @@ public class InterfaceToTipQaDataService {
                 List<IntSnTransTmp> intSnPendingList = stgWorkOrderDAO.getOrderedIntSnTransForWorkOrder(
                         stgWorkOrder == null ? null : stgWorkOrder.getWorkOrder(), businessUnit, rStatus);
                 for (IntSnTransTmp transTmp : intSnPendingList) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     lotQty = BigDecimal.ONE;
                     if ("T".equals(transTmp.getCreateConfiguration())) {
                         Boolean hasCreatedTraceableConfig = false;
@@ -4503,6 +4534,9 @@ public class InterfaceToTipQaDataService {
                         agentRecordProcessCount = stgVendors.size();
                     }
                     for (StgVendor stgVendor : stgVendors) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         uniqueIdentifier = "Vender record - VNumber: " + stgVendor.getVNumber();
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
                         GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgVendor.getVNumber());
@@ -4595,6 +4629,9 @@ public class InterfaceToTipQaDataService {
                     List<StgVendorSites> stgVendorSites = stgVendorDAO.getVendorSites(businessUnit);
                     Map<String, Boolean> siteCodeExistForSupplier = new HashMap<>();
                     for (StgVendorSites stgSites : stgVendorSites) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         uniqueIdentifier = "VendorSites record: " + stgSites.getvNumber();
                         String errorMessage = null;
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -4893,6 +4930,9 @@ public class InterfaceToTipQaDataService {
             //  Session session = sessionFactory.getCurrentSession();
 
             for (StgAslStatus stgAslStatus : stgAslStatusList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "ASL Status record: " + stgAslStatus.getSupplierStatus();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
                 SrValidStatus validStatus = stgAslStatusDAO.getSrValidStatus(stgAslStatus.getStatusCode(),
@@ -4971,6 +5011,9 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgCustomers.size();
             }
             for (StgCustomer stgCustomer : stgCustomers) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Customer record - Customer ID: " + stgCustomer.getCustomerId();
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -5019,6 +5062,9 @@ public class InterfaceToTipQaDataService {
                     "Started Customer Site", logs);
             List<StgCustomerSites> stgCustomerSites = stgCustomerDAO.getCustomerSites(businessUnit);
             for (StgCustomerSites stgSites : stgCustomerSites) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Customer Sites record - Customer Sites ID: " + stgSites.getCustomerSitesId();
                 propertiesToSkip = null;
                 String errorMessage = null;
@@ -5084,6 +5130,9 @@ public class InterfaceToTipQaDataService {
         List<StgCustomerSiteContacts> stgCustomerSiteContacts = stgCustomerDAO.getCustomerSiteContacts(
                 agentInfo.getBusinessUnit());
         for (StgCustomerSiteContacts stgSiteContacts : stgCustomerSiteContacts) {
+            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                break;
+            }
             uniqueIdentifier = "Customer Site Contacts record - Customer Site Contact ID: " + stgSiteContacts.getCustomerSiteContactsId();
             String errorMessage = null;
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -5164,6 +5213,9 @@ public class InterfaceToTipQaDataService {
             }
             try {
                 for (StgPoLineItem stgPoLineItem : stgPoLineItems) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     uniqueIdentifier = "PO Line record - PO Line: " + stgPoLineItem.getPoLine() + ", PO Number: " + stgPoLineItem.getPoNumber();
                     String errorMessage = null;
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -5257,6 +5309,9 @@ public class InterfaceToTipQaDataService {
             }
             try {
                 for (StgPoLineItemClause stgPoLineItemClause : stgPoLineItemClauses) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     uniqueIdentifier = "PO Line Item Clause record - ID: " + stgPoLineItemClause.getPoLineItemClauseId();
                     String errorMessage = null;
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -5389,6 +5444,9 @@ public class InterfaceToTipQaDataService {
             Collections.sort(stgRoutingList, StgRouting.routingAgentRecordComparator);
 
             for (StgRouting stgRouting : stgRoutingList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Routing record - Operation Code: " + stgRouting.getOperationCode();
                 String errorMessage = null;
                 processRC = true;
@@ -5657,6 +5715,13 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgOperationList.size();
             }
             for (StgOperation stgOperation : stgOperationList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
+
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Operation record - Operation Code: " + stgOperation.getOperationCode() + ", Operation Id: " + stgOperation.getOperationId();
 
                 String errorMessage = null;
@@ -5779,6 +5844,9 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgWoCustomers.size();
             }
             for (StgWoCustomer stgWoCustomer : stgWoCustomers) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Work Order Customer record - Work Order: " + stgWoCustomer.getWorkOrder() + ", Customer Id: " + stgWoCustomer.getCustomerId();
 
                 String errorMessage = null;
@@ -5861,6 +5929,9 @@ public class InterfaceToTipQaDataService {
                 "Started Sub Agent Shipment Location");
         List<StgLocationCodes> stgLocationCodes = stgLocationCodesDAO.getLocationCodes(businessUnit);
         for (StgLocationCodes stgLocationCode : stgLocationCodes) {
+            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                break;
+            }
             uniqueIdentifier = "Location Code record - Location Code: " + stgLocationCode.getLocationCode();
             String errorMessage = null;
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -5945,6 +6016,9 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgReceivers.size();
             }
             for (StgReceiver stgReceiver : stgReceivers) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Reciever record - Reciever Num: " + stgReceiver.getReceiverNum() + ", Transaction Type : "
                         + (isNullorEmpty(stgReceiver.getTransactionType()) ? EnumTypes.RECEIVER_TRANSACTION_TYPE.RECEIVE.getValue() : stgReceiver.getTransactionType());
 
@@ -7123,6 +7197,9 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgDepartments.size();
             }
             for (StgDepartment stgDepartment : stgDepartments) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 String errorMessage = null;
                 uniqueIdentifier = "Department record - Department Id: " + stgDepartment.getDepartmentId() + ", Department Number: " + stgDepartment.getDeptNumber();
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -7189,6 +7266,9 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgWorkCenterList.size();
             }
             for (StgWorkCenter stgWorkCenter : stgWorkCenterList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Work Center record - Work Center: " + stgWorkCenter.getWorkCenter();
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -7256,6 +7336,9 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgPersonnelList.size();
             }
             for (StgPersonnel stgPersonnel : stgPersonnelList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 String loginIdLowercase = "";
                 String loginAliasLowercase = stgPersonnel.getLoginidAlias();
                 if (!isNullorEmpty(stgPersonnel.getLoginid())) {
@@ -7460,6 +7543,9 @@ public class InterfaceToTipQaDataService {
                                     logs);
                         } else if(savePersonnelOrAcids){
                             for (StgPersonnelBum stgPersonnelBum : stgPersonnelBums) {
+                                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                                    break;
+                                }
 
                                 //ACIDS BUM UPDATE BEGINS
                                 businessUnit = stgPersonnelBum.getBusinessUnit();
@@ -7828,6 +7914,9 @@ public class InterfaceToTipQaDataService {
             agentRecordProcessCount = stgInventoryTransactionsList.size();
 
             for (STGInventoryTransaction stgInvTransaction : stgInventoryTransactionsList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Inventory Transaction - Organization ID: " + stgInvTransaction.getOrganizationId() +
                         "; Inventory Item ID: " + stgInvTransaction.getInventoryItemId() + "; Part Number: " + stgInvTransaction.getPartNumber();
 
@@ -8205,6 +8294,9 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgReceiverStockList.size();
             }
             for (StgReceiverStock stgReceiverStock : stgReceiverStockList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Reciever Stock record - Reciever Num: " + stgReceiverStock.getReceiverNum();
 
                 String errorMessage = null;
@@ -8394,6 +8486,9 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgSpecificCriteriaList.size();
             }
             for (StgSpecificCriteria stgSpecificCriteria : stgSpecificCriteriaList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Specific Criteria record - Crit Code: " + stgSpecificCriteria.getCritCode();
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -8711,6 +8806,9 @@ stgSpecificCriteria.getSiteCode() : null,
                 agentRecordProcessCount = stgCalibrationToBeProcessedList.size();
             }
             for (StgGtCalRecord stgCalRecord : stgCalibrationToBeProcessedList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "GT Calibration record - Tool Num: " + stgCalRecord.getToolNum();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
                 processStgCalItem(stgCalRecord, businessUnit, agentInfo, logId, logs);
@@ -8808,6 +8906,9 @@ stgSpecificCriteria.getSiteCode() : null,
         String errorMessage = "";
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         for (StgGtCalResult stgCalResult : stgGtCalResultList) {
+            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                break;
+            }
             try {
                 GtCalResult gtCalResult = new GtCalResult();
                 copyProperties(stgCalResult, gtCalResult);
@@ -8836,6 +8937,9 @@ stgSpecificCriteria.getSiteCode() : null,
                                                         long gtsn) throws IOException, SQLException {
         String errorMessage = "";
         for (StgGtCalStdUsed stgCalStdUsed : stgGtCalStdUsedList) {
+            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                break;
+            }
             try {
                 GtCalStdUsed gtCalStdUsed = new GtCalStdUsed();
                 copyProperties(stgCalStdUsed, gtCalStdUsed);
@@ -8928,6 +9032,9 @@ stgSpecificCriteria.getSiteCode() : null,
                 agentRecordProcessCount = stgSnConfigList.size();
             }
             for (StgSnConfig stgSnConfig : stgSnConfigList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Sn Config record - Stg Sn Config Id: " + stgSnConfig.getStgSnConfigId();
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -9247,6 +9354,9 @@ stgSpecificCriteria.getSiteCode() : null,
                 agentRecordProcessCount = stgNcHeaders.size();
             }
             for (StgNcHeader stgNcHeader : stgNcHeaders) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Nonconformance record -  Part Number: " + stgNcHeader.getNcPn() + ", Module " +
                         "From: " + stgNcHeader.getModLinkFrom() + ", NC Type: " + stgNcHeader.getNcType();
                 try {
@@ -9600,6 +9710,9 @@ stgSpecificCriteria.getSiteCode() : null,
                 agentRecordProcessCount = stgGtMasterToBeProcessedList.size();
             }
             for (StgGageMaster stgGtMaster : stgGtMasterToBeProcessedList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Gage record - Tool Num: " + stgGtMaster.getToolNum();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
                 processStgGageItem(stgGtMaster, businessUnit, agentInfo, logId, logs);
@@ -9921,6 +10034,9 @@ stgSpecificCriteria.getSiteCode() : null,
             }
             try {
                 for (StgClauseCode stgClauseCode : stgClauseCodes) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     uniqueIdentifier = "Clause Code - Clause Code: " + stgClauseCode.getClauseCode();
                     String errorMessage = null;
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -10087,6 +10203,9 @@ stgSpecificCriteria.getSiteCode() : null,
                 agentRecordProcessCount = stgAltItemList.size();
             }
             for (StgAltItem stgAltItem : stgAltItemList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIndentifier = "Alternate Item record - Part Number: " + stgAltItem.getPartNumber() + "; Sequence: " + stgAltItem.getAltPartSeqNo()
                         + "; Mfg. PN: " + stgAltItem.getMfgPartNumber() + "; Supplier PN: " + stgAltItem.getSupplierPartNumber();
 
