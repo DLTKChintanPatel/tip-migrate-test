@@ -1,6 +1,6 @@
 <div class=" white-bk" style="padding:20px">
     <div class="row">
-        <div class="col-md-5 col-sm-5">
+        <div class="col-md-12 col-sm-12">
             <div class="pull-right">
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrevLogEvent()" ng-click="vm.firstLogEvent()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn" title="Back" ng-disabled="!vm.allowPrevLogEvent()" ng-click="vm.prevLogEvent()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
@@ -14,7 +14,7 @@
             <tipgrid
                 gridcontainer="vm.gridListContainer"
                 gridconfig="vm.gridListConfig"
-                results="vm.domain.originalEventGridData"
+                results="vm.domain.originalLogEventGridData"
                 stategenericname="vm.genericName"
                 selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]" 
                 lang="vm.vari[0]"

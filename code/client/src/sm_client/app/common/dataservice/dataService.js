@@ -1,4 +1,4 @@
-// LINT_TAG DA415A01A1459DCFF8670DAFF94EC2B03F60D15BFFE64C005A8257083594C64B
+// LINT_TAG CC0E4F81B6695D43FABF74629D36DDCE0A48211A93C95C7FBDD8F62CA56FA9A7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5540,7 +5540,7 @@ class DataService {
     }
 
     getEventAuditAtRevision (params) {
-        return this.doPut('cm/getEventAuditAtRevsion', params);
+        return this.doPut('cm/getEventAuditAtRevision', params);
     }
 
     saveUpdateEvent (params) {
