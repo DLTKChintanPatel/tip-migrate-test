@@ -1,4 +1,4 @@
-// LINT_TAG D8C4F995EF1D503A0CC47411FCD826ECF77A61728FDC4C46CF76F7872540F28
+// LINT_TAG 83694309D26BA0ED273BE6457E68561386AAFEEF58821BA667AD171019BCBAFC
 'use strict';
 import template from './tcManageIndentureEventHistory.html!text';
 import controller from './tcManageIndentureEventHistory.controller';

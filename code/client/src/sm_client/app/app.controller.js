@@ -1,4 +1,4 @@
-// LINT_TAG 83B8C2C076A1DB684306B1ED3AC01C1E4D602378ECA230E2B7F53C9D56C89C37
+// LINT_TAG F4F550F153BE8975297B2B20B270E4F57B2605BD901D3FB27AB4984AA0E85B8F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2224,7 +2224,7 @@ class AppController extends ComponentController {
             if (getActiveMenuObj.activeMenus == 1 && getActiveMenuObj.singleActiveMenupath.includes("app") && !this.isGtMenu) {
                 angular.element('#favoritesMenu').modal('hide');
                 angular.element('#selectFavoriteModal').modal('hide');
-                this.$state.go(getActiveMenuObj.singleActiveMenupath, { "accessType": getActiveMenuObj.singleActiveMenuAccessType, "module" : getActiveMenuObj.singleActiveMenuModule});
+                this.$state.go(getActiveMenuObj.singleActiveMenupath, { "accessType": getActiveMenuObj.singleActiveMenuAccessType, "module": getActiveMenuObj.singleActiveMenuModule });
             } else if (getActiveMenuObj.activeMenus == 0 && !this.isGtMenu) {
                 angular.element('#favoritesMenu').modal('hide');
                 angular.element('#selectFavoriteModal').modal('hide');
@@ -6067,6 +6067,18 @@ class AppController extends ComponentController {
                     {
                         "menuName": lang.REPORTS,
                         "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmTracking1131'),
+                                        "name":       lang.CM_TRACKING,
+                                        "url":        "app.cmreports.cmtrackingreport",
+                                        "parentName": "app.cmreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmTracking1131 ? this.userData.menuAccessMap.CMfrmCmTracking1131.accessType : "N",
+                                        "module":     "CM"
+                                    }
+                                ]
+                            }
                         ]
                     },
                     {
@@ -6331,10 +6343,10 @@ class AppController extends ComponentController {
                         if (megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].isVisible) {
                             activeMenus++;
                             singleActiveMenuPath = megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].url;
-                            if(megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].accessType) {
+                            if (megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].accessType) {
                                 singleActiveMenuAccessType = megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].accessType;
                             }
-                            if(megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].module) {
+                            if (megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].module) {
                                 singleActiveMenuModule =  megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].module;
                             }
                         }
@@ -6343,10 +6355,10 @@ class AppController extends ComponentController {
             }
         }
         let activeMenuObj = {
-            "activeMenus":          activeMenus,
-            "singleActiveMenupath": activeMenus == 1 ? singleActiveMenuPath : "",
+            "activeMenus":                activeMenus,
+            "singleActiveMenupath":       activeMenus == 1 ? singleActiveMenuPath : "",
             "singleActiveMenuAccessType": activeMenus == 1 ? singleActiveMenuAccessType : "",
-            "singleActiveMenuModule": activeMenus == 1 ? singleActiveMenuModule : ""
+            "singleActiveMenuModule":     activeMenus == 1 ? singleActiveMenuModule : ""
         };
         return activeMenuObj;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 372FF54B07E82DC82E6E117166A04B4682CC0C3A2141B524310DED6A2FE4BF55
+// LINT_TAG DA415A01A1459DCFF8670DAFF94EC2B03F60D15BFFE64C005A8257083594C64B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10897,6 +10897,18 @@ class DataService {
         return this.doPut('cm/reverseCmRecord', params);
     }
 
+    getCmTypeToRptTypeRelList(params) {
+        return this.doPut('cm/getCmTypeToRptTypeRelList', params);
+    }
+
+    getCmTypesForReport(params) {
+        return this.doPut('cm/getCmTypesForReport', params);
+    }
+
+    getCmChangeInfoForReport(params) {
+        return this.doPut('cm/getChangeInfoForReport', params);
+    }
+    
     getConsumableItemList(params) {
         return this.doPut('gt/getConsumableItemList', params);
     }
@@ -10920,7 +10932,6 @@ class DataService {
     checkOutConsumableTransaction(params) {
         return this.doPut('gt/checkOutConsumableTransaction', params);
     }
-
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
