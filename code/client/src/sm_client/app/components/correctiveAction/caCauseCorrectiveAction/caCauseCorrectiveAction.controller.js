@@ -1,4 +1,4 @@
-// LINT_TAG 248AE61AB30BF44F319CC8BCB0B544239AE1DB1370E4520D2090A487B23C1E9
+// LINT_TAG 20FFF8FB1AD229116206EC595F09FD25D120C87C8CB2597AB80E26F2DE5E46D6
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1338,10 +1338,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         } else {
             if (this.caLineItem.detailTaskPlanReq === 'T' ) {
                 this.caLineItem.correctiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+                this.caLineItem.isCaTextRevised = 'T';
             } else {
                 this.caLineItem.correctiveActionDescription = '';
             }
-            this.caLineItem.isCaTextRevised = 'T';
         }
 
         let preventMemoReqDto = {
@@ -1368,10 +1368,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         } else {
             if (this.caLineItem.detailTaskPlanReq === 'T' ) {
                 this.caLineItem.preventiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+                this.caLineItem.isPreventTextRevised = 'T';
             } else {
                 this.caLineItem.preventiveActionDescription = '';
             }
-            this.caLineItem.isPreventTextRevised = 'T';
         }
     }
 
