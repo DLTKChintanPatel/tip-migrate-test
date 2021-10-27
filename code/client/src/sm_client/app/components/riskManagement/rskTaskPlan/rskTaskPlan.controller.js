@@ -1,4 +1,4 @@
-// LINT_TAG A9AD10D0759F63DD0B40A6B32BC305C93138D2DF58B5FD5F94A9B2082AE8DAD9
+// LINT_TAG 3DCEF32557510CB0BE3BC196E5972CE651467F37B85F389195FDE39C459EBB40
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -725,7 +725,7 @@ class RskTaskPlanController extends RiskManagementController {
     validateTaskPlan (taskPlan) {
         return this.$q((resolve, reject) => {
             if (!this.validateTaskPlanNonEmptyFields(taskPlan)) {
-                resolve(false);
+                return resolve(false);
             }
 
             this.validateRestrictTaskComplete(taskPlan).then(success => {
@@ -755,19 +755,32 @@ class RskTaskPlanController extends RiskManagementController {
     validateTaskPlanNonEmptyFields (taskPlan) {
         let fieldName = null;
         let msgKey = null;
-        if (this.isNullOrEmptyString(taskPlan.risk)) {
-            fieldName = "risk";
-            msgKey = "ENTER_RISK_VALUE";
-        } else if (this.isNullOrEmptyString(taskPlan.ptAreasOfImp)) {
-            fieldName = "ptAreasOfImp";
-            msgKey = "ENTER_POTENTIAL_AREA_OF_IMPACT";
-        } else if (this.isNullOrEmptyString(taskPlan.severity)) {
-            fieldName = "severity";
-            msgKey = "ENTER_SEVERITY_VALUE";
-        } else if (this.isNullOrEmptyString(taskPlan.likelihood)) {
-            fieldName = "likelihood";
-            msgKey = "ENTER_LIKELIHOOD_VALUE";
-        }
+
+        let fieldMap = [
+            {
+                "fieldName": "risk",
+                "msgKey":    "ENTER_RISK_VALUE"
+            },
+            {
+                "fieldName": "ptAreasOfImp",
+                "msgKey":    "ENTER_POTENTIAL_AREA_OF_IMPACT"
+            },
+            {
+                "fieldName": "severity",
+                "msgKey":    "ENTER_SEVERITY_VALUE"
+            },
+            {
+                "fieldName": "likelihood",
+                "msgKey":    "ENTER_LIKELIHOOD_VALUE"
+            }
+        ];
+
+        fieldMap.forEach(item => {
+            if (this.isNullOrEmptyString(taskPlan[item.fieldName]) && !fieldName) {
+                fieldName = item.fieldName;
+                msgKey = item.msgKey;
+            }
+        });
 
         if (!this.isNullOrEmptyString(fieldName)) {
             this.showMessageBox(msgKey, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
