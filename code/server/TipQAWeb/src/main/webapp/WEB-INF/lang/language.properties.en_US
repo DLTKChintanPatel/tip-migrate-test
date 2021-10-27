@@ -11214,6 +11214,11 @@ DUPLICATE_CM_PROCESS_REPORT = A duplicate CM Process Report Type already exists.
 CM_TYPE_CODE = CM Type Code
 CM_TYPE_VOID_STATUS_WARN = This CM Type does not allow you to void a record when the status = '%1%'
 CHANGE_MANAGEMENT_RECORD = Change Management Record
+CHANGE_MANAGEMENT_REPORT = Change Management Report
+PRINT_CURRENTLY_SELECTED_CM_RECORD = Print Currently Selected CM Record
+PRINT_LIST_OF_ALL_CM_RECORDS_IN_THE_CURRENT_QUERY = Print List of all CM Records in the Current Query
+PRINT_ALL_CM_RECORDS_IN_THE_CURRENT_QUERY = Print all CM Records in the Current Query
+PRINT_SELECTED_CM_RECORDS = Print selected CM Records
 UNAUTHORIZED_CM_VOID_ACCESS = You are not authorized to access CM Void
 AUTHORIZATION_TYPE = Authorization Type
 BEARER_SAML_TOKEN = Bearer SAML Token
@@ -11265,3 +11270,12 @@ LOG_EVENTS = Log Events
 SEGMENT = Segment
 SEGMENT_RESULT = Segment Result
 PLEASE_FILL_IN_ALL_REQUIRED_FIELDS = Please fill in all required fields
+AGENT_WILL_STOP_AFTER_CURRENT_RECORD = Agent Will Stop After Processing Current Record
+AGENT_ALREADY_STOPPED = Agent Already Processed All Records and Stopped
+FORCE_STOP = Force Stop
+CM_TRACKING = CM Tracking
+CHANGE_MANAGEMENT_TRACKING = Change Management Tracking
+PLEASE_SELECT_CM_TYPE_BEFORE_CONTINUING = Please select CM Type before continuing
+PLEASE_SELECT_CM_STATUS_BEFORE_CONTINUING = Please select CM Status before continuing
+CM_NEW_MULTI_SELECT=NEW | New CM Document
+

@@ -1,4 +1,4 @@
-// LINT_TAG 85731B1B77E2653414E2A19A3E94ECD4F2DABC4B637040E221C0E2B48B498B52
+// LINT_TAG 63A11E541C694322F8C69BB4C3BF382B5BEE55CCA2EA4AB63B90338984BB3019
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5976,6 +5976,8 @@ public class ReceivingInspectionService {
                 // has it changed? compare
                 if(!t.equals(exist)) {
                     t.setWhoResp(userInfo.getLoginId());
+                    // in case an edit comes in with lower revision set to current revision so hist is updated.
+                    t.setRevision(exist.getRevision());
                     riTransactDAO.saveRiTransact(session, t);
                 }
             } else {

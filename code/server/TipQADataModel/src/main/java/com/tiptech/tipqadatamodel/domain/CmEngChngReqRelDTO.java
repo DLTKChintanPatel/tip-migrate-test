@@ -1,4 +1,4 @@
-// LINT_TAG 21693B82E66DBA83B7986593392F05E7DC3890AE0D8874B9E9FED032E46D2CBA
+// LINT_TAG A227CC653BDF4F6F7EA2ACB43C56F78E505D6AD0CC1BE5E32CB3C150A1E57899
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -12,6 +12,7 @@ public class CmEngChngReqRelDTO extends CmEngChngReqRel {
     private String chStatus;
     private String cmStatus;
     private String ncStatus;
+    private String partDesc;
 
     // Custom Element Data
     private Map<Long, CmCustomData> customElementDataMap;
@@ -47,6 +48,7 @@ public class CmEngChngReqRelDTO extends CmEngChngReqRel {
         this.setChStatus((String) item[index++]);
         this.setCmStatus((String) item[index++]);
         this.setNcStatus((String) item[index++]);
+        this.setPartDesc((String) item[index++]);
     }
 
     public String getCaStatus() {
@@ -87,5 +89,13 @@ public class CmEngChngReqRelDTO extends CmEngChngReqRel {
 
     public void setCustomElementDataMap(Map<Long, CmCustomData> customElementDataMap) {
         this.customElementDataMap = customElementDataMap;
+    }
+
+    public String getPartDesc() {
+        return partDesc;
+    }
+
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
     }
 }
