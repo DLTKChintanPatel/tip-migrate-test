@@ -1,4 +1,4 @@
-// LINT_TAG 591744FDE6A3EEBEB9D90DE2AAA22C0FF6413D48FA8D7B69911B896E062E056
+// LINT_TAG 860985ED97DB2915D5B7DCF91E5B17650AE365E8CBE0D769ABBD59C0A9EC08D1
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -73,7 +73,8 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         }
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
 
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord;
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
+                                (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
         let self = this;
         this.RIIdentDeliveryDateDetailGridContainer = this.enums.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(self);
@@ -145,7 +146,8 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.initializeUILayout();
             }
         });
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord;
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord ||
+                                (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
     }
 
     formatDate(riRecord) {
@@ -2196,7 +2198,8 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     canAddOrRemoveSerial() {
-        return !this.domain.lockedByOther && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W";
+        return !this.domain.lockedByOther && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W" &&
+                !(this.domain.modifiedRiIdentRec.riRecord.inspStatus == 'C' && this.domain.riPwAdmin.editClosedSerial == 'F');
     }
 
     // Change size based on Admin UI Pan open/close

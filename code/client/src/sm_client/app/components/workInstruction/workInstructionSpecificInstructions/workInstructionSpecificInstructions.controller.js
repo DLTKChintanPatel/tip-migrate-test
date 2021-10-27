@@ -1,4 +1,4 @@
-// LINT_TAG B876F03EF6D6D8C6F5DCFAD637B7169767F12A635AB8149BC9187CFC0D4E65AB
+// LINT_TAG D1EA01440124612F64FF5F2E181A5CC9BC1653EB3594400C5F1D8F4DF2A57EAC
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -266,7 +266,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                  || this.domain.accessType != 'E'
                  || (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus != 'W' && this.domain.workInstructions.selectedOperationStep.operationStatus != null && this.domain.workInstructions.selectedOperationStep.operationStatus != 'A'))
                  || (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T' && this.domain.workInstructions.selectedWo.planApprovalStatus == 'APPROVED'))
-                 || (this.domain.workInstructions.specificInstructionsHeader && (this.domain.workInstructions.specificInstructionsHeader.workOrder && this.domain.workInstructions.specificInstructionsHeader.workOrder != 'N/A' && this.domain.workInstructions.queryType != 'routing'))
+                 || (this.domain.workInstructions.specificInstructionsHeader && this.domain.workInstructions.header && (this.domain.workInstructions.specificInstructionsHeader.workOrder && this.domain.workInstructions.specificInstructionsHeader.workOrder === this.domain.workInstructions.header.workOrder && this.domain.workInstructions.queryType != 'routing'))
                  || (this.domain.workInstructions.queryType == 'routing' && this.domain.workInstructions.selectedRouting && this.domain.workInstructions.selectedRouting.planNumber !== 0)
                  || this.hasChangeEventParent()
                  || !this.isEditableBasedOnHoldStep()
