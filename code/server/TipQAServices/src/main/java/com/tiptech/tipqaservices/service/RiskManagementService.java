@@ -1,4 +1,4 @@
-// LINT_TAG 8CC6FA2B146ED45DEC879D1B16940FF1D94A805B133CD9AA7812720B7916783D
+// LINT_TAG C4873DA0EB8D59FEA008B8448B64063738F791DC148AE04A556B6DC0A08F8C0C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1485,13 +1485,6 @@ public class RiskManagementService extends BaseDAO {
             if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
                 Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
                 taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
-            }
-        }
-
-        if ("T".equals(priorTaskPlan.getTaskComplete()) && "F".equals(taskPlanFromReq.getTaskComplete())) {
-//            taskPlanFromReq.setDateActionDue(nextDateInRange.calculateNextDate(priorTaskPlan.getDateCompleted(), (int)taskPlanFromReq.getDaysRequired(), taskPlanFromReq.getBusinessUnit()));
-            if (rskType.getEscNotifyWp() != null) { //NOPMD
-                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
             }
         }
     }
