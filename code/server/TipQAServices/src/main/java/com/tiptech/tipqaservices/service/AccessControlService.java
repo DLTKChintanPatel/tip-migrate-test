@@ -1,4 +1,4 @@
-// LINT_TAG 43A9131CA2897D0584A9B1CDC14C01E8AE53363CE5C8044B66E565EFAF1CAC89
+// LINT_TAG F932EBE0D7167C4A765D83086D8C12790D77F51CF8B119C67C4DD5CE73415C0A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1104,7 +1104,7 @@ public class AccessControlService {
             if(!isNullorEmpty(newAssignedTo)){
                 emailService.createEmailRecord(session,dmsn, "DM", dmRecord.getWhoResp(), dmRecord.getDmStatus(),
                         userInfo.getLoginId(), dmRecord.getBusinessUnit(), null, null,
-                        null, ((dmRecord.getNcsn() == null) ? null : dmRecord.getNcsn()), 0, null,  null,
+                        null, ((dmRecord.getNcsn() == null) ? 0 : dmRecord.getNcsn()), 0, null,  null,
                         null, null,  false,
                         false,"", "", "", null, null, "REASSIGN");
             }
