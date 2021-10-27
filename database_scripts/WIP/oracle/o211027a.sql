@@ -2,7 +2,7 @@
    Quality Database Modification Oracle Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 10/25/2021
+       date: 10/27/2021
    versions: 10.0.0.16
       issue: TWJ-6186
        desc: Increase length of PT_AREAS_OF_IMP for table RSK_TASK_PLAN
@@ -14,7 +14,7 @@ DECLARE
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o211025a';
+  filename := 'o211027a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -27,8 +27,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		Execute Immediate
-		'ALTER TABLE RSK_TASK_PLAN MODIFY PT_AREAS_OF_IMP VARCHAR2(50 CHAR)';
+		
+		BEGIN
+			Execute Immediate 'ALTER TABLE RSK_TASK_PLAN MODIFY PT_AREAS_OF_IMP VARCHAR2(50 CHAR)';
+			EXCEPTION
+				WHEN column_not_exists THEN
+					NULL;
+	    END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
