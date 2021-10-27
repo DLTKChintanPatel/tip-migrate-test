@@ -99,8 +99,12 @@
     <drop></drop>
   </database-object>
 
-
-
+  <database-object>
+      <create>
+          CREATE INDEX "G_EMAIL_MSG_WEB002" ON "G_EMAIL_MSG_WEB" ("BUSINESS_UNIT", "SENT_DATE", "R_STATUS", "G_EMAIL_MSG_WEB_PK")
+      </create>
+      <drop></drop>
+  </database-object>
 
   <database-object>
     <create>

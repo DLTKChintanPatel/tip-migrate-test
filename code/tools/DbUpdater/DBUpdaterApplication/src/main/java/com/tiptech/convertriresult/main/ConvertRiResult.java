@@ -1,4 +1,4 @@
-// LINT_TAG 3D86228A87121E79455C138DC74EE688000EFA3F7AD227BE84E3E212A740BB97
+// LINT_TAG E24D3A28E59C1EE3D8352E03BC04929F8D3451659033B6BEC14786C9B9DFA40F
 package com.tiptech.convertriresult.main;
 
 import com.tiptech.convertriresult.util.RiResultIdent;
@@ -18,7 +18,10 @@ import com.tiptech.dbupdaterapplication.DatabaseConnection;
 import com.tiptech.dbupdaterapplication.Log;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
-import org.hibernate.*;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.StatelessSession;
+import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;

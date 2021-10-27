@@ -1,4 +1,4 @@
-// LINT_TAG 8549B77628499CF693FD5E2AB4876DBF5E14F6DBFE6DD6F3905B536A8EE336D8
+// LINT_TAG FAB8C79566E73D8AFBD9149EF5E045AA778B14BD1F19815BED9E43B74C1D22C6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -55,7 +55,7 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     public List<String> getBusinessUnitList(String ownerId) throws Exception {
         List<String> businessUnitList;
         businessUnitList = businessUnitDao.getUserAllowedBU(ownerId).stream().distinct().collect(Collectors.toList());
-        return securityDAO.getConditionalFormatAllowedBUList(ownerId, businessUnitList.stream().toList());
+        return businessUnitList;
     }
     
     

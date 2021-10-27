@@ -84,14 +84,6 @@ public final class HostConnectionUtils {
             catch (Exception e) {
                 System.err.println("Host SessionFactory creation failed for sessionFactoryKey: " + sessionFactoryKey + " " + e.getMessage());
                 logger.error("Host SessionFactory creation failed for sessionFactoryKey: " + sessionFactoryKey + " " + e.getMessage(), e);
-//                agentLog.pushAgentLog(EnumTypes.MRP_TYPE.ORACLE.getValue(), 
-//                        EnumTypes.INTERFACE_TYPE.ORACETOQA.getValue(), 
-//                        "???", 
-//                        schemaName,
-//                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.FATAL.getValue(), 
-//                        "Oracle EBS SessionFactory creation failed: " + e.getMessage());
-                //throw new ExceptionInInitializerError(th);
-                
             }
         }
         
