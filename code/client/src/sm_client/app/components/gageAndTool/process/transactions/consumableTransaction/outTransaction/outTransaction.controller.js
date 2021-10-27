@@ -1,4 +1,4 @@
-// LINT_TAG 7D6E3531E2CE276D5CC040D28307B25732C3D08BC7D15BE11CB0558CF1BC0454
+// LINT_TAG 65054583A3A1737429675781ADA11EF6257F4C1BCF597067456ECE5171499D0C
 'use strict';
 
 import $log from 'hlog';
@@ -32,10 +32,8 @@ class OutTransactionController extends ConsumableTransactionController {
     }
 
     activate() {
+        this.domain.clearTab();
         this.firstLoad = true;
-        this.domain.outInfo = {};
-        this.domain.originalGridData = [];
-        this.domain.currentSelectedRecord = null;
         this.createMapSource();
         if (this.isNullOrUndefined(this.domain.transactionDate)) {
             this.outTransactionService.getCurrentDBTime().then(data => {
@@ -43,114 +41,12 @@ class OutTransactionController extends ConsumableTransactionController {
                     this.domain.transactionDate = new Date();
                 } else {
                     this.domain.transactionDate = new Date(data.currentDate);
-                    this.domain.outInfo.dateTaken = this.domain.transactionDate;
+                    this.domain.info.dateTaken = this.domain.transactionDate;
                 }
             });
         } else {
-            this.domain.outInfo.dateTaken = this.domain.transactionDate;
+            this.domain.info.dateTaken = this.domain.transactionDate;
         }
-    }
-
-    createMapSource() {
-        this.domain.mapSource = new DevExpress.data.DataSource({
-            "store":    this.domain.originalGridData.slice(),
-            "paginate": false
-        });
-        this.domain.gridDataResults = this.domain.mapSource.store()._array.slice();
-        this.sortOptions = null;
-        this.filter = null;
-    }
-
-    allowPrev() {
-        return this.domain.gridDataResults &&
-               this.domain.gridDataResults.length > 1 &&
-               this.domain.currentRecordIndex > 0 &&
-               !this.domain.recordEdited;
-    }
-
-    allowNext() {
-        return this.domain.gridDataResults &&
-               this.domain.gridDataResults.length > 1 &&
-               this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1 &&
-               !this.domain.recordEdited;
-    }
-
-    firstRecord() {
-        this.domain.currentRecordIndex = 0;
-        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
-        this.updateGridRow();
-    }
-
-    prevRecord() {
-        this.domain.currentRecordIndex--;
-        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
-        this.updateGridRow();
-    }
-
-    nextRecord() {
-        this.domain.currentRecordIndex++;
-        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
-        this.updateGridRow();
-    }
-
-    lastRecord() {
-        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
-        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
-        this.updateGridRow();
-    }
-
-    canDeleteTransaction() {
-        let dataGrid = getGridInstance(this.gridContainer);
-        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : [];
-        return selectedRows.length > 0 && !this.domain.recordEdited;
-    }
-
-    deleteTransaction() {
-        let dataGrid = getGridInstance(this.gridContainer);
-        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : [];
-        selectedRows.forEach(row => {
-            let index = this.domain.originalGridData.indexOf(row);
-            if (index != -1) {
-                this.domain.originalGridData.splice(index, 1);
-            }
-            index = this.domain.gridDataResults.indexOf(row);
-            if (index != -1) {
-                this.domain.gridDataResults.splice(index, 1);
-            }
-        });
-    }
-
-    valueChanged() {
-        this.domain.recordEdited = true;
-    }
-
-    saveChanges() {
-        if (this.isNullOrEmpty(this.domain.currentSelectedRecord.transQty)) {
-            this.showWarningMessage("PLEASE_ENTER_POS_QTY").then(() => {
-                this.doFocus('transQty');
-            });
-        } else if (this.domain.currentSelectedRecord.transQty > this.domain.currentSelectedRecord.qtyOnHand) {
-            this.showWarningMessage("NO_QTY_AVAIL").then(() => {
-                this.doFocus('transQty');
-            });
-        } else {
-            this.domain.recordEdited = false;
-            let index = this.domain.originalGridData.findIndex(row => row.itemNumber == this.domain.currentSelectedRecord.itemNumber);
-            if (index != -1) {
-                this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
-            }
-            index = this.domain.gridDataResults.findIndex(row => row.itemNumber == this.domain.currentSelectedRecord.itemNumber);
-            if (index != -1) {
-                this.domain.gridDataResults[index] = this.domain.currentSelectedRecord;
-            }
-            this.setRecord(this.domain.currentSelectedRecord);
-            this.updateGridRow();
-        }
-    }
-
-    cancelChanges() {
-        this.domain.recordEdited = false;
-        this.domain.currentSelectedRecord = angular.copy(this.domain.originalGridRecord);
     }
 
     getListGridConfig() {
@@ -207,6 +103,14 @@ class OutTransactionController extends ConsumableTransactionController {
             if (e.selectedRowsData.length > 0 && !this.domain.recordEdited) {
                 this.setRecord(e.selectedRowsData[0]);
                 this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
+            } else {
+                e.component.selectRowsByIndexes(this.domain.currentRecordIndex);
+            }
+        };
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            if (this.domain.recordEdited) {
+                e.cancel = true;
             }
         };
         gridConfig.stateStoring = initGridStateStoring(this, this.gridContainer, this.gridGenericName);
@@ -214,47 +118,6 @@ class OutTransactionController extends ConsumableTransactionController {
             getToolBarConfig(e, this, this.gridContainer, this.gridGenericName, this.gridConfigList, this.vari[0]);
         };
         return gridConfig;
-    }
-
-    setRecordAfterSortOrFilterChanged() {
-        this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(this.domain.currentSelectedRecord);
-        if (this.domain.currentRecordIndex == -1) {
-            if (this.domain.gridDataResults.length > 0) {
-                this.domain.currentRecordIndex = 0;
-                this.setRecord(this.domain.gridDataResults[0]);
-            } else {
-                this.clearGridSelection();
-            }
-        }
-        this.updateGridRow();
-    }
-
-    clearGridSelection() {
-        this.domain.currentRecordIndex = -1;
-        this.domain.currentSelectedRecord = null;
-        let dataGrid = getGridInstance(this.gridContainer);
-        if (dataGrid) {
-            let selectedKeys = dataGrid.getSelectedRowKeys();
-            dataGrid.deselectRows(selectedKeys);
-        }
-    }
-
-    updateGridRow() {
-        let dataGrid = getGridInstance(this.gridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
-        });
-    }
-
-    disableTransQty() {
-        let dataGrid = getGridInstance(this.gridContainer);
-        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : [];
-        return !this.getEditAccess() || selectedRows.length != 1;
-    }
-
-    setRecord(row) {
-        this.domain.currentSelectedRecord = angular.copy(row);
-        this.domain.originalGridRecord = angular.copy(row);
     }
 
     getListGridColumns(lang) {
@@ -288,11 +151,6 @@ class OutTransactionController extends ConsumableTransactionController {
                 "alignment": 'center',
                 "dataField": 'qtyOnHand',
                 "caption":   lang.QUANTITY_ON_HAND
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'transStatus',
-                "caption":   lang.TRANSACTION_STATUS
             }
         ];
         return columns;
@@ -306,7 +164,7 @@ class OutTransactionController extends ConsumableTransactionController {
     locationFindFormGridClickOK(rows) {
         angular.element("#locationQuery").modal('hide');
         if (rows && rows.length > 0) {
-            this.domain.outInfo.location = rows[0].locateCode;
+            this.domain.info.location = rows[0].locateCode;
         }
     }
 
@@ -318,21 +176,21 @@ class OutTransactionController extends ConsumableTransactionController {
     projectFindFormGridClickOK(rows) {
         angular.element('#projectQuery').modal('hide');
         if (rows && rows.length > 0) {
-            this.domain.outInfo.project = rows[0].project;
-            this.domain.outInfo.contract = rows[0].contract;
+            this.domain.info.project = rows[0].project;
+            this.domain.info.contract = rows[0].contract;
         }
     }
 
     setContractFromProject() {
-        if (!this.isNullOrEmptyString(this.domain.outInfo.project)) {
+        if (!this.isNullOrEmptyString(this.domain.info.project)) {
             let params = {
-                "project":             this.domain.outInfo.project,
+                "project":             this.domain.info.project,
                 "useProgramToProject": "F",
                 "businessUnit":        this.userData.businessUnit
             };
             this.outTransactionService.getProjectList(params).then(data => {
                 if (data.projectList && data.projectList.length > 0) {
-                    this.domain.outInfo.contract = data.projectList[0].contract;
+                    this.domain.info.contract = data.projectList[0].contract;
                 }
             });
         }
@@ -346,7 +204,7 @@ class OutTransactionController extends ConsumableTransactionController {
     contractFindFormGridClickOK(rows) {
         angular.element('#contractQuery').modal('hide');
         if (rows && rows.length > 0) {
-            this.domain.outInfo.contract = rows[0].contract;
+            this.domain.info.contract = rows[0].contract;
         }
     }
 
@@ -356,56 +214,31 @@ class OutTransactionController extends ConsumableTransactionController {
 
     selectWorkOrderFind(row) {
         if (row) {
-            this.domain.outInfo.workOrder = row.workOrder;
-            this.domain.outInfo.project = row.project;
-            this.domain.outInfo.contract = row.contract;
+            this.domain.info.workOrder = row.workOrder;
+            this.domain.info.project = row.project;
+            this.domain.info.contract = row.contract;
         }
     }
 
     setProjectAndContractFromWorkOrder() {
-        if (!this.isNullOrEmptyString(this.domain.outInfo.workOrder)) {
+        if (!this.isNullOrEmptyString(this.domain.info.workOrder)) {
             let params = {
-                "workOrder":    this.domain.outInfo.workOrder,
+                "workOrder":    this.domain.info.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
             this.outTransactionService.getWorkOrder(params).then(data => {
                 if (data.workOrder) {
-                    this.domain.outInfo.project = data.workOrder.project;
-                    this.domain.outInfo.contract = data.workOrder.contract;
+                    this.domain.info.project = data.workOrder.project;
+                    this.domain.info.contract = data.workOrder.contract;
                 }
             });
         }
     }
 
-    getEditorConfig() {
-        let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 200;
-        editorConfig.readOnly = !this.getEditAccess();
-        editorConfig.bindingOptions = {
-            "value":    'vm.domain.outInfo.comments',
-            "disabled": 'false'
-        };
-        return editorConfig;
-    }
-
-    allowCheckOut() {
-        let dataGrid = getGridInstance(this.gridContainer);
-        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : [];
-        return !this.domain.recordEdited && selectedRows.length > 0;
-    }
-
-    cancelCheckOutTransaction() {
-        this.domain.outInfo = {};
-        this.domain.originalGridData = [];
-        this.domain.currentSelectedRecord = null;
-        this.domain.outInfo.dateTaken = this.domain.transactionDate;
-        this.createMapSource();
-    }
-
     checkOutTransactionData(warningAccepted = [], continueDespiteFails = false) {
-        if (this.validateForCheckOut()) {
+        if (this.validateForTransaction()) {
             let params = {
-                ...this.domain.outInfo,
+                ...this.domain.info,
                 "gtType":               this.userData.gtData.gtype,
                 "stockRoom":            this.userData.gtData.stockRoom,
                 "loginId":              this.domain.header.loginId,
@@ -420,20 +253,9 @@ class OutTransactionController extends ConsumableTransactionController {
                 } else if (!this.objectIsEmpty(data.fails)) {
                     this.validateCheckOutServerSide(data.fails);
                 } else {
-                    this.cancelCheckOutTransaction();
+                    this.cancelTransaction();
                 }
             });
-        }
-    }
-
-    validateForCheckOut() {
-        if (this.isNullOrEmptyString(this.domain.header.loginId)) {
-            this.showWarningMessage('ENTER_VALID_LOGINID').then(() => {
-                this.invalidHeader();
-            });
-            return false;
-        } else {
-            return true;
         }
     }
 

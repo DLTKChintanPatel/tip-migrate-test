@@ -53,7 +53,7 @@
                         <span class="required" ng-if="vm.domain.gtSetup.issuedToValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="location" class="form-control" capitalize="true" ng-disabled="!vm.getEditAccess()" ng-model="vm.domain.outInfo.location" autocomplete="off">
+                        <input type="text" id="location" class="form-control" capitalize="true" ng-disabled="!vm.getEditAccess()" ng-model="vm.domain.info.location" autocomplete="off">
                         <span ng-hide="!vm.getEditAccess()" ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -65,7 +65,7 @@
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <input type="text" id="project" class="form-control" capitalize="true" ng-blur="vm.setContractFromProject()"
-                            ng-model="vm.domain.outInfo.project" ng-disabled="vm.domain.gtSetup.editProject !== 'T' || !vm.getEditAccess()" autocomplete="off">
+                            ng-model="vm.domain.info.project" ng-disabled="vm.domain.gtSetup.editProject !== 'T' || !vm.getEditAccess()" autocomplete="off">
                         <span ng-hide="vm.domain.gtSetup.editProject !== 'T' || !vm.getEditAccess()" ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -77,7 +77,7 @@
                         <span class="required" ng-if="vm.domain.gtSetup.contractValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="contract" class="form-control" capitalize="true" ng-model="vm.domain.outInfo.contract" 
+                        <input type="text" id="contract" class="form-control" capitalize="true" ng-model="vm.domain.info.contract" 
                             ng-disabled="vm.domain.gtSetup.editContract !== 'T' || !vm.getEditAccess()" autocomplete="off">
                         <span ng-hide="vm.domain.gtSetup.editContract !== 'T' || !vm.getEditAccess()" ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -92,7 +92,7 @@
                         <span class="required" ng-if="vm.domain.gtSetup.woValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="workOrder" id="workOrderMRUList" class="form-control" capitalize="true" ng-model="vm.domain.outInfo.workOrder" 
+                        <input type="text" id="workOrder" id="workOrderMRUList" class="form-control" capitalize="true" ng-model="vm.domain.info.workOrder" 
                             ng-blur="vm.setProjectAndContractFromWorkOrder()" autocomplete="off" ng-disabled="!vm.getEditAccess()">
                         <span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.getEditAccess()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -105,7 +105,7 @@
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="date" id="datetime-local" class="form-control" ng-model="vm.domain.outInfo.dateTaken"
+                        <input type="date" id="datetime-local" class="form-control" ng-model="vm.domain.info.dateTaken"
                         ng-disabled="vm.domain.gtSetup.allowModDtTaken == 'F'"  ng-class="{'required-field': true}" >
                     </div>
                 </div>
@@ -114,7 +114,7 @@
     </div>
     <div class="row margin-btn-rows">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border">{{vm.vari[0].COMMENTS}}</legend>
+            <legend class="scheduler-border">{{vm.vari[0].COMMENTS_CHECK_OUT}}</legend>
             <div dx-html-editor="vm.getEditorConfig()"></div>
         </fieldset>
     </div>
@@ -123,9 +123,9 @@
             <label>{{vm.vari[0].NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN}}</label>
         </div>
         <div class="col-md-4">
-            <button type="button" class="btn btn-md btn-primary" ng-click="vm.checkOutTransactionData()" ng-disabled="!vm.allowCheckOut()">
+            <button type="button" class="btn btn-md btn-primary" ng-click="vm.checkOutTransactionData()" ng-disabled="!vm.allowCheck()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>{{vm.vari[0].CHECK_OUT}}</button>
-            <button type="button" class="btn btn-md btn-primary" ng-mousedown="vm.cancelCheckOutTransaction()" ng-disabled="!vm.allowCheckOut()">
+            <button type="button" class="btn btn-md btn-primary" ng-mousedown="vm.cancelTransaction()" ng-disabled="!vm.allowCheck()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>{{vm.vari[0].CANCEL_CHECK_OUT}}</button>
         </div>
     </div>

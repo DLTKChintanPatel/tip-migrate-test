@@ -1,4 +1,4 @@
-// LINT_TAG DA415A01A1459DCFF8670DAFF94EC2B03F60D15BFFE64C005A8257083594C64B
+// LINT_TAG A946C2C40C2682593A209913ACF74187A2D0C88C81E99D520418794A1F1B2502
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10908,7 +10908,7 @@ class DataService {
     getCmChangeInfoForReport(params) {
         return this.doPut('cm/getChangeInfoForReport', params);
     }
-    
+
     getConsumableItemList(params) {
         return this.doPut('gt/getConsumableItemList', params);
     }
@@ -10932,6 +10932,11 @@ class DataService {
     checkOutConsumableTransaction(params) {
         return this.doPut('gt/checkOutConsumableTransaction', params);
     }
+
+    checkInConsumableTransaction(params) {
+        return this.doPut('gt/checkInConsumableTransaction', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

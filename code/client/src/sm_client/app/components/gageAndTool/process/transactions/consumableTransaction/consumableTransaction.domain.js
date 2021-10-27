@@ -1,4 +1,4 @@
-// LINT_TAG C61829D0CAA4E649354440258C35173B2D04F797BC7B5CEDAA80A914657FBE1F
+// LINT_TAG 45286C55F23008673A52E24424B11F646FEF4D64B1C6D211CB84CBEE709B05B2
 'use strict';
 
 const AP = new WeakMap();
@@ -12,15 +12,16 @@ class ConsumableTransactionDomain {
         AP.set(this, {});
         this.header = {};
         this.gtSetup = {};
-        this.outInfo = {};
+        this.clearTab();
+    }
+
+    clearTab() {
+        this.info = {};
         this.recordEdited = false;
         this.stateChanging = false;
         this.originalGridData = [];
         this.gridDataResults = [];
-    }
-
-    clearTab() {
-
+        this.currentSelectedRecord = null;
     }
 
     static factory() {

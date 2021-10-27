@@ -1,9 +1,10 @@
-// LINT_TAG 2E663EF34FA7375EF9A4E714ED9A9C31C125E7B44461E4E3F1993FC3977EFDC
+// LINT_TAG 1F3F88DB7C646E16C1BB76EAAB964D3E6BB1280572762BE8CD05B7159B45FC68
 'use strict';
 
 import ComponentController from '../../../../components.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openConsumableInventoryFindForm } from '../../../../common/consumableInventoryFindForm/consumableInventoryFindForm.controller';
+import { getGridInstance } from './../../../../grid/grid.controller';
 
 class ConsumableTransactionController extends ComponentController {
     constructor(name, dataService, consumableTransactionDomain, consumableTransactionService, $state, $q, $scope, $timeout, messageDialogBoxService) {
@@ -83,21 +84,23 @@ class ConsumableTransactionController extends ComponentController {
     }
 
     getCurrentLoggedInUserData() {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.consumableTransactionService.getLoginIdList(params).then(data => {
-            if (data.message) {
-                this.showWarningMessage(data.message);
-            } else {
-                this.domain.currentUserData = data.loginIdList[0];
-                this.domain.header = {
-                    ...this.domain.currentUserData
-                };
-                this.domain.requestingEmployee = angular.copy(this.domain.currentUserData);
-            }
-        });
+        if (this.objectIsEmpty(this.domain.currentUserData)) {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.consumableTransactionService.getLoginIdList(params).then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.domain.currentUserData = data.loginIdList[0];
+                    this.domain.header = {
+                        ...this.domain.currentUserData
+                    };
+                    this.domain.requestingEmployee = angular.copy(this.domain.currentUserData);
+                }
+            });
+        }
     }
 
     getRequestEmployee() {
@@ -282,6 +285,195 @@ class ConsumableTransactionController extends ComponentController {
         this.timeout(() => {
             angular.element('#' + id).focus();
         }, 0);
+    }
+
+    createMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
+        this.domain.gridDataResults = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
+    }
+
+    allowPrev() {
+        return this.domain.gridDataResults &&
+               this.domain.gridDataResults.length > 1 &&
+               this.domain.currentRecordIndex > 0 &&
+               !this.domain.recordEdited;
+    }
+
+    allowNext() {
+        return this.domain.gridDataResults &&
+               this.domain.gridDataResults.length > 1 &&
+               this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1 &&
+               !this.domain.recordEdited;
+    }
+
+    firstRecord() {
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
+        this.updateGridRow();
+    }
+
+    prevRecord() {
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
+        this.updateGridRow();
+    }
+
+    nextRecord() {
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
+        this.updateGridRow();
+    }
+
+    lastRecord() {
+        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
+        this.updateGridRow();
+    }
+
+    canDeleteTransaction() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : [];
+        return selectedRows.length > 0 && !this.domain.recordEdited;
+    }
+
+    saveChanges() {
+        if (this.isNullOrEmpty(this.domain.currentSelectedRecord.transQty)) {
+            this.showWarningMessage("PLEASE_ENTER_POS_QTY").then(() => {
+                this.doFocus('transQty');
+            });
+        } else if (this.domain.currentSelectedRecord.transQty > this.domain.currentSelectedRecord.qtyOnHand && this.name == 'outTransaction') {
+            this.showWarningMessage("NO_QTY_AVAIL").then(() => {
+                this.doFocus('transQty');
+            });
+        } else {
+            this.domain.recordEdited = false;
+            let index = this.getIndexFromList(this.domain.originalGridData, this.domain.currentSelectedRecord);
+            if (index != -1) {
+                this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
+            }
+            index = this.getIndexFromList(this.domain.gridDataResults, this.domain.currentSelectedRecord);
+            if (index != -1) {
+                this.domain.gridDataResults[index] = this.domain.currentSelectedRecord;
+            }
+            this.setRecord(this.domain.currentSelectedRecord);
+            this.updateGridRow();
+        }
+    }
+
+    deleteTransaction() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : [];
+        selectedRows.forEach(row => {
+            let index = this.getIndexFromList(this.domain.originalGridData, row);
+            if (index != -1) {
+                this.domain.originalGridData.splice(index, 1);
+            }
+            index = this.getIndexFromList(this.domain.gridDataResults, row);
+            if (index != -1) {
+                this.domain.gridDataResults.splice(index, 1);
+            }
+        });
+        if (this.domain.gridDataResults.length) {
+            this.setRecord(this.domain.gridDataResults[0]);
+            this.domain.currentRecordIndex = 0;
+        }
+    }
+
+    valueChanged() {
+        this.domain.recordEdited = true;
+    }
+
+    cancelChanges() {
+        this.domain.recordEdited = false;
+        this.domain.currentSelectedRecord = angular.copy(this.domain.originalGridRecord);
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.getIndexFromList(this.domain.gridDataResults, this.domain.currentSelectedRecord);
+        if (this.domain.currentRecordIndex == -1) {
+            if (this.domain.gridDataResults.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.setRecord(this.domain.gridDataResults[0]);
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.updateGridRow();
+    }
+
+    clearGridSelection() {
+        this.domain.currentRecordIndex = -1;
+        this.domain.currentSelectedRecord = null;
+        let dataGrid = getGridInstance(this.gridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    updateGridRow() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+        });
+    }
+
+    disableTransQty() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : [];
+        return !this.getEditAccess() || selectedRows.length != 1;
+    }
+
+    setRecord(row) {
+        this.domain.currentSelectedRecord = angular.copy(row);
+        this.domain.originalGridRecord = angular.copy(row);
+    }
+
+    getEditorConfig() {
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        editorConfig.readOnly = !this.getEditAccess();
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.info.comments',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getIndexFromList(list, record) {
+        return list.findIndex(x => {
+            return record.itemNumber == x.itemNumber && record.businessUnit == x.businessUnit;
+        });
+    }
+
+    allowCheck() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : [];
+        return !this.domain.recordEdited && selectedRows.length > 0;
+    }
+
+    cancelTransaction() {
+        this.domain.info = {};
+        this.domain.originalGridData = [];
+        this.domain.currentSelectedRecord = null;
+        this.domain.info.dateTaken = this.domain.transactionDate;
+        this.createMapSource();
+    }
+
+    validateForTransaction() {
+        if (this.isNullOrEmptyString(this.domain.header.loginId)) {
+            this.showWarningMessage('ENTER_VALID_LOGINID').then(() => {
+                this.invalidHeader();
+            });
+            return false;
+        } else {
+            return true;
+        }
     }
 
     cleanup(eventType, event) {

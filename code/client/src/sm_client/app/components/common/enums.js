@@ -1,4 +1,4 @@
-// LINT_TAG 20D58FD27B2B729F9164002B90A7731225269D9D3EC5DE42B05E00C6F928A9F2
+// LINT_TAG D094A495E9170FCBE221B721700E0FC732A3209E05B390211471F47EF9632A75
 'use strict';
 
 class Enums {
@@ -2056,6 +2056,10 @@ class Enums {
         // Consumable Transaction Out Grid
         this.CONSUMABLE_TRANSACTION_OUT_GRID_CONTAINER = "consumableTransactionOutListGridContainer";
         this.CONSUMABLE_TRANSACTION_OUT_GENERIC_NAME = "consumableTransactionOutListGenericName";
+
+        // Consumable Transaction In Grid
+        this.CONSUMABLE_TRANSACTION_IN_GRID_CONTAINER = "consumableTransactionInListGridContainer";
+        this.CONSUMABLE_TRANSACTION_IN_GENERIC_NAME = "consumableTransactionInListGenericName";
     }
 }
 
