@@ -1,4 +1,4 @@
-// LINT_TAG D839CDF6C6AE52430E37A9C5B031265E8B0429975F1B8E7E4175EBFC85D934F3
+// LINT_TAG 3BF512C8A2E857B66C93988BCC4968A34F04ABFEC97F85B0A91372D67F10C7EE
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -52,7 +52,7 @@ public class SnLogEventDTO extends BaseDTO {
     public SnLogEventDTO(Object[] data) {
         int index = 0;
         setSnLogEventPk(((Number) data[index++]).longValue());
-        setUuid((String) data[index]);
+        setUuid((String) data[index++]);
         setPartNumber((String) data[index++]);
         setSerialNumber((String) data[index++]);
         setWorkOrder((String) data[index++]);
