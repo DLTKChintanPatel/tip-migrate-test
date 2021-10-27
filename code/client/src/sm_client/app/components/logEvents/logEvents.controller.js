@@ -1,4 +1,4 @@
-// LINT_TAG D14D2586E8CFEED82C03DF657F4581BB7DA2B04461A683B740B72B1FCC35A291
+// LINT_TAG 2B1C5B346B796DF1482C10AF2EA251BE1D17413A71482B37CBA2431788C7F6A9
 'use strict';
 import $log from 'hlog';
 import ComponentsController from '../components.controller';
@@ -282,7 +282,7 @@ class LogEventsController extends ComponentsController {
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         this.segmentScope.$broadcast('RECORD_CHANGED');
-        updateHeader();
+        this.updateHeader();
     }
 
     updateHeader () {

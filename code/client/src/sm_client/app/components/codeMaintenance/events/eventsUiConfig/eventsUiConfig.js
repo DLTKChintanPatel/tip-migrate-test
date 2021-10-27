@@ -1,4 +1,4 @@
-// LINT_TAG C2299F0840CE9F61C9B96A72182E5D143EF8F506AE949DEAE1C23D2B566F5EE8
+// LINT_TAG E6980A99DFB77017397EE5CB8689C806634F5A8AB933B2E67DD4B32651658D9A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,6 +8,7 @@ import logEventsViewEventService from '../../../logEvents/logEventsViewEvent/log
 import controller from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.controller';
 import template from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.html!text';
 import logEventsDomain from '../../../logEvents/logEvents.domain';
+import eventsDomain from './../events.domain';
 
 let eventsUiConfigComponent = function() {
     return {
@@ -36,5 +37,7 @@ let eventsuiconfig = angular.module( 'eventsuiconfig', [
     } )
     .directive( 'eventsuiconfig', eventsUiConfigComponent )
     .factory( 'logeventsdomain', logEventsDomain.factory )
-    .factory( 'logEventsViewEventService', logEventsViewEventService.factory );
+    .factory( 'logEventsViewEventService', logEventsViewEventService.factory )
+    .factory( 'eventsdomain', eventsDomain.factory );
+
 export default eventsuiconfig;
