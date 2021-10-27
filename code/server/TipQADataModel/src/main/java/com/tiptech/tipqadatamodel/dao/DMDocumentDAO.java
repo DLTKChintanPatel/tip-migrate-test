@@ -1,4 +1,4 @@
-// LINT_TAG B90C2B27F85600B265042FA59A5DEDC24E9CDFB300CC0F05FEF72971C843AB9F
+// LINT_TAG B6E4DF392D3B6C32383B96ABA2E866491A7939C7D877F5CA43CD59676876BFA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1124,12 +1124,21 @@ public class DMDocumentDAO extends BaseDAO {
             sb.append( "AND (DM_RELEASED.BUSINESS_UNIT = :BUSINESS_UNIT)  \n" );
             sb.append( ") AS DOCUMENTSTORED \n" );       
         }
-        sb.append( "FROM DM_DOCUMENT \n" );
-        sb.append( "WHERE     DMSN = :DMSN \n" );
+        sb.append( "FROM DM_DOCUMENT WHERE" );
+        if(dmsn != null) {
+            sb.append( " DMSN = :DMSN \n" );
+        } else {
+            sb.append( " DMSN IS NULL \n" );
+        }
+
         sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
         sb.append( "AND REVISION = (SELECT MAX (REVISION) \n" );
-        sb.append( "FROM DM_DOCUMENT \n" );
-        sb.append( " WHERE DMSN = :DMSN AND \n" );
+        sb.append( "FROM DM_DOCUMENT WHERE" );
+        if(dmsn != null) {
+            sb.append( " DMSN = :DMSN AND \n" );
+        } else {
+            sb.append( " DMSN IS NULL AND \n" );
+        }
         sb.append( "BUSINESS_UNIT = :BUSINESS_UNIT) \n" );
         sb.append( "ORDER BY DATE_RELEASED DESC, REVISION DESC \n");
 
@@ -1139,7 +1148,9 @@ public class DMDocumentDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.addEntity( DmDocument.class );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
+        if (dmsn != null) {
         query.setParameter( "DMSN", dmsn );
+        }
         DmDocument dmDocument = (DmDocument) query.uniqueResult();
         return dmDocument;
     }
