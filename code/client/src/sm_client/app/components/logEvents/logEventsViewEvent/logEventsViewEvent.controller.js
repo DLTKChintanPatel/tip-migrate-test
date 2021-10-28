@@ -1,4 +1,4 @@
-// LINT_TAG D2AE8AB4DA6835E6E185DBA40730FA9398727E5848B828DDD13EE6A45E57F96C
+// LINT_TAG CE58DD2E9EC5A5B3D0F757ECEF9DCA9F42A6285AEF99B1A105E61CC4ED821DB7
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -133,6 +133,19 @@ class LogEventsViewEventController extends LogEventsController {
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("LogEventsViewEventParentId", displayAdminPane);
         this.initUISortingOptions();
+        if (!newRecord) {
+            this.commentsAttachSettings.attachmentGrp = this.record.attachmentGrp;
+            if (this.record.commentsMtsn) {
+                this.getMemoTextByMtsn(this.record.commentsMtsn).then(data => {
+                    this.record.commentsText = data.memoHtml;
+                });
+            } else {
+                this.commentsText = null;
+            }
+        } else {
+            this.commentsAttachSettings.attachmentGrp = 0;
+            this.commentsText = null;
+        }
     }
 
     manageAccess (record) {
@@ -834,7 +847,7 @@ class LogEventsViewEventController extends LogEventsController {
     // Return memotext for mtsn from other modules
     getMemoTextByMtsnFromOtheModule( mtsn, moduleName ) {
         let caParams = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.record.businessUnit,
             "moduleType":   moduleName,
             "rStatus":      'A',
             "mtsn":         mtsn
@@ -848,13 +861,13 @@ class LogEventsViewEventController extends LogEventsController {
 
     /**Return memotext for mtsn*/
     getMemoTextByMtsn( mtsn ) {
-        let caParams = {
-            "businessUnit": this.userData.businessUnit,
-            "moduleType":   'CA',
+        let snParams = {
+            "businessUnit": this.record.businessUnit,
+            "moduleType":   'SN',
             "rStatus":      'A',
             "mtsn":         mtsn
         };
-        return this.dataService.getMemoText( caParams ).then( data => {
+        return this.dataService.getMemoText( snParams ).then( data => {
             if ( data.data ) {
                 return data.data;
             }
@@ -977,7 +990,7 @@ class LogEventsViewEventController extends LogEventsController {
                 "workOrder":    this.record.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
-            this.record.getWorkOrder(params).then(data => {
+            this.dataService.getWorkOrder(params).then(data => {
                 if (data.data.workOrder) {
                     this.updateFromWorkOrder(data.data.workOrder);
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG D13C937696970BDB147AFA581CBB63BDEA115287459BA0D4274A6B22DC108691
+// LINT_TAG EA14CEBFF4EF43A74E75A3CED39FB7FEEFA4FEE40293E096B033B3D81EDD85A7
 'use strict';
 import $log from 'hlog';
 import ComponentsController from '../components.controller';
@@ -112,7 +112,8 @@ class LogEventsController extends ComponentsController {
                 this.domain.originalGridData = data.summaryList;
                 this.domain.currentSelectedRecord = this.domain.originalGridData ? this.domain.originalGridData.find(record => record.snLogEventSummaryPk == snLogEventSummaryPk) : null;
                 this.domain.currentRecordIndex = this.domain.currentGridResults ? this.domain.currentGridResults.findIndex(record => record.snLogEventSummaryPk == snLogEventSummaryPk) : null;
-                this.scope.$broadcast('RECORD_CHANGED');
+                this.updateHeader();
+                this.segmentScope.$broadcast('RECORD_CHANGED');
             }
         });
     }
