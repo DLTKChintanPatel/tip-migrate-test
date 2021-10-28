@@ -1,4 +1,4 @@
-// LINT_TAG 63A11E541C694322F8C69BB4C3BF382B5BEE55CCA2EA4AB63B90338984BB3019
+// LINT_TAG 7320DFAA1BB69B9FDD32734D3FB9984A5DB12B046E7EBE36C2900D1554FFEA7E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3320,6 +3320,7 @@ public class ReceivingInspectionService {
         List<Long> milStdCritieriaPKList = new ArrayList();
         List<Long> milStdSourceCriteriaPKList = new ArrayList();
         List<MilStdCriteriaDTO> milStdCriteriaList = new ArrayList();
+        List<String> failedCritList = new ArrayList();
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -3536,6 +3537,16 @@ public class ReceivingInspectionService {
                 if(resultUpdated) {
                     receiverResult.setLoginId(who);
                     receiverResult.setRevisionDate(now);
+                    if ("1916".equals(receiverResult.getPlanCode()) && "V".equals(first.getMeasurementType())) {
+                        if (receiverResult.getFailQty().compareTo(BigDecimal.ZERO) > 0) {
+                            if (!(failedCritList.size() > 0 && failedCritList.contains(receiverResult.getCritCode()))) {
+                                failedCritList.add(receiverResult.getCritCode());
+                            }
+                            receiverResult.setCritIs100PctRequired("T");
+                        } else {
+                            receiverResult.setCritIs100PctRequired("F");
+                        }
+                    }
                     if ("S".equals(req.getInspOrigin())) {
                         copyProperties(receiverResult, riSrcResult);
                         riSrcResult.setSrcsn(req.getRisn());
@@ -3646,6 +3657,7 @@ public class ReceivingInspectionService {
                     rec.setLoginId(receiverResult.getLoginId());
                     rec.setResultMtsn(receiverResult.getResultMtsn());
                     rec.setResultAttachmentGrp(receiverResult.getResultAttachmentGrp());
+                    rec.setCritIs100PctRequired(receiverResult.getCritIs100PctRequired());
                 }
             }
             tx.commit();
@@ -3666,7 +3678,6 @@ public class ReceivingInspectionService {
 
             if (milStdCriteriaList.size() > 0) {
                 List<String> criterionFailedCritList = new ArrayList();
-                List<String> failedCritList = new ArrayList();
                 List<String> passedCritList = new ArrayList();
 
                 RiResult riResult = null;
@@ -3761,7 +3772,7 @@ public class ReceivingInspectionService {
                         criterionFailedCritList.add(receiverResult.getCritCode());
                     }
 
-                    if (receiverResult.getFailQty().compareTo(BigDecimal.ZERO) > 0) {
+                    if (receiverResult.getFailQty().compareTo(BigDecimal.ZERO) > 0 && !(failedCritList.size() > 0 && failedCritList.contains(receiverResult.getCritCode()))) {
                         failedCritList.add(receiverResult.getCritCode());
                     }
 
@@ -3778,9 +3789,6 @@ public class ReceivingInspectionService {
                 if (criterionFailedCritList.size() > 0) {
                     response.setCriterionFailedCritList(criterionFailedCritList);
                 }
-                if (failedCritList.size() > 0) {
-                    response.setFailedCritList(failedCritList);
-                }
                 if (passedCritList.size() > 0) {
                     response.setPassedCritList(passedCritList);
                 }
@@ -3795,6 +3803,9 @@ public class ReceivingInspectionService {
             session.close();
         }
         //
+        if (failedCritList.size() > 0) {
+            response.setFailedCritList(failedCritList);
+        }
         response.setRiCriteriaRecords(result);
         return response;
     }
