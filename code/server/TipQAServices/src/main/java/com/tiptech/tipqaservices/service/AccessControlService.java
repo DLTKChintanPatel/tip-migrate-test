@@ -1,4 +1,4 @@
-// LINT_TAG 43A9131CA2897D0584A9B1CDC14C01E8AE53363CE5C8044B66E565EFAF1CAC89
+// LINT_TAG F932EBE0D7167C4A765D83086D8C12790D77F51CF8B119C67C4DD5CE73415C0A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -988,21 +988,23 @@ public class AccessControlService {
                                 break;
                             case "SPR":
                                 SprIdentification sprRecord = supplierPerformanceDAO.getSprIdentificationRecord(session, docRecord.getSequence(), docRecord.getBusinessUnit()) ;
-                                SprIdentificationHist sprRecordHist = new SprIdentificationHist();
-                                if(!isNullorEmpty(newAssignedTo)){
-                                    sprRecord.setWhoResp(newAssignedTo);
-                                    docRecord.setAssigned(newAssignedTo);
+                                if (!isNull(sprRecord)) {
+                                    SprIdentificationHist sprRecordHist = new SprIdentificationHist();
+                                    if(!isNullorEmpty(newAssignedTo)){
+                                        sprRecord.setWhoResp(newAssignedTo);
+                                        docRecord.setAssigned(newAssignedTo);
+                                    }
+                                    else if(!isNullorEmpty(newAuthor)){
+                                        sprRecord.setSprInspector(newAuthor);
+                                        docRecord.setAuthor(newAuthor);
+                                    }
+                                    sprRecord.setRevision(sprRecord.getRevision() + 1);
+                                    sprRecord.setWhoModified(whoModified);
+                                    sprRecord.setDateModified(currDbDate);
+                                    BeanUtils.copyProperties(sprRecord, sprRecordHist);
+                                    session.update(sprRecord);
+                                    session.save(sprRecordHist);
                                 }
-                                else if(!isNullorEmpty(newAuthor)){
-                                    sprRecord.setSprInspector(newAuthor);
-                                    docRecord.setAuthor(newAuthor);
-                                }
-                                sprRecord.setRevision(sprRecord.getRevision() + 1);
-                                sprRecord.setWhoModified(whoModified);
-                                sprRecord.setDateModified(currDbDate);
-                                BeanUtils.copyProperties(sprRecord, sprRecordHist);
-                                session.update(sprRecord);
-                                session.save(sprRecordHist);
                                 break;
                             default:
                                 break;
@@ -1027,101 +1029,112 @@ public class AccessControlService {
     
     private void updateAmRecord(Session session, MassDocReassignQueryRespObj docRecord, String whoModified, Date currDbDate, String newAssignedTo ) throws SQLException, Exception{
         AmRecord amRecord = auditDAO.getAmRecord(session, docRecord.getSequence(), docRecord.getBusinessUnit());
-        AmRecordHist amRecordHist = new AmRecordHist();
-        amRecord.setAssignedTo(newAssignedTo);
-        amRecord.setRevision(amRecord.getRevision() + 1);
-        amRecord.setWhoModified(whoModified);
-        amRecord.setDateModified(currDbDate);
-        docRecord.setAssigned(newAssignedTo);
-        amRecord.setLastEscLoginid("");
-        // escalation values
-        List<String> buList = new ArrayList<>();
-        buList.add(amRecord.getBusinessUnit());
-        AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
-        if ( "T".equals(amType.getResetEscIfReassign()) && amType.getEscNotify() != null ) {
-            Date dateToday = dateUtils.getCurrentUTCDate();
-            int escNotify = amType.getEscNotify().intValue();
-            amRecord.setNextEscDate(nextDateInRange.calculateNextDate(session, dateToday, escNotify, amRecord.getBusinessUnit()));
-        }
-        AmTypeExt amTypeExObj = amType.getAmTypeExt();
-        BeanUtils.copyProperties(amRecord, amRecordHist);
-        session.update(amRecord);
-        session.save(amRecordHist);
-        if(!isNullorEmpty(newAssignedTo) && amTypeExObj != null){
-            notificationTemplateService.writeEmailRecordForAm(amRecord, amTypeExObj.getNotiTempltAssigned(), "", false, newAssignedTo, ""); 
+        if (!isNull(amRecord)) {
+            AmRecordHist amRecordHist = new AmRecordHist();
+            amRecord.setAssignedTo(newAssignedTo);
+            amRecord.setRevision(amRecord.getRevision() + 1);
+            amRecord.setWhoModified(whoModified);
+            amRecord.setDateModified(currDbDate);
+            docRecord.setAssigned(newAssignedTo);
+            amRecord.setLastEscLoginid("");
+            // escalation values
+            List<String> buList = new ArrayList<>();
+            buList.add(amRecord.getBusinessUnit());
+            AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
+            if ( "T".equals(amType.getResetEscIfReassign()) && amType.getEscNotify() != null ) {
+                Date dateToday = dateUtils.getCurrentUTCDate();
+                int escNotify = amType.getEscNotify().intValue();
+                amRecord.setNextEscDate(nextDateInRange.calculateNextDate(session, dateToday, escNotify, amRecord.getBusinessUnit()));
+            }
+            AmTypeExt amTypeExObj = amType.getAmTypeExt();
+            BeanUtils.copyProperties(amRecord, amRecordHist);
+            session.update(amRecord);
+            session.save(amRecordHist);
+            if(!isNullorEmpty(newAssignedTo) && amTypeExObj != null){
+                notificationTemplateService.writeEmailRecordForAm(amRecord, amTypeExObj.getNotiTempltAssigned(), "", false, newAssignedTo, "");
+            }
         }
     }
     
     private void updateNcRecord(Session session, MassDocReassignQueryRespObj docRecord, String whoModified, Date currDbDate, String newAssignedTo, String newAuthor ) throws SQLException, Exception{
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(session, docRecord.getSequence(), docRecord.getBusinessUnit()) ;
-        NonconformHist ncRecordHist = new NonconformHist();
-        if(!isNullorEmpty(newAssignedTo)){
-            ncRecord.setNcWhoResp(newAssignedTo);
-            docRecord.setAssigned(newAssignedTo);
-            NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(session, ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
-            nonconformanceService.reassignNc(session, ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, newAssignedTo, null, false); // TODO SESSION
+        if (!isNull(ncRecord)) {
+            NonconformHist ncRecordHist = new NonconformHist();
+            if(!isNullorEmpty(newAssignedTo)){
+                ncRecord.setNcWhoResp(newAssignedTo);
+                docRecord.setAssigned(newAssignedTo);
+                NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(session, ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
+                if (!isNull(ncTypeObj)) {
+                    nonconformanceService.reassignNc(session, ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, newAssignedTo, null, false); // TODO SESSION
+                }
+            }
+            else if(!isNullorEmpty(newAuthor)){
+                ncRecord.setNcInspector(newAuthor);
+                docRecord.setAuthor(newAuthor);
+            }
+            ncRecord.setRevision(ncRecord.getRevision() + 1);
+            ncRecord.setWhoModified(whoModified);
+            ncRecord.setDateModified(currDbDate);
+            BeanUtils.copyProperties(ncRecord, ncRecordHist);
+            session.update(ncRecord);
+            session.save(ncRecordHist);
         }
-        else if(!isNullorEmpty(newAuthor)){
-            ncRecord.setNcInspector(newAuthor);
-            docRecord.setAuthor(newAuthor);
-        }
-        ncRecord.setRevision(ncRecord.getRevision() + 1);
-        ncRecord.setWhoModified(whoModified);
-        ncRecord.setDateModified(currDbDate);
-        BeanUtils.copyProperties(ncRecord, ncRecordHist);
-        session.update(ncRecord);
-        session.save(ncRecordHist);
     }
     
      private void updateDmRecord(Session session, MassDocReassignQueryRespObj docRecord, String whoModified, Date currDbDate, String newAssignedTo, String newAuthor ) throws SQLException, Exception{
         DmDocument dmRecord = dmDocumentDAO.getupperLevelDocument(session, docRecord.getBusinessUnit(), docRecord.getSequence(), false) ;
-        DmDocumentHist dmRecordHist = new DmDocumentHist();
-        if(!isNullorEmpty(newAssignedTo)){
-            dmRecord.setWhoResp(newAssignedTo);
-            docRecord.setAssigned(newAssignedTo);
-            dmRecord.setLastEscLoginid("");
+        if (!isNull(dmRecord)) {
+            DmDocumentHist dmRecordHist = new DmDocumentHist();
+            if(!isNullorEmpty(newAssignedTo)){
+                dmRecord.setWhoResp(newAssignedTo);
+                docRecord.setAssigned(newAssignedTo);
+                dmRecord.setLastEscLoginid("");
+            }
+            else if(!isNullorEmpty(newAuthor)){
+                dmRecord.setDocAuthor(newAuthor);
+                docRecord.setAuthor(newAuthor);
+            }
+            dmRecord.setRevision(dmRecord.getRevision() + 1);
+            dmRecord.setWhoModified(whoModified);
+            dmRecord.setDateModified(currDbDate);
+            String dmsn = Long.toString(dmRecord.getDmsn()); // TODO
+            BeanUtils.copyProperties(dmRecord, dmRecordHist);
+            session.update(dmRecord);
+            session.save(dmRecordHist);
+            if(!isNullorEmpty(newAssignedTo)){
+                emailService.createEmailRecord(session,dmsn, "DM", dmRecord.getWhoResp(), dmRecord.getDmStatus(),
+                        userInfo.getLoginId(), dmRecord.getBusinessUnit(), null, null,
+                        null, ((dmRecord.getNcsn() == null) ? 0 : dmRecord.getNcsn()), 0, null,  null,
+                        null, null,  false,
+                        false,"", "", "", null, null, "REASSIGN");
+            }
         }
-        else if(!isNullorEmpty(newAuthor)){
-            dmRecord.setDocAuthor(newAuthor);
-            docRecord.setAuthor(newAuthor);
-        }
-        dmRecord.setRevision(dmRecord.getRevision() + 1);
-        dmRecord.setWhoModified(whoModified);
-        dmRecord.setDateModified(currDbDate);
-        String dmsn = Long.toString(dmRecord.getDmsn()); // TODO
-        BeanUtils.copyProperties(dmRecord, dmRecordHist);
-        session.update(dmRecord);
-        session.save(dmRecordHist);
-        if(!isNullorEmpty(newAssignedTo)){
-            emailService.createEmailRecord(session,dmsn, "DM", dmRecord.getWhoResp(), dmRecord.getDmStatus(),
-                  userInfo.getLoginId(), dmRecord.getBusinessUnit(), null, null,
-                  null, dmRecord.getNcsn(), 0, null,  null,
-                  null, null,  false,
-                  false,"", "", "", null, null, "REASSIGN");
-        }
- 
     }
      
     private void updateCaRecord(Session session, MassDocReassignQueryRespObj docRecord, String whoModified, Date currDbDate, String newAssignedTo, String newAuthor ) throws SQLException, Exception{
         Correct caRecord = correctiveActionDAO.getCaRecords(session, docRecord.getBusinessUnit(), docRecord.getSequence());
-        CorrectHist caRecordHist = new CorrectHist();
-        if(!isNullorEmpty(newAssignedTo)){
-            caRecord.setCaWhoResp(newAssignedTo);
-            docRecord.setAssigned(newAssignedTo);
-            List<String> businessUnitList = businessUnitService.getBusinessUnitListWithSession(session, caRecord.getBusinessUnit());
-            CaTypeHistDTO caTypeObj = caTypeDAO.getCaTypeHistDTO(session, caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
-            this.reassignCaForMassDoc(session, caRecord, caRecord.getBusinessUnit(), caTypeObj, newAssignedTo, false, whoModified);
+        if (!isNull(caRecord)) {
+            CorrectHist caRecordHist = new CorrectHist();
+            if(!isNullorEmpty(newAssignedTo)){
+                caRecord.setCaWhoResp(newAssignedTo);
+                docRecord.setAssigned(newAssignedTo);
+                List<String> businessUnitList = businessUnitService.getBusinessUnitListWithSession(session, caRecord.getBusinessUnit());
+                CaTypeHistDTO caTypeObj = caTypeDAO.getCaTypeHistDTO(session, caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
+                if (!isNull(caTypeObj)) {
+                    this.reassignCaForMassDoc(session, caRecord, caRecord.getBusinessUnit(), caTypeObj, newAssignedTo, false, whoModified);
+                }
+            }
+            else if(!isNullorEmpty(newAuthor)){
+                caRecord.setCaInspector(newAuthor);
+                docRecord.setAuthor(newAuthor);
+            }
+            caRecord.setRevision(caRecord.getRevision() + 1);
+            caRecord.setWhoModified(whoModified);
+            caRecord.setDateModified(currDbDate);
+            BeanUtils.copyProperties(caRecord, caRecordHist);
+            session.update(caRecord);
+            session.save(caRecordHist);
         }
-        else if(!isNullorEmpty(newAuthor)){
-            caRecord.setCaInspector(newAuthor);
-            docRecord.setAuthor(newAuthor);
-        }
-        caRecord.setRevision(caRecord.getRevision() + 1);
-        caRecord.setWhoModified(whoModified);
-        caRecord.setDateModified(currDbDate);
-        BeanUtils.copyProperties(caRecord, caRecordHist);
-        session.update(caRecord);
-        session.save(caRecordHist);
     }
     
     private void reassignCaForMassDoc(Session session, Correct correctObj, String businessUnit, CaTypeHistDTO caTypeObj, String assignedTo, boolean isProcessing, String whoModified) throws SQLException, Exception {
@@ -1172,32 +1185,36 @@ public class AccessControlService {
     
     private void updateChRecord(Session session, MassDocReassignQueryRespObj docRecord, String whoModified, Date currDbDate, String newAssignedTo, String newAuthor ) throws SQLException, Exception{
         ChIdentification chRecord = complaintHandlingDAO.getChRecord(session, docRecord.getSequence(), docRecord.getBusinessUnit());
-        ChIdentificationAudit chRecordHist = new ChIdentificationAudit();
-        if(!isNullorEmpty(newAssignedTo)){
-            chRecord.setChWhoResp(newAssignedTo);
-            docRecord.setAssigned(newAssignedTo);
-            List<String> businessUnitList = businessUnitService.getBusinessUnitList(chRecord.getBusinessUnit());
-            ChType chType = complaintHandlingDAO.getChType(session, chRecord.getChType(), businessUnitList, "A");
-            this.setEscalationDate(session, chType, chRecord, chRecord.getBusinessUnit());
-        }
-        else if(!isNullorEmpty(newAuthor)){
-            chRecord.setChAuthor(newAuthor);
-            docRecord.setAuthor(newAuthor);
-        }
-        chRecord.setRevision(chRecord.getRevision() + 1);
-        chRecord.setWhoModified(whoModified);
-        chRecord.setDateModified(currDbDate);
-        BeanUtils.copyProperties(chRecord, chRecordHist);
-        session.update(chRecord);
-        session.save(chRecordHist);
-        if(!isNullorEmpty(newAssignedTo)){
-            String customEmailValue = "";
-            if (!isNullorEmpty(chRecord.getCustomerNumber())) {
-                customEmailValue = " Customer: " + chRecord.getCustomerNumber();
+        if (!isNull(chRecord)) {
+            ChIdentificationAudit chRecordHist = new ChIdentificationAudit();
+            if(!isNullorEmpty(newAssignedTo)){
+                chRecord.setChWhoResp(newAssignedTo);
+                docRecord.setAssigned(newAssignedTo);
+                List<String> businessUnitList = businessUnitService.getBusinessUnitList(chRecord.getBusinessUnit());
+                ChType chType = complaintHandlingDAO.getChType(session, chRecord.getChType(), businessUnitList, "A");
+                if (!isNull(chType)) {
+                    this.setEscalationDate(session, chType, chRecord, chRecord.getBusinessUnit());
+                }
             }
-            emailService.createEmailRecord(session, chRecord.getChnumber(), "CH", chRecord.getChWhoResp(), chRecord.getChStatus(),
-                                userInfo.getLoginId(), chRecord.getBusinessUnit(), null, null, customEmailValue, chRecord.getChsn(),
-                                0, chRecord.getChQtyCh(), null, null, null, false, false, "", "", "", chRecord.getChSummary(), null, "REASSIGN");
+            else if(!isNullorEmpty(newAuthor)){
+                chRecord.setChAuthor(newAuthor);
+                docRecord.setAuthor(newAuthor);
+            }
+            chRecord.setRevision(chRecord.getRevision() + 1);
+            chRecord.setWhoModified(whoModified);
+            chRecord.setDateModified(currDbDate);
+            BeanUtils.copyProperties(chRecord, chRecordHist);
+            session.update(chRecord);
+            session.save(chRecordHist);
+            if(!isNullorEmpty(newAssignedTo)){
+                String customEmailValue = "";
+                if (!isNullorEmpty(chRecord.getCustomerNumber())) {
+                    customEmailValue = " Customer: " + chRecord.getCustomerNumber();
+                }
+                emailService.createEmailRecord(session, chRecord.getChnumber(), "CH", chRecord.getChWhoResp(), chRecord.getChStatus(),
+                        userInfo.getLoginId(), chRecord.getBusinessUnit(), null, null, customEmailValue, chRecord.getChsn(),
+                        0, chRecord.getChQtyCh(), null, null, null, false, false, "", "", "", chRecord.getChSummary(), null, "REASSIGN");
+            }
         }
  
     }
