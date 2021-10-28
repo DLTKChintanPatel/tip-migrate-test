@@ -4423,21 +4423,38 @@ public class ShopFloorService {
         return response;
     }
     
-    public WorkInstructionListResponseDTO getWorkInstructionList(WorkInstructionListRequestDTO req){
+    public WorkInstructionListResponseDTO getWorkInstructionList(WorkInstructionListRequestDTO req) {
+        return getWorkInstructionList(req, new HashSet<>());
+    }
+
+    private List<SnSpecInstructions> filterInstructionList(List<SnSpecInstructions> instructionList, Set<String> skipInstructionSnAndBu) {
+        List<SnSpecInstructions> filteredList = new ArrayList<>();
+        for(SnSpecInstructions inst: instructionList) {
+            if(!skipInstructionSnAndBu.contains(WorkOrderService.getInstructionKey(inst))) {
+                filteredList.add(inst);
+            }
+        }
+        return filteredList;
+    }
+
+    public WorkInstructionListResponseDTO getWorkInstructionList(WorkInstructionListRequestDTO req, Set<String> skipInstructionSnAndBu){
        WorkInstructionListResponseDTO response = new WorkInstructionListResponseDTO();
         SFEInstructionDataRequestDTO instructionReq = new SFEInstructionDataRequestDTO();
         BeanUtils.copyProperties(req, instructionReq);
         instructionReq.setSubStepOrder(req.getStepOrderSub());
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(), businessUnitList, req.getRouteCode(), req.getRouteNumber());
+       instructionList = filterInstructionList(instructionList, skipInstructionSnAndBu);
        if(instructionList.isEmpty() || req.isManageByRoute()){
             instructionList = shopFloorDAO.getWorkinstructionListWithWoNA(req.getOperationCode(), 
                     req.getPartNumber(), req.getPartRevision(), 
                     req.getWorkOrder(), req.getStepOrder(), 
                     req.getStepOrderSub(), businessUnitList, 
                     req.getRouteCode(), req.getRouteNumber());
+           instructionList = filterInstructionList(instructionList, skipInstructionSnAndBu);
            if(instructionList.isEmpty() && !req.isManageByRoute()) {
                instructionList = shopFloorDAO.getSpecificInstructions( instructionReq, businessUnitList );
+               instructionList = filterInstructionList(instructionList, skipInstructionSnAndBu);
            }
        }
 
