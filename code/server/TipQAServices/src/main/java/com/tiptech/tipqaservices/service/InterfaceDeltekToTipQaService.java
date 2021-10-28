@@ -39,4 +39,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         InterfaceDeltekService deltekService = getInterfaceDeltekToTipQaService(interfaceProfile);
         return deltekService.processAgentCommodity(interfaceAgentLogDTO);
     }
+
+    @Override
+    Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(interfaceAgentLogDTO.getAgentInfo());
+        InterfaceDeltekService deltekService = getInterfaceDeltekToTipQaService(interfaceProfile);
+        return deltekService.processAgentWorkOrder(interfaceAgentLogDTO);
+    }
 }
