@@ -1,4 +1,4 @@
-// LINT_TAG E2E9BFC51BDA6C598A894CFDBD541EB28BC5CF46FEB516AE028A982F84110B27
+// LINT_TAG A74BEC9887B47968EF494ABE602729730084D7454AE2FB1225EAACB8B576FCEB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2692,7 +2692,6 @@ public class NonconformanceService {
                         String checkedStatus = req.getPaDateCheckedStatus();
                         GBusinessUnit buSettings = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
                         if(checkedStatus.compareTo("I") == 0){
-                            ncRecord.setDateCheckedIn(dateUtils.getCurrentUTCDate());
                             if ("T".equals(buSettings.getClearDatesOnChkinoutModify())) {
                                 ncRecord.setDateCheckedOut(null);
                                 ncRecord.setCheckedOutBy(null);
@@ -2700,7 +2699,6 @@ public class NonconformanceService {
                             ncRecord.setDateReleased(null);
                             ncRecord.setReleasedBy(null);
                         } else if(checkedStatus.compareTo("O") == 0) {
-                            ncRecord.setDateCheckedOut(dateUtils.getCurrentUTCDate());
                             if ("T".equals(buSettings.getClearDatesOnChkinoutModify())) {
                                 ncRecord.setDateCheckedIn(null);
                                 ncRecord.setCheckedInBy(null);
@@ -2708,7 +2706,6 @@ public class NonconformanceService {
                             ncRecord.setDateReleased(null);
                             ncRecord.setReleasedBy(null);
                         } else if(checkedStatus.compareTo("R") == 0) {
-                            ncRecord.setDateReleased(dateUtils.getCurrentUTCDate());
                             ncRecord.setDateCheckedOut(null);
                             ncRecord.setCheckedOutBy(null);
                             ncRecord.setDateCheckedIn(null);
