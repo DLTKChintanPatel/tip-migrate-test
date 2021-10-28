@@ -796,7 +796,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "bindValue":               "returnAuthNumber",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
