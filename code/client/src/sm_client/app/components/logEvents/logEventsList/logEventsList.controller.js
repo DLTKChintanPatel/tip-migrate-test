@@ -1,4 +1,4 @@
-// LINT_TAG A6C9C618C4825F03E54A0BA55C26029A64AD396324B417F7E9F5B626A9E25795
+// LINT_TAG 87BFB7AB65FCF5E0CDB65D902C935F72DCA7B0F170BECEB2565E4CF137FEEC79
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -94,6 +94,7 @@ class LogEventsListController extends LogEventsController {
                     e.component.selectRowsByIndexes([ 0 ]);
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                    self.scope.$emit('UPDATE_HEADER');
                 } else {
                     e.component.selectRows([ self.domain.currentSelectedRecord ], false);
                 }

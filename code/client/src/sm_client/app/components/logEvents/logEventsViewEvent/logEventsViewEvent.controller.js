@@ -1,4 +1,4 @@
-// LINT_TAG B2F3B0BA6322A6C02816AF99E6801394978C311BA2D9001D391034361B30A2FB
+// LINT_TAG C54E7C12AB4490B35C84FCA6B20FAE2ADB327730EF7998858D1BA11B85978611
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -58,15 +58,6 @@ class LogEventsViewEventController extends LogEventsController {
             this.saveConfiguration();
         });
 
-        $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
-            if (this.domain.recordEdited) {
-                event.preventDefault();
-                this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-            // transitionTo() promise will be rejected with
-            // a 'transition prevented' error
-        });
-
         if (this.$state.current.name.includes('uiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
@@ -75,13 +66,18 @@ class LogEventsViewEventController extends LogEventsController {
             this.updateUiConfigFromUiConfig();
             this.manageAccess(this.record);
             this.initAttachmentBars();
-            this.loadDataOnScreen();
             let displayAdminPane = false;
             this.handleAdminUIPaneOpenClose("LogEventsViewEventParentId", displayAdminPane);
             this.initUISortingOptions();
         }
 
         this.standalone = this.isFromUIConfig;
+
+        if (this.isFromUIConfig) {
+            this.timeout(() => {
+                this.loadDataOnScreen();
+            }, 0);
+        }
 
         if (this.isFromUIConfig && this.userData.isWebAdmin) {
             let menuAccess = this.getMenuAccess('SNfrmSnEvents');
@@ -230,7 +226,7 @@ class LogEventsViewEventController extends LogEventsController {
     }
 
     dataChanged () {
-        this.domain.recordIsEdited();
+        // This does nothing
     }
 
     getAttachmentSettings() {
@@ -339,13 +335,13 @@ class LogEventsViewEventController extends LogEventsController {
                             }, 100);
                         });
                     } else {
-                        angular.modal('#eventDetails').modal('hide');
+                        angular.element('#eventDetails').modal('hide');
                         this.scope.$broadcast('RELOAD_EVENT_HISTORY');
                         return true;
                     }
                 });
             } else {
-                angular.modal('#eventDetails').modal('hide');
+                angular.element('#eventDetails').modal('hide');
                 return this.$q.resolve(true);
             }
         });
@@ -943,12 +939,10 @@ class LogEventsViewEventController extends LogEventsController {
 
     partNumberChanged () {
         this.lookUpPartNumber();
-        this.dataChanged();
     }
 
     workOrderChanged () {
         this.lookUpWorkOrder();
-        this.dataChanged();
     }
 
     lookUpPartNumber () {
@@ -1052,7 +1046,7 @@ class LogEventsViewEventController extends LogEventsController {
     createNewRecord (partNumber, serialNumber, workOrder) {
         this.record = {
             "eventType":        this.eventRecord.eventType,
-            "eventRevision":    this.eventRecord.eventRevision,
+            "eventRevision":    this.eventRecord.revision,
             "eventDescription": this.eventRecord.description,
             "partNumber":       partNumber ? partNumber : null,
             "serialNumber":     serialNumber ? serialNumber : null,

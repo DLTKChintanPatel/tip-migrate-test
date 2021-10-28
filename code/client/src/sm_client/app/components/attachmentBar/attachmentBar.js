@@ -1,4 +1,4 @@
-// LINT_TAG 7A38FF7BE8DF70C7DB0E09CE82065910A8E91D9EF5487B8B639DFC8ECC948EBF
+// LINT_TAG 78113D7CFCF8E7ADA12FF3467701F548AFC0A9FC1C5C5BE5299BC958D716BFE5
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1293,14 +1293,15 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                                     let params = {
                                         "dmsn":               attachment.dmsn,
                                         "isForAttachmentBar": 'T',
-                                        "businessUnit":       attachment.dmsnBusinessUnit
+                                        "businessUnit":       attachment.dmsnBusinessUnit,
+                                        "authenticated":      !!dataService.getUser().getUserData(),
                                     };
                                     promises.push(dataService.retriveDMDocuments(params).then(data => {
-                                        if (attachment.docRev) {
+                                        if (data.data.resultList && attachment.docRev) {
                                             data.data.resultList = data.data.resultList.filter(item => item.docRev == attachment.docRev);
                                         }
-                                        data.data.resultList.sort(this.compareDocRevs);
-                                        if (data.data.resultList.length > 0) {
+                                        if (data.data.resultList && data.data.resultList.length > 0) {
+                                            data.data.resultList.sort(this.compareDocRevs);
                                             let attachmentExtra = angular.copy(attachment);
                                             attachmentExtra.dmStatus = data.data.resultList[0].dmStatus;
                                             attachmentExtra.docSuperseded = data.data.resultList[0].docSuperseded;

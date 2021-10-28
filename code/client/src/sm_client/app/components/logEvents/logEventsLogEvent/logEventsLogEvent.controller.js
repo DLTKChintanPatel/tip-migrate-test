@@ -1,9 +1,11 @@
-// LINT_TAG C2E95A2ACCC254BE1A9BE728AFC7FAD078FAAC5E1AB141CF4F87E8E3AFE2B1B5
+// LINT_TAG 20AC7C8BB8E9DC25F4BF02C1CA5512FDD595B100D8E0E2E7B06556B628706005
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
+
+var controller = null;
 
 class LogEventsLogEventController extends LogEventsController {
     constructor(logEventsLogEventService, dataService, $state, logEventsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
@@ -38,7 +40,7 @@ class LogEventsLogEventController extends LogEventsController {
             this.domain.currentSelectedRecord = this.scope.currentSelectedRecord;
         }
 
-        loadLogEvents ();
+        this.loadLogEvents ();
     }
 
     loadLogEvents () {
@@ -54,12 +56,12 @@ class LogEventsLogEventController extends LogEventsController {
                 "rStatus":       'A',
                 "businessUnit":  this.domain.currentSelectedRecord.businessUnit
             };
-            promise = this.domain.getLogEventList(params).then(result => result.data).then(data => {
+            promise = this.dataService.getLogEventList(params).then(result => result.data).then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalLogEventGridData = data.logEventList;
-                    this.populateGridWithCustomDataSegments(data.logEventWithSegmentsList, data.gUiElementsList());
+                    this.populateGridWithCustomDataSegments(data.logEventWithSegmentsList, data.gUiElementsList);
                 }
             });
         } else {
