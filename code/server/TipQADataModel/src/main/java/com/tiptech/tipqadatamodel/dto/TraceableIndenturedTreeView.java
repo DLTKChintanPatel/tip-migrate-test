@@ -1,4 +1,4 @@
-// LINT_TAG ED81DF818EB934C41DD9B2EF3254F0A708235A63EE04495471A939FB25E81036
+// LINT_TAG 58C9B30099070B15996115478A64E605586F5CCE2AACEAC2F68482BA2CA4FBFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,13 +8,16 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -173,6 +176,26 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
 
     //G_SERIAL_ASSIGN FOR CUSTOMER SERIAL num
     private  String custSerialNumber;
+
+    // For Fleet Management
+    private long snLogEventSummaryPk;
+    private long currentIntervalHours;
+    private long totalIntervalHours;
+    private long currentIntervalUse;
+    private long totalIntervalUse;
+    private String intervalControlledItem;
+    private Long hoursInterval;
+    private Long hoursWarnAt;
+    private String hoursLifeLimited;
+    private Long hoursLifeLimit;
+    private Long hoursLifeLimitWarnAt;
+    private Long useInterval;
+    private Long useWarnAt;
+    private String useLifeLimited;
+    private Long useLifeLimit;
+    private Long useLifeLimitWarnAt;
+    private List<SnCustomData> customDataSegments;
+    private List<GUiElementsDTO> gUiElementsList;
 
     public String getCustSerialNumber() {
         return custSerialNumber;
@@ -1151,5 +1174,149 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
 
     public void setLlWorkOrder(String llWorkOrder) {
         this.llWorkOrder = llWorkOrder;
+    }
+
+    public long getSnLogEventSummaryPk() {
+        return snLogEventSummaryPk;
+    }
+
+    public void setSnLogEventSummaryPk(long snLogEventSummaryPk) {
+        this.snLogEventSummaryPk = snLogEventSummaryPk;
+    }
+
+    public long getCurrentIntervalHours() {
+        return currentIntervalHours;
+    }
+
+    public void setCurrentIntervalHours(long currentIntervalHours) {
+        this.currentIntervalHours = currentIntervalHours;
+    }
+
+    public long getTotalIntervalHours() {
+        return totalIntervalHours;
+    }
+
+    public void setTotalIntervalHours(long totalIntervalHours) {
+        this.totalIntervalHours = totalIntervalHours;
+    }
+
+    public long getCurrentIntervalUse() {
+        return currentIntervalUse;
+    }
+
+    public void setCurrentIntervalUse(long currentIntervalUse) {
+        this.currentIntervalUse = currentIntervalUse;
+    }
+
+    public long getTotalIntervalUse() {
+        return totalIntervalUse;
+    }
+
+    public void setTotalIntervalUse(long totalIntervalUse) {
+        this.totalIntervalUse = totalIntervalUse;
+    }
+
+    public String getIntervalControlledItem() {
+        return intervalControlledItem;
+    }
+
+    public void setIntervalControlledItem(String intervalControlledItem) {
+        this.intervalControlledItem = intervalControlledItem;
+    }
+
+    public Long getHoursInterval() {
+        return hoursInterval;
+    }
+
+    public void setHoursInterval(Long hoursInterval) {
+        this.hoursInterval = hoursInterval;
+    }
+
+    public Long getHoursWarnAt() {
+        return hoursWarnAt;
+    }
+
+    public void setHoursWarnAt(Long hoursWarnAt) {
+        this.hoursWarnAt = hoursWarnAt;
+    }
+
+    public String getHoursLifeLimited() {
+        return hoursLifeLimited;
+    }
+
+    public void setHoursLifeLimited(String hoursLifeLimited) {
+        this.hoursLifeLimited = hoursLifeLimited;
+    }
+
+    public Long getHoursLifeLimit() {
+        return hoursLifeLimit;
+    }
+
+    public void setHoursLifeLimit(Long hoursLifeLimit) {
+        this.hoursLifeLimit = hoursLifeLimit;
+    }
+
+    public Long getHoursLifeLimitWarnAt() {
+        return hoursLifeLimitWarnAt;
+    }
+
+    public void setHoursLifeLimitWarnAt(Long hoursLifeLimitWarnAt) {
+        this.hoursLifeLimitWarnAt = hoursLifeLimitWarnAt;
+    }
+
+    public Long getUseInterval() {
+        return useInterval;
+    }
+
+    public void setUseInterval(Long useInterval) {
+        this.useInterval = useInterval;
+    }
+
+    public Long getUseWarnAt() {
+        return useWarnAt;
+    }
+
+    public void setUseWarnAt(Long useWarnAt) {
+        this.useWarnAt = useWarnAt;
+    }
+
+    public String getUseLifeLimited() {
+        return useLifeLimited;
+    }
+
+    public void setUseLifeLimited(String useLifeLimited) {
+        this.useLifeLimited = useLifeLimited;
+    }
+
+    public Long getUseLifeLimit() {
+        return useLifeLimit;
+    }
+
+    public void setUseLifeLimit(Long useLifeLimit) {
+        this.useLifeLimit = useLifeLimit;
+    }
+
+    public Long getUseLifeLimitWarnAt() {
+        return useLifeLimitWarnAt;
+    }
+
+    public void setUseLifeLimitWarnAt(Long useLifeLimitWarnAt) {
+        this.useLifeLimitWarnAt = useLifeLimitWarnAt;
+    }
+
+    public List<SnCustomData> getCustomDataSegments() {
+        return customDataSegments;
+    }
+
+    public void setCustomDataSegments(List<SnCustomData> customDataSegments) {
+        this.customDataSegments = customDataSegments;
+    }
+
+    public List<GUiElementsDTO> getgUiElementsList() {
+        return gUiElementsList;
+    }
+
+    public void setgUiElementsList(List<GUiElementsDTO> gUiElementsList) {
+        this.gUiElementsList = gUiElementsList;
     }
 }

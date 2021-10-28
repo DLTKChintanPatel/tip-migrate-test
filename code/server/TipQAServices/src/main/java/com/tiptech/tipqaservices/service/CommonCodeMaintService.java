@@ -1,4 +1,4 @@
-// LINT_TAG 1FE97F76697A89ECB215AC7FD7B31C07981EB953DFDC3803FD09984D02BEBB81
+// LINT_TAG B737CCE7531A52E2A89F8D73E2B6764915B12E05AA6BC199D6AD525AA445E0F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -682,6 +682,8 @@ import com.tiptech.tipqaservices.dto.GtVendUseResponseListDTO;
 import com.tiptech.tipqaservices.dto.IPInspectResultCSVGenerateRequestDTO;
 import com.tiptech.tipqaservices.dto.LogEventListRequestDTO;
 import com.tiptech.tipqaservices.dto.LogEventListResponseDTO;
+import com.tiptech.tipqaservices.dto.LogEventSummaryDataRequestDTO;
+import com.tiptech.tipqaservices.dto.LogEventSummaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.LogEventSummaryListRequestDTO;
 import com.tiptech.tipqaservices.dto.LogEventSummaryListResponseDTO;
 import com.tiptech.tipqaservices.dto.LogEventSummaryUpdateRequestDTO;
@@ -1282,6 +1284,60 @@ public class CommonCodeMaintService {
                 request.getBusinessUnit(),
                 businessUnits,
                 request.getrStatus()));
+        return response;
+    }
+
+    public LogEventSummaryDataResponseDTO getLogEventSummaryData(LogEventSummaryDataRequestDTO request) {
+        LogEventSummaryDataResponseDTO response = new LogEventSummaryDataResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<SnLogEventDTO> logEvents = snEventDAO.getLogEvents(
+                request.getPartNumber(), request.getSerialNumber(), null, null, null,
+                null, request.getBusinessUnit(), businessUnits, "A");
+        Map<Long, SnCustomData> customDataElementMap = new HashMap<>();
+        Map<Long, GUiElements> gUiElementMap = new HashMap<>();
+        for(SnLogEventDTO logEvent : logEvents) {
+            List<SnCustomData> customDataElements =
+                    customElementDAO.getSnCustomElementsDataAll(
+                            logEvent.getSnLogEventPk(), 0, null, logEvent.getBusinessUnit(), "logEvents", "A");
+            for(SnCustomData customDataElement : customDataElements) {
+                if(!gUiElementMap.containsKey(customDataElement.getElementId())) {
+                    GUiElements element = customElementDAO.getUiElementByElementId(customDataElement.getElementId());
+                    if(!isNull(element)) {
+                        gUiElementMap.put(customDataElement.getElementId(), element);
+                    }
+                }
+                GUiElements element = gUiElementMap.get(customDataElement.getElementId());
+
+                if (customDataElementMap.containsKey(customDataElement.getElementId())) {
+                    SnCustomData preexistCustomDataElement = customDataElementMap.get(customDataElement.getElementId());
+                    if ("F".equals(element.getSegmentStyle()) && "L".equals(element.getSegmentStyleFormData()) && "number".equals(element.getElementType())) {
+                        if (!isNull(customDataElement.getNumberValue()) && !isNull(preexistCustomDataElement.getNumberValue())
+                                && customDataElement.getNumberValue().compareTo(preexistCustomDataElement.getNumberValue()) < 0) {
+                            copyProperties(customDataElement, preexistCustomDataElement);
+                        } else if (isNull(preexistCustomDataElement.getNumberValue())) {
+                            copyProperties(customDataElement, preexistCustomDataElement);
+                        }
+                    } else if ("F".equals(element.getSegmentStyle()) && "H".equals(element.getSegmentStyleFormData()) && "number".equals(element.getElementType())) {
+                        if (!isNull(customDataElement.getNumberValue()) && !isNull(preexistCustomDataElement.getNumberValue())
+                                && customDataElement.getNumberValue().compareTo(preexistCustomDataElement.getNumberValue()) > 0) {
+                            copyProperties(customDataElement, preexistCustomDataElement);
+                        } else if (isNull(preexistCustomDataElement.getNumberValue())) {
+                            copyProperties(customDataElement, preexistCustomDataElement);
+                        }
+                    } else {
+                        if (customDataElement.getSnCustomDataPk() > preexistCustomDataElement.getSnCustomDataPk()) {
+                            copyProperties(customDataElement, preexistCustomDataElement);
+                        }
+                    }
+                } else {
+                    SnCustomData copiedCustomDataElement = new SnCustomData();
+                    copyProperties(customDataElement, copiedCustomDataElement);
+                    customDataElementMap.put(copiedCustomDataElement.getElementId(), copiedCustomDataElement);
+                }
+            }
+        }
+        response.setCustomDataSegments(new ArrayList<>(customDataElementMap.values()));
+        response.setgUiElementsList(gUiElementMap.values().stream().map(item -> new GUiElementsDTO(item)).collect(Collectors.toList()));
         return response;
     }
 

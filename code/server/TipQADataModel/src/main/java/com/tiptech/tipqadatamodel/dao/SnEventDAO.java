@@ -1,4 +1,4 @@
-// LINT_TAG 619D6871FEE6B77176AF482F54534857A818B373E07BEC6BA8E754A47136B719
+// LINT_TAG F24DF7BBF536C9E7D9F6406A8C21EE2E57E9B977C5782312BF61DC3ECEE18984
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.SnLogEvent;
 import com.tiptech.tipqadatamodel.domain.SnLogEventHist;
 import com.tiptech.tipqadatamodel.domain.SnLogEventSummary;
 import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryDTO;
+import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryExtraDTO;
 import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryHist;
 import com.tiptech.tipqadatamodel.dto.EventPartNumberRelDTO;
 import com.tiptech.tipqadatamodel.dto.EventSegmentRelDTO;
@@ -426,6 +427,104 @@ public class SnEventDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("elementId", elementId);
         return query.list();
+    }
+
+    @Transactional
+    public List<SnLogEventSummaryExtraDTO> getLogEventSummaryFull(String partNumber, String serialNumber, String businessUnit, List<String> businessUnits, String rStatus) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT DISTINCT \n");
+        sql.append("S.SN_LOG_EVENT_SUMMARY_PK, \n");
+        sql.append("S.PART_NUMBER, \n");
+        sql.append("S.SERIAL_NUMBER, \n");
+        sql.append("S.CURRENT_INTERVAL_HOURS, \n");
+        sql.append("S.TOTAL_INTERVAL_HOURS, \n");
+        sql.append("S.CURRENT_INTERVAL_USE, \n");
+        sql.append("S.TOTAL_INTERVAL_USE, \n");
+        sql.append("S.BUSINESS_UNIT, \n");
+        sql.append("S.R_STATUS, \n");
+        sql.append("S.WHO_MODIFIED, \n");
+        sql.append("S.DATE_MODIFIED, \n");
+        sql.append("S.REVISION, \n");
+        sql.append("I.PART_DESC, \n");
+        sql.append("I.TRACE_BY_SERIAL_NUMBER, \n");
+        sql.append("I.PART_PLANNER, \n");
+        sql.append("I.COMM_REF_NUM, \n");
+        sql.append("I.PROD_GROUP, \n");
+        sql.append("X.INTERVAL_CONTROLLED_ITEM, \n");
+        sql.append("H.INTERVAL AS HOURS_INTERVAL, \n");
+        sql.append("H.WARN_AT AS HOURS_WARN_AT, \n");
+        sql.append("H.LIFE_LIMITED AS HOURS_LIFE_LIMITED, \n");
+        sql.append("H.LIFE_LIMIT AS HOURS_LIFE_LIMIT, \n");
+        sql.append("H.LIFE_LIMIT_WARN_AT AS HOURS_LIFE_LIMIT_WARN_AT, \n");
+        sql.append("U.INTERVAL AS USE_INTERVAL, \n");
+        sql.append("U.WARN_AT AS USE_WARN_AT, \n");
+        sql.append("U.LIFE_LIMITED AS USE_LIFE_LIMITED, \n");
+        sql.append("U.LIFE_LIMIT AS USE_LIFE_LIMIT, \n");
+        sql.append("U.LIFE_LIMIT_WARN_AT AS USE_LIFE_LIMIT_WARN_AT \n");
+        sql.append("FROM SN_LOG_EVENT_SUMMARY S \n");
+        sql.append("INNER JOIN SN_LOG_EVENT L \n");
+        sql.append("ON L.PART_NUMBER = S.PART_NUMBER \n");
+        sql.append("AND L.SERIAL_NUMBER = S.SERIAL_NUMBER \n");
+        sql.append("AND L.BUSINESS_UNIT = S.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN G_ITEM_MASTER I \n");
+        sql.append("ON I.PART_NUMBER = S.PART_NUMBER \n");
+        sql.append("AND I.BUSINESS_UNIT IN :businessUnits \n");
+        sql.append("INNER JOIN G_ITEM_MASTER_EXT X \n");
+        sql.append("ON X.PART_NUMBER = I.PART_NUMBER \n");
+        sql.append("AND X.BUSINESS_UNIT = I.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER_INT_CONTROL H \n");
+        sql.append("ON H.PART_NUMBER = I.PART_NUMBER \n");
+        sql.append("AND H.BUSINESS_UNIT = I.BUSINESS_UNIT \n");
+        sql.append("AND H.CONTROL_TYPE = 'Hours' \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER_INT_CONTROL U \n");
+        sql.append("ON U.PART_NUMBER = I.PART_NUMBER \n");
+        sql.append("AND U.BUSINESS_UNIT = I.BUSINESS_UNIT \n");
+        sql.append("AND U.CONTROL_TYPE = 'Use' \n");
+
+        sql.append("WHERE \n");
+        sql.append("S.BUSINESS_UNIT = :businessUnit \n");
+
+        if (!isNullorEmpty(partNumber)) {
+            if (partNumber.contains("%") || partNumber.contains("_")) {
+                sql.append("AND S.PART_NUMBER LIKE :partNumber \n");
+            } else {
+                sql.append("AND S.PART_NUMBER = :partNumber \n");
+            }
+        }
+
+        if (!isNullorEmpty(serialNumber)) {
+            if (serialNumber.contains("%") || serialNumber.contains("_")) {
+                sql.append("AND S.SERIAL_NUMBER LIKE :serialNumber \n");
+            } else {
+                sql.append("AND S.SERIAL_NUMBER = :serialNumber \n");
+            }
+        }
+
+        if (!isNullorEmpty(rStatus)) {
+            sql.append("AND L.R_STATUS = :rStatus \n");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnits", businessUnits);
+
+        if (!isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+
+        if (!isNullorEmpty(serialNumber)) {
+            query.setParameter("serialNumber", serialNumber);
+        }
+
+        if (!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+
+        List<Object[]> data = query.list();
+        return data.stream().map(item -> new SnLogEventSummaryExtraDTO(item)).collect(Collectors.toList());
     }
 
     @Transactional
