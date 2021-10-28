@@ -1,4 +1,4 @@
-// LINT_TAG FB78B976B93BF518C103FA00ABCB5D1159751DE463138820DF408F33A313BC01
+// LINT_TAG 8B6304AEAF5F45D9E63B7B78B1BB2ECF7C9380E8CAB486D9F4643756A1A4F8FB
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -32,6 +32,9 @@ public class SnLogEvent extends DomainBase {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private long revision;
+
+    // Not in the DB
+    private String commentsText;
 
     public SnLogEvent() {
     }
@@ -170,5 +173,13 @@ public class SnLogEvent extends DomainBase {
 
     public void setAttachmentGrp(long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getCommentsText() {
+        return commentsText;
+    }
+
+    public void setCommentsText(String commentsText) {
+        this.commentsText = commentsText;
     }
 }

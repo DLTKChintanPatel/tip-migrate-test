@@ -1,4 +1,4 @@
-// LINT_TAG 8707B43C14371D69830ADC9CA83D77CA8B8A3CC2C5E4AEB38E208D8928BED623
+// LINT_TAG 1FE97F76697A89ECB215AC7FD7B31C07981EB953DFDC3803FD09984D02BEBB81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1355,6 +1355,9 @@ public class CommonCodeMaintService {
         BaseDTO response = new BaseDTO();
         SnLogEvent createLogEvent = request.getLogEvent();
         createLogEvent.setUuid(UUID.randomUUID().toString());
+        if (!isNullorEmpty(createLogEvent.getCommentsText())) {
+            createLogEvent.setCommentsMtsn(memoService.saveMemoHtml("SN", createLogEvent.getBusinessUnit(), createLogEvent.getCommentsText(), 0L));
+        }
         if (isNull(createLogEvent.getIntervalItemHours())) {
             createLogEvent.setIntervalItemHours(0L);
         }
@@ -1383,7 +1386,7 @@ public class CommonCodeMaintService {
         }
         List<SnUpperLevel> upperLevels = snUpperLevelDAO.getSnUpperLevelByTraceability(
                 null, null, null, null, null, null,
-                null, createLogEvent.getBusinessUnit(), createLogEvent.getPartNumber(), createLogEvent.getSerialNumber());
+                createLogEvent.getBusinessUnit(), createLogEvent.getPartNumber(), createLogEvent.getSerialNumber());
         List<CreateLogEventStateDTO> items = new ArrayList<>();
         if (upperLevels.size() > 0) {
             TraceableIndenturedViewRequestDTO viewRequest = new TraceableIndenturedViewRequestDTO();
@@ -1473,7 +1476,7 @@ public class CommonCodeMaintService {
         List<SnLogEventDTO> oldLogEvents = snEventDAO.getLogEvents(item.getPartNumber(), item.getSerialNumber(), null, null, null, null, item.getBusinessUnit(), businessUnits, "A");
         if(!oldLogEvents.isEmpty()) {
             SnLogEvent oldLogEvent = new SnLogEvent();
-            oldLogEvents.sort((a, b) -> a.getSnLogEventPk() < b.getSnLogEventPk() ? -1 : 1);
+            oldLogEvents.sort((a, b) -> a.getSnLogEventPk() > b.getSnLogEventPk() ? -1 : 1);
             copyProperties(oldLogEvents.get(0), oldLogEvent);
             item.setOldLogEvent(oldLogEvent);
         }
@@ -1574,7 +1577,11 @@ public class CommonCodeMaintService {
                     if ("T".equals(event.getIncrUseSegAdvInterval())) {
                         for (SnCustomElementDataDTO customElementData : request.getCustomElementsData()) {
                             if (datum.getElementId() == customElementData.getElementId() && !isNull(customElementData.getNumberValue())) {
-                                datum.setNumberValue(datum.getNumberValue().add(customElementData.getNumberValue()).add(BigDecimal.ONE));
+                                if(!"T".equals(segment.getSegmentStyleHours()) || !"T".equals(event.getIncrHoursSegAdvInterval())) {
+                                    datum.setNumberValue(datum.getNumberValue().add(customElementData.getNumberValue()).add(BigDecimal.ONE));
+                                } else {
+                                    datum.setNumberValue(datum.getNumberValue().add(BigDecimal.ONE));
+                                }
                             }
                         }
                     }
@@ -1661,7 +1668,7 @@ public class CommonCodeMaintService {
         summary.setRevision(summary.getRevision() + 1);
         if ("T".equals(intervalControlled)) {
             if (hasHoursIntervalControl(intervalControl)) {
-                if (!"T".equals(request.getResetIntervalHours())) {
+                if (!"T".equals(request.getResetIntervalItems()) || !"T".equals(request.getResetIntItemHours())) {
                     summary.setCurrentIntervalHours(summary.getCurrentIntervalHours() + request.getIntervalItemHours());
                 } else {
                     summary.setCurrentIntervalHours(0);
@@ -1669,7 +1676,7 @@ public class CommonCodeMaintService {
                 summary.setTotalIntervalHours(summary.getTotalIntervalHours() + request.getIntervalItemHours());
             }
             if (hasUseIntervalControl(intervalControl)) {
-                if (!"T".equals(request.getResetIntervalUse())) {
+                if (!"T".equals(request.getResetIntervalItems()) || !"T".equals(request.getResetIntItemUse())) {
                     if ("T".equals(request.getIncrIntervalItemUse())) {
                         summary.setCurrentIntervalUse(summary.getCurrentIntervalUse() + 1);
                     }
