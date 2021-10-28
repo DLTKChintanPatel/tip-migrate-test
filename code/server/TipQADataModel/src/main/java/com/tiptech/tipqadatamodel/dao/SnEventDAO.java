@@ -1,4 +1,4 @@
-// LINT_TAG CA5A15F27D36F44B42134382436BC99F7A13BB022CF6DCC1B4779037C87212FF
+// LINT_TAG 84F04B3C6F270D634F41CF3ACE401D54C644492E525BED269CFDDE38965794C7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -29,8 +29,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -390,7 +395,7 @@ public class SnEventDAO extends BaseDAO{
             query.setParameter("rStatus", rStatus);
         }
 
-        if(!isNull(rStatus)) {
+        if(!isNull(revision)) {
             query.setParameter("revision", revision);
         }
 
@@ -424,7 +429,7 @@ public class SnEventDAO extends BaseDAO{
     }
 
     @Transactional
-    public List<SnLogEventSummaryDTO> getLogEventSummaries(String partNumber, String serialNumber, String workOrder, String eventType, String businessUnit, List<String> businessUnits, String rStatus) {
+    public List<SnLogEventSummaryDTO> getLogEventSummaries(String partNumber, String serialNumber, String workOrder, String eventType, String segment, String segmentResult, String businessUnit, List<String> businessUnits, String rStatus) {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT DISTINCT \n");
@@ -444,7 +449,8 @@ public class SnEventDAO extends BaseDAO{
         sql.append("I.TRACE_BY_SERIAL_NUMBER, \n");
         sql.append("I.PART_PLANNER, \n");
         sql.append("I.COMM_REF_NUM, \n");
-        sql.append("I.PROD_GROUP \n");
+        sql.append("I.PROD_GROUP, \n");
+        sql.append("X.INTERVAL_CONTROLLED_ITEM \n");
         sql.append("FROM SN_LOG_EVENT_SUMMARY S \n");
         sql.append("INNER JOIN SN_LOG_EVENT L \n");
         sql.append("ON L.PART_NUMBER = S.PART_NUMBER \n");
@@ -453,6 +459,41 @@ public class SnEventDAO extends BaseDAO{
         sql.append("INNER JOIN G_ITEM_MASTER I \n");
         sql.append("ON I.PART_NUMBER = S.PART_NUMBER \n");
         sql.append("AND I.BUSINESS_UNIT IN :businessUnits \n");
+        sql.append("INNER JOIN G_ITEM_MASTER_EXT X \n");
+        sql.append("ON X.PART_NUMBER = I.PART_NUMBER \n");
+        sql.append("AND X.BUSINESS_UNIT = I.BUSINESS_UNIT \n");
+
+        if (!isNullorEmpty(segment) || !isNullorEmpty(segmentResult)) {
+            sql.append("INNER JOIN SN_EVENT E \n");
+            sql.append("ON E.EVENT_TYPE = L.EVENT_TYPE \n");
+            sql.append("AND E.REVISION = L.EVENT_REVISION \n");
+            sql.append("AND E.BUSINESS_UNIT IN :businessUnits \n");
+            sql.append("INNER JOIN SN_EVENT_SEGMENT_REL R \n");
+            sql.append("ON R.EVENT_TYPE = E.EVENT_TYPE \n");
+            sql.append("AND R.BUSINESS_UNIT = E.BUSINESS_UNIT \n");
+            sql.append("AND R.RSTATUS = 'A' \n");
+            sql.append("AND R.REVISION = \n");
+            sql.append("(SELECT MAX(RM.REVISION) FROM SN_EVENT_SEGMENT_REL RM \n");
+            sql.append("WHERE RM.EVENT_TYPE = E.EVENT_TYPE \n");
+            sql.append("AND RM.BUSINESS_UNIT = E.BUSINESS_UNIT \n");
+            sql.append("AND RM.REVISION <= E.REVISION) \n");
+        }
+
+        if (!isNullorEmpty(segment)) {
+            sql.append("INNER JOIN G_UI_ELEMENTS UE \n");
+            sql.append("ON R.ELEMENT_ID = UE.ELEMENT_ID AND R.ORIG_BUSINESS_UNIT = UE.BUSINESS_UNIT \n");
+            sql.append("AND UE.REVISION = \n");
+            sql.append("(SELECT MAX(UF.REVISION) FROM G_UI_ELEMENTS UF \n");
+            sql.append("WHERE UF.ELEMENT_ID = R.ELEMENT_ID \n");
+            sql.append("AND UF.BUSINESS_UNIT = R.ORIG_BUSINESS_UNIT) \n");
+        }
+
+        if (!isNullorEmpty(segmentResult)) {
+            sql.append("INNER JOIN SN_CUSTOM_DATA D \n");
+            sql.append("ON R.ELEMENT_ID = D.ELEMENT_ID AND D.BUSINESS_UNIT = L.BUSINESS_UNIT \n");
+            sql.append("AND D.SNSN = L.SN_LOG_EVENT_PK \n");
+        }
+
         sql.append("WHERE \n");
         sql.append("S.BUSINESS_UNIT = :businessUnit \n");
 
@@ -488,6 +529,45 @@ public class SnEventDAO extends BaseDAO{
             }
         }
 
+        if(!isNullorEmpty(segment)) {
+            if(segment.contains("%") || segment.contains("_")) {
+                sql.append("AND UE.LABEL LIKE :segment \n");
+            } else {
+                sql.append("AND UE.LABEL = :segment \n");
+            }
+        }
+
+        BigDecimal numberValue = null;
+        Date dateValue = null;
+
+        if(!isNullorEmpty(segmentResult)) {
+            try {
+                numberValue = new BigDecimal(segmentResult);
+            } catch (NumberFormatException e) {
+                // Do nothing
+            }
+
+            try {
+                SimpleDateFormat formatter = new SimpleDateFormat("yyyy-M-dd hh:mm:ss", Locale.ENGLISH);
+                dateValue = formatter.parse(segmentResult);
+            } catch (ParseException e) {
+                // Do nothing
+            }
+
+            if (segmentResult.contains("%") || segmentResult.contains("_")) {
+                sql.append("AND D.TEXT_VALUE LIKE :textValue \n");
+            } else {
+                sql.append("AND (D.TEXT_VALUE = :textValue \n");
+                if (!isNull(numberValue)) {
+                    sql.append("OR D.NUMBER_VALUE = :numberValue \n");
+                }
+                if (!isNull(dateValue)) {
+                    sql.append("OR D.DATE_VALUE = :dateValue \n");
+                }
+                sql.append(") \n");
+            }
+        }
+
         if(!isNullorEmpty(rStatus)) {
             sql.append("AND L.R_STATUS = :rStatus \n");
         }
@@ -512,6 +592,22 @@ public class SnEventDAO extends BaseDAO{
 
         if(!isNullorEmpty(eventType)) {
             query.setParameter("eventType", eventType);
+        }
+
+        if(!isNullorEmpty(segment)) {
+            query.setParameter("segment", segment);
+        }
+
+        if(!isNullorEmpty(segmentResult)) {
+            query.setParameter("textValue", segmentResult);
+            if (!segment.contains("%") && !segment.contains("_")) {
+                if (!isNull(numberValue)) {
+                    query.setParameter("numberValue", numberValue);
+                }
+                if (!isNull(dateValue)) {
+                    query.setParameter("dateValue", dateValue);
+                }
+            }
         }
 
         if(!isNullorEmpty(rStatus)) {

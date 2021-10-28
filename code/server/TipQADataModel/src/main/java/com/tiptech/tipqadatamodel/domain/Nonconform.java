@@ -1,4 +1,4 @@
-// LINT_TAG E0825E38881750758517A8F5B78DF5014D9B222DFB6C25473EFA35D9F5B95D27
+// LINT_TAG A96C7228403153166EBF7C01781D1322C1CF9C327E2580326CEE556E1320C5B5
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -172,6 +172,7 @@ public class Nonconform  extends DomainBase {
      private BigDecimal supplierRespQty;
     private String owner;
     private String supplierName;
+    private Boolean physicalAccountability;
      
     public Nonconform() {
         super();
@@ -1076,6 +1077,14 @@ public class Nonconform  extends DomainBase {
 
     public void setSupplierName(String supplierName) {
         this.supplierName = supplierName;
+    }
+
+    public Boolean getPhysicalAccountability() {
+        return physicalAccountability;
+    }
+
+    public void setPhysicalAccountability(Boolean physicalAccountability) {
+        this.physicalAccountability = physicalAccountability;
     }
 
     @Override

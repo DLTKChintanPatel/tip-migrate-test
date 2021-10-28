@@ -1,4 +1,4 @@
-// LINT_TAG 294DD46DABAF1C42884B3CD4E54EBD7798EFF2AC5F23D3DE6AD245DD1DFFC847
+// LINT_TAG 68F76CCEBFA999E09EBC0CC020C1E3CC7AAD0D987BA341FCD2BA5C331172235B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1276,6 +1276,8 @@ public class CommonCodeMaintService {
                 request.getSerialNumber(),
                 request.getWorkOrder(),
                 request.getEventType(),
+                request.getSegment(),
+                request.getSegmentResult(),
                 request.getBusinessUnit(),
                 businessUnits,
                 request.getrStatus()));
@@ -1471,7 +1473,7 @@ public class CommonCodeMaintService {
             item.setOldLogEvent(oldLogEvent);
         }
         LogEventSummaryUpdateRequestDTO summaryRequest = new LogEventSummaryUpdateRequestDTO();
-        copyProperties(event, summaryRequest, new String[] { "businessUnit" });
+        copyProperties(event, summaryRequest, new String[] { "businessUnit", "revision" });
         copyProperties(createLogEvent, summaryRequest, new String[] { "businessUnit" });
         summaryRequest.setPartNumber(item.getPartNumber());
         summaryRequest.setSerialNumber(item.getSerialNumber());
@@ -1588,6 +1590,7 @@ public class CommonCodeMaintService {
             customElementSaveRequest.setCustomDataEdited(true);
             customElementSaveRequest.setModuleType("SN");
             customElementSaveRequest.setCustomElementsData(newCustomElementsData);
+            customElementSaveRequest.setBusinessUnit(item.getBusinessUnit());
             CustomElementSaveResponseDTO customElementSaveResponseDTO = customDataCaptureService.saveSnCustomData(customElementSaveRequest);
             if(!isNullorEmpty(customElementSaveResponseDTO.getMessage())) {
                 response.setMessage(customElementSaveResponseDTO.getMessage());
@@ -1633,7 +1636,7 @@ public class CommonCodeMaintService {
             LogEventSummaryUpdateRequestDTO request, String intervalControlled, List<GItemMasterIntControl> intervalControl) throws Exception {
         LogEventSummaryUpdateResponseDTO response = new LogEventSummaryUpdateResponseDTO();
         List<String> businessUnits = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
-        List<SnLogEventSummaryDTO> summaryList = snEventDAO.getLogEventSummaries(request.getPartNumber(), request.getSerialNumber(), null, null, request.getBusinessUnit(), businessUnits, null);
+        List<SnLogEventSummaryDTO> summaryList = snEventDAO.getLogEventSummaries(request.getPartNumber(), request.getSerialNumber(), null, null, null, null, request.getBusinessUnit(), businessUnits, null);
         SnLogEventSummary summary = new SnLogEventSummary();
         if (summaryList.size() > 0) {
             copyProperties(summaryList.get(0), summary);

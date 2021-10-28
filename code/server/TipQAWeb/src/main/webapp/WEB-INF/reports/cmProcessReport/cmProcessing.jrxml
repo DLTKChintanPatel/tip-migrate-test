@@ -190,7 +190,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Change Description"]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement stretchType="ElementGroupHeight" x="135" y="92" width="413" height="30" uuid="a6c59d33-5bbc-4511-bd3a-44de6ed6a1a0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -208,7 +208,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Comments"]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement stretchType="ElementGroupHeight" x="135" y="122" width="413" height="30" uuid="12a616ab-6228-4553-98ec-54f3a0570aad">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -226,7 +226,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Reason for Change"]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement stretchType="ElementGroupHeight" x="135" y="152" width="413" height="30" uuid="170b1cdb-8746-4294-9ff3-ca511861d951">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
