@@ -63,6 +63,7 @@
 				<reportElement x="130" y="0" width="424" height="30" isRemoveLineWhenBlank="true" uuid="1e24b48b-84c1-49e1-ad95-7fdf0d14e7bb">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{addPageHeader}))]]></printWhenExpression>
 				</reportElement>
+				<box bottomPadding="5"/>
 				<textElement textAlignment="Center" markup="html"/>
 				<textFieldExpression><![CDATA[$P{headerText}]]></textFieldExpression>
 			</textField>
@@ -131,10 +132,10 @@
 				<reportElement positionType="Float" x="0" y="0" width="556" height="22" isRemoveLineWhenBlank="true" uuid="9c6975a4-b216-47aa-99a2-30034a4c25a4">
 					<printWhenExpression><![CDATA[$P{showApprovalSection} == true]]></printWhenExpression>
 				</reportElement>
-				<subreportParameter name="apqApprovalComments">
+				<subreportParameter name="cmApprovalComments">
 					<subreportParameterExpression><![CDATA[$P{cmApprovalComments}]]></subreportParameterExpression>
 				</subreportParameter>
-				<subreportParameter name="apqApprovalAttachments">
+				<subreportParameter name="cmApprovalAttachments">
 					<subreportParameterExpression><![CDATA[$P{cmApprovalAttachments}]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{cmApprovalsDataSource}]]></dataSourceExpression>

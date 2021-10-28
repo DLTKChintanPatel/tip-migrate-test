@@ -67,13 +67,13 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Revised By:"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField textAdjust="ScaleFont">
 				<reportElement x="389" y="0" width="166" height="14" uuid="397d5b9d-77a2-47c4-9734-0a434b676d49">
 					<printWhenExpression><![CDATA[new Boolean($F{dateRev}!= null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{dateRev}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField textAdjust="ScaleFont">
 				<reportElement x="150" y="0" width="150" height="14" uuid="291703f1-648c-445b-9481-aca43fe8844f">
 					<printWhenExpression><![CDATA[new Boolean($F{revisedBy}!= null)]]></printWhenExpression>
 				</reportElement>
@@ -94,7 +94,7 @@
 			</textField>
 		</band>
 		<band height="32" splitType="Stretch">
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="150" y="0" width="405" height="30" isPrintWhenDetailOverflows="true" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
 					<printWhenExpression><![CDATA[new Boolean($F{closCom}!= null)]]></printWhenExpression>
 				</reportElement>
