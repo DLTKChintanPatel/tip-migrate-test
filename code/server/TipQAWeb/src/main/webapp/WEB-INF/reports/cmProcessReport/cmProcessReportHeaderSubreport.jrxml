@@ -56,7 +56,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{assignedTo}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="120" y="50" width="182" height="20" isPrintWhenDetailOverflows="true" uuid="d4773a21-a132-486b-8504-27fc0e2f7186"/>
 				<textElement>
 					<font size="9"/>

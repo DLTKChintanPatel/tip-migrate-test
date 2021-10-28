@@ -1,4 +1,4 @@
-// LINT_TAG 610D9FC23D49CB3CD6CBEC3E5446906580A2B57F21FD8E9456788F2057737B6
+// LINT_TAG F162389BBC8FF93052E9EF30E04CBED87408883C5BE93C7E5BAD488582D43E66
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -127,10 +127,14 @@ public class ChangeManagementReportService extends BaseDAO {
 
         if(!cmsnList.isEmpty()) {
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
-            cmDataList = changeManagementDAO.getCmList(null, null, null,
+            List<CmListResultDTO> cmListResultDTOList = changeManagementDAO.getCmList(null, null, null,
                     businessUnit, businessUnitList, null, new QueryOptionsDTO(), 0, 0L, cmsnList, false);
-            for (CmListResultDTO item : cmDataList) {
-                timeZoneConvertService.convertTimeZoneForCmListResultDTO(item);
+
+            for (CmListResultDTO item : cmListResultDTOList) {
+                CmListResultDTO cloneCmListResult = new CmListResultDTO();
+                copyProperties(item, cloneCmListResult);
+                timeZoneConvertService.convertTimeZoneForCmListResultDTO(cloneCmListResult);
+                cmDataList.add(cloneCmListResult);
             }
         }
 
@@ -153,13 +157,17 @@ public class ChangeManagementReportService extends BaseDAO {
 
     private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, CmReportRequestDTO request, List<Long> attachmentList) throws IOException, JRException, IllegalArgumentException, SQLException, Exception{
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(request.getCmsn(), request.getBusinessUnit());
+        CmRecord cmRecordFromDb = changeManagementDAO.getCmRecordByCmsn(request.getCmsn(), request.getBusinessUnit());
+        CmRecord cmRecord = new CmRecord();
+        copyProperties(cmRecordFromDb, cmRecord);
         timeZoneConvertService.convertTimeZoneForCmRecord(cmRecord);
         CmListResultDTO cmData = new CmListResultDTO();
 
         copyProperties(cmRecord, cmData);
-        cmData.setWhoModified(cmRecord.getWhoModified() + "  " + accessControlDAO.getLoginIdFullName(cmRecord.getWhoModified()));
-        cmData.setCmWhoResp(cmRecord.getCmWhoResp() + "  " + accessControlDAO.getLoginIdFullName(cmRecord.getCmWhoResp()));
+        if (!isNull(cmRecord)) {
+            cmData.setWhoModified(cmRecord.getWhoModified() + "  " + accessControlDAO.getLoginIdFullName(cmRecord.getWhoModified()));
+            cmData.setCmWhoResp(cmRecord.getCmWhoResp() + "  " + accessControlDAO.getLoginIdFullName(cmRecord.getCmWhoResp()));
+        }
 
         GItemMaster itemMaster = itemDAO.getItemMaster(cmRecord.getCmPn(), buList);
         if (itemMaster != null) {
@@ -179,7 +187,6 @@ public class ChangeManagementReportService extends BaseDAO {
             if (isNull(cmTypeHist)) {
                 cmTypeHist = new CmTypeHist();
             }
-            timeZoneConvertService.convertTimeZoneForCmTypeHist(cmTypeHist);
         }
 
         ArrayList<CmProcessreportHeaderContentDTO> headerContents = new ArrayList<>();
@@ -193,7 +200,7 @@ public class ChangeManagementReportService extends BaseDAO {
         ArrayList<CmClosureReportDTO> cmClosureData = new ArrayList<>();
         ArrayList<CmAging> cmHistoryData = new ArrayList<>();
 
-        List<String> singleBuList = new ArrayList();
+        List<String> singleBuList = new ArrayList<>();
         singleBuList.add(request.getBusinessUnit());
         CmProcessReport cmProcessReportType = cmProcessReportDAO.getCmProcessReportRecordData(request.getReportType(), singleBuList);
         fillHeaderContents(headerContents, cmRecord);
@@ -221,7 +228,7 @@ public class ChangeManagementReportService extends BaseDAO {
         fillCmActionHistory(cmHistoryData, cmRecord, attachmentList);
         JRBeanCollectionDataSource cmActionHistoryDataSource = new JRBeanCollectionDataSource(cmHistoryData);
 
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         parameters.put("companyLogo", reportService.getCompanyLogo());
         parameters.put("showGraphicHeader", request.isHeaderImage() ? "T": "F");
         parameters.put("identificationDataSegmentList", identificationDataSegmentList);
@@ -320,9 +327,12 @@ public class ChangeManagementReportService extends BaseDAO {
 
     private void fillApprovalData(List<CmAppr> approvalRows, CmRecord cmRecord, boolean showBlankApproval,
                                   List<String> approvalCommentDataSource, List<String> attachmentNames, List<Long> attachments) throws SQLException, Exception {
-        approvalRows.addAll(changeManagementDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit()));
-        for (CmAppr item : approvalRows) {
-            timeZoneConvertService.convertTimeZoneForCmAppr(item);
+        List<CmAppr> cmApprList = changeManagementDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
+        for (CmAppr item : cmApprList) {
+            CmAppr cloneCmAppr = new CmAppr();
+            copyProperties(item, cloneCmAppr);
+            timeZoneConvertService.convertTimeZoneForCmAppr(cloneCmAppr);
+            approvalRows.add(cloneCmAppr);
         }
 
         if (showBlankApproval && approvalRows.isEmpty()) {
@@ -371,9 +381,12 @@ public class ChangeManagementReportService extends BaseDAO {
     }
 
     private void fillCmActionHistory(List<CmAging> cmHistoryData, CmRecord cmRecord, List<Long> attachmentList) throws Exception {
-        cmHistoryData.addAll(changeManagementDAO.getCmActionHistoryList(cmRecord.getCmsn(), cmRecord.getBusinessUnit()));
-        for (CmAging actionHistory : cmHistoryData) {
-            timeZoneConvertService.convertTimeZoneForCmAging(actionHistory);
+        List<CmAging> cmAgingList = changeManagementDAO.getCmActionHistoryList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
+        for (CmAging actionHistory : cmAgingList) {
+            CmAging cloneActionHistory = new CmAging();
+            copyProperties(actionHistory, cloneActionHistory);
+            cmHistoryData.add(cloneActionHistory);
+            timeZoneConvertService.convertTimeZoneForCmAging(cloneActionHistory);
             if (!isNull(actionHistory.getAttachmentGrp()) && actionHistory.getAttachmentGrp() > 0) {
                 attachmentList.add(actionHistory.getAttachmentGrp());
             }
