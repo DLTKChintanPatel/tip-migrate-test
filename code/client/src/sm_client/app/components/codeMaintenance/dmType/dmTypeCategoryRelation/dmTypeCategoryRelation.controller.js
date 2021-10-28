@@ -1,4 +1,4 @@
-// LINT_TAG 41A747770EA96FFE82FB9B6688E60525967553115BE79AFC7CBA86F5F4765C53
+// LINT_TAG 7132F34A32372823D3E9286276A40A0EA16A2A744ADDE513F2F9F0311B0A7D4D
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -193,9 +193,13 @@ class dmCategoryController extends dmTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    let value = e.value ? e.value.toUpperCase() : '';
+                                    options.setValue(value);
                                     options.data.isEdited = "T";
                                     self.dataChangedInGrid();
+                                    if (!self.isNullOrEmpty(value)) {
+                                        self.findCategoryDescription(value);
+                                    }
                                 }
                             });
                         if (self.domain.dmType.businessUnit == self.userData.businessUnit && !self.isScreenReadOnlyGrid) {
@@ -242,14 +246,14 @@ class dmCategoryController extends dmTypeController {
             //     e.component.columnOption("disposition", "allowEditing", true);
             //     e.component.columnOption("templateName", "allowEditing", true);
             // }
-
-            if (self.isGridDataModified == false) {
-                if (e.data) {
+            if (e.data) {
+                let index = self.categoryDmTypeList.indexOf(e.data);
+                if (self.isGridDataModified == false) {
                     e.component.selectRowsByIndexes(e.rowIndex);
                     self.selectedRelationIndex = self.categoryDmTypeList.indexOf(e.data);
+                } else if (index != self.selectedRelationIndex) {
+                    e.cancel = true;
                 }
-            } else {
-                e.cancel = true;
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -620,6 +624,29 @@ class dmCategoryController extends dmTypeController {
                 break;
         }
         return doLogout;
+    }
+
+    findCategoryDescription(dmCategory) {
+        let params = {
+            "dmCategory":     dmCategory,
+            "dmCategoryDesc": "",
+            "rstatus":        "A",
+            "businessUnit":   this.userData.businessUnit
+        };
+
+        this.dataService.getDmCategoryList(params)
+            .then(data => {
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.data.dmCategoryList && data.data.dmCategoryList.length > 0) {
+                        this.categoryDmTypeList[this.selectedRelationIndex].categoryDesc = data.data.dmCategoryList[0].dmCategoryDesc;
+                    } else {
+                        this.categoryDmTypeList[this.selectedRelationIndex].categoryDesc = "";
+                    }
+                }
+            });
     }
 }
 
