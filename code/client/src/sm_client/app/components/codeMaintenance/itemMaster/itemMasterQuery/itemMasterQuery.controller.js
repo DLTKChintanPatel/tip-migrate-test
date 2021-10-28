@@ -1,4 +1,4 @@
-// LINT_TAG 23C4805E5E3C2F18E2C8669DDAD2D41085A02CF280EB0C12D6642A9386E1889B
+// LINT_TAG C859C9C812130C50A8660D218120C5AD817BA9824058A8767B60AD73D2A1C6F2
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -11,6 +11,7 @@ import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGro
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
 import { openCommodityFindForm } from '../../../common/commodityFindForm/commodityFindForm.controller';
 import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
+import lodash from 'lodash';
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
@@ -33,7 +34,9 @@ class ItemMasterQueryController extends ItemMasterController {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
+            this.parentScopeDomain = this.parentScope.acsecuritygroupdomain;
             this.updateUiConfigFromUiConfig();
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.checkBoxToggled = function (e) {
@@ -71,6 +74,10 @@ class ItemMasterQueryController extends ItemMasterController {
 
         $scope.$on('SAVE_CONFIGURATION', function () {
             self.saveConfiguration();
+        });
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
         });
 
         $scope.$on( 'tip:logout', () => {
@@ -123,6 +130,13 @@ class ItemMasterQueryController extends ItemMasterController {
         this.initUISortingOptions();
         if (!this.isFromUIConfig) {
             this.getUiConfig();
+        }
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "parentScopeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
         }
     }
 
@@ -3379,6 +3393,28 @@ class ItemMasterQueryController extends ItemMasterController {
         },
         ];
         // this.setDefaultWidths();
+
+        if (this.isFromUIConfig && this.parentScopeDomain) {
+            [ ...this.generalView,
+                ...this.durationView,
+                ...this.temperatureControlView,
+                ...this.revisionView,
+                ...this.traceView,
+                ...this.extraView,
+                ...this.softwareTypeView,
+                ...this.riPlanningView,
+                ...this.prvntWoCloseView,
+                ...this.itemTypeView,
+                ...this.exportView,
+                ...this.snControlView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "parentScopeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     // setDefaultWidths () {
@@ -3582,7 +3618,7 @@ class ItemMasterQueryController extends ItemMasterController {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (this.isFromUIConfig && this.itemmasteruiconfigdomain.uiConfigEdited) {
+                if (this.isFromUIConfig && (this.itemmasteruiconfigdomain.uiConfigEdited || this.parentScope.isLanguageEdited())) {
                     event.preventDefault();
                     this.messageDialogBoxService.show(this.vari[0].SAVE_DATA_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }

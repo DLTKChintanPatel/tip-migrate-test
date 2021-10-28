@@ -1,8 +1,8 @@
-// LINT_TAG 4702992A40B4233C8CA7F04F6FF358F3E07113943BEB114DC86ECB2FAED05F3A
+// LINT_TAG BE3BD900CED283C84D7B7E8C437084A0D8661F077AF78C2C5BDB80A4A46E680A
 'use strict';
 const AP = new WeakMap();
-class acSecurityGroupDomain{
-    constructor(){
+class acSecurityGroupDomain {
+    constructor() {
         AP.set( this, {} );
         this.active = true;
         this.queryData = {};
@@ -10,21 +10,23 @@ class acSecurityGroupDomain{
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
-        this.originalGridData = []
+        this.originalGridData = [];
+        this.localizationService = {};
+        this.saveDataWarningModalActive = false;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -39,7 +41,6 @@ class acSecurityGroupDomain{
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentSelectedRecord = {};
-        
     }
 
     dumpToLog () {
