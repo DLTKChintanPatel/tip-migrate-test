@@ -1,4 +1,4 @@
-// LINT_TAG 682F10F1DFAFB1A39817EA9FCF6D09165E279FD11E3D13FB0BE19963B321980B
+// LINT_TAG 4157C6B6A9CC02C7F5934F94E75936BECA2F3274A3FA1986CEE13DD95FC7282A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -1652,7 +1652,8 @@ public class AccessControlDAO extends BaseDAO {
                             "  FROM AM_RECORD\n" +
                             " WHERE     1 = 1\n" +
                             "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
-                            "       AND (AUDIT_STATUS NOT IN ('C'))\n");
+                            "       AND (AUDIT_STATUS NOT IN ('C'))\n" +
+                            "       AND R_STATUS = 'A'\n");
             if(!isNullorEmpty(assignedTo)){
                 sql.append( "       AND ASSIGNED_TO = :assignedTo \n");
             }
