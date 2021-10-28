@@ -1,4 +1,4 @@
-// LINT_TAG CF9DAEFBEB57925F9F7F18A8577100C53042502D625F202727345A3540F0967A
+// LINT_TAG 7F72E625120EDC94391B066D27FCAD3F8C16F65770EAAB97B50EE35F4CE7BF26
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1013,7 +1013,9 @@ public class WorkOrderService {
                         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
 
                         // cloning specific instructions
-                        cloneSpecificInstruction(workOrderNew, op, request, businessUnits);
+                        if (request.isCloneInstructions()) {
+                            cloneSpecificInstruction(workOrderNew, op, request, businessUnits);
+                        }
                     }
                 }
             }
