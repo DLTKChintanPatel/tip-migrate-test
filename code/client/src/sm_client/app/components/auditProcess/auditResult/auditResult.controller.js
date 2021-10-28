@@ -1,4 +1,4 @@
-// LINT_TAG 4892285BB5DCEBEB5E682868A6CBBB60B83FD1A5DA85C8A3EC21DB5B8999498B
+// LINT_TAG B075D7C2576E5CFA11F95AB749164D7F5659B535A70F975B0E8A83AF574985F7
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -9,6 +9,7 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
+import lodash from 'lodash';
 //import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 
 class AuditResultController extends AuditProcessController {
@@ -54,6 +55,7 @@ class AuditResultController extends AuditProcessController {
             this.uiDataSource = this.amTypeDomain.currentSelectedRecord;
             this.isAuditApprReq = this.domain.getAmType().reqApprovalBeforeComplete;
             this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().typeRev);
+            this.setLanguageFromUiConfiguration();
         }
 
         var self = this;
@@ -182,6 +184,10 @@ class AuditResultController extends AuditProcessController {
             self.loadUILayout(self.domain.getAmType().auditTypeCode, self.domain.getAmType().typeRev);
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (self.domain.recordChanged) {
                 event.preventDefault();
@@ -192,6 +198,13 @@ class AuditResultController extends AuditProcessController {
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("parentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "amTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     setAttachmentBars() {
@@ -707,6 +720,18 @@ class AuditResultController extends AuditProcessController {
                 "helpdoc_key":             "PERFORMED_BY"
             },
         ];
+
+        if (this.isFromAmUIConfig && this.amTypeDomain) {
+            [ ...this.criteriaSectionElements,
+                ...this.resultSectionElements
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "amTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     drilldownStandaloneRevisedBy() {
