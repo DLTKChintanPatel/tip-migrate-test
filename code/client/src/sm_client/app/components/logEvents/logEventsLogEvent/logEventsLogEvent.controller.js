@@ -1,4 +1,4 @@
-// LINT_TAG 6324C75007AD1A75753911E06552EAE957DA3D009C6CF7BEC02BFF7FE5424B80
+// LINT_TAG F54BA16D819EFDFFE8AE961DD24450B53B7E2229F85ED947E735619DECC8975A
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -61,8 +61,8 @@ class LogEventsLogEventController extends LogEventsController {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalLogEventGridData = data.logEventList;
-                    this.updateMapSource();
                     this.populateGridWithCustomDataSegments(data.logEventWithSegmentsList, data.gUiElementsList);
+                    this.updateMapSource();
                 }
             });
         } else {
@@ -133,20 +133,6 @@ class LogEventsLogEventController extends LogEventsController {
         }
     }
 
-    getMemoTextByMtsn( mtsn ) {
-        let caParams = {
-            "businessUnit": this.userData.businessUnit,
-            "moduleType":   'SN',
-            "rStatus":      'A',
-            "mtsn":         mtsn
-        };
-        return this.dataService.getMemoText(caParams).then(data => {
-            if (data.data) {
-                return data.data;
-            }
-        });
-    }
-
     createCustomDataSegmentColumn (gUiElement) {
         let field = null;
         // The below is structured as it is because in the future, 'dropdown', 'checkbox', and 'radiogroup' will need
@@ -194,6 +180,20 @@ class LogEventsLogEventController extends LogEventsController {
             field.caption = gUiElement.label;
         }
         return field;
+    }
+
+    getMemoTextByMtsn( mtsn ) {
+        let caParams = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'SN',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return this.dataService.getMemoText(caParams).then(data => {
+            if (data.data) {
+                return data.data;
+            }
+        });
     }
 
     getListGridConfigs (self) {

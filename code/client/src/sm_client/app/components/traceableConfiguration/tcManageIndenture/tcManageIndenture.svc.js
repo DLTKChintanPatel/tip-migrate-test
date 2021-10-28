@@ -1,4 +1,4 @@
-// LINT_TAG 8FE756A6E9515B8F0515B570B71D0E211E7F6CC3739531E430CD45B4BF327AA3
+// LINT_TAG B61F42F4C30EECA7D12622AA9B82FA96A4D15779620CE3F92DA31D5A8449788D
 'use strict';
 
 class tcManageIndentureService {
@@ -22,11 +22,11 @@ class tcManageIndentureService {
                 "caption":      "TC",
                 "alignment":    "center",
                 "cellTemplate": (container, options) => {
-                    if ((options.data.hoursLifeLimited && options.data.currentHoursInterval >= options.data.hoursLifeLimitWarnAt) ||
-                        (options.data.useLifeLimited && options.data.currentUseInterval >= options.data.useLifeLimitWarnAt)) {
+                    if (((options.data.hoursLifeLimited == 'T' || options.data.hoursLifeLimited == true) && options.data.hoursLifeLimitWarnAt && options.data.currentIntervalHours >= options.data.hoursLifeLimitWarnAt) ||
+                        ((options.data.useLifeLimited == 'T' || options.data.useLifeLimited == true) && options.data.useLifeLimitWarnAt && options.data.currentIntervalUse >= options.data.useLifeLimitWarnAt)) {
                         container.css("background-color", "#FF7F00");
                         container.append('L');
-                    } else if (options.data.currentHoursInterval > options.data.hoursWarnAt || options.data.currentUseInterval > options.data.useWarnAt) {
+                    } else if (options.data.currentIntervalHours > options.data.hoursWarnAt || options.data.currentIntervalUse > options.data.useWarnAt) {
                         container.css("background-color", "#FFFF00");
                         container.append('W');
                     }
@@ -516,11 +516,6 @@ class tcManageIndentureService {
                 "caption":   lang.LOWER_LEVEL_WORK_ORDER
             },
             {
-                "alignment": 'center',
-                "dataField": 'intervalControlledItem',
-                "caption":   lang.INTERVAL_CONTROLLED_ITEM
-            },
-            {
                 "alignment":          'center',
                 "dataField":          'intervalControlledItem',
                 "dataType":           'boolean',
@@ -530,12 +525,6 @@ class tcManageIndentureService {
                     return cellvalue;
                 },
             },
-            // {
-            //     "alignment": 'center',
-            //     "dataField": 'controlType',
-            //     "dataType":  'string',
-            //     "caption":   lang.CONTROL_TYPE
-            // },
             {
                 "alignment": 'center',
                 "dataField": 'hoursInterval',
@@ -544,7 +533,7 @@ class tcManageIndentureService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'currentHoursInterval',
+                "dataField": 'currentIntervalHours',
                 "dataType":  'number',
                 "caption":   lang.CURRENT_HOURS_INTERVAL
             },
@@ -584,7 +573,7 @@ class tcManageIndentureService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'currentUseInterval',
+                "dataField": 'currentIntervalUse',
                 "dataType":  'number',
                 "caption":   lang.CURRENT_USE_INTERVAL
             },
@@ -618,13 +607,13 @@ class tcManageIndentureService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'totalHoursInterval',
+                "dataField": 'totalIntervalHours',
                 "dataType":  'number',
                 "caption":   lang.TOTAL_HOURS_INTERVAL
             },
             {
                 "alignment": 'center',
-                "dataField": 'totalUseInterval',
+                "dataField": 'totalIntervalUse',
                 "dataType":  'number',
                 "caption":   lang.TOTAL_USE_INTERVAL
             },
