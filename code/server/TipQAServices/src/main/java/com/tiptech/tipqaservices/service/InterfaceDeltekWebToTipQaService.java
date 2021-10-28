@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.StgCustomerDAO;
 import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO;
@@ -14,6 +15,8 @@ import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
+import com.tiptech.tipqadatamodel.domain.StgCustomer;
+import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -46,6 +49,12 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
     private StgCommCodeDAO stgCommCodeDAO;
 
     @Autowired
+    private StgProjectDAO stgProjectDAO;
+
+    @Autowired
+    private StgCustomerDAO stgCustomerDAO;
+
+    @Autowired
     private DateUtils dateUtils;
 
     @Autowired
@@ -53,9 +62,6 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
 
     @Autowired
     private MemoService memoService;
-
-    @Autowired
-    private StgProjectDAO stgProjectDAO;
 
     @Autowired
     private StgWorkOrderDAO stgWorkOrderDAO;
@@ -114,6 +120,12 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
             case WORK_ORDER_PICKLIST:
                 jsonBody = getJsonBodyForPostRequest("test_pcmmomnt_picklist", "PCMMOMNT_MOHDR_HDR", "PCMMOMNT_MOHDR_HDR_LAST_MODIFIED", lastRanDate);
                 break;
+	    case PROJECT:
+                jsonBody = getJsonBodyForPostRequest("test_pjmbasic","PJMBASIC_PROJ","PJMBASIC_PROJ_LAST_MODIFIED",lastRanDate);
+                break;
+            case CUSTOMER:
+                jsonBody = getJsonBodyForPostRequest("test_armcust","CPMCUST_CUST_HDR","CPMCUST_CUST_HDR_LAST_MODIFIED",lastRanDate);
+                break;
             default:
                 break;
         }
@@ -124,6 +136,23 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
         ResponseEntity<String> responseEntity = restService.post("",  requestBody);
         JsonNode response = objectMapper.readTree(responseEntity.getBody()).get("document");
         return (ArrayNode) response.get("rows");
+    }
+
+    private StgProject populateProjectFromJSON(JsonNode hostProject, AgentInfoDTO agentInfo) {
+        StgProject stgProject = new StgProject();
+        stgProject.generateDefaultValues(agentInfo);
+        JsonNode projectNode = hostProject.get("row");
+        JsonNode dataNode = projectNode.get("data");
+        if(!dataNode.isNull()) {
+            stgProject.setTransType("Y".equals(dataNode.get("ACTIVE_FL").asText())  ? "A" : "I");
+            stgProject.setProjectDesc(dataNode.get("PROJ_NAME").asText());
+            stgProject.setProject(dataNode.get("PROJECT_ID").asText());
+            if(dataNode.has("PRIME_CONTR_ID")) {
+                stgProject.setContract(dataNode.get("PRIME_CONTR_ID").asText());
+            }
+        }
+        stgProject.setHostLastImportDate(dateUtils.getCurrentUTCDate());
+        return stgProject;
     }
 
     private StgCommCode populateCommCodeFromJSON(JsonNode hostCommodity, AgentInfoDTO agentInfo) {
@@ -138,6 +167,18 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
         }
         stgCommCode.setHostLastImportDate(dateUtils.getCurrentUTCDate());
         return stgCommCode;
+    }
+
+    private StgCustomer populateCustomerFromJSON(JsonNode hostCustomer, AgentInfoDTO agentInfo) {
+        StgCustomer stgCustomer = new StgCustomer();
+        stgCustomer.generateDefaultValues(agentInfo);
+        JsonNode customerNode = hostCustomer.get("row");
+        JsonNode dataNode = customerNode.get("data");
+        if(!dataNode.isNull()) {
+            stgCustomer.setTransType("Y".equals(dataNode.get("ACTIVE_FL").asText())  ? "A" : "I");
+        }
+        stgCustomer.setHostLastImportDate(dateUtils.getCurrentUTCDate());
+        return stgCustomer;
     }
 
     @Override
@@ -300,6 +341,83 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
         }
         return response;
     }
+
+    @Override
+    public Boolean processAgentProject(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        try {
+            agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
+            DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+
+            Date lastRan = null;
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PROJECT", interfaceTimeZoneId);
+            lastRan = hostDateObj.getDateModified();
+            Date hostRecordDate = null;
+            Date currentDate = null;
+            DeltekInterfaceRestService restService = getDeltekRestService(agentInfo);
+            String requestBody = getJsonBody(EnumTypes.BACKGROUND_AGENT.PROJECT, lastRan);
+            ArrayNode hostRecords = getHostRecords(restService, requestBody);
+            try {
+                for (JsonNode projectRecord : hostRecords) {
+                    StgProject stgProject = populateProjectFromJSON(projectRecord, agentInfo);
+                    agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Project record: " + stgProject.getProject());
+                    stgProject.setHostOrganization(agentOptions.companyID);
+                    hostRecordDate = stgProject.getHostLastModifiedDate();
+                    response = stgProjectDAO.saveProject(stgProject, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+                    currentDate = getMinimumHostDate(currentDate, hostRecordDate);
+                }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+            }
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceDeltekWebToTipQaService.processAgentProject", logDTO);
+        } finally {
+            completeAgentLogForAgent("Project", logDTO);
+        }
+        return response;
+    }
+
+    @Override
+    public Boolean processAgentCustomer(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        try {
+            agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
+
+            Date lastRan = null;
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER", interfaceTimeZoneId);
+            lastRan = hostDateObj.getDateModified();
+            Date hostRecordDate = null;
+            Date currentDate = null;
+            DeltekInterfaceRestService restService = getDeltekRestService(agentInfo);
+            String requestBody = getJsonBody(EnumTypes.BACKGROUND_AGENT.CUSTOMER, lastRan);
+            ArrayNode hostRecords = getHostRecords(restService, requestBody);
+            try {
+                for (JsonNode customerRecord : hostRecords) {
+                    StgCustomer stgCustomer = populateCustomerFromJSON(customerRecord, agentInfo);
+                    agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Customer record: " + stgCustomer.getCustomerId());
+                    hostRecordDate = stgCustomer.getHostLastModifiedDate();
+                    response = stgCustomerDAO.saveCustomer(stgCustomer, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+                    currentDate = getMinimumHostDate(currentDate, hostRecordDate);
+                }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+            }
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceDeltekWebToTipQaService.processAgentCustomer", logDTO);
+        } finally {
+            completeAgentLogForAgent("Customer", logDTO);
+        }
+        return response;
+    }
+
 
     private Date getMinimumHostDate(Date currentDate, Date hostRecordDate) {
         return (currentDate == null || hostRecordDate.before(currentDate)) ? hostRecordDate : currentDate;
