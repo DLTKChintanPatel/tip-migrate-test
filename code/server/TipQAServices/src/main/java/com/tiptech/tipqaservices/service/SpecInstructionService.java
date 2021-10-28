@@ -1,4 +1,4 @@
-// LINT_TAG 4C60BC98A6333C7926043AB33D11E1E4F7490F09569B5EC94F2DF0C44E31FE66
+// LINT_TAG 8736A9613B9479FE8D123074855C9549FCB81ECA5C703CF899B1AAC04AE48F61
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -113,10 +113,12 @@ public class SpecInstructionService {
         return "<span id=\"" + id + "\" class=\"customElement\" contenteditable=\"false\" ng-model=\"input\"></span>";
     }
 
-    private Long updateAttachmentGrpsOfInstruction(List<Long> snList, String businessUnit) {
+    public Long updateAttachmentGrpsOfInstruction(List<Long> snList, String businessUnit, Long attachmentGrp) {
         if (snList.size() > 0) {
             List<SnGrpToAttach> saveList = new ArrayList<>();
-            Long attachmentGrp = attachmentsDAO.getNextAttachmentGrp("SN_GRP_TO_ATTACH", businessUnit);
+            if (isNull(attachmentGrp) || attachmentGrp == 0L) {
+                attachmentGrp = attachmentsDAO.getNextAttachmentGrp("SN_GRP_TO_ATTACH", businessUnit);
+            }
             for (Long sn : snList) {
                 saveList.add(new SnGrpToAttach(0, attachmentGrp, sn, 0, "A", businessUnit));
             }
@@ -246,8 +248,8 @@ public class SpecInstructionService {
             concatenatedInstruction.setRStatus("A");
             concatenatedInstruction.setBusinessUnit(currentBU);
             concatenatedInstruction.setSpecInstMtsn(memoService.saveMemoHtml("SN", currentBU, memoTextConcatenated, null));
-            concatenatedInstruction.setAttachmentGrp(updateAttachmentGrpsOfInstruction(attachmentSns, currentBU));
-            concatenatedInstruction.setAttachmentGrpViewable(updateAttachmentGrpsOfInstruction(attachmentSnsViewableOnly, currentBU));
+            concatenatedInstruction.setAttachmentGrp(updateAttachmentGrpsOfInstruction(attachmentSns, currentBU, 0L));
+            concatenatedInstruction.setAttachmentGrpViewable(updateAttachmentGrpsOfInstruction(attachmentSnsViewableOnly, currentBU, 0L));
             instructionsList.add(concatenatedInstruction);
             if (dataSegments.size() > 0) {
                 dataSegmentsOfPlanZeroInsts.put(concatenatedInstruction.getSpecInstSn(), dataSegments);

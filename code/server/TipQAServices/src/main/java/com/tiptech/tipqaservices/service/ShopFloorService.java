@@ -1,4 +1,4 @@
-// LINT_TAG 74A5F3A9895F7E3E701D5CA92F13A9537EB1EC132223EE0BB8B4FE03525CD994
+// LINT_TAG 7E564104275B1B9E070F22C4C9147FEE19BED673B8F81735E4CC699C8EFB56CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -108,6 +108,7 @@ import com.tiptech.tipqadatamodel.dto.AdditionalParamsToFetchInstruction;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
@@ -552,6 +553,9 @@ public class ShopFloorService {
 
     @Autowired
     private ToolDAO toolDAO;
+
+    @Autowired
+    private SpecInstructionService specInstructionService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -1267,6 +1271,24 @@ public class ShopFloorService {
                     response.setMessage("DUPLICATE_ACTIVE_SPECIFIC_INSTRUCTION");
                     return response;
                 }
+
+                if (!isNull(request.getAttachmentGrpList()) && !request.getAttachmentGrpList().isEmpty()) {
+                    List<Long> atSnList = getAtSnListForConcatenatedInstruction(request.getAttachmentGrpList(),
+                            specificInstructionToSave.getBusinessUnit());
+                    if (!isNull(atSnList) && !atSnList.isEmpty()) {
+                        specificInstructionToSave.setAttachmentGrp(specInstructionService.updateAttachmentGrpsOfInstruction(atSnList,
+                                specificInstructionToSave.getBusinessUnit(), specificInstructionToSave.getAttachmentGrp()));
+                    }
+                }
+
+                if (!isNull(request.getVisibleAttachmentGrpList()) && !request.getVisibleAttachmentGrpList().isEmpty()) {
+                    List<Long> atSnList = getAtSnListForConcatenatedInstruction(request.getVisibleAttachmentGrpList(),
+                            specificInstructionToSave.getBusinessUnit());
+                    if (!isNull(atSnList) && !atSnList.isEmpty()) {
+                        specificInstructionToSave.setAttachmentGrpViewable(specInstructionService.updateAttachmentGrpsOfInstruction(atSnList,
+                                specificInstructionToSave.getBusinessUnit(), specificInstructionToSave.getAttachmentGrpViewable()));
+                    }
+                }
             }
 
             if (request.isIsSpecificInstructionCommentUpdated()) {
@@ -1426,7 +1448,10 @@ public class ShopFloorService {
                 instructions.addAll(getWorkInstructionUptoChangeEvent(gWorkOrders.getWorkOrder(), buList, req.getChangeEventNumber(), additionalParams));
             }
             if(instructions.isEmpty()){
-                instructions = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getSubStepOrder(), buList, req.getRouteCode(), req.getRouteNumber());
+                instructions = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(),
+                        req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getSubStepOrder(), buList,
+                        req.getRouteCode(), req.getRouteNumber(), snSetup.getSubstPartNumber(), snSetup.getSubstPartRev(),
+                        snSetup.getSubstWorkOrder());
                 if(checkChangeEventNumber) {
                     // Following the conditions of above function, if any change occurred in above function, please review the below conditions
                     additionalParams.setPartRevisionAndRoute(req);
@@ -4428,8 +4453,12 @@ public class ShopFloorService {
         SFEInstructionDataRequestDTO instructionReq = new SFEInstructionDataRequestDTO();
         BeanUtils.copyProperties(req, instructionReq);
         instructionReq.setSubStepOrder(req.getStepOrderSub());
+        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
-       List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(), businessUnitList, req.getRouteCode(), req.getRouteNumber());
+       List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(),
+               req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(),
+               businessUnitList, req.getRouteCode(), req.getRouteNumber(), snSetup.getSubstPartNumber(),
+               snSetup.getSubstPartRev(), snSetup.getSubstWorkOrder());
        if(instructionList.isEmpty() || req.isManageByRoute()){
             instructionList = shopFloorDAO.getWorkinstructionListWithWoNA(req.getOperationCode(), 
                     req.getPartNumber(), req.getPartRevision(), 
@@ -6696,6 +6725,18 @@ public class ShopFloorService {
         List<SfeClockSubDTO> sfeMultipleOperationClockWarningData = sfeClockDAO.getSfeMultipleOperationClockWarningData(req.getLoginId(), req.getBusinessUnit(), req.getTransactType());
         response.setSfeClockData(sfeMultipleOperationClockWarningData);
         return response;
+    }
+
+    private List<Long> getAtSnListForConcatenatedInstruction(List<Long> attachmentGrpList, String businessUnit) throws SQLException {
+        AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO("SN", "A",
+                0L, businessUnit);
+        attachmentRequestDTO.setAttachmentGrpList(attachmentGrpList);
+        List<AttachmentResponseDTO> attResponse = attachmentsService.getAttachmentList(attachmentRequestDTO);
+        if (!isNull(attResponse) && !attResponse.isEmpty()) {
+            return attResponse.stream().map(AttachmentResponseDTO::getAtSn).collect(Collectors.toList());
+        } else {
+            return null;
+        }
     }
 }
 
