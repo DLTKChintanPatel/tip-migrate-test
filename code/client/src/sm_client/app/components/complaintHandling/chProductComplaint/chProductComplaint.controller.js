@@ -796,7 +796,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "bindValue":               "returnAuthNumber",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
@@ -1761,6 +1761,13 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 deferred.reject("chProductComplaint validation failed");
                 return;
             }
+            
+            if ( this.isRequired( "returnAuthNumber", this.chProductComplaint.product.returnAuthNumber, this.vari[0].ENTER_VALID_RMA_NUMBER ) ) {
+                // this.checkModifyChEvaluation();
+                deferred.reject( "chProductComplaint validation failed" );
+                return;
+            }
+
             if (this.isRequired("customerQarNumber", this.chProductComplaint.product.customerQarNumber, this.vari[0].ENTER_VALID_QAR_NUMBER)) {
                 deferred.reject("chProductComplaint validation failed");
                 return;
