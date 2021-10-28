@@ -1,4 +1,4 @@
-// LINT_TAG DC996B0B54B2ECB89EF5F820B186AC63DD8C9609AED609000A5ECB77C95FCB4E
+// LINT_TAG 8C06710313C9C9204325DE8ADBEB9C89161253FAE171BB52193A71044AE135C4
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -458,22 +458,10 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     this.warningMessage = data.data.message;
                     angular.element('#generalWorkSpecInstructionWarningModal').modal('show');
                 } else {
-                    let index = this.domain.workInstructions.specificInstructionList
-                        .findIndex(inst => inst.snSpecInstructionsPk == this.domain.workInstructions.specificInstructions.snSpecInstructionsPk);
-                    this.domain.workInstructions.specificInstructionList.splice(index, 1);
-                    if (this.domain.workInstructions.specificInstructionList.length > 0) {
-                        if (this.domain.workInstructions.specificInstructionsIndex > this.domain.workInstructions.specificInstructionList.length - 1) {
-                            this.domain.workInstructions.specificInstructionsIndex--;
-                            this.setSpecificInstruction(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex]);
-                        } else {
-                            this.setSpecificInstruction(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex]);
-                        }
-                    } else {
-                        //clear out specific instructions domain
-                        this.clearSpecificInstructionDomain();
-                    }
-                    this.updateWorkOrder();
-                    this.scope.$broadcast(this.BROADCAST_MESSAGES.SPECIFIC_INSTRUCTION_LIST_CHANGED);
+                    this.clearSpecificInstructionDomain();
+
+                    //After deleting wo specific instruction, non wo specific instructions should be fetched.
+                    this.getSpecificInstructionList(this.domain.workInstructions.selectedOperationStep);
                 }
             });
 

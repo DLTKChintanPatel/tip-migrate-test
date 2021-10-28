@@ -1,4 +1,4 @@
-// LINT_TAG 12D5BAA5DBDDD49A46888E2D1752890445C94010E2C6B205A811939D699D8417
+// LINT_TAG EF533167D167EA3901EAC8FD515F720BFAC3F92A4E7EBDD4183984BEEA7020A9
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -1965,8 +1965,13 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 inst.attachmentGrpViewable ? inst.attachmentGrpViewable : []);
             this.specificAttachSettings.attachmentGrpList = this.domain.workInstructions.specificInstructionList.flatMap(inst =>
                 inst.attachmentGrp ? inst.attachmentGrp : []);
-            this.domain.attachmentGrpList = this.specificAttachSettings.attachmentGrpList;
-            this.domain.visibleAttachmentGrpList = this.visibleAttachSettings.attachmentGrpList;
+            this.domain.attachmentGrpList = angular.copy(this.specificAttachSettings.attachmentGrpList);
+            this.domain.visibleAttachmentGrpList = angular.copy(this.visibleAttachSettings.attachmentGrpList);
+        } else {
+            this.domain.attachmentGrpList = null;
+            this.domain.visibleAttachmentGrpList = null;
+            this.visibleAttachSettings.attachmentGrpList = null;
+            this.specificAttachSettings.attachmentGrpList = null;
         }
 
         this.visibleAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0;
