@@ -1,4 +1,4 @@
-// LINT_TAG A74BEC9887B47968EF494ABE602729730084D7454AE2FB1225EAACB8B576FCEB
+// LINT_TAG 29A041DCEA03B1268124D11E3E37F7AC0A0890F6CC30019ABD2ED26FB3830A5F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2630,7 +2630,8 @@ public class NonconformanceService {
                         ncRecord.setNcDateCreat(request.getNcDateCreat());
                     } else {
                         Date now = dateUtils.getCurrentUTCDate();
-                        String buTimeZoneInfo = userInfo.getTimeZoneInfo().getTimeZone();
+                        String buTimeZoneInfo = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit())
+                                .getgBusinessUnitExt().getTimeZoneId();
                         now = dateUtils.convertToBuTimeZone(now, buTimeZoneInfo);
                         ncRecord.setNcDateCreat(DateUtils.truncate(now));
                     }
