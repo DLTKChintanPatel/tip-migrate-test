@@ -1,4 +1,4 @@
-// LINT_TAG FE338AA106BA50C4F97AA84ACE934B617C183D6395CFF12026DAE5C0731F7261
+// LINT_TAG CB1897A82B737A0EE8B036E4F822B855497733CFF5A4C4224FA244B64CE2FFFC
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dao;
 
@@ -33,13 +33,6 @@ public class TestInspectValidationDAO {
         sql.append("and (DESIGNATE = :refDesig) \n");
         sql.append("and (BUSINESS_UNIT = :businessUnit) \n");
         sql.append("and (DEFECTNUM <> '0') \n");
-        sql.append("UNION ALL \n");
-        sql.append("select count(*) as DEFECT_COUNT from STG_SN_TRANS_TMP \n");
-        sql.append("where (PART_NUMBER = :partNumber) \n");
-        sql.append("and (SERIALNUM = :serialnum) \n");
-        sql.append("and (DESIGNATE = :refDesig) \n");
-        sql.append("and (BUSINESS_UNIT = :businessUnit) \n");
-        sql.append("and (DEFECTNUM <> '0') \n");
         
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("partNumber", partNumber);
@@ -61,19 +54,6 @@ public class TestInspectValidationDAO {
         StringBuilder sql = new StringBuilder(256);
         
         sql.append("select count(*) as DEFECT_COUNT from SN_TRANS_HIST \n");
-        sql.append("where (PART_NUMBER = :partNumber) \n");
-        sql.append("and (SERIALNUM = :serialnum) \n");
-        sql.append("and (DESIGNATE = :refDesig) \n");
-        sql.append("and (BUSINESS_UNIT = :businessUnit) \n");
-        sql.append("and (DEFECTNUM <> '0') \n");
-        sql.append("and DEFECTNUM in ( \n");
-        sql.append("  select DEFECT_CODE from G_DEFECT_CODES \n");
-        sql.append("  where (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit)) \n");
-        sql.append("  and (USE_FOR_EXCESSIVE_DELIDDING = 'T') \n");
-        sql.append("  and (APPLIES_TO_SN = 'T') \n");
-        sql.append("  and (R_STATUS = 'A')) \n");
-        sql.append("UNION ALL \n");
-        sql.append("select count(*) as DEFECT_COUNT from STG_SN_TRANS_TMP \n");
         sql.append("where (PART_NUMBER = :partNumber) \n");
         sql.append("and (SERIALNUM = :serialnum) \n");
         sql.append("and (DESIGNATE = :refDesig) \n");
@@ -112,15 +92,6 @@ public class TestInspectValidationDAO {
         sql.append("and (DEFECTNUM <> '0') ");
         sql.append("and DEFECTNUM in (select DEFECT_CODE from G_DEFECT_CODES where (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit)) ");
         sql.append("and (USE_FOR_EXCESSIVE_REWORK = 'T') and (APPLIES_TO_SN = 'T') and (R_STATUS = 'A')) ");
-        sql.append("UNION ALL ");
-        sql.append("select count(*) as DEFECT_COUNT from STG_SN_TRANS_TMP ");
-        sql.append("where (PART_NUMBER = :partNumber) ");
-        sql.append("and (SERIALNUM = :serialNum) ");
-        sql.append("and (DESIGNATE = :refDesig) ");
-        sql.append("and (BUSINESS_UNIT = :businessUnit) ");
-        sql.append("and (DEFECTNUM <> '0') ");
-        sql.append("and DEFECTNUM in (select DEFECT_CODE from G_DEFECT_CODES where (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit)) ");
-        sql.append("and (USE_FOR_EXCESSIVE_REWORK = 'T') and (APPLIES_TO_SN = 'T') and (R_STATUS = 'A'))");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

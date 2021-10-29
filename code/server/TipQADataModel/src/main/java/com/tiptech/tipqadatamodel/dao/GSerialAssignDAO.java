@@ -1,4 +1,4 @@
-// LINT_TAG 5062F8EDA38CD05CDF17B07C964710700EA60FA7E8766BE58278A5507CD19C6D
+// LINT_TAG A05495583403D91C3F3741CAE046DC87BCABCF5DB8A1F49A57616D84F1C205E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,10 +107,6 @@ public class GSerialAssignDAO extends BaseDAO {
         sql.append( "   AND (G_SERIAL_ASSIGN.LAST_OPERATION <> ' UNASSIGN')\n" );
         sql.append( "   AND (G_SERIAL_ASSIGN.LAST_OPERATION <> 'UNASSIGN')\n" );
         sql.append( "   AND (G_SERIAL_ASSIGN.BUSINESS_UNIT = :businessUnit)\n" );
-        sql.append( "   AND (G_SERIAL_ASSIGN.SERIALNUM NOT IN\n" );
-        sql.append( "                (SELECT SERIALNUM\n" );
-        sql.append( "                 FROM STG_SN_TRANS_TMP \n" );
-        sql.append( "                 WHERE (OPERATION LIKE '%UNASSIGN') AND (BUSINESS_UNIT = :businessUnit))) \n" );
         sql.append( " ORDER BY SERIALNUM");
 
         logger.debug( sql.toString() );
@@ -171,48 +167,6 @@ public class GSerialAssignDAO extends BaseDAO {
         sql.append( "   AND (G_SERIAL_ASSIGN.LAST_OPERATION <> ' UNASSIGN')\n" );
         sql.append( "   AND (G_SERIAL_ASSIGN.LAST_OPERATION <> 'UNASSIGN')\n" );
         sql.append( "   AND (G_SERIAL_ASSIGN.BUSINESS_UNIT = :businessUnit)\n" );
-        sql.append( "   AND (G_SERIAL_ASSIGN.SERIALNUM NOT IN\n" );
-        sql.append( "                (SELECT SERIALNUM\n" );
-        sql.append( "                 FROM STG_SN_TRANS_TMP\n" );
-        sql.append( "                 WHERE (OPERATION LIKE '%UNASSIGN') AND (BUSINESS_UNIT = :businessUnit)))\n" );
-        sql.append( " UNION\n" );
-        sql.append( " SELECT STG_SN_TRANS_TMP.SERIALNUM,\n" );
-        sql.append( "       STG_SN_TRANS_TMP.PART_NUMBER,\n" );
-        sql.append( "       STG_SN_TRANS_TMP.BUSINESS_UNIT,\n" );
-        sql.append( "       STG_SN_TRANS_TMP.STORED_UID,\n" );
-        sql.append( "       STG_SN_TRANS_TMP.RAW_UID,\n" );
-        sql.append( "       STG_SN_TRANS_TMP.OPERATOR,\n" );
-        sql.append( "       STG_SN_TRANS_TMP.OPDATETIME,\n" );
-        sql.append( "       STG_SN_TRANS_TMP.WORK_ORDER,\n" );
-        sql.append( "       STG_SN_TRANS_TMP.CONCATENATED_UID,\n" );
-        sql.append( "       STG_SN_TRANS_TMP.LABEL_PRINTED,\n" );
-        sql.append( "       STG_SN_TRANS_TMP.CUST_SERIAL_NUMBER,\n" );
-        sql.append( "       STG_SN_TRANS_TMP.PROJECT,\n" );
-        sql.append( "       STG_SN_TRANS_TMP.CONTRACT,\n" );
-        sql.append( "       STG_SN_TRANS_TMP.CONTRACT_LINE,\n" );
-        sql.append( "       STG_SN_TRANS_TMP.ASSET_ID,\n" );
-        sql.append( "       STG_SN_TRANS_TMP.CUSTOMER_NUMBER,\n" );
-        sql.append( "       STG_SN_TRANS_TMP.LOCATE_CODE,\n " );
-        sql.append( "       (SELECT CASE WHEN COUNT (*) = 0 THEN 'F'\n" );
-        sql.append( "             ELSE 'T'\n" );
-        sql.append( "             END\n" );
-        sql.append( "          FROM SN_UPPER_LEVEL\n" );
-        sql.append( "         WHERE     (UL_PART_NUMBER = STG_SN_TRANS_TMP.PART_NUMBER)\n" );
-        sql.append( "               AND (UL_SERIAL_NUMBER = STG_SN_TRANS_TMP.SERIALNUM)\n" );
-        sql.append( "               AND (BUSINESS_UNIT = STG_SN_TRANS_TMP.BUSINESS_UNIT)\n" );
-        sql.append( "               AND (R_STATUS = 'A')) AS CONFIG_CREATED,\n" );
-        sql.append( "       G_ITEM_MASTER.ITEM_TYPE,\n" );
-        sql.append( "       G_ITEM_MASTER.PART_DESC\n" );
-        sql.append( "FROM STG_SN_TRANS_TMP  STG_SN_TRANS_TMP\n" );
-        sql.append( "LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER \n" );
-        sql.append( "           ON     (STG_SN_TRANS_TMP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n" );
-        sql.append( "              AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))\n" );
-        sql.append( "WHERE (STG_SN_TRANS_TMP.WORK_ORDER = :workOrder )\n" );
-        sql.append( "  AND (STG_SN_TRANS_TMP.OPERATION <> 'UNASSIGN')\n" );
-        sql.append( "  AND (STG_SN_TRANS_TMP.OPERATION <> ' UNASSIGN')\n" );
-        sql.append( "  AND (STG_SN_TRANS_TMP.BUSINESS_UNIT = :businessUnit)\n" );
-        sql.append( "  AND (   (STG_SN_TRANS_TMP.SERIALNUM IS NOT NULL)\n" );
-        sql.append( "       OR (STG_SN_TRANS_TMP.SERIALNUM <> ''))\n" );
         sql.append( " ORDER BY SERIALNUM");
 
         logger.debug( sql.toString() );

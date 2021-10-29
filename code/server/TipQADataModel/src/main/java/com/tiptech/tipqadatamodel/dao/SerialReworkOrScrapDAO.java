@@ -1,7 +1,6 @@
-// LINT_TAG D22D4D2261485F724BBD2DDFE46B7E0AA2C88C9643FAC4635DEF3CE17FBE0FA3
+// LINT_TAG 65C9C6F1A182E2DC2FDE2E143B832F66E4FC539C5AF03F22E8603A4747D1729B
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.StgSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import java.util.List;
@@ -39,54 +38,25 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
         if (null != snTransHistList && snTransHistList.size() > 0) {
             return true;
         } else {
-            cr = session.createCriteria(StgSnTransTmp.class);
-            cr.add(Restrictions.eq("operation", operationCode));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            cr.add(Restrictions.eq("partNumber", partNumber));
-            cr.add(Restrictions.eq("serialnum", serialnum));
-            if(stepOrder != null){
-                cr.add(Restrictions.eq("stepOrder", stepOrder));
-            }else{
-                cr.add(Restrictions.isNull("stepOrder"));
-            }           
-            if(stepOrderSub != null){
-                cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
-            }else{
-                cr.add(Restrictions.isNull("stepOrderSub"));
-            }            
-            List<StgSnTransTmp> snTransTmpList  = cr.list();
-            return null != snTransTmpList && snTransTmpList.size() > 0;
+            return false;
         }
     }
     
     public Boolean getSerialIsScrapped(String dfltScrapOpCode, String businessUnit, String partNumber, String serialNum, String snUniqueOrSnPn){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgSnTransTmp.class);
-        cr.add(Restrictions.eq("operation", dfltScrapOpCode));
+        Criteria cr = session.createCriteria(SnTransCurr.class);
+        cr.add(Restrictions.eq("lastOperation", dfltScrapOpCode));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if ("P".equals(snUniqueOrSnPn)) {
-                        cr.add(Restrictions.eq("partNumber", partNumber));
-        };
         cr.add(Restrictions.eq("serialnum", serialNum));
-        List<StgSnTransTmp> snTransTmpList  = cr.list();
-
-        if (null != snTransTmpList && snTransTmpList.size() > 0) {
+        if ("P".equals(snUniqueOrSnPn)) {
+          cr.add(Restrictions.eq("partNumber", partNumber));
+        };
+        List<SnTransCurr> snTransCurrList = cr.list();               
+        if (null != snTransCurrList && snTransCurrList.size() > 0) {
             return true;
         } else {
-            cr = session.createCriteria(SnTransCurr.class);
-            cr.add(Restrictions.eq("lastOperation", dfltScrapOpCode));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            cr.add(Restrictions.eq("serialnum", serialNum));
-            if ("P".equals(snUniqueOrSnPn)) {
-              cr.add(Restrictions.eq("partNumber", partNumber));
-            };
-            List<SnTransCurr> snTransCurrList = cr.list();               
-            if (null != snTransCurrList && snTransCurrList.size() > 0) {
-                return true;
-            } else {
-                return ncHasScrappedDisposition(businessUnit, partNumber, serialNum, snUniqueOrSnPn);
-           }
-        }
+            return ncHasScrappedDisposition(businessUnit, partNumber, serialNum, snUniqueOrSnPn);
+       }
     }
     
     public Boolean ncHasScrappedDisposition(String businessUnit, String partNumber, String serialnum, String snUniqueOrSnPn){
