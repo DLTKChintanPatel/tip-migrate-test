@@ -1,4 +1,4 @@
-// LINT_TAG 37BBEE250E8650F076524C54148FBAE81595C74D180C83DD35E492C00E05603F
+// LINT_TAG 76368C5C199880956E9151B0AF304309DFB52DE8221A7E95DE4DD3EA1530D3E2
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -522,7 +522,7 @@ public class ChangeManagementController {
     }
 
     @RequestMapping(value = "cm/getChangeInfoForReport", method = RequestMethod.PUT)
-    public CmChangeInfoForReportResponseDTO getClassificationInfoForReport(@RequestBody BaseRequestDTO request) {
+    public CmChangeInfoForReportResponseDTO getCmChangeInfoForReport(@RequestBody BaseRequestDTO request) {
         CmChangeInfoForReportResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
@@ -543,11 +543,11 @@ public class ChangeManagementController {
         HttpHeaders headers = new HttpHeaders();
         byte[] contents = null;
         try {
-            ReportResponseDTO attachment = changeManagementService.getCmTrackingReport(req);
-            contents = attachment.getAttachment();
+            ReportResponseDTO reportResponse = changeManagementService.getCmTrackingReport(req);
+            contents = reportResponse.getAttachment();
 
             headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
+            String filename = reportResponse.getFilename();
             ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
             headers.setContentDisposition(contentDisposition);
             headers.add("Access-Control-Expose-Headers", "Content-Disposition");
