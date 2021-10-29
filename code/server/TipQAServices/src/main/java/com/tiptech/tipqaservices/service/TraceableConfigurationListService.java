@@ -1,4 +1,4 @@
-// LINT_TAG 13C39F261AE4F36535FEB69B2A06DB556ADF6465B27AC22A7BDA11941E076F86
+// LINT_TAG CDDD010ADAB8E8AABD9E4986BEE924D5AD1B4B83515B1D77B067AC3AFFE6C928
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SnEventDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
@@ -49,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
+import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryExtraDTO;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
@@ -110,6 +112,8 @@ import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetUpperLevelForUpdateFromNcRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
+import com.tiptech.tipqaservices.dto.LogEventSummaryDataRequestDTO;
+import com.tiptech.tipqaservices.dto.LogEventSummaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -392,6 +396,12 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    private SnEventDAO snEventDAO;
+
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -1636,6 +1646,33 @@ public class TraceableConfigurationListService {
                 parentTree.setTraceByReceiverNumber(ulItemMaster.getTraceByReceiverNumber());
                 if(ext != null) {
                     parentTree.setTraceByInventoryItemNumber(ext.getTraceByInventoryItemNumber());
+                }
+            }
+        }
+        Map<String, List<String>> businessUnitLists = new HashMap<>();
+        for(TraceableIndenturedTreeView view : tempTree) {
+            if (!isNullorEmpty(view.getPartNumber()) && !isNullorEmpty(view.getSerialNumber())) {
+                List<String> businessUnitList;
+                if (businessUnitLists.containsKey(view.getBusinessUnit())) {
+                    businessUnitList = businessUnitLists.get(view.getBusinessUnit());
+                } else {
+                    businessUnitList = businessUnitDAO.getBusinessUnitList(view.getBusinessUnit());
+                    businessUnitLists.put(view.getBusinessUnit(), businessUnitList);
+                }
+                List<SnLogEventSummaryExtraDTO> summaries = snEventDAO.getLogEventSummaryFull(
+                        view.getPartNumber(), view.getSerialNumber(), view.getBusinessUnit(), businessUnitList, "A");
+                if(!summaries.isEmpty()) {
+                    copyProperties(summaries.get(0), view,
+                            new String[]{ "partNumber", "serialNumber", "businessUnit", "RStatus", "whoModified", "dateModified",
+                                            "revision", "partDesc", "traceBySerialNumber", "partPlanner", "commRefNum", "prodGroup" });
+                    LogEventSummaryDataRequestDTO logEventSummaryDataRequest = new LogEventSummaryDataRequestDTO();
+                    logEventSummaryDataRequest.setPartNumber(view.getPartNumber());
+                    logEventSummaryDataRequest.setSerialNumber(view.getSerialNumber());
+                    logEventSummaryDataRequest.setBusinessUnit(view.getBusinessUnit());
+                    LogEventSummaryDataResponseDTO logEventSummaryDataResponse =
+                            commonCodeMaintService.getLogEventSummaryData(logEventSummaryDataRequest);
+                    view.setCustomDataSegments(logEventSummaryDataResponse.getCustomDataSegments());
+                    view.setgUiElementsList(logEventSummaryDataResponse.getgUiElementsList());
                 }
             }
         }

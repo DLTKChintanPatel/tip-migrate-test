@@ -1,4 +1,4 @@
-// LINT_TAG B47AD9753C8AE2AAADA7DC229AFB6C34A11B6DF8CC7B0CE2ACC1D4FB0A9D4B3C
+// LINT_TAG 214782D0BFB84495583E35A5D199F99E6DDB110267BF0CCA3175F35F09BD1B60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.dao.InterfaceTipQaToOracleDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
@@ -305,7 +306,6 @@ import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
-import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -774,6 +774,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private AccessControlService accessControlService;
+
+    @Autowired
+    private NonconformanceDAO nonconformanceDAO;
 
     private Map<Class, Map<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
@@ -9601,12 +9604,12 @@ stgSpecificCriteria.getSiteCode() : null,
     }
 
     private void insertNclineC(String businessUnit, long ncsn, List<NclineC> nclineCList) throws Exception {
-        NclineCListDTO ncLineCReqDTO = new NclineCListDTO();
-        ncLineCReqDTO.setBusinessUnit(businessUnit);
-        ncLineCReqDTO.setNcsn(ncsn);
-        ncLineCReqDTO.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-        ncLineCReqDTO.setNcLineCList(nclineCList);
-        nonconformanceService.saveCaCoForNc(ncLineCReqDTO);
+        for (NclineC nclineC : nclineCList) {
+            nclineC.setBusinessUnit(businessUnit);
+            nclineC.setNcsn(ncsn);
+            nclineC.setLoginid(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+            nonconformanceDAO.saveNcLineCaCo(nclineC);
+        }
     }
 
     private void insertNclineD(String businessUnit, long ncsn, List<NclineD> nclineDList) throws Exception {

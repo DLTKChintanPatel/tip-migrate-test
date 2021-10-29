@@ -1,4 +1,4 @@
-// LINT_TAG E36B1A5257665C79E98427A5959C13461A87E2C916D1C03E34A900A9CE977D36
+// LINT_TAG 59795F9258337CB4F0F56D1DB43E5EEA8DCFA601F89FA210624D192A3825C8DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,8 +17,9 @@ public class LogEventSummaryUpdateRequestDTO extends BaseRequestDTO{
     private String serialNumber;
     private Long intervalItemHours;
     private String incrIntervalItemUse;
-    private String resetIntervalHours;
-    private String resetIntervalUse;
+    private String resetIntervalItems;
+    private String resetIntItemHours;
+    private String resetIntItemUse;
 
     public String getPartNumber() {
         return partNumber;
@@ -52,19 +53,27 @@ public class LogEventSummaryUpdateRequestDTO extends BaseRequestDTO{
         this.incrIntervalItemUse = incrIntervalItemUse;
     }
 
-    public String getResetIntervalHours() {
-        return resetIntervalHours;
+    public String getResetIntervalItems() {
+        return resetIntervalItems;
     }
 
-    public void setResetIntervalHours(String resetIntervalHours) {
-        this.resetIntervalHours = resetIntervalHours;
+    public void setResetIntervalItems(String resetIntervalItems) {
+        this.resetIntervalItems = resetIntervalItems;
     }
 
-    public String getResetIntervalUse() {
-        return resetIntervalUse;
+    public String getResetIntItemHours() {
+        return resetIntItemHours;
     }
 
-    public void setResetIntervalUse(String resetIntervalUse) {
-        this.resetIntervalUse = resetIntervalUse;
+    public void setResetIntItemHours(String resetIntItemHours) {
+        this.resetIntItemHours = resetIntItemHours;
+    }
+
+    public String getResetIntItemUse() {
+        return resetIntItemUse;
+    }
+
+    public void setResetIntItemUse(String resetIntItemUse) {
+        this.resetIntItemUse = resetIntItemUse;
     }
 }
