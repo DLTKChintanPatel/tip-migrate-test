@@ -1,4 +1,4 @@
-// LINT_TAG 2A3E5F52B54E6B168AABBE4AB06D5AC05A4E34468A75DD0A7280F82894A2889C
+// LINT_TAG FEF9AF05761617D6922314A9D21FA392EE3520B6C2F20096EF65A7A2EBDF2509
 'use strict';
 
 class rskApprovalsService {
@@ -26,8 +26,8 @@ class rskApprovalsService {
         return this.dataService.updateRskApprovalCommentsAndAttach(params).then(result => result.data);
     }
 
-    saveApprovalList(params) {
-        return this.dataService.saveApprovalList(params).then(result => result.data);
+    saveRskApprovalList(params) {
+        return this.dataService.saveRskApprovalList(params).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang, $scope, $compile) {

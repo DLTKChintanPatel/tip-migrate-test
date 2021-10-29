@@ -1,4 +1,4 @@
-// LINT_TAG AE99C11582B3AEEEAC472E080D7F5E4AA61D3D7B58DF5B2624C128A226F75329
+// LINT_TAG ECC9D0C6A9A8A8437885D26A6EDC534FFC9E528C374D922C64F7EE1B0F193DCC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -710,6 +710,8 @@ class ReassigneeFindFormController {
                         parentScope.createFmeApprovalGroup(this.newWhoResp);
                     } else if (fromModuleScreen == "CM_APPROVAL") {
                         parentScope.createCmApprovalGroup(this.newWhoResp);
+                    } else if (fromModuleScreen == "RSK_APPROVAL") {
+                        parentScope.createRskApprovalGroup(this.newWhoResp);
                     }
                 } else if (fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == 'ESC_LIMIT_EXC_CONTACT' || fromModuleScreen == "LOGIN_ID" || fromModuleScreen == "DM_TYPE_APPR" || fromModuleScreen == "PLANNING_APPROVAL_TYPE" || fromModuleScreen == "DM_RELEASE") {
                     angular.element('#findAssigneeModel').modal('hide');
