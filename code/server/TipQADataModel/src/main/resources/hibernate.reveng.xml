@@ -215,6 +215,7 @@
   <table-filter match-name="G_HOST_VENDOR_PNCERT"/>
   <table-filter match-name="SN_MEMO_TEXT"/>
   <table-filter match-name="SPC_MEMO_TEXT"/>
+  <table-filter match-name="INT_SN_TRANS_TMP"/>
   <table-filter match-name="G_MODEL_TO_LOGINID_REL"/>
   <table-filter match-name="IP_GRP_TO_ATTACH"/>
   <table-filter match-name="RI_TIME"/>
@@ -590,5 +591,4 @@
   <table-filter match-name="G_VENDOR_SUBTIERS"/>
   <table-filter match-name="NCHOLDREL"/>
   <table-filter match-name="RI_SAMP_LEVEL_HIST"/>
-  <table-filter match-name="STG_SN_TRANS_TMP"/>
 </hibernate-reverse-engineering>
