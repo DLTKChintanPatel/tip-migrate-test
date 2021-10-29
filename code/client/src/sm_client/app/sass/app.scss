@@ -5151,6 +5151,10 @@ a.title, a > span.title {
   max-width: calc(100% - 33px - 4px); /* 33px is for checkbox and 4px is for spaces*/
 }
 
+.tipui-checkbox-label-required {
+  max-width: calc(100% - 33px - 4px - 14px); /* 33px is for checkbox and 4px is for spaces and 14px for asterisk(*) */
+}
+
 .tipui-label {
   word-wrap: break-word;
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C73802926B1812E5835E940125A67E1CFA2D3BA250EF6C1712E40E3FD91089B4
+// LINT_TAG 4D35FB8715AC800C191DD3B98824EF92EEAF20CCDDF34A5A1DB2594C7BB4018
 'use strict';
 import ChTypeController from './chType.controller';
 import LocalizationService from "../../../../../common/localizationService/localizationService";
@@ -13,7 +13,7 @@ class ChTypeStateController extends ChTypeController {
 
     activate() {
         super.activate();
-        if (!this.$state || !this.$state.current.name.includes('app.catype.catypeuiconfig')) {
+        if (!this.$state || !this.$state.current.name.includes('app.chtype.chtypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService(this.dataService, this.timeout);
             this.domain.localizationService.initialize(true);
         }
