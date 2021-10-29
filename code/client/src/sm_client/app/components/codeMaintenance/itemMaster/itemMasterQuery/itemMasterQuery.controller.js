@@ -1,4 +1,4 @@
-// LINT_TAG C859C9C812130C50A8660D218120C5AD817BA9824058A8767B60AD73D2A1C6F2
+// LINT_TAG 5380FE56E659114EC8834C0F8D6398E8C5756C37FF0A7C408108C3C2F7376BA1
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -16,7 +16,7 @@ import lodash from 'lodash';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterQueryController extends ItemMasterController {
-    constructor(itemMasterQueryService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, itemmasteruiconfigdomain, messageDialogBoxService) {
+    constructor(itemMasterQueryService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, itemmasteruiconfigdomain, acsecuritygroupdomain, messageDialogBoxService) {
         super('itemMasterQuery', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
@@ -34,7 +34,7 @@ class ItemMasterQueryController extends ItemMasterController {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
-            this.parentScopeDomain = this.parentScope.acsecuritygroupdomain;
+            this.acsecuritygroupdomain = acsecuritygroupdomain;
             this.updateUiConfigFromUiConfig();
             this.setLanguageFromUiConfiguration();
         }
@@ -134,7 +134,7 @@ class ItemMasterQueryController extends ItemMasterController {
     }
 
     setLanguageFromUiConfiguration() {
-        const lang = lodash.get(this, "parentScopeDomain.localizationService.modifiedLang", null);
+        const lang = lodash.get(this, "acsecuritygroupdomain.localizationService.modifiedLang", null);
         if (lang) {
             this.vari = [ lang ];
         }
@@ -3394,7 +3394,7 @@ class ItemMasterQueryController extends ItemMasterController {
         ];
         // this.setDefaultWidths();
 
-        if (this.isFromUIConfig && this.parentScopeDomain) {
+        if (this.isFromUIConfig && this.acsecuritygroupdomain) {
             [ ...this.generalView,
                 ...this.durationView,
                 ...this.temperatureControlView,
@@ -3410,7 +3410,7 @@ class ItemMasterQueryController extends ItemMasterController {
             ]
                 .forEach(element => {
                     if (element) {
-                        element.localizationServiceName = "parentScopeDomain.localizationService";
+                        element.localizationServiceName = "acsecuritygroupdomain.localizationService";
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
@@ -3618,7 +3618,7 @@ class ItemMasterQueryController extends ItemMasterController {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (this.isFromUIConfig && (this.itemmasteruiconfigdomain.uiConfigEdited || this.parentScope.isLanguageEdited())) {
+                if (this.isFromUIConfig && (this.itemmasteruiconfigdomain.uiConfigEdited || this.acsecuritygroupdomain.isLanguageEdited())) {
                     event.preventDefault();
                     this.messageDialogBoxService.show(this.vari[0].SAVE_DATA_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }

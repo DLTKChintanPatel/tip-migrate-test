@@ -1,4 +1,4 @@
-// LINT_TAG BE3BD900CED283C84D7B7E8C437084A0D8661F077AF78C2C5BDB80A4A46E680A
+// LINT_TAG 8DEC02604C07139EB77BF5901ACF43ADAA27A2603EA3DF2D2F6D9252A3C474B3
 'use strict';
 const AP = new WeakMap();
 class acSecurityGroupDomain {
@@ -41,6 +41,10 @@ class acSecurityGroupDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentSelectedRecord = {};
+    }
+
+    isLanguageEdited() {
+        return this.localizationService.edited;
     }
 
     dumpToLog () {

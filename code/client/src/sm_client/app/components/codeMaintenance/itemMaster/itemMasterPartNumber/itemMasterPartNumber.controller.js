@@ -1,4 +1,4 @@
-// LINT_TAG F0321C724CA27F135AC4B3CD1E951D9C10384B38E9C02E96ED65514219AAAB2F
+// LINT_TAG E51505BF2D7CD759DB11C4D0C7872366AC04D509DFCE0331E2A3F43062F0E03E
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -18,7 +18,7 @@ import { openDataSegmentFindForm } from '../../../common/dataSegmentFindForm/dat
 import lodash from 'lodash';
 
 class ItemMasterPartNumber extends ItemMasterController {
-    constructor(itemMasterPartNumberService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, itemmasteruiconfigdomain, messageDialogBoxService) {
+    constructor(itemMasterPartNumberService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, itemmasteruiconfigdomain, acsecuritygroupdomain, messageDialogBoxService) {
         super('itemMasterPartNumber', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
@@ -47,7 +47,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
-            this.parentScopeDomain = this.parentScope.acsecuritygroupdomain;
+            this.acsecuritygroupdomain = acsecuritygroupdomain;
             this.updateUiConfigFromUiConfig();
             this.setLanguageFromUiConfiguration();
         }
@@ -183,7 +183,7 @@ class ItemMasterPartNumber extends ItemMasterController {
     }
 
     setLanguageFromUiConfiguration() {
-        const lang = lodash.get(this, "parentScopeDomain.localizationService.modifiedLang", null);
+        const lang = lodash.get(this, "acsecuritygroupdomain.localizationService.modifiedLang", null);
         if (lang) {
             this.vari = [ lang ];
         }
@@ -2629,7 +2629,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         ];
         // this.setDefaultWidths();
 
-        if (this.isFromUIConfig && this.parentScopeDomain) {
+        if (this.isFromUIConfig && this.acsecuritygroupdomain) {
             [ ...this.generalView,
                 ...this.durationView,
                 ...this.temperatureControlView,
@@ -2640,7 +2640,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             ]
                 .forEach(element => {
                     if (element) {
-                        element.localizationServiceName = "parentScopeDomain.localizationService";
+                        element.localizationServiceName = "acsecuritygroupdomain.localizationService";
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
@@ -2837,7 +2837,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord || (this.isFromUIConfig && (this.itemmasteruiconfigdomain.uiConfigEdited || this.parentScope.isLanguageEdited()))) {
+                if (this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord || (this.isFromUIConfig && (this.itemmasteruiconfigdomain.uiConfigEdited || this.acsecuritygroupdomain.isLanguageEdited()))) {
                     event.preventDefault();
                     this.messageDialogBoxService.show(this.vari[0].SAVE_DATA_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (!this.isFromUIConfig) {
