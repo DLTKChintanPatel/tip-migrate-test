@@ -1,9 +1,9 @@
-// LINT_TAG 303374CF6FC53D273278559539040873D504B4AFEBDCDBFFB76959F816F5F272
+// LINT_TAG CA0806225BF9E424AFFD356E15F97DF480A5098F396CC0C0741E7F17D909E738
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import NonconformanceController from '../nonconformance.controller';
-import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
+import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, updateGridColumns } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
@@ -186,6 +186,8 @@ class ncDiscrepancyController extends NonconformanceController {
         if (lang) {
             this.vari = [ lang ];
         }
+
+        updateGridColumns(this.serialAssignGridContainer, this.ncDiscrepancyService.getSerialAssignGridColumns(this.vari[0]), this.timeout);
     }
 
     loadData ( self ) {

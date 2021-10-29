@@ -1,9 +1,9 @@
-// LINT_TAG 15EEE32E59FE34DAFD10190823AC7ABAB5845AB4BC333A7DA1CAEC2282C7861F
+// LINT_TAG 812EA1FD138F71FD2FFFCAE3169FF3D5F5032D05E09281600E46BDB4B30BA91F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import NonconformanceController from '../nonconformance.controller';
-import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, gridGetSelectedRowsDataAll, updateGridColumns } from '../../grid/grid.controller';
 import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransferObject/NonconformanceGetRequestDto';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto';
 import NcDispositionManagerSaveRequestDto from '../../../common/dataservice/dataTransferObject/ncDispositionManagerSaveRequestDto';
@@ -208,6 +208,8 @@ class ncDispositionController extends NonconformanceController {
         if (lang) {
             this.vari = [ lang ];
         }
+
+        updateGridColumns(this.serialAssignGridContainer, this.ncDispositionService.getSerialAssignGridColumns(this.vari[0]), this.timeout);
     }
 
     updateProcessEnabled () {

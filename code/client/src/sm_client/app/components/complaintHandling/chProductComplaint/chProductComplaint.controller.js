@@ -1,9 +1,9 @@
-// LINT_TAG 12E0A15EFB628BEA9334C19CB41EDC2BB3FE6C8D77FA066F6C1A59E1E65A84C0
+// LINT_TAG 8A44A0DAEEED2520A680C78EBE1BBF1F7FEE2D14D2162C7E402AFA963C366B4
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, updateGridColumns } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
@@ -189,6 +189,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
         if (lang) {
             this.vari = [ lang ];
         }
+
+        updateGridColumns(this.serialAssignGridContainer, this.chProductComplaintService.getSerialAssignGridColumns(this.vari[0]), this.timeout);
     }
 
     loadData ( self ) {

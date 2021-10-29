@@ -1,9 +1,9 @@
-// LINT_TAG 6B0442E7CFDE1F51ABA90EADE198438D23E2353D5C72FE27419F05584849B1C0
+// LINT_TAG CCCA338B910B6AC55E5679870ED5AEB72F3D0C95098EFA7437C5D2121058B341
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, updateGridColumns } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
@@ -183,6 +183,8 @@ class ChEvaluationController extends ComplaintHandlingController {
         if (lang) {
             this.vari = [ lang ];
         }
+
+        updateGridColumns(this.serialAssignGridContainer, this.chEvaluationService.getSerialAssignGridColumns(this.vari[0]), this.timeout);
     }
 
     loadData ( self ) {

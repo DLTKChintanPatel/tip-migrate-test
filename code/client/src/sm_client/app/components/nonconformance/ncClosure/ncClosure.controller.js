@@ -1,9 +1,9 @@
-// LINT_TAG AC5D647919A1A023EB06C30F18574E409E966C142D50EACFF6973E7B441FBBB8
+// LINT_TAG 914DAC0766EB69D8BD1FFDF5F0F43AF81A9AD94173472C4AD57D3FADE23B7C23
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import NonconformanceController from '../nonconformance.controller';
-import GridController from '../../grid/grid.controller';
+import GridController, { updateGridColumns } from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
@@ -137,6 +137,8 @@ class ncClosureController extends NonconformanceController {
         if (lang) {
             this.vari = [ lang ];
         }
+
+        updateGridColumns(this.serialAssignGridContainer, this.ncClosureService.getSerialAssignGridColumns(this.vari[0]), this.timeout);
     }
 
     loadData ( self ) {
