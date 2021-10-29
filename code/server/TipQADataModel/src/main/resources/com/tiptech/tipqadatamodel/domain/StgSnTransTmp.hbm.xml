@@ -506,7 +506,7 @@
       </column>
     </property>
     <property name="hostMrpType" type="string">
-      <column length="12" name="HOST_MRP_TYPE">
+      <column length="12" name="HOST_MRP_TYPE" not-null="true" default="'TIPQA'">
         <comment>Host MRP Type. This contains the name of the MRP system related for the current record.</comment>
       </column>
     </property>
@@ -514,7 +514,7 @@
       <column length="10" name="HOST_ORGANIZATION"/>
     </property>
     <property name="hostLastImportDate" type="timestamp">
-      <column length="7" name="HOST_LAST_IMPORT_DATE">
+      <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true">
         <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
       </column>
     </property>
@@ -580,7 +580,7 @@
 
   <database-object>
     <create>
-      CREATE SEQUENCE  "STG_SN_TRANS_TMP_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+      CREATE SEQUENCE  "STG_SN_TRANS_TMP_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
