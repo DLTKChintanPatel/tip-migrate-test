@@ -1,4 +1,4 @@
-// LINT_TAG 9ADA3DADD524BBC51864932A1F97D149E3EA2300251E92C31A9FCB1B357E6C85
+// LINT_TAG 5016C7E3683F4E1A269246DF85221FA904F1C42483A40A766EB311CD189959BF
 'use strict';
 import $log from 'hlog';
 import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller';
@@ -90,6 +90,8 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
                 } else {
                     self.disableDeleteButton = false;
                 }
+            } else {
+                self.disableDeleteButton = true;
             }
         };
 
@@ -230,7 +232,7 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
                                 "programCode":      self.domain.currentSelectedProgramCodeRecord.programCode,
                                 "loginid":          element.loginId,
                                 "origBusinessUnit": element.businessUnit,
-                                "businessUnit":     element.businessUnit
+                                "businessUnit":     self.userData.businessUnit
                             };
                             relationList.push(relationRecord);
                         }
@@ -248,6 +250,7 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
                 this.selectedRelation.firstname = selectedRows[0].firstName;
                 this.selectedRelation.lastname = selectedRows[0].lastName;
                 this.selectedRelation.origBusinessUnit = selectedRows[0].businessUnit;
+                this.selectedRelation.businessUnit = this.userData.businessUnit;
                 this.domain.relationDataEdited = true;
             }
         }
