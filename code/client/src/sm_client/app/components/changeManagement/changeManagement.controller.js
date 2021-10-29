@@ -1,4 +1,4 @@
-// LINT_TAG A5543163D7A20E9C25BDCC2B7EBE7D9DCD4AF5C7D808167A2A66370487624711
+// LINT_TAG FE2F73D570F4374597098696FB5135152E8C4F17D8A47F86E9DFA30C56F77AA2
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1834,7 +1834,6 @@ class ChangeManagementController extends ComponentController {
     }
 
     cmReportOptionChanged() {
-        console.log("ReportOptionChanged");
         this.reportTypeList = [];
         if (this.processReport.reportOption == "listOfAllCm") {
             this.reportTypeDisable = true;
@@ -1855,7 +1854,6 @@ class ChangeManagementController extends ComponentController {
                     "businessUnit": this.userData.businessUnit
                 };
                 this.changeManagementService.getCmTypeToRptTypeRelList(params).then(data => {
-                    console.log(data);
                     if (data.message) {
                         this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -1927,7 +1925,6 @@ class ChangeManagementController extends ComponentController {
                 "businessUnit": this.userData.businessUnit
             };
             this.changeManagementService.getCmProcessReportTypeList(params).then(data => {
-                console.log(data);
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     deferred.reject();

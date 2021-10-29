@@ -1,4 +1,4 @@
-// LINT_TAG 2B1C5B346B796DF1482C10AF2EA251BE1D17413A71482B37CBA2431788C7F6A9
+// LINT_TAG EA14CEBFF4EF43A74E75A3CED39FB7FEEFA4FEE40293E096B033B3D81EDD85A7
 'use strict';
 import $log from 'hlog';
 import ComponentsController from '../components.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 import { openNewLogEvent, openViewLogEvent, saveLogEvent, cancelLogEvent } from './logEventsViewEvent/logEventsViewEvent.controller';
 
 class LogEventsController extends ComponentsController {
-    constructor(logEventsService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
+    constructor(logEventsService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
         super('logEvents', dataService, $state, $q, $scope, logeventsdomain);
         this.domain = logeventsdomain;
         this.Scope = $scope.vm;
@@ -58,14 +58,17 @@ class LogEventsController extends ComponentsController {
         super.activate();
 
         let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
+        $scope.$on('UPDATE_LANG', (event, arg) => {
+            this.vari = this.dataService.returnLanguage();
         });
         $scope.$on('UPDATE_HEADER', (event, args) => {
             this.updateHeader();
         });
         $scope.$on('OPEN_VIEW_EVENT', (event, arg) => {
             this.openViewLogEvent(arg);
+        });
+        $scope.$on('REQUEST_RELOAD_EVENT_HISTORY', (event, arg) => {
+            this.loadLogEventSummaries();
         });
         $scope.$on('tip:logout', (event) => {
             $log.info("OperationController tip:logout");
@@ -87,6 +90,31 @@ class LogEventsController extends ComponentsController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+    }
+
+    loadLogEventSummaries () {
+        let snLogEventSummaryPk = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.snLogEventSummaryPk : null;
+        let params = {
+            "partNumber":    this.domain.queryData.partNumber,
+            "serialNumber":  this.domain.queryData.serialNumber,
+            "workOrder":     this.domain.queryData.workOrder,
+            "eventType":     this.domain.queryData.eventType,
+            "segment":       this.domain.queryData.segment,
+            "segmentResult": this.domain.queryData.segmentResult,
+            "rStatus":       this.domain.active == true ? "A" : "I",
+            "businessUnit":  this.userData.businessUnit
+        };
+        return this.dataService.getLogEventSummaryList(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.originalGridData = data.summaryList;
+                this.domain.currentSelectedRecord = this.domain.originalGridData ? this.domain.originalGridData.find(record => record.snLogEventSummaryPk == snLogEventSummaryPk) : null;
+                this.domain.currentRecordIndex = this.domain.currentGridResults ? this.domain.currentGridResults.findIndex(record => record.snLogEventSummaryPk == snLogEventSummaryPk) : null;
+                this.updateHeader();
+                this.segmentScope.$broadcast('RECORD_CHANGED');
+            }
         });
     }
 

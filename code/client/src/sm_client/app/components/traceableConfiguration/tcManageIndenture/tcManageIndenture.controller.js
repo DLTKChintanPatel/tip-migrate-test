@@ -1,4 +1,4 @@
-// LINT_TAG 47DEC4C9833848214A9E3EDE75D3D3968A0B31D4ECF519F75318385CFEFADE11
+// LINT_TAG 24D2B535A16B5648563CE955B584458B9603D86FF97B77A9A9A0DB7BCF02BA61
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -41,6 +41,9 @@ class TcManageIndentureController extends TraceableConfigurationController {
 
         this.generateMap(this.tcIndenturedNodeList);
         this.treeListOptions = this.getTreeListGridConfig();
+        $timeout(() => {
+            this.populateGridWithCustomDataSegments();
+        }, 0);
         this.nodeView = new NodeViewController();
         this.showNc = "show";
         if (this.tcIndenturedNodeList) {
@@ -233,6 +236,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
                     angular.element('#warningMessageTcDetail').modal('show');
                 } else {
                     this.traceableconfigurationdomain.manageIndenturedListsData = data1;
+
                     if (data1.serialRelation) {
                         this.getMemoData();
                     } else {
@@ -260,6 +264,118 @@ class TcManageIndentureController extends TraceableConfigurationController {
                     this.scope.$broadcast('tcManageIndentureRowChange');
                 }
             });
+    }
+
+    populateGridWithCustomDataSegments() {
+        let treeList = getTreeListInstance(this.tcManageIndentureContainer);
+        treeList.beginUpdate();
+        let gUiElementsMap = new Map();
+        let gUiElementsList = [];
+        this.tcIndenturedGridList.forEach(row => {
+            if (row.gUiElementsList) {
+                row.gUiElementsList.forEach(gUiElement => {
+                    gUiElementsMap.set(`${gUiElement.elementId}`, gUiElement);
+                });
+            }
+        });
+        for (let gUiElement of gUiElementsMap.values()) {
+            gUiElementsList.push(gUiElement);
+        }
+        gUiElementsList.sort((a, b) => a.elementId - b.elementId);
+        this.tcIndenturedGridList.forEach(row => {
+            row.customDataSegments.forEach(customDataSegment => {
+                this.createCustomDataSegmentEntry(customDataSegment, gUiElementsMap.get(`${customDataSegment.elementId}`)).then(data => {
+                    row[`${customDataSegment.elementId}`] = data;
+                });
+            });
+        });
+        let columns = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0]);
+        gUiElementsList.forEach(gUiElement => columns.push(this.createCustomDataSegmentColumn(gUiElement)));
+        columns = columns.filter(column => column);
+        treeList.option('columns', columns);
+        treeList.refresh();
+        treeList.endUpdate();
+    }
+
+    createCustomDataSegmentEntry (customDataSegment, gUiElement) {
+        switch (gUiElement.elementType) {
+            case 'date':
+            case 'datetime':
+            case 'datetimewithtimestamp': {
+                return this.$q.resolve(customDataSegment.dateValue);
+            }
+            case 'input':
+            case 'dropdown':
+            case 'checkbox':
+            case 'radiogroup': {
+                return this.$q.resolve(customDataSegment.textValue);
+            }
+            case 'number': {
+                return this.$q.resolve(customDataSegment.numberValue);
+            }
+            case 'textarea':
+            case 'attachmentbarWithTextarea': {
+                return this.getMemoTextByMtsn(customDataSegment.textMtsn).then(data => data.text);
+            }
+            default: {
+                return this.$q.resolve(null);
+            }
+        }
+    }
+
+    createCustomDataSegmentColumn (gUiElement) {
+        let field = null;
+        // The below is structured as it is because in the future, 'dropdown', 'checkbox', and 'radiogroup' will need
+        // to set more fields than just 'dataType'. This is the way it is just for the time being.
+        switch (gUiElement.elementType) {
+            case 'date': {
+                field = {
+                    "dataType": 'date'
+                };
+                break;
+            }
+            case 'datetime':
+            case 'datetimewithtimestamp': {
+                field = {
+                    "dataType": 'datetime'
+                };
+                break;
+            }
+            case 'input':
+            case 'dropdown': // Fix later
+            case 'checkbox': // Fix later
+            case 'radiogroup': { // Fix later
+                field = {
+                    "dataType": 'string'
+                };
+                break;
+            }
+            case 'number': {
+                field = {
+                    "dataType": 'number'
+                };
+                break;
+            }
+            case 'textarea':
+            case 'attachmentbarWithTextarea': {
+                field = {
+                    "dataType": 'string'
+                };
+                break;
+            }
+        }
+        if (field) {
+            field.alignment = 'center';
+            field.dataField = `${gUiElement.elementId}`;
+            if (gUiElement.segmentStyle == 'F' && gUiElement.segmentStyleFormData == 'L' && gUiElement.elementType == 'number') {
+                field.caption = `${gUiElement.label} ${this.vari[0].MINIUM}`;
+            } else if (gUiElement.segmentStyle == 'F' && gUiElement.segmentStyleFormData == 'H' && gUiElement.elementType == 'number') {
+                field.caption = `${gUiElement.label} ${this.vari[0].MAXIMUM}`;
+            } else {
+                field.caption = gUiElement.label;
+            }
+        }
+        return field;
     }
 
     //toggle widths

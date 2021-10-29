@@ -1,4 +1,4 @@
-// LINT_TAG C54E7C12AB4490B35C84FCA6B20FAE2ADB327730EF7998858D1BA11B85978611
+// LINT_TAG CE58DD2E9EC5A5B3D0F757ECEF9DCA9F42A6285AEF99B1A105E61CC4ED821DB7
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -14,7 +14,7 @@ var controller = null;
 
 class LogEventsViewEventController extends LogEventsController {
     constructor(logEventsViewEventService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
-        super(logEventsViewEventService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile);
+        super(logEventsViewEventService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain);
         this.scope = $scope;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
@@ -27,12 +27,7 @@ class LogEventsViewEventController extends LogEventsController {
 
         $scope.$on('RECORD_CHANGED', (event, arg) => {
             if (this.$state.current.name.includes('uiconfig')) {
-                this.isFromUIConfig = true;
-                this.domain.clear();
-                this.uiconfigdomain = eventsdomain;
-                this.eventRecord = this.uiconfigdomain.currentSelectedRecord;
-                this.updateUiConfigFromUiConfig();
-                this.loadDataOnScreen();
+                this.refreshUiConfig();
             }
         });
         // $scope.$on('SAVE_DATA', (event, arg) => {
@@ -111,6 +106,14 @@ class LogEventsViewEventController extends LogEventsController {
         }, 0);
     }
 
+    refreshUiConfig () {
+        this.isFromUIConfig = true;
+        this.domain.clear();
+        this.eventRecord = this.uiconfigdomain.currentSelectedRecord;
+        this.updateUiConfigFromUiConfig();
+        this.loadDataOnScreen();
+    }
+
     setup (logEvent, event, newRecord, partNumber, serialNumber, workOrder) {
         this.domain.newRecord = newRecord;
         this.isFromUIConfig = false;
@@ -118,6 +121,8 @@ class LogEventsViewEventController extends LogEventsController {
         this.eventRecord = event;
         if (!newRecord) {
             this.record = logEvent;
+            this.record.eventDescription = event.description;
+            this.record.eventDate = new Date(this.record.eventDate);
         } else {
             this.createNewRecord(partNumber, serialNumber, workOrder);
         }
@@ -128,6 +133,19 @@ class LogEventsViewEventController extends LogEventsController {
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("LogEventsViewEventParentId", displayAdminPane);
         this.initUISortingOptions();
+        if (!newRecord) {
+            this.commentsAttachSettings.attachmentGrp = this.record.attachmentGrp;
+            if (this.record.commentsMtsn) {
+                this.getMemoTextByMtsn(this.record.commentsMtsn).then(data => {
+                    this.record.commentsText = data.memoHtml;
+                });
+            } else {
+                this.commentsText = null;
+            }
+        } else {
+            this.commentsAttachSettings.attachmentGrp = 0;
+            this.commentsText = null;
+        }
     }
 
     manageAccess (record) {
@@ -336,7 +354,7 @@ class LogEventsViewEventController extends LogEventsController {
                         });
                     } else {
                         angular.element('#eventDetails').modal('hide');
-                        this.scope.$broadcast('RELOAD_EVENT_HISTORY');
+                        this.scope.$emit('REQUEST_RELOAD_EVENT_HISTORY');
                         return true;
                     }
                 });
@@ -452,29 +470,31 @@ class LogEventsViewEventController extends LogEventsController {
         // this.domain.setUiConfig(this.uiconfigdomain.uiConfig);
         // this.domain.uiConfigObject = this.uiconfigdomain.uiConfig;
         // this.uiConfig = this.domain.uiConfigObject;
-        this.updateRecordsToElementsRelation();
-        let generalView = this.getViewWithoutDataSources(this.generalView);
-        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        this.updateRecordsToElementsRelation().then(() => {
+            let generalView = this.getViewWithoutDataSources(this.generalView);
+            let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
-        let uiLayout = {
-            "generalView":     generalView,
-            "adminDrawerView": adminDrawerView,
-        };
-        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+            let uiLayout = {
+                "generalView":     generalView,
+                "adminDrawerView": adminDrawerView,
+            };
+            let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   `event:${this.uiconfigdomain.currentSelectedRecord.eventType}`,
-            "typeCode":     "logEvents",
-            "typeRev":      this.uiconfigdomain.currentSelectedRecord.revision,
-            "businessUnit": this.uiconfigdomain.currentSelectedRecord.businessUnit,
-            "layoutObject": uiLayoutString
-        };
-        $log.info("UI Layout save obj:", params);
-        super.saveUILayout(params).then(result => {
-            if (result.message) {
-                this.messageDialogBoxService.show(this.getVariMessage('ERROR_SAVING_UI_LAYOUT') + ' ' + this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
+            let params = {
+                "loginId":      this.userData.loginId,
+                "screenName":   `event:${this.uiconfigdomain.currentSelectedRecord.eventType}`,
+                "typeCode":     "logEvents",
+                "typeRev":      this.uiconfigdomain.currentSelectedRecord.revision,
+                "businessUnit": this.uiconfigdomain.currentSelectedRecord.businessUnit,
+                "layoutObject": uiLayoutString
+            };
+            $log.info("UI Layout save obj:", params);
+            super.saveUILayout(params).then(result => {
+                if (result.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage('ERROR_SAVING_UI_LAYOUT') + ' ' + this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                this.refreshUiConfig();
+            });
         });
     }
 
@@ -580,7 +600,7 @@ class LogEventsViewEventController extends LogEventsController {
                 "screenName":        this.name,
                 "businessUnit":      this.eventRecord.businessUnit
             };
-            this.dataService.updateRecordsToElementsRelation( params ).then( result => {
+            return this.dataService.updateRecordsToElementsRelation( params ).then( result => {
                 let message = result.data.message;
                 if ( message ) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -590,6 +610,8 @@ class LogEventsViewEventController extends LogEventsController {
                     this.isCustomElementUpdated = false;
                 }
             } );
+        } else {
+            return this.$q.resolve([]);
         }
     }
 
@@ -680,7 +702,7 @@ class LogEventsViewEventController extends LogEventsController {
             }
         }
 
-        if ( this.record && this.record.lesn && elementIdList.length > 0) {
+        if ( this.record && this.record.snLogEventPk && elementIdList.length > 0) {
             let params = {
                 "elementId":     elementIdList,
                 "moduleSn":      this.record.snLogEventPk,
@@ -825,7 +847,7 @@ class LogEventsViewEventController extends LogEventsController {
     // Return memotext for mtsn from other modules
     getMemoTextByMtsnFromOtheModule( mtsn, moduleName ) {
         let caParams = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.record.businessUnit,
             "moduleType":   moduleName,
             "rStatus":      'A',
             "mtsn":         mtsn
@@ -839,13 +861,13 @@ class LogEventsViewEventController extends LogEventsController {
 
     /**Return memotext for mtsn*/
     getMemoTextByMtsn( mtsn ) {
-        let caParams = {
-            "businessUnit": this.userData.businessUnit,
-            "moduleType":   'CA',
+        let snParams = {
+            "businessUnit": this.record.businessUnit,
+            "moduleType":   'SN',
             "rStatus":      'A',
             "mtsn":         mtsn
         };
-        return this.dataService.getMemoText( caParams ).then( data => {
+        return this.dataService.getMemoText( snParams ).then( data => {
             if ( data.data ) {
                 return data.data;
             }
@@ -924,13 +946,16 @@ class LogEventsViewEventController extends LogEventsController {
 
     enableDisableFields() {
         if (this.lookUpUIElementById) {
-            for (var key in this.lookUpUIElementById) {
+            for (let key in this.lookUpUIElementById) {
                 if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
                     if (this.lookUpUIElementById[key].isLocked == true) {
                         this.lookUpUIElementById[key].isReadOnly = true;
                         if (this.lookUpUIElementById[key].attachmentSettings) {
                             this.lookUpUIElementById[key].attachmentSettings.isViewOnly = true;
                         }
+                    }
+                    if (this.recordViewOnly) {
+                        this.lookUpUIElementById[key].isReadOnly = true;
                     }
                 }
             }
@@ -965,7 +990,7 @@ class LogEventsViewEventController extends LogEventsController {
                 "workOrder":    this.record.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
-            this.record.getWorkOrder(params).then(data => {
+            this.dataService.getWorkOrder(params).then(data => {
                 if (data.data.workOrder) {
                     this.updateFromWorkOrder(data.data.workOrder);
                 }

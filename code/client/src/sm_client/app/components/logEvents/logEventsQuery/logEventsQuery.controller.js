@@ -1,4 +1,4 @@
-// LINT_TAG 8265A4C5CBCDF2B465A221A99887F03C2F57C3E363AB74FC2C180D2CECECBB72
+// LINT_TAG 49A262FAA92FBACF7E807A1EFCA5FB5F17981B40CF56A53C8D9A36915D1977C3
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -7,8 +7,8 @@ import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSe
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 
 class LogEventsQueryController extends LogEventsController {
-    constructor(logEventsQueryService, dataService, $state, logEventsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
-        super(logEventsQueryService, dataService, $state, logEventsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile);
+    constructor(logEventsQueryService, dataService, $state, logEventsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
+        super(logEventsQueryService, dataService, $state, logEventsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain);
         this.scope = $scope;
         this.$state = $state;
         this.fromState = $stateParams.fromState;

@@ -1,4 +1,4 @@
-// LINT_TAG D1B20C39EF9A85EC555F697DB0E85750E678540684904FBA23C3A6090B6B8BCD
+// LINT_TAG 6E089794ECBD6B90818A7A4D0962D9FB147D71FB756AE294806ED4FE647657DB
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -37,7 +37,12 @@ class EventsFormViewController extends EventsController {
         });
         $scope.$on('SAVE_DATA', (event, arg) => {
             if (this.record.eventType && this.record.eventType != "") {
-                this.saveData(this.record);
+                this.saveData(this.record).then(success => {
+                    if (success) {
+                        this.record = angular.copy(this.domain.currentSelectedRecord);
+                        this.manageAccess(this.record);
+                    }
+                });
             } else {
                 this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.timeout(() => {
