@@ -1,4 +1,4 @@
-// LINT_TAG 56915A041A6C4D5820B7F74D49C4FC32533058FE781002066738812EAC78CEB8
+// LINT_TAG 76718C8BE9410335BCD06FFDCBF1B11EF2A42BEAABDD4B8F830CBC2226C8A84B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -691,15 +691,6 @@ public class RiskManagementDAO extends BaseDAO {
 
     public void saveObject(Session session, Object object) {
         session.save(object);
-    }
-
-    public List<RskAppr> getRskApprovalsList(Long rsksn) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        List<OrderCondition> orderConditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "rsksn", rsksn));
-        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
-        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "revision"));
-        return queryList(RskAppr.class, conditions, orderConditions);
     }
 
     public List<RskAppr> getRskApprovalsList(Long rsksn, String businessUnit) {

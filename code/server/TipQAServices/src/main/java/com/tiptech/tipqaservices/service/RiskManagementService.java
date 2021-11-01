@@ -1,4 +1,4 @@
-// LINT_TAG C510D39D4B1FB2236D2ED2A0AB881FD38EC60A90B3DA36ACB275A2778E92CC30
+// LINT_TAG 5442E06CC698F718D0B248AC49356D6F202BD40E81587FD9FE014883264593F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1255,7 +1255,7 @@ public class RiskManagementService extends BaseDAO {
 
     public RskApprovalsListResponseDTO getRskApprovalsList(RskApprovalsListRequestDTO request) {
         RskApprovalsListResponseDTO response = new RskApprovalsListResponseDTO();
-        List<RskAppr> approvalsList = riskManagementDAO.getRskApprovalsList(request.getRsksn());
+        List<RskAppr> approvalsList = riskManagementDAO.getRskApprovalsList(request.getRsksn(), request.getBusinessUnit());
         response.setRskApprList(approvalsList);
         return response;
     }
@@ -1263,7 +1263,7 @@ public class RiskManagementService extends BaseDAO {
     public RskApprovalsListResponseDTO saveApprovalList(RskApprovalsListSaveRequestDTO request) {
         RskApprovalsListResponseDTO response = new RskApprovalsListResponseDTO();
         riskManagementDAO.saveOrUpdateObjects(request.getRskApprList());
-        response.setRskApprList(riskManagementDAO.getRskApprovalsList(request.getRsksn()));
+        response.setRskApprList(riskManagementDAO.getRskApprovalsList(request.getRsksn(), request.getBusinessUnit()));
         return response;
     }
 
@@ -1304,7 +1304,7 @@ public class RiskManagementService extends BaseDAO {
                 RskTypeHist typeHist = rskTypeDAO.getRskTypeHist(rskRecord.getRskType(), rskRecord.getTypeRev(), businessUnitList);
                 if (!isNullorEmpty(request.getReassignTo())) {
                     updateRskRecord = true;
-                    populateReassignFieldsAndSendEmail(rskRecord, typeHist, request.getReassignTo(), null, null, true, false, riskManagementDAO.getRskApprovalsList(rskRecord.getRsksn()));
+                    populateReassignFieldsAndSendEmail(rskRecord, typeHist, request.getReassignTo(), null, null, true, false, riskManagementDAO.getRskApprovalsList(rskRecord.getRsksn(), rskRecord.getBusinessUnit()));
                 }
             }
             if(updateRskRecord) {
@@ -1312,7 +1312,7 @@ public class RiskManagementService extends BaseDAO {
                 response.setRskRecord(rskRecord);
             }
         }
-        response.setRskApprList(riskManagementDAO.getRskApprovalsList(rskRecord.getRsksn()));
+        response.setRskApprList(riskManagementDAO.getRskApprovalsList(rskRecord.getRsksn(), rskRecord.getBusinessUnit()));
         return response;
     }
 
