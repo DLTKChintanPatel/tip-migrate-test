@@ -1,4 +1,4 @@
-// LINT_TAG 3ED7A7614A7743180642C775D1B53D67BC20DB28493F3ED2209FB7B870A27E29
+// LINT_TAG 834FB567C57C832AA83BE886CB7632B50D466A6E5BAAC72FAC84BEF46B32B800
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
 import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
 import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
+import com.tiptech.tipqadatamodel.dao.StgSnTransTmpDAO;
 import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
@@ -204,6 +205,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     @Autowired
     private SerialNumberRangeService serialNumberRangeService;
+
+    @Autowired
+    private StgSnTransTmpDAO stgSnTransTmpDAO;
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceDeltekToTipQaDAO.getEBSConnection();
@@ -934,7 +938,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         Session session = sessionFactoryDeltek.openSession();
         try {
-            autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, workOrderType);
+            autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, logs, workOrderType);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processSubAgentWoSNAssign", interfaceAgentLogDTO);
@@ -1009,7 +1013,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                            stgSnTransTmp.setCreateConfiguration("F");
                         }
                         stgSnTransTmp.setHostLastImportDate(dateUtils.getDateTime());
-                        businessUnitDAO.saveOrUpdateObject(stgSnTransTmp);
+                        stgSnTransTmpDAO.saveOrUpdateStgSnTransTmp(stgSnTransTmp, logId, agentInfo, logs);
                         hostRecordDate = (Date) queryResult[3];
                         if(!isNull(hostRecordDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
                             currentDate = hostRecordDate;
@@ -1028,7 +1032,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    public boolean saveOracleSnToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GBusinessUnit buObject, long logId, List<StgSnTransTmp> finalList) throws SQLException, IOException {
+    public boolean saveOracleSnToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GBusinessUnit buObject, long logId, List<AgentLogDTO> logs, List<StgSnTransTmp> finalList) throws Exception {
 
         List<GSerialAssign> existingSerialList = serialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         List<StgSnTransTmp> existingIntSerialList = stgWorkOrderDAO.getStgSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
@@ -1042,7 +1046,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 break;
             }
             totalSn++;
-            businessUnitDAO.saveOrUpdateObject(sn);
+            stgSnTransTmpDAO.saveOrUpdateStgSnTransTmp(sn, logId, agentInfo, logs);
         }
         if (itemMaster != null) {
             businessUnitDAO.saveOrUpdateObject(itemMaster);
@@ -1112,7 +1116,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return true;
     }
 
-    public boolean autoAssignSerialToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, SnSetup snSetup, GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType) throws SQLException, IOException {
+    public boolean autoAssignSerialToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, SnSetup snSetup, GItemMaster itemMaster, GBusinessUnit buObject, long logId, List<AgentLogDTO> logs, GWorkOrderType workOrderType) throws Exception {
         List<String> buList = new ArrayList<>();
         buList.add(buObject.getBusinessUnit());
         GItemMaster itemFamily = null;
@@ -1173,7 +1177,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             newSnList.add(newSn);
             lastSn = serialSn;
         }
-        businessUnitDAO.saveOrUpdateObjects(newSnList);
+        stgSnTransTmpDAO.saveOrUpdateStgSnTransTmp(newSnList, logId, agentInfo, logs);
 
         itemMasterForGeneration.setLastSerialNumberUsed(lastSn);
         businessUnitDAO.saveOrUpdateObject(itemMasterForGeneration);
@@ -1312,7 +1316,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 } else {
                     stgSnTransTmp.setOperation(EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
                 }
-                response = stgWorkOrderDAO.saveStgSnTransTmp(stgSnTransTmp, true, logId, agentInfo);
+                response = stgWorkOrderDAO.saveStgSnTransTmp(stgSnTransTmp, true, logId, agentInfo, logs);
             }
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processSubAgentWoAsLotCode", interfaceAgentLogDTO);

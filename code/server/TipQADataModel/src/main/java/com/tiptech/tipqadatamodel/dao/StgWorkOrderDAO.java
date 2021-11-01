@@ -1,4 +1,4 @@
-// LINT_TAG B6858D040AB5EC4356E57DFC93F738EC42D27061183E606EFB9AEB6038FD7A5C
+// LINT_TAG 98927193BBE17E42A1495BA0512F74F07D832B70838290E7E23F767EECB37384
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -326,26 +326,28 @@ public class StgWorkOrderDAO extends BaseDAO{
         return snSetup;
     }
     
-    public Boolean saveStgSnTransTmp(StgSnTransTmp stgSnTransTmp, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
+    public Boolean saveStgSnTransTmp(StgSnTransTmp stgSnTransTmp, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Transaction tx = null;
         
         Session session = sessionFactory.openSession();
         try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+            validateStgSnTransTmp(stgSnTransTmp, logId, agentInfo, logs);
+            if (stgSnTransTmp.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
 
-            if (isNewRecord) {
-                session.save(stgSnTransTmp);
-            }
-            else{
-                session.update(stgSnTransTmp);
-            }
+                if (isNewRecord) {
+                    session.save(stgSnTransTmp);
+                } else {
+                    session.update(stgSnTransTmp);
+                }
 
-            tx.commit();
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
-                    "Saved Work Order as LotCode subagent : " + stgSnTransTmp.getWorkOrder());
-            response = true;
+                tx.commit();
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Work Order as LotCode subagent : " + stgSnTransTmp.getWorkOrder());
+                response = true;
+            }
         } 
         catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -367,6 +369,12 @@ public class StgWorkOrderDAO extends BaseDAO{
         Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgWorkOrder, logId, agentInfo, currentTime, logs);
         stgWorkOrder.validateAllStringColumns(validationDto);
+    }
+
+    private void validateStgSnTransTmp(StgSnTransTmp stgSnTransTmp, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
+        Date currentTime = dateUtils.getCurrentUTCDate();
+        ClassValidationDTO validationDto = new ClassValidationDTO(stgSnTransTmp, logId, agentInfo, currentTime, logs);
+        stgSnTransTmp.validateAllStringColumns(validationDto);
     }
 
     public String getContractFromGontract(String project, List<String> businessUnitList) {

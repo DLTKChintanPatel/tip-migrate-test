@@ -1,4 +1,4 @@
-// LINT_TAG A2205067E22E57459A4FA1473F5C8C1AA2662443FB627F5EC9B52FF5F7183E0C
+// LINT_TAG 165F3F627DBF06D32713BD475DAE392C22D1BE0CA341DB81BBD0DCEFDCD20D20
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.StgRepairOrderDAO;
 import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
 import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
+import com.tiptech.tipqadatamodel.dao.StgSnTransTmpDAO;
 import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoCustomerDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
@@ -198,6 +199,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     @Autowired
     private StgLocationCodesDAO stgLocationCodesDAO;
+    
+    @Autowired
+    private StgSnTransTmpDAO stgSnTransTmpDAO;
 
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
@@ -1975,7 +1979,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Serial Assign Record: Work Order: " + stgSnTransTmp.getWorkOrder() + " Serial Number: " +
                         stgSnTransTmp.getSerialnum());
-                businessUnitDAO.saveOrUpdateObject(stgSnTransTmp);
+                stgSnTransTmpDAO.saveOrUpdateStgSnTransTmp(stgSnTransTmp, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
             }
         } catch (Exception ex) {
             logExceptionForAgent(ex,"InterfaceSAPToTipQaService.processSubAgentSnAssign", logDTO);

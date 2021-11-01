@@ -1,4 +1,4 @@
-// LINT_TAG 9D7F2270FC5A1EFA99EC6783D9E3BA16A2977F419C0FE8C41C98BFFC0D55C4EA
+// LINT_TAG DADA7EB0BA7B331BB4827FD8442D73163CE3576F840779E599C0D1CF7CF27CE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4164,7 +4164,7 @@ public class InterfaceToTipQaDataService {
                         if (isNull(woInfo)) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                     String.format("%s Work Order not found", transTmp.getWorkOrder()), logs);
-                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, false);
+                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, logs, false);
                             continue;
                         }
 
@@ -4184,7 +4184,7 @@ public class InterfaceToTipQaDataService {
                                                 "This serial number <%s> is already part of either an active or " +
                                                  "inactive Configuration",
                                                 transTmp.getSerialnum()), logs);
-                                response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, false);
+                                response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, logs, false);
                                 continue;
                             }
                         }
@@ -4203,7 +4203,7 @@ public class InterfaceToTipQaDataService {
                                             "No BOM with an exact match was found for this Part Number <%s>, Work " +
                                              "Order <%s> and Part Revision <%s>",
                                             transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev), logs);
-                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, false);
+                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, logs, false);
                             continue;
                         }
 
@@ -4221,7 +4221,7 @@ public class InterfaceToTipQaDataService {
                                             "No Lower Level BOM was found for this Part Number <%s>, Work Order <%s> " +
                                              "and Part Revision <%s>",
                                             transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev), logs);
-                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, false);
+                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, logs, false);
                             continue;
                         }
 
@@ -4262,13 +4262,13 @@ public class InterfaceToTipQaDataService {
                         }
 
                         if (hasCreatedTraceableConfig) {
-                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, true);
+                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, logs, true);
                         } else {
-                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, false);
+                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, logs, false);
                         }
                     }
                     if("A".equals(transTmp.getrStatus())) {
-                        changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, true);
+                        changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, logs, true);
                     }
                 }
             }
@@ -4375,7 +4375,7 @@ public class InterfaceToTipQaDataService {
     }
 
     private Boolean changeStgSnTransTmpRStatus(StgSnTransTmp stgSnTransTmp, long logId, AgentInfoDTO agentInfo,
-                                               Boolean isSuccess) throws Exception {
+                                               List<AgentLogDTO> logs, Boolean isSuccess) throws Exception {
         Boolean response = false;
         try {
             if (stgSnTransTmp != null) {
@@ -4384,7 +4384,7 @@ public class InterfaceToTipQaDataService {
                 } else {
                     stgSnTransTmp.setrStatus("C");
                 }
-                response = stgWorkOrderDAO.saveStgSnTransTmp(stgSnTransTmp, false, logId, agentInfo);
+                response = stgWorkOrderDAO.saveStgSnTransTmp(stgSnTransTmp, false, logId, agentInfo, logs);
             }
         } catch (Exception e) {
             logger.error(e);

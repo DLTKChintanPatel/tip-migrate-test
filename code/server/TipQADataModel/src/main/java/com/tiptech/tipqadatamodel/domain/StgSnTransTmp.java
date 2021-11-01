@@ -1,10 +1,10 @@
-// LINT_TAG F697D488439F47BD0A3910E75FD0C1EC7617DE9A5E16FF3D8855F8381E6AE6EA
+// LINT_TAG CBEC9A3C786B1ADE9D579B0C35353AB86B6BF3F8A4EF248E2F77EF02695DE953
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
 import java.util.Date;
 
-public class StgSnTransTmp extends DomainBase {
+public class StgSnTransTmp extends StgMasterBase {
 
 
      private long stgSnTransTmpPk;
