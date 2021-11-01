@@ -1,4 +1,4 @@
-// LINT_TAG A40724DB5739C5E3FB890DCA52B0DA38790C66E5A6AC6839EE4FB348AE8F7ECF
+// LINT_TAG D1D91882D291E1347B2EBBE9A1C87CF5AA77FBA5331E134273C6D003D67FC25F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,12 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.util.JsonHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.context.annotation.Scope;
@@ -20,4 +26,27 @@ import org.springframework.stereotype.Service;
 public class InterfaceDeltekService extends InterfaceERPService {
 
     final static Logger logger = LogManager.getLogger(InterfaceDeltekService.class);
+
+
+    public DeltekInterfaceRestService getDeltekRestService(AgentInfoDTO agentInfo) throws Exception{
+        DeltekInterfaceRestService restService = new DeltekInterfaceRestService();
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;;
+        String url = interfaceProfile.getDbConnUrl();// + "&company=" + agentOptions.companyID;
+        JsonNode properties = JsonHelper.stringToJSON(interfaceProfile.getErpPropertiesString());
+        String authorizationType = null;
+        String samlTokenRequestUrl = null;
+        String redirectUrls = null;
+        String sessionTokenRequestUrl = null;
+        if(!properties.isNull()) {
+            sessionTokenRequestUrl = properties.has("sessionTokenRequestUrl") ? properties.get("sessionTokenRequestUrl").asText() : null;
+            authorizationType = properties.has("authorizationType") ? properties.get("authorizationType").asText() : null;
+            samlTokenRequestUrl = properties.has("samlTokenRequestUrl") ? properties.get("samlTokenRequestUrl").asText() : null;
+            redirectUrls = properties.has("redirectUrl") ? properties.get("redirectUrl").asText()  : null;
+        }
+        restService.addAuthentication(authorizationType, sessionTokenRequestUrl, interfaceProfile.getSchemaName(), interfaceProfile.getSchemaPassword(),
+                samlTokenRequestUrl, redirectUrls);
+        restService.setHttpServer(url);
+        return restService;
+    }
 }
