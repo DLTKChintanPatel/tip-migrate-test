@@ -181,7 +181,7 @@
                                     <div class="row">
                                         <div class="col-md-6 has-feedback">
                                             <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}<span ng-show="vm.domain.newRecord" class="required">*</span></label>
-                                            <input type="text" id="logEventPartNumber" class="form-control" maxlength="50" ng-disabled="vm.recordViewOnly" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.record.partNumber" ng-blur="vm.partNumberChanged()" capitalize="true" name="none" autocomplete="off"/>
+                                            <input type="text" id="logEventPartNumber" class="form-control" maxlength="50" ng-disabled="vm.recordViewOnly || vm.lockTraceability" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.record.partNumber" ng-blur="vm.partNumberChanged()" capitalize="true" name="none" autocomplete="off"/>
                                             <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         </div>
                                         <div class="col-md-6">
@@ -190,12 +190,12 @@
                                         </div>
                                         <div class="col-md-6 has-feedback">
                                             <label ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}<span ng-show="vm.domain.newRecord" class="required">*</span></label>
-                                            <input type="text" id="logEventSerialNumber" class="form-control" maxlength="40" ng-disabled="vm.recordViewOnly" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.record.serialNumber" capitalize="true" name="none" autocomplete="off"/>
+                                            <input type="text" id="logEventSerialNumber" class="form-control" maxlength="40" ng-disabled="vm.recordViewOnly || vm.lockTraceability" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.record.serialNumber" capitalize="true" name="none" autocomplete="off"/>
                                             <span ng-click="vm.openSerialAssignFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         </div>
                                         <div class="col-md-6 has-feedback">
                                             <label ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-                                            <input type="text" id="logEventWorkOrder" class="form-control" maxlength="50" ng-disabled="vm.recordViewOnly" ng-model="vm.record.workOrder" ng-blur="vm.workOrderChanged()" name="none" autocomplete="off"/>
+                                            <input type="text" id="logEventWorkOrder" class="form-control" maxlength="50" ng-disabled="vm.recordViewOnly || vm.lockTraceability" ng-model="vm.record.workOrder" ng-blur="vm.workOrderChanged()" name="none" autocomplete="off"/>
                                             <span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         </div>
                                     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 24D2B535A16B5648563CE955B584458B9603D86FF97B77A9A9A0DB7BCF02BA61
+// LINT_TAG 1F396481C01B886F7C96B558EAFBB67816CF97BA86F4B4F7998BFB891585F3B1
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -6,6 +6,7 @@ import TreeListController from '../../treeList/treeList.controller';
 import NodeViewController from '../../nodeView/nodeView.controller';
 import { treeListDoubleClick, initTreeStateStoring, getTreeToolBarConfig, getTreeListInstance } from '../../treeList/treeList.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
 class TcManageIndentureController extends TraceableConfigurationController {
@@ -78,8 +79,15 @@ class TcManageIndentureController extends TraceableConfigurationController {
         });
     }
 
+    showEventIntervalSegmentsChanged () {
+        this.timeout(() => {
+            this.populateGridWithCustomDataSegments();
+        }, 0);
+    }
+
     clickOk () {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.traceableconfigurationdomain.showEventIntervalSegments = false;
             this.state.go('app.traceableconfiguration.tcdetail');
         });
     }
@@ -145,7 +153,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
 
     getTreeListGridConfig() {
         let gridConfig = new TreeListController().getGridDefaultConfig();
-        gridConfig['columns'] = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], this.traceableconfigurationdomain.showEventIntervalSegments);
         gridConfig['height'] = 550;
         gridConfig['bindingOptions'] =  {
             "dataSource": 'vm.results',
@@ -269,32 +277,79 @@ class TcManageIndentureController extends TraceableConfigurationController {
     populateGridWithCustomDataSegments() {
         let treeList = getTreeListInstance(this.tcManageIndentureContainer);
         treeList.beginUpdate();
-        let gUiElementsMap = new Map();
-        let gUiElementsList = [];
-        this.tcIndenturedGridList.forEach(row => {
-            if (row.gUiElementsList) {
-                row.gUiElementsList.forEach(gUiElement => {
-                    gUiElementsMap.set(`${gUiElement.elementId}`, gUiElement);
-                });
-            }
-        });
-        for (let gUiElement of gUiElementsMap.values()) {
-            gUiElementsList.push(gUiElement);
-        }
-        gUiElementsList.sort((a, b) => a.elementId - b.elementId);
-        this.tcIndenturedGridList.forEach(row => {
-            row.customDataSegments.forEach(customDataSegment => {
-                this.createCustomDataSegmentEntry(customDataSegment, gUiElementsMap.get(`${customDataSegment.elementId}`)).then(data => {
-                    row[`${customDataSegment.elementId}`] = data;
-                });
+        let filteredList = this.tcIndenturedGridList.filter(item => !item.segmentName);
+        this.tcIndenturedGridList.splice(0, this.tcIndenturedGridList.length, ...filteredList);
+        if (this.traceableconfigurationdomain.showEventIntervalSegments) {
+            let gUiElementsMap = new Map();
+            let gUiElementsList = [];
+            this.tcIndenturedGridList.forEach(row => {
+                if (row.gUiElementsList) {
+                    row.gUiElementsList.forEach(gUiElement => {
+                        gUiElementsMap.set(`${gUiElement.elementId}`, gUiElement);
+                    });
+                }
             });
-        });
-        let columns = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0]);
-        gUiElementsList.forEach(gUiElement => columns.push(this.createCustomDataSegmentColumn(gUiElement)));
-        columns = columns.filter(column => column);
-        treeList.option('columns', columns);
+            for (let gUiElement of gUiElementsMap.values()) {
+                gUiElementsList.push(gUiElement);
+            }
+            gUiElementsList.sort((a, b) => a.elementId - b.elementId);
+            let newTcIndenturedGridList = this.tcIndenturedGridList.slice();
+            this.tcIndenturedGridList.forEach(row => {
+                if (row.customDataSegments) {
+                    let index = newTcIndenturedGridList.findIndex(row1 => row1 == row);
+                    row.customDataSegments.forEach(customDataSegment => {
+                        let gUiElement = gUiElementsMap.get(`${customDataSegment.elementId}`);
+                        this.createCustomDataSegmentEntry(customDataSegment, gUiElement).then(data => {
+                            row[`${customDataSegment.elementId}`] = data;
+                        });
+                        let relSegment = row.relSegmentList.find(relSegment => relSegment.elementId == customDataSegment.elementId);
+                        newTcIndenturedGridList.splice(index + 1, 0, this.createSegmentRow(row, relSegment, customDataSegment, gUiElement));
+                        index++;
+                    });
+                }
+            });
+            let columns = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], true);
+            this.tcIndenturedGridList.splice(0, this.tcIndenturedGridList.length, ...newTcIndenturedGridList);
+            gUiElementsList.forEach(gUiElement => columns.push(this.createCustomDataSegmentColumn(gUiElement)));
+            columns = columns.filter(column => column);
+            treeList.option('columns', columns);
+        } else {
+            treeList.option('columns', this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], false));
+        }
         treeList.refresh();
         treeList.endUpdate();
+    }
+
+    createSegmentRow (row, relSegment, customDataSegment, gUiElement) {
+        let newRow = {
+            "keyId":       `customDataSegment:${customDataSegment.snCustomDataPk}`,
+            "parentId":    row.keyId,
+            "segmentName": gUiElement.label
+        };
+        if (gUiElement.elementType == 'number') {
+            if (relSegment.segmentStyleHours == true || relSegment.segmentStyleHours == 'T') {
+                newRow.currentIntervalHours = customDataSegment.numberValue;
+                newRow.totalIntervalHours = customDataSegment.numberValue;
+                newRow.hoursInterval = relSegment.intervalHours;
+                newRow.hoursWarnAt = relSegment.intervalHoursWarn;
+                newRow.hoursLifeLimited = relSegment.lifeLimitHours ? 'T' : 'F';
+                newRow.hoursLifeLimit = relSegment.lifeLimitHours;
+                newRow.hoursLifeLimitWarnAt = relSegment.lifeHoursWarn;
+            }
+            if (relSegment.segmentStyleUse == true || relSegment.segmentStyleUse == 'T') {
+                newRow.currentIntervalUse = customDataSegment.numberValue;
+                newRow.useIntervalHours = customDataSegment.numberValue;
+                newRow.useInterval = relSegment.intervalUse;
+                newRow.useWarnAt = relSegment.intervalUseWarn;
+                newRow.useLifeLimited = relSegment.lifeLimitUse ? 'T' : 'F';
+                newRow.useLifeLimit = relSegment.lifeLimitUse;
+                newRow.useLifeLimitWarnAt = relSegment.lifeUseWarn;
+            }
+        }
+        this.createCustomDataSegmentEntry(customDataSegment, gUiElement).then(data => {
+            newRow[`${customDataSegment.elementId}`] = data;
+        });
+        return newRow;
     }
 
     createCustomDataSegmentEntry (customDataSegment, gUiElement) {
@@ -368,7 +423,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
             field.alignment = 'center';
             field.dataField = `${gUiElement.elementId}`;
             if (gUiElement.segmentStyle == 'F' && gUiElement.segmentStyleFormData == 'L' && gUiElement.elementType == 'number') {
-                field.caption = `${gUiElement.label} ${this.vari[0].MINIUM}`;
+                field.caption = `${gUiElement.label} ${this.vari[0].MINIMUM}`;
             } else if (gUiElement.segmentStyle == 'F' && gUiElement.segmentStyleFormData == 'H' && gUiElement.elementType == 'number') {
                 field.caption = `${gUiElement.label} ${this.vari[0].MAXIMUM}`;
             } else {
