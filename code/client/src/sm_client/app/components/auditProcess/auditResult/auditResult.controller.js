@@ -1,4 +1,4 @@
-// LINT_TAG B075D7C2576E5CFA11F95AB749164D7F5659B535A70F975B0E8A83AF574985F7
+// LINT_TAG 3AC212316FF1E14D9D0B198404BBC9609DAD6909CA5CCCB74A4227F7FB62624B
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -732,6 +732,25 @@ class AuditResultController extends AuditProcessController {
                     }
                 });
         }
+        this.totalPossibleScoreElement = this.createTipUiElementForNonUiConfigLabel("TOTAL_POSSIBLE_SCORE");
+        this.totalScoreElement = this.createTipUiElementForNonUiConfigLabel("TOTAL_SCORE");
+        this.totalPossibleWeightedScoreElement = this.createTipUiElementForNonUiConfigLabel("TOTAL_POSSIBLE_WEIGHTED_SCORE");
+        this.totalWeightedScoreElement = this.createTipUiElementForNonUiConfigLabel("TOTAL_WEIGHTED_SCORE");
+        this.percentQuantityPassedElement = this.createTipUiElementForNonUiConfigLabel("PERCENT_QUANTITY_PASSED");
+        this.percentOfWeightedScoreElement = this.createTipUiElementForNonUiConfigLabel("PERCENT_OF_WEIGHTED_SCORE");
+        this.totalPassedElement = this.createTipUiElementForNonUiConfigLabel("TOTAL_PASSED");
+        this.totalFailedElement = this.createTipUiElementForNonUiConfigLabel("TOTAL_FAILED");
+    }
+
+    createTipUiElementForNonUiConfigLabel(displayLabelID) {
+        let element =  {
+            displayLabelID
+        };
+        if (this.isFromAmUIConfig && this.amTypeDomain) {
+            element.localizationService = this.amTypeDomain.localizationService;
+            element.labelEditEnabled = this.userData.isWebAdmin && !this.amTypeDomain.recordIsEdited;
+        }
+        return element;
     }
 
     drilldownStandaloneRevisedBy() {
