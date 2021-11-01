@@ -1,4 +1,4 @@
-// LINT_TAG E96B10DCA80B0AB545BD29AC7E519BF6F27DEBAD25562734997CD07A765DD6AD
+// LINT_TAG 17D85151C6CF753628901C65F27803BFBD3266902DAA2FC8EB248626D1DEF82A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7614,7 +7614,7 @@ public class ReceivingInspectionService {
         }
 
         //If we are not inserting record in G_HOST_TRANS then do not need to insert in G_HOST_TRANS_DISP (SendOnlyCompletedReceiver is only applicable for oracle)
-        if (!shouldRecordBeSaved(riRecord,bu)) {
+        if (!shouldSaveGHostTransFromRIRecord(riRecord,bu)) {
             return;
         }
 
@@ -8058,7 +8058,7 @@ public class ReceivingInspectionService {
             logger.log( Level.DEBUG, "save gHostTrans data" );
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
         */} else {
-            if (!shouldRecordBeSaved(riRecord,bu)) {
+            if (!shouldSaveGHostTransFromRIRecord(riRecord,bu)) {
                 return;
             } else {
                 logger.log(Level.DEBUG, "save gHostTrans data");
@@ -10579,7 +10579,7 @@ public class ReceivingInspectionService {
         return response;
     }
 
-    public boolean shouldRecordBeSaved(RiRecord riRecord, GBusinessUnit bu) {
+    public boolean shouldSaveGHostTransFromRIRecord(RiRecord riRecord, GBusinessUnit bu) {
         if ((MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())
                 || MRP_TYPE.SAP.getValue().equals(riRecord.getHostMrpType()))
                 && !"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
