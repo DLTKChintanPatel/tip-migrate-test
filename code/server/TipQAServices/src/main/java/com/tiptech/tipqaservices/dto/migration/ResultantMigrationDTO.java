@@ -1,4 +1,4 @@
-// LINT_TAG 50C0FE8B6ECDFA979E28AD46797463FA0621995001323852534CF87A9977A96A
+// LINT_TAG F17BBD487ED92214FDA94F0960748480BE4FF4915580687413DBDD7713B41BD5
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.RskProcessReport;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
@@ -131,6 +132,8 @@ public class ResultantMigrationDTO {
     private IpSetupUpdateRequestDTO ipParameters;
     private SnSetupDTO snSetup;
     private SpcSetupDTO spcParameters;
+    private List<RskTypeMigrationDTO> rskTypeList = new ArrayList<>();
+    private List<RskProcessReport> rskProcessReportList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -698,5 +701,21 @@ public class ResultantMigrationDTO {
 
     public void setSpcParameters(SpcSetupDTO spcParameters) {
         this.spcParameters = spcParameters;
+    }
+
+    public List<RskTypeMigrationDTO> getRskTypeList() {
+        return rskTypeList;
+    }
+
+    public void setRskTypeList(List<RskTypeMigrationDTO> rskTypeList) {
+        this.rskTypeList = rskTypeList;
+    }
+
+    public List<RskProcessReport> getRskProcessReportList() {
+        return rskProcessReportList;
+    }
+
+    public void setRskProcessReportList(List<RskProcessReport> rskProcessReportList) {
+        this.rskProcessReportList = rskProcessReportList;
     }
 }

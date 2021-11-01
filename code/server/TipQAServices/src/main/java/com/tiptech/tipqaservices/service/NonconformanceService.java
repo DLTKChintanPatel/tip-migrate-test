@@ -1,4 +1,4 @@
-// LINT_TAG 2F34DD70780F367822034E0D61E435DECDC118A7AEC3875FFEC6C949C3C3F802
+// LINT_TAG 5288A40494AC33241551C84DE6B804BA1A7DBF994FEF9368759568DF94836913
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -141,6 +141,7 @@ import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcReverseResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialDataDTO;
@@ -2629,7 +2630,8 @@ public class NonconformanceService {
                         ncRecord.setNcDateCreat(request.getNcDateCreat());
                     } else {
                         Date now = dateUtils.getCurrentUTCDate();
-                        String buTimeZoneInfo = userInfo.getTimeZoneInfo().getTimeZone();
+                        String buTimeZoneInfo = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit())
+                                .getgBusinessUnitExt().getTimeZoneId();
                         now = dateUtils.convertToBuTimeZone(now, buTimeZoneInfo);
                         ncRecord.setNcDateCreat(DateUtils.truncate(now));
                     }
@@ -2660,6 +2662,9 @@ public class NonconformanceService {
                             Ncline updatesNcline = new Ncline();
                             BeanUtils.copyProperties(ncLine, updatesNcline, getNullPropertyNames(ncLine));
                             updatesNcline.setChildDocNcsn(newNcsn);
+                            if (!isNullorEmpty(request.getNcPn())) {
+                                updatesNcline.setDispPn(request.getNcPn());
+                            }
                             updatesNcline.setRevision(ncLine.getRevision() + 1);
                             nonconformanceDAO.updateNcLine(updatesNcline, updatesNcline.getNcDesc(), updatesNcline.getNcInvestigation());
                         }
@@ -2669,6 +2674,9 @@ public class NonconformanceService {
                             NclineD updatesNclineD = new NclineD();
                             BeanUtils.copyProperties(oldNclineD, updatesNclineD, getNullPropertyNames(oldNclineD));
                             updatesNclineD.setChildDocNcsn(newNcsn);
+                            if (!isNullorEmpty(request.getNcPn())) {
+                                updatesNclineD.setDispPn(request.getNcPn());
+                            }
                             updatesNclineD.setRevision(updatesNclineD.getRevision() + 1);
                             nonconformanceDAO.updateNcLineD(updatesNclineD);
                         }
@@ -2689,20 +2697,22 @@ public class NonconformanceService {
                     //physical accountability checked in/out/released updating. setting exact server time.
                     if(req.getPaDateCheckedStatus() != null){
                         String checkedStatus = req.getPaDateCheckedStatus();
+                        GBusinessUnit buSettings = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
                         if(checkedStatus.compareTo("I") == 0){
-                            ncRecord.setDateCheckedIn(dateUtils.getCurrentUTCDate());
-                            ncRecord.setDateCheckedOut(null);
-                            ncRecord.setCheckedOutBy(null);
+                            if ("T".equals(buSettings.getClearDatesOnChkinoutModify())) {
+                                ncRecord.setDateCheckedOut(null);
+                                ncRecord.setCheckedOutBy(null);
+                            }
                             ncRecord.setDateReleased(null);
                             ncRecord.setReleasedBy(null);
                         } else if(checkedStatus.compareTo("O") == 0) {
-                            ncRecord.setDateCheckedOut(dateUtils.getCurrentUTCDate());
-                            ncRecord.setDateCheckedIn(null);
-                            ncRecord.setCheckedInBy(null);
+                            if ("T".equals(buSettings.getClearDatesOnChkinoutModify())) {
+                                ncRecord.setDateCheckedIn(null);
+                                ncRecord.setCheckedInBy(null);
+                            }
                             ncRecord.setDateReleased(null);
                             ncRecord.setReleasedBy(null);
                         } else if(checkedStatus.compareTo("R") == 0) {
-                            ncRecord.setDateReleased(dateUtils.getCurrentUTCDate());
                             ncRecord.setDateCheckedOut(null);
                             ncRecord.setCheckedOutBy(null);
                             ncRecord.setDateCheckedIn(null);
@@ -3081,12 +3091,12 @@ public class NonconformanceService {
         return req;
     }
 
-    public BaseDTO reverseNc(NcReverseRequestDTO req) throws Exception {
+    public NcReverseResponseDTO reverseNc(NcReverseRequestDTO req) throws Exception {
         return reverseNc(req, null);
     }
     
-    public BaseDTO reverseNc(NcReverseRequestDTO req, Session session) throws Exception {
-        BaseDTO response = new BaseDTO();
+    public NcReverseResponseDTO reverseNc(NcReverseRequestDTO req, Session session) throws Exception {
+        NcReverseResponseDTO response = new NcReverseResponseDTO();
         String newNcStatus = req.getNewNcStatus();
         String businessUnit = req.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
@@ -3143,6 +3153,20 @@ public class NonconformanceService {
             default:
                 whoResp = userInfo.getLoginId();
                 break;
+        }
+        if(!whoResp.equals(whoResp.toLowerCase()) && isNullorEmpty(req.getForceReassignTo())) {
+            ApprovalGroupResponseDTO approvalReassignResp = getApprovalGroupData(new ApprovalGroupRequestDTO(whoResp, "NC", businessUnit));
+            if(!isNullorEmpty(approvalReassignResp.getMessage())) {
+                response.setMessage(approvalReassignResp.getMessage());
+                return response;
+            } else if(approvalReassignResp.getLoginIdList() != null && approvalReassignResp.getLoginIdList().size() > 1) {
+                response.setLoginIdList(approvalReassignResp.getLoginIdList());
+                return response;
+            } else if(approvalReassignResp.getLoginIdList() != null && approvalReassignResp.getLoginIdList().size() == 1) {
+                whoResp = approvalReassignResp.getLoginIdList().get(0).getLoginid();
+            }
+        } else if (!isNullorEmpty(req.getForceReassignTo())) {
+            whoResp = req.getForceReassignTo();
         }
         if(isNullorEmpty(whoResp) || whoResp.trim().length() == 0) {
             whoResp = userInfo.getLoginId();
@@ -3545,6 +3569,8 @@ public class NonconformanceService {
                     nonconformance.setWorkCenterDesc(wcRec.getWcDesc());
                 }
             }
+
+            nonconformance.setPhysicalAccountability("T".equals(ncType.getPhysicalAccountability()));
         }
 
         ncResponse.setNcRecord(nonconformance);
@@ -4419,6 +4445,8 @@ public class NonconformanceService {
                 agingMemo = PropertyUtil.getString("THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED");
             }
             Nonconform nonconformRes = updateNc(nonconformObj , agingMemo, true, "PROCESS", "", true, req.isFromInterface(), true);
+
+            nonconformRes.setPhysicalAccountability("T".equals(ncTypeHistObj.getPhysicalAccountability()));
 
             if (NonconformanceStatus.NEW.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.07
                 doMrbUploadHold(nonconformRes);   //JPC 12/27/15
@@ -6237,7 +6265,7 @@ public class NonconformanceService {
                                 0L, ncRecord.getNcsn(), nclineD.getNcLetter(), nclineD.getLineNumber(), nclineD.getBusinessUnit(), temp.getTaskCode(),
                                 temp.getTaskDesc(), temp.getTaskPlanMtsn(), temp.getAttachGrpTaskPlan(), isNullorEmpty(taskPlanText.getMemoHtml()) ? "F" : "T" , "F",
                                 "F", 1L, loginId, 1L, 0L, 0L,
-                                new Long(sequenceNumber), 0L, 0L, "F", temp.getSkillLevel());
+                                new Long(sequenceNumber), 0L, 0L, "F", temp.getSkillLevel(), temp.getAssignTo());
                         ncTaskPlans.add(task);
                         sequenceNumber++;
                      }
@@ -7358,6 +7386,7 @@ public class NonconformanceService {
     public BaseDTO updatePhysicalAccountability(NcMultipleNcsnRequestDTO req) throws Exception{
         BaseDTO response = new BaseDTO();
         String checkedStatus = "";
+        GBusinessUnit buSettings = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         Date checkedDate = dateUtils.getCurrentUTCDate();
         for (Long ncsn : req.getNcsn()) {
             Nonconform record = nonconformanceDAO.getNonconformance(ncsn, req.getBusinessUnit());
@@ -7378,8 +7407,10 @@ public class NonconformanceService {
             record.setPhysAccountMtsn(mtsn);
             switch (checkedStatus) {
                 case "O":
-                    record.setCheckedInBy(null);
-                    record.setDateCheckedIn(null);
+                    if ("T".equals(buSettings.getClearDatesOnChkinoutModify())) {
+                        record.setCheckedInBy(null);
+                        record.setDateCheckedIn(null);
+                    }
                     record.setCheckedOutBy(req.getLoginId());
                     record.setDateCheckedOut(checkedDate);
                     record.setNcLocation(req.getLocationCode());
@@ -7388,8 +7419,10 @@ public class NonconformanceService {
                     record.setCheckedInBy(req.getLoginId());
                     record.setDateCheckedIn(checkedDate);
                     record.setNcLocation(req.getLocationCode());
-                    record.setCheckedOutBy(null);
-                    record.setDateCheckedOut(null);
+                    if ("T".equals(buSettings.getClearDatesOnChkinoutModify())) {
+                        record.setCheckedOutBy(null);
+                        record.setDateCheckedOut(null);
+                    }
                     break;
                 case "R":
                     record.setCheckedInBy(null);

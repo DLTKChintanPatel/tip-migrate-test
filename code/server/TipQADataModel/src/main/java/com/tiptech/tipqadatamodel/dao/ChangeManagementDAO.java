@@ -1,4 +1,4 @@
-// LINT_TAG A2F5D57B92D7F7781DE0CE65FD5C0CF972B7873DA2DA787CF0A07E65DF143296
+// LINT_TAG 8A50A6BBF9D9CBD38443BD91EF6DD5FC42175CDAFFD21CF546261BD246431B5B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -6,8 +6,11 @@ import com.tiptech.tipqadatamodel.domain.CmAppr;
 import com.tiptech.tipqadatamodel.domain.CmEngChngReqRelDTO;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmRecordHist;
+import com.tiptech.tipqadatamodel.domain.CmTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CmTrackingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmTrackingReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidDTO;
@@ -18,6 +21,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
@@ -43,6 +47,13 @@ public class ChangeManagementDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "cmsn", cmsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(session, CmRecord.class, conditions);
+    }
+
+    public CmRecord getCmRecordByCmRecordPk(long cmRecordPk) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmRecordPk", cmRecordPk));
         return querySingle(session, CmRecord.class, conditions);
     }
 
@@ -146,18 +157,18 @@ public class ChangeManagementDAO extends BaseDAO{
             sql.append("    CM_RECORD.CM_DOCUMENT_COMPLETED, \n");
             sql.append("    CM_RECORD.CM_MSL_LEVEL, \n");
             sql.append("    CM_RECORD.REF_DOC_MODULE_CODE, \n");
-            sql.append("    CM_RECORD.REF_DOC_SEQUENCE \n");
+            sql.append("    CM_RECORD.REF_DOC_SEQUENCE, \n");
+            sql.append("    CM_RECORD.CATEGORY, \n");
+            sql.append("    CM_RECORD.CA_NUM, \n");
+            sql.append("    CM_RECORD.CH_NUM, \n");
+            sql.append("    CM_RECORD.DM_NUM, \n");
+            sql.append("    CM_RECORD.NC_NUM, \n");
+            sql.append("    CM_RECORD.CHANGE_CLASSIFICATION, \n");
+            sql.append("    CM_RECORD.CHANGE_DISPOSITION, \n");
+            sql.append("    CM_RECORD.CHANGE_PRIORITY \n");
 
             if (showDetail) {
                 sql.append(", \n");
-                sql.append("    CM_RECORD.CATEGORY, \n");
-                sql.append("    CM_RECORD.CA_NUM, \n");
-                sql.append("    CM_RECORD.CH_NUM, \n");
-                sql.append("    CM_RECORD.DM_NUM, \n");
-                sql.append("    CM_RECORD.NC_NUM, \n");
-                sql.append("    CM_RECORD.CHANGE_CLASSIFICATION, \n");
-                sql.append("    CM_RECORD.CHANGE_DISPOSITION, \n");
-                sql.append("    CM_RECORD.CHANGE_PRIORITY, \n");
                 sql.append("    CM_TASK_PLAN.DATE_COMPLETED, \n");
                 sql.append("    CM_TASK_PLAN.DATE_EXTENDED, \n");
                 sql.append("    CM_TASK_PLAN.NEXT_ESC_DATE AS TASK_PLAN_NEXT_ESC_DATE, \n");
@@ -313,16 +324,13 @@ public class ChangeManagementDAO extends BaseDAO{
         deleteRecordFromCmTableForCmsnAndBu(session, "CM_CUSTOM_DATA", cmsn, businessUnit);
 
         //Delete from CM_SUBSCRIPTION_RELATION
-        //TODO: need to uncomment this when subscription relation is done with implementation
-//        deleteRecordFromCmTableForCmsnAndBu(session, "CM_SUBSCRIPTION_RELATION", cmsn, businessUnit);
+        deleteRecordFromCmTableForCmsnAndBu(session, "CM_SUBSCRIPTION_RELATION", cmsn, businessUnit);
 
         //Delete from CM_TASK_PLAN
-        //TODO: need to uncomment this when task plan is done with implementation
-//        deleteRecordFromCmTableForCmsnAndBu(session, "CM_TASK_PLAN", cmsn, businessUnit);
+        deleteRecordFromCmTableForCmsnAndBu(session, "CM_TASK_PLAN", cmsn, businessUnit);
 
         //Delete from CM_TASK_PLAN_HIST
-        //TODO: need to uncomment this when task plan is done with implementation
-//        deleteRecordFromCmTableForCmsnAndBu(session, "CM_TASK_PLAN_HIST", cmsn, businessUnit);
+        deleteRecordFromCmTableForCmsnAndBu(session, "CM_TASK_PLAN_HIST", cmsn, businessUnit);
     }
 
     private void deleteRecordFromCmTableForCmsnAndBu(Session session, String tableName, long cmsn, String businessUnit) {
@@ -405,7 +413,8 @@ public class ChangeManagementDAO extends BaseDAO{
         sql.append("    CORRECT.CA_STATUS, \n");
         sql.append("    CH_IDENTIFICATION.CH_STATUS, \n");
         sql.append("    CM_RECORD.CM_STATUS, \n");
-        sql.append("    NONCONFORM.NC_STATUS \n");
+        sql.append("    NONCONFORM.NC_STATUS, \n");
+        sql.append("    G_ITEM_MASTER.PART_DESC \n");
 
         sql.append("    FROM CM_ENG_CHNG_REQ_REL CHNG_REL \n");
 
@@ -413,6 +422,7 @@ public class ChangeManagementDAO extends BaseDAO{
         sql.append("    LEFT JOIN CORRECT ON (CORRECT.CANUMBER = CHNG_REL.CA_NUM AND CORRECT.BUSINESS_UNIT = CHNG_REL.BUSINESS_UNIT) \n");
         sql.append("    LEFT JOIN CH_IDENTIFICATION ON (CH_IDENTIFICATION.CHNUMBER = CHNG_REL.CH_NUM AND CH_IDENTIFICATION.BUSINESS_UNIT = CHNG_REL.BUSINESS_UNIT) \n");
         sql.append("    LEFT JOIN CM_RECORD ON (CM_RECORD.CMNUMBER = CHNG_REL.CM_NUM AND CM_RECORD.BUSINESS_UNIT = CHNG_REL.BUSINESS_UNIT) \n");
+        sql.append("    LEFT JOIN G_ITEM_MASTER ON (G_ITEM_MASTER.PART_NUMBER = CHNG_REL.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT = CHNG_REL.BUSINESS_UNIT) \n");
 
         sql.append("    WHERE CHNG_REL.CMSN = :cmsn \n");
         sql.append("    AND CHNG_REL.BUSINESS_UNIT = :businessUnit \n");
@@ -603,5 +613,350 @@ public class ChangeManagementDAO extends BaseDAO{
             response.add(changeManagement);
         }
         return response;
+    }
+
+    public List<CmTypeRptTypeRel> getCmTypeToRptTypeRelList(List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CmTypeRptTypeRel.class, conditions);
+    }
+
+   public List<CmTrackingReportResultDTO> getCmRecordsForTrackingReport(List<String> buList, CmTrackingReportRequestDTO req) {
+        StringBuilder sql = new StringBuilder(1024);
+
+        baseQueryForTrackingReport(sql);
+        addQueryConditionsForTrackingReport(sql, req);
+        addGroupByConditionForTrackingReport(sql, req.getGroupBy());
+
+        logger.debug(sql.toString());
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        populateSqlConditionalValuesForTrackingReport(query, req, buList);
+
+        List<Object[]> queryResponse = query.list();
+
+        List<CmTrackingReportResultDTO> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            CmTrackingReportResultDTO dto = new CmTrackingReportResultDTO(item);
+            response.add(dto);
+        }
+
+        return response;
+    }
+
+
+    void baseQueryForTrackingReport(StringBuilder sql) {
+        sql.append("SELECT CM_RECORD.CMNUMBER, \n");
+        sql.append("CM_RECORD.CM_STATUS, \n");
+        sql.append("CM_RECORD.OWNER, \n");
+        sql.append("CM_RECORD.CM_PN, \n");
+        sql.append("CM_RECORD.DUE_DATE, \n");
+        sql.append("CM_RECORD.CHANGE_CLASSIFICATION, \n");
+        sql.append("CM_RECORD.CHANGE_PRIORITY, \n");
+        sql.append("CM_RECORD.CM_SUMMARY \n");
+
+        sql.append("FROM CM_RECORD \n");
+        sql.append("WHERE CM_RECORD.BUSINESS_UNIT IN (:buList) \n");
+    }
+
+    private void addQueryConditionsForTrackingReport(StringBuilder sql, CmTrackingReportRequestDTO req) {
+
+        if (req.getCmTypeList() != null && !req.getCmTypeList().isEmpty()) {
+            sql.append("AND CM_RECORD.CM_TYPE IN (:cmTypeList) \n");
+        }
+
+        if (req.getDateCreatedFrom() != null) {
+            sql.append("AND CM_RECORD.CM_DATE_CREAT >= :dateCreatedFrom \n");
+        }
+
+        if (req.getDateCreatedTo() != null) {
+            sql.append("AND CM_RECORD.CM_DATE_CREAT <= :dateCreatedTo \n");
+        }
+
+        if (req.getDateDueFrom() != null) {
+            sql.append("AND CM_RECORD.DUE_DATE >= :dateDueFrom \n");
+        }
+
+        if (req.getDateDueTo() != null) {
+            sql.append("AND CM_RECORD.DUE_DATE <= :dateDueTo \n");
+        }
+
+        if (req.getCmStatusList() != null && !req.getCmStatusList().isEmpty()) {
+            sql.append("AND CM_RECORD.CM_STATUS IN (:cmStatusList) \n");
+        }
+
+        if (StringUtils.isNotEmpty(req.getPartNumber())) {
+            if (req.getPartNumber().contains("%") || req.getPartNumber().contains("_")) {
+                sql.append("AND CM_RECORD.CM_PN LIKE :partNumber \n");
+            } else {
+                sql.append("AND CM_RECORD.CM_PN = :partNumber \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getPlanner())) {
+            if (req.getPlanner().contains("%") || req.getPlanner().contains("_")) {
+                sql.append("AND CM_RECORD.PLANNER LIKE :planner \n");
+            } else {
+                sql.append("AND CM_RECORD.PLANNER = :planner \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getModelNumber())) {
+            if (req.getModelNumber().contains("%") || req.getModelNumber().contains("_")) {
+                sql.append("AND CM_RECORD.CM_MODEL_NUMBER LIKE :modelNumber \n");
+            } else {
+                sql.append("AND CM_RECORD.CM_MODEL_NUMBER = :modelNumber \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getOwner())) {
+            if (req.getOwner().contains("%") || req.getOwner().contains("_")) {
+                sql.append("AND CM_RECORD.OWNER LIKE :owner \n");
+            } else {
+                sql.append("AND CM_RECORD.OWNER = :owner \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getCustomer())) {
+            if (req.getCustomer().contains("%") || req.getCustomer().contains("_")) {
+                sql.append("AND CM_RECORD.CUSTOMER_NUMBER LIKE :customer \n");
+            } else {
+                sql.append("AND CM_RECORD.CUSTOMER_NUMBER = :customer \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getSupplierNumber())) {
+            if (req.getSupplierNumber().contains("%") || req.getSupplierNumber().contains("_")) {
+                sql.append("AND CM_RECORD.CM_SUPPLIER LIKE :supplierNumber \n");
+            } else {
+                sql.append("AND CM_RECORD.CM_SUPPLIER = :supplierNumber \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getSiteCode())) {
+            if (req.getSiteCode().contains("%") || req.getSiteCode().contains("_")) {
+                sql.append("AND CM_RECORD.SITE_CODE LIKE :siteCode \n");
+            } else {
+                sql.append("AND CM_RECORD.SITE_CODE = :siteCode \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getPoNumber())) {
+            if (req.getPoNumber().contains("%") || req.getPoNumber().contains("_")) {
+                sql.append("AND CM_RECORD.CM_PO LIKE :poNumber \n");
+            } else {
+                sql.append("AND CM_RECORD.CM_PO = :poNumber \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getPartCriticalityCode())) {
+            if (req.getPartCriticalityCode().contains("%") || req.getPartCriticalityCode().contains("_")) {
+                sql.append("AND CM_RECORD.CM_PART_CRITICALITY LIKE :partCriticalityCode \n");
+            } else {
+                sql.append("AND CM_RECORD.CM_PART_CRITICALITY = :partCriticalityCode \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getCommRefNum())) {
+            if (req.getCommRefNum().contains("%") || req.getCommRefNum().contains("_")) {
+                sql.append("AND CM_RECORD.CM_COMMODITY LIKE :commRefNum \n");
+            } else {
+                sql.append("AND CM_RECORD.CM_COMMODITY = :commRefNum \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getProductGroup())) {
+            if (req.getProductGroup().contains("%") || req.getProductGroup().contains("_")) {
+                sql.append("AND CM_RECORD.PRODUCT_GROUP LIKE :productGroup \n");
+            } else {
+                sql.append("AND CM_RECORD.PRODUCT_GROUP = :productGroup \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getProgramCode())) {
+            if (req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
+                sql.append("AND CM_RECORD.CM_PROGRAMCODE LIKE :programCode \n");
+            } else {
+                sql.append("AND CM_RECORD.CM_PROGRAMCODE = :programCode \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getProject())) {
+            if (req.getProject().contains("%") || req.getProject().contains("_")) {
+                sql.append("AND CM_RECORD.CM_PROJECT LIKE :project \n");
+            } else {
+                sql.append("AND CM_RECORD.CM_PROJECT = :project \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getPoLine())) {
+            sql.append("AND CM_RECORD.CM_LN = :poLine \n");
+        }
+
+        if (StringUtils.isNotEmpty(req.getPartBuyer())) {
+            if (req.getPartBuyer().contains("%") || req.getPartBuyer().contains("_")) {
+                sql.append("AND CM_RECORD.CM_BUYER LIKE :cmBuyer \n");
+            } else {
+                sql.append("AND CM_RECORD.CM_BUYER = :cmBuyer \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getCmDrawNum())) {
+            if (req.getCmDrawNum().contains("%") || req.getCmDrawNum().contains("_")) {
+                sql.append("AND CM_RECORD.CM_DRAW_NUM LIKE :cmDrawNum \n");
+            } else {
+                sql.append("AND CM_RECORD.CM_DRAW_NUM = :cmDrawNum \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getChangeClassification())) {
+            sql.append("AND CM_RECORD.CHANGE_CLASSIFICATION = :changeClassification \n");
+        }
+
+        if (StringUtils.isNotEmpty(req.getChangeDisposition())) {
+            sql.append("AND CM_RECORD.CHANGE_DISPOSITION = :changeDisposition \n");
+        }
+
+        if (StringUtils.isNotEmpty(req.getChangePriority())) {
+            sql.append("AND CM_RECORD.CHANGE_PRIORITY = :changePriority \n");
+        }
+
+    }
+
+    private void addGroupByConditionForTrackingReport(StringBuilder sql, String groupBy) {
+        switch (groupBy) {
+            case "customer":
+                sql.append("ORDER BY CM_RECORD.CUSTOMER_NUMBER, ");
+                break;
+            case "drawingNumber":
+                sql.append("ORDER BY CM_RECORD.CM_DRAW_NUM, ");
+                break;
+            case "owner":
+                sql.append("ORDER BY CM_RECORD.OWNER, ");
+                break;
+            case "partNumber":
+                sql.append("ORDER BY CM_RECORD.CM_PN, ");
+                break;
+            case "changePriority":
+                sql.append("ORDER BY CM_RECORD.CHANGE_PRIORITY, ");
+                break;
+            case "changeClassification":
+                sql.append("ORDER BY CM_RECORD.CHANGE_CLASSIFICATION, ");
+                break;
+            case "changeDisposition":
+                sql.append("ORDER BY CM_RECORD.CHANGE_DISPOSITION, ");
+                break;
+            default:
+                sql.append("ORDER BY CM_RECORD.CM_TYPE, ");
+                break;
+        }
+        sql.append("CM_RECORD.CMNUMBER \n");
+
+    }
+
+    private void populateSqlConditionalValuesForTrackingReport(NativeQuery query, CmTrackingReportRequestDTO req, List<String> buList) {
+        query.setParameterList("buList", buList);
+
+        if (req.getCmTypeList() != null && !req.getCmTypeList().isEmpty()) {
+            query.setParameterList("cmTypeList", req.getCmTypeList());
+        }
+
+        if (req.getDateCreatedFrom() != null) {
+            query.setParameter("dateCreatedFrom", req.getDateCreatedFrom());
+        }
+
+        if (req.getDateCreatedTo() != null) {
+            query.setParameter("dateCreatedTo", req.getDateCreatedTo());
+        }
+
+        if (req.getDateDueFrom() != null) {
+            query.setParameter("dateDueFrom", req.getDateDueFrom());
+        }
+
+        if (req.getDateDueTo() != null) {
+            query.setParameter("dateDueTo", req.getDateDueTo());
+        }
+
+        if (req.getCmStatusList() != null && !req.getCmStatusList().isEmpty()) {
+            query.setParameterList("cmStatusList", req.getCmStatusList());
+        }
+
+        if (StringUtils.isNotEmpty(req.getPartNumber())) {
+            query.setParameter("partNumber", req.getPartNumber());
+        }
+
+        if (StringUtils.isNotEmpty(req.getPlanner())) {
+            query.setParameter("planner", req.getPlanner());
+        }
+
+        if (StringUtils.isNotEmpty(req.getModelNumber())) {
+            query.setParameter("modelNumber", req.getModelNumber());
+        }
+
+        if (StringUtils.isNotEmpty(req.getOwner())) {
+            query.setParameter("owner", req.getOwner());
+        }
+
+        if (StringUtils.isNotEmpty(req.getCustomer())) {
+            query.setParameter("customer", req.getCustomer());
+        }
+
+        if (StringUtils.isNotEmpty(req.getSupplierNumber())) {
+            query.setParameter("supplierNumber", req.getSupplierNumber());
+        }
+
+        if (StringUtils.isNotEmpty(req.getSiteCode())) {
+            query.setParameter("siteCode", req.getSiteCode());
+        }
+
+        if (StringUtils.isNotEmpty(req.getPoNumber())) {
+            query.setParameter("poNumber", req.getPoNumber());
+        }
+
+        if (StringUtils.isNotEmpty(req.getPartCriticalityCode())) {
+            query.setParameter("partCriticalityCode", req.getPartCriticalityCode());
+        }
+
+        if (StringUtils.isNotEmpty(req.getCommRefNum())) {
+            query.setParameter("commRefNum", req.getCommRefNum());
+        }
+
+        if (StringUtils.isNotEmpty(req.getProductGroup())) {
+            query.setParameter("productGroup", req.getProductGroup());
+        }
+
+        if (StringUtils.isNotEmpty(req.getProgramCode())) {
+            query.setParameter("programCode", req.getProgramCode());
+        }
+
+        if (StringUtils.isNotEmpty(req.getProject())) {
+            query.setParameter("project", req.getProject());
+        }
+
+        if (StringUtils.isNotEmpty(req.getPoLine())) {
+            query.setParameter("poLine", req.getPoLine());
+        }
+
+        if (StringUtils.isNotEmpty(req.getPartBuyer())) {
+            query.setParameter("cmBuyer", req.getPartBuyer());
+        }
+
+        if (StringUtils.isNotEmpty(req.getCmDrawNum())) {
+            query.setParameter("cmDrawNum", req.getCmDrawNum());
+        }
+
+        if (StringUtils.isNotEmpty(req.getChangeClassification())) {
+            query.setParameter("changeClassification", req.getChangeClassification());
+        }
+
+        if (StringUtils.isNotEmpty(req.getChangeDisposition())) {
+            query.setParameter("changeDisposition", req.getChangeDisposition());
+        }
+
+        if (StringUtils.isNotEmpty(req.getChangePriority())) {
+            query.setParameter("changePriority", req.getChangePriority());
+        }
+
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 88EE8623ED3FFCC3ACF9A5A4334C848F97E326A9DBCAFAE084DDC5D4B170D3A2
+// LINT_TAG C108F2551C37ACE5C76FFFB57C578A22DD1E5BA015E705A3E3A08BA37D5E668D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -313,19 +313,21 @@ public class InterfacePurgeRecordService {
 
         }
         for(String table : relatedTables) {
-            purgeChildRecords(session ,table, tableName, agentInfo, logId, logs);
+            purgeChildRecords(session ,table, agentInfo, logId, logs);
         }
     }
 
-    private void purgeChildRecords(Session session, String tableName, String parentTable, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) {
+    private void purgeChildRecords(Session session, String tableName, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) {
 
 
-        List<String> joinColumns = getJoinColumns(parentTable);
-        String joinColumnsOn = joinColumns.get(0);
+        //List<String> joinColumns = getJoinColumns(parentTable);
+        //String joinColumnsOn = joinColumns.get(0);
         StringBuilder sql = new StringBuilder(1024);
         sql.append("DELETE FROM ").append(tableName).append(" WHERE ");
-        sql.append(joinColumnsOn).append(" NOT IN ( ");
-        sql.append(" SELECT ").append(joinColumnsOn).append(" FROM ").append(parentTable).append(" WHERE BUSINESS_UNIT = :businessUnit ) ");
+        sql.append(" R_STATUS IN ('C','D') ");
+        //TWJ-6158 - Temporary solution until dates are added to child tables.
+//        sql.append(joinColumnsOn).append(" NOT IN ( ");
+//        sql.append(" SELECT ").append(joinColumnsOn).append(" FROM ").append(parentTable).append(" WHERE BUSINESS_UNIT = :businessUnit ) ");
         sql.append(" AND BUSINESS_UNIT = :businessUnit ");
 
         List<String> relatedTables = getChildTables(tableName);
@@ -336,7 +338,7 @@ public class InterfacePurgeRecordService {
                      "Purging Records From " + tableName , logs);
          }
         for(String table : relatedTables) {
-            purgeChildRecords(session ,table, tableName, agentInfo, logId, logs);
+            purgeChildRecords(session ,table, agentInfo, logId, logs);
         }
 
     }

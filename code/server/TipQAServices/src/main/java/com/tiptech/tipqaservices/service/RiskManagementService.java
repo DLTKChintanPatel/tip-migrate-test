@@ -1,4 +1,4 @@
-// LINT_TAG EEC13EB9F6C5E98FF56D22BACE09AD219CE379B10DDBB2F20843103B672A0EDA
+// LINT_TAG C4873DA0EB8D59FEA008B8448B64063738F791DC148AE04A556B6DC0A08F8C0C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1372,16 +1372,18 @@ public class RiskManagementService extends BaseDAO {
         }
 
         List<RskTaskPlan> responseTaskPlanList = new ArrayList<>();
-        boolean priorTaskCompleted = true;  // for 1st row all prior task are completed
+        boolean priorTaskCompleted = false;
         RskTaskPlan priorTaskPlan = new RskTaskPlan();
         for (RskTaskPlanDTO taskPlanFromReq : rskTaskPlans) {
             boolean isNew = !"T".equals(taskPlanFromReq.getExistInDb());
             boolean canSave = false;
             boolean taskComplete = false;
+            boolean isAssignToUpdated = false;
             RskTaskPlan taskPlanToSave = new RskTaskPlan();
 
             if (isNew) {
                 canSave = true;
+                isAssignToUpdated = !isNullorEmpty(taskPlanFromReq.getAssignTo());
 
                 updateTaskPlan(taskPlanFromReq, taskPlanToSave, rskType, req.getLoginId(), priorTaskPlan);
 //                updateTaskPlanMemoText(taskPlanFromReq, isNew);
@@ -1400,6 +1402,7 @@ public class RiskManagementService extends BaseDAO {
                 boolean recordModified = PropertyHelper.isModified(taskPlanOrig, taskPlanToSave, false, excludedProperties);
 
                 canSave = recordModified;
+                isAssignToUpdated = !isNullorEmpty(taskPlanToSave.getAssignTo()) && !taskPlanToSave.getAssignTo().equals(taskPlanOrig.getAssignTo());
 //                canSave = recordModified || ("T".equalsIgnoreCase(taskPlanFromReq.getIsResultTextRevised())) || ("T".equalsIgnoreCase(taskPlanFromReq.getIsTaskPlanTextRevised()));
             }
 
@@ -1429,7 +1432,7 @@ public class RiskManagementService extends BaseDAO {
                     dto.setCaStatus(caRecord.getCaStatus());
                 }
                 // Send email on assignedTo
-                if ("T".equals(rskType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
+                if ("T".equals(rskType.getSendTaskEmailAssigned()) && isAssignToUpdated) {
                      notificationTemplateService.writeEmailRecordForRsk(rskRecord, rskType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, dto, false); //TODO: Add notification template support
                 }
             }
@@ -1460,7 +1463,7 @@ public class RiskManagementService extends BaseDAO {
         // set new escalation date on assignedTo value change
         if ((!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !taskPlanFromReq.getAssignTo().equals(taskPlanOrig.getAssignTo())) &&
                 (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
-            Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
+            Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
             taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
         }
 
@@ -1469,7 +1472,6 @@ public class RiskManagementService extends BaseDAO {
             taskPlanFromReq.setNextEscDate(null);
             taskPlanFromReq.setLastEscLoginid(null);
             taskPlanFromReq.setTaskComplete("T");
-//            taskPlanFromReq.setPercentComplete(BigDecimal.valueOf(100));
             taskPlanFromReq.setDateCompleted(dateToday);
             taskPlanFromReq.setCompletedBy(loginId);
         }
@@ -1480,19 +1482,10 @@ public class RiskManagementService extends BaseDAO {
             taskPlanFromReq.setDateCompleted(null);
             taskPlanFromReq.setLastEscLoginid(null);
             taskPlanFromReq.setTaskComplete("F");
-//            taskPlanFromReq.setPercentComplete(BigDecimal.ZERO);
             if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
-                Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
+                Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
                 taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
             }
-        }
-
-        if ("T".equals(priorTaskPlan.getTaskComplete()) && "F".equals(taskPlanFromReq.getTaskComplete())) {
-//            taskPlanFromReq.setDateActionDue(nextDateInRange.calculateNextDate(priorTaskPlan.getDateCompleted(), (int)taskPlanFromReq.getDaysRequired(), taskPlanFromReq.getBusinessUnit()));
-            if (rskType.getEscNotifyWp() != null) { //NOPMD
-                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
-            }
-//            taskPlanFromReq.setScheduledStartDate(dateToday);
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 7662FB55B8F8AD3502AA8DA146D64CB8188B9D962E0DE6CB8DAC6393BE66486F
+// LINT_TAG 9FD0A178673A32DE467F5DEC06BF422F2B2915A88B19C0BC20101F21639388C9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
@@ -31,6 +31,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.StringTokenizer;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -264,8 +265,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         personnel.setFirstname(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("FIRSTNAME")));
         personnel.setMiddleInitial(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("MIDDLE_INITIAL")));
         personnel.setLastname(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("LASTNAME")));
-        personnel.setPhone(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PHONE")));
-        personnel.setPhoneExtension(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PHONE_EXTENSION")));
+        populatePhoneNumberAndExtension(personnel, userInfo, activeDirToStgTableMap);
         personnel.setEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("EMAIL")));
         personnel.setPersonnelType(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_TYPE")));
         personnel.setPersonnelClass(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_CLASS")));
@@ -301,6 +301,21 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         populateDefaultValuesForPersonnel(personnel, agentInfo);
         populateSecurityGroup(userInfo, personnel, securityGrpNameAndDnMap);
         return personnel;
+    }
+
+    void populatePhoneNumberAndExtension(StgPersonnel personnel, Attributes userInfo, Map<String, String> activeDirToStgTableMap) throws Exception {
+        String phoneNumberWithExtension = getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PHONE"));
+        if(isNullorEmpty(phoneNumberWithExtension)) {
+            return;
+        }
+        StringTokenizer tokenizedPhoneAndExt = new StringTokenizer(phoneNumberWithExtension,"xX,;");
+        while(tokenizedPhoneAndExt.hasMoreTokens()){
+            if(isNullorEmpty(personnel.getPhone())) {
+                personnel.setPhone(tokenizedPhoneAndExt.nextToken().trim());
+            } else {
+                personnel.setPhoneExtension(tokenizedPhoneAndExt.nextToken().trim());
+            }
+        }
     }
 
     private String populateDefaultTmAcRecord(String mappingForPersonnel, String mappingForLoginId) {

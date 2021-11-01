@@ -1,4 +1,4 @@
-// LINT_TAG DFDC073F9C2368749055DC5FEFD285D50FAF16AFFE366086CAE4AEB9831721CA
+// LINT_TAG 91C04A79BAE57D25A48D19BB1443EFC81AC4E43ED25149F1CB55440B810686E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -254,64 +254,150 @@ public class ManufacturingPlanDAO extends BaseDAO{
     }
 
     public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList) {
-        return getManufacturingPlans(planNumber, planRevision, partNumber, partRevision, mrbRevision, alternate, planningApprovalType, rStatus, businessUnitList, null);
+        return getManufacturingPlans(planNumber, planRevision, partNumber, partRevision, mrbRevision, alternate, planningApprovalType, rStatus, businessUnitList, null, false, false);
     }
     
-    public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList, String planApprovalStatus) {
-        List<QueryCondition> conditions = new ArrayList();
-        List<OrderCondition> orderConditions= new ArrayList<>();
+    public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList,
+                                                          String planApprovalStatus, boolean fetchLatestRevision, boolean ignoreFirstPlanRevisionForCm) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(4096);
+        addGManufacturingPlanDomainSelectString(sql);
+
+        sql.append(" FROM G_MANUFACTURING_PLAN gmp \n");
+        sql.append("WHERE gmp.BUSINESS_UNIT in (:businessUnitList)\n");
+
+        addConditionalChecksForGetManufacturingPlan(sql, planNumber, planRevision, partNumber, partRevision, mrbRevision, alternate, planningApprovalType,
+                rStatus, planApprovalStatus, fetchLatestRevision, ignoreFirstPlanRevisionForCm);
+
+        NativeQuery query = session.createNativeQuery(sql.toString(), GManufacturingPlan.class);
+
+        populateParametersForGetMfgPlanSql(query, planNumber, planRevision, partNumber, partRevision, mrbRevision, alternate, planningApprovalType,
+                rStatus, businessUnitList, planApprovalStatus);
+
+        return query.list();
+    }
+
+    private void populateParametersForGetMfgPlanSql(NativeQuery query, Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList,
+                                                    String planApprovalStatus) {
+        query.setParameterList("businessUnitList", businessUnitList);
         if(planNumber != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+            query.setParameter("planNumber", planNumber);
         }
-        
+
         if(planRevision != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+            query.setParameter("planRevision", planRevision);
+        }
+        if(!isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+        if(!isNullorEmpty(partRevision)) {
+            query.setParameter("partRevision", partRevision);
+        }
+        if(!isNullorEmpty(mrbRevision)) {
+            query.setParameter("mrpRouteRev", mrbRevision);
+        }
+        if(!isNullorEmpty(alternate)) {
+            query.setParameter("alternate", alternate);
+        }
+        if(!isNullorEmpty(planningApprovalType)) {
+            query.setParameter("planningApprovalType", planningApprovalType);
+        }
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+        if(!isNullorEmpty(planApprovalStatus)) {
+            query.setParameter("planApprovalStatus", planApprovalStatus);
+        }
+    }
+
+    private void addConditionalChecksForGetManufacturingPlan(StringBuilder sql, Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String planningApprovalType, String rStatus,
+                                                             String planApprovalStatus, boolean fetchLatestRevision, boolean ignoreFirstPlanRevisionForCm) {
+        if(planNumber != null) {
+            sql.append(" AND gmp.PLAN_NUMBER = :planNumber");
+        }
+
+        if(planRevision != null) {
+            sql.append(" AND gmp.PLAN_REVISION = :planRevision");
         }
         if(!isNullorEmpty(partNumber)) {
             if(partNumber.contains("%") || partNumber.contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "partNumber", partNumber));
+                sql.append(" AND gmp.PART_NUMBER LIKE :partNumber");
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+                sql.append(" AND gmp.PART_NUMBER = :partNumber");
             }
         }
         if(!isNullorEmpty(partRevision)) {
             if(partRevision.contains("%") || partRevision.contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "partRevision", partRevision));
+                sql.append(" AND gmp.PART_REVISION LIKE :partRevision");
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
+                sql.append(" AND gmp.PART_REVISION = :partRevision");
             }
         }
         if(!isNullorEmpty(mrbRevision)) {
             if(mrbRevision.contains("%") || mrbRevision.contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "mrpRouteRev", mrbRevision));
+                sql.append(" AND gmp.MRP_ROUTE_REV LIKE :mrpRouteRev");
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrbRevision));
+                sql.append(" AND gmp.MRP_ROUTE_REV = :mrpRouteRev");
             }
         }
         if(!isNullorEmpty(alternate)) {
             if(alternate.contains("%") || alternate.contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "alternate", alternate));
+                sql.append(" AND gmp.ALTERNATE LIKE :alternate");
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "alternate", alternate));
+                sql.append(" AND gmp.ALTERNATE = :alternate");
             }
         }
         if(!isNullorEmpty(planningApprovalType)) {
             if(planningApprovalType.contains("%") || planningApprovalType.contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "planningApprovalType", planningApprovalType));
+                sql.append(" AND gmp.PLANNING_APPROVAL_TYPE LIKE :planningApprovalType");
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "planningApprovalType", planningApprovalType));
+                sql.append(" AND gmp.PLANNING_APPROVAL_TYPE = :planningApprovalType");
             }
         }
         if(!isNullorEmpty(rStatus)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
-
+            sql.append(" AND gmp.R_STATUS = :rStatus");
         }
         if(!isNullorEmpty(planApprovalStatus)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "planApprovalStatus", planApprovalStatus));
+            sql.append(" AND gmp.PLAN_APPROVAL_STATUS = :planApprovalStatus");
         }
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "partNumber"));
-        return queryList(GManufacturingPlan.class, conditions, orderConditions);
+        if(fetchLatestRevision) {
+            sql.append(" AND  gmp.PLAN_REVISION = (\n");
+            sql.append(" SELECT MAX(PLAN_REVISION)\n");
+            sql.append(" FROM G_MANUFACTURING_PLAN gmp2\n");
+            sql.append(" WHERE gmp.PLAN_NUMBER = gmp2.PLAN_NUMBER\n");
+            sql.append(" and gmp.BUSINESS_UNIT = gmp2.BUSINESS_UNIT)\n");
+        }
+        if(ignoreFirstPlanRevisionForCm) {
+            sql.append("  AND gmp.PLAN_REVISION > 1\n");
+            sql.append(" AND gmp.CM_RECORD_PK IS NULL\n");
+        }
+        sql.append(" ORDER BY gmp.PART_NUMBER ASC\n");
+    }
+
+    private void addGManufacturingPlanDomainSelectString(StringBuilder sql) {
+        sql.append("SELECT gmp.G_MANUFACTURING_PLAN_PK ,\n");
+        sql.append("gmp.PLAN_NUMBER,\n");
+        sql.append("gmp.PLAN_REVISION,\n");
+        sql.append("gmp.PART_NUMBER,\n");
+        sql.append("gmp.PART_REVISION,\n");
+        sql.append("gmp.PRIOR_PLAN_ON_HOLD,\n");
+        sql.append("gmp.AUDIT_REVISION,\n");
+        sql.append("gmp.R_STATUS,\n");
+        sql.append("gmp.CHANGE_COMMENTS_MTSN,\n");
+        sql.append("gmp.CHANGE_COMMENTS_ATTACHMENT_GRP,\n");
+        sql.append("gmp.PLAN_COMMENTS_MTSN,\n");
+        sql.append("gmp.PLAN_COMMENTS_ATTACHMENT_GRP,\n");
+        sql.append("gmp.APPROVAL_MTSN,\n");
+        sql.append("gmp.ATTACH_GRP_APPR,\n");
+        sql.append("gmp.BUSINESS_UNIT,\n");
+        sql.append("gmp.PLAN_APPROVAL_STATUS,\n");
+        sql.append("gmp.PLANNING_APPROVAL_TYPE,\n");
+        sql.append("gmp.PLANNING_TYPE,\n");
+        sql.append("gmp.WHO_MODIFIED,\n");
+        sql.append("gmp.DATE_MODIFIED,\n");
+        sql.append("gmp.ALTERNATE,\n");
+        sql.append("gmp.MRP_ROUTE_REV,\n");
+        sql.append("gmp.CM_RECORD_PK\n");
     }
     
      private void addManufacturingPlanDTOSelectString(StringBuilder sql) {
@@ -344,7 +430,12 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        G_ITEM_MASTER.COMM_REF_NUM,");
         sql.append("        G_ITEM_MASTER.MSDS_NUMBER,");
         sql.append("        G_ROUTE_CODE.ROUTE_CODE,");
-        sql.append("        G_ROUTE_CODE.ROUTE_NUMBER");
+        sql.append("        G_ROUTE_CODE.ROUTE_NUMBER,");
+         sql.append("       G_MANUFACTURING_PLAN.CM_RECORD_PK, ");
+         sql.append("       CM_RECORD.CMNUMBER, \n");
+         sql.append("       CM_RECORD.CM_DATE_CREAT, \n");
+         sql.append("       CM_RECORD.CM_STATUS, \n");
+         sql.append("       CM_RECORD.PROCESS_DATE_CLS \n");
     }
      
     private void addManufacturingPlanQuerySelectString(StringBuilder sql) {
@@ -379,7 +470,12 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        G_ITEM_MASTER.COMM_REF_NUM, \n");
         sql.append("        G_ITEM_MASTER.MSDS_NUMBER, \n");
         sql.append("        G_ROUTE_CODE.ROUTE_CODE, \n");
-        sql.append("        G_ROUTE_CODE.ROUTE_NUMBER");
+        sql.append("        G_ROUTE_CODE.ROUTE_NUMBER,");
+        sql.append("        G_MANUFACTURING_PLAN.CM_RECORD_PK, ");
+        sql.append("        CM_RECORD.CMNUMBER, \n");
+        sql.append("        CM_RECORD.CM_DATE_CREAT, \n");
+        sql.append("        CM_RECORD.CM_STATUS, \n");
+        sql.append("        CM_RECORD.PROCESS_DATE_CLS \n");
     }
     
     private void addManufacturingPlanDTOAllRevJoinString(StringBuilder sql) {
@@ -391,6 +487,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("AND G_ROUTE_CODE.PLAN_REVISION = G_MANUFACTURING_PLAN.PLAN_REVISION ");
         sql.append("AND G_ROUTE_CODE.R_STATUS = 'A' ");
         sql.append("AND G_ROUTE_CODE.BUSINESS_UNIT IN ( :businessUnitList ) \n");
+        sql.append("LEFT JOIN CM_RECORD ");
+        sql.append("ON CM_RECORD.CM_RECORD_PK = G_MANUFACTURING_PLAN.CM_RECORD_PK \n");
     }
     
     private void addManufacturingPlanDTOJoinString(StringBuilder sql) {
@@ -403,7 +501,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        ON G_ROUTE_CODE.PLAN_NUMBER = G_MANUFACTURING_PLAN.PLAN_NUMBER");
         sql.append("        AND G_ROUTE_CODE.PLAN_REVISION = G_MANUFACTURING_PLAN.PLAN_REVISION");
         sql.append("        AND G_ROUTE_CODE.R_STATUS = 'A'");
-        sql.append("        AND G_ROUTE_CODE.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        AND G_ROUTE_CODE.BUSINESS_UNIT IN ( :businessUnitList ) \n");
+        sql.append("        LEFT JOIN CM_RECORD ");
+        sql.append("        ON CM_RECORD.CM_RECORD_PK = G_MANUFACTURING_PLAN.CM_RECORD_PK \n");
     }
     
     public List<ManufacturingPlanDTO> getManufacturingPlanForDashBoard(List<String> approvalGroup, String businessUnit, List<String> businessUnitList) {
@@ -1659,6 +1759,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append(" G_MANUFACTURING_PLAN.PRIOR_PLAN_ON_HOLD,");
         sql.append(" G_MANUFACTURING_PLAN.AUDIT_REVISION,");
         sql.append(" G_MANUFACTURING_PLAN.R_STATUS,");
+        sql.append(" G_MANUFACTURING_PLAN.CM_RECORD_PK,");
         sql.append(" G_MANUFACTURING_PLAN.CHANGE_COMMENTS_MTSN,");
         sql.append(" G_MANUFACTURING_PLAN.CHANGE_COMMENTS_ATTACHMENT_GRP,");
         sql.append(" G_MANUFACTURING_PLAN.PLAN_COMMENTS_MTSN,");
@@ -1680,7 +1781,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append(" G_ITEM_MASTER.COMM_REF_NUM,");
         sql.append(" G_ITEM_MASTER.MSDS_NUMBER,");
         sql.append(" G_ROUTE_CODE.ROUTE_CODE,");
-        sql.append(" G_ROUTE_CODE.ROUTE_NUMBER");
+        sql.append(" G_ROUTE_CODE.ROUTE_NUMBER, ");
+        sql.append(" CM_RECORD.CMNUMBER,");
+        sql.append(" CM_RECORD.CM_DATE_CREAT,");
+        sql.append(" CM_RECORD.CM_STATUS,");
+        sql.append(" CM_RECORD.PROCESS_DATE_CLS");
     }
     
    public List<SnSpecInstructions> getSpecificInstructionsByOperationCodeAndPlanNumber(String operationCode, Long planNumber, Long PlanRevision, List<String> businessUnits) {

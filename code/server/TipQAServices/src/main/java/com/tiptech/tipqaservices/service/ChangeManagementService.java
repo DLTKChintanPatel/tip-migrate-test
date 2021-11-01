@@ -1,4 +1,4 @@
-// LINT_TAG 2C78706687419914BBC150E9A0EE25F1F3C3CA82D2461920BE0E4A12419709FE
+// LINT_TAG 82F5453A1189DD417A31652AE0B6EC434DFD9753BD3FFA1AB07E85158DEFB60D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.domain.CmEngChngReqRelHist;
 import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmTaskPlan;
+import com.tiptech.tipqadatamodel.domain.CmType;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
@@ -44,13 +45,18 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTrackingReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListForEscResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CmTrackingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmTrackingReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidRequestDTO;
@@ -77,6 +83,7 @@ import com.tiptech.tipqaservices.dto.CmApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmApprovalsListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
+import com.tiptech.tipqaservices.dto.CmChangeInfoForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
@@ -95,10 +102,14 @@ import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCmRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -109,8 +120,15 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.imageio.ImageIO;
+import javax.servlet.ServletContext;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.InputStream;
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -119,6 +137,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.IncRevLetter;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -232,6 +251,12 @@ public class ChangeManagementService {
 
     @Autowired
     private AgingDAO agingDAO;
+
+    @Autowired
+    private ServletContext context;
+
+    @Autowired
+    private ReportService reportService;
     
     
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
@@ -588,9 +613,7 @@ public class ChangeManagementService {
             DmDocument referenceDmDoc = dmDocumentDAO.getDmDocument(cmRecord.getBusinessUnit(), cmRecord.getRefDocSequence());
             //if the dm document already has a CM record associated to it, do not overwrite it
             if(!isNull(referenceDmDoc) && isNullorEmpty(referenceDmDoc.getCmNumber())) {
-                referenceDmDoc.setCmNumber(cmRecord.getCmnumber());
-                referenceDmDoc.setCmDateCreated(cmRecord.getCmDateCreat());
-                referenceDmDoc.setCmStatus(cmRecord.getCmStatus());
+                referenceDmDoc.setCmRecordPk(cmRecord.getCmRecordPk());
                 referenceDmDoc.setRevision(referenceDmDoc.getRevision() + 1);
                 referenceDmDoc.setWhoModified(userInfo.getLoginId());
                 referenceDmDoc.setDateModified(dateUtils.getCurrentUTCDate());
@@ -603,9 +626,7 @@ public class ChangeManagementService {
             GManufacturingPlan referenceMfgPlan = manufacturingPlanDAO.getManufacturingPlan(cmRecord.getPlanNumber(), cmRecord.getPlanRevision(),businessUnitList, null);
             //if the plan already has a CM record associated to it, do not overwrite it
             if(!isNull(referenceMfgPlan) && isNullorEmpty(referenceMfgPlan.getCmNumber())) {
-                referenceMfgPlan.setCmNumber(cmRecord.getCmnumber());
-                referenceMfgPlan.setCmDateCreated(cmRecord.getCmDateCreat());
-                referenceMfgPlan.setCmStatus(cmRecord.getCmStatus());
+                referenceMfgPlan.setCmRecordPk(cmRecord.getCmRecordPk());
                 referenceMfgPlan.setAuditRevision(referenceMfgPlan.getAuditRevision() + 1);
                 referenceMfgPlan.setWhoModified(userInfo.getLoginId());
                 referenceMfgPlan.setDateModified(dateUtils.getCurrentUTCDate());
@@ -1363,21 +1384,21 @@ public class ChangeManagementService {
             // preparing customData for each record
             Map<String, CmCustomData> customDataMapByElementIdRelPk = new HashMap<>();
             if (!elementIdList.isEmpty()) {
-                List<Long> cmEngChngReqRelPkList = cmEngChngReqRelList.stream().map(CmEngChngReqRel::getCmEngChngReqRelPk).toList();
-                List<CmCustomData> customDataList = customElementDAO.getCmCustomElementsDataList(
-                        req.getCmsn(),
-                        req.getScreenName(),
-                        elementIdList,
-                        cmEngChngReqRelPkList,
-                        req.getBusinessUnit()
-                );
-
-                if (customDataList != null && !customDataList.isEmpty()) {
-                    for (CmCustomData customData : customDataList) {
-                        String key = customData.getElementId() + "." + customData.getCmEngChngReqRelPk();
-                        customDataMapByElementIdRelPk.put(key, customData);
-                    }
-                }
+//                List<Long> cmEngChngReqRelPkList = cmEngChngReqRelList.stream().map(CmEngChngReqRel::getCmEngChngReqRelPk).toList();
+//                List<CmCustomData> customDataList = customElementDAO.getCmCustomElementsDataList(
+//                        req.getCmsn(),
+//                        req.getScreenName(),
+//                        elementIdList,
+//                        cmEngChngReqRelPkList,
+//                        req.getBusinessUnit()
+//                );
+//
+//                if (customDataList != null && !customDataList.isEmpty()) {
+//                    for (CmCustomData customData : customDataList) {
+//                        String key = customData.getElementId() + "." + customData.getCmEngChngReqRelPk();
+//                        customDataMapByElementIdRelPk.put(key, customData);
+//                    }
+//                }
             }
 
             for (CmEngChngReqRelDTO cmEngChngReqRel : cmEngChngReqRelList) {
@@ -1678,6 +1699,102 @@ public class ChangeManagementService {
             default:
                 break;
         }
+    }
+
+    public CmTypeToRptTypeRelListResponseDTO getCmTypeToRptTypeRelList(BaseRequestDTO req) {
+        CmTypeToRptTypeRelListResponseDTO response = new CmTypeToRptTypeRelListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        response.setCmTypeToCmProcessReportList(changeManagementDAO.getCmTypeToRptTypeRelList(businessUnits));
+        return response;
+    }
+
+   public CmChangeInfoForReportResponseDTO getCmChangeInfoForReport(BaseRequestDTO request) {
+        CmChangeInfoForReportResponseDTO response = new CmChangeInfoForReportResponseDTO();
+        response.setChangeClassificationList(getCmChangeClassificationList(request.getBusinessUnit()));
+        response.setChangeDispositionList(getCmChangeDispositionList(request.getBusinessUnit()));
+        response.setChangePriorityList(getCmChangePriorityList(request.getBusinessUnit()));
+        return response;
+    }
+
+    public List<String> getCmChangeClassificationList(String businessUnit) {
+        List<String> changeClassificationsList = new ArrayList<>();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(businessUnit);
+        List<CmChangeClassification> listOfCmChangeClassification = cmChangeClassificationDAO.getChangeClassifications("", "", "A", businessUnits);
+        if(!isNull(listOfCmChangeClassification) && listOfCmChangeClassification.size() > 0) {
+            changeClassificationsList = listOfCmChangeClassification.stream()
+                    .map(CmChangeClassification::getChangeClassification)
+                    .distinct()
+                    .sorted()
+                    .collect(Collectors.toList());
+        }
+        return  changeClassificationsList;
+    }
+
+    public List<String> getCmChangeDispositionList(String businessUnit) {
+        List<String> changeDispositionList = new ArrayList<>();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(businessUnit);
+        List<CmChangeDisposition> listOfCmChangeDisposition = cmChangeDispositionDAO.getChangeDispositions("", "", "A", businessUnits);
+        if(!isNull(listOfCmChangeDisposition) && listOfCmChangeDisposition.size() > 0) {
+            changeDispositionList = listOfCmChangeDisposition.stream()
+                    .map(CmChangeDisposition::getChangeDisposition)
+                    .distinct()
+                    .sorted()
+                    .collect(Collectors.toList());
+        }
+        return  changeDispositionList;
+    }
+
+    public List<String> getCmChangePriorityList(String businessUnit) {
+        List<String> changePriorityList= new ArrayList<>();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(businessUnit);
+        List<CmChangePriority> listOfCmChangePriority = cmChangePriorityDAO.getChangePrioritys("", "", "A", businessUnits);
+        if(!isNull(listOfCmChangePriority) && listOfCmChangePriority.size() > 0) {
+            changePriorityList = listOfCmChangePriority.stream()
+                    .map(CmChangePriority::getChangePriority)
+                    .distinct()
+                    .sorted()
+                    .collect(Collectors.toList());
+        }
+
+        return  changePriorityList;
+    }
+
+    public ReportResponseDTO getCmTrackingReport(CmTrackingReportRequestDTO req) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "cmTrackingReport" + File.separator + "cmTrackingReport.jasper";
+        response = fillCmTrackingReport(compiledReportFilePath, req);
+        return response;
+    }
+
+    private ReportResponseDTO fillCmTrackingReport(String compiledReportFilePath, CmTrackingReportRequestDTO req) throws Exception {
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
+        SimpleDateFormat sdfLong = new SimpleDateFormat("MMMM dd, yyyy hh:mm:ss a");
+
+        Map parameters = new HashMap();
+        parameters.put("reportTime", sdfLong.format(new Date()));
+        parameters.put("businessUnit", req.getBusinessUnit());
+        byte headerImageByteArray[] = userInfo.getReportHeaderImage();
+        if (headerImageByteArray != null) {
+            InputStream companyLogoStream = new ByteArrayInputStream(headerImageByteArray);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
+
+        List<CmTrackingReportResultDTO> cmRecordList = changeManagementDAO.getCmRecordsForTrackingReport(buList, req);
+        JRBeanCollectionDataSource cmRecord = new JRBeanCollectionDataSource(cmRecordList);
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, cmRecord);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "CmTrackingReport.pdf");
+        return response;
     }
 
 }

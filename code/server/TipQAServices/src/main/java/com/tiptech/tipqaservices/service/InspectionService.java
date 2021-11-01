@@ -1,4 +1,4 @@
-// LINT_TAG C60AA08363A4CA3599E2346D6BA976CBD4A0D9A9D90BFD2A045202F3CBD68844
+// LINT_TAG DB61D73CCB8AE578B63CC7A95D691A8117C6C3C0D3B88B21CCD422A4287A7D8B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3515,6 +3515,7 @@ public class InspectionService {
         if ( req.isIsCriteriaRowSaving() ) {
             List<Long> milStdCritieriaPKList = new ArrayList();
             List<MilStdCriteriaDTO> milStdCriteriaList = new ArrayList();
+            List<String> failedCritList = new ArrayList();
             for ( InspectionSaveCritDTO inspectionSaveCritDTO : req.getIpCrit() ) {
                 Boolean preExistingFailure = false;
                 IpResult ipResult = new IpResult();
@@ -3574,6 +3575,16 @@ public class InspectionService {
                 ipResult.setLoginId(req.getWhoModified() );
                 ipResult.setRevisionDate( currentDBDate );
                 inspectionSaveCritDTO.setInternalCritType( ipResult.getIntCritType() );
+                if ("1916".equals(ipResult.getPlanCode()) && "V".equals(inspectionSaveCritDTO.getMeasurementType())) {
+                    if (ipResult.getFailQty().compareTo(BigDecimal.ZERO) > 0) {
+                        if (!(failedCritList.size() > 0 && failedCritList.contains(ipResult.getCritCode()))) {
+                            failedCritList.add(ipResult.getCritCode());
+                        }
+                        ipResult.setCritIs100PctRequired("T");
+                    } else {
+                        ipResult.setCritIs100PctRequired("F");
+                    }
+                }
                 inspectionDAO.saveIpResult( ipResult );
                 copyProperties(ipResult, inspectionSaveCritDTO);
                 inspectionSaveCritDTO.setPk(ipResult.getIpResultPk());
@@ -3665,7 +3676,6 @@ public class InspectionService {
             //calculate MilStd 1916 variables
             if (milStdCriteriaList.size() > 0) {
                 List<String> criterionFailedCritList = new ArrayList();
-                List<String> failedCritList = new ArrayList();
                 List<String> passedCritList = new ArrayList();
 
                 for (MilStdCriteriaDTO criteriaDTO : milStdCriteriaList) {
@@ -3741,7 +3751,7 @@ public class InspectionService {
                         criterionFailedCritList.add(milStdIpResult.getCritCode());
                     }
 
-                    if (milStdIpResult.getFailQty().compareTo(BigDecimal.ZERO) > 0) {
+                    if (milStdIpResult.getFailQty().compareTo(BigDecimal.ZERO) > 0  && !(failedCritList.size() > 0 && failedCritList.contains(milStdIpResult.getCritCode()))) {
                         failedCritList.add(milStdIpResult.getCritCode());
                     }
 
@@ -3758,12 +3768,13 @@ public class InspectionService {
                 if (criterionFailedCritList.size() > 0) {
                     req.setCriterionFailedCritList(criterionFailedCritList);
                 }
-                if (failedCritList.size() > 0) {
-                    req.setFailedCritList(failedCritList);
-                }
                 if (passedCritList.size() > 0) {
                     req.setPassedCritList(passedCritList);
                 }
+            }
+
+            if (failedCritList.size() > 0) {
+                req.setFailedCritList(failedCritList);
             }
 
             // rjw: WR-II-35481-0100.01 > not sure how we're getting to this state

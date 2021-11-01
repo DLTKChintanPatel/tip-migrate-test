@@ -1,15 +1,18 @@
-// LINT_TAG E6452D407ED800C6E26DFFD35F6C155E74300B17B329D0D6E6DF5F4264D1806E
+// LINT_TAG 76368C5C199880956E9151B0AF304309DFB52DE8221A7E95DE4DD3EA1530D3E2
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.dto.CmListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListForEscResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CmTrackingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCmEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -25,6 +28,7 @@ import com.tiptech.tipqaservices.dto.CmApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmApprovalsListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
+import com.tiptech.tipqaservices.dto.CmChangeInfoForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
@@ -43,13 +47,20 @@ import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCmRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.service.ChangeManagementReportService;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
 import com.tiptech.tipqaservices.service.CmProductQualityReportService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -70,7 +81,9 @@ public class ChangeManagementController {
 
     @Autowired
     private CmProductQualityReportService cmProductQualityReportService;
-
+    
+    @Autowired
+    private ChangeManagementReportService changeManagementReportService;
 
     @LoggableList
     @RequestMapping(value = "/cm/queryCmList", method = RequestMethod.PUT)
@@ -261,7 +274,7 @@ public class ChangeManagementController {
     }
 
     @RequestMapping(value = "cm/updateCmApprovalCommentsAndAttach", method = RequestMethod.PUT)
-    public CmApprovalCommentsAttachResponseDTO updateApqApprovalCommentsAndAttach(@RequestBody CmApprovalCommentsAttachRequestDTO request) {
+    public CmApprovalCommentsAttachResponseDTO updateCmApprovalCommentsAndAttach(@RequestBody CmApprovalCommentsAttachRequestDTO request) {
         CmApprovalCommentsAttachResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
@@ -460,6 +473,92 @@ public class ChangeManagementController {
             response = new CmCreateOrUpdateResponseDTO();
             logger.error(ex.getMessage(), ex);
             response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/cmProcessReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadCmProcessReport(@RequestBody CmReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null) {
+                ReportResponseDTO attachment = changeManagementReportService.generateCmReportFromUI(req);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getCmTypeToRptTypeRelList", method = RequestMethod.PUT)
+    public CmTypeToRptTypeRelListResponseDTO getCmTypeToRptTypeRelList(@RequestBody BaseRequestDTO req) {
+        CmTypeToRptTypeRelListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.getCmTypeToRptTypeRelList(req);
+            }
+        } catch (Exception e) {
+            response = new CmTypeToRptTypeRelListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getChangeInfoForReport", method = RequestMethod.PUT)
+    public CmChangeInfoForReportResponseDTO getCmChangeInfoForReport(@RequestBody BaseRequestDTO request) {
+        CmChangeInfoForReportResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = changeManagementService.getCmChangeInfoForReport(request);
+            }
+        } catch(Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new CmChangeInfoForReportResponseDTO();
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getCmTrackingReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> getCmTrackingReport(@RequestBody CmTrackingReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        HttpHeaders headers = new HttpHeaders();
+        byte[] contents = null;
+        try {
+            ReportResponseDTO reportResponse = changeManagementService.getCmTrackingReport(req);
+            contents = reportResponse.getAttachment();
+
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            String filename = reportResponse.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+
+            headers.setContentDispositionFormData("", "");
+            contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return response;
     }

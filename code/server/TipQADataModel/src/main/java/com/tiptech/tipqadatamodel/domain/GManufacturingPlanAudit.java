@@ -1,4 +1,4 @@
-// LINT_TAG 3EDF8CD608407DFAD53CBF82FFE27DB6004C7C67EEC60C4B9DFBBBF541DE5B85
+// LINT_TAG AACA65CA5754AB4F7CC3BB20AF542C1370D4B911B360C0C14EFA7EFDA456F16
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -39,6 +39,7 @@ public class GManufacturingPlanAudit extends DomainBase {
     private Long approvalMtsn;
     private Long attachGrpAppr;
     private String mrpRouteRev;
+    private Long cmRecordPk;
     private String cmNumber;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
@@ -264,5 +265,12 @@ public class GManufacturingPlanAudit extends DomainBase {
         this.cmDateClosed = cmDateClosed;
     }
 
+    public Long getCmRecordPk() {
+        return cmRecordPk;
+    }
+
+    public void setCmRecordPk(Long cmRecordPk) {
+        this.cmRecordPk = cmRecordPk;
+    }
 
 }

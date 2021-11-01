@@ -1,4 +1,4 @@
-// LINT_TAG 69D41614C52CF12461400AABD0FE43E60A7EC6ED511F2837CE9D4649EBEE60D
+// LINT_TAG 16B8FE3EF92241F3650E1856A29B6551550C20C17562464695C09D805FBF7587
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -14,6 +14,7 @@ public class ManufacturingPlanListRequestDTO extends BaseRequestDTO{
     private String alternate;
     private String planningApprovalType;
     private String planApprovalStatus;
+    private String useCase;
 
     public Long getPlanNumber() {
         return planNumber;
@@ -77,5 +78,13 @@ public class ManufacturingPlanListRequestDTO extends BaseRequestDTO{
 
     public void setPlanApprovalStatus(String planApprovalStatus) {
         this.planApprovalStatus = planApprovalStatus;
+    }
+
+    public String getUseCase() {
+        return useCase;
+    }
+
+    public void setUseCase(String useCase) {
+        this.useCase = useCase;
     }
 }

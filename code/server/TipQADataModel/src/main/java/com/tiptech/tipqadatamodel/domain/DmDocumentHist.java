@@ -1,4 +1,4 @@
-// LINT_TAG FBFF78AB88C3F8AFB8D447252830841E8BDAB40319A7A45D06935080E3453145
+// LINT_TAG 4816E5CEE093D2B0CF0BDCC4EFBCBD106EC2BE6097B8150472899F9E76564B5C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -120,6 +120,7 @@ public class DmDocumentHist extends DomainBase {
     private String detailTaskPlanReq;
     private String taskPlanReadyToExecute;
     private String checkedoutDocPath;
+    private Long cmRecordPk;
     private String cmNumber;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
@@ -1009,6 +1010,14 @@ public class DmDocumentHist extends DomainBase {
 
     public void setCmDateClosed(Date cmDateClosed) {
         this.cmDateClosed = cmDateClosed;
+    }
+
+    public Long getCmRecordPk() {
+        return cmRecordPk;
+    }
+
+    public void setCmRecordPk(Long cmRecordPk) {
+        this.cmRecordPk = cmRecordPk;
     }
 
 }
