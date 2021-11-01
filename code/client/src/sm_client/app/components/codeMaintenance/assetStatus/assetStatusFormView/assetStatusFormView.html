@@ -2,10 +2,10 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_STATUS}}">{{vm.vari[0].ASSET_STATUS}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOLCONSUMABLE_STATUS}}">{{vm.vari[0].TOOLCONSUMABLE_STATUS}}</label>
                 <span class="required" ng-show="vm.domain.newRecord">*</span>
                 <input type="text" maxlength="4" id="gtStatusCode" ng-disabled="vm.domain.viewOnly || (vm.record && (vm.record.status == 'I' || vm.record.businessUnit != vm.userData.businessUnit)) || vm.domain.newRecord != true" class="form-control" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.record.gtStatusCode" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="gtStatusCode" autocomplete="off" 
-                ng-focus="vm.helpModalListener(vm.vari[0].ASSET_STATUS, 'Asset_Status')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].TOOLCONSUMABLE_STATUS, 'Asset_Status')" />
             </div>
         </div>
     </div>

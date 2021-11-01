@@ -1,4 +1,4 @@
-// LINT_TAG 2124EDDE79B12D26F90C87564CA3BCC5A76B9CD6CB0C4FD3ED6408BF3116BDC6
+// LINT_TAG D17D7FFD2A24A875AE6B197F972DC12EC91E10CDC42D632586E746BD09D32584
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4697,7 +4697,7 @@ class AppController extends ComponentController {
                             },
                             {
                                 "isVisible":    this.userCanViewPageForGt('GTfrmGtStatusCodes262'),
-                                "name":         lang.ASSET_STATUS,
+                                "name":         lang.TOOLCONSUMABLE_STATUS,
                                 "url":          "app.codemaintenance.assetstatus.assetstatusquery",
                                 "parentName":   "app.codemaintenance.assetstatus",
                                 "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtStatusCodes262 ? this.userData.gtData.gtAccessMap.GTfrmGtStatusCodes262.accessType : "N",

@@ -10,7 +10,7 @@
             <span ng-show="vm.domain.gtSetup.employeeValidate == 'V'" class="required">*</span>
             <input id="requestingEmployee" tabindex=1 type="text" class="form-control" 
                 ng-class="{'required-field': (vm.domain.gtSetup.employeeValidateTrans == 'T')}" 
-                maxlength="8" ng-model="vm.domain.header.loginId" ng-disable="!vm.getEditAccess()"
+                maxlength="8" ng-model="vm.domain.header.loginId" ng-disabled="!vm.getEditAccess()"
                 ng-blur="vm.getRequestEmployee()" ng-change="vm.requestEmployeeChanged()" autocomplete="off">
             <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
