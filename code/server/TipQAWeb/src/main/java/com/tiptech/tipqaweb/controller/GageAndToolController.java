@@ -1,4 +1,4 @@
-// LINT_TAG 6B75EAAEA135CCB6DA25B6FCB1146F371580CAFEF67B431582B56168F6B1D3EE
+// LINT_TAG D28D93753E4080DB3FF714C871161942DB9A979A124D7FE8A1DE27501EF8ACCE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtReorderPointReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtResultToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtResultToolUsageResponseDTO;
@@ -1636,6 +1637,31 @@ public class GageAndToolController {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/reorderPointReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> reorderPointReport(@ModelAttribute GtReorderPointReportDTO request) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (request.validate()) {
+                ReportResponseDTO attachment = gtReportService.reorderPointReport(request);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return response;
     }
