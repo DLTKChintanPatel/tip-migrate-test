@@ -1,4 +1,4 @@
-// LINT_TAG A74BEC9887B47968EF494ABE602729730084D7454AE2FB1225EAACB8B576FCEB
+// LINT_TAG 5288A40494AC33241551C84DE6B804BA1A7DBF994FEF9368759568DF94836913
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2630,7 +2630,8 @@ public class NonconformanceService {
                         ncRecord.setNcDateCreat(request.getNcDateCreat());
                     } else {
                         Date now = dateUtils.getCurrentUTCDate();
-                        String buTimeZoneInfo = userInfo.getTimeZoneInfo().getTimeZone();
+                        String buTimeZoneInfo = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit())
+                                .getgBusinessUnitExt().getTimeZoneId();
                         now = dateUtils.convertToBuTimeZone(now, buTimeZoneInfo);
                         ncRecord.setNcDateCreat(DateUtils.truncate(now));
                     }
@@ -2661,6 +2662,9 @@ public class NonconformanceService {
                             Ncline updatesNcline = new Ncline();
                             BeanUtils.copyProperties(ncLine, updatesNcline, getNullPropertyNames(ncLine));
                             updatesNcline.setChildDocNcsn(newNcsn);
+                            if (!isNullorEmpty(request.getNcPn())) {
+                                updatesNcline.setDispPn(request.getNcPn());
+                            }
                             updatesNcline.setRevision(ncLine.getRevision() + 1);
                             nonconformanceDAO.updateNcLine(updatesNcline, updatesNcline.getNcDesc(), updatesNcline.getNcInvestigation());
                         }
@@ -2670,6 +2674,9 @@ public class NonconformanceService {
                             NclineD updatesNclineD = new NclineD();
                             BeanUtils.copyProperties(oldNclineD, updatesNclineD, getNullPropertyNames(oldNclineD));
                             updatesNclineD.setChildDocNcsn(newNcsn);
+                            if (!isNullorEmpty(request.getNcPn())) {
+                                updatesNclineD.setDispPn(request.getNcPn());
+                            }
                             updatesNclineD.setRevision(updatesNclineD.getRevision() + 1);
                             nonconformanceDAO.updateNcLineD(updatesNclineD);
                         }

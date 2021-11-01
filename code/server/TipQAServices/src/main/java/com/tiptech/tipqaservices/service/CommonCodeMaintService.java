@@ -1,4 +1,4 @@
-// LINT_TAG B737CCE7531A52E2A89F8D73E2B6764915B12E05AA6BC199D6AD525AA445E0F
+// LINT_TAG 95D8508E0D135E0F2B736BF44A2B354D39836C4A2DAC31F39E666EF654C7FF73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -429,6 +429,7 @@ import com.tiptech.tipqadatamodel.dto.InspectionLevelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ItemMasterRelSegmentDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelListRequestDTO;
@@ -1293,6 +1294,7 @@ public class CommonCodeMaintService {
         List<SnLogEventDTO> logEvents = snEventDAO.getLogEvents(
                 request.getPartNumber(), request.getSerialNumber(), null, null, null,
                 null, request.getBusinessUnit(), businessUnits, "A");
+        List<ItemMasterRelSegmentDTO> relSegmentList = itemDAO.getRelatedSegmentList(request.getBusinessUnit(), request.getPartNumber(), "A");
         Map<Long, SnCustomData> customDataElementMap = new HashMap<>();
         Map<Long, GUiElements> gUiElementMap = new HashMap<>();
         for(SnLogEventDTO logEvent : logEvents) {
@@ -1338,6 +1340,7 @@ public class CommonCodeMaintService {
         }
         response.setCustomDataSegments(new ArrayList<>(customDataElementMap.values()));
         response.setgUiElementsList(gUiElementMap.values().stream().map(item -> new GUiElementsDTO(item)).collect(Collectors.toList()));
+        response.setRelSegmentList(relSegmentList);
         return response;
     }
 

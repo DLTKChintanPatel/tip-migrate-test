@@ -1,4 +1,4 @@
-// LINT_TAG F24DF7BBF536C9E7D9F6406A8C21EE2E57E9B977C5782312BF61DC3ECEE18984
+// LINT_TAG 40CFABACAF95ED5B342C397BEAD5125B2AB70A76C3D32AAEB5A495E4F47884C7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -322,14 +322,21 @@ public class SnEventDAO extends BaseDAO{
         }
     }
 
-    @Transactional
     public List<SnEventSegmentRel> getActualEventSegmentRelList(String businessUnit, String eventType, String rStatus) {
+        return getActualEventSegmentRelList(businessUnit, eventType, rStatus, null);
+    }
+
+    @Transactional
+    public List<SnEventSegmentRel> getActualEventSegmentRelList(String businessUnit, String eventType, String rStatus, Long revision) {
         Session session = sessionFactory.getCurrentSession();
 
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnEventSegmentRel.class);
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("eventType", eventType));
-        maxRevisionQuery.add(Restrictions.le("businessUnit", businessUnit));
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        if (!isNull(revision)) {
+            maxRevisionQuery.add(Restrictions.le("revision", revision));
+        }
         maxRevisionQuery.setProjection(proj);
 
         Criteria cr = session.createCriteria(SnEventSegmentRel.class);
