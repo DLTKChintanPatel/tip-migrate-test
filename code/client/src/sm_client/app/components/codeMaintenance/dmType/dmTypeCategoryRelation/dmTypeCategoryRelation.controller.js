@@ -1,4 +1,4 @@
-// LINT_TAG 7132F34A32372823D3E9286276A40A0EA16A2A744ADDE513F2F9F0311B0A7D4D
+// LINT_TAG 9422EFD6ED73F41AEFB8E9DBD85260A581291716F111F0DD325DB6961E267EFF
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -385,6 +385,7 @@ class dmCategoryController extends dmTypeController {
         this.isGridDataModified = false;
         this.newRecIndex = 0;
         this.isCreatingNewRelation = false;
+        this.invalidDMCategoryCode = false;
     }
 
     addRow() {
@@ -484,6 +485,7 @@ class dmCategoryController extends dmTypeController {
             angular.element( "#warningMess" ).modal( "show" );
             return ;
         }
+
         let categorylist = [];
         let findIndex = this.categoryDmTypeList.findIndex(record => record.isEdited == "T" || record.dmTypeToCatRelPk == 0);
         if (findIndex > -1) {
@@ -494,6 +496,15 @@ class dmCategoryController extends dmTypeController {
                 "dmCategory":       this.categoryDmTypeList[findIndex].dmCategory,
             };
             categorylist.push(category);
+            if (category.dmCategory == null || category.dmCategory === "") {
+                this.invalidDMCategoryCode = true;
+            }
+        }
+
+        if (this.invalidDMCategoryCode) {
+            this.warningMessage = this.vari[0].INVALID_DMCATEGORY_CODE;
+            angular.element( "#warningMess" ).modal( "show" );
+            return ;
         }
 
         if (categorylist.length > 0) {
@@ -642,8 +653,10 @@ class dmCategoryController extends dmTypeController {
                 } else {
                     if (data.data.dmCategoryList && data.data.dmCategoryList.length > 0) {
                         this.categoryDmTypeList[this.selectedRelationIndex].categoryDesc = data.data.dmCategoryList[0].dmCategoryDesc;
+                        this.invalidDMCategoryCode = false;
                     } else {
                         this.categoryDmTypeList[this.selectedRelationIndex].categoryDesc = "";
+                        this.invalidDMCategoryCode = true;
                     }
                 }
             });
