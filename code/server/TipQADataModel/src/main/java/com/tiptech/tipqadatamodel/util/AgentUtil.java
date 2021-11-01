@@ -1,4 +1,4 @@
-// LINT_TAG C9FCAF0656C57E645C9F2655A1F8FF0AEAD26F568CA4A3CBD67C46B9D6DB881B
+// LINT_TAG 8FBDF8909A825566229FCD7B300D0E22DB8CD6EDDC1E0CB3A7D954DD168F9041
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,7 +137,7 @@ public class AgentUtil {
     }
 
     public static boolean isAgentUsingRestService(String mrpType, String mrpVersion) {
-        return mrpType.equals(EnumTypes.MRP_TYPE.SAP.getValue()) ||
-                (mrpType.equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && mrpVersion.startsWith("V8"));
+        return mrpType.equals(EnumTypes.MRP_TYPE.SAP.getValue()) ;
+               // (mrpType.equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && mrpVersion.startsWith("V8"));
     }
 }
