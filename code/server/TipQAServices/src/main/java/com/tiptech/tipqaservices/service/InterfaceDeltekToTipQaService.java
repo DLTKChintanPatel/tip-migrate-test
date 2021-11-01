@@ -10,7 +10,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
-import com.tiptech.tipqadatamodel.dao.InterfaceDeltekToTipQaDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDeltekViewsToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.StgAltItemDAO;
 import com.tiptech.tipqadatamodel.dao.StgAslDAO;
@@ -112,7 +112,7 @@ import static java.util.Objects.isNull;
 @Scope("singleton")
 public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
-    final static Logger logger = LogManager.getLogger(InterfaceDeltekToTipQaDAO.class);
+    final static Logger logger = LogManager.getLogger(InterfaceDeltekToTipQaService.class);
 
     @Autowired
     private StgRoutingDAO stgRoutingDAO;
@@ -194,7 +194,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     private StgPersonnelBumDAO stgPersonnelBumDAO;
 
     @Autowired
-    private InterfaceDeltekToTipQaDAO interfaceDeltekToTipQaDAO;
+    private InterfaceDeltekViewsToTipQaDAO interfaceDeltekToTipQaDAO;
 
     @Autowired
     private StgAltItemDAO stgAltItemDAO;
