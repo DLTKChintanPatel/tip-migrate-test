@@ -44,8 +44,8 @@ import static java.util.Objects.isNull;
 /**
  * @author muntasir
  */
-@Repository(value = "InterfaceDeltekToTipQaDAO")
-public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
+@Repository(value = "InterfaceDeltekViewsToTipQaDAO")
+public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private ServletContext servletContext;
