@@ -1,4 +1,4 @@
-// LINT_TAG 99CD6D86182597A9838228EE2F079EC0AE6D85240617720435055F006C639564
+// LINT_TAG 6A907EB14747DF1BD1E5633BE43ABF8B9D8A0E631277B7FD47379AD631AD4B8C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CmProcessReportDAO;
@@ -430,17 +430,17 @@ public class CmTypeService {
         CmTypesForReportResponseDTO response = new CmTypesForReportResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
-        List<CmType> activeApqTypeRecords = cmTypeDAO.getCmTypeList(businessUnitList);
-        List<String> activeApqTypes = activeApqTypeRecords.stream()
+        List<CmType> activeCmTypeRecords = cmTypeDAO.getCmTypeList(businessUnitList);
+        List<String> activeCmTypes = activeCmTypeRecords.stream()
                 .map(CmType::getType)
                 .distinct()
                 .sorted()
                 .collect(Collectors.toList());
 
-        response.setActiveCmTypes(activeApqTypes);
+        response.setActiveCmTypes(activeCmTypes);
 
-        List<String> allApqTypes = cmTypeDAO.getAllCmTypeHist(businessUnitList);
-        response.setAllCmTypes(allApqTypes);
+        List<String> allCmTypes = cmTypeDAO.getAllCmTypeHist(businessUnitList);
+        response.setAllCmTypes(allCmTypes);
 
         return response;
     }

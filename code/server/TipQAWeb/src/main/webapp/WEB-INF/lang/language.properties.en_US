@@ -11288,4 +11288,4 @@ ENTER_RISK_VALUE = Please enter a Risk value
 ENTER_POTENTIAL_AREA_OF_IMPACT = Please enter a Potential Area of Impact value
 ENTER_SEVERITY_VALUE = Please enter a Severity value
 ENTER_LIKELIHOOD_VALUE = Please enter a Likelihood value
-
+EVENT_REVISION = Event Revision

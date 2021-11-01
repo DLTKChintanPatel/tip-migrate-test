@@ -40,6 +40,8 @@ BEGIN
 			EVENT_DATE date NOT NULL,
 			INTERVAL_ITEM_HOURS number(10, 0) NOT NULL,
 			INCR_INTERVAL_ITEM_USE varchar2(1 char) DEFAULT (''F'') NOT NULL,
+			COMMENTS_MTSN number(10, 0),
+			ATTACHMENT_GRP number(10, 0) DEFAULT (0) NOT NULL,
 			R_STATUS varchar2(1 char) DEFAULT (''A'') NOT NULL,
 			BUSINESS_UNIT varchar2(3 char) NOT NULL,
 			WHO_MODIFIED varchar2(8 char) NOT NULL,
