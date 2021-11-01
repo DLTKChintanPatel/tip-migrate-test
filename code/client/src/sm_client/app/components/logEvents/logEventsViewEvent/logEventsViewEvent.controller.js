@@ -1,13 +1,11 @@
-// LINT_TAG CE58DD2E9EC5A5B3D0F757ECEF9DCA9F42A6285AEF99B1A105E61CC4ED821DB7
+// LINT_TAG FE316B18DC6D96795834F3EC9D7A03AB59103C3250D975438D9D3298048E641D
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
-import GridController from '../../grid/grid.controller';
 import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openSerialAssignFindForm } from '../../common/serialAssignFindForm/serialAssignFindForm.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 var controller = null;
@@ -30,27 +28,16 @@ class LogEventsViewEventController extends LogEventsController {
                 this.refreshUiConfig();
             }
         });
-        // $scope.$on('SAVE_DATA', (event, arg) => {
-        //     this.validateLogEvent().then(success => {
-        //         if (success) {
-        //             this.saveData(this.record);
-        //         }
-        //     });
-        // });
-        // $scope.$on('CANCEL_DATA', (event, arg) => {
-        //     this.domain.recordIsEdited = false;
-        //     this.loadDataOnScreen();
-        // });
-        // $scope.$on('CREATE_DATA', (event, arg) => {
-        //     this.domain.createRecord();
-        //     this.loadDataOnScreen();
-        // });
-        // $scope.$on('DELETE_DATA', (event, arg) => {
-        //     this.domain.recordIsEdited = false;
-        //     this.loadDataOnScreen();
-        // });
         $scope.$on('SAVE_CONFIGURATION', () => {
             this.saveConfiguration();
+        });
+        $scope.$on('OPEN_VIEW_LOG_EVENT', (event, arg) => {
+            angular.element('#eventDetails').modal('show');
+            this.setup(arg.logEvent, arg.event, false);
+        });
+        $scope.$on('OPEN_NEW_LOG_EVENT', (event, arg) => {
+            angular.element('#eventDetails').modal('show');
+            this.setup({}, arg.event, true, arg.partNumber, arg.serialNumber, arg.workOrder);
         });
 
         if (this.$state.current.name.includes('uiconfig')) {
@@ -1142,16 +1129,6 @@ class LogEventsViewEventController extends LogEventsController {
     showEventInfo () {
         angular.element("#infoModal").modal('show');
     }
-}
-
-export function openViewLogEvent (logEvent, event) {
-    angular.element('#eventDetails').modal('show');
-    controller.setup(logEvent, event, false);
-}
-
-export function openNewLogEvent (event, partNumber = undefined, serialNumber = undefined, workOrder = undefined) {
-    angular.element('#eventDetails').modal('show');
-    controller.setup({}, event, true, partNumber, serialNumber, workOrder);
 }
 
 export default LogEventsViewEventController;

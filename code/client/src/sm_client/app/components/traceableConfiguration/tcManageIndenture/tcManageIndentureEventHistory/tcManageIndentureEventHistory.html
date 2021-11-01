@@ -2,37 +2,41 @@
     <div id="" class="white-bk">
         <div class="col-sm-12">
             <div class="row">
-                <div class="col-sm-4">
+                <div class="col-sm-12">
                     <div class="row"><h4>{{vm.vari[0].EVENT_HISTORY}}</h4></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-4">
                     <div class="row">
-                        <button class="btn btn-md btn-default" type="button" ng-click="vm.addLogEvent()" ng-attr-title="{{vm.vari[0].LOG_EVENT}}">{{vm.vari[0].LOG_EVENT}}</button>
+                        <button class="btn btn-md btn-default" type="button" ng-click="vm.addLogEvent()" ng-disabled="!vm.showGrid" ng-attr-title="{{vm.vari[0].LOG_EVENT}}">{{vm.vari[0].LOG_EVENT}}</button>
                     </div>
                 </div>
                 <div class="col-sm-8">
                     <div class="row">
                         <div class="col-sm-12">
                             <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                            <input type="text" ng-model="vm.selectedRow.partNumber" readonly name="none" autocomplete="off"/>
+                            <input type="text" class="form-control" ng-model="vm.selectedRow.partNumber" readonly name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
                             <label ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}</label>
-                            <input type="text" ng-model="vm.selectedRow.serialNumber" readonly name="none" autocomplete="off"/>
+                            <input type="text" class="form-control" ng-model="vm.selectedRow.serialNumber" readonly name="none" autocomplete="off"/>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <tcmanageindenturelogevents in-traceable-configuration="true" current-selected-record="vm.selectedRow"/>
+                    <tcmanageindenturelogevents ng-show="vm.showGrid"/>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<logeventsviewevent></logeventsviewevent>
+<tcmanageindentureviewevent></tcmanageindentureviewevent>
 
 <!--Event Type prompt modal-->
 <div class="modal" id="eventTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -44,7 +48,7 @@
             <div class="modal-body">
                 <tipgrid
                     gridcontainer="vm.eventTypeListGridContainer"
-                    gridconfig="vm.eventTypeListGridContainer"
+                    gridconfig="vm.eventTypeListGridConfig"
                     results="vm.eventTypeListGridData"
                     stategenericname="vm.eventTypeListGridGenericName"
                     selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.eventTypeListGridContainer]"

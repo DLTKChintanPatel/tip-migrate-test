@@ -1,10 +1,9 @@
-// LINT_TAG EA14CEBFF4EF43A74E75A3CED39FB7FEEFA4FEE40293E096B033B3D81EDD85A7
+// LINT_TAG 48E51080C5D32D06315F79E93566CD2A6FEC699237488D51904F94FF5F856EE4
 'use strict';
 import $log from 'hlog';
 import ComponentsController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, getAllSortOptions } from '../grid/grid.controller';
-import { openNewLogEvent, openViewLogEvent, saveLogEvent, cancelLogEvent } from './logEventsViewEvent/logEventsViewEvent.controller';
 
 class LogEventsController extends ComponentsController {
     constructor(logEventsService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
@@ -275,7 +274,9 @@ class LogEventsController extends ComponentsController {
     selectEventType () {
         let rows = getGridInstance(this.eventTypeListGridContainer).getSelectedRowKeys();
         if (rows && rows.length > 0) {
-            openNewLogEvent(rows[0]);
+            this.segmentScope.$broadcast('OPEN_NEW_LOG_EVENT', {
+                "event": rows[0]
+            });
         }
     }
 
@@ -544,10 +545,10 @@ class LogEventsController extends ComponentsController {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.eventAudit) {
-                openViewLogEvent(logEvent, data.eventAudit);
-                this.timeout(() => {
-                    angular.element("#eventDetails").modal('show');
-                }, 100);
+                this.segmentScope.$broadcast('OPEN_VIEW_LOG_EVENT', {
+                    "logEvent": logEvent,
+                    "event":    data.eventAudit
+                });
             }
         });
     }
