@@ -1,4 +1,4 @@
-// LINT_TAG 790097F84C79B3B24B692435B776C1FFA2BC7A08E972913A728C6DF9D08FD5AA
+// LINT_TAG 94F004C99A64A7C1CC68177115E37B4CAE73D265B57790EDDC9D6F29C68AB948
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -46,6 +46,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.originalCurrentLowerRecord = {};
         this.findFormLoaded = {};
         this.traceableConfigurationService = traceableconfigurationservice;
+        this.domain.showEventIntervalSegments = false;
 
         if (this.domain.fullView == null || this.domain.fullView == undefined) {
             this.domain.fullView = true;

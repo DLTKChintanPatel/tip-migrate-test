@@ -1,4 +1,4 @@
-// LINT_TAG F54BA16D819EFDFFE8AE961DD24450B53B7E2229F85ED947E735619DECC8975A
+// LINT_TAG A9A133FDE4466D59D016E459B95DB05C0A421174EEEDF8A8405CBC60893002B1
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -8,14 +8,14 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 var controller = null;
 
 class LogEventsLogEventController extends LogEventsController {
-    constructor(logEventsLogEventService, dataService, $state, logEventsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
-        super(logEventsLogEventService, dataService, $state, logEventsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain);
+    constructor(logEventsLogEventService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
+        super(logEventsLogEventService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain);
         this.scope = $scope;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.logEventsLogEventService = logEventsLogEventService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.domain = logEventsDomain;
+        this.domain = logeventsdomain;
         controller = this;
 
         this.isFilteredOrSorted = false;
@@ -27,6 +27,9 @@ class LogEventsLogEventController extends LogEventsController {
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', (event, arg) => {
+            if (arg) {
+                this.domain.currentSelectedRecord = arg;
+            }
             this.loadLogEvents();
         } );
         $scope.$on( 'DELETE_DATA', (event, arg) => {
@@ -36,11 +39,12 @@ class LogEventsLogEventController extends LogEventsController {
             this.loadLogEvents();
         });
 
-        if (this.scope.inTraceableConfiguration) {
-            this.domain.currentSelectedRecord = this.scope.currentSelectedRecord;
-        }
+        this.domain.originalLogEventGridData = [];
+        this.updateMapSource();
 
-        this.loadLogEvents ();
+        this.timeout(() => {
+            this.loadLogEvents ();
+        }, 0);
     }
 
     loadLogEvents () {
