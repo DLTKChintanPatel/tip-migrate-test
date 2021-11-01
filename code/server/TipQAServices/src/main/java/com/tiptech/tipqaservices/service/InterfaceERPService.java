@@ -1,4 +1,4 @@
-// LINT_TAG F27E80AB0DE39F36B1F2C597BD7F784F9B9F9DA8AF221CE0BD4BD86E21E923A0
+// LINT_TAG 53052E5B0A13685ACD1D7CF0DA444C883E3678FF873E13803783E686DE981CAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -202,13 +202,15 @@ public class InterfaceERPService extends BaseBackgroundService {
         restConnectionRequestDTO.setUsername(interfaceProfile.getSchemaName());
         restConnectionRequestDTO.setPassword(interfaceProfile.getSchemaPassword());
         restConnectionRequestDTO.setWebServiceUrl(interfaceProfile.getDbConnUrl());
-        JsonNode erpProperties = JsonHelper.stringToJSON(interfaceProfile.getErpPropertiesString());
-        if(!erpProperties.isNull()) {
-            restConnectionRequestDTO.setAuthorizationType(erpProperties.has("authorizationType") ?  erpProperties.get("authorizationType").asText() : null);
-            restConnectionRequestDTO.setSessionTokenRequestUrl(erpProperties.has("sessionTokenRequestUrl") ? erpProperties.get("sessionTokenRequestUrl").asText() : null);
-            restConnectionRequestDTO.setSamlTokenRequestUrl(erpProperties.has("samlTokenRequestUrl") ?  erpProperties.get("samlTokenRequestUrl").asText() : null);
-            restConnectionRequestDTO.setRedirectUrl( erpProperties.has("redirectUrl") ? erpProperties.get("redirectUrl").asText() : null);
-        }
+
+// we are not using rest service for now.
+//        JsonNode erpProperties = JsonHelper.stringToJSON(interfaceProfile.getErpPropertiesString());
+//        if(!erpProperties.isNull()) {
+//            restConnectionRequestDTO.setAuthorizationType(erpProperties.has("authorizationType") ?  erpProperties.get("authorizationType").asText() : null);
+//            restConnectionRequestDTO.setSessionTokenRequestUrl(erpProperties.has("sessionTokenRequestUrl") ? erpProperties.get("sessionTokenRequestUrl").asText() : null);
+//            restConnectionRequestDTO.setSamlTokenRequestUrl(erpProperties.has("samlTokenRequestUrl") ?  erpProperties.get("samlTokenRequestUrl").asText() : null);
+//            restConnectionRequestDTO.setRedirectUrl( erpProperties.has("redirectUrl") ? erpProperties.get("redirectUrl").asText() : null);
+//        }
         BaseDTO response = interfaceService.testRestConnection(restConnectionRequestDTO);
         if(!"Connection Success!".equals(response.getMessage())) {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
