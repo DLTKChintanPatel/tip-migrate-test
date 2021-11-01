@@ -1,36 +1,37 @@
-// LINT_TAG A77F5A1F780F03A041728C2AFB3A1A0349CB5C5E987F9A768C31CD8FBE2B1F85
+// LINT_TAG 64C5468F6783A21B6C664993F33816CC798175310CA84A6EAC31BE1F214A3AFD
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
 import GridController from '../../../grid/grid.controller';
-import { openNewLogEvent, openViewLogEvent, saveLogEvent, cancelLogEvent } from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, getAllSortOptions } from '../../../grid/grid.controller';
 
 class TcManageIndentureEventHistoryController extends TcManageIndentureController {
-    constructor (tcManageIndentureEventHistoryService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, logeventsdomain ) {
-        super(tcManageIndentureEventHistoryService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, );
+    constructor (tcManageIndentureEventHistoryService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super(tcManageIndentureEventHistoryService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout);
 
         this.tcManageIndentureEventHistoryService = tcManageIndentureEventHistoryService;
         this.traceableconfigurationdomain = traceableconfigurationdomain;
-        this.tcNcListGridContainer = "tcNcListGridContainer";
         this.scope = $scope;
         this.$state = $state;
         this.eventTypeListGridContainer = this.enums.TC_EVENT_TYPE_LIST_GRID_CONTAINER;
         this.eventTypeListGridGenericName = this.enums.TC_EVENT_TYPE_LIST_GRID_GENERIC_NAME;
         this.eventTypeListGridData = [];
         this.eventTypeListGridResults = [];
-        this.eventTypeListGridConfig = this.getIntervalControlListGridConfig();
+        this.eventTypeListGridConfig = this.getEventTypeListGridConfig();
         this.eventTypeFilter = null;
         this.eventTypeSortOptions = null;
         this.eventTypeFirstLoad = true;
         this.eventTypeOkDisabled = true;
         this.updateEventTypeMapSource();
-        this.selectedRow = this.convertRow(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
+        this.showGrid = false;
+        $scope.$on( 'tcManageIndentureRowChange', () => {
+            this.reloadGrid();
+        });
+        $scope.$on('REQUEST_RELOAD_EVENT_HISTORY', () => {
+            this.scope.$broadcast('RELOAD_EVENT_HISTORY');
+        });
         $scope.$on('OPEN_VIEW_EVENT', (event, arg) => {
             this.openViewLogEvent(arg);
-        });
-        $scope.$on( 'tcManageIndentureRowChange', () => {
-            this.selectedRow = this.convertRow(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
         });
 
         $('#eventTypeModal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
@@ -40,6 +41,27 @@ class TcManageIndentureEventHistoryController extends TcManageIndentureControlle
                 'max-height': '100%'
             });
         });
+
+        this.timeout(() => {
+            this.reloadGrid();
+        }, 0);
+    }
+
+    reloadGrid () {
+        if (this.traceableconfigurationdomain.manageIndenturedSelectedRow.partNumber &&
+                this.traceableconfigurationdomain.manageIndenturedSelectedRow.serialNumber &&
+                this.traceableconfigurationdomain.manageIndenturedSelectedRow.businessUnit) {
+            this.selectedRow = this.convertRow(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
+            this.showGrid = true;
+            this.scope.$broadcast('RECORD_CHANGED', this.selectedRow);
+        } else {
+            this.selectedRow = {
+                "partNumber":   null,
+                "serialNumber": null,
+                "businessUnit": null
+            };
+            this.showGrid = false;
+        }
     }
 
     convertRow (row) {
@@ -54,6 +76,24 @@ class TcManageIndentureEventHistoryController extends TcManageIndentureControlle
         this.eventTypeMapSource = new DevExpress.data.DataSource({
             "store":    this.eventTypeListGridData.slice(),
             "paginate": false
+        });
+    }
+
+    openViewLogEvent (logEvent) {
+        let params = {
+            "eventType":    logEvent.eventType,
+            "revision":     logEvent.eventRevision,
+            "businessUnit": logEvent.eventBusinessUnit
+        };
+        this.dataService.getEventAuditAtRevision(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.eventAudit) {
+                this.scope.$broadcast('OPEN_VIEW_LOG_EVENT', {
+                    "logEvent": logEvent,
+                    "event":    data.eventAudit
+                });
+            }
         });
     }
 
@@ -81,7 +121,12 @@ class TcManageIndentureEventHistoryController extends TcManageIndentureControlle
     selectEventType () {
         let rows = getGridInstance(this.eventTypeListGridContainer).getSelectedRowKeys();
         if (rows && rows.length > 0) {
-            openNewLogEvent(rows[0], this.selectedRow.partNumber, this.selectedRow.serialNumber, this.selectedRow.workOrder);
+            this.scope.$broadcast('OPEN_NEW_LOG_EVENT', {
+                "event":        rows[0],
+                "partNumber":   this.selectedRow.partNumber,
+                "serialNumber": this.selectedRow.serialNumber,
+                "workOrder":    this.selectedRow.workOrder
+            });
         }
     }
 
@@ -137,44 +182,13 @@ class TcManageIndentureEventHistoryController extends TcManageIndentureControlle
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            self.eventTypeOkDisabled = e.selectedRowsData.length > 0;
+            self.eventTypeOkDisabled = e.selectedRowsData.length == 0;
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.eventTypeListGridContainer, self.eventTypeListGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.eventTypeListGridContainer, self.eventTypeListGridGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
-    }
-
-    openViewLogEvent (logEvent) {
-        let params = {
-            "eventType":    logEvent.eventType,
-            "revision":     logEvent.eventRevision,
-            "businessUnit": logEvent.eventBusinessUnit
-        };
-        this.dataService.getEventAuditAtRevision(params).then(result => result.data).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.eventAudit) {
-                openViewLogEvent(logEvent, data.eventAudit);
-                this.timeout(() => {
-                    angular.element("#eventDetails").modal('show');
-                }, 100);
-            }
-        });
-    }
-
-    saveLogEvent () {
-        saveLogEvent().then(success => {
-            if (success) {
-                angular.element('#eventDetails').modal('hide');
-                this.scope.$broadcast('RELOAD_EVENT_HISTORY');
-            }
-        });
-    }
-
-    cancelLogEvent () {
-        cancelLogEvent();
     }
 }
 

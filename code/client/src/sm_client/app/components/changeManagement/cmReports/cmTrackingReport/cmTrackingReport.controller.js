@@ -1,4 +1,4 @@
-// LINT_TAG 6A5596672040F2AB7EB5734DE1114A4CFD901FCC8ED366351878C8D9D3418209
+// LINT_TAG E00D373BE6E2E01D1350F0C78596DDBBE1CFF99C3C9360A30AA0AD0E100D3726
 'use strict';
 import $log from 'hlog';
 
@@ -28,7 +28,7 @@ class CmTrackingReportController extends CmReportsController {
         this.domain = cmReportsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.cmTrackingReportService = cmTrackingReportService;
-
+        this.validateUnAuthorizedAccess('CMfrmCmTracking1131');
         this.activate();
 
         $scope.$on('tip:logout', () => {
@@ -49,9 +49,9 @@ class CmTrackingReportController extends CmReportsController {
         this.resetFields();
 
         this.cmTypes = [];
-        this.getCmTypes().done(() => {
+        this.getCmTypes().then(() => {
             this.cmTypes = this.domain.activeCmTypes;
-            this.record.cmType = angular.copy(this.cmTypes);
+            this.record.cmTypes = angular.copy(this.cmTypes);
             this.includeExcludeInactiveCmTypes();
         });
 
@@ -68,10 +68,10 @@ class CmTrackingReportController extends CmReportsController {
     includeExcludeInactiveCmTypes() {
         if (this.record.includeInactive) {
             this.cmTypes = this.domain.allCmTypes;
-            this.record.cmType = angular.copy(this.cmTypes);
+            this.record.cmTypes = angular.copy(this.cmTypes);
         } else {
             this.cmTypes = this.domain.activeCmTypes;
-            this.record.cmType = angular.copy(this.cmTypes);
+            this.record.cmTypes = angular.copy(this.cmTypes);
         }
     }
 
@@ -93,22 +93,22 @@ class CmTrackingReportController extends CmReportsController {
 
         if (this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo) < 0) {
             result.success = false;
-            result.messages.push(this.vari[0].ENTER_VALID_DATE_RANGE_FOR_DATE_CREATED_FIELD);
+            result.messages.push(this.getVariMessage("ENTER_VALID_DATE_RANGE_FOR_DATE_CREATED_FIELD"));
         }
 
         if (this.validateDates(this.record.dateDueFrom, this.record.dateDueTo) < 0) {
             result.success = false;
-            result.messages.push(this.vari[0].ENTER_VALID_DATE_RANGE_FOR_DATE_DUE_FIELD);
+            result.messages.push(this.getVariMessage("ENTER_VALID_DATE_RANGE_FOR_DATE_DUE_FIELD"));
         }
 
-        if (!this.record.cmType || this.record.cmType.length < 1) {
+        if (!this.record.cmTypes || this.record.cmTypes.length < 1) {
             result.success = false;
-            result.messages.push(this.vari[0].PLEASE_SELECT_CM_TYPE_BEFORE_CONTINUING);
+            result.messages.push(this.getVariMessage("PLEASE_SELECT_CM_TYPE_BEFORE_CONTINUING"));
         }
 
         if (!this.record.cmStatus || this.record.cmStatus.length < 1) {
             result.success = false;
-            result.messages.push(this.vari[0].PLEASE_SELECT_CM_STATUS_BEFORE_CONTINUING);
+            result.messages.push(this.getVariMessage("PLEASE_SELECT_CM_STATUS_BEFORE_CONTINUING"));
         }
 
         return result;
@@ -143,7 +143,7 @@ class CmTrackingReportController extends CmReportsController {
         let params = {
             ...this.record,
             "cmStatusList": status,
-            "cmTypeList":   this.record.cmType,
+            "cmTypeList":   this.record.cmTypes,
             "poLine":       this.record.poLine ? this.record.poLine : null,
             "groupBy":      this.record.groupBy,
             "businessUnit": this.userData.businessUnit,
@@ -158,7 +158,7 @@ class CmTrackingReportController extends CmReportsController {
 
     resetFields() {
         let nullableFields = [
-            "cmType", "partBuyer", "planner", "partNumber", "modelNumber", "owner", "customer", "supplierNumber",
+            "cmTypes", "partBuyer", "planner", "partNumber", "modelNumber", "owner", "customer", "supplierNumber",
             "siteCode", "poNumber", "dateCreatedFrom", "dateCreatedTo", "dateDueFrom", "dateDueTo",
             "partCriticalityCode", "commRefNum", "productGroup", "programCode", "project",
             "poLine", "cmDrawNum", "changeClassification", "changeDisposition", "changePriority"
@@ -178,7 +178,7 @@ class CmTrackingReportController extends CmReportsController {
 
     setCmStatus() {
         this.record.cmStatus = [
-            { "value": 'NEW', "text": '{{vm.vari[0].APQ_NEW_MULTI_SELECT}}' },
+            { "value": 'NEW', "text": '{{vm.vari[0].CM_NEW_MULTI_SELECT}}' },
             { "value": 'WP', "text": '{{vm.vari[0].WP_MULTI_SELECT}}' },
             { "value": 'WA', "text": '{{vm.vari[0].WA_MULTI_SELECT}}' },
             { "value": 'WCL', "text": '{{vm.vari[0].WCL_MULTI_SELECT}}' },

@@ -265,7 +265,7 @@
                                             <h4 class="panel-title">
                                               <a class="nav-link nav-toggle collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
                                                     <span class="left-menu-icon">
-                                                            <img src="images/icons/access_control.png" title="Access Control">
+                                                            <img src="images/icons/modules.png" title="Modules">
                                                         </span>
                                                         <span class="title">{{vm.vari[0].MODULES}}&nbsp;</span>
 
@@ -429,21 +429,21 @@
                             <span class="title">{{vm.vari[0].SUPPLIER_MANAGEMENT}}</span>
                         </a>
                     </li>
+                    <li class="nav-item side_Menu"
+                        ng-if="vm.hasModuleAccess('TCM') && vm.userData.licenseInfo.tcm && vm.isTCMEnabled">
+                        <a ng-click="vm.megaMenu('TCM', 'images/icons/temperature_controlled_material.png')" id="tcmMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/temperature_controlled_material.png" title="Temperature Controlled Material">
+                            </span>
+                            <span class="title">{{vm.vari[0].TEMPERATURE_CONTROLLED_MATERIAL}}</span>
+                        </a>
+                    </li>
                     <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('TM') && vm.userData.licenseInfo.tm && vm.isTMEnabled">
                         <a ng-click="vm.megaMenu('TM', 'images/icons/training_management.png')" id="tmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/training_management.png" title="Training Management">
                             </span>
                             <span class="title">{{vm.vari[0].TRAINING_MANAGEMENT}}</span>
-                        </a>
-                    </li>
-                    <li class="nav-item side_Menu"
-                        ng-if="vm.hasModuleAccess('TCM') && vm.userData.licenseInfo.tcm && vm.isTCMEnabled">
-                        <a ng-click="vm.megaMenu('TCM', 'images/icons/shop_floor_execution.png')" id="tcmMenuLink">
-                            <span class="left-menu-icon">
-                                <img src="images/icons/shop_floor_execution.png" title="Temperature Controlled Material">
-                            </span>
-                            <span class="title">{{vm.vari[0].TEMPERATURE_CONTROLLED_MATERIAL}}</span>
                         </a>
                     </li>
 
