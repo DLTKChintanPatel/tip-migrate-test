@@ -1,4 +1,4 @@
-// LINT_TAG F4F550F153BE8975297B2B20B270E4F57B2605BD901D3FB27AB4984AA0E85B8F
+// LINT_TAG 2124EDDE79B12D26F90C87564CA3BCC5A76B9CD6CB0C4FD3ED6408BF3116BDC6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4491,6 +4491,20 @@ class AppController extends ComponentController {
                                 "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmReprintRpt245 ? this.userData.gtData.gtAccessMap.GTfrmReprintRpt245.accessType : "N",
                                 "moduleName":   "GT",
                                 "moduleAccess": 'GTfrmReprintRpt245'
+                            }
+                        ]
+                    },
+                    {
+                        "name": lang.CONSUMABLE_INVENTORY,
+                        "li":   [
+                            {
+                                "isVisible":    this.userCanViewPageForGt('GTfrmReorderPoint1156'),
+                                "name":         lang.REORDER_POINT,
+                                "url":          "app.codemaintenance.reorderpoint",
+                                "parentName":   "app.codemaintenance.reorderpoint",
+                                "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmReorderPoint1156 ? this.userData.gtData.gtAccessMap.GTfrmReorderPoint1156.accessType : "N",
+                                "moduleName":   "GT",
+                                "moduleAccess": 'GTfrmReorderPoint1156'
                             }
                         ]
                     }
