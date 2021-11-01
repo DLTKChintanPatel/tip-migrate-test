@@ -1,4 +1,4 @@
-// LINT_TAG BB02E74F4C6F8A8F6865DBC8834A9C82C74E38CF6160B847960C52ED66AD1330
+// LINT_TAG DAB6FFA7BD2726E40C81F4990D805F3039DA310FA2B8ED909324D3FB73C550F
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
@@ -40,6 +40,11 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.authTypes = {
             bearerSamlToken: "BEARER_SAML_TOKEN",
             basicAuth:       "BASIC_AUTH"
+        };
+        this.samlProviders = {
+            okta:  "OKTA",
+            azure: "AZURE",
+            other: "OTHER_SAML"
         };
     }
 
@@ -244,7 +249,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         if (!this.validateInterfaceProfile(params)) {
             return;
         }
-        if (params.erpProperties) {
+        if (params.erpProperties && params.erpProperties.samlProvider == 'other' && params.erpPropertiesString) {
+            //Do nothing
+        } else if (params.erpProperties) {
             params.erpPropertiesString = JSON.stringify(params.erpProperties);
         }
         if (params.profileName) {
@@ -313,7 +320,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     editProfile(query) {
         this.queryData = query;
         this.isProfileEditable = false;
-        this.changeInterfaceConfigurationLabel(query.mrpType);
+        this.changeInterfaceConfigurationLabel(query.mrpType, query.mrpVersion);
         this.geMrpVersions();
         this.getMrpTypes(query.mrpType);
         angular.element("#interfaceProfileModal").modal("show");
@@ -641,6 +648,10 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.changeInterfaceConfigurationLabel(this.queryData.mrpType, this.queryData.mrpVersion);
     }
 
+    onSamlProviderChange() {
+        this.changeInterfaceConfigurationLabel(this.queryData.mrpType, this.queryData.mrpVersion);
+    }
+
     setInterfaceProfileDefaultValues(mrpType, mrpVersion) {
         if (mrpType === 'SAP') {
             this.queryData.erpProperties = {
@@ -690,15 +701,14 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     testDELTEKConnection() {
         let params = {
-            "webServiceUrl":     this.queryData.dbConnUrl,
-            "username":          this.queryData.schemaName,
-            "password":          this.queryData.schemaPassword,
-            "authorizationType": this.queryData.erpProperties.authorizationType  
+            "webServiceUrl": this.queryData.dbConnUrl,
+            "username":      this.queryData.schemaName,
+            "password":      this.queryData.schemaPassword
         };
-        if (this.queryData.erpProperties.authorizationType == 'bearerSamlToken') {
-            params.sessionTokenRequestUrl = this.queryData.erpProperties.sessionTokenRequestUrl;
-            params.samlTokenRequestUrl = this.queryData.erpProperties.samlTokenRequestUrl;
-            params.redirectUrl = this.queryData.erpProperties.redirectUrl;
+        if (this.queryData.erpProperties && this.queryData.erpProperties.samlProvider == 'other' && this.queryData.erpPropertiesString) {
+            params.erpProperties = this.queryData.erpPropertiesString;
+        } else {
+            params.erpProperties = JSON.stringify(this.queryData.erpProperties); //authorizationType, samlProvider
         }
         this.dataService.testDeltekRestConnection(params).then(data => {
             if (data.data.message) {

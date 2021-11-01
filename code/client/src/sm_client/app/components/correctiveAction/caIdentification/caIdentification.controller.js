@@ -1,4 +1,4 @@
-// LINT_TAG A98D4E72C58B44351C3BD5BA3E3412F21AD76C51FF0F17ACE1D7100CC8776F97
+// LINT_TAG E9D93DF5512BAFE2F1EB4C7A38204BED4B953CEE0C84D2E5F08AFEDE73AA4307
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3321,29 +3321,26 @@ class CaIdentificationController extends CorrectiveActionController {
         gridConfig.groupPanel = {
             "emptyPanelText": ''
         };
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
         };
+
         gridConfig.onRowUpdating = (e) => {
             if (!this.caLinkedDocumentModified && !this.caLinkedDocumentSavedRow) {
                 this.caLinkedDocumentSavedRow = e.oldData;
             }
-            // e.newData.modLinkFrom = e.newData.modLinkFrom ? e.newData.modLinkFrom.toUpperCase() : null;
-            // e.newData.loginId = e.newData.loginId ? e.newData.loginId.toLowerCase() : null;
         };
-        gridConfig.onRowInserting = ( e ) => {
-            // if ( e.newData.loginId ) {
-            //     e.newData.loginId = e.newData.loginId ? e.newData.loginId.toLowerCase() : null;
-            // }
-        };
+
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
                 this.caLinkedDocumentModified = true;
                 this.caLinkedDocumentModifiedRow = data;
             });
         };
+
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
@@ -3374,6 +3371,14 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
             }
         };
+
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            if (e.data && this.conditionalModules.includes(e.data.modLinkFrom) && e.data.ismaster == "T") {
+                e.cancel = true;
+            }
+        };
+
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, index) => {
             superCustomizeColumns(columns, index);
@@ -3402,10 +3407,10 @@ class CaIdentificationController extends CorrectiveActionController {
                                     "onValueChanged": function(e) {
                                         cellInfo.setValue(e.value.toUpperCase());
                                         if (!self.caLinkedDocumentModified && !self.caLinkedDocumentSavedRow) {
-                                            self.caLinkedDocumentSavedRow = angular.copy(e.row.data);
+                                            self.caLinkedDocumentSavedRow = angular.copy(cellInfo.row.oldData);
                                         }
                                         self.caLinkedDocumentModified = true;
-                                        self.caLinkedDocumentModifiedRow = e.row.data;
+                                        self.caLinkedDocumentModifiedRow = cellInfo.row.data;
                                     },
                                 })
                                 .appendTo(cellElement);
@@ -3413,13 +3418,6 @@ class CaIdentificationController extends CorrectiveActionController {
                         };
                     }
                 } else if (col.dataField === 'modLinkFrom') {
-                    // col.cellTemplate = (container, options) => {
-                    //     if(options.data.modLinkFrom) {
-                    //         container.append(`${options.data.modLinkFrom}`);
-                    //     } else {
-                    //         container.append('');
-                    //     }
-                    // };
                     col.lookup = {
                         "dataSource": options => {
                             let dataSourceConfiguration = {
@@ -3441,19 +3439,23 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
             });
         };
+
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
         };
+
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 e.component.selectRows(e.key, false);
             }
         };
+
         gridConfig.onCellClick = (e) =>{
             $log.info('onCellClick ', e);
             e.component.selectRows(e.key, false);
         };
+
         gridConfig.stateStoring = initGridStateStoring( this, this.caLinkedDocumentGridContainer, this.caLinkedDocumentGridGenericName );
         gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.caLinkedDocumentGridContainer, this.caLinkedDocumentGridGenericName, this.gridConfigList, this.vari[0] );
         return gridConfig;
@@ -3462,9 +3464,6 @@ class CaIdentificationController extends CorrectiveActionController {
     columnValueChanged(e, fieldName) {
         e.editorOptions.onValueChanged = (args) => {
             $log.info('onValueChanged', args);
-            // if(fieldName == 'modLinkFrom' && args.value.toUpperCase() != e.row.data['modLinkFrom'].toUpperCase()) {
-            //     e.row.data['modLinkNum'] = null;
-            // }
             e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
             if (!this.caLinkedDocumentModified && !this.caLinkedDocumentSavedRow) {
                 this.caLinkedDocumentSavedRow = angular.copy(e.row.data);
@@ -4028,6 +4027,9 @@ class CaIdentificationController extends CorrectiveActionController {
             } else if (row.modLinkFrom == 'CM') {
                 let cmsn = row.modLinkSn;
                 this.$state.go('app.changemanagement.cmidentification', { "cmsn": cmsn, "stateToReturn": this.$state.current.name });
+            } else if (row.modLinkFrom == 'RSK') {
+                let rsksn = row.modLinkSn;
+                this.$state.go('app.riskmanagement.rskidentification', { "rsksn": rsksn, "stateToReturn": this.$state.current.name });
             }
         }
     }

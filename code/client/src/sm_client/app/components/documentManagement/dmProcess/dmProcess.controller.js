@@ -1,4 +1,4 @@
-// LINT_TAG DD7B4D369E4D86AF4D051BF82DAC67850BD358257B371EDD77B48C679737AF3B
+// LINT_TAG 701200F95CB36916DDF78063909FCADBF30B399C67EF8DE7F0C6EDC6ED6A45DF
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -52,7 +52,11 @@ class dmProcessController extends ComponentController {
         this.inputElem = null;
         this.messageDialogBoxService = messageDialogBoxService;
         this.notificationService = notificationService;
-        this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true );
+        let isReadOnlyScreen = (this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true );
+        if (!isReadOnlyScreen && this.domain.saveDataDisable && this.domain.selectedListRow) {
+            isReadOnlyScreen = ( this.domain.selectedListRow.businessUnit === this.userData.businessUnit ? false : true );
+        }
+        this.domain.setScreenViewOnly( isReadOnlyScreen );
         if (!this.domain.getPwadmin() || !this.$state.previousState.name.includes("app.documentmanagement.dmprocess")) {
             this.getPwadmin();
         } else {
@@ -1030,7 +1034,7 @@ class dmProcessController extends ComponentController {
                         this.processDm(loginId);
                     });
                 } else {
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element("#warningMessDm").modal("show");
                 }
             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 8A44A0DAEEED2520A680C78EBE1BBF1F7FEE2D14D2162C7E402AFA963C366B4
+// LINT_TAG 25B58BD6CE35958093CE958D8355547082A0BEFF5EC0F8C385545304421DBA5E
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2485,7 +2485,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     objectIsEmpty ( obj ) {
-        return Object.keys( obj ).length <= 0;
+        return ( !obj || Object.keys( obj ).length <= 0 );
     }
 
     updateViews () {

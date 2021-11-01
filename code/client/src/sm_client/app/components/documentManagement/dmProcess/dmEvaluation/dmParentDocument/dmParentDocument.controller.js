@@ -1,4 +1,4 @@
-// LINT_TAG 1113348B67C0F2A0E8CC662F6671BDC629B889F4A3A17F9FF5D36FD70EC3BB16
+// LINT_TAG 2E5F4DBC6DBABE1F5836DC0E71FDC9FDFD34DE08A58CE38055B68B071926CE8B
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -2093,8 +2093,35 @@ class DmParentDocumentController extends dmEvaluationController {
                 }
             }
         };
+        this.sortableOptionsconfManagementView = {
+            "connectWith": '#parentDocumentId .tipitem',
+            'ui-floating': true,
+            "stop":        (e, ui) => {
+                var logEntry = this.confManagementView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+                self.updateDMType(self);
+                //  console.log('After: ' + logEntry);
+            },
+            "helper":  'clone',
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.confManagementView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateDMType(self);
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+            }
+        };
         //Disable drag and drop when user not webAdmin
-        if (!this.userData.isWebAdmin || !this.isFromUIConfiguration) {
+        if (!this.userData.isWebAdmin || !this.isFromUIConfiguration || (this.dmtypedomain && this.dmtypedomain.screenIsViewOnly)) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
@@ -2111,6 +2138,9 @@ class DmParentDocumentController extends dmEvaluationController {
                 "disabled": true
             };
             this.sortableOptionsNonconformView = {
+                "disabled": true
+            };
+            this.sortableOptionsconfManagementView = {
                 "disabled": true
             };
         }
@@ -2133,8 +2163,8 @@ class DmParentDocumentController extends dmEvaluationController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.projectView, uiLayoutObj.classificationView, uiLayoutObj.linkView, uiLayoutObj.nonconfomView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView ]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.projectView, uiLayoutObj.classificationView, uiLayoutObj.linkView, uiLayoutObj.nonconfomView, uiLayoutObj.adminDrawerView, uiLayoutObj.confManagementView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView, this.confManagementView ]);
                         if (uiLayoutObj.criticalView) {
                             this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
@@ -2150,6 +2180,9 @@ class DmParentDocumentController extends dmEvaluationController {
                         if (uiLayoutObj.nonconfomView) {
                             this.nonconfomView = this.mergeUiLayout(uiLayoutObj.nonconfomView, this.nonconfomView, allSavedElements, allDefaultElements);
                         }
+                        if (uiLayoutObj.confManagementView) {
+                            this.confManagementView = this.mergeUiLayout(uiLayoutObj.confManagementView, this.confManagementView, allSavedElements, allDefaultElements);
+                        }
                         if (uiLayoutObj.adminDrawerView) {
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
@@ -2164,9 +2197,9 @@ class DmParentDocumentController extends dmEvaluationController {
                 if (this.isFromUIConfiguration) {
                     this.uiConfigSetup(); //Only for Type maintenance
                 }
-                let combinedArrayOfAllSection = [ this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView ];
+                let combinedArrayOfAllSection = [ this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.confManagementView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-                this.assingViewDataSources(this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView);
+                this.assingViewDataSources(this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.confManagementView, this.adminDrawerView);
                 this.setAccess();
                 this.enableDisableFields();
                 if (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn > 0) {
@@ -2188,6 +2221,16 @@ class DmParentDocumentController extends dmEvaluationController {
                                 }
                             }
                         });
+                    }
+                }
+                if (this.isFromUIConfiguration) {
+                    if (!this.userData.isWebAdmin || (this.dmtypedomain && this.dmtypedomain.screenIsViewOnly)) {
+                        this.disableValidationIcons(this.criticalView);
+                        this.disableValidationIcons(this.projectView);
+                        this.disableValidationIcons(this.classificationView);
+                        this.disableValidationIcons(this.linkView);
+                        this.disableValidationIcons(this.nonconfomView);
+                        this.disableValidationIcons(this.confManagementView);
                     }
                 }
                 this.enableLink();
@@ -2213,6 +2256,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.classificationView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.linkView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.nonconfomView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.confManagementView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -2230,7 +2274,7 @@ class DmParentDocumentController extends dmEvaluationController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.confManagementView, this.adminDrawerView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
@@ -2241,31 +2285,33 @@ class DmParentDocumentController extends dmEvaluationController {
     }
     updateDMType(scope) {
         let self = scope;
-        self.updateCustomElementValidations(self);
-        //self.dmType.partNumber = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
-        if (self.lookUpUIElementById["contract"]) {
-            self.dmtypedomain.dmType.contractValidate = self.lookUpUIElementById["contract"].validationType;
-            self.dmtypedomain.dmType.lockContractFld = self.lookUpUIElementById["contract"].isLocked ? "T" : "F";
-        }
-        if (self.lookUpUIElementById["project"]) {
-            self.dmtypedomain.dmType.projectValidate = self.lookUpUIElementById["project"].validationType;
-            self.dmtypedomain.dmType.lockProjectFld = self.lookUpUIElementById["project"].isLocked ? "T" : "F";
-        }
-        if (self.lookUpUIElementById["dmCategory"]) {
-            self.dmtypedomain.dmType.categoryValidate = self.lookUpUIElementById["dmCategory"].validationType;
-        }
-        if (self.lookUpUIElementById["priorityRating"]) {
-            self.dmtypedomain.dmType.priorityValidate = self.lookUpUIElementById["priorityRating"].validationType;
-            self.dmtypedomain.dmType.lockPriorityFld = self.lookUpUIElementById["priorityRating"].isLocked ? "T" : "F";
-        }
-        if (self.lookUpUIElementById["factoryCode"]) {
-            self.dmtypedomain.dmType.factoryValidate = self.lookUpUIElementById["factoryCode"].validationType;
-        }
+        if (self.dmtypedomain && !self.dmtypedomain.screenIsViewOnly) {
+            self.updateCustomElementValidations(self);
+            //self.dmType.partNumber = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
+            if (self.lookUpUIElementById["contract"]) {
+                self.dmtypedomain.dmType.contractValidate = self.lookUpUIElementById["contract"].validationType;
+                self.dmtypedomain.dmType.lockContractFld = self.lookUpUIElementById["contract"].isLocked ? "T" : "F";
+            }
+            if (self.lookUpUIElementById["project"]) {
+                self.dmtypedomain.dmType.projectValidate = self.lookUpUIElementById["project"].validationType;
+                self.dmtypedomain.dmType.lockProjectFld = self.lookUpUIElementById["project"].isLocked ? "T" : "F";
+            }
+            if (self.lookUpUIElementById["dmCategory"]) {
+                self.dmtypedomain.dmType.categoryValidate = self.lookUpUIElementById["dmCategory"].validationType;
+            }
+            if (self.lookUpUIElementById["priorityRating"]) {
+                self.dmtypedomain.dmType.priorityValidate = self.lookUpUIElementById["priorityRating"].validationType;
+                self.dmtypedomain.dmType.lockPriorityFld = self.lookUpUIElementById["priorityRating"].isLocked ? "T" : "F";
+            }
+            if (self.lookUpUIElementById["factoryCode"]) {
+                self.dmtypedomain.dmType.factoryValidate = self.lookUpUIElementById["factoryCode"].validationType;
+            }
 
-        self.dmtypedomain.createNewDisable = true;
-        self.dmtypedomain.deleteDisable = true;
-        self.dmtypedomain.saveDataDisable = false;
-        self.dmtypedomain.edited = true;
+            self.dmtypedomain.createNewDisable = true;
+            self.dmtypedomain.deleteDisable = true;
+            self.dmtypedomain.saveDataDisable = false;
+            self.dmtypedomain.edited = true;
+        }
     }
 
     //
@@ -2314,6 +2360,9 @@ class DmParentDocumentController extends dmEvaluationController {
                     this.nonconfomView = this.nonconfomView.filter(function (el) {
                         return el.id != element;
                     });
+                    this.confManagementView = this.confManagementView.filter(function (el) {
+                        return el.id != element;
+                    });
                     this.adminDrawerView.push(elmentToMove);
                     this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
                 }
@@ -2325,19 +2374,20 @@ class DmParentDocumentController extends dmEvaluationController {
 
     defaultScreenSetup() {
         this.defaultUiFields();
-        let combinedArrayOfAllSection = [ this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.confManagementView, this.adminDrawerView ];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        this.assingViewDataSources(this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView);
+        this.assingViewDataSources(this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.confManagementView, this.adminDrawerView);
         this.screenIsViewOnly = true;
         this.setScreenViewOnly();
     }
 
-    assingViewDataSources(criticalView, projectView, classificationView, linkView, nonconfomView, adminDrawerView) {
+    assingViewDataSources(criticalView, projectView, classificationView, linkView, nonconfomView, confManagementView, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(projectView);
         this.assignUILayoutDataSources(classificationView);
         this.assignUILayoutDataSources(linkView);
         this.assignUILayoutDataSources(nonconfomView);
+        this.assignUILayoutDataSources(confManagementView);
         this.assignUILayoutDataSources(adminDrawerView);
     }
 
@@ -2359,12 +2409,15 @@ class DmParentDocumentController extends dmEvaluationController {
         if (this.nonconfomView) {
             combinedArrayOfAllSection.push(this.nonconfomView);
         }
+        if (this.confManagementView) {
+            combinedArrayOfAllSection.push(this.confManagementView);
+        }
         if (this.adminDrawerView) {
             combinedArrayOfAllSection.push(this.adminDrawerView);
         }
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         super.setScreenViewOnly(combinedArrayOfAllSection);
-        this.assingViewDataSources(this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView);
+        this.assingViewDataSources(this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.confManagementView, this.adminDrawerView);
 
         if (this.domain.dmData && this.domain.dmData.dmRecord) {
             if (this.domain.dmData.dmRecord.dmStatus === "WA" || this.domain.dmData.dmRecord.dmStatus === "WR" || this.domain.dmData.dmRecord.dmStatus === "REL") {
@@ -2422,7 +2475,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.setElementState("dmCategory", "F", this.domain.dmData.dmType.categoryValidate, "F");
             }
             if (this.domain.dmData.dmRecord) {
-                this.lookUpUIElementById["dataUpdated"].isReadOnly = this.useSecuredFileSystemAccess() && this.domain.dmData.dmRecord.dateCheckedout ? false :  true;
+                this.lookUpUIElementById["checkedOutLocation"].isReadOnly = this.useSecuredFileSystemAccess() && this.domain.dmData.dmRecord.dateCheckedout && !this.screenIsViewOnly ? false :  true;
             }
         }
     }
@@ -2649,10 +2702,10 @@ class DmParentDocumentController extends dmEvaluationController {
         let projectView = this.getViewWithoutDataSources(this.projectView);
         let classificationView = this.getViewWithoutDataSources(this.classificationView);
         let linkView = this.getViewWithoutDataSources(this.linkView);
-        let nonconfomView = this.getViewWithoutDataSources(this.nonconfomView);
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let confManagementView = this.getViewWithoutDataSources(this.confManagementView);
         //Create the layout object for persistence.
-        let uiLayout = { "criticalView": criticalView, "projectView": projectView, "classificationView": classificationView, "linkView": linkView, "nonconfomView": nonconfomView, "adminDrawerView": adminDrawerView };
+        let uiLayout = { "criticalView": criticalView, "projectView": projectView, "classificationView": classificationView, "linkView": linkView, "nonconfomView": nonconfomView, "confManagementView": confManagementView, "adminDrawerView": adminDrawerView };
         //Convert layout object to a string.
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
         let params = {
@@ -2833,7 +2886,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "helpdoc_key":             "CHECKED_OUT_BY"
             },
             {
-                "id":                      "dataUpdated",
+                "id":                      "checkedOutLocation",
                 "elementType":             "mixedcaseinput",
                 "displayLabelID":          "CHECKED_OUT_LOCATION",
                 "isVisible":               true,
@@ -3297,13 +3350,80 @@ class DmParentDocumentController extends dmEvaluationController {
                 "helpdoc_key":             "DATE_CLOSED"
             },
         ];
+        this.confManagementView = [
+            {
+                "id":                      "cmNumber",
+                "elementType":             "input",
+                "displayLabelID":          "CM_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "cmNumber",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "CM_NUMBER"
+            },
+            {
+                "id":                      "cmDateCreated",
+                "elementType":             "input",
+                "displayLabelID":          "DATE_CREATED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "cmDateCreated",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "DATE_CREATED"
+            },
+            {
+                "id":                      "cmStatus",
+                "elementType":             "input",
+                "displayLabelID":          "STATUS",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "cmStatus",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "CM_STATUS"
+            },
+            {
+                "id":                      "cmDateClosed",
+                "elementType":             "input",
+                "displayLabelID":          "DATE_CLOSED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "cmDateClosed",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "DATE_CLOSED"
+            },
+        ];
 
         if (this.isFromUIConfiguration && this.dmtypedomain) {
             [ ...this.criticalView,
                 ...this.projectView,
                 ...this.classificationView,
                 ...this.linkView,
-                ...this.nonconfomView
+                ...this.nonconfomView,
+		...this.confManagementView
             ]
                 .forEach(element => {
                     if (element) {

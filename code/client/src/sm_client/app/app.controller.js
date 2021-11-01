@@ -1,4 +1,4 @@
-// LINT_TAG 11F9BB4D4CEF18075E77BF56FC170738540CD68877ECFC26184841E2523C0446
+// LINT_TAG F4F550F153BE8975297B2B20B270E4F57B2605BD901D3FB27AB4984AA0E85B8F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2224,7 +2224,7 @@ class AppController extends ComponentController {
             if (getActiveMenuObj.activeMenus == 1 && getActiveMenuObj.singleActiveMenupath.includes("app") && !this.isGtMenu) {
                 angular.element('#favoritesMenu').modal('hide');
                 angular.element('#selectFavoriteModal').modal('hide');
-                this.$state.go(getActiveMenuObj.singleActiveMenupath);
+                this.$state.go(getActiveMenuObj.singleActiveMenupath, { "accessType": getActiveMenuObj.singleActiveMenuAccessType, "module": getActiveMenuObj.singleActiveMenuModule });
             } else if (getActiveMenuObj.activeMenus == 0 && !this.isGtMenu) {
                 angular.element('#favoritesMenu').modal('hide');
                 angular.element('#selectFavoriteModal').modal('hide');
@@ -2514,6 +2514,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.viewdpmresults",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmViewDPMResults5 ? this.userData.menuAccessMap.SNfrmViewDPMResults5.accessType : "N"
                                     },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SNfrmSnLogEvents5') && this.userData.licenseInfo.fleetManagement,
+                                        "name":       lang.LOG_EVENTS,
+                                        "url":        "app.logevents.logeventsquery",
+                                        "parentName": "app.logevents",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnLogEvents5 ? this.userData.menuAccessMap.SNfrmSnLogEvents5.accessType : "N"
+                                    }
                                 ]
                             }
                         ]
@@ -2620,7 +2627,7 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('RIfrmRIInspect2'),
+                                        "isVisible":  this.userCanViewPage('RIfrmRIInspect2') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.SOURCE_INSPECTION,
                                         "url":        "app.sourceinspection.sourcelist",
                                         "parentName": "app.sourceinspection",
@@ -2647,7 +2654,7 @@ class AppController extends ComponentController {
                     "ul":       [ {
                         "li": [
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmLocationField2'),
+                                "isVisible":  this.userCanViewPage('RIfrmLocationField2') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                 "name":       lang.MAINTAIN_LOCATION_BY_INSPECTION,
                                 "url":        "app.rimaintainlocbyinspection.rimaintainlocbyinspectionquery",
                                 "parentName": "app.rimaintainlocbyinspection",
@@ -2661,7 +2668,7 @@ class AppController extends ComponentController {
                                 "accessType": (this.userData.menuAccessMap.RIfrmRiPoLineItem2 ? this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType : "N")
                             },
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmRIInspect2'),
+                                "isVisible":  this.userCanViewPage('RIfrmRIInspect2') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                 "name":       lang.RECEIVING_INSPECTION,
                                 "url":        "app.receivinginspection.receivinginspectionlist",
                                 "parentName": "app.receivinginspection",
@@ -2680,28 +2687,28 @@ class AppController extends ComponentController {
                         "name": lang.PRIORITY_LIST,
                         "li":   [
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmPriorityReceiver23'),
+                                "isVisible":  this.userCanViewPage('RIfrmPriorityReceiver23') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                 "name":       lang.BY_INSPECTION,
                                 "url":        "app.riprioritybyinspection.riprioritybyinspectionquery",
                                 "parentName": "app.riprioritybyinspection",
                                 "accessType": this.userData && this.userData.menuAccessMap.RIfrmPriorityReceiver23 ? this.userData.menuAccessMap.RIfrmPriorityReceiver23.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmRiPriorityPart23'),
+                                "isVisible":  this.userCanViewPage('RIfrmRiPriorityPart23') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                 "name":       lang.BY_PART_NUMBER,
                                 "url":        "app.riprioritybypartnumber.riprioritybypartnumberquery",
                                 "parentName": "app.riprioritybypartnumber",
                                 "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiPriorityPart23 ? this.userData.menuAccessMap.RIfrmRiPriorityPart23.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmRiPriorityPo23'),
+                                "isVisible":  this.userCanViewPage('RIfrmRiPriorityPo23') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                 "name":       lang.BY_PO_LINE_NUMBER,
                                 "url":        "app.riprioritybypolinenumber.riprioritybypolinenumberquery",
                                 "parentName": "app.riprioritybypolinenumber",
                                 "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiPriorityPo23 ? this.userData.menuAccessMap.RIfrmRiPriorityPo23.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmRiPriorityProject23'),
+                                "isVisible":  this.userCanViewPage('RIfrmRiPriorityProject23') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                 "name":       lang.BY_PROJECT,
                                 "url":        "app.riprioritybyproject.riprioritybyprojectquery",
                                 "parentName": "app.riprioritybyproject",
@@ -2724,14 +2731,14 @@ class AppController extends ComponentController {
                                     "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiFirstArticleRpt36 ? this.userData.menuAccessMap.RIfrmRiFirstArticleRpt36.accessType : "N"
                                 },
                                 {
-                                    "isVisible":  this.userCanViewPage('RIfrmRiWarning36'),
+                                    "isVisible":  this.userCanViewPage('RIfrmRiWarning36') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                     "name":       lang.RI_WARNING,
                                     "url":        "app.riwarning.riwarningschedule",
                                     "parentName": "app.riwarning",
                                     "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiWarning36 ? this.userData.menuAccessMap.RIfrmRiWarning36.accessType : "N"
                                 },
                                 {
-                                    "isVisible":  this.userCanViewPage('RIfrmRiLotCertificationLetterRpt36'),
+                                    "isVisible":  this.userCanViewPage('RIfrmRiLotCertificationLetterRpt36') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                     "name":       lang.LOT_CERTIFICATION_LETTER,
                                     "url":        "app.rilotcertificationletter",
                                     "parentName": "app.rilotcertificationletter",
@@ -5764,13 +5771,6 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmWarehouse953 ? this.userData.menuAccessMap.MDfrmWarehouse953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('MDfrmWorkCenter953'),
-                                        "name":       lang.WORK_CENTER,
-                                        "url":        "app.codemaintenance.workcenter.workcenterquery",
-                                        "parentName": "app.codemaintenance.workcenter",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
-                                    },
-                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmWorkOrder953'),
                                         "name":       lang.WORK_ORDER,
                                         "url":        "app.masterdata.mdworkorder.woquery",
@@ -6022,6 +6022,18 @@ class AppController extends ComponentController {
                     {
                         "menuName": lang.REPORTS,
                         "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmTracking1131'),
+                                        "name":       lang.CM_TRACKING,
+                                        "url":        "app.cmreports.cmtrackingreport",
+                                        "parentName": "app.cmreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmTracking1131 ? this.userData.menuAccessMap.CMfrmCmTracking1131.accessType : "N",
+                                        "module":     "CM"
+                                    }
+                                ]
+                            }
                         ]
                     },
                     {
@@ -6277,6 +6289,8 @@ class AppController extends ComponentController {
     getActiveMenuObjForMegaMennPerModule(megaMenuItemObj) {
         let activeMenus = 0;
         let singleActiveMenuPath = "";
+        let singleActiveMenuAccessType = "";
+        let singleActiveMenuModule = "";
         if (megaMenuItemObj.megaMenu) {
             for (let i = 0; i < megaMenuItemObj.megaMenu.menuItem.length; i++) {
                 for (let j = 0; megaMenuItemObj.megaMenu.menuItem[i].ul && j < megaMenuItemObj.megaMenu.menuItem[i].ul.length; j++) {
@@ -6284,14 +6298,22 @@ class AppController extends ComponentController {
                         if (megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].isVisible) {
                             activeMenus++;
                             singleActiveMenuPath = megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].url;
+                            if (megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].accessType) {
+                                singleActiveMenuAccessType = megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].accessType;
+                            }
+                            if (megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].module) {
+                                singleActiveMenuModule =  megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].module;
+                            }
                         }
                     }
                 }
             }
         }
         let activeMenuObj = {
-            "activeMenus":          activeMenus,
-            "singleActiveMenupath": activeMenus == 1 ? singleActiveMenuPath : ""
+            "activeMenus":                activeMenus,
+            "singleActiveMenupath":       activeMenus == 1 ? singleActiveMenuPath : "",
+            "singleActiveMenuAccessType": activeMenus == 1 ? singleActiveMenuAccessType : "",
+            "singleActiveMenuModule":     activeMenus == 1 ? singleActiveMenuModule : ""
         };
         return activeMenuObj;
     }

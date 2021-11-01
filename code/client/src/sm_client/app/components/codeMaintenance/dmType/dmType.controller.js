@@ -1,4 +1,4 @@
-// LINT_TAG C2CA9F6C8EABE21CBE0DA07439636D8E48405AF358AE971B9FECBCAABA5FB242
+// LINT_TAG 929FB7E6483288E3A48F5303355297ABE3467925943DBB82A89516D00E28CBE9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -227,6 +227,7 @@ class DMTypeController extends ComponentController {
 
     setRecord(record) {
         this.domain.setDMType(record);
+        this.isDMTypeModuleViewOnly();
         this.scope.$broadcast('RECORD_CHANGED');
     }
 

@@ -149,7 +149,7 @@
                         </div>
                         <div class="col-md-3">
                             <label class="formText">{{vm.vari[0].CURRENT_SHELF_LIFE_EXPIRATION_DATE}}</label>
-                            <input type="date" max="9999-12-31" ng-disabled="true"
+                            <input type="date" max="9999-12-31" ng-disabled="!(vm.domain.pwAdmin.allowEntryShelflifeExpdate === 'T')"
                                    ng-model="vm.domain.currentSelectedIM.shelfLifeExpirationDate" class="form-control"
                                    style="width:80%">
                         </div>
@@ -165,7 +165,7 @@
                         <div class="col-md-3">
                             <label class="formText">{{vm.vari[0].CURRENT_REMAINING_ROOM_MINUTES}}</label>
                             <input type="text" validate-number ng-model="vm.domain.currentSelectedIM.remainingRoomMinutes"
-                                    ng-disabled="true" class="form-control" style="width:80%">
+                                    ng-disabled="!(vm.domain.pwAdmin.allowEntryRemRoomMins === 'T')" class="form-control" style="width:80%">
                         </div>
                         <div class="col-md-3">
                             <label class="formText">{{vm.vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
@@ -176,7 +176,7 @@
                         </div>
                         <div class="col-md-3">
                             <label class="formText">{{vm.vari[0].CURRENT_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
-                            <input type="date" max="9999-12-31" ng-disabled="true"
+                            <input type="date" max="9999-12-31" ng-disabled="!(vm.domain.pwAdmin.allowEntryShelflifeExpdate === 'T')"
                                    ng-model="vm.domain.currentSelectedIM.shelfLifeWipExpirationDate" class="form-control"
                                    style="width:80%">
                         </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 5DC1C757E5BA54CF55F0BF87F6C8DD30FE6D02D3B0D97F60AA1D9EA61A718016
+// LINT_TAG 20D58FD27B2B729F9164002B90A7731225269D9D3EC5DE42B05E00C6F928A9F2
 'use strict';
 
 class Enums {
@@ -1717,6 +1717,10 @@ class Enums {
         this.RSK_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "rskTaskPlanTemplateUpperGridContainer";
         this.RSK_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "rskTaskPlanTemplateLowerGridContainer";
 
+        //RSK Task Plan Records for CA Grid
+        this.RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = "rskTaskPlanRecordsForCaGridContainer";
+        this.RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = "rskTaskPlanRecordsForCaGridGenericName";
+
         // RSK Type List
         this.RSK_TYPE_LIST_GRID_CONTAINER = "rskTypeListGridContainer";
         this.RSK_TYPE_LIST_GRID_GENERIC_NAME = "rskTypeListGridGenericName";
@@ -1891,6 +1895,18 @@ class Enums {
         this.INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'intervalControlListGridContainer';
         this.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'intervalControlListGridGenericName';
 
+        // Log Events Header Interval Control List Grid
+        this.HEADER_INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'headerIntervalControlListGridContainer';
+        this.HEADER_INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'headerIntervalControlListGridGenericName';
+
+        // Event Type List Grid
+        this.EVENT_TYPE_LIST_GRID_CONTAINER = 'eventTypeListGridContainer';
+        this.EVENT_TYPE_LIST_GRID_GENERIC_NAME = 'eventTypeListGridGenericName';
+
+        // Traceable Configuration Event Type List Grid
+        this.TC_EVENT_TYPE_LIST_GRID_CONTAINER = 'tcEventTypeListGridContainer';
+        this.TC_EVENT_TYPE_LIST_GRID_GENERIC_NAME = 'tcEventTypeListGridGenericName';
+
         // Events List grid
         this.EVENTS_LIST_GRID_CONTAINER = "eventsListGridContainer";
         this.EVENTS_LIST_GENERIC_NAME = "eventsListGenericName";
@@ -1914,6 +1930,14 @@ class Enums {
         // CM Processsing List Grid
         this.CM_PROCESSING_GRID_CONTAINER = 'cmProcessingGridContainer';
         this.CM_PROCESSING_GRID_GENERIC_NAME = 'cmProcessingGridGenericName';
+
+        // Log Events List grid
+        this.LOG_EVENTS_LIST_GRID_CONTAINER = "logEventsListGridContainer";
+        this.LOG_EVENTS_LIST_GENERIC_NAME = "logEventsListGenericName";
+
+        // Log Events Log Event List grid
+        this.LOG_EVENTS_LOG_EVENT_LIST_GRID_CONTAINER = "logEventsLogEventListGridContainer";
+        this.LOG_EVENTS_LOG_EVENT_LIST_GENERIC_NAME = "logEventsLogEventListGenericName";
 
         this.DEFUALT_FROM_EMAIL = "donotreply@tipqa.com";
 
@@ -2004,7 +2028,7 @@ class Enums {
         // CM Approvals
         this.CM_APPROVALS_GRID_CONTAINER = "cmApprovalsGridContainer";
         this.CM_APPROVALS_GRID_GENERIC_NAME = "cmApprovalsGridGenericName";
-        
+
         //CM Subscription Grid
         this.CM_SUBSCRIPTION_GRID_CONTAINER = "cmSubscriptionGridContainer";
         this.CM_SUBSCRIPTION_GRID_GENERIC_NAME = "cmSubscriptionGridGenericName";
@@ -2012,11 +2036,15 @@ class Enums {
         //CM Process Report Type
         this.CM_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "cmProcessReportTypeListGridContainer";
         this.CM_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "cmProcessReportTypeListGridGenericName";
-        
+
         //CM Escalation Grid
         this.CM_ESCALATION_LIST_GENERIC_NAME =  "cmEscalationListGenericName";
         this.CM_ESCALATION_LIST_GRID_CONTAINER =  "cmEscalationListContainer";
         this.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST = "UI_CONFIG_LANGUAGE_CHANGED";
+
+        //find form use cases
+        this.FIND_FORM_USE_CASES = {};
+        this.FIND_FORM_USE_CASES.CM_TYPE_SELECT = "cmTypeSelect";
     }
 }
 

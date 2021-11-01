@@ -1,4 +1,4 @@
-// LINT_TAG AAEBEF49440050634016C37C94C43C5C4E22CAD2CF28A7D20B790F5551414278
+// LINT_TAG 90D10ADAE2775E729BEB91FC1FFA67800C321A0637A2C8BEA91614A17C658796
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -262,6 +262,10 @@ class ConditionFormatController extends ComponentController {
                         if (item2.displayKey == "EQUALS") {
                             self.ogDefaults[item2.opGroupName] = item2.id;
                         }
+                    } else if (item2.opGroupName.startsWith("tcmDate")) {
+                        if (item2.displayKey == "DAYS_REMAINING") {
+                            self.ogDefaults[item2.opGroupName] = item2.id;
+                        }
                     } else {
                         if (item2.displayKey == "TEXT_CONTAINED_IN_LIST") {
                             self.ogDefaults[item2.opGroupName] = item2.id;
@@ -408,9 +412,9 @@ class ConditionFormatController extends ComponentController {
         if (oid) {
             let op = this.getOpById(oid);
             var element = this.lookUpUIElementById[id + 1];
+            element.dataSource[element.bindValue] = "";
             if (op.valAllowed == "F") {
                 element.isReadOnly = true;
-                element.bindValue = "";
                 element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;

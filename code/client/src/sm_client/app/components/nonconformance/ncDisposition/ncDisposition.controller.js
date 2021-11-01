@@ -1,4 +1,4 @@
-// LINT_TAG 812EA1FD138F71FD2FFFCAE3169FF3D5F5032D05E09281600E46BDB4B30BA91F
+// LINT_TAG 3CEFD4274C644DCD106F9C821652468961F06EB29B18749DD76AFDEA3B52276A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2204,20 +2204,21 @@ class ncDispositionController extends NonconformanceController {
                             this.ncData.serialMaster = [];
                             // this.ncData.ncRecord = this.ncRecord;
                             let newNcRecord = {
-                                "ncsn":           0,
-                                "ncnumber":       '',
-                                "ncType":         this.ncType.childDocType,
-                                "ncFailChain":    this.ncRecord.ncFailChain,
-                                "ncFailChainLvl": this.ncRecord.ncFailChainLvl,
-                                "ncFactoryCode":  this.ncRecord.ncFactoryCode,
-                                "ncLocation":     this.ncRecord.ncLocation,
-                                "ncProgramcode":  this.ncRecord.ncProgramcode,
-                                "customerNumber": this.ncRecord.customerNumber,
-                                "ncProject":      this.ncRecord.ncProject,
-                                "ncContract":     this.ncRecord.ncContract,
-                                "ncPriority":     this.ncRecord.ncPriority,
-                                "modLinkFrom":    'NC',
-                                "modLinkSn":      this.ncRecord.ncsn
+                                "ncsn":                 0,
+                                "ncnumber":             '',
+                                "ncType":               this.ncType.childDocType,
+                                "ncFailChain":          this.ncRecord.ncFailChain,
+                                "ncFailChainLvl":       this.ncRecord.ncFailChainLvl,
+                                "ncFactoryCode":        this.ncRecord.ncFactoryCode,
+                                "ncLocation":           this.ncRecord.ncLocation,
+                                "ncProgramcode":        this.ncRecord.ncProgramcode,
+                                "customerNumber":       this.ncRecord.customerNumber,
+                                "ncProject":            this.ncRecord.ncProject,
+                                "ncContract":           this.ncRecord.ncContract,
+                                "ncPriority":           this.ncRecord.ncPriority,
+                                "modLinkFrom":          'NC',
+                                "modLinkSn":            this.ncRecord.ncsn,
+                                "originatingWorkOrder": this.ncRecord.workOrder
                             };
                             this.ncData.ncRecord = newNcRecord;
                             if (this.ncLineItem.dispPn) {
@@ -2372,20 +2373,21 @@ class ncDispositionController extends NonconformanceController {
                 this.ncData.ncNumber = ncType.typeCode + "-NEW";
                 this.ncData.ncStatus = "NEW";
                 let newNcRecord = {
-                    "ncsn":           0,
-                    "ncnumber":       ncType.typeCode + "-NEW",
-                    "ncFailChain":    this.ncRecord.ncFailChain,
-                    "ncFailChainLvl": this.ncRecord.ncFailChainLvl,
-                    "ncFactoryCode":  this.ncRecord.ncFactoryCode,
-                    "ncLocation":     this.ncRecord.ncLocation,
-                    "ncProgramcode":  this.ncRecord.ncProgramcode,
-                    "customerNumber": this.ncRecord.customerNumber,
-                    "ncProject":      this.ncRecord.ncProject,
-                    "ncContract":     this.ncRecord.ncContract,
-                    "ncPriority":     this.ncRecord.ncPriority,
-                    "ncType":         ncType.typeCode,
-                    "modLinkFrom":    'NC',
-                    "modLinkSn":      this.ncRecord.ncsn
+                    "ncsn":                 0,
+                    "ncnumber":             ncType.typeCode + "-NEW",
+                    "ncFailChain":          this.ncRecord.ncFailChain,
+                    "ncFailChainLvl":       this.ncRecord.ncFailChainLvl,
+                    "ncFactoryCode":        this.ncRecord.ncFactoryCode,
+                    "ncLocation":           this.ncRecord.ncLocation,
+                    "ncProgramcode":        this.ncRecord.ncProgramcode,
+                    "customerNumber":       this.ncRecord.customerNumber,
+                    "ncProject":            this.ncRecord.ncProject,
+                    "ncContract":           this.ncRecord.ncContract,
+                    "ncPriority":           this.ncRecord.ncPriority,
+                    "ncType":               ncType.typeCode,
+                    "modLinkFrom":          'NC',
+                    "modLinkSn":            this.ncRecord.ncsn,
+                    "originatingWorkOrder": this.ncRecord.workOrder
                 };
                 this.ncData.ncRecord = newNcRecord;
                 if (this.ncLineItem.dispPn) {

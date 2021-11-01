@@ -1,7 +1,8 @@
-// LINT_TAG 666BF982A979E0F27E356490F7CB0E371756AC3C1ED6F6AFE3573D2FA0E10924
+// LINT_TAG 5BAAAD643BF614390BA8C8A4994830F5804E0A8EFE49DF4F135EFEB98733F1A0
 'use strict';
 
 import $log from 'hlog';
+import lodash from 'lodash';
 import MDCategoryCodeController from './../mdCategoryCode.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
@@ -135,7 +136,7 @@ class MDCategoryCodeListController extends MDCategoryCodeController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.mdCategoryCodeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-        this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
+        this.domain.deleteDisable = (lodash.get(this.domain, "currentSelectedRecord.businessUnit", "") != this.userData.businessUnit);
     }
 }
 

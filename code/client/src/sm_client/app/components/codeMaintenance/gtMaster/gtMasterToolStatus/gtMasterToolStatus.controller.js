@@ -1,4 +1,4 @@
-// LINT_TAG 14427D05DD3E88B14FC66C54FDB7F80D17F764452DB461A3B4945BDD18F7A792
+// LINT_TAG E7D529F92D2BCC17BCC7FCC587B8185E205EDF7EFAE3EBF16F1DBF4549A71F1A
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -783,10 +783,10 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
+                "max":                     this.getCurrentFrmtDate(),
                 "dataSourceName":          "domain.gtMaster",
                 "bindValue":               "recalcCalStatusDate",
                 "ngChangeEventName":       "dataModified",
-                "ngClickEventName":        "openDepartmentFindForm",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1082,6 +1082,12 @@ class GTMasterToolStatusController extends GTMasterController {
             showInfoDrilldown(this, caption, params);
             // }, 0);
         }
+    }
+
+    getCurrentFrmtDate() {
+        let currentDate = new Date();
+        currentDate = this.dateToFrmtDateYyyyMmDd(currentDate);
+        return currentDate;
     }
 }
 

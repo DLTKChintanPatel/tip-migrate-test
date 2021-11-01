@@ -1,4 +1,4 @@
-// LINT_TAG 5C62D94E59C6B9B93A161174107676C9BC2B2D608BAAA5199220DB417B2CEAE4
+// LINT_TAG FCBA976A36202D168152E27DAD937195BFFF82B2FD6C82DED636EAA92D96587
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -216,7 +216,9 @@ import preventionControl from './codeMaintenance/preventionControl/preventionCon
 import failureMode from './codeMaintenance/failureMode/failureMode';
 import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
 import changeManagement from './changeManagement/changeManagement';
+import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
+import logEvents from './logEvents/logEvents';
 
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
@@ -440,6 +442,7 @@ export default angular.module('app.components', [
     changeManagement.name,
     events.name,
     dmViewer.name,
-    dmViewer.name
+    logEvents.name,
+    cmReports.name
 ])
     .controller('ComponentController', ComponentController);

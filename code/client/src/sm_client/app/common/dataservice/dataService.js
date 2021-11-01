@@ -1,4 +1,4 @@
-// LINT_TAG EE2B0FCA6C3FDB2ADDD0333B89F31F7A6B0E7A0A4329C0BDE408F0AAFB0105A0
+// LINT_TAG CC0E4F81B6695D43FABF74629D36DDCE0A48211A93C95C7FBDD8F62CA56FA9A7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5526,6 +5526,18 @@ class DataService {
         return this.doPut('cm/updateSaveFailureMode', params);
     }
 
+    createLogEvent (params) {
+        return this.doPut('cm/createLogEvent', params);
+    }
+
+    getLogEventSummaryList (params) {
+        return this.doPut('cm/getLogEventSummaryList', params);
+    }
+
+    getLogEventList (params) {
+        return this.doPut('cm/getLogEventList', params);
+    }
+
     getEvent (params) {
         return this.doPut('cm/getEvent', params);
     }
@@ -5536,6 +5548,10 @@ class DataService {
 
     getEventAudit (params) {
         return this.doPut('cm/getEventAudit', params);
+    }
+
+    getEventAuditAtRevision (params) {
+        return this.doPut('cm/getEventAuditAtRevision', params);
     }
 
     saveUpdateEvent (params) {
@@ -8913,6 +8929,10 @@ class DataService {
         return this.doPut("interface/processAgent", params, true);
     }
 
+    forStopBackgroundProcessdAgent(params) {
+        return this.doPut("interface/forceStopAgent", params, true);
+    }
+
     runOnceAgentBackgroundProcessSendEmail(params) {
         return this.doPut("interface/processAgent", params);
     }
@@ -10894,6 +10914,18 @@ class DataService {
 
     saveCustomLanguageProperties(params) {
         return this.doPut('saveCustomLanguageProperties', params);
+    }
+
+    getCmTypeToRptTypeRelList(params) {
+        return this.doPut('cm/getCmTypeToRptTypeRelList', params);
+    }
+
+    getCmTypesForReport(params) {
+        return this.doPut('cm/getCmTypesForReport', params);
+    }
+
+    getCmChangeInfoForReport(params) {
+        return this.doPut('cm/getChangeInfoForReport', params);
     }
 
     static factory($q, $http, restService) {

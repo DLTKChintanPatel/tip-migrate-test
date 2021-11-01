@@ -1,4 +1,4 @@
-// LINT_TAG EB812834C2791A641FB7F82D581DE013CA6052876D1610D2A0894B308DEDB380
+// LINT_TAG 4842D6E415B88532991A483A8F3F4982596BB24C5477BED51626247D6616F1DE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -846,6 +846,15 @@ class NcIdentificationController extends NonconformanceController {
                         ncRecordParams.nonconformance.dueDate = this.dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
                     } else {
                         ncRecordParams.nonconformance.dueDate = $('#dueDate').val() ? $('#dueDate').val() : null;
+                    }
+                    if (ncRecordParams.nonconformance.dateCheckedIn) {
+                        ncRecordParams.nonconformance.dateCheckedIn = this.frmtDateDetailedToDate(ncRecordParams.nonconformance.dateCheckedIn, true);
+                    }
+                    if (ncRecordParams.nonconformance.dateCheckedOut) {
+                        ncRecordParams.nonconformance.dateCheckedOut = this.frmtDateDetailedToDate(ncRecordParams.nonconformance.dateCheckedOut, true);
+                    }
+                    if (ncRecordParams.nonconformance.dateReleased) {
+                        ncRecordParams.nonconformance.dateReleased = this.frmtDateDetailedToDate(ncRecordParams.nonconformance.dateReleased, true);
                     }
 
                     ncRecordParams.loginId = this.userData.loginId;
@@ -4657,12 +4666,12 @@ class NcIdentificationController extends NonconformanceController {
             });
         }
 
-        this.currentPhysAccountability.dateCheckedOut = this.ncRecord.dateCheckedOut;
+        this.currentPhysAccountability.dateCheckedOut = this.dateToFrmtDateDetailed(this.ncRecord.dateCheckedOut);
         this.currentPhysAccountability.checkedOutBy = this.ncRecord.checkedOutBy;
 
-        this.currentPhysAccountability.dateCheckedIn = this.ncRecord.dateCheckedIn;
+        this.currentPhysAccountability.dateCheckedIn = this.dateToFrmtDateDetailed(this.ncRecord.dateCheckedIn);
         this.currentPhysAccountability.checkedInBy = this.ncRecord.checkedInBy;
-        this.currentPhysAccountability.dateReleased = this.ncRecord.dateReleased;
+        this.currentPhysAccountability.dateReleased = this.dateToFrmtDateDetailed(this.ncRecord.dateReleased);
         this.currentPhysAccountability.releasedBy = this.ncRecord.releasedBy;
         this.currentPhysAccountability.ncLocation = this.ncRecord.ncLocation;
         this.currentPhysAccountability.checkedStatus = this.ncRecord.checkedStatus ? ((this.ncRecord.checkedStatus == "o") ? "O" : this.ncRecord.checkedStatus) : "O";
@@ -4675,32 +4684,35 @@ class NcIdentificationController extends NonconformanceController {
     setCheckedOutStatus() {
         this.currentPhysAccountability.checkedStatus = "O";
         this.dataService.getCurrentDBTime().then(result => {
-            this.currentPhysAccountability.dateCheckedOut = this.dateToFrmtDate(result.data.currentDate);
+            this.currentPhysAccountability.dateCheckedOut = this.dateToFrmtDateDetailed(result.data.currentDate);
         });
         this.currentPhysAccountability.checkedOutBy = this.userData.loginId;
-        this.currentPhysAccountability.dateCheckedIn = null;
-        this.currentPhysAccountability.checkedInBy = null;
+        if (this.userData.businessUnitObj.clearDatesOnChkinoutModify == "T") {
+            this.currentPhysAccountability.dateCheckedIn = null;
+            this.currentPhysAccountability.checkedInBy = null;
+        }
 
         this.paDateCheckedStatus = "O";
-        this.currentPhysAccountability.checkedInBy = null;
         this.currentPhysUpdate = true;
     }
 
     setCheckedInStatus() {
         this.currentPhysAccountability.checkedStatus = "I";
         this.dataService.getCurrentDBTime().then(result => {
-            this.currentPhysAccountability.dateCheckedIn = this.dateToFrmtDate(result.data.currentDate);
+            this.currentPhysAccountability.dateCheckedIn = this.dateToFrmtDateDetailed(result.data.currentDate);
         });
         this.currentPhysAccountability.checkedInBy = this.userData.loginId;
-        this.currentPhysAccountability.dateCheckedOut = null;
-        this.currentPhysAccountability.checkedOutBy = null;
+        if (this.userData.businessUnitObj.clearDatesOnChkinoutModify == "T") {
+            this.currentPhysAccountability.dateCheckedOut = null;
+            this.currentPhysAccountability.checkedOutBy = null;
+        }
         this.paDateCheckedStatus = "I";
         this.currentPhysUpdate = true;
     }
     setReleasedStatus() {
         this.currentPhysAccountability.checkedStatus = "R";
         this.dataService.getCurrentDBTime().then(result => {
-            this.currentPhysAccountability.dateReleased = this.dateToFrmtDate(result.data.currentDate);
+            this.currentPhysAccountability.dateReleased = this.dateToFrmtDateDetailed(result.data.currentDate);
         });
         this.currentPhysAccountability.releasedBy = this.userData.loginId;
         this.currentPhysAccountability.dateCheckedOut = null;
@@ -4735,6 +4747,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.dateCheckedIn = this.currentPhysAccountability.dateCheckedIn;
         this.ncRecord.checkedInBy = this.currentPhysAccountability.checkedInBy;
         this.ncRecord.dateReleased = this.currentPhysAccountability.dateReleased;
+        this.ncRecord.releasedBy = this.currentPhysAccountability.releasedBy;
         this.ncRecord.ncLocation = this.currentPhysAccountability.ncLocation;
         this.ncRecord.checkedStatus = this.currentPhysAccountability.checkedStatus;
         this.currentPhysAccountability = {};
@@ -5622,8 +5635,9 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    operationCodeBlurred () {
-        if (this.ncRecord.operationCode) {
+    operationCodeBlurred () { //V or N - throws Error. L - OK to continue.
+        //this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+        if (this.ncRecord.operationCode && this.ncType.operValidate == 'V') {
             let params = {
                 "operation":    this.ncRecord.operationCode,
                 "businessUnit": this.userData.businessUnit

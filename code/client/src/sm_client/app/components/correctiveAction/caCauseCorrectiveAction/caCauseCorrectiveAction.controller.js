@@ -1,4 +1,4 @@
-// LINT_TAG C113D8EF798BA452E700BB38733000F3D92B792851749F3F2F59F378578B6390
+// LINT_TAG 20FFF8FB1AD229116206EC595F09FD25D120C87C8CB2597AB80E26F2DE5E46D6
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1369,7 +1369,12 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     } );
             }
         } else {
-            this.caLineItem.correctiveActionDescription = '';
+            if (this.caLineItem.detailTaskPlanReq === 'T' ) {
+                this.caLineItem.correctiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+                this.caLineItem.isCaTextRevised = 'T';
+            } else {
+                this.caLineItem.correctiveActionDescription = '';
+            }
         }
 
         let preventMemoReqDto = {
@@ -1394,7 +1399,12 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     } );
             }
         } else {
-            this.caLineItem.preventiveActionDescription = '';
+            if (this.caLineItem.detailTaskPlanReq === 'T' ) {
+                this.caLineItem.preventiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+                this.caLineItem.isPreventTextRevised = 'T';
+            } else {
+                this.caLineItem.preventiveActionDescription = '';
+            }
         }
     }
 
@@ -1455,7 +1465,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.caLineItem.detailTaskPlanReq === 'T') {
             if (confirm) {
                 this.dataModified();
-                this.activateTaskPlanning();
+                this.activateTaskPlanning(true);
             } else {
                 let warningMessage = this.vari[0].CA_TASK_PLAN_WARNING;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -1477,6 +1487,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                             this.enableDisableFields();
                             this.caLineItem.correctiveActionDescription = '';
                             this.caLineItem.preventiveActionDescription = '';
+                            this.caLineItem.isCaTextRevised = 'T';
+                            this.caLineItem.isPreventTextRevised = 'T';
+                            this.correctiveActionAttachSettings.isViewOnly = false;
+                            this.preventiveActionAttachSettings.isViewOnly = false;
                             this.deleteTaskplanData = true;
                         } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                             this.caLineItem.detailTaskPlanReq = "T";
@@ -1486,17 +1500,25 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
     }
 
-    activateTaskPlanning () {
+    activateTaskPlanning (detailTaskPlanReqChanged) {
         //Code to enable/disable corrective/preventive action description based on task planning will go here when we have requirements
         if ( this.caLineItem.detailTaskPlanReq === 'T' ) {
             this.caLineItem.correctCode = "";
             this.caLineItem.correctCodeDescription = "";
-            this.caLineItem.correctiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
-            this.caLineItem.preventiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
-            this.caLineItem.isCaTextRevised = 'T';
-            this.caLineItem.isPreventTextRevised = 'T';
+            if (detailTaskPlanReqChanged) {
+                this.caLineItem.correctiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+                this.caLineItem.isCaTextRevised = 'T';
+            }
+            if (detailTaskPlanReqChanged) {
+                this.caLineItem.preventiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+                this.caLineItem.isPreventTextRevised = 'T';
+            }
             this.correctiveActionAttachSettings.attachmentGrp = null;
             this.preventiveActionAttachSettings.attachmentGrp = null;
+            this.caLineItem.attachGrpCa = null;
+            this.caLineItem.attachGrpPa = null;
+            this.correctiveActionAttachSettings.isViewOnly = true;
+            this.preventiveActionAttachSettings.isViewOnly = true;
             this.lookUpUIElementById["correctiveActionDescription"].isReadOnly = true;
             this.lookUpUIElementById["preventiveActionDescription"].isReadOnly = true;
         //     this.lookUpUIElementById.correctCode.isReadOnly = true;

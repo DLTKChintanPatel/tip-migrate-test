@@ -1,4 +1,4 @@
-// LINT_TAG D91B471613C17329A9AB486CB8CD76870CBD18CE86BD90FA5FAE6E4AB60D62D1
+// LINT_TAG 3DCEF32557510CB0BE3BC196E5972CE651467F37B85F389195FDE39C459EBB40
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -76,6 +76,7 @@ class RskTaskPlanController extends RiskManagementController {
         this.isScreenViewOnly = !this.gridCanEdit;
         this.isTaskPlanRestrictToClose = false;
         this.enableRskTaskPlanRecordsForCaOk = false;
+        this.assignToField = "assignTo";
 
         if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.rskRecord.rsksn) {
             this.lockRsk(this.rskRecord.rsksn);
@@ -136,6 +137,7 @@ class RskTaskPlanController extends RiskManagementController {
         };
         gridConfig.height = 400;
         gridConfig.wordWrapOption = true;
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e );
@@ -147,14 +149,19 @@ class RskTaskPlanController extends RiskManagementController {
                 }
             }
         };
+
         gridConfig.onEditorPreparing = ( e ) => {
             if (e.parentType == "dataRow") {
-                let limitLengthFields = [
-                    'risk', 'action'
-                ];
-                if (limitLengthFields.indexOf(e.dataField) != -1) {
+                if (e.dataField == "risk") {
+                    e.editorOptions.maxLength = 30;
+                }
+                if (e.dataField == "ptAreasOfImp") {
+                    e.editorOptions.maxLength = 50;
+                }
+                if (e.dataField == "action") {
                     e.editorOptions.maxLength = 255;
                 }
+
                 if (e.dataField == "severity") {
                     e.editorOptions.onValueChanged = function ( args ) {
                         e.row.data.severity = args.value;
@@ -178,7 +185,10 @@ class RskTaskPlanController extends RiskManagementController {
                 }
             }
         };
+
         gridConfig.onEditingStart = ( e ) => {
+            $log.info( 'onEditingStart', e );
+
             if ( e.data ) {
                 // e.component.selectRows(e.key, false);
                 if (e.column.dataField == 'dateExtended' && !e.data.dateActionDue) {
@@ -190,29 +200,28 @@ class RskTaskPlanController extends RiskManagementController {
                 }
             }
         };
+
         gridConfig.onSelectionChanged = ( e ) => {
-            // $log.info( 'onSelectionChanged', e );
+            $log.info( 'onSelectionChanged', e );
             //On grid data update this event is getting fired with null selected data
             if ( e.selectedRowKeys.length > 0 ) {
                 let currentRow = e.component.getRowIndexByKey(e.selectedRowKeys[0]);
-                // console.log("Selection Changed: ", currentRow, self.selectedRskTaskPlanRowIndex);
                 if ( ( self.selectedRskTaskPlanRowIndex !== currentRow ) && ( currentRow != -1 ) ) {
                     self.selectedRskTaskPlanRowIndex = currentRow;
                     if (self.isModified) {
                         self.isModified = false;
-                        e.component.saveEditData().then( () => {
-                            self.saveTaskPlans().then( () => {
-                                // console.log("selecting from selectionChanged", self.selectedRskTaskPlanRowIndex);
-                                e.component.selectRowsByIndexes(currentRow);
-                                // self.updateViews();
+                        e.component.saveEditData().then(() => {
+                            self.saveTaskPlans().then((success) => {
+                                if (success) {
+                                    e.component.selectRowsByIndexes(currentRow);
+                                }
                             });
                         } );
-                    } else {
-                        // self.updateViews();
                     }
                 }
             }
         };
+
         gridConfig.onRowRemoved = ( e ) => {
             // $log.info( 'onRowRemoved', e );
             gridSaveEditData( self.rskTaskPlanGridContainer );
@@ -233,42 +242,33 @@ class RskTaskPlanController extends RiskManagementController {
             e.component.selectRowsByIndexes(e.rowIndex);
         };
 
-        gridConfig.onRowUpdated = ( e ) =>{
-            // $log.info( 'onRowUpdated', e );
-            // let rowNeedsToBeUpdate = self.rskTaskPlanGridData.find(taskPlan == e.data);
-            // if (rowNeedsToBeUpdate) {
-            //     lodash.merge(rowNeedsToBeUpdate, e.data);
-            // }
-            // if (self.indexNeedsToBeSelectedAfterUpdate != -1) {
-            // console.log("selecting from Row Updated", self.selectedRskTaskPlanRowIndex);
-            // e.component.selectRowsByIndexes(self.indexNeedsToBeSelectedAfterUpdate);
-            // }
-            // self.indexNeedsToBeSelectedAfterUpdate = -1;
-            // self.isTaskPlanGridCellUpdating = false;
-        };
         gridConfig.onRowUpdating = ( e ) =>{
             // $log.info( 'onRowUpdating', e );
             self.isModified = true;
-            // self.isTaskPlanGridCellUpdating = true;
+            self.isTaskPlanGridCellUpdating = true;
             e.cancel = self.$q((resolve, reject) => {
-                if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
+                if ((e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo))
+                    || (e.newData.owner && (e.oldData.owner != e.newData.owner))) {
+                    let field = (e.newData.assignTo && e.oldData.assignTo != e.newData.assignTo) ? "assignTo" : "owner";
                     let params = {
-                        "loginId":      e.newData.assignTo,
+                        "loginId":      e.newData[field],
                         "businessUnit": self.userData.businessUnit
                     };
+
                     self.rskTaskPlanService.validateAssignToData( params ).then( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
                                 e.component.cancelEditData();
-                                self.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    this.timeout(() => {
-                                        this.focusCellByTaskPlan("assignTo", e.key);
-                                        reject(this.getVariMessage(data.message ? data.message : 'ENTER_VALID_LOGINID'));
-                                    });
+                                let msgKey = field == "assignTo" ?
+                                    "ENTER_VALID_LOGINID_OR_APPROVAL_GROUP" :
+                                    "THE_LOGIN_ID_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID";
+                                self.showMessageBox(msgKey, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                    self.focusCellByTaskPlan(field, e.key);
+                                    reject(self.getVariMessage(msgKey));
                                 });
                             } else {
                                 self.showMessageBox(data.message, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    reject(this.getVariMessage(data.message));
+                                    reject(self.getVariMessage(data.message));
                                 });
                             }
                         } else {
@@ -294,6 +294,17 @@ class RskTaskPlanController extends RiskManagementController {
         };
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
+    }
+
+    drillDownInfoForAssignTo(index, dataField) {
+        let datagrid = getGridInstance(this.rskTaskPlanGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            this.findFormLoaded.infoDrillDown = true;
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data[dataField], this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
     }
 
     getRskTaskPlanRecordsForCaGridConfig ( self ) {
@@ -370,7 +381,7 @@ class RskTaskPlanController extends RiskManagementController {
     calculateRiskRatio (severity, likelihood) {
         let severityValue = this.mapSeverityToValue(severity);
         let likelihoodValue = this.mapLikelihoodToValue(likelihood);
-        return severityValue != null && likelihoodValue != null ? severityValue * likelihoodValue : 0;
+        return severityValue != null && likelihoodValue != null ? severityValue * likelihoodValue : null;
     }
 
     getRiskImpactLabel (riskRatio) {
@@ -583,20 +594,22 @@ class RskTaskPlanController extends RiskManagementController {
     }
 
     clickComplete() {
-        let row = this.getSelectedRow();
-        if (row) {
-            let promise = this.$q.resolve(true);
-            if (!row.dateCompleted) {
-                promise = this.validateTaskPlan(row);
-            }
-            promise.then(success => {
-                if (success) {
-                    row.taskReopening = row.taskComplete;
-                    row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
-                    this.saveTaskPlans();
+        gridSaveEditData(this.rskTaskPlanGridContainer).then(() => {
+            let row = this.getSelectedRow();
+            if (row) {
+                let promise = this.$q.resolve(true);
+                if (!row.dateCompleted) {
+                    promise = this.validateTaskPlan(row);
                 }
-            });
-        }
+                promise.then(success => {
+                    if (success) {
+                        row.taskReopening = row.taskComplete;
+                        row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
+                        this.saveTaskPlans();
+                    }
+                });
+            }
+        });
     }
 
     focusCellByTaskPlan(field, taskPlan) {
@@ -605,6 +618,7 @@ class RskTaskPlanController extends RiskManagementController {
         if (rowIndex >= 0) {
             dataGrid.focus(dataGrid.getCellElement(rowIndex, field));
             dataGrid.editCell(rowIndex, field);
+            dataGrid.selectRowsByIndexes(rowIndex);
         }
     }
 
@@ -710,6 +724,10 @@ class RskTaskPlanController extends RiskManagementController {
 
     validateTaskPlan (taskPlan) {
         return this.$q((resolve, reject) => {
+            if (!this.validateTaskPlanNonEmptyFields(taskPlan)) {
+                return resolve(false);
+            }
+
             this.validateRestrictTaskComplete(taskPlan).then(success => {
                 if (success) {
                     this.validateCaRequired(taskPlan).then(success => {
@@ -734,25 +752,71 @@ class RskTaskPlanController extends RiskManagementController {
         });
     }
 
-    saveTaskPlans() {
-        let request = {
-            "rsksn":              this.rskRecord.rsksn,
-            "loginId":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
-            "recordBusinessUnit": this.rskRecord.businessUnit,
-            "rskTaskPlans":       this.rskTaskPlanGridData,
-        };
+    validateTaskPlanNonEmptyFields (taskPlan) {
+        let fieldName = null;
+        let msgKey = null;
 
-        return this.rskTaskPlanService.saveRskTaskPlans(request).then(data => {
-            if (data.message) {
-                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
+        let fieldMap = [
+            {
+                "fieldName": "risk",
+                "msgKey":    "ENTER_RISK_VALUE"
+            },
+            {
+                "fieldName": "ptAreasOfImp",
+                "msgKey":    "ENTER_POTENTIAL_AREA_OF_IMPACT"
+            },
+            {
+                "fieldName": "severity",
+                "msgKey":    "ENTER_SEVERITY_VALUE"
+            },
+            {
+                "fieldName": "likelihood",
+                "msgKey":    "ENTER_LIKELIHOOD_VALUE"
+            }
+        ];
+
+        fieldMap.forEach(item => {
+            if (this.isNullOrEmptyString(taskPlan[item.fieldName]) && !fieldName) {
+                fieldName = item.fieldName;
+                msgKey = item.msgKey;
+            }
+        });
+
+        if (!this.isNullOrEmptyString(fieldName)) {
+            this.showMessageBox(msgKey, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.focusCellByTaskPlan(fieldName, taskPlan);
+            });
+            return false;
+        }
+
+        return true;
+    }
+
+    saveTaskPlans() {
+        return this.validateDateActionDue().then(success => {
+            if (success) {
+                let request = {
+                    "rsksn":              this.rskRecord.rsksn,
+                    "loginId":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "recordBusinessUnit": this.rskRecord.businessUnit,
+                    "rskTaskPlans":       this.rskTaskPlanGridData,
+                };
+
+                return this.rskTaskPlanService.saveRskTaskPlans(request).then(data => {
+                    if (data.message) {
+                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return false;
+                    } else {
+                        this.isModified = false;
+                        this.rskTaskPlanGridData.splice(0, this.rskTaskPlanGridData.length,
+                            ...(data.rskTaskPlanList ? data.rskTaskPlanList : []));
+                        this.resequence();
+                        return true;
+                    }
+                });
             } else {
-                this.isModified = false;
-                this.rskTaskPlanGridData.splice(0, this.rskTaskPlanGridData.length, ...(data.rskTaskPlanList ? data.rskTaskPlanList : []));
-                this.resequence();
-                // this.resetTextRevisedFields();
-                return true;
+                return false;
             }
         });
     }
@@ -760,13 +824,9 @@ class RskTaskPlanController extends RiskManagementController {
     saveAndNavBack() {
         let dataGrid = getGridInstance(this.rskTaskPlanGridContainer);
         dataGrid.saveEditData().then(() => {
-            this.validateDateActionDue().then(success => {
-                if (success) {
-                    this.saveTaskPlans().then((data) => {
-                        if (data) {
-                            this.navBackToRskProcessing();
-                        }
-                    });
+            this.saveTaskPlans().then((data) => {
+                if (data) {
+                    this.navBackToRskProcessing();
                 }
             });
         });
@@ -803,8 +863,8 @@ class RskTaskPlanController extends RiskManagementController {
         let taskObject = {
             "rsksn":           this.rskRecord.rsksn,
             "businessUnit":    this.userData.businessUnit,
-            "riskRatio":       0,
-            "reEvalRiskRatio": 0,
+            "riskRatio":       null,
+            "reEvalRiskRatio": null,
             "whoModified":     this.userData.loginId,
             "taskSequence":    this.getLastSequence() + 1,
             "taskComplete":    "F",
@@ -870,9 +930,10 @@ class RskTaskPlanController extends RiskManagementController {
         });
     }
 
-    openPersonApprovalGroupModal(index) {
+    openPersonApprovalGroupModal(index, field) {
         this.loginIdFindFormClickIndex = index;
         this.findFormLoaded.loginId = true;
+        this.assignToField = field;
         this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
         }, 0);
@@ -887,9 +948,9 @@ class RskTaskPlanController extends RiskManagementController {
             let index = this.rskTaskPlanGridData.findIndex(row => row.rskTaskPlanPk === key.rskTaskPlanPk);
             if (index > -1) {
                 if (rows[0].apprGrp || rows[0].description) {
-                    this.rskTaskPlanGridData[index].assignTo = rows[0].apprGrp;
+                    this.rskTaskPlanGridData[index][this.assignToField] = rows[0].apprGrp;
                 } else if (rows[0].loginId) {
-                    this.rskTaskPlanGridData[index].assignTo = rows[0].loginId;
+                    this.rskTaskPlanGridData[index][this.assignToField] = rows[0].loginId;
                 }
             }
         }
@@ -903,6 +964,7 @@ class RskTaskPlanController extends RiskManagementController {
                 if (taskPlans.length > 0) {
                     let riskString = taskPlans.map(item => item.risk || `${item.taskSequence}`).join(', ');
                     this.messageDialogBoxService.show(this.getVariMessage('AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_ITEM').replace('%1%', riskString), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.focusCellByTaskPlan("dateActionDue", taskPlans[0]);
                         resolve(false);
                     });
                 } else {
@@ -912,22 +974,6 @@ class RskTaskPlanController extends RiskManagementController {
                 resolve(true);
             }
         });
-    }
-
-    validateAssignTo(value, data, rowIndex, cellElement, self) {
-        let rskType = self.domain.getRskType();
-        if (rskType && rskType.reqTaskActionDueDate == 'T' && self.isNullOrEmpty(data.dateActionDue) && !self.isNullOrEmpty(value)) {
-            self.showMessageBox('INVALID_DATE_ACTION_DUE', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.timeout(() => {
-                    let dataGrid = getGridInstance(self.rskTaskPlanGridContainer);
-                    dataGrid.focus(cellElement);
-                    dataGrid.editCell(rowIndex, "assignTo");
-                }, 100);
-            });
-            return false;
-        } else {
-            return true;
-        }
     }
 
     getRiskRatioColor(riskRatio) {
@@ -949,13 +995,6 @@ class RskTaskPlanController extends RiskManagementController {
         } else {
             return '#00ff00';
         }
-    }
-
-    clearEscalation(taskPlan) {
-        taskPlan.nextEscDate = null;
-        taskPlan.lastEscLoginid = null;
-        taskPlan.escsn = null;
-        this.isModified = true;
     }
 }
 

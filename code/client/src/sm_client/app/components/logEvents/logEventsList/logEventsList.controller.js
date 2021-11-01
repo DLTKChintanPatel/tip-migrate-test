@@ -1,19 +1,19 @@
-// LINT_TAG 3FBA14C44E584A8E6A7ACCEFCD72DEA9D684F0EE87E54457A2388F1FE06ED1B9
+// LINT_TAG 12E9D08C9286E19040A43405C272538AC575FF639D4FB2775F0F6000F25EFB47
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
-import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../grid/grid.controller';
+import GridController from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 
 class LogEventsListController extends LogEventsController {
-    constructor(logEventsListService, dataService, $state, logEventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
-        super(logEventsListService, dataService, $state, logEventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile);
+    constructor(logEventsListService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
+        super(logEventsListService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain);
         this.scope = $scope;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.logEventsListService = logEventsListService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.domain = logEventsdomain;
+        this.domain = logeventsdomain;
 
         this.isFilteredOrSorted = false;
 
@@ -67,6 +67,7 @@ class LogEventsListController extends LogEventsController {
                     e.component.selectRowsByIndexes([ 0 ]);
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                    self.scope.$emit('UPDATE_HEADER');
                 } else {
                     e.component.selectRows([ self.domain.currentSelectedRecord ], false);
                 }
@@ -103,6 +104,7 @@ class LogEventsListController extends LogEventsController {
                 } else {
                     self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
                     self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
+                    self.scope.$emit('UPDATE_HEADER');
                 }
             }
         };
@@ -134,123 +136,68 @@ class LogEventsListController extends LogEventsController {
         }
     }
 
+    drilldownPlanner(index) {
+        let datagrid = getGridInstance(this.gridListContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+            });
+        }
+    }
+
     getListGridColumns(lang) {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'eventType',
+                "dataField": 'partNumber',
                 "dataType":  'string',
-                "caption":   lang.EVENT_TYPE
+                "caption":   lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
-                "dataField": 'description',
+                "dataField": 'partDesc',
                 "dataType":  'string',
                 "caption":   lang.DESCRIPTION
             },
             {
                 "alignment":          'center',
-                "dataField":          'cascadeEvent',
+                "dataField":          'traceBySerialNumber',
                 "dataType":           'boolean',
-                "caption":            lang.CASCADE_EVENT,
+                "caption":            lang.TRACE_BY_SERIAL_NUMBER,
                 "calculateCellValue": (data) => {
-                    return (data.cascadeEvent == 'T' || data.cascadeEvent == true) ? true : false;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'incrIntervalItems',
-                "dataType":           'boolean',
-                "caption":            lang.INCREMENT_INTERVAL_ITEMS,
-                "calculateCellValue": (data) => {
-                    return (data.incrIntervalItems == 'T' || data.incrIntervalItems == true) ? true : false;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'incrIntItemHours',
-                "dataType":           'boolean',
-                "caption":            `${lang.INCREMENT_INTERVAL_ITEMS} - ${lang.HOURS}`,
-                "calculateCellValue": (data) => {
-                    return (data.incrIntItemHours == 'T' || data.incrIntItemHours == true) ? true : false;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'incrIntItemUse',
-                "dataType":           'boolean',
-                "caption":            `${lang.INCREMENT_INTERVAL_ITEMS} - ${lang.USE}`,
-                "calculateCellValue": (data) => {
-                    return (data.incrIntItemUse == 'T' || data.incrIntItemUse == true) ? true : false;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'resetIntervalItems',
-                "dataType":           'boolean',
-                "caption":            lang.RESET_INTERVAL,
-                "calculateCellValue": (data) => {
-                    return (data.resetIntervalItems == 'T' || data.resetIntervalItems == true) ? true : false;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'resetIntItemHours',
-                "dataType":           'boolean',
-                "caption":            `${lang.RESET_INTERVAL} - ${lang.HOURS}`,
-                "calculateCellValue": (data) => {
-                    return (data.resetIntItemHours == 'T' || data.resetIntItemHours == true) ? true : false;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'resetIntItemUse',
-                "dataType":           'boolean',
-                "caption":            `${lang.RESET_INTERVAL} - ${lang.USE}`,
-                "calculateCellValue": (data) => {
-                    return (data.resetIntItemUse == 'T' || data.resetIntItemUse == true) ? true : false;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'incrUseSegAdvInterval',
-                "dataType":           'boolean',
-                "caption":            `${lang.INCREMENT_USE_SEGMENTS} - ${lang.ADVANCE_INTERVAL}`,
-                "calculateCellValue": (data) => {
-                    return (data.incrUseSegAdvInterval == 'T' || data.incrUseSegAdvInterval == true) ? true : false;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'incrUseSegResetInterval',
-                "dataType":           'boolean',
-                "caption":            `${lang.INCREMENT_USE_SEGMENTS} - ${lang.RESET_INTERVAL}`,
-                "calculateCellValue": (data) => {
-                    return (data.incrUseSegResetInterval == 'T' || data.incrUseSegResetInterval == true) ? true : false;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'incrHoursSegAdvInterval',
-                "dataType":           'boolean',
-                "caption":            `${lang.INCREMENT_HOURS_SEGMENTS} - ${lang.ADVANCE_INTERVAL}`,
-                "calculateCellValue": (data) => {
-                    return (data.incrHoursSegAdvInterval == 'T' || data.incrHoursSegAdvInterval == true) ? true : false;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'incrHoursSegResetInterval',
-                "dataType":           'boolean',
-                "caption":            `${lang.INCREMENT_HOURS_SEGMENTS} - ${lang.RESET_INTERVAL}`,
-                "calculateCellValue": (data) => {
-                    return (data.incrHoursSegResetInterval == 'T' || data.incrHoursSegResetInterval == true) ? true : false;
-                },
+                    return (data.traceBySerialNumber == 'T' || data.traceBySerialNumber == true) ? true : false;
+                }
             },
             {
                 "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "dataField": 'serialNumber',
+                "dataType":  'string',
+                "caption":   lang.SERIAL_NUMBER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'partPlanner',
+                "dataType":     'string',
+                "caption":      lang.PLANNER,
+                "cellTemplate": (container, options) => {
+                    if (options.data.partPlanner) {
+                        container.append(`${options.data.partPlanner} `);
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPlanner(${options.rowIndex})"></i>`)(this.scope));
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "dataType":  'string',
+                "caption":   lang.COMMODITY_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'prodGroup',
+                "dataType":  'string',
+                "caption":   lang.PRODUCT_GROUP
             },
             {
                 "alignment": 'center',
@@ -263,12 +210,6 @@ class LogEventsListController extends LogEventsController {
                 "dataField": 'dateModified',
                 "format":    'MM/dd/yyyy HH:mm:ss',
                 "caption":   lang.DATE_REVISED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'revision',
-                "dataType":  'number',
-                "caption":   lang.REVISION
             }
         ];
         return columns;

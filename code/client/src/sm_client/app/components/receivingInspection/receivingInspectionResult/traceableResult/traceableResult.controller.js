@@ -1,4 +1,4 @@
-// LINT_TAG 4DAE8A970EAAF58C81C63A42020BC2A16D3FC1DBFC8E1936C3A19F5266926007
+// LINT_TAG FE131F0F6AEC21A890C90029B612B7650D9202426AFDAC9011DA126091C1D781
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -116,8 +116,8 @@ class TraceableResultController extends RIResultController {
         });
         // self.setQtyColumn(self, 1);
         self.Timeout(() => {
-            getGridInstance(this.RITraceableResultGridContainer).refresh();
-            getGridInstance(this.RITraceableResultGridContainer).repaint();
+            getGridInstance(self.RITraceableResultGridContainer).refresh();
+            getGridInstance(self.RITraceableResultGridContainer).repaint();
         }, 0);
     }
 
