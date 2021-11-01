@@ -1,4 +1,4 @@
-// LINT_TAG EE3CA6002DA47664EABF9D8CDD50C2F75A34231945F623A3789F2367C32318E4
+// LINT_TAG C18E8CD27F9ADD187C024766D9F29CE0D9AC85017B83A771B0F044D727AE8155
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -277,6 +277,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     }
 
                     for (Object[] queryResult : hostBomList) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
 
                         hostRecordDate = (Date)queryResult[0];
                         StgBomUpper stgBomUpper = new StgBomUpper();
@@ -401,6 +404,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentDate = lastRan;
 
                     for (Object[] queryResult : hostCommodities) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
 
                         String commRefNum = (String) queryResult[0];
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Commodity record: " + commRefNum, logs);
@@ -560,6 +566,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentCstDate = cstLastRan;
 
                     for (Object[] queryResult : hostItemMasters) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         hostPartRecordDate = (Date) queryResult[0];
                         hostItemRecordDate = (Date) queryResult[1];
                         hostCstRecordDate = (Date) queryResult[2];
@@ -668,6 +677,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                     currentDate = lastRan;
                     for (Object[] queryResult : hostWorkOrders) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         hostRecordDate = (Date) queryResult[9];
                         StgWorkOrder stgWorkOrder = new StgWorkOrder();
                         populateWorkOrderFromView(stgWorkOrder, queryResult, agentInfo.getBusinessUnit());
@@ -788,6 +800,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentDate = lastRan;
                     Date hostRecordDate = null;
                     for (Object[] upperQueryResult : hostWoBomUpperList) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         StgBomUpper bomUpper = new StgBomUpper();
                         boolean shouldProcessRecord = populateBomUpperFormView(bomUpper, upperQueryResult, agentInfo, logId, logs);
                         if(shouldProcessRecord) {
@@ -985,6 +1000,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                     currentDate = lastRan;
                     for(Object[] queryResult: hostSnAssign) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         IntSnTransTmp intSnTransTmp = new IntSnTransTmp();
                         populateSnTranStampFromView(intSnTransTmp, queryResult);
                         populateSnTranStampDefaultValues(intSnTransTmp, agentInfo);
@@ -1236,6 +1254,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                     currentDate = lastRan;
                     for (Object[] queryResult : hostWoPickLists) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         hostRecordDate = (Date) queryResult[15];
                         currentWorkOrder = (String) queryResult[0];
 
@@ -1411,6 +1432,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     long routeHeaderId = 0;
 
                     for (Object[] queryResult : hostWoRouting) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Work Order Routing record: " + queryResult[3].toString(), logs);
                         StgWorkOrderRouteHeader stgWoRouteHeader = new StgWorkOrderRouteHeader();
@@ -1492,6 +1516,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                     currentDate = lastRan;
                     for (Object[] queryResult : hostASLs) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
 
                         hostRecordDate = (Date) (queryResult[4]);
                         StgAsl asl = new StgAsl();
@@ -1577,6 +1604,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                 currentDate = lastRan;
                 for (Object[] queryResult : hostVendor) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     hostRecordDate = (Date) queryResult[0];
                     String vNumber = Objects.toString(queryResult[1], null);
                     String vType = Objects.toString(queryResult[3], null);
@@ -1647,6 +1677,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 currentDate = lastRan;
                 
                 for (Object[] queryResult : hostVendorSites) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     hostRecordDate = (Date) queryResult[22];
                     StgVendorSites vendorSites = new StgVendorSites();
                     vendorSites.setTransType("A");
@@ -1753,6 +1786,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentAbbrvTimeStamp = lastAbbrvTimeStamp;
                     
                     for (Object[] queryResult : hostProjects) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         Date hostAbbrvTimeStamp = (Date) queryResult[0];
                         Date hostProjTimeStamp = (Date) queryResult[1];
                         String project = Objects.toString(queryResult[2], null);
@@ -1816,6 +1852,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 currentDate = lastRan;
 
                 for (Object[] queryResult : hostCustomerSites) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Sites record: " + queryResult[0], logs);
 
                     hostRecordDate = (Date) (queryResult[19]);
@@ -1910,6 +1949,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentDate = lastRan;
 
                     for (Object[] queryResult : hostCustomers) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Customer record: " + queryResult[0], logs);
 
@@ -2051,6 +2093,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
 
                     for (Object[] queryResult : poLines) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Po Line Item record: " + (String) queryResult[3], logs);
                         StgPoLineItem stgPoLineItem =  getStgPoLineItemObject(queryResult, agentInfo);
@@ -2157,6 +2202,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentStdTxtTimeStamp = stdTxtTimeStamp;
 
                     for (Object[] queryResults : hostQualityClause) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         hostStdTxtTimeStamp = (Date) queryResults[5];
                         String clauseCode = Objects.toString(queryResults[0], null);
 
@@ -2283,6 +2331,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentDate = lastRan;
 
                     for (Object[] queryResult : hostRouting) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Routing record: " + (String) queryResult[4], logs);
 
@@ -2372,6 +2423,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     List<Object[]> hostOperations = interfaceDeltekToTipQaDAO.getOperationsDataFromView(mainViewName, lastRan,
                             agentOptions, sessionFactoryDEL, agentInfo);
                     for (Object[] queryResult : hostOperations) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + (String) queryResult[2], logs);
 
                         hostRecordDate = (Date) queryResult[0];
@@ -2445,6 +2499,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                             sessionFactoryDEL, agentInfo);
 
                     for (Object[] queryResult: hostOperations) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         hostRecordDate =(Date) queryResult[0];
 
                         StgOperation stgOperation = new StgOperation();
@@ -2611,6 +2668,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                    currentDate = lastRan;
                    for (Object[] queryResult : hostReceivers) {
+                       if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                           break;
+                       }
                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                "Receiver Record : " + (String) queryResult[6], logs);
                        StgReceiver stgReceiver = new StgReceiver();
@@ -2740,6 +2800,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                             agentOptions, viewName, lastRan, agentInfo);
                     currentDate = lastRan;
                     for (Object[] queryResult : hostDepartments) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         String deptCode = StringHelper.getStringValueFromQueryResult(queryResult[2]);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Department Record: Department Code: " + deptCode, logs);
@@ -2811,6 +2874,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentDate = lastRan;
 
                     for (Object[] queryResult : hostWorkCenters) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         StgWorkCenter stgWorkCenter = new StgWorkCenter();
                         hostRecordDate = (Date) queryResult[0];
                         stgWorkCenter.generateDefaultValues(agentInfo);
@@ -2880,6 +2946,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 currentDate = lastRan;
                 
                 for(Object[] queryResult : hostPersonnel) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Personnel Record: Personnel Id: " + (String) queryResult[4],logs);
                     hostRecordDate = (Date) queryResult[0];
@@ -3094,6 +3163,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentDate = altItemLastRan;
 
                     for (Object[] queryResult : hostAltItems) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         int resultIndex = 0;
                         hostAltItemRecordDate = (Date) queryResult[resultIndex++];
                         String partNumber = (String) queryResult[resultIndex++];
@@ -3167,6 +3239,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentPoLineClauseTimeStamp = poLineClauseTimeStamp;
 
                     for (Object[] queryResults : hostQualityClause) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         StgPoLineItemClause stgPoLineItemClause = getStgPoLineItemClauseObject(queryResults, agentInfo);
                         hostPoLineClauseTimeStamp = (Date) queryResults[0];
 

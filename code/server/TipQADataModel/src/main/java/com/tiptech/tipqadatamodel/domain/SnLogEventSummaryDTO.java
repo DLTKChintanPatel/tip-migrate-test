@@ -1,4 +1,4 @@
-// LINT_TAG DAE54DBDB65229703A84FF6BE8C554FDEC8FAB27200E62883B48DCB0A002CBE2
+// LINT_TAG 7CBB9DB79EDC21287EBAA1F426265F22B32B097A7078A2023E67158CBF508773
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -31,6 +31,7 @@ public class SnLogEventSummaryDTO extends BaseDTO {
     private String partPlanner;
     private String commRefNum;
     private String prodGroup;
+    private String intervalControlledItem;
 
     public SnLogEventSummaryDTO(Object[] data) {
         int index = 0;
@@ -51,6 +52,7 @@ public class SnLogEventSummaryDTO extends BaseDTO {
         setPartPlanner((String) data[index++]);
         setCommRefNum((String) data[index++]);
         setProdGroup((String) data[index++]);
+        setIntervalControlledItem((String) data[index++]);
     }
 
     public long getSnLogEventSummaryPk() {
@@ -187,5 +189,13 @@ public class SnLogEventSummaryDTO extends BaseDTO {
 
     public void setProdGroup(String prodGroup) {
         this.prodGroup = prodGroup;
+    }
+
+    public String getIntervalControlledItem() {
+        return intervalControlledItem;
+    }
+
+    public void setIntervalControlledItem(String intervalControlledItem) {
+        this.intervalControlledItem = intervalControlledItem;
     }
 }

@@ -1,3 +1,4 @@
+// LINT_TAG DB2E781ADCD8C523D60371E58B83829CA5E43D74CD12AF7BC697CD0ACAC2F753
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.RskApprovals;

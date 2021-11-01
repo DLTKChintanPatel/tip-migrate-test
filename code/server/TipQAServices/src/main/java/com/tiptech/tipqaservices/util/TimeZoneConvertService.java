@@ -1,4 +1,4 @@
-// LINT_TAG 6E8B1AA8A822CC0465502B48EF2C49B95E80F3446B5A3A54150A0C647AC6F7CF
+// LINT_TAG 4CD71D5B9098908F65A83914D724140C77F1656330FF41C2C3E8908CA0C5E142
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -16,6 +16,9 @@ import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
 import com.tiptech.tipqadatamodel.domain.ChCustomData;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
+import com.tiptech.tipqadatamodel.domain.CmAging;
+import com.tiptech.tipqadatamodel.domain.CmAppr;
+import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.FmeAging;
 import com.tiptech.tipqadatamodel.domain.FmeAppr;
@@ -31,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.dto.AmCompletionReportDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcForLotCertLetterReportDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordReportDTO;
 import com.tiptech.tipqadatamodel.dto.RiLotCertificationLetterReportResponseDTO;
@@ -428,4 +432,28 @@ public class TimeZoneConvertService {
         }
     }
 
+    public void convertTimeZoneForCmListResultDTO(CmListResultDTO record) throws Exception {
+        String targetTimeZone = getBusinessUnitTimeZoneID();
+        String [] fields = {"cmDateCreat", "dateModified", "processDateWp", "processDateAppr",
+                "processDateWcl", "processDateCls", "dateCompleted", "taskPlanDateModified"};
+        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+    }
+    public void convertTimeZoneForCmRecord(CmRecord record) throws Exception {
+        String targetTimeZone = getBusinessUnitTimeZoneID();
+        String [] fields = {"cmDateCreat", "dateModified", "processDateWp", "processDateAppr",
+                "processDateWcl", "processDateCls"};
+        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+    }
+
+    public void convertTimeZoneForCmAppr(CmAppr record) throws Exception {
+        String targetTimeZone = getBusinessUnitTimeZoneID();
+        String [] fields = {"datetimeAppr"};
+        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+    }
+
+    public void convertTimeZoneForCmAging(CmAging record) throws Exception {
+        String targetTimeZone = getBusinessUnitTimeZoneID();
+        String [] fields = {"actionDate", "prevActionDate"};
+        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+    }
 }

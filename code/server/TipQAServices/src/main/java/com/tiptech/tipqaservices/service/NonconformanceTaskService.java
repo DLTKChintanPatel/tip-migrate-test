@@ -1,4 +1,4 @@
-// LINT_TAG 9796C6C49C110CA637EC49446FBFA15F3F5597ADEBD1A8D7D07BB2B176428F15
+// LINT_TAG 8C7099A4186B1909EDC1D261C1AEC7F1A74C88AB86A92B7DC962D495E25E8615
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -178,7 +178,7 @@ public class NonconformanceTaskService {
             boolean isNew = !ncTaskPlanDTO.isIsExistInDb();
             boolean canSave = false;
             NcTaskPlan ncTaskPlan = new NcTaskPlan();
-            boolean assignedToNewUser = false;
+            //boolean assignedToNewUser = false;
             boolean taskPlanCompleted = false;
             if(isNew){
                 canSave = true;
@@ -186,9 +186,9 @@ public class NonconformanceTaskService {
                 updateTaskPlan(ncTaskPlanDTO, ncTaskPlan, request, ncTypeHistObj, isNew, ncRecord);
                 this.updateNcTaskPlanMemoText(ncTaskPlanDTO);
                 BeanUtils.copyProperties(ncTaskPlanDTO, ncTaskPlan);
-                if(!isNullorEmpty(ncTaskPlanDTO.getAssignTo())) {
-                    assignedToNewUser = true;
-                }
+                //if(!isNullorEmpty(ncTaskPlanDTO.getAssignTo())) {
+                //    assignedToNewUser = true;
+                //}
                 if("T".equals(ncTaskPlan.getTaskComplete())) {
                     taskPlanCompleted = true;
                 }
@@ -204,12 +204,12 @@ public class NonconformanceTaskService {
                         ("T".equalsIgnoreCase(ncTaskPlanDTO.getIsResultTextRevised()))  ||
                         ("T".equalsIgnoreCase(ncTaskPlanDTO.getIsTaskPlanTextRevised())));
                 ncTaskPlan.setRevision(canSave? ncTaskPlanOrig.getRevision() + 1 : ncTaskPlanOrig.getRevision());
-                if(( (ncTaskPlanDTO.getAssignTo() != null && ncTaskPlanOrig.getAssignTo() !=null) 
-                        && !ncTaskPlanDTO.getAssignTo().equals(ncTaskPlanOrig.getAssignTo())
-                        ) || 
-                        (ncTaskPlanDTO.getAssignTo() != null && isNullorEmpty(ncTaskPlanOrig.getAssignTo()))){
-                    assignedToNewUser = true;
-                }
+                //if(( (ncTaskPlanDTO.getAssignTo() != null && ncTaskPlanOrig.getAssignTo() !=null)
+                //        && !ncTaskPlanDTO.getAssignTo().equals(ncTaskPlanOrig.getAssignTo())
+                //        ) ||
+                //        (ncTaskPlanDTO.getAssignTo() != null && isNullorEmpty(ncTaskPlanOrig.getAssignTo()))){
+                //    assignedToNewUser = true;
+                //}
                 if(ncTaskPlanDTO.getTaskComplete().equals("T") && (ncTaskPlanOrig.getTaskComplete().equals("F") )){
                     taskPlanCompleted = true;
                 }
@@ -262,6 +262,9 @@ public class NonconformanceTaskService {
         }
         
         response.setNcTaskPlans(responseList);
+        if (ncRecord != null) {
+            ncRecord.setPhysicalAccountability("T".equals(ncTypeHistObj.getPhysicalAccountability()));
+        }
         if (request.isPerformActionBasedOnSetup()) {
             List<String> errors = new ArrayList<>();
             Nonconform updatedNcRecord = performActionBasedOnSetup(ncRecord, ncTypeHistObj, newWhoResp, errors);

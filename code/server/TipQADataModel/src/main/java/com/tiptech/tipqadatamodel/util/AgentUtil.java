@@ -1,4 +1,4 @@
-// LINT_TAG 8FBDF8909A825566229FCD7B300D0E22DB8CD6EDDC1E0CB3A7D954DD168F9041
+// LINT_TAG E0F33B0B66E874EF56BA39962916F8CBC4C2110811128C01B8AB2C9219177468
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import org.hibernate.SQLQuery;
 
 import java.io.PrintWriter;
@@ -13,6 +14,8 @@ import java.io.StringWriter;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
 import static java.lang.Integer.parseInt;
 import static java.lang.Long.parseLong;
@@ -26,6 +29,8 @@ public class AgentUtil {
     private static String DEFAULT_LAST_RUN = "1970-01-01 01:00:00";
     private static SimpleDateFormat simpleDateFormatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
     public static Integer DB_IN_CLAUSE_LIMIT = 1000; //Maximum limit for in clause query in Oracle is 1000
+
+    public static Map<String, Boolean> interfaceAgentInterruptMap = new HashMap<>();
 
     /**
      * @param lastRunTime Last time it was run or null
@@ -136,8 +141,31 @@ public class AgentUtil {
         return stackTraceMessage;
     }
 
+    private static String getForceStopMapKey(AgentInfoDTO agentInfo) {
+        return  agentInfo.getBusinessUnit() + "#" + agentInfo.getMrpType() + "#"
+                + agentInfo.getAgentType() + "#" + agentInfo.getInterfaceType();
+    }
+
+    public static boolean shouldForceStopAgent(AgentInfoDTO agentInfo) {
+        String agentKey = getForceStopMapKey(agentInfo);
+        return interfaceAgentInterruptMap.containsKey(agentKey);
+    }
+
+    public static void forceStopAgent(AgentInfoDTO agentInfo) {
+        String agentKey = getForceStopMapKey(agentInfo);
+        interfaceAgentInterruptMap.put(agentKey, true);
+    }
+
+    public static void removeAgentToForceStop(AgentInfoDTO agentInfo) {
+        String agentKey = getForceStopMapKey(agentInfo);
+        interfaceAgentInterruptMap.remove(agentKey);
+    }
+
     public static boolean isAgentUsingRestService(String mrpType, String mrpVersion) {
         return mrpType.equals(EnumTypes.MRP_TYPE.SAP.getValue()) ;
                // (mrpType.equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && mrpVersion.startsWith("V8"));
     }
+
+
+
 }

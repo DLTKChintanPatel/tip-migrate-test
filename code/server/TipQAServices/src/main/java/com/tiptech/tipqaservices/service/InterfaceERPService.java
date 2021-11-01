@@ -1,4 +1,4 @@
-// LINT_TAG 94FF41B48DCE2CA70D131C3178AC3A413CB94B89A895037E6AE4D40302ACD350
+// LINT_TAG F27E80AB0DE39F36B1F2C597BD7F784F9B9F9DA8AF221CE0BD4BD86E21E923A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -403,11 +403,11 @@ public class InterfaceERPService extends BaseBackgroundService {
 
             response = processSpecificAgent(agentInfo, agentNotifications);
 
-            if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
+            if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType(), agentInfo)) {
                 logger.log(Level.DEBUG, "CALLING INTERFACE TO QA SERVICe. :"+agentInfo);
                 response = (interfaceToTipQaService.processSpecificAgent(agentInfo, agentNotifications) && ((response != null) ? response:Boolean.FALSE));
             }
-
+            com.tiptech.tipqadatamodel.util.AgentUtil.removeAgentToForceStop(agentInfo);
             interfaceAgentNotificationService.sendAgentNotifications(agentInfo, agentNotifications);
 
         } catch (Exception e) {
@@ -460,7 +460,10 @@ public class InterfaceERPService extends BaseBackgroundService {
         }
     }
 
-    private Boolean shouldRunInterfaceToTipQA(String interfaceType) {
+    private Boolean shouldRunInterfaceToTipQA(String interfaceType, AgentInfoDTO agentInfo) {
+        if (com.tiptech.tipqadatamodel.util.AgentUtil.shouldForceStopAgent(agentInfo)) {
+            return false;
+        }
         List<String> interfaceToTipQAList = new ArrayList<String>();
         interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue());
         interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue());
