@@ -1,16 +1,14 @@
-// LINT_TAG 7A0AA5388758BCB113DA235B0AFABB39FA88F3BE11D96BC95DCFFA6CCD588971
+// LINT_TAG D29ED668AE3C558C9DA2C52DB112BD4DA9FBBAED02F9BA4B5BB5DD958AA5E89A
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-
-import java.math.BigDecimal;
 
 public class GtConsumablesListRequestDTO extends BaseRequestDTO {
     private String itemNumber;
     private String itemDesc;
     private String category;
     private String manufacturer;
-    private BigDecimal cost;
+    private String cost;
 
     public String getItemNumber() {
         return itemNumber;
@@ -44,11 +42,11 @@ public class GtConsumablesListRequestDTO extends BaseRequestDTO {
         this.manufacturer = manufacturer;
     }
 
-    public BigDecimal getCost() {
+    public String getCost() {
         return cost;
     }
 
-    public void setCost(BigDecimal cost) {
+    public void setCost(String cost) {
         this.cost = cost;
     }
 }
