@@ -1,4 +1,4 @@
-// LINT_TAG D61EABB9BF71AF99C89B4C69EBC72A8A697A55E6653202CA6DED7A9715D5E996
+// LINT_TAG 35248B42142CDC900DAF2E141C852E6F75E85C8FCA9ECAA3C690BBE142886C10
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,9 +10,10 @@ import Grid from '../../../grid/grid';
 import tcManageIndentureLogEvents from '../tcManageIndentureLogEvents/tcManageIndentureLogEvents';
 import tcManageIndentureEventHistoryComponent from './tcManageIndentureEventHistory.component';
 import tcManageIndentureEventHistoryService from './tcManageIndentureEventHistory.svc';
+import tcManageIndentureViewEvent from '../tcManageIndentureViewEvent/tcManageIndentureViewEvent';
 
 let tcManageIndentureEventHistory = angular.module( 'tcManageIndentureEventHistory', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', tcManageIndentureLogEvents.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', tcManageIndentureLogEvents.name, tcManageIndentureViewEvent.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

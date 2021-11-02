@@ -1,4 +1,4 @@
-// LINT_TAG 5A14B1E23DE733996B4825AED220C7FBC6E29257F418510315643DC159DABC13
+// LINT_TAG 512A34A996E729BF764206F628DE36EECB55609233B6830791B77B44512B7CAC
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -15,7 +15,7 @@ import tcManageIndentureTi from './tcManageIndentureTi/tcManageIndentureTi';
 // import tcManageIndentureDm from './tcManageIndentureDm/tcManageIndentureDm';
 import tcManageIndentureRouting from './tcManageIndentureRouting/tcManageIndentureRouting';
 import tcManageIndentureConfig from './tcManageIndentureConfig/tcManageIndentureConfig';
-import logEventViewEvent from '../../logEvents/logEventsViewEvent/logEventsViewEvent';
+import tcManageIndentureEventHistory from './tcManageIndentureEventHistory/tcManageIndentureEventHistory';
 
 import tcManageIndentureComponent from './tcManageIndenture.component';
 import tcManageIndentureService from './tcManageIndenture.svc';
@@ -23,7 +23,8 @@ import tcManageIndentureService from './tcManageIndenture.svc';
 let tcManageIndenture = angular.module( 'tcManageIndenture', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'treeList', tcManageIndentureIp.name,
     tcManageIndentureNc.name, tcManageIndentureRi.name, tcManageIndentureTi.name,
-    tcManageIndentureRouting.name, tcManageIndentureConfig.name, logEventViewEvent.name
+    tcManageIndentureRouting.name, tcManageIndentureConfig.name,
+    tcManageIndentureEventHistory.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

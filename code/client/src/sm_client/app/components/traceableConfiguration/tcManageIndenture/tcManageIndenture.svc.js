@@ -1,4 +1,4 @@
-// LINT_TAG B61F42F4C30EECA7D12622AA9B82FA96A4D15779620CE3F92DA31D5A8449788D
+// LINT_TAG 9DD5ACAA818798928BF5AA484FDDE1353D1A4DB34586296A5E1F2B0B2600EAFA
 'use strict';
 
 class tcManageIndentureService {
@@ -14,8 +14,8 @@ class tcManageIndentureService {
         return this.dataService.getMemo( request ).then( result => result.data );
     }
 
-    getIndentureGridColumns(lang) {
-        let columns = [
+    getIndentureGridColumns(lang, showEventIntervalSegments) {
+        let firstColumns = [
             //When Adding to this list please also add columns to snParamsTraceableConfigReport.controller
             {
                 "dataField":    "warningLimit",
@@ -47,6 +47,9 @@ class tcManageIndentureService {
                 "caption":   lang.PART_DESCRIPTION,
                 "alignment": "center",
             },
+        ];
+
+        let lastColumns = [
             {
                 "dataField": "ncnumber",
                 "caption":   lang.NCNUMBER,
@@ -619,7 +622,20 @@ class tcManageIndentureService {
             },
             //When Adding to this list please also add columns to snParamsTraceableConfigReport.controller
         ];
-        return columns;
+
+        if (showEventIntervalSegments) {
+            let middleColumns = [
+                {
+                    "alignment": 'center',
+                    "dataField": 'segmentName',
+                    "dataType":  'string',
+                    "caption":   lang.SEGMENT_NAME
+                }
+            ];
+            return firstColumns.concat(middleColumns, lastColumns);
+        }  else {
+            return firstColumns.concat(lastColumns);
+        }
     }
 
     static factory ( dataService ) {

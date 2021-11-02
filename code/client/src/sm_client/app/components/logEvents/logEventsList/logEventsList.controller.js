@@ -1,4 +1,4 @@
-// LINT_TAG 135E1F845CBCD389812A9A25988E6D33A31ADC92E884E37FC8611286199A33DF
+// LINT_TAG 12E9D08C9286E19040A43405C272538AC575FF639D4FB2775F0F6000F25EFB47
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -6,14 +6,14 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 
 class LogEventsListController extends LogEventsController {
-    constructor(logEventsListService, dataService, $state, logEventsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
-        super(logEventsListService, dataService, $state, logEventsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain);
+    constructor(logEventsListService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
+        super(logEventsListService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain);
         this.scope = $scope;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.logEventsListService = logEventsListService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.domain = logEventsDomain;
+        this.domain = logeventsdomain;
 
         this.isFilteredOrSorted = false;
 
