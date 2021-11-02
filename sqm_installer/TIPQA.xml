@@ -455,6 +455,9 @@
                         <distributionFile>
                             <origin>sm_installation_root/CleanDB-Tool.bat</origin>
                         </distributionFile>
+                        <distributionFile>
+                            <origin>sm_installation_root/tipqa-help.zip</origin>
+                        </distributionFile>
                     </distributionFileList>
                 </folder>
                 <folder>
@@ -833,6 +836,22 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
+            </ruleList>
+        </unzip>
+        <unzip>
+            <addToUninstaller>0</addToUninstaller>
+            <destinationDirectory>${installdir}\apache-tomcat\webapps\tipqa-help/</destinationDirectory>
+            <explanation>Unzipping TipQAWeb</explanation>
+            <zipFile>${installdir}\tipqa-help.zip</zipFile>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <isTrue>
+                    <value>installHelpDoc</value>
+                </isTrue>
             </ruleList>
         </unzip>
         <createDirectory>
@@ -2952,6 +2971,14 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </deleteFile>
         <deleteFile>
+            <path>${tomcatDir}\webapps\tipqa-help</path>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </deleteFile>
+        <deleteFile>
             <path>${installDir}</path>
             <ruleList>
                 <isFalse>
@@ -4070,6 +4097,21 @@ No will abort this installation process.</text>
                 </passwordParameter>
             </parameterList>
         </booleanParameterGroup>
+        <booleanParameter>
+            <name>installHelpDoc</name>
+            <title>TIPQA Help Documentation</title>
+            <description>Install TIPQA Help Documentation</description>
+            <explanation></explanation>
+            <value></value>
+            <default></default>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+        </booleanParameter>
     </parameterList>
 </project>
 
