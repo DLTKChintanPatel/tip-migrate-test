@@ -11293,3 +11293,4 @@ THIS_DOCUMENT_CANNOT_BE_CLOSED_AS_RSKP_DOCUMENT_COMPLETE_IS_NOT_CHECKED = This D
 LANGUAGE = Language
 DATE_RISK_ASSESSMENT_COMPLETED = Date Risk assessment Completed
 INVALID_DMCATEGORY_CODE = Please enter a valid Category Code before continuing.
+GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED_TO_DATE=The following assets %1% will have the Date Next Calibration Due Date Recalculated to be %2% based on the GT Master and current Asset Status. Do you wish to continue?
