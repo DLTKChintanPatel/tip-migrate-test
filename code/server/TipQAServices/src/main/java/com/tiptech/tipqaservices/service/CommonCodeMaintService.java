@@ -1,4 +1,4 @@
-// LINT_TAG 294DD46DABAF1C42884B3CD4E54EBD7798EFF2AC5F23D3DE6AD245DD1DFFC847
+// LINT_TAG 95D8508E0D135E0F2B736BF44A2B354D39836C4A2DAC31F39E666EF654C7FF73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -368,6 +368,7 @@ import com.tiptech.tipqadatamodel.dto.GSampleLevelsDTO;
 import com.tiptech.tipqadatamodel.dto.GSamplePlansDTO;
 import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GTransactLogRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GUiElementsDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSampleMethodToSampleSizeListRequestDTO;
@@ -428,6 +429,7 @@ import com.tiptech.tipqadatamodel.dto.InspectionLevelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ItemMasterRelSegmentDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelListRequestDTO;
@@ -681,6 +683,8 @@ import com.tiptech.tipqaservices.dto.GtVendUseResponseListDTO;
 import com.tiptech.tipqaservices.dto.IPInspectResultCSVGenerateRequestDTO;
 import com.tiptech.tipqaservices.dto.LogEventListRequestDTO;
 import com.tiptech.tipqaservices.dto.LogEventListResponseDTO;
+import com.tiptech.tipqaservices.dto.LogEventSummaryDataRequestDTO;
+import com.tiptech.tipqaservices.dto.LogEventSummaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.LogEventSummaryListRequestDTO;
 import com.tiptech.tipqaservices.dto.LogEventSummaryListResponseDTO;
 import com.tiptech.tipqaservices.dto.LogEventSummaryUpdateRequestDTO;
@@ -1276,9 +1280,67 @@ public class CommonCodeMaintService {
                 request.getSerialNumber(),
                 request.getWorkOrder(),
                 request.getEventType(),
+                request.getSegment(),
+                request.getSegmentResult(),
                 request.getBusinessUnit(),
                 businessUnits,
                 request.getrStatus()));
+        return response;
+    }
+
+    public LogEventSummaryDataResponseDTO getLogEventSummaryData(LogEventSummaryDataRequestDTO request) {
+        LogEventSummaryDataResponseDTO response = new LogEventSummaryDataResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<SnLogEventDTO> logEvents = snEventDAO.getLogEvents(
+                request.getPartNumber(), request.getSerialNumber(), null, null, null,
+                null, request.getBusinessUnit(), businessUnits, "A");
+        List<ItemMasterRelSegmentDTO> relSegmentList = itemDAO.getRelatedSegmentList(request.getBusinessUnit(), request.getPartNumber(), "A");
+        Map<Long, SnCustomData> customDataElementMap = new HashMap<>();
+        Map<Long, GUiElements> gUiElementMap = new HashMap<>();
+        for(SnLogEventDTO logEvent : logEvents) {
+            List<SnCustomData> customDataElements =
+                    customElementDAO.getSnCustomElementsDataAll(
+                            logEvent.getSnLogEventPk(), 0, null, logEvent.getBusinessUnit(), "logEvents", "A");
+            for(SnCustomData customDataElement : customDataElements) {
+                if(!gUiElementMap.containsKey(customDataElement.getElementId())) {
+                    GUiElements element = customElementDAO.getUiElementByElementId(customDataElement.getElementId());
+                    if(!isNull(element)) {
+                        gUiElementMap.put(customDataElement.getElementId(), element);
+                    }
+                }
+                GUiElements element = gUiElementMap.get(customDataElement.getElementId());
+
+                if (customDataElementMap.containsKey(customDataElement.getElementId())) {
+                    SnCustomData preexistCustomDataElement = customDataElementMap.get(customDataElement.getElementId());
+                    if ("F".equals(element.getSegmentStyle()) && "L".equals(element.getSegmentStyleFormData()) && "number".equals(element.getElementType())) {
+                        if (!isNull(customDataElement.getNumberValue()) && !isNull(preexistCustomDataElement.getNumberValue())
+                                && customDataElement.getNumberValue().compareTo(preexistCustomDataElement.getNumberValue()) < 0) {
+                            copyProperties(customDataElement, preexistCustomDataElement);
+                        } else if (isNull(preexistCustomDataElement.getNumberValue())) {
+                            copyProperties(customDataElement, preexistCustomDataElement);
+                        }
+                    } else if ("F".equals(element.getSegmentStyle()) && "H".equals(element.getSegmentStyleFormData()) && "number".equals(element.getElementType())) {
+                        if (!isNull(customDataElement.getNumberValue()) && !isNull(preexistCustomDataElement.getNumberValue())
+                                && customDataElement.getNumberValue().compareTo(preexistCustomDataElement.getNumberValue()) > 0) {
+                            copyProperties(customDataElement, preexistCustomDataElement);
+                        } else if (isNull(preexistCustomDataElement.getNumberValue())) {
+                            copyProperties(customDataElement, preexistCustomDataElement);
+                        }
+                    } else {
+                        if (customDataElement.getSnCustomDataPk() > preexistCustomDataElement.getSnCustomDataPk()) {
+                            copyProperties(customDataElement, preexistCustomDataElement);
+                        }
+                    }
+                } else {
+                    SnCustomData copiedCustomDataElement = new SnCustomData();
+                    copyProperties(customDataElement, copiedCustomDataElement);
+                    customDataElementMap.put(copiedCustomDataElement.getElementId(), copiedCustomDataElement);
+                }
+            }
+        }
+        response.setCustomDataSegments(new ArrayList<>(customDataElementMap.values()));
+        response.setgUiElementsList(gUiElementMap.values().stream().map(item -> new GUiElementsDTO(item)).collect(Collectors.toList()));
+        response.setRelSegmentList(relSegmentList);
         return response;
     }
 
@@ -1290,6 +1352,8 @@ public class CommonCodeMaintService {
                 request.getSerialNumber(),
                 request.getWorkOrder(),
                 request.getEventType(),
+                request.getSegment(),
+                request.getSegmentResult(),
                 request.getBusinessUnit(),
                 businessUnits,
                 request.getrStatus()));
@@ -1308,12 +1372,14 @@ public class CommonCodeMaintService {
                 }
             }
             SnLogEventWithSegmentsDTO logEventWithSegments = new SnLogEventWithSegmentsDTO();
-            logEventWithSegments.setLogEvent(logEvent);
+            SnLogEventDTO copiedLogEvent = new SnLogEventDTO();
+            copyProperties(logEvent, copiedLogEvent);
+            logEventWithSegments.setLogEvent(copiedLogEvent);
             logEventWithSegments.setCustomDataSegments(customDataElements);
             logEventWithSegmentsList.add(logEventWithSegments);
         }
         response.setLogEventWithSegmentsList(logEventWithSegmentsList);
-        response.setgUiElementsList(new ArrayList<>(gUiElementMap.values()));
+        response.setgUiElementsList(gUiElementMap.values().stream().map(item -> new GUiElementsDTO(item)).collect(Collectors.toList()));
         return response;
     }
 
@@ -1348,6 +1414,9 @@ public class CommonCodeMaintService {
         BaseDTO response = new BaseDTO();
         SnLogEvent createLogEvent = request.getLogEvent();
         createLogEvent.setUuid(UUID.randomUUID().toString());
+        if (!isNullorEmpty(createLogEvent.getCommentsText())) {
+            createLogEvent.setCommentsMtsn(memoService.saveMemoHtml("SN", createLogEvent.getBusinessUnit(), createLogEvent.getCommentsText(), 0L));
+        }
         if (isNull(createLogEvent.getIntervalItemHours())) {
             createLogEvent.setIntervalItemHours(0L);
         }
@@ -1376,7 +1445,7 @@ public class CommonCodeMaintService {
         }
         List<SnUpperLevel> upperLevels = snUpperLevelDAO.getSnUpperLevelByTraceability(
                 null, null, null, null, null, null,
-                null, createLogEvent.getBusinessUnit(), createLogEvent.getPartNumber(), createLogEvent.getSerialNumber());
+                createLogEvent.getBusinessUnit(), createLogEvent.getPartNumber(), createLogEvent.getSerialNumber());
         List<CreateLogEventStateDTO> items = new ArrayList<>();
         if (upperLevels.size() > 0) {
             TraceableIndenturedViewRequestDTO viewRequest = new TraceableIndenturedViewRequestDTO();
@@ -1463,15 +1532,15 @@ public class CommonCodeMaintService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(item.getBusinessUnit());
-        List<SnLogEventDTO> oldLogEvents = snEventDAO.getLogEvents(item.getPartNumber(), item.getSerialNumber(), null, null, item.getBusinessUnit(), businessUnits, "A");
+        List<SnLogEventDTO> oldLogEvents = snEventDAO.getLogEvents(item.getPartNumber(), item.getSerialNumber(), null, null, null, null, item.getBusinessUnit(), businessUnits, "A");
         if(!oldLogEvents.isEmpty()) {
             SnLogEvent oldLogEvent = new SnLogEvent();
-            oldLogEvents.sort((a, b) -> a.getSnLogEventPk() < b.getSnLogEventPk() ? -1 : 1);
+            oldLogEvents.sort((a, b) -> a.getSnLogEventPk() > b.getSnLogEventPk() ? -1 : 1);
             copyProperties(oldLogEvents.get(0), oldLogEvent);
             item.setOldLogEvent(oldLogEvent);
         }
         LogEventSummaryUpdateRequestDTO summaryRequest = new LogEventSummaryUpdateRequestDTO();
-        copyProperties(event, summaryRequest, new String[] { "businessUnit" });
+        copyProperties(event, summaryRequest, new String[] { "businessUnit", "revision" });
         copyProperties(createLogEvent, summaryRequest, new String[] { "businessUnit" });
         summaryRequest.setPartNumber(item.getPartNumber());
         summaryRequest.setSerialNumber(item.getSerialNumber());
@@ -1520,7 +1589,7 @@ public class CommonCodeMaintService {
             List<Long> incrementalElementsIds = incrementalRelatedSegments.stream()
                     .map(element -> element.getElementId()).collect(Collectors.toList());
             List<SnCustomData> incrementalData = new ArrayList<>();
-            if(!isNull(item.getOldLogEvent())) {
+            if(!isNull(item.getOldLogEvent()) && !incrementalElementsIds.isEmpty()) {
                 incrementalData = customElementDAO.getSnCustomElementsData(
                         item.getOldLogEvent().getSnLogEventPk(), 0, incrementalElementsIds, item.getBusinessUnit(), "logEvents", "A");
             }
@@ -1567,7 +1636,11 @@ public class CommonCodeMaintService {
                     if ("T".equals(event.getIncrUseSegAdvInterval())) {
                         for (SnCustomElementDataDTO customElementData : request.getCustomElementsData()) {
                             if (datum.getElementId() == customElementData.getElementId() && !isNull(customElementData.getNumberValue())) {
-                                datum.setNumberValue(datum.getNumberValue().add(customElementData.getNumberValue()).add(BigDecimal.ONE));
+                                if(!"T".equals(segment.getSegmentStyleHours()) || !"T".equals(event.getIncrHoursSegAdvInterval())) {
+                                    datum.setNumberValue(datum.getNumberValue().add(customElementData.getNumberValue()).add(BigDecimal.ONE));
+                                } else {
+                                    datum.setNumberValue(datum.getNumberValue().add(BigDecimal.ONE));
+                                }
                             }
                         }
                     }
@@ -1588,6 +1661,7 @@ public class CommonCodeMaintService {
             customElementSaveRequest.setCustomDataEdited(true);
             customElementSaveRequest.setModuleType("SN");
             customElementSaveRequest.setCustomElementsData(newCustomElementsData);
+            customElementSaveRequest.setBusinessUnit(item.getBusinessUnit());
             CustomElementSaveResponseDTO customElementSaveResponseDTO = customDataCaptureService.saveSnCustomData(customElementSaveRequest);
             if(!isNullorEmpty(customElementSaveResponseDTO.getMessage())) {
                 response.setMessage(customElementSaveResponseDTO.getMessage());
@@ -1633,7 +1707,7 @@ public class CommonCodeMaintService {
             LogEventSummaryUpdateRequestDTO request, String intervalControlled, List<GItemMasterIntControl> intervalControl) throws Exception {
         LogEventSummaryUpdateResponseDTO response = new LogEventSummaryUpdateResponseDTO();
         List<String> businessUnits = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
-        List<SnLogEventSummaryDTO> summaryList = snEventDAO.getLogEventSummaries(request.getPartNumber(), request.getSerialNumber(), null, null, request.getBusinessUnit(), businessUnits, null);
+        List<SnLogEventSummaryDTO> summaryList = snEventDAO.getLogEventSummaries(request.getPartNumber(), request.getSerialNumber(), null, null, null, null, request.getBusinessUnit(), businessUnits, null);
         SnLogEventSummary summary = new SnLogEventSummary();
         if (summaryList.size() > 0) {
             copyProperties(summaryList.get(0), summary);
@@ -1653,7 +1727,7 @@ public class CommonCodeMaintService {
         summary.setRevision(summary.getRevision() + 1);
         if ("T".equals(intervalControlled)) {
             if (hasHoursIntervalControl(intervalControl)) {
-                if (!"T".equals(request.getResetIntervalHours())) {
+                if (!"T".equals(request.getResetIntervalItems()) || !"T".equals(request.getResetIntItemHours())) {
                     summary.setCurrentIntervalHours(summary.getCurrentIntervalHours() + request.getIntervalItemHours());
                 } else {
                     summary.setCurrentIntervalHours(0);
@@ -1661,7 +1735,7 @@ public class CommonCodeMaintService {
                 summary.setTotalIntervalHours(summary.getTotalIntervalHours() + request.getIntervalItemHours());
             }
             if (hasUseIntervalControl(intervalControl)) {
-                if (!"T".equals(request.getResetIntervalUse())) {
+                if (!"T".equals(request.getResetIntervalItems()) || !"T".equals(request.getResetIntItemUse())) {
                     if ("T".equals(request.getIncrIntervalItemUse())) {
                         summary.setCurrentIntervalUse(summary.getCurrentIntervalUse() + 1);
                     }

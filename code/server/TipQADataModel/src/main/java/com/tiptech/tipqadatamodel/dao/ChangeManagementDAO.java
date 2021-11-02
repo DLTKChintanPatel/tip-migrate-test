@@ -1,4 +1,4 @@
-// LINT_TAG 8BBC8938AD82BF50939974FB7F29A5EF1166495832254AA19F1B13F41A6F4E97
+// LINT_TAG 8A50A6BBF9D9CBD38443BD91EF6DD5FC42175CDAFFD21CF546261BD246431B5B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -622,7 +622,31 @@ public class ChangeManagementDAO extends BaseDAO{
     }
 
    public List<CmTrackingReportResultDTO> getCmRecordsForTrackingReport(List<String> buList, CmTrackingReportRequestDTO req) {
-        StringBuilder sql = new StringBuilder(512);
+        StringBuilder sql = new StringBuilder(1024);
+
+        baseQueryForTrackingReport(sql);
+        addQueryConditionsForTrackingReport(sql, req);
+        addGroupByConditionForTrackingReport(sql, req.getGroupBy());
+
+        logger.debug(sql.toString());
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        populateSqlConditionalValuesForTrackingReport(query, req, buList);
+
+        List<Object[]> queryResponse = query.list();
+
+        List<CmTrackingReportResultDTO> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            CmTrackingReportResultDTO dto = new CmTrackingReportResultDTO(item);
+            response.add(dto);
+        }
+
+        return response;
+    }
+
+
+    void baseQueryForTrackingReport(StringBuilder sql) {
         sql.append("SELECT CM_RECORD.CMNUMBER, \n");
         sql.append("CM_RECORD.CM_STATUS, \n");
         sql.append("CM_RECORD.OWNER, \n");
@@ -633,9 +657,10 @@ public class ChangeManagementDAO extends BaseDAO{
         sql.append("CM_RECORD.CM_SUMMARY \n");
 
         sql.append("FROM CM_RECORD \n");
-
-
         sql.append("WHERE CM_RECORD.BUSINESS_UNIT IN (:buList) \n");
+    }
+
+    private void addQueryConditionsForTrackingReport(StringBuilder sql, CmTrackingReportRequestDTO req) {
 
         if (req.getCmTypeList() != null && !req.getCmTypeList().isEmpty()) {
             sql.append("AND CM_RECORD.CM_TYPE IN (:cmTypeList) \n");
@@ -797,8 +822,9 @@ public class ChangeManagementDAO extends BaseDAO{
             sql.append("AND CM_RECORD.CHANGE_PRIORITY = :changePriority \n");
         }
 
+    }
 
-        String groupBy = req.getGroupBy();
+    private void addGroupByConditionForTrackingReport(StringBuilder sql, String groupBy) {
         switch (groupBy) {
             case "customer":
                 sql.append("ORDER BY CM_RECORD.CUSTOMER_NUMBER, ");
@@ -827,11 +853,9 @@ public class ChangeManagementDAO extends BaseDAO{
         }
         sql.append("CM_RECORD.CMNUMBER \n");
 
-        logger.debug(sql.toString());
+    }
 
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-
+    private void populateSqlConditionalValuesForTrackingReport(NativeQuery query, CmTrackingReportRequestDTO req, List<String> buList) {
         query.setParameterList("buList", buList);
 
         if (req.getCmTypeList() != null && !req.getCmTypeList().isEmpty()) {
@@ -934,14 +958,5 @@ public class ChangeManagementDAO extends BaseDAO{
             query.setParameter("changePriority", req.getChangePriority());
         }
 
-        List<Object[]> queryResponse = query.list();
-
-        List<CmTrackingReportResultDTO> response = new ArrayList<>();
-        for (Object[] item : queryResponse) {
-            CmTrackingReportResultDTO dto = new CmTrackingReportResultDTO(item);
-            response.add(dto);
-        }
-
-        return response;
     }
 }

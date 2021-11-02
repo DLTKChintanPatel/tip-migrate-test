@@ -3676,6 +3676,8 @@ public class CorrectiveActionService extends BaseDAO {
                         riskManagementDAO.updateOrSaveObject(result);
                     }
                 }
+
+                deleteCaLinkedDocuments(ca, businessUnitList);
             } else if("CM".equals(ca.getModLinkFrom())) {
                 CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(ca.getModLinkSn(), req.getBusinessUnit());
                 if (!isNull(cmRecord) && !isNullorEmpty(cmRecord.getCaNum()) && cmRecord.getCaNum().equals(ca.getCanumber())) {
@@ -3683,10 +3685,7 @@ public class CorrectiveActionService extends BaseDAO {
                     changeManagementDAO.saveOrUpdateCmRecord(cmRecord);
                 }
 
-                List<CaLinkedDocuments> results = correctiveActionDAO.getCaLinkedDocumentList(ca.getCasn(), ca.getModLinkFrom(), null, businessUnitList);
-                for(CaLinkedDocuments result : results) {
-                    correctiveActionDAO.deleteCaLinkedDocument(result);
-                }
+                deleteCaLinkedDocuments(ca, businessUnitList);
             }
 
             if (ca.getModLinkSn() != null) {
@@ -3720,6 +3719,13 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         return response;
+    }
+
+    private void deleteCaLinkedDocuments(Correct ca, List<String> businessUnitList) {
+        List<CaLinkedDocuments> results = correctiveActionDAO.getCaLinkedDocumentList(ca.getCasn(), ca.getModLinkFrom(), null, businessUnitList);
+        for(CaLinkedDocuments result : results) {
+            correctiveActionDAO.deleteCaLinkedDocument(result);
+        }
     }
 
     public BaseDTO reverseCa(CaReverseRequestDTO req) throws Exception {

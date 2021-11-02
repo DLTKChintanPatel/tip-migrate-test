@@ -141,7 +141,7 @@
 				</reportElement>
 				<textFieldExpression><![CDATA["Approval Comments"]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="1" y="15" width="554" height="15" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f7b41587-99e2-4a4b-a3aa-41854f32d11a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>

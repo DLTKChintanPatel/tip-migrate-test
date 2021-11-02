@@ -1,4 +1,4 @@
-// LINT_TAG C18E8CD27F9ADD187C024766D9F29CE0D9AC85017B83A771B0F044D727AE8155
+// LINT_TAG 3E168B4956C7A8543F6ADACF520FE5EAA6F5F94D222A7F0911757AC0430B68D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
-import com.tiptech.tipqadatamodel.dao.InterfaceDeltekToTipQaDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDeltekViewsToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.StgAltItemDAO;
 import com.tiptech.tipqadatamodel.dao.StgAslDAO;
@@ -112,7 +112,7 @@ import static java.util.Objects.isNull;
 @Scope("singleton")
 public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
-    final static Logger logger = LogManager.getLogger(InterfaceDeltekToTipQaDAO.class);
+    final static Logger logger = LogManager.getLogger(InterfaceDeltekToTipQaService.class);
 
     @Autowired
     private StgRoutingDAO stgRoutingDAO;
@@ -194,7 +194,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     private StgPersonnelBumDAO stgPersonnelBumDAO;
 
     @Autowired
-    private InterfaceDeltekToTipQaDAO interfaceDeltekToTipQaDAO;
+    private InterfaceDeltekViewsToTipQaDAO interfaceDeltekToTipQaDAO;
 
     @Autowired
     private StgAltItemDAO stgAltItemDAO;
@@ -2713,7 +2713,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     private void populateSerialNumRecordFromVew(StgSerialNum serialNum, Object[] queryResult) {
         serialNum.setSerialNumber(Objects.toString(queryResult[1], null));
-        serialNum.setQuantity((BigDecimal) queryResult[4]);
+        serialNum.setQuantity(queryResult[4] == null ? BigDecimal.ONE : (BigDecimal) queryResult[4]);
         serialNum.setLotCode( Objects.toString(queryResult[5], null));
         serialNum.setAction(Objects.toString(queryResult[15], null));
         serialNum.setHostSerialLotSubKey(convertBigDecimalToLong(queryResult[18]));
