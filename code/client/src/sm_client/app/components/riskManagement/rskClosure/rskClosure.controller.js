@@ -1,4 +1,4 @@
-// LINT_TAG 3BCB4CB2D2D70620B97DE9A781EA55E234DC5E6CEA72EDC44B33F71BDD0B91F0
+// LINT_TAG 24E72F21F7D266B45DFB4705B2AA557A9F7D75285EBBCCDBBC68BC7D31A187B1
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -412,6 +412,7 @@ class RskClosureController extends RiskManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isRequired":              true,
                 "helpdoc_key":             "RSKP_DOCUMENT_COMPLETE"
             },
             {

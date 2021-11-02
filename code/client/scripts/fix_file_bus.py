@@ -74,7 +74,6 @@ def main():
                         if first_row:
                             if len(row) == 4 or len(row) == 5:
                                 skip_row = \
-                                    row[0] == 'oldBu' and \
                                     row[1] == 'newBu' and \
                                     row[2] == 'OLD_FILENAME' and \
                                     row[3] == 'NEW_FILENAME'

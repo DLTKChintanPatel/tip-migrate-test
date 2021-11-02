@@ -48,6 +48,11 @@
                     {{vm.vari[0].TEST_INSPECTION}}
                 </a>
             </li>
+            <li id="indentureEh" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a ng-attr-title="{{vm.vari[0].EVENT_HISTORY}}" class="inner_tab wrap-lablel" ng-click="vm.openPage()" ui-sref="app.traceableconfiguration.tcmanageindenture.tcmanageindentureeventhistory" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].EVENT_HISTORY}}
+                </a>
+            </li>
 <!--            <li id="indentureDm" role="presentation" ui-sref-active="active" style="max-width:12em">-->
 <!--                <a ng-attr-title="{{vm.vari[0].RELATED_DOCUMENTS}}" class="inner_tab wrap-lablel" ng-click="vm.openPage()" ui-sref="app.traceableconfiguration.tcmanageindenture.tcmanageindenturedm" aria-controls="tab_disposition" role="tab">-->
 <!--                    {{vm.vari[0].RELATED_DOCUMENTS}}-->
@@ -66,7 +71,7 @@
                         <input type="radio" id="showNodeView" name="switchView" ng-model="vm.showChartView" ng-change='vm.traceableItemsOnlyChanged()' value="false">
                         <label for="showNodeView">{{vm.vari[0].SHOW_NODE_VIEW}}</label>
                         <input type="checkbox" ng-click="vm.traceableItemsOnlyChanged()" ng-model="vm.traceableItemsOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/><label>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</label>
-                        <input type="checkbox" ng-click="vm.showSegmentsChanged()" ng-model="vm.showSegments"/><label>{{vm.vari[0].SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
+                        <input type="checkbox" ng-click="vm.showEventIntervalSegmentsChanged()" ng-model="vm.traceableconfigurationdomain.showEventIntervalSegments"/><label>{{vm.vari[0].SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
                     </div>
 
                     <div id="showChart" ng-hide="vm.showChartView == 'false'">

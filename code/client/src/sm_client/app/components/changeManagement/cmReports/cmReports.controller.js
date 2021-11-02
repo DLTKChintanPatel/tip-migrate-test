@@ -1,4 +1,4 @@
-// LINT_TAG 6D700C07D676CB19C548CEEF62E7199F798C6CB658336DA6E5BD800F84236810
+// LINT_TAG 392D73313AC27281C24B033343B3D3325CF9226F9F86D2A58289B47493A4C09E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -32,7 +32,7 @@ class CmReportsController extends ComponentController {
     }
 
     getCmTypes() {
-        var deferred = jQuery.Deferred();
+        var deferred = this.$q.defer();
         this.domain.activeCmTypes = [];
         this.domain.allCmTypes = [];
         var params = {
@@ -41,7 +41,7 @@ class CmReportsController extends ComponentController {
         this.cmReportsService.getCmTypesForReport(params).then(data => {
             $log.info('Received: ', data);
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 deferred.reject();
             } else {
@@ -51,7 +51,7 @@ class CmReportsController extends ComponentController {
             }
         });
 
-        return deferred.promise();
+        return deferred.promise;
     }
 }
 export default CmReportsController;

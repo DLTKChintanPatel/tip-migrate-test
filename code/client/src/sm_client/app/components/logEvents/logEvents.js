@@ -1,4 +1,4 @@
-// LINT_TAG EFA8E29F7501622C88A1465822BD437DE98349211C252379C10E3CDACBC562AA
+// LINT_TAG 34829C19A258474B9F6C245D115FC2D2B70A1E999EDAAAEE75EB6AD3B90BC1F4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,6 +16,7 @@ import logEventsList from './logEventsList/logEventsList';
 import logEventsLogEvent from './logEventsLogEvent/logEventsLogEvent';
 import logEventsViewEvent from './logEventsViewEvent/logEventsViewEvent';
 import logEventsDomain from './logEvents.domain';
+import eventsDomain from './../codeMaintenance/events/events.domain';
 
 import 'angular-ui-sortable';
 
@@ -44,5 +45,6 @@ let logEvents = angular.module('logEvents', [
     })
     .directive('logevents', logEventsComponent)
     .factory('logeventsdomain', logEventsDomain.factory)
+    .factory( 'eventsdomain', eventsDomain.factory )
     .factory('logEventsService', logEventsService.factory);
 export default logEvents;

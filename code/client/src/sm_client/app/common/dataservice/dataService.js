@@ -1,4 +1,4 @@
-// LINT_TAG A946C2C40C2682593A209913ACF74187A2D0C88C81E99D520418794A1F1B2502
+// LINT_TAG 82EB445CFCC52902A12133D5542614589D6BE7F5E0C97A5CB2E413DF8478D8DD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5540,7 +5540,7 @@ class DataService {
     }
 
     getEventAuditAtRevision (params) {
-        return this.doPut('cm/getEventAuditAtRevsion', params);
+        return this.doPut('cm/getEventAuditAtRevision', params);
     }
 
     saveUpdateEvent (params) {
@@ -10907,6 +10907,22 @@ class DataService {
 
     getCmChangeInfoForReport(params) {
         return this.doPut('cm/getChangeInfoForReport', params);
+    }
+
+    saveRskApprovalList(params) {
+        return this.doPut("rsk/saveRskApprovalList", params);
+    }
+
+    updateRskApprovalCommentsAndAttach(params) {
+        return this.doPut('rsk/updateRskApprovalCommentsAndAttach', params);
+    }
+
+    reverseRskRecord(params) {
+        return this.doPut('rsk/reverseRskRecord', params);
+    }
+
+    saveRskEscalationData(params) {
+        return this.doPut('rsk/saveRskEscalationData', params);
     }
 
     getConsumableItemList(params) {
