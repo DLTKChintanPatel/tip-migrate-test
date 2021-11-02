@@ -1,4 +1,4 @@
-// LINT_TAG 98927193BBE17E42A1495BA0512F74F07D832B70838290E7E23F767EECB37384
+// LINT_TAG AECACB4A8B70B96E4D99997C70E99F3DEB081401B077481D85ED32411399B7E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,6 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
-import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
@@ -326,57 +325,12 @@ public class StgWorkOrderDAO extends BaseDAO{
         return snSetup;
     }
     
-    public Boolean saveStgSnTransTmp(StgSnTransTmp stgSnTransTmp, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
-        Boolean response = false;
-        Transaction tx = null;
-        
-        Session session = sessionFactory.openSession();
-        try {
-            validateStgSnTransTmp(stgSnTransTmp, logId, agentInfo, logs);
-            if (stgSnTransTmp.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
-
-                if (isNewRecord) {
-                    session.save(stgSnTransTmp);
-                } else {
-                    session.update(stgSnTransTmp);
-                }
-
-                tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Work Order as LotCode subagent : " + stgSnTransTmp.getWorkOrder());
-                response = true;
-            }
-        } 
-        catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
-                    "Saved Work as LotCode subagent: " + stgSnTransTmp.getWorkOrder()+ "; Exception: " + e.getMessage(), stackTrace);
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        } finally {
-            session.close();
-        }
-        
-        return response;
-    }
-    
     private void validateWorkOrder (StgWorkOrder stgWorkOrder, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgWorkOrder, logId, agentInfo, currentTime, logs);
         stgWorkOrder.validateAllStringColumns(validationDto);
     }
-
-    private void validateStgSnTransTmp(StgSnTransTmp stgSnTransTmp, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentUTCDate();
-        ClassValidationDTO validationDto = new ClassValidationDTO(stgSnTransTmp, logId, agentInfo, currentTime, logs);
-        stgSnTransTmp.validateAllStringColumns(validationDto);
-    }
-
+    
     public String getContractFromGontract(String project, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GProject.class);

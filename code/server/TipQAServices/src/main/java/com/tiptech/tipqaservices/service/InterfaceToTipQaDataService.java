@@ -1,4 +1,4 @@
-// LINT_TAG DADA7EB0BA7B331BB4827FD8442D73163CE3576F840779E599C0D1CF7CF27CE2
+// LINT_TAG 32CB845176421F71F00F9E56FC77DD453AB98B622B1035600472C7DF8593853B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,6 +94,7 @@ import com.tiptech.tipqadatamodel.dao.StgRepairOrderDAO;
 import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
 import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
 import com.tiptech.tipqadatamodel.dao.StgSnConfigDAO;
+import com.tiptech.tipqadatamodel.dao.StgSnTransTmpDAO;
 import com.tiptech.tipqadatamodel.dao.StgSpecificCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoCustomerDAO;
@@ -765,6 +766,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private StgSnTransTmpDAO stgSnTransTmpDAO;
 
     private Map<Class, Map<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
@@ -4384,7 +4388,7 @@ public class InterfaceToTipQaDataService {
                 } else {
                     stgSnTransTmp.setrStatus("C");
                 }
-                response = stgWorkOrderDAO.saveStgSnTransTmp(stgSnTransTmp, false, logId, agentInfo, logs);
+                response = stgSnTransTmpDAO.saveOrUpdateStgSnTransTmpAsLotCodeSubagent(stgSnTransTmp, logId, agentInfo, logs);
             }
         } catch (Exception e) {
             logger.error(e);

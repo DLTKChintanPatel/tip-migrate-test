@@ -1,12 +1,10 @@
-// LINT_TAG CBEC9A3C786B1ADE9D579B0C35353AB86B6BF3F8A4EF248E2F77EF02695DE953
+// LINT_TAG 791F3C0ADF9ACDD96221CD64FE6143F21611202915AB1E8872E59B5B655C8FC0
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
 import java.util.Date;
 
 public class StgSnTransTmp extends StgMasterBase {
-
-
      private long stgSnTransTmpPk;
      private String serialnum;
      private String partNumber;
@@ -61,7 +59,6 @@ public class StgSnTransTmp extends StgMasterBase {
      private String photometrics;
      private String otherDetect;
      private String otherDetectDesc;
-     private String businessUnit;
      private String partRev;
      private String prevWorkOrder;
      private String ncnumber;
@@ -110,13 +107,9 @@ public class StgSnTransTmp extends StgMasterBase {
      private String customerNumber;
      private String locateCode;
      private String fromHost;
-     private String hostMrpType;
-     private String hostOrganization;
-     private Date hostLastImportDate;
      private String traceCode;
      private Long partModSn;
      private String componentSn;
-     private String rStatus;
      private Long nextOperationStepOrder;
      private String factoryCode;
      private Long stepOrderSub;
@@ -502,13 +495,6 @@ public class StgSnTransTmp extends StgMasterBase {
     public void setOtherDetectDesc(String otherDetectDesc) {
         this.otherDetectDesc = otherDetectDesc;
     }
-    public String getBusinessUnit() {
-        return this.businessUnit;
-    }
-    
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
     public String getPartRev() {
         return this.partRev;
     }
@@ -845,27 +831,6 @@ public class StgSnTransTmp extends StgMasterBase {
     public void setFromHost(String fromHost) {
         this.fromHost = fromHost;
     }
-    public String getHostMrpType() {
-        return this.hostMrpType;
-    }
-    
-    public void setHostMrpType(String hostMrpType) {
-        this.hostMrpType = hostMrpType;
-    }
-    public String getHostOrganization() {
-        return this.hostOrganization;
-    }
-    
-    public void setHostOrganization(String hostOrganization) {
-        this.hostOrganization = hostOrganization;
-    }
-    public Date getHostLastImportDate() {
-        return this.hostLastImportDate;
-    }
-    
-    public void setHostLastImportDate(Date hostLastImportDate) {
-        this.hostLastImportDate = hostLastImportDate;
-    }
     public String getTraceCode() {
         return this.traceCode;
     }
@@ -886,13 +851,6 @@ public class StgSnTransTmp extends StgMasterBase {
     
     public void setComponentSn(String componentSn) {
         this.componentSn = componentSn;
-    }
-    public String getrStatus() {
-        return this.rStatus;
-    }
-    
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
     }
     public Long getNextOperationStepOrder() {
         return this.nextOperationStepOrder;

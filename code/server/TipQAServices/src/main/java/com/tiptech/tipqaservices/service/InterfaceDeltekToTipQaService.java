@@ -1,4 +1,4 @@
-// LINT_TAG 834FB567C57C832AA83BE886CB7632B50D466A6E5BAAC72FAC84BEF46B32B800
+// LINT_TAG F35DF25BBFC68E1036070EED5A6C7B22538A23AD251633763807EB72C0C8601
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1316,7 +1316,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 } else {
                     stgSnTransTmp.setOperation(EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
                 }
-                response = stgWorkOrderDAO.saveStgSnTransTmp(stgSnTransTmp, true, logId, agentInfo, logs);
+                response = stgSnTransTmpDAO.saveOrUpdateStgSnTransTmpAsLotCodeSubagent(stgSnTransTmp, logId, agentInfo, logs);
             }
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processSubAgentWoAsLotCode", interfaceAgentLogDTO);

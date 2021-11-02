@@ -1,4 +1,4 @@
-// LINT_TAG FB56103006575940A4742EAACDB78BB1C67DFCB9930860EB7791F9B659823CEB
+// LINT_TAG 40629B6DCF35F3E4F570EAA14693AA10B54385D234BB01AAB09B21F69595E28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2140,7 +2140,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 stgSnTransTmp.setOperation(EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
             }
             
-            stgWorkOrderDAO.saveStgSnTransTmp(stgSnTransTmp, true, logId, agentInfo, logs);
+            stgSnTransTmpDAO.saveOrUpdateStgSnTransTmpAsLotCodeSubagent(stgSnTransTmp, logId, agentInfo, logs);
         }
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order as LotCode");
         
