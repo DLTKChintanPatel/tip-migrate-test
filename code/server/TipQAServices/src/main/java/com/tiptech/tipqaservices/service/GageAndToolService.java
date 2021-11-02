@@ -1,4 +1,4 @@
-// LINT_TAG 5A096D97C2DFDD63555BFEE5035C329189C7464F5A145E941278C7DEA790F31
+// LINT_TAG E88B47DCC43C7A2D835E67D9B339BCF6588DF5F049400DF1ACCC83102D2074EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -241,6 +241,7 @@ import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -1609,15 +1610,28 @@ public class GageAndToolService {
         }
         if(warningAccepted.contains("recalculate") == false) {
             List<String> recalcTransactionsList = new ArrayList<>();
+            List<String> recalcTransactionsListwithDates = new ArrayList<>();
             for(String transactionTool : transactionToolList){
                 GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, businessUnit, null, null);
                 GtStatus gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnitList);
+                Date currentDbDate = dateUtils.getCurrentUTCDate();
                 if("T".equals(gtMaster.getRecalcCalDue()) && "T".equals(gtStatusCode.getRecalcCalDueChkOutEmp())){
                     recalcTransactionsList.add(transactionTool);
+                    if (gtMaster.getCalDueDate() != null) {
+                        Long numberOfDays = gtMaster.getRecalcCalStatusDate() != null ? dateUtils.differenceInDays(gtMaster.getRecalcCalStatusDate(),currentDbDate) : 0;
+                        int numOfDays = numberOfDays.intValue();
+                        Date newCalDueDate = numOfDays > 0 ? DateUtils.addDays(gtMaster.getCalDueDate(),numOfDays) : gtMaster.getCalDueDate();
+                        SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
+                        recalcTransactionsListwithDates.add(transactionTool + "%2%" + dateFormatter.format(newCalDueDate));
+                    }
                 }
             }
             if(recalcTransactionsList.size() > 0){
-                fails.put("recalculate", recalcTransactionsList.stream().collect(Collectors.joining(",")));
+                if(recalcTransactionsList.size() == 1) {
+                    fails.put("recalculate", recalcTransactionsListwithDates.stream().collect(Collectors.joining(",")));
+                } else {
+                    fails.put("recalculate", recalcTransactionsList.stream().collect(Collectors.joining(",")));
+                }
             }
         }
         return fails;
@@ -1663,15 +1677,28 @@ public class GageAndToolService {
         }
         if(warningAccepted.contains("recalculate") == false) {
             List<String> recalcTransactionsList = new ArrayList<>();
+            List<String> recalcTransactionsListwithDates = new ArrayList<>();
             for(String transactionTool : transactionToolList){
                 GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, businessUnit, null, null);
                 GtStatus gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnitList);
+                Date currentDbDate = dateUtils.getCurrentUTCDate();
                 if("T".equals(gtMaster.getRecalcCalDue()) && "T".equals(gtStatusCode.getRecalcCalDueChkOutSup())){
                     recalcTransactionsList.add(transactionTool);
+                    if (gtMaster.getCalDueDate() != null) {
+                        Long numberOfDays = gtMaster.getRecalcCalStatusDate() != null ? dateUtils.differenceInDays(gtMaster.getRecalcCalStatusDate(),currentDbDate) : 0;
+                        int numOfDays = numberOfDays.intValue();
+                        Date newCalDueDate = numOfDays > 0 ? DateUtils.addDays(gtMaster.getCalDueDate(),numOfDays) : gtMaster.getCalDueDate();
+                        SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
+                        recalcTransactionsListwithDates.add(transactionTool + "%2%" + dateFormatter.format(newCalDueDate));
+                    }
                 }
             }
             if(recalcTransactionsList.size() > 0){
-                fails.put("recalculate", recalcTransactionsList.stream().collect(Collectors.joining(",")));
+                if(recalcTransactionsList.size() == 1) {
+                    fails.put("recalculate", recalcTransactionsListwithDates.stream().collect(Collectors.joining(",")));
+                } else {
+                    fails.put("recalculate", recalcTransactionsList.stream().collect(Collectors.joining(",")));
+                }
             }
         }
         return fails;
@@ -2673,15 +2700,28 @@ public class GageAndToolService {
         Map<String, String> fails = new HashMap();
         if(warningAccepted.contains("recalculate") == false) {
             List<String> recalcTransactionsList = new ArrayList<>();
+            List<String> recalcTransactionsListwithDates = new ArrayList<>();
             for(String transactionTool : transactionToolList){
                 GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, businessUnit, null, null);
                 GtStatus gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnitList);
+                Date currentDbDate = dateUtils.getCurrentUTCDate();
                 if("T".equals(gtMaster.getRecalcCalDue()) && "T".equals(gtStatusCode.getRecalcCalDueTransOut())){
                     recalcTransactionsList.add(transactionTool);
+                    if (gtMaster.getCalDueDate() != null) {
+                        Long numberOfDays = gtMaster.getRecalcCalStatusDate() != null ? dateUtils.differenceInDays(gtMaster.getRecalcCalStatusDate(),currentDbDate) : 0;
+                        int numOfDays = numberOfDays.intValue();
+                        Date newCalDueDate = numOfDays > 0 ? DateUtils.addDays(gtMaster.getCalDueDate(),numOfDays) : gtMaster.getCalDueDate();
+                        SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
+                        recalcTransactionsListwithDates.add(transactionTool + "%2%" + dateFormatter.format(newCalDueDate));
+                    }
                 }
             }
             if(recalcTransactionsList.size() > 0){
-                fails.put("recalculate", recalcTransactionsList.stream().collect(Collectors.joining(",")));
+                if(recalcTransactionsList.size() == 1) {
+                    fails.put("recalculate", recalcTransactionsListwithDates.stream().collect(Collectors.joining(",")));
+                } else {
+                    fails.put("recalculate", recalcTransactionsList.stream().collect(Collectors.joining(",")));
+                }
             }
         }
         return fails;
