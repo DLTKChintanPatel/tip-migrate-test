@@ -1,4 +1,4 @@
-// LINT_TAG EC3489042545F34A7680358950327D0610B492B986B69E799537838CC26B00E6
+// LINT_TAG 656C3D6346D722CF41646F0A8F86990363616D0CE98A6CE3155F94E055BDBE0C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -28,8 +28,8 @@ class SerialAssignController extends ComponentController {
 
         let sfeMenuAccess = this.userData && this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ?
             this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType : "N";
-        let tipQaMenuAccess = this.userData && this.userData.menuAccessMap.SNfrmGSerialAssign214 ?
-            this.userData && this.userData.menuAccessMap.SNfrmGSerialAssign214.accessType : "N";
+        let tipQaMenuAccess = this.userData && this.userData.menuAccessMap.SNfrmGSerialAssignments5 ?
+            this.userData && this.userData.menuAccessMap.SNfrmGSerialAssignments5.accessType : "N";
         this.accessType = this.userData.moduleId === 'SFE' ? sfeMenuAccess : tipQaMenuAccess;
 
         this.customerData = {};

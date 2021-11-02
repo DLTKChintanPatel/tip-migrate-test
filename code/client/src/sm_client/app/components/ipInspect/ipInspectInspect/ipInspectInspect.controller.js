@@ -1,4 +1,4 @@
-// LINT_TAG 7CD845261E68C03F8C0459172EEA50D9CBDDCA8AE3C3106AF6B170C942B46CD3
+// LINT_TAG B5E8E4BCCE4A8F3E0711B6C41AA32A98E44C1CCA09F7FF6CB96C6148115EE9E5
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -12,6 +12,7 @@ import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetN
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { openCritRecMeasurementPopUp } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.controller';
+import { openSkillLevelOverride } from "../../common/skillLevelOverride/skillLevelOverride.controller";
 
 var inputElem = null;
 
@@ -3459,7 +3460,7 @@ class IpInspectInspectController extends IpInspectController {
 
     calculateCellValueForDefectCode(defectCode, businessUnit) {
         if (!this.isNullOrUndefined(this.inspectionData.defectCodeList)) {
-            let defectCodeData = this.inspectionData.defectCodeList.filter(item => item.defectCode == defectCode && item.businessUnit == businessUnit);
+            let defectCodeData = this.inspectionData.defectCodeList.filter(item => item.defectCode == defectCode);
             return defectCodeData[0] ? (defectCodeData[0].defectCode + " - " + defectCodeData[0].defLongDesc) : '';
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG D0E013BB1938A262B5AA7DEB3F03E3F6D0A8300229A8E3930BB73CB2CACD5741
+// LINT_TAG F151FE1229EF8656F5BE68323EA3E1C2F88AF5FDEA9793710B2D6AF31418D8E1
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
@@ -111,7 +111,6 @@ class EventsController extends MaintenanceController {
                     }
                     this.domain.currentSelectedRecord = data.data.event;
                     this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
                     return true;
                 }
             } );

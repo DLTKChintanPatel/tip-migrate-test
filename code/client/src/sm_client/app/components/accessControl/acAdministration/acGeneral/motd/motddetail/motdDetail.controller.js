@@ -1,4 +1,4 @@
-// LINT_TAG 6839556372E36ACCFC72A3A235BD6AD91DBD3603D140AEE1EB2AB3279749A415
+// LINT_TAG B69217A2CA5B39945B383B870C2921FADC853C23BE701721500F38FCC6A12B7C
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -205,7 +205,7 @@ class MotdDetailController extends MotdController {
             }
             record.expireDate = this.frmtDateToDate(record.expireDate);
             this.record = angular.copy(record);
-            this.record.isScreenReadOnly = this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly;
+            this.record.isScreenReadOnly = this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly || this.isDisabled();
             this.loadMotdMemo(this.record.motdMtsn);
             this.recordIsReadOnly = (this.record.appliesToGt == "T" || this.record.appliesToGt == true) && !this.appliesToModuleProperties.GT.enabled;
             this.gtDataSource.appliesToGt = this.record.appliesToGt == "T" || this.record.appliesToGt == true;
@@ -454,7 +454,7 @@ class MotdDetailController extends MotdController {
         editorConfig.bindingOptions = {
             "value":    'vm.record.motdCommentText',
             "readOnly": 'vm.record.isScreenReadOnly || vm.recordIsReadOnly',
-            "disabled": 'false'
+            "disabled": 'vm.record.isScreenReadOnly'
         };
         return editorConfig;
     }
@@ -476,12 +476,25 @@ class MotdDetailController extends MotdController {
 
     uncheckAll() {
         lodash.forEach(this.appliesToModuleProperties, (property) => {
-            lodash.set(this.record, property.propertyName, false);
+            if (property.enabled) {
+                lodash.set(this.record, property.propertyName, false);
+            }
         });
         this.appliesToValueChanged("GT");
         this.domain.hideCheckAllBtn = false;
         this.valueChanged();
         //this.record.appliesToSpr = false;
+    }
+
+    isDisabled() {
+        let result = false;
+        lodash.forEach (this.appliesToModuleProperties, (property) => {
+            if (!property.enabled  && this.record && this.record[property.propertyName]) {
+                result = true;
+                return;
+            }
+        });
+        return result;
     }
 }
 

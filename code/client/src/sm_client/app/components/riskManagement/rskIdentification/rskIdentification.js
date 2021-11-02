@@ -1,4 +1,4 @@
-// LINT_TAG E2988C0D59C385C5161DD89AD010B17C238DB1EA7CDAA2681D49BCF376A895C2
+// LINT_TAG 168C729B99420DE2F25AC86FEFB0230C2D71BFD5891C3D0F327952567E867312
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -54,7 +54,11 @@ let rskIdentification = angular.module('rskIdentification', [
         $stateProvider
             .state('app.riskmanagement.rskidentification', {
                 "url":      '/rskidentification',
-                "template": '<rskidentification></rskidentification>'
+                "template": '<rskidentification></rskidentification>',
+                "params":   {
+                    "rsksn":         null,
+                    "stateToReturn": null,
+                },
             });
     })
     .directive('rskidentification', rskIdentificationComponent)

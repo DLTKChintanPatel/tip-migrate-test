@@ -1,4 +1,4 @@
-// LINT_TAG 27B619595E6AF833BEF1868CD723C09E255EB4507FF2B2CDFF9E0D9EFDC4F579
+// LINT_TAG DD9900E0E7A9A56A5FF0DB7EACA76C1862C22BFD6FDDCE6BC854780D7E734D0D
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -110,8 +110,8 @@ class TraceableResultController extends RIResultController {
         });
         // self.setQtyColumn(self, 1);
         self.Timeout(() => {
-            getGridInstance(this.RITraceableResultGridContainer).refresh();
-            getGridInstance(this.RITraceableResultGridContainer).repaint();
+            getGridInstance(self.RITraceableResultGridContainer).refresh();
+            getGridInstance(self.RITraceableResultGridContainer).repaint();
         }, 0);
     }
 
@@ -570,15 +570,15 @@ class TraceableResultController extends RIResultController {
             "ngChangeEventName": "valueChanged",
         }, {
             "id":                  "acceptanceLocation",
-            "elementType":         "searchableinput",
+            "elementType":         this.getInspStatus() == "C" ? "input" : "searchableinput",
             "displayLabelID":      "ACCEPTANCE_LOCATION",
             "isVisible":           true,
-            "isReadOnly":          this.fieldReadOnly,
-            "isLookupIconVisible": true,
+            "isReadOnly":          this.fieldReadOnly || this.getInspStatus() == "C",
             "dataSourceName":      "domain.modifiedRiIdentRec.riRecord",
+            "isLookupIconVisible": this.getInspStatus() == "C" ? false : true,
             "bindValue":           "locationAccept",
             "ngChangeEventName":   "valueChanged",
-            "ngClickEventName":    "openLocationCodeFindForm",
+            "ngClickEventName":    this.getInspStatus() == "C" ? null : "openLocationCodeFindForm",
         },
         ];
     }

@@ -1,4 +1,4 @@
-// LINT_TAG D85873E8398293F2E8482B6FDFB52E90D6F4A659D693C44ECE4B9A0FCDCDCE0
+// LINT_TAG F92012DD0D9E79451022D149947F3F0E350ADDC053BAEE7DD968347A7E8B2EBF
 'use strict';
 
 class RskTaskPlanService {
@@ -52,7 +52,8 @@ class RskTaskPlanService {
             { "value": 'Acceptable', "label": lang.ACCEPTABLE },
             { "value": 'Tolerable', "label": lang.TOLERABLE },
             { "value": 'Undesirable', "label": lang.UNDESIRABLE },
-            { "value": 'Intolerable', "label": lang.INTOLERABLE }
+            { "value": 'Intolerable', "label": lang.INTOLERABLE },
+            { "value": '', "label": '' }
         ];
         this.likelihoodList = [
             { "value": 'Rare', "label": lang.RARE },
@@ -71,17 +72,25 @@ class RskTaskPlanService {
                 "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'risk',
-                "caption":   lang.RISK,
-                "width":     300
+                "alignment":          'center',
+                "dataField":          'risk',
+                "caption":            lang.RISK,
+                "width":              300,
+                "headerCellTemplate": (columnHeader, headerInfo) => {
+                    columnHeader.addClass("red-color");
+                    columnHeader.append(`${lang.RISK} *`);
+                },
             },
             {
-                "alignment": 'center',
-                "dataField": 'ptAreasOfImp',
-                "caption":   lang.POTENTIAL_AREAS_OF_IMPACT,
-                "width":     300,
-                "lookup":    {
+                "alignment":          'center',
+                "dataField":          'ptAreasOfImp',
+                "caption":            lang.POTENTIAL_AREAS_OF_IMPACT,
+                "width":              300,
+                "headerCellTemplate": (columnHeader, headerInfo) => {
+                    columnHeader.addClass("red-color");
+                    columnHeader.append(`${lang.POTENTIAL_AREAS_OF_IMPACT} *`);
+                },
+                "lookup": {
                     "dataSource":  this.potentialAreasOfImpactList,
                     "valueExpr":   "potAreaOfImpactName",
                     "displayExpr": "potAreaOfImpactName"
@@ -142,9 +151,35 @@ class RskTaskPlanService {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'owner',
-                "caption":   lang.OWNER
+                "alignment":    'center',
+                "dataField":    'owner',
+                "caption":      lang.OWNER,
+                "cellTemplate": (container, options) => {
+                    if (options.data.owner) {
+                        container.append(`${options.data.owner} `);
+                    }
+                    if (!self.isScreenReadOnly()) {
+                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex}, 'owner')"></i>`)($scope));
+                    }
+                },
+                "editCellTemplate": (cellElement, options) => {
+                    $('<div>')
+                        .appendTo(cellElement)
+                        .dxTextBox({
+                            "value":          options.data.owner,
+                            "maxLength":      8,
+                            "onValueChanged": (e) => {
+                                options.setValue(e.value);
+                            }
+                        });
+                    if (!self.isScreenReadOnly()) {
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex}, 'owner')">`;
+                        template += `</i>`;
+                        cellElement.append($compile(template)($scope));
+                    }
+                }
             },
             {
                 "alignment": 'center',
@@ -192,10 +227,10 @@ class RskTaskPlanService {
                         "cellTemplate": (container, options) => {
                             if (options.data.assignTo) {
                                 container.append(`${options.data.assignTo} `);
-                                container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
+                                container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drillDownInfoForAssignTo(${options.rowIndex}, 'assignTo')"></i>`)($scope));
                             }
-                            if (!self.isScreenReadOnly() && options.data.dateActionDue) {
-                                container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)($scope));
+                            if (!self.isScreenReadOnly()) {
+                                container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex}, 'assignTo')"></i>`)($scope));
                             }
                         },
                         "editCellTemplate": (cellElement, options) => {
@@ -205,18 +240,13 @@ class RskTaskPlanService {
                                     "value":          options.data.assignTo,
                                     "maxLength":      8,
                                     "onValueChanged": (e) => {
-                                        if (self.validateAssignTo(e.value, options.data, options.rowIndex, cellElement, self)) {
-                                            if (!e.value && options.data.assignTo) {
-                                                self.clearEscalation(options.data);
-                                            }
-                                            options.setValue(e.value);
-                                        }
+                                        options.setValue(e.value);
                                     }
                                 });
-                            if (!self.isScreenReadOnly() && options.data.dateActionDue) {
+                            if (!self.isScreenReadOnly()) {
                                 let template = "";
                                 template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
+                                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex}, 'assignTo')">`;
                                 template += `</i>`;
                                 cellElement.append($compile(template)($scope));
                             }
@@ -307,10 +337,12 @@ class RskTaskPlanService {
                 "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'dateCompleted',
-                "caption":   lang.DATE_COMPLETED,
-                "dataType":  "date"
+                "alignment":    'center',
+                "dataField":    'dateCompleted',
+                "caption":      lang.DATE_COMPLETED,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "dataType":     "date"
             },
             {
                 "alignment":    'center',

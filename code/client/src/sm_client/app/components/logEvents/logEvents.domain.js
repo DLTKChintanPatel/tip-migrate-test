@@ -1,4 +1,4 @@
-// LINT_TAG 8B087D6151542E316866F78244B0F2E870DF62B8A199058AE567C26BF6C1649F
+// LINT_TAG E46CA64DD8C176D2827F0F58C6E43106B39B9720749F955C588F73695508D92A
 'use strict';
 import $log from 'hlog';
 
@@ -7,6 +7,7 @@ class LogEventsDomain {
     constructor () {
         AP.set( this, {} );
         this.mapSource = [];
+        this.queryData = {};
         this.active = true;
         this.activeQuery = true;
         this.recordEdited = false;
@@ -16,6 +17,12 @@ class LogEventsDomain {
         this.currentGridResults = [];
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = null;
+        this.originalLogEventGridData = [];
+        this.currentLogEventGridResults = [];
+        this.currentLogEventIndex = 0;
+        this.currentSelectedLogEvent = null;
+        this.recordMapSource = null;
+        this.logEventMapSource = null;
 
         this.allAttachmentBarSettings = [];
     }
@@ -41,6 +48,7 @@ class LogEventsDomain {
     clear () {
         AP.set( this, {} );
         this.mapSource = [];
+        this.queryData = {};
         this.active = true;
         this.activeQuery = true;
         this.recordEdited = false;

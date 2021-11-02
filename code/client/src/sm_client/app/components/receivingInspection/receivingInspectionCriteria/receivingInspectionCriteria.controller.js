@@ -1,4 +1,4 @@
-// LINT_TAG B1E99879C118518094AA1AEA3D7FCC053E13FCCCB207978FB2B92B90A10B6A59
+// LINT_TAG AFAB17F5FFBF302E42590B0083D91F20146D0280B265767F5F04BC4CCED0D2DA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -262,7 +262,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     setEditingStatus() {
-        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord;
+        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
+                            (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
         this.canEditCriteriaGridAndResults = !this.fieldReadOnly;
         this.fieldReadOnly = this.fieldReadOnly || this.getInspStatus() == 'W';
     }
@@ -3667,7 +3668,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     calculateCellValueForDefectCode(defectCode, businessUnit) {
         if (!this.isNullOrUndefined(this.inspectionData.defectCodes)) {
-            let defectCodeData = this.inspectionData.defectCodes.filter(item => item.defectCode == defectCode && item.businessUnit == businessUnit);
+            let defectCodeData = this.inspectionData.defectCodes.filter(item => item.defectCode == defectCode);
             return defectCodeData[0] ? (defectCodeData[0].defectCode + " - " + defectCodeData[0].defLongDesc) : '';
         }
     }
