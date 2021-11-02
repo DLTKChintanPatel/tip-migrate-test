@@ -41,14 +41,16 @@ public class DefectLocationDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(GDefectLocation.class);
-
-        if ("NC".equals(moduleType)) {
+        if("IR".equals(moduleType)) {
+            cr.add(
+                    Restrictions.or(
+                            Restrictions.eq("appliesToIp", "T"),
+                            Restrictions.eq("appliesToRi", "T")));
+        } else if ("NC".equals(moduleType)) {
             cr.add(Restrictions.eq("appliesToNc", "T"));
-        }
-        else if("IP".equals(moduleType)){
+        } else if("IP".equals(moduleType)){
             cr.add(Restrictions.eq("appliesToIp", "T"));
-        }
-        else if("RI".equals(moduleType)){
+        } else if("RI".equals(moduleType)){
             cr.add(Restrictions.eq("appliesToRi", "T"));
         }
 
