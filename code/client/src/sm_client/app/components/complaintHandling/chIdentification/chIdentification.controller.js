@@ -1,4 +1,4 @@
-// LINT_TAG 9DB15AFF535B4E4B2DF854E0A87CF34989BE96CB2A0FD3952CEFA84B276C82F4
+// LINT_TAG DF83D32DDCF18D98471758CB214874A31D0BB8DB551154AA89FAA3FBE9366824
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -74,6 +74,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
+            this.setLanguageFromUiConfiguration();
         }
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
@@ -154,8 +155,19 @@ class ChIdentificationController extends ComplaintHandlingController {
             $('#' + self.focusId).focus();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CHIdentificationParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate() {
@@ -1360,7 +1372,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             self.chType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
             self.chType.institutionValidate = self.lookUpUIElementById.institution.validationType;
             self.chType.reqInstitution = self.lookUpUIElementById.institution.forceRequired ? "T" : "F";
-    
+
             self.chTypeDomain.recordEdited = true;
         }
     }
@@ -2137,6 +2149,20 @@ class ChIdentificationController extends ComplaintHandlingController {
             this.disableValidationIcons(this.quantityView);
             this.disableValidationIcons(this.reportedByView);
             this.disableValidationIcons(this.customerIdentificationView);
+        }
+
+        if (this.isFromChUIConfig && this.chTypeDomain) {
+            [ ...this.criticalView,
+                ...this.quantityView,
+                ...this.reportedByView,
+                ...this.customerIdentificationView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "chTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 

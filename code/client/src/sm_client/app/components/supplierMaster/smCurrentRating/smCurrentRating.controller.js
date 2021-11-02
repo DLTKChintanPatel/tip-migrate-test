@@ -26,6 +26,7 @@ class SmCurrentRatingController extends SupplierMasterController {
             this.domain.setSupplierReadOnly(true);
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.setLanguageFromUiConfiguration();
         }
         this.isSmCurrentRatingViewOnly();
         this.activate();
@@ -72,6 +73,10 @@ class SmCurrentRatingController extends SupplierMasterController {
             this.loadUILayout();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         $scope.$on('tip:logout', () => {
             $log.info("smGeneral tip:logout");
             this.removeOrAddListeners(false);
@@ -88,6 +93,13 @@ class SmCurrentRatingController extends SupplierMasterController {
 
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("SMReportSetupParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     updateSMCurrentRating(self) {
@@ -529,6 +541,18 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "helpdoc_key":       "PERCENTAGE_IMPROVEMENT"
             },
         ];
+        if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
+            [ ...this.criticalView,
+                ...this.ratingSummary,
+                ...this.ratingGoals,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "supplierCategoryDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     dataModified() {

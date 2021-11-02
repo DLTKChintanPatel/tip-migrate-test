@@ -15,9 +15,10 @@ import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldo
 import { getGridInstance, getToolBarConfig, initGridStateStoring, getAllSortOptions } from '../../../grid/grid.controller';
 import { openZoomMemoForm } from "../../../common/zoomMemoForm/zoomMemoForm.controller";
 import { openDataSegmentFindForm } from '../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import lodash from 'lodash';
 
 class ItemMasterPartNumber extends ItemMasterController {
-    constructor(itemMasterPartNumberService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, itemmasteruiconfigdomain, messageDialogBoxService) {
+    constructor(itemMasterPartNumberService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, itemmasteruiconfigdomain, acsecuritygroupdomain, messageDialogBoxService) {
         super('itemMasterPartNumber', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
@@ -46,7 +47,9 @@ class ItemMasterPartNumber extends ItemMasterController {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
+            this.acsecuritygroupdomain = acsecuritygroupdomain;
             this.updateUiConfigFromUiConfig();
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on('tip:logout', () => {
@@ -102,6 +105,10 @@ class ItemMasterPartNumber extends ItemMasterController {
 
         $scope.$on('SAVE_CUSTOM_ELEMENT_DATA', function (event, arg) {
             self.saveCustomElementsData(arg);
+        });
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
         });
 
         this.mslLevelArray = [ '', '1', '2', '3', '3a', '4', '5', '5a', '6' ];
@@ -172,6 +179,13 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.getSnSetUp();
         if (!this.isFromUIConfig) {
             this.getUiConfig();
+        }
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "acsecuritygroupdomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
         }
     }
 
@@ -2614,6 +2628,23 @@ class ItemMasterPartNumber extends ItemMasterController {
         },
         ];
         // this.setDefaultWidths();
+
+        if (this.isFromUIConfig && this.acsecuritygroupdomain) {
+            [ ...this.generalView,
+                ...this.durationView,
+                ...this.temperatureControlView,
+                ...this.revisionView,
+                ...this.traceView,
+                ...this.extraView,
+                ...this.fleetManagementView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "acsecuritygroupdomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     // setDefaultWidths () {
@@ -2806,7 +2837,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord || (this.isFromUIConfig && this.itemmasteruiconfigdomain.uiConfigEdited)) {
+                if (this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord || (this.isFromUIConfig && (this.itemmasteruiconfigdomain.uiConfigEdited || this.acsecuritygroupdomain.isLanguageEdited()))) {
                     event.preventDefault();
                     this.messageDialogBoxService.show(this.vari[0].SAVE_DATA_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (!this.isFromUIConfig) {

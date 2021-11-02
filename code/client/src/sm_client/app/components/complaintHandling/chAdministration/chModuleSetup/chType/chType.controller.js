@@ -1,4 +1,4 @@
-// LINT_TAG A124B4D090F5EC7B61D3FF08D6F4546490B0241660725ADD30F81BDE3D7EB6DB
+// LINT_TAG C305DEF4631B5E512FECF5085B3DE7E7C57A2DA0D02EF1E56A0E7662478A9ED0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -175,6 +175,16 @@ class ChTypeController extends ComponentController {
         }
     }
 
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(this.domain.recordEdited);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (this.domain.recordEdited) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveChanges());
+        }
+    }
+
     saveChanges() {
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.convertDataForServer(this.domain.currentSelectedRecord);
@@ -242,6 +252,7 @@ class ChTypeController extends ComponentController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
             this.domain.clearFlags();
+            this.domain.localizationService.cancelChanges();
             this.Scope.$broadcast('CANCEL_CH_TYPE_CHANGES');
         });
     }
@@ -476,13 +487,15 @@ class ChTypeController extends ComponentController {
             'chTypeRelProductGroup', 'chTypeRelProductSubGroup', 'chTypeRelProgramCode', 'chTypeRelSourceCode' ];
         let chTypeTabListWithoutListAndUiConfigTab = [ 'chActivation', 'chForceCodeUsage', 'chGeneralCodeUsage', 'chDefaults',
             'chEscalation', 'chIntegration', 'chTypeComments', 'chVoidRevisionReassignment' ];
+        let allowedState = [ 'app.chtype.chactivation', 'app.chtype.chcodeusage.chforcecodeusage',
+            'app.chtype.chcodeusage.chgeneralcodeusage', 'app.chtype.chdefaults', 'app.chtype.chescalation',
+            'app.chtype.chintegration', 'app.chtype.chtypecomments', 'app.chtype.chvoidrevisionreassignment' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (chTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.chtype.chactivation', 'app.chtype.chcodeusage.chforcecodeusage',
-                'app.chtype.chcodeusage.chgeneralcodeusage', 'app.chtype.chdefaults', 'app.chtype.chescalation',
-                'app.chtype.chintegration', 'app.chtype.chtypecomments', 'app.chtype.chvoidrevisionreassignment' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.chtype.chtypeuiconfig') && !allowedState.includes(goingToState))) {
+            shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
     }
@@ -498,8 +511,11 @@ class ChTypeController extends ComponentController {
                     let shouldPreventStateChange = this.checkShouldPreventStateChange();
                     if (shouldPreventStateChange) {
                         event.preventDefault();
-                        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        if (!this.domain.saveDataWarningModalActive) {
+                            this.domain.saveDataWarningModalActive = true;
+                            this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                                .then(() => this.domain.saveDataWarningModalActive = false);
+                        }
                     } else {
                         let stateGoingTo = super.getGoingToState();
                         if (!this.hasSavedAttachmentBars) {
@@ -518,6 +534,14 @@ class ChTypeController extends ComponentController {
             }
         }
         return doLogout;
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

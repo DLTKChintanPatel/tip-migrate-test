@@ -1,4 +1,4 @@
-// LINT_TAG D39A1E018ED22053DFEE491CF20014ECCB14417C2BF86A634F1E28E5CFD4F9A1
+// LINT_TAG 72C0DBBFBDB79560504DEF4BB35F9BCE6294EA6A4521C0823C1DB7B72A69847E
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -8,6 +8,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
+import lodash from 'lodash';
 
 class chCauseCorrectiveActionController extends ComplaintHandlingController {
     constructor ( chCauseCorrectiveActionService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain, messageDialogBoxService, notificationService ) {
@@ -43,6 +44,8 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
+
+            this.setLanguageFromUiConfiguration();
         }
         this.defaultContacts = [];
         this.hasDependency = true;
@@ -108,8 +111,19 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
             self.createNc(self.scope.currentNumber);
         } );
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CHCauseParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     loadData ( self ) {
@@ -365,6 +379,17 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 "helpdoc_key":             "PREVENTATIVE_ACTION_DESCRIPTION"
             }
         ];
+
+        if (this.isFromChUIConfig && this.chTypeDomain) {
+            [ ...this.generalView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "chTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadChDomainData () {

@@ -38,6 +38,7 @@ class RskIdentificationController extends RiskManagementController {
             this.rskRecord = {};
             this.rskTypeDomain = rskTypeDomain;
             this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         //if redirected from a ca-link
@@ -96,11 +97,22 @@ class RskIdentificationController extends RiskManagementController {
             this.initializeRskIdentificationFields();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeRskIdentificationFields();
 
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("RSKIdentificationParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "rskTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -1542,6 +1554,18 @@ class RskIdentificationController extends RiskManagementController {
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.rskTypeDomain) {
+            [ ...this.criticalView,
+                ...this.partView,
+                ...this.standardView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "rskTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 }

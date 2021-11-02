@@ -1,4 +1,4 @@
-// LINT_TAG 7BE06D8B6758963CB81B78E4EA7325354362957E51B7E60A75C0786C89C076DD
+// LINT_TAG CF92AF39DE0D4C3F4CEFA8700C294C56D2600E6587D078CF6FC10140B37AED6
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -6,6 +6,7 @@ import { openProcedureCodeFindForm } from '../../../common/procedureCodeFindForm
 import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 import { openSupplierFindForm } from './../../../common/supplierFindForm/supplierFindForm.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import lodash from 'lodash';
 
 class GTMasterCalibrationController extends GTMasterController {
     constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
@@ -27,6 +28,7 @@ class GTMasterCalibrationController extends GTMasterController {
             this.isFromGtMasterUIConfig = true;
             this.gttypedomain = gttypedomain;
             this.gtType = gttypedomain.gtType;
+            this.setLanguageFromUiConfiguration();
         }
 
         let self = this;
@@ -64,6 +66,10 @@ class GTMasterCalibrationController extends GTMasterController {
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         });
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
         // $scope.$on( '$stateChangeStart', function ( event ) {
         //     if ( self.domain.recordEdited ) {
         //         self.goingToStateWithoutSaving = self.getGoingToState();
@@ -82,6 +88,13 @@ class GTMasterCalibrationController extends GTMasterController {
         this.activate();
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("GTMasterIdentificationParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "gttypedomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     warningMessOkClick() {
@@ -782,6 +795,16 @@ class GTMasterCalibrationController extends GTMasterController {
                 "helpdoc_key":             "USE_AUTOMATIC_FREQ_ADJ"
             },
         ];
+        if (this.isFromGtMasterUIConfig && this.gttypedomain) {
+            [ ...this.criticalView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "gttypedomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadGtMasterIdentificationData() {

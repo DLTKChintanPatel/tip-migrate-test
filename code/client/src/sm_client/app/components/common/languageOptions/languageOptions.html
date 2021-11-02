@@ -1,0 +1,10 @@
+<div class="{{vm.className}}">
+    <label>{{vm.lang.LANGUAGE}}</label>
+    <select
+        id="{{vm.elementId ? vm.elementId: ''}}"
+        ng-show="vm.localizationService && vm.isVisible"
+        ng-options="temp.langLocale as temp.language for temp in vm.localizationService.languageList"
+        ng-model="vm.localizationService.selectedLanguage"
+        ng-change="vm.localizationService.selectingNewLanguage()"
+    ></select>
+</div>

@@ -155,6 +155,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.isFromUIConfig = true;
             this.snParamsDomain = snparamsdomain;
             this.domain.clear();
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -178,6 +179,10 @@ class TcDetailController extends TraceableConfigurationController {
                 let warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
+        });
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
         });
 
         if ( this.domain.isShopFloorTc ) {
@@ -296,6 +301,13 @@ class TcDetailController extends TraceableConfigurationController {
                 self.initializeUILayout();
             }
         });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "snParamsDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     allowComplete () {
@@ -5420,6 +5432,16 @@ class TcDetailController extends TraceableConfigurationController {
             "zoomMemoEventName":       "openZoomMemoForm",
             "helpdoc_key":             "COMMENTS_GLOBAL"
         });
+
+        if (this.isFromUIConfig && this.snParamsDomain) {
+            [ ...this.upperLevelView, ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "snParamsDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     getUpperLevelFieldMap() {
