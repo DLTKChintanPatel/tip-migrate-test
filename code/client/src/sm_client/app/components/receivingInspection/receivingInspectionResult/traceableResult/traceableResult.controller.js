@@ -1,4 +1,4 @@
-// LINT_TAG FE131F0F6AEC21A890C90029B612B7650D9202426AFDAC9011DA126091C1D781
+// LINT_TAG DD9900E0E7A9A56A5FF0DB7EACA76C1862C22BFD6FDDCE6BC854780D7E734D0D
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -570,15 +570,15 @@ class TraceableResultController extends RIResultController {
             "ngChangeEventName": "valueChanged",
         }, {
             "id":                  "acceptanceLocation",
-            "elementType":         "searchableinput",
+            "elementType":         this.getInspStatus() == "C" ? "input" : "searchableinput",
             "displayLabelID":      "ACCEPTANCE_LOCATION",
             "isVisible":           true,
-            "isReadOnly":          this.fieldReadOnly,
-            "isLookupIconVisible": true,
+            "isReadOnly":          this.fieldReadOnly || this.getInspStatus() == "C",
             "dataSourceName":      "domain.modifiedRiIdentRec.riRecord",
+            "isLookupIconVisible": this.getInspStatus() == "C" ? false : true,
             "bindValue":           "locationAccept",
             "ngChangeEventName":   "valueChanged",
-            "ngClickEventName":    "openLocationCodeFindForm",
+            "ngClickEventName":    this.getInspStatus() == "C" ? null : "openLocationCodeFindForm",
         },
         ];
     }
