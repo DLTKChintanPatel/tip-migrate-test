@@ -1,4 +1,4 @@
-// LINT_TAG 4DFEF4ED844FA682AC064DB5D2616DAC621B65A42B53BD1F028809421AEC2EBB
+// LINT_TAG 4020CE12AFA3EB5356F8AF4B95F765D4EA73C1FAADD1E6544A4D3DFAB2F20764
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,23 +8,25 @@ import uiConfigAmIdentification from './amTypeUiConfigAmIdentification/amTypeUiC
 import uiConfigAmResult from './amTypeUiConfigAmResult/amTypeUiConfigAmResult';
 import template from './amTypeUiConfig.html!text';
 import controller from '../amTypeState.controller';
+import languageOptions from "../../../common/languageOptions/languageOptions";
 
-let amTypeUiConfigComponent = function(){
+let amTypeUiConfigComponent = function() {
     return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-        scope: {},
-        bindToController: true
-	};
-}
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
+};
 
 let amtypeuiconfig = angular.module( 'amtypeuiconfig', [
     'ui.router',
     'ui.bootstrap',
     uiConfigAmIdentification.name,
     uiConfigAmResult.name,
+    languageOptions.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
@@ -36,5 +38,5 @@ let amtypeuiconfig = angular.module( 'amtypeuiconfig', [
                 "template": '<amtypeuiconfig></amtypeuiconfig>'
             } );
     } )
-    .directive( 'amtypeuiconfig', amTypeUiConfigComponent )
+    .directive( 'amtypeuiconfig', amTypeUiConfigComponent );
 export default amtypeuiconfig;

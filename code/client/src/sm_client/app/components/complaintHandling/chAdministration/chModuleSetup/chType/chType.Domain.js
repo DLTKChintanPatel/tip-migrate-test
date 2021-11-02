@@ -1,4 +1,4 @@
-// LINT_TAG 514B2B3E1CB1F547DEE372F1A4FE9533F73A1F09E248226F73939EC56403732C
+// LINT_TAG 96B57E8C9C7730CC1E98CC49266B319BF10BA37D7F29EA428EC293B6885D755A
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +6,8 @@ const AP = new WeakMap();
 class ChTypeDomain {
     constructor () {
         this.clear();
+        this.localizationService = {};
+        this.saveDataWarningModalActive = false;
     }
 
     clear () {

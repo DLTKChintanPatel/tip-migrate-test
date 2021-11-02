@@ -1,4 +1,4 @@
-// LINT_TAG D0483AE3415988930937600B51D0AEC45E0994AE43E0D712FCCF000E65767203
+// LINT_TAG 7045CDCEA55F392E44A98B015EDB91E3FF2F2FEA29886EB9FFD3003292322C8A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,7 +7,7 @@ import GridController from '../../../grid/grid.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class NcTypeSetupController extends ComponentController {
-    constructor ( name, dataService, nctypesetupdomain, nctypesetupservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, nctypesetupdomain, nctypesetupservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.ncState = $state;
         this.domain = nctypesetupdomain;
@@ -15,6 +15,7 @@ class NcTypeSetupController extends ComponentController {
         this.dataService = dataService;
         this.ncscope = $scope;
         this.Scope = $scope.vm;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.useHistory = false;
@@ -48,6 +49,16 @@ class NcTypeSetupController extends ComponentController {
             }, 100);
         } else {
             this.$state.go('app.nctypesetup.nctypesetupintegration.module', { "focusId": id });
+        }
+    }
+
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveData());
         }
     }
 
@@ -164,6 +175,7 @@ class NcTypeSetupController extends ComponentController {
     cancelData() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.resetNcType(this.userData);
+            this.domain.localizationService.cancelChanges();
             this.ncscope.$broadcast('CANCEL_DATA');
         });
     }
@@ -346,6 +358,14 @@ class NcTypeSetupController extends ComponentController {
             this.$state.go( 'app.nctypesetup.nctypesetupcodeusage.force');
         };
         return false;
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

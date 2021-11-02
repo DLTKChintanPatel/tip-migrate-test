@@ -3,12 +3,14 @@
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
 import GridController from '../../grid/grid.controller';
+import lodash from 'lodash';
 import {
     getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
     activatePivotGrid,
-    updatePivotGridConfig
+    updatePivotGridConfig,
+    updateGridColumns
 } from '../../grid/grid.controller';
 
 import {
@@ -70,6 +72,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             this.domain.clear();
             this.riParametersDomain = riParametersDomain;
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+            this.setLanguageFromUiConfiguration();
         }
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
 
@@ -111,6 +114,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.domain.modifiedRiIdentRec.transactList = res.transactList;
             });
         });
+        $scope.$on(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST, () => {
+            this.setLanguageFromUiConfiguration();
+        });
 
         $scope.$on('CUSTOM_DATE_TIME_MODIFIED', function () {
             self.valueChanged();
@@ -123,6 +129,14 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("RIIdentificationParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "riParametersDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+        updateGridColumns(this.RIIdentDeliveryDateDetailGridContainer, this.receivingInspectionIdentificationService.getListGridColumns(this.vari[0]), this.timeout);
     }
 
     initializeRiIdentificationFields() {
@@ -1864,6 +1878,14 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isValidationIconVisible": false,
             },
         ];
+        if (this.isFromRiUIConfig && this.riParametersDomain) {
+            [ ...this.revisionView, ...this.criticalView ].forEach(element => {
+                if (element) {
+                    element.localizationServiceName = "riParametersDomain.localizationService";
+                    element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
+                }
+            });
+        }
     }
 
     valueChanged() {

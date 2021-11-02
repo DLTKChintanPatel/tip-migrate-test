@@ -1,4 +1,4 @@
-// LINT_TAG AC5D42DCEBD54FD081C108772A6162B20C5D85D278E6F958955A344B9648A327
+// LINT_TAG B5B73407169CE6E79349190E9C40EF16D1B5D8C90D32744C773C469928DF4C50
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -50,6 +50,7 @@ class AcSecurityGroupController extends ComponentController {
             if (this.domain.orignalSelectedData) {
                 this.domain.saveCancel();
                 this.domain.currentSelectedRecord = angular.copy(this.domain.orignalSelectedData);
+                this.domain.localizationService.cancelChanges();
                 this.Scope.$broadcast('RECORD_CHANGED');
             } else {
                 this.domain.saveCancel();
@@ -58,7 +59,18 @@ class AcSecurityGroupController extends ComponentController {
         } else {
             this.domain.saveCancel();
             this.domain.currentSelectedRecord = angular.copy(this.domain.orignalSelectedData);
+            this.domain.localizationService.cancelChanges();
             this.Scope.$broadcast('RECORD_CHANGED');
+        }
+    }
+
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.triggerSave());
         }
     }
 
@@ -319,6 +331,14 @@ class AcSecurityGroupController extends ComponentController {
 
     navToQueryTab() {
         this.$state.go('app.accesscontrol.acsecuritygroup.acsecuritygroupquery');
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 export default AcSecurityGroupController;
