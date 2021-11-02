@@ -1,4 +1,4 @@
-// LINT_TAG 145191C0838B1706AE8C57AFAED49CB20275A9D2CEFA99F62AF46394D0693302
+// LINT_TAG 76368C5C199880956E9151B0AF304309DFB52DE8221A7E95DE4DD3EA1530D3E2
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -49,7 +49,6 @@ import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCmRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.service.ChangeManagementReportService;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
 import com.tiptech.tipqaservices.service.CmProductQualityReportService;
@@ -523,11 +522,11 @@ public class ChangeManagementController {
     }
 
     @RequestMapping(value = "cm/getChangeInfoForReport", method = RequestMethod.PUT)
-    public CmChangeInfoForReportResponseDTO getClassificationInfoForReport(@RequestBody BaseRequestDTO request) {
+    public CmChangeInfoForReportResponseDTO getCmChangeInfoForReport(@RequestBody BaseRequestDTO request) {
         CmChangeInfoForReportResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = changeManagementService.getCmClassificationsForReport(request);
+                response = changeManagementService.getCmChangeInfoForReport(request);
             }
         } catch(Exception ex) {
             logger.error(ex.getMessage(), ex);
@@ -541,23 +540,24 @@ public class ChangeManagementController {
     @RequestMapping(value = "/cm/getCmTrackingReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getCmTrackingReport(@RequestBody CmTrackingReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        HttpHeaders headers = new HttpHeaders();
+        byte[] contents = null;
         try {
-            ReportResponseDTO attachment = changeManagementService.getCmTrackingReport(req);
-            byte[] contents = attachment.getAttachment();
+            ReportResponseDTO reportResponse = changeManagementService.getCmTrackingReport(req);
+            contents = reportResponse.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
+            String filename = reportResponse.getFilename();
             ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
             headers.setContentDisposition(contentDisposition);
             headers.add("Access-Control-Expose-Headers", "Content-Disposition");
             headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
             response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            HttpHeaders headers = new HttpHeaders();
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+
             headers.setContentDispositionFormData("", "");
-            byte[] contents = new byte[0];
+            contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG E2E9BFC51BDA6C598A894CFDBD541EB28BC5CF46FEB516AE028A982F84110B27
+// LINT_TAG 5288A40494AC33241551C84DE6B804BA1A7DBF994FEF9368759568DF94836913
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2630,7 +2630,8 @@ public class NonconformanceService {
                         ncRecord.setNcDateCreat(request.getNcDateCreat());
                     } else {
                         Date now = dateUtils.getCurrentUTCDate();
-                        String buTimeZoneInfo = userInfo.getTimeZoneInfo().getTimeZone();
+                        String buTimeZoneInfo = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit())
+                                .getgBusinessUnitExt().getTimeZoneId();
                         now = dateUtils.convertToBuTimeZone(now, buTimeZoneInfo);
                         ncRecord.setNcDateCreat(DateUtils.truncate(now));
                     }
@@ -2661,6 +2662,9 @@ public class NonconformanceService {
                             Ncline updatesNcline = new Ncline();
                             BeanUtils.copyProperties(ncLine, updatesNcline, getNullPropertyNames(ncLine));
                             updatesNcline.setChildDocNcsn(newNcsn);
+                            if (!isNullorEmpty(request.getNcPn())) {
+                                updatesNcline.setDispPn(request.getNcPn());
+                            }
                             updatesNcline.setRevision(ncLine.getRevision() + 1);
                             nonconformanceDAO.updateNcLine(updatesNcline, updatesNcline.getNcDesc(), updatesNcline.getNcInvestigation());
                         }
@@ -2670,6 +2674,9 @@ public class NonconformanceService {
                             NclineD updatesNclineD = new NclineD();
                             BeanUtils.copyProperties(oldNclineD, updatesNclineD, getNullPropertyNames(oldNclineD));
                             updatesNclineD.setChildDocNcsn(newNcsn);
+                            if (!isNullorEmpty(request.getNcPn())) {
+                                updatesNclineD.setDispPn(request.getNcPn());
+                            }
                             updatesNclineD.setRevision(updatesNclineD.getRevision() + 1);
                             nonconformanceDAO.updateNcLineD(updatesNclineD);
                         }
@@ -2692,7 +2699,6 @@ public class NonconformanceService {
                         String checkedStatus = req.getPaDateCheckedStatus();
                         GBusinessUnit buSettings = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
                         if(checkedStatus.compareTo("I") == 0){
-                            ncRecord.setDateCheckedIn(dateUtils.getCurrentUTCDate());
                             if ("T".equals(buSettings.getClearDatesOnChkinoutModify())) {
                                 ncRecord.setDateCheckedOut(null);
                                 ncRecord.setCheckedOutBy(null);
@@ -2700,7 +2706,6 @@ public class NonconformanceService {
                             ncRecord.setDateReleased(null);
                             ncRecord.setReleasedBy(null);
                         } else if(checkedStatus.compareTo("O") == 0) {
-                            ncRecord.setDateCheckedOut(dateUtils.getCurrentUTCDate());
                             if ("T".equals(buSettings.getClearDatesOnChkinoutModify())) {
                                 ncRecord.setDateCheckedIn(null);
                                 ncRecord.setCheckedInBy(null);
@@ -2708,7 +2713,6 @@ public class NonconformanceService {
                             ncRecord.setDateReleased(null);
                             ncRecord.setReleasedBy(null);
                         } else if(checkedStatus.compareTo("R") == 0) {
-                            ncRecord.setDateReleased(dateUtils.getCurrentUTCDate());
                             ncRecord.setDateCheckedOut(null);
                             ncRecord.setCheckedOutBy(null);
                             ncRecord.setDateCheckedIn(null);

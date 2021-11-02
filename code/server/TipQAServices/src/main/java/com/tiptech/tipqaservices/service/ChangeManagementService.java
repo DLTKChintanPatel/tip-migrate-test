@@ -1,4 +1,4 @@
-// LINT_TAG 8CCD0C36256D35A7AED028B08DF0132D7B8BA8976C65EA3B8EB9B3199112EB39
+// LINT_TAG 82F5453A1189DD417A31652AE0B6EC434DFD9753BD3FFA1AB07E85158DEFB60D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1708,7 +1708,7 @@ public class ChangeManagementService {
         return response;
     }
 
-   public CmChangeInfoForReportResponseDTO getCmClassificationsForReport(BaseRequestDTO request) {
+   public CmChangeInfoForReportResponseDTO getCmChangeInfoForReport(BaseRequestDTO request) {
         CmChangeInfoForReportResponseDTO response = new CmChangeInfoForReportResponseDTO();
         response.setChangeClassificationList(getCmChangeClassificationList(request.getBusinessUnit()));
         response.setChangeDispositionList(getCmChangeDispositionList(request.getBusinessUnit()));
@@ -1718,7 +1718,8 @@ public class ChangeManagementService {
 
     public List<String> getCmChangeClassificationList(String businessUnit) {
         List<String> changeClassificationsList = new ArrayList<>();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(businessUnit);
         List<CmChangeClassification> listOfCmChangeClassification = cmChangeClassificationDAO.getChangeClassifications("", "", "A", businessUnits);
         if(!isNull(listOfCmChangeClassification) && listOfCmChangeClassification.size() > 0) {
             changeClassificationsList = listOfCmChangeClassification.stream()
@@ -1732,7 +1733,8 @@ public class ChangeManagementService {
 
     public List<String> getCmChangeDispositionList(String businessUnit) {
         List<String> changeDispositionList = new ArrayList<>();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(businessUnit);
         List<CmChangeDisposition> listOfCmChangeDisposition = cmChangeDispositionDAO.getChangeDispositions("", "", "A", businessUnits);
         if(!isNull(listOfCmChangeDisposition) && listOfCmChangeDisposition.size() > 0) {
             changeDispositionList = listOfCmChangeDisposition.stream()
@@ -1746,7 +1748,8 @@ public class ChangeManagementService {
 
     public List<String> getCmChangePriorityList(String businessUnit) {
         List<String> changePriorityList= new ArrayList<>();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(businessUnit);
         List<CmChangePriority> listOfCmChangePriority = cmChangePriorityDAO.getChangePrioritys("", "", "A", businessUnits);
         if(!isNull(listOfCmChangePriority) && listOfCmChangePriority.size() > 0) {
             changePriorityList = listOfCmChangePriority.stream()

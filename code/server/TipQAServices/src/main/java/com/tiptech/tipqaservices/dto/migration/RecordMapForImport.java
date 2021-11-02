@@ -1,4 +1,4 @@
-// LINT_TAG D0F07E906ED27DF71D24548BA1FC60FC2988FBF87D2E1F76EF1C4F2AABC2BA29
+// LINT_TAG 5EC0EC2C615AC509AC740887EC6EE174D5DE098F394087F76376D8FC049C8F27
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -40,6 +40,7 @@ import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.RskPotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
@@ -131,6 +132,7 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<SpcSetupDTO>> spcParameterMap = new HashMap<>();
     private Map<String, RecordAndStatus<RskTypeMigrationDTO>> rskTypeMap = new HashMap<>();
     private Map<String, RecordAndStatus<RskProcessReport>> rskProcessReportMap = new HashMap<>();
+    private Map<String, RecordAndStatus<RskPotAreaOfImpact>> rskPotAreaOfImpactMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -706,5 +708,13 @@ public class RecordMapForImport {
 
     public void setRskProcessReportMap(Map<String, RecordAndStatus<RskProcessReport>> rskProcessReportMap) {
         this.rskProcessReportMap = rskProcessReportMap;
+    }
+
+    public Map<String, RecordAndStatus<RskPotAreaOfImpact>> getRskPotAreaOfImpactMap() {
+        return rskPotAreaOfImpactMap;
+    }
+
+    public void setRskPotAreaOfImpactMap(Map<String, RecordAndStatus<RskPotAreaOfImpact>> rskPotAreaOfImpactMap) {
+        this.rskPotAreaOfImpactMap = rskPotAreaOfImpactMap;
     }
 }

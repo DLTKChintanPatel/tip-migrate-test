@@ -1,4 +1,4 @@
-// LINT_TAG 3B3D6F3315D96D504ED8D6FB35F2D4D518171E25409D4A7FDAAF9ED3F7AD1259
+// LINT_TAG C519D4EF22DE3711947DDBF87052743456DD35F4DA030FD8A468575FA4FE0640
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5153,7 +5153,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     && !StringHelper.isNullorEmpty(receiver.getLotNumber())) {
                 StgSerialNum serialNum = new StgSerialNum();
                 serialNum.setReceiverNum(receiver.getReceiverNum());
-                serialNum.setQuantity(receiver.getLotQty());
+                serialNum.setQuantity(receiver.getLotQty() == null ? BigDecimal.ONE : receiver.getLotQty());
                 serialNum.setHostLastImportDate(receiver.getHostLastImportDate());
                 serialNum.setHostOrganization(receiver.getHostOrganization());
                 serialNum.setHostMrpType(receiver.getHostMrpType());

@@ -1,4 +1,4 @@
-// LINT_TAG 3BF512C8A2E857B66C93988BCC4968A34F04ABFEC97F85B0A91372D67F10C7EE
+// LINT_TAG 522DA23FB3085F4CD57E3BED05DD33F04D2CF26431CCB1D83822F0607645FBF
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
+
+import static java.util.Objects.isNull;
 
 public class SnLogEventDTO extends BaseDTO {
     private long snLogEventPk;
@@ -22,6 +24,8 @@ public class SnLogEventDTO extends BaseDTO {
     private Date eventDate;
     private Long intervalItemHours;
     private String incrIntervalItemUse;
+    private Long commentsMtsn;
+    private long attachmentGrp;
     private String businessUnit;
     @JsonProperty("RStatus")
     private String RStatus;
@@ -48,6 +52,10 @@ public class SnLogEventDTO extends BaseDTO {
     private long totalIntervalHours;
     private long currentIntervalUse;
     private long totalIntervalUse;
+
+    public SnLogEventDTO () {
+        super();
+    }
 
     public SnLogEventDTO(Object[] data) {
         int index = 0;
@@ -84,6 +92,9 @@ public class SnLogEventDTO extends BaseDTO {
         setTotalIntervalHours(((Number) data[index++]).longValue());
         setCurrentIntervalUse(((Number) data[index++]).longValue());
         setTotalIntervalUse(((Number) data[index++]).longValue());
+        setCommentsMtsn(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setAttachmentGrp(((Number) data[index++]).longValue());
     }
 
     public long getSnLogEventPk() {
@@ -348,5 +359,21 @@ public class SnLogEventDTO extends BaseDTO {
 
     public void setTotalIntervalUse(long totalIntervalUse) {
         this.totalIntervalUse = totalIntervalUse;
+    }
+
+    public Long getCommentsMtsn() {
+        return commentsMtsn;
+    }
+
+    public void setCommentsMtsn(Long commentsMtsn) {
+        this.commentsMtsn = commentsMtsn;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
     }
 }

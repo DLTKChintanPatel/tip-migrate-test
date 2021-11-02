@@ -1,4 +1,4 @@
-// LINT_TAG 6150E95AE746A7DC777C43DCC29379C9FF4CADB6585C1CD610FDFF97E20D2FB0
+// LINT_TAG 27D6FC87C5D5A51C1F1D0E400EE24692CECFF4ADCB2600F69C8815D06311144C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.GUiElementsDTO;
 import com.tiptech.tipqadatamodel.dto.SnLogEventDTO;
 
 import java.util.List;
@@ -19,7 +19,7 @@ import java.util.List;
 public class LogEventListResponseDTO extends BaseDTO{
     private List<SnLogEventDTO> logEventList;
     private List<SnLogEventWithSegmentsDTO> logEventWithSegmentsList;
-    private List<GUiElements> gUiElementsList;
+    private List<GUiElementsDTO> gUiElementsList;
 
     public List<SnLogEventDTO> getLogEventList() {
         return logEventList;
@@ -37,11 +37,11 @@ public class LogEventListResponseDTO extends BaseDTO{
         this.logEventWithSegmentsList = logEventWithSegmentsList;
     }
 
-    public List<GUiElements> getgUiElementsList() {
+    public List<GUiElementsDTO> getgUiElementsList() {
         return gUiElementsList;
     }
 
-    public void setgUiElementsList(List<GUiElements> gUiElementsList) {
+    public void setgUiElementsList(List<GUiElementsDTO> gUiElementsList) {
         this.gUiElementsList = gUiElementsList;
     }
 }

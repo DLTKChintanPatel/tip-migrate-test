@@ -1,4 +1,4 @@
-// LINT_TAG F17BBD487ED92214FDA94F0960748480BE4FF4915580687413DBDD7713B41BD5
+// LINT_TAG FFB293578DC89A9EF11CC347687C4FBD1F51BB8FE39BF77733DBB37BDD9D583A
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.RskPotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
@@ -134,6 +135,7 @@ public class ResultantMigrationDTO {
     private SpcSetupDTO spcParameters;
     private List<RskTypeMigrationDTO> rskTypeList = new ArrayList<>();
     private List<RskProcessReport> rskProcessReportList = new ArrayList<>();
+    private List<RskPotAreaOfImpact> rskPotAreaOfImpactsList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -717,5 +719,13 @@ public class ResultantMigrationDTO {
 
     public void setRskProcessReportList(List<RskProcessReport> rskProcessReportList) {
         this.rskProcessReportList = rskProcessReportList;
+    }
+
+    public List<RskPotAreaOfImpact> getRskPotAreaOfImpactsList() {
+        return rskPotAreaOfImpactsList;
+    }
+
+    public void setRskPotAreaOfImpactsList(List<RskPotAreaOfImpact> rskPotAreaOfImpactsList) {
+        this.rskPotAreaOfImpactsList = rskPotAreaOfImpactsList;
     }
 }
