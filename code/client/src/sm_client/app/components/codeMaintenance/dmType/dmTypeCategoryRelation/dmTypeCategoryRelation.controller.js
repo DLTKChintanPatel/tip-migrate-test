@@ -1,4 +1,4 @@
-// LINT_TAG 9422EFD6ED73F41AEFB8E9DBD85260A581291716F111F0DD325DB6961E267EFF
+// LINT_TAG 128C107DD2DF5D28436EC692485CCC347FC04C4F337B23590DCAB61731FCCE86
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -496,14 +496,13 @@ class dmCategoryController extends dmTypeController {
                 "dmCategory":       this.categoryDmTypeList[findIndex].dmCategory,
             };
             categorylist.push(category);
-            if (category.dmCategory == null || category.dmCategory === "") {
+            if (this.isNullOrEmptyString(category.dmCategory)) {
                 this.invalidDMCategoryCode = true;
             }
         }
 
         if (this.invalidDMCategoryCode) {
-            this.warningMessage = this.vari[0].INVALID_DMCATEGORY_CODE;
-            angular.element( "#warningMess" ).modal( "show" );
+            this.messageDialogBoxService.show(this.getVariMessage(this.vari[0].INVALID_DMCATEGORY_CODE), this.enums.MESSAGE_DIALOG_BOX.OK);
             return ;
         }
 
