@@ -1,4 +1,4 @@
-// LINT_TAG 29A041DCEA03B1268124D11E3E37F7AC0A0890F6CC30019ABD2ED26FB3830A5F
+// LINT_TAG 5288A40494AC33241551C84DE6B804BA1A7DBF994FEF9368759568DF94836913
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2662,6 +2662,9 @@ public class NonconformanceService {
                             Ncline updatesNcline = new Ncline();
                             BeanUtils.copyProperties(ncLine, updatesNcline, getNullPropertyNames(ncLine));
                             updatesNcline.setChildDocNcsn(newNcsn);
+                            if (!isNullorEmpty(request.getNcPn())) {
+                                updatesNcline.setDispPn(request.getNcPn());
+                            }
                             updatesNcline.setRevision(ncLine.getRevision() + 1);
                             nonconformanceDAO.updateNcLine(updatesNcline, updatesNcline.getNcDesc(), updatesNcline.getNcInvestigation());
                         }
@@ -2671,6 +2674,9 @@ public class NonconformanceService {
                             NclineD updatesNclineD = new NclineD();
                             BeanUtils.copyProperties(oldNclineD, updatesNclineD, getNullPropertyNames(oldNclineD));
                             updatesNclineD.setChildDocNcsn(newNcsn);
+                            if (!isNullorEmpty(request.getNcPn())) {
+                                updatesNclineD.setDispPn(request.getNcPn());
+                            }
                             updatesNclineD.setRevision(updatesNclineD.getRevision() + 1);
                             nonconformanceDAO.updateNcLineD(updatesNclineD);
                         }

@@ -1,4 +1,4 @@
-// LINT_TAG 5199471771EBE6FEF1D7FED34786895F5AE44D3DC05861098C8E5408D30A2364
+// LINT_TAG 8A5C7ED568CF8772896A66DBCA5672301C5864A6E787AF3E591B579D2CF41573
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GUiElementsDTO;
+import com.tiptech.tipqadatamodel.dto.ItemMasterRelSegmentDTO;
 
 import java.util.List;
 
@@ -19,6 +20,7 @@ import java.util.List;
 public class LogEventSummaryDataResponseDTO extends BaseDTO{
     private List<SnCustomData> customDataSegments;
     private List<GUiElementsDTO> gUiElementsList;
+    private List<ItemMasterRelSegmentDTO> relSegmentList;
 
     public List<SnCustomData> getCustomDataSegments() {
         return customDataSegments;
@@ -34,5 +36,13 @@ public class LogEventSummaryDataResponseDTO extends BaseDTO{
 
     public void setgUiElementsList(List<GUiElementsDTO> gUiElementsList) {
         this.gUiElementsList = gUiElementsList;
+    }
+
+    public List<ItemMasterRelSegmentDTO> getRelSegmentList() {
+        return relSegmentList;
+    }
+
+    public void setRelSegmentList(List<ItemMasterRelSegmentDTO> relSegmentList) {
+        this.relSegmentList = relSegmentList;
     }
 }

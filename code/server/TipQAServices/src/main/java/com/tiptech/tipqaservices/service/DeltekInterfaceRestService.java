@@ -121,7 +121,7 @@ public class DeltekInterfaceRestService {
     }
 
     ResponseEntity<String> post(String url, String requestBody) {
-        String fullUrl = httpServer + '/' + url;
+        String fullUrl = httpServer + ( StringHelper.isNullorEmpty(url) ? "" :  '/' + url);
         HttpEntity<String> requestEntity = new HttpEntity<>(requestBody, httpHeaders);
         return restTemplate.postForEntity(fullUrl, requestEntity, String.class);
     }

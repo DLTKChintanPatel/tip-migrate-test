@@ -1,4 +1,4 @@
-// LINT_TAG 27A5B1482910C45BC17B8EC41210BDCEF36C4EBB31E93F99A2A315C39452562B
+// LINT_TAG 11E2DB93149E6F15DA679A39AA892DA4C0D091B84E2EE799B0BD0E983F5FD955
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.RskPotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
@@ -299,7 +300,6 @@ public class ImportExportBuSettingsService {
         responseDTO.setFmeTypeList(getExportFmeTypeList(request));
         responseDTO.setRskTypeList(getExportRskTypeList(request));
         responseDTO.setSrCategoryList(getExportSrCategoryList(request));
-        responseDTO.setRskTypeList(getExportRskTypeList(request));
 
         return responseDTO;
     }
@@ -666,6 +666,7 @@ public class ImportExportBuSettingsService {
         writeObjectAsJsonFile(absolutePath, migrationDTO.getSpcParameters(), MigrationEnums.BU_MIGRATION_OBJECTS.SpcParameters.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getRskProcessReportList(), MigrationEnums.BU_MIGRATION_OBJECTS.RskProcessReport.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getRskTypeList(), MigrationEnums.BU_MIGRATION_OBJECTS.RskType.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getRskPotAreaOfImpactsList(), MigrationEnums.BU_MIGRATION_OBJECTS.RskPotAreaOfImpact.getFileName());
     }
 
     private <T> void setMigrationObjectListForImport(ResultantMigrationDTO migrationDTO,
@@ -777,6 +778,7 @@ public class ImportExportBuSettingsService {
         setMigrationObjectForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.SpcParameters, SpcSetupDTO.class, ResultantMigrationDTO::setSpcParameters, RecordMapForImport::setSpcParameterMap, SpcParameterMigrationService::getKey);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.RskType, RskTypeMigrationDTO.class, ResultantMigrationDTO::setRskTypeList, RecordMapForImport::setRskTypeMap, RskTypeMigrationService::getKey);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.RskProcessReport, RskProcessReport.class, ResultantMigrationDTO::setRskProcessReportList, RecordMapForImport::setRskProcessReportMap, RskProcessReport::getRskRptType);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.RskPotAreaOfImpact, RskPotAreaOfImpact.class, ResultantMigrationDTO::setRskPotAreaOfImpactsList, RecordMapForImport::setRskPotAreaOfImpactMap, RskPotAreaOfImpact::getPotAreaOfImpactName);
     }
 
     private void setLoginIdMapInImportTracker(ImportTracker importTracker, List<String> businesssUnitList) {

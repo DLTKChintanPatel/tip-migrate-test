@@ -1,4 +1,4 @@
-// LINT_TAG C1E102C4932F7F505D5616B0253E340C0E446B0EA45F7A3159677A7813AF29B1
+// LINT_TAG 3B97932642CFDE27273FC7794CF0232D7DAF3133232977F8176A82F9C1FBF59B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -23,6 +24,7 @@ import com.tiptech.tipqaservices.service.migration.BaseMigrationService;
 import com.tiptech.tipqaservices.service.migration.CaTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.CustomElementMigrationService;
 import com.tiptech.tipqaservices.service.migration.NotificationTemplateMigrationService;
+import com.tiptech.tipqaservices.service.migration.RskAreaOfImpactMigrationService;
 import com.tiptech.tipqaservices.service.migration.RskProcessReportMigrationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -47,6 +49,7 @@ public class RskTypeMigrationService extends BaseMigrationService {
     final String approvalGroupRelation = "RSK Type to ApprovalGroup Relation";
     final String reportTypeRelation = "RSK Type to ReportType Relation";
     final String caTypeRelation = "RSK Type to CaType Relation";
+    final String caTypePotAreaOfImpact = "RSK Type to Pot Area Of Impact Relation";
     final String ImportExportKeyForList = "rskTypeList";
     final List<String> screensForUILayout = Arrays.asList(
             "rskIdentification",
@@ -75,6 +78,9 @@ public class RskTypeMigrationService extends BaseMigrationService {
     NotificationTemplateMigrationService notificationTemplateMigrationService;
 
     @Autowired
+    RskAreaOfImpactMigrationService rskAreaOfImpactMigrationService;
+
+    @Autowired
     MemoService memoService;
 
     @Autowired
@@ -101,6 +107,7 @@ public class RskTypeMigrationService extends BaseMigrationService {
                 Map<String, List<RskApprovals>> approvalGroupRel = getApprovalGroupRelMap(resultantMigrationDTO, exportTracker, newRskTypesList, businessUnitList);
                 Map<String, List<RskTypeCaTypeRel>> caTypeRel = getCaTypeRelMap(resultantMigrationDTO, exportTracker, newRskTypesList, businessUnitList);
                 Map<String, List<RskTypeRptTypeRel>> reportTypeRel = getReportTypeRelMap(resultantMigrationDTO, exportTracker, newRskTypesList, businessUnitList);
+                Map<String, List<RskTypePotAreaOfImpact>> areaOfImpactRel = getAreaOfImpactRelMap(resultantMigrationDTO, exportTracker, newRskTypesList, businessUnitList);
 
                 for (RskType rskType : rskTypeList) {
                     addTemplateNames(rskType, templateNames);
@@ -109,6 +116,7 @@ public class RskTypeMigrationService extends BaseMigrationService {
                     dto.setRskApprovalsList(approvalGroupRel.getOrDefault(rskType.getType(), new ArrayList<>()));
                     dto.setRskTypeCaTypeRelList(caTypeRel.getOrDefault(rskType.getType(), new ArrayList<>()));
                     dto.setRskTypeRptTypeRelList(reportTypeRel.getOrDefault(rskType.getType(), new ArrayList<>()));
+                    dto.setRskTypePotAreaOfImpactList(areaOfImpactRel.getOrDefault(rskType.getType(), new ArrayList<>()));
                     customElementMigrationService.populateUiLayoutInMigrationDTO(
                             resultantMigrationDTO,
                             exportTracker,
@@ -161,7 +169,7 @@ public class RskTypeMigrationService extends BaseMigrationService {
 
     private Map<String, List<RskTypeRptTypeRel>> getReportTypeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                                                                      List<String> rskTypes, List<String> businessUnitList) {
-        List<RskTypeRptTypeRel> reportTypeRels = rskTypeDAO.getRskRelDataList(businessUnitList, rskTypes, "rsjType", RskTypeRptTypeRel.class);
+        List<RskTypeRptTypeRel> reportTypeRels = rskTypeDAO.getRskRelDataList(businessUnitList, rskTypes, "rskType", RskTypeRptTypeRel.class);
         rskProcessReportMigrationService.exportBatch(
                 resultantMigrationDTO,
                 exportTracker,
@@ -169,6 +177,18 @@ public class RskTypeMigrationService extends BaseMigrationService {
                 businessUnitList
         );
         return ListUtils.groupList(reportTypeRels, RskTypeRptTypeRel::getRskType);
+    }
+
+    private Map<String, List<RskTypePotAreaOfImpact>> getAreaOfImpactRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
+                                                                     List<String> rskTypes, List<String> businessUnitList) {
+        List<RskTypePotAreaOfImpact> areaOfImpactList = rskTypeDAO.getRskRelDataList(businessUnitList, rskTypes, "rskType", RskTypePotAreaOfImpact.class);
+        rskAreaOfImpactMigrationService.exportBatch(
+                resultantMigrationDTO,
+                exportTracker,
+                areaOfImpactList.stream().map(RskTypePotAreaOfImpact::getPotentialAreasOfImpactName).collect(Collectors.toSet()),
+                businessUnitList
+        );
+        return ListUtils.groupList(areaOfImpactList, RskTypePotAreaOfImpact::getRskType);
     }
 
     private void addTemplateNames(RskType rskType, Set<String> templateNames) {
@@ -205,6 +225,7 @@ public class RskTypeMigrationService extends BaseMigrationService {
             rskProcessReportMigrationService.importBatch(importTracker, migrationDTO);
             approvalGroupMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
             notificationTemplateMigrationService.importAllNotificationTemplates(migrationDTO, importTracker, importTracker.getConfiguration().getBusinessUnitList());
+            rskAreaOfImpactMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
         } catch (Exception ex) {
             importTracker.logDependencyException(recordType, ex);
         }
@@ -228,6 +249,7 @@ public class RskTypeMigrationService extends BaseMigrationService {
                 importApprovalGroupRels(importTracker, rskTypeMigrationDTO);
                 importReportTypeRels(importTracker, rskTypeMigrationDTO);
                 importCaTypeRels(importTracker, rskTypeMigrationDTO);
+                importRskPotAreaOfImpactRel(importTracker, rskTypeMigrationDTO);
                 importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, rskTypeMigrationDTO.getRskType().getType());
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                         resultantMigrationDTO,
@@ -355,6 +377,25 @@ public class RskTypeMigrationService extends BaseMigrationService {
                 }
             } catch (Exception ex) {
                 importTracker.logException(caTypeRelation, rel.getCaType(), ImportTracker.OPERATION_TYPE.INSERT, ex);
+            }
+        }
+    }
+
+    private void importRskPotAreaOfImpactRel(ImportTracker importTracker, RskTypeMigrationDTO rskTypeMigrationDTO) {
+        RskType rskType = rskTypeMigrationDTO.getRskType();
+        deleteRskTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), rskType.getType(), "rskType", RskTypePotAreaOfImpact.class, caTypePotAreaOfImpact, importTracker);
+        for (RskTypePotAreaOfImpact rel : rskTypeMigrationDTO.getRskTypePotAreaOfImpactList()) {
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getRskPotAreaOfImpactMap(), rel.getPotentialAreasOfImpactName())) {
+                    rel.setRskTypePotAreaOfImpactPk(0);
+                    rel.setBusinessUnit(rskType.getBusinessUnit());
+                    rskTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(caTypePotAreaOfImpact, rel.getPotentialAreasOfImpactName(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(caTypePotAreaOfImpact, rel.getPotentialAreasOfImpactName(), "PotAreasOfImpact");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(caTypePotAreaOfImpact, rel.getPotentialAreasOfImpactName(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }

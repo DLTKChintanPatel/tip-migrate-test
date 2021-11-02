@@ -1,4 +1,4 @@
-// LINT_TAG C9BA4F7DC2DB8DDB52AF3EB95118C754BF51E9BB9AB1EE6024C3F57B61C5C50D
+// LINT_TAG F331EE7362CA47681A352610CAC4EA5FA4B570DF9B267EA113123525FDE4C628
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -693,10 +693,11 @@ public class RiskManagementDAO extends BaseDAO {
         session.save(object);
     }
 
-    public List<RskAppr> getRskApprovalsList(Long rsksn) {
+    public List<RskAppr> getRskApprovalsList(Long rsksn, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "rsksn", rsksn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "revision"));
         return queryList(RskAppr.class, conditions, orderConditions);
@@ -743,6 +744,13 @@ public class RiskManagementDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new QueryCondition(ConditionType.EQ, "potAreaOfImpactName", potAreaOfImpactName));
         return querySingle(RskPotAreaOfImpact.class, conditions);
+    }
+
+    public List<RskPotAreaOfImpact> getPotentialAreasOfImpactList(List<String> potAreaOfImpactName, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.IN, "potAreaOfImpactName", potAreaOfImpactName));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(RskPotAreaOfImpact.class, conditions);
     }
 
     public List<RskTypeRptTypeRel> getRskTypeToRptTypeRelList(List<String> businessUnitList) {

@@ -1,4 +1,4 @@
-// LINT_TAG 58C9B30099070B15996115478A64E605586F5CCE2AACEAC2F68482BA2CA4FBFF
+// LINT_TAG 316543C0A2635A6949D33E2FB6001934E15179173DE5EEB5D4D4D8BC6287CEA8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -196,6 +196,7 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
     private Long useLifeLimitWarnAt;
     private List<SnCustomData> customDataSegments;
     private List<GUiElementsDTO> gUiElementsList;
+    private List<ItemMasterRelSegmentDTO> relSegmentList;
 
     public String getCustSerialNumber() {
         return custSerialNumber;
@@ -1318,5 +1319,13 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
 
     public void setgUiElementsList(List<GUiElementsDTO> gUiElementsList) {
         this.gUiElementsList = gUiElementsList;
+    }
+
+    public List<ItemMasterRelSegmentDTO> getRelSegmentList() {
+        return relSegmentList;
+    }
+
+    public void setRelSegmentList(List<ItemMasterRelSegmentDTO> relSegmentList) {
+        this.relSegmentList = relSegmentList;
     }
 }

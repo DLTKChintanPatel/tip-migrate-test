@@ -1,4 +1,4 @@
-// LINT_TAG 49E192AE55733AFEEAB188AFC1DDE2A8F8E4B8A32773C69CB6FC28405E44B718
+// LINT_TAG 63A3D6272F189D0993F330081920F2AE35793F0195FCE3A88817C6491316CB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1995,30 +1995,49 @@ public class ShopFloorDAO extends BaseDAO {
         return isSuccess;
 
     }
-    public List<SnSpecInstructions> getWorkinstructionList ( String operationCode, String partNumber, String partRevision, String workOrder, Long stepOrder, Long stepOrderSub, List<String> businessUnitList, String routeCode ) {
-        return getWorkinstructionList(operationCode, partNumber, partRevision, workOrder, stepOrder, stepOrderSub, businessUnitList, routeCode, null);
+    public List<SnSpecInstructions> getWorkinstructionList ( String operationCode, String partNumber, String partRevision,
+                                                             String workOrder, Long stepOrder, Long stepOrderSub,
+                                                             List<String> businessUnitList, String routeCode,
+                                                             String substPartNumber, String substPartRev, String substWorkOrder ) {
+        return getWorkinstructionList(operationCode, partNumber, partRevision, workOrder, stepOrder, stepOrderSub,
+                businessUnitList, routeCode, null, substPartNumber, substPartRev, substWorkOrder);
     }
 
-    public List<SnSpecInstructions> getWorkinstructionList ( String operationCode, String partNumber, String partRevision, String workOrder, Long stepOrder, Long stepOrderSub, List<String> businessUnitList, String routeCode, Long routeNumber) {
+    public List<SnSpecInstructions> getWorkinstructionList ( String operationCode, String partNumber, String partRevision,
+                                                             String workOrder, Long stepOrder, Long stepOrderSub,
+                                                             List<String> businessUnitList, String routeCode,
+                                                             Long routeNumber, String substPartNumber, String substPartRev,
+                                                             String substWorkOrder) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( SnSpecInstructions.class );
+
         List<String> partRevList = new ArrayList<>();
-            partRevList.add(!isNullorEmpty(partRevision) ? partRevision : "NULL");
-            partRevList.add("N/A");
+        if (!isNullorEmpty(partRevision)) {
+            partRevList.add(partRevision);
+        }
+        partRevList.add(substPartRev);
+
         List<String> woList = new ArrayList<>();
-            woList.add(!isNullorEmpty(workOrder) ? workOrder : "NULL");
-            if(isNullorEmpty(workOrder)) {
-                woList.add("N/A");
-            }
+        woList.add(!isNullorEmpty(workOrder) ? workOrder : substWorkOrder);
+
         List<String> pnList = new ArrayList<>();
-            pnList.add(!isNullorEmpty(partNumber) ? partNumber : "NULL");
-            pnList.add("N/A");
+        if (!isNullorEmpty(partNumber)) {
+            pnList.add(partNumber);
+        }
+        pnList.add(substPartNumber);
+
         cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
         cr.add( Restrictions.eq( "RStatus", "A" ) );
         cr.add( Restrictions.eq( "operationCode", operationCode ) );
-        cr.add( Restrictions.in( "partNumber", pnList ) );
-        cr.add( Restrictions.in( "partRevision", partRevList ) );
-        cr.add( Restrictions.in( "workOrder", woList ) );
+        cr.add(Restrictions.disjunction()
+                .add(Restrictions.in("partNumber", pnList))
+                .add(Restrictions.isNull("partNumber")));
+        cr.add(Restrictions.disjunction()
+                .add(Restrictions.in("partRevision", partRevList))
+                .add(Restrictions.isNull("partRevision")));
+        cr.add(Restrictions.disjunction()
+                .add(Restrictions.in("workOrder", woList))
+                .add(Restrictions.isNull("workOrder")));
         cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
         cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
         if(!isNullorEmpty(routeCode)) {

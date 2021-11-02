@@ -53,6 +53,9 @@
         <property name="traceReportConfig" type="clob">
             <column name="TRACE_REPORT_CONFIG" />
         </property>
+        <property name="intervalWarningTemplate" type="string">
+            <column length="100" name="INTERVAL_WARNING_TEMPLATE"/>
+        </property>
     </class>
 
   <database-object>

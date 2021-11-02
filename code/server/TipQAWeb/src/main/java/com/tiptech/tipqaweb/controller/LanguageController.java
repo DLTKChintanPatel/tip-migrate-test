@@ -1,4 +1,4 @@
-// LINT_TAG 8F5D4A3BD6C3660B0B4A27CCB74E7EA4247C8B21836F0B34E80AF94E070C41EF
+// LINT_TAG B7B2977F1F82A94AF027B6110CDFD203DB492DD7A5C462611EA251E97A3F40D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,20 +6,28 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetLanguagePreferanceRequestDTO;
 import com.tiptech.tipqaservices.dto.GetLanguagePreferanceResponseDTO;
 import com.tiptech.tipqaservices.dto.LanguageResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateLanguagePreferanceRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateLanguagePreferanceResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateLanguagePropertiesRequestDTO;
+import com.tiptech.tipqaservices.dto.getLanguageRequestDTO;
 import com.tiptech.tipqaservices.service.LanguageService;
+import com.tiptech.tipqaservices.service.UserInfo;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
+
+import javax.servlet.ServletContext;
+import java.io.IOException;
+import java.sql.SQLException;
 
 /**
  *
@@ -32,6 +40,12 @@ public class LanguageController {
 
     @Autowired
     private LanguageService langService;
+
+    @Autowired
+    private UserInfo userInfo;
+
+    @Autowired
+    private ServletContext context;
 
     //Get all languages from java.util.Locale
     @RequestMapping(value = "/getLanguages", method = RequestMethod.PUT)
@@ -120,5 +134,25 @@ public class LanguageController {
             response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
+    }
+
+    @RequestMapping(value = "/saveCustomLanguageProperties", method = RequestMethod.PUT)
+    public BaseDTO saveCustomLanguageProperties(@RequestBody UpdateLanguagePropertiesRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+        try {
+            langService.saveCustomLanguageProperties(context.getRealPath(""), req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getLanguagePropertiesOnly", method = RequestMethod.PUT)
+    public synchronized Object getLanguagePropertiesOnly(@RequestBody getLanguageRequestDTO languageDTO) throws IOException, SQLException {
+        if(!langService.isValidLanguage(languageDTO.getLanguage(), userInfo.getLoginId())){
+            languageDTO.setLanguage(null);
+        }
+        return LanguageService.getLanguagePropertiesOnly(context.getRealPath(""), languageDTO.getLanguage());
     }
 }
