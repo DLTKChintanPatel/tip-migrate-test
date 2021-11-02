@@ -1,4 +1,4 @@
-// LINT_TAG B4C4A2D216578BDD65FADEC43AB71B15F13D45644E15208F9EC9D726535BEA45
+// LINT_TAG EF533167D167EA3901EAC8FD515F720BFAC3F92A4E7EBDD4183984BEEA7020A9
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -39,7 +39,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             "canShowProprietary":  false,
             "businessUnit":        this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
             "attachmentGrp":       this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "attachmentGrpList":   null
         };
 
         this.specificAttachSettings = {
@@ -52,7 +53,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             "businessUnit":            this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
             "attachmentGrp":           this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0,
             "viewingDoc":              false,
-            "requirePagesForPdfFiles": true
+            "requirePagesForPdfFiles": true,
+            "attachmentGrpList":       null
         };
 
         this.auditTrailVisibleAttachmentSettings = {
@@ -112,6 +114,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
         $scope.$on('SAVE_ELEMENT_REL', function(event, arg) {
             self.saveUpdateElementsRelation();
+            self.setAttachmentGrps();
         });
 
         $scope.$on( 'tip:logout', () => {
@@ -212,10 +215,9 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
     setSpecificInstructionData() {
         this.visibleAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
-        this.visibleAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0;
-
         this.specificAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
-        this.specificAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0;
+
+        this.setAttachmentGrps();
         //set custom data
         if ((this.domain.workInstructions.specificInstructionsHeaderText && this.domain.workInstructions.specificInstructionsHeaderText != null) || this.domain.workInstructions.recordEdited) {
             if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
@@ -235,14 +237,13 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     this.domain.workInstructions.recordEdited = false;
                 }, 500);
             } else {
-                this.setCustomDataCaptureView();
                 setTimeout(() => {
                     $('.note-editable').attr('contenteditable', true);
                     $('.note-editable').on('drop', (event) => {
                         event.preventDefault();
                     });
                     $('#summernote').summernote('enable');
-                    $('#summernote').summernote('insertText', '');
+                    this.setCustomDataCaptureView();
                 }, 500);
             }
         } else {
@@ -1079,13 +1080,23 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
     }
 
     savespecificAttachments(group) {
-        this.specificAttachSettings.attachmentGrp = group;
+        if (this.specificAttachSettings.attachmentGrpList && this.specificAttachSettings.attachmentGrpList.length > 0) {
+            this.specificAttachSettings.attachmentGrp = 0;
+            if (this.specificAttachSettings.attachmentGrpList.findIndex(grp => grp == group) == -1) {
+                this.specificAttachSettings.attachmentGrpList.push(group);
+            }
+        }
         this.domain.workInstructions.specificInstructionsHeader.attachmentGrp = group;
         this.domain.workInstructions.recordEdited = true;
     }
 
     saveVisibleAttachments(group) {
-        this.visibleAttachSettings.attachmentGrp = group;
+        if (this.visibleAttachSettings.attachmentGrpList && this.visibleAttachSettings.attachmentGrpList.length > 0) {
+            this.visibleAttachSettings.attachmentGrp = 0;
+            if (this.visibleAttachSettings.attachmentGrpList.findIndex(grp => grp == group) == -1) {
+                this.visibleAttachSettings.attachmentGrpList.push(group);
+            }
+        }
         this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable = group;
         this.domain.workInstructions.recordEdited = true;
     }
@@ -1809,7 +1820,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         }
         this.assignUILayoutDataSources(this.customDataCaptureView);
         this.buildCustomDataElements(false);
-        //this.customDataCaptureView = this.domain.customDataCaptureView ? angular.copy(this.domain.customDataCaptureView) : [];
+        this.$timeout(()=> {
+        }, 10);
     }
 
     getTimeLapseEventListColumns(lang) {
@@ -1942,6 +1954,28 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         $('#summernote').summernote('editor.saveRange');
         $('#summernote').summernote('editor.restoreRange');
         $('#summernote').summernote('editor.focus');
+    }
+
+    setAttachmentGrps() {
+        if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk == 0 &&
+            this.domain.workInstructions.specificInstructionList && this.domain.workInstructions.specificInstructionList.length > 0) {
+            this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable = 0;
+            this.domain.workInstructions.specificInstructionsHeader.attachmentGrp = 0;
+            this.visibleAttachSettings.attachmentGrpList = this.domain.workInstructions.specificInstructionList.flatMap(inst =>
+                inst.attachmentGrpViewable ? inst.attachmentGrpViewable : []);
+            this.specificAttachSettings.attachmentGrpList = this.domain.workInstructions.specificInstructionList.flatMap(inst =>
+                inst.attachmentGrp ? inst.attachmentGrp : []);
+            this.domain.attachmentGrpList = angular.copy(this.specificAttachSettings.attachmentGrpList);
+            this.domain.visibleAttachmentGrpList = angular.copy(this.visibleAttachSettings.attachmentGrpList);
+        } else {
+            this.domain.attachmentGrpList = null;
+            this.domain.visibleAttachmentGrpList = null;
+            this.visibleAttachSettings.attachmentGrpList = null;
+            this.specificAttachSettings.attachmentGrpList = null;
+        }
+
+        this.visibleAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0;
+        this.specificAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0;
     }
 }
 

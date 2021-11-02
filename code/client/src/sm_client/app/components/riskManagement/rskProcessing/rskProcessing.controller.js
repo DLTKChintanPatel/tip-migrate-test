@@ -1,9 +1,10 @@
-// LINT_TAG E65A565297ABFFACFCC36505B8C86C114F9B22F43220433FA81DE653AD75BDEA
+// LINT_TAG C0D4D52A50308E1C04BDE710E484C78B82DDA55278B9472A8AF7362599A3B028
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import lodash from 'lodash';
 
 class RskProcessingController extends RiskManagementController {
     constructor(rskProcessingService, dataService, $state, riskManagementDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, rskTypeDomain, riskManagementService, notificationService) {
@@ -26,6 +27,7 @@ class RskProcessingController extends RiskManagementController {
             this.rskRecord = {};
             this.rskTypeDomain = rskTypeDomain;
             this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -69,6 +71,10 @@ class RskProcessingController extends RiskManagementController {
             this.saveData();
         });
 
+        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeRskProcessingFields();
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("RSKProcessingParentId", displayAdminPane);
@@ -77,6 +83,13 @@ class RskProcessingController extends RiskManagementController {
         if (this.domain.editAfterNavigation) {
             this.domain.editAfterNavigation = false;
             this.dataModified();
+        }
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "rskTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
         }
     }
 
@@ -705,6 +718,16 @@ class RskProcessingController extends RiskManagementController {
         if (this.isViewOnlyUIConfig()) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.rskTypeDomain) {
+            [ ...this.standardView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "rskTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 

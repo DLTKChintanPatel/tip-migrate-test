@@ -301,6 +301,17 @@ class DataService {
         return this.languageObject;
     }
 
+    updateLanguage(changes) {
+        let langProperties = this.languageObject[0];
+        if (changes && langProperties) {
+            changes.forEach(({ key, label }) => {
+                if (key && label) {
+                    langProperties[key] = label;
+                }
+            });
+        }
+    }
+
     testConversion(params) {
         return this.doPut('conversion/testConvertFile', params);
     }
@@ -1891,8 +1902,8 @@ class DataService {
         return this.doPut('ipMaintenance/saveIpCommonCriteria', params);
     }
 
-    getDescriptionListsData() {
-        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo');
+    getDescriptionListsData(params) {
+        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo', params);
     }
 
     createMultipleIpCriteriaFromCopyWiz(params) {
@@ -10895,6 +10906,14 @@ class DataService {
 
     reverseCmRecord(params) {
         return this.doPut('cm/reverseCmRecord', params);
+    }
+
+    getLanguagePropertiesOnly(params) {
+        return this.doPut('getLanguagePropertiesOnly', params);
+    }
+
+    saveCustomLanguageProperties(params) {
+        return this.doPut('saveCustomLanguageProperties', params);
     }
 
     getCmTypeToRptTypeRelList(params) {

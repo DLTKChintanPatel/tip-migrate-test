@@ -1,4 +1,4 @@
-// LINT_TAG 7538ADD3390188887DAE7D29F9FE98944C7D9A554333911B44E4A2B84A5BB956
+// LINT_TAG 3DE059946803396DD8EB853ED0C4F55D3BF9F82C6A3864E1F773B9BD9961D197
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -609,6 +609,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 "initWoOperationStepsList": this.initOpStepListGridData,
                 //skip adding a template
                 "skipSpecificRouting":      true,
+                "cloneInstructions":        true
             };
             params.workOrderRecord.workOrderRevision = -1;
             this.dataService.saveOrUpdateWorkOrderData(params)

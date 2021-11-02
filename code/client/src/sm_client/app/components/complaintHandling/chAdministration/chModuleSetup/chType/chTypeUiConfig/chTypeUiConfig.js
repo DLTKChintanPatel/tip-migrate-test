@@ -1,4 +1,4 @@
-// LINT_TAG 93A244ED3A40A570409CCB6D0BBCACB5E618E63C687252071EDB6C0A5FBA111E
+// LINT_TAG 8536269CC007C7A3D8AE01E3A9A763B8F1AF2199C61FF86C0B01E72F902AF8DD
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,17 +11,18 @@ import chTypeUiConfigCauseCorrectiveAction from './chTypeUiConfigCauseCorrective
 import chTypeUiConfigClosure from './chTypeUiConfigClosure/chTypeUiConfigClosure';
 import template from './chTypeUiConfig.html!text';
 import controller from '../chTypeState.controller';
+import languageOptions from "../../../../../common/languageOptions/languageOptions";
 
-let chTypeUiConfigComponent = function(){
+let chTypeUiConfigComponent = function() {
     return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-        scope: {},
-        bindToController: true
-	};
-}
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
+};
 
 let chTypeUiConfig = angular.module('chTypeUiConfig', [
     'ui.router',
@@ -30,9 +31,10 @@ let chTypeUiConfig = angular.module('chTypeUiConfig', [
     chTypeUiConfigEvaluation.name,
     chTypeUiConfigProductComplaint.name,
     chTypeUiConfigCauseCorrectiveAction.name,
-    chTypeUiConfigClosure.name
+    chTypeUiConfigClosure.name,
+    languageOptions.name
 ])
-.config(($stateProvider, $urlRouterProvider ) => {
+    .config(($stateProvider, $urlRouterProvider ) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
@@ -41,7 +43,7 @@ let chTypeUiConfig = angular.module('chTypeUiConfig', [
                 "url":      '/chtypeuiconfig',
                 "template": '<chtypeuiconfig></chtypeuiconfig>'
             });
-})
-.directive('chtypeuiconfig', chTypeUiConfigComponent);
+    })
+    .directive('chtypeuiconfig', chTypeUiConfigComponent);
 
 export default chTypeUiConfig;

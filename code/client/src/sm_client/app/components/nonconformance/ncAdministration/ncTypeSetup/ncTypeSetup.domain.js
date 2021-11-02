@@ -1,4 +1,4 @@
-// LINT_TAG 961730DC445AD1E60AAB1AF61B51701993DF1EDC30D51DE2214257682A82730A
+// LINT_TAG EACB3F9AEF0E3D5FB45DF372DD72403FB1A67C07F46327A2065BBB8E8BF788E1
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -25,6 +25,8 @@ class ncTypeSetupDomain {
         this.originalGridData = [];
         this.ncTypeListGridData = [];
         this.allAttachmentBarSettings = [];
+        this.localizationService = {};
+        this.saveDataWarningModalActive = false;
     }
 
     /**Call on new NC Type creation */

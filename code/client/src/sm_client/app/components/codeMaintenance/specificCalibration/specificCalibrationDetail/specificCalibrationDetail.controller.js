@@ -521,7 +521,10 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.levelList = [];
         this.inspectionLevelList = [];
         let deferred = this.$q.defer();
-        this.specificCalibrationDetailService.getDescriptionListsData().then( data =>{
+        let params = {
+            "appliesToModule":     "GT"
+        };
+        this.specificCalibrationDetailService.getDescriptionListsData(params).then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 angular.element( "#specificCalibrationDetailWarningModal" ).modal( "show" );

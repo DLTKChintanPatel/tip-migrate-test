@@ -1,4 +1,4 @@
-// LINT_TAG 20A92EF64334D97E259B7C1722F9E3AB3265D448106E31403A0AD57C15D5E7D9
+// LINT_TAG 933944F1F2D3647E26B2D85A45F71A81C14068B8BD28AAC783CEDB8CCAC786B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -23,6 +23,7 @@ import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindFor
 import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 import GridController from '../../grid/grid.controller';
 
@@ -52,6 +53,7 @@ class IpInspectIdentController extends IpInspectController {
         if (this.$state.previousState.name.includes("app.iptypeparams")) {
             this.isFromIpUiConfig = true;
             this.domain.setIsStateFromIpUIConfig( true );
+            this.setLanguageFromUiConfiguration();
         }
         this.activate();
 
@@ -104,8 +106,19 @@ class IpInspectIdentController extends IpInspectController {
             self.dataModified();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("ipInspectIdentParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "iptypeparamsdomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate () {
@@ -1079,6 +1092,17 @@ class IpInspectIdentController extends IpInspectController {
         ];
 
         this.viewlooker = this.criticalView;
+
+        if (this.isFromIpUiConfig && this.iptypeparamsdomain) {
+            [ ...this.criticalView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "iptypeparamsdomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     drilldownStartedBy () {
