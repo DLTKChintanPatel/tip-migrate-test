@@ -1,4 +1,4 @@
-// LINT_TAG CF629F7FCFE2DDF36323D9FA7B1BEF8B877714C0772379E5BB7C31823400C5E
+// LINT_TAG FD96CC4C415961CF88784FDD7D3EF72BCD40966FBBB474DBF9D27FF42264F70D
 'use strict';
 
 import $log from 'hlog';
@@ -235,7 +235,7 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
                                 "project":          self.domain.currentSelectedRecord.project,
                                 "loginid":          element.loginId,
                                 "origBusinessUnit": element.businessUnit,
-                                "businessUnit":     element.businessUnit
+                                "businessUnit":     self.userData.businessUnit
                             };
                             relationList.push(relationRecord);
                         }
@@ -253,6 +253,7 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
                 this.selectedRelation.firstname = selectedRows[0].firstName;
                 this.selectedRelation.lastname = selectedRows[0].lastName;
                 this.selectedRelation.origBusinessUnit = selectedRows[0].businessUnit;
+                this.selectedRelation.businessUnit = this.userData.businessUnit; 
                 this.domain.relationDataEdited = true;
             }
         }

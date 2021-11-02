@@ -1,4 +1,4 @@
-// LINT_TAG B9F3FABBED1BD8C6AB7777AB64169F296404DD700E353DCBE91CD267F8783674
+// LINT_TAG 484A417CD9BCC8F99A99D51D3141D0C8C8F432F0202997DFAC3B939DC7C0F8E2
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -343,21 +343,26 @@ class EventsPartNumbers extends EventsController {
     }
 
     saveEventPartNumberRel () {
-        let params = {
-            "eventType":              this.eventRecord.eventType,
-            "businessUnit":           this.eventRecord.businessUnit,
-            "eventPartNumberRelList": this.allEventPartNumberRelList
-        };
-        this.dataService.saveUpdateEventPartNumberRel(params).then(result => result.data).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                data.eventPartNumberRelList = data.eventPartNumberRelList ? data.eventPartNumberRelList : [];
-                this.allEventPartNumberRelList.splice(0, this.allEventPartNumberRelList.length, ...data.eventPartNumberRelList);
-                this.applyRStatusFilter();
-                this.isDataModified = false;
-                this.domain.recordEdited = false;
-                this.domain.saveDataDisable = true;
+        this.saveData(this.domain.currentSelectedRecord).then(success => {
+            if (success) {
+                let params = {
+                    "eventType":              this.eventRecord.eventType,
+                    "businessUnit":           this.eventRecord.businessUnit,
+                    "eventPartNumberRelList": this.allEventPartNumberRelList
+                };
+                this.dataService.saveUpdateEventPartNumberRel(params).then(result => result.data).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        data.eventPartNumberRelList = data.eventPartNumberRelList ? data.eventPartNumberRelList : [];
+                        this.allEventPartNumberRelList.splice(0, this.allEventPartNumberRelList.length, ...data.eventPartNumberRelList);
+                        this.applyRStatusFilter();
+                        this.isDataModified = false;
+                        this.domain.recordEdited = false;
+                        this.domain.saveDataDisable = true;
+                        this.loadDataOnScreen();
+                    }
+                });
             }
         });
     }

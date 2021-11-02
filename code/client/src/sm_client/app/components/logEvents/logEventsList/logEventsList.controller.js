@@ -1,4 +1,4 @@
-// LINT_TAG 87BFB7AB65FCF5E0CDB65D902C935F72DCA7B0F170BECEB2565E4CF137FEEC79
+// LINT_TAG 12E9D08C9286E19040A43405C272538AC575FF639D4FB2775F0F6000F25EFB47
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -6,14 +6,14 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 
 class LogEventsListController extends LogEventsController {
-    constructor(logEventsListService, dataService, $state, logEventsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
-        super(logEventsListService, dataService, $state, logEventsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile);
+    constructor(logEventsListService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
+        super(logEventsListService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain);
         this.scope = $scope;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.logEventsListService = logEventsListService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.domain = logEventsDomain;
+        this.domain = logeventsdomain;
 
         this.isFilteredOrSorted = false;
 
@@ -34,33 +34,6 @@ class LogEventsListController extends LogEventsController {
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.changeSelectedRow();
         } );
-        $scope.$on('RELOAD_EVENT_HISTORY', (event, arg) => {
-            this.loadLogEventSummaries();
-        });
-    }
-
-    loadLogEventSummaries () {
-        let params = {
-            "partNumber":    this.domain.queryData.partNumber,
-            "serialNumber":  this.domain.queryData.serialNumber,
-            "workOrder":     this.domain.queryData.workOrder,
-            "eventType":     this.domain.queryData.eventType,
-            "segment":       this.domain.queryData.segment,
-            "segmentResult": this.domain.queryData.segmentResult,
-            "rStatus":       this.domain.active == true ? "A" : "I",
-            "businessUnit":  this.userData.businessUnit
-        };
-        return this.dataService.getLogEventSummaryList(params).then(result => result.data).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.originalGridData = data.data.logEventList;
-                this.domain.currentRecordIndex = null;
-                this.domain.currentSelectedRecord = null;
-                this.scope.$emit('UPDATE_INTERVAL_CONTROL_GRID');
-                getGridInstance(this.gridListContainer).refresh();
-            }
-        });
     }
 
     getListGridConfigs (self) {
