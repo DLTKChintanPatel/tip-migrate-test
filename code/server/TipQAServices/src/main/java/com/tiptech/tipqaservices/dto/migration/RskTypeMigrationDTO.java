@@ -1,9 +1,10 @@
-// LINT_TAG DB2E781ADCD8C523D60371E58B83829CA5E43D74CD12AF7BC697CD0ACAC2F753
+// LINT_TAG 19A7FE2A5E3F61C14F240C68599036F2F606B689DDCF86A91139E9E60A87B2EE
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 
 import java.util.List;
@@ -13,6 +14,7 @@ public class RskTypeMigrationDTO extends BaseUiLayoutMigrationDTO {
     private List<RskApprovals> rskApprovalsList;
     private List<RskTypeCaTypeRel> rskTypeCaTypeRelList;
     private List<RskTypeRptTypeRel> rskTypeRptTypeRelList;
+    private List<RskTypePotAreaOfImpact> rskTypePotAreaOfImpactList;
     private String commentsMtsnText;
 
     public RskType getRskType() {
@@ -53,5 +55,13 @@ public class RskTypeMigrationDTO extends BaseUiLayoutMigrationDTO {
 
     public void setCommentsMtsnText(String commentsMtsnText) {
         this.commentsMtsnText = commentsMtsnText;
+    }
+
+    public List<RskTypePotAreaOfImpact> getRskTypePotAreaOfImpactList() {
+        return rskTypePotAreaOfImpactList;
+    }
+
+    public void setRskTypePotAreaOfImpactList(List<RskTypePotAreaOfImpact> rskTypePotAreaOfImpactList) {
+        this.rskTypePotAreaOfImpactList = rskTypePotAreaOfImpactList;
     }
 }

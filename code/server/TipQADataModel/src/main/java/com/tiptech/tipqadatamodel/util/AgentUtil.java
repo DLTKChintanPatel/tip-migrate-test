@@ -161,5 +161,11 @@ public class AgentUtil {
         interfaceAgentInterruptMap.remove(agentKey);
     }
 
+    public static boolean isAgentUsingRestService(String mrpType, String mrpVersion) {
+        return mrpType.equals(EnumTypes.MRP_TYPE.SAP.getValue()) ;
+               // (mrpType.equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && mrpVersion.startsWith("V8"));
+    }
+
+
 
 }
