@@ -1,4 +1,4 @@
-// LINT_TAG 95D8508E0D135E0F2B736BF44A2B354D39836C4A2DAC31F39E666EF654C7FF73
+// LINT_TAG DEE0F1878ED9B84AC1B1A26A19B3874381CB26E15FFB37E5A5D1120FA83E144C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2151,7 +2151,7 @@ public class CommonCodeMaintService {
 
     public FactoryCodeUpdateResponseDTO updateSaveFactoryCode(FactoryCodeUpdateRequestDTO request) throws Exception {
         FactoryCodeUpdateResponseDTO response = new FactoryCodeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GFactoryCode factoryCode = factoryDAO.getFactory(request.getFactoryRecord().getFactoryCode(), businessUnits);
         if(factoryCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_FACTORY_CODE");
@@ -2168,7 +2168,7 @@ public class CommonCodeMaintService {
 
     public CommCodeUpdateResponseDTO updateSaveCommodityCode(CommCodeUpdateRequestDTO request) throws Exception {
         CommCodeUpdateResponseDTO response = new CommCodeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GCommCode commCode = gCommCodeDAO.getCommodityCode(request.getCommRecord().getCommRefNum(), businessUnits);
         if(commCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_COMM_CODE");
@@ -2372,7 +2372,7 @@ public class CommonCodeMaintService {
     public ActionCodeUpdateResponseDTO updateSaveActionCode(ActionCodeUpdateRequestDTO request) throws Exception {
         ActionCodeUpdateResponseDTO response = new ActionCodeUpdateResponseDTO();
         if(!isNullorEmpty(request.getActionCode().getActionCode()) && !request.getActionCode().getActionCode().trim().isEmpty()) {
-            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
             ActionCodeListRequestDTO listRequest = new ActionCodeListRequestDTO();
             listRequest.setBusinessUnit(request.getActionCode().getBusinessUnit());
             listRequest.setActionCode(request.getActionCode().getActionCode());
@@ -2417,7 +2417,7 @@ public class CommonCodeMaintService {
     public FindingCodeUpdateResponseDTO updateSaveFindingCode(FindingCodeUpdateRequestDTO request) throws Exception {
         FindingCodeUpdateResponseDTO response = new FindingCodeUpdateResponseDTO();
         if(!isNullorEmpty(request.getFindingCode().getFindingCode()) && !request.getFindingCode().getFindingCode().trim().isEmpty()) {
-            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
             FindingCodeListRequestDTO listRequest = new FindingCodeListRequestDTO();
             listRequest.setBusinessUnit(request.getFindingCode().getBusinessUnit());
             listRequest.setFindingCode(request.getFindingCode().getFindingCode());
@@ -7370,7 +7370,7 @@ public class CommonCodeMaintService {
 
     public GCategorySaveUpdateResponseDTO saveUpdateGCategory(GCategorySaveUpdateRequestDTO request) {
         GCategorySaveUpdateResponseDTO response = new GCategorySaveUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GCategory gCategory = null;
         if (request.getgCategory().getGCategoryPk() == 0) {
             gCategory = gCategoryDAO.getGCategoryByCategory(request.getgCategory().getCategory(), businessUnitList);

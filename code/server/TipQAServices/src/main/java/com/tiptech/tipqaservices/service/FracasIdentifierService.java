@@ -1,4 +1,4 @@
-// LINT_TAG C7EB4390A0B6461DCD5647AADE89B9A13FCE5A16C5E3E65465CEE654DE399F55
+// LINT_TAG EC43935CC37DA0E951C20D23611A9858428701F8A0C37D2CF978347C6DE44B2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -17,7 +15,6 @@ import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierRequestDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierResponseDTO;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
@@ -38,9 +35,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Scope("singleton")
 public class FracasIdentifierService {
     final static Logger logger = LogManager.getLogger(FracasIdentifierService.class);
-    
-    @Autowired
-    private BusinessUnitDAO businessUnitDao;
     
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -94,26 +88,7 @@ public class FracasIdentifierService {
         GFracasIdentifier ident = null;
         if(req.getgFracasIdentifierPk() == null || req.getgFracasIdentifierPk() == 0) {
             // check if already exists
-            List<String> buList = new ArrayList<>();
-            GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnitWithSession(req.getBusinessUnit(), session);
-            if(StringUtils.isNotEmpty(gBusinessUnit.getParentBu())) {
-                String pbu = gBusinessUnit.getParentBu();
-               
-                if(pbu.equals(gBusinessUnit.getBusinessUnit())) {
-                    // master
-                    buList.add(pbu);
-                    List<GBusinessUnit> list = businessUnitDao.getGBusinessUnitChildren(session, pbu);
-                    for(GBusinessUnit item : list) {
-                        buList.add(item.getBusinessUnit());
-                    }
-                    
-                } else {
-                    buList.add(req.getBusinessUnit());
-                    buList.add(pbu);
-                }
-            } else {
-                buList.add(gBusinessUnit.getBusinessUnit());
-            }
+            List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             GFracasIdentifier existing =  fracasIdentifierDAO.getFracasIdentifier(session, req.getFracasIdentifier(), buList);
             if(existing != null) {
                 response.setMessage("DUPLICATE_FRACAS_IDENTIFIER");
