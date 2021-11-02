@@ -1,4 +1,4 @@
-// LINT_TAG F004CB3282CB5C9635CB31B8F433EBCB66B4568901163E7D96267AD2649668CF
+// LINT_TAG 20FFF8FB1AD229116206EC595F09FD25D120C87C8CB2597AB80E26F2DE5E46D6
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -9,6 +9,7 @@ import CorrectiveActionController from '../correctiveAction.controller';
 import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
 import { openCaSupplierRecoveryPopUp } from '../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class caCauseCorrectiveActionController extends CorrectiveActionController {
     constructor ( caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -66,6 +67,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
+
+            this.setLanguageFromUiConfiguration();
         }
 
         let self = this;
@@ -112,6 +115,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             }
         } );
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.activate();
 
         this.stdTextElement = {
@@ -126,6 +133,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
         if ($stateParams.caTaskPlanSaved) {
             this.saveData();
+        }
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "caTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
         }
     }
 
@@ -951,6 +965,25 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             },
 
         ];
+
+        if (this.isFromCaUIConfig && this.caTypeDomain) {
+            [ ...this.generalView,
+                ...this.subTierSupplierView,
+                ...this.firstPassYieldView,
+                ...this.causeDescriptionView,
+                ...this.correctiveActionDescView,
+                ...this.preventiveActionDescView,
+                ...this.rootCauseView,
+                ...this.humanFactorView,
+                ...this.permanentView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "caTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     drilldownRevisedBy () {
@@ -1336,7 +1369,12 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     } );
             }
         } else {
-            this.caLineItem.correctiveActionDescription = '';
+            if (this.caLineItem.detailTaskPlanReq === 'T' ) {
+                this.caLineItem.correctiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+                this.caLineItem.isCaTextRevised = 'T';
+            } else {
+                this.caLineItem.correctiveActionDescription = '';
+            }
         }
 
         let preventMemoReqDto = {
@@ -1361,7 +1399,12 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     } );
             }
         } else {
-            this.caLineItem.preventiveActionDescription = '';
+            if (this.caLineItem.detailTaskPlanReq === 'T' ) {
+                this.caLineItem.preventiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+                this.caLineItem.isPreventTextRevised = 'T';
+            } else {
+                this.caLineItem.preventiveActionDescription = '';
+            }
         }
     }
 
@@ -1422,7 +1465,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.caLineItem.detailTaskPlanReq === 'T') {
             if (confirm) {
                 this.dataModified();
-                this.activateTaskPlanning();
+                this.activateTaskPlanning(true);
             } else {
                 let warningMessage = this.vari[0].CA_TASK_PLAN_WARNING;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -1444,6 +1487,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                             this.enableDisableFields();
                             this.caLineItem.correctiveActionDescription = '';
                             this.caLineItem.preventiveActionDescription = '';
+                            this.caLineItem.isCaTextRevised = 'T';
+                            this.caLineItem.isPreventTextRevised = 'T';
+                            this.correctiveActionAttachSettings.isViewOnly = false;
+                            this.preventiveActionAttachSettings.isViewOnly = false;
                             this.deleteTaskplanData = true;
                         } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                             this.caLineItem.detailTaskPlanReq = "T";
@@ -1453,17 +1500,25 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
     }
 
-    activateTaskPlanning () {
+    activateTaskPlanning (detailTaskPlanReqChanged) {
         //Code to enable/disable corrective/preventive action description based on task planning will go here when we have requirements
         if ( this.caLineItem.detailTaskPlanReq === 'T' ) {
             this.caLineItem.correctCode = "";
             this.caLineItem.correctCodeDescription = "";
-            this.caLineItem.correctiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
-            this.caLineItem.preventiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
-            this.caLineItem.isCaTextRevised = 'T';
-            this.caLineItem.isPreventTextRevised = 'T';
+            if (detailTaskPlanReqChanged) {
+                this.caLineItem.correctiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+                this.caLineItem.isCaTextRevised = 'T';
+            }
+            if (detailTaskPlanReqChanged) {
+                this.caLineItem.preventiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+                this.caLineItem.isPreventTextRevised = 'T';
+            }
             this.correctiveActionAttachSettings.attachmentGrp = null;
             this.preventiveActionAttachSettings.attachmentGrp = null;
+            this.caLineItem.attachGrpCa = null;
+            this.caLineItem.attachGrpPa = null;
+            this.correctiveActionAttachSettings.isViewOnly = true;
+            this.preventiveActionAttachSettings.isViewOnly = true;
             this.lookUpUIElementById["correctiveActionDescription"].isReadOnly = true;
             this.lookUpUIElementById["preventiveActionDescription"].isReadOnly = true;
         //     this.lookUpUIElementById.correctCode.isReadOnly = true;

@@ -1,9 +1,9 @@
-// LINT_TAG 900D73E126D9D39699A0BD27964B525AC84B90C413601E7D711307A3F9D6EE7C
+// LINT_TAG 840BAEDACDB349D7394417E3E7399C14DDD387F50B615ED9BAC356933978D92A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import NonconformanceController from '../nonconformance.controller';
-import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, gridGetSelectedRowsDataAll, updateGridColumns } from '../../grid/grid.controller';
 import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransferObject/NonconformanceGetRequestDto';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto';
 import NcDispositionManagerSaveRequestDto from '../../../common/dataservice/dataTransferObject/ncDispositionManagerSaveRequestDto';
@@ -51,6 +51,7 @@ class ncDispositionController extends NonconformanceController {
             this.nctypesetupdomain = nctypesetupdomain;
             this.domain.setNcType( this.nctypesetupdomain.ncType );
             this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
+            this.setLanguageFromUiConfiguration();
         }
         this.defaultContacts = [];
         this.traceGridData = [];
@@ -189,6 +190,10 @@ class ncDispositionController extends NonconformanceController {
             }
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         if ($stateParams.reverse) {
             this.handleReverse();
         }
@@ -196,6 +201,15 @@ class ncDispositionController extends NonconformanceController {
         this.saveParentDispositionData();
         this.forceNavigate = false;
         this.finishedLoadingDefDispDesc = true;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "nctypesetupdomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+
+        updateGridColumns(this.serialAssignGridContainer, this.ncDispositionService.getSerialAssignGridColumns(this.vari[0]), this.timeout);
     }
 
     updateProcessEnabled () {
@@ -519,6 +533,9 @@ class ncDispositionController extends NonconformanceController {
                 "disabled": true
             };
             this.sortableOptionsPopupView = {
+                "disabled": true
+            };
+            this.sortableOptionsChildView = {
                 "disabled": true
             };
         }
@@ -1052,6 +1069,20 @@ class ncDispositionController extends NonconformanceController {
 
             },
         ];
+
+        if (this.isFromNcUIConfig && this.nctypesetupdomain) {
+            [ ...this.generalView,
+                ...this.subAssyView,
+                ...this.standardView,
+                ...this.childView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "nctypesetupdomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadNCDispositionData () {
@@ -1252,7 +1283,7 @@ class ncDispositionController extends NonconformanceController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
         super.activateTypeCodeSetup( combinedArrayOfAllSection );
     }
 
@@ -2176,20 +2207,21 @@ class ncDispositionController extends NonconformanceController {
                             this.ncData.serialMaster = [];
                             // this.ncData.ncRecord = this.ncRecord;
                             let newNcRecord = {
-                                "ncsn":           0,
-                                "ncnumber":       '',
-                                "ncType":         this.ncType.childDocType,
-                                "ncFailChain":    this.ncRecord.ncFailChain,
-                                "ncFailChainLvl": this.ncRecord.ncFailChainLvl,
-                                "ncFactoryCode":  this.ncRecord.ncFactoryCode,
-                                "ncLocation":     this.ncRecord.ncLocation,
-                                "ncProgramcode":  this.ncRecord.ncProgramcode,
-                                "customerNumber": this.ncRecord.customerNumber,
-                                "ncProject":      this.ncRecord.ncProject,
-                                "ncContract":     this.ncRecord.ncContract,
-                                "ncPriority":     this.ncRecord.ncPriority,
-                                "modLinkFrom":    'NC',
-                                "modLinkSn":      this.ncRecord.ncsn
+                                "ncsn":                 0,
+                                "ncnumber":             '',
+                                "ncType":               this.ncType.childDocType,
+                                "ncFailChain":          this.ncRecord.ncFailChain,
+                                "ncFailChainLvl":       this.ncRecord.ncFailChainLvl,
+                                "ncFactoryCode":        this.ncRecord.ncFactoryCode,
+                                "ncLocation":           this.ncRecord.ncLocation,
+                                "ncProgramcode":        this.ncRecord.ncProgramcode,
+                                "customerNumber":       this.ncRecord.customerNumber,
+                                "ncProject":            this.ncRecord.ncProject,
+                                "ncContract":           this.ncRecord.ncContract,
+                                "ncPriority":           this.ncRecord.ncPriority,
+                                "modLinkFrom":          'NC',
+                                "modLinkSn":            this.ncRecord.ncsn,
+                                "originatingWorkOrder": this.ncRecord.workOrder
                             };
                             this.ncData.ncRecord = newNcRecord;
                             if (this.ncLineItem.dispPn) {
@@ -2344,20 +2376,21 @@ class ncDispositionController extends NonconformanceController {
                 this.ncData.ncNumber = ncType.typeCode + "-NEW";
                 this.ncData.ncStatus = "NEW";
                 let newNcRecord = {
-                    "ncsn":           0,
-                    "ncnumber":       ncType.typeCode + "-NEW",
-                    "ncFailChain":    this.ncRecord.ncFailChain,
-                    "ncFailChainLvl": this.ncRecord.ncFailChainLvl,
-                    "ncFactoryCode":  this.ncRecord.ncFactoryCode,
-                    "ncLocation":     this.ncRecord.ncLocation,
-                    "ncProgramcode":  this.ncRecord.ncProgramcode,
-                    "customerNumber": this.ncRecord.customerNumber,
-                    "ncProject":      this.ncRecord.ncProject,
-                    "ncContract":     this.ncRecord.ncContract,
-                    "ncPriority":     this.ncRecord.ncPriority,
-                    "ncType":         ncType.typeCode,
-                    "modLinkFrom":    'NC',
-                    "modLinkSn":      this.ncRecord.ncsn
+                    "ncsn":                 0,
+                    "ncnumber":             ncType.typeCode + "-NEW",
+                    "ncFailChain":          this.ncRecord.ncFailChain,
+                    "ncFailChainLvl":       this.ncRecord.ncFailChainLvl,
+                    "ncFactoryCode":        this.ncRecord.ncFactoryCode,
+                    "ncLocation":           this.ncRecord.ncLocation,
+                    "ncProgramcode":        this.ncRecord.ncProgramcode,
+                    "customerNumber":       this.ncRecord.customerNumber,
+                    "ncProject":            this.ncRecord.ncProject,
+                    "ncContract":           this.ncRecord.ncContract,
+                    "ncPriority":           this.ncRecord.ncPriority,
+                    "ncType":               ncType.typeCode,
+                    "modLinkFrom":          'NC',
+                    "modLinkSn":            this.ncRecord.ncsn,
+                    "originatingWorkOrder": this.ncRecord.workOrder
                 };
                 this.ncData.ncRecord = newNcRecord;
                 if (this.ncLineItem.dispPn) {

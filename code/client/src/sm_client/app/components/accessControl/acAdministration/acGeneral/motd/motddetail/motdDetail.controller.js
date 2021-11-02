@@ -1,4 +1,4 @@
-// LINT_TAG 6839556372E36ACCFC72A3A235BD6AD91DBD3603D140AEE1EB2AB3279749A415
+// LINT_TAG 7FAA091FD401631316A2B6BC455A4C05FBEB090D2C6D004E040BFD0A820603C1
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -205,7 +205,7 @@ class MotdDetailController extends MotdController {
             }
             record.expireDate = this.frmtDateToDate(record.expireDate);
             this.record = angular.copy(record);
-            this.record.isScreenReadOnly = this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly;
+            this.record.isScreenReadOnly = this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly || this.isDisabled();
             this.loadMotdMemo(this.record.motdMtsn);
             this.recordIsReadOnly = (this.record.appliesToGt == "T" || this.record.appliesToGt == true) && !this.appliesToModuleProperties.GT.enabled;
             this.gtDataSource.appliesToGt = this.record.appliesToGt == "T" || this.record.appliesToGt == true;
@@ -265,7 +265,7 @@ class MotdDetailController extends MotdController {
 
     initializeAttachmentBar() {
         this.motdAttachmentSettings = {
-            "isViewOnly":          this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly || this.recordIsReadOnly,
+            "isViewOnly":          this.record.isScreenReadOnly || this.recordIsReadOnly,
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -454,7 +454,7 @@ class MotdDetailController extends MotdController {
         editorConfig.bindingOptions = {
             "value":    'vm.record.motdCommentText',
             "readOnly": 'vm.record.isScreenReadOnly || vm.recordIsReadOnly',
-            "disabled": 'false'
+            "disabled": 'vm.record.isScreenReadOnly'
         };
         return editorConfig;
     }
@@ -476,12 +476,25 @@ class MotdDetailController extends MotdController {
 
     uncheckAll() {
         lodash.forEach(this.appliesToModuleProperties, (property) => {
-            lodash.set(this.record, property.propertyName, false);
+            if (property.enabled) {
+                lodash.set(this.record, property.propertyName, false);
+            }
         });
         this.appliesToValueChanged("GT");
         this.domain.hideCheckAllBtn = false;
         this.valueChanged();
         //this.record.appliesToSpr = false;
+    }
+
+    isDisabled() {
+        let result = false;
+        lodash.forEach (this.appliesToModuleProperties, (property) => {
+            if (!property.enabled  && this.record && this.record[property.propertyName]) {
+                result = true;
+                return;
+            }
+        });
+        return result;
     }
 }
 

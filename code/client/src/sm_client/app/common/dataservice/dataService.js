@@ -1,4 +1,4 @@
-// LINT_TAG DA415A01A1459DCFF8670DAFF94EC2B03F60D15BFFE64C005A8257083594C64B
+// LINT_TAG 82EB445CFCC52902A12133D5542614589D6BE7F5E0C97A5CB2E413DF8478D8DD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -299,6 +299,17 @@ class DataService {
 
     returnLanguage() {
         return this.languageObject;
+    }
+
+    updateLanguage(changes) {
+        let langProperties = this.languageObject[0];
+        if (changes && langProperties) {
+            changes.forEach(({ key, label }) => {
+                if (key && label) {
+                    langProperties[key] = label;
+                }
+            });
+        }
     }
 
     testConversion(params) {
@@ -1891,8 +1902,8 @@ class DataService {
         return this.doPut('ipMaintenance/saveIpCommonCriteria', params);
     }
 
-    getDescriptionListsData() {
-        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo');
+    getDescriptionListsData(params) {
+        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo', params);
     }
 
     createMultipleIpCriteriaFromCopyWiz(params) {
@@ -5540,7 +5551,7 @@ class DataService {
     }
 
     getEventAuditAtRevision (params) {
-        return this.doPut('cm/getEventAuditAtRevsion', params);
+        return this.doPut('cm/getEventAuditAtRevision', params);
     }
 
     saveUpdateEvent (params) {
@@ -10897,6 +10908,14 @@ class DataService {
         return this.doPut('cm/reverseCmRecord', params);
     }
 
+    getLanguagePropertiesOnly(params) {
+        return this.doPut('getLanguagePropertiesOnly', params);
+    }
+
+    saveCustomLanguageProperties(params) {
+        return this.doPut('saveCustomLanguageProperties', params);
+    }
+
     getCmTypeToRptTypeRelList(params) {
         return this.doPut('cm/getCmTypeToRptTypeRelList', params);
     }
@@ -10907,6 +10926,22 @@ class DataService {
 
     getCmChangeInfoForReport(params) {
         return this.doPut('cm/getChangeInfoForReport', params);
+    }
+
+    saveRskApprovalList(params) {
+        return this.doPut("rsk/saveRskApprovalList", params);
+    }
+
+    updateRskApprovalCommentsAndAttach(params) {
+        return this.doPut('rsk/updateRskApprovalCommentsAndAttach', params);
+    }
+
+    reverseRskRecord(params) {
+        return this.doPut('rsk/reverseRskRecord', params);
+    }
+
+    saveRskEscalationData(params) {
+        return this.doPut('rsk/saveRskEscalationData', params);
     }
 
     static factory($q, $http, restService) {

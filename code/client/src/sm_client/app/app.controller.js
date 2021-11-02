@@ -2627,7 +2627,7 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('RIfrmRIInspect2'),
+                                        "isVisible":  this.userCanViewPage('RIfrmRIInspect2') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.SOURCE_INSPECTION,
                                         "url":        "app.sourceinspection.sourcelist",
                                         "parentName": "app.sourceinspection",
@@ -2654,7 +2654,7 @@ class AppController extends ComponentController {
                     "ul":       [ {
                         "li": [
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmLocationField2'),
+                                "isVisible":  this.userCanViewPage('RIfrmLocationField2') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                 "name":       lang.MAINTAIN_LOCATION_BY_INSPECTION,
                                 "url":        "app.rimaintainlocbyinspection.rimaintainlocbyinspectionquery",
                                 "parentName": "app.rimaintainlocbyinspection",
@@ -2668,7 +2668,7 @@ class AppController extends ComponentController {
                                 "accessType": (this.userData.menuAccessMap.RIfrmRiPoLineItem2 ? this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType : "N")
                             },
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmRIInspect2'),
+                                "isVisible":  this.userCanViewPage('RIfrmRIInspect2') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                 "name":       lang.RECEIVING_INSPECTION,
                                 "url":        "app.receivinginspection.receivinginspectionlist",
                                 "parentName": "app.receivinginspection",
@@ -2687,28 +2687,28 @@ class AppController extends ComponentController {
                         "name": lang.PRIORITY_LIST,
                         "li":   [
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmPriorityReceiver23'),
+                                "isVisible":  this.userCanViewPage('RIfrmPriorityReceiver23') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                 "name":       lang.BY_INSPECTION,
                                 "url":        "app.riprioritybyinspection.riprioritybyinspectionquery",
                                 "parentName": "app.riprioritybyinspection",
                                 "accessType": this.userData && this.userData.menuAccessMap.RIfrmPriorityReceiver23 ? this.userData.menuAccessMap.RIfrmPriorityReceiver23.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmRiPriorityPart23'),
+                                "isVisible":  this.userCanViewPage('RIfrmRiPriorityPart23') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                 "name":       lang.BY_PART_NUMBER,
                                 "url":        "app.riprioritybypartnumber.riprioritybypartnumberquery",
                                 "parentName": "app.riprioritybypartnumber",
                                 "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiPriorityPart23 ? this.userData.menuAccessMap.RIfrmRiPriorityPart23.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmRiPriorityPo23'),
+                                "isVisible":  this.userCanViewPage('RIfrmRiPriorityPo23') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                 "name":       lang.BY_PO_LINE_NUMBER,
                                 "url":        "app.riprioritybypolinenumber.riprioritybypolinenumberquery",
                                 "parentName": "app.riprioritybypolinenumber",
                                 "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiPriorityPo23 ? this.userData.menuAccessMap.RIfrmRiPriorityPo23.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmRiPriorityProject23'),
+                                "isVisible":  this.userCanViewPage('RIfrmRiPriorityProject23') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                 "name":       lang.BY_PROJECT,
                                 "url":        "app.riprioritybyproject.riprioritybyprojectquery",
                                 "parentName": "app.riprioritybyproject",
@@ -2731,14 +2731,14 @@ class AppController extends ComponentController {
                                     "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiFirstArticleRpt36 ? this.userData.menuAccessMap.RIfrmRiFirstArticleRpt36.accessType : "N"
                                 },
                                 {
-                                    "isVisible":  this.userCanViewPage('RIfrmRiWarning36'),
+                                    "isVisible":  this.userCanViewPage('RIfrmRiWarning36') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                     "name":       lang.RI_WARNING,
                                     "url":        "app.riwarning.riwarningschedule",
                                     "parentName": "app.riwarning",
                                     "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiWarning36 ? this.userData.menuAccessMap.RIfrmRiWarning36.accessType : "N"
                                 },
                                 {
-                                    "isVisible":  this.userCanViewPage('RIfrmRiLotCertificationLetterRpt36'),
+                                    "isVisible":  this.userCanViewPage('RIfrmRiLotCertificationLetterRpt36') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                     "name":       lang.LOT_CERTIFICATION_LETTER,
                                     "url":        "app.rilotcertificationletter",
                                     "parentName": "app.rilotcertificationletter",

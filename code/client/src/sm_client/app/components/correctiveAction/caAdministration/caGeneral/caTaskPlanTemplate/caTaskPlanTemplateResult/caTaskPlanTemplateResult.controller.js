@@ -1,5 +1,5 @@
 
-// LINT_TAG 38B1042F2DED01155886740EF748F6E5BFB50B33561B590B81FB0DE9399D1025
+// LINT_TAG AE10E6D1129F23EC426CD85FDB4E382A08C6CCE6EAC1A70B863678D2BB284349
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -36,7 +36,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         if (this.domain.taskPlanTemplateNameData && this.domain.taskPlanTemplateNameData.length > 0) {
             this.templateCaCodeGridData = this.domain.taskPlanTemplateNameData;
             this.curruntGridDataCopy = angular.copy(this.templateCaCodeGridData );
-        } else if (this.domain.selectedTemplateName) {
+        } else if (this.domain.selectedTemplateName && !this.domain.addNewTemplate) {
             this.loadCaCodeTemplateData();
         }
         this.caTaskPlanTemplateResultListGridContainer = this.enums.CA_TASK_PLAN_TEMPLATE_RESULT_LIST_GRID_CONTAINER;
@@ -70,7 +70,11 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         });
 
         $scope.$on('CANCEL_NEW_TEMPLATE', function (event, arg) {
-            self.templateCaCodeGridData = angular.copy(self.curruntGridDataCopy);
+            if (self.curruntGridDataCopy && self.curruntGridDataCopy.length > 0) {
+                self.templateCaCodeGridData = angular.copy(self.curruntGridDataCopy);
+            } else {
+                self.loadCaCodeTemplateData();
+            }
             self.dataObject = angular.copy(self.curruntDataObjectCopy);
             self.caCodeNotes = angular.copy(self.currunCaCodeNotesCopy);
             self.disabledLowerDataField = false;

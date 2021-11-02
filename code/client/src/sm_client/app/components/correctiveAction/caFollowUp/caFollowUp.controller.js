@@ -1,4 +1,4 @@
-// LINT_TAG 11FB0F19C5EF478DDAAACDE072F5413578CAE0F9CFED041F90004E6EEEEA173
+// LINT_TAG EA1886AEF3AEC88ECA650BC02706F677B56ECCFE1859E29B52A7471455B65A2D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -7,6 +7,7 @@ import GridController from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class CaFollowUpController extends CorrectiveActionController {
     constructor ( caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -48,6 +49,8 @@ class CaFollowUpController extends CorrectiveActionController {
             $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
+
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -102,8 +105,19 @@ class CaFollowUpController extends CorrectiveActionController {
             }
         } );
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CAFollowUpParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "caTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate () {
@@ -539,6 +553,20 @@ class CaFollowUpController extends CorrectiveActionController {
             },
 
         ];
+
+        if (this.isFromCaUIConfig && this.caTypeDomain) {
+            [ ...this.followUpView,
+                ...this.reinspectionResultView,
+                ...this.effectivityView,
+                ...this.d6PermanentCorrectiveView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "caTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     drilldownCaFlwWho () {

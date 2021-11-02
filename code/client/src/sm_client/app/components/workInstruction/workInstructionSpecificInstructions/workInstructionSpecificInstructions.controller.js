@@ -1,4 +1,4 @@
-// LINT_TAG D1EA01440124612F64FF5F2E181A5CC9BC1653EB3594400C5F1D8F4DF2A57EAC
+// LINT_TAG 8C06710313C9C9204325DE8ADBEB9C89161253FAE171BB52193A71044AE135C4
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -182,7 +182,11 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             "planRevision":          this.domain.workInstructions.header.planRevision ? this.domain.workInstructions.header.planRevision : null,
             "changeEventNum":        this.domain.workInstructions.selectedWo ? this.domain.workInstructions.selectedWo.changeEventNum : 0,
         };
-        this.domain.workInstructions.specificInstructionsHeaderText = this.domain.workInstructions.specificInstructionsHeaderText ? this.domain.workInstructions.specificInstructionsHeaderText : "";
+
+        this.domain.workInstructions.specificInstructionsHeader = params;
+        this.domain.workInstructions.recordEdited = true;
+        this.domain.workInstructions.textEdited = true;
+
         if (this.domain.workInstructions.queryType == 'routing') {
             params = {
                 ...params,
@@ -190,45 +194,68 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                 "routeNumber": this.domain.workInstructions.header.routingNumber ? this.domain.workInstructions.header.routingNumber : null
             };
             this.concatenateAllSpecificInstructions();
+            this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
+            this.navToSpecificInstructions();
+        } else {
+            this.concatenateSpecificInstructionsForWoSpec().then(() => {
+                this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
+                this.navToSpecificInstructions();
+            });
         }
-        this.domain.workInstructions.specificInstructionsHeader = params;
-        this.domain.workInstructions.recordEdited = true;
-        this.domain.workInstructions.textEdited = true;
-
-        this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
-        this.navToSpecificInstructions();
     }
 
     loadElement () {
-        let params = {
-            "moduleFk":   this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
-            "moduleRev":  this.domain.workInstructions.specificInstructionsHeader.specInstRev,
-            "moduleName": "SNS",
-            "screenName": "specificInstructions"
-        };
-        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            $log.info("params: ", params);
-            this.dataService.getAllCustomElements(params).then(data => {
-                data = data.data;
-                $log.info("getAllCustomElements: ", data);
-                let message = data.message;
-                if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    angular.element('#generalWorkInstructionDataWarningModal').modal('show');
-                } else {
-                    if (data.elements && data.elements.length > 0) {
-                        data.elements.forEach(element => {
-                            element.embeddedHtml = true;
-                            element.isVisible = true;
-                            element.isReadOnly = true;
-                        });
-                        this.domain.customDataCaptureView = data.elements;
-                    }
-                    this.domain.workInstructions.recordEdited = false;
-                    this.domain.workInstructions.textEdited = false;
-                    this.createSpecInstruction();
-                }
+        if (this.domain.workInstructions.specificInstructionList && this.domain.workInstructions.specificInstructionList.length > 0) {
+            let requestDTOs = this.domain.workInstructions.specificInstructionList.map(inst => {
+                return {
+                    "moduleFk":   inst.snSpecInstructionsPk,
+                    "moduleRev":  inst.specInstRev,
+                    "moduleName": "SNS",
+                    "screenName": "specificInstructions"
+                };
             });
+            let params = {
+                "requestDTOs":  requestDTOs,
+                "businessUnit": this.userData.businessUnit
+            };
+            if (params.requestDTOs && params.requestDTOs.length > 0) {
+                $log.info("params: ", params);
+                this.dataService.getAllCustomElementsInBatch(params).then(data => {
+                    data = data.data;
+                    $log.info("getAllCustomElements: ", data);
+                    let message = data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element('#generalWorkInstructionDataWarningModal').modal('show');
+                    } else {
+                        this.domain.customDataCaptureView = [];
+                        this.elementsToSuppress = [];
+                        if (data.responseDTOList && data.responseDTOList.length > 0) {
+                            data.responseDTOList.forEach(response => {
+                                if (response.elements && response.elements.length > 0) {
+                                    response.elements.forEach(element => {
+                                        element.embeddedHtml = true;
+                                        element.isVisible = true;
+                                        element.isReadOnly = true;
+                                        this.domain.customDataCaptureView.findIndex(cust => cust.elementId == element.elementId);
+                                        if (this.domain.customDataCaptureView.findIndex(cust => cust.elementId == element.elementId) == -1) {
+                                            this.domain.customDataCaptureView.push(element);
+                                        } else {
+                                            this.elementsToSuppress.push({
+                                                "elementId":          element.elementId,
+                                                "firstInstanceAdded": false
+                                            });
+                                        }
+                                    });
+                                }
+                            });
+                        }
+                        this.createSpecInstruction();
+                    }
+                });
+            }
+        } else {
+            this.createSpecInstruction();
         }
     }
 
@@ -278,28 +305,8 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     }
 
     concatenateAllSpecificInstructions() {
-        let promiseList = [];
-        if (this.domain.workInstructions.specificInstructionList) {
-            this.domain.workInstructions.specificInstructionList.forEach(instruction => {
-                if (instruction.specInstMtsn && instruction.specInstMtsn != 0 ) {
-                    let memoTextReqDto = {
-                        "moduleType":   "SN",
-                        "rStatus":      "A",
-                        "mtsn":         instruction.specInstMtsn,
-                        "businessUnit": instruction.businessUnit
-                    };
-                    let  newPromise = this.dataService.getMemo(memoTextReqDto).then(result => result.data)
-                        .then(data => {
-                            if (data.memoHtml) {
-                                return data.memoHtml;
-                            } else {
-                                return "";
-                            }
-                        });
-                    promiseList.push(newPromise);
-                }
-            });
-        }
+        let promiseList = this.getTextsForAllInstructions();
+
         if (promiseList.length) {
             Promise.all(promiseList).then(data => {
                 this.$timeout(()=>{
@@ -337,19 +344,6 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
 
     saveSpecificInstruction() {
         saveAttachmentBars(this.domain.specificInstructionAttachmentBarSettings).then(() => {
-            if (!this.domain.workInstructions.specificInstructionsHeader.partNumber) {
-                this.domain.workInstructions.specificInstructionsHeader.partNumber = "N/A";
-            }
-            if (!this.domain.workInstructions.specificInstructionsHeader.partRevision) {
-                this.domain.workInstructions.specificInstructionsHeader.partRevision = "N/A";
-            }
-            if (!this.domain.workInstructions.specificInstructionsHeader.workOrder) {
-                this.domain.workInstructions.specificInstructionsHeader.workOrder = "N/A";
-            }
-            // if(!this.domain.workInstructions.specificInstructionsHeader.routeCode){
-            //     this.domain.workInstructions.specificInstructionsHeader.routeCode = "N/A";
-            // }
-
             this.domain.workInstructions.specificInstructionsHeader.whoModified = this.userData.loginId;
 
             let params = {
@@ -357,6 +351,8 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                 "isSpecificInstructionCommentUpdated": this.domain.workInstructions.textEdited == true ? true : false,
                 "specificInstructionCommentText":      this.updateHtml5ToSave(),
                 "snSpecificInstruction":               this.domain.workInstructions.specificInstructionsHeader,
+                "attachmentGrpList":                   this.domain.attachmentGrpList,
+                "visibleAttachmentGrpList":            this.domain.visibleAttachmentGrpList,
             };
 
             this.dataService.saveOrUpdateSpecificInstructionData(params)
@@ -367,12 +363,9 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                         angular.element('#generalWorkSpecInstructionWarningModal').modal('show');
                     } else {
                         if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk == 0) {
-                            if (!this.domain.workInstructions.specificInstructionList) {
-                                this.domain.workInstructions.specificInstructionList = [];
-                                this.domain.workInstructions.specificInstructionsIndex = 0;
-                            }
+                            this.domain.workInstructions.specificInstructionList = [];
+                            this.domain.workInstructions.specificInstructionsIndex = 0;
                             this.domain.workInstructions.specificInstructionList.push(data.data.snSpecificInstruction);
-                            this.domain.workInstructions.specificInstructionsIndex = this.domain.workInstructions.specificInstructionList.length - 1;
                             this.domain.workInstructions.specificInstructions = data.data.snSpecificInstruction;
                             this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
                             this.scope.$broadcast('SAVE_ELEMENT_REL');
@@ -465,22 +458,10 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     this.warningMessage = data.data.message;
                     angular.element('#generalWorkSpecInstructionWarningModal').modal('show');
                 } else {
-                    let index = this.domain.workInstructions.specificInstructionList
-                        .findIndex(inst => inst.snSpecInstructionsPk == this.domain.workInstructions.specificInstructions.snSpecInstructionsPk);
-                    this.domain.workInstructions.specificInstructionList.splice(index, 1);
-                    if (this.domain.workInstructions.specificInstructionList.length > 0) {
-                        if (this.domain.workInstructions.specificInstructionsIndex > this.domain.workInstructions.specificInstructionList.length - 1) {
-                            this.domain.workInstructions.specificInstructionsIndex--;
-                            this.setSpecificInstruction(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex]);
-                        } else {
-                            this.setSpecificInstruction(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex]);
-                        }
-                    } else {
-                        //clear out specific instructions domain
-                        this.clearSpecificInstructionDomain();
-                    }
-                    this.updateWorkOrder();
-                    this.scope.$broadcast(this.BROADCAST_MESSAGES.SPECIFIC_INSTRUCTION_LIST_CHANGED);
+                    this.clearSpecificInstructionDomain();
+
+                    //After deleting wo specific instruction, non wo specific instructions should be fetched.
+                    this.getSpecificInstructionList(this.domain.workInstructions.selectedOperationStep);
                 }
             });
 
@@ -639,6 +620,79 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         if (this.domain.workInstructions.workOrderList) {
             this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
         }
+    }
+
+    getConcatSeparator() {
+        return "<p style=\"margin-bottom:11px;\"><span style=\"font-family:Calibri,sans-serif;color:#000000;font-size:11pt;\">*************************************************</span></p>";
+    }
+
+    suppressElementIfNeeded(text) {
+        if (this.elementsToSuppress && this.elementsToSuppress.length > 0) {
+            this.elementsToSuppress.forEach(element => {
+                if (this.textIncludesElement(text, element.elementId)) {
+                    if (element.firstInstanceAdded) {
+                        text = text.replace(this.getHtmlToRemove(element.elementId), "");
+                    } else {
+                        element.firstInstanceAdded = true;
+                    }
+                }
+            });
+        }
+        return text;
+    }
+
+    textIncludesElement(text, elementId) {
+        return text.includes('id="' + elementId + '"');
+    }
+
+    getHtmlToRemove(elementId) {
+        return '<span id="' + elementId + '" class="customElement" contenteditable="false" ng-model="input"></span>';
+    }
+
+    concatenateSpecificInstructionsForWoSpec() {
+        let promiseList = this.getTextsForAllInstructions();
+
+        return new Promise((resolve) => {
+            if (promiseList.length) {
+                Promise.all(promiseList).then(data => {
+                    this.domain.workInstructions.specificInstructionsHeaderText = data.join(this.getConcatSeparator());
+                    this.$timeout(()=> {
+                    }, 10);
+                    resolve();
+                });
+            } else {
+                this.domain.workInstructions.specificInstructionsHeaderText = "";
+                resolve();
+            }
+        });
+    }
+
+    getTextsForAllInstructions() {
+        let promiseList = [];
+        if (this.domain.workInstructions.specificInstructionList) {
+            this.domain.workInstructions.specificInstructionList.forEach(instruction => {
+                if (instruction.specInstMtsn && instruction.specInstMtsn != 0 ) {
+                    let memoTextReqDto = {
+                        "moduleType":   "SN",
+                        "rStatus":      "A",
+                        "mtsn":         instruction.specInstMtsn,
+                        "businessUnit": instruction.businessUnit
+                    };
+                    let newPromise = this.dataService.getMemo(memoTextReqDto).then(result => result.data)
+                        .then(data => {
+                            if (data.memoHtml) {
+                                return this.domain.workInstructions.queryType == 'routing' ?
+                                    data.memoHtml : this.suppressElementIfNeeded(data.memoHtml);
+                            } else {
+                                return "";
+                            }
+                        });
+                    promiseList.push(newPromise);
+                }
+            });
+        }
+
+        return promiseList;
     }
 }
 

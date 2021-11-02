@@ -319,7 +319,10 @@ class ProgramToNotificationRelationListController extends ProgramToNotificationR
         this.levelList = [];
         this.inspectionLevelList = [];
         let deferred = this.$q.defer();
-        this.programToNotificationRelationDetailService.getDescriptionListsData().then( data =>{
+        let params = {
+            "appliesToModule":     "GT"
+        };
+        this.programToNotificationRelationDetailService.getDescriptionListsData(params).then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 angular.element( "#programToNotificationRelationDetailWarningModal" ).modal( "show" );

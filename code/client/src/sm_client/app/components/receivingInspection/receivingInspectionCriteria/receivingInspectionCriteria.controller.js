@@ -1,4 +1,4 @@
-// LINT_TAG 10DEED94D17EF108DE4B74E7972ABA045A82254204C3D10FBC35FC69DC7B478
+// LINT_TAG AFAB17F5FFBF302E42590B0083D91F20146D0280B265767F5F04BC4CCED0D2DA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3668,7 +3668,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     calculateCellValueForDefectCode(defectCode, businessUnit) {
         if (!this.isNullOrUndefined(this.inspectionData.defectCodes)) {
-            let defectCodeData = this.inspectionData.defectCodes.filter(item => item.defectCode == defectCode && item.businessUnit == businessUnit);
+            let defectCodeData = this.inspectionData.defectCodes.filter(item => item.defectCode == defectCode);
             return defectCodeData[0] ? (defectCodeData[0].defectCode + " - " + defectCodeData[0].defLongDesc) : '';
         }
     }

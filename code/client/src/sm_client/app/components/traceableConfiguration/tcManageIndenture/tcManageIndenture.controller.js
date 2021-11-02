@@ -1,4 +1,4 @@
-// LINT_TAG 47DEC4C9833848214A9E3EDE75D3D3968A0B31D4ECF519F75318385CFEFADE11
+// LINT_TAG 1F396481C01B886F7C96B558EAFBB67816CF97BA86F4B4F7998BFB891585F3B1
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -6,6 +6,7 @@ import TreeListController from '../../treeList/treeList.controller';
 import NodeViewController from '../../nodeView/nodeView.controller';
 import { treeListDoubleClick, initTreeStateStoring, getTreeToolBarConfig, getTreeListInstance } from '../../treeList/treeList.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
 class TcManageIndentureController extends TraceableConfigurationController {
@@ -41,6 +42,9 @@ class TcManageIndentureController extends TraceableConfigurationController {
 
         this.generateMap(this.tcIndenturedNodeList);
         this.treeListOptions = this.getTreeListGridConfig();
+        $timeout(() => {
+            this.populateGridWithCustomDataSegments();
+        }, 0);
         this.nodeView = new NodeViewController();
         this.showNc = "show";
         if (this.tcIndenturedNodeList) {
@@ -75,8 +79,15 @@ class TcManageIndentureController extends TraceableConfigurationController {
         });
     }
 
+    showEventIntervalSegmentsChanged () {
+        this.timeout(() => {
+            this.populateGridWithCustomDataSegments();
+        }, 0);
+    }
+
     clickOk () {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.traceableconfigurationdomain.showEventIntervalSegments = false;
             this.state.go('app.traceableconfiguration.tcdetail');
         });
     }
@@ -142,7 +153,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
 
     getTreeListGridConfig() {
         let gridConfig = new TreeListController().getGridDefaultConfig();
-        gridConfig['columns'] = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], this.traceableconfigurationdomain.showEventIntervalSegments);
         gridConfig['height'] = 550;
         gridConfig['bindingOptions'] =  {
             "dataSource": 'vm.results',
@@ -233,6 +244,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
                     angular.element('#warningMessageTcDetail').modal('show');
                 } else {
                     this.traceableconfigurationdomain.manageIndenturedListsData = data1;
+
                     if (data1.serialRelation) {
                         this.getMemoData();
                     } else {
@@ -260,6 +272,165 @@ class TcManageIndentureController extends TraceableConfigurationController {
                     this.scope.$broadcast('tcManageIndentureRowChange');
                 }
             });
+    }
+
+    populateGridWithCustomDataSegments() {
+        let treeList = getTreeListInstance(this.tcManageIndentureContainer);
+        treeList.beginUpdate();
+        let filteredList = this.tcIndenturedGridList.filter(item => !item.segmentName);
+        this.tcIndenturedGridList.splice(0, this.tcIndenturedGridList.length, ...filteredList);
+        if (this.traceableconfigurationdomain.showEventIntervalSegments) {
+            let gUiElementsMap = new Map();
+            let gUiElementsList = [];
+            this.tcIndenturedGridList.forEach(row => {
+                if (row.gUiElementsList) {
+                    row.gUiElementsList.forEach(gUiElement => {
+                        gUiElementsMap.set(`${gUiElement.elementId}`, gUiElement);
+                    });
+                }
+            });
+            for (let gUiElement of gUiElementsMap.values()) {
+                gUiElementsList.push(gUiElement);
+            }
+            gUiElementsList.sort((a, b) => a.elementId - b.elementId);
+            let newTcIndenturedGridList = this.tcIndenturedGridList.slice();
+            this.tcIndenturedGridList.forEach(row => {
+                if (row.customDataSegments) {
+                    let index = newTcIndenturedGridList.findIndex(row1 => row1 == row);
+                    row.customDataSegments.forEach(customDataSegment => {
+                        let gUiElement = gUiElementsMap.get(`${customDataSegment.elementId}`);
+                        this.createCustomDataSegmentEntry(customDataSegment, gUiElement).then(data => {
+                            row[`${customDataSegment.elementId}`] = data;
+                        });
+                        let relSegment = row.relSegmentList.find(relSegment => relSegment.elementId == customDataSegment.elementId);
+                        newTcIndenturedGridList.splice(index + 1, 0, this.createSegmentRow(row, relSegment, customDataSegment, gUiElement));
+                        index++;
+                    });
+                }
+            });
+            let columns = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], true);
+            this.tcIndenturedGridList.splice(0, this.tcIndenturedGridList.length, ...newTcIndenturedGridList);
+            gUiElementsList.forEach(gUiElement => columns.push(this.createCustomDataSegmentColumn(gUiElement)));
+            columns = columns.filter(column => column);
+            treeList.option('columns', columns);
+        } else {
+            treeList.option('columns', this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], false));
+        }
+        treeList.refresh();
+        treeList.endUpdate();
+    }
+
+    createSegmentRow (row, relSegment, customDataSegment, gUiElement) {
+        let newRow = {
+            "keyId":       `customDataSegment:${customDataSegment.snCustomDataPk}`,
+            "parentId":    row.keyId,
+            "segmentName": gUiElement.label
+        };
+        if (gUiElement.elementType == 'number') {
+            if (relSegment.segmentStyleHours == true || relSegment.segmentStyleHours == 'T') {
+                newRow.currentIntervalHours = customDataSegment.numberValue;
+                newRow.totalIntervalHours = customDataSegment.numberValue;
+                newRow.hoursInterval = relSegment.intervalHours;
+                newRow.hoursWarnAt = relSegment.intervalHoursWarn;
+                newRow.hoursLifeLimited = relSegment.lifeLimitHours ? 'T' : 'F';
+                newRow.hoursLifeLimit = relSegment.lifeLimitHours;
+                newRow.hoursLifeLimitWarnAt = relSegment.lifeHoursWarn;
+            }
+            if (relSegment.segmentStyleUse == true || relSegment.segmentStyleUse == 'T') {
+                newRow.currentIntervalUse = customDataSegment.numberValue;
+                newRow.useIntervalHours = customDataSegment.numberValue;
+                newRow.useInterval = relSegment.intervalUse;
+                newRow.useWarnAt = relSegment.intervalUseWarn;
+                newRow.useLifeLimited = relSegment.lifeLimitUse ? 'T' : 'F';
+                newRow.useLifeLimit = relSegment.lifeLimitUse;
+                newRow.useLifeLimitWarnAt = relSegment.lifeUseWarn;
+            }
+        }
+        this.createCustomDataSegmentEntry(customDataSegment, gUiElement).then(data => {
+            newRow[`${customDataSegment.elementId}`] = data;
+        });
+        return newRow;
+    }
+
+    createCustomDataSegmentEntry (customDataSegment, gUiElement) {
+        switch (gUiElement.elementType) {
+            case 'date':
+            case 'datetime':
+            case 'datetimewithtimestamp': {
+                return this.$q.resolve(customDataSegment.dateValue);
+            }
+            case 'input':
+            case 'dropdown':
+            case 'checkbox':
+            case 'radiogroup': {
+                return this.$q.resolve(customDataSegment.textValue);
+            }
+            case 'number': {
+                return this.$q.resolve(customDataSegment.numberValue);
+            }
+            case 'textarea':
+            case 'attachmentbarWithTextarea': {
+                return this.getMemoTextByMtsn(customDataSegment.textMtsn).then(data => data.text);
+            }
+            default: {
+                return this.$q.resolve(null);
+            }
+        }
+    }
+
+    createCustomDataSegmentColumn (gUiElement) {
+        let field = null;
+        // The below is structured as it is because in the future, 'dropdown', 'checkbox', and 'radiogroup' will need
+        // to set more fields than just 'dataType'. This is the way it is just for the time being.
+        switch (gUiElement.elementType) {
+            case 'date': {
+                field = {
+                    "dataType": 'date'
+                };
+                break;
+            }
+            case 'datetime':
+            case 'datetimewithtimestamp': {
+                field = {
+                    "dataType": 'datetime'
+                };
+                break;
+            }
+            case 'input':
+            case 'dropdown': // Fix later
+            case 'checkbox': // Fix later
+            case 'radiogroup': { // Fix later
+                field = {
+                    "dataType": 'string'
+                };
+                break;
+            }
+            case 'number': {
+                field = {
+                    "dataType": 'number'
+                };
+                break;
+            }
+            case 'textarea':
+            case 'attachmentbarWithTextarea': {
+                field = {
+                    "dataType": 'string'
+                };
+                break;
+            }
+        }
+        if (field) {
+            field.alignment = 'center';
+            field.dataField = `${gUiElement.elementId}`;
+            if (gUiElement.segmentStyle == 'F' && gUiElement.segmentStyleFormData == 'L' && gUiElement.elementType == 'number') {
+                field.caption = `${gUiElement.label} ${this.vari[0].MINIMUM}`;
+            } else if (gUiElement.segmentStyle == 'F' && gUiElement.segmentStyleFormData == 'H' && gUiElement.elementType == 'number') {
+                field.caption = `${gUiElement.label} ${this.vari[0].MAXIMUM}`;
+            } else {
+                field.caption = gUiElement.label;
+            }
+        }
+        return field;
     }
 
     //toggle widths

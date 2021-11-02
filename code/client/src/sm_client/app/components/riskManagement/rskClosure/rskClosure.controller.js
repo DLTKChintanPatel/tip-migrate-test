@@ -1,8 +1,9 @@
-// LINT_TAG 3BCB4CB2D2D70620B97DE9A781EA55E234DC5E6CEA72EDC44B33F71BDD0B91F0
+// LINT_TAG 24E72F21F7D266B45DFB4705B2AA557A9F7D75285EBBCCDBBC68BC7D31A187B1
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import lodash from 'lodash';
 
 class RskClosureController extends RiskManagementController {
     constructor (rskClosureService, dataService, $state, riskManagementDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, rskTypeDomain, riskManagementService, notificationService) {
@@ -18,6 +19,7 @@ class RskClosureController extends RiskManagementController {
             this.rskRecord = {};
             this.rskTypeDomain = rskTypeDomain;
             this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -61,10 +63,21 @@ class RskClosureController extends RiskManagementController {
             this.saveData();
         });
 
+        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeRskClosureFields();
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("RSKClosureParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "rskTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -412,6 +425,7 @@ class RskClosureController extends RiskManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isRequired":              true,
                 "helpdoc_key":             "RSKP_DOCUMENT_COMPLETE"
             },
             {
@@ -439,6 +453,16 @@ class RskClosureController extends RiskManagementController {
         if (this.isViewOnlyUIConfig()) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.generalView);
+        }
+        if (this.isFromUIConfig && this.rskTypeDomain) {
+            [ ...this.generalView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "rskTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 353DF3AC212799F66CC07D83A221825FAD13C9E1D8EECDF30681EBC1E232B94C
+// LINT_TAG E9D93DF5512BAFE2F1EB4C7A38204BED4B953CEE0C84D2E5F08AFEDE73AA4307
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -115,6 +115,8 @@ class CaIdentificationController extends CorrectiveActionController {
             $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
+
+            this.setLanguageFromUiConfiguration();
         }
 
         if (this.stateParams.isCreateFromOtherMod) {
@@ -172,11 +174,22 @@ class CaIdentificationController extends CorrectiveActionController {
 
         }, 0);
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CAIdentificationParentId", displayAdminPane);
 
         this.activate();
         this.$compile = $compile;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "caTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate() {
@@ -1434,6 +1447,20 @@ class CaIdentificationController extends CorrectiveActionController {
                 "helpdoc_key":             "OWNER"
             }
         ];
+
+        if (this.isFromCaUIConfig && this.caTypeDomain) {
+            [ ...this.criticalView,
+                ...this.quantityView,
+                ...this.partView,
+                ...this.standardView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "caTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     drilldownCaInspector() {
@@ -4000,6 +4027,9 @@ class CaIdentificationController extends CorrectiveActionController {
             } else if (row.modLinkFrom == 'CM') {
                 let cmsn = row.modLinkSn;
                 this.$state.go('app.changemanagement.cmidentification', { "cmsn": cmsn, "stateToReturn": this.$state.current.name });
+            } else if (row.modLinkFrom == 'RSK') {
+                let rsksn = row.modLinkSn;
+                this.$state.go('app.riskmanagement.rskidentification', { "rsksn": rsksn, "stateToReturn": this.$state.current.name });
             }
         }
     }

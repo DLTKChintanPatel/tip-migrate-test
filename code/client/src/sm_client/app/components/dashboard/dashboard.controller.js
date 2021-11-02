@@ -1,4 +1,4 @@
-// LINT_TAG AD4F5BC3B4AF655D0EB8AC6DCEE7D9B52A88B096950CFAEEECF2BB4E352889BB
+// LINT_TAG 284C4294E2DE209D4F7DEDA2DB612C4F7F91128EDE186FC11557D04E0786E403
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1321,7 +1321,7 @@ class DashboardController extends ComponentController {
 
     loadApprovalGroupGirdData() {
         let params = {
-            "loginid":        this.userData.loginId,
+            "loginid":        this.reqLoginId,
             "businessUnit":   this.userData.businessUnit,
             "viewSupervised": false
         };

@@ -1,4 +1,4 @@
-// LINT_TAG 6AC19722A4848ED72F42FD23F56F82BC721C07BC66F423F8C950C16815398B59
+// LINT_TAG 28D445E0890B96709BC58259207FEC2387F5430734219797DA6CA14C7BF09B2D
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -877,6 +877,8 @@ class CheckOutTransactionController extends ComponentController {
     validateCheckOutServerSide(fails) {
         let mapFieldToTools = [];
         let preventList = [];
+        let recalcDate;
+        this.newcalDueDate = null;
         this.recalcList = "";
         let preventToolList = [];
         this.fieldLabels = {
@@ -892,6 +894,7 @@ class CheckOutTransactionController extends ComponentController {
             "customer":            this.vari[0].CUSTOMER,
             "owningContract":      this.vari[0].OWNING_CONTRACT,
             "recalculate":         this.vari[0].GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED,
+            "recalculateDate":     this.vari[0].GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED_TO_DATE
         };
         // for (let tool in failsList) {
         //     let fails = failsList[tool];
@@ -910,7 +913,13 @@ class CheckOutTransactionController extends ComponentController {
             // }
             mapFieldToTools.push(field);
             if (field == "recalculate") {
-                this.recalcList = fails[field];
+                if (fails[field].includes("%2")) {
+                    recalcDate = fails[field].split('%2%');
+                    this.recalcList = recalcDate[0];
+                    this.newcalDueDate = recalcDate[1];
+                } else {
+                    this.recalcList = fails[field];
+                }
             }
         }
         // }
@@ -941,8 +950,14 @@ class CheckOutTransactionController extends ComponentController {
         let field = failList[index];
         let message = "";
         if (field == "recalculate") {
-            message = this.fieldLabels[field];
-            message = message.replace('%1%', this.recalcList);
+            if (this.newcalDueDate != null) {
+                message = this.fieldLabels["recalculateDate"];
+                message = message.replace('%1%', this.recalcList);
+                message = message.replace('%2%', this.newcalDueDate);
+            } else {
+                message = this.fieldLabels[field];
+                message = message.replace('%1%', this.recalcList);
+            }
         } else {
             message = this.getVariMessage('YES_NO_VARIABLE');
             message = message.replace('%1%', this.fieldLabels[field]);

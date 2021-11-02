@@ -1,4 +1,4 @@
-// LINT_TAG 7D342F6E7CF7C276A92EDAEA7214E97567CE76C74FA2A7BB18C4353D2C5679
+// LINT_TAG 80C1F17DEA4C1B1D92CB65C2EA091751E196430A1FA20D6ADD06099033FD9BE0
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -38,6 +38,18 @@ class RskIdentificationController extends RiskManagementController {
             this.rskRecord = {};
             this.rskTypeDomain = rskTypeDomain;
             this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
+        }
+
+        //if redirected from a ca-link
+        let url = new URL(window.location.href);
+        if (url && url.searchParams && url.searchParams.get("rsksn")) {
+            let rsksn = url.searchParams.get("rsksn");
+            if (rsksn) {
+                this.rsksn = rsksn;
+            }
+        } else {
+            this.rsksn = $stateParams.rsksn;
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -85,11 +97,22 @@ class RskIdentificationController extends RiskManagementController {
             this.initializeRskIdentificationFields();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeRskIdentificationFields();
 
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("RSKIdentificationParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "rskTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -128,7 +151,28 @@ class RskIdentificationController extends RiskManagementController {
     }
 
     getRskRecordForIdentification() {
-        this.rskRecord = angular.copy(this.domain.getRskRecord() ? this.domain.getRskRecord() : {});
+        let promise = Promise.resolve();
+        if (this.rsksn) {
+            let params = {
+                "rsksn":        this.rsksn,
+                "businessUnit": this.userData.businessUnit
+            };
+            promise = this.getRskData(params).then(data => {
+                if ( data.message ) {
+                    this.showWarningMessage(data.message);
+                } else if ( data.rskRecord ) {
+                    this.domain.setRskRecord(data.rskRecord);
+                    this.domain.setRskType(data.rskType);
+                    this.domain.getRskRecordAdditionalInfo(data.additionalInfo);
+                    this.setRskDataInScreen(data);
+                    this.getPotentialAreasOfImpactList();
+                    this.rskRecord = angular.copy(this.domain.getRskRecord());
+                }
+            });
+        } else {
+            this.rskRecord = angular.copy(this.domain.getRskRecord() ? this.domain.getRskRecord() : {});
+        }
+        return promise;
     }
 
     getCombinedArrayOfAllSection() {
@@ -353,11 +397,12 @@ class RskIdentificationController extends RiskManagementController {
     }
 
     initializeRskIdentificationFields() {
-        this.getRskRecordForIdentification();
-        if (this.domain.isRskCreating) {
-            this.setDefaultValues();
-        }
-        this.initializeUILayout();
+        this.getRskRecordForIdentification().then(()=>{
+            if (this.domain.isRskCreating) {
+                this.setDefaultValues();
+            }
+            this.initializeUILayout();
+        });
     }
 
     setDefaultValues() {
@@ -587,8 +632,8 @@ class RskIdentificationController extends RiskManagementController {
             this.rskRecord.rskCommodity = rec.commRefNum;
             this.rskRecord.rskModelNumber = rec.modelNumber;
             this.rskRecord.rskPartCriticality = rec.partCriticalityCode;
-            this.rskRecord.rskMslLevel = rec.rskMslLevel;
-            this.rskRecord.productGroup = rec.partGroup;
+            this.rskRecord.rskMslLevel = rec.mslLevel;
+            this.rskRecord.productGroup = rec.prodGroup;
             this.rskRecord.productSubgroup = rec.productSubgroup;
             this.rskRecord.rskDrawNum = rec.drawingNumber;
             this.rskRecord.planner = rec.partPlanner;
@@ -1509,6 +1554,18 @@ class RskIdentificationController extends RiskManagementController {
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.rskTypeDomain) {
+            [ ...this.criticalView,
+                ...this.partView,
+                ...this.standardView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "rskTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 }

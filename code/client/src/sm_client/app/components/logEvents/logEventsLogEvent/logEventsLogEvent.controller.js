@@ -1,19 +1,21 @@
-// LINT_TAG C2E95A2ACCC254BE1A9BE728AFC7FAD078FAAC5E1AB141CF4F87E8E3AFE2B1B5
+// LINT_TAG A9A133FDE4466D59D016E459B95DB05C0A421174EEEDF8A8405CBC60893002B1
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 
+var controller = null;
+
 class LogEventsLogEventController extends LogEventsController {
-    constructor(logEventsLogEventService, dataService, $state, logEventsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
-        super(logEventsLogEventService, dataService, $state, logEventsDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile);
+    constructor(logEventsLogEventService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
+        super(logEventsLogEventService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain);
         this.scope = $scope;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.logEventsLogEventService = logEventsLogEventService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.domain = logEventsDomain;
+        this.domain = logeventsdomain;
         controller = this;
 
         this.isFilteredOrSorted = false;
@@ -25,6 +27,9 @@ class LogEventsLogEventController extends LogEventsController {
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', (event, arg) => {
+            if (arg) {
+                this.domain.currentSelectedRecord = arg;
+            }
             this.loadLogEvents();
         } );
         $scope.$on( 'DELETE_DATA', (event, arg) => {
@@ -34,11 +39,12 @@ class LogEventsLogEventController extends LogEventsController {
             this.loadLogEvents();
         });
 
-        if (this.scope.inTraceableConfiguration) {
-            this.domain.currentSelectedRecord = this.scope.currentSelectedRecord;
-        }
+        this.domain.originalLogEventGridData = [];
+        this.updateMapSource();
 
-        loadLogEvents ();
+        this.timeout(() => {
+            this.loadLogEvents ();
+        }, 0);
     }
 
     loadLogEvents () {
@@ -54,21 +60,22 @@ class LogEventsLogEventController extends LogEventsController {
                 "rStatus":       'A',
                 "businessUnit":  this.domain.currentSelectedRecord.businessUnit
             };
-            promise = this.domain.getLogEventList(params).then(result => result.data).then(data => {
+            promise = this.dataService.getLogEventList(params).then(result => result.data).then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalLogEventGridData = data.logEventList;
-                    this.populateGridWithCustomDataSegments(data.logEventWithSegmentsList, data.gUiElementsList());
+                    this.populateGridWithCustomDataSegments(data.logEventWithSegmentsList, data.gUiElementsList);
+                    this.updateMapSource();
                 }
             });
         } else {
             this.domain.originalLogEventGridData = [];
+            this.updateMapSource();
         }
         promise.then(() => {
             this.domain.currentSelectedLogEvent = null;
             this.domain.currentLogEventIndex = null;
-            this.updateMapSource();
             getGridInstance(this.gridListContainer).refresh();
         });
     }
@@ -85,12 +92,12 @@ class LogEventsLogEventController extends LogEventsController {
         dataGrid.beginUpdate();
         let gUiElementsMap = new Map();
         gUiElementsList.sort((a, b) => a.elementId - b.elementId);
-        gUiElementsList.forEach(gUiElement => gUiElementsMap.put(gUiElement.elementId, gUiElement));
+        gUiElementsList.forEach(gUiElement => gUiElementsMap.set(`${gUiElement.elementId}`, gUiElement));
         this.domain.originalLogEventGridData.forEach(row => {
             let row1 = logEventWithSegmentsList.find(row1 => row.snLogEventPk == row1.logEvent.snLogEventPk);
             if (row1) {
                 row1.customDataSegments.forEach(customDataSegment => {
-                    this.createCustomDataSegmentEntry(customDataSegment, gUiElementsMap.get(customDataSegment.elementId)).then(data => {
+                    this.createCustomDataSegmentEntry(customDataSegment, gUiElementsMap.get(`${customDataSegment.elementId}`)).then(data => {
                         row[`${customDataSegment.elementId}`] = data;
                     });
                 });
@@ -128,20 +135,6 @@ class LogEventsLogEventController extends LogEventsController {
                 return this.$q.resolve(null);
             }
         }
-    }
-
-    getMemoTextByMtsn( mtsn ) {
-        let caParams = {
-            "businessUnit": this.userData.businessUnit,
-            "moduleType":   'SN',
-            "rStatus":      'A',
-            "mtsn":         mtsn
-        };
-        return this.dataService.getMemoText(caParams).then(data => {
-            if (data.data) {
-                return data.data;
-            }
-        });
     }
 
     createCustomDataSegmentColumn (gUiElement) {
@@ -191,6 +184,20 @@ class LogEventsLogEventController extends LogEventsController {
             field.caption = gUiElement.label;
         }
         return field;
+    }
+
+    getMemoTextByMtsn( mtsn ) {
+        let caParams = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'SN',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return this.dataService.getMemoText(caParams).then(data => {
+            if (data.data) {
+                return data.data;
+            }
+        });
     }
 
     getListGridConfigs (self) {
@@ -303,7 +310,7 @@ class LogEventsLogEventController extends LogEventsController {
 
     viewEvent (rowIndex) {
         let dataGrid = getGridInstance(this.gridListContainer);
-        let key = dataGrid.getKeyByRowIndex(index);
+        let key = dataGrid.getKeyByRowIndex(rowIndex);
         if (key) {
             dataGrid.byKey(key).then(data => {
                 this.scope.$emit('OPEN_VIEW_EVENT', data);
@@ -319,9 +326,7 @@ class LogEventsLogEventController extends LogEventsController {
                 "dataType":     'string',
                 "caption":      lang.VIEW_EVENT,
                 "cellTemplate": (container, options) => {
-                    if (options.data.partPlanner) {
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.viewEvent(${options.rowIndex})"></i>`)(this.scope));
-                    }
+                    container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.viewEvent(${options.rowIndex})"></i>`)(this.scope));
                 }
             },
             {
@@ -510,6 +515,7 @@ class LogEventsLogEventController extends LogEventsController {
 
     setLogEvent(logEvent) {
         this.domain.currentSelectedLogEvent = logEvent;
+        getGridInstance(this.gridListContainer).selectRows([ logEvent ], false);
     }
 }
 

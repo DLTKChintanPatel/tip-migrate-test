@@ -16,7 +16,7 @@
         <!-- Column-1 -->
         <div class="col-md-1" style="height: 600px">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CM_TYPE}}">{{vm.vari[0].CM_TYPE}}</label>
-            <select ng-model="vm.record.cmType" style="height:inherit" multiple class="form-control"
+            <select ng-model="vm.record.cmTypes" style="height:inherit" multiple class="form-control"
                 ng-options="x for x in vm.cmTypes">
             </select>
         </div>
@@ -33,15 +33,20 @@
                                         {{vm.vari[0].DATE_CREATED}}</legend>
                                     <div class="row">
                                         <div class="col-md-6">
-                                            <label class="wrap-lablel"
-                                                ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                                            <input type="date" class="form-control"
-                                                ng-model="vm.record.dateCreatedFrom"/>
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                            <tip-date-field type="date" class-name="form-control" ng-model="vm.record.dateCreatedFrom"
+                                                min="1900-01-01"
+                                                max="9999-12-31"
+                                                show-message-in-modal="true"
+                                            ></tip-date-field>
                                         </div>
                                         <div class="col-md-6">
-                                            <label class="wrap-lablel"
-                                                ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                            <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo"/>
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                            <tip-date-field type="date" class-name="form-control" ng-model="vm.record.dateCreatedTo"
+                                                min="1900-01-01"
+                                                max="9999-12-31"
+                                                show-message-in-modal="true"
+                                            ></tip-date-field>
                                         </div>
                                     </div>
                                 </fieldset>
@@ -160,14 +165,20 @@
                                         {{vm.vari[0].DATE_DUE}}</legend>
                                     <div class="row">
                                         <div class="col-md-6">
-                                            <label class="wrap-lablel"
-                                                ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                                            <input type="date" class="form-control" ng-model="vm.record.dateDueFrom"/> 
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                            <tip-date-field type="date" class-name="form-control" ng-model="vm.record.dateDueFrom"
+                                                min="1900-01-01"
+                                                max="9999-12-31"
+                                                show-message-in-modal="true"
+                                            ></tip-date-field>
                                         </div>
                                         <div class="col-md-6">
-                                            <label class="wrap-lablel"
-                                                ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                            <input type="date" class="form-control" ng-model="vm.record.dateDueTo"/>
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                            <tip-date-field type="date" class-name="form-control" ng-model="vm.record.dateDueTo"
+                                                min="1900-01-01"
+                                                max="9999-12-31"
+                                                show-message-in-modal="true"
+                                            ></tip-date-field>
                                         </div>
                                     </div>
                                 </fieldset>

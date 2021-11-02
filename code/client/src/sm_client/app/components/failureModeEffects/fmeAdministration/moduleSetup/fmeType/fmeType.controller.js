@@ -1,4 +1,4 @@
-// LINT_TAG 232CDFC88C62C61DA7116CFC20845278DF4C093CCFAE2D6F7D7E93D33D7505DD
+// LINT_TAG 382CFB19858801F6C9FD62BB5E412B119E360DFEF95A032604AEAB5EC240FF4B
 'use strict';
 
 import $log from 'hlog';
@@ -209,6 +209,16 @@ class FmeTypeController extends ComponentController {
         });
     }
 
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveChanges());
+        }
+    }
+
     saveChanges(forceAdd = false) {
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.convertDataForServer(this.domain.currentSelectedRecord);
@@ -290,6 +300,7 @@ class FmeTypeController extends ComponentController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             angular.merge(this.domain.currentSelectedRecord, angular.copy(this.domain.currentSelectedRecordOriginalData));
             this.domain.clearFlags();
+            this.domain.localizationService.cancelChanges();
             this.setScreenReadOnly();
             this.scope.$broadcast("CANCEL_FME_TYPE_CHANGES");
         });
@@ -478,11 +489,13 @@ class FmeTypeController extends ComponentController {
         let goingToState = super.getGoingToState();
         let relationTabList = [ 'fmeTypeRelApprovalGroup', 'fmeTypeRelProcessReport', 'fmeTypeRelTaskPlanTemplate' ];
         let fmeTypeTabListWithoutListAndUiConfigTab = [ 'fmeTypeActivation', 'fmeTypeComments', 'fmeEscalation', 'fmeTypeVoidRevisionReassignment' ];
+        let allowedState = [ 'app.fmetype.fmetypeactivation', 'app.fmetype.fmetypenotifications.fmetypeescalation', 'app.fmetype.fmetypevoidrevisionreassignment', 'app.fmetype.fmetypecomments' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (fmeTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.fmetype.fmetypeactivation', 'app.fmetype.fmetypenotifications.fmetypeescalation', 'app.fmetype.fmetypevoidrevisionreassignment', 'app.fmetype.fmetypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.fmetype.fmetypeuiconfig') && !allowedState.includes(goingToState))) {
+            shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
     }
@@ -497,7 +510,11 @@ class FmeTypeController extends ComponentController {
                 let shouldPreventStateChange = this.checkShouldPreventStateChange();
                 if (shouldPreventStateChange) {
                     event.preventDefault();
-                    this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (!this.domain.saveDataWarningModalActive) {
+                        this.domain.saveDataWarningModalActive = true;
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => this.domain.saveDataWarningModalActive = false);
+                    }
                 } else if (this.$state.current.name.includes('fmetypecomments')) {
                     if (!this.hasSavedAttachmentBars) {
                         event.preventDefault();
@@ -516,6 +533,14 @@ class FmeTypeController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

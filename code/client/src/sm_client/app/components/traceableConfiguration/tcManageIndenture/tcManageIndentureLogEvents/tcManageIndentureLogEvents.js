@@ -1,4 +1,4 @@
-// LINT_TAG 16D8EDF6C0ED53E084F79637B70410BDB46734F7A3BDDA6B0148DBA89FAC2605
+// LINT_TAG B7E4378951F70706F20ABBE8D1C104570630E00E7FCBA9B7FDB04FCCD5F02028
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,17 +8,15 @@ import logEventsLogEventService from '../../../logEvents/logEventsLogEvent/logEv
 import controller from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.controller';
 import template from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.html!text';
 import logEventsDomain from '../../../logEvents/logEvents.domain';
+import eventsDomain from './../../../codeMaintenance/events/events.domain';
 
-let eventsUiConfigComponent = function() {
+let logEventsLogEventComponent = function() {
     return {
         template,
         controller,
-        "restrict":     'E',
-        "controllerAs": 'vm',
-        "scope":        {
-            "inTraceableConfiguration": '=',
-            "currentSelectedRecord":    '='
-        },
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
         "bindToController": true
     };
 };
@@ -37,7 +35,8 @@ let tcmanageindenturelogevents = angular.module( 'tcmanageindenturelogevents', [
                 "template": '<tcmanageindenturelogevents></tcmanageindenturelogevents>'
             } );
     } )
-    .directive( 'tcmanageindenturelogevents', eventsUiConfigComponent )
+    .directive( 'tcmanageindenturelogevents', logEventsLogEventComponent )
     .factory( 'logeventsdomain', logEventsDomain.factory )
+    .factory( 'eventsdomain', eventsDomain.factory )
     .factory( 'logEventsLogEventService', logEventsLogEventService.factory );
 export default tcmanageindenturelogevents;

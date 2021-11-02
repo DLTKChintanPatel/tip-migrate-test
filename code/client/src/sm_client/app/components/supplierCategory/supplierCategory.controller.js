@@ -1,4 +1,4 @@
-// LINT_TAG 6B27DEA43C63500F5B23A360E575C7C0B22C97D85F9F27F38519A20F86E7E921
+// LINT_TAG 97A2F09FADFF6F7D437AE11158E41CCCEF2742BAB246A7FDDECB0A6903D88684
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8,26 +8,34 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoub
     initGridStateStoring, getAllSortOptions } from '../grid/grid.controller';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
+import LocalizationService from '../../common/localizationService/localizationService';
 
 class SupplierCategoryController extends ComponentController {
     constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
         super('supplierCategory', dataService, $state, $q, $scope, suppliercategorydomain);
 
+        this.domain = suppliercategorydomain;
+        this.$scope = $scope;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        if (!this.vari) {
+            this.initLanguage($timeout);
+        }
+
         let currentState = lodash.get(this.$state, 'current.name');
         if (!currentState.includes("suppliercategoryuiconfig")) {
             $("#list").css("display", "block");
             $("#listTab").addClass("active").css("height", "40px");
+            this.domain.localizationService = this.createLocalizationService(this.dataService, $timeout);
+            this.domain.localizationService.initialize(true);
         }
         $log.info('Suppier category Constructor for[', name, ']');
-        this.$scope = $scope;
         this.$compile = $compile;
         this.$timeout = $timeout;
         super.activate();
-        this.userData = this.dataService.getUser().getUserData();
         let self = this;
         this.goingToState = null;
-        this.domain = suppliercategorydomain;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.uiConfigTabActive = false;
         this.domain.allAttachmentBarSettings = [];
         /*Based on menu item access set following flag*/
@@ -42,11 +50,6 @@ class SupplierCategoryController extends ComponentController {
         } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "V") {
             this.gridCanEdit = false;
             this.domain.isSrSetupReadOnly = true;
-        }
-
-        this.vari = this.dataService.returnLanguage();
-        if (!this.vari) {
-            this.initLanguage($timeout);
         }
         this.supplierCategoryService = supplierCategoryService;
         $scope.$on('UPDATE_LANG', function(event, arg) {
@@ -220,6 +223,34 @@ class SupplierCategoryController extends ComponentController {
                 this.springlogout();
             }
         });
+    }
+
+    createLocalizationService(dataService, timeout) {
+        if (this.objectIsEmpty(this.domain.localizationService)) {
+            this.domain.localizationService = new LocalizationService(dataService, timeout, {
+                "labelEditEnabled":     this.isUiLabelEditEnabled(),
+                "exceptionOccurred":    (message) => this.showWarningMessage(message),
+                "selectingNewLanguage": () => {
+                    return this.isSelectingNewLanguageAllowed();
+                },
+                "onNewLangSelected": () => {
+                    this.$scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
+                }
+            });
+        }
+        return this.domain.localizationService;
+    }
+
+    isSelectingNewLanguageAllowed() {
+        if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
+            this.showWarningMessage("SAVE_DATA_WARNING");
+            return false;
+        }
+        return true;
+    }
+
+    isUiLabelEditEnabled() {
+        return this.userData.isWebAdmin;
     }
 
     setLanguageAfterInit() {
@@ -699,7 +730,7 @@ class SupplierCategoryController extends ComponentController {
         this.ncWeightLots = "";
         this.useNcScales = "F";
         this.includeDpmoCalc = "F";
-        this.alwNcpcsGtNcqty = "F";
+        this.alwNcpcsGtNcqty = "T";
 
         //Comments
         this.comment = "";
@@ -1128,6 +1159,7 @@ class SupplierCategoryController extends ComponentController {
             this.setUpdatingFlagsToFalse();
             this.domain.resetDataModifiedFlags();
             this.domain.isCategoryCreating = false;
+            this.domain.localizationService.cancelChanges();
             this.$timeout(()=>{
                 this.$scope.$broadcast('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES');
             }, 100);
@@ -1147,6 +1179,16 @@ class SupplierCategoryController extends ComponentController {
     setValuesFromDomain() {
         let vendorTypeValid = lodash.get(this.domain, 'srCategorySpecificData.supplierCategory.vendorTypeValidate');
         this.vendorTypeValidate = vendorTypeValid;
+    }
+
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveSrCategory());
+        }
     }
 
     saveSrCategory() {
@@ -1625,9 +1667,12 @@ class SupplierCategoryController extends ComponentController {
         this.UpdateWarningMessage = "";
         this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isCommentsUpdating || this.isAttachmentUpdating) ? true : this.isSrCategroyUpdated;
         $log.info("isSrCategroyUpdated:", this.isSrCategroyUpdated);
-        if (this.domain.isCategoryCreating || this.domain.dataEdited) {
+        if (this.domain.isCategoryCreating || this.domain.dataEdited || this.isLanguageEdited()) {
             let warningMessage = this.vari[0].SAVE_DATA_WARNING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (event1) {
+                event1.preventDefault();
+            }
         } else if (this.isSrCategroyUpdated) {
             if (event1) {
                 event1.preventDefault();
@@ -1866,11 +1911,11 @@ class SupplierCategoryController extends ComponentController {
     }
 
     allowPrev () {
-        return this.domain.categoryListGridData && this.domain.categoryListGridData.length > 1 && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
+        return this.domain.categoryListGridData && this.domain.categoryListGridData.length > 1 && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 && !this.isLanguageEdited;
     }
 
     allowNext () {
-        return this.domain.categoryListGridData && this.domain.saveDataDisable
+        return this.domain.categoryListGridData && this.domain.saveDataDisable && !this.isLanguageEdited
             && this.domain.currentRecordIndex < ( this.domain.categoryListGridData.length - 1 ) && this.domain.categoryListGridData.length > 1;
     }
 
@@ -1931,6 +1976,14 @@ class SupplierCategoryController extends ComponentController {
             }
         }
         this.updateGridRow();
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 
