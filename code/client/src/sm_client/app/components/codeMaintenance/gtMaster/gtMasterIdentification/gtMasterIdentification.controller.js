@@ -1,4 +1,4 @@
-// LINT_TAG CB4CD36626B1854E4595DEC1065496B4D3A1B85825C2C2BCE0DE78DCC5740A83
+// LINT_TAG 1063459E490F23A00066CE7A833A180018C3BB1F50F340D45991E14F5DF9BA1B
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -14,6 +14,7 @@ import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.cont
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openPoNumberFindForm } from '../../../common/poNumberFindForm/poNumberFindForm.controller';
+import lodash from 'lodash';
 
 class GTMasterIdentificationController extends GTMasterController {
     constructor(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
@@ -38,6 +39,7 @@ class GTMasterIdentificationController extends GTMasterController {
             this.isFromGtMasterUIConfig = true;
             this.gttypedomain = gttypedomain;
             this.gtType = gttypedomain.gtType;
+            this.setLanguageFromUiConfiguration();
         } else {
             this.gtType = this.domain.gtType || {};
             this.isFromGtMasterUIConfig = false;
@@ -74,6 +76,10 @@ class GTMasterIdentificationController extends GTMasterController {
         $scope.$on('GT_MASTER_PRINT_LABELS', () => {
             self.fetchLabels();
         });
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
         // $scope.$on( '$stateChangeStart', function ( event ) {
         //     if ( self.domain.recordEdited ) {
         //         self.goingToStateWithoutSaving = self.getGoingToState();
@@ -93,6 +99,13 @@ class GTMasterIdentificationController extends GTMasterController {
         this.activate();
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("GTMasterIdentificationParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "gttypedomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     warningMessOkClick() {
@@ -2079,6 +2092,21 @@ class GTMasterIdentificationController extends GTMasterController {
                 "helpdoc_key":             "REVISION"
             }
         ];
+        if (this.isFromGtMasterUIConfig && this.gttypedomain) {
+            [ ...this.criticalView,
+                ...this.poDetailView,
+                ...this.contractView,
+                ...this.inventoryView,
+                ...this.commentsView,
+                ...this.revisionHistoryView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "gttypedomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadGtMasterIdentificationData(self) {

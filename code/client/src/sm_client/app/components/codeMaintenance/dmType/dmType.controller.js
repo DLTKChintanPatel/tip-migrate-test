@@ -54,6 +54,16 @@ class DMTypeController extends ComponentController {
         //this.getNcProcessReportTypeList();
     }
 
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveData());
+        }
+    }
+
     // save data
     saveData() {
         let dmTypeReq = {};
@@ -139,6 +149,7 @@ class DMTypeController extends ComponentController {
     cancelData() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.resetDMType();
+            this.domain.localizationService.cancelChanges();
             this.useHistory = "";
             this.domain.validNotificationTemplate = true;
             this.scope.$broadcast('CANCEL_DATA');
@@ -221,11 +232,11 @@ class DMTypeController extends ComponentController {
     }
 
     allowPrev() {
-        return (this.domain.dmTypeListGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0) ? true : false;
+        return (this.domain.dmTypeListGridData && this.domain.saveDataDisable && !this.isLanguageEdited() && this.domain.currentRecordIndex > 0) ? true : false;
     }
 
     allowNext() {
-        return (this.domain.dmTypeListGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.dmTypeListGridData.length - 1)) ? true : false;
+        return (this.domain.dmTypeListGridData && this.domain.saveDataDisable && !this.isLanguageEdited() && this.domain.currentRecordIndex < (this.domain.dmTypeListGridData.length - 1)) ? true : false;
     }
 
     dataModified() {
@@ -382,9 +393,10 @@ class DMTypeController extends ComponentController {
 
     checkShouldPreventStateChange() {
         let shouldPreventStateChange = false;
+        let leavingState = this.leavingState;
         let goingToState = super.getGoingToState();
         let allowedState = [ 'app.dmtype.dmtypeactivation', 'app.dmtype.dmtypecodeusage', 'app.dmtype.dmtypecomments', 'app.dmtype.dmtypeescalation', 'app.dmtype.dmtypeintegration', 'app.dmtype.dmtypevalidation', 'app.dmtype.dmtypevoidrevreassign' ];
-        shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable) && !allowedState.includes(goingToState);
+        shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) && (!allowedState.includes(goingToState) || leavingState.startsWith('app.dmtype.dmtypeuiconfig'));
         return shouldPreventStateChange;
     }
 
@@ -423,13 +435,25 @@ class DMTypeController extends ComponentController {
                 let shouldPreventStateChange = this.checkShouldPreventStateChange();
                 if (shouldPreventStateChange) {
                     event.preventDefault();
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (!this.leavingState.startsWith('app.dmtype.dmtypeuiconfig') || !this.domain.saveDataWarningModalActive) {
+                        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        this.domain.saveDataWarningModalActive = true;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => this.domain.saveDataWarningModalActive = false);
+                    }
                 }
                 doLogout = false; }
                 break;
         }
         return doLogout;
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

@@ -26,6 +26,7 @@ class SmReportSetupController extends SupplierMasterController {
             this.domain.setSupplierReadOnly(true);
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.setLanguageFromUiConfiguration();
         }
         this.userData = this.dataService.getUser().getUserData();
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
@@ -183,8 +184,19 @@ class SmReportSetupController extends SupplierMasterController {
             this.loadUILayout();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("SMReportSetupParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate() {
@@ -650,6 +662,20 @@ class SmReportSetupController extends SupplierMasterController {
             }
         ];
         this.standardView = [];
+        if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
+            [ ...this.criticalView,
+                ...this.targetView,
+                ...this.printView,
+                ...this.destinationView,
+                ...this.ratingAlertView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "supplierCategoryDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     destinationPrinterModified() {

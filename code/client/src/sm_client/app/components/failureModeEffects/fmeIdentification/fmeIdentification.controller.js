@@ -38,6 +38,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
             this.fmeRecord = {};
             this.fmeTypeDomain = fmeTypeDomain;
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -85,11 +86,22 @@ class FmeIdentificationController extends FailureModeEffectsController {
             this.initializeFmeIdentificationFields();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeFmeIdentificationFields();
 
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("FMEIdentificationParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "fmeTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -1519,6 +1531,18 @@ class FmeIdentificationController extends FailureModeEffectsController {
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.fmeTypeDomain) {
+            [ ...this.criticalView,
+                ...this.partView,
+                ...this.standardView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "fmeTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 

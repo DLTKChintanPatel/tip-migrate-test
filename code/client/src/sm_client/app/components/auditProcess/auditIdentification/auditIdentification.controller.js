@@ -1,4 +1,4 @@
-// LINT_TAG C0175ECFA28B9BD2D2D8CE0AB0A82F6819944CB3C45DE3F99680678A5116D5A1
+// LINT_TAG 6AF74067C05B658C59056AE0F17E13E1D74298EDAE5FBDFB9D18C9024A88C84E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -76,6 +76,7 @@ class AuditIdentificationController extends AuditProcessController {
 
             this.setIsStatusViewOnly(true);
             this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().typeRev);
+            this.setLanguageFromUiConfiguration();
         } else {
             this.commCodeTabVisible = false;
             this.partGroupTabVisible = false;
@@ -177,6 +178,17 @@ class AuditIdentificationController extends AuditProcessController {
                 self.cancelSetAuditParameters(self.isFromPreview);
             }
         });
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "amTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     assignVariables() {
@@ -1238,6 +1250,19 @@ class AuditIdentificationController extends AuditProcessController {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.standardView);
+        }
+
+        if (this.isFromAmUIConfig && this.amTypeDomain) {
+            [ ...this.adminDrawerView,
+                ...this.criticalView,
+                ...this.standardView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "amTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 

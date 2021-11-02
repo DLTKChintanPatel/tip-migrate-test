@@ -1,4 +1,4 @@
-// LINT_TAG AB5B040EB8A3521B05F51937922844DCFD298678BBB9E8127A547596E32641E8
+// LINT_TAG EC42A1674D3484706B13D793DE47F1BAD5A382BB0DF13F77E4CA92007987E721
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -82,6 +82,7 @@ class SnParamsController extends ComponentController {
     cancelEdit() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.resetFlags();
+            this.domain.localizationService.cancelChanges();
             this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
             this.snParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
         });
@@ -94,15 +95,15 @@ class SnParamsController extends ComponentController {
     }
 
     checkSaveDataFlag () {
-        return this.domain.saveDataDisable;
+        return this.domain.saveDataDisable && !this.isLanguageEdited();
     }
 
     allowPrev() {
-        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSnParamsRecordIndex > 0;
+        return this.domain.currentGridResults && this.domain.saveDataDisable && !this.isLanguageEdited() && this.domain.currentSnParamsRecordIndex > 0;
     }
 
     allowNext() {
-        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSnParamsRecordIndex < (this.domain.currentGridResults.length - 1);
+        return this.domain.currentGridResults && this.domain.saveDataDisable && !this.isLanguageEdited() && this.domain.currentSnParamsRecordIndex < (this.domain.currentGridResults.length - 1);
     }
 
     createNewRevision() {
@@ -269,6 +270,16 @@ class SnParamsController extends ComponentController {
         }
     }
 
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveWarningPrompt());
+        }
+    }
+
     saveWarningPrompt() {
         if (this.domain.selectedListRow ) {
             if (this.domain.selectedListRow.snsetupSn > 0) {
@@ -330,6 +341,10 @@ class SnParamsController extends ComponentController {
                 });
             }
         });
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
     }
 }
 export default SnParamsController;

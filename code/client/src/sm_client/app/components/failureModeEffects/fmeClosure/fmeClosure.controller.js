@@ -1,8 +1,9 @@
-// LINT_TAG 4226E37069D56F46BF7D6980CC8474B6928D060DFC6AED8F45CBF2573A5D33B6
+// LINT_TAG 967148CFA858EB8A037D90B1D177CA25A50D3E9D025C87BB333118F2F1FDCED1
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import lodash from 'lodash';
 
 class FmeClosureController extends FailureModeEffectsController {
     constructor (fmeClosureService, dataService, $state, failureModeEffectsDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, fmeTypeDomain, failureModeEffectsService, notificationService) {
@@ -18,6 +19,7 @@ class FmeClosureController extends FailureModeEffectsController {
             this.fmeRecord = {};
             this.fmeTypeDomain = fmeTypeDomain;
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -61,10 +63,21 @@ class FmeClosureController extends FailureModeEffectsController {
             this.saveData();
         });
 
+        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeFmeClosureFields();
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("FMEClosureParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "fmeTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -440,6 +453,16 @@ class FmeClosureController extends FailureModeEffectsController {
         if (this.isViewOnlyUIConfig()) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.generalView);
+        }
+        if (this.isFromUIConfig && this.fmeTypeDomain) {
+            [ ...this.generalView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "fmeTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 }

@@ -30,7 +30,8 @@
     </div>
     <div class="row">
         <div class="col-md-12 equal-margin">
-            <div dx-check-box='{value: false, text: vm.vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_MFG_PLAN_REVISION_APPROVAL}' ng-model="vm.record.requireCompleteCm" class="dx-check-box-font-fix" ng-change="vm.valueChanged()"></div>
+            <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit'}}" ng-model="vm.record.requireCompleteCm" class="dx-check-box-font-fix" ng-change="vm.valueChanged()"></div>
+            <label>{{vm.vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_MFG_PLAN_REVISION_APPROVAL}}</label>
         </div>
     </div>
 </div>

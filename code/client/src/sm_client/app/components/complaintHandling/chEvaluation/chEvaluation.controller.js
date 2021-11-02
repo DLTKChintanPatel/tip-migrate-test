@@ -3,12 +3,13 @@
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, updateGridColumns } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
 import { openDefectCodeFindForm } from '../../common/defectCodeFindForm/defectCodeFindForm.controller';
 import { openCorrectiveActionFindForm } from "../../common/correctiveActionFindForm/correctiveActionFindForm.controller";
+import lodash from 'lodash';
 
 class ChEvaluationController extends ComplaintHandlingController {
     constructor ( chEvaluationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain, messageDialogBoxService, notificationService ) {
@@ -61,6 +62,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
+            this.setLanguageFromUiConfiguration();
         }
         this.creatingCH = false;
         this.caChanged = new Set();
@@ -170,6 +172,19 @@ class ChEvaluationController extends ComplaintHandlingController {
                 angular.element( '#warningMessChDiscrep' ).modal( 'show' );
             }
         });
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+
+        updateGridColumns(this.serialAssignGridContainer, this.chEvaluationService.getSerialAssignGridColumns(this.vari[0]), this.timeout);
     }
 
     loadData ( self ) {
@@ -621,6 +636,19 @@ class ChEvaluationController extends ComplaintHandlingController {
             this.disableValidationIcons(this.generalView);
             this.disableValidationIcons(this.standardView);
             this.disableValidationIcons(this.commentView);
+        }
+
+        if (this.isFromChUIConfig && this.chTypeDomain) {
+            [ ...this.generalView,
+                ...this.standardView,
+                ...this.commentView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "chTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 7CD56A336BE85F70D1087217ED90A7135ED124F87A3FF98CE305CC3C8757FC12
+// LINT_TAG 60A50E168482E008BC14C7AEDDB5721924384D007C3E385573DB66906EFB1B63
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -824,6 +824,24 @@ export function scrollToSelectedListRowByPageIndex(dataGrid, rowIndex) {
         let pageIndex = Math.floor( rowIndex / pgSize );
         if ( pageIndex !== dataGrid.pageIndex() ) {
             dataGrid.pageIndex( pageIndex );
+        }
+    }
+}
+
+export function updateGridColumns(gridContainer, columns, $timeout) {
+    let dataGrid = getGridInstance(gridContainer);
+    if (dataGrid) {
+        dataGrid.beginUpdate();
+        dataGrid.option('columns', columns);
+        dataGrid.endUpdate();
+        if ($timeout) {
+            $timeout(() => {
+                dataGrid.refresh();
+                dataGrid.repaint();
+            }, 100);
+        } else {
+            dataGrid.refresh();
+            dataGrid.repaint();
         }
     }
 }

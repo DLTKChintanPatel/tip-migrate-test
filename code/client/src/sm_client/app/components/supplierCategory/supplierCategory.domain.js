@@ -1,4 +1,4 @@
-// LINT_TAG 5011A508F7AEC3D9C276854114177963BDC7F3270A06BA3BB5BD3CD2F1EA49A3
+// LINT_TAG C322B3F180D33A504E0C35B15103800192D95C6813270D7096284FDF56D6A71F
 
 import $log from 'hlog';
 
@@ -20,6 +20,7 @@ class SupplierCategoryDomain {
         this.originalCategoryListGridData = [];
         this.currentRecordIndex = -1;
         this.currentSelectedCategoryRecord = null;
+        this.localizationService = {};
     }
 
     dataModified() {
