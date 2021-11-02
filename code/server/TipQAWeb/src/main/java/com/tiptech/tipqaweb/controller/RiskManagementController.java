@@ -1,4 +1,4 @@
-// LINT_TAG 4F54CAE4D9605AC570D26D23FA8077B3572058AAC2723D9403B3BD89999BCB86
+// LINT_TAG 4C49EE13C9567EC85DEFB2EADF36A9D777AC7F9389913F3FDE67AB122A5D2151
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -31,6 +31,7 @@ import com.tiptech.tipqaservices.dto.RiskManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.RiskManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.RskActionHistoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.RskActionHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskApprovalListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskApprovalsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RskApprovalsCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RskApprovalsListRequestDTO;
@@ -561,6 +562,22 @@ public class RiskManagementController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new PotentialAreasOfImpactSaveUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/saveRskApprovalList", method = RequestMethod.PUT)
+    public RskApprovalsListResponseDTO saveRskApprovalList(@RequestBody RskApprovalListSaveRequestDTO request) {
+        RskApprovalsListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riskManagementService.saveApprovalList(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskApprovalsListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

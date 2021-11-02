@@ -1,4 +1,4 @@
-// LINT_TAG 19306C32BAC6EAE462E1FA636AB7CEA79FC6B4C05D0751107DBB2213CD1CD824
+// LINT_TAG 2A9D4BBD7E5369FD784D7A385E8D4FB47203EA299756D2AA973BFA605BA54E97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,7 +69,7 @@ public final class HostConnectionUtils {
             try {
                 logger.log(Level.DEBUG, "The INTERFACE PROFILE IS :"+ interfaceProfile);
                 if (!isNullorEmpty(interfaceProfile.getDbConnUrl()) && !isNullorEmpty(interfaceProfile.getSchemaName()) && !isNullorEmpty(interfaceProfile.getSchemaPassword())) {
-                    if(!interfaceProfile.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
+                    if(!AgentUtil.isAgentUsingRestService(interfaceProfile.getMrpType(), interfaceProfile.getMrpVersion())) {
                         SessionFactory sessionFactoryHost = getSessionFactoryForConfiguration(interfaceProfile.getInterfaceDbType(),
                                 interfaceProfile.getDbConnUrl(), interfaceProfile.getSchemaName(), interfaceProfile.getSchemaPassword());
                         sessionFactories.put(sessionFactoryKey, sessionFactoryHost);
@@ -84,14 +84,6 @@ public final class HostConnectionUtils {
             catch (Exception e) {
                 System.err.println("Host SessionFactory creation failed for sessionFactoryKey: " + sessionFactoryKey + " " + e.getMessage());
                 logger.error("Host SessionFactory creation failed for sessionFactoryKey: " + sessionFactoryKey + " " + e.getMessage(), e);
-//                agentLog.pushAgentLog(EnumTypes.MRP_TYPE.ORACLE.getValue(), 
-//                        EnumTypes.INTERFACE_TYPE.ORACETOQA.getValue(), 
-//                        "???", 
-//                        schemaName,
-//                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.FATAL.getValue(), 
-//                        "Oracle EBS SessionFactory creation failed: " + e.getMessage());
-                //throw new ExceptionInInitializerError(th);
-                
             }
         }
         

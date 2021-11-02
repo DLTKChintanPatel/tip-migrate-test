@@ -1,4 +1,4 @@
-// LINT_TAG 4214F94BA8993F43032704A9E806B12BB47FFD4EF6A3F900022D91CF65F7E1F8
+// LINT_TAG BB7DA6829075E335161B91FC6199522D40E3EE9815974FD0B91D57830EA5ECF9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -121,7 +121,7 @@ public class DeltekInterfaceRestService {
     }
 
     ResponseEntity<String> post(String url, String requestBody) {
-        String fullUrl = httpServer + '/' + url;
+        String fullUrl = httpServer + ( StringHelper.isNullorEmpty(url) ? "" :  '/' + url);
         HttpEntity<String> requestEntity = new HttpEntity<>(requestBody, httpHeaders);
         return restTemplate.postForEntity(fullUrl, requestEntity, String.class);
     }

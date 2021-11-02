@@ -31,6 +31,7 @@ Begin
 	begin
 
         CREATE TABLE SN_LOG_EVENT_HIST (
+            UUID nvarchar(36) NOT NULL,
 			PART_NUMBER nvarchar(50) NOT NULL,
 			SERIAL_NUMBER nvarchar(40) NOT NULL,
 			WORK_ORDER nvarchar(50),
@@ -39,6 +40,8 @@ Begin
 			EVENT_DATE datetime NOT NULL,
 			INTERVAL_ITEM_HOURS numeric(10, 0) NOT NULL,
 			INCR_INTERVAL_ITEM_USE nvarchar(1) NOT NULL DEFAULT ('F'),
+			COMMENTS_MTSN numeric(10, 0),
+			ATTACHMENT_GRP numeric(10, 0) NOT NULL DEFAULT (0),
 			R_STATUS nvarchar(1) NOT NULL DEFAULT ('A'),
 			BUSINESS_UNIT nvarchar(3) NOT NULL,
 			WHO_MODIFIED nvarchar(8) NOT NULL,

@@ -137,7 +137,13 @@ public class BusinessUnitService {
         Session session = sessionFactory.getCurrentSession();
         return getChildParentBusinessUnitList(session, businessUnit);
     }
-    
+
+    /**
+     * TODO - Do not use this method till the ticket is resolved : https://customerportal.tiptech.com/browse/TWJ-6261
+     * @param session
+     * @param businessUnit
+     * @return
+     */
     public List<String> getChildParentBusinessUnitList(Session session, String businessUnit) {
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
         List<String> businessUnitList = new ArrayList<>();

@@ -1,15 +1,15 @@
-// LINT_TAG BCDCDE91A8109895E17A19861D9E3E2F8B030D777DAED3AD3C031FAF9D6BAD12
+// LINT_TAG BFC4895B735C674DFBA701087C2E0EB351ECCD9AA8AD672CA1AC80F98BDFE708
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcCauseCodePortableParametersDTO;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
@@ -25,8 +25,10 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -568,25 +570,7 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append(" AND NT.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS PHYSICAL_ACCOUNTABILITY, \n");
             sql.append("(SELECT SUM(DELAY_MIN) FROM NC_AGING WHERE NC_AGING.NCSN = NONCONFORM.NCSN \n");
             sql.append("  AND NC_AGING.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS DELAY_MIN, \n");
-            sql.append("(SELECT DISTINCT 'T' \n");
-            if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
-                sql.append("FROM DUAL \n");
-            }
-            sql.append("WHERE (EXISTS (SELECT CAUSE_CODE \n");
-            sql.append("FROM NCLINE_D \n");
-            sql.append("WHERE NCSN = NONCONFORM.NCSN \n");
-            sql.append("AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
-            sql.append("AND CAUSE_CODE IS NOT NULL) \n");
-            sql.append("OR EXISTS (SELECT CA_CODE \n");
-            sql.append("FROM NCLINE_C \n");
-            sql.append("WHERE NCSN = NONCONFORM.NCSN \n");
-            sql.append("AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
-            sql.append("AND CA_CODE IS NOT NULL) \n");
-            sql.append("OR EXISTS (SELECT CAUSE_CODE \n");
-            sql.append("FROM NCLINE \n");
-            sql.append("WHERE NCSN = NONCONFORM.NCSN \n");
-            sql.append("AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
-            sql.append("AND CAUSE_CODE IS NOT NULL))) AS HAS_CAUSE, \n");
+            sql.append("NC_TYPE_HIST.TYPE_SR_RATE, \n");
             sql.append("NC_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE, \n");
             sql.append("NONCONFORM.NC_PN_COST, \n");
             sql.append("NONCONFORM.PART_EXTENDED_COST, \n");
@@ -607,7 +591,8 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NONCONFORM.PRODUCT_GROUP, \n");
             sql.append("NONCONFORM.PRODUCT_SUBGROUP, \n");
             sql.append("NONCONFORM.OWNER, \n");
-            sql.append("NONCONFORM.NC_QTY_INSP \n");
+            sql.append("NONCONFORM.NC_QTY_INSP, \n");
+            sql.append("NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -748,13 +733,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 String physAcct = ((String) item[57]);
                 ncRecord.setPhysicalAccountability("T".equals(physAcct)? Boolean.TRUE: Boolean.FALSE);
                 ncRecord.setDelayMin((item[58] != null ? ((Number)item[58]).longValue() : 0));
-                if (item[59] != null) {
-                    if (item[59] instanceof String) {
-                        ncRecord.setHasCause((String) item[59]);
-                    } else if (item[59] instanceof Character) {
-                        ncRecord.setHasCause(String.valueOf((Character) item[59]));
-                    }
-                }
+                ncRecord.setTypeSrRate((String) item[59]);
                 ncRecord.setAllowPortalViewWoCause((String) item[60]);
                 ncRecord.setNcPnCost((BigDecimal) item[61]);
                 ncRecord.setPartExtendedCost((BigDecimal) item[62]);
@@ -779,10 +758,11 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setProductSubgroup((String) item[78]);
                 ncRecord.setOwner((String) item[79]);
                 ncRecord.setNcQtyInsp((BigDecimal) item[80]);
+                ncRecord.setSrCauseCodeUsedFromTab((String) item[81]);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 80;
+                    int i = 81;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();
@@ -928,5 +908,48 @@ public class NonconformanceListDAO extends BaseDAO {
         }
         
         return result;
+    }
+
+    public List<NcCauseCodePortableParametersDTO> getCauseCodePortableParametersByNcsnList(List<Long> ncsnList,
+                                                                                           String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT LINES.NCSN, \n");
+        sql.append("    G_CAUSE_CODES.ALLOW_PORTAL_VIEW, \n");
+        sql.append("    G_CAUSE_CODES.CHARGE_V, \n");
+        sql.append("    LINES.TAB_CODE \n");
+        sql.append("FROM ((\n");
+        sql.append(queryStringForCauseCodeFromLineTables("NCLINE", "P") + " ) \n");
+        sql.append("UNION (\n");
+        sql.append(queryStringForCauseCodeFromLineTables("NCLINE_C", "C") + " ) \n");
+        sql.append("UNION (\n");
+        sql.append(queryStringForCauseCodeFromLineTables("NCLINE_D", "D") + " )) LINES \n");
+        sql.append("INNER JOIN G_CAUSE_CODES ON\n");
+        sql.append("    LINES.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE\n");
+        sql.append("    AND LINES.BUSINESS_UNIT = G_CAUSE_CODES.BUSINESS_UNIT\n");
+
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("businessUnit", businessUnit);
+
+        List<Object[]> queryResponse = rawQueryList(sql.toString(), parameters, "ncsnList", ncsnList);
+
+        List<NcCauseCodePortableParametersDTO> result = queryResponse.stream()
+                .map(NcCauseCodePortableParametersDTO::new).collect(Collectors.toList());
+        return result;
+    }
+
+    public String queryStringForCauseCodeFromLineTables(String lineTable, String tabCode) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        String fieldName = "NCLINE_C".equals(lineTable) ? "CA_CODE" : "CAUSE_CODE";
+
+        sql.append("SELECT BUSINESS_UNIT, \n");
+        sql.append("    NCSN, \n");
+        sql.append("    '" + tabCode + "' AS TAB_CODE, \n");
+        sql.append("    " + fieldName + " AS CAUSE_CODE \n");
+        sql.append("FROM " + lineTable + " \n");
+        sql.append("    WHERE NCSN in :ncsnList \n");
+        sql.append("    AND BUSINESS_UNIT = :businessUnit \n");
+        sql.append("    AND " + fieldName + " IS NOT NULL \n");
+        return sql.toString();
     }
 }

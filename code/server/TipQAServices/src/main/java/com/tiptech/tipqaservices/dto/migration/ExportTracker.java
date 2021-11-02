@@ -1,4 +1,4 @@
-// LINT_TAG CC49F6A4C6096676C250D8A19B3F1067EF7E0E0621087E3A2C948A2574EE5168
+// LINT_TAG FCD01147433CB843EE16EC1650EB72A7A110BAB33EB6BEEB517E68B956C1EFE
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
@@ -80,6 +80,9 @@ public class ExportTracker {
     private Set<String> ncTypeSet = new HashSet<>();
     private Set<String> fmeTypeSet = new HashSet<>();
     private Set<String> srCategorySet = new HashSet<>();
+    private Set<String> rskTypeSet = new HashSet<>();
+    private Set<String> rskProcessReportSet = new HashSet<>();
+    private Set<String> rskPotAreaOfImpactSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService;
 
@@ -672,5 +675,33 @@ public class ExportTracker {
 
     public void setSrCategorySet(Set<String> srCategorySet) {
         this.srCategorySet = srCategorySet;
+    }
+
+    public Set<String> getRskTypeSet() {
+        return rskTypeSet;
+    }
+
+    public void setRskTypeSet(Set<String> rskTypeSet) {
+        this.rskTypeSet = rskTypeSet;
+    }
+
+    public Set<String> getRskProcessReportSet() {
+        return rskProcessReportSet;
+    }
+
+    public void setRskProcessReportSet(Set<String> rskProcessReportSet) {
+        this.rskProcessReportSet = rskProcessReportSet;
+    }
+
+    public Set<String> getRskPotAreaOfImpactSet() {
+        return rskPotAreaOfImpactSet;
+    }
+
+    public void setRskPotAreaOfImpactSet(Set<String> rskPotAreaOfImpactSet) {
+        this.rskPotAreaOfImpactSet = rskPotAreaOfImpactSet;
+    }
+
+    public void setMigrationLoggerService(MigrationLoggerService migrationLoggerService) {
+        this.migrationLoggerService = migrationLoggerService;
     }
 }

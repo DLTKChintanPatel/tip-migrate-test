@@ -1,4 +1,4 @@
-// LINT_TAG 4681193E10C31C51379D984B3E3130745906123DF08FECC87C0C6DD16240F2FF
+// LINT_TAG E9A9008A48987482A1139F91CE7B78DFFCF5B559FA066FD20005CBAB748496D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -85,7 +86,7 @@ public class SupplierPerformanceNonconformanceService {
                         nonconformance.setNcStatus(dto.getNcStatus());
                         nonconformance.setTypeSrClass(dto.getTypeSrClass());
                         nonconformance.setNcPn(dto.getNcPn());
-                        nonconformance.setLotsRated(dto.getNcQtyNc().divide(dto.getNcLotQty(), 2, BigDecimal.ROUND_HALF_UP));
+                        nonconformance.setLotsRated(ncLineDetails.getLineQty().divide(dto.getNcLotQty(), 2, BigDecimal.ROUND_HALF_UP));
                         nonconformance.setNcQtyNc(dto.getNcQtyNc());
                         nonconformance.setPiecesRated(ncLineDetails.getLineQty());
                         nonconformance.setNcLotQty(dto.getNcLotQty());
@@ -192,28 +193,58 @@ public class SupplierPerformanceNonconformanceService {
         BigDecimal ncPcsEval = BigDecimal.ZERO;
         BigDecimal ncLotsEval = BigDecimal.ZERO;
         BigDecimal trueRating = BigDecimal.valueOf(100);  //default tp 100 for no activity or dormant
-        BigDecimal finalRating = trueRating;  
-            
-        for (SupplierNCLineRecords ncRecord : nonconformances) {
-            
-            if ("T".equals(srSetup.getUseNcScales())){
+        BigDecimal finalRating = trueRating;
 
-                List<SrNcScale> scaleFactors = ncScales.stream().filter(scale ->
-                        (scale.getSrCategory().equals(srSetup.getSrCategory()))
-                                && (scale.getNcDisposition().equals(ncRecord.getDisposition()))
-                                && (scale.getBusinessUnit().equals(srSetup.getBusinessUnit())))
-                        .collect(Collectors.toList());
-                if(scaleFactors.size() > 0) {
-                    scaleFactor = scaleFactors.get(0).getScaleFactor();
+        List <String> ncNumberList = new ArrayList<>();
+        for (SupplierNCLineRecords ncRecord : nonconformances) {
+            if (ncNumberList.contains(ncRecord.getNcNumber())) {
+                continue;
+            }
+            ncNumberList.add(ncRecord.getNcNumber());
+        }
+
+        for (String ncRecordNumber : ncNumberList) {
+            List<SupplierNCLineRecords> ncRecordTransactions = nonconformances.stream().filter(nc ->
+                            nc.getNcNumber().equals(ncRecordNumber))
+                    .collect(Collectors.toList());
+
+            BigDecimal ncRecordPcsEval = BigDecimal.ZERO;
+            BigDecimal ncRecordLotsEval = BigDecimal.ZERO;
+            BigDecimal ncRecordNcQtyNc = BigDecimal.ZERO;
+            BigDecimal ncRecordNcLotQty = BigDecimal.ZERO;
+
+            for (SupplierNCLineRecords ncRecord : ncRecordTransactions) {
+
+                if ("T".equals(srSetup.getUseNcScales())) {
+
+                    List<SrNcScale> scaleFactors = ncScales.stream().filter(scale ->
+                                    (scale.getSrCategory().equals(srSetup.getSrCategory()))
+                                            && (scale.getNcDisposition().equals(ncRecord.getDisposition()))
+                                            && (scale.getBusinessUnit().equals(srSetup.getBusinessUnit())))
+                            .collect(Collectors.toList());
+                    if (scaleFactors.size() > 0) {
+                        scaleFactor = scaleFactors.get(0).getScaleFactor();
+                    } else {
+                        scaleFactor = BigDecimal.ONE;
+                    }
                 } else {
                     scaleFactor = BigDecimal.ONE;
                 }
-            } else {
-                scaleFactor = BigDecimal.ONE;                
+
+                ncRecordNcQtyNc = ncRecord.getNcQtyNc();
+                ncRecordNcLotQty = ncRecord.getNcLotQty();
+
+                ncRecordPcsEval = ncRecordPcsEval.add(ncRecord.getPiecesRated().multiply(scaleFactor));
+                ncRecordLotsEval = ncRecordLotsEval.add(ncRecord.getLotsRated().multiply(scaleFactor));
             }
-            
-            ncPcsEval = ncPcsEval.add(ncRecord.getPiecesRated().multiply(scaleFactor));
-            ncLotsEval = ncLotsEval.add(ncRecord.getLotsRated().multiply(scaleFactor));                    
+
+            if (!"T".equals(srSetup.getUseNcScales()) && "F".equals(srSetup.getAlwNcpcsGtNcqty()) && ncRecordPcsEval.compareTo(ncRecordNcQtyNc) > 0) {
+                ncRecordPcsEval = ncRecordNcQtyNc;
+                ncRecordLotsEval = ncRecordNcQtyNc.divide(ncRecordNcLotQty, 4, RoundingMode.HALF_UP);
+            }
+
+            ncPcsEval = ncPcsEval.add(ncRecordPcsEval);
+            ncLotsEval = ncLotsEval.add(ncRecordLotsEval);
         }
 
         if (!(totalPieces.compareTo(BigDecimal.ZERO) == 0)){

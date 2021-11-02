@@ -1,4 +1,4 @@
-// LINT_TAG 6272BC3EE1F7A4C82157E5B345705784A976339AC6FD6755CD732F1748184BEF
+// LINT_TAG A411D5DEDB55992721C9ADD1563C9EA7A623F1EEDDC322C3B3C780A5558E8FF1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -512,7 +512,7 @@ public class AuditTrailService {
 
     public AuditTrailResponseDTO getRskAuditTrailRecords(String rsksn, String businessUnit) throws Exception {
         AuditTrailResponseDTO response = new AuditTrailResponseDTO();
-        String[] tableNames = {"FAILURE_MODE_EFFECTS", "PROCESSING", "TASK_PLANNING", "CLOSURE"};
+        String[] tableNames = {"RISK_MANAGEMENT", "PROCESSING", "TASK_PLANNING", "CLOSURE"};
         List<AuditTrailRecordDTO> records = new ArrayList<>();
         Map<String, List<AuditTrailColumnDTO>> rskAuditTrailColumns = getRskAuditTrailColumns();
         List<Object> rskRecordHist = null;
@@ -580,7 +580,7 @@ public class AuditTrailService {
                     return auditTrailColumn;
                 }).
                 collect(Collectors.toList());
-        columnResponse.put("FAILURE_MODE_EFFECTS", columnDtos);
+        columnResponse.put("RISK_MANAGEMENT", columnDtos);
 
         columnDtos = processingColumns.stream().
                 map(column -> {
@@ -619,7 +619,7 @@ public class AuditTrailService {
         Map<String, Object> criteria = new HashMap<>();
         criteria.put("rsksn", Long.parseLong(rsksn));
         switch (tableName) {
-            case "FAILURE_MODE_EFFECTS":
+            case "RISK_MANAGEMENT":
             case "PROCESSING":
             case "CLOSURE":
                 rowData = auditTrailDao.getAuditTrail((Class)RskRecordHist.class, criteria, businessUnit);
@@ -636,7 +636,7 @@ public class AuditTrailService {
     private List<AuditTrailMemoAttachDTO> getRskAuditTrailMemoAttachment(String tableName) {
         List<AuditTrailMemoAttachDTO> memoAttachDTO = new ArrayList<>();
         switch (tableName) {
-            case "FAILURE_MODE_EFFECTS":
+            case "RISK_MANAGEMENT":
                 memoAttachDTO.add(new AuditTrailMemoAttachDTO("APPROVALS_COMMENTS", "approvalMtsn", "attachGrpAppr"));
                 break;
             case "PROCESSING":

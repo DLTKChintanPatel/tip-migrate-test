@@ -1,4 +1,4 @@
-// LINT_TAG 1B4665130F5D08BF3238C97ECCA6F4E27E4AB49DF690426BDA965661B01EE98D
+// LINT_TAG 18686E61320B29DB82ACA56A5D504D37B683040123B0C3EF29B2689F25AD23A4
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -12,6 +12,7 @@ import java.util.Date;
 public class SnLogEventHist extends DomainBase {
     private long snLogEventHistPk;
     private long snLogEventPk;
+    private String uuid;
     private String partNumber;
     private String serialNumber;
     private String workOrder;
@@ -22,6 +23,8 @@ public class SnLogEventHist extends DomainBase {
     private Date eventDate;
     private Long intervalItemHours;
     private String incrIntervalItemUse;
+    private Long commentsMtsn;
+    private long attachmentGrp;
     private String businessUnit;
     @JsonProperty("RStatus")
     private String RStatus;
@@ -48,6 +51,14 @@ public class SnLogEventHist extends DomainBase {
 
     public void setSnLogEventPk(long snLogEventPk) {
         this.snLogEventPk = snLogEventPk;
+    }
+
+    public String getUuid() {
+        return uuid;
+    }
+
+    public void setUuid(String uuid) {
+        this.uuid = uuid;
     }
 
     public String getPartNumber() {
@@ -152,5 +163,21 @@ public class SnLogEventHist extends DomainBase {
 
     public void setRevision(long revision) {
         this.revision = revision;
+    }
+
+    public Long getCommentsMtsn() {
+        return commentsMtsn;
+    }
+
+    public void setCommentsMtsn(Long commentsMtsn) {
+        this.commentsMtsn = commentsMtsn;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
     }
 }

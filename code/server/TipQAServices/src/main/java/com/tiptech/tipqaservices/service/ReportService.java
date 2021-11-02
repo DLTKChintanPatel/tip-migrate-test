@@ -1,4 +1,4 @@
-// LINT_TAG 612E1461DC50112F53E526B29634606914FCD64B3FE10E8CA3A8274B8EE35706
+// LINT_TAG AF38FE6E63E866C125D4F77E2498D7E375022EB06BA23678D828B70F9D23501
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,8 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.GanttChartDataDTO;
 import com.tiptech.tipqaservices.dto.GanttChartExportRequestDTO;
+import com.tiptech.tipqaservices.dto.GenericCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.GenericCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -1577,5 +1579,42 @@ public class ReportService {
         List<UiElemRecDTO> temp = custRec.stream().filter(item -> ((item.getScreenName().equals(screenName)) && (!finalExcludeCustom.contains(item.getElementId())))).collect(
                 Collectors.toList());
         return temp;
+    }
+
+    public List<DataSegmentForReportDTO> getDataSegmentFieldsListForReport(CustomElementGetResponseDTO customElementResponse,
+                                                                           long moduleSn, String moduleName, String screenName, String businessUnit, List <Long> attachmentList) throws Exception {
+        List<Long> elementIdList = customElementResponse.getElements().stream()
+                .map(object -> object.getElementId())
+                .collect(Collectors.toList());
+        GenericCustomDataGetRequestDTO requestDTO = new GenericCustomDataGetRequestDTO();
+        requestDTO.setElementIdList(elementIdList);
+        requestDTO.setBusinessUnit(businessUnit);
+        requestDTO.setModuleSn(moduleSn);
+        requestDTO.setModuleName(moduleName);
+        requestDTO.setScreenName(screenName);
+        GenericCustomDataGetResponseDTO genericCustomDataResponse = customDataCaptureService.getGenericCustomElementsData(requestDTO);
+        if (!isNull(genericCustomDataResponse) && !isNull(genericCustomDataResponse.getCustomElementsData()) && genericCustomDataResponse.getCustomElementsData().size() > 0) {
+            return fillDataSegmentData(customElementResponse.getElements(), genericCustomDataResponse.getInterfaceCustomData(), attachmentList, moduleName);
+        }
+        return new ArrayList<>();
+    }
+
+    public String getConvertedStatusForReport(String status) {
+        switch (status) {
+            case "NEW":
+                return "New";
+            case "VD":
+                return "Void";
+            case "WP":
+                return "Processing";
+            case "WA":
+                return "Waiting Approval";
+            case "WCL":
+                return "Waiting Closure";
+            case "CLS":
+                return "Closed";
+            default:
+                return status;
+        }
     }
 }

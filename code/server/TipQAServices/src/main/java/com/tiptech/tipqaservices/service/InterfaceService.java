@@ -1,4 +1,4 @@
-// LINT_TAG A3D13B41FCEEF1E729CFBAC2EA6CE95056C19A54516711BA3A39980B88DC9717
+// LINT_TAG C223CDAD6428D512CC69033BA16E62686A845F8D1132835E41961D3F241C9D6E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,6 +98,7 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentMaintenanceGridDataQueryDTO;
+import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentTEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentTRIRoutingsOptions;
@@ -139,6 +140,8 @@ import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
+import com.tiptech.tipqaservices.interfaces.DeltekRestInterface;
+import com.tiptech.tipqaservices.service.utils.DeltekRestServiceFactory;
 import com.tiptech.tipqaservices.util.AgentUtil;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -189,6 +192,8 @@ import static org.springframework.ldap.query.LdapQueryBuilder.query;
 public class InterfaceService {
     
     final static Logger logger = LogManager.getLogger(InterfaceService.class);
+
+    final static DeltekRestServiceFactory deltekRestServiceFactory = new DeltekRestServiceFactory();
     
     @Autowired
     private InterfaceDAO interfaceDAO;
@@ -356,13 +361,13 @@ public class InterfaceService {
         return response;
     }
 
-    public BaseDTO testRestConnection(DeltekRestConnectionRequestDTO request) {
+    public BaseDTO testRestConnection(DeltekRestConnectionRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-        DeltekInterfaceRestService restService = new DeltekInterfaceRestService();
+        DeltekRestInterface restService = deltekRestServiceFactory.getDeltekRestService(request.getErpProperties());
         HttpStatus statusCode = null;
         boolean authenticationSuccess = false;
         try {
-            authenticationSuccess = restService.addAuthentication(request.getAuthorizationType(), request.getSessionTokenRequestUrl(), request.getUsername(), request.getPassword(), request.getSamlTokenRequestUrl(), request.getRedirectUrl());
+            authenticationSuccess = restService.addAuthentication(request.getUsername(), request.getPassword(), request.getErpProperties());
         } catch (HttpStatusCodeException ex) {
             response.setMessage(ex.getMessage());
         } catch (IOException ex) {
@@ -371,7 +376,6 @@ public class InterfaceService {
             response.setMessage(ex.getMessage());
         }
 
-        //TODO-NJP - need costpoint environment
         if(authenticationSuccess) {
             restService.setHttpServer(request.getWebServiceUrl());
             JsonNode responseJson = null;
@@ -3356,6 +3360,21 @@ public class InterfaceService {
         } catch (Throwable ex) {
             logger.error(ex.getMessage(), ex);
             response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    public BaseDTO forceStopAgent(AgentProcessRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
+                request.getMrpType(), request.getAgentType(), request.getInterfaceType());
+        GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
+        if(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) ||
+                EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue().equals(status.getAgentStatus())) {
+            com.tiptech.tipqadatamodel.util.AgentUtil.forceStopAgent(agentInfo);
+            response.setMessage("AGENT_WILL_STOP_AFTER_CURRENT_RECORD");
+        } else {
+            response.setMessage("AGENT_ALREADY_STOPPED");
         }
         return response;
     }

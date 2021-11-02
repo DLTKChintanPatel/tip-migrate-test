@@ -24,7 +24,7 @@ import static java.util.Objects.isNull;
 public class InterfaceERPToTipQaDAO extends BaseDAO{
 
 
-    final static Logger logger = LogManager.getLogger(InterfaceDeltekToTipQaDAO.class);
+    final static Logger logger = LogManager.getLogger(InterfaceDeltekViewsToTipQaDAO.class);
 
     @Autowired
     private InterfaceDAO interfaceDAO;

@@ -1,4 +1,4 @@
-// LINT_TAG 95B2DC3D36E1C65B887216E592586DB64B29C0B6A9693255ACC3644FCCE495
+// LINT_TAG A014D70C508764D94F00D9E4F559F090F79393BFE9E8506DC7B818CC45A8888C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.NcPopup75ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcReverseResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
@@ -658,15 +659,15 @@ public class NonconformanceController {
     
     @RequestMapping(value = "/nc/reverse", method = RequestMethod.PUT)
     public @ResponseBody
-    BaseDTO reverseNc(@RequestBody NcReverseRequestDTO req) {
-        BaseDTO response = null;
+    NcReverseResponseDTO reverseNc(@RequestBody NcReverseRequestDTO req) {
+        NcReverseResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
                     pushNotificationService.publish("NC"+req.getNcsn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
-                    response = new BaseDTO();
+                    response = new NcReverseResponseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return response;
@@ -677,7 +678,7 @@ public class NonconformanceController {
                 lockRes = recordLockingService.unLockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit());
             }
         } catch (Exception e) {
-            response = new BaseDTO();
+            response = new NcReverseResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

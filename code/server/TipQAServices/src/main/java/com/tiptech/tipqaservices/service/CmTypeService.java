@@ -1,4 +1,4 @@
-// LINT_TAG 3BA5914801B7A2DAFF596C670869BA4C67784A87410A4D86B906DDB206018B50
+// LINT_TAG 6A907EB14747DF1BD1E5633BE43ABF8B9D8A0E631277B7FD47379AD631AD4B8C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CmProcessReportDAO;
@@ -41,6 +41,7 @@ import com.tiptech.tipqaservices.dto.CmTypeSaveOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTypesForReportResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -55,6 +56,7 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -424,5 +426,23 @@ public class CmTypeService {
         return response;
     }
 
+    public CmTypesForReportResponseDTO getCmTypesForReport(BaseRequestDTO request) {
+        CmTypesForReportResponseDTO response = new CmTypesForReportResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+
+        List<CmType> activeCmTypeRecords = cmTypeDAO.getCmTypeList(businessUnitList);
+        List<String> activeCmTypes = activeCmTypeRecords.stream()
+                .map(CmType::getType)
+                .distinct()
+                .sorted()
+                .collect(Collectors.toList());
+
+        response.setActiveCmTypes(activeCmTypes);
+
+        List<String> allCmTypes = cmTypeDAO.getAllCmTypeHist(businessUnitList);
+        response.setAllCmTypes(allCmTypes);
+
+        return response;
+    }
 
 }

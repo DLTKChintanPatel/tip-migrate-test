@@ -13,6 +13,9 @@
     <property name="snLogEventPk" type="long">
       <column name="SN_LOG_EVENT_PK" precision="10" scale="0" not-null="true"/>
     </property>
+    <property name="uuid" type="string">
+      <column length="36" name="UUID" not-null="true"/>
+    </property>
     <property name="partNumber" type="string">
       <column length="50" name="PART_NUMBER" not-null="true"/>
     </property>
@@ -26,7 +29,7 @@
       <column length="50" name="EVENT_TYPE" not-null="true"/>
     </property>
     <property name="eventRevision" type="long">
-      <column name="INTERVAL_ITEM_HOURS" precision="10" scale="0" not-null="true"/>
+      <column name="EVENT_REVISION" precision="10" scale="0" not-null="true"/>
     </property>
     <property name="eventDate" type="timestamp">
       <column length="7" name="EVENT_DATE" not-null="true">
@@ -36,8 +39,14 @@
     <property name="intervalItemHours" type="long">
       <column name="INTERVAL_ITEM_HOURS" precision="10" scale="0"/>
     </property>
-    <property name="incrIntervalItemUse" type="long">
-      <column name="INCR_INTERVAL_ITEM_USE" precision="10" scale="0" not-null="true"/>
+    <property name="incrIntervalItemUse" type="string">
+      <column length="1" name="INCR_INTERVAL_ITEM_USE" not-null="true" default="'F'"/>
+    </property>
+    <property name="commentsMtsn" type="java.lang.Long">
+      <column name="COMMENTS_MTSN" precision="10" scale="0"/>
+    </property>
+    <property name="attachmentGrp" type="long">
+      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0" default="0"/>
     </property>
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true" default="'A'"/>

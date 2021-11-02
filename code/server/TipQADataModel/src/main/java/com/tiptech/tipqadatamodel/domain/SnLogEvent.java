@@ -1,4 +1,4 @@
-// LINT_TAG 97233DC512F88114938AF2EEA53A840990BDD0281FB6B1E467BA4F91CBA547CC
+// LINT_TAG 8B6304AEAF5F45D9E63B7B78B1BB2ECF7C9380E8CAB486D9F4643756A1A4F8FB
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -11,6 +11,7 @@ import java.util.Date;
 
 public class SnLogEvent extends DomainBase {
     private long snLogEventPk;
+    private String uuid;
     private String partNumber;
     private String serialNumber;
     private String workOrder;
@@ -21,6 +22,8 @@ public class SnLogEvent extends DomainBase {
     private Date eventDate;
     private Long intervalItemHours;
     private String incrIntervalItemUse;
+    private Long commentsMtsn;
+    private long attachmentGrp;
     private String businessUnit;
     @JsonProperty("RStatus")
     private String RStatus;
@@ -29,6 +32,9 @@ public class SnLogEvent extends DomainBase {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private long revision;
+
+    // Not in the DB
+    private String commentsText;
 
     public SnLogEvent() {
     }
@@ -39,6 +45,14 @@ public class SnLogEvent extends DomainBase {
 
     public void setSnLogEventPk(long snLogEventPk) {
         this.snLogEventPk = snLogEventPk;
+    }
+
+    public String getUuid() {
+        return uuid;
+    }
+
+    public void setUuid(String uuid) {
+        this.uuid = uuid;
     }
 
     public String getPartNumber() {
@@ -143,5 +157,29 @@ public class SnLogEvent extends DomainBase {
 
     public void setRevision(long revision) {
         this.revision = revision;
+    }
+
+    public Long getCommentsMtsn() {
+        return commentsMtsn;
+    }
+
+    public void setCommentsMtsn(Long commentsMtsn) {
+        this.commentsMtsn = commentsMtsn;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getCommentsText() {
+        return commentsText;
+    }
+
+    public void setCommentsText(String commentsText) {
+        this.commentsText = commentsText;
     }
 }

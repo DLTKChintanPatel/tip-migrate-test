@@ -677,7 +677,7 @@ public class EmailService {
 
         emailRecord.setRecipientType("U");
         emailRecord.setRecipientCode(req.getEmailTo());
-        if (!StringHelper.isNullorEmpty(req.getEmailBody())) {
+        /*if (!StringHelper.isNullorEmpty(req.getEmailBody())) {
             if (req.getEmailBody().length() > 255) {
                 emailRecord.setMessageText(req.getEmailBody().substring(0, 255));
                 if (req.getEmailBody().length() <= 510) {
@@ -688,6 +688,9 @@ public class EmailService {
             } else {
                 emailRecord.setMessageText(req.getEmailBody());
             }
+        }*/
+        if (!StringHelper.isNullorEmpty(req.getEmailBody())) {
+                emailRecord.setContent(req.getEmailBody());
         }
         emailRecord.setRecipntEmailAddr(req.getEmailTo());
         if(!StringHelper.isNullorEmpty(req.getEmailCc())) {
@@ -713,9 +716,10 @@ public class EmailService {
             return false;
         }
 
-        InterfaceReportsMailDAO.sendMail(reportResponse.getAttachment(), reportResponse.getFilename(), req.getEmailTo(), req.getEmailCc(), dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(), agentInfo.getBusinessUnit(), req.getEmailSubject());
+        boolean emailResult = InterfaceReportsMailDAO.sendMail(reportResponse.getAttachment(), reportResponse.getFilename(), req.getEmailTo(), req.getEmailCc(), dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(), agentInfo.getBusinessUnit(), req.getEmailSubject());
         emailRecord.setrStatus("D");
         emailRecord.setSentDate(today);
+        emailRecord.setBothMessageText(emailResult ? "Successfully Sent" : "Message Failed");
         emailDAO.insertEmailMsg(session, emailRecord);
         attachmentsDAO.insertEmailAttachment(session, emailRecord.getMsgId(), reportResponse.getAttachment(), reportResponse.getFilename(), emailRecord.getBusinessUnit());
 

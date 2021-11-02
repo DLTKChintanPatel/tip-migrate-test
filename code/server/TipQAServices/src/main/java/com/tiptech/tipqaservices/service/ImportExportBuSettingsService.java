@@ -1,4 +1,4 @@
-// LINT_TAG B17EBC7221045EB0BBA5DA2DA9C601F2958D243769757E0A926D300B35164A9
+// LINT_TAG 11E2DB93149E6F15DA679A39AA892DA4C0D091B84E2EE799B0BD0E983F5FD955
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
@@ -51,6 +51,8 @@ import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.RskPotAreaOfImpact;
+import com.tiptech.tipqadatamodel.domain.RskProcessReport;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
@@ -115,6 +117,7 @@ import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.RecordMapForImport;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.RiParameterMigrationDTO;
+import com.tiptech.tipqaservices.dto.migration.RskTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.SkillLevelMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.SrCategoryMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
@@ -276,6 +279,9 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private GExportImportLogDAO exportImportLogDAO;
+
+    @Autowired
+    private RskTypeMigrationService rskTypeMigrationService;
 
     @Autowired
     private DateUtils dateUtils;
@@ -464,6 +470,11 @@ public class ImportExportBuSettingsService {
         ipParameterMigrationService.exportSingleRecord(migrationDTO, exportTracker, businessUnitList);
         snParametersMigrationService.exportSingleRecord(migrationDTO, exportTracker, businessUnitList);
         spcParameterMigrationService.exportSingleRecord(migrationDTO, exportTracker);
+        rskTypeMigrationService.exportBatch(migrationDTO,
+                exportTracker,
+                new HashSet<>(exportTracker.getRequestParams().getRskTypeList()),
+                businessUnitList
+        );
     }
 
     private void importDataFromMigrationDtoToDb(ResultantMigrationDTO migrationDTO, ImportTracker importTracker) {
@@ -485,6 +496,7 @@ public class ImportExportBuSettingsService {
         ipParameterMigrationService.importSingleRecord(importTracker, migrationDTO);
         snParametersMigrationService.importSingleRecord(importTracker, migrationDTO);
         spcParameterMigrationService.importSingleRecord(importTracker, migrationDTO);
+        rskTypeMigrationService.importBatch(importTracker, migrationDTO);
     }
 
     public byte[] exportBuSettings(ExportBuSettingsRequestDTO req) throws Exception {
@@ -652,6 +664,9 @@ public class ImportExportBuSettingsService {
         writeObjectAsJsonFile(absolutePath, migrationDTO.getIpParameters(), MigrationEnums.BU_MIGRATION_OBJECTS.IpParameters.getFileName());
         writeObjectAsJsonFile(absolutePath, migrationDTO.getSnSetup(), MigrationEnums.BU_MIGRATION_OBJECTS.SnParameters.getFileName());
         writeObjectAsJsonFile(absolutePath, migrationDTO.getSpcParameters(), MigrationEnums.BU_MIGRATION_OBJECTS.SpcParameters.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getRskProcessReportList(), MigrationEnums.BU_MIGRATION_OBJECTS.RskProcessReport.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getRskTypeList(), MigrationEnums.BU_MIGRATION_OBJECTS.RskType.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getRskPotAreaOfImpactsList(), MigrationEnums.BU_MIGRATION_OBJECTS.RskPotAreaOfImpact.getFileName());
     }
 
     private <T> void setMigrationObjectListForImport(ResultantMigrationDTO migrationDTO,
@@ -761,6 +776,9 @@ public class ImportExportBuSettingsService {
         setMigrationObjectForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.IpParameters, IpSetupUpdateRequestDTO.class, ResultantMigrationDTO::setIpParameters, RecordMapForImport::setIpParameterMap, IpParameterMigrationService::getKey);
         setMigrationObjectForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.SnParameters, SnSetupDTO.class, ResultantMigrationDTO::setSnSetup, RecordMapForImport::setSnSetupMap, SnParametersMigrationService::getKey);
         setMigrationObjectForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.SpcParameters, SpcSetupDTO.class, ResultantMigrationDTO::setSpcParameters, RecordMapForImport::setSpcParameterMap, SpcParameterMigrationService::getKey);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.RskType, RskTypeMigrationDTO.class, ResultantMigrationDTO::setRskTypeList, RecordMapForImport::setRskTypeMap, RskTypeMigrationService::getKey);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.RskProcessReport, RskProcessReport.class, ResultantMigrationDTO::setRskProcessReportList, RecordMapForImport::setRskProcessReportMap, RskProcessReport::getRskRptType);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.RskPotAreaOfImpact, RskPotAreaOfImpact.class, ResultantMigrationDTO::setRskPotAreaOfImpactsList, RecordMapForImport::setRskPotAreaOfImpactMap, RskPotAreaOfImpact::getPotAreaOfImpactName);
     }
 
     private void setLoginIdMapInImportTracker(ImportTracker importTracker, List<String> businesssUnitList) {

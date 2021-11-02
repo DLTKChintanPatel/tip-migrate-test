@@ -15,6 +15,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
   table_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(table_not_exists, -942);
+  column_alrady_null EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_alrady_null, -1451);
 BEGIN
   filename := 'o210920a';
   res := update_begin_step(filename, '10.0.0.16');
@@ -38,8 +40,9 @@ BEGIN
 		NULL;
       WHEN table_not_exists THEN
         NULL;
-	END;
-
+      WHEN column_alrady_null THEN
+        NULL;
+  END;
     -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
