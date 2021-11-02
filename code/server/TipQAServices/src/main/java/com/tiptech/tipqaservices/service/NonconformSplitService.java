@@ -1,4 +1,4 @@
-// LINT_TAG D11A4306CC76017CF055FD1BC372828643CC1F724E4E134634B78C1640F0E887
+// LINT_TAG 5140947CEB85C139CAA0BC87A7625EE5FD998C4B04EBD8F9A6B1A20700496848
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
@@ -101,6 +101,9 @@ public class NonconformSplitService {
 
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private AgingService agingService;
 
     private class HoldStructure {
 
@@ -352,8 +355,12 @@ public class NonconformSplitService {
             } else {
                 nc.setNcQtyNc(splitNcQty);
             }
-            nonconformanceDAO.writeNonconformance(session, nc, true);
-            
+            long newNcsn = nonconformanceDAO.writeNonconformance(session, nc, true);
+            // write aging
+            agingService.saveAgingInfo("NC", newNcsn, "-", nc.getNcStatus(),
+                    nc.getNcWhoResp(), nc.getNcDeptResp(), nc.getNcRev(),
+                    null,  userInfo.getLoginId(),userInfo.getBusinessUnit());
+
             // copy approvals if we have any
             if(apprList.size() > 0) {
                 copyApprovals(session, apprList, nc.getNcsn());
@@ -908,7 +915,12 @@ public class NonconformSplitService {
         nc.setSplitFromNc(ncOrig.getNcnumber());
         nc.setNcStatus("NEW");
 
-        nonconformanceDAO.writeNonconformance(session, nc, true);
+        long newNcsn = nonconformanceDAO.writeNonconformance(session, nc, true);
+
+        // write aging
+        agingService.saveAgingInfo("NC", newNcsn, "-", nc.getNcStatus(),
+                nc.getNcWhoResp(), nc.getNcDeptResp(), nc.getNcRev(),
+                null,  userInfo.getLoginId(),userInfo.getBusinessUnit());
 
         // copy approvals if we have any
         if(apprList.size() > 0) {
