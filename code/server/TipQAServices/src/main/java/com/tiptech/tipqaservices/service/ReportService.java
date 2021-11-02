@@ -1,4 +1,4 @@
-// LINT_TAG ED1199A051A659908BB2D17ACCD66583A78B2551519182A9A7DB170DB075E705
+// LINT_TAG 48F3DB6A375C1E84215BB09266AF363470A3C759551FF497EFFEB09613B4C341
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -765,19 +765,17 @@ public class ReportService {
                 }
                 break;
             case "timeControlled":
-                if (!isNull(cres) && (!isNull(cres.getStartTime()) || !isNull(cres.getEndTime()) || !StringHelper.isNullorEmpty(cres.getElapsedTime().toString()))) {
-                    svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">\n" + "<text x=\"5\" y=\"17\" font-size = \"12\" font-family=\"Sans,Arial,sans-serif\" >"
-                            + (dateTime.format(cres.getStartTime()) != null ? dateTime.format(cres.getStartTime()) : "")
-                            + "</text>\n" + "<text x=\"5\" y=\"29\" font-size = \"12\" font-family=\"Sans,Arial,sans-serif\" >"
-                            + (dateTime.format(cres.getEndTime()) != null ? dateTime.format(cres.getEndTime()) : "")
-                            + "</text>\n" + "<text x=\"5\" y=\"41\" font-size = \"12\" font-family=\"Sans,Arial,sans-serif\" >"
-                            + (cres.getElapsedTime().toString() != null ? cres.getElapsedTime().toString() : "") + "</text>\n" + "</svg>";
-                    html = "html><body><p>" +
-                            "Start: " + (dateTime.format(cres.getStartTime()) != null ? dateTime.format(cres.getStartTime()) : "") + "<br>" +
-                            "End: " + (dateTime.format(cres.getEndTime()) != null ? dateTime.format(cres.getEndTime()) : "") + "<br>" +
-                            "Elapsed: " + (cres.getElapsedTime().toString() != null ? cres.getElapsedTime().toString() : "") +
-                            "</p></body></html>";
-                }
+                svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">\n" + "<text x=\"5\" y=\"17\" font-size = \"12\" font-family=\"Sans,Arial,sans-serif\" >"
+                        + (cres != null ? dateTime.format(cres.getStartTime()) : "")
+                        + "</text>\n" + "<text x=\"5\" y=\"29\" font-size = \"12\" font-family=\"Sans,Arial,sans-serif\" >"
+                        + (cres != null ? dateTime.format(cres.getEndTime()) : "")
+                        + "</text>\n" + "<text x=\"5\" y=\"41\" font-size = \"12\" font-family=\"Sans,Arial,sans-serif\" >"
+                        + (cres != null ? cres.getElapsedTime().toString() : "") + "</text>\n" + "</svg>";
+                html = "html><body><p>" +
+                        "Start: " + (cres != null ? dateTime.format(cres.getStartTime()) : "") + "<br>" +
+                        "End: " + (cres != null ? dateTime.format(cres.getEndTime()) : "") + "<br>" +
+                        "Elapsed: " + (cres != null ? cres.getElapsedTime().toString() : "") +
+                        "</p></body></html>";
                 break;
             default:
                 break;
