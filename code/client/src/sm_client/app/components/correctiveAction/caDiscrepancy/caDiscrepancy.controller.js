@@ -1,4 +1,4 @@
-// LINT_TAG 5AFEDC72768F49878752CF27F0F7A753D819B7E70BBCDE36B9AF663AD755952B
+// LINT_TAG 1175FE5B14DA8A5DDE9ED67E7325D35C3097B4195A1663D616C8EA517C4AF496
 
 'use strict';
 import $log from 'hlog';
@@ -1820,6 +1820,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                     if ( self.validateCaLines() ) {
                         this.acceptedDescFailLetterList = [];
                         self.processToWCA(reassignTo);
+                    } else {
+                        this.loadMemoTextForLetter( self.caLineItem );
                     }
                     deferred.resolve([]);
                 });
