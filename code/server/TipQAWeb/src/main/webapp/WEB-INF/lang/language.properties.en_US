@@ -11290,3 +11290,5 @@ ENTER_SEVERITY_VALUE = Please enter a Severity value
 ENTER_LIKELIHOOD_VALUE = Please enter a Likelihood value
 EVENT_REVISION = Event Revision
 THIS_DOCUMENT_CANNOT_BE_CLOSED_AS_RSKP_DOCUMENT_COMPLETE_IS_NOT_CHECKED = This Document cannot be closed as RSKP Document Complete is not checked
+LANGUAGE = Language
+DATE_RISK_ASSESSMENT_COMPLETED = Date Risk assessment Completed
