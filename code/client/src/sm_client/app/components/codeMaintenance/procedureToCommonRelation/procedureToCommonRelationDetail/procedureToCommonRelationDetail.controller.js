@@ -319,7 +319,10 @@ class ProcedureToCommonRelationListController extends ProcedureToCommonRelationC
         this.levelList = [];
         this.inspectionLevelList = [];
         let deferred = this.$q.defer();
-        this.procedureToCommonRelationDetailService.getDescriptionListsData().then( data =>{
+        let params = {
+            "appliesToModule":     "GT"
+        };
+        this.procedureToCommonRelationDetailService.getDescriptionListsData(params).then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 angular.element( "#procedureToCommonRelationDetailWarningModal" ).modal( "show" );

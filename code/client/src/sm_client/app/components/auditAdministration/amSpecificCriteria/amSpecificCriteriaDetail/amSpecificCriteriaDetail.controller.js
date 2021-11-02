@@ -173,7 +173,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         this.skillLevelElementArrayList = [];
         this.skillLevelList = [];
         let deferred = this.$q.defer();
-        this.amSpecificCriteriaDetailService.getDescriptionListsData().then( data =>{
+        this.amSpecificCriteriaDetailService.getAmCriteriaDropDownInfo().then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 angular.element( "#amSpecificCriteriaDetailWarningModal" ).modal( "show" );

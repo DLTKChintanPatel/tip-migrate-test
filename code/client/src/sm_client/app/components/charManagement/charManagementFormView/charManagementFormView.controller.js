@@ -1528,7 +1528,10 @@ class CharManagementFormViewController extends CharManagementController {
         this.classCodeElementArrayList = [];
         this.classCodeList = [];
         this.levelList = [];
-        this.charManagementFormViewService.getDescriptionListsData().then(data =>{
+        let params = {
+            "appliesToModule":     ((this.charManagementRecord && this.charManagementRecord.inspectionType) ? this.charManagementRecord.inspectionType : "IR")
+        };
+        this.charManagementFormViewService.getDescriptionListsData(params).then(data =>{
             if (data.message) {
                 self.showWarningMessage(data.message);
             } else {
@@ -3089,6 +3092,7 @@ class CharManagementFormViewController extends CharManagementController {
         if (!this.inspectionTypeRi && !this.inspectionTypeIp) {
             this.charManagementRecord.inspectionType = null;
         }
+        loadDescriptionListsData();
         this.dataModified();
     }
 

@@ -1891,8 +1891,8 @@ class DataService {
         return this.doPut('ipMaintenance/saveIpCommonCriteria', params);
     }
 
-    getDescriptionListsData() {
-        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo');
+    getDescriptionListsData(params) {
+        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo', params);
     }
 
     createMultipleIpCriteriaFromCopyWiz(params) {

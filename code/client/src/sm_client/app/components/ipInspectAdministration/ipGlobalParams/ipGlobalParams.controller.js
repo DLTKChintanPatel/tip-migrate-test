@@ -80,7 +80,10 @@ class IpGlobalParamsController extends ComponentController {
             this.autoLevelList = [];
             this.domain.autoLevelElementArrayList = [];
             let deferred = this.$q.defer();
-            this.dataService.getDescriptionListsData().then( data =>{
+            let params = {
+                "appliesToModule":     "IP"
+            };
+            this.dataService.getDescriptionListsData(params).then( data =>{
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
                     angular.element( "#ipGlobalParamsParentWarningModal" ).modal( "show" );
