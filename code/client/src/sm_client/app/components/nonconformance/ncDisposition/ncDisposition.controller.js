@@ -1,4 +1,4 @@
-// LINT_TAG 3CEFD4274C644DCD106F9C821652468961F06EB29B18749DD76AFDEA3B52276A
+// LINT_TAG 840BAEDACDB349D7394417E3E7399C14DDD387F50B615ED9BAC356933978D92A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -533,6 +533,9 @@ class ncDispositionController extends NonconformanceController {
                 "disabled": true
             };
             this.sortableOptionsPopupView = {
+                "disabled": true
+            };
+            this.sortableOptionsChildView = {
                 "disabled": true
             };
         }
@@ -1280,7 +1283,7 @@ class ncDispositionController extends NonconformanceController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
         super.activateTypeCodeSetup( combinedArrayOfAllSection );
     }
 
