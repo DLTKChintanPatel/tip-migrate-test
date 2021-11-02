@@ -26,7 +26,7 @@
           <column name="DATE_CODE" length="20"/>
         </property>
         <property name="quantity" type="big_decimal">
-          <column name="QUANTITY" precision="14" scale="4"/>
+          <column name="QUANTITY" precision="14" scale="4" not-null="true" default="1"/>
         </property>
         <property name="lotCode" type="string">
           <column name="LOT_CODE" length="50"/>
@@ -100,7 +100,12 @@
     <drop></drop>
   </database-object>
 
-
+  <database-object>
+      <create>
+          CREATE INDEX "STG_SERIAL_NUM001" ON "STG_SERIAL_NUM" ("BUSINESS_UNIT", "R_STATUS", "RECEIVER_NUM", "TRANS_TYPE", "HOST_LAST_IMPORT_DATE")
+      </create>
+      <drop></drop>
+  </database-object>
 
 
   <database-object>

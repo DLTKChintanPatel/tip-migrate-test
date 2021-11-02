@@ -1,4 +1,4 @@
-// LINT_TAG 86D18A25AA68378FA30630E69CE2D8F6EA73FBE083CA797521D8EF31BF4C96EB
+// LINT_TAG 3B4CFA91E4C175B49B04E95F52DA3905C388F505494E891DE5E59483E2C3B236
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ public class NcReverseRequestDTO extends NcBaseDTO {
     private Long stepOrder;
     private Long stepOrderSub;
     private boolean clearNcWorkflow;
+    private String forceReassignTo;
 
     public String getNewNcStatus() {
         return newNcStatus;
@@ -65,5 +66,13 @@ public class NcReverseRequestDTO extends NcBaseDTO {
 
     public void setClearNcWorkflow(boolean clearNcWorkflow) {
         this.clearNcWorkflow = clearNcWorkflow;
+    }
+
+    public String getForceReassignTo() {
+        return forceReassignTo;
+    }
+
+    public void setForceReassignTo(String forceReassignTo) {
+        this.forceReassignTo = forceReassignTo;
     }
 }

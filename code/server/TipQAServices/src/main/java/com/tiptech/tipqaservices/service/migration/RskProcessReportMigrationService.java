@@ -1,3 +1,4 @@
+// LINT_TAG 6DDEC1E73A2E65EEFBFD4494584756D6DF49765AA64B756BD3AF4AF48FB8AAE5
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.RskProcessReportDAO;

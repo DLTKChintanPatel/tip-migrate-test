@@ -1,4 +1,4 @@
-// LINT_TAG E4FEBDD2A7436B9D8C4B2349A35082057F412FCDEFE231BDCFD32BC8203C91DA
+// LINT_TAG 54599C44EBBACF1CF4F57C7EEE1ACD31B0B3A5A51AE4C086C4E76DC7138C6755
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 
+import java.util.List;
+
 
 public class SaveSpecificInstructionRequestDTO {
     private boolean isSpecificInstructionDetailUpdated;
@@ -15,6 +17,8 @@ public class SaveSpecificInstructionRequestDTO {
     private boolean isSpecificInstructionCommentUpdated;
     private String specificInstructionCommentText;
     private SnSpecInstructions snSpecificInstruction;
+    private List<Long> attachmentGrpList;
+    private List<Long> visibleAttachmentGrpList;
 
     public void setIsSpecificInstructionDetailUpdated(boolean isSpecificInstructionDetailUpdated) {
         this.isSpecificInstructionDetailUpdated = isSpecificInstructionDetailUpdated;
@@ -54,5 +58,21 @@ public class SaveSpecificInstructionRequestDTO {
     
     public void setIsFromManufacturingPlan(boolean isFromManufacturingPlan) {
         this.isFromManufacturingPlan = isFromManufacturingPlan;
+    }
+
+    public List<Long> getAttachmentGrpList() {
+        return attachmentGrpList;
+    }
+
+    public void setAttachmentGrpList(List<Long> attachmentGrpList) {
+        this.attachmentGrpList = attachmentGrpList;
+    }
+
+    public List<Long> getVisibleAttachmentGrpList() {
+        return visibleAttachmentGrpList;
+    }
+
+    public void setVisibleAttachmentGrpList(List<Long> visibleAttachmentGrpList) {
+        this.visibleAttachmentGrpList = visibleAttachmentGrpList;
     }
 }

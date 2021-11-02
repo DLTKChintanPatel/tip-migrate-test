@@ -1,4 +1,4 @@
-// LINT_TAG 12D70A99254230E4A7653253F57861BE90E6A4C5F492F19BF17D470BF324D68D
+// LINT_TAG 3BFD86C71D680E27E288C8F5A81A5AF9FF7464D1303EDBE783BC18C5C9FBAD30
 package com.tiptech.tipqadatamodel.dto;
 
 public class DeltekRestConnectionRequestDTO extends BaseDTO {
@@ -6,10 +6,7 @@ public class DeltekRestConnectionRequestDTO extends BaseDTO {
     private String webServiceUrl;
     private String username;
     private String password;
-    private String authorizationType;
-    private String sessionTokenRequestUrl;
-    private String samlTokenRequestUrl;
-    private String redirectUrl;
+    private String erpProperties;
 
     public String getWebServiceUrl() {
         return webServiceUrl;
@@ -35,35 +32,11 @@ public class DeltekRestConnectionRequestDTO extends BaseDTO {
         this.password = password;
     }
 
-    public String getSessionTokenRequestUrl() {
-        return sessionTokenRequestUrl;
+    public String getErpProperties() {
+        return erpProperties;
     }
 
-    public void setSessionTokenRequestUrl(String sessionTokenRequestUrl) {
-        this.sessionTokenRequestUrl = sessionTokenRequestUrl;
-    }
-
-    public String getSamlTokenRequestUrl() {
-        return samlTokenRequestUrl;
-    }
-
-    public void setSamlTokenRequestUrl(String samlTokenRequestUrl) {
-        this.samlTokenRequestUrl = samlTokenRequestUrl;
-    }
-
-    public String getRedirectUrl() {
-        return redirectUrl;
-    }
-
-    public void setRedirectUrl(String redirectUrl) {
-        this.redirectUrl = redirectUrl;
-    }
-
-    public String getAuthorizationType() {
-        return authorizationType;
-    }
-
-    public void setAuthorizationType(String authorizationType) {
-        this.authorizationType = authorizationType;
+    public void setErpProperties(String erpProperties) {
+        this.erpProperties = erpProperties;
     }
 }
