@@ -1,4 +1,4 @@
-// LINT_TAG 48129D37E6933FDEA195563A0398DD8EB5970F13148A860721161B3B83D177E8
+// LINT_TAG 80C1F17DEA4C1B1D92CB65C2EA091751E196430A1FA20D6ADD06099033FD9BE0
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -632,8 +632,8 @@ class RskIdentificationController extends RiskManagementController {
             this.rskRecord.rskCommodity = rec.commRefNum;
             this.rskRecord.rskModelNumber = rec.modelNumber;
             this.rskRecord.rskPartCriticality = rec.partCriticalityCode;
-            this.rskRecord.rskMslLevel = rec.rskMslLevel;
-            this.rskRecord.productGroup = rec.partGroup;
+            this.rskRecord.rskMslLevel = rec.mslLevel;
+            this.rskRecord.productGroup = rec.prodGroup;
             this.rskRecord.productSubgroup = rec.productSubgroup;
             this.rskRecord.rskDrawNum = rec.drawingNumber;
             this.rskRecord.planner = rec.partPlanner;

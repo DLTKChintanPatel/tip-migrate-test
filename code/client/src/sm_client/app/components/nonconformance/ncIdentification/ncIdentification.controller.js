@@ -1002,7 +1002,7 @@ class NcIdentificationController extends NonconformanceController {
             "supplierNumber": this.ncRecord.ncSupplier,
             "securityGroups": this.userData.securityGroups
         };
-        this.isNcUpdating = data.isNcUpdating;
+        this.isNcUpdating = data ? data.isNcUpdating : this.isNcUpdating;
         return this.ncIdentificationService.getNcRecord(reqParams)
             .then(ncData => {
                 $log.info("getNcRecord: ", ncData);

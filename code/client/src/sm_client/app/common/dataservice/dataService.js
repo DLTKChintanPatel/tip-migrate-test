@@ -1,4 +1,4 @@
-// LINT_TAG CC0E4F81B6695D43FABF74629D36DDCE0A48211A93C95C7FBDD8F62CA56FA9A7
+// LINT_TAG 82EB445CFCC52902A12133D5542614589D6BE7F5E0C97A5CB2E413DF8478D8DD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10926,6 +10926,22 @@ class DataService {
 
     getCmChangeInfoForReport(params) {
         return this.doPut('cm/getChangeInfoForReport', params);
+    }
+
+    saveRskApprovalList(params) {
+        return this.doPut("rsk/saveRskApprovalList", params);
+    }
+
+    updateRskApprovalCommentsAndAttach(params) {
+        return this.doPut('rsk/updateRskApprovalCommentsAndAttach', params);
+    }
+
+    reverseRskRecord(params) {
+        return this.doPut('rsk/reverseRskRecord', params);
+    }
+
+    saveRskEscalationData(params) {
+        return this.doPut('rsk/saveRskEscalationData', params);
     }
 
     static factory($q, $http, restService) {
