@@ -1,0 +1,137 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row" style="margin-bottom: 5px">
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border"> {{vm.vari[0].ITEM_SPECIFIC}} </legend>
+            <div class="col-md-4">
+                <div>
+                    <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
+                            class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
+                            class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i
+                            class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
+                            class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button class="btn" title="Delete" ng-disabled="!vm.canDeleteTransaction()"
+                        ng-click="vm.deleteTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited"
+                        ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited"
+                        ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="col-sm-6 has-feedback">
+                    <label>{{vm.vari[0].QUANTITY}}</label>
+                    <input id="transQty" type="text" validate-number class="form-control" 
+                    ng-class="{'required-field': true}" ng-change="vm.valueChanged()" ng-disabled="vm.disableTransQty()" ng-model="vm.domain.currentSelectedRecord.transQty"/>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <div class="row margin-btn-rows">
+        <tipgrid 
+            gridcontainer="vm.gridContainer" 
+            gridconfig="vm.gridConfig" 
+            results="vm.domain.originalGridData" 
+            stategenericname="vm.gridGenericName"
+            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridContainer]"
+            lang="vm.vari[0]"
+            securitygroups="vm.securityGroups"
+            savestate="vm.saveGridConfigOkClick"
+            deletestate="vm.onGridConfigDeleteClick"
+            pagescope="vm">
+        </tipgrid> 
+    </div>
+    <div class="row margin-btn-rows">
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border"> {{vm.vari[0].ISSUED_TO}} </legend>
+            <div class="col-sm-6">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label>{{vm.vari[0].LOCATION_CODE}}</label>
+                        <span class="required" ng-if="vm.domain.gtSetup.issuedToValidate == 'V'">*</span>
+                    </div>
+                    <div class="col-sm-8 has-feedback">
+                        <input type="text" id="location" class="form-control" capitalize="true" ng-disabled="!vm.getEditAccess()" ng-model="vm.domain.info.location" autocomplete="off">
+                        <span ng-hide="!vm.getEditAccess()" ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label>{{vm.vari[0].PROJECT}}</label>
+                    </div>
+                    <div class="col-sm-8 has-feedback">
+                        <input type="text" id="project" class="form-control" capitalize="true" ng-blur="vm.setContractFromProject()"
+                            ng-model="vm.domain.info.project" ng-disabled="vm.domain.gtSetup.editProject !== 'T' || !vm.getEditAccess()" autocomplete="off">
+                        <span ng-hide="vm.domain.gtSetup.editProject !== 'T' || !vm.getEditAccess()" ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label>{{vm.vari[0].CONTRACT}}</label>
+                        <span class="required" ng-if="vm.domain.gtSetup.contractValidate == 'V'">*</span>
+                    </div>
+                    <div class="col-sm-8 has-feedback">
+                        <input type="text" id="contract" class="form-control" capitalize="true" ng-model="vm.domain.info.contract" 
+                            ng-disabled="vm.domain.gtSetup.editContract !== 'T' || !vm.getEditAccess()" autocomplete="off">
+                        <span ng-hide="vm.domain.gtSetup.editContract !== 'T' || !vm.getEditAccess()" ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label>{{vm.vari[0].WORK_ORDER}}</label>
+                        <span class="required" ng-if="vm.domain.gtSetup.woValidate == 'V'">*</span>
+                    </div>
+                    <div class="col-sm-8 has-feedback">
+                        <input type="text" id="workOrder" id="workOrderMRUList" class="form-control" capitalize="true" ng-model="vm.domain.info.workOrder" 
+                            ng-blur="vm.setProjectAndContractFromWorkOrder()" autocomplete="off" ng-disabled="!vm.getEditAccess()">
+                        <span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.getEditAccess()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label>{{vm.vari[0].DATE_TAKEN}}</label>
+                        <span class="required">*</span>
+                    </div>
+                    <div class="col-sm-6 has-feedback">
+                        <input type="date" id="datetime-local" class="form-control" ng-model="vm.domain.info.dateTaken"
+                        ng-disabled="vm.domain.gtSetup.allowModDtTaken == 'F'"  ng-class="{'required-field': true}" >
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <div class="row margin-btn-rows">
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border">{{vm.vari[0].COMMENTS_CHECK_OUT}}</legend>
+            <div dx-html-editor="vm.getEditorConfig()"></div>
+        </fieldset>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-4">
+            <label>{{vm.vari[0].NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN}}</label>
+        </div>
+        <div class="col-md-4">
+            <button type="button" class="btn btn-md btn-primary" ng-click="vm.checkOutTransactionData()" ng-disabled="!vm.allowCheck()">
+                <i class="glyphicon glyphicon-ok noMargin"></i>{{vm.vari[0].CHECK_OUT}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-mousedown="vm.cancelTransaction()" ng-disabled="!vm.allowCheck()">
+                <i class="glyphicon glyphicon-remove noMargin"></i>{{vm.vari[0].CANCEL_CHECK_OUT}}</button>
+        </div>
+    </div>
+</div>
+
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm"> </tiplocationfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm"> </tipprojectfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm"> </tipcontractfindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"> </tipworkorderfindform>

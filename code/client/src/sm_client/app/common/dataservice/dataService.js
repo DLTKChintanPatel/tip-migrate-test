@@ -10944,6 +10944,34 @@ class DataService {
         return this.doPut('rsk/saveRskEscalationData', params);
     }
 
+    getConsumableItemList(params) {
+        return this.doPut('gt/getConsumableItemList', params);
+    }
+
+    saveOrUpdateConsumableItem(params) {
+        return this.doPut('gt/saveOrUpdateConsumableItem', params);
+    }
+
+    getConsumableInventoryList(params) {
+        return this.doPut('gt/getConsumableInventoryList', params);
+    }
+
+    saveOrUpdateConsumableInventory(params) {
+        return this.doPut('gt/saveOrUpdateConsumableInventory', params);
+    }
+
+    getViewConsumableTransactionsList(params) {
+        return this.doPut('gt/getViewConsumableTransactionsList', params);
+    }
+
+    checkOutConsumableTransaction(params) {
+        return this.doPut('gt/checkOutConsumableTransaction', params);
+    }
+
+    checkInConsumableTransaction(params) {
+        return this.doPut('gt/checkInConsumableTransaction', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

@@ -1,4 +1,4 @@
-// LINT_TAG 20D58FD27B2B729F9164002B90A7731225269D9D3EC5DE42B05E00C6F928A9F2
+// LINT_TAG D094A495E9170FCBE221B721700E0FC732A3209E05B390211471F47EF9632A75
 'use strict';
 
 class Enums {
@@ -2045,6 +2045,26 @@ class Enums {
         //find form use cases
         this.FIND_FORM_USE_CASES = {};
         this.FIND_FORM_USE_CASES.CM_TYPE_SELECT = "cmTypeSelect";
+
+        // Consumable Item Grid
+        this.CONSUMABLE_ITEM_LIST_GRID_CONTAINER = "consumableItemListGridContainer";
+        this.CONSUMABLE_ITEM_LIST_GENERIC_NAME = "consumableItemListGenericName";
+
+        // Consumable Inventory Grid
+        this.CONSUMABLE_INV_LIST_GRID_CONTAINER = "consumableItemListGridContainer";
+        this.CONSUMABLE_INV_LIST_GENERIC_NAME = "consumableItemListGenericName";
+
+        // View Consumable Transactions Grid
+        this.VIEW_CONSUMABLE_TRANSACTIONS_GRID_CONTAINER = "viewConsumableTransactionsListGridContainer";
+        this.VIEW_CONSUMABLE_TRANSACTIONS_GENERIC_NAME = "viewConsumableTransactionsListGenericName";
+
+        // Consumable Transaction Out Grid
+        this.CONSUMABLE_TRANSACTION_OUT_GRID_CONTAINER = "consumableTransactionOutListGridContainer";
+        this.CONSUMABLE_TRANSACTION_OUT_GENERIC_NAME = "consumableTransactionOutListGenericName";
+
+        // Consumable Transaction In Grid
+        this.CONSUMABLE_TRANSACTION_IN_GRID_CONTAINER = "consumableTransactionInListGridContainer";
+        this.CONSUMABLE_TRANSACTION_IN_GENERIC_NAME = "consumableTransactionInListGenericName";
     }
 }
 
