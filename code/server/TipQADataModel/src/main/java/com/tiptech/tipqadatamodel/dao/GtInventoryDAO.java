@@ -1,4 +1,4 @@
-// LINT_TAG 5C626982A1339C0E662D44DD792D86057D9C461D8C988C7B120838998713AC9E
+// LINT_TAG 97FBAC695CCB68E78459AC0D367DB8572260F17C5F882370AE2ACFB2A0C04831
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,19 +8,22 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtInventory;
 import com.tiptech.tipqadatamodel.domain.GtInventoryRequestDTO;
+import com.tiptech.tipqadatamodel.domain.GtInventoryTrans;
 import com.tiptech.tipqadatamodel.dto.assetInventoryDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.ArrayList;
-import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -33,69 +36,91 @@ public class GtInventoryDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GtInventory> getInventory(List<String> businessUnit, GtInventoryRequestDTO req) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtInventory.class);
-
-        if (!isNullorEmpty(req.getItemNumber())) {
-            if (req.getItemNumber().contains("%") || req.getItemNumber().contains("_")) {
-                cr.add(Restrictions.like("itemNumber", req.getItemNumber()));
-            } else {
-                cr.add(Restrictions.eq("itemNumber", req.getItemNumber()));
-            }
+    public List<GtInventory> getConsumableInventoryList(String itemNumber, String location, Long reorder, Long qtyOnHand, Date lastActivity, Long reorderQty, String unitOfMeasure,
+                                                        BigDecimal cost, BigDecimal extendedCost, String RStatus, boolean qtyOnHandGreaterThanZero, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        if (!isNullorEmpty(itemNumber)) {
+            conditions.add(new QueryCondition(ConditionType.LIKE, "itemNumber", itemNumber));
         }
-
-        if (!isNullorEmpty(req.getStockRoom())) {
-            if (req.getStockRoom().contains("%") || req.getStockRoom().contains("_")) {
-                cr.add(Restrictions.like("stockRoom", req.getStockRoom()));
-            } else {
-                cr.add(Restrictions.eq("stockRoom", req.getStockRoom()));
-            }
+        if (!isNullorEmpty(location)) {
+            conditions.add(new QueryCondition(ConditionType.LIKE, "location", location));
         }
-
-        if (!isNullorEmpty(req.getGtype())) {
-            if (req.getGtype().contains("%") || req.getGtype().contains("_")) {
-                cr.add(Restrictions.like("gtype", req.getGtype()));
-            } else {
-                cr.add(Restrictions.eq("gtype", req.getGtype()));
-            }
+        if (!isNull(reorder)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "reorder", reorder));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        List<GtInventory> list = cr.list();
-        return list;
+        if (qtyOnHandGreaterThanZero) {
+            conditions.add(new QueryCondition(ConditionType.GT, "qtyOnHand", 0));
+        } else if (!isNull(qtyOnHand)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "qtyOnHand", qtyOnHand));
+        }
+        if (!isNull(lastActivity)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "lastActivity", lastActivity));
+        }
+        if (!isNull(reorderQty)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "reorderQty", reorderQty));
+        }
+        if (!isNullorEmpty(unitOfMeasure)) {
+            conditions.add(new QueryCondition(ConditionType.LIKE, "unitOfMeasure", unitOfMeasure));
+        }
+        if (!isNull(cost)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "cost", cost));
+        }
+        if (!isNull(extendedCost)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "extendedCost", extendedCost));
+        }
+        if (!isNullorEmpty(RStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GtInventory.class, conditions);
     }
 
-    public GtInventory getInventory(String itemNumber, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtInventory.class);
-        cr.add(Restrictions.eq("itemNumber", itemNumber));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
-        GtInventory response = (GtInventory) cr.uniqueResult();
-        return response;
+    public List<GtInventoryTrans> getViewConsumableTransactionsList(String itemNumber, Date transDate, Long transQty, String unitOfMeasure, String transBy, String workOrder,
+                                                                    BigDecimal cost, BigDecimal extendedCost, String transStatus, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        if (!isNullorEmpty(itemNumber)) {
+            conditions.add(new QueryCondition(ConditionType.LIKE, "itemNumber", itemNumber));
+        }
+        if (!isNull(transDate)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "transDate", transDate));
+        }
+        if (!isNull(transQty)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "transQty", transQty));
+        }
+        if (!isNullorEmpty(unitOfMeasure)) {
+            conditions.add(new QueryCondition(ConditionType.LIKE, "unitOfMeasure", unitOfMeasure));
+        }
+        if (!isNullorEmpty(transBy)) {
+            conditions.add(new QueryCondition(ConditionType.LIKE, "transBy", transBy));
+        }
+        if (!isNullorEmpty(workOrder)) {
+            conditions.add(new QueryCondition(ConditionType.LIKE, "workOrder", workOrder));
+        }
+        if (!isNull(cost)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "cost", cost));
+        }
+        if (!isNull(extendedCost)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "extendedCost", extendedCost));
+        }
+        if (!isNullorEmpty(transStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "transStatus", transStatus));
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GtInventoryTrans.class, conditions);
     }
 
-    public void saveOrUpdateInventory(GtInventory gtInventory, boolean isNewRecord) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            if (isNewRecord) {
-                session.save(gtInventory);
-            } else {
-                session.update(gtInventory);
-            }
+    public GtInventory getConsumableInventoryByItemNumber(String itemNumber, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "itemNumber", itemNumber));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(GtInventory.class, conditions);
+    }
 
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        }
+    public List<GtInventory> getConsumableInventoryListByItemNumbers(List<String> itemNumberList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "itemNumber", itemNumberList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GtInventory.class, conditions);
     }
 
     public List<assetInventoryDTO> getAssetInventoryList(List<String> businessUnit, GtInventoryRequestDTO req, int limit){
