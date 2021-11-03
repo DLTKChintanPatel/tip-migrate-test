@@ -1,4 +1,4 @@
-// LINT_TAG AF38FE6E63E866C125D4F77E2498D7E375022EB06BA23678D828B70F9D23501
+// LINT_TAG 48F3DB6A375C1E84215BB09266AF363470A3C759551FF497EFFEB09613B4C341
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -132,7 +132,7 @@ import static java.util.Objects.isNull;
 @Service(value = "ReportService")
 @Scope("singleton")
 public class ReportService {
-    
+
     final static Logger logger = LogManager.getLogger(ReportService.class);
 
     @Autowired
@@ -146,7 +146,7 @@ public class ReportService {
 
     @Autowired
     private UserInfo userInfo;
-    
+
     @Autowired
     private ServletContext context;
 
@@ -175,14 +175,14 @@ public class ReportService {
         boolean success = false;
         long start = System.currentTimeMillis();
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-        JasperExportManager.exportReportToPdfStream(jasperPrint, outputStream);         
+        JasperExportManager.exportReportToPdfStream(jasperPrint, outputStream);
         byte[] report = outputStream.toByteArray();
         response.setAttachment(report);
         response.setFilename(outPutFileName);
         logger.info("PDF creation time : "+ (System.currentTimeMillis() - start));
         return success;
     }
-    
+
     /**
      * Convert multiple report to pdf stream
      */
@@ -190,7 +190,7 @@ public class ReportService {
         boolean success = false;
         long start = System.currentTimeMillis();
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-        JRPdfExporter exporter = new JRPdfExporter();	
+        JRPdfExporter exporter = new JRPdfExporter();
         exporter.setExporterInput(SimpleExporterInput.getInstance(jasperPrintList));
         exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outputStream));
         SimplePdfExporterConfiguration configuration = new SimplePdfExporterConfiguration();
@@ -203,7 +203,7 @@ public class ReportService {
         logger.info("PDF creation time : "+ (System.currentTimeMillis() - start));
         return success;
     }
-    
+
     /**
      * Convert multiple report to pdf stream
      */
@@ -211,14 +211,14 @@ public class ReportService {
         boolean success = false;
         long start = System.currentTimeMillis();
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-        JRXlsExporter exporter = new JRXlsExporter();	
+        JRXlsExporter exporter = new JRXlsExporter();
 
 //      exporter.setParameter(JRExporterParameter.JASPER_PRINT, jasperPrint);
 //      exporter.setParameter(JRXlsExporterParameter.OUTPUT_STREAM, outputStream);
 //	exporter.setParameter(JRExporterParameter.OUTPUT_FILE_NAME, outPutFileName);
 //	exporter.setParameter(JRXlsExporterParameter.IS_ONE_PAGE_PER_SHEET, Boolean.TRUE);
 
-        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));    
+        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
         exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outputStream));
         SimpleXlsReportConfiguration configuration = new SimpleXlsReportConfiguration();
         configuration.setOnePagePerSheet(true);
@@ -231,7 +231,7 @@ public class ReportService {
         if(outPutFileName.endsWith(".pdf")) {
             outPutFileName = outPutFileName.replace(".pdf",".xls");
         }
-        response.setFilename(outPutFileName);   
+        response.setFilename(outPutFileName);
         logger.info("Excel creation time : "+ (System.currentTimeMillis() - start));
         return success;
     }
@@ -352,7 +352,7 @@ public class ReportService {
             }
         }
     }
-    
+
     public void createLableValuePairForReport(List<LabelValuePairDTO> objectToFill, Object objectToPrint, Map<String,String> lablesToPrint, String screenPrefix) throws IllegalAccessException {
         Object fieldValueObject;
 //        DateFormat dateFormat = new SimpleDateFormat("M/d/yyyy hh:mm:ss a");
@@ -378,16 +378,16 @@ public class ReportService {
             }
         }
     }
-    
+
     private static List<Field> getAllFields(List<Field> fields, Class<?> type) {
         fields.addAll(Arrays.asList(type.getDeclaredFields()));
- 
+
         if (type.getSuperclass() != null) {
             fields = getAllFields(fields, type.getSuperclass());
         }
         return fields;
     }
-    
+
     public Map<String,String> getLabelsForReport(String filePath) throws FileNotFoundException, IOException {
         Path path = Paths.get(filePath);
         List<String> lines = Files.readAllLines(path);
@@ -435,7 +435,7 @@ public class ReportService {
         allProps.forEach(biConsumer);
         return result;
     }
-     
+
     public List<String> getAttachmentFileNameList(long attachmentGrp, String businessUnit, String rStatus, String moduleType) throws SQLException{
         List<String> attachmentFileNameList = new ArrayList<>();
         AttachmentRequestDTO attachRequest = new AttachmentRequestDTO();
@@ -449,7 +449,7 @@ public class ReportService {
         }
         return attachmentFileNameList;
     }
-    
+
     public List<String> getAttachmentFileNameList(Session session, long attachmentGrp, String businessUnit, String rStatus, String moduleType) throws SQLException{
         List<String> attachmentFileNameList = new ArrayList<>();
         AttachmentRequestDTO attachRequest = new AttachmentRequestDTO();
@@ -463,22 +463,22 @@ public class ReportService {
         }
         return attachmentFileNameList;
     }
-    
+
     public ReportResponseDTO generateJasperReport(
-           String templateFolderName, 
-           String templateName, 
-           String fileName, 
+           String templateFolderName,
+           String templateName,
+           String fileName,
            List<Object> dataList,
            Map parameters) throws JRException{
-       
+
         fileName = fileName+".pdf";
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath 
+        String compiledReportFilePath = webAppContextPath
                 + "WEB-INF"+File.separator+"reports"+File.separator
                 + templateFolderName + File.separator + templateName+".jasper";
-        
-        JRBeanCollectionDataSource dataSource = 
+
+        JRBeanCollectionDataSource dataSource =
                 new JRBeanCollectionDataSource(dataList);
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(
@@ -488,8 +488,8 @@ public class ReportService {
         exportToPdf(jasperPrint, response, fileName);
         response.setFilename(fileName);
         return response;
-    } 
-   
+    }
+
    public static void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut, String topLevelTempFolderPath) throws FileNotFoundException, IOException {
         File[] filesInTopFolder = topLevelDir.listFiles();
         if(filesInTopFolder.length == 0) {
@@ -513,7 +513,7 @@ public class ReportService {
             fileInputStream.close();
         }
     }
-   
+
     public ReportResponseDTO generateZipReport(List<ReportRequestToWriteDTO> reportToWriteList, String reportName, String businessUnit) throws  Throwable  {
         return generateZipReport(reportToWriteList, reportName, businessUnit, true);
     }
@@ -593,15 +593,15 @@ public class ReportService {
                 if (zipFile.exists()) {
                     FileUtils.forceDelete(zipFile);
                 }
-            } 
+            }
             else {
                 throw new IOException("No write permission");
             }
             return response;
         }
     }
-    
-    
+
+
     public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit) throws SQLException {
          return getAttachmentListForReport(grp, businessUnit, "RI");
     }
@@ -633,7 +633,7 @@ public class ReportService {
         }
         return responseList;
     }
-    
+
     /**
      * The method is used to make object list from object since JRBeanCollectionDataSource of Jasper Report takes only list parameter.
      */
@@ -708,56 +708,61 @@ public class ReportService {
                 logger.debug(module);
                 long mtsn = cres.getTextMtsn();
                 MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO(module, null, mtsn, busUnit), busUnit);
-                html = resp.getMemoHtml() != null ? resp.getMemoHtml() : "";
-                if (!html.contains("<body")) {
-                    html = "<html><body>" + html + "</body></html>";
+                if (!StringHelper.isNullorEmpty(resp.getMemoHtml()) || !isNull(dto.getAttachments())) {
+                    html = resp.getMemoHtml() == null ? "" : resp.getMemoHtml();
+                    if (!html.contains("<body")) {
+                        html = "<html><body>" + html + "</body></html>";
+                    }
                 }
                 break;
             case "date":
-                if (cres != null && cres.getDateValue() != null) {
+                if (!isNull(cres) && !isNull(cres.getDateValue())) {
                     DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
                     dval = df.format(cres.getDateValue());
-                } else {
-                    dval = "";
+                    svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
+                            "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
+                    dto.setSvg(svg);
+                    html = "<html><body><p>" + dval  + "</p></body></html>";
+                    dto.setHtml(html);
                 }
-                svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
-                        "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
-                dto.setSvg(svg);
-                html = "<html><body><p>" + dval  + "</p></body></html>";
-                dto.setHtml(html);
                 break;
             case "timeLapseEvent":
             case "datetime":
-                if (cres != null && cres.getDateValue() != null) {
+                if (!isNull(cres) && !isNull(cres.getDateValue())) {
                     DateFormat df = new SimpleDateFormat("MM/dd/yyyy hh:mm a");
                     dval = df.format(cres.getDateValue());
-                } else {
-                    dval = "";
+                    svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
+                            "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
+                    html = "<html><body><p>" + dval  + "</p></body></html>";
                 }
-                svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
-                        "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
-                html = "<html><body><p>" + dval  + "</p></body></html>";
                 break;
             case "checkbox":
                 // TODO, create svg check box for this
-                dval = (cres != null ? cres.getTextValue() : "");
-                html = "<html><body><p><input type=\"checkbox\" " + ("T".equals(dval) ? "checked" : "") + "></p></body></html>";
+                if (!isNull(cres) && !StringHelper.isNullorEmpty(cres.getTextValue()) && "T".equals(cres.getTextValue())) {
+                    dval = "checked";
+                    html = "<html><body><p><input type=\"checkbox\">" + dval + "</p></body></html>";
+                }
+                break;
             case "recordAsset":
             case "dropdown":
             case "radiogroup":
             case "sectionHeader":
             case "input":
-                dval = (cres != null ? cres.getTextValue() : "");
-                svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
-                        "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
-                html = "<html><body><p>" + dval  + "</p></body></html>";
+                if (!isNull(cres) && !StringHelper.isNullorEmpty(cres.getTextValue())) {
+                    dval = cres.getTextValue();
+                    svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
+                            "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
+                    html = "<html><body><p>" + dval  + "</p></body></html>";
+                }
                 break;
             case "customDataCalculation":
             case "number":
-                dval = (cres != null ? cres.getNumberValue().toString() : "");
-                svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
-                        "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
-                html = "<html><body><p>" + dval  + "</p></body></html>";
+                if (!isNull(cres) && !StringHelper.isNullorEmpty(cres.getNumberValue().toString())) {
+                    dval = cres.getNumberValue().toString();
+                    svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
+                            "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
+                    html = "<html><body><p>" + dval  + "</p></body></html>";
+                }
                 break;
             case "timeControlled":
                 svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">\n" + "<text x=\"5\" y=\"17\" font-size = \"12\" font-family=\"Sans,Arial,sans-serif\" >"
@@ -792,7 +797,9 @@ public class ReportService {
                         dto.setAttachments(attachments);
                     }
                     buildCustomResults(busUnit, rec, dto, module);
-                    customData.add(dto);
+                    if (!StringHelper.isNullorEmpty(dto.getHtml())) {
+                        customData.add(dto);
+                    }
                 }
 
             }
