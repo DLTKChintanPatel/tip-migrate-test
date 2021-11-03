@@ -1,4 +1,4 @@
-// LINT_TAG AF38FE6E63E866C125D4F77E2498D7E375022EB06BA23678D828B70F9D23501
+// LINT_TAG 2AC5182BAC889FAC5A3252E2116DEA7BF3749B858D6B6DC2C5DF252EFE3F1910
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -124,8 +124,6 @@ import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
-
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
 
 
@@ -992,21 +990,12 @@ public class ReportService {
 
         JRBeanCollectionDataSource headerFieldsData = new JRBeanCollectionDataSource(request.getHeaderFields());
         JRBeanCollectionDataSource footerFieldsData = new JRBeanCollectionDataSource(request.getFooterFields());
-        JRBeanCollectionDataSource ganttTaskDataSource = new JRBeanCollectionDataSource(createParentChildAssociation(convertMilestones(request.getGanttChartTaskDataWithoutNull())));
-
-        List<String> seriesNamesWithColors = new ArrayList<>();
-        seriesNamesWithColors.add("Blank;#3693F8");
-        seriesNamesWithColors.add("Blank-Child;#3693F8");
-        seriesNamesWithColors.add("Pending;#ffff00");
-        seriesNamesWithColors.add("Late;#ff3333");
-        seriesNamesWithColors.add("Milestone;#990c99");
+        JRBeanCollectionDataSource ganttTaskDataSource = new JRBeanCollectionDataSource(prepareTasksForNoScheduleBar(convertMilestones(request.getGanttChartTaskData())));
 
         Map<String, Object> parameters = new HashMap<>();
-
         parameters.put("taskData", ganttTaskDataSource);
         parameters.put("headerFieldsData", headerFieldsData);
         parameters.put("footerFieldsData", footerFieldsData);
-        parameters.put("seriesNamesWithColors", seriesNamesWithColors);
 
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
@@ -1019,31 +1008,11 @@ public class ReportService {
 
     private List<GanttChartDataDTO> convertMilestones(List<GanttChartDataDTO> taskData){
         taskData.forEach(task -> {
-            if(task.getStart().equals(task.getEnd())){
+            if(task.getStart() != null && task.getStart().equals(task.getEnd())) {
                 task.setEnd(dateUtils.addDay(task.getEnd(), 1));
                 task.setColor("#990c99");
             }
         });
-        return taskData;
-    }
-
-    private List<GanttChartDataDTO> createParentChildAssociation(List<GanttChartDataDTO> taskData){
-        List<GanttChartDataDTO> parentTasks = taskData.stream().filter(task -> BigDecimal.ZERO.compareTo(task.getParentId()) == 0).collect(Collectors.toList());
-        List<String> subTasks;
-        GanttChartDataDTO temp;
-        int currentIndex;
-        int nextTaskpos;
-        for (GanttChartDataDTO parentTask : parentTasks){
-            currentIndex = taskData.indexOf(parentTask);
-            nextTaskpos = 1;
-            subTasks = taskData.stream().filter(task -> parentTask.getId().compareTo(task.getParentId()) == 0).map(subTask -> subTask.getTask()).collect(Collectors.toList());
-            for(String subTask : subTasks){
-                temp = new GanttChartDataDTO();
-                copyProperties(parentTask, temp);
-                temp.setSubTask(subTask);
-                taskData.add(currentIndex + nextTaskpos++, temp);
-            }
-        }
         return taskData;
     }
 
@@ -1616,5 +1585,10 @@ public class ReportService {
             default:
                 return status;
         }
+    }
+
+    private List<GanttChartDataDTO> prepareTasksForNoScheduleBar(List<GanttChartDataDTO> taskData) {
+        taskData.forEach(task -> task.handleNullValeusInTaskData());
+        return taskData;
     }
 }
