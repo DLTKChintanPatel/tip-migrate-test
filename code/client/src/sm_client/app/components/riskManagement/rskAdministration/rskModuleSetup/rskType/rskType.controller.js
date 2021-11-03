@@ -1,4 +1,4 @@
-// LINT_TAG A22A17CE4278C7DA52D001FD7E5BF00B0B8FF4DDF2E3287BD56EF2777A862B07
+// LINT_TAG 593572C8DA41FCE3CBF59D922B7CDCF18753AACCF751BE15BFA31855C5DDED2C
 'use strict';
 
 import $log from 'hlog';
@@ -634,7 +634,31 @@ class RskTypeController extends ComponentController {
             });
             return false;
         }
+        return this.validateEvaluationIndicators();
+    }
 
+    validateEvaluationIndicators() {
+        let evaluationIndicatorFields = [ "riskEvalAcceptable",
+            "riskEvalRare",
+            "riskEvalTolerable",
+            "riskEvalImprobable",
+            "riskEvalUndesirable",
+            "riskEvalPossible",
+            "riskEvalIntolerable",
+            "riskEvalProbable" ];
+
+        for (let index in evaluationIndicatorFields) {
+            let indicator = evaluationIndicatorFields[index];
+            if (this.domain.currentSelectedRecord &&
+                this.isNullOrEmpty(this.domain.currentSelectedRecord[indicator])) {
+                this.messageDialogBoxService
+                    .show(this.getVariMessage("RISK_EVALUATION_INDICATOR_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                    .then( (res) => {
+                        this.doFocus(indicator);
+                    });
+                return false;
+            }
+        }
         return true;
     }
 
