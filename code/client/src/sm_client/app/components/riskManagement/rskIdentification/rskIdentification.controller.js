@@ -1,4 +1,4 @@
-// LINT_TAG 80C1F17DEA4C1B1D92CB65C2EA091751E196430A1FA20D6ADD06099033FD9BE0
+// LINT_TAG 2D3735621D8756552F5C36DB539FDA87CAA72F8F5634B63F7945352AA5B2E921
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -475,9 +475,11 @@ class RskIdentificationController extends RiskManagementController {
         let errorMessage = errorAndWarningMessageObj['errorMessage'];
         let warningMessage = errorAndWarningMessageObj['warningMessage'];
 
-        this.isUserAcceptedWarning(errorMessage, warningMessage).then(accept => {
+        this.isUserAcceptedWarning(errorMessage, warningMessage, true).then(accept => {
             if (accept) {
                 this.saveData(accept);
+            } else {
+                this.doFocus();
             }
         });
     }

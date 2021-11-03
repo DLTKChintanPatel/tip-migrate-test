@@ -1,4 +1,4 @@
-// LINT_TAG ECC9D0C6A9A8A8437885D26A6EDC534FFC9E528C374D922C64F7EE1B0F193DCC
+// LINT_TAG CEA3F0E2A7506589B5AD14451D041D6C5BD1F3781B86B603AE591CE78DD94B44
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -393,6 +393,7 @@ class ReassigneeFindFormController {
         } else if (fromModuleScreen == "RSK" && thisScope.parentType.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
                 this.showReassignCommentRequired = true;
+                this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
             }
