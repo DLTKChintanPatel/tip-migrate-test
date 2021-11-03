@@ -11335,3 +11335,4 @@ PLEASE_ENTER_POS_QTY = Please enter a positive Quantity value before continuing
 NO_QTY_AVAIL = There is no quantity available for the requested Consumable Item
 CONSUMABLE_ITEM = Consumable Item
 INTERNAL_WARNING_TEMPLATE = Internal Warning Template
+MTBF_REPORTING = MTBF Reporting
