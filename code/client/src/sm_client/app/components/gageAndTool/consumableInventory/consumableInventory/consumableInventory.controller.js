@@ -1,4 +1,4 @@
-// LINT_TAG E3A82AEEE53DA4ECA89E8D1BAE49A74999FD9A64D402D343C4967284C44B9F56
+// LINT_TAG 90BD14A703360B7EB62EBABE72F9B5CB574B8B0CA1FF06CBF4E9FEEF80F99E1B
 'use strict';
 
 import ComponentController from '../../../components.controller';
@@ -148,7 +148,7 @@ class ConsumableInventoryController extends ComponentController {
             if (data.message) {
                 if (data.message === "DUPLICATE_CONSUMABLE_INV_EXISTS") {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        $('#itemNumber').focus();
+                        this.doFocus("itemNumber");
                     });
                 } else {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

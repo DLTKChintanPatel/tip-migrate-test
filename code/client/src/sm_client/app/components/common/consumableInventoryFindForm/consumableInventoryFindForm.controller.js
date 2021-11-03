@@ -1,4 +1,4 @@
-// LINT_TAG B8B572260BAC8CE687F16780E1765C2209F5C319C19DF33691B78F61367F4F60
+// LINT_TAG 1F6245EEF44C1BEF8501A68C74FFDEBC56ACFB7CD3EDD9836D55C1E96182CC73
 'use strict';
 
 import $log from 'hlog';
@@ -8,7 +8,6 @@ import Enums from '../enums';
 
 var parentScope = {};
 var currentScope = {};
-var multiSelect = false;
 
 class ConsumableInventoryFindFormController {
     constructor($state, $timeout, dataService, messageDialogBoxService) {
@@ -23,6 +22,7 @@ class ConsumableInventoryFindFormController {
         this.consumableInventoryListGridContainer = 'consumableInventoryListGridContainer';
         this.initialize();
         this.qtyOnHandGreaterThanZero = false;
+        this.multiSelect = false;
         currentScope = this;
     }
 
@@ -70,7 +70,7 @@ class ConsumableInventoryFindFormController {
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            if (multiSelect) {
+            if (this.multiSelect) {
                 getGridInstance(this.consumableInventoryListGridContainer).option('selection.mode', 'multiple');
             } else {
                 getGridInstance(this.consumableInventoryListGridContainer).option('selection.mode', 'single');
@@ -140,7 +140,7 @@ class ConsumableInventoryFindFormController {
 
     consumableInventoryGridClickOK() {
         let rows = getGridInstance(this.consumableInventoryListGridContainer).getSelectedRowsData();
-        if (multiSelect) {
+        if (this.multiSelect) {
             parentScope.consumableInventoryFindFormGridClickOK(rows);
         } else {
             parentScope.consumableInventoryFindFormGridClickOK(rows[0]);
@@ -162,7 +162,7 @@ class ConsumableInventoryFindFormController {
 }
 
 export function openConsumableInventoryFindForm(pageScope, selectMultiple, qtyOnHand) {
-    multiSelect = selectMultiple;
+    currentScope.multiSelect = selectMultiple;
     currentScope.qtyOnHandGreaterThanZero = qtyOnHand;
     angular.element('#consumableInventoryQuery').modal('show');
     angular.element('#consumableInventoryQueryTab').trigger('click');

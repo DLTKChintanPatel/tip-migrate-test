@@ -1,4 +1,4 @@
-// LINT_TAG 1F3F88DB7C646E16C1BB76EAAB964D3E6BB1280572762BE8CD05B7159B45FC68
+// LINT_TAG 6D8D1BBFE5AC38D05CA7B6BA401146E786079644F0760EA082B0167D251B8C56
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -279,12 +279,6 @@ class ConsumableTransactionController extends ComponentController {
             this.domain.originalGridData.push(angular.copy(row));
             this.domain.gridDataResults.push(angular.copy(row));
         }
-    }
-
-    doFocus(id) {
-        this.timeout(() => {
-            angular.element('#' + id).focus();
-        }, 0);
     }
 
     createMapSource() {

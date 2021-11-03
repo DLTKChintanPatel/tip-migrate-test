@@ -1,4 +1,4 @@
-// LINT_TAG 91A981BE6DE3272DCBF691692DFD9F4D8B1C2644EAEF782DA3F3CB34B7C99D56
+// LINT_TAG BA7B5027201FD47A4C9017B2C0674D378EA47715CD105B501BE142581BAFAF43
 'use strict';
 
 import ConsumableItemController from '../consumableItem.controller';
@@ -59,7 +59,7 @@ class ConsumableItemFormViewController extends ConsumableItemController {
     validateAndSaveData() {
         if (this.isNullOrEmpty(this.record.itemNumber)) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_CONSUMABLE_ITEM_NUM"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                $('#itemNumber').focus();
+                this.doFocus("itemNumber");
             });
         } else {
             this.saveData(this.record);

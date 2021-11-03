@@ -1,4 +1,4 @@
-// LINT_TAG FD0F42B5F77F973C85F0FD1F95E11B3D994947500DE2EE0028B4B4FC60BAEC66
+// LINT_TAG EF3F71DC7D394B57A4B9CBAC460AB5DA97068FD1BAD4CC6393DF7C6B6219724B
 'use strict';
 
 import ConsumableInventoryController from '../consumableInventory.controller';
@@ -70,7 +70,7 @@ class ConsumableInventoryFormViewController extends ConsumableInventoryControlle
     validateAndSaveData() {
         if (this.isNullOrEmpty(this.record.itemNumber)) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_CONSUMABLE_ITEM_NUM"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                $('#itemNumber').focus();
+                this.doFocus("itemNumber");
             });
         } else {
             this.record.gtype = this.userData.gtData.gtype;
