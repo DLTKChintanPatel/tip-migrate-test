@@ -1,4 +1,4 @@
-// LINT_TAG 7B5AC9C6589ABD4232D2D7FF4611C6B6E64510FEB1C7E4704F092ADAE654F562
+// LINT_TAG 997BDD67BE970022D1C5E1E9E3D38C2794C8D21AE1A585F74E1449EE73687D64
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.GtPmHistoryNotGroupByDateListDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmHistoryNotGroupByDateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.GtReorderPointReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByEmployeeDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCurrentlyInUseReportRequestDTO;
@@ -3644,5 +3645,61 @@ public class GtReportsDAO {
         }
         
         return sql.toString();
+    }
+
+    public List<GtReorderPointReportDTO> getReorderPointList(String itemNumber, String gtype, String stockRoom, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT \n");
+        sql.append(" 	 GT_INVENTORY.ITEM_NUMBER, \n");
+        sql.append(" 	 GT_INVENTORY.STOCK_ROOM, \n");
+        sql.append(" 	 GT_INVENTORY.GTYPE, \n");
+        sql.append(" 	 GT_INVENTORY.LOCATION, \n");
+        sql.append(" 	 GT_INVENTORY.BUSINESS_UNIT, \n");
+        sql.append(" 	 GT_INVENTORY.REORDER, \n");
+        sql.append(" 	 GT_INVENTORY.QTY_ON_HAND, \n");
+        sql.append(" 	 GT_INVENTORY.REORDER_QTY, \n");
+        sql.append(" 	 GT_CONSUMABLES.MANUFACTURER, \n");
+        sql.append(" 	 GT_CONSUMABLES.ITEM_DESC \n");
+        sql.append(" FROM \n");
+        sql.append(" 	 GT_INVENTORY, \n");
+        sql.append(" 	 GT_CONSUMABLES \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	 GT_INVENTORY.ITEM_NUMBER = GT_CONSUMABLES.ITEM_NUMBER \n");
+        sql.append(" 	 AND GT_INVENTORY.BUSINESS_UNIT = GT_CONSUMABLES.BUSINESS_UNIT \n");
+        sql.append(" 	 AND GT_INVENTORY.QTY_ON_HAND <= GT_INVENTORY.REORDER \n");
+        sql.append(" 	 AND GT_INVENTORY.BUSINESS_UNIT IN :businessUnitList \n");
+        if (!isNullorEmpty(itemNumber)) {
+            sql.append(" AND GT_INVENTORY.ITEM_NUMBER = :itemNumber \n");
+        }
+        if (!isNullorEmpty(gtype)) {
+            sql.append(" AND GT_INVENTORY.GTYPE = :gtype \n");
+        }
+        if (!isNullorEmpty(stockRoom)) {
+            sql.append(" AND GT_INVENTORY.STOCK_ROOM = :stockRoom \n");
+        }
+        sql.append(" ORDER BY \n");
+        sql.append(" 	 GT_INVENTORY.GTYPE ASC, \n");
+        sql.append(" 	 GT_INVENTORY.STOCK_ROOM ASC, \n");
+        sql.append(" 	 GT_INVENTORY.ITEM_NUMBER \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if (!isNullorEmpty(itemNumber)) {
+            query.setParameter("itemNumber", itemNumber);
+        }
+        if (!isNullorEmpty(gtype)) {
+            query.setParameter("gtype", gtype);
+        }
+        if (!isNullorEmpty(stockRoom)) {
+            query.setParameter("stockRoom", stockRoom);
+        }
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> results = query.list();
+        List<GtReorderPointReportDTO> list = new ArrayList<>();
+        for(Object[] result : results) {
+            GtReorderPointReportDTO reorderPoint = new GtReorderPointReportDTO(result);
+            list.add(reorderPoint);
+        }
+        return list;
     }
 }

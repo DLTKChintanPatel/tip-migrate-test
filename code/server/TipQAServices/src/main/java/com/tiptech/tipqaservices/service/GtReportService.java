@@ -1,4 +1,4 @@
-// LINT_TAG 8A31A7C4C81C6EF774434C140C84CA94C11169F5DF9DA4FBAB32E1B0E49ECAB1
+// LINT_TAG 805722D2876F66F969BFBD3ED100C51C4C2028BA5C93DDC347AAD1FA3DB98CE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,6 +67,8 @@ import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessReportToolCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.GtReorderPointReportDTO;
+import com.tiptech.tipqadatamodel.dto.GtReorderPointSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByEmployeeDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
@@ -120,6 +122,7 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -1620,5 +1623,35 @@ public class GtReportService {
 
     private String getReportFrequeny(Long frequency, String frequencyType){
         return (frequency != null) ? (frequency.toString()+ " " + frequencyType) : frequencyType;
+    }
+
+    public ReportResponseDTO reorderPointReport(GtReorderPointReportDTO request) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "gtReorderPoint" + File.separator + "gtReorderPoint.jasper";
+        response = fillReorderPointReport(compiledReportFilePath, request);
+        return response;
+    }
+
+    private ReportResponseDTO fillReorderPointReport(String compiledReportFilePath, GtReorderPointReportDTO request) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<GtReorderPointReportDTO> reorderPointList = gtReportsDAO.getReorderPointList(
+                request.getItemNumber(),
+                request.getGtype(),
+                request.getStockRoom(),
+                businessUnitList
+        );
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "Reorder Point");
+        parameters.put("toolType", request.getGtype());
+        parameters.put("stockRoom", request.getStockRoom());
+        JRBeanCollectionDataSource reorderPointListBean = new JRBeanCollectionDataSource(
+                Arrays.asList(new GtReorderPointSubReportDTO(reorderPointList))
+        );
+        parameters.put("reorderPoint", reorderPointListBean);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        reportService.exportToPdf(jasperPrint, response, "Reorder_Point.pdf");
+        return response;
     }
 }

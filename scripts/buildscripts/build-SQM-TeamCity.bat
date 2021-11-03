@@ -63,6 +63,10 @@ REM xcopy /s .\database_scripts\Done .\product\DBscripts
 REM cd .\product\DBscripts
 REM for /d %%a in (*) do (zip -r -p "%%~na.zip" ".\%%a\*")
 REM RMDIR /S /Q .\oracle .\sqlserver
+zip -r -p tipqa-help.zip tipqa-help
+copy /B tipqa-help.zip .\sqm_installer\sm_installation_root\tipqa-help.zip
+del .\tipqa-help.zip
+
 cd product
 mkdir domainXmlFiles
 mkdir dbupdater

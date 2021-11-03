@@ -1,4 +1,4 @@
-// LINT_TAG F064E8DFB59638ABF93845F66886C640C9A8EA368A863871B14305242C38E38F
+// LINT_TAG 743EA852BAEF2B61F850C80406D2BE0BD00CEE62EA35B30D6A555AAD3357830F
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -728,5 +728,20 @@ public class DateUtils {
         List<TimeZoneInfo> timeZoneInfoListOfCurrentOffset = allTimeZoneList.stream().filter(timeZoneInfo -> timeZoneInfo.getOffset().equals(offset))
                 .collect(Collectors.toList());
         return timeZoneInfoListOfCurrentOffset.get(0).getZoneId();
+    }
+
+    public static Date copyTimeStampFromOneDateToAnotherDate(Date sourceDate, Date targetDate) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(sourceDate);
+        int hour = cal.get(Calendar.HOUR_OF_DAY);
+        int minute = cal.get(Calendar.MINUTE);
+        int second = cal.get(Calendar.SECOND);
+        int millis = cal.get(Calendar.MILLISECOND);
+        cal.setTime(targetDate);
+        cal.set(Calendar.HOUR_OF_DAY, hour);
+        cal.set(Calendar.MINUTE, minute);
+        cal.set(Calendar.SECOND, second);
+        cal.set(Calendar.MILLISECOND, millis);
+        return cal.getTime();
     }
 }
