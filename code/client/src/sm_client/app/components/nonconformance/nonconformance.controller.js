@@ -1,4 +1,4 @@
-// LINT_TAG BA959AF28CBC81A9BCB99BC669ED0CA5E46A5928FE32DA1C6038B2DCF4735276
+// LINT_TAG 99580B52A9546C2EF17344D785ADB76BBE5E739AA5DD56996337536DA2C17699
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -937,7 +937,11 @@ class NonconformanceController extends ComponentController {
         if (this.checkCurrentPage('identification')) {
             return 'NEW';
         } else if (this.checkCurrentPage('discrepancy')) {
-            return 'NEW';
+            if (this.domain.ncType.activatePre == 'T') {
+                return 'WPD';
+            } else {
+                return 'NEW';
+            }
         } else if (this.checkCurrentPage('causecorrectiveaction')) {
             return 'WCA';
         } else if (this.checkCurrentPage('disposition')) {
