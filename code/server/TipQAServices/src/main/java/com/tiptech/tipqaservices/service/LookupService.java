@@ -1,4 +1,4 @@
-// LINT_TAG 7B81047E00063CE66F70A110FF84494E3EA9D64EC27FD396BD819A3A4A69C5A9
+// LINT_TAG 9E7F9C766DA37BDDDE99395CC9160BE5361805A8285F4D024FA0046FA4A32B93
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -773,7 +773,7 @@ public class LookupService {
             String partNumber = serialAssignList.get(0).getPartNumber();
             List<String> assignedSerials = serialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
             //Get serials which are dispositioned to scrap or distroyed
-            List<String> serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, businessUnits, assignedSerials );
+            List<String> serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, businessUnits, assignedSerials, false );
             for(String serialNuber : serialWithFailedDisposition) {
                 for(GSerialAssign serialAssignObj : serialAssignList) {
                     if(serialAssignObj.getSerialnum().equals(serialNuber) ) {

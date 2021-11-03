@@ -1,4 +1,4 @@
-// LINT_TAG D6CC8B692CDA4AC7D40C130C22285851702CB575C4A4E899760684A757173E61
+// LINT_TAG E6CCB3D79256DFCF9EA2AEAE4D77438791BAAA7D6C0183001EACE4B593CBD78A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -136,29 +136,29 @@ public class SerialService {
         if ( StringUtils.isEmpty( busUnit ) ) {
             busUnit = userInfo.getBusinessUnit();
         }
-        SerialListResponseDTO response = serialDispositionValidation( req.getPartNumber(), busUnit, req.getSerialList() );
+        SerialListResponseDTO response = serialDispositionValidation( req.getPartNumber(), busUnit, req.getSerialList(), false );
         return response;
     }
 
-    public SerialListResponseDTO serialDispositionValidation ( String partNumber, String busUnit, List<String> serialList ) throws Exception {
-        return serialDispositionValidation(sessionFactory.getCurrentSession(), partNumber, busUnit, serialList);
+    public SerialListResponseDTO serialDispositionValidation ( String partNumber, String busUnit, List<String> serialList, boolean isFromInterface ) throws Exception {
+        return serialDispositionValidation(sessionFactory.getCurrentSession(), partNumber, busUnit, serialList, isFromInterface);
     }
 
-    public SerialListResponseDTO serialDispositionValidation (Session session, String partNumber, String busUnit, List<String> serialList ) throws Exception {
+    public SerialListResponseDTO serialDispositionValidation (Session session, String partNumber, String busUnit, List<String> serialList, boolean isFromInterface ) throws Exception {
         List<String> buList = businessUnitService.getBusinessUnitList( session, busUnit );
-        List<String> result = serialDispositionValidation( session, partNumber, buList, serialList );
+        List<String> result = serialDispositionValidation( session, partNumber, buList, serialList, isFromInterface );
         SerialListResponseDTO response = new SerialListResponseDTO();
         response.setSerialList( result );
         return response;
     }
 
     // returns a list of failed validation serial numbers
-    public List<String> serialDispositionValidation ( String partNumber, List<String> buList, List<String> serialList ) throws Exception {
-        return serialDispositionValidation(sessionFactory.getCurrentSession(), partNumber, buList, serialList);
+    public List<String> serialDispositionValidation ( String partNumber, List<String> buList, List<String> serialList, boolean isFromInterface ) throws Exception {
+        return serialDispositionValidation(sessionFactory.getCurrentSession(), partNumber, buList, serialList, isFromInterface);
     }
 
     // returns a list of failed validation serial numbers
-    public List<String> serialDispositionValidation ( Session session, String partNumber, List<String> buList, List<String> serialList ) throws Exception {
+    public List<String> serialDispositionValidation ( Session session, String partNumber, List<String> buList, List<String> serialList, boolean isFromInterface ) throws Exception {
         List<String> response = new ArrayList();
 
         // get Item Master for part to know how to proceed
@@ -208,6 +208,14 @@ public class SerialService {
         // prep work done, time to iterate the sn list
         for ( int i = 0; i < serialList.size(); i++ ) {
             String serialNum = serialList.get( i );
+
+            if (isFromInterface) {
+                long cnt = serialDAO.getStgSnTransTmpCount(session, buList, partList, serialNum, scrapOpCode);
+                if (cnt > 0) {
+                    response.add(serialNum);
+                    continue;
+                }
+            }
             //
             SnTransCurr stc = serialDAO.getSnTransCurr( session, buList, partList, serialNum );
             if ( stc != null && scrapOpCode.equals( stc.getLastOperation() ) ) {

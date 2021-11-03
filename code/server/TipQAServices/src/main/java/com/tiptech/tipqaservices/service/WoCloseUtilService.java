@@ -1,4 +1,4 @@
-// LINT_TAG 3E9658983393C3EC48733E2137CAE0D515889277B14985C097743DDEFB19F327
+// LINT_TAG 42C2FF3E9F13FFF130CE6FCAC8CEFB822B41CF08AE0C2CD9FE4D59C1FAC6A4B7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
@@ -45,7 +45,7 @@ public class WoCloseUtilService {
             int stepOrder,
             int subStepOrder,
             boolean updateQty,
-            BigDecimal inspectionQty, BigDecimal scrapQty, BigDecimal ncrQty, String whoModified, Date modifiedDate) throws Exception {
+            BigDecimal inspectionQty, BigDecimal scrapQty, BigDecimal ncrQty, String whoModified, Date modifiedDate, boolean isFromInterface) throws Exception {
 
         String woCloseVerificationMsg = null;
         if (StringHelper.isNullorEmpty(workOrder)
@@ -72,7 +72,7 @@ public class WoCloseUtilService {
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
-                woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrders.getOrderQty(), ncrQty, gWorkOrderOperationSteps);
+                woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrders.getOrderQty(), ncrQty, gWorkOrderOperationSteps, isFromInterface);
             }
         }
         return woCloseVerificationMsg;
@@ -84,7 +84,8 @@ public class WoCloseUtilService {
             BigDecimal scrapQty,
             BigDecimal orderQty,
             BigDecimal ncrQty,
-            GWorkOrderOperationSteps gWorkOrderOperationSteps) throws Exception {
+            GWorkOrderOperationSteps gWorkOrderOperationSteps,
+            boolean isFromInterface) throws Exception {
         String woCloseVerificationMsg = null;
         if (updateQty) {
             BigDecimal qtyInspected = ((inspQty != null) ? inspQty : BigDecimal.ZERO);
@@ -107,7 +108,7 @@ public class WoCloseUtilService {
             }
         }
 
-        String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty);
+        String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty, isFromInterface);
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
             GWorkOrders wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
@@ -125,7 +126,7 @@ public class WoCloseUtilService {
         return woCloseVerificationMsg;
     }
 
-    private String getNewOperationStatus(GWorkOrderOperationSteps operationStep, BigDecimal orderQty) throws Exception {
+    private String getNewOperationStatus(GWorkOrderOperationSteps operationStep, BigDecimal orderQty, boolean isFromInterface) throws Exception {
         String response = "S";
         List<GSerialAssign> gSerialAssignList = serialAssignDAO.getGSerialAssignRecords(operationStep.getWorkOrder(), operationStep.getBusinessUnit());
         BigDecimal scrapQtyCount = BigDecimal.ZERO;
@@ -133,7 +134,7 @@ public class WoCloseUtilService {
             String partNumber = gSerialAssignList.get(0).getPartNumber();
             List<String> assignedSerials = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
             //Get serials which are dispositioned to scrap or distroyed
-            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, operationStep.getBusinessUnit(), assignedSerials );
+            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, operationStep.getBusinessUnit(), assignedSerials, isFromInterface );
             scrapQtyCount = new BigDecimal(serialWithFailedDisposition.getSerialList().size());
         }
         //Use scrap qty within all operation in work order, not just one operation step

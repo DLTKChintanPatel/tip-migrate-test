@@ -1,4 +1,4 @@
-// LINT_TAG E85E05FB1E71E43702B2B6056C421C86A29DBFDDFA33DDE6B08C65C5612CC329
+// LINT_TAG 4F42828FDF95045EAA10CD8C899AC53C3F3F8800AAD2DD8563A5484DC5E5AF95
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -11,7 +11,6 @@ import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceClosureDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
-import com.tiptech.tipqadatamodel.dao.TipqaNotificationsDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -87,9 +86,6 @@ public class NonconformanceClosureService {
 
     @Autowired
     private MemosDAO memosDAO;
-
-    @Autowired
-    private TipqaNotificationsDAO tipquaNotificationsDAO;
 
     @Autowired
     private UserDAO userDAO;
@@ -261,7 +257,6 @@ public class NonconformanceClosureService {
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
         String loginId = request.getLoginId();
-        String notifyAuthorWhenCls = request.getNotifyAuthorWhenCls();
         String ncWhoResp = request.getNcWhoResp();
         boolean canCloseIP = false;
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
@@ -369,7 +364,7 @@ public class NonconformanceClosureService {
                     snProcRequestDTO.setNcLetter(ncLetter.getNcLetter());
                     snProcRequestDTO.setDefectCode(ncLetter.getDefectCode());
                     snProcRequestDTO.setDefectQty(ipTransact.getQuantity());
-                    response = snProcService.executeSnProc(snProcRequestDTO, false);
+                    response = snProcService.executeSnProc(snProcRequestDTO, false, false);
                 }
             } else {
                 if ("S".equals(ipTransact.getMrpStatus())) {
@@ -377,7 +372,7 @@ public class NonconformanceClosureService {
                 } else {
                     snProcRequestDTO.setDefectCode("0");
                 }
-                response = snProcService.executeSnProc(snProcRequestDTO, false);
+                response = snProcService.executeSnProc(snProcRequestDTO, false, false);
             }
 
             //If the dispCode is M set the mrpStatus to N otherwise set it to the dispCode
@@ -548,7 +543,8 @@ public class NonconformanceClosureService {
                 rejectQty,
                 BigDecimal.ZERO,
                 loginId,
-                currentDBDate);
+                currentDBDate,
+                false);
             }
             else{
                inspectionUtilService.updateWOAndWOOperationStepRecordsForNonSerializedIP(businessUnit, masterBusinessUnit, ncsn,ipInspection, loginId);
@@ -756,7 +752,8 @@ public class NonconformanceClosureService {
                 rejectQty,
                 BigDecimal.ZERO,
                 loginId,
-                currentDBDate);
+                currentDBDate,
+                false);
 
 
         saveSnGHostTrans(nonconform, snTransHist, accept, reject, scrap, destroy);
@@ -866,7 +863,8 @@ public class NonconformanceClosureService {
                         rejectQty,
                         BigDecimal.ZERO,
                         loginId,
-                        currentDBDate);
+                        currentDBDate,
+                        false);
                 }
 //            }
         saveSnGHostTrans(nonconform, snTransHist, accept, reject, scrap, destroy);

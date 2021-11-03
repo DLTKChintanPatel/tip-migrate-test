@@ -1,4 +1,4 @@
-// LINT_TAG 5D400A0CBDEEEB485B93D7F8737BB4010F54BB4B50FDFABABCC177A7ADBD628C
+// LINT_TAG 9713E8236168A0E7FA8A4D0B7B61924393997ADFAF7CAA236C11E495DD01E723
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -913,7 +913,7 @@ public class TraceableConfigurationListService {
     }
 
     public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
-        TcCreateResponseDTO responseDTO = traceableConfigurationListDAO.createTraceableConfiguration(requestDTO);
+        TcCreateResponseDTO responseDTO = traceableConfigurationListDAO.createTraceableConfiguration(requestDTO, false);
         return responseDTO;
     }
 

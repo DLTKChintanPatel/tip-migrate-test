@@ -1,4 +1,4 @@
-// LINT_TAG 1E11F5B1679832D68C03435B94BED4702FD3F6531FCD2B3C9B0C64499B7BCFF1
+// LINT_TAG D8161AECDC7509462E1D4639C4E6229CCB9F806F10CE1CD5CCE03D10773F1DC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,7 +72,7 @@ public class InspectionUtilService {
             boolean updateQty,
             BigDecimal inspectionQty, BigDecimal scrapQty, String whoModified, Date modifiedDate) throws Exception {
         return updateWOAndWOOperationStepRecords(workOrder, businessUnit, masterBusinessUnit, operationCode, stepOrder, subStepOrder,
-                updateQty, inspectionQty, scrapQty, whoModified, modifiedDate, BigDecimal.ZERO, BigDecimal.ZERO);
+                updateQty, inspectionQty, scrapQty, whoModified, modifiedDate, BigDecimal.ZERO, BigDecimal.ZERO, false);
     }
     public String updateWOAndWOOperationStepRecords(
             String workOrder,
@@ -87,7 +87,8 @@ public class InspectionUtilService {
             String whoModified,
             Date modifiedDate,
             BigDecimal acceptedMrbQty,
-            BigDecimal ncrQtyToReduce) throws Exception {
+            BigDecimal ncrQtyToReduce,
+            boolean isFromInterface) throws Exception {
 
         String woCloseVerificationMsg = null;
         if (StringHelper.isNullorEmpty(workOrder)
@@ -115,7 +116,7 @@ public class InspectionUtilService {
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
                 woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrders.getOrderQty(),
-                        gWorkOrderOperationSteps, acceptedMrbQty, ncrQtyToReduce);
+                        gWorkOrderOperationSteps, acceptedMrbQty, ncrQtyToReduce, isFromInterface);
             }
         }
         return woCloseVerificationMsg;
@@ -128,7 +129,8 @@ public class InspectionUtilService {
             BigDecimal orderQty,
             GWorkOrderOperationSteps gWorkOrderOperationSteps,
             BigDecimal acceptedMrbQty,
-            BigDecimal ncrQtyToReduce) throws Exception {
+            BigDecimal ncrQtyToReduce,
+            boolean isFromInterface) throws Exception {
         String woCloseVerificationMsg = null;
         if (updateQty) {
             BigDecimal qtyInspected = ((inspQty != null) ? inspQty : BigDecimal.ZERO);
@@ -153,7 +155,7 @@ public class InspectionUtilService {
             }
         }
 
-        String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty);
+        String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty, isFromInterface);
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
             GWorkOrders wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
@@ -177,7 +179,7 @@ public class InspectionUtilService {
         return woCloseVerificationMsg;
     }
 
-    private String getNewOperationStatus(GWorkOrderOperationSteps operationStep, BigDecimal orderQty) throws Exception {
+    private String getNewOperationStatus(GWorkOrderOperationSteps operationStep, BigDecimal orderQty, boolean isFromInterface) throws Exception {
         String response = "S";
         List<GSerialAssign> gSerialAssignList = serialAssignDAO.getGSerialAssignRecords(operationStep.getWorkOrder(), operationStep.getBusinessUnit());
         BigDecimal scrapQtyCount = BigDecimal.ZERO;
@@ -185,7 +187,7 @@ public class InspectionUtilService {
             String partNumber = gSerialAssignList.get(0).getPartNumber();
             List<String> assignedSerials = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
             //Get serials which are dispositioned to scrap or distroyed
-            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, operationStep.getBusinessUnit(), assignedSerials );
+            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, operationStep.getBusinessUnit(), assignedSerials, isFromInterface );
             scrapQtyCount = new BigDecimal(serialWithFailedDisposition.getSerialList().size());
         } else {
             scrapQtyCount = operationStep.getQtyScrap();
@@ -223,7 +225,7 @@ public class InspectionUtilService {
             String operationCode,
             int stepOrder,
             int subStepOrder,
-            BigDecimal inspectionQty, BigDecimal rejectQuantity, BigDecimal ncrQuantity, String whoModified, Date modifiedDate) throws Exception {
+            BigDecimal inspectionQty, BigDecimal rejectQuantity, BigDecimal ncrQuantity, String whoModified, Date modifiedDate, boolean isFromInterface) throws Exception {
 
         if (StringHelper.isNullorEmpty(workOrder)
                 || StringHelper.isNullorEmpty(businessUnit)
@@ -249,7 +251,7 @@ public class InspectionUtilService {
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
-                updateQtyAndStatusInWOOperationStepsForNC(inspectionQty, rejectQuantity, ncrQuantity, gWorkOrders.getOrderQty(), gWorkOrderOperationSteps);
+                updateQtyAndStatusInWOOperationStepsForNC(inspectionQty, rejectQuantity, ncrQuantity, gWorkOrders.getOrderQty(), gWorkOrderOperationSteps, isFromInterface);
             }
         }
     }
@@ -259,7 +261,8 @@ public class InspectionUtilService {
             BigDecimal rejectQty,
             BigDecimal ncrQty,
             BigDecimal orderQty,
-            GWorkOrderOperationSteps gWorkOrderOperationSteps) throws Exception {
+            GWorkOrderOperationSteps gWorkOrderOperationSteps,
+            boolean isFromInterface) throws Exception {
 
         BigDecimal qtyInspected = ((inspQty != null) ? inspQty : BigDecimal.ZERO);
         BigDecimal qtyRejected = ((rejectQty != null) ? rejectQty : BigDecimal.ZERO);
@@ -289,7 +292,7 @@ public class InspectionUtilService {
             }
         }
 
-        String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty);
+        String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty, isFromInterface);
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
         }
@@ -384,7 +387,8 @@ public class InspectionUtilService {
                         rejectQty,
                         BigDecimal.ZERO,
                         loginId,
-                        currentDBDate);
+                        currentDBDate,
+                        false);
                 }
     }
 }

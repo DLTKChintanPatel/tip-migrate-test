@@ -1,4 +1,4 @@
-// LINT_TAG CF9DAEFBEB57925F9F7F18A8577100C53042502D625F202727345A3540F0967A
+// LINT_TAG 66209467F01E5BBB9C5F4888BF8892EB5CF07AA1276676D39498EB0381313306
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -617,7 +617,7 @@ public class WorkOrderService {
             String partNumber = gSerialAssignList.get(0).getPartNumber();
             List<String> assignedSerials = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
             //Get serials which are dispositioned to scrap or distroyed
-            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( session, partNumber, request.getBusinessUnit(), assignedSerials );
+            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( session, partNumber, request.getBusinessUnit(), assignedSerials, false );
             for(String serialNuber : serialWithFailedDisposition.getSerialList()) {
                 for(GSerialAssign serialAssignObj : gSerialAssignList) {
                     if(serialAssignObj.getSerialnum().equals(serialNuber) ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 867A98E61D9C717A2184FC9B68A1B0F404FFF9DF02C539B448B8B5187045DCAE
+// LINT_TAG 314FAF6ECA85205B2B881C22C08286CCC2892AB8718B7A11D443AC8AC9FCD2CC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -716,7 +716,7 @@ public class InspectionService {
                 Collections.sort( serialList );
             }
         } else {
-            AssignedSerialNumberForWorkOrderResponseDTO dto = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, busUnit, req.getWorkOrder() );
+            AssignedSerialNumberForWorkOrderResponseDTO dto = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, busUnit, req.getWorkOrder(), false );
             if ( dto != null && dto.getAssignedSerialNumberList() != null ) {
                 for ( AssignedSerialNumberForWorkOrderDTO item : dto.getAssignedSerialNumberList() ) {
                     if ( !sset.contains( item.getSerialNum() ) ) {
@@ -730,7 +730,7 @@ public class InspectionService {
         Map<String, Boolean> serialByScrapStatus = new HashMap<>();
         if(!serialList.isEmpty()) {
             //Get serials which are dispositioned to scrap or distroyed
-            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( req.getPartNumber(), busUnit, serialList );
+            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( req.getPartNumber(), busUnit, serialList, false );
             //Set scrap status for all serials to False
             for(String serialNumberTemp : serialList) {
                 serialByScrapStatus.put(serialNumberTemp, Boolean.FALSE);
@@ -3183,7 +3183,7 @@ public class InspectionService {
     }
 
 
-    public SaveInspectionRowRequestDTO saveInspectionRow ( SaveInspectionRowRequestDTO req ) throws IllegalAccessException, InvocationTargetException, Exception {
+    public SaveInspectionRowRequestDTO saveInspectionRow ( SaveInspectionRowRequestDTO req, boolean isFromInterface ) throws IllegalAccessException, InvocationTargetException, Exception {
         if ( isNull(req ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString(req, SaveInspectionRowRequestDTO.class ) );
         }
@@ -3397,7 +3397,7 @@ public class InspectionService {
                     if ( req.isIsCompleting() && "T".equals( ipType.getCreateSnTransRecord() )
                             && ((!"N".equals( ipTransact.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
                         logger.log( Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord" );
-                        writeSnTestInspectRecord( ipRecord, ipTransact, isCurrentRecordMrbAccepted);
+                        writeSnTestInspectRecord( ipRecord, ipTransact, isCurrentRecordMrbAccepted, isFromInterface);
                         if(isCurrentRecordMrbAccepted) {
                             acceptedMrbQty = acceptedMrbQty.add(BigDecimal.ONE);
                         }
@@ -3441,7 +3441,8 @@ public class InspectionService {
                         req.getWhoModified(),
                         currentDBDate,
                         acceptedMrbQty,
-                        ncrQtyToReduce); //In Proficy's case, we are sending accepted quantity alone
+                        ncrQtyToReduce,
+                        isFromInterface); //In Proficy's case, we are sending accepted quantity alone
                 response.setWoCloseVerificationMsg(wocvMsg);
 
             }
@@ -4020,10 +4021,10 @@ public class InspectionService {
     }
     
     public BaseDTO writeSnTestInspectRecord ( IpRecord ipRecord, IpTransact ipTransact) throws Exception {
-        return writeSnTestInspectRecord(ipRecord, ipTransact, false);
+        return writeSnTestInspectRecord(ipRecord, ipTransact, false, false);
     }
 
-    public BaseDTO writeSnTestInspectRecord ( IpRecord ipRecord, IpTransact ipTransact, boolean mrbQtyHasBeenAccepted) throws Exception {
+    public BaseDTO writeSnTestInspectRecord ( IpRecord ipRecord, IpTransact ipTransact, boolean mrbQtyHasBeenAccepted, boolean isFromInterface) throws Exception {
         if ( isNull( ipRecord ) || isNull( ipRecord.getQtyAccepted() ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( ipRecord, IpRecord.class ) );
         }
@@ -4092,7 +4093,7 @@ public class InspectionService {
         } else {
             snProcRequestDTO.setDefectCode( "0" );
         }
-        response = snProcService.executeSnProc( snProcRequestDTO, false );
+        response = snProcService.executeSnProc( snProcRequestDTO, false, isFromInterface );
 //        }
 
         /*
@@ -6411,7 +6412,7 @@ public class InspectionService {
 
         inspectionData.setIsCriteriaRowSaving(true);
 
-        this.saveInspectionRow(inspectionData);
+        this.saveInspectionRow(inspectionData, false);
 
         return response;
         

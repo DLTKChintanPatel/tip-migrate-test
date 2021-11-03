@@ -1,6 +1,7 @@
-// LINT_TAG 65C9C6F1A182E2DC2FDE2E143B832F66E4FC539C5AF03F22E8603A4747D1729B
+// LINT_TAG CC9471D1A73440DF8354B7A4436CE4D2D6970C86257A1EFAEB834D63A96CC59E
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.StgSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import java.util.List;
@@ -15,7 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class SerialReworkOrScrapDAO extends BaseDAO{
 
-    public Boolean getSerialIsRework(String operationCode, String businessUnit, String partNumber, String serialnum, Long stepOrder, Long stepOrderSub){
+    public Boolean getSerialIsRework(String operationCode, String businessUnit, String partNumber, String serialnum, Long stepOrder, Long stepOrderSub, boolean isFromInterface){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnTransHist.class);
         cr.add(Restrictions.eq("operation", operationCode));
@@ -37,6 +38,24 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
         
         if (null != snTransHistList && snTransHistList.size() > 0) {
             return true;
+        } else if (isFromInterface) {
+            cr = session.createCriteria(StgSnTransTmp.class);
+            cr.add(Restrictions.eq("operation", operationCode));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            cr.add(Restrictions.eq("partNumber", partNumber));
+            cr.add(Restrictions.eq("serialnum", serialnum));
+            if(stepOrder != null){
+                cr.add(Restrictions.eq("stepOrder", stepOrder));
+            }else{
+                cr.add(Restrictions.isNull("stepOrder"));
+            }           
+            if(stepOrderSub != null){
+                cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
+            }else{
+                cr.add(Restrictions.isNull("stepOrderSub"));
+            }            
+            List<StgSnTransTmp> snTransTmpList  = cr.list();
+            return null != snTransTmpList && snTransTmpList.size() > 0;
         } else {
             return false;
         }

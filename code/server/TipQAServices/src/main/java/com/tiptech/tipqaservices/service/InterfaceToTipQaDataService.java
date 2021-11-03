@@ -1,4 +1,4 @@
-// LINT_TAG 32CB845176421F71F00F9E56FC77DD453AB98B622B1035600472C7DF8593853B
+// LINT_TAG 5F11C771D1F08BFFED8757EF5507D8F63485DC164D64C7DE69A03FF1990FB37D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4116,7 +4116,7 @@ public class InterfaceToTipQaDataService {
                     isOutbound = true;
                 }
                 try {
-                    String message = snProcDAO.executeSnProc(snReqDto, isOutbound).getMessage();
+                    String message = snProcDAO.executeSnProc(snReqDto, isOutbound, true).getMessage();
                     if (message != null && !message.isEmpty()) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Error executing snProc: " + message, logs);
@@ -4330,7 +4330,7 @@ public class InterfaceToTipQaDataService {
             String inventoryItemNumber = isNull(inventory) ? null : inventory.getInventoryItemNumber();
             String workOrder = isNull(inventory) ? null : inventory.getWorkOrder();
             TcCreateRequestDTO traceableReqDto = getTraceableReqDtoFromStgSn(transTmp, partRev, lotQty, lotCode, inventoryItemNumber, workOrder);
-            traceableConfigurationListDAO.createTraceableConfiguration(traceableReqDto);
+            traceableConfigurationListDAO.createTraceableConfiguration(traceableReqDto, true);
             hasCreatedTraceableConfig = true;
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId,
@@ -9214,7 +9214,7 @@ stgSpecificCriteria.getSiteCode() : null,
                     createReqDto.setNcLineList(nclineList);
                     createReqDto.setSerialCreate(ncCreates);
 
-                    createReqDto = nonconformanceService.createOrUpdateNc(createReqDto);
+                    createReqDto = nonconformanceService.createOrUpdateNc(createReqDto, true);
                     if (EnumTypes.MESSAGE_TYPE.ERROR.equals(createReqDto.getMessageType()) && !isNullorEmpty(
                             createReqDto.getMessage())) {
                         errorMessage = getValidationErrorMessage(createReqDto.getMessage());
@@ -9305,7 +9305,7 @@ stgSpecificCriteria.getSiteCode() : null,
         nextStateDto.setUserAcceptedAllWarnings(true);
         nextStateDto.setFromInterface(true);
         NcProcessToNextStatusResponseDTO statusChangeResponse = nonconformanceService.processToNextNcState(
-                nextStateDto);
+                nextStateDto, true);
         if (isNullorEmpty(statusChangeResponse.getMessage())) {
             return statusChangeResponse.getNcRecord();
         } else {
