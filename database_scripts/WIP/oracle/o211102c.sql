@@ -41,21 +41,21 @@ BEGIN
     END;
     
     BEGIN
-        insert into CONDITIONAL_OP_GROUP ([NAME], QUERY) values ('controlType', 'select q_value as "VAL" from q_choice where OP_ID = 453');
+        insert into CONDITIONAL_OP_GROUP ("NAME", "QUERY") values ('controlType', 'select q_value as "VAL" from q_choice where OP_ID = 453');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
     END;
 	
     BEGIN
-        insert into CONDITIONAL_OP_GROUP ([NAME], QUERY) values ('fmSegmentType', 'select distinct e.element_type as "VAL" from g_ui_elements e inner join sn_event_segment_rel r on e.element_id = r.element_id and e.business_unit = r.orig_business_unit and r.applies_to_event = ''T'' where e.applies_to_fleet_management = ''T'' and e.business_unit in ( :buList ) order by e.element_type asc');
+        insert into CONDITIONAL_OP_GROUP ("NAME", "QUERY") values ('fmSegmentType', 'select distinct e.element_type as "VAL" from g_ui_elements e inner join sn_event_segment_rel r on e.element_id = r.element_id and e.business_unit = r.orig_business_unit and r.applies_to_event = ''T'' where e.applies_to_fleet_management = ''T'' and e.business_unit in ( :buList ) order by e.element_type asc');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
     END;
 	
     BEGIN
-        insert into CONDITIONAL_OP_GROUP ([NAME], QUERY) values ('eventType', 'select distinct e.event_type as "VAL" from sn_event e inner join sn_log_event l on e.business_unit = l.business_unit where e.business_unit in ( :buList ) order by e.event_type asc');
+        insert into CONDITIONAL_OP_GROUP ("NAME", "QUERY") values ('eventType', 'select distinct e.event_type as "VAL" from sn_event e inner join sn_log_event l on e.business_unit = l.business_unit where e.business_unit in ( :buList ) order by e.event_type asc');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -143,7 +143,7 @@ BEGIN
 	
     BEGIN
         insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-        values ('segmentType', 'FM', 'SEGMENT_TYPE', 9, 'fmSegmentType');
+        values ('segmentType', 'FM', 'SEGMENT_TYPE', 10, 'fmSegmentType');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -151,7 +151,7 @@ BEGIN
 	
     BEGIN
         insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-        values ('segmentName', 'FM', 'SEGMENT_NAME', 9, 'text');
+        values ('segmentName', 'FM', 'SEGMENT_NAME', 11, 'text');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;

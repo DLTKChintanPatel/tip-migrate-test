@@ -130,14 +130,14 @@ Begin
   if @cnt < 1
   begin
     insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('segmentType', 'FM', 'SEGMENT_TYPE', 9, 'fmSegmentType');
+	values ('segmentType', 'FM', 'SEGMENT_TYPE', 10, 'fmSegmentType');
   end;
 
   select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'segmentName' and MODULE_TYPE = 'FM';
   if @cnt < 1
   begin
     insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('segmentName', 'FM', 'SEGMENT_NAME', 9, 'text');
+	values ('segmentName', 'FM', 'SEGMENT_NAME', 11, 'text');
   end;
 
   select @cnt = count(1) from CONDITIONAL_OPERATION where ID = 'INLIST8' and OP_GROUP_NAME = 'fmSegmentType';
