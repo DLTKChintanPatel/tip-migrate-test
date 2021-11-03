@@ -4877,14 +4877,14 @@ public class InspectionService {
         return response;
     }
     
-    public IpCriteriaDetailDropDownInfoResponseDTO getSpecCritDetailDropDownInfo(){
+    public IpCriteriaDetailDropDownInfoResponseDTO getSpecCritDetailDropDownInfo(String appliesToModule){
         IpCriteriaDetailDropDownInfoResponseDTO response = new IpCriteriaDetailDropDownInfoResponseDTO();
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         response.setClassCodeList(gClassCodeDAO.getClassCodeList(businessUnitList));
-        response.setDefectLocationList(defectLocationDAO.getDefectLocations("IP", businessUnitList));
+        response.setDefectLocationList(defectLocationDAO.getDefectLocations(appliesToModule, businessUnitList));
         response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(userInfo.getBusinessUnit(),"",""));
-        response.setMethodList(gSamplePlanDAO.getSamplePlanList(userInfo.getBusinessUnit(), "IP"));
-        response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "IP","T", businessUnitList));
+        response.setMethodList(gSamplePlanDAO.getSamplePlanList(userInfo.getBusinessUnit(), appliesToModule));
+        response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", appliesToModule,"T", businessUnitList));
         response.setAutoInspectionList(gAutoLevelDAO.getAutoLevelsList(userInfo.getBusinessUnit()));
         return response;
     }
