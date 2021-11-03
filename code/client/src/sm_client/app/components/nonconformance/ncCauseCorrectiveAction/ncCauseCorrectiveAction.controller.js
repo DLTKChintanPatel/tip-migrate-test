@@ -1,4 +1,4 @@
-// LINT_TAG 22B7E5C47B34650E44907573F3B8C1E05C2DBB657A2693A07239C3841F599644
+// LINT_TAG 74EDE9B8749E4779820DF7BBD523123465AB5A9C107E2EC5A6876A059DB0385E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -8,6 +8,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class ncCauseCorrectiveActionController extends NonconformanceController {
     constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService ) {
@@ -33,6 +34,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.nctypesetupdomain = nctypesetupdomain;
             this.domain.setNcType( this.nctypesetupdomain.ncType );
             this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
+            this.setLanguageFromUiConfiguration();
         }
         this.defaultContacts = [];
         this.hasDependency = true;
@@ -88,11 +90,22 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             self.process();
         } );
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("NCCauseParentId", displayAdminPane);
 
         if ($stateParams.reverse) {
             this.handleReverse();
+        }
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "nctypesetupdomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
         }
     }
 
@@ -374,6 +387,17 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             },
 
         ];
+
+        if (this.isFromNcUIConfig && this.nctypesetupdomain) {
+            [ ...this.generalView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "nctypesetupdomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadNcDomainData () {

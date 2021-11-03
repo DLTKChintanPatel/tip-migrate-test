@@ -179,7 +179,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.skillLevelElementArrayList = [];
         this.skillLevelList = [];
         let deferred = this.$q.defer();
-        this.amCommonCriteriaDetailService.getDescriptionListsData().then( data =>{
+        this.amCommonCriteriaDetailService.getAmCriteriaDropDownInfo().then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 angular.element( "#amCommonCriteriaDetailWarningModal" ).modal( "show" );

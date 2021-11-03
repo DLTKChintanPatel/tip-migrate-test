@@ -1,4 +1,4 @@
-// LINT_TAG D17D7FFD2A24A875AE6B197F972DC12EC91E10CDC42D632586E746BD09D32584
+// LINT_TAG 88C4F05A0545832D81226FD2CFB823722570A4093BE6E1399A717E182E366A51
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6662,7 +6662,11 @@ class AppController extends ComponentController {
     }
 
     openApplicationHelp() {
-        window.open('../mchelp/helpDoc/WHP/Default.htm', '_blank');
+        let helpDocRoot = "../../tipqa-help";
+        if (this.userData.businessUnitObj.webHelpRootDir && this.userData.businessUnitObj.webHelpRootDir.includes("tipqa-help")) {
+            helpDocRoot = this.userData.businessUnitObj.webHelpRootDir;
+        }
+        window.open(helpDocRoot + '/helpDoc/WHP/Default.htm', '_blank');
     }
 }
 

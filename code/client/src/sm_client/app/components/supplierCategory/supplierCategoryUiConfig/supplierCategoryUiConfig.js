@@ -1,4 +1,4 @@
-// LINT_TAG 120AEDD33A1A7A00DD4EC330EC52988C9BE29054217A3A2A0673582E55719F67
+// LINT_TAG 813EA4C3B671523711A4DF6413B877F7203C1A83119B5B523FC880F261E7C723
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,6 +13,7 @@ import supplierCategoryUiConfigCurrentRating from './supplierCategoryUiConfigCur
 import template from './supplierCategoryUiConfig.html!text';
 import controller from './supplierCategoryUiConfig.controller';
 // import controller from '../supplierCategory.controller';
+import languageOptions from "../../common/languageOptions/languageOptions";
 
 let supplierCategoryUiConfigComponent = function() {
     return {
@@ -32,7 +33,8 @@ let suppliercategoryuiconfig = angular.module( 'suppliercategoryuiconfig', [
     supplierCategoryUiConfigAddress.name,
     supplierCategoryUiConfigReportSetup.name,
     supplierCategoryUiConfigSurveyResults.name,
-    supplierCategoryUiConfigCurrentRating.name
+    supplierCategoryUiConfigCurrentRating.name,
+    languageOptions.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

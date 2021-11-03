@@ -6,8 +6,8 @@ class procedureToCommonRelationDetailService {
         this.dataService = dataService;
     }
 
-    getDescriptionListsData() {
-        return this.dataService.getDescriptionListsData().then(result => result.data);
+    getDescriptionListsData(request) {
+        return this.dataService.getDescriptionListsData(request).then(result => result.data);
     }
 
     getAqlSampleList(request) {

@@ -1,4 +1,4 @@
-// LINT_TAG B69217A2CA5B39945B383B870C2921FADC853C23BE701721500F38FCC6A12B7C
+// LINT_TAG 7FAA091FD401631316A2B6BC455A4C05FBEB090D2C6D004E040BFD0A820603C1
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -265,7 +265,7 @@ class MotdDetailController extends MotdController {
 
     initializeAttachmentBar() {
         this.motdAttachmentSettings = {
-            "isViewOnly":          this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly || this.recordIsReadOnly,
+            "isViewOnly":          this.record.isScreenReadOnly || this.recordIsReadOnly,
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,

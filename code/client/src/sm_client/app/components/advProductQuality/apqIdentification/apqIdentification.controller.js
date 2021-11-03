@@ -49,6 +49,7 @@ class ApqIdentificationController extends AdvProductQualityController {
             this.apqRecord = {};
             this.apqTypeDomain = apqTypeDomain;
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -96,11 +97,22 @@ class ApqIdentificationController extends AdvProductQualityController {
             this.initializeApqIdentificationFields();
         });
 
+        $scope.$on(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST, () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeApqIdentificationFields();
 
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("APQIdentificationParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "apqTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -1538,6 +1550,18 @@ class ApqIdentificationController extends AdvProductQualityController {
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.apqTypeDomain) {
+            [ ...this.criticalView,
+                ...this.partView,
+                ...this.standardView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "apqTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 }

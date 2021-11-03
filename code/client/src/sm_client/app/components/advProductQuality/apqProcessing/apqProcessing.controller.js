@@ -4,6 +4,7 @@ import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import lodash from 'lodash';
 
 class ApqProcessingController extends AdvProductQualityController {
     constructor(apqProcessingService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, apqTypeDomain, advProductQualityService, notificationService) {
@@ -26,6 +27,7 @@ class ApqProcessingController extends AdvProductQualityController {
             this.apqRecord = {};
             this.apqTypeDomain = apqTypeDomain;
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -69,10 +71,21 @@ class ApqProcessingController extends AdvProductQualityController {
             this.saveData();
         });
 
+        $scope.$on(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST, () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeApqProcessingFields();
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("APQProcessingParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "apqTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -863,6 +876,17 @@ class ApqProcessingController extends AdvProductQualityController {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.riskAssessmentView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.apqTypeDomain) {
+            [ ...this.standardView,
+                ...this.riskAssessmentView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "apqTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 

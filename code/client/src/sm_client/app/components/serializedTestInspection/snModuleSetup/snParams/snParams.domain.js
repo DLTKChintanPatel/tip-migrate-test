@@ -1,4 +1,4 @@
-// LINT_TAG 4222DBFAB4A31C5BCF082925035EFB2FA0A62510C824FB35B38AD7DC9CBAEBB
+// LINT_TAG 8A0A20AD42BDA693BD3B51F568934D1D8730C3E63FEC3F9A3D273E5EAFC71556
 'use strict';
 import $log from 'hlog';
 
@@ -24,6 +24,7 @@ class SnParamsDomain {
         this.recordNotEditing = true;
         this.gridSettings = {};
         this.allAttachmentBarSettings = [];
+        this.localizationService = {};
     }
 
     clear () {

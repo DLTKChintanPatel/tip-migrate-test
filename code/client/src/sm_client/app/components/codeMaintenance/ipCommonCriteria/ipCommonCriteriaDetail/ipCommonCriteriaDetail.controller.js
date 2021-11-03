@@ -563,7 +563,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.levelList = [];
         this.levelElementArrayList = [];
         let deferred = this.$q.defer();
-        this.ipCommonCriteriaDetailService.getDescriptionListsData().then( data =>{
+        let params = {
+            "appliesToModule":     "IP"
+        };
+        this.ipCommonCriteriaDetailService.getDescriptionListsData(params).then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 angular.element( "#ipCommonCriteriaDetailWarningModal" ).modal( "show" );

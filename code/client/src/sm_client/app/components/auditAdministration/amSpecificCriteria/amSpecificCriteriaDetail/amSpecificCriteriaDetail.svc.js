@@ -6,7 +6,7 @@ class amSpecificCriteriaDetailService {
         this.dataService = dataService;
     }
 
-    getDescriptionListsData() {
+    getAmCriteriaDropDownInfo() {
         return this.dataService.getAmCriteriaDropDownInfo().then(result => result.data);
     }
 
