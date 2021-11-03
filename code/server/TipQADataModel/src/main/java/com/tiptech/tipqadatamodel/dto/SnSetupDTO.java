@@ -1,4 +1,4 @@
-// LINT_TAG 14836CE0B383024CF7DEFD81F2F79E2B4B5916A7D5E57D3A94CC8C06C22127BD
+// LINT_TAG C191930DA0C7BFB62406FCE7E25DA0FBAF0C522C49FB2896445E7A1C5FBC50E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -174,6 +174,8 @@ public class SnSetupDTO {
     @Lob
     @Basic(fetch = FetchType.EAGER)
     private Clob traceReportConfig;
+    private String intervalWarningTemplate;
+
     // non db fields
     private String traceReportConfigString;
 
@@ -1329,6 +1331,14 @@ public class SnSetupDTO {
         this.notifyTemplate = notifyTemplate;
     }
 
+    public String getIntervalWarningTemplate() {
+        return intervalWarningTemplate;
+    }
+
+    public void setIntervalWarningTemplate(String intervalWarningTemplate) {
+        this.intervalWarningTemplate = intervalWarningTemplate;
+    }
+
     public String getIncludeWoTravelerInGenealogy() {
         return includeWoTravelerInGenealogy;
     }
@@ -1515,6 +1525,7 @@ public class SnSetupDTO {
                 ", shelfLifeWipExpireValidate='" + shelfLifeWipExpireValidate + '\'' +
                 ", enableLowerTraceConfEmail='" + enableLowerTraceConfEmail + '\'' +
                 ", notifyTemplate='" + notifyTemplate + '\'' +
+                ", intervalWarningTemplate='" + intervalWarningTemplate + '\'' +
                 ", isActive='" + isActive + '\'' +
                 ", commentsText='" + commentsText + '\'' +
                 ", isCommentRevised='" + isCommentRevised + '\'' +

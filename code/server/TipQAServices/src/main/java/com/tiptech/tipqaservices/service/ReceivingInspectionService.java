@@ -1,4 +1,4 @@
-// LINT_TAG 17D85151C6CF753628901C65F27803BFBD3266902DAA2FC8EB248626D1DEF82A
+// LINT_TAG 10973A8DD2F17E6DD09CAA18E99A2A37918872B5B5867DEEACB144E3AA36143A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6572,6 +6572,8 @@ public class ReceivingInspectionService {
         RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
         RiRecord origRiRecord = riRecord.clone();
 
+        boolean isSourceInspection = "S".equals(riRecord.getInspOrigin());
+
         List<String> buList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
         List<RiTransactDTO> riTransactDTOList = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), buList);
@@ -6608,6 +6610,10 @@ public class ReceivingInspectionService {
             // delete riResult records
             cnt = riResultDAO.deleteHardResults(session, riRecord.getRisn(), riRecord.getBusinessUnit());
             logger.debug(cnt + " records hard deleted from RiResult");
+            if (isSourceInspection) {
+                cnt = riResultDAO.deleteHardSrcResults(session, riRecord.getRisn(), riRecord.getBusinessUnit());
+                logger.debug(cnt + " records hard deleted from RiSrcResult");
+            }
             // delete riResultToolUsage and hist
             cnt = riToolUsageDAO.deleteHardRiResultToolUsage(session, riRecord.getRisn(), riRecord.getBusinessUnit());
             logger.debug(cnt + " records hard deleted from RiResultToolUsage");
