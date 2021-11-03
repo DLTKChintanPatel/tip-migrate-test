@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o2110DDx';
   res := update_begin_step(filename, '10.0.0.16');
@@ -42,7 +44,6 @@ BEGIN
 	EXCEPTION
 	  WHEN object_exists THEN
 		NULL;
-	END;ULL;
 	END;
 
 	BEGIN
@@ -69,7 +70,6 @@ BEGIN
     WHEN column_exists THEN
         NULL;
     END;
-
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

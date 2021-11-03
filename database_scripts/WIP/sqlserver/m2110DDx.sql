@@ -42,11 +42,12 @@ Begin
 	end;
 	
 
-    set @ex = dbo.columnExists('Q_SAVED_QUERY', 'SUPERVISED_LOGIN_ID');
-	if @ex < 1
-	begin
-		ALTER TABLE Q_SAVED_QUERY ADD SUPERVISED_LOGIN_ID NVARCHAR(1) NOT NULL DEFAULT ('F');
-	end;
+  set @ex = dbo.columnExists('Q_SAVED_QUERY', 'SUPERVISED_LOGIN_ID');
+  if @ex < 1
+  begin
+    ALTER TABLE Q_SAVED_QUERY ADD SUPERVISED_LOGIN_ID NVARCHAR(1) NOT NULL DEFAULT ('F');
+  end;
+    
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
