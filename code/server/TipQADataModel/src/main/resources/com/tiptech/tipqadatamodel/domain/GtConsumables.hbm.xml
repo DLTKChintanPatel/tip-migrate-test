@@ -11,37 +11,59 @@
             </generator>
         </id>
         <property name="itemNumber" type="string">
-            <column length="20" name="ITEM_NUMBER" not-null="true" />
+            <column length="20" name="ITEM_NUMBER" not-null="true">
+                <comment>Consumable Item Number: A unique user-defined number for an item in the Consumable Inventory Listing within the Gage and Tool Module</comment>
+            </column>
         </property>
         <property name="itemDesc" type="string">
-            <column length="40" name="ITEM_DESC" />
+            <column length="40" name="ITEM_DESC">
+                <comment>Description of the consumable item</comment>
+            </column>
         </property>
         <property name="category" type="string">
-            <column length="5" name="CATEGORY" />
+            <column length="5" name="CATEGORY">
+                <comment>Category for processing</comment>
+            </column>
         </property>
         <property name="manufacturer" type="string">
-            <column length="25" name="MANUFACTURER" />
+            <column length="25" name="MANUFACTURER">
+                <comment>Manufacturer: The number of the company or person that actually manufactured a purchased part. This can be different than the Supplier Number/Name which
+                    supplies the part</comment>
+            </column>
         </property>
         <property name="RStatus" type="string">
             <column length="1" name="R_STATUS" not-null="true"/>
         </property>
         <property name="commentsMtsn" type="java.lang.Long">
-            <column name="COMMENTS_MTSN" precision="10" scale="0" />
+            <column name="COMMENTS_MTSN" precision="10" scale="0">
+                <comment>Comments MTSN : numerical field which is used to point to the Comments memo.</comment>
+            </column>
         </property>
         <property name="attachmentGrp" type="long">
-            <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true" />
+            <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true">
+                <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
+            </column>
         </property>
         <property name="businessUnit" type="string">
-            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                    system</comment>
+            </column>
         </property>
         <property name="cost" type="big_decimal">
-            <column name="COST" precision="15" scale="4" />
+            <column name="COST" precision="15" scale="4">
+                <comment>Custom Popup Field</comment>
+            </column>
         </property>
         <property name="dateModified" type="timestamp">
-            <column length="7" name="DATE_MODIFIED" />
+            <column length="7" name="DATE_MODIFIED">
+                <comment>Date Revised: The date the revision was posted to the system.</comment>
+            </column>
         </property>
         <property name="whoModified" type="string">
-            <column length="8" name="WHO_MODIFIED" />
+            <column length="8" name="WHO_MODIFIED">
+                <comment>Revised By: The Login ID of the person who made the revision.</comment>
+            </column>
         </property>
     </class>
 

@@ -1,4 +1,4 @@
-// LINT_TAG 8CEADDBEC7FE3E02F29AC98084E76F1C94252C941C8928BC6181EAD93FA0940F
+// LINT_TAG C14CFB65B4FCBF67A4C5042B3D7A508929DC2EB301A67295485A00B0E41B5B66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6015,27 +6015,44 @@ public class GageAndToolService {
                     request.getGtInventoryTransList().stream().map(GtInventoryTrans::getItemNumber).collect(Collectors.toList()),
                     businessUnitList
             );
-            for (GtInventoryTrans inventoryTrans : request.getGtInventoryTransList()) {
-                GtConsumableUse consumableUse = new GtConsumableUse();
-                populateDataInConsumableUse(consumableUse, inventoryTrans, "O", request);
-                gtInventoryDAO.saveOrUpdate(consumableUse);
+            Transaction tx = null;
+            Session session = sessionFactory.openSession();
+            try {
+                tx = session.beginTransaction();
+                tx.setTimeout(5000);
+                for (GtInventoryTrans inventoryTrans : request.getGtInventoryTransList()) {
+                    GtConsumableUse consumableUse = new GtConsumableUse();
+                    populateDataInConsumableUse(consumableUse, inventoryTrans, "O", request);
+                    session.saveOrUpdate(consumableUse);
 
-                copyProperties(request, inventoryTrans);
-                inventoryTrans.setTransStatus("O");
-                inventoryTrans.setTransBy(request.getLoginId());
-                inventoryTrans.setTransDate(dateUtils.getCurrentUTCDate());
-                gtInventoryDAO.saveOrUpdate(inventoryTrans);
+                    copyProperties(request, inventoryTrans);
+                    inventoryTrans.setTransStatus("O");
+                    inventoryTrans.setTransBy(request.getLoginId());
+                    inventoryTrans.setTransDate(dateUtils.getCurrentUTCDate());
+                    session.saveOrUpdate(inventoryTrans);
 
-                GtInventory consumableInventory = consumableInventoryList.stream().
-                        filter(x -> x.getItemNumber().equals(inventoryTrans.getItemNumber())).
-                        findFirst().
-                        orElse(null);
-                if (consumableInventory != null) {
-                    consumableInventory.setQtyOnHand(consumableInventory.getQtyOnHand() - inventoryTrans.getTransQty());
-                    consumableInventory.setLastActivity(dateUtils.getCurrentUTCDate());
-                    consumableInventory.setWhoModified(userInfo.getLoginId());
-                    consumableInventory.setDateModified(dateUtils.getCurrentUTCDate());
-                    gtInventoryDAO.saveOrUpdate(consumableInventory);
+                    GtInventory consumableInventory = consumableInventoryList.stream().
+                            filter(x -> x.getItemNumber().equals(inventoryTrans.getItemNumber())).
+                            findFirst().
+                            orElse(null);
+                    if (consumableInventory != null) {
+                        consumableInventory.setQtyOnHand(consumableInventory.getQtyOnHand() - inventoryTrans.getTransQty());
+                        consumableInventory.setLastActivity(dateUtils.getCurrentUTCDate());
+                        consumableInventory.setWhoModified(userInfo.getLoginId());
+                        consumableInventory.setDateModified(dateUtils.getCurrentUTCDate());
+                        session.saveOrUpdate(consumableInventory);
+                    }
+                }
+                tx.commit();
+            } catch (Throwable e) {
+                if (tx != null) {
+                    tx.rollback();
+                }
+                logger.error(e.getMessage());
+                throw (e);
+            } finally {
+                if (session != null) {
+                    session.close();
                 }
             }
         }
@@ -6086,27 +6103,44 @@ public class GageAndToolService {
                 request.getGtInventoryTransList().stream().map(GtInventoryTrans::getItemNumber).collect(Collectors.toList()),
                 businessUnitList
         );
-        for (GtInventoryTrans inventoryTrans : request.getGtInventoryTransList()) {
-            GtConsumableUse consumableUse = new GtConsumableUse();
-            populateDataInConsumableUse(consumableUse, inventoryTrans, "I", request);
-            gtInventoryDAO.saveOrUpdate(consumableUse);
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(5000);
+            for (GtInventoryTrans inventoryTrans : request.getGtInventoryTransList()) {
+                GtConsumableUse consumableUse = new GtConsumableUse();
+                populateDataInConsumableUse(consumableUse, inventoryTrans, "I", request);
+                session.saveOrUpdate(consumableUse);
 
-            copyProperties(request, inventoryTrans);
-            inventoryTrans.setTransStatus("I");
-            inventoryTrans.setTransBy(request.getLoginId());
-            inventoryTrans.setTransDate(dateUtils.getCurrentUTCDate());
-            gtInventoryDAO.saveOrUpdate(inventoryTrans);
+                copyProperties(request, inventoryTrans);
+                inventoryTrans.setTransStatus("I");
+                inventoryTrans.setTransBy(request.getLoginId());
+                inventoryTrans.setTransDate(dateUtils.getCurrentUTCDate());
+                session.saveOrUpdate(inventoryTrans);
 
-            GtInventory consumableInventory = consumableInventoryList.stream().
-                    filter(x -> x.getItemNumber().equals(inventoryTrans.getItemNumber())).
-                    findFirst().
-                    orElse(null);
-            if (consumableInventory != null) {
-                consumableInventory.setQtyOnHand(consumableInventory.getQtyOnHand() + inventoryTrans.getTransQty());
-                consumableInventory.setLastActivity(dateUtils.getCurrentUTCDate());
-                consumableInventory.setWhoModified(userInfo.getLoginId());
-                consumableInventory.setDateModified(dateUtils.getCurrentUTCDate());
-                gtInventoryDAO.saveOrUpdate(consumableInventory);
+                GtInventory consumableInventory = consumableInventoryList.stream().
+                        filter(x -> x.getItemNumber().equals(inventoryTrans.getItemNumber())).
+                        findFirst().
+                        orElse(null);
+                if (consumableInventory != null) {
+                    consumableInventory.setQtyOnHand(consumableInventory.getQtyOnHand() + inventoryTrans.getTransQty());
+                    consumableInventory.setLastActivity(dateUtils.getCurrentUTCDate());
+                    consumableInventory.setWhoModified(userInfo.getLoginId());
+                    consumableInventory.setDateModified(dateUtils.getCurrentUTCDate());
+                    session.saveOrUpdate(consumableInventory);
+                }
+            }
+            tx.commit();
+        } catch (Throwable e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
             }
         }
         return response;

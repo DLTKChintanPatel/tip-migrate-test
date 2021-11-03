@@ -10,61 +10,103 @@
             </generator>
         </id>
         <property name="itemNumber" type="string">
-            <column length="20" name="ITEM_NUMBER" />
+            <column length="20" name="ITEM_NUMBER">
+                <comment>Consumable Item Number: A unique user-defined number for an item in the Consumable Inventory Listing within the Gage and Tool Module</comment>
+            </column>
         </property>
         <property name="stockRoom" type="string">
-            <column length="2" name="STOCK_ROOM" />
+            <column length="2" name="STOCK_ROOM">
+                <comment>Stock Room: Alpha numeric identifier for areas within a facility where tools are stored for use or check in and check out. The Stock Room identifier in
+                    TIPQA(TM) is not passed over from any MRP/ERP host system. Rather, it is a unique identifier within TIPQA(TM)</comment>
+            </column>
         </property>
         <property name="gtype" type="string">
-            <column length="4" name="GTYPE" />
+            <column length="4" name="GTYPE">
+                <comment>Gage and Tool Type: Field contains a user-defined code denoting the Tool Type established</comment>
+            </column>
         </property>
         <property name="outEmployee" type="string">
-            <column length="8" name="OUT_EMPLOYEE" />
+            <column length="8" name="OUT_EMPLOYEE">
+                <comment>The user that checked the Consumable out</comment>
+            </column>
         </property>
         <property name="outQty" type="java.lang.Long">
-            <column name="OUT_QTY" precision="10" scale="0" />
+            <column name="OUT_QTY" precision="10" scale="0">
+                <comment>The quantity of the Consumable that is checked out</comment>
+            </column>
         </property>
         <property name="outDate" type="timestamp">
-            <column length="7" name="OUT_DATE" />
+            <column length="7" name="OUT_DATE">
+                <comment>The Date/Time that the Consumable is checked out</comment>
+            </column>
         </property>
         <property name="inEmployee" type="string">
-            <column length="8" name="IN_EMPLOYEE" />
+            <column length="8" name="IN_EMPLOYEE">
+                <comment>The user that checked the Consumable in</comment>
+            </column>
         </property>
         <property name="inQty" type="java.lang.Long">
-            <column name="IN_QTY" precision="10" scale="0" />
+            <column name="IN_QTY" precision="10" scale="0">
+                <comment>The quantity of the Consumable that is checked in</comment>
+            </column>
         </property>
         <property name="inDate" type="timestamp">
-            <column length="7" name="IN_DATE" />
+            <column length="7" name="IN_DATE">
+                <comment>The Date/Time that the Consumable is checked in</comment>
+            </column>
         </property>
         <property name="consumeMtsn" type="java.lang.Long">
-            <column name="CONSUME_MTSN" precision="10" scale="0" />
+            <column name="CONSUME_MTSN" precision="10" scale="0">
+                <comment>Numerical field which is used to point to the Comments memo.</comment>
+            </column>
         </property>
         <property name="workOrder" type="string">
-            <column length="50" name="WORK_ORDER" />
+            <column length="50" name="WORK_ORDER">
+                <comment>Work Order: The reference number of the work order</comment>
+            </column>
         </property>
         <property name="location" type="string">
-            <column length="60" name="LOCATION" />
+            <column length="60" name="LOCATION">
+                <comment>Location Code: An alpha numeric user-defined field for the purpose of
+                    providing visibility as to where material is located, transferred and/or stored</comment>
+            </column>
         </property>
         <property name="project" type="string">
-            <column length="50" name="PROJECT" />
+            <column length="50" name="PROJECT">
+                <comment>Project that the product is ordered for (from host system)</comment>
+            </column>
         </property>
         <property name="consumableStatus" type="string">
-            <column length="1" name="CONSUMABLE_STATUS" />
+            <column length="1" name="CONSUMABLE_STATUS">
+                <comment>Staus of the Consumable Inventory</comment>
+            </column>
         </property>
         <property name="consUseSn" type="long">
-            <column name="CONS_USE_SN" precision="10" scale="0" not-null="true"/>
+            <column name="CONS_USE_SN" precision="10" scale="0" not-null="true">
+                <comment>Unique Serial key to identify record.</comment>
+            </column>
         </property>
         <property name="unitOfMeasure" type="string">
-            <column length="4" name="UNIT_OF_MEASURE" />
+            <column length="4" name="UNIT_OF_MEASURE">
+                <comment>Quantity: A numeric value to indicate a specific number of items. For example, The quantity of the data code that passed/failed. Or the number of Pieces
+                    or Lots</comment>
+            </column>
         </property>
         <property name="issuedToLocation" type="string">
-            <column length="20" name="ISSUED_TO_LOCATION" />
+            <column length="20" name="ISSUED_TO_LOCATION">
+                <comment>Location Code: An alpha numeric user-defined field for the purpose of providing visibility as to where material is located, transferred and/or stored</comment>
+            </column>
         </property>
         <property name="contract" type="string">
-            <column length="130" name="CONTRACT" />
+            <column length="130" name="CONTRACT">
+                <comment>Contract: Number for the Displayed Project Number (from host system)</comment>
+            </column>
         </property>
         <property name="businessUnit" type="string">
-            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                    system</comment>
+            </column>
         </property>
     </class>
 
