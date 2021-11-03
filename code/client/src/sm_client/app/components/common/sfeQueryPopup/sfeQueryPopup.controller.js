@@ -1,4 +1,4 @@
-// LINT_TAG FA43449185D654F3754B792C11B7836DFF09DF64BDACFE5B1451DDC9A89013A9
+// LINT_TAG B6C19CBB3F947F7A824593D107FE85C9BD78311B396E722EEE063DAA6B74CF2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -47,6 +47,17 @@ class SFEQueryPopupController extends ComponentController {
         this.valsrc = this.valsrcWO;
         this.columns = this.columnsWO;
         this.initialSetup = true;
+
+        this.allowedSecurityGroups = [];
+        this.selectedSecurityGroups = [];
+
+        this.dropdownSettings = {
+            "scrollableHeight": '150px',
+            "scrollable":       true,
+            "showCheckAll":     false,
+            "showUncheckAll":   false,
+            "checkBoxes":       true
+        };
 
         let self = this;
         if ( this.vari ) {
@@ -256,11 +267,13 @@ class SFEQueryPopupController extends ComponentController {
                     for (let item of tempQueries) {
                         let queryDetails = JSON.parse(item.conditions);
                         let newq = {
-                            "id":         item.id,
-                            "name":       item.name,
-                            "isDefault":  (item.qDefault === 'T'),
-                            "conditions": queryDetails.conditions,
-                            "queryType":  "SFE_WO"
+                            "id":             item.id,
+                            "name":           item.name,
+                            "isDefault":      (item.qDefault === 'T'),
+                            "conditions":     queryDetails.conditions,
+                            "queryType":      "SFE_WO",
+                            "savePublic":     item.savePublic == 'T',
+                            "securityGroups": item.securityGroups
                         };
                         self.savedQueriesWO.push(newq);
 
@@ -282,12 +295,15 @@ class SFEQueryPopupController extends ComponentController {
                     for (var item of tempQueries) {
                         let queryDetails = JSON.parse(item.conditions);
                         var newq = {
-                            "id":         item.id,
-                            "name":       item.name,
-                            "isDefault":  (item.qDefault === 'T'),
-                            "conditions": queryDetails.conditions,
-                            "queryType":  "SFE_TI",
-                            "isMachine":  (item.qMachine === 'T')
+                            "id":             item.id,
+                            "name":           item.name,
+                            "isDefault":      (item.qDefault === 'T'),
+                            "conditions":     queryDetails.conditions,
+                            "queryType":      "SFE_TI",
+                            "isMachine":      (item.qMachine === 'T'),
+                            "savePublic":     item.savePublic == 'T',
+                            "securityGroups": item.securityGroups
+
                         };
                         self.savedQueriesTI.push(newq);
 
@@ -330,6 +346,13 @@ class SFEQueryPopupController extends ComponentController {
                     let status = [ (haveDefaultWO ? 'T' : 'F'), (haveDefaultTI ? 'T' : 'F'), (haveMachine ? 'T' : 'F') ];
                     self.myScope.$emit("QUERYPOP_READY", status);
                 }
+
+                if (data.data.securityGroupList) {
+                    self.allowedSecurityGroups = data.data.securityGroupList.map(row => {
+                        row.label = row.securityGroup;
+                        return row;
+                    });
+                }
             }
         });
     }
@@ -361,11 +384,7 @@ class SFEQueryPopupController extends ComponentController {
             angular.element('#qpWarningMess').modal('show');
             return;
         }
-        if (this.currentQuery) {
-            this.newQueryName = this.currentQuery.name;
-            this.markDefault = this.currentQuery.isDefault;
-            this.markMachine = this.currentQuery.isMachine;
-        }
+        this.initSaveQueryModal();
         angular.element('#SaveQueryModal').modal('show');
     }
 
@@ -378,7 +397,6 @@ class SFEQueryPopupController extends ComponentController {
     saveQuery() {
         let crit = this.captureConditions();
 
-        let qdef = this.markDefault ? "T" : "F";
         let mdef = this.markMachine ? "T" : "F";
 
         let equery;
@@ -397,9 +415,9 @@ class SFEQueryPopupController extends ComponentController {
 
         var params = {
             "id":         qId,
-            "name":       this.newQueryName,
+            "name":       this.currentQuery.name,
             "queryType":  this.queryType,
-            "qDefault":   qdef,
+            "qDefault":   this.currentQuery.isDefault,
             "conditions": JSON.stringify(q)
         };
 
@@ -1122,6 +1140,21 @@ class SFEQueryPopupController extends ComponentController {
                 this.selectQueryId = this.currentQuery.id;
                 this.runQuery(this.currentQuery);
                 this.prepareUIFields();
+            }
+        }
+    }
+
+    initSaveQueryModal() {
+        this.selectedSecurityGroups = [];
+        if (this.allowedSecurityGroups && this.allowedSecurityGroups.length > 0) {
+            if (this.allowedSecurityGroups.length == 1) {
+                this.isSingleSecGrp = true;
+                this.selectedSecurityGroups.push(this.allowedSecurityGroups[0]);
+            } else {
+                this.isSingleSecGrp = false;
+                this.selectedSecurityGroups = this.allowedSecurityGroups.filter((row) => {
+                    return this.currentQuery.securityGroups.some((elem) => elem.acSecurityGroupPk == row.acIdSecGrpPk);
+                });
             }
         }
     }
