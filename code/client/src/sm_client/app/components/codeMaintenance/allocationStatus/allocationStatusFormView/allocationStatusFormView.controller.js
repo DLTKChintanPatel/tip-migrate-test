@@ -1,4 +1,4 @@
-// LINT_TAG 4C9EEE55FA927BD3538CA7D91963466DF53B75BF5C0C81224D082DB719B25B84
+// LINT_TAG E8BC05B649FB8A8825D58C41FB0084197BCB26022891E3D8FFECFE50D27028A1
 'use strict';
 import $log from 'hlog';
 import AllocationStatusController from '../allocationStatus.controller';
@@ -88,13 +88,14 @@ class AllocationStatusFormViewController extends AllocationStatusController {
         return false;
     }
 
-    saveData() {
+    saveData(reactiveWhenDuplicate = false) {
         if ( this.validationCheck() ) {
             return;
         }
         let params = {
             ...this.record,
-            "active": this.domain.newRecord ? 'A' : this.domain.currentSelectedRecord.active
+            "active":                this.domain.newRecord ? 'A' : this.domain.currentSelectedRecord.active,
+            "reactiveWhenDuplicate": reactiveWhenDuplicate ? 'T' : 'F'
         };
         delete params.authoredAt;
         delete params.revisedAt;
@@ -105,15 +106,21 @@ class AllocationStatusFormViewController extends AllocationStatusController {
             let self = this;
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data.message == 'REACTIVATE_CONFIRMATION_MESSAGE') {
+                    warningMessage = warningMessage.replace('%1%', this.getVariMessage('ALLOCATION_STATUS'));
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.saveData(true);
+                        }
+                    });
+                } else {
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             } else if (data.tcmAllocationStatusList) {
                 let changedStatusRecordList = data.tcmAllocationStatusList;
                 changedStatusRecordList.forEach(changedRecord => {
-                    changedRecord.preventMaterialUsage = (changedRecord.preventMaterialUsage == 'T') ? true : false;
-                    changedRecord.defaultForNewAlloc = (changedRecord.defaultForNewAllocation == 'T') ? true : false;
+                    this.prepareRecordForUI(changedRecord);
 
-                    changedRecord.revisedAt = self.dateToFrmtDateDetailed(new Date(changedRecord.authoredAt));
-                    changedRecord.revisedBy = changedRecord.author;
                     let index = self.domain.originalGridData.findIndex(item => item.tcmAllocStatPk == changedRecord.tcmAllocStatPk);
                     if (index != -1) {
                         self.domain.originalGridData[index] = changedRecord;
@@ -129,8 +136,25 @@ class AllocationStatusFormViewController extends AllocationStatusController {
                 });
                 this.clearDomainFlags();
                 this.domain.setBrowseModeBtnState();
+            } else if (data.tcmAllocationStatus) {
+                self.prepareRecordForUI(data.tcmAllocationStatus);
+
+                self.domain.originalGridData.push(data.tcmAllocationStatus);
+                self.domain.currentRecordIndex = self.domain.originalGridData.length - 1;
+                self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.currentRecordIndex];
+
+                self.clearDomainFlags();
+                self.domain.setBrowseModeBtnState();
+                self.changeRecordTo(self.domain.currentSelectedRecord);
             }
         });
+    }
+
+    prepareRecordForUI(record) {
+        record.preventMaterialUsage = (record.preventMaterialUsage == 'T') ? true : false;
+        record.defaultForNewAlloc = (record.defaultForNewAllocation == 'T') ? true : false;
+        record.revisedAt = this.dateToFrmtDateDetailed(new Date(record.authoredAt));
+        record.revisedBy = record.author;
     }
 
     checkGoingToStateToSaveModifiedData () {
