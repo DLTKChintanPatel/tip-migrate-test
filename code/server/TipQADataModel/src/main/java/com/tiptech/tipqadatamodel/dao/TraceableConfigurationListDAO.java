@@ -1,4 +1,4 @@
-// LINT_TAG 700EAF34A9EA3689D86F7B8FDD7A1ADA12784E5AE8A2A40E270493013502DDBD
+// LINT_TAG 4FF47FD5B869196DE98CB7F5544C48BDCA3D7F18F23DE40200769B19BA38F225
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -564,7 +564,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return response;
     }
     
-    public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
+    public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO, boolean isFromInterface) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
         TcCreateResponseDTO responseDTO = new TcCreateResponseDTO();
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(requestDTO.getBusinessUnit());
         List<String> buList = new ArrayList();
@@ -703,7 +703,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                     snUpperLevelList.add(snUpperLevel);
                 }
             }
-            assignedSerials = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, requestDTO.getBusinessUnit(), requestDTO.getWorkOrder());
+            assignedSerials = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, requestDTO.getBusinessUnit(), requestDTO.getWorkOrder(), isFromInterface);
             if(!isNullorEmpty(requestDTO.getReceiverNum())) {
                 List<String> singleBuList = new ArrayList();
                 singleBuList.add(requestDTO.getBusinessUnit());

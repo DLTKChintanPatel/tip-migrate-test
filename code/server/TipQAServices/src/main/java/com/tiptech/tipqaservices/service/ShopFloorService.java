@@ -1,4 +1,4 @@
-// LINT_TAG FD2DB82CFC28B38BBD3AFD905782B80455D8581C65FA65D3AA0D6A6940418BD
+// LINT_TAG 41DC6DA9531669EA18EAFE7C2341FDF3B0BD802BA7B7873BD8322F8D274CEF72
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1978,7 +1978,7 @@ public class ShopFloorService {
             String partNumber = assignedSerialNumberList.get(0).getPartNumber();
             List<String> assignedSerials = assignedSerialNumberList.stream().map(AssignedSerialNumberForWorkOrderDTO::getSerialNum).collect(Collectors.toList());
             //Get serials which are dispositioned to scrap or distroyed
-            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, request.getBusinessUnit(), assignedSerials );
+            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, request.getBusinessUnit(), assignedSerials, false );
             for(String serialNuber : serialWithFailedDisposition.getSerialList()) {
                 for(AssignedSerialNumberForWorkOrderDTO serialAssignObj : assignedSerialNumberList) {
                     if(serialAssignObj.getSerialNum().equals(serialNuber) ) {
@@ -2188,7 +2188,7 @@ public class ShopFloorService {
             session.flush();
         }
 
-        AssignedSerialNumberForWorkOrderResponseDTO response = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder(), session );
+        AssignedSerialNumberForWorkOrderResponseDTO response = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder(), session, false );
 
         List<AssignedSerialNumberForWorkOrderDTO> tmpList = response.getAssignedSerialNumberList();
         if ( assignStep != null && tmpList != null && !tmpList.isEmpty() ) {
