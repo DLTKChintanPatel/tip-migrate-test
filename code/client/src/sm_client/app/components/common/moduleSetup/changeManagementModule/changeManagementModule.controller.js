@@ -41,7 +41,9 @@ class ChangeManagementModuleController {
     }
 
     processDataFromResponse(data) {
-        this.dataToConvert.forEach(x => data.cmPwadmin[x] = data.cmPwadmin[x] == "T");
+        if(data && data.cmPwadmin) {
+            this.dataToConvert.forEach(x => data.cmPwadmin[x] = data.cmPwadmin[x] == "T");
+        }
         return data;
     }
 
