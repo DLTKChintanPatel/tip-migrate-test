@@ -1,4 +1,4 @@
-// LINT_TAG 63A3D6272F189D0993F330081920F2AE35793F0195FCE3A88817C6491316CB1
+// LINT_TAG 810B2667629134823A6528D541265B6E6F6AC9C64EB220C2E558A85353451B57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
@@ -705,26 +706,27 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
-    private void updateCriteriaForSpecificInstructions(Criteria cr, SFEInstructionDataRequestDTO req, List<String> businessUnits, boolean activeOnly) {
+    private void updateCriteriaForSpecificInstructions(Criteria cr, SFEInstructionDataRequestDTO req, List<String> businessUnits,
+                                                       boolean activeOnly, SnSetupDTO snSetup) {
         if (!isNullorEmpty(req.getOperationCode())) {
             cr.add(Restrictions.eq("operationCode", req.getOperationCode()));
         }
         if (!isNullorEmpty(req.getPartNumber())) {
             cr.add(Restrictions.disjunction()
                     .add(Restrictions.eq("partNumber", req.getPartNumber()))
-                    .add(Restrictions.eq("partNumber", "N/A"))
+                    .add(Restrictions.eq("partNumber", snSetup.getSubstPartNumber()))
             );
         }
         if (!isNullorEmpty(req.getPartRevision())) {
             cr.add(Restrictions.disjunction()
                     .add(Restrictions.eq("partRevision", req.getPartRevision()))
-                    .add(Restrictions.eq("partRevision", "N/A"))
+                    .add(Restrictions.eq("partRevision", snSetup.getSubstPartRev()))
             );
         }
         if (!isNullorEmpty(req.getWorkOrder())) {
             cr.add(Restrictions.disjunction()
                     .add(Restrictions.eq("workOrder", req.getWorkOrder()))
-                    .add(Restrictions.eq("workOrder", "N/A"))
+                    .add(Restrictions.eq("workOrder", snSetup.getSubstWorkOrder()))
             );
         }
 
@@ -781,44 +783,47 @@ public class ShopFloorDAO extends BaseDAO {
         }
     }
     
-    public List<SnSpecInstructions> getSpecificInstructions (SFEInstructionDataRequestDTO req, List<String> businessUnits) {
-        return getSpecificInstructions(req, businessUnits, true);
+    public List<SnSpecInstructions> getSpecificInstructions (SFEInstructionDataRequestDTO req, List<String> businessUnits,
+                                                             SnSetupDTO snSetup) {
+        return getSpecificInstructions(req, businessUnits, true, snSetup);
     }
     
-    public List<SnSpecInstructions> getSpecificInstructions (SFEInstructionDataRequestDTO req, List<String> businessUnits, boolean activeOnly ) {
+    public List<SnSpecInstructions> getSpecificInstructions (SFEInstructionDataRequestDTO req, List<String> businessUnits,
+                                                             boolean activeOnly, SnSetupDTO snSetup ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( SnSpecInstructions.class );
         
-        updateCriteriaForSpecificInstructions(cr, req, businessUnits, activeOnly);
+        updateCriteriaForSpecificInstructions(cr, req, businessUnits, activeOnly, snSetup);
         List<SnSpecInstructions> snSpecInstructionsList = cr.list();
         return snSpecInstructionsList;
     }
 
-    private void updateCriteriaForSpecificInstructionsRoute(Criteria cr, SFEInstructionDataRequestDTO req, List<String> businessUnits, boolean activeOnly) {
+    private void updateCriteriaForSpecificInstructionsRoute(Criteria cr, SFEInstructionDataRequestDTO req,
+                                                            List<String> businessUnits, boolean activeOnly, SnSetupDTO snSetup) {
         if (!isNullorEmpty(req.getOperationCode())) {
             cr.add(Restrictions.eq("operationCode", req.getOperationCode()));
         }
         if (!isNullorEmpty(req.getPartNumber())) {
             cr.add(Restrictions.disjunction()
                     .add(Restrictions.eq("partNumber", req.getPartNumber()))
-                    .add(Restrictions.eq("partNumber", "N/A"))
+                    .add(Restrictions.eq("partNumber", snSetup.getSubstPartNumber()))
             );
         }
         if (!isNullorEmpty(req.getPartRevision())) {
             cr.add(Restrictions.disjunction()
                     .add(Restrictions.eq("partRevision", req.getPartRevision()))
-                    .add(Restrictions.eq("partRevision", "N/A"))
+                    .add(Restrictions.eq("partRevision", snSetup.getSubstPartRev()))
             );
         } else {
             cr.add(Restrictions.disjunction()
                     .add(Restrictions.isNull("partRevision"))
-                    .add(Restrictions.eq("partRevision", "N/A"))
+                    .add(Restrictions.eq("partRevision", snSetup.getSubstPartRev()))
             );
         }
         if (!isNullorEmpty(req.getWorkOrder())) {
             cr.add(Restrictions.disjunction()
                     .add(Restrictions.eq("workOrder", req.getWorkOrder()))
-                    .add(Restrictions.eq("workOrder", "N/A"))
+                    .add(Restrictions.eq("workOrder", snSetup.getSubstWorkOrder()))
             );
         }
 
@@ -871,15 +876,17 @@ public class ShopFloorDAO extends BaseDAO {
         }
     }
 
-    public List<SnSpecInstructions> getSpecificInstructionsRoute (SFEInstructionDataRequestDTO req, List<String> businessUnits) {
-        return getSpecificInstructionsRoute(req, businessUnits, true);
+    public List<SnSpecInstructions> getSpecificInstructionsRoute (SFEInstructionDataRequestDTO req, List<String> businessUnits,
+                                                                  SnSetupDTO snSetup) {
+        return getSpecificInstructionsRoute(req, businessUnits, true, snSetup);
     }
 
-    public List<SnSpecInstructions> getSpecificInstructionsRoute (SFEInstructionDataRequestDTO req, List<String> businessUnits, boolean activeOnly ) {
+    public List<SnSpecInstructions> getSpecificInstructionsRoute (SFEInstructionDataRequestDTO req, List<String> businessUnits,
+                                                                  boolean activeOnly, SnSetupDTO snSetup) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( SnSpecInstructions.class );
 
-        updateCriteriaForSpecificInstructionsRoute(cr, req, businessUnits, activeOnly);
+        updateCriteriaForSpecificInstructionsRoute(cr, req, businessUnits, activeOnly, snSetup);
         List<SnSpecInstructions> snSpecInstructionsList = cr.list();
         return snSpecInstructionsList;
     }
@@ -2029,15 +2036,9 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
         cr.add( Restrictions.eq( "RStatus", "A" ) );
         cr.add( Restrictions.eq( "operationCode", operationCode ) );
-        cr.add(Restrictions.disjunction()
-                .add(Restrictions.in("partNumber", pnList))
-                .add(Restrictions.isNull("partNumber")));
-        cr.add(Restrictions.disjunction()
-                .add(Restrictions.in("partRevision", partRevList))
-                .add(Restrictions.isNull("partRevision")));
-        cr.add(Restrictions.disjunction()
-                .add(Restrictions.in("workOrder", woList))
-                .add(Restrictions.isNull("workOrder")));
+        cr.add( Restrictions.in("partNumber", pnList));
+        cr.add( Restrictions.in("partRevision", partRevList));
+        cr.add( Restrictions.in("workOrder", woList));
         cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
         cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
         if(!isNullorEmpty(routeCode)) {
@@ -2470,26 +2471,48 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
     
-    public List<SnSpecInstructions> getWorkinstructionListWithWoNA ( String operationCode, String partNumber, String partRevision, String workOrder, Long stepOrder, Long stepOrderSub, List<String> businessUnitList, String routeCode, Long routeNumber) {
+    public List<SnSpecInstructions> getWorkinstructionListWithWoNA ( String operationCode, String partNumber, String partRevision,
+                                                                     String workOrder, Long stepOrder, Long stepOrderSub,
+                                                                     List<String> businessUnitList, String routeCode,
+                                                                     Long routeNumber, String substPartNumber, String substPartRev,
+                                                                     String substWorkOrder) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( SnSpecInstructions.class );
+
         List<String> partRevList = new ArrayList<>();
-            partRevList.add(!isNullorEmpty(partRevision) ? partRevision : "NULL");
-            partRevList.add("N/A");
+        if (!isNullorEmpty(partRevision)) {
+            partRevList.add(partRevision);
+        }
+        partRevList.add(substPartRev);
+
         List<String> woList = new ArrayList<>();
-            woList.add(!isNullorEmpty(workOrder) ? workOrder : "NULL");
-            woList.add("N/A");
-            
+        if (!isNullorEmpty(workOrder)) {
+            woList.add(workOrder);
+        }
+        woList.add(substWorkOrder);
+
         List<String> pnList = new ArrayList<>();
-            pnList.add(!isNullorEmpty(partNumber) ? partNumber : "NULL");
+        if (!isNullorEmpty(partNumber)) {
+            pnList.add(partNumber);
+        }
+        pnList.add(substPartNumber);
+
         cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
         cr.add( Restrictions.eq( "RStatus", "A" ) );
         cr.add( Restrictions.eq( "operationCode", operationCode ) );
         cr.add( Restrictions.in( "partNumber", pnList ) );
         cr.add( Restrictions.in( "partRevision", partRevList ) );
         cr.add( Restrictions.in( "workOrder", woList ) );
-        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
-        cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
+        cr.add(Restrictions.disjunction()
+                .add(Restrictions.eq("stepOrder", stepOrder))
+                .add(Restrictions.isNull("stepOrder"))
+                .add(Restrictions.eq("stepOrder", 0L))
+        );
+        cr.add(Restrictions.disjunction()
+                .add(Restrictions.eq("stepOrderSub", stepOrderSub))
+                .add(Restrictions.isNull("stepOrderSub"))
+                .add(Restrictions.eq("stepOrderSub", 0L))
+        );
         if(!isNullorEmpty(routeCode)) {
             cr.add( Restrictions.eq( "routeCode", routeCode ) );
         }
