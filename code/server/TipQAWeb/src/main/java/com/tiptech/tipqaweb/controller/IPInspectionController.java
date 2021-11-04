@@ -1,4 +1,4 @@
-// LINT_TAG EDC5C3D233A0FC4AAA9E6FABD38730FC7795EEA1C61ED57174DEFC756690D05F
+// LINT_TAG 20D5C079D4E8677C79F4ACAA95E1177C8D61FA893131157812BDCADF43757906
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -293,7 +293,7 @@ public class IPInspectionController {
         SaveInspectionRowRequestDTO response;
         try {
             if (req != null && req.validate()) {
-                response = inspectionService.saveInspectionRow(req);
+                response = inspectionService.saveInspectionRow(req, false);
             } else {
                 throw new Exception( "ipInspectionSave has no request parameters." );
             }
@@ -355,7 +355,7 @@ public class IPInspectionController {
         try {
             if (req != null && req.validate()) {
                 //logger.debug("try saveInspectionRow");
-                inspectionService.saveInspectionRow(req);
+                inspectionService.saveInspectionRow(req, false);
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
