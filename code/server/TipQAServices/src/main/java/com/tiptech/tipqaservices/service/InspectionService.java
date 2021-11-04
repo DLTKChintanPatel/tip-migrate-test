@@ -1,4 +1,4 @@
-// LINT_TAG DB61D73CCB8AE578B63CC7A95D691A8117C6C3C0D3B88B21CCD422A4287A7D8B
+// LINT_TAG DD68C8E13E288B7914AB2852455D884969EE1769B5127A537102FAD730B5BD11
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4931,7 +4931,7 @@ public class InspectionService {
     }
     
     public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(SaveIpCriteriaRequestDTO request, boolean fromGenericIntf) throws Exception, Throwable {
-//        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList =  businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
         IpCriteria requestData = request.getCritRecord();
         IpCriteria ipCriteria = null;
@@ -4988,7 +4988,7 @@ public class InspectionService {
                     requestData.setCustomerNumber("");
                 }
             }
-            critList = inspectionDAO.getSpecificCrit(critRequest, true);
+            critList = inspectionDAO.getSpecificCrit(critRequest, true, businessUnitList);
             if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
                 request.setMessage("IP_CRIT_EXIST");
                 request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -5237,7 +5237,7 @@ public class InspectionService {
                 critRequest.setCustomer(ipCritRecord.getCustomerNumber());
                 critRequest.setPartRevision(ipCritRecord.getPartRevision());
                 critRequest.setBusinessUnit(ipCritRecord.getBusinessUnit());
-                GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCrit(critRequest, true);
+                GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCrit(critRequest, true, null);
                 if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
                     ipCritRecord.setError("T");
                     duplicateFound = true;
@@ -5265,7 +5265,7 @@ public class InspectionService {
     }
 
     public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(SaveIpCommonCriteriaRequestDTO request) throws Exception, Throwable  {
-        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList =  businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Date now = dateUtils.getCurrentUTCDate();
         IpCommCritWithText requestData = request.getCritRecord();
         if(requestData.getInstMtsn() == null){
@@ -6098,7 +6098,7 @@ public class InspectionService {
             }
             critRequest.setBusinessUnit(request.getBusinessUnit());
             
-            critList = inspectionDAO.getSpecificCrit(critRequest, true);
+            critList = inspectionDAO.getSpecificCrit(critRequest, true, null);
             if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
                 continue;
             }

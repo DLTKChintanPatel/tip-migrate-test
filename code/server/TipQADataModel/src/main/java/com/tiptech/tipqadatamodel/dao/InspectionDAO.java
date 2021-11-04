@@ -1,4 +1,4 @@
-// LINT_TAG 62AAF11FAEA79091B7C21CE86659AA81DE87880484921BFDD0E4AAE4E8360732
+// LINT_TAG FDA1F77789A0C25E06A233C0E971D5E79A6A7C0E096AA4F8C875972BC9685F36
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2609,7 +2609,7 @@ public class InspectionDAO extends BaseDAO {
         return response;
     }
     
-    public GetIpCriteriaHistAuditTrailResponseDTO getSpecificCrit(IpSpecificCriteriaRequestDTO request, boolean useHistory){
+    public GetIpCriteriaHistAuditTrailResponseDTO getSpecificCrit(IpSpecificCriteriaRequestDTO request, boolean useHistory, List<String> businessUnitList){
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT * \n");
         if(useHistory){
@@ -2680,16 +2680,24 @@ public class InspectionDAO extends BaseDAO {
             sql.append("( ");
         }
         sql.append(" (STEP_ORDER_SUB is null)  or  (STEP_ORDER_SUB = 0)) AND");
-        
-        
-        sql.append("  BUSINESS_UNIT = :businessUnit  \n");
+
+        if(!isNull(businessUnitList) && businessUnitList.size() > 0) {
+            sql.append("  BUSINESS_UNIT IN :businessUnit  \n");
+        } else {
+            sql.append("  BUSINESS_UNIT = :businessUnit  \n");
+        }
         
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         //Add parameters in:
-        query.setParameter("businessUnit", request.getBusinessUnit());
+        if(!isNull(businessUnitList) && businessUnitList.size() > 0) {
+            query.setParameterList("businessUnit", businessUnitList);
+        } else {
+            query.setParameter("businessUnit", request.getBusinessUnit());
+        }
+
          if ( !isNullorEmpty( request.getOperationCode() ) ) {
             query.setParameter( "operationCode", request.getOperationCode() );
         }
