@@ -1,4 +1,4 @@
-// LINT_TAG 214782D0BFB84495583E35A5D199F99E6DDB110267BF0CCA3175F35F09BD1B60
+// LINT_TAG B240673547DC2C007EDAFA316E5C75BC188DCF264171B5DFDC9642502FB4FCB3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5287,7 +5287,7 @@ public class InterfaceToTipQaDataService {
 
                     Boolean saveResult = true;
                     try {
-                        riPoLineItemDAO.saveOrUpdateWithTransacation(riPoLineItem);
+                        riPoLineItemDAO.saveOrUpdatePOLine(riPoLineItem);
                         riPoLineShipmentDAO.updateSavePoLineShipment(riPoLineShipment, newShipment);
                     } catch (Exception ex) {
                         saveResult = false;
