@@ -1,4 +1,4 @@
-// LINT_TAG 6202EC9421CB034E90FCC5D203617E67E7417FACE0F49E89F0011252A08F2673
+// LINT_TAG 695CE07B689901A717E32D0D44DBFC8D5C603FED178E751B43B1D2A214E83E20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,6 +60,14 @@ public class RskVoidDAO extends BaseDAO {
             sql.append(" 	AND arc.RSK_LN = :rskLn \n");
         }
 
+        if (!StringHelper.isNullorEmpty(req.getPartNumber())) {
+            if (req.getPartNumber().contains("%") || req.getPartNumber().contains("_")) {
+                sql.append(" AND arc.RSK_PN LIKE :partNumber \n");
+            } else {
+                sql.append(" AND arc.RSK_PN = :partNumber \n");
+            }
+        }
+
         sql.append(" 	AND ((arc.RSK_STATUS = 'NEW' AND ath.ALW_VD_FROM_NEW = 'T') \n");
         sql.append(" 	OR (arc.RSK_STATUS   = 'WP'  AND ath.ALW_VD_FROM_WP  = 'T') \n");
         sql.append(" 	OR (arc.RSK_STATUS   = 'WA'  AND ath.ALW_VD_FROM_WA  = 'T') \n");
@@ -80,6 +88,10 @@ public class RskVoidDAO extends BaseDAO {
         }
         if (req.getRskLn() != null) {
             query.setParameter("rskLn", req.getRskLn());
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getPartNumber())) {
+            query.setParameter("partNumber", req.getPartNumber());
         }
 
         List<Object[]> rskDataList = query.list();
