@@ -1,4 +1,4 @@
-// LINT_TAG 1D2F6CE4AE3B807C5376F95B17B77CF2EFB0AC8CC9C585AD630A4EAD118D6495
+// LINT_TAG D0487ABA0FC6F4CE03B241391845BE5DCD2FCF68B47128016AE4CDA70DBDCAE2
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -1192,6 +1192,8 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.setElementState("durationOnlyLabel", "F", "O", "F");
         this.setElementState("traceByLabel", "F", "O", "F");
         this.setElementState("treatInventoryAsSingleItem", this.itemMasterRecord.temperatureControlledItem == "T" ? "F" : "T", "O", "F");
+        this.setElementState("matHandlingLifeMinutes", "F", "O", "F");
+        this.setElementState("matHandlingLifeWarnMinutes", "F", "O", "F");
 
         this.updateIntervalControlEnabled();
         // this.setElementState("intervalControl", "T", "O", "F");
@@ -2081,6 +2083,44 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "COOLER_LIFE_WARNING_MINUTES"
+            },
+            {
+                "id":                      "matHandlingLifeMinutes",
+                "elementType":             "number",
+                "displayLabelID":          "MATERIAL_HANDLING_LIFE_MINUTES",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "matHandlingLifeMinutes",
+                "ngChangeEventName":       "dataChanged",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "MATERIAL_HANDLING_LIFE_MINUTES"
+            },
+            {
+                "id":                      "matHandlingLifeWarnMinutes",
+                "elementType":             "number",
+                "displayLabelID":          "MATERIAL_HANDLING_LIFE_WARNING_MINUTES",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "matHandlingLifeWarnMinutes",
+                "ngChangeEventName":       "dataChanged",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "MATERIAL_HANDLING_LIFE_WARNING_MINUTES"
             },
             {
                 "id":                      "minimumWarmupMinutes",
