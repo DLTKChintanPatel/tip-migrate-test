@@ -89,9 +89,9 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].OWNER}}">{{vm.vari[0].OWNER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.whoModified" name="none"
+                                <input type="text" class="form-control" ng-model="vm.record.owner" name="none"
                                     autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OWNER, 'Owner')" />
-                                <span ng-click="vm.openLoginIdForm()"
+                                <span ng-click="vm.openPersonApprovalGroupModal()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -359,4 +359,4 @@
 <tipmodelnumberfindform lang="vm.vari[0]" pagescope="vm"></tipmodelnumberfindform>
 <tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm"></tippartcriticalityfindform>
 <tipproductgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductgroupfindform>
-<tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
+<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
