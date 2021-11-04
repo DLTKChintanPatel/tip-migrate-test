@@ -1,4 +1,4 @@
-// LINT_TAG 286F805CEAA95F7E341F25F956C05F7210B25B0A941BD32C5A9DD38C75C8650D
+// LINT_TAG D094A495E9170FCBE221B721700E0FC732A3209E05B390211471F47EF9632A75
 'use strict';
 
 class Enums {
@@ -709,6 +709,8 @@ class Enums {
         this.PN_EXPORT_REL_LIST_GRID_GENERIC_NAME = "pnExportRelListGridGenericName";
         this.LOWER_PN_EXPORT_REL_LIST_GRID_CONTAINER = "lowerPnExportRelListGridContainer";
         this.LOWER_PN_EXPORT_REL_LIST_GRID_GENERIC_NAME = "lowerPnExportRelListGridGenericName";
+        this.EXPORT_LICENSE_LIST_GRID_GENERIC_NAME = 'exportLicenseListGridGenericName';
+        this.EXPORT_LICENSE_LIST_GRID_CONTAINER = 'exortLicenseListGridContainer';
 
         //Message Dialog Box
         this.MESSAGE_DIALOG_BOX = {
@@ -1715,6 +1717,10 @@ class Enums {
         this.RSK_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "rskTaskPlanTemplateUpperGridContainer";
         this.RSK_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "rskTaskPlanTemplateLowerGridContainer";
 
+        //RSK Task Plan Records for CA Grid
+        this.RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = "rskTaskPlanRecordsForCaGridContainer";
+        this.RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = "rskTaskPlanRecordsForCaGridGenericName";
+
         // RSK Type List
         this.RSK_TYPE_LIST_GRID_CONTAINER = "rskTypeListGridContainer";
         this.RSK_TYPE_LIST_GRID_GENERIC_NAME = "rskTypeListGridGenericName";
@@ -1889,6 +1895,18 @@ class Enums {
         this.INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'intervalControlListGridContainer';
         this.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'intervalControlListGridGenericName';
 
+        // Log Events Header Interval Control List Grid
+        this.HEADER_INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'headerIntervalControlListGridContainer';
+        this.HEADER_INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'headerIntervalControlListGridGenericName';
+
+        // Event Type List Grid
+        this.EVENT_TYPE_LIST_GRID_CONTAINER = 'eventTypeListGridContainer';
+        this.EVENT_TYPE_LIST_GRID_GENERIC_NAME = 'eventTypeListGridGenericName';
+
+        // Traceable Configuration Event Type List Grid
+        this.TC_EVENT_TYPE_LIST_GRID_CONTAINER = 'tcEventTypeListGridContainer';
+        this.TC_EVENT_TYPE_LIST_GRID_GENERIC_NAME = 'tcEventTypeListGridGenericName';
+
         // Events List grid
         this.EVENTS_LIST_GRID_CONTAINER = "eventsListGridContainer";
         this.EVENTS_LIST_GENERIC_NAME = "eventsListGenericName";
@@ -1912,6 +1930,14 @@ class Enums {
         // CM Processsing List Grid
         this.CM_PROCESSING_GRID_CONTAINER = 'cmProcessingGridContainer';
         this.CM_PROCESSING_GRID_GENERIC_NAME = 'cmProcessingGridGenericName';
+
+        // Log Events List grid
+        this.LOG_EVENTS_LIST_GRID_CONTAINER = "logEventsListGridContainer";
+        this.LOG_EVENTS_LIST_GENERIC_NAME = "logEventsListGenericName";
+
+        // Log Events Log Event List grid
+        this.LOG_EVENTS_LOG_EVENT_LIST_GRID_CONTAINER = "logEventsLogEventListGridContainer";
+        this.LOG_EVENTS_LOG_EVENT_LIST_GENERIC_NAME = "logEventsLogEventListGenericName";
 
         this.DEFUALT_FROM_EMAIL = "donotreply@tipqa.com";
 
@@ -2002,18 +2028,43 @@ class Enums {
         // CM Approvals
         this.CM_APPROVALS_GRID_CONTAINER = "cmApprovalsGridContainer";
         this.CM_APPROVALS_GRID_GENERIC_NAME = "cmApprovalsGridGenericName";
-        
-	//CM Subscription Grid
+
+        //CM Subscription Grid
         this.CM_SUBSCRIPTION_GRID_CONTAINER = "cmSubscriptionGridContainer";
         this.CM_SUBSCRIPTION_GRID_GENERIC_NAME = "cmSubscriptionGridGenericName";
 
         //CM Process Report Type
         this.CM_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "cmProcessReportTypeListGridContainer";
         this.CM_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "cmProcessReportTypeListGridGenericName";
-        
-	//CM Escalation Grid
+
+        //CM Escalation Grid
         this.CM_ESCALATION_LIST_GENERIC_NAME =  "cmEscalationListGenericName";
         this.CM_ESCALATION_LIST_GRID_CONTAINER =  "cmEscalationListContainer";
+        this.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST = "UI_CONFIG_LANGUAGE_CHANGED";
+
+        //find form use cases
+        this.FIND_FORM_USE_CASES = {};
+        this.FIND_FORM_USE_CASES.CM_TYPE_SELECT = "cmTypeSelect";
+
+        // Consumable Item Grid
+        this.CONSUMABLE_ITEM_LIST_GRID_CONTAINER = "consumableItemListGridContainer";
+        this.CONSUMABLE_ITEM_LIST_GENERIC_NAME = "consumableItemListGenericName";
+
+        // Consumable Inventory Grid
+        this.CONSUMABLE_INV_LIST_GRID_CONTAINER = "consumableItemListGridContainer";
+        this.CONSUMABLE_INV_LIST_GENERIC_NAME = "consumableItemListGenericName";
+
+        // View Consumable Transactions Grid
+        this.VIEW_CONSUMABLE_TRANSACTIONS_GRID_CONTAINER = "viewConsumableTransactionsListGridContainer";
+        this.VIEW_CONSUMABLE_TRANSACTIONS_GENERIC_NAME = "viewConsumableTransactionsListGenericName";
+
+        // Consumable Transaction Out Grid
+        this.CONSUMABLE_TRANSACTION_OUT_GRID_CONTAINER = "consumableTransactionOutListGridContainer";
+        this.CONSUMABLE_TRANSACTION_OUT_GENERIC_NAME = "consumableTransactionOutListGenericName";
+
+        // Consumable Transaction In Grid
+        this.CONSUMABLE_TRANSACTION_IN_GRID_CONTAINER = "consumableTransactionInListGridContainer";
+        this.CONSUMABLE_TRANSACTION_IN_GENERIC_NAME = "consumableTransactionInListGenericName";
     }
 }
 

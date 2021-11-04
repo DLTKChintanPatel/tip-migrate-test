@@ -1,14 +1,15 @@
-// LINT_TAG D14DEAF70EB83D78DBAF90800F434635F38D51859793E4FD32B1165F5166EC0
+// LINT_TAG 95C92A008E4CC4BE635AF6A211860CD56EC3E8DF4AF2ACC9C0E2FF733FC82B15
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, updateGridColumns } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
 import { openDefectCodeFindForm } from '../../common/defectCodeFindForm/defectCodeFindForm.controller';
 import { openCorrectiveActionFindForm } from "../../common/correctiveActionFindForm/correctiveActionFindForm.controller";
+import lodash from 'lodash';
 
 class ChEvaluationController extends ComplaintHandlingController {
     constructor ( chEvaluationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain, messageDialogBoxService, notificationService ) {
@@ -61,6 +62,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
+            this.setLanguageFromUiConfiguration();
         }
         this.creatingCH = false;
         this.caChanged = new Set();
@@ -170,6 +172,19 @@ class ChEvaluationController extends ComplaintHandlingController {
                 angular.element( '#warningMessChDiscrep' ).modal( 'show' );
             }
         });
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+
+        updateGridColumns(this.serialAssignGridContainer, this.chEvaluationService.getSerialAssignGridColumns(this.vari[0]), this.timeout);
     }
 
     loadData ( self ) {
@@ -301,7 +316,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                 }
             }
         };
-        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
             this.sortableOptionsCHDrawer = {
                 "disabled": true
             };
@@ -616,6 +631,25 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "helpdoc_key":             "CLOSURE_COMMENTS"
             },
         ];
+
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
+            this.disableValidationIcons(this.generalView);
+            this.disableValidationIcons(this.standardView);
+            this.disableValidationIcons(this.commentView);
+        }
+
+        if (this.isFromChUIConfig && this.chTypeDomain) {
+            [ ...this.generalView,
+                ...this.standardView,
+                ...this.commentView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "chTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadCHEvaluationData () {
@@ -737,11 +771,13 @@ class ChEvaluationController extends ComplaintHandlingController {
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType( scope ) {
         let self = scope;
-        self.chType.complaintValidate = self.lookUpUIElementById.complaintCode.validationType;
-        self.chType.forceCostWorkType = self.lookUpUIElementById.costWorkType.forceRequired ? "T" : "F";
-        self.chType.reqDefectCode = self.lookUpUIElementById.defectCode.forceRequired ? "T" : "F";
-        self.chType.reqRmaNumber = self.lookUpUIElementById.returnAuthNumber.forceRequired ? "T" : "F";
-        self.chTypeDomain.recordEdited = true;
+        if (self.chTypeDomain && !self.chTypeDomain.isScreenReadOnly) {
+            self.chType.complaintValidate = self.lookUpUIElementById.complaintCode.validationType;
+            self.chType.forceCostWorkType = self.lookUpUIElementById.costWorkType.forceRequired ? "T" : "F";
+            self.chType.reqDefectCode = self.lookUpUIElementById.defectCode.forceRequired ? "T" : "F";
+            self.chType.reqRmaNumber = self.lookUpUIElementById.returnAuthNumber.forceRequired ? "T" : "F";
+            self.chTypeDomain.recordEdited = true;
+        }
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -1453,7 +1489,7 @@ class ChEvaluationController extends ComplaintHandlingController {
     }
 
     objectIsEmpty ( obj ) {
-        return Object.keys( obj ).length <= 0;
+        return ( !obj || Object.keys( obj ).length <= 0 );
     }
 
     updateViews () {

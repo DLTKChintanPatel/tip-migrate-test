@@ -1,3 +1,4 @@
+// LINT_TAG 43199A1AA5C19260965D48D105B89B5B1BD6DF9541660D4660417415AF9403A5
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,10 +11,12 @@ import * as dx from 'DevExpress/dist/js/dx.all';
 import 'angular-ui-sortable';
 import attachmentBarModule from '../../attachmentBar/attachmentBar';
 import documentBarModule from '../../documentBar/documentBar';
+import tipqaUiLabel from "../tipqaUiLabel/tipqaUiLabel";
 
 let tipqaUiModule = angular.module('tipqauicomponent', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar',
+    tipqaUiLabel.name
 ])
-.directive('tipqaui', tipqaUiComponent);
+    .directive('tipqaui', tipqaUiComponent);
 
 export default tipqaUiModule;

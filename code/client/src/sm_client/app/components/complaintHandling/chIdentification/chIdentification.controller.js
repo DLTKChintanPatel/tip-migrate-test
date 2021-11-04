@@ -1,4 +1,4 @@
-// LINT_TAG C40CBB43B2536CAB13EBF29FD77161D4F26271D4D2A83C132A0511B3E136ADA0
+// LINT_TAG DF83D32DDCF18D98471758CB214874A31D0BB8DB551154AA89FAA3FBE9366824
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -74,6 +74,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
+            this.setLanguageFromUiConfiguration();
         }
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
@@ -154,8 +155,19 @@ class ChIdentificationController extends ComplaintHandlingController {
             $('#' + self.focusId).focus();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CHIdentificationParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate() {
@@ -372,7 +384,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             }
         };
 
-        if (!this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
+        if (!this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
             this.sortableOptionsCHDrawer = {
                 "disabled": true,
             };
@@ -1350,17 +1362,19 @@ class ChIdentificationController extends ComplaintHandlingController {
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType(scope) {
         let self = scope;
-        self.updateCustomElementValidations(self);
-        self.chType.forceChSummary = self.lookUpUIElementById.chSummary.forceRequired ? "T" : "F";
-        self.chType.reqComplaintQuantity = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
-        self.chType.customerValidate = self.lookUpUIElementById.customerNumber.validationType;
-        self.chType.customerTypeValidate = self.lookUpUIElementById.customerType.validationType;
-        self.chType.sourceValidate = self.lookUpUIElementById.sourceCode.validationType;
-        self.chType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
-        self.chType.institutionValidate = self.lookUpUIElementById.institution.validationType;
-        self.chType.reqInstitution = self.lookUpUIElementById.institution.forceRequired ? "T" : "F";
+        if (self.chTypeDomain && !self.chTypeDomain.isScreenReadOnly) {
+            self.updateCustomElementValidations(self);
+            self.chType.forceChSummary = self.lookUpUIElementById.chSummary.forceRequired ? "T" : "F";
+            self.chType.reqComplaintQuantity = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
+            self.chType.customerValidate = self.lookUpUIElementById.customerNumber.validationType;
+            self.chType.customerTypeValidate = self.lookUpUIElementById.customerType.validationType;
+            self.chType.sourceValidate = self.lookUpUIElementById.sourceCode.validationType;
+            self.chType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
+            self.chType.institutionValidate = self.lookUpUIElementById.institution.validationType;
+            self.chType.reqInstitution = self.lookUpUIElementById.institution.forceRequired ? "T" : "F";
 
-        self.chTypeDomain.recordEdited = true;
+            self.chTypeDomain.recordEdited = true;
+        }
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -2129,6 +2143,27 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "helpdoc_key":             "HOST_ADDRESS_ID"
             }
         ];
+        if (!this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
+            this.disableValidationIcons(this.CHDrawerView);
+            this.disableValidationIcons(this.criticalView);
+            this.disableValidationIcons(this.quantityView);
+            this.disableValidationIcons(this.reportedByView);
+            this.disableValidationIcons(this.customerIdentificationView);
+        }
+
+        if (this.isFromChUIConfig && this.chTypeDomain) {
+            [ ...this.criticalView,
+                ...this.quantityView,
+                ...this.reportedByView,
+                ...this.customerIdentificationView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "chTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadChIdentificationData() {

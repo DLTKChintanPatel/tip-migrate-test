@@ -165,6 +165,9 @@
                                 <a href="#" ng-click="vm.openAboutModal()">{{vm.vari[0].ABOUT}}</a>
                             </li>
                             <li>
+                                <a href="#" ng-click="vm.openApplicationHelp()">{{vm.vari[0].APPLICATION_HELP}}</a>
+                            </li>
+                            <li>
                                 <a href="#" data-toggle="modal" ng-click="vm.initiateChangeBU()">{{vm.vari[0].CHANGE_BUSINESS_UNIT}}</a>
                             </li>
 
@@ -262,7 +265,7 @@
                                             <h4 class="panel-title">
                                               <a class="nav-link nav-toggle collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
                                                     <span class="left-menu-icon">
-                                                            <img src="images/icons/access_control.png" title="Access Control">
+                                                            <img src="images/icons/modules.png" title="Modules">
                                                         </span>
                                                         <span class="title">{{vm.vari[0].MODULES}}&nbsp;</span>
 
@@ -426,21 +429,21 @@
                             <span class="title">{{vm.vari[0].SUPPLIER_MANAGEMENT}}</span>
                         </a>
                     </li>
+                    <li class="nav-item side_Menu"
+                        ng-if="vm.hasModuleAccess('TCM') && vm.userData.licenseInfo.tcm && vm.isTCMEnabled">
+                        <a ng-click="vm.megaMenu('TCM', 'images/icons/temperature_controlled_material.png')" id="tcmMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/temperature_controlled_material.png" title="Temperature Controlled Material">
+                            </span>
+                            <span class="title">{{vm.vari[0].TEMPERATURE_CONTROLLED_MATERIAL}}</span>
+                        </a>
+                    </li>
                     <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('TM') && vm.userData.licenseInfo.tm && vm.isTMEnabled">
                         <a ng-click="vm.megaMenu('TM', 'images/icons/training_management.png')" id="tmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/training_management.png" title="Training Management">
                             </span>
                             <span class="title">{{vm.vari[0].TRAINING_MANAGEMENT}}</span>
-                        </a>
-                    </li>
-                    <li class="nav-item side_Menu"
-                        ng-if="vm.hasModuleAccess('TCM') && vm.userData.licenseInfo.tcm && vm.isTCMEnabled">
-                        <a ng-click="vm.megaMenu('TCM', 'images/icons/shop_floor_execution.png')" id="tcmMenuLink">
-                            <span class="left-menu-icon">
-                                <img src="images/icons/shop_floor_execution.png" title="Temperature Controlled Material">
-                            </span>
-                            <span class="title">{{vm.vari[0].TEMPERATURE_CONTROLLED_MATERIAL}}</span>
                         </a>
                     </li>
 
@@ -697,7 +700,7 @@
                             <ul class="list-unstyled" ng-repeat="ul in menu.ul" ng-if="menu.ul">
                                 <label ng-if="ul.name">{{ul.name}}</label>
                                 <li ng-repeat="li in ul.li" ng-if="li.isVisible">
-                                    <a ui-sref="{{li.url}}({ accessType: li.accessType, module: li.module })" ng-click="vm.updateDocumentTitle(li);vm.updateOpenItems(li);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
+                                    <a ui-sref="{{li.url}}({ accessType: li.accessType, module: li.module })" ng-click="vm.updateDocumentTitle(li);vm.updateOpenItems(li, li.accessType);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
                                 </li>
                             </ul>
                         </div>

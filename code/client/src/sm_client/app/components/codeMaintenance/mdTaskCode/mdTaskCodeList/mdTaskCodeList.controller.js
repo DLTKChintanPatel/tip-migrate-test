@@ -1,4 +1,4 @@
-// LINT_TAG DE9215710DD64ED174FAE110CA2B692504A753CC4C6279CDD77E3BD5E30AB529
+// LINT_TAG 69706E9FC11964850A3723AC8E69EC424185FBCA7F0FABE4864C578DB64572B
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -40,7 +40,11 @@ class MDTaskCodeListController extends MDTaskCodeController {
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.taskCodeGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
+            this.timeout(() => {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 300);
+        });
     }
 
     getListGridConfigs(self) {

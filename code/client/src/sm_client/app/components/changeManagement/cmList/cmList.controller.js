@@ -1,4 +1,4 @@
-// LINT_TAG 4F5898F79DB71D1652C079B099A554487F295B0745C43DE433D43A80791C857F
+// LINT_TAG 9D5C0B205FA296141E8EB430C87328FC4E29A50522FC91ADF4D0FAFBE60381D6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -208,7 +208,7 @@ class CmListController extends ChangeManagementController {
         };
         gridConfig.stateStoring = initGridStateStoring(this, this.cmListGridContainer, this.cmListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.cmListGridContainer, self.cmListGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.cmListGridContainer, self.cmListGenericName, self.gridConfigList, self.vari[0], false, gridConfig.columns);
             //Add refresh button
             let mr = {
                 "location": "after",

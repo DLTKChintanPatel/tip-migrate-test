@@ -1,9 +1,10 @@
-// LINT_TAG 25EB7EB3BF6860F30E7BE65F097491A4E2F7158D68C984EABBCCBF481815AB8
+// LINT_TAG F84FFBEDE46E9A291097872A3CF5AAF3F4B21E362D204E29E81F78ECDAD52D11
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import lodash from 'lodash';
 
 class IpInspectCreateUiController extends IpInspectController {
     constructor ( ipInspectCreateUiService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout, iptypeparamsdomain, messageDialogBoxService, notificationService) {
@@ -16,6 +17,7 @@ class IpInspectCreateUiController extends IpInspectController {
         this.historyRecord = (this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory) ? true : false;
         this.domain.setIsStateFromIpUIConfig( true );
         this.isFromIpUiConfig = true;
+        this.setLanguageFromUiConfiguration();
         this.canEditIpUiConfig = this.userData.menuAccessMap.IPfrmIpType478.accessType === "E";
 
         this.loadUILayout(this);
@@ -28,6 +30,10 @@ class IpInspectCreateUiController extends IpInspectController {
         $scope.$on( 'RECORD_CHANGED_CHILD', function () {
             self.loadUILayout(self);
         } );
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
 
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "auditident tip:logout", event );
@@ -42,6 +48,13 @@ class IpInspectCreateUiController extends IpInspectController {
                 this.springlogout();
             }
         } );
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "iptypeparamsdomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initUISortingOptions () {
@@ -781,6 +794,18 @@ class IpInspectCreateUiController extends IpInspectController {
                 "ngClickEventName":  "openSupPartFindForm"
             },
         ];
+
+        if (this.isFromIpUiConfig && this.iptypeparamsdomain) {
+            [ ...this.criticalView,
+                ...this.adminDrawerView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "iptypeparamsdomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     updateIpType(scope) {

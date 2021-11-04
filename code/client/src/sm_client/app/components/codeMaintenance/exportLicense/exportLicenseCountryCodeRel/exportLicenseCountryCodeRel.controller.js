@@ -1,4 +1,4 @@
-// LINT_TAG 19E4D4152AA6F850AD3F2F5A4E2BF9CB6BEAA3615E64D2FF783BFAB9C8233C46
+// LINT_TAG A9AB2039804CC323F0785E3672D097C2DA028DB15AFD3C512283F40C064FB593
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -113,9 +113,6 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         gridConfig.columns = this.getCountryCodeExportRelListColumn( this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.paging = {
             "enabled": false
         };

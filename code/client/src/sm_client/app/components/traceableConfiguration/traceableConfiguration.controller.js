@@ -1,4 +1,4 @@
-// LINT_TAG 6DE39059AF712736B7593077E073E656D9FFFDFC72FCF76967A8E4CA68146124
+// LINT_TAG F1A2EA26E1F8601A0A04A5A884E73E2F7BCBDE2A85915B0F3AF12C9A99841C42
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -12,6 +12,7 @@ class TraceableConfigurationController extends ComponentController {
         this.domain = traceableconfigurationdomain;
         this.Scope = $scope.vm;
         this.scope = $scope;
+        this.timeout = $timeout;
 
         // this.$stateParams = $stateParams;
         this.dataService = dataService;

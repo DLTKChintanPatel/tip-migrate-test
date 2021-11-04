@@ -1,4 +1,4 @@
-// LINT_TAG 3FF4027B3B7EFD8DD6B9E363480B682F8F94FC58DD94BB91F69DE9DEC97B06D6
+// LINT_TAG E9D93DF5512BAFE2F1EB4C7A38204BED4B953CEE0C84D2E5F08AFEDE73AA4307
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -115,6 +115,8 @@ class CaIdentificationController extends CorrectiveActionController {
             $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
+
+            this.setLanguageFromUiConfiguration();
         }
 
         if (this.stateParams.isCreateFromOtherMod) {
@@ -172,11 +174,22 @@ class CaIdentificationController extends CorrectiveActionController {
 
         }, 0);
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CAIdentificationParentId", displayAdminPane);
 
         this.activate();
         this.$compile = $compile;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "caTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate() {
@@ -1434,6 +1447,20 @@ class CaIdentificationController extends CorrectiveActionController {
                 "helpdoc_key":             "OWNER"
             }
         ];
+
+        if (this.isFromCaUIConfig && this.caTypeDomain) {
+            [ ...this.criticalView,
+                ...this.quantityView,
+                ...this.partView,
+                ...this.standardView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "caTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     drilldownCaInspector() {
@@ -1592,11 +1619,11 @@ class CaIdentificationController extends CorrectiveActionController {
         } else {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "rStatus":      "A" 
+                "rStatus":      "A"
             };
             this.dataService.listPartCriticalities(params).then(result => result.data).then(data => {
                 if (data.partCriticalityList) {
-                    this.caData.gpartCriticalityList = data.partCriticalityList; 
+                    this.caData.gpartCriticalityList = data.partCriticalityList;
                     data.partCriticalityList.forEach(code => {
                         self.caRecord.partCriticalityList.push(code.partCriticalityCode);
                     });
@@ -2492,7 +2519,7 @@ class CaIdentificationController extends CorrectiveActionController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateCaType(scope) {
         let self = scope;
-        if (self.userData.isWebAdmin) {
+        if (self.userData.isWebAdmin && self.caTypeDomain && !self.caTypeDomain.isScreenReadOnly) {
             self.updateCustomElementsValidations(self);
             self.caType.contractValidate = self.lookUpUIElementById.caContract.validationType;
             self.caType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
@@ -3294,29 +3321,26 @@ class CaIdentificationController extends CorrectiveActionController {
         gridConfig.groupPanel = {
             "emptyPanelText": ''
         };
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
         };
+
         gridConfig.onRowUpdating = (e) => {
             if (!this.caLinkedDocumentModified && !this.caLinkedDocumentSavedRow) {
                 this.caLinkedDocumentSavedRow = e.oldData;
             }
-            // e.newData.modLinkFrom = e.newData.modLinkFrom ? e.newData.modLinkFrom.toUpperCase() : null;
-            // e.newData.loginId = e.newData.loginId ? e.newData.loginId.toLowerCase() : null;
         };
-        gridConfig.onRowInserting = ( e ) => {
-            // if ( e.newData.loginId ) {
-            //     e.newData.loginId = e.newData.loginId ? e.newData.loginId.toLowerCase() : null;
-            // }
-        };
+
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
                 this.caLinkedDocumentModified = true;
                 this.caLinkedDocumentModifiedRow = data;
             });
         };
+
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
@@ -3347,6 +3371,14 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
             }
         };
+
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            if (e.data && this.conditionalModules.includes(e.data.modLinkFrom) && e.data.ismaster == "T") {
+                e.cancel = true;
+            }
+        };
+
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, index) => {
             superCustomizeColumns(columns, index);
@@ -3375,10 +3407,10 @@ class CaIdentificationController extends CorrectiveActionController {
                                     "onValueChanged": function(e) {
                                         cellInfo.setValue(e.value.toUpperCase());
                                         if (!self.caLinkedDocumentModified && !self.caLinkedDocumentSavedRow) {
-                                            self.caLinkedDocumentSavedRow = angular.copy(e.row.data);
+                                            self.caLinkedDocumentSavedRow = angular.copy(cellInfo.row.oldData);
                                         }
                                         self.caLinkedDocumentModified = true;
-                                        self.caLinkedDocumentModifiedRow = e.row.data;
+                                        self.caLinkedDocumentModifiedRow = cellInfo.row.data;
                                     },
                                 })
                                 .appendTo(cellElement);
@@ -3386,13 +3418,6 @@ class CaIdentificationController extends CorrectiveActionController {
                         };
                     }
                 } else if (col.dataField === 'modLinkFrom') {
-                    // col.cellTemplate = (container, options) => {
-                    //     if(options.data.modLinkFrom) {
-                    //         container.append(`${options.data.modLinkFrom}`);
-                    //     } else {
-                    //         container.append('');
-                    //     }
-                    // };
                     col.lookup = {
                         "dataSource": options => {
                             let dataSourceConfiguration = {
@@ -3414,19 +3439,23 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
             });
         };
+
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
         };
+
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 e.component.selectRows(e.key, false);
             }
         };
+
         gridConfig.onCellClick = (e) =>{
             $log.info('onCellClick ', e);
             e.component.selectRows(e.key, false);
         };
+
         gridConfig.stateStoring = initGridStateStoring( this, this.caLinkedDocumentGridContainer, this.caLinkedDocumentGridGenericName );
         gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.caLinkedDocumentGridContainer, this.caLinkedDocumentGridGenericName, this.gridConfigList, this.vari[0] );
         return gridConfig;
@@ -3435,9 +3464,6 @@ class CaIdentificationController extends CorrectiveActionController {
     columnValueChanged(e, fieldName) {
         e.editorOptions.onValueChanged = (args) => {
             $log.info('onValueChanged', args);
-            // if(fieldName == 'modLinkFrom' && args.value.toUpperCase() != e.row.data['modLinkFrom'].toUpperCase()) {
-            //     e.row.data['modLinkNum'] = null;
-            // }
             e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
             if (!this.caLinkedDocumentModified && !this.caLinkedDocumentSavedRow) {
                 this.caLinkedDocumentSavedRow = angular.copy(e.row.data);
@@ -4001,6 +4027,9 @@ class CaIdentificationController extends CorrectiveActionController {
             } else if (row.modLinkFrom == 'CM') {
                 let cmsn = row.modLinkSn;
                 this.$state.go('app.changemanagement.cmidentification', { "cmsn": cmsn, "stateToReturn": this.$state.current.name });
+            } else if (row.modLinkFrom == 'RSK') {
+                let rsksn = row.modLinkSn;
+                this.$state.go('app.riskmanagement.rskidentification', { "rsksn": rsksn, "stateToReturn": this.$state.current.name });
             }
         }
     }
@@ -4356,7 +4385,7 @@ class CaIdentificationController extends CorrectiveActionController {
                         if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
                             this.$state.go('app.correctiveaction.cadiscrepancy');
                         }
-                    });                    
+                    });
                 }
             });
     }

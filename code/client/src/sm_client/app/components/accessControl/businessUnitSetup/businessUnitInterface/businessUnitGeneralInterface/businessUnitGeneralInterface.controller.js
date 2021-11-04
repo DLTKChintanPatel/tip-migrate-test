@@ -1,4 +1,4 @@
-// LINT_TAG F0148E4673D0007FAD60C9BA0E4372025E856F2617B4C1074E0625843E425EF9
+// LINT_TAG DAB6FFA7BD2726E40C81F4990D805F3039DA310FA2B8ED909324D3FB73C550F
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
@@ -37,6 +37,15 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         });
         this.loadAllTimeZoneList();
         this.activate();
+        this.authTypes = {
+            bearerSamlToken: "BEARER_SAML_TOKEN",
+            basicAuth:       "BASIC_AUTH"
+        };
+        this.samlProviders = {
+            okta:  "OKTA",
+            azure: "AZURE",
+            other: "OTHER_SAML"
+        };
     }
 
     activate() {
@@ -204,13 +213,13 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         if (!data.dbConnUrl) {
             errorMessage = this.vari[0].PLEASE_ENTER_WEBSERVICE_URL + "<br>";
         }
-        if (!data.erpProperties || !data.erpProperties.sessionTokenRequestUrl) {
+        if ((!data.erpProperties || !data.erpProperties.sessionTokenRequestUrl) && data.erpProperties.authorizationType == 'bearerSamlToken') {
             errorMessage += this.vari[0].PLEASE_ENTER_SESSION_TOKEN_REQUEST_URL;
         }
-        if (!data.erpProperties || !data.erpProperties.samlTokenRequestUrl) {
+        if ((!data.erpProperties || !data.erpProperties.samlTokenRequestUrl) && data.erpProperties.authorizationType == 'bearerSamlToken') {
             errorMessage += this.vari[0].PLEASE_ENTER_SAML_TOKEN_REQUEST_URL;
         }
-        if (!data.erpProperties || !data.erpProperties.redirectUrl) {
+        if ((!data.erpProperties || !data.erpProperties.redirectUrl) && data.erpProperties.authorizationType == 'bearerSamlToken') {
             errorMessage += this.vari[0].PLEASE_ENTER_SAML_REDIRECT_URL;
         }
         return errorMessage;
@@ -240,7 +249,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         if (!this.validateInterfaceProfile(params)) {
             return;
         }
-        if (params.erpProperties) {
+        if (params.erpProperties && params.erpProperties.samlProvider == 'other' && params.erpPropertiesString) {
+            //Do nothing
+        } else if (params.erpProperties) {
             params.erpPropertiesString = JSON.stringify(params.erpProperties);
         }
         if (params.profileName) {
@@ -309,7 +320,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     editProfile(query) {
         this.queryData = query;
         this.isProfileEditable = false;
-        this.changeInterfaceConfigurationLabel(query.mrpType);
+        this.changeInterfaceConfigurationLabel(query.mrpType, query.mrpVersion);
         this.geMrpVersions();
         this.getMrpTypes(query.mrpType);
         angular.element("#interfaceProfileModal").modal("show");
@@ -633,6 +644,14 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.setInterfaceProfileDefaultValues(this.queryData.mrpType, this.queryData.mrpVersion);
     }
 
+    onAuthTypeChange() {
+        this.changeInterfaceConfigurationLabel(this.queryData.mrpType, this.queryData.mrpVersion);
+    }
+
+    onSamlProviderChange() {
+        this.changeInterfaceConfigurationLabel(this.queryData.mrpType, this.queryData.mrpVersion);
+    }
+
     setInterfaceProfileDefaultValues(mrpType, mrpVersion) {
         if (mrpType === 'SAP') {
             this.queryData.erpProperties = {
@@ -681,14 +700,16 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     }
 
     testDELTEKConnection() {
-        const params = {
-            "webServiceUrl":          this.queryData.dbConnUrl,
-            "username":               this.queryData.schemaName,
-            "password":               this.queryData.schemaPassword,
-            "sessionTokenRequestUrl": this.queryData.erpProperties.sessionTokenRequestUrl,
-            "samlTokenRequestUrl":    this.queryData.erpProperties.samlTokenRequestUrl,
-            "redirectUrl":            this.queryData.erpProperties.redirectUrl
+        let params = {
+            "webServiceUrl": this.queryData.dbConnUrl,
+            "username":      this.queryData.schemaName,
+            "password":      this.queryData.schemaPassword
         };
+        if (this.queryData.erpProperties && this.queryData.erpProperties.samlProvider == 'other' && this.queryData.erpPropertiesString) {
+            params.erpProperties = this.queryData.erpPropertiesString;
+        } else {
+            params.erpProperties = JSON.stringify(this.queryData.erpProperties); //authorizationType, samlProvider
+        }
         this.dataService.testDeltekRestConnection(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;

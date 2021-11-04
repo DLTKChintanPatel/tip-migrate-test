@@ -1,4 +1,4 @@
-// LINT_TAG 7CD845261E68C03F8C0459172EEA50D9CBDDCA8AE3C3106AF6B170C942B46CD3
+// LINT_TAG B5E8E4BCCE4A8F3E0711B6C41AA32A98E44C1CCA09F7FF6CB96C6148115EE9E5
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -12,6 +12,7 @@ import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetN
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { openCritRecMeasurementPopUp } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.controller';
+import { openSkillLevelOverride } from "../../common/skillLevelOverride/skillLevelOverride.controller";
 
 var inputElem = null;
 
@@ -1773,7 +1774,7 @@ class IpInspectInspectController extends IpInspectController {
         $log.info( "Insert row.  Previous row is:", insertCopyRow );
         let rowIndex = this.ipInspectInspectionGridData.indexOf( insertCopyRow );
         var newRow = angular.merge( {}, this.ipInspectInspectionGridData[rowIndex] ); //SHALLOW COPY the row.
-        this.appendMeasurement( newRow, rowIndex, false );
+        this.appendMeasurement( newRow );
         newRow.isNewMeasurement = true;
         this.calculatePassFailQty(newRow);
         this.saveRow( newRow, true ).then( ()=> {
@@ -1800,19 +1801,19 @@ class IpInspectInspectController extends IpInspectController {
         var remainingRows = this.inspectionData.ipRec.lotQty - critList.length;
         for ( var i = 0; i < remainingRows; i++ ) {
             newRow = lodash.merge( {}, this.ipInspectInspectionGridData[rowIndex] );
-            this.appendMeasurement( newRow, rowIndex, true );
+            this.appendMeasurement( newRow );
             newRow.isNewMeasurement = true;
             rowList.push( newRow );
         }
 
         if ( rowList.length > 0 ) {
-            this.saveMultiRow( rowList ).then( ()=> {
+            this.saveMultiRow( rowList, true ).then( ()=> {
                 this.recalculateRowOrder();
             } );
         }
     }
 
-    appendMeasurement ( newRow, rowIndex, addToGrid ) {
+    appendMeasurement ( newRow ) {
         newRow.numResultSn = 0; // this will be added at the server
         newRow.attribute = "";
         newRow.measure = null;
@@ -1827,10 +1828,10 @@ class IpInspectInspectController extends IpInspectController {
                 newRow.serialNumber = this.serialList[0].serialNum;
             }
         }
-        if (addToGrid) {
-            this.ipInspectInspectionGridData.splice( rowIndex + 1, 0, newRow ); //Insert row into the grid after the selected row.
-            this.recalculateRowOrder();
-        }
+        // if (addToGrid) {
+        //     this.ipInspectInspectionGridData.splice( rowIndex + 1, 0, newRow ); //Insert row into the grid after the selected row.
+        //     this.recalculateRowOrder();
+        // }
     }
     deleteMeasurement () {
         //Calculate the minium number of rows for this currently selected criteria. if serialized skip preload type 1.
@@ -1955,7 +1956,7 @@ class IpInspectInspectController extends IpInspectController {
         } );
     }
 
-    saveMultiRow ( rowData ) {
+    saveMultiRow ( rowData, gridAdd ) {
         return saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             $log.info( 'saveMultiRow' );
 
@@ -2020,6 +2021,14 @@ class IpInspectInspectController extends IpInspectController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+                    if (gridAdd) {
+                        if ( angular.isArray( result.ipCrit ) ) {
+                            for (let i = 0; i < result.ipCrit.length; i++) {
+                                this.ipInspectInspectionGridData.push(result.ipCrit[i]);
+                                angular.merge( rowData, result.ipCrit[i] );
+                            }
+                        }
+                    }
                     if (rowData) {
                         if (angular.isArray(result.ipCrit)) {
                             for (let i = 0; i < rowData.length; i++) {
@@ -3451,7 +3460,7 @@ class IpInspectInspectController extends IpInspectController {
 
     calculateCellValueForDefectCode(defectCode, businessUnit) {
         if (!this.isNullOrUndefined(this.inspectionData.defectCodeList)) {
-            let defectCodeData = this.inspectionData.defectCodeList.filter(item => item.defectCode == defectCode && item.businessUnit == businessUnit);
+            let defectCodeData = this.inspectionData.defectCodeList.filter(item => item.defectCode == defectCode);
             return defectCodeData[0] ? (defectCodeData[0].defectCode + " - " + defectCodeData[0].defLongDesc) : '';
         }
     }

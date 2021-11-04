@@ -1,9 +1,10 @@
-// LINT_TAG AE3063E03A45F981C5CF1C8787248407B3EF5C6E2CE202FBFF23FF2171F62CD4
+// LINT_TAG F4E81372B15D770042DAC7311C059CEBCA3D93745A3CEB3F8797DCA3632BC141
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import lodash from 'lodash';
 
 class FmeProcessingController extends FailureModeEffectsController {
     constructor(fmeProcessingService, dataService, $state, failureModeEffectsDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, fmeTypeDomain, failureModeEffectsService, notificationService) {
@@ -26,6 +27,7 @@ class FmeProcessingController extends FailureModeEffectsController {
             this.fmeRecord = {};
             this.fmeTypeDomain = fmeTypeDomain;
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -69,6 +71,10 @@ class FmeProcessingController extends FailureModeEffectsController {
             this.saveData();
         });
 
+        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeFmeProcessingFields();
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("FMEProcessingParentId", displayAdminPane);
@@ -77,6 +83,13 @@ class FmeProcessingController extends FailureModeEffectsController {
         if (this.domain.editAfterNavigation) {
             this.domain.editAfterNavigation = false;
             this.dataModified();
+        }
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "fmeTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
         }
     }
 
@@ -753,6 +766,16 @@ class FmeProcessingController extends FailureModeEffectsController {
         if (this.isViewOnlyUIConfig()) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.fmeTypeDomain) {
+            [ ...this.standardView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "fmeTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 

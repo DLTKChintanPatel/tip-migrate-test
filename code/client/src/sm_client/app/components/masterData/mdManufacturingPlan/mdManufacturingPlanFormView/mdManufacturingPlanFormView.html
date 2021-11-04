@@ -123,11 +123,35 @@
             </div>
         </div>
         <br>
+        <div class="row">
+            <label>{{vm.vari[0].CONFIGURATION_MANAGEMENT}}</label>
+            <div class="grooveBorder" style="margin-top: 10px; padding: 5px;">
+                <div class="row">
+                    <div class="col-md-3 ">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CM_NUMBER}}">{{vm.vari[0].CM_NUMBER}}</label>
+                        <input id="cmNumber" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.cmNumber" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_CREATED}}</label>
+                        <input id="cmDateCreated" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.cmDateCreated" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}}</label>
+                        <input id="cmStatus" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.cmStatus" readonly >
+                    </div>
+                    <div class="col-md-3">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CLOSED}}">{{vm.vari[0].DATE_CLOSED}}</label>
+                        <input id="cmDateClosed" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.cmDateClosed" readonly >
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
         <!-- Table -->
         <div class="row">
             <div class="row">
                 <div class="col-xs-12">
-                    <label>Summary Change Items For This Revision</label>
+                    <label>{{vm.vari[0].SUMMARY_CHANGE_ITEMS_FOR_THIS_REVISION}}</label>
                 </div>
             </div>
             <div class="row">
@@ -147,6 +171,7 @@
             </div>
         </div>
         <br>
+        
         <!-- Textarea -->
         <div class="row">
             <div class="row">

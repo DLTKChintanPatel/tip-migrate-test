@@ -52,10 +52,10 @@
                     </div>
                     <div class="col-sm-12 col-md-6" ng-hide="vm.moduleType == 'NC' || vm.moduleType == 'CA'" >
                     
-                        <input type="checkbox" ng-model="vm.sendEmailRecipient" /><label>{{vm.lang.SEND_EMAIL_TO_RECIPIENTS}}</label>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.currCF.sendEmail" /><label>{{vm.lang.SEND_EMAIL_TO_RECIPIENTS}}</label>
                     
                     </div>
-                    <div class="col-sm-12 col-md-6" ng-hide="!vm.sendEmailRecipient">
+                    <div class="col-sm-12 col-md-6" ng-hide="vm.currCF.sendEmail == 'F'">
                         <div class="row">
                             <div class="pull-right">
                                 <button class="btn btn-md btn-sm btn-primary ng-binding" ng-click="vm.openLoginFindForm(true)">{{vm.vari[0].INSERT_MULTIPLE}}</button>
@@ -124,25 +124,6 @@
                             </div>
                             <div class="col-sm-12">
                                 <textarea rows="4" readonly ng-model="vm.messageToSend" style="width:100%;height:100"/>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-6">
-                                <div class="col-sm-12"><span>{{vm.lang.COND_FORMAT_TO}}:</span></div>
-                                <div class="col-sm-12"><textarea rows="4" readonly ng-model="vm.messageTo" style="width:100%;height:100"/></div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="col-sm-12">
-                                    <span>{{vm.lang.USING}}:</span>
-                                </div>
-                                <div class="col-sm-12">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.setChanged()" ng-model="vm.currCF.sendEmail"/>
-                                    <span>{{vm.lang.SEND_EMAIL}}</span>
-                                </div>
-                                <div class="col-sm-12">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.setChanged()" ng-model="vm.currCF.sendSms"/>
-                                    <span>{{vm.lang.SEND_SMS}}</span>
-                                </div>
                             </div>
                         </div>
                     </div>

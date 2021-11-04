@@ -537,7 +537,10 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.levelList = [];
         this.inspectionLevelList = [];
         let deferred = this.$q.defer();
-        this.commonCalibrationDetailService.getDescriptionListsData().then(data => {
+        let params = {
+            "appliesToModule":     "GT"
+        };
+        this.commonCalibrationDetailService.getDescriptionListsData(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#commonCalibrationDetailWarningModal").modal("show");

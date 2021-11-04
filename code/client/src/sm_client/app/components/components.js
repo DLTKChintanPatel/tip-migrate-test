@@ -1,4 +1,4 @@
-// LINT_TAG 5C62D94E59C6B9B93A161174107676C9BC2B2D608BAAA5199220DB417B2CEAE4
+// LINT_TAG BEB5E2AD16B56C60C50953E715390DAE39DA80FF036274BF1396B5B6B1095BB5
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -216,7 +216,14 @@ import preventionControl from './codeMaintenance/preventionControl/preventionCon
 import failureMode from './codeMaintenance/failureMode/failureMode';
 import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
 import changeManagement from './changeManagement/changeManagement';
+import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
+import logEvents from './logEvents/logEvents';
+import consumableItem from './gageAndTool/consumableInventory/consumableItem/consumableItem';
+import consumableInventory from './gageAndTool/consumableInventory/consumableInventory/consumableInventory';
+import viewConsumableTransactions from './gageAndTool/consumableInventory/viewConsumableTransactions/viewConsumableTransactions';
+import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
+import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
@@ -440,6 +447,12 @@ export default angular.module('app.components', [
     changeManagement.name,
     events.name,
     dmViewer.name,
-    dmViewer.name
+    logEvents.name,
+    cmReports.name,
+    consumableItem.name,
+    consumableInventory.name,
+    viewConsumableTransactions.name,
+    consumableTransaction.name,
+    reorderPoint.name
 ])
     .controller('ComponentController', ComponentController);

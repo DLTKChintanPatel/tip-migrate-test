@@ -1,10 +1,11 @@
-// LINT_TAG 75693959EAEB6973AB2015F8F2A7A07D3D148206329A2760197D665921B29AB6
+// LINT_TAG EAFA40025624783E92198CC3DAA102F80D977ADCE5E0A8417C7BCBD588367B28
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class CaClosureController extends CorrectiveActionController {
     constructor ( caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -48,6 +49,8 @@ class CaClosureController extends CorrectiveActionController {
             $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
+
+            this.setLanguageFromUiConfiguration();
         }
 
         if ( this.userData.restrictSupplier ) {
@@ -98,11 +101,22 @@ class CaClosureController extends CorrectiveActionController {
             self.$state.go(self.stateName, {}, { "reload": self.stateName });
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CAClosureParentId", displayAdminPane);
         this.populateDateEffectivenessDueVaule();
 
         this.activate();
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "caTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate () {
@@ -461,6 +475,19 @@ class CaClosureController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             }
         ];
+
+        if (this.isFromCaUIConfig && this.caTypeDomain) {
+            [ ...this.d7EffectivenessView,
+                ...this.generalView,
+                ...this.teamRecognitionView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "caTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     drilldownRevisedBy () {
@@ -762,6 +789,7 @@ class CaClosureController extends CorrectiveActionController {
         }
         this.closureAttachSettings.attachmentGrp = this.caRecord ? this.caLineItem.attachmentGrp : 0;
         if (this.caRecord && this.caLineItem) {
+            this.caRecord.dateEffectivenessDue = this.caRecord.dateEffectivenessDue ? this.dateToFrmtDate( this.caRecord.dateEffectivenessDue ) : null;
             this.resetMemoTextFlags();
             this.timeout(() => {
                 this.loadMemoTextForLetter();

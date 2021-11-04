@@ -1,4 +1,4 @@
-// LINT_TAG 7FEBE450E3ABBB71BAB3CFA5999F3682266215E36688D31EEF26D66B45894310
+// LINT_TAG 89498C3581694DB6F6B113F03A6158C811A7CC2D8217164F980A06DC730AB792
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -956,6 +956,8 @@ class ReceivingInspectionController extends ComponentController {
                     }).catch(err => reject(err));
                 } else {
                     this.domain.modifiedRiIdentRec.transactList = data.transactList;
+                    this.domain.modifiedRiIdentRec.userAcceptedWarnings = this.userAcceptedWarnings;
+                    this.userAcceptedWarnings = [];
                     resolve(data);
                 }
             });

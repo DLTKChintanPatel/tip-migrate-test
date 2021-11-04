@@ -1,4 +1,4 @@
-// LINT_TAG 466087D5070755045C01E4DE7F004F5C2D30ABB3F91E8BD75C4E0A185648B848
+// LINT_TAG E57777BCAF9C892B01C43E11CFA1B5F22691E08EC8AA987A509DE517491768DE
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -37,10 +37,6 @@ class CmClosureController extends ChangeManagementController {
         $scope.$on(this.BROADCAST_MESSAGES.CM_RECORD_CHANGED, () => {
             this.subscribeForRecordLockNotification();
             this.initializeCmClosureFields();
-        });
-
-        $scope.$on(this.BROADCAST_MESSAGES.CM_TYPE_RECORD_EDITED, () => {
-            this.updateCmType(this);
         });
 
         $scope.$on('CM_TYPE_RECORD_CHANGED', (event, recordSaved) => {

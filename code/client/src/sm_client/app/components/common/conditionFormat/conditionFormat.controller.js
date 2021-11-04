@@ -1,4 +1,4 @@
-// LINT_TAG E60B1128B384D2D098DB78CE9FD1B7A126AFA1668E5D64B50FEA8E3D2DE75FDC
+// LINT_TAG 90D10ADAE2775E729BEB91FC1FFA67800C321A0637A2C8BEA91614A17C658796
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -34,7 +34,6 @@ class ConditionFormatController extends ComponentController {
         this.showList = true;
         this.isNew = false;
         this.currChanged = false;
-        this.messageBase = parentScope.conditionalFormatEmailTemplate;
         this.messageTo = this.userData.loginId;
         this.cancelDisable = true;
 
@@ -156,10 +155,19 @@ class ConditionFormatController extends ComponentController {
             for (let item of selectedRowData) {
                 let available = this.emailRecipientList
                     .findIndex(login => login.loginId === item.loginId) > -1;
-
                 if (!available) {
-                    this.emailRecipientList.push(item);
-                    this.cancelDisable = false;
+                    item.revisedBy = this.userData.loginId;
+                    this.dataService.getCurrentDBTime().then(data => {
+                        let currentDbDate = null;
+                        if (data.message) {
+                            currentDbDate = new Date();
+                        } else {
+                            currentDbDate = moment(data.data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
+                        }
+                        item.dateRevised = parentScope.dateToFrmtDateDetailedWithoutAmPm(currentDbDate);
+                        this.emailRecipientList.push(item);
+                        this.cancelDisable = false;
+                    });
                 }
             }
             this.deleteDisable = false;
@@ -252,6 +260,10 @@ class ConditionFormatController extends ComponentController {
                         }
                     } else if (item2.opGroupName.startsWith("num")) {
                         if (item2.displayKey == "EQUALS") {
+                            self.ogDefaults[item2.opGroupName] = item2.id;
+                        }
+                    } else if (item2.opGroupName.startsWith("tcmDate")) {
+                        if (item2.displayKey == "DAYS_REMAINING") {
                             self.ogDefaults[item2.opGroupName] = item2.id;
                         }
                     } else {
@@ -400,9 +412,9 @@ class ConditionFormatController extends ComponentController {
         if (oid) {
             let op = this.getOpById(oid);
             var element = this.lookUpUIElementById[id + 1];
+            element.dataSource[element.bindValue] = "";
             if (op.valAllowed == "F") {
                 element.isReadOnly = true;
-                element.bindValue = "";
                 element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;
@@ -575,7 +587,6 @@ class ConditionFormatController extends ComponentController {
             "details":    {}
         };
         this.isNew = true;
-        this.sendEmailRecipient = false;
         this.deleteDisable = true;
         this.originalEmailRecipient = [];
         this.emailRecipientList = [];
@@ -599,7 +610,7 @@ class ConditionFormatController extends ComponentController {
         this.currChanged = false;
         this.fillOn = this.currCF.fillColor ? true : false;
         this.textOn = this.currCF.textColor ? true : false;
-        this.messageToSend = this.messageBase.replace("%1%", this.currCF.formatName);
+        this.messageToSend = parentScope.conditionalFormatEmailTemplate.replace("%1%", this.currCF.formatName);
         let cw = $("#color-box-fill").dxColorBox("instance");
         if (this.fillOn) {
             cw.option("disabled", false);
@@ -1364,10 +1375,14 @@ function doesTcmDateCriteriaMatch(crit, value) {
         for (let i = 0; i < arr.length; i++) {
             let val = arr[i];
             if (crit.operationValue == "DAYREMAIN") {
-                let updatedDate = moment(parentScope.currentDate);
-                let expDate = parentScope.frmtDateToDate(value);
-                if (updatedDate.add(val, 'days').isSame(expDate, 'day')) {
-                    return true;
+                let currentDbDate = moment(parentScope.currentDate).startOf('day');
+                let expirationDate = moment(parentScope.frmtDateToDate(value)).startOf('day');
+                let dayRemain = expirationDate.diff(currentDbDate, 'days');
+
+                if (val == 0) {
+                    return dayRemain < val;
+                } else {
+                    return dayRemain <= val;
                 }
             }
         }
@@ -1468,9 +1483,7 @@ export function processFormatGroup(group, data, getterMap, conditionalFormatMap)
  * @param {Map<String, *>} getterMap a map that will contain the getter for each different type of condition/criteria available for that condition format setup
  * @param {Map<String, {operation: String}>} conditionalFormatMap a map that will contain the information, specially the operation for each different type of condition/criteria available for that condition format setup. General value can be {operation: 'type'}
  */
-export function formatGridRows(e, formattingConditions, getterMap, conditionalFormatMap, pageScope) {
-    parentScope = pageScope;
-
+export function formatGridRows(e, formattingConditions, getterMap, conditionalFormatMap) {
     if ( e && e.rowType == 'data' && getterMap && conditionalFormatMap && formattingConditions) {
         formattingConditions
             .filter(cf => cf.enabled == 'T' && (cf.fillColor || cf.textColor) && processFormatGroup(cf.details, e.data, getterMap, conditionalFormatMap))

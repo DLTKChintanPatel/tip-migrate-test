@@ -1,4 +1,4 @@
-// LINT_TAG D9F24EF3714CBC22FE7A9C4910BFEF891CCF00C132D86D8726521AA670221939
+// LINT_TAG C43034709112F58ADADDF9B24C6F619859271C2B3A79CF79BB90EA1F2830F054
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -66,7 +66,8 @@ class MfgPlanFindFormController extends ComponentController {
             "planningApprovalType": this.findForm.planningApprovalType,
             "rStatus":              'A',
             "businessUnit":         this.userData.businessUnit,
-            "planApprovalStatus":   this.findForm.planApprovalStatus
+            "planApprovalStatus":   this.findForm.planApprovalStatus,
+            "useCase":              this.findForm.useCase
         };
 
         this.dataService.getManufacturingPlanList(params).then(data =>{

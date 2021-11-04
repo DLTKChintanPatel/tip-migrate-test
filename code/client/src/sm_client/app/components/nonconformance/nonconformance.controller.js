@@ -1,4 +1,4 @@
-// LINT_TAG 46597A8CE0B885EB5A2BA764997D8328DBCF87698B8F2E12E43AF124402D6B8E
+// LINT_TAG 99580B52A9546C2EF17344D785ADB76BBE5E739AA5DD56996337536DA2C17699
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -60,6 +60,7 @@ class NonconformanceController extends ComponentController {
         this.ncSubscriptionModifiedRow = null;
         this.ncSubscriptionSavedRow = null;
         this.keyDataGridContainer = 'keyDataGridContainer';
+        this.forceReassignContainer = 'forceReassignContainer';
         this.keyDataGridConfig = null;
         this.keyDataGridData = [];
         this.keyDataCurrentData = [];
@@ -936,7 +937,11 @@ class NonconformanceController extends ComponentController {
         if (this.checkCurrentPage('identification')) {
             return 'NEW';
         } else if (this.checkCurrentPage('discrepancy')) {
-            return 'NEW';
+            if (this.domain.ncType.activatePre == 'T') {
+                return 'WPD';
+            } else {
+                return 'NEW';
+            }
         } else if (this.checkCurrentPage('causecorrectiveaction')) {
             return 'WCA';
         } else if (this.checkCurrentPage('disposition')) {
@@ -1025,7 +1030,7 @@ class NonconformanceController extends ComponentController {
     documentReversalClickCancel() {
     }
 
-    doReverseNc(comments) {
+    doReverseNc(comments, forceReassignLogin) {
         let documentReversalNcStatus = this.targetNcStatusForPage();
         if (documentReversalNcStatus) {
             let selectedListRow = this.domain.getSelectedListRow();
@@ -1045,10 +1050,16 @@ class NonconformanceController extends ComponentController {
                     "stepOrderSub":    this.domain.sfeOperation.woOperationStepRecord.stepOrderSub
                 };
             }
+            params.forceReassignTo = forceReassignLogin;
             this.nonconformanceservice.reverseNc(params).then(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessNc').modal('show');
+                } else if (data.loginIdList != null && data.loginIdList.length > 1) {
+                    this.reassignComments = comments;
+                    this.forceReassignGridData = data.loginIdList;
+                    this.forceReassignGridConfig = this.getForceReassignGridConfig();
+                    angular.element('#forceReassignModal').modal('show');
                 } else {
                     let params1 = {
                         "loginId":        this.userData.loginId,
@@ -1064,9 +1075,10 @@ class NonconformanceController extends ComponentController {
                             this.clearSelectedLetterAndLine();
                             this.domain.setNcData(data1.data);
                             let ncData = this.domain.getNcData();
+                            this.setHeaderInfo( this.domain.getNcData().ncRecord, this );
                             this.updateWithNcRecord(ncData.ncRecord);
                             this.domain.isNcUpdating = false;
-                            this.$state.go(this.$state.current.name, { "reverse": true }, { "reload": this.$state.current.name });
+                            this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
                             this.domain.setProcessEnabled();
                             if (this.isWorkflowManaged && this.domain.isShopFloorNc && documentReversalNcStatus == 'NEW') {
                                 this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
@@ -2839,6 +2851,7 @@ class NonconformanceController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.nctypesetupdomain.saveDataDisable = false;
                 }
             }
         }
@@ -5293,6 +5306,55 @@ class NonconformanceController extends ComponentController {
                     }
                 }
             }
+        }
+    }
+
+    getForceReassignGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.nonconformanceservice.getForceReassignGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            let dataGrid = getGridInstance( this.forceReassignContainer );
+            let keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                //this.setData( e.component.getSelectedRowsData( 0 )[0] );
+            } else {
+                //this.setData( e.component.getSelectedRowsData( 0 ) );
+            }
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick getForceReassignGridConfig', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                //this.setData( e.data );
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    forceReassignClickCancel() {
+        angular.element('#forceReassignModal').modal('hide');
+    }
+
+    forceReassignClickOk() {
+        let dataGrid = getGridInstance(this.forceReassignContainer);
+        let selectedRow = dataGrid.getSelectedRowsData(0)[0];
+        if (selectedRow && selectedRow != null && selectedRow.loginid && selectedRow.loginid != null) {
+            angular.element('#forceReassignModal').modal('hide');
+            this.doReverseNc(this.reassignComments, selectedRow.loginid);
         }
     }
 }

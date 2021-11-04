@@ -297,7 +297,10 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         this.levelList = [];
         this.inspectionLevelList = [];
         let deferred = this.$q.defer();
-        this.defaultCalibrationDetailService.getDescriptionListsData().then( data =>{
+        let params = {
+            "appliesToModule":     "GT"
+        };
+        this.defaultCalibrationDetailService.getDescriptionListsData(params).then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 angular.element( "#defaultCalibrationDetailWarningModal" ).modal( "show" );

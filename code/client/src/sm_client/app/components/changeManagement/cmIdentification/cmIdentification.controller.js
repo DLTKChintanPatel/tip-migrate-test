@@ -1,4 +1,4 @@
-// LINT_TAG 1B9AF2369B360FF8C663B9B5014EE44965B37BB6C21DE49F1B8E07AF3E4889A5
+// LINT_TAG F797BE941B0518EDE6B42D411FDB17760E94F110B91210D99BABFFC62C8D4C36
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -95,10 +95,6 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         $scope.$on(this.BROADCAST_MESSAGES.CM_RECORD_CHANGED, () => {
             this.subscribeForRecordLockNotification();
             this.initializeCmIdentificationFields();
-        });
-
-        $scope.$on(this.BROADCAST_MESSAGES.CM_TYPE_RECORD_EDITED, () => {
-            this.updateCmType(this);
         });
 
         this.initializeCmIdentificationFields();

@@ -1,4 +1,4 @@
-// LINT_TAG 352254D7D24E4102E716E8269BBB68008A6EFAF97F13DD4ABC7C2948A5C95B9A
+// LINT_TAG 95F4E811EA7C13F61BF58D0EEA3E9C4AFBDD1A72B423550999E60AF434128FAF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,22 +7,24 @@ import 'angular-sanitize';
 import uiConfigDmParentDocument from './dmTypeUiConfigDmParentDocument/dmTypeUiConfigDmParentDocument';
 import template from './dmTypeUiConfig.html!text';
 import controller from '../dmTypeState.controller';
+import languageOptions from "../../../common/languageOptions/languageOptions";
 
-let dmTypeUiConfigComponent = function(){
+let dmTypeUiConfigComponent = function() {
     return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-        scope: {},
-        bindToController: true
-	};
-}
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
+};
 
 let dmtypeuiconfig = angular.module( 'dmtypeuiconfig', [
     'ui.router',
     'ui.bootstrap',
     uiConfigDmParentDocument.name,
+    languageOptions.name,
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
@@ -34,5 +36,5 @@ let dmtypeuiconfig = angular.module( 'dmtypeuiconfig', [
                 "template": '<dmtypeuiconfig></dmtypeuiconfig>'
             } );
     } )
-    .directive( 'dmtypeuiconfig', dmTypeUiConfigComponent )
+    .directive( 'dmtypeuiconfig', dmTypeUiConfigComponent );
 export default dmtypeuiconfig;

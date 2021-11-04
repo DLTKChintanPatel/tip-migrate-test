@@ -1,4 +1,4 @@
-// LINT_TAG A95A4A4796BE23698470E1F67F32AF85B96E4B7FAB21D78B561E4BF90CBC1A25
+// LINT_TAG F1D7038CCB3CF8C12418C755B6B5E333DFCB3883A87C57AE15A13979FE848930
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1093,6 +1093,139 @@ class DashboardService {
                 }
             },
             {
+                "alignment":    'center',
+                "dataField":    'cmAssignedCount',
+                "caption":      lang.CM_ASSIGNED,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.cmAssignedCount);
+                    if (options.data.cmAssignedCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "CM"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1314,
+                                            "operationValue": "31",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    1264,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    1264,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.changemanagement.cmlist';
+                                params.menuAccessMap = 'CMfrmCmProcess1130';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+
+            {
+                "alignment":    'center',
+                "dataField":    'cmApprCount',
+                "caption":      lang.CM_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.cmApprCount);
+                    if (options.data.cmApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "CM"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1319,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    1264,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    1294,
+                                            "operationValue": "5"
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.changemanagement.cmlist';
+                                params.menuAccessMap = 'CMfrmCmProcess1130';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'cmTaskCount',
+                "caption":      lang.CM_TASKS,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.cmTaskCount);
+                    if (options.data.cmTaskCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "CM"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1316,
+                                            "operationValue": "31",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    1264,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    1264,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        },
+                                        {
+                                            "columnValue":    1320,
+                                            "operationValue": "5"
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.changemanagement.cmlist';
+                                params.menuAccessMap = 'CMfrmCmProcess1130';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
@@ -2085,6 +2218,134 @@ class DashboardService {
                 }
             },
             {
+                "alignment":    'center',
+                "dataField":    'cmAssignedCount',
+                "caption":      lang.CM_ASSIGNED,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.cmAssignedCount);
+                    if (options.data.cmAssignedCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "CM"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1314,
+                                            "operationValue": "31",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    1264,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    1264,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.changemanagement.cmlist';
+                                params.menuAccessMap = 'CMfrmCmProcess1130';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'cmApprCount',
+                "caption":      lang.CM_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.cmApprCount);
+                    if (options.data.cmApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "CM"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1319,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    1264,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    1294,
+                                            "operationValue": "5"
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.changemanagement.cmlist';
+                                params.menuAccessMap = 'CMfrmCmProcess1130';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'cmTaskCount',
+                "caption":      lang.CM_TASKS,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.cmTaskCount);
+                    if (options.data.cmTaskCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "CM"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1316,
+                                            "operationValue": "31",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    1264,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    1264,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.changemanagement.cmlist';
+                                params.menuAccessMap = 'CMfrmCmProcess1130';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
@@ -2230,7 +2491,10 @@ class DashboardService {
             'apqTaskCount',
             'rskAssignedCount',
             'rskApprCount',
-            'rskTaskCount'
+            'rskTaskCount',
+            'cmAssignedCount',
+            'cmApprCount',
+            'cmTaskCount'
         ];
         return ara;
     }

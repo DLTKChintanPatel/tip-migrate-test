@@ -1,4 +1,4 @@
-// LINT_TAG F9019CDD1E09E8EC95512AA6A7C2046A2E9B10EF27E47FC4BAB93E96B5B645DD
+// LINT_TAG A22A17CE4278C7DA52D001FD7E5BF00B0B8FF4DDF2E3287BD56EF2777A862B07
 'use strict';
 
 import $log from 'hlog';
@@ -144,6 +144,16 @@ class RskTypeController extends ComponentController {
         }
     }
 
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveChanges());
+        }
+    }
+
     saveChanges() {
         this.convertDataForServer(this.domain.currentSelectedRecord);
         this.domain.currentSelectedRecord.nextRunDate = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.nextRunDate);
@@ -210,6 +220,7 @@ class RskTypeController extends ComponentController {
     cancelChanges() {
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
         this.domain.clearFlags();
+        this.domain.localizationService.cancelChanges();
         this.scope.$broadcast("CANCEL_RSK_TYPE_CHANGES");
     }
 
@@ -553,11 +564,13 @@ class RskTypeController extends ComponentController {
         let goingToState = super.getGoingToState();
         let relationTabList = [ 'rskTypeRelApprovalGroup', 'rskTypeRelProcessReport', 'rskTypeRelPotentialAreasOfImpact', 'rskTypeRelCaType' ];
         let rskTypeTabListWithoutListAndUiConfigTab = [ 'rskTypeActivation', 'rskTypeComments', 'rskEscalation', 'rskTypeVoidRevisionReassignment' ];
+        let allowedState = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypenotifications.rsktypeescalation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (rskTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypenotifications.rsktypeescalation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.rsktype.rsktypeuiconfig') && !allowedState.includes(goingToState))) {
+            shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
     }
@@ -572,7 +585,11 @@ class RskTypeController extends ComponentController {
                 let shouldPreventStateChange = this.checkShouldPreventStateChange();
                 if (shouldPreventStateChange) {
                     event.preventDefault();
-                    this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (!this.domain.saveDataWarningModalActive) {
+                        this.domain.saveDataWarningModalActive = true;
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => this.domain.saveDataWarningModalActive = false);
+                    }
                 }
                 doLogout = false; }
                 break;
@@ -585,6 +602,27 @@ class RskTypeController extends ComponentController {
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_RSK_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
+
+        let riskImpactThresFields = [ "riskPriorityMedThres", "riskPriorityHighThres", "riskPriorityExtrThres" ];
+        let emptyRiskImpactThresField = null;
+
+        riskImpactThresFields.some(field => {
+            if (this.isNullOrEmptyString(emptyRiskImpactThresField)
+                && this.isNullOrEmptyZeroAsNotNull(params.rskType[field])) {
+                emptyRiskImpactThresField = field;
+                return true;
+            }
+            return false;
+        });
+
+        if (!this.isNullOrEmpty(emptyRiskImpactThresField)) {
+            this.messageDialogBoxService.show(this.getVariMessage("SET_NUMERIC_VALUE_FOR_RISK_IMPACT_THRESHOLD"),
+                this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+                this.doFocus(emptyRiskImpactThresField);
+            });
+            return false;
+        }
+
         if (params.rskType.scheduleAutomation == "A" && this.isNullOrEmpty(params.rskType.nextRunDate)) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SET_A_TIME_OF_DAY_TO_RUN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 if (!this.$state.current.name.includes('rsktypeactivation')) {
@@ -596,19 +634,22 @@ class RskTypeController extends ComponentController {
             });
             return false;
         }
-        return true;
-    }
 
-    doFocus(focusId) {
-        if (focusId) {
-            $('#' + focusId).focus();
-        }
+        return true;
     }
 
     prepareDataForUi(record) {
         // record.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
         this.convertDataForUi(record);
         record.nextRunDate = this.frmtDateToDate(record.nextRunDate);
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

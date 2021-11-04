@@ -1,4 +1,4 @@
-// LINT_TAG 577F77AE58A605B604D1422FBA160E93BC067FB80897CC0B08BC6B16A5D1B46B
+// LINT_TAG 1D2F6CE4AE3B807C5376F95B17B77CF2EFB0AC8CC9C585AD630A4EAD118D6495
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -15,9 +15,10 @@ import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldo
 import { getGridInstance, getToolBarConfig, initGridStateStoring, getAllSortOptions } from '../../../grid/grid.controller';
 import { openZoomMemoForm } from "../../../common/zoomMemoForm/zoomMemoForm.controller";
 import { openDataSegmentFindForm } from '../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import lodash from 'lodash';
 
 class ItemMasterPartNumber extends ItemMasterController {
-    constructor(itemMasterPartNumberService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, itemmasteruiconfigdomain, messageDialogBoxService) {
+    constructor(itemMasterPartNumberService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, itemmasteruiconfigdomain, acsecuritygroupdomain, messageDialogBoxService) {
         super('itemMasterPartNumber', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
@@ -46,7 +47,9 @@ class ItemMasterPartNumber extends ItemMasterController {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
+            this.acsecuritygroupdomain = acsecuritygroupdomain;
             this.updateUiConfigFromUiConfig();
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on('tip:logout', () => {
@@ -102,6 +105,10 @@ class ItemMasterPartNumber extends ItemMasterController {
 
         $scope.$on('SAVE_CUSTOM_ELEMENT_DATA', function (event, arg) {
             self.saveCustomElementsData(arg);
+        });
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
         });
 
         this.mslLevelArray = [ '', '1', '2', '3', '3a', '4', '5', '5a', '6' ];
@@ -175,6 +182,13 @@ class ItemMasterPartNumber extends ItemMasterController {
         }
     }
 
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "acsecuritygroupdomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+    }
+
     updateIntervalControlMapSource () {
         this.intervalControlMapSource = new DevExpress.data.DataSource({
             "store":    this.intervalControlListGridData.slice(),
@@ -189,8 +203,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true
+            "mode": 'cell'
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
@@ -1056,7 +1069,8 @@ class ItemMasterPartNumber extends ItemMasterController {
 
     /** Set element state based on NC type */
     setElementStateSyncField(element, readOnlyValue, validateValue, forceRequired) {
-        if (readOnlyValue == 'T' || (this.isScreenReadOnly && !this.syncFieldEnabled) || !this.itemMasterRecord || Object.keys(this.itemMasterRecord).length == 0) {
+        if (readOnlyValue == 'T' || (this.isScreenReadOnly && !this.syncFieldEnabled) || !this.itemMasterRecord || Object.keys(this.itemMasterRecord).length == 0
+            || (this.itemMasterRecord && this.itemMasterRecord.businessUnit && this.itemMasterRecord.businessUnit != this.userData.businessUnit)) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             this.lookUpUIElementById[element].isReadOnly = false;
@@ -2614,6 +2628,23 @@ class ItemMasterPartNumber extends ItemMasterController {
         },
         ];
         // this.setDefaultWidths();
+
+        if (this.isFromUIConfig && this.acsecuritygroupdomain) {
+            [ ...this.generalView,
+                ...this.durationView,
+                ...this.temperatureControlView,
+                ...this.revisionView,
+                ...this.traceView,
+                ...this.extraView,
+                ...this.fleetManagementView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "acsecuritygroupdomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     // setDefaultWidths () {
@@ -2806,7 +2837,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord || (this.isFromUIConfig && this.itemmasteruiconfigdomain.uiConfigEdited)) {
+                if (this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord || (this.isFromUIConfig && (this.itemmasteruiconfigdomain.uiConfigEdited || this.acsecuritygroupdomain.isLanguageEdited()))) {
                     event.preventDefault();
                     this.messageDialogBoxService.show(this.vari[0].SAVE_DATA_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (!this.isFromUIConfig) {

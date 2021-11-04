@@ -1,4 +1,4 @@
-// LINT_TAG A533AC0EA967F477400FD830FC8C41DE6FBE7E6A295F34546DD6AFFDF52389E0
+// LINT_TAG 3B067E9D7FE806C64FD98302E4350A5850DB2357A8EE294A44B356450227FFFE
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -62,7 +62,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         } else {
             self.domain.screenIsViewOnly = false;
         }
-        
+
         self.forceNavigateToRouteTab = false;
         $scope.$on('ROUTING_CREATE', function(event, arg) {
             self.forceNavigateToRouteTab = true;
@@ -866,6 +866,7 @@ class mdRoutingOpStepController extends mdRoutingController {
             {
                 "alignment":     'center',
                 "dataField":     'stepOrder',
+                "dataType":      'number',
                 "caption":       lang.STEP_ORDER,
                 "allowEditing":  !this.domain.isRouteReadOnly,
                 "editorOptions": {
@@ -882,6 +883,7 @@ class mdRoutingOpStepController extends mdRoutingController {
             {
                 "alignment":     'center',
                 "dataField":     'stepOrderSub',
+                "dataType":      'number',
                 "caption":       lang.SUB_STEP_ORDER,
                 "allowEditing":  !this.domain.isRouteReadOnly,
                 "editorOptions": {

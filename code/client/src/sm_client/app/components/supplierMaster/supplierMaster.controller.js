@@ -1,4 +1,4 @@
-// LINT_TAG FC68495972A7130621EA611BEA40D20CFA3BBE04C41EFB5F20E350BFA9CD373A
+// LINT_TAG 38BDEBB0ED27C97B6E57F71ACFD9B3634CB7CF99A58CD6BCCF14BD93DE35F61C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -434,6 +434,25 @@ class SupplierMasterController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    switch (this.name) {
+                        case "smGeneral":
+                            this.updateSMGeneral(this);
+                            break;
+                        case "smAddress":
+                            this.updateSMAddress(this);
+                            break;
+                        case "smReportSetup":
+                            this.updateSMReportSetup(this);
+                            break;
+                        case "smSurveyResults":
+                            this.updateSMSurveyResults(this);
+                            break;
+                        case "smCurrentRating":
+                            this.updateSMCurrentRating(this);
+                            break;
+                        default:
+                            break;
+                    }
                 }
             }
         }

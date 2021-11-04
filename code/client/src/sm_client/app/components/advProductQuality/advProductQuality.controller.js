@@ -1,4 +1,4 @@
-// LINT_TAG BD77F6BB15045FC7B6FAA9C55333477C6523B247F10AA2675AE9B36515275D26
+// LINT_TAG AFB0F096F0BAF53D377A8B3636C199017296C7B2CEFBDBDF8EDEA7BDA61778C6
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -628,6 +628,7 @@ class AdvProductQualityController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.updateApqType(this);
                 }
             }
         }

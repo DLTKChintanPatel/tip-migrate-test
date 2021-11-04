@@ -1,4 +1,4 @@
-// LINT_TAG ACA63D72FE3D84FF22391CE4BFBBC1914F3F868E28AF1461A11F1EE138AEEE55
+// LINT_TAG E1ADB8013FEDB9956F966575575D95BD292F39868FAD23985C1907F0D1A129FE
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -127,9 +127,6 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         gridConfig.columns = this.exportLicensePartNumberRelService.getUpperPartExportRelListColumn( this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.paging = {
             "enabled": false
         };
@@ -648,9 +645,6 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         gridConfig.columns = this.exportLicensePartNumberRelService.getLowerPartExportRelListColumn( this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.paging = {
             "enabled": false
         };

@@ -1,4 +1,4 @@
-// LINT_TAG 485B915D9763CBE5F6989057A0D3E73AC8E12721BD8D151E4C88FD4779800380
+// LINT_TAG 60D8CDD49A21FE38E229902469762A532F700A46D5AD64DC96FC9EB9994B444D
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -82,8 +82,6 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
     loadData () {
         if (this.domain.accessType != 'E' || !this.domain.currentSelectedCommodityRecord) {
             this.screenIsViewOnly = true;
-        } else {
-            this.screenIsViewOnly = (this.userData.businessUnit != this.domain.currentSelectedCommodityRecord.businessUnit);
         }
 
         this.gridCanEdit = !this.screenIsViewOnly;
@@ -97,7 +95,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         if ( this.domain.currentSelectedCommodityRecord ) {
             let params = {
                 "commRefNum":   this.domain.currentSelectedCommodityRecord.commRefNum,
-                "businessUnit": this.domain.currentSelectedCommodityRecord.businessUnit,
+                "businessUnit": this.userData.businessUnit,
             };
             this.commodityToCommonCriteriaService.getIpCommodityToCommonCriteriaList( params ).then( data =>{
                 if ( data.message ) {

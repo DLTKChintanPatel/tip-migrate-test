@@ -1,4 +1,4 @@
-// LINT_TAG AE99C11582B3AEEEAC472E080D7F5E4AA61D3D7B58DF5B2624C128A226F75329
+// LINT_TAG CEA3F0E2A7506589B5AD14451D041D6C5BD1F3781B86B603AE591CE78DD94B44
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -393,6 +393,7 @@ class ReassigneeFindFormController {
         } else if (fromModuleScreen == "RSK" && thisScope.parentType.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
                 this.showReassignCommentRequired = true;
+                this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
             }
@@ -710,6 +711,8 @@ class ReassigneeFindFormController {
                         parentScope.createFmeApprovalGroup(this.newWhoResp);
                     } else if (fromModuleScreen == "CM_APPROVAL") {
                         parentScope.createCmApprovalGroup(this.newWhoResp);
+                    } else if (fromModuleScreen == "RSK_APPROVAL") {
+                        parentScope.createRskApprovalGroup(this.newWhoResp);
                     }
                 } else if (fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == 'ESC_LIMIT_EXC_CONTACT' || fromModuleScreen == "LOGIN_ID" || fromModuleScreen == "DM_TYPE_APPR" || fromModuleScreen == "PLANNING_APPROVAL_TYPE" || fromModuleScreen == "DM_RELEASE") {
                     angular.element('#findAssigneeModel').modal('hide');

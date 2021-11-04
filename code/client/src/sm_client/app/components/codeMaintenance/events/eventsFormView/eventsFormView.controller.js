@@ -1,4 +1,4 @@
-// LINT_TAG 648AB4E1C2C012C67CE5E2C923BEDD47B531BDAF7FD0685A3556FF739A34DD8A
+// LINT_TAG 6E089794ECBD6B90818A7A4D0962D9FB147D71FB756AE294806ED4FE647657DB
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -37,7 +37,12 @@ class EventsFormViewController extends EventsController {
         });
         $scope.$on('SAVE_DATA', (event, arg) => {
             if (this.record.eventType && this.record.eventType != "") {
-                this.saveData(this.record);
+                this.saveData(this.record).then(success => {
+                    if (success) {
+                        this.record = angular.copy(this.domain.currentSelectedRecord);
+                        this.manageAccess(this.record);
+                    }
+                });
             } else {
                 this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.timeout(() => {
@@ -66,6 +71,14 @@ class EventsFormViewController extends EventsController {
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
+        });
+
+        $('#auditTrail').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
+        $('#auditTrail').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#auditTrail').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
         });
     }
 

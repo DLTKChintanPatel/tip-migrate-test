@@ -1,4 +1,4 @@
-// LINT_TAG D04B5CB5AFFFC19BB3948203740CC933717A98BB87C750D083FB6BD345B7DC1F
+// LINT_TAG 133EBF68B25D03A643E8ECDC7FDD80DA86ED8FE8E3F5C0333085A8509FA0E1C1
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -64,7 +64,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
             if (data.message) {
                 this.currentDate = new Date();
             } else {
-                this.currentDate = moment(data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
+                this.currentDate = moment(data.data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
             }
         });
     }
@@ -83,7 +83,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
         getterMap[conditionalFormatMap.remainingCoolerMinutes.columnValue] = (data) => data.remainingCoolerMinutes;
         getterMap[conditionalFormatMap.coolerExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.coolerExpirationDate);
 
-        formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap, this);
+        formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap);
     }
 
     processFormatGroup(group, data) {
@@ -228,7 +228,9 @@ class ViewAllocationsListController extends ViewAllocationsController {
             }
         };
         gridConfig.onRowPrepared = (e) => {
-            self.formatRows(e);
+            if (e.rowType == "data" && !e.data.dateCured) {
+                self.formatRows(e);
+            }
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

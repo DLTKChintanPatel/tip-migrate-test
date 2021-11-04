@@ -1,9 +1,9 @@
-// LINT_TAG 4EA58830EBFD12FCBE9416746D4280F11CD5F2B6CD21D59C0F528F219E973887
+// LINT_TAG 25B58BD6CE35958093CE958D8355547082A0BEFF5EC0F8C385545304421DBA5E
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, updateGridColumns } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
@@ -17,6 +17,7 @@ import { openProgramFindForm } from '../../common/programFindForm/programFindFor
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import lodash from 'lodash';
 
 class ChProductComplaintController extends ComplaintHandlingController {
     constructor ( chProductComplaintService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain, messageDialogBoxService, notificationService) {
@@ -75,6 +76,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
+            this.setLanguageFromUiConfiguration();
         }
         this.creatingCH = false;
         this.caChanged = new Set();
@@ -174,9 +176,21 @@ class ChProductComplaintController extends ComplaintHandlingController {
             self.vari = self.dataService.returnLanguage();
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         });
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
         if ( self.vari ) {
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         }
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+
+        updateGridColumns(this.serialAssignGridContainer, this.chProductComplaintService.getSerialAssignGridColumns(this.vari[0]), this.timeout);
     }
 
     loadData ( self ) {
@@ -360,7 +374,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 }
             }
         };
-        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
             this.sortableOptionsCHDrawer = {
                 "disabled": true
             };
@@ -1254,6 +1268,28 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
         ];
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
+            this.disableValidationIcons(this.generalView);
+            this.disableValidationIcons(this.productInfoView);
+            this.disableValidationIcons(this.productCommentView);
+            this.disableValidationIcons(this.problemDescriptionView);
+            this.disableValidationIcons(this.complaintView);
+        }
+
+        if (this.isFromChUIConfig && this.chTypeDomain) {
+            [ ...this.generalView,
+                ...this.productInfoView,
+                ...this.productCommentView,
+                ...this.problemDescriptionView,
+                ...this.complaintView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "chTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     handleChProductComplaintPartNumberBarcode () {
@@ -1467,31 +1503,32 @@ class ChProductComplaintController extends ComplaintHandlingController {
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType( scope ) {
         let self = scope;
-        self.chType.forceLotQty = self.lookUpUIElementById.lineQty.forceRequired ? 'T' : 'F';
-        self.chType.reqDeviceType = self.lookUpUIElementById.deviceType.forceRequired ? 'T' : 'F';
-        self.chType.reqModelNumber = self.lookUpUIElementById.productModelNum.forceRequired ? 'T' : 'F';
-        self.chType.reqLotCode = self.lookUpUIElementById.lotNumber.forceRequired ? 'T' : 'F';
-        self.chType.reqRmaNumber = self.lookUpUIElementById.returnAuthNumber.forceRequired ? 'T' : 'F';
-        self.chType.reqCustQarNumber = self.lookUpUIElementById.customerQarNumber.forceRequired ? 'T' : 'F';
-        self.chType.reqValue = self.lookUpUIElementById.value.forceRequired ? 'T' : 'F';
-        self.chType.reqEventDescription = self.lookUpUIElementById.eventProblemDescription.forceRequired ? 'P' : 'M';
-        self.chType.locationValidate = self.lookUpUIElementById.locateCode.validationType;
-        self.chType.contractValidate = self.lookUpUIElementById.contract.validationType;
-        self.chType.projectValidate = self.lookUpUIElementById.project.validationType;
-        self.chType.woValidate = self.lookUpUIElementById.workOrder.validationType;
-        self.chType.pnValidate = self.lookUpUIElementById.partNumber.validationType;
-        self.chType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
-        self.chType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
-        self.chType.manSiteValidate = self.lookUpUIElementById.manufactureSite.validationType;
-        self.chType.programValidate = self.lookUpUIElementById.programCode.validationType;
+        if (self.chTypeDomain && !self.chTypeDomain.isScreenReadOnly) {
+            self.chType.forceLotQty = self.lookUpUIElementById.lineQty.forceRequired ? 'T' : 'F';
+            self.chType.reqDeviceType = self.lookUpUIElementById.deviceType.forceRequired ? 'T' : 'F';
+            self.chType.reqModelNumber = self.lookUpUIElementById.productModelNum.forceRequired ? 'T' : 'F';
+            self.chType.reqLotCode = self.lookUpUIElementById.lotNumber.forceRequired ? 'T' : 'F';
+            self.chType.reqRmaNumber = self.lookUpUIElementById.returnAuthNumber.forceRequired ? 'T' : 'F';
+            self.chType.reqCustQarNumber = self.lookUpUIElementById.customerQarNumber.forceRequired ? 'T' : 'F';
+            self.chType.reqValue = self.lookUpUIElementById.value.forceRequired ? 'T' : 'F';
+            self.chType.reqEventDescription = self.lookUpUIElementById.eventProblemDescription.forceRequired ? 'P' : 'M';
+            self.chType.locationValidate = self.lookUpUIElementById.locateCode.validationType;
+            self.chType.contractValidate = self.lookUpUIElementById.contract.validationType;
+            self.chType.projectValidate = self.lookUpUIElementById.project.validationType;
+            self.chType.woValidate = self.lookUpUIElementById.workOrder.validationType;
+            self.chType.pnValidate = self.lookUpUIElementById.partNumber.validationType;
+            self.chType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
+            self.chType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
+            self.chType.manSiteValidate = self.lookUpUIElementById.manufactureSite.validationType;
+            self.chType.programValidate = self.lookUpUIElementById.programCode.validationType;
 
-        self.chType.complaintValidate = self.lookUpUIElementById.complaintCode.validationType;
-        self.chType.environmentCodeValidate = self.lookUpUIElementById.environment.validationType;
-        self.chType.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
-        self.chType.productSubGroupValidate = self.lookUpUIElementById.productSubGroup.validationType;
+            self.chType.complaintValidate = self.lookUpUIElementById.complaintCode.validationType;
+            self.chType.environmentCodeValidate = self.lookUpUIElementById.environment.validationType;
+            self.chType.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
+            self.chType.productSubGroupValidate = self.lookUpUIElementById.productSubGroup.validationType;
 
-        self.chTypeDomain.recordEdited = true;
-
+            self.chTypeDomain.recordEdited = true;
+        }
         // self.chType.forceDefectQty = self.lookUpUIElementById.defectQty.forceRequired? "T" : "F";
         // self.chType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
         // self.chType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked? "T" : "F";
@@ -2448,7 +2485,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     objectIsEmpty ( obj ) {
-        return Object.keys( obj ).length <= 0;
+        return ( !obj || Object.keys( obj ).length <= 0 );
     }
 
     updateViews () {

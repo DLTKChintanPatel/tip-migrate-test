@@ -293,7 +293,11 @@ class WorkOrderController extends MasterDataController {
     }
 
     checkViewOnlyState() {
-        this.viewOnlyState = this.domain.screenIsViewOnly || (this.workOrderData && this.workOrderData.businessUnit != this.userData.businessUnit);
+        this.viewOnlyState = this.domain.screenIsViewOnly || (
+            this.workOrderData && 
+            this.workOrderData.businessUnit && 
+            this.workOrderData.businessUnit != this.userData.businessUnit);
+
         if (!this.domain.active && !this.domain.newRecord) {
             this.viewOnlyState = true;
         }

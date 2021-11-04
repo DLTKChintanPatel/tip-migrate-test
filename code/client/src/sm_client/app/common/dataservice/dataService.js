@@ -1,4 +1,4 @@
-// LINT_TAG EE2B0FCA6C3FDB2ADDD0333B89F31F7A6B0E7A0A4329C0BDE408F0AAFB0105A0
+// LINT_TAG 82EB445CFCC52902A12133D5542614589D6BE7F5E0C97A5CB2E413DF8478D8DD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -299,6 +299,17 @@ class DataService {
 
     returnLanguage() {
         return this.languageObject;
+    }
+
+    updateLanguage(changes) {
+        let langProperties = this.languageObject[0];
+        if (changes && langProperties) {
+            changes.forEach(({ key, label }) => {
+                if (key && label) {
+                    langProperties[key] = label;
+                }
+            });
+        }
     }
 
     testConversion(params) {
@@ -1891,8 +1902,8 @@ class DataService {
         return this.doPut('ipMaintenance/saveIpCommonCriteria', params);
     }
 
-    getDescriptionListsData() {
-        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo');
+    getDescriptionListsData(params) {
+        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo', params);
     }
 
     createMultipleIpCriteriaFromCopyWiz(params) {
@@ -5515,6 +5526,18 @@ class DataService {
         return this.doPut('cm/updateSaveFailureMode', params);
     }
 
+    createLogEvent (params) {
+        return this.doPut('cm/createLogEvent', params);
+    }
+
+    getLogEventSummaryList (params) {
+        return this.doPut('cm/getLogEventSummaryList', params);
+    }
+
+    getLogEventList (params) {
+        return this.doPut('cm/getLogEventList', params);
+    }
+
     getEvent (params) {
         return this.doPut('cm/getEvent', params);
     }
@@ -5525,6 +5548,10 @@ class DataService {
 
     getEventAudit (params) {
         return this.doPut('cm/getEventAudit', params);
+    }
+
+    getEventAuditAtRevision (params) {
+        return this.doPut('cm/getEventAuditAtRevision', params);
     }
 
     saveUpdateEvent (params) {
@@ -8902,6 +8929,10 @@ class DataService {
         return this.doPut("interface/processAgent", params, true);
     }
 
+    forStopBackgroundProcessdAgent(params) {
+        return this.doPut("interface/forceStopAgent", params, true);
+    }
+
     runOnceAgentBackgroundProcessSendEmail(params) {
         return this.doPut("interface/processAgent", params);
     }
@@ -10875,6 +10906,70 @@ class DataService {
 
     reverseCmRecord(params) {
         return this.doPut('cm/reverseCmRecord', params);
+    }
+
+    getLanguagePropertiesOnly(params) {
+        return this.doPut('getLanguagePropertiesOnly', params);
+    }
+
+    saveCustomLanguageProperties(params) {
+        return this.doPut('saveCustomLanguageProperties', params);
+    }
+
+    getCmTypeToRptTypeRelList(params) {
+        return this.doPut('cm/getCmTypeToRptTypeRelList', params);
+    }
+
+    getCmTypesForReport(params) {
+        return this.doPut('cm/getCmTypesForReport', params);
+    }
+
+    getCmChangeInfoForReport(params) {
+        return this.doPut('cm/getChangeInfoForReport', params);
+    }
+
+    saveRskApprovalList(params) {
+        return this.doPut("rsk/saveRskApprovalList", params);
+    }
+
+    updateRskApprovalCommentsAndAttach(params) {
+        return this.doPut('rsk/updateRskApprovalCommentsAndAttach', params);
+    }
+
+    reverseRskRecord(params) {
+        return this.doPut('rsk/reverseRskRecord', params);
+    }
+
+    saveRskEscalationData(params) {
+        return this.doPut('rsk/saveRskEscalationData', params);
+    }
+
+    getConsumableItemList(params) {
+        return this.doPut('gt/getConsumableItemList', params);
+    }
+
+    saveOrUpdateConsumableItem(params) {
+        return this.doPut('gt/saveOrUpdateConsumableItem', params);
+    }
+
+    getConsumableInventoryList(params) {
+        return this.doPut('gt/getConsumableInventoryList', params);
+    }
+
+    saveOrUpdateConsumableInventory(params) {
+        return this.doPut('gt/saveOrUpdateConsumableInventory', params);
+    }
+
+    getViewConsumableTransactionsList(params) {
+        return this.doPut('gt/getViewConsumableTransactionsList', params);
+    }
+
+    checkOutConsumableTransaction(params) {
+        return this.doPut('gt/checkOutConsumableTransaction', params);
+    }
+
+    checkInConsumableTransaction(params) {
+        return this.doPut('gt/checkInConsumableTransaction', params);
     }
 
     static factory($q, $http, restService) {

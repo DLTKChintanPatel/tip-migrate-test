@@ -1,5 +1,5 @@
 
-// LINT_TAG 9BA4D3812B5488A9094425B0FD07D9F296701CB9B934B5BF62BDFBF7B46C6228
+// LINT_TAG 3FFCFDD14AA7212376DAC81B923FC14A2F272B05FBFB58D1D0D73FCDB2350F10
 'use strict';
 import ComponentController from '../../components.controller';
 import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
@@ -156,8 +156,6 @@ class ImSetupController extends ComponentController {
             this.startNewSetup();
         } else {
             this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
-            this.domain.currentSelectedRecord.commentsMtsn = 0;
-            this.domain.currentSelectedRecord.commentsAttachmentGrp = 0;
             this.domain.currentSelectedRecord.revision = maxRevision + 1;
             this.startNewSetup();
         }
@@ -172,6 +170,8 @@ class ImSetupController extends ComponentController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.currentSelectedRecord = this.domain.lastSelectedRecord;
             this.domain.recordEdited = false;
+            this.domain.actualCommentsText = "";
+            this.commentsTextUpdated = false;
             this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
         });
     }
@@ -247,9 +247,12 @@ class ImSetupController extends ComponentController {
                             "reqToolNum":                    this.domain.currentSelectedRecord.reqToolNum == true ? 'T' : 'F',
                             "allowShelfLifeExpirationEntry": this.domain.currentSelectedRecord.allowShelfLifeExpirationEntry == true ? 'T' : 'F',
                             "matlAllocProjectValidate":      this.domain.currentSelectedRecord.matlAllocProjectValidate == true ? 'T' : 'F',
-                        },
-                        "commentText": this.domain.currentSelectedRecord.commentText
+                        }
                     };
+                    if (this.domain.commentsTextUpdated && this.domain.actualCommentsText != this.domain.currentSelectedRecord.commentText) {
+                        params.commentText = this.domain.currentSelectedRecord.commentText;
+                        params.commentsChanged = true;
+                    }
                     this.imSetupService.saveImSetup(params).then(data => {
                         if (data.message) {
                             this.showWarningMessage(data.message);
@@ -263,6 +266,7 @@ class ImSetupController extends ComponentController {
                             this.domain.revisionHistoryData.unshift(data.imSetup);
                             this.domain.currentSelectedRecord = data.imSetup;
                             this.domain.recordEdited = false;
+                            this.domain.commentsTextUpdated = false;
                             this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
                         }
                     });

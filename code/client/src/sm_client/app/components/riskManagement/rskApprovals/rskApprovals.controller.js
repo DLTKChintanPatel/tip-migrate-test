@@ -1,4 +1,4 @@
-// LINT_TAG 91EB8591DC99DC7458240BF0F5FBEB6ADD0039E44EB58D3A2873E279DC535B6A
+// LINT_TAG 4B706CF5D9FFA0207117342F291906B390CE41B670CD4724CAC3FCB9E055BCE0
 'use strict';
 
 import $log from 'hlog';
@@ -184,14 +184,6 @@ class RskApprovalsController extends RiskManagementController {
         this.unlockRsk(this.rskRecord.rsksn);
     }
 
-    getAsmntOrder() {
-        let order = 0;
-        this.rskApprovalsGridData.forEach(item => {
-            order = Math.max(order, item.asmntOrder);
-        });
-        return order ? ++order : order;
-    }
-
     createRskApprovalGroup(newApprovalGroupOrLoginId) {
         angular.element('#findAssigneeModel').modal('hide');
         let params = {
@@ -200,7 +192,7 @@ class RskApprovalsController extends RiskManagementController {
                 "rsksn":        this.rskRecord.rsksn,
                 "businessUnit": this.userData.businessUnit,
                 "presp":        newApprovalGroupOrLoginId,
-                "asmntOrder":   this.getAsmntOrder()
+                "asmntOrder":   1
             },
             "businessUnit": this.userData.businessUnit
         };
@@ -209,6 +201,7 @@ class RskApprovalsController extends RiskManagementController {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.rskApprovalsGridData = data.rskApprList;
+                this.selectNextApprovalRecord(newApprovalGroupOrLoginId);
             }
             this.unlockRsk(this.rskRecord.rsksn);
         });
@@ -336,6 +329,7 @@ class RskApprovalsController extends RiskManagementController {
                         this.processToNextStatus();
                     } else {
                         this.unlockRsk(this.rskRecord.rsksn);
+                        this.selectNextApprovalRecord(reassignTo);
                     }
                 }
             });
@@ -391,6 +385,7 @@ class RskApprovalsController extends RiskManagementController {
                         this.processToNextStatus();
                     } else {
                         this.unlockRsk(this.rskRecord.rsksn);
+                        this.selectNextApprovalRecord(reassignTo);
                     }
                 }
             });
@@ -518,13 +513,21 @@ class RskApprovalsController extends RiskManagementController {
             "rskApprList":  this.rskApprovalsGridData,
             "businessUnit": this.userData.businessUnit
         };
-        this.rskApprovalsService.saveApprovalList(params).then(data => {
+        this.rskApprovalsService.saveRskApprovalList(params).then(data => {
             if (data.messsage) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.rskApprovalsGridData = data.rskApprList;
             }
         });
+    }
+
+    selectNextApprovalRecord(reassignTo) {
+        let approvalRecord = this.rskApprovalsGridData.find(record => record.presp == reassignTo && !record.datetimeAppr);
+        let dataGrid = getGridInstance(this.rskApprovalsGridContainer);
+        if (approvalRecord && dataGrid) {
+            dataGrid.selectRows(approvalRecord, false);
+        }
     }
 }
 

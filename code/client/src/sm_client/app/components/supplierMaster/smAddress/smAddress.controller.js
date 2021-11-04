@@ -1,4 +1,4 @@
-// LINT_TAG A35318C429C8A35AD4B639249608EE521E10FC78EB30FA4ED42EBD69CED82771
+// LINT_TAG E9382C8C23DFB1515B421ED7473CA86ACB4617DF73511346B4F1DF707F476EF7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -24,6 +24,7 @@ class SmAddressController extends SupplierMasterController {
             this.domain.setSupplierReadOnly(true);
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.setLanguageFromUiConfiguration();
         }
         if (!this.domain.accessMap.tsAddress7) {
             // should never get here as this tab should have been hidden
@@ -35,7 +36,7 @@ class SmAddressController extends SupplierMasterController {
         } else {
             this.userCanEdit = false;
         }
-        this.isSmAddressViewOnly = (!this.userCanEdit || this.isFromSupplierCategoryUIConfig);  //(this.domain.getSupplierReadOnly() || !this.userCanEdit)
+        this.isSmAddressViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || this.isFromSupplierCategoryUIConfig );  //(this.domain.getSupplierReadOnly() || !this.userCanEdit)
         this.activate();
         this.loadUILayout();
         this.addressList = [];
@@ -68,14 +69,15 @@ class SmAddressController extends SupplierMasterController {
                 self.setScreenViewOnly();
             } else {
                 self.domain.setSupplierReadOnly(false);
-                self.isSmGeneralViewOnly = !self.userCanEdit;
-                if ( self.isSmGeneralViewOnly ) {
+                self.isSmAddressViewOnly = !self.userCanEdit;
+                if ( self.isSmAddressViewOnly ) {
                     self.setScreenViewOnly();
                 }
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, { "reload": self.stateName });
                 }
             }
+            self.gotoAddress();
         });
 
         $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
@@ -96,20 +98,20 @@ class SmAddressController extends SupplierMasterController {
                 self.smRecord.isSmCreating = "F";
                 self.assignViewDataSources(self.criticalView, self.adminDrawerView);
             }
-
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
             } else {
                 self.domain.setSupplierReadOnly(false);
-                self.isSmGeneralViewOnly = !self.userCanEdit;
-                if ( self.isSmGeneralViewOnly ) {
+                self.isSmAddressViewOnly = !self.userCanEdit;
+                if ( self.isSmAddressViewOnly ) {
                     self.setScreenViewOnly();
                 }
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, { "reload": self.stateName });
                 }
             }
+            self.gotoAddress();
         });
 
         $scope.$on('SR_RECORD_SAVE', function () {
@@ -140,9 +142,20 @@ class SmAddressController extends SupplierMasterController {
             this.loadUILayout();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.loginIdFindFromData = '';
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("SMAddressParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate() {
@@ -692,6 +705,16 @@ class SmAddressController extends SupplierMasterController {
             },
 
         ];
+        if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
+            [ ...this.criticalView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "supplierCategoryDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
         this.viewlooker = this.criticalView;
     }
 

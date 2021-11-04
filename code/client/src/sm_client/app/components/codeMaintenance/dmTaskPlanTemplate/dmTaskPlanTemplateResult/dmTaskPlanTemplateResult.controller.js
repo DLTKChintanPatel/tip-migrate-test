@@ -1,4 +1,4 @@
-// LINT_TAG 6885A802063AFEA2ED8BDCC0C2961E7D390412A02419A3200F771998CC0B9676
+// LINT_TAG B3BFA237B46AB04E8B93DD1168882C0D46794DCD8E53CA2DEAF5079FD7CF88D6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -370,9 +370,11 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 row.cancel = true;
             } else if (row.data.businessUnit != this.userData.businessUnit) {
                 row.cancel = true;
-            } else if (row.rowType == 'data' && row.column.dataField == 'assignTo') {
-                row.component.columnOption("assignTo", "allowEditing", row.data.header == 'F');
             } else {
+                if (row.rowType == 'data' && row.column.dataField == 'assignTo') {
+                    row.component.columnOption("assignTo", "allowEditing",
+                        (row.data.header == 'F' || self.domain.fromModule == "CM"));
+                }
                 this.domain.currentSelectedRelation = row.data;
                 this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] ? this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] : [];
                 this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN].forEach(relation => {
@@ -471,6 +473,13 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                         } else {
                             container.append(`${""} `);
                         }
+
+                        if (options.data.header == "F" || self.domain.fromModule == "CM") {
+                            container.removeClass('readonly');
+                        } else {
+                            container.addClass('readonly');
+                        }
+
                         if (options.data.businessUnit == self.userData.businessUnit
                             && (!self.objectIsEmpty(self.domain.currentSelectedRelation)
                                 && !self.objectIsEmpty(self.domain.currentSelectedRecord)
@@ -578,7 +587,8 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     }
 
     openPersonApprovalGroupModal(rowIndex) {
-        if (this.domain.recordEdited || this.domain.currentRelationGridResults[rowIndex].header == 'T') {
+        if (this.domain.recordEdited || (this.domain.fromModule != "CM"
+            && this.domain.currentRelationGridResults[rowIndex].header == 'T')) {
             return;
         }
         if (!this.domain.relationRecordEdited || this.domain.currentSelectedRelation == this.domain.currentRelationGridResults[rowIndex]) {

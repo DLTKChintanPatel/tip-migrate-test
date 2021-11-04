@@ -1,4 +1,4 @@
-// LINT_TAG C519F7440BB8C7F2910A13646028DC4662002A486DDE618E73495A1F7BC5E92A
+// LINT_TAG 4C26A9284E54E043465A40B5BD7AF6AE40E9759C831EAC94C942DE3DB9DD6B7E
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -16,7 +16,8 @@ class ExportLicenseGridViewController extends ExportLicenseController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.exportLicenseService = exportlicenseservice;
         this.domain = exportlicensedomain;
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.EXPORT_LICENSE_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.EXPORT_LICENSE_LIST_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs();
 
         this.exportLicenseListGridData = [];
@@ -103,6 +104,10 @@ class ExportLicenseGridViewController extends ExportLicenseController {
                     self.updateGridRow();
                 }
             }
+        };
+        gridConfig.stateStoring = initGridStateStoring( self, self.gridListContainer, self.gridListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
         };
         return gridConfig;
     }

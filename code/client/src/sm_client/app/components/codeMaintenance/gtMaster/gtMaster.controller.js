@@ -1,4 +1,4 @@
-// LINT_TAG 61999EC1B45F08AC2C8E8338CCBC6325B99EE6E932293FA4A285C9E6F76272EE
+// LINT_TAG D99B6155234711E0B5570EC9996EB1C4F05945F24FAC504FCD869262A6DBACE6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1302,6 +1302,7 @@ class GTMasterController extends CodeMaintenanceController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.updateGtType(this);
                 }
             }
         }

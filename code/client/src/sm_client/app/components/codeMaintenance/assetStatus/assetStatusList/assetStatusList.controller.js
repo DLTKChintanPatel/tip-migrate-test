@@ -1,4 +1,4 @@
-// LINT_TAG AB39BD0335B1C65FAEEADF0F7E7B1FDE31270DF88206F0212882B8468C653587
+// LINT_TAG 2ED28F628C9F1A0395E4CBF1A9F0803696C2740FC99025703F77B293A1B235BE
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller';
@@ -114,7 +114,7 @@ class AssetStatusListController extends AssetStatusController {
             {
                 "alignment": 'center',
                 "dataField": 'gtStatusCode',
-                "caption":   lang.ASSET_STATUS
+                "caption":   lang.TOOLCONSUMABLE_STATUS
             },
             {
                 "alignment": 'center',
