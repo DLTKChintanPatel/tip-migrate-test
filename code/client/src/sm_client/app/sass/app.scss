@@ -5123,3 +5123,42 @@ a.title, a > span.title {
   overflow-y: auto;
   overflow-x: hidden;
 }
+
+.tipui-has-feedback {
+    .form-control-feedback {
+        top: unset;
+        transform: translateY(-35px)
+    }
+}
+
+.tipui-editable-label {
+  height: 20px;
+  padding-top:0;
+  padding-bottom: 0;
+  padding-left: 10px;
+  padding-right: 10px; }
+
+.tip-auto-growable-textbox {
+  display: inline-block;
+  overflow:hidden;
+  resize: none;
+  font-weight: bold;
+}
+
+.tipui-checkbox-label {
+  display: inline-block;
+  vertical-align: top;
+  max-width: calc(100% - 33px - 4px); /* 33px is for checkbox and 4px is for spaces*/
+}
+
+.tipui-checkbox-label-required {
+  max-width: calc(100% - 33px - 4px - 14px); /* 33px is for checkbox and 4px is for spaces and 14px for asterisk(*) */
+}
+
+.tipui-label {
+  word-wrap: break-word;
+}
+
+.input-white-bk {
+  background: white !important;
+}

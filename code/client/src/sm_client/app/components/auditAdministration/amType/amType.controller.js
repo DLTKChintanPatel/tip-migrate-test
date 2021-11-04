@@ -1,4 +1,4 @@
-// LINT_TAG 368E9CEAF268AEC9DF35E77D0B734522C140F0B7C0704992D132E7AF3F2BC87
+// LINT_TAG AAF9040E5D41ADA1310510ED990D681F8D4394F9C7CA7F1A7D148CCC213BC832
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -89,6 +89,16 @@ class AmTypeController extends ComponentController {
         if (this.domain.amTypeGridResults && this.domain.amTypeGridResults.length > 1) {
             this.domain.currentRecordIndex = this.domain.amTypeGridResults.length - 1;
             this.setRecord(this.domain.amTypeGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.updateSaveAmTypeRecord());
         }
     }
 
@@ -213,6 +223,7 @@ class AmTypeController extends ComponentController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.clearFlags();
             this.domain.amTypeGridData = angular.copy(this.domain.amTypeGridOriginalData);
+            this.domain.localizationService.cancelChanges();
             this.setRecord(this.domain.amTypeGridData[this.domain.currentRecordIndex]);
         });
     }
@@ -347,12 +358,15 @@ class AmTypeController extends ComponentController {
                 super.cleanup();
                 const goingToState = super.getGoingToState();
                 $log.info( "goingtostate=", goingToState );
-                const shouldPreventStateChange =  this.domain.recordEdited &&
+                const shouldPreventStateChange =  (this.domain.recordEdited || this.isLanguageEdited()) &&
                     (!goingToState.startsWith('app.amtype') || goingToState === 'app.amtype.amtypelist');
                 if ( shouldPreventStateChange ) {
                     event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element('#amTypeWarningModal').modal( 'show' );
+                    if (!this.domain.saveDataWarningModalActive) {
+                        this.domain.saveDataWarningModalActive = true;
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => this.domain.saveDataWarningModalActive = false);
+                }
                 }
                 doLogout = false;
 
@@ -369,6 +383,14 @@ class AmTypeController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+}
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

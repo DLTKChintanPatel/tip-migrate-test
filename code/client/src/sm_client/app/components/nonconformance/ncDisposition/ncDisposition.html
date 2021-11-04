@@ -59,7 +59,7 @@
             </div>
             <div id="subAssayCollapse" class="panel-collapse collapse">
                 <div class="panel-body">
-                    <div ui-sortable="vm.sortableOptionsSubAssyView" ng-model="vm.subAssyView">
+                    <div class="tipitem" ui-sortable="vm.sortableOptionsSubAssyView" ng-model="vm.subAssyView">
                         <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}"
                             ng-repeat="element in vm.subAssyView">
                             <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
@@ -69,19 +69,30 @@
                 </div>
             </div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView" ng-if="vm.isFromNcUIConfig || (!vm.isNcNonTraceable || (vm.standardView && vm.standardView.length > 0))">
+        <div class="row">
             <div class="form-group col-xs-12 col-sm-6 col-md-6" ng-hide="vm.isNcNonTraceable">
-                <!-- <button class="btn" title="Save" ng-disabled="vm.saveCancelQtyDisable" ng-click="vm.saveQtyEditClick()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.saveCancelQtyDisable" ng-mousedown="vm.cancelQtyEditChanges()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>         -->
-                <tipgrid gridcontainer="vm.serialAssignGridContainer" gridconfig="vm.serialAssignGridConfig" results="vm.serialAssignGridData"></tipgrid>
+                <fieldset class="scheduler-border" ng-disabled="vm.keywordDisable()">
+                    <tipgrid gridcontainer="vm.serialAssignGridContainer" gridconfig="vm.serialAssignGridConfig" results="vm.serialAssignGridData"></tipgrid>
+                </fieldset>
             </div>
-            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-6': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.standardView">
-                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <div class="col-xs-12 col-sm-6 col-md-6">
+                <div ng-show="vm.isFromUIConfiguration || (vm.standardView && vm.standardView.length > 0)" >
+                    <fieldset class="scheduler-border tipitem" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
+                        <div ng-class="{'form-group col-xs-12 col-sm-12 col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-if="element.isVisible" ng-repeat="element in vm.standardView">
+                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </fieldset>
+                </div>
+                <div ng-show="vm.isFromUIConfiguration || (vm.childView && vm.childView.length > 0)" >
+                    <fieldset class="scheduler-border tipitem" ui-sortable="vm.sortableOptionsChildView" ng-model="vm.childView">
+                        <div ng-class="{'form-group col-xs-6 col-sm-6 col-md-6': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-if="element.isVisible" ng-repeat="element in vm.childView">
+                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </fieldset>
+               </div>
             </div>
-            <div ng-class="{'form-group col-xs-6 col-sm-3 col-md-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.childView">
-                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-            </div>
-            <div style="clear: both;"></div>
         </div>
         <div class="tipitem margin-betn-divs" ng-if ="vm.popupView.length > 0" ui-sortable="vm.sortableOptionsPopupView" ng-model="vm.popupView">
             <div ng-class="{'form-group col-xs-6 col-sm-3 col-md-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.popupView">
@@ -89,12 +100,6 @@
             </div>
             <div style="clear: both;"></div>
         </div>
-        <!-- <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsChildView" ng-model="vm.childView">
-            <div ng-class="{'form-group col-xs-6 col-sm-3 col-md-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.childView">
-                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-            </div>
-            <div style="clear: both;"></div>
-        </div> -->
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin"></div>
     </div>
     <div class="white-bk" ng-if="vm.useDispositionManager">

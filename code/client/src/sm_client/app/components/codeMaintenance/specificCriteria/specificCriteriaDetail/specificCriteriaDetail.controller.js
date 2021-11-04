@@ -488,7 +488,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.levelList = [];
         this.levelElementArrayList = [];
         let deferred = this.$q.defer();
-        this.specificCriteriaDetailService.getDescriptionListsData().then( data =>{
+        let params = {
+            "appliesToModule":     "IP"
+        };
+        this.specificCriteriaDetailService.getDescriptionListsData(params).then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );

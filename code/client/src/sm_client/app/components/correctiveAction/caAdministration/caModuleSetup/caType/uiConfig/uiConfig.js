@@ -1,4 +1,4 @@
-// LINT_TAG F512D2DFFF09E00C6048C3C7110C0EFF78DE477925AD354313AFD37B7AD52F55
+// LINT_TAG 715E30E2F10B547311C6427477EC59C1BEA8FA17D2646F62DF9C91274107B6F3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,17 +12,18 @@ import uiConfigCaClosure from './uiConfigCaClosure/uiConfigCaClosure';
 
 import template from './uiConfig.html!text';
 import controller from '../caTypeState.controller';
+import languageOptions from "../../../../../common/languageOptions/languageOptions";
 
-let caTypeUiConfigComponent = function(){
+let caTypeUiConfigComponent = function() {
     return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-        scope: {},
-        bindToController: true
-	};
-}
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
+};
 
 let catypeuiconfig = angular.module( 'catypeuiconfig', [
     'ui.router',
@@ -31,7 +32,8 @@ let catypeuiconfig = angular.module( 'catypeuiconfig', [
     uiConfigCaDiscrepancy.name,
     uiConfigCaCauseCorrectiveAction.name,
     uiConfigCaFollowup.name,
-    uiConfigCaClosure.name
+    uiConfigCaClosure.name,
+    languageOptions.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
@@ -43,5 +45,5 @@ let catypeuiconfig = angular.module( 'catypeuiconfig', [
                 "template": '<catypeuiconfig></catypeuiconfig>'
             } );
     } )
-    .directive( 'catypeuiconfig', caTypeUiConfigComponent )
+    .directive( 'catypeuiconfig', caTypeUiConfigComponent );
 export default catypeuiconfig;

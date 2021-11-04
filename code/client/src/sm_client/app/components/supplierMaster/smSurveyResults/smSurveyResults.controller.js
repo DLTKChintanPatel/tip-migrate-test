@@ -26,6 +26,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             this.domain.setSupplierReadOnly(true);
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.setLanguageFromUiConfiguration();
         }
         this.initUISortingOptions();
         if (!this.domain.accessMap.tsSurveyResults7) {
@@ -94,6 +95,10 @@ class SmSurveyResultsController extends SupplierMasterController {
             this.loadUILayout();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("SMSurveyResultsParentId", displayAdminPane);
 
@@ -110,6 +115,13 @@ class SmSurveyResultsController extends SupplierMasterController {
                 this.springlogout();
             }
         });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate() {
@@ -512,6 +524,17 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "helpdoc_key":       "PERCENT_QUANTITY_PASSED"
             },
         ];
+        if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
+            [ ...this.criticalView,
+                ...this.auditResultsView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "supplierCategoryDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     dataModified() {

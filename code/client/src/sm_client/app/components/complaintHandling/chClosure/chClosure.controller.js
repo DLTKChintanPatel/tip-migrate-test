@@ -1,4 +1,4 @@
-// LINT_TAG 51A5B78312C1F74FD83BDF1C004F74B97A413DAEBDDEEBE73CE33A7E871C716
+// LINT_TAG BDA837ED45BBE8B3DE90DC9D9AD1412234F9767983013284DE0060CD5441B564
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -6,6 +6,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
+import lodash from 'lodash';
 
 class chClosureController extends ComplaintHandlingController {
     constructor ( chClosureService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain, messageDialogBoxService, notificationService ) {
@@ -44,6 +45,7 @@ class chClosureController extends ComplaintHandlingController {
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
+            this.setLanguageFromUiConfiguration();
         }
 
         this.hasClosureTabEditAccess = this.setClosureEditAccess();
@@ -124,6 +126,17 @@ class chClosureController extends ComplaintHandlingController {
             //Called from UI config tab of CH Type Setup
             self.createNc(self.scope.currentNumber);
         } );
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     loadData ( self ) {
@@ -379,6 +392,18 @@ class chClosureController extends ComplaintHandlingController {
                 "helpdoc_key":             "CLOSURE_COMMENTS"
             },
         ];
+
+        if (this.isFromChUIConfig && this.chTypeDomain) {
+            [ ...this.generalView,
+                ...this.standardView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "chTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadCHClosureData () {

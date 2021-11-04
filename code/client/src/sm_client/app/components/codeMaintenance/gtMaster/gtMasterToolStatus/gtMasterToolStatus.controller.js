@@ -8,6 +8,7 @@ import { openDepartmentFindForm } from '../../../common/departmentFindForm/depar
 import { openAssetLimitaionFindForm } from '../../../common/assetLimitaionFindForm/assetLimitaionFindForm.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
+import lodash from 'lodash';
 
 /* grid column*/
 import GridController from './../../../grid/grid.controller';
@@ -32,6 +33,7 @@ class GTMasterToolStatusController extends GTMasterController {
             this.isFromGtMasterUIConfig = true;
             this.gttypedomain = gttypedomain;
             this.gtType = gttypedomain.gtType;
+            this.setLanguageFromUiConfiguration();
         } else {
             this.isFromGtMasterUIConfig = false;
         }
@@ -61,6 +63,10 @@ class GTMasterToolStatusController extends GTMasterController {
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         });
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 self.goingToStateWithoutSaving = self.getGoingToState();
@@ -79,6 +85,13 @@ class GTMasterToolStatusController extends GTMasterController {
         this.activate();
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("GTMasterIdentificationParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "gttypedomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     warningMessOkClick() {
@@ -807,6 +820,18 @@ class GTMasterToolStatusController extends GTMasterController {
                 "helpdoc_key":             "COMMENTS_GLOBAL"
             },
         ];
+        if (this.isFromGtMasterUIConfig && this.gttypedomain) {
+            [ ...this.criticalView,
+                ...this.calibrationDueView,
+                ...this.commentView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "gttypedomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadGtMasterIdentificationData() {

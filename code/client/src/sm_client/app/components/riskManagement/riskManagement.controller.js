@@ -1,4 +1,4 @@
-// LINT_TAG 13516F245A352654AB68678F4CA8651BBB1F184A418F0264033BA329308A24A0
+// LINT_TAG 5D71DC776D7E4D64D8ACCB629B17C390E9CB4A8FD8AED2A6F91D01B6B119898B
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1477,7 +1477,7 @@ class RiskManagementController extends ComponentController {
         return warningMessage;
     }
 
-    isUserAcceptedWarning(errorMessage, warningMessage) {
+    isUserAcceptedWarning(errorMessage, warningMessage, doNotFocus) {
         if (!this.isNullOrEmpty(errorMessage)) {
             this.showErrorMessageForInvalidFields(errorMessage);
             return Promise.resolve(false);
@@ -1486,7 +1486,9 @@ class RiskManagementController extends ComponentController {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     return Promise.resolve(true);
                 } else {
-                    this.doFocus();
+                    if (!doNotFocus) {
+                        this.doFocus();
+                    }
                     return Promise.resolve(false);
                 }
             });

@@ -1,7 +1,8 @@
-// LINT_TAG 641DF0A5470A7086D57A15F9BBA327F97D0639F311ECF4E5B5AEFC9E98FCE0E6
+// LINT_TAG 5DD4F7E19AADE92EB57055AF0C242E9248939D98DB11CB1F23373718DFF6251D
 'use strict';
 import $log from 'hlog';
 import RSKVoidController from '../rskVoid.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class RSKVoidQueryController extends RSKVoidController {
     constructor(rskVoidQueryService, dataService, $state, rskvoiddomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -97,8 +98,31 @@ class RSKVoidQueryController extends RSKVoidController {
                 "maxlength":      10,
                 "bindValue":      "rskLn",
                 "helpdoc_key":    "PO_LINE_NUMBER"
+            },
+            {
+                "id":               "partNumber",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PART_NUMBER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "showLabel":        true,
+                "dataSourceName":   "query",
+                "bindValue":        "partNumber",
+                "ngClickEventName": "insertPartNumber",
+                "maxlength":        50
             }
         ];
+    }
+
+    insertPartNumber() {
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#partNumberQuery').modal('hide');
+        this.query.partNumber = selectedRow[0].partNumber;
     }
 
     runQuery() {

@@ -1,4 +1,4 @@
-// LINT_TAG 58D3CA8065B43A40507DFF11E829EF04CD2A48EDB9D4FF07546520CACEAE42E
+// LINT_TAG E00ABBB3E85751C6477CC32B006EA0FCAF7EA9E1707EFB6B066E869FC59C8422
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -23,6 +23,7 @@ class gtTypeDomain {
         this.originalGridData = [];
         this.gtTypeListGridData = [];
         this.allAttachmentBarSettings = [];
+        this.localizationService = {};
     }
 
     /**Call on new DM Type creation */

@@ -1,4 +1,4 @@
-// LINT_TAG 80C1F17DEA4C1B1D92CB65C2EA091751E196430A1FA20D6ADD06099033FD9BE0
+// LINT_TAG 2D3735621D8756552F5C36DB539FDA87CAA72F8F5634B63F7945352AA5B2E921
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -38,6 +38,7 @@ class RskIdentificationController extends RiskManagementController {
             this.rskRecord = {};
             this.rskTypeDomain = rskTypeDomain;
             this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         //if redirected from a ca-link
@@ -96,11 +97,22 @@ class RskIdentificationController extends RiskManagementController {
             this.initializeRskIdentificationFields();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeRskIdentificationFields();
 
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("RSKIdentificationParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "rskTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -463,9 +475,11 @@ class RskIdentificationController extends RiskManagementController {
         let errorMessage = errorAndWarningMessageObj['errorMessage'];
         let warningMessage = errorAndWarningMessageObj['warningMessage'];
 
-        this.isUserAcceptedWarning(errorMessage, warningMessage).then(accept => {
+        this.isUserAcceptedWarning(errorMessage, warningMessage, true).then(accept => {
             if (accept) {
                 this.saveData(accept);
+            } else {
+                this.doFocus();
             }
         });
     }
@@ -1542,6 +1556,18 @@ class RskIdentificationController extends RiskManagementController {
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.rskTypeDomain) {
+            [ ...this.criticalView,
+                ...this.partView,
+                ...this.standardView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "rskTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 }

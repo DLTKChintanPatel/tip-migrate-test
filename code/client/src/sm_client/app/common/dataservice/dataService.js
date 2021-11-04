@@ -301,6 +301,17 @@ class DataService {
         return this.languageObject;
     }
 
+    updateLanguage(changes) {
+        let langProperties = this.languageObject[0];
+        if (changes && langProperties) {
+            changes.forEach(({ key, label }) => {
+                if (key && label) {
+                    langProperties[key] = label;
+                }
+            });
+        }
+    }
+
     testConversion(params) {
         return this.doPut('conversion/testConvertFile', params);
     }
@@ -1891,8 +1902,8 @@ class DataService {
         return this.doPut('ipMaintenance/saveIpCommonCriteria', params);
     }
 
-    getDescriptionListsData() {
-        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo');
+    getDescriptionListsData(params) {
+        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo', params);
     }
 
     createMultipleIpCriteriaFromCopyWiz(params) {
@@ -10897,6 +10908,14 @@ class DataService {
         return this.doPut('cm/reverseCmRecord', params);
     }
 
+    getLanguagePropertiesOnly(params) {
+        return this.doPut('getLanguagePropertiesOnly', params);
+    }
+
+    saveCustomLanguageProperties(params) {
+        return this.doPut('saveCustomLanguageProperties', params);
+    }
+
     getCmTypeToRptTypeRelList(params) {
         return this.doPut('cm/getCmTypeToRptTypeRelList', params);
     }
@@ -10923,6 +10942,34 @@ class DataService {
 
     saveRskEscalationData(params) {
         return this.doPut('rsk/saveRskEscalationData', params);
+    }
+
+    getConsumableItemList(params) {
+        return this.doPut('gt/getConsumableItemList', params);
+    }
+
+    saveOrUpdateConsumableItem(params) {
+        return this.doPut('gt/saveOrUpdateConsumableItem', params);
+    }
+
+    getConsumableInventoryList(params) {
+        return this.doPut('gt/getConsumableInventoryList', params);
+    }
+
+    saveOrUpdateConsumableInventory(params) {
+        return this.doPut('gt/saveOrUpdateConsumableInventory', params);
+    }
+
+    getViewConsumableTransactionsList(params) {
+        return this.doPut('gt/getViewConsumableTransactionsList', params);
+    }
+
+    checkOutConsumableTransaction(params) {
+        return this.doPut('gt/checkOutConsumableTransaction', params);
+    }
+
+    checkInConsumableTransaction(params) {
+        return this.doPut('gt/checkInConsumableTransaction', params);
     }
 
     static factory($q, $http, restService) {

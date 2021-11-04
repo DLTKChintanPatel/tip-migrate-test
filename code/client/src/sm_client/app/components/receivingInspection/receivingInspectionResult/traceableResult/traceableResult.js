@@ -9,13 +9,15 @@ import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownFo
 import uidForm from '../../../common/uidForm/uidForm';
 import LinkedNcCreationPrompt from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
 import riLabel from '../../receivingInspectionModals/riLabel/riLabel';
+import tipqaUiLabel from '../../../common/tipqaUiLabel/tipqaUiLabel';
 
 let RITraceableResult = angular.module('RITraceableResult', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
     infoDrilldownForm.name,
     uidForm.name,
     LinkedNcCreationPrompt.name,
-    riLabel.name
+    riLabel.name,
+    tipqaUiLabel.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
