@@ -402,6 +402,8 @@
         <security:intercept-url pattern="/AssetManagement/**" access="permitAll"/>
 
         <!-- following urls are used by un authorized dmviewer user-->
+
+        <security:intercept-url pattern="/views/index.spa.html" access="permitAll"/>
         <security:intercept-url pattern="/dv/dmDocumentList" access="permitAll"/>
         <security:intercept-url pattern="/dm/getDocumentFamilyView" access="permitAll"/>
         <security:intercept-url pattern="/getAllBusinessUnitObjList" access="permitAll"/>

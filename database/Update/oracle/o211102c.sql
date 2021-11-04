@@ -41,21 +41,21 @@ BEGIN
     END;
     
     BEGIN
-        insert into CONDITIONAL_OP_GROUP ([NAME], QUERY) values ('controlType', 'select q_value as "VAL" from q_choice where OP_ID = 453');
+        insert into CONDITIONAL_OP_GROUP ("NAME", "QUERY") values ('controlType', 'select q_value as "VAL" from q_choice where OP_ID = 453');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
     END;
 	
     BEGIN
-        insert into CONDITIONAL_OP_GROUP ([NAME], QUERY) values ('fmSegmentType', 'select distinct e.element_type as "VAL" from g_ui_elements e inner join sn_event_segment_rel r on e.element_id = r.element_id and e.business_unit = r.orig_business_unit and r.applies_to_event = ''T'' where e.applies_to_fleet_management = ''T'' and e.business_unit in ( :buList ) order by e.element_type asc');
+        insert into CONDITIONAL_OP_GROUP ("NAME", "QUERY") values ('fmSegmentType', 'select distinct e.element_type as "VAL" from g_ui_elements e inner join sn_event_segment_rel r on e.element_id = r.element_id and e.business_unit = r.orig_business_unit and r.applies_to_event = ''T'' where e.applies_to_fleet_management = ''T'' and e.business_unit in ( :buList ) order by e.element_type asc');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
     END;
 	
     BEGIN
-        insert into CONDITIONAL_OP_GROUP ([NAME], QUERY) values ('eventType', 'select distinct e.event_type as "VAL" from sn_event e inner join sn_log_event l on e.business_unit = l.business_unit where e.business_unit in ( :buList ) order by e.event_type asc');
+        insert into CONDITIONAL_OP_GROUP ("NAME", "QUERY") values ('eventType', 'select distinct e.event_type as "VAL" from sn_event e inner join sn_log_event l on e.business_unit = l.business_unit where e.business_unit in ( :buList ) order by e.event_type asc');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -79,7 +79,7 @@ BEGIN
 	
     BEGIN
         insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-        values ('intervalHours', 'FM', 'INTERVAL_HOURS', 2, 'numeric');
+        values ('intervalHours', 'FM', 'INTERVAL_HOURS', 3, 'numeric');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -87,7 +87,7 @@ BEGIN
 	
     BEGIN
         insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-        values ('intervalHoursWarn', 'FM', 'INTERVAL_HOURS_WARN', 3, 'numeric');
+        values ('intervalHoursWarn', 'FM', 'INTERVAL_HOURS_WARN', 4, 'numeric');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -95,7 +95,7 @@ BEGIN
 	
     BEGIN
         insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-        values ('intervalHoursLifeLimit', 'FM', 'INTERVAL_HOURS_LIFE_LIMIT', 4, 'numeric');
+        values ('intervalHoursLifeLimit', 'FM', 'INTERVAL_HOURS_LIFE_LIMIT', 5, 'numeric');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -103,7 +103,7 @@ BEGIN
 	
     BEGIN
         insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-        values ('intervalHoursLifeLimitWarn', 'FM', 'INTERVAL_HOURS_LIFE_LIMIT_WARN', 5, 'numeric');
+        values ('intervalHoursLifeLimitWarn', 'FM', 'INTERVAL_HOURS_LIFE_LIMIT_WARN', 6, 'numeric');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -111,7 +111,7 @@ BEGIN
 	
     BEGIN
         insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-        values ('intervalUse', 'FM', 'INTERVAL_USE', 6, 'numeric');
+        values ('intervalUse', 'FM', 'INTERVAL_USE', 7, 'numeric');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -119,7 +119,7 @@ BEGIN
 	
     BEGIN
         insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-        values ('intervalUseWarn', 'FM', 'INTERVAL_HOURS_WARN', 7, 'numeric');
+        values ('intervalUseWarn', 'FM', 'INTERVAL_HOURS_WARN', 8, 'numeric');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -127,7 +127,7 @@ BEGIN
 	
     BEGIN
         insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-        values ('intervalUseLifeLimit', 'FM', 'INTERVAL_HOURS_LIFE_LIMIT', 8, 'numeric');
+        values ('intervalUseLifeLimit', 'FM', 'INTERVAL_HOURS_LIFE_LIMIT', 9, 'numeric');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -135,7 +135,7 @@ BEGIN
 	
     BEGIN
         insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-        values ('intervalUseLifeLimitWarn', 'FM', 'INTERVAL_HOURS_LIFE_LIMIT_WARN', 9, 'numeric');
+        values ('intervalUseLifeLimitWarn', 'FM', 'INTERVAL_HOURS_LIFE_LIMIT_WARN', 10, 'numeric');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -143,7 +143,7 @@ BEGIN
 	
     BEGIN
         insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-        values ('segmentType', 'FM', 'SEGMENT_TYPE', 9, 'fmSegmentType');
+        values ('segmentType', 'FM', 'SEGMENT_TYPE', 11, 'fmSegmentType');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -151,7 +151,7 @@ BEGIN
 	
     BEGIN
         insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-        values ('segmentName', 'FM', 'SEGMENT_NAME', 9, 'text');
+        values ('segmentName', 'FM', 'SEGMENT_NAME', 12, 'text');
     EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;

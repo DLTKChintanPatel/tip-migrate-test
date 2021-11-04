@@ -1,4 +1,4 @@
-// LINT_TAG C3E447AF5C8BF43B269C441BB194A8308A02A2E073A31D2A7095A43B8BE2C61B
+// LINT_TAG F1B0AF0A87ABA13B032A83D4EE0523EC5493FD813CDBB0F093849E32528DC233
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -411,9 +411,6 @@ public class TraceableConfigurationListService {
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(req.getBusinessUnit());
         ValidationType validateSn = !isNullorEmpty(snSetup.getCnfgLSnValidate()) ? ValidationType.fromString(snSetup.getCnfgLSnValidate()) : ValidationType.Off;
         boolean foundSn = false;
-//        if ((ValidationType.NullAllow.equals(validateSn) || ValidationType.Off.equals(validateSn)) && isNullorEmpty(req.getSerialNumber())) {
-//            return response;
-//        }
         if (gSerialAssignRecords.size() > 1 && "F".equals(snSetup.getAllowDupLl())) {
             response.setMessage("PART_NUMBER_SERIAL_NUMBER_EXISTS_IN_MULTIPLE_LOWER_LEVEL_CONFIGURATIONS");
             return response;
@@ -425,7 +422,7 @@ public class TraceableConfigurationListService {
                 lotCodes.add(snUpperLevel.getUlLotCode());
             }
         }
-        if (lotCodes.isEmpty()) {  //&& "T".equals(snSetup.getUseSnFromRi()) temoporary comment out the snSetup according to Jim. he will provide snSetup related requirement
+        if (lotCodes.isEmpty() && "T".equals(snSetup.getUseSnFromRi())) {
             List<RiTransact> riTransactList = riTransactDAO.getRiTransactList(req.getBusinessUnit(), req.getSerialNumber(), req.getPartNumber());
             if (!riTransactList.isEmpty()) {
                 foundSn = true;
