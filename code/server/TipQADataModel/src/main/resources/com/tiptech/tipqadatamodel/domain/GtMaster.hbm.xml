@@ -556,6 +556,16 @@
     <property name="hostOrganization" type="string">
     <column name="HOST_ORGANIZATION" length="10"/>
     </property>
+    <property name="setAllocMatCureOnOpComp" type="string">
+      <column name="SET_ALLOC_MAT_CURE_ON_OP_COMP" length="1">
+        <comment>If checked, then set material allocation as cured upon operation completion</comment>
+      </column>
+    </property>
+    <property name="initMachHandlExpInSfe" type="string">
+      <column name="INIT_MACH_HANDL_EXP_IN_SFE" length="1">
+        <comment>If checked, initiate material handling life function on operation completion</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

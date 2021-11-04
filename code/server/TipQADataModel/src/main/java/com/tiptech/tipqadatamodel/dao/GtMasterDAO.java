@@ -1,4 +1,4 @@
-// LINT_TAG 3D4BA6CA5C7FD998A12AD9BF9B6B812829A2BE3491FC12CA95B7D0E785469469
+// LINT_TAG 6F5FCBEA7DDF06DC1C96E4C8F0003D61524308805C86909D93B3B633E2962D34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -552,7 +552,10 @@ public class GtMasterDAO extends BaseDAO {
         sql.append("GT_MASTER.WEIGHT, \n");
         sql.append("GT_MASTER.WHO_CONFIRMED, \n");                              // 115
         sql.append("GT_MASTER.WHO_MODIFIED, \n");
-        sql.append("GT_MASTER.STORAGE_TYPE");
+        sql.append("GT_MASTER.STORAGE_TYPE, \n");
+        sql.append("GT_MASTER.SET_ALLOC_MAT_CURE_ON_OP_COMP, \n");
+        sql.append("GT_MASTER.INIT_MACH_HANDL_EXP_IN_SFE \n");
+
     }
     
     public int masterLoad(Object[] item, int startIdx, GtMasterIF obj) {
@@ -800,7 +803,10 @@ public class GtMasterDAO extends BaseDAO {
         obj.setWhoModified((String)item[idx]);
         idx++;
         obj.setStorageType((String)item[idx]);
-        
+        idx++;
+        obj.setSetAllocMatCureOnOpComp((String)item[idx]);
+        idx++;
+        obj.setInitMachHandlExpInSfe((String)item[idx]);
         return idx;
     }
     

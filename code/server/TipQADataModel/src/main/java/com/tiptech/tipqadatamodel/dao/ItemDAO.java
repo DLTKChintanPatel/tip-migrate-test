@@ -1,4 +1,4 @@
-// LINT_TAG C4F82DC75685EACBC00C997629929846049F338D76D8D1357A4DBA6B3C9D9C6C
+// LINT_TAG 316B3A52A361BCC8C35DE3A77DC61C40D5C74D4EB08F76250B25BD9E373DB44
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2111,9 +2111,12 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER_EXT.INTERVAL_CONTROLLED_ITEM, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING");
+        sql.append("G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING, \n");
         cnt++;
-        
+        sql.append("G_ITEM_MASTER_EXT.MAT_HANDLING_LIFE_MINUTES, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.MAT_HANDLING_LIFE_WARN_MINUTES \n");
+        cnt++;
         return cnt;
     }
     

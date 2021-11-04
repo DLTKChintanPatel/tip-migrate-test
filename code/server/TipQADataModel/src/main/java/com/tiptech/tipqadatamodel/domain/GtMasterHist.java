@@ -1,4 +1,4 @@
-// LINT_TAG D499A41130A8B1A631879BF23AC90B1BF68FCCFB8D421A13BDFC77BEC77DB8CB
+// LINT_TAG A7F9BAC49CC7DA9BF361B8A51D1EE303B3320C4B854634AA0DC919E22532B8FE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -176,6 +176,8 @@ public class GtMasterHist  extends DomainBase {
      private Long priority;
      private Long gtMasterPk;
      private String storageType;
+     private String setAllocMatCureOnOpComp;
+    private String initMachHandlExpInSfe;
 
     //Agent Fields
     private Date hostLastImportDate;
@@ -205,7 +207,8 @@ public class GtMasterHist  extends DomainBase {
         this.recalcCalDue = recalcCalDue;
         this.uidConfirmed = uidConfirmed;
     }
-    public GtMasterHist(long gtMasterHistPk, String toolNum, String stockRoom, String gtype, String category, String certificateNum, Date lastActivityDate, String gaugeIdentity, String location, String toolNumDesc, String manufacturer, String manufacturerSn, Long frequency, String frequencyType, String associatedTo, String commRefNum, Date lastCalDate, Date calDueDate, Long totalNumUses, Long calUses, String calIntOrExt, Long gtMasterMtsn, String calStandard, String gtStatusCode, String statusCodeLogin, String cmsNumber, String locationCmnts, String environmentNum, BigDecimal toolNumCost, String lastCalBy, String delinqNoticeSent, Date statusCodeDate, Date delinqNoticeDate, Date purchaseDate, String modelNum, String rangeNum, String accuracy, String subdivided, String wearTolerrance, String partNumber, String partRevision, String fixedAssetNumber, String poNumber, Long lineNumber, Long catalogMtsn, String deptNumber, String calStatus, String useAsTstStation, Date dateModified, String whoModified, long toolNumRev, String RStatus, Long origFrequency, String useAsFreqAdj, Date freqChangeDate, Date escCalibDate, String escCalibLoginid, Date escTransDate, String escTransLoginid, long attachmentGrp, String businessUnit, String fedSupplyCode, String fedSupplyClass, String owningContract, String contractAuthDoc, Date contractAuthDate, Date contractPostDate, Date invDate, String invRefDoc, Date invRefDocDate, Date invPostDate, String toolClass, String unitOfMeasure, Long toolQuantity, String testStationNum, String isTextRevised, String owningOrganization, String weight, String owningDepartment, String firmwareRevision, String natoStockroomNumber, String loantype, String toolLimitationCode, Long toolLimitationMtsn, long toolLimitationAttachGrp, String lastPmBy, Long calGtsn, Long pmGtsn, String pmStatus, String locationCode, Date dateService, String VNumber, BigDecimal cost, BigDecimal extendedCost, String toolFamily, String industrialSecClass, String custodian, BigDecimal calibrationCost, String invLastAccounted, String technician, String transOutDisplayMessage, Date dueDate, String skillLevel, String recalcCalDue, String siteCode, Date recalcCalStatusDate, String passFail, String nationalStockroomNumber, String otherStockroomNumber, String storedUid, String rawUid, String concatenatedUid, String uidConfirmed, Date dateConfirmed, String whoConfirmed, String toolCriticalityCode, Long priority, Long gtMasterPk, String storageType) {
+    public GtMasterHist(long gtMasterHistPk, String toolNum, String stockRoom, String gtype, String category, String certificateNum, Date lastActivityDate, String gaugeIdentity, String location, String toolNumDesc, String manufacturer, String manufacturerSn, Long frequency, String frequencyType, String associatedTo, String commRefNum, Date lastCalDate, Date calDueDate, Long totalNumUses, Long calUses, String calIntOrExt, Long gtMasterMtsn, String calStandard, String gtStatusCode, String statusCodeLogin, String cmsNumber, String locationCmnts, String environmentNum, BigDecimal toolNumCost, String lastCalBy, String delinqNoticeSent, Date statusCodeDate, Date delinqNoticeDate, Date purchaseDate, String modelNum, String rangeNum, String accuracy, String subdivided, String wearTolerrance, String partNumber, String partRevision, String fixedAssetNumber, String poNumber, Long lineNumber, Long catalogMtsn, String deptNumber, String calStatus, String useAsTstStation, Date dateModified, String whoModified, long toolNumRev, String RStatus, Long origFrequency, String useAsFreqAdj, Date freqChangeDate, Date escCalibDate, String escCalibLoginid, Date escTransDate, String escTransLoginid, long attachmentGrp, String businessUnit, String fedSupplyCode, String fedSupplyClass, String owningContract, String contractAuthDoc, Date contractAuthDate, Date contractPostDate, Date invDate, String invRefDoc, Date invRefDocDate, Date invPostDate, String toolClass, String unitOfMeasure, Long toolQuantity, String testStationNum, String isTextRevised, String owningOrganization, String weight, String owningDepartment, String firmwareRevision, String natoStockroomNumber, String loantype, String toolLimitationCode, Long toolLimitationMtsn, long toolLimitationAttachGrp, String lastPmBy, Long calGtsn, Long pmGtsn, String pmStatus, String locationCode, Date dateService, String VNumber, BigDecimal cost, BigDecimal extendedCost, String toolFamily, String industrialSecClass, String custodian, BigDecimal calibrationCost, String invLastAccounted, String technician, String transOutDisplayMessage, Date dueDate, String skillLevel, String recalcCalDue, String siteCode, Date recalcCalStatusDate, String passFail, String nationalStockroomNumber, String otherStockroomNumber, String storedUid, String rawUid, String concatenatedUid, String uidConfirmed, Date dateConfirmed, String whoConfirmed, String toolCriticalityCode, Long priority, Long gtMasterPk, String storageType,
+                        String setAllocMatCureOnOpComp, String initMachHandlExpInSfe) {
        this.gtMasterHistPk = gtMasterHistPk;
        this.toolNum = toolNum;
        this.stockRoom = stockRoom;
@@ -325,6 +328,8 @@ public class GtMasterHist  extends DomainBase {
        this.priority = priority;
        this.gtMasterPk = gtMasterPk;
        this.storageType = storageType;
+       this.setAllocMatCureOnOpComp = setAllocMatCureOnOpComp;
+       this.initMachHandlExpInSfe = initMachHandlExpInSfe;
     }
    
     public long getGtMasterHistPk() {
@@ -1187,6 +1192,22 @@ public class GtMasterHist  extends DomainBase {
 
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
+    }
+
+    public String getSetAllocMatCureOnOpComp() {
+        return setAllocMatCureOnOpComp;
+    }
+
+    public void setSetAllocMatCureOnOpComp(String setAllocMatCureOnOpComp) {
+        this.setAllocMatCureOnOpComp = setAllocMatCureOnOpComp;
+    }
+
+    public String getInitMachHandlExpInSfe() {
+        return initMachHandlExpInSfe;
+    }
+
+    public void setInitMachHandlExpInSfe(String initMachHandlExpInSfe) {
+        this.initMachHandlExpInSfe = initMachHandlExpInSfe;
     }
 }
 
