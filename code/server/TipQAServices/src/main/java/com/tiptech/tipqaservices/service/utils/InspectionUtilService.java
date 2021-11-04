@@ -1,4 +1,4 @@
-// LINT_TAG D8161AECDC7509462E1D4639C4E6229CCB9F806F10CE1CD5CCE03D10773F1DC2
+// LINT_TAG A518F6458BE77744358C76AA3BCBAC6BE9AF0D14F69A830456E46C373D1804F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,7 +72,7 @@ public class InspectionUtilService {
             boolean updateQty,
             BigDecimal inspectionQty, BigDecimal scrapQty, String whoModified, Date modifiedDate) throws Exception {
         return updateWOAndWOOperationStepRecords(workOrder, businessUnit, masterBusinessUnit, operationCode, stepOrder, subStepOrder,
-                updateQty, inspectionQty, scrapQty, whoModified, modifiedDate, BigDecimal.ZERO, BigDecimal.ZERO, false);
+                updateQty, inspectionQty, scrapQty, whoModified, modifiedDate, BigDecimal.ZERO, BigDecimal.ZERO, false, false);
     }
     public String updateWOAndWOOperationStepRecords(
             String workOrder,
