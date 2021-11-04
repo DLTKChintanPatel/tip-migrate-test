@@ -11336,3 +11336,5 @@ NO_QTY_AVAIL = There is no quantity available for the requested Consumable Item
 CONSUMABLE_ITEM = Consumable Item
 INTERNAL_WARNING_TEMPLATE = Internal Warning Template
 MTBF_REPORTING = MTBF Reporting
+RISK_EVALUATION_INDICATOR_WARNING = Please set a numeric value from 1 to 10 for each "Risk Evaluation Indicator"
+
