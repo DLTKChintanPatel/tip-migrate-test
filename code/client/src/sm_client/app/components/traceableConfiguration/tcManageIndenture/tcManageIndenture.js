@@ -1,4 +1,4 @@
-// LINT_TAG 512A34A996E729BF764206F628DE36EECB55609233B6830791B77B44512B7CAC
+// LINT_TAG 7FE67EDF65FFE252FC39400C017111198A3D5DF2CF67E4B0B99413ECB9995A51
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -16,6 +16,7 @@ import tcManageIndentureTi from './tcManageIndentureTi/tcManageIndentureTi';
 import tcManageIndentureRouting from './tcManageIndentureRouting/tcManageIndentureRouting';
 import tcManageIndentureConfig from './tcManageIndentureConfig/tcManageIndentureConfig';
 import tcManageIndentureEventHistory from './tcManageIndentureEventHistory/tcManageIndentureEventHistory';
+import conditionalFormatting from '../../common/conditionFormat/conditionFormat';
 
 import tcManageIndentureComponent from './tcManageIndenture.component';
 import tcManageIndentureService from './tcManageIndenture.svc';
@@ -24,7 +25,7 @@ let tcManageIndenture = angular.module( 'tcManageIndenture', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'treeList', tcManageIndentureIp.name,
     tcManageIndentureNc.name, tcManageIndentureRi.name, tcManageIndentureTi.name,
     tcManageIndentureRouting.name, tcManageIndentureConfig.name,
-    tcManageIndentureEventHistory.name
+    tcManageIndentureEventHistory.name, conditionalFormatting.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

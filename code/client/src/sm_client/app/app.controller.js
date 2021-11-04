@@ -1,4 +1,4 @@
-// LINT_TAG 88C4F05A0545832D81226FD2CFB823722570A4093BE6E1399A717E182E366A51
+// LINT_TAG 8F9CF1367FE08325051D2077C47FF2B570459E0F72AD746EB95F6DEA63B926C1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2525,9 +2525,22 @@ class AppController extends ComponentController {
                             }
                         ]
                     },
-                    /*{
-                        "menuName": lang.REPORTS
-                    },*/
+                    {
+                        "menuName": lang.REPORTS,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('SNfrmMTBFReporting1147') && this.userData.licenseInfo.fleetManagement,
+                                        "name":       lang.MTBF_REPORTING,
+                                        "url":        "app.snreports.mtbfreporting",
+                                        "parentName": "app.snreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmMTBFReporting1147 ? this.userData.menuAccessMap.SNfrmMTBFReporting1147.accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
                     {
                         "menuName": lang.ADMINISTRATION,
                         "ul":       [

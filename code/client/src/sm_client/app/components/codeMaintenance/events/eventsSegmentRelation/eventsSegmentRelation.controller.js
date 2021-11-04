@@ -1,4 +1,4 @@
-// LINT_TAG 3FAE0B0D3FDD6F5B7FD3D631406633917523AAA6DEE3A6B40EAE6CFFFB69E753
+// LINT_TAG 75628BCA57A05B497FFB1907444983509D4DD7E1A6E0ED0F6B2E88CE38476BAD
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -348,20 +348,25 @@ class EventsEventSegmentRel extends EventsController {
     }
 
     saveEventSegmentRel () {
-        let params = {
-            "eventType":           this.eventRecord.eventType,
-            "businessUnit":        this.eventRecord.businessUnit,
-            "eventSegmentRelList": this.eventSegmentRelList
-        };
-        this.dataService.saveUpdateEventSegmentRel(params).then(result => result.data).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                data.eventSegmentRelList = data.eventSegmentRelList ? data.eventSegmentRelList : [];
-                this.eventSegmentRelList.splice(0, this.eventSegmentRelList.length, ...data.eventSegmentRelList);
-                this.isDataModified = false;
-                this.domain.recordEdited = false;
-                this.domain.saveDataDisable = true;
+        this.saveData(this.domain.currentSelectedRecord).then(success => {
+            if (success) {
+                this.eventRecord = this.domain.currentSelectedRecord;
+                let params = {
+                    "eventType":           this.eventRecord.eventType,
+                    "businessUnit":        this.eventRecord.businessUnit,
+                    "eventSegmentRelList": this.eventSegmentRelList
+                };
+                this.dataService.saveUpdateEventSegmentRel(params).then(result => result.data).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        data.eventSegmentRelList = data.eventSegmentRelList ? data.eventSegmentRelList : [];
+                        this.eventSegmentRelList.splice(0, this.eventSegmentRelList.length, ...data.eventSegmentRelList);
+                        this.isDataModified = false;
+                        this.domain.recordEdited = false;
+                        this.domain.saveDataDisable = true;
+                    }
+                });
             }
         });
     }

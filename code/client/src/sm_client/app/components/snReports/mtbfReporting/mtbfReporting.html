@@ -1,0 +1,279 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-6">
+            <h4>{{ vm.vari[0].MEAN_TIME_BETWEEN_FAILURE_MTBF_REPORTING}}</h4>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn btn-md" ng-click="vm.resetFields()"
+                    ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].DOWNLOAD_REPORT}}" ng-click="vm.triggerReport()"><i
+                        class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-md-12">
+                    <!-- Column-1 -->
+                    <div class="col-md-8">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].EVALUATION_PERIOD}}">
+                                        {{vm.vari[0].EVALUATION_PERIOD}}</legend>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                            <tip-date-field type="date" class-name="form-control" ng-model="vm.record.dateEvaluateFrom"
+                                                min="1900-01-01"
+                                                max="9999-12-31"
+                                                show-message-in-modal="true"
+                                            ></tip-date-field>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                            <tip-date-field type="date" class-name="form-control" ng-model="vm.record.dateEvaluateTo"
+                                                min="1900-01-01"
+                                                max="9999-12-31"
+                                                show-message-in-modal="true"
+                                            ></tip-date-field>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label class="wrap-lablel"
+                                            ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                                        <input type="text" id="partNumber" class="form-control" capitalize="true" ng-model="vm.record.partNumber"
+                                            ng-blur="vm.validatePartNumber()" name="none" autocomplete="off"/>
+                                        <span ng-click="vm.openPartFind()"
+                                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label class="wrap-lablel"
+                                            ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}</label>
+                                        <input type="text" class="form-control" capitalize="true" ng-model="vm.record.serialNumber"
+                                            name="none" autocomplete="off"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 form-group">
+                                        <label class="wrap-lablel"
+                                            ng-attr-title="{{vm.vari[0].EVENT_TYPE}}">{{vm.vari[0].EVENT_TYPE}}</label>
+                                        <select ng-model="vm.record.eventType" class="form-control"
+                                            ng-options="x for x in vm.eventTypeList">
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 form-group">
+                                        <label class="wrap-lablel"
+                                            ng-attr-title="{{vm.vari[0].SEGMENT_TYPE}}">{{vm.vari[0].SEGMENT_TYPE}}</label>
+                                        <select ng-model="vm.record.segmentType" class="form-control"
+                                            ng-options="x.id as x.name for x in vm.segmentTypeList">
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 form-group">
+                                        <label class="wrap-lablel"
+                                            ng-attr-title="{{vm.vari[0].END_USE_PART_MODEL_NUM}}">{{vm.vari[0].END_USE_PART_MODEL_NUM}}</label>
+                                        <input type="text" class="form-control" capitalize="true" ng-model="vm.record.modelNumber"
+                                            name="none" autocomplete="off"/>
+                                        <span ng-click="vm.OpenModelNumberFindForm()"
+                                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Column-2 -->
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label class="wrap-lablel"
+                                            ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE}}">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
+                                        <input type="text" class="form-control" capitalize="true"
+                                            ng-model="vm.record.partCriticalityCode" name="none" autocomplete="off"/>
+                                        <span ng-click="vm.openPartCriticalityForm()"
+                                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label class="wrap-lablel"
+                                            ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
+                                        <input type="text" class="form-control" capitalize="true" ng-model="vm.record.commRefNum"
+                                            name="none" autocomplete="off"/>
+                                        <span ng-click="vm.openCommodityFindForm()"
+                                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label class="wrap-lablel"
+                                            ng-attr-title="{{vm.vari[0].PRODUCT_GROUP}}">{{vm.vari[0].PRODUCT_GROUP}}</label>
+                                        <input type="text" class="form-control" capitalize="true" ng-model="vm.record.productGroup"
+                                            name="none" autocomplete="off"/>
+                                        <span ng-click="vm.openProdGroupFindForm()"
+                                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label class="wrap-lablel"
+                                            ng-attr-title="{{vm.vari[0].SEGMENT_NAME}}">{{vm.vari[0].SEGMENT_NAME}}</label>
+                                        <input type="text" class="form-control" ng-model="vm.record.segmentName"
+                                            name="none" autocomplete="off"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label class="wrap-lablel"
+                                            ng-attr-title="{{vm.vari[0].PROGRAM}}">{{vm.vari[0].PROGRAM}}</label>
+                                        <input type="text" class="form-control" capitalize="true" ng-model="vm.record.programCode"
+                                            name="none" autocomplete="off"/>
+                                        <span ng-click="vm.openProgramFindForm()"
+                                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column-3 -->
+                    <div class="col-md-4">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_TYPE}}">
+                                        {{vm.vari[0].REPORT_TYPE}}
+                                    </legend>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input type="radio" ng-model="vm.record.reportType" value="Hours"/>
+                                                    <label>{{vm.vari[0].INTERVAL_HOURS }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input type="radio" ng-model="vm.record.reportType" value="Use"/>
+                                                    <label>{{vm.vari[0].INTERVAL_USE }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATA_SOURCE}}">
+                                        {{vm.vari[0].DATA_SOURCE}}
+                                    </legend>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input type="radio" ng-model="vm.record.dataSource" value="partNumber"/>
+                                                    <label>{{vm.vari[0].PART_NUMBER }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input type="radio" ng-model="vm.record.dataSource" value="dataSegment"/>
+                                                    <label>{{vm.vari[0].DATA_SEGMENTS }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ORDER_BY}}">
+                                        {{vm.vari[0].ORDER_BY}}
+                                    </legend>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input type="radio" ng-model="vm.record.orderBy" value="eventType"/>
+                                                    <label>{{vm.vari[0].BY_EVENT_TYPE }}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input type="radio" ng-model="vm.record.orderBy" value="segmentName"/>
+                                                    <label>{{vm.vari[0].BY_SEGMENT_NAME }}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input type="radio" ng-model="vm.record.orderBy"
+                                                        value="defectCode"/>
+                                                    <label>{{vm.vari[0].BY_DEFECT_CODE }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input type="radio" ng-model="vm.record.orderBy" value="partNumber"/> 
+                                                    <label>{{vm.vari[0].BY_PART_NUMBER }}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input type="radio" ng-model="vm.record.orderBy"
+                                                        value="serialNumber"/>
+                                                    <label>{{vm.vari[0].BY_SERIAL_NUMBER }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Find Form -->
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipcommodityfindform lang="vm.vari[0]" pagescope="vm"></tipcommodityfindform>
+<!-- <tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform> -->
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
+<tipdefectlocationfindform lang="vm.vari[0]" pagescope="vm"></tipdefectlocationfindform>
+<tipmodelnumberfindform lang="vm.vari[0]" pagescope="vm"></tipmodelnumberfindform>
+<tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm"></tippartcriticalityfindform>
+<tipproductgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductgroupfindform>
+<tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
