@@ -1,4 +1,4 @@
-// LINT_TAG 5442E06CC698F718D0B248AC49356D6F202BD40E81587FD9FE014883264593F
+// LINT_TAG 525E8AC530E630E0A4FAD0E72BBA78158984C720DFD55061510B8B54E48AE7DF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -450,7 +450,7 @@ public class RiskManagementService extends BaseDAO {
         } else {
             rskRecord.setLastEscLoginid(null);
             Date dateToConsider = getDateToConsiderForEscalationByStatus(rskRecord);
-            rskRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToConsider, warnDays.intValue(), rskRecord.getBusinessUnit()));
+            rskRecord.setNextEscDate(nextDateInRange.calculateNextDateWithTime(dateToConsider, warnDays.intValue(), rskRecord.getBusinessUnit()));
         }
     }
 
@@ -1463,7 +1463,7 @@ public class RiskManagementService extends BaseDAO {
         if ((!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !taskPlanFromReq.getAssignTo().equals(taskPlanOrig.getAssignTo())) &&
                 (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
             Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
-            taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+            taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDateWithTime(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
         }
 
         // Clear last escalation fields on task completion
@@ -1483,7 +1483,7 @@ public class RiskManagementService extends BaseDAO {
             taskPlanFromReq.setTaskComplete("F");
             if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
                 Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
-                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDateWithTime(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
             }
         }
     }

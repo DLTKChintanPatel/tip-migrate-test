@@ -1,4 +1,4 @@
-// LINT_TAG C519D4EF22DE3711947DDBF87052743456DD35F4DA030FD8A468575FA4FE0640
+// LINT_TAG C7BF7FEC731C1FF8CDA65F8F089F73294CEFDC5C13DBE7EF0189DA7839CB3B89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4420,7 +4420,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
             response = processSubAgentShipmentLocation(agentInfo,sessionFactoryORA,agentOptions,logId); /// dev + testing complete
             response = processSubAgentReceiver(agentInfo,sessionFactoryORA,agentOptions,logId, false);
-            response = processSubAgentReceiver(agentInfo,sessionFactoryORA,agentOptions,logId, true);
+            if (agentOptions.activateReceiverInternal != null && agentOptions.activateReceiverInternal == true) {
+                response = processSubAgentReceiver(agentInfo,sessionFactoryORA,agentOptions,logId, true);
+            }
+
 
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Receiver");
 
