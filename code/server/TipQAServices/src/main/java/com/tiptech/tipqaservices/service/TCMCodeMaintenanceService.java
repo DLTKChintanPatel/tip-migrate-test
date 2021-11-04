@@ -1,4 +1,4 @@
-// LINT_TAG 3E95686CA79946082C7A965F46EA51B97389C570A7B4EB4059C4B3914CCD0BB5
+// LINT_TAG 8618C47677D319533C3A17DB9C597B783941EDE20965F81B424000ABD8BCDA4D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -263,13 +263,21 @@ public class TCMCodeMaintenanceService {
 
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         TCMAllocationStatus existingAllocationStatus = TCMAllocationStatusDAO.findTCMAllocationStatus(request.getTitle(), businessUnitList);
-        if (existingAllocationStatus != null) {
-            if ("A".equals(existingAllocationStatus.getActive())) {
-                throw new Exception("A_DUPLICATE_RECORD_EXISTS_IN_DATABASE");
+        if (existingAllocationStatus != null) { 
+            if ("T".equals(request.getReactiveWhenDuplicate())) { 
+                request.setTcmAllocStatPk(existingAllocationStatus.getTcmAllocStatPk());
+                request.setDefaultForNewAlloc(existingAllocationStatus.getDefaultForNewAllocation());
+                request.setPreventMaterialUsage(existingAllocationStatus.getPreventMaterialUsage());
+                return activateOrDeactivateAllocationStatus(request);
             }
-            else {
-                throw new Exception("DUPLICATE_INACTIVE_RECORD_EXIST");
+            
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            if ("A".equals(existingAllocationStatus.getActive())) { 
+                response.setMessage("DUPLICATE_RECORD"); 
+            } else { 
+                response.setMessage("REACTIVATE_CONFIRMATION_MESSAGE"); 
             }
+            return response;
         }
 
         TCMAllocationStatus tcmAllocationStatus = new TCMAllocationStatus();
