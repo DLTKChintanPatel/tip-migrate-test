@@ -27,11 +27,8 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-        -- Entering 70 items in Q_FIELD and Q_TYPE_FIELDS and 12 fields in Q_TYPE_QUICKFIELD
-
         SET @currId = 1325;
 
-      --  SET @qbOrder = 1;
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
 	  	BEGIN

@@ -12,8 +12,6 @@ DECLARE
   filename varchar(10);
   res NUMBER;
   currId NUMBER;
-  qOpId NUMBER;
-  qbOrder NUMBER;
 BEGIN
   filename := 'o211104a';
   res := update_begin_step(filename, '10.0.0.16');
@@ -28,11 +26,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  currId := 1175;
-
-	  qOpId := 415;
-
-      --qbOrder := 1;
+	  currId := 1325;
 	
 	  	BEGIN
 			INSERT INTO Q_FIELD
@@ -47,7 +41,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, 80, 'RSK_APPR_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', currId, 80, 'RSK_APPR_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
