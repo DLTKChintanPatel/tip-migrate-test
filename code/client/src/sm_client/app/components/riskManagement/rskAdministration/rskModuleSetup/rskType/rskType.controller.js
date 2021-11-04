@@ -1,4 +1,4 @@
-// LINT_TAG 593572C8DA41FCE3CBF59D922B7CDCF18753AACCF751BE15BFA31855C5DDED2C
+// LINT_TAG 9B5DD9317EE135DED1F0A6DB2A609DF1B92B5AD3892967EDC9B2758A84793BC9
 'use strict';
 
 import $log from 'hlog';
@@ -638,14 +638,17 @@ class RskTypeController extends ComponentController {
     }
 
     validateEvaluationIndicators() {
-        let evaluationIndicatorFields = [ "riskEvalAcceptable",
+        let evaluationIndicatorFields =
+        [
+            "riskEvalAcceptable",
             "riskEvalRare",
             "riskEvalTolerable",
             "riskEvalImprobable",
             "riskEvalUndesirable",
             "riskEvalPossible",
             "riskEvalIntolerable",
-            "riskEvalProbable" ];
+            "riskEvalProbable"
+        ];
 
         for (let index in evaluationIndicatorFields) {
             let indicator = evaluationIndicatorFields[index];

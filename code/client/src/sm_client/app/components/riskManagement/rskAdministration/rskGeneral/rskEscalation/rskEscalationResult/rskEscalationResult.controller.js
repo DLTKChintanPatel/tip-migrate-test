@@ -1,4 +1,4 @@
-// LINT_TAG 83723DEDBD11E02BFCAD592F9F5D9C14AC5EE0A9EFA6841E56E852B039C161D6
+// LINT_TAG CF835B702F5C03880A15B9E7A10682D39D2B315398DEDC086ED6749A1E990B29
 'use strict';
 import $log from 'hlog';
 import rskEscalationController from '../rskEscalation.controller';
@@ -144,7 +144,7 @@ class rskEscalationResultController extends rskEscalationController {
     }
 
     disableInput() {
-        return this.domain.screenIsViewOnly || !this.domain.selectedEscalation ||
+        return this.domain.screenIsViewOnly || !this.resultObject ||
             this.resultObject.businessUnit != this.userData.businessUnit;
     }
 }
