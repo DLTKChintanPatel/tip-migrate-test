@@ -1,4 +1,4 @@
-// LINT_TAG A9BADDE97584C582A9EB83FF671D1DDC474654F23CBA8FBDFFCEE7BAF0843571
+// LINT_TAG E68A7C353FB7A82878033D5867BE859CC0C03FE81057758F957FE38A2CF53758
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -108,38 +108,8 @@ public class RiPoLineItemDAO {
         }
         return list.get(0);
     }
-
-    public Boolean updateSavePoLine(RiPoLineItem poLineItem, Boolean isNewRecord) throws Exception {
-        Boolean response = false;
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-
-        try{
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-
-            if(isNewRecord){
-                poLineItem.setRStatus("A");
-                session.save(poLineItem);
-            }
-            else{
-                session.update(poLineItem);
-            }
-            tx.commit();
-            session.close();
-            response = true;
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        }
-        return response;
-    }
-
     
-    public Boolean saveOrUpdateWithTransacation (Object object) {
+    public Boolean saveOrUpdatePOLine (Object object) {
         Boolean isSuccess = false;
         Session session = sessionFactory.openSession();
         Transaction tx = null;
