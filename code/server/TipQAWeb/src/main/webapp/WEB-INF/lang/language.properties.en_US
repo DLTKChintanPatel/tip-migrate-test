@@ -11341,3 +11341,5 @@ MATERIAL_HANDLING_LIFE_MINUTES = Material Handing Life Minutes
 SFE_MATERIAL_EXPIRATION_AND_CURE = SFE Material Expiration and Cure
 RECORDING_OF_THIS_ASSET_IN_SFE_WILL_SET_ALLOCATED_MATERIAL_TO_BE_CURED_UPON_OP_COMPLETION = Recording of this Asset in SFE will set all Allocated Material to be Cured upon Completion of the Associated Operation
 RECORDING_OF_THIS_ASSET_IN_SFE_INITS_MECHANICAL_HANDLING_LIFE_EXPIRATION = Recording of this Asset in SFE Initiates Mechanical Handling Life Expiration
+MATERIAL_HANDLING_LIFE_EXPIRATION_DATE = Material Handling Life Expiration Date
+REMAINING_HANDLING_LIFE_MINUTES_AT_CURE = Remaining Handling Life Minutes at Cure
