@@ -1,4 +1,4 @@
-// LINT_TAG A014D70C508764D94F00D9E4F559F090F79393BFE9E8506DC7B818CC45A8888C
+// LINT_TAG 643439FC391338D3FECFDA662F84B3734504645EDBBA2ADFAD62D358BC15BDB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -631,7 +631,7 @@ public class NonconformanceController {
         NcCreateAndUpdateRequestDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = nonconformanceService.createOrUpdateNc(req);
+                response = nonconformanceService.createOrUpdateNc(req, false);
             }
         } catch (Exception e) {
             response = new NcCreateAndUpdateRequestDTO();
@@ -1130,7 +1130,7 @@ public class NonconformanceController {
             if (req != null && req.validate()) {
                 recordLockingService.lockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit(), false);
 
-                response = nonconformanceService.processToNextNcState(req);
+                response = nonconformanceService.processToNextNcState(req, false);
 
                 recordLockingService.unLockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit());
             }
@@ -1301,7 +1301,7 @@ public class NonconformanceController {
             if (aRequest != null && aRequest.validate() && aRequest.getNonconformance() != null) {
                 NcCreateAndUpdateRequestDTO ncSaveRequest = new NcCreateAndUpdateRequestDTO();
                 BeanUtils.copyProperties(aRequest, ncSaveRequest);
-                nonconformanceService.createOrUpdateNc(ncSaveRequest);
+                nonconformanceService.createOrUpdateNc(ncSaveRequest, false);
             }
         } catch (Exception e) {
             response = new BaseDTO();

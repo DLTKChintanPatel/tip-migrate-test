@@ -719,7 +719,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgWoPickList.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgWoCustomer.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgWorkOrderRouteHeader.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/IntSnTransTmp.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgWorkOrderOperationSteps.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgLocationCodes.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgReceiver.hbm.xml"/>
@@ -991,5 +990,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtConsumables.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtInventoryTrans.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtConsumableUse.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgSnTransTmp.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>

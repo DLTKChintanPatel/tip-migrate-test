@@ -1,4 +1,4 @@
-// LINT_TAG 5288A40494AC33241551C84DE6B804BA1A7DBF994FEF9368759568DF94836913
+// LINT_TAG C01BA87EA96057201C4F0C544F76D5C1D494FCF9729A86AA53361681E7403291
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1065,7 +1065,8 @@ public class NonconformanceService {
                         null,
                         qtyNcr,
                         userInfo.getLoginId(),
-                        currentDBDate);
+                        currentDBDate, 
+                        false);
             }
         }
         agingService.saveAgingInfo("NC", nonconformance.getNcsn(), "-", nonconformance.getNcStatus(),
@@ -2540,7 +2541,7 @@ public class NonconformanceService {
         return response;
     }
 
-    public NcCreateAndUpdateRequestDTO createOrUpdateNc(NcCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
+    public NcCreateAndUpdateRequestDTO createOrUpdateNc(NcCreateAndUpdateRequestDTO req, boolean isFromInterface) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         Nonconform request = req.getNonconformance();
 //        if(!isNullorEmpty(request.getNcType()) && !isNullorEmpty(request.getNcSupplier())){
         if(!isNullorEmpty(request.getNcType())){
@@ -2784,7 +2785,8 @@ public class NonconformanceService {
                         null,
                         qtyNcr,
                         req.isFromInterface() ? req.getLoginId() : userInfo.getLoginId(),
-                        currentDBDate);
+                        currentDBDate,
+                        isFromInterface);
                 }
                 
                 req.setNonconformance(ncRecord);
@@ -4292,7 +4294,7 @@ public class NonconformanceService {
         return null;
     }
 
-    public NcProcessToNextStatusResponseDTO processToNextNcState(NcProcessToNextStatusRequestDTO req) throws Exception {
+    public NcProcessToNextStatusResponseDTO processToNextNcState(NcProcessToNextStatusRequestDTO req, boolean isFromInterface) throws Exception {
         NcProcessToNextStatusResponseDTO response = new NcProcessToNextStatusResponseDTO();
 //        NonconformanceDTO responseDTO = new NonconformanceDTO();
 //        BeanUtils.copyProperties(aRequest, responseDTO);
@@ -4328,7 +4330,7 @@ public class NonconformanceService {
         }
 
         if (NonconformanceStatus.CLS.equals(originalStatus)) {
-            this.performClosingRitualsForLinkedRecords(req, nonconformObj, response, businessUnitList);
+            this.performClosingRitualsForLinkedRecords(req, nonconformObj, response, businessUnitList, isFromInterface);
             return response; // always return if status is closed
         }
         if("WPD".equals(originalStatus.toString()) && !this.isPopup75valid(nonconformObj, response, ncTypeHistObj)){
@@ -4423,7 +4425,7 @@ public class NonconformanceService {
                 if(!isNullorEmpty(validDispCode.getMessage())){
                     response.setMessage(validDispCode.getMessage());
                 } else {
-                    nonconformObj = processNcToCLS(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req, ncCauseCodes);
+                    nonconformObj = processNcToCLS(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req, ncCauseCodes, isFromInterface);
                     this.resetRiMasterRelSkipLot(ncCauseCodes, nonconformObj, originalStatus.toString(), req.isFromInterface());
                 }
                 break;
@@ -4460,7 +4462,7 @@ public class NonconformanceService {
                 doMrbUploadClose(nonconformRes);
                 processTraceableConfigurationUpdate(nonconformRes);
                 req.setUserAcceptedAllWarnings(false); // Should always be false so validations always happen for the first time. Then it will always perform validation on line 3782 and will never reach here
-                this.performClosingRitualsForLinkedRecords(req, nonconformRes, response, businessUnitList);
+                this.performClosingRitualsForLinkedRecords(req, nonconformRes, response, businessUnitList, isFromInterface);
                 if ("T".equals(ncTypeHistObj.getNotifyAuthorWhenCls())) {
                     notificationTemplateService.writeEmailRecordForNc(
                             nonconformRes,
@@ -4489,17 +4491,17 @@ public class NonconformanceService {
         return response;
     }
     
-    private void performClosingRitualsForLinkedRecords(NcProcessToNextStatusRequestDTO req, Nonconform ncRec, NcProcessToNextStatusResponseDTO response, List<String> businessUnitList) throws Exception{
+    private void performClosingRitualsForLinkedRecords(NcProcessToNextStatusRequestDTO req, Nonconform ncRec, NcProcessToNextStatusResponseDTO response, List<String> businessUnitList, boolean isFromInterface) throws Exception{
         //Close ip if ModLink is ip
         if(("IP").equals(ncRec.getModLinkFrom())){
-            String canCompleteIP = doIpModLinkClose(ncRec);
+            String canCompleteIP = doIpModLinkClose(ncRec, isFromInterface);
             response.setMessage(canCompleteIP);
         } else if(("RI").equals(ncRec.getModLinkFrom())) {
             String canCompleteRI = doRiModLinkClose(ncRec, businessUnitList, req.getUserAcceptedAllWarnings());
             response.setMessage(canCompleteRI);
         }
         else if(("SN").equals(ncRec.getModLinkFrom())) {
-            String canCompleteSn = doSnModLinkClose(ncRec, businessUnitList);
+            String canCompleteSn = doSnModLinkClose(ncRec, businessUnitList, isFromInterface);
             response.setMessage(canCompleteSn);
         }
     }
@@ -5394,7 +5396,7 @@ public class NonconformanceService {
         }
     }
 
-    private Nonconform processNcToCLS(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHistDTO ncTypeHistObj, NcProcessToNextStatusRequestDTO req, List<GCauseCodes> ncCauseCodes) throws Exception {
+    private Nonconform processNcToCLS(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHistDTO ncTypeHistObj, NcProcessToNextStatusRequestDTO req, List<GCauseCodes> ncCauseCodes, boolean isFromInterface) throws Exception {
         // rjw 5/2/18: Changes here need to be reviewed for changes also in
         //  nonconformanceTaskService.performActionBasedOnSetup
         if(isNull(acIdsBumObj)) {
@@ -5407,7 +5409,7 @@ public class NonconformanceService {
                     insertDataInIntermediateStatses(aNonconformance, true, ncCauseCodes, ncTypeHistObj);
                     //ip closure will update operation steps. having both update was causing over allocation issues.
                     if(!"IP".equals(aNonconformance.getModLinkFrom())) {
-                        this.updateGWorkOrderOperationsSteps(aNonconformance);
+                        this.updateGWorkOrderOperationsSteps(aNonconformance, isFromInterface);
                     }
                     aNonconformance.setNcStatus("CLS");
                     aNonconformance.setNextEscDate(null);
@@ -5438,7 +5440,7 @@ public class NonconformanceService {
                     } else {
                         if(isCaClosed(aNonconformance)){
                             insertDataInIntermediateStatses(aNonconformance, true, ncCauseCodes, ncTypeHistObj);
-                            this.updateGWorkOrderOperationsSteps(aNonconformance);
+                            this.updateGWorkOrderOperationsSteps(aNonconformance, false);
                             aNonconformance.setNcStatus("CLS");
                             aNonconformance.setNextEscDate(null);
                             //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
@@ -5499,7 +5501,7 @@ public class NonconformanceService {
         return scrapQty;
     }
 
-    private void updateGWorkOrderOperationsSteps(Nonconform ncRecord) throws SQLException, Exception{
+    private void updateGWorkOrderOperationsSteps(Nonconform ncRecord, boolean isFromInterface) throws SQLException, Exception{
         //Increment scrap quantity if NC dispositioned to scrap
         //Descrement the NCR qty once NC dispositioned to scrap
         List<String> businessUnitList = new ArrayList<>();
@@ -5590,7 +5592,8 @@ public class NonconformanceService {
                 scrapQty,
                 qtyNcr,
                 userInfo.getLoginId(),
-                currentDBDate);
+                currentDBDate,
+                isFromInterface);
         }
     }
     
@@ -7665,7 +7668,7 @@ public class NonconformanceService {
                 );
     }
 
-    private String doIpModLinkClose(Nonconform nonconformRec) throws Exception{
+    private String doIpModLinkClose(Nonconform nonconformRec, boolean isFromInterface) throws Exception{
         String response = new String();
         List<String> buList = businessUnitService.getBusinessUnitList(nonconformRec.getBusinessUnit());
         IPInspectDetailRequestDTO ipRequest = new IPInspectDetailRequestDTO(false, nonconformRec.getBusinessUnit(), nonconformRec.getModLinkSn());
@@ -7754,7 +7757,7 @@ public class NonconformanceService {
                 );
         inspectionRequest.setBusinessUnit(nonconformRec.getBusinessUnit());
         inspectionRequest.setIpCompletingFromLinkedNcClosing(true);
-        SaveInspectionRowRequestDTO inspectionResponse = inspectionService.saveInspectionRow(inspectionRequest);
+        SaveInspectionRowRequestDTO inspectionResponse = inspectionService.saveInspectionRow(inspectionRequest, isFromInterface);
         if(!isNullorEmpty(inspectionResponse.getMessage())){
             response = "IP_MOD_LINK_CAN_NOT_BE_COMPLETED";
         }
@@ -8163,7 +8166,7 @@ public class NonconformanceService {
         return response;
     }
 
-    public String doSnModLinkClose(Nonconform ncRec, List<String> businessUnitList) throws Exception {
+    public String doSnModLinkClose(Nonconform ncRec, List<String> businessUnitList, boolean isFromInterface) throws Exception {
         String response = new String();
 
         BigDecimal ncrQty = BigDecimal.ZERO;
@@ -8189,7 +8192,7 @@ public class NonconformanceService {
                                             snHist.setAccepted("T");
                                             snHist.setRetestInsp("T");
                                             snHist.setDefectQty(0L);
-                                            snProcService.writeSnTestInspectRecord(snHist);
+                                            snProcService.writeSnTestInspectRecord(snHist, isFromInterface);
                                         }
                                         ncrQty = ncrQty.subtract(BigDecimal.ONE);
                                         accQty = accQty.add(BigDecimal.ONE);
@@ -8207,7 +8210,7 @@ public class NonconformanceService {
                                     snTransHist.setAccepted("T");
                                     snTransHist.setRetestInsp("T");
                                     snTransHist.setDefectQty(0L);
-                                    snProcService.writeSnTestInspectRecord(snTransHist);
+                                    snProcService.writeSnTestInspectRecord(snTransHist, isFromInterface);
                                 }
 
                                 ncrQty = ncrQty.subtract(lineD.getLineQty());
@@ -8248,7 +8251,7 @@ public class NonconformanceService {
 
         // update w/o
         woCloseUtilService.updateWOAndWOOperationStepRecords(ncRec.getWorkOrder(), ncRec.getBusinessUnit(), "", ncRec.getOperationCode(),
-                ncRec.getStepOrder().intValue(), ncRec.getStepOrderSub().intValue(), true, accQty, scrapQty, ncrQty, userInfo.getLoginId(), dateUtils.getCurrentUTCDate() );
+                ncRec.getStepOrder().intValue(), ncRec.getStepOrderSub().intValue(), true, accQty, scrapQty, ncrQty, userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), isFromInterface );
 
         return response;
     }
@@ -8401,7 +8404,7 @@ public class NonconformanceService {
 
         // update w/o
         woCloseUtilService.updateWOAndWOOperationStepRecords(ncRec.getWorkOrder(), ncRec.getBusinessUnit(), "", ncRec.getOperationCode(),
-                ncRec.getStepOrder().intValue(), ncRec.getStepOrderSub().intValue(), true, accQty, scrapQty, ncrQty, userInfo.getLoginId(), dateUtils.getCurrentUTCDate() );
+                ncRec.getStepOrder().intValue(), ncRec.getStepOrderSub().intValue(), true, accQty, scrapQty, ncrQty, userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), false );
     }
 
     public NcWorkflowHoldStatusResponseDTO checkSerialsForNcHoldStatusWorkflow(NcWorkflowHoldStatusRequestDTO request) {
