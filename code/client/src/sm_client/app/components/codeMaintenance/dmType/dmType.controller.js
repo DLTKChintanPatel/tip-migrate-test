@@ -1,4 +1,4 @@
-// LINT_TAG 929FB7E6483288E3A48F5303355297ABE3467925943DBB82A89516D00E28CBE9
+// LINT_TAG 649694169EAE7490C0C1402510DCAB4AA93DE9EC5C9B7243F8A7E3E02AB571D0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -296,14 +296,15 @@ class DMTypeController extends ComponentController {
 
     isDMTypeModuleViewOnly() {
         if (this.domain.dmType.dmTypePk != 0 && this.domain.saveDataDisable == true) {
+            if (this.domain.accessType != "E") {
+                this.domain.createNewDisable = false;
+            }
             if (this.domain.accessType != "E" || this.domain.dmType.businessUnit != this.userData.businessUnit) {
                 this.domain.screenIsViewOnly = true;
-                this.domain.createNewDisable = true;
                 this.domain.deleteDisable = true;
                 this.domain.saveDataDisable = true;
                 return true;
             } else {
-                this.domain.createNewDisable = false;
                 this.domain.deleteDisable = false;
                 this.domain.saveDataDisable = true;
                 this.domain.screenIsViewOnly = false;

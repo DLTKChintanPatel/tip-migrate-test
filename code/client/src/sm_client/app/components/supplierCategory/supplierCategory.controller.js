@@ -1,4 +1,4 @@
-// LINT_TAG 97A2F09FADFF6F7D437AE11158E41CCCEF2742BAB246A7FDDECB0A6903D88684
+// LINT_TAG 5765D04F9CE2254FC5D4992E590CB952E2602E1ACC20DF15343FA36C9DACA08F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -34,14 +34,17 @@ class SupplierCategoryController extends ComponentController {
         if (!this.userData.menuAccessMap.SRfrmSrSetup468) {
             this.gridCanEdit = false;
             this.domain.isSrSetupReadOnly = true;
+            this.domain.isHeaderDisabled = true;
             this.warningMessage = this.vari[0].NOT_AUTH_ACCESS_SR_SETUP_WARNING_MESSAGE;
             this.$state.go('error', { "data": this.warningMessage });
         } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "E") {
             this.gridCanEdit = true;
             this.domain.isSrSetupReadOnly = false;
+            this.domain.isHeaderDisabled = false;
         } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "V") {
             this.gridCanEdit = false;
             this.domain.isSrSetupReadOnly = true;
+            this.domain.isHeaderDisabled = true;
         }
 
         this.vari = this.dataService.returnLanguage();
@@ -467,7 +470,7 @@ class SupplierCategoryController extends ComponentController {
         this.isCategoryUpdating = false;
         let params = {
             "loginId":          this.userData.loginId,
-            "businessUnit":     this.userData.businessUnit,
+            "businessUnit":     categoryInfo.businessUnit,
             "supplierCategory": categoryInfo.srCategory
         };
 
@@ -613,6 +616,28 @@ class SupplierCategoryController extends ComponentController {
 
         this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
         this.qualitativeTotal(this.qicWeightsData);
+
+        if (!this.userData.menuAccessMap.SRfrmSrSetup468) {
+            this.gridCanEdit = false;
+            this.domain.isSrSetupReadOnly = true;
+            this.domain.isHeaderDisabled = true;
+            this.warningMessage = this.vari[0].NOT_AUTH_ACCESS_SR_SETUP_WARNING_MESSAGE;
+            this.$state.go('error', { "data": this.warningMessage });
+        } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "E") {
+            if (this.srCategorySpecificData.supplierCategory.businessUnit == this.userData.businessUnit) {
+                this.gridCanEdit = true;
+                this.domain.isSrSetupReadOnly = false;
+                this.domain.isHeaderDisabled = false;
+            } else {
+                this.gridCanEdit = false;
+                this.domain.isSrSetupReadOnly = true;
+                this.domain.isHeaderDisabled = false;
+            }
+        } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "V") {
+            this.gridCanEdit = false;
+            this.domain.isSrSetupReadOnly = true;
+            this.domain.isHeaderDisabled = true;
+        }
     }
 
     updateCategoryList() {
@@ -1089,6 +1114,7 @@ class SupplierCategoryController extends ComponentController {
     }
 
     addNewSrCategory() {
+        this.domain.isSrSetupReadOnly = false;
         this.domain.isCategoryCreating = true;
         this.domain.dataModified();
         this.domain.currentSelectedCategoryRecord = null;

@@ -1,4 +1,4 @@
-// LINT_TAG 88BF88B92D8D58BEDB13F35C587D7170037D35DD5865FF1595331D8EC408F70E
+// LINT_TAG 62AE74A8F5731BF16EE2062D5D5B0A10956812F5929D19BD323863CABB22AB71
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -953,6 +953,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.ipcommoncriteriadomain.saveDataDisable = false;
         this.ipcommoncriteriadomain.deleteDisable = true;
         this.ipcommoncriteriadomain.createNewDisable = true;
+        this.isScreenReadOnly = false;
         this.critRecord = {};
         this.critRecord.measurementType = "A";
         this.critRecord.planCode = this.ipcommoncriteriadomain.ipSetup.sampMthdDflt ? this.ipcommoncriteriadomain.ipSetup.sampMthdDflt : "";

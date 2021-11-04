@@ -1,4 +1,4 @@
-// LINT_TAG 63010F04757B52E649D5E820FFC9EC58C971E33341D4706CEECC0C3847FB52FE
+// LINT_TAG 368E9CEAF268AEC9DF35E77D0B734522C140F0B7C0704992D132E7AF3F2BC87
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -51,13 +51,17 @@ class AmTypeController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
+        this.setScreenAccess();
+        this.domain.isScreenReadOnly = this.isScreenReadOnly;
+        this.Scope.$broadcast('AM_TYPE_RECORD_CHANGED');
+    }
+
+    setScreenAccess() {
         if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType && this.domain.currentSelectedRecord && (this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit)) {
             this.isScreenReadOnly = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? false : true;
         } else {
             this.isScreenReadOnly = true;
         }
-        this.domain.isScreenReadOnly = this.isScreenReadOnly;
-        this.Scope.$broadcast('AM_TYPE_RECORD_CHANGED');
     }
 
     firstRecord() {

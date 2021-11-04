@@ -1,4 +1,4 @@
-// LINT_TAG 3F1DEB72C1C2035EAF4F56B09034FF510E175C537830425D88876D6664A0E17E
+// LINT_TAG 3A8E86F9ED6A4F67FEEE78DD546A9E8D154C6FD1153960FB828943E7DAA40C00
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -119,6 +119,11 @@ class CommodityCodeListController extends CommodityCodeController {
                 "dataField": 'dateRevised',
                 "format":    'MM/dd/yyyy HH:mm:ss',
                 "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;

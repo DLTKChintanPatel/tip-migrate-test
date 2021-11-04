@@ -1,4 +1,4 @@
-// LINT_TAG 7D78B9C51D9A894989B712AB4C776A8180931855A4EE318DEB4EBED35734AACE
+// LINT_TAG 5E7C9B1313D260F7BC8FB38A9DEC54C5B9337726BAA587D97C54C445D9871C24
 'use strict';
 import $log from 'hlog';
 
@@ -27,6 +27,11 @@ class dmTypeListService {
                 "dataField": 'typeDesc',
                 "caption":   lang.DESCRIPTION
             },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
         ];
         return columns;
     }
@@ -36,5 +41,5 @@ class dmTypeListService {
     }
 }
 
-dmTypeListService.factory.$inject = ['dataService'];
+dmTypeListService.factory.$inject = [ 'dataService' ];
 export default dmTypeListService;
