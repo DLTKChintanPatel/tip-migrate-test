@@ -1,4 +1,4 @@
-// LINT_TAG 17D85151C6CF753628901C65F27803BFBD3266902DAA2FC8EB248626D1DEF82A
+// LINT_TAG 2A38FF8F6F1373ECE7054F7B31ABDDC7CAE64465B1CB027501AD21DBB37986A4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6572,6 +6572,8 @@ public class ReceivingInspectionService {
         RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
         RiRecord origRiRecord = riRecord.clone();
 
+        boolean isSourceInspection = "S".equals(riRecord.getInspOrigin());
+
         List<String> buList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
         List<RiTransactDTO> riTransactDTOList = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), buList);
@@ -6608,6 +6610,10 @@ public class ReceivingInspectionService {
             // delete riResult records
             cnt = riResultDAO.deleteHardResults(session, riRecord.getRisn(), riRecord.getBusinessUnit());
             logger.debug(cnt + " records hard deleted from RiResult");
+            if (isSourceInspection) {
+                cnt = riResultDAO.deleteHardSrcResults(session, riRecord.getRisn(), riRecord.getBusinessUnit());
+                logger.debug(cnt + " records hard deleted from RiSrcResult");
+            }
             // delete riResultToolUsage and hist
             cnt = riToolUsageDAO.deleteHardRiResultToolUsage(session, riRecord.getRisn(), riRecord.getBusinessUnit());
             logger.debug(cnt + " records hard deleted from RiResultToolUsage");
@@ -7636,14 +7642,11 @@ public class ReceivingInspectionService {
                 gHostTransDisp = new GHostTransDisp();
                 //}
                 logger.log(Level.DEBUG, "set gHostTransDisp data");
-
-                if("T".equals(bu.getReceiverAsLotCode())) {
-                    riTransact.setLotCode(riTransact.getReceiverNum());
-                }
+                String lotCode = "T".equals(bu.getReceiverAsLotCode()) ? riTransact.getReceiverNum() : riTransact.getLotCode();
 
                 if(isOracleInterface) {
                     if("T".equals(bu.getOraMaterialLotTransaction()) || "T".equals(bu.getOraRiSerialTrans())) {
-                        if(!(!isNullorEmpty(riTransact.getLotCode()) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceByLotCode())) &&
+                        if(!(!isNullorEmpty(lotCode) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceByLotCode())) &&
                                 !(!isNullorEmpty(riTransact.getBeginningSn()) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceBySerialNumber()))) {
                             continue;
                         }
@@ -7657,7 +7660,7 @@ public class ReceivingInspectionService {
                             gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
                         }
                         if(riRecord.getTraceFromHost().contains("LOT")) {
-                            gHostTransDisp.setLotCode(riTransact.getLotCode());
+                            gHostTransDisp.setLotCode(lotCode);
                         }
                         if(riRecord.getTraceFromHost().contains("DATE")) {
                             gHostTransDisp.setDateCode(riTransact.getDateCode());
@@ -7673,7 +7676,7 @@ public class ReceivingInspectionService {
                             gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
                         }
                         if("T".equals(gItemMaster.getTraceByLotCode())) {
-                            gHostTransDisp.setLotCode(riTransact.getLotCode());
+                            gHostTransDisp.setLotCode(lotCode);
                         }
                         if("T".equals(gItemMaster.getTraceByDateCode())) {
                             gHostTransDisp.setDateCode(riTransact.getDateCode());
@@ -7693,7 +7696,7 @@ public class ReceivingInspectionService {
                         gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
                     }
                     if("T".equals(gItemMaster.getTraceByLotCode())) {
-                        gHostTransDisp.setLotCode(riTransact.getLotCode());
+                        gHostTransDisp.setLotCode(lotCode);
                     }
                 }
                 gHostTransDisp.setTranstat("R");

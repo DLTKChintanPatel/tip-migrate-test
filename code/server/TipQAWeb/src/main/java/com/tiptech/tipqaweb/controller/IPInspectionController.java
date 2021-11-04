@@ -1,4 +1,4 @@
-// LINT_TAG EDC5C3D233A0FC4AAA9E6FABD38730FC7795EEA1C61ED57174DEFC756690D05F
+// LINT_TAG 20D5C079D4E8677C79F4ACAA95E1177C8D61FA893131157812BDCADF43757906
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -29,74 +29,7 @@ import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.AddCommonCriteriaRequestDTO;
-import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
-import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
-import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
-import com.tiptech.tipqaservices.dto.FaiListDTO;
-import com.tiptech.tipqaservices.dto.GProcessCodeByOperationRequestDTO;
-import com.tiptech.tipqaservices.dto.GProcessCodeResponseDTO;
-import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
-import com.tiptech.tipqaservices.dto.GetAQLListResponseDTO;
-import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
-import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
-import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
-import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
-import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
-import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
-import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
-import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
-import com.tiptech.tipqaservices.dto.IPInstructionsListRequestDTO;
-import com.tiptech.tipqaservices.dto.IPInstructionsListResponseDTO;
-import com.tiptech.tipqaservices.dto.IPOfflineInspectDetailRequestDTO;
-import com.tiptech.tipqaservices.dto.IPOfflineInspectionListResponseDTO;
-import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
-import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListRequestDTO;
-import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
-import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
-import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
-import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
-import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
-import com.tiptech.tipqaservices.dto.IpBlankCritRequestDTO;
-import com.tiptech.tipqaservices.dto.IpCheckSkipLotRecordRequestDTO;
-import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
-import com.tiptech.tipqaservices.dto.IpCriteriaBaseRequestDTO;
-import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
-import com.tiptech.tipqaservices.dto.IpCriteriaListResponseDTO;
-import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
-import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
-import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
-import com.tiptech.tipqaservices.dto.IpModifyKeyDataRequestDTO;
-import com.tiptech.tipqaservices.dto.IpNcHistoryResponseDTO;
-import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
-import com.tiptech.tipqaservices.dto.IpRecordListResponseDTO;
-import com.tiptech.tipqaservices.dto.IpRecordsByDpmSnRequestDTO;
-import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
-import com.tiptech.tipqaservices.dto.IpSampLevelSaveUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.IpSampleLevelListResponseDTO;
-import com.tiptech.tipqaservices.dto.IpSetupDTO;
-import com.tiptech.tipqaservices.dto.IpSkipLotAuditTrailResponseDTO;
-import com.tiptech.tipqaservices.dto.IpSkipLotListResponseDTO;
-import com.tiptech.tipqaservices.dto.IpSkipLotSaveUpdateRequestResponseDTO;
-import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
-import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
-import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
-import com.tiptech.tipqaservices.dto.QIFUploadDTO;
-import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveIpMaintenanceRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveIpNumCustDataCalcHistRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveIpNumCustDataCalcHistResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
-import com.tiptech.tipqaservices.dto.SerialMapDTO;
-import com.tiptech.tipqaservices.dto.SuccessDTO;
-import com.tiptech.tipqaservices.dto.UploadIpCriteriaResponseDTO;
-import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.service.InspectionService;
 import com.tiptech.tipqaservices.service.IpInspectionReportService;
 import com.tiptech.tipqaservices.service.IpToolUsageService;
@@ -360,7 +293,7 @@ public class IPInspectionController {
         SaveInspectionRowRequestDTO response;
         try {
             if (req != null && req.validate()) {
-                response = inspectionService.saveInspectionRow(req);
+                response = inspectionService.saveInspectionRow(req, false);
             } else {
                 throw new Exception( "ipInspectionSave has no request parameters." );
             }
@@ -422,7 +355,7 @@ public class IPInspectionController {
         try {
             if (req != null && req.validate()) {
                 //logger.debug("try saveInspectionRow");
-                inspectionService.saveInspectionRow(req);
+                inspectionService.saveInspectionRow(req, false);
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
@@ -630,10 +563,12 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "/ipMaintenance/getSpecCritDetailDropDownInfo", method = RequestMethod.PUT)
-    public IpCriteriaDetailDropDownInfoResponseDTO getSpecCritDetailDropDownInfo(){
+    public IpCriteriaDetailDropDownInfoResponseDTO getSpecCritDetailDropDownInfo(@RequestBody DefaultListsForCriteriaRequestDTO request){
         IpCriteriaDetailDropDownInfoResponseDTO response = null;
         try {
-            response = inspectionService.getSpecCritDetailDropDownInfo();
+            if (request != null && request.validate()) {
+                response = inspectionService.getSpecCritDetailDropDownInfo(request.getAppliesToModule());
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new IpCriteriaDetailDropDownInfoResponseDTO();

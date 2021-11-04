@@ -1,4 +1,4 @@
-// LINT_TAG 894E60C0989437F2393007D0DCED187765B7C5F973F8298E278E86E14583B13D
+// LINT_TAG 4F42828FDF95045EAA10CD8C899AC53C3F3F8800AAD2DD8563A5484DC5E5AF95
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -364,7 +364,7 @@ public class NonconformanceClosureService {
                     snProcRequestDTO.setNcLetter(ncLetter.getNcLetter());
                     snProcRequestDTO.setDefectCode(ncLetter.getDefectCode());
                     snProcRequestDTO.setDefectQty(ipTransact.getQuantity());
-                    response = snProcService.executeSnProc(snProcRequestDTO, false);
+                    response = snProcService.executeSnProc(snProcRequestDTO, false, false);
                 }
             } else {
                 if ("S".equals(ipTransact.getMrpStatus())) {
@@ -372,7 +372,7 @@ public class NonconformanceClosureService {
                 } else {
                     snProcRequestDTO.setDefectCode("0");
                 }
-                response = snProcService.executeSnProc(snProcRequestDTO, false);
+                response = snProcService.executeSnProc(snProcRequestDTO, false, false);
             }
 
             //If the dispCode is M set the mrpStatus to N otherwise set it to the dispCode
@@ -543,7 +543,8 @@ public class NonconformanceClosureService {
                 rejectQty,
                 BigDecimal.ZERO,
                 loginId,
-                currentDBDate);
+                currentDBDate,
+                false);
             }
             else{
                inspectionUtilService.updateWOAndWOOperationStepRecordsForNonSerializedIP(businessUnit, masterBusinessUnit, ncsn,ipInspection, loginId);
@@ -751,7 +752,8 @@ public class NonconformanceClosureService {
                 rejectQty,
                 BigDecimal.ZERO,
                 loginId,
-                currentDBDate);
+                currentDBDate,
+                false);
 
 
         saveSnGHostTrans(nonconform, snTransHist, accept, reject, scrap, destroy);
@@ -861,7 +863,8 @@ public class NonconformanceClosureService {
                         rejectQty,
                         BigDecimal.ZERO,
                         loginId,
-                        currentDBDate);
+                        currentDBDate,
+                        false);
                 }
 //            }
         saveSnGHostTrans(nonconform, snTransHist, accept, reject, scrap, destroy);

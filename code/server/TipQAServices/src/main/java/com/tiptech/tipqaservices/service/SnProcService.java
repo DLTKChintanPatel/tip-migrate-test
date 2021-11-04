@@ -1,4 +1,4 @@
-// LINT_TAG CDA46F1F225EBBAFFCD0B648A7E0491B3BDE839F64FD3B561912E185DC5190BD
+// LINT_TAG 4D9A82F858B74E375BC592D11D5114B16B64FAC976072BF01672DF696B441F61
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -77,9 +77,9 @@ public class SnProcService {
     long nextOpStepOrder = 0L;
     long nextOpStepOrderSub = 0L;
     
-    public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, boolean isInsertOutbound) throws SQLException, Exception {
+    public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, boolean isInsertOutbound, boolean isFromInterface) throws SQLException, Exception {
         aRequest.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
-        SnProcResponseDTO responseDTO = snProcDAO.executeSnProc(aRequest, isInsertOutbound);
+        SnProcResponseDTO responseDTO = snProcDAO.executeSnProc(aRequest, isInsertOutbound, isFromInterface);
         return responseDTO;
     }
     
@@ -403,7 +403,7 @@ public class SnProcService {
         return snProcDAO.getNextFailureSn(businessUnit);
     }
 
-    public BaseDTO writeSnTestInspectRecord (SnTransHist snTrans ) throws Exception {
+    public BaseDTO writeSnTestInspectRecord (SnTransHist snTrans, boolean isFromInterface ) throws Exception {
         if ( isNull( snTrans ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( snTrans, SnTransHist.class ) );
         }
@@ -445,7 +445,7 @@ public class SnProcService {
         snProcRequestDTO.setDefectQty(snTrans.getDefectQty());
         snProcRequestDTO.setDateCodeQuantity(snTrans.getDateCodeQuantity());
         snProcRequestDTO.setOperator(userInfo.getLoginId());
-        response = executeSnProc( snProcRequestDTO, false );
+        response = executeSnProc( snProcRequestDTO, false, isFromInterface );
 //        }
 
         /*

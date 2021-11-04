@@ -1,4 +1,4 @@
-// LINT_TAG B997BFD3017F3E4EBB7A92225C538CD2AE82CFF9D637BE3014A77855E2F49326
+// LINT_TAG 4D9FAF85068BBBD17CF6FFC6A77CE9F131B80670102E05746684273D9C3C3FF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1537,7 +1537,9 @@ public class AdvProductQualityService extends BaseDAO {
             } else if (!isNull(taskPlanFromReq.getScheduledStartDate())) {
                 long timeRange = DateUtils.differenceInDays(taskPlanFromReq.getScheduledStartDate(), endDate);
                 long timeElapsed = DateUtils.differenceInDays(taskPlanFromReq.getScheduledStartDate(), currentDate);
-                if (timeElapsed > timeRange) {
+                if (timeRange == 0) {
+                    taskPlanFromReq.setScheduleStatus(timeElapsed > timeRange && "F".equals(taskPlanFromReq.getTaskComplete()) ? "Late" : "");
+                } else if (timeElapsed > timeRange) {
                     taskPlanFromReq.setScheduleStatus("Late");
                 } else {
                     long percentTimeRangeElapsed = (timeElapsed * 100) / timeRange;
