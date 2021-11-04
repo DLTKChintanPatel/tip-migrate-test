@@ -1,4 +1,4 @@
-// LINT_TAG 63A3D6272F189D0993F330081920F2AE35793F0195FCE3A88817C6491316CB1
+// LINT_TAG 52081C3C66A642BD31CFE53A03B3B39572199AA80F9DEF009DFF81BFF3DFF7B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2029,15 +2029,9 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
         cr.add( Restrictions.eq( "RStatus", "A" ) );
         cr.add( Restrictions.eq( "operationCode", operationCode ) );
-        cr.add(Restrictions.disjunction()
-                .add(Restrictions.in("partNumber", pnList))
-                .add(Restrictions.isNull("partNumber")));
-        cr.add(Restrictions.disjunction()
-                .add(Restrictions.in("partRevision", partRevList))
-                .add(Restrictions.isNull("partRevision")));
-        cr.add(Restrictions.disjunction()
-                .add(Restrictions.in("workOrder", woList))
-                .add(Restrictions.isNull("workOrder")));
+        cr.add( Restrictions.in("partNumber", pnList));
+        cr.add( Restrictions.in("partRevision", partRevList));
+        cr.add( Restrictions.in("workOrder", woList));
         cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
         cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
         if(!isNullorEmpty(routeCode)) {
