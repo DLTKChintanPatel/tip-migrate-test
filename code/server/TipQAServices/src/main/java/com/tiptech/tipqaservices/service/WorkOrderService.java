@@ -1,4 +1,4 @@
-// LINT_TAG E0AA81760982E816EF05D3873CE89992D28A6720BED69897DADC9D0587289466
+// LINT_TAG 6A29EA0A72EB74D45CEE6DC62637303023AC82BC097954AB25AC02B097893F87
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3092,7 +3092,7 @@ public class WorkOrderService {
             instruction.setWhoModified(userInfo.getLoginId());
             instruction.setDateModified(currentDBDate);
             instruction.setPartNumber(isNullorEmpty(workOrder.getPartNumber()) ? snSetup.getSubstPartNumber() : workOrder.getPartNumber());
-            instruction.setPartRevision(isNullorEmpty(workOrder.getPartRevision()) ? snSetup.getSubstPartRev() : workOrder.getPartRevision());
+            instruction.setPartRevision(isNullorEmpty(workOrder.getPartRevision()) ? snSetup.getSubstPartRevSpecInst() : workOrder.getPartRevision());
             instruction.setMrpRouteRev(workOrder.getMrpRouteRev());
             instruction.setAlternate(workOrder.getAlternate());
             instruction.setStepOrder(step.getStepOrder());

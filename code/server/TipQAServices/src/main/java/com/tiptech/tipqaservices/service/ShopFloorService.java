@@ -1,4 +1,4 @@
-// LINT_TAG B3D23747BB64955CCD39586EF1A3C9080E4839C91D136FC51CB952B3EE69CCCA
+// LINT_TAG FD2DB82CFC28B38BBD3AFD905782B80455D8581C65FA65D3AA0D6A6940418BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1217,7 +1217,7 @@ public class ShopFloorService {
                     return response;
                 }
                 if(isNullorEmpty(specificInstructionToSave.getPartRevision())) {
-                    specificInstructionToSave.setPartRevision(snSetup.getSubstPartRev());
+                    specificInstructionToSave.setPartRevision(snSetup.getSubstPartRevSpecInst());
                 }
 
                 if(isNullorEmpty(specificInstructionToSave.getPartNumber())) {
@@ -1452,7 +1452,7 @@ public class ShopFloorService {
             if(instructions.isEmpty()){
                 instructions = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(),
                         req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getSubStepOrder(), buList,
-                        req.getRouteCode(), req.getRouteNumber(), snSetup.getSubstPartNumber(), snSetup.getSubstPartRev(),
+                        req.getRouteCode(), req.getRouteNumber(), snSetup.getSubstPartNumber(), snSetup.getSubstPartRevSpecInst(),
                         snSetup.getSubstWorkOrder());
                 if(checkChangeEventNumber) {
                     // Following the conditions of above function, if any change occurred in above function, please review the below conditions
@@ -4474,7 +4474,7 @@ public class ShopFloorService {
        List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(),
                req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(),
                businessUnitList, req.getRouteCode(), req.getRouteNumber(), snSetup.getSubstPartNumber(),
-               snSetup.getSubstPartRev(), snSetup.getSubstWorkOrder());
+               snSetup.getSubstPartRevSpecInst(), snSetup.getSubstWorkOrder());
        instructionList = filterInstructionList(instructionList, skipInstructionSnAndBu);
        if(instructionList.isEmpty() || req.isManageByRoute()){
             instructionList = shopFloorDAO.getWorkinstructionListWithWoNA(req.getOperationCode(), 
@@ -4482,7 +4482,7 @@ public class ShopFloorService {
                     req.getWorkOrder(), req.getStepOrder(), 
                     req.getStepOrderSub(), businessUnitList, 
                     req.getRouteCode(), req.getRouteNumber(),
-                    snSetup.getSubstPartNumber(), snSetup.getSubstPartRev(),
+                    snSetup.getSubstPartNumber(), snSetup.getSubstPartRevSpecInst(),
                     snSetup.getSubstWorkOrder());
            instructionList = filterInstructionList(instructionList, skipInstructionSnAndBu);
            if(instructionList.isEmpty() && !req.isManageByRoute()) {
