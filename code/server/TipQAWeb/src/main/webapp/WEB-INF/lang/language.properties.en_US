@@ -11347,3 +11347,4 @@ BY_SERIAL_NUMBER = By Serial Number
 ENTER_A_VALID_PART_NUMBER_WITH_AVAILABLE_FOR_MTBF_REPORTING_SET = Enter a valid Part Number with Available for MTBF Reporting set.
 INTERVAL_HOURS_LIFE_LIMIT_WARN = Interval Hours Life Limit Warn
 INTERVAL_USE_LIFE_LIMIT_WARN = Interval Use Life Limit Warn
+INTERVAL_WARNING_TEMPLATE = Interval Warning Template
