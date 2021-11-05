@@ -1,4 +1,4 @@
-// LINT_TAG 903250CBA94BEEB26746F33A66013F9C27234E71820B0DF762ED55A4D5E3DE62
+// LINT_TAG A9976D3B270C3F5CB5A055135FD2D93B6777A0C39DE928D43C5D6FF066EC2548
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -74,6 +74,11 @@ class SupplierCategoryService {
                 "dataField": 'revisionDate',
                 "dataType":  'date',
                 "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;

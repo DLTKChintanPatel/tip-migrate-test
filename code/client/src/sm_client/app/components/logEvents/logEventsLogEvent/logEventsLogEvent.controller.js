@@ -1,4 +1,4 @@
-// LINT_TAG A9A133FDE4466D59D016E459B95DB05C0A421174EEEDF8A8405CBC60893002B1
+// LINT_TAG 385FB0F126AC420A4FE64C842BB16B2A7C48348ED3336794CC7FE67B2F9A1B46
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -187,13 +187,13 @@ class LogEventsLogEventController extends LogEventsController {
     }
 
     getMemoTextByMtsn( mtsn ) {
-        let caParams = {
+        let params = {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'SN',
             "rStatus":      'A',
             "mtsn":         mtsn
         };
-        return this.dataService.getMemoText(caParams).then(data => {
+        return this.dataService.getMemoText(params).then(data => {
             if (data.data) {
                 return data.data;
             }

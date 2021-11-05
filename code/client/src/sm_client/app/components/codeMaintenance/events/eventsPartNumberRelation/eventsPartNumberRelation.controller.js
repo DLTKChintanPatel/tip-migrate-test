@@ -1,4 +1,4 @@
-// LINT_TAG 484A417CD9BCC8F99A99D51D3141D0C8C8F432F0202997DFAC3B939DC7C0F8E2
+// LINT_TAG C2A4D134A09169DCC574189185191000B3FBA0493BBE2CC03F56825D1B2E3481
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -345,6 +345,7 @@ class EventsPartNumbers extends EventsController {
     saveEventPartNumberRel () {
         this.saveData(this.domain.currentSelectedRecord).then(success => {
             if (success) {
+                this.eventRecord = this.domain.currentSelectedRecord;
                 let params = {
                     "eventType":              this.eventRecord.eventType,
                     "businessUnit":           this.eventRecord.businessUnit,

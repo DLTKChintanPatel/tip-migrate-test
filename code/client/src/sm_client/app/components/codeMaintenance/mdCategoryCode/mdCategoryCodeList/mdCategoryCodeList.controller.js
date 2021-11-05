@@ -1,4 +1,4 @@
-// LINT_TAG 5BAAAD643BF614390BA8C8A4994830F5804E0A8EFE49DF4F135EFEB98733F1A0
+// LINT_TAG 872CBAB336BC65EB168F025CFF5BF6CC13721FD4A5D0ABAE4774315A8F0107D7
 'use strict';
 
 import $log from 'hlog';
@@ -123,6 +123,7 @@ class MDCategoryCodeListController extends MDCategoryCodeController {
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.domain.deleteDisable = (lodash.get(this.domain, "currentSelectedRecord.businessUnit", "") != this.userData.businessUnit);
                 }
             }
         };

@@ -1,4 +1,4 @@
-// LINT_TAG 9F991C8ADE6CE5C7E78D9A3CC0A9DCC7C8BD8BB77867FAA11829984C992CDC44
+// LINT_TAG E2ACE2CCD047AAF563211731F12D5275C9A197F63626C30EB71253E00D94F673
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1508,6 +1508,7 @@ class SmGeneralController extends SupplierMasterController {
         this.smRecord.lastReceipt = data.data.vlastRec ? this.frmtDateToDate(data.data.vlastRec) : null;
 
         this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
+        this.commentsAttachSettings.businessUnit = this.smRecord.businessUnit;
         this.loadMemoText();
     }
 

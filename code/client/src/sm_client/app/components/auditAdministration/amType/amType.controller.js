@@ -51,13 +51,17 @@ class AmTypeController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
+        this.setScreenAccess();
+        this.domain.isScreenReadOnly = this.isScreenReadOnly;
+        this.Scope.$broadcast('AM_TYPE_RECORD_CHANGED');
+    }
+
+    setScreenAccess() {
         if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType && this.domain.currentSelectedRecord && (this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit)) {
             this.isScreenReadOnly = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? false : true;
         } else {
             this.isScreenReadOnly = true;
         }
-        this.domain.isScreenReadOnly = this.isScreenReadOnly;
-        this.Scope.$broadcast('AM_TYPE_RECORD_CHANGED');
     }
 
     firstRecord() {
@@ -362,7 +366,7 @@ class AmTypeController extends ComponentController {
                         this.domain.saveDataWarningModalActive = true;
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
                             .then(() => this.domain.saveDataWarningModalActive = false);
-                    }
+                }
                 }
                 doLogout = false;
 
@@ -383,7 +387,7 @@ class AmTypeController extends ComponentController {
 
     isLanguageEdited() {
         return this.domain.localizationService.edited;
-    }
+}
 
     showWarningMessage(msg) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);

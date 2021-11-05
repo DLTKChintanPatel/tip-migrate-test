@@ -1,4 +1,4 @@
-// LINT_TAG 67FE2D4D58B8F3AE6F3AE68009D6EFBB297FD3FEFCBE2290B13977EDD3D639CD
+// LINT_TAG B399D824F250384367D111A5E6508CE9449BAD4199CA85E3833A1E6EB7567DDA
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -89,6 +89,7 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
             "allowDenyCmType":             "D",
             "denyAppAccess":               "F",
             "allowShowSqlForReport":       "F",
+            "allowDenyRskType":            "D"
         };
     }
 }
