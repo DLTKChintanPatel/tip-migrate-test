@@ -309,6 +309,7 @@
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{dueDate}]]></textFieldExpression>
+				<patternExpression><![CDATA["MM/dd/yyyy"]]></patternExpression>
 			</textField>
 			<staticText>
 				<reportElement x="60" y="230" width="63" height="20" uuid="8ae72b89-143f-4fa1-9c9d-b260ad4fc3e7"/>
@@ -323,6 +324,7 @@
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{rskExtension}]]></textFieldExpression>
+				<patternExpression><![CDATA["MM/dd/yyyy"]]></patternExpression>
 			</textField>
 			<staticText>
 				<reportElement x="77" y="250" width="46" height="20" uuid="955e2b39-b768-48e1-9586-21ab4d06fd05"/>

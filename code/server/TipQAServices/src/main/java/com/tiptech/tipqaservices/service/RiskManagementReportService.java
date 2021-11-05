@@ -1,4 +1,4 @@
-// LINT_TAG 80C862268D7E7E90F45A7CB48AA517FF6317FCC61B27F3A1FFE889E48A5F0223
+// LINT_TAG C83436CB3032E5E9AD902D9E9543A6C9FEB59CBA08F664242ADBE83E54178EA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -436,15 +436,6 @@ public class RiskManagementReportService extends BaseDAO {
                                     List<Long> attachmentList) throws SQLException {
         RskProcessingReportDTO rskProcess = new RskProcessingReportDTO();
         copyProperties(rskRecord, rskProcess);
-
-        rskProcess.setProcessingText(getTextForRskReport(rskRecord.getProcessingMtsn(), rskRecord.getBusinessUnit(), true));
-
-//        if(!isNull(rskRecord.getRiskAttachmentGrp())  && (rskRecord.getRiskAttachmentGrp() > 0)){
-//            attachmentList.add(rskRecord.getRiskAttachmentGrp());
-//        }
-        if(!isNull(rskRecord.getProcessingAttachGrp())  && (rskRecord.getProcessingAttachGrp() > 0)){
-            attachmentList.add(rskRecord.getProcessingAttachGrp());
-        }
 
         List <DataSegmentForReportDTO> dataSegmentList = getCustomDataForRskScreen(rskTypePk, rskRecord.getTypeRev(),
                 EnumTypes.RSK_SCREEN_NAME.RSK_PROCESSING.getValue(), rskRecord.getRsksn(), rskRecord.getBusinessUnit(), attachmentList);
