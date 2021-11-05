@@ -1,4 +1,4 @@
-// LINT_TAG 88C4F05A0545832D81226FD2CFB823722570A4093BE6E1399A717E182E366A51
+// LINT_TAG F04B1D211D144F8A5ADC9D29F2DE100F05AFAFE1905D0CB2EE8059C91AC0E714
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2525,9 +2525,22 @@ class AppController extends ComponentController {
                             }
                         ]
                     },
-                    /*{
-                        "menuName": lang.REPORTS
-                    },*/
+                    {
+                        "menuName": lang.REPORTS,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('SNfrmMTBFReporting1147') && this.userData.licenseInfo.fleetManagement,
+                                        "name":       lang.MTBF_REPORTING,
+                                        "url":        "app.snreports.mtbfreporting",
+                                        "parentName": "app.snreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmMTBFReporting1147 ? this.userData.menuAccessMap.SNfrmMTBFReporting1147.accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
                     {
                         "menuName": lang.ADMINISTRATION,
                         "ul":       [
@@ -2592,7 +2605,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnSetup482 ? this.userData.menuAccessMap.SNfrmSnSetup482.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnDeviceHistRptSetup482'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnDeviceHistRptSetup482') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.SN_PROCESS_REPORT_TYPE,
                                         "url":        "app.snprocreporttype.snprocreporttypelist",
                                         "parentName": "app.snprocreporttype",

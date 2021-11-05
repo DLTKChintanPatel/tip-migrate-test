@@ -1,4 +1,4 @@
-// LINT_TAG DE5EB4653C858A19402343B8A344DC0401E2EC9D2AA791977282457E899C3678
+// LINT_TAG 8F885F7B3AFF247F960190D5EC2E4D1763D3DCF6E28A4A4FC8CA715C7BFBB9A8
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -361,6 +361,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
         if (row) {
             this.updateMemoText(row);
             this.commentAttachSettings.attachmentGrp = row.attachmentGrp;
+            this.commentAttachSettings.businessUnit = row.businessUnit;
         }
     }
 
@@ -369,7 +370,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
             "moduleType":   "G",
             "rStatus":      "A",
             "mtsn":         rowData.processMtsn,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": rowData.businessUnit
         };
         if (commentTextReqDto.mtsn != null && commentTextReqDto.mtsn != 0) {
             this.smProcessCapabilityService.getMemoText(commentTextReqDto)

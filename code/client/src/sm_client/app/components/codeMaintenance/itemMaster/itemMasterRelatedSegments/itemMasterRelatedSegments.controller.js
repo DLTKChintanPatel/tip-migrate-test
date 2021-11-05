@@ -1,4 +1,4 @@
-// LINT_TAG A8E6310101638C3E8F8515ACCE1657D992214A1204659784E5A4342FE902B6B5
+// LINT_TAG B5A60575B902C9DB07E3D2326FB2CF3029E5CCD6C955C9B05943D25D0BE87773
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -441,18 +441,18 @@ class ItemMasterRelatedSegments extends ItemMasterController {
                     container.append(`${options.data.lifeUseWarn}`);
                 }
             },
-            {
-                "alignment":    'center',
-                "dataField":    'lifeUse',
-                "dataType":     'number',
-                "caption":      lang.LIFE_USE,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeUse}`);
-                }
-            },
+            // {
+            //     "alignment":    'center',
+            //     "dataField":    'lifeUse',
+            //     "dataType":     'number',
+            //     "caption":      lang.LIFE_USE,
+            //     "cellTemplate": (container, options) => {
+            //         if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
+            //             container.addClass('readonly');
+            //         }
+            //         container.append(`${options.data.lifeUse}`);
+            //     }
+            // },
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
