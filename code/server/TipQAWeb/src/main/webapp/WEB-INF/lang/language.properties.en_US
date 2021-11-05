@@ -11345,3 +11345,4 @@ BY_SEGMENT_NAME = By Segment Name
 BY_DEFECT_CODE = By Defect Code
 BY_SERIAL_NUMBER = By Serial Number
 ENTER_A_VALID_PART_NUMBER_WITH_AVAILABLE_FOR_MTBF_REPORTING_SET = Enter a valid Part Number with Available for MTBF Reporting set.
+CHARACTERISTIC_VIEWER=Characteristic Viewer
