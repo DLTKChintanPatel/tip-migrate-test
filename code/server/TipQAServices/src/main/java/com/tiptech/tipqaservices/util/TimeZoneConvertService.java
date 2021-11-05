@@ -1,4 +1,4 @@
-// LINT_TAG DC02E596350ED6CA6C1924D710505EF9F0724FA9BFD298B0F31EB7CDC79E0C76
+// LINT_TAG 630433863D12E47783BEE1ED515656259F138C1C3EBE462E175A3B05EB8246B5
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.dto.AmCompletionReportDTO;
@@ -454,6 +455,13 @@ public class TimeZoneConvertService {
     public void convertTimeZoneForCmAging(CmAging record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"actionDate", "prevActionDate"};
+        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+    }
+
+    public void convertTimeZoneForRskRecord(RskRecord record) throws Exception {
+        String targetTimeZone = getBusinessUnitTimeZoneID();
+        String [] fields = {"rskDateCreat", "dateModified", "processDateWp", "processDateAppr",
+                "processDateWcl", "processDateCls"};
         convertToBuTimeZoneForObject(record, fields, targetTimeZone);
     }
 }

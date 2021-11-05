@@ -1,4 +1,4 @@
-// LINT_TAG 907AB8801F9D32AF5A8C09A515A009001BA6DB82FEA4F08E0BEA6F7E1C55612B
+// LINT_TAG 80C862268D7E7E90F45A7CB48AA517FF6317FCC61B27F3A1FFE889E48A5F0223
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -46,6 +46,7 @@ import com.tiptech.tipqaservices.dto.RskProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -114,6 +115,9 @@ public class RiskManagementReportService extends BaseDAO {
 
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
 
     public BaseDTO deleteRskProcessReportRecord(RskProcessReportDeleteRequestDTO request){
         BaseDTO response = new BaseDTO();
@@ -240,9 +244,12 @@ public class RiskManagementReportService extends BaseDAO {
         return response;
     }
 
-    private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, RskReportRequestDTO request, List<Long> attachmentList) throws IOException, JRException, IllegalArgumentException, SQLException {
+    private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, RskReportRequestDTO request, List<Long> attachmentList) throws Exception {
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        RskRecord rskRecord = riskManagementDAO.getRskRecordByRskSn(request.getRsksn(), request.getBusinessUnit());
+        RskRecord rskRecordFromDb = riskManagementDAO.getRskRecordByRskSn(request.getRsksn(), request.getBusinessUnit());
+        RskRecord rskRecord = new RskRecord();
+        copyProperties(rskRecordFromDb, rskRecord);
+        timeZoneConvertService.convertTimeZoneForRskRecord(rskRecord);
         RskListResultDTO rskData = new RskListResultDTO();
 
         copyProperties(rskRecord, rskData);
