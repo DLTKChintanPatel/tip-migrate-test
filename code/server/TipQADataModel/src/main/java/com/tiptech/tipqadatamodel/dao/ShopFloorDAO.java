@@ -1,4 +1,4 @@
-// LINT_TAG 810B2667629134823A6528D541265B6E6F6AC9C64EB220C2E558A85353451B57
+// LINT_TAG 8C3EA5A8E7AC6F820B1E5108D28FC18AD97B4A8F618FB961470E35ACCE65F628
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -720,7 +720,7 @@ public class ShopFloorDAO extends BaseDAO {
         if (!isNullorEmpty(req.getPartRevision())) {
             cr.add(Restrictions.disjunction()
                     .add(Restrictions.eq("partRevision", req.getPartRevision()))
-                    .add(Restrictions.eq("partRevision", snSetup.getSubstPartRev()))
+                    .add(Restrictions.eq("partRevision", snSetup.getSubstPartRevSpecInst()))
             );
         }
         if (!isNullorEmpty(req.getWorkOrder())) {
@@ -812,12 +812,12 @@ public class ShopFloorDAO extends BaseDAO {
         if (!isNullorEmpty(req.getPartRevision())) {
             cr.add(Restrictions.disjunction()
                     .add(Restrictions.eq("partRevision", req.getPartRevision()))
-                    .add(Restrictions.eq("partRevision", snSetup.getSubstPartRev()))
+                    .add(Restrictions.eq("partRevision", snSetup.getSubstPartRevSpecInst()))
             );
         } else {
             cr.add(Restrictions.disjunction()
                     .add(Restrictions.isNull("partRevision"))
-                    .add(Restrictions.eq("partRevision", snSetup.getSubstPartRev()))
+                    .add(Restrictions.eq("partRevision", snSetup.getSubstPartRevSpecInst()))
             );
         }
         if (!isNullorEmpty(req.getWorkOrder())) {

@@ -1,4 +1,4 @@
-// LINT_TAG 6FE0B5166467AA9E3D4A7017B7412E2DD90A8BD9CFD06C7859A7CF96BA1A592F
+// LINT_TAG 22E7914102D42BDCCB98E9CA663E155640B45685F59AAB025075F954AFECC251
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -530,6 +530,11 @@ public class LookupService {
                     .filter(item -> !isNullorEmpty(item.getIntervalControlledItem()) && request.getIntervalControlledItem().equals(item.getIntervalControlledItem()))
                     .collect(Collectors.toList());
         }
+        if(!isNullorEmpty(request.getAvailableForMtbf())) {
+            filteredItemMaster = filteredItemMaster.stream()
+                    .filter(item -> !isNullorEmpty(item.getAvailableForMtbfReporting()) && request.getAvailableForMtbf().equals(item.getAvailableForMtbfReporting()))
+                    .collect(Collectors.toList());
+        }
         logger.debug("findPartNumberList count=" + filteredItemMaster.size());
 
         response.setgItemMasterList(filteredItemMaster);
@@ -773,7 +778,7 @@ public class LookupService {
             String partNumber = serialAssignList.get(0).getPartNumber();
             List<String> assignedSerials = serialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
             //Get serials which are dispositioned to scrap or distroyed
-            List<String> serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, businessUnits, assignedSerials );
+            List<String> serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, businessUnits, assignedSerials, false );
             for(String serialNuber : serialWithFailedDisposition) {
                 for(GSerialAssign serialAssignObj : serialAssignList) {
                     if(serialAssignObj.getSerialnum().equals(serialNuber) ) {

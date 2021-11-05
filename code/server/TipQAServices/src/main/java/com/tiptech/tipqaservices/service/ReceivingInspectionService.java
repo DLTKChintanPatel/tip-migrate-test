@@ -1,4 +1,4 @@
-// LINT_TAG 10973A8DD2F17E6DD09CAA18E99A2A37918872B5B5867DEEACB144E3AA36143A
+// LINT_TAG E053995B4E5C2B069762F752F1154ABAB7A0B1E7EA279C0B39E172EFE505B963
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7642,14 +7642,11 @@ public class ReceivingInspectionService {
                 gHostTransDisp = new GHostTransDisp();
                 //}
                 logger.log(Level.DEBUG, "set gHostTransDisp data");
-
-                if("T".equals(bu.getReceiverAsLotCode())) {
-                    riTransact.setLotCode(riTransact.getReceiverNum());
-                }
+                String lotCode = "T".equals(bu.getReceiverAsLotCode()) ? riTransact.getReceiverNum() : riTransact.getLotCode();
 
                 if(isOracleInterface) {
                     if("T".equals(bu.getOraMaterialLotTransaction()) || "T".equals(bu.getOraRiSerialTrans())) {
-                        if(!(!isNullorEmpty(riTransact.getLotCode()) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceByLotCode())) &&
+                        if(!(!isNullorEmpty(lotCode) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceByLotCode())) &&
                                 !(!isNullorEmpty(riTransact.getBeginningSn()) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceBySerialNumber()))) {
                             continue;
                         }
@@ -7663,7 +7660,7 @@ public class ReceivingInspectionService {
                             gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
                         }
                         if(riRecord.getTraceFromHost().contains("LOT")) {
-                            gHostTransDisp.setLotCode(riTransact.getLotCode());
+                            gHostTransDisp.setLotCode(lotCode);
                         }
                         if(riRecord.getTraceFromHost().contains("DATE")) {
                             gHostTransDisp.setDateCode(riTransact.getDateCode());
@@ -7679,7 +7676,7 @@ public class ReceivingInspectionService {
                             gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
                         }
                         if("T".equals(gItemMaster.getTraceByLotCode())) {
-                            gHostTransDisp.setLotCode(riTransact.getLotCode());
+                            gHostTransDisp.setLotCode(lotCode);
                         }
                         if("T".equals(gItemMaster.getTraceByDateCode())) {
                             gHostTransDisp.setDateCode(riTransact.getDateCode());
@@ -7699,7 +7696,7 @@ public class ReceivingInspectionService {
                         gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
                     }
                     if("T".equals(gItemMaster.getTraceByLotCode())) {
-                        gHostTransDisp.setLotCode(riTransact.getLotCode());
+                        gHostTransDisp.setLotCode(lotCode);
                     }
                 }
                 gHostTransDisp.setTranstat("R");

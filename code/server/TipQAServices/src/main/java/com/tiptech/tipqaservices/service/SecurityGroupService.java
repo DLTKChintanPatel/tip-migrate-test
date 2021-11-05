@@ -1,4 +1,4 @@
-// LINT_TAG EA831AE700847CE0657497AE927EDD8397089224CCE82E1CFCFAE87B989B8372
+// LINT_TAG 9295763BC9CCB0A95EB7E9E55C5C90875A0BE9D948856FF7CF03011DD3E437D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -350,6 +350,7 @@ public class SecurityGroupService {
         securityDao.saveOrUpdate(apqPwadmin);
         securityDao.saveOrUpdate(fmePwadmin);
         securityDao.saveOrUpdate(rskPwadmin);
+        securityDao.saveOrUpdate(cmPwadmin);
     }
     
     public ObjectListResponseDTO getAllActiveTypeList(GetActiveTypeListRequestDTO request) throws ClassNotFoundException {

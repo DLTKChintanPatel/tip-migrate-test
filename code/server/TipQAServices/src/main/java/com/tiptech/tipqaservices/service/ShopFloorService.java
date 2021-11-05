@@ -1,4 +1,4 @@
-// LINT_TAG B3D23747BB64955CCD39586EF1A3C9080E4839C91D136FC51CB952B3EE69CCCA
+// LINT_TAG CCECC65BC3C7AE7033D14DC16CE40DBE3B53E67800E0345AF448654F56094609
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1217,7 +1217,7 @@ public class ShopFloorService {
                     return response;
                 }
                 if(isNullorEmpty(specificInstructionToSave.getPartRevision())) {
-                    specificInstructionToSave.setPartRevision(snSetup.getSubstPartRev());
+                    specificInstructionToSave.setPartRevision(snSetup.getSubstPartRevSpecInst());
                 }
 
                 if(isNullorEmpty(specificInstructionToSave.getPartNumber())) {
@@ -1452,7 +1452,7 @@ public class ShopFloorService {
             if(instructions.isEmpty()){
                 instructions = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(),
                         req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getSubStepOrder(), buList,
-                        req.getRouteCode(), req.getRouteNumber(), snSetup.getSubstPartNumber(), snSetup.getSubstPartRev(),
+                        req.getRouteCode(), req.getRouteNumber(), snSetup.getSubstPartNumber(), snSetup.getSubstPartRevSpecInst(),
                         snSetup.getSubstWorkOrder());
                 if(checkChangeEventNumber) {
                     // Following the conditions of above function, if any change occurred in above function, please review the below conditions
@@ -1978,7 +1978,7 @@ public class ShopFloorService {
             String partNumber = assignedSerialNumberList.get(0).getPartNumber();
             List<String> assignedSerials = assignedSerialNumberList.stream().map(AssignedSerialNumberForWorkOrderDTO::getSerialNum).collect(Collectors.toList());
             //Get serials which are dispositioned to scrap or distroyed
-            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, request.getBusinessUnit(), assignedSerials );
+            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, request.getBusinessUnit(), assignedSerials, false );
             for(String serialNuber : serialWithFailedDisposition.getSerialList()) {
                 for(AssignedSerialNumberForWorkOrderDTO serialAssignObj : assignedSerialNumberList) {
                     if(serialAssignObj.getSerialNum().equals(serialNuber) ) {
@@ -2188,7 +2188,7 @@ public class ShopFloorService {
             session.flush();
         }
 
-        AssignedSerialNumberForWorkOrderResponseDTO response = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder(), session );
+        AssignedSerialNumberForWorkOrderResponseDTO response = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder(), session, false );
 
         List<AssignedSerialNumberForWorkOrderDTO> tmpList = response.getAssignedSerialNumberList();
         if ( assignStep != null && tmpList != null && !tmpList.isEmpty() ) {
@@ -4474,7 +4474,7 @@ public class ShopFloorService {
        List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(),
                req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(),
                businessUnitList, req.getRouteCode(), req.getRouteNumber(), snSetup.getSubstPartNumber(),
-               snSetup.getSubstPartRev(), snSetup.getSubstWorkOrder());
+               snSetup.getSubstPartRevSpecInst(), snSetup.getSubstWorkOrder());
        instructionList = filterInstructionList(instructionList, skipInstructionSnAndBu);
        if(instructionList.isEmpty() || req.isManageByRoute()){
             instructionList = shopFloorDAO.getWorkinstructionListWithWoNA(req.getOperationCode(), 
@@ -4482,7 +4482,7 @@ public class ShopFloorService {
                     req.getWorkOrder(), req.getStepOrder(), 
                     req.getStepOrderSub(), businessUnitList, 
                     req.getRouteCode(), req.getRouteNumber(),
-                    snSetup.getSubstPartNumber(), snSetup.getSubstPartRev(),
+                    snSetup.getSubstPartNumber(), snSetup.getSubstPartRevSpecInst(),
                     snSetup.getSubstWorkOrder());
            instructionList = filterInstructionList(instructionList, skipInstructionSnAndBu);
            if(instructionList.isEmpty() && !req.isManageByRoute()) {

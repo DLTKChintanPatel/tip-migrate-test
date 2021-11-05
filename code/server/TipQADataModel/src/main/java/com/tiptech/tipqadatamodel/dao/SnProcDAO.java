@@ -1,4 +1,4 @@
-// LINT_TAG 79A437A4CE0789D92A2708CC9C3A407541A0538FD23612FB50F5A0B62A2A93C9
+// LINT_TAG 59E1EDF0AB7638AF05A389A11781E8CE5EB7AE018888A7AF1487E739F7681AB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1767,7 +1767,7 @@ public class SnProcDAO extends BaseDAO {
     }
     
     // method moved from SnProcService -> SnProcDAO
-    public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, boolean isInsertOutbound) throws Exception {
+    public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, boolean isInsertOutbound, boolean isFromInterface) throws Exception {
         SnProcResponseDTO responseDTO = new SnProcResponseDTO();
         initializeSetup(aRequest);
         SnTransSnDTO snTransSnDTO = new SnTransSnDTO();
@@ -1804,7 +1804,7 @@ public class SnProcDAO extends BaseDAO {
                         }
                          
                     }
-                    snTransSnDTO = processSerialNumber(aRequest, serialnum);
+                    snTransSnDTO = processSerialNumber(aRequest, serialnum, isFromInterface);
                     Long ones = Long.valueOf(1L);
                     snTransSnDTO.setRevision(ones);
                 } catch (Throwable ex) {
@@ -1925,7 +1925,7 @@ public class SnProcDAO extends BaseDAO {
         return 0;
     }
     
-    private SnTransSnDTO processSerialNumber(SnProcRequestDTO aRequest, String serialNum) throws Exception{      
+    private SnTransSnDTO processSerialNumber(SnProcRequestDTO aRequest, String serialNum, boolean isFromInterface) throws Exception{      
         if(isNull(aRequest)){
             throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
         }
@@ -2026,7 +2026,7 @@ public class SnProcDAO extends BaseDAO {
 
         if (!"".equals(serialNum)) {
             Boolean rework = serialReworkOrScrapDAO.getSerialIsRework(aRequest.getOperationCode(), aRequest.getBusinessUnit(), 
-                    aRequest.getPartNumber(), serialNum, aRequest.getStepOrder(), aRequest.getStepOrderSub());
+                    aRequest.getPartNumber(), serialNum, aRequest.getStepOrder(), aRequest.getStepOrderSub(), isFromInterface);
             snTransCurr.setReworkStep(rework ? "T" : "F");
             aRequest.setReinspect(rework); 
         } else { //Non serialized, use the user's retest/reinspect checkbox setting.

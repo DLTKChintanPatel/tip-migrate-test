@@ -1,4 +1,4 @@
-// LINT_TAG E88B47DCC43C7A2D835E67D9B339BCF6588DF5F049400DF1ACCC83102D2074EC
+// LINT_TAG FAFB00320E1A7BC7ECE2F538F7BEFE43DAB35B6DCC2E196AEBDB68F773C6E747
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2218,19 +2218,19 @@ public class GageAndToolService {
     private void insertGtToolUsageRecordForCheckOut( SaveGtTransactionOutRequestDTO request, Date currentDbDate, Date newDueDate, String stockRoom, GtMaster gtMaster, Enum trasnactionType, GtType gtType) throws Exception{
         if(ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE.equals(trasnactionType)){
             this.insertGtToolUsageForCheckOutByEmp(request, currentDbDate, newDueDate, stockRoom, gtMaster);
-            if (gtType.getCalculateToolUsage().equals("T") || gtType.getCalculateToolUsage().equals("B")) {
+            if (gtType.getCalculateToolUsage() != null && (gtType.getCalculateToolUsage().equals("T") || gtType.getCalculateToolUsage().equals("B"))) {
                 this.insertGtMasterAssetUsage(request, gtMaster, "EMPLOYEE");
             }
         }
         else if(ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER.equals(trasnactionType)){
            this.insertGtVendUsageForCheckOutBySupp(request, currentDbDate, newDueDate, stockRoom, gtMaster);
-            if (gtType.getCalculateToolUsage().equals("T") || gtType.getCalculateToolUsage().equals("B")) {
+            if (gtType.getCalculateToolUsage() != null && (gtType.getCalculateToolUsage().equals("T") || gtType.getCalculateToolUsage().equals("B"))) {
                 this.insertGtMasterAssetUsage(request, gtMaster, "SUPPLIER");
             }
         }
         else if(ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER.equals(trasnactionType)){
            this.insertGtCustTransForCheckOutByCust(request, currentDbDate, newDueDate, stockRoom, gtMaster);
-            if (gtType.getCalculateToolUsage().equals("T") || gtType.getCalculateToolUsage().equals("B")) {
+            if (gtType.getCalculateToolUsage() != null && (gtType.getCalculateToolUsage().equals("T") || gtType.getCalculateToolUsage().equals("B"))) {
                 this.insertGtMasterAssetUsage(request, gtMaster, "CUSTOMER");
             }
         }

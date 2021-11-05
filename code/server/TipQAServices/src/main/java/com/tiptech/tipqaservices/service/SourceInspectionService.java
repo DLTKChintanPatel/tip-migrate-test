@@ -1,4 +1,4 @@
-// LINT_TAG B88F0798831F5A82995FFC5E347A4632AFE4B5FC24E85B0D1EF55E6DCB2C893B
+// LINT_TAG A617CB8595094B6C78875A78E3F0DAED97820A8F62E58D82ECCAAC9DB54ABE2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2041,7 +2041,7 @@ public class SourceInspectionService {
         } else {
             snProcRequestDTO.setDefectCode("0");
         }
-        response = snProcService.executeSnProc(snProcRequestDTO, false);
+        response = snProcService.executeSnProc(snProcRequestDTO, false, false);
 
         if (response == null) {
             response = new BaseDTO();
