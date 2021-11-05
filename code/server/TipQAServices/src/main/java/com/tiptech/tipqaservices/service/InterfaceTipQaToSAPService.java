@@ -99,13 +99,14 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         return gHostTransJSONObject;
     }
 
-    private JsonNode prepareGHostTransDispJSONForReceiverOut (ObjectNode gHostTransJSONObject, GHostTransDisp gHostTransDisp) {
+    private JsonNode prepareGHostTransDispJSONForReceiverOut (ObjectNode gHostTransJSONObject, GHostTransDisp gHostTransDisp, String interfaceTimeZoneId) {
         ObjectNode gHostTransDispJsonObject = objectMapper.createObjectNode();
         String disposition = "D".equals(gHostTransDisp.getDisposition()) ? "N" : gHostTransDisp.getDisposition();
         gHostTransDispJsonObject.put("SERIAL_NUM", convertToString(gHostTransDisp.getSerialNum()));
         gHostTransDispJsonObject.put("LOT_CODE", convertToString(gHostTransDisp.getLotCode()));
         gHostTransDispJsonObject.put("DISPOSITION", convertToString(disposition));
-        gHostTransDispJsonObject.put("SHELF_LIFE_EXPIRE", dateFormatter.format(gHostTransDisp.getShelfLifeExpire() == null ? dateUtils.getCurrentUTCDate() : gHostTransDisp.getShelfLifeExpire()));
+        Date currentDate = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
+        gHostTransDispJsonObject.put("SHELF_LIFE_EXPIRE", dateFormatter.format(gHostTransDisp.getShelfLifeExpire() == null ? currentDate : dateUtils.convertTimeZone(gHostTransDisp.getShelfLifeExpire(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId)));
         return JsonHelper.mergeJSON(gHostTransJSONObject, gHostTransDispJsonObject);
     }
 
@@ -137,7 +138,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                     gHostTransDispList = generateDispositionFromGHostTrans(gHostTrans);
                 }
                 for(GHostTransDisp gHostTransDisp : gHostTransDispList) {
-                    JsonNode receiverOutJson = prepareGHostTransDispJSONForReceiverOut((ObjectNode) gHostTransJSONObject, gHostTransDisp);
+                    JsonNode receiverOutJson = prepareGHostTransDispJSONForReceiverOut((ObjectNode) gHostTransJSONObject, gHostTransDisp, interfaceTimeZoneId);
                     updateReceiverOutQuantityInJSON((ObjectNode) receiverOutJson, gHostTrans, gHostTransDisp.getDisposition());
                     logger.debug("Receiver Out Record :");
                     logger.debug(gHostTransJSONObject.toString());
