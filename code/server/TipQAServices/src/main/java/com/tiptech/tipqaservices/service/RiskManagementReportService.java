@@ -1,4 +1,4 @@
-// LINT_TAG DA4596C2691C83C7FFF3D660B9155E3EB0448133FA3A87A405E2ADB2AA6CEBE3
+// LINT_TAG 907AB8801F9D32AF5A8C09A515A009001BA6DB82FEA4F08E0BEA6F7E1C55612B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -182,7 +182,7 @@ public class RiskManagementReportService extends BaseDAO {
         ReportResponseDTO response = new ReportResponseDTO();
 
         if ("listOfAllRsk".equals(request.getReportOption())) {
-            response = fillJasperReportForAllRsk(request.getRsksnList(), request.getBusinessUnit());
+            response = fillJasperReportForAllRsk(request.getRsksnList(), request.getBusinessUnit(), request.isHeaderImage());
             reportToWriteList.add(new ReportRequestToWriteDTO(response, null));
         } else {
             String webAppContextPath = context.getRealPath("");
@@ -210,22 +210,24 @@ public class RiskManagementReportService extends BaseDAO {
         return response;
     }
 
-    public ReportResponseDTO fillJasperReportForAllRsk(List<Long> rsksnList, String businessUnit) throws JRException, IllegalArgumentException {
+    public ReportResponseDTO fillJasperReportForAllRsk(List<Long> rsksnList, String businessUnit, boolean showHeaderImage) throws JRException, IllegalArgumentException, IOException {
         /* Fetching All RSK Records */
         List<RskListResultDTO> rskDataList = new ArrayList<>();
 
-        if(!rsksnList.isEmpty()){
+        if (!rsksnList.isEmpty()) {
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
             rskDataList = riskManagementDAO.getRskList(null, null, null,
                     businessUnit, businessUnitList, null, new QueryOptionsDTO(), 0, 0L, rsksnList);
         }
 
         /* Convert List to JRBeanCollectionDataSource */
-        JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(rskDataList);
+        JRBeanCollectionDataSource rskListDataSource = new JRBeanCollectionDataSource(rskDataList);
 
         /* Map to hold Jasper report Parameters */
         Map<String, Object> parameters = new HashMap<>();
-        parameters.put("ItemDataSource", itemsJRBean);
+        parameters.put("rskListDataSource", rskListDataSource);
+        parameters.put("companyImage", reportService.getCompanyLogo());
+        parameters.put("showGraphicHeader", showHeaderImage);
 
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
