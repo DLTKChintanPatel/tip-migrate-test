@@ -1,4 +1,4 @@
-// LINT_TAG 5F11C771D1F08BFFED8757EF5507D8F63485DC164D64C7DE69A03FF1990FB37D
+// LINT_TAG 134661080C2E51BA37CA991402375631881C29E6D46D93DF7F8AD1DA569B654A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7850,6 +7850,7 @@ public class InterfaceToTipQaDataService {
         requestDTO.setSendReminderEmail("F");
         requestDTO.setRStatus("A");
         requestDTO.setBeingUpdatedFromAgent(true);
+        requestDTO.setIsCreating(false);
         return  requestDTO;
     }
 
