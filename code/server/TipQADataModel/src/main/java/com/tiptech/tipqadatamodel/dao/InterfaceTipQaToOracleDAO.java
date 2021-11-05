@@ -1,4 +1,4 @@
-// LINT_TAG 356E84F315440D5793AD616E22ED7379E2AB45292E80610592689FDDA5CF1382
+// LINT_TAG B5D61538A5261D8914C7B54E100C965090D10BB2A3B1CE0598EDC7AF1CA13995
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,7 +27,6 @@ import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -199,10 +198,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         } 
     }
 
-    void insertIntoRCVTransactionsLotInterface (Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp, Boolean insertLotNumber, Boolean insertLotExpirationDate, Transaction tx,long id, AgentInfoDTO agentInfo) throws Exception {
+    void insertIntoRCVTransactionsLotInterface (Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp, Boolean insertLotNumber, Boolean insertLotExpirationDate, String sendReceiverNumberAsLotCode, Transaction tx,long id, AgentInfoDTO agentInfo) throws Exception {
 
         try {
             Date now = dateUtils.getDateTime();
+            String lotCode = gHostTransDisp.getLotCode();
+            if (("T").equals(sendReceiverNumberAsLotCode)) {
+                lotCode = gHostTransDisp.getQaOrderNumber();
+            }
             Long transactionOwner = getTransactionOwner(agentInfo);
             StringBuilder sql = new StringBuilder();
             sql.append(" INSERT INTO APPS.RCV_LOTS_INTERFACE");
@@ -235,7 +238,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("creationDate", gHostTrans.getDateModified());
             query.setParameter("createdBy", transactionOwner);
             if (insertLotNumber) {
-                query.setParameter("lotNumber", gHostTransDisp.getLotCode());
+                query.setParameter("lotNumber", lotCode);
             }
             query.setParameter("transactionQuantity",gHostTransDisp.getQuantity());
             query.setParameter("transactionDate", gHostTrans.getDateModified());
@@ -399,6 +402,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     }
                     
                     for( GHostTrans gHostTrans : gHostTransList){
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         uniqueIdentifier = "TCM Material Allocation - G Host Trans Pk :" + gHostTrans.getGHostTransPk() + ", Transaction Type Id :" + gHostTrans.getHostOrderNumber()
                                 + " Work Order " + gHostTrans.getQaOrderNumber() + ", Component Part Number " + gHostTrans.getPartNumber() + ", Quantity:  " + gHostTrans.getQtyAccepted();
 
@@ -629,6 +635,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         agentRecordProcessCount = agentRecordProcessCount + statuses.size();
                     }
                     for (GHostVendorCommodityStatus status : statuses) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         uniqueIndentifier = "GHostVendorCommodityStatus Trans ID: " + status.getTransId();
                         Transaction tx = null;
                         Date now = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
@@ -896,6 +905,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         agentRecordProcessCount = agentRecordProcessCount + partStatuses.size();
                     }
                     for (GHostVendorPartStatus status : partStatuses) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         uniqueIndentifier = "GHostVendorPartStatus Trans ID: " + status.getTransId();
                         Transaction tx = null;
                         Date now = new Date();
@@ -3154,7 +3166,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
             StringBuilder sql = new StringBuilder(1024);
             if(rcvTableExists) {
-                insertIntoRCVTransactionsLotInterface(session, gHostTrans, gHostTransDisp, insertLotNumber, insertLotExpirationDate, tx, interfaceTransactionId, agentInfo);
+                insertIntoRCVTransactionsLotInterface(session, gHostTrans, gHostTransDisp, insertLotNumber, insertLotExpirationDate, sendReceiverNumberAsLotCode, tx, interfaceTransactionId, agentInfo);
             }
 
             if(mtlTableExists) {
@@ -3918,6 +3930,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 agentRecordProcessCount = gHostTrans.size();
             }
             for (GHostTrans gHostTransItem : gHostTrans) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Host Transaction - Trans Id: " + gHostTransItem.getTransId() + ", QA Order Number: " + gHostTransItem.getQaOrderNumber();
 
                 Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItem.getHostOrganization(), logId, logs);
@@ -4099,6 +4114,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             Boolean isHighest = false;
 
             for (GHostTrans record: gHostTrans) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Operation Record: Interface Transaction ID " + record.getTransId() + ", Work Order " + record.getQaOrderNumber() + " Step Order " + record.getStepOrder();
 
                 if (canSendToHost(record)) {
@@ -4126,6 +4144,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
             gHostTrans = getGHostTransRecords(agentInfo, Arrays.asList("WO"), "R", logId, logs);
             for (GHostTrans record: gHostTrans) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 GWorkOrders gWorkOrders = gWorkOrderDAO.getWorkOrder(record.getQaOrderNumber(), record.getBusinessUnit());
 
                 if ((notNull(gWorkOrders) && notNull(gWorkOrders.getCompletionSubinventory())) == false) {

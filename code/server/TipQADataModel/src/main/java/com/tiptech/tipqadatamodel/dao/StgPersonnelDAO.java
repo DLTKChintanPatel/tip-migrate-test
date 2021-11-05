@@ -1,27 +1,26 @@
-// LINT_TAG 5E49E3484106D5D2C6BD2DC374BFE81DD82A04ADAFCFF80CFEC0DD12D4B9C469
+// LINT_TAG E9A8909D2D7206B022FEA0A2DB2622CFA74A8AAE75A5BD45FDDB68C59BDC0533
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import java.util.ArrayList;
-
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.Transaction;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -41,10 +40,12 @@ public class StgPersonnelDAO extends BaseDAO{
     @Autowired
     private DateUtils dateUtils;
 
-    public String generateLoginId(String businessUnit, int maxLengthOfField) {
-        ZNextId zNextIdForPersonnelLogIn = null;
-        zNextIdForPersonnelLogIn = getNext("STG_PERSONNEL", businessUnit, "LOGIN_ID");
-        String loginId = String.valueOf(zNextIdForPersonnelLogIn.getNextId());
+    @Autowired
+    private ZGlobalIdDAO zGlobalIdDAO;
+
+    public String generateLoginId(int maxLengthOfField) {
+        long nextId =  zGlobalIdDAO.getNextId("STG_PERSONNEL");
+        String loginId = String.valueOf(nextId);
         loginId = "p" + StringUtils.repeat("0", maxLengthOfField-loginId.length()) + loginId;
         return loginId;
     }

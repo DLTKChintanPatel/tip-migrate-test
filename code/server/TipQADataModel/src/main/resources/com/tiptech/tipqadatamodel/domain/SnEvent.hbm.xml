@@ -3,7 +3,7 @@
 
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.SnEvent" optimistic-lock="version" table="SN_EVENT">
-    <comment>Bin Location Codes Master Table.</comment>
+    <comment>SN Event Table.</comment>
     <id name="snEventPk" type="long">
       <column name="SN_EVENT_PK" precision="10" scale="0"/>
       <generator class="native">

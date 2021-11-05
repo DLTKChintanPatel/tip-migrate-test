@@ -1,4 +1,4 @@
-// LINT_TAG B1B41A6819E1638321DB17A00FEDA4220605B18015C3A1A4E9CA56B348593CE6
+// LINT_TAG 52D6B6E9E92AC5DCA6B9195A1714CEACF9C9ECF0825EAF0A1AA759C3EAF6F60B
 package com.tiptech.tipqadatamodel.dto;
 
 public class DashboardApprGrpCountDTO {
@@ -28,6 +28,9 @@ public class DashboardApprGrpCountDTO {
     private int ipCommCritCount;
     private int riCriteriaCount;
     private int riCommCritCount;
+    private int cmAssignedCount;
+    private int cmApprCount;
+    private int cmTaskCount;
     private int manufacturingPlanCount;
     private int workOrderCount;
     private String approvalGroup;
@@ -239,6 +242,30 @@ public class DashboardApprGrpCountDTO {
 
     public void setRiCommCritCount(int riCommCritCount) {
         this.riCommCritCount = riCommCritCount;
+    }
+
+    public int getCmAssignedCount() {
+        return cmAssignedCount;
+    }
+
+    public void setCmAssignedCount(int cmAssignedCount) {
+        this.cmAssignedCount = cmAssignedCount;
+    }
+
+    public int getCmApprCount() {
+        return cmApprCount;
+    }
+
+    public void setCmApprCount(int cmApprCount) {
+        this.cmApprCount = cmApprCount;
+    }
+
+    public int getCmTaskCount() {
+        return cmTaskCount;
+    }
+
+    public void setCmTaskCount(int cmTaskCount) {
+        this.cmTaskCount = cmTaskCount;
     }
 
     public int getManufacturingPlanCount() {

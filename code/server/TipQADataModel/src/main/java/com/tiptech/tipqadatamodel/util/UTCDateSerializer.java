@@ -1,4 +1,4 @@
-// LINT_TAG 6FAA4BCE7323E092DB17344D894D91F63923874F9A6D1D6FCD255B20812EC7D5
+// LINT_TAG 6CB3E46F828CC48A579C75CA0971C7C80F19BF1E23A7998A91ED468D5F28DE76
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.core.JsonGenerator;
@@ -28,7 +28,7 @@ public class UTCDateSerializer extends JsonSerializer<Date>{
     @Override
     public void serialize(Date date, JsonGenerator gen, SerializerProvider provider)
             throws IOException {
-        if(timeZoneInfo != null) {
+        if(timeZoneInfo != null && timeZoneInfo.getTimeZone() != null) {
             date = dateUtils.convertTimeZone(date, "UTC", timeZoneInfo.getTimeZone());
         }
         String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(date);

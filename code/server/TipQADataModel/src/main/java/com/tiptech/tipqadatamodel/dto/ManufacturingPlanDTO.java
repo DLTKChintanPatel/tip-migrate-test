@@ -1,4 +1,4 @@
-// LINT_TAG F82194CC6DB7D2D1CFF70B51E1CD9CE33DDCFEDB57CAAF4F93D1E6C2F29F1414
+// LINT_TAG 91941624F9BA982C71925200FDC2E1D05D3AFF5E52C4E5EC8AFE3FE463083FB3
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -6,6 +6,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -36,6 +39,7 @@ public class ManufacturingPlanDTO {
     private String alternate;
     private long latestPlanRevision;
     private String mrpRouteRev;
+    private Long cmRecordPk;
     
     //G_ITEM_MASTER
     private String partDesc;
@@ -49,6 +53,16 @@ public class ManufacturingPlanDTO {
     //G_ROUTE_CODE
     private String routeCode;
     private long routeNumber;
+
+    //CM_RECORD
+    private String cmNumber;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date cmDateCreated;
+    private String cmStatus;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date cmDateClosed;
     
     
     public ManufacturingPlanDTO() {
@@ -97,6 +111,13 @@ public class ManufacturingPlanDTO {
         this.routeCode = (String)element[i++];
         this.routeNumber = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
         i++;
+        this.cmRecordPk = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.cmNumber = (String) element[i++];
+        this.cmDateCreated = (Date)element[i++];
+        this.cmStatus = (String) element[i++];
+        this.cmDateClosed = (Date)element[i++];
+
     }
 
     public void setgManufacturingPlanPk(long gManufacturingPlanPk) {
@@ -337,5 +358,45 @@ public class ManufacturingPlanDTO {
 
     public String getAlternate() {
         return alternate;
+    }
+
+    public Long getCmRecordPk() {
+        return cmRecordPk;
+    }
+
+    public void setCmRecordPk(Long cmRecordPk) {
+        this.cmRecordPk = cmRecordPk;
+    }
+
+    public String getCmNumber() {
+        return cmNumber;
+    }
+
+    public void setCmNumber(String cmNumber) {
+        this.cmNumber = cmNumber;
+    }
+
+    public Date getCmDateCreated() {
+        return cmDateCreated;
+    }
+
+    public void setCmDateCreated(Date cmDateCreated) {
+        this.cmDateCreated = cmDateCreated;
+    }
+
+    public String getCmStatus() {
+        return cmStatus;
+    }
+
+    public void setCmStatus(String cmStatus) {
+        this.cmStatus = cmStatus;
+    }
+
+    public Date getCmDateClosed() {
+        return cmDateClosed;
+    }
+
+    public void setCmDateClosed(Date cmDateClosed) {
+        this.cmDateClosed = cmDateClosed;
     }
 }

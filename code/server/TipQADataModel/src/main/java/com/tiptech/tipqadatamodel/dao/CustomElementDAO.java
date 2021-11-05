@@ -1,4 +1,4 @@
-// LINT_TAG F46DE7658987009DDA624646811F572C817B16002E020A13DE04B3F4088B4668
+// LINT_TAG 6893A7264F90AAEF4DD16C33BB4229600A4D2827820100224A0A5ED3A5CE368F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -357,7 +357,7 @@ public class CustomElementDAO extends BaseDAO {
         List<SnCustomData> response = session.createQuery(criteria).list();
         return response;
     }
-    
+
      public List<SnCustomData> getSnCustomElementsData(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName, String rStatus) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
@@ -1062,6 +1062,10 @@ public class CustomElementDAO extends BaseDAO {
             sql.append("AND C.EVENT_TYPE = :eventType \n");
             sql.append("AND C.BUSINESS_UNIT = :eventBusinessUnit \n");
             sql.append("AND C.APPLIES_TO_EVENT = 'T' \n");
+            sql.append("AND C.REVISION = \n");
+            sql.append("(SELECT E.REVISION FROM SN_EVENT E \n");
+            sql.append("WHERE E.EVENT_TYPE = :eventType \n");
+            sql.append("AND E.BUSINESS_UNIT = :eventBusinessUnit) \n");
         }
 
         sql.append("INNER JOIN\n" +
@@ -2301,6 +2305,37 @@ public class CustomElementDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString(), TraceableCustomData.class);
         query.setParameterList("ulsnList", ulsnList);
         query.setParameter("businessUnit", businessUnit);
+        return query.list();
+    }
+
+    public List<CmCustomData> getCmCustomElementsDataList(long cmsn, String screenName, List<Long> elementIdList, List<Long> cmEngChngReqRelPkList, String businessUnit) throws Exception {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT A.* \n");
+        sql.append("FROM CM_CUSTOM_DATA A \n");
+
+        sql.append("INNER JOIN ( \n");
+        sql.append("	SELECT CM_ENG_CHNG_REQ_REL_PK, MAX(REVISION) REVISION , BUSINESS_UNIT \n");
+        sql.append("	FROM CM_CUSTOM_DATA \n");
+        sql.append("	GROUP BY CMSN, CM_ENG_CHNG_REQ_REL_PK, BUSINESS_UNIT  \n");
+        sql.append(") B \n");
+        sql.append("ON A.CM_ENG_CHNG_REQ_REL_PK = B.CM_ENG_CHNG_REQ_REL_PK \n");
+        sql.append("AND A.REVISION = B.REVISION \n");
+        sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT \n");
+
+        sql.append("WHERE A.ELEMENT_ID IN (:elementIdList) \n");
+        sql.append("	AND A.CM_ENG_CHNG_REQ_REL_PK IN (:cmEngChngReqRelPkList) \n");
+        sql.append("	AND A.CMSN = :cmsn \n");
+        sql.append("	AND A.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("	AND (A.SCREEN_NAME = :screenName) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(CmCustomData.class);
+        query.setParameter("cmsn", cmsn);
+        query.setParameter("screenName", screenName);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("elementIdList", elementIdList);
+        query.setParameterList("cmEngChngReqRelPkList", cmEngChngReqRelPkList);
         return query.list();
     }
 }

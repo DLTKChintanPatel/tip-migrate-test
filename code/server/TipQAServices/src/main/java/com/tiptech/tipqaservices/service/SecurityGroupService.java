@@ -350,6 +350,7 @@ public class SecurityGroupService {
         securityDao.saveOrUpdate(apqPwadmin);
         securityDao.saveOrUpdate(fmePwadmin);
         securityDao.saveOrUpdate(rskPwadmin);
+        securityDao.saveOrUpdate(cmPwadmin);
     }
     
     public ObjectListResponseDTO getAllActiveTypeList(GetActiveTypeListRequestDTO request) throws ClassNotFoundException {

@@ -1,4 +1,4 @@
-// LINT_TAG BD14C8E570D6574524B84BD1AF022D75148EEBDB43A3F040D2D28B2B254817A1
+// LINT_TAG BFAE193CD4CB7810641BF96534520F80A9EB716809CD15D21853B1DA4BF055C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,8 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.util.Date;
 
 public class ConditionalFormatEmailRecipientDTO {
@@ -23,8 +23,8 @@ public class ConditionalFormatEmailRecipientDTO {
     private String firstName;
     private String lastName;
     private String departmentNumber;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateRevised;
 
     public ConditionalFormatEmailRecipientDTO() {

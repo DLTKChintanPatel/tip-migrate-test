@@ -1,4 +1,4 @@
-// LINT_TAG 8AAD002CB24743B6C78C4FFAF4BCD14135452492B735CEEF3703B0AA7C1A1781
+// LINT_TAG EA8FF1BF7142139AD5B56B1A03E37A30EA9EA75BC826C10643D61B98C8FF404D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class GetEventPartNumberRelListRequestDTO extends BaseRequestDTO {
 
     private String eventType;
+    private Long revision;
 
     public String getEventType() {
         return eventType;
@@ -22,5 +23,13 @@ public class GetEventPartNumberRelListRequestDTO extends BaseRequestDTO {
 
     public void setEventType(String eventType) {
         this.eventType = eventType;
+    }
+
+    public Long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(Long revision) {
+        this.revision = revision;
     }
 }

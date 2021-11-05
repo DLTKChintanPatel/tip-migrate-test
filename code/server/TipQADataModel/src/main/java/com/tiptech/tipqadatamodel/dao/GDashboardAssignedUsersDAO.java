@@ -1,4 +1,4 @@
-// LINT_TAG 22388C18D542A9B2C3DC8EFFE262F7E11D67ABBB80BC1A399BD66DCBD234EB14
+// LINT_TAG F52A960D40D7F31300E2380BB80EB3360DF54033FE3D27B23BD12E11F8CCBD03
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -608,6 +608,89 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         sql.append("GROUP BY FME_RECORD.BUSINESS_UNIT, FME_TASK_PLAN.ASSIGN_TO ");
 
         LOGGER.debug("getAssignedToFmeTaskCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("assignToList", assignTo);
+
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getAssignedCmCounts(Session session, List<String> whoResp) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT BUSINESS_UNIT, CM_WHO_RESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM CM_RECORD \n");
+        sql.append("WHERE CM_WHO_RESP ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :whoRespList ) \n");
+        sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = CM_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
+
+        sql.append("AND (CM_STATUS <> 'VD') \n");
+        sql.append("AND (CM_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY BUSINESS_UNIT, CM_WHO_RESP ");
+
+        LOGGER.debug("getAssignedCmCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("whoRespList", whoResp);
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getApprCmCounts(Session session, List<String> whoResp) {
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT RE.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM CM_RECORD RE \n");
+        sql.append("INNER JOIN CM_APPR APPR ON APPR.CMSN = RE.CMSN AND APPR.BUSINESS_UNIT = RE.BUSINESS_UNIT \n");
+        sql.append("WHERE APPR.PRESP");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :whoRespList ) \n");
+        sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
+        sql.append("AND (RE.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE AC_IDS_BUM.LOGINID = APPR.PRESP AND AC_IDS_BUM.ALLOW_BU_ACCESS = 'T') ) \n");
+        sql.append("AND RE.CM_STATUS = 'WA' \n");
+        sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM CM_APPR APPR2 WHERE APPR2.CMSN = APPR.CMSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
+        sql.append("GROUP BY RE.BUSINESS_UNIT, APPR.PRESP ");
+
+        LOGGER.debug("getAssignedCmCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("whoRespList", whoResp);
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getAssignedToCmTaskCounts(Session session, List<String> assignTo) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT CM_RECORD.BUSINESS_UNIT, CM_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM CM_RECORD \n");
+        sql.append("INNER JOIN (SELECT DISTINCT CMSN, BUSINESS_UNIT, ASSIGN_TO FROM CM_TASK_PLAN WHERE (COMPLETED_BY IS NULL OR COMPLETED_BY = '')) CM_TASK_PLAN " +
+                "ON CM_RECORD.CMSN = CM_TASK_PLAN.CMSN AND CM_RECORD.BUSINESS_UNIT = CM_TASK_PLAN.BUSINESS_UNIT \n");
+        sql.append("WHERE CM_TASK_PLAN.ASSIGN_TO ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :assignToList ) \n");
+        sql.append("AND (CM_RECORD.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = CM_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
+
+        sql.append("AND (CM_RECORD.CM_STATUS <> 'VD') \n");
+        sql.append("AND (CM_RECORD.CM_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY CM_RECORD.BUSINESS_UNIT, CM_TASK_PLAN.ASSIGN_TO ");
+
+        LOGGER.debug("getAssignedToCmTaskCounts: " + sql.toString());
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("assignToList", assignTo);

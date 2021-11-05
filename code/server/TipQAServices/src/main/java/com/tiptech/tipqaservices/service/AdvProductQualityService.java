@@ -1,4 +1,4 @@
-// LINT_TAG 865A0C9207178380A82058ED042F2E92C94A91EA1C3B0282A616D3F320072694
+// LINT_TAG 4D9FAF85068BBBD17CF6FFC6A77CE9F131B80670102E05746684273D9C3C3FF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -704,7 +704,7 @@ public class AdvProductQualityService extends BaseDAO {
         buList.add(request.getBusinessUnit());
         ApqPwadmin apqPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), ApqPwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, "T",null, null), buList);
+                "A", null, "T",null, null, null), buList);
         List<GRiskAssessmentLevel> riskAssessmentLevelList = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(buList);
         response.setApqPwadmin(apqPwAdmin);
         response.setCategoryList(categoryList);
@@ -1537,7 +1537,9 @@ public class AdvProductQualityService extends BaseDAO {
             } else if (!isNull(taskPlanFromReq.getScheduledStartDate())) {
                 long timeRange = DateUtils.differenceInDays(taskPlanFromReq.getScheduledStartDate(), endDate);
                 long timeElapsed = DateUtils.differenceInDays(taskPlanFromReq.getScheduledStartDate(), currentDate);
-                if (timeElapsed > timeRange) {
+                if (timeRange == 0) {
+                    taskPlanFromReq.setScheduleStatus(timeElapsed > timeRange && "F".equals(taskPlanFromReq.getTaskComplete()) ? "Late" : "");
+                } else if (timeElapsed > timeRange) {
                     taskPlanFromReq.setScheduleStatus("Late");
                 } else {
                     long percentTimeRangeElapsed = (timeElapsed * 100) / timeRange;

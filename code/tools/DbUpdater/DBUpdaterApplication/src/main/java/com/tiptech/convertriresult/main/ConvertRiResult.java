@@ -1,4 +1,4 @@
-// LINT_TAG 3D86228A87121E79455C138DC74EE688000EFA3F7AD227BE84E3E212A740BB97
+// LINT_TAG E24D3A28E59C1EE3D8352E03BC04929F8D3451659033B6BEC14786C9B9DFA40F
 package com.tiptech.convertriresult.main;
 
 import com.tiptech.convertriresult.util.RiResultIdent;
@@ -30,6 +30,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import java.sql.Connection;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -193,11 +194,12 @@ public class ConvertRiResult {
 
         System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
 
-        SessionFactory sessionFactoryHost = new Configuration()
-                .addResource("hibernate.cfg.xml")
-                .addProperties(prop)
-                .configure()
-                .buildSessionFactory();
+        Configuration config = new Configuration();
+        config.addResource("hibernate.cfg.xml");
+        config.addProperties(prop);
+        config = config.configure();
+        config.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_REPEATABLE_READ));
+        SessionFactory sessionFactoryHost = config.buildSessionFactory();
         return sessionFactoryHost;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 979E4294DE149A0B4847AFA6C6049D107C0EAAAA4BD15306E11BED19AB923D32
+// LINT_TAG B6E4DF392D3B6C32383B96ABA2E866491A7939C7D877F5CA43CD59676876BFA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -392,7 +392,11 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " dd.dm_status as latest_dm_status \n");
         sql.append( "FROM DM_DOCUMENT_HIST d \n");
         sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
-        sql.append( "inner join dm_type t on t.dm_type_code = d.dm_type_code and (t.business_unit = d.business_unit OR t.BUSINESS_UNIT IN ( :businessUnitList )) \n");
+        if(req.isAuthenticated()) {
+            sql.append("inner join dm_type t on t.dm_type_code = d.dm_type_code and (t.business_unit = d.business_unit OR t.BUSINESS_UNIT IN ( :businessUnitList )) \n");
+        } else {
+            sql.append("inner join dm_type t on t.dm_type_code = d.dm_type_code and (t.business_unit = d.business_unit ) \n");
+        }
         if ( StringUtils.isNotEmpty(req.getKeyword())) {
             sql.append( "inner join dm_document_to_keyword k on k.dmsn = d.dmsn and k.business_unit = d.business_unit \n");
         }
@@ -406,15 +410,17 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "     WHERE     ((r.doc_rev IS NOT NULL AND x.doc_rev = r.doc_rev) OR (r.doc_rev IS NULL AND x.doc_rev = dd.doc_rev)) \n" );
         sql.append( "     AND x.dmsn = d.dmsn \n" );
         sql.append( "     AND x.business_unit = d.business_unit) \n" );
-        sql.append( " AND d.dm_type_code NOT IN \n" );
-        sql.append( " (SELECT dm_type_code \n" );
-        sql.append( " FROM g_sec_to_dm_type \n" );
-        sql.append( " WHERE     security_group IN \n" );
-        sql.append( " (SELECT security_group \n" );
-        sql.append( " FROM ac_id_secgrp_rel \n" );
-        sql.append( " WHERE loginid = :loginid \n" );
-        sql.append( " AND business_unit = d.business_unit) \n" );
-        sql.append( " AND deny_view_edit = 'T') \n" );
+        if(req.isAuthenticated()) {
+            sql.append(" AND d.dm_type_code NOT IN \n");
+            sql.append(" (SELECT dm_type_code \n");
+            sql.append(" FROM g_sec_to_dm_type \n");
+            sql.append(" WHERE     security_group IN \n");
+            sql.append(" (SELECT security_group \n");
+            sql.append(" FROM ac_id_secgrp_rel \n");
+            sql.append(" WHERE loginid = :loginid \n");
+            sql.append(" AND business_unit = d.business_unit) \n");
+            sql.append(" AND deny_view_edit = 'T') \n");
+        }
 
         // Superseded
         if (dmPwAdmin == null || "F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsDocSuperseded()))) {
@@ -442,15 +448,19 @@ public class DMDocumentDAO extends BaseDAO {
         } else {
             sql.append( " WHERE ");
         }
-        if ("T".equals(req.getIsForAttachmentBar()) || ("T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()))) {
+        if ("T".equals(req.getIsForAttachmentBar()) || (dmPwAdmin != null && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()))) {
             sql.append(" (business_unit = d.business_unit)) \n");
         } else {
             sql.append(" (business_unit = d.business_unit) AND (revision = d.revision)) \n");
         }
 
         // match bus unit
-        sql.append( " AND (D.BUSINESS_UNIT = :businessUnit) \n" );
-
+        if(req.isAuthenticated()) {
+            sql.append(" AND (D.BUSINESS_UNIT = :businessUnit) \n");
+        } else {
+            sql.append(" AND (D.BUSINESS_UNIT IN ( :businessUnitList) ) \n ");
+            sql.append(" AND T.APPLIES_TO_DM_VIEWER = 'T' \n");
+        }
         if ( StringUtils.isNotEmpty( req.getIsParentDocument() ) ) {
             sql.append( " AND (d.Parent_Document = :isParentDocument) \n" );
         }
@@ -584,16 +594,17 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(equalOrLike("D.PROJECT", req.getProject()));
             sql.append(" \n" );
         }
-         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
-            sql.append( " AND ( (   SUBSTR (d.project, 1, 10) NOT IN \n" );
-         } else {
-             sql.append( " AND ( (   SUBSTRING(d.project, 1, 10) NOT IN \n" );//SQL Server database
-         }
-        sql.append( " (SELECT project \n" );
-        sql.append( " FROM G_PROJECT_ID_REL \n" );
-        sql.append( " WHERE (loginid = :loginid) AND (business_unit = :businessUnit)) \n" );
-        sql.append( " OR (d.project IS NULL))) \n" );
-
+        if(req.isAuthenticated()) {
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                sql.append(" AND ( (   SUBSTR (d.project, 1, 10) NOT IN \n");
+            } else {
+                sql.append(" AND ( (   SUBSTRING(d.project, 1, 10) NOT IN \n");//SQL Server database
+            }
+            sql.append(" (SELECT project \n");
+            sql.append(" FROM G_PROJECT_ID_REL \n");
+            sql.append(" WHERE (loginid = :loginid) AND (business_unit = :businessUnit)) \n");
+            sql.append(" OR (d.project IS NULL))) \n");
+        }
         if ( StringUtils.isNotEmpty( req.getPartNumber() ) ) {
             sql.append( " AND d.dmsn IN \n" );
             sql.append( " (SELECT dmsn \n" );
@@ -616,14 +627,14 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" WHERE ");
             sql.append(equalOrLike("CUSTOMER_NUMBER", req.getCustomerNumber()));
             sql.append(" \n" );
-            sql.append( " AND business_unit = :businessUnit \n" );
+            sql.append( " AND business_unit = d.business_unit \n" );
             sql.append( " AND DD.DM_DOCUMENT_PK = DCL.DM_DOCUMENT_PK \n" );
             sql.append( " AND DR.DMSN = DD.DMSN \n" );
             sql.append( " AND DR.BUSINESS_UNIT = DD.BUSINESS_UNIT)) \n" );
         }
         if ( allowedTypes != null && !allowedTypes.isEmpty() ) {
             sql.append( " AND (d.DM_TYPE_CODE IN (:DM_TYPE_CODES)) \n" );
-        } else {
+        } else if(req.isAuthenticated()){
             sql.append( " AND (d.DM_TYPE_CODE = '999') \n" );
         }
         if ( StringUtils.isNotEmpty( req.getSupplier() ) ) {
@@ -653,8 +664,10 @@ public class DMDocumentDAO extends BaseDAO {
         
         //Add parameters in:
         query.setParameterList( "businessUnitList", businessUnits );
-        query.setParameter( "businessUnit", req.getBusinessUnit() );
-        query.setParameter( "loginid", req.getLoginId() );
+        if(req.isAuthenticated()) {
+            query.setParameter("businessUnit", req.getBusinessUnit());
+            query.setParameter("loginid", req.getLoginId());
+        }
         if ( StringUtils.isNotEmpty( req.getIsParentDocument() ) ) {
             query.setParameter( "isParentDocument", req.getIsParentDocument() );
         }
@@ -830,7 +843,8 @@ public class DMDocumentDAO extends BaseDAO {
 
         sql.append("DM_RELEASED.DOCUMENT_STORED_AS, \n");   // 80
 
-        sql.append("DM_DOCUMENT.CHECKEDOUT_DOC_PATH "); // 81
+        sql.append("DM_DOCUMENT.CHECKEDOUT_DOC_PATH, "); // 81
+        sql.append("DM_DOCUMENT.CM_RECORD_PK"); //82
 
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1067,11 +1081,14 @@ public class DMDocumentDAO extends BaseDAO {
             // from dm_document
             i++;
             dto.setCheckedoutDocPath((String)item[i]);
+            i++;
+            dto.setCmRecordPk(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+
             
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int z = 80;
+                int z = 82;
                 for ( SelectDTO s : selects ) {
                     z++;
                     CustomDataDTO data = new CustomDataDTO();
@@ -1107,12 +1124,21 @@ public class DMDocumentDAO extends BaseDAO {
             sb.append( "AND (DM_RELEASED.BUSINESS_UNIT = :BUSINESS_UNIT)  \n" );
             sb.append( ") AS DOCUMENTSTORED \n" );       
         }
-        sb.append( "FROM DM_DOCUMENT \n" );
-        sb.append( "WHERE     DMSN = :DMSN \n" );
+        sb.append( "FROM DM_DOCUMENT WHERE" );
+        if(dmsn != null) {
+            sb.append( " DMSN = :DMSN \n" );
+        } else {
+            sb.append( " DMSN IS NULL \n" );
+        }
+
         sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
         sb.append( "AND REVISION = (SELECT MAX (REVISION) \n" );
-        sb.append( "FROM DM_DOCUMENT \n" );
-        sb.append( " WHERE DMSN = :DMSN AND \n" );
+        sb.append( "FROM DM_DOCUMENT WHERE" );
+        if(dmsn != null) {
+            sb.append( " DMSN = :DMSN AND \n" );
+        } else {
+            sb.append( " DMSN IS NULL AND \n" );
+        }
         sb.append( "BUSINESS_UNIT = :BUSINESS_UNIT) \n" );
         sb.append( "ORDER BY DATE_RELEASED DESC, REVISION DESC \n");
 
@@ -1122,7 +1148,9 @@ public class DMDocumentDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.addEntity( DmDocument.class );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
+        if (dmsn != null) {
         query.setParameter( "DMSN", dmsn );
+        }
         DmDocument dmDocument = (DmDocument) query.uniqueResult();
         return dmDocument;
     }
@@ -1993,6 +2021,15 @@ public class DMDocumentDAO extends BaseDAO {
                 sql.append("AND ( UPPER(DM_DOCUMENT_TO_KEYWORD.KEYWORD) = :keyword)");
             }
         }
+
+        if (StringUtils.isNotEmpty(request.getDmStatus())) {
+            if (request.getDmStatus().contains("%") || request.getDmStatus().contains("_")) {
+                sql.append("AND (DM_DOCUMENT.DM_STATUS like :dmStatus)");
+            } else {
+                sql.append("AND (DM_DOCUMENT.DM_STATUS = :dmStatus)");
+            }
+        }
+
         sql.append(" AND DM_DOCUMENT.DM_TYPE_CODE IN (SELECT DISTINCT DM_TYPE_CODE FROM DM_TYPE_HIST WHERE BUSINESS_UNIT in (:businessUnitListWithMBU)) ");
         sql.append(" ORDER BY DM_DOCUMENT.DMSN ASC \n");
         Session session = sessionFactory.getCurrentSession();
@@ -2031,6 +2068,10 @@ public class DMDocumentDAO extends BaseDAO {
 
         if (StringUtils.isNotEmpty(request.getKeyword())) {
             query.setParameter("keyword", request.getKeyword());
+        }
+
+        if (StringUtils.isNotEmpty(request.getDmStatus())) {
+            query.setParameter("dmStatus", request.getDmStatus());
         }
         
         List<Object[]> queryResult = query.list();

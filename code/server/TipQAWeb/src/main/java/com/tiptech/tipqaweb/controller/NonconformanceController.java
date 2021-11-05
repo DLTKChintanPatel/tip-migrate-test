@@ -1,4 +1,4 @@
-// LINT_TAG 95B2DC3D36E1C65B887216E592586DB64B29C0B6A9693255ACC3644FCCE495
+// LINT_TAG 643439FC391338D3FECFDA662F84B3734504645EDBBA2ADFAD62D358BC15BDB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.NcPopup75ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcReverseResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
@@ -630,7 +631,7 @@ public class NonconformanceController {
         NcCreateAndUpdateRequestDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = nonconformanceService.createOrUpdateNc(req);
+                response = nonconformanceService.createOrUpdateNc(req, false);
             }
         } catch (Exception e) {
             response = new NcCreateAndUpdateRequestDTO();
@@ -658,15 +659,15 @@ public class NonconformanceController {
     
     @RequestMapping(value = "/nc/reverse", method = RequestMethod.PUT)
     public @ResponseBody
-    BaseDTO reverseNc(@RequestBody NcReverseRequestDTO req) {
-        BaseDTO response = null;
+    NcReverseResponseDTO reverseNc(@RequestBody NcReverseRequestDTO req) {
+        NcReverseResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
                     pushNotificationService.publish("NC"+req.getNcsn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
-                    response = new BaseDTO();
+                    response = new NcReverseResponseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return response;
@@ -677,7 +678,7 @@ public class NonconformanceController {
                 lockRes = recordLockingService.unLockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit());
             }
         } catch (Exception e) {
-            response = new BaseDTO();
+            response = new NcReverseResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
@@ -1129,7 +1130,7 @@ public class NonconformanceController {
             if (req != null && req.validate()) {
                 recordLockingService.lockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit(), false);
 
-                response = nonconformanceService.processToNextNcState(req);
+                response = nonconformanceService.processToNextNcState(req, false);
 
                 recordLockingService.unLockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit());
             }
@@ -1300,7 +1301,7 @@ public class NonconformanceController {
             if (aRequest != null && aRequest.validate() && aRequest.getNonconformance() != null) {
                 NcCreateAndUpdateRequestDTO ncSaveRequest = new NcCreateAndUpdateRequestDTO();
                 BeanUtils.copyProperties(aRequest, ncSaveRequest);
-                nonconformanceService.createOrUpdateNc(ncSaveRequest);
+                nonconformanceService.createOrUpdateNc(ncSaveRequest, false);
             }
         } catch (Exception e) {
             response = new BaseDTO();

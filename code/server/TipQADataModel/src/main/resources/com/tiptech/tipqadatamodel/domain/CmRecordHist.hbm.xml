@@ -267,9 +267,9 @@
                 <comment>Reference document sequence</comment>
             </column>
         </property>
-        <property name="refDocRevision" type="java.lang.Long">
-            <column name="REF_DOC_REV" precision="10" scale="0">
-                <comment>Plan revision: Revision of plan number that has been used as a reference document</comment>
+        <property name="refDocRevision" type="string">
+            <column name="REF_DOC_REV" length="5">
+                <comment>Reference document revision: Revision of associated document</comment>
             </column>
         </property>
         <property name="dueDate" type="timestamp">
@@ -400,7 +400,7 @@
             </column>
         </property>
         <property name="cmNum" type="string">
-            <column name="CM_NUM" length="10">
+            <column name="CM_NUM" length="12">
                 <comment>Associated CM number </comment>
             </column>
         </property>

@@ -1,4 +1,4 @@
-// LINT_TAG 459545A7AA676BF00A473843E0543FDC52BC5952FC7EF1034F2B003D8BE08EDA
+// LINT_TAG 4C113E8EC7B64A2B0A23839C7A2E7ACF4F8564DAD5181532DCAEA6620397E6E9
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -957,7 +957,9 @@ public final class EnumTypes {
     }
 
     public static enum CM_SCREEN_NAME {
-        CM_IDENTIFICATION("cmIdentification");
+        CM_IDENTIFICATION("cmIdentification"),
+        CM_PROCESSING("cmProcessing"),
+        CM_CLOSURE("cmClosure");
 
         private final String value;
 
@@ -974,7 +976,8 @@ public final class EnumTypes {
         TCM_INVENTORY_MASTER ("TCM_INVENTORY_MASTER"),
         TCM_VIEW_TRANSACTION ("TCM_VIEW_TRANSACTION"),
         TCM_VIEW_ALLOCATION ("TCM_VIEW_ALLOCATION"),
-        SFE_SHOP_FLOOR_LIST ("SN");
+        SFE_SHOP_FLOOR_LIST ("SN"),
+        FLEET_MANAGEMENT ("FM");
         private final String value;
 
         private CONDITIONAL_FORMAT_MODULE_NAMES(String value) {
@@ -991,7 +994,11 @@ public final class EnumTypes {
         TCM_TRANSACTION ("TCM_TRANSACTION"),
         IM_MATERIAL_ALLOCATION ("IM_MATERIAL_ALLOCATION"),
         G_WORK_ORDERS ("G_WORK_ORDERS"),
-        G_WORK_ORDER_OPERATION_STEPS ("G_WORK_ORDER_OPERATION_STEPS");
+        G_WORK_ORDER_OPERATION_STEPS ("G_WORK_ORDER_OPERATION_STEPS"),
+        SN_LOG_EVENT_SUMMARY ("SN_LOG_EVENT_SUMMARY"),
+        G_ITEM_MASTER_INT_CONTROL ("G_ITEM_MASTER_INT_CONTROL"),
+        G_ITEM_MASTER_REL_SEGMENT ("G_ITEM_MASTER_REL_SEGMENT"),
+        SN_CUSTOM_DATA ("SN_CUSTOM_DATA");
         private final String value;
 
         private CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES(String value) {
@@ -1027,5 +1034,25 @@ public final class EnumTypes {
                     .orElse(null);
         }
 
+    };
+
+    public static enum FIND_FORM_USE_CASE {
+        CM_TYPE_SELECT ("cmTypeSelect");
+
+        private final String value;
+        private FIND_FORM_USE_CASE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        public static FIND_FORM_USE_CASE from(String value) {
+            return Arrays.stream(FIND_FORM_USE_CASE.values())
+                    .filter(r -> r.getValue().equals(value))
+                    .findFirst()
+                    .orElse(null);
+        }
     };
 }

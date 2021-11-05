@@ -75,6 +75,11 @@
         <property name="mrpRouteRev" type="string">
             <column length="6" name="MRP_ROUTE_REV"/>
         </property>
+        <property name="cmRecordPk" type="java.lang.Long">
+            <column name="CM_RECORD_PK" precision="10" scale="0">
+                <comment>A numerical value used to reference the associated CM record.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

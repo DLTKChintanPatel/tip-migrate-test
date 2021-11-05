@@ -1,4 +1,4 @@
-// LINT_TAG 1E06120704D500E17BEF5DCED9CB667A029E385CC1A23C449B4DA762664CA624
+// LINT_TAG B766970C1FC6FA3228DCC7186B1C1A2E85D047DA4A15FE7158241DFFCEDA679E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -449,7 +449,7 @@ public class FailureModeEffectsService extends BaseDAO {
 
     private void setEscalationFields(FmeTypeHist typeHist, FmeRecord fmeRecord) {
         Long warnDays = getWarnUserDays(typeHist, fmeRecord.getFmeStatus());
-        if(isNull(warnDays)) {
+        if(isNull(warnDays) || warnDays == 0 || (!"WP".equals(fmeRecord.getFmeStatus()) && warnDays < 1)) {
             resetFmeEscalationFields(fmeRecord);
         } else {
             fmeRecord.setLastEscLoginid(null);
@@ -713,7 +713,7 @@ public class FailureModeEffectsService extends BaseDAO {
         buList.add(request.getBusinessUnit());
         FmePwadmin fmePwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), FmePwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, null, null,"T"), buList);
+                "A", null, null, null, "T", null), buList);
         response.setFmePwadmin(fmePwAdmin);
         response.setCategoryList(categoryList);
         return response;

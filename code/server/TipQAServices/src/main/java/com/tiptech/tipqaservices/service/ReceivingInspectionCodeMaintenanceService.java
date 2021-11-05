@@ -1,4 +1,4 @@
-// LINT_TAG 5A1A111C9F246C746D984BF7CE31381E75286CB643CAC9B73404FE251C944813
+// LINT_TAG 89F1A1C3644B39075E4B23CF86CF98EE6117066BCFC2A7B6B44D844F92FD6588
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -343,7 +343,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
     
     public SaveDeleteRiCommonCritRequestDTO saveDeleteRiCommonCriteria(SaveDeleteRiCommonCritRequestDTO request) throws Exception, Throwable {
-//        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList =  businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 //        RiSetup riSetup = receivingDAO.getRiSetup( request.getBusinessUnit() ).getRiSetup();
         RiCommCrit requestData = request.getCritRecord();
         RiCommCrit riCriteria = null;
@@ -369,7 +369,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
         else if(request.isIsCreating()){
             if(!request.isIsReactivating()){
-                riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
+                riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), businessUnitList);
                 if(!isNull(riCriteria)){
                     request.setMessage("ACTIVE_RI_COMM_CRIT_EXIST");
                     request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -513,7 +513,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     public RiCommonCritUsageListResponseDTO getRiCommonCriteriaUsageList(CriteriaBaseRequestDTO request){
         RiCommonCritUsageListResponseDTO response = new RiCommonCritUsageListResponseDTO();
         List<RiCommonCritUsageResponse> resultList = new ArrayList<>();
-        List<String> businessUnitList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         List<Object[]> objectArrayList =  riCommCritDAO.getCommonCritUsageList(request.getCritCode(), businessUnitList);
         for(Object[] record: objectArrayList){
             RiCommonCritUsageResponse element = new RiCommonCritUsageResponse();
@@ -580,7 +580,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
     
     public SaveDeleteRiSpecCritRequestDTO saveUpdateDeleteRiSpecCriteria(SaveDeleteRiSpecCritRequestDTO request, boolean fromGenericIntf) throws Exception, Throwable {
-//        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList =  businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         RiSetup riSetup = riCriteriaDAO.getRiSetup( request.getBusinessUnit() );
         Date now = dateUtils.getCurrentUTCDate();
         RiCriteria requestData = request.getCritRecord();
@@ -632,7 +632,10 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
         }
         else if(request.isIsCreating()){
-            riCriteria = riCriteriaDAO.getRiSpecificCrit(requestData.getCritCode(),requestData.getPartNumber(), requestData.getSupplier(), requestData.getPartRevision(), requestData.getCustomerNumber(), requestData.getSiteCode(), requestData.getManufacturer(), requestData.getPoNumber(), requestData.getPoLine(), requestData.getBusinessUnit());
+            riCriteria = riCriteriaDAO.getRiSpecificCrit(requestData.getCritCode(),requestData.getPartNumber(),
+                    requestData.getSupplier(), requestData.getPartRevision(), requestData.getCustomerNumber(),
+                    requestData.getSiteCode(), requestData.getManufacturer(), requestData.getPoNumber(),
+                    requestData.getPoLine(), requestData.getBusinessUnit(), businessUnitList);
             if(!isNull(riCriteria)){
                 if(riCriteria.getRStatus().equals("A")){
                     request.setMessage("RI_SPEC_CRIT_EXIST");
@@ -2264,7 +2267,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             
             RiCriteria findRiCriteria = riCriteriaDAO.getRiSpecificCrit(criteriaData.getCritCode(), partNumber, supplierNumber, partRevision, customerNumber, 
-                    null, null, poNumber, null, request.getBusinessUnit());
+                    null, null, poNumber, null, request.getBusinessUnit(), null);
             if(!isNull(findRiCriteria)){
                 continue;
             }

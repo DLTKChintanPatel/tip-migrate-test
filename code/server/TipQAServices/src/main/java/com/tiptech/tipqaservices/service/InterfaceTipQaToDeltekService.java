@@ -1,4 +1,4 @@
-// LINT_TAG AE15F1A2B17E4184F1CD0E529576D656307A08DCB4BFBD19DF8F90FD924F79E2
+// LINT_TAG 469E94650576ACC69A0D647EFF4822EF346805ED90487F583FBB0E852DD4677F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -6,7 +6,7 @@ import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
 import com.tiptech.tipqadatamodel.dao.GHostTransDispDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
-import com.tiptech.tipqadatamodel.dao.InterfaceDeltekToTipQaDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDeltekViewsToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
@@ -99,7 +99,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     private RiTransactDAO riTransactDAO;
 
     @Autowired
-    private InterfaceDeltekToTipQaDAO interfaceDeltekToTipQaDAO;
+    private InterfaceDeltekViewsToTipQaDAO interfaceDeltekToTipQaDAO;
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
@@ -138,6 +138,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found "+vendorApprovalList.size()+" records.", logs);
 
             for(GHostVendorStatus vendorApproval: vendorApprovalList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, 
                         "Processing vendor approval record: (VNumber= " + vendorApproval.getVNumber() +
@@ -176,6 +179,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + tipQaASLRecords.size() + " records.", logs);
 
             for (TipQaAslOut tipQaAslOut : tipQaASLRecords) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Processing TipQA ASL record: (TransId= " + tipQaAslOut.getTransId() +
@@ -343,6 +349,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + manufacturingRecordsList.size() + " records.", logs);
 
             for (GHostTrans manufacturingRecord : manufacturingRecordsList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Processing Manufacturing Record: (Operation Code = " + manufacturingRecord.getOperationCode()
                                 + ", Operation Status= " + manufacturingRecord.getOperationStatus() + ")", logs);
@@ -422,6 +431,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Found " + operationInspectionList.size() + " records.", logs);
             for(GHostTrans operationInspection : operationInspectionList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Processing Operation record: (QA Order Number = " + operationInspection.getQaOrderNumber() +
                                 ", Operation Code = " + operationInspection.getOperationCode() + ")", logs);
@@ -507,6 +519,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + hostSerialAssignmentsList.size() + " records.", logs);
 
             for( int index = 0; index < hostSerialAssignmentsList.size(); index++){
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 hostSnAssignmentsQueue.add(hostSerialAssignmentsList.get(index));
                 if(shouldSendSnAssignmentRecords(index, hostSerialAssignmentsList)){
                     processSerialAssignRecords(hostSnAssignmentsQueue, interfaceAgentLogDTO);
@@ -631,6 +646,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             boolean isTipInternalLotSerialAllowed = "Accept".equals(businessUnit.getSerialLotAssignmentAt());
 
             for(GHostTrans hostTrans: hostTransList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                try {
 
                    processSingleReceiverOutHostTrans(interfaceAgentLogDTO, hostTrans, isTipInternalLotSerialAllowed);

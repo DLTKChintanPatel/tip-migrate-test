@@ -1,4 +1,4 @@
-// LINT_TAG 4C787D4FA2E899677E5C93B712232A22CAF7A4B5CF1DB4354D6072ADC42219E1
+// LINT_TAG 8B7A0F5C532EC2939E459807470A2CF8829C5DC1C0D13B83BAB1F63E399E93AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -109,11 +109,17 @@ public class AgingDAO extends BaseDAO {
                 .append( agingSeqFieldName )
                 .append( ", " )
                 .append( revisionFieldName )
-                .append( ", ACTION_DATE, BEFORE_STAT, AFTER_STAT, AFTER_RESP, AFTER_DEPT, ACTION_BY, " )
-                .append( " PREV_ACTION_DATE, DELAY_MIN, AGING_MTSN, BUSINESS_UNIT, ATTACHMENT_GRP) " )
+                .append( ", ACTION_DATE, BEFORE_STAT, AFTER_STAT, AFTER_RESP, AFTER_DEPT, ACTION_BY, " );
+        if(prevActionDate != null) {
+            sql.append( " PREV_ACTION_DATE, " );
+        }
+        sql.append( " DELAY_MIN, AGING_MTSN, BUSINESS_UNIT, ATTACHMENT_GRP) " )
                 .append( " VALUES (:SN, :REV, " )
-                .append( " :ACTION_DATE ,:BEFORE_STAT, :AFTER_STAT, :AFTER_RESP, :AFTER_DEPT, :ACTION_BY, " )
-                .append( " :PREV_ACTION_DATE, :DELAY_MIN, :AGING_MTSN, :BUSINESS_UNIT, :ATTACHMENT_GRP)" );
+                .append( " :ACTION_DATE ,:BEFORE_STAT, :AFTER_STAT, :AFTER_RESP, :AFTER_DEPT, :ACTION_BY, " );
+        if(prevActionDate != null) {
+            sql.append( " :PREV_ACTION_DATE, " );
+        }
+        sql.append( " :DELAY_MIN, :AGING_MTSN, :BUSINESS_UNIT, :ATTACHMENT_GRP)" );
 
         logger.debug( "saveAgingInfo: " + sql.toString() );
         
@@ -127,7 +133,9 @@ public class AgingDAO extends BaseDAO {
         query.setParameter( "AFTER_RESP", whoResp );
         query.setParameter( "AFTER_DEPT", deptResp );
         query.setParameter( "ACTION_BY", actionBy );
-        query.setParameter( "PREV_ACTION_DATE", prevActionDate );
+        if(prevActionDate != null) {
+            query.setParameter("PREV_ACTION_DATE", prevActionDate);
+        }
         query.setParameter( "DELAY_MIN", delayMinutes );
         query.setParameter( "AGING_MTSN", mtsn );
         query.setParameter( "BUSINESS_UNIT", businessUnit );

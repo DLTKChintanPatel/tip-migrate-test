@@ -1,4 +1,4 @@
-// LINT_TAG 42E58AF9F9D685FCBD85F3B258A517C738B20ACE5ACA8108025DE6B1DD989C34
+// LINT_TAG F195B70172570290364EDA7AAD39DF81B8B22B52F38E14497E40DDD8D99EB75C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SnEventDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
@@ -49,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
+import com.tiptech.tipqadatamodel.dto.SnLogEventSummaryExtraDTO;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
@@ -110,6 +112,8 @@ import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetUpperLevelForUpdateFromNcRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
+import com.tiptech.tipqaservices.dto.LogEventSummaryDataRequestDTO;
+import com.tiptech.tipqaservices.dto.LogEventSummaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -393,6 +397,12 @@ public class TraceableConfigurationListService {
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
 
+    @Autowired
+    private SnEventDAO snEventDAO;
+
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
+
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
         List<GSerialAssign> gSerialAssignRecords = snProcDAO.getGSerialAssignRecordsForPartSerialAndBUCombination(req.getPartNumber(), req.getSerialNumber(), req.getBusinessUnit());
@@ -401,9 +411,6 @@ public class TraceableConfigurationListService {
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(req.getBusinessUnit());
         ValidationType validateSn = !isNullorEmpty(snSetup.getCnfgLSnValidate()) ? ValidationType.fromString(snSetup.getCnfgLSnValidate()) : ValidationType.Off;
         boolean foundSn = false;
-        if ((ValidationType.NullAllow.equals(validateSn) || ValidationType.Off.equals(validateSn)) && isNullorEmpty(req.getSerialNumber())) {
-            return response;
-        }
         if (gSerialAssignRecords.size() > 1 && "F".equals(snSetup.getAllowDupLl())) {
             response.setMessage("PART_NUMBER_SERIAL_NUMBER_EXISTS_IN_MULTIPLE_LOWER_LEVEL_CONFIGURATIONS");
             return response;
@@ -928,7 +935,7 @@ public class TraceableConfigurationListService {
     }
 
     public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
-        TcCreateResponseDTO responseDTO = traceableConfigurationListDAO.createTraceableConfiguration(requestDTO);
+        TcCreateResponseDTO responseDTO = traceableConfigurationListDAO.createTraceableConfiguration(requestDTO, false);
         return responseDTO;
     }
 
@@ -1636,6 +1643,34 @@ public class TraceableConfigurationListService {
                 parentTree.setTraceByReceiverNumber(ulItemMaster.getTraceByReceiverNumber());
                 if(ext != null) {
                     parentTree.setTraceByInventoryItemNumber(ext.getTraceByInventoryItemNumber());
+                }
+            }
+        }
+        Map<String, List<String>> businessUnitLists = new HashMap<>();
+        for(TraceableIndenturedTreeView view : tempTree) {
+            if (!isNullorEmpty(view.getPartNumber()) && !isNullorEmpty(view.getSerialNumber())) {
+                List<String> businessUnitList;
+                if (businessUnitLists.containsKey(view.getBusinessUnit())) {
+                    businessUnitList = businessUnitLists.get(view.getBusinessUnit());
+                } else {
+                    businessUnitList = businessUnitDAO.getBusinessUnitList(view.getBusinessUnit());
+                    businessUnitLists.put(view.getBusinessUnit(), businessUnitList);
+                }
+                List<SnLogEventSummaryExtraDTO> summaries = snEventDAO.getLogEventSummaryFull(
+                        view.getPartNumber(), view.getSerialNumber(), view.getBusinessUnit(), businessUnitList, "A");
+                if(!summaries.isEmpty()) {
+                    copyProperties(summaries.get(0), view,
+                            new String[]{ "partNumber", "serialNumber", "businessUnit", "RStatus", "whoModified", "dateModified",
+                                            "revision", "partDesc", "traceBySerialNumber", "partPlanner", "commRefNum", "prodGroup" });
+                    LogEventSummaryDataRequestDTO logEventSummaryDataRequest = new LogEventSummaryDataRequestDTO();
+                    logEventSummaryDataRequest.setPartNumber(view.getPartNumber());
+                    logEventSummaryDataRequest.setSerialNumber(view.getSerialNumber());
+                    logEventSummaryDataRequest.setBusinessUnit(view.getBusinessUnit());
+                    LogEventSummaryDataResponseDTO logEventSummaryDataResponse =
+                            commonCodeMaintService.getLogEventSummaryData(logEventSummaryDataRequest);
+                    view.setCustomDataSegments(logEventSummaryDataResponse.getCustomDataSegments());
+                    view.setgUiElementsList(logEventSummaryDataResponse.getgUiElementsList());
+                    view.setRelSegmentList(logEventSummaryDataResponse.getRelSegmentList());
                 }
             }
         }
@@ -2552,7 +2587,7 @@ public class TraceableConfigurationListService {
                     lowerLevel1.getUlRev(),
                     lowerLevel1.getBusinessUnit(),
                     null,
-                    true
+                    false
             );
             for (TraceableCustomData customData : lowerLevelCustomData) {
                 customData.setTraceableCustomDataPk(0);
@@ -3793,7 +3828,7 @@ public class TraceableConfigurationListService {
             if(printableItem.getLeft().getLlPartRevision()!= null) {
                 entry.put("llPartRevision", printableItem.getLeft().getLlPartRevision());
             }
-            entry.put("llOrder", printableItem.getLeft().getPartNumber());
+            entry.put("llOrder", String.valueOf(printableItem.getLeft().getLlOrder()));
             if(printableItem.getLeft().getLlRefDesignator()!= null) {
                 entry.put("llRefDesignator", printableItem.getLeft().getLlRefDesignator());
             }
@@ -4705,7 +4740,7 @@ public class TraceableConfigurationListService {
                     List<TraceableCustomData> upperLevelCustomData = ulsnToCustomData.getOrDefault(upperLevel.getUlsn(), new ArrayList<>());
                     Map<Long, TraceableCustomData> customDataMap = ListUtils.listToMap(upperLevelCustomData, TraceableCustomData::getElementId);
                     for (Long elementId : request.getCustomElementIds()) {
-                        TraceableCustomData customData = customDataMap.get(elementId);
+                        TraceableCustomData customData = customDataMap.getOrDefault(elementId, new TraceableCustomData());
                         GUiRecordsToElements recToElem = recordsToElementsMap.get(customData.getElementId());
                         if (!isNull(recToElem) && "T".equals(recToElem.getIsRequired()) && (isNull(customData) ||
                                 (isNullorEmpty(customData.getTextValue()) && isNull(customData.getDateValue()) && isNull(customData.getNumberValue())))) {

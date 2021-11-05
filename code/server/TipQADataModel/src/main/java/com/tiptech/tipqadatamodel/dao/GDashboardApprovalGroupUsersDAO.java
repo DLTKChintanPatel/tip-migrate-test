@@ -1,4 +1,4 @@
-// LINT_TAG B48D04132D25A3683F1853A1D8AED1507570A97A4257C485AE7F13B057955BFC
+// LINT_TAG 35710495EF72D430296BF7F1FC27D6432E053D5A86904F43DBE380FF87B03BF0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -696,6 +696,121 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append("GROUP BY APQ_RECORD.BUSINESS_UNIT, APQ_TASK_PLAN.ASSIGN_TO ");
 
         LOGGER.debug("getApqTaskCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("logs", assignTo);
+
+        query.setParameter("bu", businessUnit);
+
+
+        List<Object[]> queryResult = query.list();
+        Map<String, Map<String, Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String, Map<String, Integer>> getApprovalGroupCmCounts(Session session, List<String> approvers, String businessUnit, List<String> cmTypes) {
+        Map<String, Map<String, Integer>> result = new HashMap<>();
+        if (cmTypes != null && !cmTypes.isEmpty()) {
+            StringBuilder sql = new StringBuilder(1024);
+
+            sql.append("SELECT RE.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
+            sql.append("FROM CM_RECORD RE \n");
+            sql.append("INNER JOIN CM_APPR APPR ON APPR.CMSN = RE.CMSN AND APPR.BUSINESS_UNIT = RE.BUSINESS_UNIT \n");
+            sql.append("WHERE \n");
+            sql.append(" RE.CM_TYPE IN ( :typeList ) \n");
+
+            if (approvers != null && !approvers.isEmpty()) {
+                sql.append(" AND APPR.PRESP ");
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                    sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+                }
+                sql.append(" IN ( :approvers ) \n");
+            }
+            sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
+
+
+            sql.append("AND RE.BUSINESS_UNIT = (:bu) \n");
+
+
+            sql.append("AND RE.CM_STATUS = 'WA' \n");
+            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM CM_APPR APPR2 WHERE APPR2.CMSN = APPR.CMSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
+            sql.append("GROUP BY RE.BUSINESS_UNIT, APPR.PRESP ");
+
+            LOGGER.debug("getCmCounts: " + sql.toString());
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
+
+            if (approvers != null && !approvers.isEmpty()) {
+                query.setParameterList("approvers", approvers);
+            }
+
+            query.setParameter("bu", businessUnit);
+
+            if (cmTypes != null && !cmTypes.isEmpty()) {
+                query.setParameterList("typeList", cmTypes);
+            }
+            List<Object[]> queryResult = query.list();
+            result = objListToMap(queryResult);
+        }
+        return result;
+    }
+
+    public Map<String, Map<String, Integer>> getApprovalGroupCmAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> CmTypes) {
+
+        Map<String, Map<String, Integer>> result = new HashMap<>();
+        if (CmTypes != null && !CmTypes.isEmpty()) {
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("SELECT RE.BUSINESS_UNIT, RE.CM_WHO_RESP, COUNT(1) AS TOTCNT  \n");
+            sql.append("FROM CM_RECORD RE  \n");
+            sql.append("WHERE RE.CM_WHO_RESP ");
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+            }
+            sql.append(" IN ( :approvers ) \n");
+            sql.append("AND RE.CM_TYPE IN ( :typeList )  \n");
+            sql.append("AND RE.BUSINESS_UNIT = (:bu)\n");
+            sql.append("AND (RE.CM_STATUS <> 'VD') \n");
+            sql.append("AND (RE.CM_STATUS <> 'CLS') \n");
+            sql.append("GROUP BY RE.BUSINESS_UNIT, RE.CM_WHO_RESP \n");
+
+            LOGGER.debug("getApprovalGroupCmCounts: " + sql.toString());
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameterList("approvers", approvers);
+            query.setParameter("bu", businessUnit);
+
+
+            query.setParameterList("typeList", CmTypes);
+
+            List<Object[]> queryResult = query.list();
+
+            result = objListToMap(queryResult);
+        }
+        return result;
+    }
+
+    public Map<String, Map<String, Integer>> getApprovalGroupCmTaskCounts(Session session, List<String> assignTo, String businessUnit) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT CM_RECORD.BUSINESS_UNIT, CM_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM CM_RECORD \n");
+        sql.append("INNER JOIN (SELECT DISTINCT CMSN, BUSINESS_UNIT, ASSIGN_TO FROM CM_TASK_PLAN WHERE (COMPLETED_BY IS NULL OR COMPLETED_BY = '')) CM_TASK_PLAN " +
+                "ON CM_RECORD.CMSN = CM_TASK_PLAN.CMSN AND CM_RECORD.BUSINESS_UNIT = CM_TASK_PLAN.BUSINESS_UNIT \n");
+        sql.append("WHERE CM_TASK_PLAN.ASSIGN_TO ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :logs ) \n");
+
+        sql.append("AND CM_RECORD.BUSINESS_UNIT = ( :bu ) \n");
+
+        sql.append("AND (CM_RECORD.CM_STATUS <> 'VD') \n");
+        sql.append("AND (CM_RECORD.CM_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY CM_RECORD.BUSINESS_UNIT, CM_TASK_PLAN.ASSIGN_TO ");
+
+        LOGGER.debug("getCmTaskCounts: " + sql.toString());
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("logs", assignTo);

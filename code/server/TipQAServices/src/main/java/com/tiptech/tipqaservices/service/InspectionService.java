@@ -1,4 +1,4 @@
-// LINT_TAG 734571BC253E672B6E86073552F17715526755A9823921EBFB9FC03B8B8825F5
+// LINT_TAG 314FAF6ECA85205B2B881C22C08286CCC2892AB8718B7A11D443AC8AC9FCD2CC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -716,7 +716,7 @@ public class InspectionService {
                 Collections.sort( serialList );
             }
         } else {
-            AssignedSerialNumberForWorkOrderResponseDTO dto = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, busUnit, req.getWorkOrder() );
+            AssignedSerialNumberForWorkOrderResponseDTO dto = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, busUnit, req.getWorkOrder(), false );
             if ( dto != null && dto.getAssignedSerialNumberList() != null ) {
                 for ( AssignedSerialNumberForWorkOrderDTO item : dto.getAssignedSerialNumberList() ) {
                     if ( !sset.contains( item.getSerialNum() ) ) {
@@ -730,7 +730,7 @@ public class InspectionService {
         Map<String, Boolean> serialByScrapStatus = new HashMap<>();
         if(!serialList.isEmpty()) {
             //Get serials which are dispositioned to scrap or distroyed
-            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( req.getPartNumber(), busUnit, serialList );
+            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( req.getPartNumber(), busUnit, serialList, false );
             //Set scrap status for all serials to False
             for(String serialNumberTemp : serialList) {
                 serialByScrapStatus.put(serialNumberTemp, Boolean.FALSE);
@@ -3183,7 +3183,7 @@ public class InspectionService {
     }
 
 
-    public SaveInspectionRowRequestDTO saveInspectionRow ( SaveInspectionRowRequestDTO req ) throws IllegalAccessException, InvocationTargetException, Exception {
+    public SaveInspectionRowRequestDTO saveInspectionRow ( SaveInspectionRowRequestDTO req, boolean isFromInterface ) throws IllegalAccessException, InvocationTargetException, Exception {
         if ( isNull(req ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString(req, SaveInspectionRowRequestDTO.class ) );
         }
@@ -3411,7 +3411,7 @@ public class InspectionService {
                     if ( req.isIsCompleting() && "T".equals( ipType.getCreateSnTransRecord() )
                             && ((!"N".equals( ipTransact.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
                         logger.log( Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord" );
-                        writeSnTestInspectRecord( ipRecord, ipTransact, isCurrentRecordMrbAccepted);
+                        writeSnTestInspectRecord( ipRecord, ipTransact, isCurrentRecordMrbAccepted, isFromInterface);
                         if(isCurrentRecordMrbAccepted) {
                             acceptedMrbQty = acceptedMrbQty.add(BigDecimal.ONE);
                         }
@@ -3462,7 +3462,8 @@ public class InspectionService {
                         currentDBDate,
                         acceptedMrbQty,
                         ncrQtyToReduce,
-                        donotExceedWoQty); //In Proficy's case, we are sending accepted quantity alone
+                        donotExceedWoQty,
+                        isFromInterface); //In Proficy's case, we are sending accepted quantity alone
                 response.setWoCloseVerificationMsg(wocvMsg);
 
             }
@@ -3515,6 +3516,7 @@ public class InspectionService {
         if ( req.isIsCriteriaRowSaving() ) {
             List<Long> milStdCritieriaPKList = new ArrayList();
             List<MilStdCriteriaDTO> milStdCriteriaList = new ArrayList();
+            List<String> failedCritList = new ArrayList();
             for ( InspectionSaveCritDTO inspectionSaveCritDTO : req.getIpCrit() ) {
                 Boolean preExistingFailure = false;
                 IpResult ipResult = new IpResult();
@@ -3574,6 +3576,16 @@ public class InspectionService {
                 ipResult.setLoginId(req.getWhoModified() );
                 ipResult.setRevisionDate( currentDBDate );
                 inspectionSaveCritDTO.setInternalCritType( ipResult.getIntCritType() );
+                if ("1916".equals(ipResult.getPlanCode()) && "V".equals(inspectionSaveCritDTO.getMeasurementType())) {
+                    if (ipResult.getFailQty().compareTo(BigDecimal.ZERO) > 0) {
+                        if (!(failedCritList.size() > 0 && failedCritList.contains(ipResult.getCritCode()))) {
+                            failedCritList.add(ipResult.getCritCode());
+                        }
+                        ipResult.setCritIs100PctRequired("T");
+                    } else {
+                        ipResult.setCritIs100PctRequired("F");
+                    }
+                }
                 inspectionDAO.saveIpResult( ipResult );
                 copyProperties(ipResult, inspectionSaveCritDTO);
                 inspectionSaveCritDTO.setPk(ipResult.getIpResultPk());
@@ -3665,7 +3677,6 @@ public class InspectionService {
             //calculate MilStd 1916 variables
             if (milStdCriteriaList.size() > 0) {
                 List<String> criterionFailedCritList = new ArrayList();
-                List<String> failedCritList = new ArrayList();
                 List<String> passedCritList = new ArrayList();
 
                 for (MilStdCriteriaDTO criteriaDTO : milStdCriteriaList) {
@@ -3686,7 +3697,11 @@ public class InspectionService {
                             sumSquares = sumSquares.add(inr.getMeasure().subtract(fXBar).multiply(inr.getMeasure().subtract(fXBar)));
                         }
                     }
-                    BigDecimal stdDev = SpcService.bigSqrt(sumSquares.divide(new BigDecimal(numMeasurements),6, RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);;
+                    int numVarianceMeasurements = numMeasurements;
+                    if (numVarianceMeasurements > 1) {
+                        numVarianceMeasurements--;
+                    }
+                    BigDecimal stdDev = SpcService.bigSqrt(sumSquares.divide(new BigDecimal(numVarianceMeasurements),6, RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);;
                     BigDecimal sampleMean = sumMeasures.divide(milStdIpResult.getSampleSize(),6, RoundingMode.HALF_UP);
                     BigDecimal specMin = criteriaDTO.getSpecMin();
                     BigDecimal specMax = criteriaDTO.getSpecMax();
@@ -3697,14 +3712,22 @@ public class InspectionService {
 
                     if (stdDev.compareTo(BigDecimal.ZERO) > 0) {
                         String toleranceType = criteriaDTO.getToleranceType();
-                        BigDecimal minQualityIndex = sampleMean.subtract(specMin).divide(stdDev,6, RoundingMode.HALF_UP);
-                        BigDecimal maxQualityIndex = specMax.subtract(sampleMean).divide(stdDev,6, RoundingMode.HALF_UP);
+                        BigDecimal minQualityIndex = BigDecimal.ZERO;
+                        if (specMin != null) {
+                            minQualityIndex = sampleMean.subtract(specMin).divide(stdDev, 6, RoundingMode.HALF_UP);
+                        }
+                        BigDecimal maxQualityIndex = BigDecimal.ZERO;
+                        if (specMax != null) {
+                            maxQualityIndex = specMax.subtract(sampleMean).divide(stdDev, 6, RoundingMode.HALF_UP);
+                        }
                         switch ( toleranceType ) {
                             case "N":
                                 kQualityIndex = minQualityIndex;
+                                kQualityFailed = milStdIpResult.getkCriterion().compareTo(kQualityIndex) > 0;
                                 break;
                             case "X":
                                 kQualityIndex = maxQualityIndex;
+                                kQualityFailed = milStdIpResult.getkCriterion().compareTo(kQualityIndex) > 0;
                                 break;
                             case "M":
                             case "B":
@@ -3712,11 +3735,11 @@ public class InspectionService {
                                 kQualityIndex = minQualityIndex.min(maxQualityIndex);
                                 fValue = stdDev.divide(specMax.subtract(specMin),6, RoundingMode.HALF_UP);
                                 fValueFailed = milStdIpResult.getfCriterion().compareTo(fValue) < 0;
+                                kQualityFailed = milStdIpResult.getkCriterion().compareTo(kQualityIndex) > 0;
                                 break;
                             default:
                                 break;
                         }
-                        kQualityFailed = milStdIpResult.getkCriterion().compareTo(kQualityIndex) > 0;
                     }
                     milStdIpResult.setStddev(stdDev);
                     milStdIpResult.setkQualityIndex(kQualityIndex.compareTo(BigDecimal.ZERO) > 0 ? kQualityIndex : BigDecimal.ZERO);
@@ -3729,7 +3752,7 @@ public class InspectionService {
                         criterionFailedCritList.add(milStdIpResult.getCritCode());
                     }
 
-                    if (milStdIpResult.getFailQty().compareTo(BigDecimal.ZERO) > 0) {
+                    if (milStdIpResult.getFailQty().compareTo(BigDecimal.ZERO) > 0  && !(failedCritList.size() > 0 && failedCritList.contains(milStdIpResult.getCritCode()))) {
                         failedCritList.add(milStdIpResult.getCritCode());
                     }
 
@@ -3746,12 +3769,13 @@ public class InspectionService {
                 if (criterionFailedCritList.size() > 0) {
                     req.setCriterionFailedCritList(criterionFailedCritList);
                 }
-                if (failedCritList.size() > 0) {
-                    req.setFailedCritList(failedCritList);
-                }
                 if (passedCritList.size() > 0) {
                     req.setPassedCritList(passedCritList);
                 }
+            }
+
+            if (failedCritList.size() > 0) {
+                req.setFailedCritList(failedCritList);
             }
 
             // rjw: WR-II-35481-0100.01 > not sure how we're getting to this state
@@ -4041,10 +4065,10 @@ public class InspectionService {
     }
     
     public BaseDTO writeSnTestInspectRecord ( IpRecord ipRecord, IpTransact ipTransact) throws Exception {
-        return writeSnTestInspectRecord(ipRecord, ipTransact, false);
+        return writeSnTestInspectRecord(ipRecord, ipTransact, false, false);
     }
 
-    public BaseDTO writeSnTestInspectRecord ( IpRecord ipRecord, IpTransact ipTransact, boolean mrbQtyHasBeenAccepted) throws Exception {
+    public BaseDTO writeSnTestInspectRecord ( IpRecord ipRecord, IpTransact ipTransact, boolean mrbQtyHasBeenAccepted, boolean isFromInterface) throws Exception {
         if ( isNull( ipRecord ) || isNull( ipRecord.getQtyAccepted() ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( ipRecord, IpRecord.class ) );
         }
@@ -4113,7 +4137,7 @@ public class InspectionService {
         } else {
             snProcRequestDTO.setDefectCode( "0" );
         }
-        response = snProcService.executeSnProc( snProcRequestDTO, false );
+        response = snProcService.executeSnProc( snProcRequestDTO, false, isFromInterface );
 //        }
 
         /*
@@ -4854,14 +4878,14 @@ public class InspectionService {
         return response;
     }
     
-    public IpCriteriaDetailDropDownInfoResponseDTO getSpecCritDetailDropDownInfo(){
+    public IpCriteriaDetailDropDownInfoResponseDTO getSpecCritDetailDropDownInfo(String appliesToModule){
         IpCriteriaDetailDropDownInfoResponseDTO response = new IpCriteriaDetailDropDownInfoResponseDTO();
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         response.setClassCodeList(gClassCodeDAO.getClassCodeList(businessUnitList));
-        response.setDefectLocationList(defectLocationDAO.getDefectLocations("IP", businessUnitList));
+        response.setDefectLocationList(defectLocationDAO.getDefectLocations(appliesToModule, businessUnitList));
         response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(userInfo.getBusinessUnit(),"",""));
-        response.setMethodList(gSamplePlanDAO.getSamplePlanList(userInfo.getBusinessUnit(), "IP"));
-        response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "IP","T", businessUnitList));
+        response.setMethodList(gSamplePlanDAO.getSamplePlanList(userInfo.getBusinessUnit(), appliesToModule));
+        response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", appliesToModule,"T", businessUnitList));
         response.setAutoInspectionList(gAutoLevelDAO.getAutoLevelsList(userInfo.getBusinessUnit()));
         return response;
     }
@@ -4908,7 +4932,7 @@ public class InspectionService {
     }
     
     public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(SaveIpCriteriaRequestDTO request, boolean fromGenericIntf) throws Exception, Throwable {
-//        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList =  businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
         IpCriteria requestData = request.getCritRecord();
         IpCriteria ipCriteria = null;
@@ -4965,7 +4989,7 @@ public class InspectionService {
                     requestData.setCustomerNumber("");
                 }
             }
-            critList = inspectionDAO.getSpecificCrit(critRequest, true);
+            critList = inspectionDAO.getSpecificCrit(critRequest, true, businessUnitList);
             if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
                 request.setMessage("IP_CRIT_EXIST");
                 request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -5214,7 +5238,7 @@ public class InspectionService {
                 critRequest.setCustomer(ipCritRecord.getCustomerNumber());
                 critRequest.setPartRevision(ipCritRecord.getPartRevision());
                 critRequest.setBusinessUnit(ipCritRecord.getBusinessUnit());
-                GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCrit(critRequest, true);
+                GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCrit(critRequest, true, null);
                 if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
                     ipCritRecord.setError("T");
                     duplicateFound = true;
@@ -5242,7 +5266,7 @@ public class InspectionService {
     }
 
     public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(SaveIpCommonCriteriaRequestDTO request) throws Exception, Throwable  {
-        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList =  businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Date now = dateUtils.getCurrentUTCDate();
         IpCommCritWithText requestData = request.getCritRecord();
         if(requestData.getInstMtsn() == null){
@@ -6075,7 +6099,7 @@ public class InspectionService {
             }
             critRequest.setBusinessUnit(request.getBusinessUnit());
             
-            critList = inspectionDAO.getSpecificCrit(critRequest, true);
+            critList = inspectionDAO.getSpecificCrit(critRequest, true, null);
             if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
                 continue;
             }
@@ -6432,7 +6456,7 @@ public class InspectionService {
 
         inspectionData.setIsCriteriaRowSaving(true);
 
-        this.saveInspectionRow(inspectionData);
+        this.saveInspectionRow(inspectionData, false);
 
         return response;
         

@@ -1,4 +1,4 @@
-// LINT_TAG 29BCE08983BF41C0CFDFAF69AE738462F843D7337EBCF97302BE09C7741CD363
+// LINT_TAG 2B9CAA182E64E41BC496E47BA19E7ADC9C250F5F2CE6F6FB203B72A83F7506EE
 package com.tiptech.tipqaservices.service;
 
 
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.SAPOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.JsonHelper;
@@ -125,6 +126,9 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
 
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecords(Arrays.asList("RI"), "R", agentInfo.getBusinessUnit());
             for(GHostTrans gHostTrans : gHostTransList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "Host Transaction - Trans Id: " + gHostTrans.getTransId() + ", QA Order Number: " + gHostTrans.getQaOrderNumber();
                 JsonNode gHostTransJSONObject = prepareGHostTransJSONForReceiverOut(gHostTrans, interfaceTimeZoneId);
                 String errorMsg = "";
@@ -253,6 +257,9 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
             String interfaceTimeZoneInfo = getInterfaceTimeZoneId(agentInfo);
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecords(Arrays.asList("SFE", "IP", "SN"), "R", agentInfo.getBusinessUnit());
             for(GHostTrans gHostTrans : gHostTransList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 JsonNode gHostTransJSONObject = prepareJSONForOperationOut(gHostTrans, interfaceTimeZoneInfo);
                 logger.debug("Operation Out Record :");
                 logger.debug(gHostTransJSONObject.toString());
@@ -330,6 +337,9 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
 
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecords(Arrays.asList("TCM"), "R", agentInfo.getBusinessUnit());
             for(GHostTrans gHostTrans : gHostTransList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
                 uniqueIdentifier = "G Host Trans Pk :"+ gHostTrans.getGHostTransPk() + " Transaction Type Id :"+ gHostTrans.getHostOrderNumber() +
                         "  for Work Order " + gHostTrans.getQaOrderNumber() + ", Component Part Number " + gHostTrans.getPartNumber() + " Quantity:  "
                         + gHostTrans.getQtyAccepted();

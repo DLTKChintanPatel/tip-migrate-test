@@ -1,4 +1,4 @@
-// LINT_TAG 892F921AA5D896B83A143CC0CF4AF36F53B7EDE32CD2203EA9DD25CDE0A8280A
+// LINT_TAG D45AE40224F85BA9B2876D61366138CB2AC7B85D13720995B39A7C9F97C8682C
 package com.tiptech.tipqadatamodel.dto;
 
 public class FindFormDmNumberRequestDTO extends BaseRequestDTO{
@@ -11,6 +11,7 @@ public class FindFormDmNumberRequestDTO extends BaseRequestDTO{
     private String factoryCode;
     private String location;
     private String keyword;
+    private String dmStatus;
 
     public Long getDmsn() {
         return dmsn;
@@ -75,5 +76,12 @@ public class FindFormDmNumberRequestDTO extends BaseRequestDTO{
     public void setKeyword(String keyword) {
         this.keyword = keyword;
     }
-    
+
+    public String getDmStatus() {
+        return dmStatus;
+    }
+
+    public void setDmStatus(String dmStatus) {
+        this.dmStatus = dmStatus;
+    }
 }

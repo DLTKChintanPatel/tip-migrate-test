@@ -1,4 +1,4 @@
-// LINT_TAG E4BD1BDE776EF1495E4D40976E0A33DC8A6D4BE7368B5764B0E9F52B689BB114
+// LINT_TAG FC713F6522ECDBE6F92C8EACF215A28872A9DF1EACA028B7A628D54DDF5AADBD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,8 +83,8 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private String cureType;
     private String statusType;
     private long shelfLifeDaysWip;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)

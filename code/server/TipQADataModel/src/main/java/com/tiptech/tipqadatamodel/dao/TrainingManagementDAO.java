@@ -1,4 +1,4 @@
-// LINT_TAG A31572A184C4B29AE7715F16A4141994EC4D42EC0AF0181B10357DBA09CC2D66
+// LINT_TAG 528EFE50BA3106CB595BB4ACB402DCC1E1093A5BAC773C360D8A5174AD53B77D
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -877,7 +877,7 @@ public class TrainingManagementDAO extends BaseDAO {
         }
         
         sql.append("WHERE R_STATUS = :rs \n");
-        sql.append("AND BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND BUSINESS_UNIT IN (:busUnit) \n");
         
         for(String crit : qOptions.getCriteria()) {
             sql.append(crit);
@@ -888,7 +888,7 @@ public class TrainingManagementDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString(), TmCourseTemplates.class);
 
         query.setParameter("rs", rStatus);
-        query.setParameter("busUnit", buList.get(0));
+        query.setParameter("busUnit", buList);
         if(StringHelper.stringListHasSubstring(qOptions.getCriteria(), "buList")) {
             query.setParameterList("buList", buList);
         }
@@ -1013,7 +1013,7 @@ public class TrainingManagementDAO extends BaseDAO {
             sql.append("\n");
         }
         
-        sql.append(" AND (TM_PERSONNEL_BUM.BUSINESS_UNIT in (:buList) OR TM_PERSONNEL_BUM.PISN IS NULL) ");
+        sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT in (:buList)");
         String qStr = sql.toString();
         logger.debug(qStr);
                 

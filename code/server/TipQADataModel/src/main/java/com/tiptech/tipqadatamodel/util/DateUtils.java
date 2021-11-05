@@ -1,4 +1,4 @@
-// LINT_TAG BEE55F83F6EC5E3E1A4E95165D6C17E9EFE44E3C12EB8AA96D8E9115F83ED18C
+// LINT_TAG 6705FC950B9E5A3BB322990ABE8550FCAD0FBE87A0E01DBB34797A36301B1B2D
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -533,6 +533,13 @@ public class DateUtils {
         }
         return cal.getTime();
     }
+
+    public static Date addDays(Date date, int noOfDaysToAdd) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        cal.add(Calendar.DAY_OF_YEAR, noOfDaysToAdd);
+        return cal.getTime();
+    }
     
     private static Date subtractBusinessDays(Date date, int noOfDaysToSubtract) {
         Calendar cal = Calendar.getInstance();
@@ -721,5 +728,20 @@ public class DateUtils {
         List<TimeZoneInfo> timeZoneInfoListOfCurrentOffset = allTimeZoneList.stream().filter(timeZoneInfo -> timeZoneInfo.getOffset().equals(offset))
                 .collect(Collectors.toList());
         return timeZoneInfoListOfCurrentOffset.get(0).getZoneId();
+    }
+
+    public static Date copyTimeStampFromOneDateToAnotherDate(Date sourceDate, Date targetDate) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(sourceDate);
+        int hour = cal.get(Calendar.HOUR_OF_DAY);
+        int minute = cal.get(Calendar.MINUTE);
+        int second = cal.get(Calendar.SECOND);
+        int millis = cal.get(Calendar.MILLISECOND);
+        cal.setTime(targetDate);
+        cal.set(Calendar.HOUR_OF_DAY, hour);
+        cal.set(Calendar.MINUTE, minute);
+        cal.set(Calendar.SECOND, second);
+        cal.set(Calendar.MILLISECOND, millis);
+        return cal.getTime();
     }
 }

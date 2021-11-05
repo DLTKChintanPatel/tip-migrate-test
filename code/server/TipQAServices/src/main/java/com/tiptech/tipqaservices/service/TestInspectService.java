@@ -1,4 +1,4 @@
-// LINT_TAG 4499509020B1B7B09A152BA4A10024AF44E2107EA4F359A466575B32A9E8B79C
+// LINT_TAG 98129FEA5A038A45AA3DA503653FE3AE7B59ED50EC1E25809676E6C0EA97E43A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -591,7 +591,7 @@ public class TestInspectService {
         List<String> serialNums = request.getSerialNums();
 
         for(String serial : serialNums) {
-            Boolean rework = serialReworkOrScrapDAO.getSerialIsRework(request.getOperation(), request.getBusinessUnit(), request.getPartNumber(), serial, request.getStepOrder(), request.getStepOrderSub());
+            Boolean rework = serialReworkOrScrapDAO.getSerialIsRework(request.getOperation(), request.getBusinessUnit(), request.getPartNumber(), serial, request.getStepOrder(), request.getStepOrderSub(), false);
             if(rework) {
                 response.setRework(true);
                 return response;

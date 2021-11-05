@@ -1,4 +1,4 @@
-// LINT_TAG A0E81F8A161D37796FA1F07C2915AAC4928213440F74BAE65A1F68853E0776F2
+// LINT_TAG EF50052C294FAB0FE8B21D68FA3A51E1C0D2037AA3700CB8BCD96705BE66D181
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
@@ -44,6 +44,7 @@ public class ConditionalFormatService {
 
     @Autowired
     private ConditionalFormatDAO conditionalFormatDAO;
+    
     @Autowired
     private DateUtils dateUtils;
 
@@ -193,26 +194,41 @@ public class ConditionalFormatService {
         if (isSuccess && isConditionChanged) {
             emailHistoryDAO.deleteAllHistoryByFormatId(conditionalFormatId, null);
         }
+        
+        List<ConditionalFormatEmailRecipient> originalList = conditionalFormatDAO
+                .getEmailRecipientList(userId, request.getFormatName(), request.getModuleType());
 
-        //Delete Previous list
-        List<ConditionalFormatEmailRecipient> oldList
-                = conditionalFormatDAO.getEmailRecipientList(
-                        userId,
-                        request.getFormatName(),
-                        request.getModuleType());
-        conditionalFormatDAO.deleteObjects(oldList);
-
-        //Prepare List conditionalFormat list
-        List<ConditionalFormatEmailRecipient> list = request.getRecipientList();
-
-        for (ConditionalFormatEmailRecipient object : list) {
-            object.setDateRevised(dateUtils.getCurrentUTCDate());
-            object.setRevisedBy(userId);
-            object.setModuleType(request.getModuleType());
-            object.setFormatName(request.getFormatName());
-            object.setOwnerId(userId);
+        List<ConditionalFormatEmailRecipient> toBeDeleted = new ArrayList<>();
+        List<ConditionalFormatEmailRecipient> toBeAdded = new ArrayList<>();
+        
+        if ("T".equals(request.getSendEmail())) {
+            List<ConditionalFormatEmailRecipient> updatedList = request.getRecipientList();
+            for (ConditionalFormatEmailRecipient item : originalList) {
+                if (updatedList.stream().noneMatch(e -> e.getLoginId().equals(item.getLoginId()))) {
+                    toBeDeleted.add(item);
+                }
+            }
+            if (toBeDeleted.size() > 0) {
+                conditionalFormatDAO.deleteObjects(toBeDeleted);
+            }
+            
+            for (ConditionalFormatEmailRecipient item : updatedList) {
+                if (originalList.stream().noneMatch(e -> e.getLoginId().equals(item.getLoginId()))) {
+                    item.setDateRevised(dateUtils.getCurrentUTCDate());
+                    item.setRevisedBy(userId);
+                    item.setModuleType(request.getModuleType());
+                    item.setFormatName(request.getFormatName());
+                    item.setOwnerId(userId);
+                    
+                    toBeAdded.add(item);
+                }
+            }
+            if (toBeAdded.size() > 0) {
+                conditionalFormatDAO.saveOrUpdateObjects(toBeAdded);
+            }
+        } else if (originalList.size() > 0) {
+            conditionalFormatDAO.deleteObjects(originalList);
         }
-        conditionalFormatDAO.saveOrUpdateObjects(list);
 
         response.setRecipientList(getRecipientMap(userId, request.getModuleType()));
 

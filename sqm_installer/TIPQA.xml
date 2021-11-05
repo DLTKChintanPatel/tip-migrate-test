@@ -1,7 +1,7 @@
 <project>
     <shortName>TIPWEB</shortName>
     <fullName>TIPWEB</fullName>
-    <version>10.0.0-TIPWEB.15</version>
+    <version>10.0.0-TIPWEB.16</version>
     <splashImage>sm_installation_root/tiplogomain.png</splashImage>
     <componentList>
         <component>
@@ -40,6 +40,27 @@
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
                     <url>https://localhost:${sslPort}/TipQAWeb/sfe/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <text>443</text>
+                            <value>${sslPort}</value>
+                        </compareText>
+                        <isTrue>
+                            <value>${useHttps}</value>
+                        </isTrue>
+                    </ruleList>
+                </linkShortcut>
+                <linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>DMVIEWER Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>https://localhost:${sslPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <compareText>
@@ -96,6 +117,26 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
+                    <name>DMVIEWER Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>https://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <text>443</text>
+                            <value>${sslPort}</value>
+                        </compareText>
+                        <isTrue>
+                            <value>${useHttps}</value>
+                        </isTrue>
+                    </ruleList>
+                </linkShortcut>
+                <linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
                     <name>TIPWEB Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
@@ -121,6 +162,26 @@
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
                     <url>http://localhost/TipQAWeb/sfe/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <text>80</text>
+                            <value>${tomcatPort}</value>
+                        </compareText>
+                        <isFalse>
+                            <value>${useHttps}</value>
+                        </isFalse>
+                    </ruleList>
+                </linkShortcut>
+                <linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>DMVIEWER Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>http://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <compareText>
@@ -172,6 +233,37 @@
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
                     <url>http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <ruleGroup>
+                            <ruleList>
+                                <compareText>
+                                    <logic>contains</logic>
+                                    <negate>1</negate>
+                                    <text>Unknown variable</text>
+                                    <value>${tomcatPort}</value>
+                                </compareText>
+                                <compareText>
+                                    <logic>equals</logic>
+                                    <negate>1</negate>
+                                    <text>80</text>
+                                    <value>${tomcatPort}</value>
+                                </compareText>
+                                <isFalse>
+                                    <value>${useHttps}</value>
+                                </isFalse>
+                            </ruleList>
+                        </ruleGroup>
+                    </ruleList>
+                </linkShortcut>
+                <linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>DMVIEWER Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>http://localhost:${tomcatPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <ruleGroup>
@@ -319,7 +411,7 @@
                     </actionList>
                     <distributionFileList>
                         <distributionFile>
-                            <origin>sm_installation_root/apache-tomcat-9.0.44-windows-x64.zip</origin>
+                            <origin>sm_installation_root/apache-tomcat.zip</origin>
                         </distributionFile>
                         <distributionFile>
                             <origin>sm_installation_root/TipQAWeb.war</origin>
@@ -362,6 +454,9 @@
                         </distributionFile>
                         <distributionFile>
                             <origin>sm_installation_root/CleanDB-Tool.bat</origin>
+                        </distributionFile>
+                        <distributionFile>
+                            <origin>sm_installation_root/tipqa-help.zip</origin>
                         </distributionFile>
                     </distributionFileList>
                 </folder>
@@ -454,18 +549,18 @@
     <initializationActionList>
         <setInstallerVariable>
             <name>default_tomcat_directory</name>
-            <value>apache-tomcat-9.0.44</value>
+            <value>apache-tomcat</value>
         </setInstallerVariable>
     </initializationActionList>
     <preInstallationActionList>
         <autodetectJava>
-            <explanation>Oracle Java Runtime Environment (JRE) / OpenJDK 14 or 15 is required to be installed.</explanation>
+            <explanation>Oracle Java Runtime Environment (JRE) / OpenJDK 16 is required to be installed.</explanation>
             <promptUser>0</promptUser>
             <selectionOrder>newest</selectionOrder>
             <onErrorActionList>
                 <showWarning>
                     <text>Java is required to run TIPWEB.  An existing installation of Java cannot be found on this system.
-The application supports Oracle Java Runtime Environment (JRE) / OpenJDK 15 or higher. Please install the supported version.
+The application supports Oracle Java Runtime Environment (JRE) / OpenJDK 16 or higher. Please install the supported version.
 If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </showWarning>
                 <exit>
@@ -476,14 +571,14 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 <validVersion>
                     <bitness>64</bitness>
                     <maxVersion></maxVersion>
-                    <minVersion>15</minVersion>
+                    <minVersion>16</minVersion>
                     <requireJDK>0</requireJDK>
                     <vendor>openjdk</vendor>
                 </validVersion>
                 <validVersion>
                     <bitness>64</bitness>
                     <maxVersion></maxVersion>
-                    <minVersion>15</minVersion>
+                    <minVersion>16</minVersion>
                     <requireJDK>0</requireJDK>
                     <vendor>sun</vendor>
                 </validVersion>
@@ -635,6 +730,65 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariable>
     </readyToInstallActionList>
     <postInstallationActionList>
+        <actionGroup>
+            <explanation>Create backup of configuration</explanation>
+            <actionList>
+                <createDirectory>
+                    <path>${installDir}\config_backup\</path>
+                    <ruleList>
+                        <fileExists>
+                            <negate>1</negate>
+                            <path>${installDir}\config_backup\</path>
+                        </fileExists>
+                    </ruleList>
+                </createDirectory>
+                <copyFile>
+                    <destination>${installDir}\config_backup\</destination>
+                    <origin>${installDir}\apache-tomcat-9.0.44\webapps\system.properties</origin>
+                    <ruleList>
+                        <fileExists>
+                            <path>${installDir}\apache-tomcat-9.0.44\webapps\system.properties</path>
+                        </fileExists>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${installDir}\config_backup</destination>
+                    <origin>${installDir}\apache-tomcat-9.0.44\conf\Catalina\localhost\TipQAWeb.xml</origin>
+                    <ruleList>
+                        <fileExists>
+                            <path>${installDir}\apache-tomcat-9.0.44\conf\Catalina\localhost\TipQAWeb.xml</path>
+                        </fileExists>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${installDir}\config_backup</destination>
+                    <origin>${installDir}\apache-tomcat-9.0.44\conf\server.xml</origin>
+                    <ruleList>
+                        <fileExists>
+                            <path>${installDir}\apache-tomcat-9.0.44\conf\server.xml</path>
+                        </fileExists>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${installDir}\config_backup</destination>
+                    <origin>${installDir}\apache-tomcat-9.0.44\conf\web.xml</origin>
+                    <ruleList>
+                        <fileExists>
+                            <path>${installDir}\apache-tomcat-9.0.44\conf\web.xml</path>
+                        </fileExists>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${installDir}\config_backup</destination>
+                    <origin>${installDir}\apache-tomcat-9.0.44\bin\service.bat</origin>
+                    <ruleList>
+                        <fileExists>
+                            <path>${installDir}\apache-tomcat-9.0.44\bin\service.bat</path>
+                        </fileExists>
+                    </ruleList>
+                </copyFile>
+            </actionList>
+        </actionGroup>
         <addEnvironmentVariable>
             <name>JRE_HOME</name>
             <scope>system</scope>
@@ -659,16 +813,13 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <addToUninstaller>0</addToUninstaller>
             <destinationDirectory>${installdir}</destinationDirectory>
             <explanation>Unzipping Tomcat</explanation>
-            <zipFile>${installdir}\apache-tomcat-9.0.44-windows-x64.zip</zipFile>
+            <zipFile>${installdir}\apache-tomcat.zip</zipFile>
             <ruleList>
                 <compareValues>
                     <logic>equals</logic>
                     <value1>complete</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
-                <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
-                </isFalse>
             </ruleList>
         </unzip>
         <unzip>
@@ -685,6 +836,22 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
+            </ruleList>
+        </unzip>
+        <unzip>
+            <addToUninstaller>0</addToUninstaller>
+            <destinationDirectory>${installdir}\apache-tomcat\webapps</destinationDirectory>
+            <explanation>Unzipping Help Documentation</explanation>
+            <zipFile>${installdir}\tipqa-help.zip</zipFile>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <isTrue>
+                    <value>${installHelpDoc}</value>
+                </isTrue>
             </ruleList>
         </unzip>
         <createDirectory>
@@ -1010,8 +1177,36 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </isFalse>
             </ruleList>
         </setInstallerVariableFromScriptOutput>
+        <createDirectory>
+            <explanation>Create TipQAWebMisc directory</explanation>
+            <path>${tomcatDir}\webapps\TipQAWebMisc</path>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+                <fileExists>
+                    <negate>1</negate>
+                    <path>${installdir}\webapps\TipQAWebMisc</path>
+                </fileExists>
+            </ruleList>
+        </createDirectory>
         <writeFile>
-            <path>${tomcatDir}\webapps\system.properties</path>
+            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -1054,12 +1249,12 @@ saml.keystore.alias.password = ${aliasPassword}
                     </ruleList>
                 </ruleGroup>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${tomcatDir}\webapps\system.properties</path>
+            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -1102,12 +1297,12 @@ saml.keystore.alias.password = ${aliasPassword}
                     </ruleList>
                 </ruleGroup>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${tomcatDir}\webapps\system.properties</path>
+            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -1150,7 +1345,7 @@ saml.keystore.alias.password = ${aliasPassword}
                     </ruleList>
                 </ruleGroup>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </writeFile>
@@ -1179,7 +1374,7 @@ saml.keystore.alias.password = ${aliasPassword}
             </ruleList>
         </copyFile>
         <writeFile>
-            <path>${tomcatDir}\webapps\system.properties</path>
+            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -1222,12 +1417,12 @@ saml.keystore.alias.password = ${aliasPassword}
                     </ruleList>
                 </ruleGroup>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${tomcatDir}\webapps\system.properties</path>
+            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -1269,12 +1464,12 @@ saml.keystore.alias.password = ${aliasPassword}
                     </ruleList>
                 </ruleGroup>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${tomcatDir}\webapps\system.properties</path>
+            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -1316,7 +1511,7 @@ saml.keystore.alias.password = ${aliasPassword}
                     </ruleList>
                 </ruleGroup>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </writeFile>
@@ -1653,6 +1848,10 @@ saml.keystore.alias.password = ${aliasPassword}
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
+                <fileExists>
+                    <negate>1</negate>
+                    <path>${catalinaDir}</path>
+                </fileExists>
             </ruleList>
         </createDirectory>
         <deleteFile>
@@ -1674,7 +1873,7 @@ saml.keystore.alias.password = ${aliasPassword}
                     </ruleList>
                 </ruleGroup>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </deleteFile>
@@ -1902,7 +2101,7 @@ saml.keystore.alias.password = ${aliasPassword}
                     </ruleList>
                 </ruleGroup>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </addTextToFile>
@@ -1952,12 +2151,12 @@ saml.keystore.alias.password = ${aliasPassword}
                     </ruleList>
                 </ruleGroup>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </addTextToFile>
         <deleteFile>
-            <path>${installdir}\apache-tomcat-9.0.44-windows-x64.zip</path>
+            <path>${installdir}\apache-tomcat.zip</path>
             <ruleList>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
@@ -2076,7 +2275,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     <value>${useHttps}</value>
                 </isFalse>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
             <substitutionList>
@@ -2105,7 +2304,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     <value2>${autoInstall}</value2>
                 </compareValues>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
             <substitutionList>
@@ -2146,7 +2345,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     <value2>${autoInstall}</value2>
                 </compareValues>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
             <substitutionList>
@@ -2245,7 +2444,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     <value2>${autoInstall}</value2>
                 </compareValues>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
             <substitutionList>
@@ -2266,6 +2465,196 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </substitution>
             </substitutionList>
         </substitute>
+        <substitute>
+            <files>${tomcatDir}\bin\service.bat</files>
+            <type>regexp</type>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
+            </ruleList>
+            <substitutionList>
+                <substitution>
+                    <pattern>JvmMs=2048</pattern>
+                    <value>JvmMs=${jvmMs}</value>
+                </substitution>
+                <substitution>
+                    <pattern>JvmMx=6144</pattern>
+                    <value>JvmMs=${jvmMx}</value>
+                </substitution>
+            </substitutionList>
+        </substitute>
+        <setWindowsACL>
+            <action>allow</action>
+            <files>${installdir}/*</files>
+            <recurseContainers>1</recurseContainers>
+            <recurseObjects>1</recurseObjects>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </setWindowsACL>
+        <actionGroup>
+            <explanation>Restore configuration from backup</explanation>
+            <actionList>
+                <copyFile>
+                    <destination>${installDir}\apache-tomcat\webapps\TipQAWebMisc\system.properties</destination>
+                    <origin>${installDir}\config_backup\system.properties</origin>
+                    <ruleList>
+                        <fileExists>
+                            <path>${installDir}\config_backup\system.properties</path>
+                        </fileExists>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${installDir}\apache-tomcat\conf\Catalina\localhost\TipQAWeb.xml</destination>
+                    <origin>${installDir}\config_backup\TipQAWeb.xml</origin>
+                    <ruleList>
+                        <fileExists>
+                            <path>${installDir}\config_backup\TipQAWeb.xml</path>
+                        </fileExists>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${installDir}\apache-tomcat\conf\server.xml</destination>
+                    <origin>${installDir}\config_backup\server.xml</origin>
+                    <ruleList>
+                        <fileExists>
+                            <path>${installDir}\config_backup\server.xml</path>
+                        </fileExists>
+                    </ruleList>
+                </copyFile>
+                <substitute>
+                    <explanation>Setup Tomcat for HSTS</explanation>
+                    <files>${installDir}\config_backup\web.xml</files>
+                    <type>regexp</type>
+                    <onErrorActionList>
+                        <showInfo>
+                            <text>Error setting up HSTS on Tomcat.</text>
+                        </showInfo>
+                    </onErrorActionList>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <isTrue>
+                            <value>${preserveSettings}</value>
+                        </isTrue>
+                        <fileExists>
+                            <path>${installDir}\config_backup\web.xml</path>
+                        </fileExists>
+                    </ruleList>
+                    <substitutionList>
+                        <substitution>
+                            <pattern>&lt;!-- The mapping for the Set Character Encoding Filter --&gt;</pattern>
+                            <value>&lt;!-- TIPTech change for help doc --&gt;
+	&lt;filter&gt;
+		&lt;filter-name&gt;httpHeaderSecurityTomcat&lt;/filter-name&gt;
+		&lt;filter-class&gt;org.apache.catalina.filters.HttpHeaderSecurityFilter&lt;/filter-class&gt;
+		&lt;init-param&gt;
+			&lt;param-name&gt;antiClickJackingOption&lt;/param-name&gt;
+			&lt;param-value&gt;SAMEORIGIN&lt;/param-value&gt;
+		&lt;/init-param&gt;
+		&lt;/filter&gt;
+	&lt;filter-mapping&gt;
+		&lt;filter-name&gt;httpHeaderSecurityTomcat&lt;/filter-name&gt;
+		&lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+	&lt;/filter-mapping&gt;
+  	&lt;!-- The mapping for the Set Character Encoding Filter --&gt;</value>
+                        </substitution>
+                    </substitutionList>
+                </substitute>
+                <copyFile>
+                    <destination>${installDir}\apache-tomcat\conf\web.xml</destination>
+                    <origin>${installDir}\config_backup\web.xml</origin>
+                    <ruleList>
+                        <fileExists>
+                            <path>${installDir}\config_backup\web.xml</path>
+                        </fileExists>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${installDir}\apache-tomcat\bin\service.bat</destination>
+                    <origin>${installDir}\config_backup\service.bat</origin>
+                    <ruleList>
+                        <fileExists>
+                            <path>${installDir}\config_backup\service.bat</path>
+                        </fileExists>
+                    </ruleList>
+                </copyFile>
+                <readFile>
+                    <name>serviceBatContent</name>
+                    <path>${installdir}\apache-tomcat\bin\service.bat</path>
+                    <run>0</run>
+                </readFile>
+                <setInstallerVariableFromRegEx>
+                    <name>jvmms</name>
+                    <pattern>if "%JvmMs%" == "" set JvmMs=([0-9]+)</pattern>
+                    <run>0</run>
+                    <substitution>\1</substitution>
+                    <text>${serviceBatContent}</text>
+                </setInstallerVariableFromRegEx>
+                <substitute>
+                    <files>${tomcatDir}\bin\service.bat</files>
+                    <type>regexp</type>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <isTrue>
+                            <value>${preserveSettings}</value>
+                        </isTrue>
+                    </ruleList>
+                    <substitutionList>
+                        <substitution>
+                            <pattern>Apache Tomcat 9.0.44 Server</pattern>
+                            <value>Apache Tomcat 9.0.54 Server</value>
+                        </substitution>
+                        <substitution>
+                            <pattern>--JvmOptions9 "--add-opens=java.base/java.lang=ALL-UNNAMED#--add-opens=java.base/java.io=ALL-UNNAMED#--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED"</pattern>
+                            <value>--JvmOptions9 "--add-opens=java.base/java.lang=ALL-UNNAMED#--add-opens=java.base/java.io=ALL-UNNAMED#--add-opens=java.base/java.util=ALL-UNNAMED#--add-opens=java.base/java.util.concurrent=ALL-UNNAMED#--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED"</value>
+                        </substitution>
+                    </substitutionList>
+                </substitute>
+                <renameFile>
+                    <destination>${installDir}\apache-tomcat-9.0.44-obsolete\</destination>
+                    <origin>${installDir}\apache-tomcat-9.0.44\</origin>
+                    <ruleList>
+                        <fileExists>
+                            <path>${installDir}\apache-tomcat-9.0.44\</path>
+                        </fileExists>
+                    </ruleList>
+                </renameFile>
+                <deleteFile>
+                    <path>${installDir}\config_backup\</path>
+                    <onErrorActionList>
+                        <throwError>
+                            <text>Unknown Error</text>
+                        </throwError>
+                    </onErrorActionList>
+                    <ruleList>
+                        <fileExists>
+                            <path>${installDir}\config_backup\</path>
+                        </fileExists>
+                    </ruleList>
+                </deleteFile>
+            </actionList>
+            <ruleList>
+                <isTrue>
+                    <value>${preserveSettings}</value>
+                </isTrue>
+            </ruleList>
+        </actionGroup>
         <runProgram>
             <program>${tomcatDir}\bin\service.bat</program>
             <programArguments>install TIPWEBAppServer</programArguments>
@@ -2550,17 +2939,6 @@ The installer found Java at = ${javaw_executable}</text>
                 </isFalse>
             </ruleList>
         </actionGroup>
-        <setWindowsACL>
-            <action>allow</action>
-            <files>${installdir}/*</files>
-            <recurseContainers>1</recurseContainers>
-            <recurseObjects>1</recurseObjects>
-            <ruleList>
-                <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
-                </isFalse>
-            </ruleList>
-        </setWindowsACL>
     </postInstallationActionList>
     <preUninstallationActionList>
         <stopWindowsService>
@@ -2635,6 +3013,14 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </deleteFile>
         <deleteFile>
+            <path>${tomcatDir}\webapps\tipqa-help</path>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </deleteFile>
+        <deleteFile>
             <path>${installDir}</path>
             <ruleList>
                 <isFalse>
@@ -2656,7 +3042,7 @@ The installer found Java at = ${javaw_executable}</text>
     <finalPageActionList>
         <showText>
             <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  https://localhost:${sslPort}/TipQAWeb/views/home.html or https://localhost:${sslPort}/TipQAWeb/sfe/home.html</text>
+            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  https://localhost:${sslPort}/TipQAWeb/views/home.html or https://localhost:${sslPort}/TipQAWeb/sfe/home.html or https://localhost:${sslPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
@@ -2669,13 +3055,13 @@ The installer found Java at = ${javaw_executable}</text>
                     <value>${useHttps}</value>
                 </isTrue>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </showText>
         <showText>
             <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPQA Web has been installed.  To start TIPWEB on this computer use this URL:  https://localhost/TipQAWeb/views/home.html or https://localhost/TipQAWeb/sfe/home.html</text>
+            <text>TIPQA Web has been installed.  To start TIPWEB on this computer use this URL:  https://localhost/TipQAWeb/views/home.html or https://localhost/TipQAWeb/sfe/home.html or https://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
@@ -2687,7 +3073,7 @@ The installer found Java at = ${javaw_executable}</text>
                     <value>${useHttps}</value>
                 </isTrue>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </showText>
@@ -2705,13 +3091,13 @@ The installer found Java at = ${javaw_executable}</text>
                     <value>${useHttps}</value>
                 </isFalse>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </showText>
         <showText>
             <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html</text>
+            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html or http://localhost:${tomcatPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerqueryW</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
@@ -2724,7 +3110,7 @@ The installer found Java at = ${javaw_executable}</text>
                     <value>${useHttps}</value>
                 </isFalse>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </showText>
@@ -2776,6 +3162,40 @@ The installer found Java at = ${javaw_executable}</text>
             <postShowPageActionList>
                 <showQuestion>
                     <default>no</default>
+                    <text>A previous installation of TIPWEB has been detected.  Do you want to update current installation files and keep your configuration as is? 
+Click "Yes" to stop windows service if it is already running and continue with update. 
+Click "No" to continue for new installation. 
+</text>
+                    <variable>preserveSettings</variable>
+                    <ruleList>
+                        <isTrue>
+                            <value>${previousInstallDetected}</value>
+                        </isTrue>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <fileExists>
+                            <path>${installDir}\apache-tomcat-9.0.44\</path>
+                        </fileExists>
+                    </ruleList>
+                </showQuestion>
+                <setInstallerVariable>
+                    <name>uninstallPreviousVersion</name>
+                    <value>${preserveSettings}</value>
+                </setInstallerVariable>
+                <setInstallerVariable>
+                    <name>installdir</name>
+                    <value>${pre_installdir}</value>
+                    <ruleList>
+                        <isTrue>
+                            <value>${preserveSettings}</value>
+                        </isTrue>
+                    </ruleList>
+                </setInstallerVariable>
+                <showQuestion>
+                    <default>no</default>
                     <run>0</run>
                     <text>A previous installation of TIPWEB has been detected.  Do you want to update current installation files and keep your configuration as is? 
 Yes to stop windows service if it is already running and continue with update. 
@@ -2809,7 +3229,7 @@ No will abort this installation process.</text>
                             <value2>${autoInstall}</value2>
                         </compareValues>
                         <isFalse>
-                            <value>${onlyReplaceWarfile}</value>
+                            <value>${preserveSettings}</value>
                         </isFalse>
                     </ruleList>
                 </showQuestion>
@@ -2847,7 +3267,7 @@ No will abort this installation process.</text>
                             <value2>${autoInstall}</value2>
                         </compareValues>
                         <isFalse>
-                            <value>${onlyReplaceWarfile}</value>
+                            <value>${preserveSettings}</value>
                         </isFalse>
                     </ruleList>
                 </exit>
@@ -2932,7 +3352,7 @@ No will abort this installation process.</text>
                     </ruleList>
                 </ruleGroup>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </directoryParameter>
@@ -2957,8 +3377,14 @@ No will abort this installation process.</text>
                             <value1>complete</value1>
                             <value2>${autoInstall}</value2>
                         </compareValues>
+                        <isFalse>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isFalse>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
             </ruleList>
         </directoryParameter>
         <choiceParameter>
@@ -3020,7 +3446,7 @@ No will abort this installation process.</text>
                     </ruleList>
                 </ruleGroup>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </choiceParameter>
@@ -3041,7 +3467,7 @@ No will abort this installation process.</text>
                     <value2>${authenticationProvider}</value2>
                 </compareValues>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </stringParameter>
@@ -3062,7 +3488,7 @@ No will abort this installation process.</text>
                     <value2>${authenticationProvider}</value2>
                 </compareValues>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </stringParameter>
@@ -3104,7 +3530,7 @@ No will abort this installation process.</text>
                     </ruleList>
                 </ruleGroup>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </choiceParameter>
@@ -3130,7 +3556,7 @@ No will abort this installation process.</text>
                     <value2>${metadataOption}</value2>
                 </compareValues>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </stringParameter>
@@ -3158,7 +3584,7 @@ No will abort this installation process.</text>
                     <value2>${metadataOption}</value2>
                 </compareValues>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </fileParameter>
@@ -3182,7 +3608,7 @@ No will abort this installation process.</text>
                     </ruleList>
                 </ruleGroup>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </booleanParameter>
@@ -3248,7 +3674,7 @@ No will abort this installation process.</text>
                     <value2>${authenticationProvider}</value2>
                 </compareValues>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
                 <compareValues>
                     <logic>equals</logic>
@@ -3299,7 +3725,7 @@ No will abort this installation process.</text>
                     </ruleList>
                 </ruleGroup>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </choiceParameter>
@@ -3446,7 +3872,7 @@ No will abort this installation process.</text>
                     </ruleList>
                 </ruleGroup>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </parameterGroup>
@@ -3470,7 +3896,7 @@ No will abort this installation process.</text>
                     <value>${autoInstall}</value>
                 </compareText>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </booleanParameter>
@@ -3552,7 +3978,7 @@ No will abort this installation process.</text>
                     <value>${useHttps}</value>
                 </isTrue>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </parameterGroup>
@@ -3579,7 +4005,7 @@ No will abort this installation process.</text>
                     <value>${useHttps}</value>
                 </isTrue>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </booleanParameter>
@@ -3612,7 +4038,7 @@ No will abort this installation process.</text>
                     <port>8080</port>
                 </portTest>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </stringParameter>
@@ -3638,10 +4064,52 @@ No will abort this installation process.</text>
                     <value>${autoInstall}</value>
                 </compareText>
                 <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
+                    <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
         </stringParameter>
+        <parameterGroup>
+            <name>jvmSettings</name>
+            <title>Memory Size for Apache Tomcat Windows Service</title>
+            <explanation></explanation>
+            <value></value>
+            <default></default>
+            <parameterList>
+                <stringParameter>
+                    <name>jvmMs</name>
+                    <description>JvmMs</description>
+                    <explanation></explanation>
+                    <value>2048</value>
+                    <default>2048</default>
+                    <allowEmptyValue>0</allowEmptyValue>
+                    <width>40</width>
+                </stringParameter>
+                <stringParameter>
+                    <name>jvmMx</name>
+                    <description>JvmMx</description>
+                    <explanation></explanation>
+                    <value>6144</value>
+                    <default>6144</default>
+                    <allowEmptyValue>0</allowEmptyValue>
+                    <width>40</width>
+                </stringParameter>
+            </parameterList>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
+            </ruleList>
+        </parameterGroup>
         <booleanParameterGroup>
             <name>doNotUseLocalSystem</name>
             <title>Configure Windows Service</title>
@@ -3671,6 +4139,22 @@ No will abort this installation process.</text>
                 </passwordParameter>
             </parameterList>
         </booleanParameterGroup>
+        <booleanParameter>
+            <name>installHelpDoc</name>
+            <title>TIPQA Help Documentation</title>
+            <description>Install TIPQA Help Documentation</description>
+            <explanation></explanation>
+            <value>true</value>
+            <default>true</default>
+            <displayStyle>checkbox-left</displayStyle>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+        </booleanParameter>
     </parameterList>
 </project>
 

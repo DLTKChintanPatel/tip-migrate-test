@@ -1,4 +1,4 @@
-// LINT_TAG EA5B932B829315505B96F1CE6376B48421510F5705AB729F7EE432F9FC36F0F1
+// LINT_TAG 956B71ED4774F86D030ACA9A4A26CA24E6AE51C70AB00722E5559FF9C01034DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1156,7 +1156,7 @@ public class TrainingManagementService {
     public PersonnelToSkillRelationQueryResponseDTO queryPersonnelToSkillRel(QueryRequestDTO req) throws Throwable {
         PersonnelToSkillRelationQueryResponseDTO response = new PersonnelToSkillRelationQueryResponseDTO();
         
-//        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
 
@@ -1177,7 +1177,7 @@ public class TrainingManagementService {
 
         additionalCriteria.add(" AND TM_PERSONNEL.R_STATUS = '" + active + "' ");
         
-        List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(userInfo.getBusinessUnit(), qOptions, additionalCriteria, maxplus);
+        List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(buList, qOptions, additionalCriteria, maxplus);
         if (!list.isEmpty() && max > 0 && list.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -1434,7 +1434,7 @@ public class TrainingManagementService {
     public TmCourseTemplateResponseDTO queryCourseTemplate(QueryRequestDTO req) throws Throwable {
         TmCourseTemplateResponseDTO response = new TmCourseTemplateResponseDTO();
         
-        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
 
         String rs = null;
@@ -1727,7 +1727,7 @@ public class TrainingManagementService {
     public TmPersonnelMasterQueryListResponseDTO queryPersonnelMaster(QueryRequestDTO req) throws Throwable {
         TmPersonnelMasterQueryListResponseDTO response = new TmPersonnelMasterQueryListResponseDTO();
         
-        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
         TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), buList.get(0), TmPwadmin.class);
 
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);

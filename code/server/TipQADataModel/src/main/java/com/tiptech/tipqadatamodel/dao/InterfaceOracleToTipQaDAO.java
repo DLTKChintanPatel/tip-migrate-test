@@ -1,4 +1,4 @@
-// LINT_TAG 598CC8BFF6B3458569250208F0C858438E6D7F5E47398A4576706D06C569E3D4
+// LINT_TAG 40629B6DCF35F3E4F570EAA14693AA10B54385D234BB01AAB09B21F69595E28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.StgSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.SNAssignTransTypeList;
@@ -216,6 +216,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
 
+    @Autowired
+    private StgSnTransTmpDAO stgSnTransTmpDAO;
+
     @PostConstruct
     public void getEBSConnection() throws Exception {
         getEBSConnection(MRP_TYPE.ORACLE);
@@ -348,6 +351,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> hostBomList = query.list();
                     for (Object[] queryResult : hostBomList) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
 
                         hostRecordDate = (Date) queryResult[0];
                         String transType = queryResult[1] == null ? null: queryResult[1].toString();
@@ -482,6 +489,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     currentDate = lastRan;
 
                     for (Object[] queryResult : hostCommodities) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         String commRefNum = (String) queryResult[3];
                         hostRecordDate = (Date) queryResult[0];
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Commodity record: " + commRefNum, logs);
@@ -590,6 +601,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> hostItemMasters = query.list();
                     for (Object[] queryResult : hostItemMasters) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
 
                         String partNumber = (String) queryResult[4];
                         String warehouse = (String) queryResult[1];
@@ -883,6 +898,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> hostWorkOrders = query.list();
                     for (Object[] queryResult : hostWorkOrders) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         hostRecordDate = (Date) queryResult[0];
                         Long projectId = (queryResult[9] != null) ? ((BigDecimal) queryResult[9]).longValue() : null;
                         Long taskId = (queryResult[10] != null) ? ((BigDecimal) queryResult[10]).longValue() : null;
@@ -948,7 +966,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo, logs);
 
                         // Process WO as LotCode subagent
-                        processSubAgentWoAsLotCode(agentInfo, logId, snSetup, stgWorkOrder);
+                        processSubAgentWoAsLotCode(agentInfo, logId, snSetup, stgWorkOrder, logs);
                         processSubAgentWoSNAssign(snSetup, stgWorkOrder, orgIds, interfaceAgentLogDTO);
                         processedWorkOrder.add(stgWorkOrder.getWorkOrder());
 
@@ -1105,6 +1123,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
                 for (Object[] queryResult : hostWoRouting) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     hostRecordDate = (Date) queryResult[0];
 
                     String organizationId = queryResult[2].toString();
@@ -1326,6 +1347,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     ProcessSubAgentDTO processAgentDTO = new ProcessSubAgentDTO(agentInfo, logId, logs, orgIdCodeMap, currentDate, lastStgUpperProcessed);
                     Map<String, Boolean> processedWorkOrderMap = convertListToMap(processedWorkOrder);
                     for (Object[] queryResult: hostWoBomList) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         String workOrder = (String) queryResult[5];
                         if(!processedWorkOrderMap.containsKey(workOrder)) {
                             needToValidateWoBomList.add(queryResult);
@@ -1345,6 +1370,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     Map<String, Boolean> validatedWorkOrderMap = convertListToMap(validatedWorkOrders);
 
                     for(Object[] queryResult: needToValidateWoBomList) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         String workOrder = (String) queryResult[5];
                         if (!validatedWorkOrderMap.containsKey(workOrder)) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM record coming to the interface before Work Order, Work Order :" + workOrder, logs);
@@ -1486,13 +1515,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 query.setParameterList("orgIds", orgIds);
                 List<Object[]> viewSnList = query.list();
 
-                List<IntSnTransTmp> oracleSnList = new ArrayList<>();
-                List<IntSnTransTmp> finalSnList = new ArrayList<>();
+                List<StgSnTransTmp> oracleSnList = new ArrayList<>();
+                List<StgSnTransTmp> finalSnList = new ArrayList<>();
 
                 if ("3".equals(workOrder.getWorkOrderType())) {
                     if (viewSnList != null && !viewSnList.isEmpty()) {
                         oracleSnViewToIntDomainList(viewSnList, oracleSnList, workOrder, workOrderType, buObject, snSetup, itemMaster);
-                        for (IntSnTransTmp serialSn : oracleSnList) {
+                        for (StgSnTransTmp serialSn : oracleSnList) {
                             GSerialAssign existingSn = serialAssignDAO.getGSerialAssignRecord(serialSn.getSerialnum(), serialSn.getPartNumber(), workOrder.getBusinessUnit());
                             if (existingSn == null) {
                                 finalSnList.add(serialSn);
@@ -1508,7 +1537,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 } else if ("1".equals(workOrder.getWorkOrderType())) {
                     if (viewSnList != null && !viewSnList.isEmpty()) {
                         oracleSnViewToIntDomainList(viewSnList, oracleSnList, workOrder, workOrderType, buObject, snSetup, itemMaster);
-                        for (IntSnTransTmp serialSn : oracleSnList) {
+                        for (StgSnTransTmp serialSn : oracleSnList) {
                             GSerialAssign existingSn = serialAssignDAO.getGSerialAssignRecord(serialSn.getSerialnum(), serialSn.getPartNumber(), workOrder.getBusinessUnit());
                             if (existingSn != null) {
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -1615,6 +1644,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             List<Object[]> viewSnList = query.list();
             for (Object[] element : viewSnList) {
 
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
+
                 GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo((String) element[3], agentInfo.getBusinessUnit());
                 GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), (String) element[2]);
                 StgWorkOrder workOrder = new StgWorkOrder();
@@ -1636,7 +1669,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     workOrderType = typeList.get(0);
                 }
 
-                IntSnTransTmp newSn = new IntSnTransTmp();
+                StgSnTransTmp newSn = new StgSnTransTmp();
                 newSn.setSerialnum((String) element[7]);
                 newSn.setPartNumber((String) element[6]);
                 newSn.setWorkOrder((String) element[2]);
@@ -1658,7 +1691,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     autoCreateConfig = "T";
                 }
                 newSn.setCreateConfiguration(autoCreateConfig);
-                List<IntSnTransTmp> finalList = new ArrayList<>();
+                List<StgSnTransTmp> finalList = new ArrayList<>();
                 finalList.add(newSn);
                 saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalList, logs);
             }
@@ -1675,21 +1708,21 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     public boolean saveOracleSnToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GBusinessUnit buObject,
-            long logId, List<IntSnTransTmp> finalList, List<AgentLogDTO> logs) throws SQLException, IOException {
+                                           long logId, List<StgSnTransTmp> finalList, List<AgentLogDTO> logs) throws Exception {
 
         List<GSerialAssign> existingSerialList = serialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
-        List<IntSnTransTmp> existingIntSerialList = stgWorkOrderDAO.getIntSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+        List<StgSnTransTmp> existingStgSerialList = stgWorkOrderDAO.getStgSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         int orderQty = workOrder.getOrderQty() == null ? 0 : workOrder.getOrderQty().intValue();
-        int totalSn = existingSerialList.size() + existingIntSerialList.size();
-        for (IntSnTransTmp sn : finalList) {
+        int totalSn = existingSerialList.size() + existingStgSerialList.size();
+        for (StgSnTransTmp sn : finalList) {
             if (totalSn >= orderQty) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and INT_SN_TRANS_TMP combined %d already met or exceeds the Quantity Requested %d",
+                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SN_TRANS_TMP combined %d already met or exceeds the Quantity Requested %d",
                                 workOrder.getWorkOrder(), totalSn, orderQty), logs);
                 break;
             }
             totalSn++;
-            businessUnitDAO.saveOrUpdateObject(sn);
+            stgSnTransTmpDAO.saveOrUpdateStgSnTransTmp(sn, logId, agentInfo, logs);
         }
         if (itemMaster != null) {
             businessUnitDAO.saveOrUpdateObject(itemMaster);
@@ -1698,14 +1731,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     private void oracleSnViewToIntDomainList(List<Object[]> viewSnList,
-            List<IntSnTransTmp> oracleSnList,
+            List<StgSnTransTmp> oracleSnList,
             StgWorkOrder workOrder,
             GWorkOrderType workOrderType,
             GBusinessUnit buObject,
             SnSetup snSetup,
             GItemMaster itemMaster) throws SQLException {
         for (Object[] element : viewSnList) {
-            IntSnTransTmp newSn = new IntSnTransTmp();
+            StgSnTransTmp newSn = new StgSnTransTmp();
             newSn.setSerialnum((String) element[4]);
             newSn.setPartNumber((String) element[3]);
             newSn.setWorkOrder((String) element[7]);
@@ -1786,7 +1819,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     public boolean autoAssignSerialToWorkOrderForSingleQty(AgentInfoDTO agentInfo, StgWorkOrder workOrder, SnSetup snSetup,
-            GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType, List<IntSnTransTmp> finalList, List<AgentLogDTO> logs) throws SQLException, IOException {
+                                                           GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType, List<StgSnTransTmp> finalList, List<AgentLogDTO> logs) throws SQLException, IOException {
         List<String> buList = new ArrayList<>();
         buList.add(buObject.getBusinessUnit());
         GItemMaster itemFamily = new GItemMaster();
@@ -1800,12 +1833,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             return false;
         }
         List<GSerialAssign> existingSerialList = serialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
-        List<IntSnTransTmp> existingIntSerialList = stgWorkOrderDAO.getIntSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+        List<StgSnTransTmp> existingStgSerialList = stgWorkOrderDAO.getStgSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         int orderQty = workOrder.getOrderQty() == null ? 0 : workOrder.getOrderQty().intValue();
-        int totalSn = existingSerialList.size() + existingIntSerialList.size() + finalList.size();
+        int totalSn = existingSerialList.size() + existingStgSerialList.size() + finalList.size();
         if (totalSn >= orderQty) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and INT_SN_TRANS_TMP combined %d already met or exceeds the Quantity Requested %d",
+                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SN_TRANS_TMP combined %d already met or exceeds the Quantity Requested %d",
                             workOrder.getWorkOrder(), totalSn, orderQty), logs);
             return false;
         }
@@ -1822,13 +1855,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<String> autoAssignSerials = autoGenerateSerialNumber(itemMaster, quantity, workOrder.getWorkOrder(), logId, agentInfo);
         // we need quantity number of serials after the lastSn; so we are taking one extra and will ignore the lastSn while saving
 
-        List<IntSnTransTmp> newSnList = new ArrayList<>();
+        List<StgSnTransTmp> newSnList = new ArrayList<>();
         String lastSn = itemFamily.getLastSerialNumberUsed();
         for (String serialSn : autoAssignSerials) {
             if(lastSerialNumberExist && startingSn != null && serialSn.equals(startingSn)) {
                 continue;
             }
-            IntSnTransTmp newSn = new IntSnTransTmp();
+            StgSnTransTmp newSn = new StgSnTransTmp();
             newSn.setSerialnum(serialSn);
             newSn.setPartNumber(itemFamily.getPartNumber());
             newSn.setWorkOrder(workOrder.getWorkOrder());
@@ -1865,7 +1898,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     public boolean autoAssignSerialToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, SnSetup snSetup,
-        GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType, List<AgentLogDTO> logs) throws SQLException, IOException {
+        GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType, List<AgentLogDTO> logs) throws Exception {
         List<String> buList = new ArrayList<>();
         buList.add(buObject.getBusinessUnit());
         GItemMaster itemFamily = new GItemMaster();
@@ -1879,12 +1912,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             return false;
         }
         List<GSerialAssign> existingSerialList = serialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
-        List<IntSnTransTmp> existingIntSerialList = stgWorkOrderDAO.getIntSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+        List<StgSnTransTmp> existingStgSerialList = stgWorkOrderDAO.getStgSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         int orderQty = workOrder.getOrderQty() == null ? 0 : workOrder.getOrderQty().intValue();
-        int totalSn = existingSerialList.size() + existingIntSerialList.size();
+        int totalSn = existingSerialList.size() + existingStgSerialList.size();
         if (totalSn >= orderQty) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and INT_SN_TRANS_TMP combined %d already met or exceeds the Quantity Requested %d",
+                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SN_TRANS_TMP combined %d already met or exceeds the Quantity Requested %d",
                             workOrder.getWorkOrder(), totalSn, orderQty), logs);
             return false;
         }
@@ -1902,13 +1935,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<String> autoAssignSerials = autoGenerateSerialNumber(itemMaster, quantity, workOrder.getWorkOrder(), logId, agentInfo);
         // we need quantity number of serials after the lastSn; so we are taking one extra and will ignore the lastSn while saving
 
-        List<IntSnTransTmp> newSnList = new ArrayList<>();
+        List<StgSnTransTmp> newSnList = new ArrayList<>();
         String lastSn = itemFamily.getLastSerialNumberUsed();
         for (String serialSn : autoAssignSerials) {
             if(lastSerialNumberExist && startingSn != null && serialSn.equals(startingSn)) {
                 continue;
             }
-            IntSnTransTmp newSn = new IntSnTransTmp();
+            StgSnTransTmp newSn = new StgSnTransTmp();
             newSn.setSerialnum(serialSn);
             newSn.setPartNumber(itemFamily.getPartNumber());
             newSn.setWorkOrder(workOrder.getWorkOrder());
@@ -1936,7 +1969,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSnList.add(newSn);
             lastSn = serialSn;
         }
-        businessUnitDAO.saveOrUpdateObjects(newSnList);
+        stgSnTransTmpDAO.saveOrUpdateStgSnTransTmp(newSnList, logId, agentInfo, logs);
 
         itemFamily.setLastSerialNumberUsed(lastSn);
         businessUnitDAO.saveOrUpdateObject(itemFamily);
@@ -2022,6 +2055,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 List<Object[]> hostWoPickLists = query.list();
                 for (Object[] queryResult : hostWoPickLists) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     int index = 0;
                     hostRecordDate = (Date) queryResult[index++];
                     currentWorkOrder = (String) queryResult[2];
@@ -2103,7 +2139,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    public Boolean processSubAgentWoAsLotCode(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder) throws Exception {
+    public Boolean processSubAgentWoAsLotCode(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder, List<AgentLogDTO> logs) throws Exception {
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order as LotCode");
         
         GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit());
@@ -2115,29 +2151,29 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 "T".equals(itemMaster.getConfigurationRequired()) && 
                 "T".equals(itemMaster.getTraceByLotCode()) &&
                 "F".equals(itemMaster.getTraceBySerialNumber())) {
-            IntSnTransTmp intSnTransTmp = new IntSnTransTmp();
+            StgSnTransTmp stgSnTransTmp = new StgSnTransTmp();
             
-            intSnTransTmp.setPartNumber(workOrder.getPartNumber());
-            intSnTransTmp.setWorkOrder(workOrder.getWorkOrder());
-            intSnTransTmp.setHostOrganization(workOrder.getHostOrganization());
-            intSnTransTmp.setComponent(workOrder.getPartNumber());
-            intSnTransTmp.setPartRev(workOrder.getPartRevision());
-            intSnTransTmp.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode()); 
-            intSnTransTmp.setrStatus("P");
-            intSnTransTmp.setSerialnum(null);
-            intSnTransTmp.setOpdatetime(dateUtils.getDateTime());
-            intSnTransTmp.setOperator("system");
-            intSnTransTmp.setFromHost("T");
-            intSnTransTmp.setCreateConfiguration("T");
-            intSnTransTmp.setBusinessUnit(agentInfo.getBusinessUnit());
-            intSnTransTmp.setAttachmentGrp(0L);
+            stgSnTransTmp.setPartNumber(workOrder.getPartNumber());
+            stgSnTransTmp.setWorkOrder(workOrder.getWorkOrder());
+            stgSnTransTmp.setHostOrganization(workOrder.getHostOrganization());
+            stgSnTransTmp.setComponent(workOrder.getPartNumber());
+            stgSnTransTmp.setPartRev(workOrder.getPartRevision());
+            stgSnTransTmp.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode()); 
+            stgSnTransTmp.setrStatus("P");
+            stgSnTransTmp.setSerialnum(null);
+            stgSnTransTmp.setOpdatetime(dateUtils.getDateTime());
+            stgSnTransTmp.setOperator("system");
+            stgSnTransTmp.setFromHost("T");
+            stgSnTransTmp.setCreateConfiguration("T");
+            stgSnTransTmp.setBusinessUnit(agentInfo.getBusinessUnit());
+            stgSnTransTmp.setAttachmentGrp(0L);
             if (snSetup.getDefaultOpcodeConfig() != null) {
-                intSnTransTmp.setOperation(snSetup.getDefaultOpcodeConfig());
+                stgSnTransTmp.setOperation(snSetup.getDefaultOpcodeConfig());
             } else {
-                intSnTransTmp.setOperation(EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
+                stgSnTransTmp.setOperation(EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
             }
             
-            stgWorkOrderDAO.saveIntSnTransTmp(intSnTransTmp, true, logId, agentInfo);
+            stgSnTransTmpDAO.saveOrUpdateStgSnTransTmpAsLotCodeSubagent(stgSnTransTmp, logId, agentInfo, logs);
         }
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order as LotCode");
         
@@ -2233,6 +2269,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     try {
                         for (Object[] aslQueryResult : host) {
+
+                            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                                break;
+                            }
                             String aslLogTrace = String.format(" (%s, %s, %s)",
                                     String.valueOf(aslQueryResult[12]),
                                     String.valueOf(aslQueryResult[13]),
@@ -2379,6 +2419,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if(!hostAslStatusList.isEmpty()) {
                         for(Object[] element: hostAslStatusList) {
 
+                            if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                                break;
+                            }
+
                             Date hostRecordDate =(Date) element[4];
                             StgAslStatus stgAslStatus = new StgAslStatus();
                             stgAslStatus.setStatusCode(element[1] != null ? ("" + element[1]): null);
@@ -2513,6 +2557,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostVendor = getHostVendorsFromView(session, mainViewName, lastRan, gBusinessUnit, operatingUnits);
                     currentDate = lastRan;
                     for (Object[] queryResult : hostVendor) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         hostRecordDate = (Date) queryResult[2];
                         String vNumber = (String) queryResult[4];
                         String vType = (String) queryResult[6];
@@ -2643,6 +2690,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 currentDate = lastRan;
 
                 for (Object[] queryResult : hostVendorSites) {
+
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     hostRecordDate = (Date) queryResult[2];
                     Date endDateActive= (Date) queryResult[20];
                     StgVendorSites vendorSites = new StgVendorSites();
@@ -2752,6 +2803,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 currentDate = lastRan;
 
                 for(Object[] queryResult : hostVendorSitesContacts) {
+
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     hostRecordDate = (Date) queryResult[8];
                     BigDecimal vendorSiteId = (BigDecimal) queryResult[0];
                     String vNumber = (String) queryResult[2];
@@ -2865,6 +2920,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostProjects = getHostProjects(session, mainViewName, lastRan, orgIds);
                     currentDate = lastRan;
                      for (Object[] queryResult : hostProjects) {
+
+                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                             break;
+                         }
                         hostRecordDate = (Date) queryResult[0];
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Project record: " + (String)queryResult[3] + "; Task: " + (String)queryResult[7], logs);
@@ -2999,6 +3058,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostCustomer = getHostCustomers(session, mainViewName, lastRan, agentOptions, operatingUnits);
                     currentDate = lastRan;
                     for (Object[] queryResult : hostCustomer) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Customer record: " + queryResult[1], logs);
                         hostRecordDate = (Date) queryResult[6];
@@ -3103,6 +3165,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 currentDate = lastRan;
 
                 for (Object[] queryResult : hostCustomerSites) {
+
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Sites record: " + queryResult[2], logs);
 
                     hostRecordDate = (Date) queryResult[20];
@@ -3213,6 +3279,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 currentDate = lastRan;
 
                 for (Object[] queryResult : hostCustomerSiteContacts) {
+
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
 
                     hostRecordDate = (Date) queryResult[0];
                     String viewPhoneType = (String) queryResult[12];
@@ -3442,6 +3512,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 for (Object[] queryResult : hostQualityClause) {
 
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+
                     StgClauseCode stgClauseCode = new StgClauseCode();
                     stgClauseCode.setClauseCode(queryResult[1].toString());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -3566,6 +3640,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     currentDate = lastRan;
 
                     for (Object[] queryResult : poLines) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
 
                         String poNumber = (String) queryResult[3];
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -3777,6 +3855,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 for (Object[] queryResults : hostQualityClause) {
 
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+
                     String clauseCode = queryResults[10] == null ? null : queryResults[10].toString();
 
                     GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(agentInfo.getBusinessUnit(), clauseCode);
@@ -3923,6 +4005,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     currentDate = lastRan;
                     for (Object[] queryResult : hostRouting) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         
                         String operationCodeValue = (queryResult[8] != null)? queryResult[8].toString().toUpperCase() : "  ";
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -4047,6 +4133,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     currentDate = lastRan;
 
                     for (Object[] queryResult : hostOperations) {
+
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
+
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + (String) queryResult[2], logs);
 
                         hostRecordDate = (Date) queryResult[0];
@@ -4136,6 +4227,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> hostWoCustomer = query.list();
                     for (Object[] queryResult : hostWoCustomer) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         hostRecordDate = (Date) queryResult[0];
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + (String) queryResult[3], logs);
@@ -4251,6 +4345,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     for (Object[] queryResult : hostRepairOrders) {
 
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
+
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "repairOrder record: " + (String) queryResult[1], logs);
 
                         Date hostRecordDate = (Date) queryResult[0];
@@ -4325,7 +4423,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
             response = processSubAgentShipmentLocation(agentInfo,sessionFactoryORA,agentOptions,logId); /// dev + testing complete
             response = processSubAgentReceiver(agentInfo,sessionFactoryORA,agentOptions,logId, false);
-            response = processSubAgentReceiver(agentInfo,sessionFactoryORA,agentOptions,logId, true);
+            if (agentOptions.activateReceiverInternal != null && agentOptions.activateReceiverInternal == true) {
+                response = processSubAgentReceiver(agentInfo,sessionFactoryORA,agentOptions,logId, true);
+            }
+
 
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Receiver");
 
@@ -4429,6 +4530,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 currentDate = lastRan;
                 List<Object[]> hostLocationCodes = getHostLocationCodes(session, mainViewName, lastRan);
                 for(Object[] queryResult : hostLocationCodes) {
+
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     StgLocationCodes stgLocationCodes = new StgLocationCodes();
                     hostRecordDate = (Date) queryResult[0];
                     String hostOrganization =  queryResult[1] == null ? null: queryResult[1].toString();
@@ -4555,6 +4660,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 List<Object[]> hostReceivers = getHostReceiver(sessionFactoryORA, viewName, orgIds, lastRan);
                 currentDate = lastRan;
                 for(Object[] queryResult : hostReceivers) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
                     StgReceiver stgReceiver = new StgReceiver();
                     stgReceiver.setrStatus("A");
 
@@ -5051,7 +5159,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     && !StringHelper.isNullorEmpty(receiver.getLotNumber())) {
                 StgSerialNum serialNum = new StgSerialNum();
                 serialNum.setReceiverNum(receiver.getReceiverNum());
-                serialNum.setQuantity(receiver.getLotQty());
+                serialNum.setQuantity(receiver.getLotQty() == null ? BigDecimal.ONE : receiver.getLotQty());
                 serialNum.setHostLastImportDate(receiver.getHostLastImportDate());
                 serialNum.setHostOrganization(receiver.getHostOrganization());
                 serialNum.setHostMrpType(receiver.getHostMrpType());
@@ -5252,6 +5360,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostSnTransactions = query.list();
                     for(Object[] queryResult : hostSnTransactions) {
 
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
+
                         String logMessage = String.format("SN Transaction Record: Part Number: %s, Quantity: %s, " +
                                 "Serial Number : %s, Lot Expiration Date: %s, Warehouse: %s, " +
                                 "Subinventory: %s",String.valueOf(queryResult[3]), String.valueOf(queryResult[24]),String.valueOf(queryResult[18]),
@@ -5413,6 +5525,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 //                    Long previousProcessedCreateTransactionId = null;
 //                    int prevStgInvTransactionHashCode = Integer.MIN_VALUE;
                     for(Object[] queryResult : inventoryTransactions) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         stgInventoryTransaction = new STGInventoryTransaction();
                         int index = 0;
                         stgInventoryTransaction.setTransType("A");
@@ -5571,6 +5686,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     currentDate = lastRan;
                     List<Object[]> hostLotTransactions = query.list();
                     for(Object[] queryResult : hostLotTransactions) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
                         String logMessage = String.format("Lot Transaction Record: Part Number: %s, Quantity: %s, " +
                                 "Lot Code: %s, Lot Expiration Date: %s, Warehouse: %s, " +
                                 "Subinventory: %s",String.valueOf(queryResult[3]), String.valueOf(queryResult[24]),String.valueOf(queryResult[19]),

@@ -1,4 +1,4 @@
-// LINT_TAG F2CCEDBA2DBED36540AF9C2D57502990DBBEE2A3708F9788C472381C0BF87A36
+// LINT_TAG BC61E4AB2A7D49985AECAC6BE067AC509C7D444E47C1089DE7132DC767A88922
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -75,6 +75,7 @@ import com.tiptech.tipqaservices.dto.RiskManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.RskActionHistoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.RskActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskAdditionalInfoDTO;
+import com.tiptech.tipqaservices.dto.RskApprovalListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskApprovalsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RskApprovalsCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RskApprovalsListRequestDTO;
@@ -393,12 +394,6 @@ public class RiskManagementService extends BaseDAO {
 //        }
     }
 
-    private void validateRskRecordAtWcl(RskRecord rskRecord, Map<String, String> fails) {
-        if("F".equals(rskRecord.getRskDocumentCompleted())) {
-            fails.put("rskDocumentCompleted", "V");
-        }
-    }
-
     private String validateRskRecord(Session session, RskRecord rskRecord, RskTypeHist rskTypeHist,
                                      boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException {
         Map<String, String> fails = new HashMap();
@@ -422,9 +417,6 @@ public class RiskManagementService extends BaseDAO {
             this.validateRskRecordAtNew(session, rskRecord, rskTypeHist, userAcceptAllWarning, fails);
             if("WP".equals(rskRecord.getRskStatus())) {
                 this.validateRskRecordAtWp(rskRecord, fails);
-            }
-            if("WCL".equals(rskRecord.getRskStatus())) {
-                this.validateRskRecordAtWcl(rskRecord, fails);
             }
         }
 
@@ -453,12 +445,12 @@ public class RiskManagementService extends BaseDAO {
 
     private void setEscalationFields(RskTypeHist typeHist, RskRecord rskRecord) {
         Long warnDays = getWarnUserDays(typeHist, rskRecord.getRskStatus());
-        if(isNull(warnDays)) {
+        if(isNull(warnDays) || warnDays == 0 || (!"WP".equals(rskRecord.getRskStatus()) && warnDays < 1)) {
             resetRskEscalationFields(rskRecord);
         } else {
             rskRecord.setLastEscLoginid(null);
             Date dateToConsider = getDateToConsiderForEscalationByStatus(rskRecord);
-            rskRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToConsider, warnDays.intValue(), rskRecord.getBusinessUnit()));
+            rskRecord.setNextEscDate(nextDateInRange.calculateNextDateWithTime(dateToConsider, warnDays.intValue(), rskRecord.getBusinessUnit()));
         }
     }
 
@@ -717,7 +709,7 @@ public class RiskManagementService extends BaseDAO {
         buList.add(request.getBusinessUnit());
         RskPwadmin rskPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), RskPwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, null, "T",null), buList);
+                "A", null, null, "T", null, null), buList);
         response.setRskPwadmin(rskPwAdmin);
         response.setCategoryList(categoryList);
         return response;
@@ -867,8 +859,8 @@ public class RiskManagementService extends BaseDAO {
 
     public RskTypeListResponseDTO getRskTypeListForEscRsk(BaseRequestDTO request) {
         RskTypeListResponseDTO responseDTO = new RskTypeListResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(buList));
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(businessUnitList));
         return responseDTO;
     }
 
@@ -877,11 +869,10 @@ public class RiskManagementService extends BaseDAO {
         RskListForEscResponseDTO response = new RskListForEscResponseDTO();
         RskListEscalationRequestDTO req = new RskListEscalationRequestDTO();
 
-        request.getRskRecord().setDateModified(dateUtils.getCurrentUTCDate());
-        request.getRskRecord().setWhoModified(userInfo.getLoginId());
+        RskRecord rskRecord = prepareRskRecordForSaving(request.getRskRecord(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate());
 
         Session session = sessionFactory.getCurrentSession();
-        riskManagementDAO.updateRskRecord(session,request.getRskRecord());
+        riskManagementDAO.updateRskRecord(session, rskRecord);
 
         copyProperties(request, req);
         req.setSelectedRSKStatus(request.getSelectedStatus());
@@ -1196,7 +1187,7 @@ public class RiskManagementService extends BaseDAO {
 
                 List<RskAppr> rskApprList = riskManagementDAO.getApprovalsForRskRecord(session, rskRecord.getRsksn(), rskRecord.getBusinessUnit(), false);
                 populateReassignFieldsAndSendEmail(rskRecord, typeHist, req.getNewRskWhoResp(), req.getCcLoginId(),
-                        req.getReassignCommentText(), true, false, rskApprList);
+                        req.getReassignCommentText(), "T".equals(typeHist.getUseEmailForRsk()), false, rskApprList);
                 riskManagementDAO.updateRskRecord(session, rskRecord);
                 updateActionHistory(session, rskRecord, rskRecord.getBusinessUnit(), rskRecord.getRskWhoResp(), rskRecord.getRskStatus(),
                         rskRecord.getRskStatus(), req.getReassignCommentText(), 0L);
@@ -1264,7 +1255,7 @@ public class RiskManagementService extends BaseDAO {
 
     public RskApprovalsListResponseDTO getRskApprovalsList(RskApprovalsListRequestDTO request) {
         RskApprovalsListResponseDTO response = new RskApprovalsListResponseDTO();
-        List<RskAppr> approvalsList = riskManagementDAO.getRskApprovalsList(request.getRsksn());
+        List<RskAppr> approvalsList = riskManagementDAO.getRskApprovalsList(request.getRsksn(), request.getBusinessUnit());
         response.setRskApprList(approvalsList);
         return response;
     }
@@ -1272,7 +1263,7 @@ public class RiskManagementService extends BaseDAO {
     public RskApprovalsListResponseDTO saveApprovalList(RskApprovalsListSaveRequestDTO request) {
         RskApprovalsListResponseDTO response = new RskApprovalsListResponseDTO();
         riskManagementDAO.saveOrUpdateObjects(request.getRskApprList());
-        response.setRskApprList(riskManagementDAO.getRskApprovalsList(request.getRsksn()));
+        response.setRskApprList(riskManagementDAO.getRskApprovalsList(request.getRsksn(), request.getBusinessUnit()));
         return response;
     }
 
@@ -1287,14 +1278,22 @@ public class RiskManagementService extends BaseDAO {
                 response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
                 return response;
             }
+            List<RskAppr> existingApprovalsRows = riskManagementDAO.getRskApprovalsList(rskRecord.getRsksn(), rskRecord.getBusinessUnit());
+            for(RskAppr approvalRow : existingApprovalsRows) {
+                //As new row will be prepended, all the other rows need to be updated to have incremented order
+                approvalRow.setAsmntOrder(approvalRow.getAsmntOrder() + 1);
+            }
             rskAppr.setRevision(rskRecord.getRskRev());
-            riskManagementDAO.saveOrUpdate(rskAppr);
+            existingApprovalsRows.add(rskAppr);
+            riskManagementDAO.saveOrUpdateObjects(existingApprovalsRows);
         } else {
+            boolean updateRskRecord = false;
             if ("REJ".equals(rskAppr.getApprovalStatus())) {
                 String[] exclude = {"approvedby", "approvalStatus", "datetimeAppr", "revision", "rskApprPk"};
                 RskAppr rskApprNew = new RskAppr();
                 BeanUtils.copyProperties(rskAppr, rskApprNew, exclude);
                 rskApprNew.setRevision(rskRecord.getRskRev());
+                updateRskRecord = true;
                 riskManagementDAO.saveOrUpdate(rskApprNew);
             }
             Date now = dateUtils.getCurrentUTCDate();
@@ -1304,16 +1303,16 @@ public class RiskManagementService extends BaseDAO {
             if (!rskAppr.getApprovalStatus().equals("REJ")) {
                 RskTypeHist typeHist = rskTypeDAO.getRskTypeHist(rskRecord.getRskType(), rskRecord.getTypeRev(), businessUnitList);
                 if (!isNullorEmpty(request.getReassignTo())) {
-                    populateReassignFieldsAndSendEmail(rskRecord, typeHist, request.getReassignTo(), null, null, true, false, riskManagementDAO.getRskApprovalsList(rskRecord.getRsksn()));
-                    rskRecord.setRevision(rskRecord.getRevision() + 1);
-                    rskRecord.setWhoModified(userInfo.getLoginId());
-                    rskRecord.setDateModified(now);
-                    riskManagementDAO.updateRskRecord(rskRecord);
+                    updateRskRecord = true;
+                    populateReassignFieldsAndSendEmail(rskRecord, typeHist, request.getReassignTo(), null, null, true, false, riskManagementDAO.getRskApprovalsList(rskRecord.getRsksn(), rskRecord.getBusinessUnit()));
                 }
+            }
+            if(updateRskRecord) {
+                riskManagementDAO.updateRskRecord(prepareRskRecordForSaving(rskRecord, userInfo.getLoginId(), now));
                 response.setRskRecord(rskRecord);
             }
         }
-        response.setRskApprList(riskManagementDAO.getRskApprovalsList(rskRecord.getRsksn()));
+        response.setRskApprList(riskManagementDAO.getRskApprovalsList(rskRecord.getRsksn(), rskRecord.getBusinessUnit()));
         return response;
     }
 
@@ -1372,16 +1371,18 @@ public class RiskManagementService extends BaseDAO {
         }
 
         List<RskTaskPlan> responseTaskPlanList = new ArrayList<>();
-        boolean priorTaskCompleted = true;  // for 1st row all prior task are completed
+        boolean priorTaskCompleted = false;
         RskTaskPlan priorTaskPlan = new RskTaskPlan();
         for (RskTaskPlanDTO taskPlanFromReq : rskTaskPlans) {
             boolean isNew = !"T".equals(taskPlanFromReq.getExistInDb());
             boolean canSave = false;
             boolean taskComplete = false;
+            boolean isAssignToUpdated = false;
             RskTaskPlan taskPlanToSave = new RskTaskPlan();
 
             if (isNew) {
                 canSave = true;
+                isAssignToUpdated = !isNullorEmpty(taskPlanFromReq.getAssignTo());
 
                 updateTaskPlan(taskPlanFromReq, taskPlanToSave, rskType, req.getLoginId(), priorTaskPlan);
 //                updateTaskPlanMemoText(taskPlanFromReq, isNew);
@@ -1400,6 +1401,7 @@ public class RiskManagementService extends BaseDAO {
                 boolean recordModified = PropertyHelper.isModified(taskPlanOrig, taskPlanToSave, false, excludedProperties);
 
                 canSave = recordModified;
+                isAssignToUpdated = !isNullorEmpty(taskPlanToSave.getAssignTo()) && !taskPlanToSave.getAssignTo().equals(taskPlanOrig.getAssignTo());
 //                canSave = recordModified || ("T".equalsIgnoreCase(taskPlanFromReq.getIsResultTextRevised())) || ("T".equalsIgnoreCase(taskPlanFromReq.getIsTaskPlanTextRevised()));
             }
 
@@ -1429,7 +1431,7 @@ public class RiskManagementService extends BaseDAO {
                     dto.setCaStatus(caRecord.getCaStatus());
                 }
                 // Send email on assignedTo
-                if ("T".equals(rskType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
+                if ("T".equals(rskType.getSendTaskEmailAssigned()) && isAssignToUpdated) {
                      notificationTemplateService.writeEmailRecordForRsk(rskRecord, rskType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, dto, false); //TODO: Add notification template support
                 }
             }
@@ -1460,8 +1462,8 @@ public class RiskManagementService extends BaseDAO {
         // set new escalation date on assignedTo value change
         if ((!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !taskPlanFromReq.getAssignTo().equals(taskPlanOrig.getAssignTo())) &&
                 (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
-            Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
-            taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+            Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
+            taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDateWithTime(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
         }
 
         // Clear last escalation fields on task completion
@@ -1469,7 +1471,6 @@ public class RiskManagementService extends BaseDAO {
             taskPlanFromReq.setNextEscDate(null);
             taskPlanFromReq.setLastEscLoginid(null);
             taskPlanFromReq.setTaskComplete("T");
-//            taskPlanFromReq.setPercentComplete(BigDecimal.valueOf(100));
             taskPlanFromReq.setDateCompleted(dateToday);
             taskPlanFromReq.setCompletedBy(loginId);
         }
@@ -1480,19 +1481,10 @@ public class RiskManagementService extends BaseDAO {
             taskPlanFromReq.setDateCompleted(null);
             taskPlanFromReq.setLastEscLoginid(null);
             taskPlanFromReq.setTaskComplete("F");
-//            taskPlanFromReq.setPercentComplete(BigDecimal.ZERO);
             if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
-                Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
-                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+                Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
+                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDateWithTime(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
             }
-        }
-
-        if ("T".equals(priorTaskPlan.getTaskComplete()) && "F".equals(taskPlanFromReq.getTaskComplete())) {
-//            taskPlanFromReq.setDateActionDue(nextDateInRange.calculateNextDate(priorTaskPlan.getDateCompleted(), (int)taskPlanFromReq.getDaysRequired(), taskPlanFromReq.getBusinessUnit()));
-            if (rskType.getEscNotifyWp() != null) { //NOPMD
-                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
-            }
-//            taskPlanFromReq.setScheduledStartDate(dateToday);
         }
     }
 
@@ -1579,5 +1571,21 @@ public class RiskManagementService extends BaseDAO {
         riskManagementDAO.saveOrUpdate(rskPotAreaOfImpact);
         response.setRskPotAreaOfImpact(riskManagementDAO.getPotentialAreasOfImpact(rskPotAreaOfImpact.getPotAreaOfImpactName(), businessUnitList));
         return response;
+    }
+
+    public RskApprovalsListResponseDTO saveApprovalList(RskApprovalListSaveRequestDTO request) {
+        RskApprovalsListResponseDTO response = new RskApprovalsListResponseDTO();
+        riskManagementDAO.saveOrUpdateObjects(request.getRskApprList());
+        response.setRskApprList(riskManagementDAO.getRskApprovalsList(request.getRsksn(), request.getBusinessUnit()));
+        return response;
+    }
+
+    public RskRecord prepareRskRecordForSaving(RskRecord rskRecord, String loginId, Date currentDate) {
+        if(rskRecord != null) {
+            rskRecord.setWhoModified(loginId);
+            rskRecord.setDateModified(currentDate);
+            rskRecord.setRevision(rskRecord.getRevision() + 1);
+        }
+        return rskRecord;
     }
 }

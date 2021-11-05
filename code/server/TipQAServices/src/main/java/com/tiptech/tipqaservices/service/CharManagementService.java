@@ -1,4 +1,4 @@
-// LINT_TAG 3587E929258C464F9B0336189D1E6A091DF14C244B7C979EFBE23A107C0F2C35
+// LINT_TAG D9F89F7656C52B884CF19955BB962910E4C963222BD6547714899100BD64DDB3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -246,7 +246,7 @@ public class CharManagementService {
                     }
                     riCriteria = riCriteriaDAO.getRiSpecificCrit(critCode.asText(),record.getPartNumber(), record.getSupplier(),
                             partRevision, record.getCustomerNumber(), record.getSiteCode(), record.getManufacturer(),
-                            record.getPoNumber(), record.getPoLine(), record.getBusinessUnit());
+                            record.getPoNumber(), record.getPoLine(), record.getBusinessUnit(), null);
                     if(!isNull(riCriteria)){
                         response.setMessage("CRITERIA_RECROD_ALREADY_EXIST_FOR_BUBBLE");
                         response.setFailedBubbleNo(bubble.getBubbleNo());
@@ -442,7 +442,7 @@ public class CharManagementService {
         if(isNullorEmpty(critRequest.getCustomer())){
             critRequest.setCustomer(dfltKeyValue);
         }
-        GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCrit(critRequest, true);
+        GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCrit(critRequest, true, null);
         if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
             return false;
         }

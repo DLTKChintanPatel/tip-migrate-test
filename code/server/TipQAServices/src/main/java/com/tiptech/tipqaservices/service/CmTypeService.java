@@ -1,15 +1,15 @@
-// LINT_TAG 430152AFB4D63FD544663D6BA433A312D28A6B1CE6F032E6699689E9CF66C374
+// LINT_TAG 6A907EB14747DF1BD1E5633BE43ABF8B9D8A0E631277B7FD47379AD631AD4B8C
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
+import com.tiptech.tipqadatamodel.dao.CmProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CmApprovals;
+import com.tiptech.tipqadatamodel.domain.CmProcessReport;
 import com.tiptech.tipqadatamodel.domain.CmTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.CmType;
 import com.tiptech.tipqadatamodel.domain.CmTypeCaTypeRel;
@@ -41,6 +41,7 @@ import com.tiptech.tipqaservices.dto.CmTypeSaveOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTypesForReportResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -55,6 +56,7 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -92,7 +94,7 @@ public class CmTypeService {
     private CaTypeDAO caTypeDAO;
     
     @Autowired
-    private ApqProcessReportDAO apqProcessReportDAO;  // Need to change this to CmProcessReportDAO
+    private CmProcessReportDAO cmProcessReportDAO;
     
     @Autowired
     private MemoService memoService;
@@ -322,9 +324,8 @@ public class CmTypeService {
             response.setMessage("CM_TYPE_PROCESS_REPORT_REL_NOT_FOUND");
             return response;
         }
-        // Need to change this to cmType
-        ApqProcessReport apqProcessReport = apqProcessReportDAO.getApqProcessReportRecordData(cmTypeRptTypeRel.getCmRptType(), businessUnitList);
-        if (isNull(apqProcessReport)) {
+        CmProcessReport cmProcessReport = cmProcessReportDAO.getCmProcessReportRecordData(cmTypeRptTypeRel.getCmRptType(), businessUnitList);
+        if (isNull(cmProcessReport)) {
             response.setMessage("PLEASE_ENTER_VALID_PROCESS_REPORT");
             return response;
         }
@@ -425,5 +426,23 @@ public class CmTypeService {
         return response;
     }
 
+    public CmTypesForReportResponseDTO getCmTypesForReport(BaseRequestDTO request) {
+        CmTypesForReportResponseDTO response = new CmTypesForReportResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+
+        List<CmType> activeCmTypeRecords = cmTypeDAO.getCmTypeList(businessUnitList);
+        List<String> activeCmTypes = activeCmTypeRecords.stream()
+                .map(CmType::getType)
+                .distinct()
+                .sorted()
+                .collect(Collectors.toList());
+
+        response.setActiveCmTypes(activeCmTypes);
+
+        List<String> allCmTypes = cmTypeDAO.getAllCmTypeHist(businessUnitList);
+        response.setAllCmTypes(allCmTypes);
+
+        return response;
+    }
 
 }

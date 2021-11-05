@@ -1,4 +1,4 @@
-// LINT_TAG 6896F29D4F52A54CB3CFAA8B85813CBB95056D913A23CF5A9C6E3004CE725E2D
+// LINT_TAG D05FCD124B756A4E9875BAAF313426BA4A2D7047ED5871B445AB583D9ED56CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -511,9 +511,18 @@ public class ApprovalGroupService {
             PropertyHelper.copyProperties(req, group);
             isNew = true;
         } else {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setMessage("Duplicate Approval Group Already Exists.");
-            return response;
+            if(req.getBeingUpdatedFromAgent()) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("Duplicate Approval Group Already Exists.");
+                return response;
+            }
+            group.setGroupName(req.getGroupName());
+            if(req.getForceLoginidUse() != null) {
+                group.setForceLoginidUse(req.getForceLoginidUse());
+            }
+            if(req.getSendReminderEmail() != null) {
+                group.setSendReminderEmail(req.getSendReminderEmail());
+            }
         }
         if(req.getRStatus() == null || isNew) {
             group.setRStatus("A");
