@@ -1,4 +1,4 @@
-// LINT_TAG 43642B5B57FC57E9A67459BA74B5A28A68A9BADD4FD731E95F1DE0E17D39BA67
+// LINT_TAG 916A1DD07B4EA1104FFF3B4744EC4602A275C1252B600A7006187606486CB7FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,6 +98,7 @@ public final class QueryProcess {
         tempInfo.put("APQ", "Adv. Product Quality");
         tempInfo.put("FME", "Failure Mode & Effects");
         tempInfo.put("CM", "Change Management");
+        tempInfo.put("RSK", "Risk Management");
         queryTypes = Collections.unmodifiableMap(tempInfo);
     }
     

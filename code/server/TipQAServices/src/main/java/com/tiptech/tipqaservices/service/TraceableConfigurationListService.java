@@ -1,4 +1,4 @@
-// LINT_TAG F1B0AF0A87ABA13B032A83D4EE0523EC5493FD813CDBB0F093849E32528DC233
+// LINT_TAG F195B70172570290364EDA7AAD39DF81B8B22B52F38E14497E40DDD8D99EB75C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -50,7 +50,7 @@ import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
-import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryExtraDTO;
+import com.tiptech.tipqadatamodel.dto.SnLogEventSummaryExtraDTO;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
@@ -935,7 +935,7 @@ public class TraceableConfigurationListService {
     }
 
     public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
-        TcCreateResponseDTO responseDTO = traceableConfigurationListDAO.createTraceableConfiguration(requestDTO);
+        TcCreateResponseDTO responseDTO = traceableConfigurationListDAO.createTraceableConfiguration(requestDTO, false);
         return responseDTO;
     }
 

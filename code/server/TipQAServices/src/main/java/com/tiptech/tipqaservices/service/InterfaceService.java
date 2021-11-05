@@ -1,4 +1,4 @@
-// LINT_TAG C223CDAD6428D512CC69033BA16E62686A845F8D1132835E41961D3F241C9D6E
+// LINT_TAG 782604C9F0FFEB32A0F89863292CD30169A147408A476E47B6E8F13596628556
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,7 +41,7 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
-import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.StgSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.InterfaceOptions;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -832,7 +832,7 @@ public class InterfaceService {
                 classes.add(columnsSet2);
                 break;
             case "SNAssign":
-                columnsSet1 = getAgentMaintenanceGridColumns(IntSnTransTmp.class, "intSnTransStamp");
+                columnsSet1 = getAgentMaintenanceGridColumns(StgSnTransTmp.class, "stgSnTransStamp");
                 classes.add(columnsSet1);
                 break;
             case "Vendor":
@@ -1193,7 +1193,7 @@ public class InterfaceService {
                     }
                 };
                 break;
-            case "intSnTransStamp":
+            case "stgSnTransStamp":
                 ignoredColumns = new ArrayList() {
                     {
                         add("hostMrpType");
@@ -1669,7 +1669,7 @@ public class InterfaceService {
         nonEditableColumns.add("hostMrpType");
         nonEditableColumns.add("hostTransDate");
         nonEditableColumns.add("id");
-        nonEditableColumns.add("intSnTransTmpPk");
+        nonEditableColumns.add("stgSnTransTmpPk");
         nonEditableColumns.add("itemMasterId");
         nonEditableColumns.add("locatorId");
         nonEditableColumns.add("moduleCode");
@@ -2024,13 +2024,13 @@ public class InterfaceService {
                     }
                     break;
                 case "SNAssign":
-                    List<IntSnTransTmp> snTransStampData;
-                    AgentMaintenanceGridDataQueryDTO<IntSnTransTmp> snAssignGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(IntSnTransTmp.class, request, true);
+                    List<StgSnTransTmp> snTransStampData;
+                    AgentMaintenanceGridDataQueryDTO<StgSnTransTmp> snAssignGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgSnTransTmp.class, request, true);
                     snTransStampData = interfaceDAO.getStgGridDataByBuAndHostMrpType(snAssignGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
                         response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(snAssignGridDataQueryDTO));
                     }
-                    gridResults.setIntSnTransStampData(snTransStampData);
+                    gridResults.setStgSnTransStampData(snTransStampData);
                     break;
                 case "Vendor":
                     List<StgVendor> stgVendorData;
@@ -2434,7 +2434,7 @@ public class InterfaceService {
                     objects.addAll(req.getSavedOrUpdatedObj().getStgVendorSitesData());
                     break;
                 case "SNAssign":
-                    objects.addAll(req.getSavedOrUpdatedObj().getIntSnTransStampData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgSnTransStampData());
                     break;
                 case "WorkCenter":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgWorkCenterData());

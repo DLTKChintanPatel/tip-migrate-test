@@ -11343,3 +11343,12 @@ RECORDING_OF_THIS_ASSET_IN_SFE_WILL_SET_ALLOCATED_MATERIAL_TO_BE_CURED_UPON_OP_C
 RECORDING_OF_THIS_ASSET_IN_SFE_INITS_MECHANICAL_HANDLING_LIFE_EXPIRATION = Recording of this Asset in SFE Initiates Mechanical Handling Life Expiration
 MATERIAL_HANDLING_LIFE_EXPIRATION_DATE = Material Handling Life Expiration Date
 REMAINING_HANDLING_LIFE_MINUTES_AT_CURE = Remaining Handling Life Minutes at Cure
+RISK_EVALUATION_INDICATOR_WARNING = Please set a numeric value from 1 to 10 for each "Risk Evaluation Indicator"
+ENTER_VALID_DATE_RANGE_FOR_EVALUATION_PERIOD = Enter valid date range for Evaluation Period
+EVALUATION_PERIOD = Evaluation Period
+MEAN_TIME_BETWEEN_FAILURE_MTBF_REPORTING = Mean Time Between Failure MTBF Reporting
+BY_EVENT_TYPE = By Event Type
+BY_SEGMENT_NAME = By Segment Name
+BY_DEFECT_CODE = By Defect Code
+BY_SERIAL_NUMBER = By Serial Number
+ENTER_A_VALID_PART_NUMBER_WITH_AVAILABLE_FOR_MTBF_REPORTING_SET = Enter a valid Part Number with Available for MTBF Reporting set.
