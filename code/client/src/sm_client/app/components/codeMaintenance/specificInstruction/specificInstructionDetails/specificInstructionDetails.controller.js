@@ -1,4 +1,4 @@
-// LINT_TAG 82BA334EACB8610B502A244AE253412B5345311C26FAB5151F9A090FBEDB7C1C
+// LINT_TAG BD142FC7997CFCDB0CB7E7CB59064F592D63CE6BC08F9C3E924AD78C175D4EBB
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -300,6 +300,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
             this.domain.isDataModified = true;
             this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
+            this.visibleAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit;
             if (!this.isInMfgPlanSpecificInstruction()) {
                 // if adding to plan save instruction right away
                 this.saveData();
@@ -366,7 +367,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.originalSpecificInstruction = angular.copy( this.specificInstructionRecord );
         this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
         this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
+        this.visibleAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit;
         this.specificInstructionAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrp;
+        this.specificInstructionAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit;
         this.originalRStatus = !this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) ? this.domain.currentSelectedSpecificInstructionRecord.RStatus : 'A';
         this.checkForEditable();
         this.loadSpecificInstrucion();
@@ -529,7 +532,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.specificInstructionAuditTrailSelectedRecord = e.data;
                 this.currentRecordIndex = this.currentSpecificInstructionAuditTrailGridResults.indexOf( e.data );
                 this.auditTrailVisibleAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrpViewable;
+                this.auditTrailVisibleAttachmentSettings.businessUnit = this.specificInstructionAuditTrailSelectedRecord.businessUnit;
                 this.specificInstructionAuditTrailAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrp;
+                this.specificInstructionAuditTrailAttachmentSettings.businessUnit = this.specificInstructionAuditTrailSelectedRecord.businessUnit;
                 this.loadSpecificInstrucionForAuditTrail();
             }
         };
@@ -626,7 +631,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 "moduleType":   "SN",
                 "rStatus":      "A",
                 "mtsn":         this.specificInstructionAuditTrailSelectedRecord.specInstMtsn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.specificInstructionAuditTrailSelectedRecord.businessUnit
             };
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
                 this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )
@@ -730,7 +735,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 "moduleType":   "SN",
                 "rStatus":      "A",
                 "mtsn":         this.specificInstructionRecord.specInstMtsn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.specificInstructionRecord.businessUnit
             };
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
                 this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )

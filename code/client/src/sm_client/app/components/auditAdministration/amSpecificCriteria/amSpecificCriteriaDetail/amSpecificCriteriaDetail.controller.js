@@ -1,4 +1,4 @@
-// LINT_TAG 61BC34B31013EDBCBC333992E71EAD928EC5E08C91F5F143E3A46787EC827F9B
+// LINT_TAG 7F777C4D960FF2987E5469363A94A52BAE163AA2B3764F5776E0C9D0E807C3C6
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -129,7 +129,9 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             this.critRecord.minScore = this.convertToDecimalPlaces( this.critRecord.minScore );
             this.critRecord.maxScore = this.convertToDecimalPlaces( this.critRecord.maxScore );
             this.dmTemplateAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
+            this.dmTemplateAttachmentSettings.businessUnit = this.critRecord.businessUnit;
             this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
+            this.instructionAttachSettings.businessUnit = this.critRecord.businessUnit;
             this.skillLevelChanged();
             this.updateHeaderInfo( this.critRecord );
             this.loadInstructionMemoText();
@@ -310,7 +312,9 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         this.critRecord.critDate = null;
         this.critDate = null;
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
+        this.dmTemplateAttachmentSettings.businessUnit = this.userData.businessUnit;
         this.instructionAttachSettings.attachmentGrp = 0;
+        this.instructionAttachSettings.businessUnit = this.userData.businessUnit;
         this.emptyDescriptionFields();
         this.updateHeaderInfo( this.critRecord );
         this.updateButtons();
@@ -411,6 +415,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             "businessUnit": rowData.businessUnit
         };
         this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
+        this.auditTextAttachSettings.businessUnit = rowData.businessUnit;
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
             return this.dataService.getMemoText( memoTextReqDto )
                 .then( data => {

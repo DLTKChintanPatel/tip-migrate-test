@@ -1,4 +1,4 @@
-// LINT_TAG 47D66B2AD3845FD8845D6F131BD4C9292A3328D4A587B6AFB691629D9535F13
+// LINT_TAG F6FA0562C306CE430DDE888EC2F12542BC87D566C464A837E291BEA604C9231C
 
 'use strict';
 import $log from 'hlog';
@@ -77,6 +77,7 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
         if (this.domain.currentSelectedRecord) {
             this.coursePurposeAttachmentSettings.attachmentGrp = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.attachmentGrp : 0;
             this.coursePurposeAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly  || this.domain.currentSelectedRecord.rstatus == 'I' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+            this.coursePurposeAttachmentSettings.businessUnit = this.domain.currentSelectedRecord.businessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
             // crit instruction
             let memoTextReqDto = {
                 "moduleType":   "TM",

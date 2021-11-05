@@ -186,6 +186,17 @@
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
+                        <div class="row" ng-if="vm.userData.licenseInfo.fleetManagement">
+                            <div class="col-sm-6">
+                                <label style="float:right">{{vm.vari[0].INTERVAL_WARNING_TEMPLATE}}</label>
+                            </div>
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.intervalWarningTemplate" ng-disabled="!vm.domain.setScreenAccess()"/>
+                                <span ng-click="vm.openIntervalWarningTemplateFind()" ng-if="vm.domain.setScreenAccess()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
                     </fieldset>
                 </div>
                 <div class="col-md-4 col-sm-6 col-xs-6 ">

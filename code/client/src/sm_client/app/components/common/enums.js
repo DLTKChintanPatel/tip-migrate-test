@@ -1,4 +1,4 @@
-// LINT_TAG D094A495E9170FCBE221B721700E0FC732A3209E05B390211471F47EF9632A75
+// LINT_TAG F7DA3AFF4FF3E78784F7E12849428392388BDF37F7092A7DC36BCAA0AB7C9271
 'use strict';
 
 class Enums {
@@ -1942,15 +1942,19 @@ class Enums {
         this.DEFUALT_FROM_EMAIL = "donotreply@tipqa.com";
 
         this.CONDITIONAL_FORMAT_OPERATION_GROUPS = {
-            "text":    'text',
-            "tcmDate": 'tcmDate',
-            "numeric": 'numeric'
+            "text":          'text',
+            "tcmDate":       'tcmDate',
+            "numeric":       'numeric',
+            "fmSegmentType": 'fmSegmentType',
+            "eventType":     'eventType',
+            "controlType":   'controlType'
         };
 
         this.CONDITIONAL_FORMAT_MODULE_NAMES = {
             "TCM_INVENTORY_MASTER": "TCM_INVENTORY_MASTER",
             "TCM_VIEW_TRANSACTION": "TCM_VIEW_TRANSACTION",
-            "TCM_VIEW_ALLOCATION":  "TCM_VIEW_ALLOCATION"
+            "TCM_VIEW_ALLOCATION":  "TCM_VIEW_ALLOCATION",
+            "FLEET_MANAGEMENT":     "FM"
         };
 
         this.CONDITIONAL_FORMAT = {
@@ -1998,6 +2002,56 @@ class Enums {
                 "coolerExpirationDate": {
                     "operation":   'tcmDate',
                     "columnValue": 'coolerExpirationDate'
+                }
+            },
+            "FLEET_MANAGEMENT": {
+                // "controlType": {
+                //     "operation":   'controlType',
+                //     "columnValue": 'controlType'
+                // },
+                // "eventType": {
+                //     "operation":   'eventType',
+                //     "columnValue": 'eventType'
+                // },
+                "segmentName": {
+                    "operation":   'text',
+                    "columnValue": 'segmentName'
+                },
+                "segmentType": {
+                    "operation":   'fmSegmentType',
+                    "columnValue": 'segmentType'
+                },
+                "intervalHours": {
+                    "operation":   'numeric',
+                    "columnValue": 'hoursInterval'
+                },
+                "intervalHoursWarn": {
+                    "operation":   'numeric',
+                    "columnValue": 'hoursWarnAt'
+                },
+                "intervalHoursLifeLimit": {
+                    "operation":   'numeric',
+                    "columnValue": 'hoursLifeLimit'
+                },
+                "intervalHoursLifeLimitWarn": {
+                    "operation":   'numeric',
+                    "columnValue": 'hourslifeLimitWarnAt'
+                },
+                "intervalUse": {
+                    "operation":   'numeric',
+                    "columnValue": 'useInterval'
+                },
+                "intervalUseWarn": {
+                    "operation":   'numeric',
+                    "columnValue": 'useWarnAt'
+                },
+                "intervalUseLifeLimit": {
+                    "operation":   'numeric',
+                    "columnValue": 'useLifeLimit'
+                },
+                "intervalUseLifeLimitWarn": {
+                    "operation":   'numeric',
+                    "columnValue": 'uselifeLimitWarnAt'
                 }
             }
         };

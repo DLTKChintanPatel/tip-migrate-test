@@ -1,4 +1,4 @@
-// LINT_TAG 9AD035D3F4C36B8A85A3B93785F508F54CEE6F4950FC585034B46677DCE4B438
+// LINT_TAG 68E8F77AAF35421B796600E281ACCDCA9D26D2C6EAD4DE5977E3F45FB690540D
 
 'use strict';
 import $log from 'hlog';
@@ -235,7 +235,8 @@ class TmCourseTemplateController extends ComponentController {
             "rstatus":             "A",
             "surveyReq":           "F",
             "testingReq":          "F",
-            "refresherCourseOnly": "F"
+            "refresherCourseOnly": "F",
+            "businessUnit":        this.userData.businessUnit
         };
         this.domain.newRecord = true;
         this.domain.recordEdited = true;

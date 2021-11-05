@@ -1,4 +1,4 @@
-// LINT_TAG 8D7812F8F9303DAA39264B316FE77525AD88149AB3783F2AA0C7EDB302C8B36A
+// LINT_TAG D8E15B2C8189B67DBC192A1079D74BBA57754BE5AFFE453C995F14E780274D05
 'use strict';
 import $log from 'hlog';
 import StandardDispositionController from '../standardDisposition.controller';
@@ -88,7 +88,9 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
                 "attachmentGrpTemplate": 0,
             };
             self.standardDispositionAttachSettings.attachmentGrp = 0;
+            self.standardDispositionAttachSettings.businessUnit = self.userData.businessUnit;
             self.dispositionDmAttachSettings.attachmentGrp = 0;
+            self.dispositionDmAttachSettings.businessUnit = self.userData.businessUnit;
             self.memoTextEdited = false;
             self.memoText = "";
             // self.resetAttach();
@@ -141,14 +143,16 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
     recordChange() {
         this.record = angular.copy(this.domain.currentSelectedRecord);
         this.standardDispositionAttachSettings.attachmentGrp = this.record.attachmentGrp;
+        this.standardDispositionAttachSettings.businessUnit = this.record.businessUnit;
         this.dispositionDmAttachSettings.attachmentGrp = this.record.attachmentGrpTemplate;
+        this.dispositionDmAttachSettings.businessUnit = this.record.businessUnit;
         this.memoTextEdited = false;
         if (this.record.standDispMtsn && this.record.standDispMtsn > 0) {
             let params = {
                 "rStatus":      "A",
                 "mtsn":         this.record.standDispMtsn,
                 "moduleType":   "NC",
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.record.businessUnit
             };
             this.dataService.getMemo( params )
                 .then( data => {

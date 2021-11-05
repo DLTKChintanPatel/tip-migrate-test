@@ -1,4 +1,4 @@
-// LINT_TAG AFDD7B86EDB312933F011D279B0791E8821A4ABD6150EBCB69FE33E1274776AA
+// LINT_TAG 2257E3DB52C1F80F3291E511028CDC7625125C84B9A24695783775A21BEC5FE6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -82,6 +82,12 @@ class PartNumberFindFormController {
         } else {
             this.disableIntervalControlledItem = false;
         }
+        if (params && params.forceAvailableForMtbf != null && params.forceAvailableForMtbf != undefined) {
+            this.findForm.availableForMtbf = params.forceAvailableForMtbf;
+            this.disableAvailableForMtbf = true;
+        } else {
+            this.disableAvailableForMtbf = false;
+        }
     }
 
     isNullOrEmpty ( field ) {
@@ -108,6 +114,7 @@ class PartNumberFindFormController {
             "riPlanningRequired":     this.findForm.riPlanningRequired == true ? 'T' : ( this.findForm.riPlanningRequired == false ? 'F' : this.findForm.riPlanningRequired ),
             "traceBySerialNumber":    this.findForm.intervalControlledItem == true ? 'T' : (this.findForm.intervalControlledItem == false ? 'F' : this.findForm.intervalControlledItem),
             "intervalControlledItem": this.findForm.intervalControlledItem == true ? 'T' : (this.findForm.intervalControlledItem == false ? 'F' : this.findForm.intervalControlledItem),
+            "availableForMtbf":       this.findForm.availableForMtbf == true ? 'T' : (this.findForm.availableForMtbf == false ? 'F' : this.findForm.availableForMtbf),
             "itemType":               this.findForm.itemType,
             "businessUnit":           this.userData.businessUnit
         };
