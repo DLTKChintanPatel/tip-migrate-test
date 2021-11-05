@@ -1,4 +1,4 @@
-// LINT_TAG 88C6CE5C4EE91E35266688F7423EC8116F5341F0A06EF2F39B73937F15412241
+// LINT_TAG FFEF9394933613E8FCF08FEB3EFD254A881D76AD32EB92F5E173B25463149B8D
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -767,6 +767,14 @@ class RskTaskPlanController extends RiskManagementController {
             },
             {
                 "fieldName": "likelihood",
+                "msgKey":    "ENTER_LIKELIHOOD_VALUE"
+            },
+            {
+                "fieldName": "reEvalSeverity",
+                "msgKey":    "ENTER_SEVERITY_VALUE"
+            },
+            {
+                "fieldName": "reEvalLikelihood",
                 "msgKey":    "ENTER_LIKELIHOOD_VALUE"
             }
         ];
