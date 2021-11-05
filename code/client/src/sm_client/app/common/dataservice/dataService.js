@@ -1,4 +1,4 @@
-// LINT_TAG 82EB445CFCC52902A12133D5542614589D6BE7F5E0C97A5CB2E413DF8478D8DD
+// LINT_TAG 264D727ECC416680AA650F87DBD6753FF8B3407693EEE6BE67D8997D55E1FB32
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7197,6 +7197,10 @@ class DataService {
 
     saveAndUpdareGtStdUsed(params) {
         return this.doPut('gt/saveAndUpdareGtStdUsed', params);
+    }
+
+    saveUpdateDeleteGtRoomLocationRel(params) {
+        return this.doPut('gt/saveUpdateDeleteGtRoomLocationRel', params);
     }
 
     saveUpdateGtProcess(params) {
