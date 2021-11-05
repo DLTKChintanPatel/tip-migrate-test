@@ -11346,3 +11346,4 @@ BY_DEFECT_CODE = By Defect Code
 BY_SERIAL_NUMBER = By Serial Number
 ENTER_A_VALID_PART_NUMBER_WITH_AVAILABLE_FOR_MTBF_REPORTING_SET = Enter a valid Part Number with Available for MTBF Reporting set.
 CHARACTERISTIC_VIEWER=Characteristic Viewer
+DIMENSION_X_OF_Y=Dimension %1% of %2%
