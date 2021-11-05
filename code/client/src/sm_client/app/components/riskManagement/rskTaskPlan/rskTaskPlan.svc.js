@@ -1,4 +1,4 @@
-// LINT_TAG F92012DD0D9E79451022D149947F3F0E350ADDC053BAEE7DD968347A7E8B2EBF
+// LINT_TAG 12D542C7277AFC35ABFA4431C00EA363E8A8201B477991847BBDC195868BDC7D
 'use strict';
 
 class RskTaskPlanService {
@@ -169,7 +169,7 @@ class RskTaskPlanService {
                             "value":          options.data.owner,
                             "maxLength":      8,
                             "onValueChanged": (e) => {
-                                options.setValue(e.value);
+                                self.validateAndSetLoginIdData(e.value, options.rowIndex, cellElement, 'owner', self);
                             }
                         });
                     if (!self.isScreenReadOnly()) {
@@ -240,7 +240,7 @@ class RskTaskPlanService {
                                     "value":          options.data.assignTo,
                                     "maxLength":      8,
                                     "onValueChanged": (e) => {
-                                        options.setValue(e.value);
+                                        self.validateAndSetLoginIdData(e.value, options.rowIndex, cellElement, 'assignTo', self);
                                     }
                                 });
                             if (!self.isScreenReadOnly()) {
