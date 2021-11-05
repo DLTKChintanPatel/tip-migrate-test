@@ -49,30 +49,51 @@
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
 				<reportElement positionType="Float" x="0" y="0" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="0" y="20" width="555" height="20" uuid="7147d4d9-b7aa-493d-9db1-5d330da8c290"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{addressLine1}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="0" y="130" width="555" height="20" uuid="c75ab136-c525-4398-80a1-54bbaaf88b43"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{subjectLine}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="0" y="150" width="555" height="20" uuid="2b4d7c76-ca31-4fa1-8447-8b1be29720c2"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{salutation}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="0" y="110" width="555" height="20" uuid="7de296e2-380c-4955-8a2b-a6e433e9c2fe"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{attention}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="0" y="40" width="555" height="20" uuid="307b3710-cc32-473f-89b7-c79b140bbb58"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{addressLine2}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="0" y="60" width="555" height="20" uuid="33bd7438-d48b-41de-9ffa-c90109325ed3"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{addressLine3}]]></textFieldExpression>
 			</textField>
 			<subreport>
@@ -163,6 +184,9 @@
 				<reportElement positionType="Float" x="0" y="0" width="555" height="15" uuid="d56ee957-6c2d-4d81-8af4-b18460affe06">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{compClose} != null && !$P{compClose}.equals("") ? $P{compClose} + "," : ""]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
@@ -170,12 +194,18 @@
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{author}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="30" width="555" height="15" uuid="ca8711de-921b-4aeb-9de0-e262b02ec7d7">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{authTitle}]]></textFieldExpression>
 			</textField>
 		</band>
