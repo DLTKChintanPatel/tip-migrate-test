@@ -11316,3 +11316,5 @@ SEGMENT_LIFE_LIMIT_USE = Segment Life Limit Use
 SEGMENT_TOTAL_USE = Segment Total Use
 SYSDATE = Sysdate
 CURRENT_USER = Current User
+ASSET_NUMBER_TO_STOCK_ROOM_LOCATION_RELATION = Use Asset Number to Stock Room Location Relation
+PLEASE_ENABLE_ASSET_TO_STOCK_ROOM_LOCATION_BEFORE_CONTINUING = Please Enable Asset to Stock Room Location Before Continuing

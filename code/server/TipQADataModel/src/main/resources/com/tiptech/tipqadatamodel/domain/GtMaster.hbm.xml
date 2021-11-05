@@ -556,6 +556,7 @@
     <property name="hostOrganization" type="string">
     <column name="HOST_ORGANIZATION" length="10"/>
     </property>
+    <one-to-one name="gtMasterExt" cascade="all"/>
   </class>
 
   <database-object>

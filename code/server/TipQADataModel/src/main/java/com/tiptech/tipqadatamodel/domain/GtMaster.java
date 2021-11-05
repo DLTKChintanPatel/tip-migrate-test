@@ -1,4 +1,4 @@
-// LINT_TAG 14EBBEBC2285703632443AA5DBE080469C1DF10997620EA7F20673D8B24E6730
+// LINT_TAG 71081F185123388750F3ADE7D21429CB5DBD4E3409653D6CF1ED9D954DE59D16
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -147,6 +147,9 @@ public class GtMaster  extends DomainBase {
 
     //nonDB
     private List<GtPreventMaintenance> pmList;
+
+    //one to one field
+    private GtMasterExt gtMasterExt;
 
     public GtMaster() {
     }
@@ -1158,6 +1161,14 @@ public class GtMaster  extends DomainBase {
 
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
+    }
+
+    public GtMasterExt getGtMasterExt() {
+        return gtMasterExt;
+    }
+
+    public void setGtMasterExt(GtMasterExt gtMasterExt) {
+        this.gtMasterExt = gtMasterExt;
     }
 }
 

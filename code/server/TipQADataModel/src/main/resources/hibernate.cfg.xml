@@ -988,5 +988,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnLogEventHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnLogEventSummary.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnLogEventSummaryHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtmasterExt.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtAssetToStockRoomRel.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>
