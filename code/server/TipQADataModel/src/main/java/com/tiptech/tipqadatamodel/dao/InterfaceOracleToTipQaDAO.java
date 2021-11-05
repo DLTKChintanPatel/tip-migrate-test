@@ -1,4 +1,4 @@
-// LINT_TAG 40629B6DCF35F3E4F570EAA14693AA10B54385D234BB01AAB09B21F69595E28
+// LINT_TAG B2EBCEC65D12F7C5997F3688543508934908A30D65F66BDE5F566C975F5C2749
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4585,16 +4585,19 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         String tableName = null;
         String viewName = null;
+        String subAgentName = null;
         int salesOrderIndex = 0;
         List<AgentLogDTO> logs = new ArrayList<>();
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent Receiver: SalesOrder: " + isSalesOrder.toString());
         if(isSalesOrder) {
             tableName = "INTERNAL_RECEIVER";
             viewName = "TIPQA_INTERNAL_RECEIVER_V";
+            subAgentName = "Internal Receiver";
         } else {
             tableName = "RECEIVER" ;
             viewName = "TIPQA_RECEIVER_V";
+            subAgentName = "Receiver";
         }
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent " + subAgentName);
         String mainViewName = viewName;
         Date baseDate = dateUtils.getDateForMissingGHostTableDate();
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
@@ -4836,7 +4839,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
         }
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent Receiver");
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent "+ subAgentName);
         return  response;
     }
 
