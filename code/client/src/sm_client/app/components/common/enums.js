@@ -1,4 +1,4 @@
-// LINT_TAG F7DA3AFF4FF3E78784F7E12849428392388BDF37F7092A7DC36BCAA0AB7C9271
+// LINT_TAG 537F075B6E10A76F3641F737882B4F64575D3A1BB275B53AFF1652CF0AF1B6CD
 'use strict';
 
 class Enums {
@@ -2023,35 +2023,35 @@ class Enums {
                 },
                 "intervalHours": {
                     "operation":   'numeric',
-                    "columnValue": 'hoursInterval'
+                    "columnValue": 'intervalHours'
                 },
                 "intervalHoursWarn": {
                     "operation":   'numeric',
-                    "columnValue": 'hoursWarnAt'
+                    "columnValue": 'intervalHoursWarn'
                 },
                 "intervalHoursLifeLimit": {
                     "operation":   'numeric',
-                    "columnValue": 'hoursLifeLimit'
+                    "columnValue": 'intervalHoursLifeLimit'
                 },
                 "intervalHoursLifeLimitWarn": {
                     "operation":   'numeric',
-                    "columnValue": 'hourslifeLimitWarnAt'
+                    "columnValue": 'intervalHoursLifeLimitWarn'
                 },
                 "intervalUse": {
                     "operation":   'numeric',
-                    "columnValue": 'useInterval'
+                    "columnValue": 'intervalUse'
                 },
                 "intervalUseWarn": {
                     "operation":   'numeric',
-                    "columnValue": 'useWarnAt'
+                    "columnValue": 'intervalUseWarn'
                 },
                 "intervalUseLifeLimit": {
                     "operation":   'numeric',
-                    "columnValue": 'useLifeLimit'
+                    "columnValue": 'intervalUseLifeLimit'
                 },
                 "intervalUseLifeLimitWarn": {
                     "operation":   'numeric',
-                    "columnValue": 'uselifeLimitWarnAt'
+                    "columnValue": 'intervalUseLifeLimitWarn'
                 }
             }
         };
