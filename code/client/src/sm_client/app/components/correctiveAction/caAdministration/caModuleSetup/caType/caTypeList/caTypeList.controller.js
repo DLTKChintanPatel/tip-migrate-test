@@ -1,4 +1,4 @@
-// LINT_TAG 284C354344175B53360622ADCB99F8277BFC048485DF11BB9CA3369F9C115CEA
+// LINT_TAG 7023BA8BADDC86EFE3DFBDB4F69DC009655A56F2A996CCD72BBBE040C4FE86EB
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -163,6 +163,7 @@ class CaTypeListController extends CaTypeController {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                     this.domain.currentRecordIndex = this.domain.caTypeGridResults.indexOf(e.data);
+                    this.setScreenStatus();
                     this.changeSelectedRow();
                 }
             }

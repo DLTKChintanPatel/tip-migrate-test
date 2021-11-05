@@ -1,4 +1,4 @@
-// LINT_TAG 7B00348225B52B97FAC6FD377922D84767FDE3AC1B0163A550946E65D59AC73E
+// LINT_TAG 2CA9992BC3B38AEE9750CC5BD684BC1F4E72C9527F10A9B907A59357AEB3FC69
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -167,10 +167,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            this.ipcommoncriteriadomain.createNewDisable = false;
-            if (!this.objectIsEmpty(this.ipcommoncriteriadomain.selectedListRow)) {
-                this.ipcommoncriteriadomain.deleteDisable = false;
-            }
+            // this.ipcommoncriteriadomain.createNewDisable = false;
+            // if (!this.objectIsEmpty(this.ipcommoncriteriadomain.selectedListRow)) {
+            //     this.ipcommoncriteriadomain.deleteDisable = false;
+            // }
             // this.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
@@ -180,6 +180,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 } else {
                     this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( e.data );
                     this.ipcommoncriteriadomain.selectedListRow = this.ipcommoncriteriadomain.currentGridResults[this.ipcommoncriteriadomain.currentCritRecordIndex];
+                    this.setScreenDisables();
                     this.changeSelectedRow();
                 }
             }

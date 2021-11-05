@@ -1,4 +1,4 @@
-// LINT_TAG AFC4366D1C55F0E337261DAB34196863704E0BF820E64C22D5BD8703CE72AB6C
+// LINT_TAG 7471078040D0FB83C99FA7A0EE9F6382EC9F528BBA3C836296D507AE86FEBB7F
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -78,6 +78,11 @@ class mdRoutingController extends masterDataController {
                         angular.element('#generalRoutingWarningModal').modal('show');
                     } else {
                         this.domain.routingData = data.data;
+                        if (this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || (this.domain.routingData && this.domain.routingData.routeCode && this.domain.routingData.routeCode.businessUnit != this.userData.businessUnit)) {
+                            this.domain.screenIsViewOnly = true;
+                        } else {
+                            this.domain.screenIsViewOnly = false;
+                        }
                         // this.setScreenViewOnly(this.domain.routingData.routeCode);
                         if (onClick) {
                             this.navigateToRouteTab();

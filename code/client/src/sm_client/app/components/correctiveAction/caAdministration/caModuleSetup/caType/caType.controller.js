@@ -59,6 +59,13 @@ class CaTypeController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
+        this.setScreenStatus();
+        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+        this.Scope.$broadcast('CA_TYPE_RECORD_CHANGED');
+        this.Scope.$broadcast('CA_TYPE_RECORD_CHANGED_CHILD');
+    }
+
+    setScreenStatus() {
         if (this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             if (!this.domain.showHistory) {
                 this.domain.isScreenReadOnly = false;
@@ -70,9 +77,6 @@ class CaTypeController extends ComponentController {
             this.domain.isScreenReadOnly = true;
             this.domain.savedIsScreenReadOnly = true;
         }
-        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-        this.Scope.$broadcast('CA_TYPE_RECORD_CHANGED');
-        this.Scope.$broadcast('CA_TYPE_RECORD_CHANGED_CHILD');
     }
 
     dataModified() {
@@ -584,7 +588,7 @@ class CaTypeController extends ComponentController {
                         this.domain.saveDataWarningModalActive = true;
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
                             .then(() => this.domain.saveDataWarningModalActive = false);
-                    }
+                }
                 }
                 doLogout = false; }
                 break;
@@ -633,7 +637,7 @@ class CaTypeController extends ComponentController {
 
     isLanguageEdited() {
         return this.domain.localizationService.edited;
-    }
+}
 
     showWarningMessage(msg) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);

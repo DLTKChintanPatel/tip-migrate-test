@@ -1,4 +1,4 @@
-// LINT_TAG BEB5E2AD16B56C60C50953E715390DAE39DA80FF036274BF1396B5B6B1095BB5
+// LINT_TAG 3BEBD4887DEDEE54D9FC8C8387D3384886A185E235D7F200FC7ACD50553FFBD3
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -224,6 +224,7 @@ import consumableInventory from './gageAndTool/consumableInventory/consumableInv
 import viewConsumableTransactions from './gageAndTool/consumableInventory/viewConsumableTransactions/viewConsumableTransactions';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
+import snReports from './snReports/snReports';
 
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
@@ -453,6 +454,7 @@ export default angular.module('app.components', [
     consumableInventory.name,
     viewConsumableTransactions.name,
     consumableTransaction.name,
-    reorderPoint.name
+    reorderPoint.name,
+    snReports.name
 ])
     .controller('ComponentController', ComponentController);
