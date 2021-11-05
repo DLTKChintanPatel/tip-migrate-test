@@ -1,4 +1,4 @@
-// LINT_TAG 86F851972F977594D03D697450A9E526FC4F6F076EF0E575C866C502E47E8961
+// LINT_TAG C773040DACC69ECAC0B1ADF1961473EB2D4799A28C291887B5F51AB92D677CFA
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -429,7 +429,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.levelElementArrayList = [];
         let deferred = this.$q.defer();
         let params = {
-            "appliesToModule":     "RI"
+            "appliesToModule": "RI"
         };
         this.riSpecificCriteriaDetailService.getDescriptionListsData(params).then( data =>{
             if ( data.message ) {
@@ -921,9 +921,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
-        this.dmTemplateAttachmentSettings.businessUnit = this.critRecord.businessUnit;
-        this.instructionAttachSettings.businessUnit = this.critRecord.businessUnit;
-        this.visibleAttachmentSettings.businessUnit = this.critRecord.businessUnit;
+        this.dmTemplateAttachmentSettings.businessUnit = this.userData.businessUnit;
+        this.instructionAttachSettings.businessUnit = this.userData.businessUnit;
+        this.visibleAttachmentSettings.businessUnit = this.userData.businessUnit;
         this.isToolNumberDisable = true;
         this.oldMethod = this.rispecificcriteriadomain.riSetup.sampMthdDflt ? this.rispecificcriteriadomain.riSetup.sampMthdDflt : "";
         this.oldClassification = null;

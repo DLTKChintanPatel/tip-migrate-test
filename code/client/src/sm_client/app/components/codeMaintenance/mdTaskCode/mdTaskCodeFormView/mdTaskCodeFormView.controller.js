@@ -1,4 +1,4 @@
-// LINT_TAG 4E5886D029576E4B2331DF1312B378894B59BC91E2EDA9FB1774E0D6880C13E6
+// LINT_TAG 289D88C3E85CEE48D217C554BC9ADB0550B2AADC19A664576F3A0158C4509E11
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -47,11 +47,10 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  true,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
+            "businessUnit":        this.record.businessUnit,
+            "attachmentGrp":       this.record.attachGrpTaskPlan,
             "viewingDoc":          false
         };
-        this.mdTaskCodeAttachSettings.attachmentGrp = this.record.attachGrpTaskPlan;
         this.setupAttachBars(this.mdTaskCodeAttachSettings);
         this.domain.allAttachmentBarSettings = [ this.mdTaskCodeAttachSettings ];
     }
@@ -185,7 +184,7 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
                 "rStatus":      "A",
                 "mtsn":         this.record.taskPlanMtsn,
                 "moduleType":   "G",
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.record.businessUnit
             };
             this.dataService.getMemo(params)
                 .then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 898C63A894FB2A4CF2D2CA3FE3227460D218FE96B9B516AFDD19D553B71B2AB7
+// LINT_TAG 1DC04AF2BE26221FB608CD14681604007F3076A78DAE8C9CACB16829F93E232E
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -75,6 +75,7 @@ class TmSkillLevelDetailController extends TmSkillLevelController {
     loadCommentData () {
         if (this.domain && this.domain.selectedListRow) {
             this.commentAttachmentSetting.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
+            this.commentAttachmentSetting.businessUnit = this.domain.selectedListRow.businessUnit;
             if (this.domain.selectedListRow.isCommentTextRevised != "T" && this.domain.saveDataDisable) {
                 if (this.domain.selectedListRow && this.domain.selectedListRow.skillLevelMtsn > 0) {
                     let memoRequestDto = {

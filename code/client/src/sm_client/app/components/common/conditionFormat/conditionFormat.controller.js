@@ -1,4 +1,4 @@
-// LINT_TAG 90D10ADAE2775E729BEB91FC1FFA67800C321A0637A2C8BEA91614A17C658796
+// LINT_TAG 9630913DFE8006FADFEB61A3CAB9C1AEE4D2A05E3F0E29DD2546DCBCCBF85D86
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1390,6 +1390,54 @@ function doesTcmDateCriteriaMatch(crit, value) {
     return false;
 }
 
+function doesFmSegmentTypeMatch(crit, value) {
+    let arr = crit.criteriaValue;
+    if (value && arr) {
+        let contained = arr.findIndex(val => value == val) >= 0;
+        switch (crit.operationValue) {
+            case "INLIST8":
+                return contained;
+            case "NOTINLIST8":
+                return !contained;
+            default:
+                break;
+        }
+    }
+    return false;
+}
+
+function doesEventTypeMatch(crit, value) {
+    let arr = crit.criteriaValue;
+    if (value && arr) {
+        let contained = arr.findIndex(val => value == val) >= 0;
+        switch (crit.operationValue) {
+            case "INLIST9":
+                return contained;
+            case "NOTINLIST9":
+                return !contained;
+            default:
+                break;
+        }
+    }
+    return false;
+}
+
+function doesControlTypeMatch(crit, value) {
+    let arr = crit.criteriaValue;
+    if (value && arr) {
+        let contained = arr.findIndex(val => value == val) >= 0;
+        switch (crit.operationValue) {
+            case "INLIST10":
+                return contained;
+            case "NOTINLIST10":
+                return !contained;
+            default:
+                break;
+        }
+    }
+    return false;
+}
+
 function doesNumericCriteriaMatch(crit, value) {
     let arr = crit.criteriaValue;
     if (value && crit.criteriaValue) {
@@ -1441,6 +1489,12 @@ export function doesCriteriaMatch(crit, value, operationGroup) {
                 return doesTcmDateCriteriaMatch(crit, value);
             case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.numeric:
                 return doesNumericCriteriaMatch(crit, value);
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.fmSegmentType:
+                return doesFmSegmentTypeMatch(crit, value);
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.eventType:
+                return doesEventTypeMatch(crit, value);
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.controlType:
+                return doesControlTypeMatch(crit, value);
             default:
                 break;
         }
