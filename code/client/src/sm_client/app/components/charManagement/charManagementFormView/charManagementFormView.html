@@ -3,7 +3,8 @@
         <div class="col-sm-12 pull-right">
             <div class="row margin-btn-rows">
                 <div class="col-sm-3" style="margin-left: 0px;margin-right: 0px">
-                        <i id="autoScanCircle" class="fa fa-circle" style="font-size:24px;color:red;margin-top: 10px;"></i>
+                        <!-- <i id="autoScanCircle" class="fa fa-circle fa fa-circle-o" style="font-size:24px;color:red;margin-top: 10px;"></i> -->
+                        <div id="autoScanCircle" class="bordered-circle" style="height:24px;width: 24px;background-color: red;"></div>
                        <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.isScreenReadOnly || vm.manualMode" type="button" name="button" ng-click="vm.autoScan()">
                             {{vm.autoScanLabel}}</button>
                         <button id="manualScan" class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.autoScanOngoing" type="button" name="button" ng-click="vm.manualScanToggle()">
@@ -33,7 +34,7 @@
                     <button class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" ng-click="vm.globalTolerances()">
                         {{vm.vari[0].GLOBAL_TOLERANCES}}</button>
                     <button class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" ng-click="vm.default()">
-                        {{vm.vari[0].DEFAULT}}</button>
+                        {{vm.vari[0].SESSION_DEFAULTS}}</button>
                     <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.completeDisabled()" type="button" name="button" ng-click="vm.complete()">
                         {{vm.vari[0].COMPLETE}}</button>
                     <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.domain.recordEdited" type="button" name="button" ng-click="vm.toggleOverlay()">
@@ -48,10 +49,7 @@
         <div class="row text-center">
             <label">{{vm.pageLabel}}</label>
         </div>
-        <div id="tab_identification" class="col-md-12"> 
-            <div class="fixed-footer-button" ng-show="!vm.charDimensionPaneVisible">
-                <canvas id="cornerPan"></canvas>
-            </div>
+        <div id="tab_identification" class="col-md-12" style="border: 2px;"> 
             
             <div style="overflow: hidden;">
                 <ul id="rightClickMenu" class="bubbleRightClickOptions">
@@ -61,7 +59,14 @@
                     <li ng-click="vm.resetCanvasSize()">{{vm.vari[0].RESET_CANVAS_SIZE}}</li>
                 </ul>
             </div>
-            <div class="row" style="overflow: hidden;">
+            <div id="canvasDiv" class="row" style="overflow: hidden; border: 3px solid black; width: 100%;">
+                
+                <div style="position: absolute;">
+                    <div class="fixed-footer-button" ng-show="!vm.charDimensionPaneVisible">
+                        <canvas id="cornerPan"></canvas>
+                    </div>
+                </div>
+
                 <div style="position: absolute; z-index:100; top:200px; right: 5px" ng-show="!vm.charDimensionPaneVisible">
                     <button class="btn btn-default" ng-if="vm.allowNextPage()" ng-click="vm.nextPage()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
                 </div>
@@ -81,16 +86,16 @@
             <div>
                 <canvas id="namePlate" style="visibility: hidden;display:none;"></canvas>
             </div>
-            <tipadminuidrawer ng-show="!vm.charDimensionPaneVisible" elements-array="vm.charManageDrawerView" 
+            <tipadminuidrawer ng-show="!vm.charDimensionPaneVisible" elements-array="vm.charManageDrawerView" on-handle-clicked="vm.headerPanelClicked(showPanel)"
                 sortable-obptions="vm.sortableOptionsHeaderDrawer" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         </div>
         <div id="charDimensionPane" class="char-dimension-pane">
             <div class="row">
-                <label> {{ vm.vari[0].CHARACTERISTIC_DIMENSION_VIEWER }}</label>
+                <label> {{ vm.vari[0].CHARACTERISTIC_VIEWER }}</label>
             </div>
             <div class="row margin-btn-rows">
-                <div id="charBody" style="border-color:black; border-width: 1px;">
-                    <canvas id="charDim" style="height: 200px;width: 350px; margin-left: 25px; margin-right: 25px;background-color: white; "></canvas>
+                <div id="charBody" style="background-color: white; border-color:black; border-width: 1px; overflow-y: auto;height: 200px;">
+                    <!-- <canvas id="charDim" style="height: 0px;width: 0px; background-color: white; "></canvas> -->
                 </div>
             </div>
             <div class="row margin-btn-rows">

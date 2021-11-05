@@ -1,4 +1,4 @@
-// LINT_TAG E88AF29E45A36C908987D0C015CB2244728811BF03991BFA661CF928B59015BF
+// LINT_TAG AB3EC5C5CE50C763C2D771B354A7229D3602BC7DCA7E5E5CDB1A6895B7AA3C1C
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -174,7 +174,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.combiningBubbleColor = "#0000E5";
         this.bubbleTextFont =  "20px Arial";
         this.bubbleTextColor =  "#FFFFFF";
-        this.charDimStage = new createjs.Stage("charDim");
+        // this.charDimStage = new createjs.Stage("charDim");
         this.originalCanvas = document.getElementById("original");
         this.namePlateCanvas = document.getElementById("namePlate");
         this.minResolutionWidth = 1024;
@@ -697,7 +697,7 @@ class CharManagementFormViewController extends CharManagementController {
                         self.charDimEnabled = self.currentBubbleRecord.bubbleState == "N" && !self.isScreenReadOnly;
                         self.acceptEditLabel = self.charDimEnabled ? self.getVariMessage("ACCEPT") : self.getVariMessage("EDIT");
                         self.updateCharDim(self, self.currentBubbleRecord.bubbleText);
-                        self.prepareHint(self, 1, self.charDimensionsList.length);
+                        // self.prepareHint(self, 1, self.charDimensionsList.length);
                         if (!self.charDimensionPaneVisible) {
                             self.showCharDimensionPanel();
                         } else {
@@ -1529,7 +1529,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.classCodeList = [];
         this.levelList = [];
         let params = {
-            "appliesToModule":     ((this.charManagementRecord && this.charManagementRecord.inspectionType) ? this.charManagementRecord.inspectionType : "IR")
+            "appliesToModule": ((this.charManagementRecord && this.charManagementRecord.inspectionType) ? this.charManagementRecord.inspectionType : "IR")
         };
         this.charManagementFormViewService.getDescriptionListsData(params).then(data =>{
             if (data.message) {
@@ -1828,9 +1828,7 @@ class CharManagementFormViewController extends CharManagementController {
             self.currentBubbleRow.rowText = text;
             self.addTextToCharDim(self, t, index++);
         });
-        let charDimCanvas = document.getElementById("charDim");
-        charDimCanvas.style.height = Math.max(200, self.charDimHeight + 50) + "px";
-        self.charDimStage.update();
+        // self.charDimStage.update();
     }
 
     addTextToCharDim(self, text, index) {
@@ -1838,8 +1836,8 @@ class CharManagementFormViewController extends CharManagementController {
         html.id = 'charDimText';
         html.innerHTML = self.prepareGdtSymbol(text);
         html.contentEditable = true;
-        html.style.width =  "330px";
-        html.style.position = "absolute";
+        html.style.width =  "300px";
+        html.style.position = "relative";
         html.style.top = '20px';
         html.style.left = '20px';
         html.style.border = "none";
@@ -1863,17 +1861,17 @@ class CharManagementFormViewController extends CharManagementController {
             if (self.currentBubbleRowIndex != index - 1) {
                 self.currentBubbleRowIndex = index - 1;
                 self.currentBubbleRow = self.charDimensionsList[self.currentBubbleRowIndex];
-                self.prepareHint(self, index, self.charDimensionsList.length);
+                // self.prepareHint(self, index, self.charDimensionsList.length);
                 self.scopeApply();
             }
         };
         $('#charBody').append(html);
 
-        let gg = new createjs.DOMElement(html);
-        gg.x = 20;
-        gg.y = self.charDimHeight;
-        self.charDimHeight += Math.ceil(text.length / 35) * 25;
-        self.charDimStage.addChild(gg);
+        // let gg = new createjs.DOMElement(html);
+        // gg.x = 20;
+        // gg.y = self.charDimHeight;
+        // self.charDimHeight += Math.ceil(text.length / 35) * 25;
+        // self.charDimStage.addChild(gg);
     }
 
     replaceSpanTags(text) {
@@ -1889,7 +1887,7 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     clearCharDimModal(self) {
-        self.charDimStage.clear();
+        // self.charDimStage.clear();
         let charBody = document.getElementById('charBody');
         while (charBody.childElementCount > 1) {
             charBody.removeChild(charBody.lastElementChild);
