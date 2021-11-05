@@ -1,4 +1,4 @@
-// LINT_TAG 2559C2D13855671F065E510F6800FE7C1F87D135A05F732FD53D26B69E8C6698
+// LINT_TAG 4DA2F9C37240608162B159807AD3F4608B51B1BC89DFA477AC62A8F45BB1F138
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../../snParams.controller';
@@ -73,12 +73,22 @@ class SnParamsTraceableConfigDetailsController extends SnParamsController {
     }
 
     openNotificationTemplateFind() {
+        this.templateSelect = 'SN';
         openNotificationTemplateFindForm(this, 'SN');
+    }
+
+    openIntervalWarningTemplateFind() {
+        this.templateSelect = 'FM';
+        openNotificationTemplateFindForm(this, 'FM');
     }
 
     notificationTemplateGridClickOK(template) {
         if (template) {
-            this.domain.selectedListRow.notifyTemplate = template.description;
+            if (this.templateSelect == 'SN') {
+                this.domain.selectedListRow.notifyTemplate = template.description;
+            } else if (this.templateSelect == 'FM') {
+                this.domain.selectedListRow.intervalWarningTemplate = template.description;
+            }
             this.dataChanged();
         }
     }

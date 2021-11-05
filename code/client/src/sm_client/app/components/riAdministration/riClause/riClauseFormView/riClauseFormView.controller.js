@@ -1,4 +1,4 @@
-// LINT_TAG F2FDA923F16B0D06B99BB009AABDE71BEAFA6BCE784AE00013C28FF1BF337A3A
+// LINT_TAG C25C2F5A87F3387287A3E7782E94DB8A0D07526EC08608D2A35408E7B7370703
 'use strict';
 import $log from 'hlog';
 import RiClauseController from '../riClause.controller';
@@ -103,7 +103,7 @@ class RiClauseFormViewController extends RiClauseController {
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        "",
+            "businessUnit":        this.record.businessUnit,
             "attachmentGrp":       this.record.attachmentGrp,
             "viewingDoc":          false
         };

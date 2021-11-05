@@ -1,4 +1,4 @@
-// LINT_TAG FE316B18DC6D96795834F3EC9D7A03AB59103C3250D975438D9D3298048E641D
+// LINT_TAG 3C172476BE8319B9A06856B5092C6FAF75467934AA00D97B0321A5A848DCC92F
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -21,6 +21,7 @@ class LogEventsViewEventController extends LogEventsController {
         this.domain = logeventsdomain;
         this.allAttachmentBarSettings = [];
         this.findFormLoaded = {};
+        this.dataLoading = true;
         controller = this;
 
         $scope.$on('RECORD_CHANGED', (event, arg) => {
@@ -236,7 +237,7 @@ class LogEventsViewEventController extends LogEventsController {
 
     getAttachmentSettings() {
         let attachmentSetting = {
-            "isViewOnly":          this.isScreenReadOnly,
+            "isViewOnly":          this.recordViewOnly,
             "moduleType":          "SN",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -1128,6 +1129,34 @@ class LogEventsViewEventController extends LogEventsController {
 
     showEventInfo () {
         angular.element("#infoModal").modal('show');
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.isFromUIConfig && this.uiconfigdomain.recordEdited) {
+                    event.preventDefault();
+                    this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 
