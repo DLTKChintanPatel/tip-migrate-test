@@ -11337,4 +11337,13 @@ CONSUMABLE_ITEM = Consumable Item
 INTERNAL_WARNING_TEMPLATE = Internal Warning Template
 MTBF_REPORTING = MTBF Reporting
 RISK_EVALUATION_INDICATOR_WARNING = Please set a numeric value from 1 to 10 for each "Risk Evaluation Indicator"
-
+ENTER_VALID_DATE_RANGE_FOR_EVALUATION_PERIOD = Enter valid date range for Evaluation Period
+EVALUATION_PERIOD = Evaluation Period
+MEAN_TIME_BETWEEN_FAILURE_MTBF_REPORTING = Mean Time Between Failure MTBF Reporting
+BY_EVENT_TYPE = By Event Type
+BY_SEGMENT_NAME = By Segment Name
+BY_DEFECT_CODE = By Defect Code
+BY_SERIAL_NUMBER = By Serial Number
+ENTER_A_VALID_PART_NUMBER_WITH_AVAILABLE_FOR_MTBF_REPORTING_SET = Enter a valid Part Number with Available for MTBF Reporting set.
+INTERVAL_HOURS_LIFE_LIMIT_WARN = Interval Hours Life Limit Warn
+INTERVAL_USE_LIFE_LIMIT_WARN = Interval Use Life Limit Warn

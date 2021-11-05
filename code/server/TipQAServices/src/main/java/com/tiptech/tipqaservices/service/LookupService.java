@@ -1,4 +1,4 @@
-// LINT_TAG 47280B2DE543BAC6BD4533C952A98989717A4D8A3F5DF1AC2161B0071D806BBA
+// LINT_TAG 30F9DBEF772399ACE2B93EA798F5563CF3FC12F69C2199D0BF2D46CF539D58F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -535,6 +535,11 @@ public class LookupService {
         if(!isNullorEmpty(request.getIntervalControlledItem())) {
             filteredItemMaster = filteredItemMaster.stream()
                     .filter(item -> !isNullorEmpty(item.getIntervalControlledItem()) && request.getIntervalControlledItem().equals(item.getIntervalControlledItem()))
+                    .collect(Collectors.toList());
+        }
+        if(!isNullorEmpty(request.getAvailableForMtbf())) {
+            filteredItemMaster = filteredItemMaster.stream()
+                    .filter(item -> !isNullorEmpty(item.getAvailableForMtbfReporting()) && request.getAvailableForMtbf().equals(item.getAvailableForMtbfReporting()))
                     .collect(Collectors.toList());
         }
         logger.debug("findPartNumberList count=" + filteredItemMaster.size());
