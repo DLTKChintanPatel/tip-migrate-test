@@ -1,4 +1,4 @@
-// LINT_TAG C75905926FC8097F8AB3A06243D691B605B92453CC00FDE621E0E084C460B9F6
+// LINT_TAG F96ABF270E6CB7F459042C8261C5BD4280F7478BD44AD5C88E72567D977DD3D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1735,16 +1735,20 @@ public class AuditService {
         if(request.getBusinessUnit() == null) {
             request.setBusinessUnit(userInfo.getBusinessUnit());
         }
-        GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-        if ("T".equals(gBusUnit.getBuIsMasterBu())) {
-           if(request.isUsingChildren()) {
-                businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-            } else {
-                businessUnitList = new ArrayList<>();
-                businessUnitList.add(request.getBusinessUnit());
-            }
+        if(isNullorEmpty(request.getAllowQueryLbuCodeMaint())) {
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         } else {
-            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+            if ("T".equals(gBusUnit.getBuIsMasterBu())) {
+                if (request.isUsingChildren()) {
+                    businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+                } else {
+                    businessUnitList = new ArrayList<>();
+                    businessUnitList.add(request.getBusinessUnit());
+                }
+            } else {
+                businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            }
         }
         
         List<GCommCode> commCodeList = gCommCodeDAO.getCommodityCodeList(request.getCommodityCode(), request.getDescription(), businessUnitList);

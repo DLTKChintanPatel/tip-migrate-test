@@ -1,4 +1,4 @@
-// LINT_TAG 9E7F9C766DA37BDDDE99395CC9160BE5361805A8285F4D024FA0046FA4A32B93
+// LINT_TAG 47280B2DE543BAC6BD4533C952A98989717A4D8A3F5DF1AC2161B0071D806BBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
+import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
@@ -85,6 +86,7 @@ import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GModelNumber;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProject;
@@ -221,6 +223,8 @@ import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
+import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
@@ -456,6 +460,9 @@ public class LookupService {
 
     @Autowired
     private ChangeManagementDAO changeManagementDAO;
+
+    @Autowired
+    private GPartGroupDAO gPartGroupDAO;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
@@ -747,7 +754,7 @@ public class LookupService {
     public FindFormRouteCodeResponseDTO getRouteCodeFindFormList(FindFormRouteCodeRequestDTO req) {
         FindFormRouteCodeResponseDTO response = new FindFormRouteCodeResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        if(req.isCurrentBusinessUnitOnly() == true) {
+        if(!req.isCurrentBusinessUnitOnly()) {
             businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         } else {
             businessUnits.add(req.getBusinessUnit());
@@ -1172,8 +1179,17 @@ public class LookupService {
 
     public FindFormPartCriticalityListResponseDTO getPartCriticalityList(FindFormPartCriticalityRequestDTO req) {
         FindFormPartCriticalityListResponseDTO response = new FindFormPartCriticalityListResponseDTO();
-        List<FindFormPartCriticalityResponseDTO> partCriticalityList = partCriticalityDAO.getPartCriticalityList(req);
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<FindFormPartCriticalityResponseDTO> partCriticalityList = partCriticalityDAO.getPartCriticalityList(req, businessUnitList);
         response.setPartCriticalityList(partCriticalityList);
+        return response;
+    }
+
+    public GetPartGroupResponseDTO getPartGroupList(GetPartGroupForAMRequestDTO request){
+        GetPartGroupResponseDTO response = new GetPartGroupResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
+        List<GPartGroup> partGroupList = gPartGroupDAO.getPartGroupForPartGroupQuery(businessUnitList, request.getPartGroup(), request.getDescription());
+        response.setPartGroupList(partGroupList);
         return response;
     }
 
