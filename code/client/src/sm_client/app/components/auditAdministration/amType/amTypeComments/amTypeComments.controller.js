@@ -1,4 +1,4 @@
-// LINT_TAG CB2A7D093BA9CEC9485C6042CDC5FC5F8A9AA2A333F82A7E7530F79A074C9047
+// LINT_TAG 9CDDE5C9A2BF4526CE88969DC505A9A65DEB3F00710BE7CAAF1EA84622E10E27
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
@@ -88,13 +88,14 @@ class AmTypeCommentsController extends AmTypeController {
 
     loadCommentsMemoText () {
         this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        this.commentsAttachSettings.businessUnit = this.domain.currentSelectedRecord.businessUnit;
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
             "moduleType":   "AM",
             "rStatus":      "A",
             "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 660CB2D61148AAEAE7AE6D2464291423E9024EFA4CEBC99FA8DB916990150563
+// LINT_TAG 7E0283BB45FF034D55BC41C9DDF7EF93B58E6709D44060022DE5C33573DFDAF0
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
@@ -72,6 +72,7 @@ class gtTypeCommentsController extends gtTypeController {
 
     loadCommentData (gtType) {
         this.commentAttachmentSetting.attachmentGrp = gtType.attachmentGrp;
+        this.commentAttachmentSetting.businessUnit = gtType.businessUnit;
         if (gtType && gtType.commentsMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "GT",

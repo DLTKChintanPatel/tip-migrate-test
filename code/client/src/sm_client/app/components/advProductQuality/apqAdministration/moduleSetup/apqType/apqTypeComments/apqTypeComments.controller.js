@@ -1,4 +1,4 @@
-// LINT_TAG 66A19315C33B7DCCFC5DF0CE6C684E21F7A7B02F5A2DD82D6355F8BBE97866C9
+// LINT_TAG B13AE0B4564C1CEF524A5257E770AC1327EAB89695D905F143BDDDF17231B454
 'use strict';
 
 import ApqTypeController from '../apqType.controller';
@@ -30,7 +30,7 @@ class ApqTypeCommentsController extends ApqTypeController {
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        "",
+            "businessUnit":        this.domain.currentSelectedRecord.businessUnit,
             "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
             "viewingDoc":          false
         };
