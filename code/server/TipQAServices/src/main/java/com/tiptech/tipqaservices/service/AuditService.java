@@ -1853,6 +1853,14 @@ public class AuditService {
             saveCrit.setRStatus("I");
             saveCrit.setWhoModified(userInfo.getLoginId());
             saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
+            // Updating Memo Hist table and current AM Common Criteria
+            if (saveCrit != null) {
+                if (saveCrit.getInstMtsn() == null) {
+                    saveCrit.setInstMtsn(0L);
+                } else {
+                    saveCrit.setInstMtsn(memoService.copyMemoForHistRecord("AM", saveCrit.getBusinessUnit(), saveCrit.getInstMtsn()));
+                }
+            }
             auditDAO.updateCommonCriteria(saveCrit, false, true, saveCrit);
         }
         else{
@@ -1863,18 +1871,25 @@ public class AuditService {
             saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
             saveCrit.setCritRev(saveCrit.getCritRev() + 1);
 
-            // Updating Memo Hist table and current AM Common Criteria
-            if (amCrit != null) {
-                if (amCrit.getInstMtsn() == null) {
-                    amCrit.setInstMtsn(0L);
-                } else {
-                    amCrit.setInstMtsn(memoService.copyMemoForHistRecord("AM", amCrit.getBusinessUnit(), amCrit.getInstMtsn()));
+            if (!isNullorEmpty(request.getHistReactivate()) && request.getHistReactivate().equals("Y")) {
+                //On reactivation, if criteria has instruction then move it from AM_MEMO_HIST to AM_MEMO_TEXT
+                String memoTextHist = memoService.getMemoText(new MemoRequestDTO("AM", "A",saveCrit.getInstMtsn()),  saveCrit.getBusinessUnit(), true).getMemoHtml();
+                saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), memoTextHist, 0L));
+            } else {
+                // Updating Memo Hist table and current AM Common Criteria
+                if (amCrit != null) {
+                    if (amCrit.getInstMtsn() == null) {
+                        amCrit.setInstMtsn(0L);
+                    } else {
+                        amCrit.setInstMtsn(memoService.copyMemoForHistRecord("AM", amCrit.getBusinessUnit(), amCrit.getInstMtsn()));
+                    }
+                }
+
+                if (request.isMemoTextEdited()) {
+                    saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
                 }
             }
 
-            if (request.isMemoTextEdited()) {
-                saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
-            }
             auditDAO.updateCommonCriteria(saveCrit, false, false, amCrit);
             response.setAuditCommonCriteria(auditDAO.getAmCommonCriteria(request.getAuditCommonCriteria().getCritCode(), businessUnitList));
         }
@@ -1956,6 +1971,14 @@ public class AuditService {
             saveCrit.setRStatus("I");
             saveCrit.setWhoModified(userInfo.getLoginId());
             saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
+            // Updating Memo Hist table and current AM Common Criteria
+            if (saveCrit != null) {
+                if (saveCrit.getInstMtsn() == null) {
+                    saveCrit.setInstMtsn(0L);
+                } else {
+                    saveCrit.setInstMtsn(memoService.copyMemoForHistRecord("AM", saveCrit.getBusinessUnit(), saveCrit.getInstMtsn()));
+                }
+            }
             auditDAO.updateSpecificCriteria(saveCrit, false, true, saveCrit);
         }
         else{
@@ -1966,18 +1989,25 @@ public class AuditService {
             saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
             saveCrit.setCritRev(saveCrit.getCritRev() + 1);
 
-            // Updating Memo Hist table and current AM Criteria
-            if (amCrit != null) {
-                if (amCrit.getInstMtsn() == null) {
-                    amCrit.setInstMtsn(0L);
-                } else {
-                    amCrit.setInstMtsn(memoService.copyMemoForHistRecord("AM", amCrit.getBusinessUnit(), amCrit.getInstMtsn()));
+            if (!isNullorEmpty(request.getHistReactivate()) && request.getHistReactivate().equals("Y")) {
+                //On reactivation, if criteria has instruction then move it from AM_MEMO_HIST to AM_MEMO_TEXT
+                String memoTextHist = memoService.getMemoText(new MemoRequestDTO("AM", "A",saveCrit.getInstMtsn()),  saveCrit.getBusinessUnit(), true).getMemoHtml();
+                saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), memoTextHist, 0L));
+            } else {
+                // Updating Memo Hist table and current AM Criteria
+                if (amCrit != null) {
+                    if (amCrit.getInstMtsn() == null) {
+                        amCrit.setInstMtsn(0L);
+                    } else {
+                        amCrit.setInstMtsn(memoService.copyMemoForHistRecord("AM", amCrit.getBusinessUnit(), amCrit.getInstMtsn()));
+                    }
+                }
+
+                if (request.isMemoTextEdited()) {
+                    saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
                 }
             }
 
-            if (request.isMemoTextEdited()) {
-                saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
-            }
             auditDAO.updateSpecificCriteria(saveCrit, false, false, amCrit);
             response.setAmCriteria(auditDAO.getAmSpecificCriteria(request.getAmCriteria().getCritCode(), request.getAmCriteria().getPartNumber(),
                             request.getAmCriteria().getSupplier(), request.getAmCriteria().getSiteCode(), request.getAmCriteria().getLocation(),
