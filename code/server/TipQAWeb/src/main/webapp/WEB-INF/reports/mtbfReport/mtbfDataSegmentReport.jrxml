@@ -42,7 +42,7 @@
 	<field name="beforeInterval" class="java.lang.Long"/>
 	<field name="afterInterval" class="java.lang.Long"/>
 	<field name="totalInterval" class="java.lang.Long"/>
-	<field name="defectCount" class="java.lang.Long"/>
+	<field name="defectCount" class="java.math.BigDecimal"/>
 	<field name="mtbf" class="java.math.BigDecimal"/>
 	<group name="MtbfDataSegmentReport" isReprintHeaderOnEachPage="true" minHeightToStartNewPage="60" keepTogether="true" preventOrphanFooter="true">
 		<groupHeader>
@@ -473,7 +473,6 @@
 					<font fontName="Times New Roman"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{mtbf}]]></textFieldExpression>
-				<patternExpression><![CDATA["MM/dd/yyyy"]]></patternExpression>
 			</textField>
 		</band>
 	</detail>

@@ -1,4 +1,4 @@
-// LINT_TAG 24C441EDD170F61FBF8F8E5932D53B59A8C4486111895345C3717CA0E6A10F11
+// LINT_TAG 3D66BFA67429B466A765C0EAA14897F805676CBB47FF1D3947EECC2D870FC263
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -276,21 +276,21 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     }
 
     public String processMatchInterval(String controlType, String operation, long conditionValue) {
-        String base = "G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE = '" + controlType + "' AND G_ITEM_MASTER_INT_CONTROL.INTERVAL";
+        String base = "(G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE = '" + controlType + "') AND (G_ITEM_MASTER_INT_CONTROL.INTERVAL";
         String rel = "G_ITEM_MASTER_REL_SEGMENT.INTERVAL_" + controlType;
         String result = "";
         switch (operation) {
             case "EQUALS":
-                result = "(" + base + " = " + conditionValue + " OR " + rel + " = " + conditionValue + ")";
+                result = "(" + base + " = " + conditionValue + " OR " + rel + " = " + conditionValue + "))";
                 break;
             case "NOTEQ":
-                result = "(" + base + " <> " + conditionValue + " OR " + rel + " <> " + conditionValue + ")";
+                result = "(" + base + " <> " + conditionValue + " OR " + rel + " <> " + conditionValue + "))";
                 break;
             case "GTEQ":
-                result = "(" + base + " >= " + conditionValue + " OR " + rel + " >= " + conditionValue + ")";
+                result = "(" + base + " >= " + conditionValue + " OR " + rel + " >= " + conditionValue + "))";
                 break;
             case "LTEQ":
-                result = "(" + base + " <= " + conditionValue + " OR " + rel + " <= " + conditionValue + ")";
+                result = "(" + base + " <= " + conditionValue + " OR " + rel + " <= " + conditionValue + "))";
                 break;
             default:
                 break;
@@ -300,21 +300,21 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     }
 
     public String processMatchIntervalWarn(String controlType, String operation, long conditionValue) {
-        String base = "G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE = '" + controlType + "' AND G_ITEM_MASTER_INT_CONTROL.WARN_AT";
+        String base = "(G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE = '" + controlType + "') AND (G_ITEM_MASTER_INT_CONTROL.WARN_AT";
         String rel = "G_ITEM_MASTER_REL_SEGMENT.INTERVAL_" + controlType + "_WARN";
         String result = "";
         switch (operation) {
             case "EQUALS":
-                result = "(" + base + " = " + conditionValue + " OR " + rel + " = " + conditionValue + ")";
+                result = "(" + base + " = " + conditionValue + " OR " + rel + " = " + conditionValue + "))";
                 break;
             case "NOTEQ":
-                result = "(" + base + " <> " + conditionValue + " OR " + rel + " <> " + conditionValue + ")";
+                result = "(" + base + " <> " + conditionValue + " OR " + rel + " <> " + conditionValue + "))";
                 break;
             case "GTEQ":
-                result = "(" + base + " >= " + conditionValue + " OR " + rel + " >= " + conditionValue + ")";
+                result = "(" + base + " >= " + conditionValue + " OR " + rel + " >= " + conditionValue + "))";
                 break;
             case "LTEQ":
-                result = "(" + base + " <= " + conditionValue + " OR " + rel + " <= " + conditionValue + ")";
+                result = "(" + base + " <= " + conditionValue + " OR " + rel + " <= " + conditionValue + "))";
                 break;
             default:
                 break;
@@ -324,21 +324,21 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     }
 
     public String processMatchLifeLimit(String controlType, String operation, long conditionValue) {
-        String base = "G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE = '" + controlType + "' AND G_ITEM_MASTER_INT_CONTROL.LIFE_LIMIT";
+        String base = "(G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE = '" + controlType + "') AND (G_ITEM_MASTER_INT_CONTROL.LIFE_LIMIT";
         String rel = "G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_" + controlType;
         String result = "";
         switch (operation) {
             case "EQUALS":
-                result = "(" + base + " = " + conditionValue + " OR " + rel + " = " + conditionValue + ")";
+                result = "(" + base + " = " + conditionValue + " OR " + rel + " = " + conditionValue + "))";
                 break;
             case "NOTEQ":
-                result = "(" + base + " <> " + conditionValue + " OR " + rel + " <> " + conditionValue + ")";
+                result = "(" + base + " <> " + conditionValue + " OR " + rel + " <> " + conditionValue + "))";
                 break;
             case "GTEQ":
-                result = "(" + base + " >= " + conditionValue + " OR " + rel + " >= " + conditionValue + ")";
+                result = "(" + base + " >= " + conditionValue + " OR " + rel + " >= " + conditionValue + "))";
                 break;
             case "LTEQ":
-                result = "(" + base + " <= " + conditionValue + " OR " + rel + " <= " + conditionValue + ")";
+                result = "(" + base + " <= " + conditionValue + " OR " + rel + " <= " + conditionValue + "))";
                 break;
             default:
                 break;
@@ -348,21 +348,21 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     }
 
     public String processMatchLifeLimitWarn(String controlType, String operation, long conditionValue) {
-        String base = "G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE = '" + controlType + "' AND G_ITEM_MASTER_INT_CONTROL.LIFE_LIMIT_WARN_AT";
+        String base = "(G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE = '" + controlType + "') AND (G_ITEM_MASTER_INT_CONTROL.LIFE_LIMIT_WARN_AT";
         String rel = "G_ITEM_MASTER_REL_SEGMENT.LIFE_" + controlType + "_WARN";
         String result = "";
         switch (operation) {
             case "EQUALS":
-                result = "(" + base + " = " + conditionValue + " OR " + rel + " = " + conditionValue + ")";
+                result = "(" + base + " = " + conditionValue + " OR " + rel + " = " + conditionValue + "))";
                 break;
             case "NOTEQ":
-                result = "(" + base + " <> " + conditionValue + " OR " + rel + " <> " + conditionValue + ")";
+                result = "(" + base + " <> " + conditionValue + " OR " + rel + " <> " + conditionValue + "))";
                 break;
             case "GTEQ":
-                result = "(" + base + " >= " + conditionValue + " OR " + rel + " >= " + conditionValue + ")";
+                result = "(" + base + " >= " + conditionValue + " OR " + rel + " >= " + conditionValue + "))";
                 break;
             case "LTEQ":
-                result = "(" + base + " <= " + conditionValue + " OR " + rel + " <= " + conditionValue + ")";
+                result = "(" + base + " <= " + conditionValue + " OR " + rel + " <= " + conditionValue + "))";
                 break;
             default:
                 break;

@@ -1,18 +1,19 @@
-// LINT_TAG 812C6F3A126ADF147C31DE3A08BF1B4C7BD750561E149B9EC34F6835B37F0A10
+// LINT_TAG 24186FA0F782559A773E0394E736C5B1063C14BB0645489A5C78688FD13D5510
 
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
 public class TimeLapseBatchSelectListRecordDTO {
     private String status;
-    @JsonSerialize( using = JsonDateDetailedSerializer.class )
-    @JsonDeserialize( using = JsonDateDetailedDeserializer.class )
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date startDateTime;
     private String serialNumber;
     private String batchNumber;

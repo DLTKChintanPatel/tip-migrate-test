@@ -1,4 +1,4 @@
-// LINT_TAG B73BB2B4C18571069CFA0483044DA2FA16B212D4EAB4ADB5CD93062A2F53588
+// LINT_TAG 33DF0A499510F8C322C1E5A8AECC6003E01113DD6A5BD5496A3338B38ECF940D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -483,16 +483,58 @@ public class SnEventDAO extends BaseDAO{
         sql.append("G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE_WARN AS SEG_INTERVAL_USE_WARN, \n");
         sql.append("G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_USE AS SEG_LIFE_LIMIT_USE, \n");
         sql.append("G_ITEM_MASTER_REL_SEGMENT.LIFE_USE_WARN AS SEG_LIFE_USE_WARN, \n");
-        sql.append("SEG_HOURS.SEG_CURRENT_HOURS, \n");
-        sql.append("SEG_USE.SEG_CURRENT_USE, \n");
-        sql.append("SEG_LAST.SEG_TOTAL_HOURS, \n");
-        sql.append("SEG_LAST.SEG_TOTAL_USE, \n");
-        sql.append("SEG_LAST_HOURS.SN_CUSTOM_DATA_PK AS HOURS_CUSTOM_DATA_PK, \n");
-        sql.append("SEG_LAST_USE.SN_CUSTOM_DATA_PK AS USE_CUSTOM_DATA_PK, \n");
-        sql.append("SEG_LAST.SN_CUSTOM_DATA_PK AS SN_CUSTOM_DATA_PK, \n");
+
+        sql.append("(SELECT MAX(D_HOURS.NUMBER_VALUE) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_HOURS \n");
+        sql.append("WHERE D_HOURS.SN_CUSTOM_DATA_PK =  \n");
+        sql.append("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_SNSN  \n");
+        sql.append("WHERE (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0) \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT)) AS SEG_CURRENT_HOURS, \n");
+
+        sql.append("(SELECT MAX(D_USE.NUMBER_VALUE) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_USE \n");
+        sql.append("WHERE D_USE.SN_CUSTOM_DATA_PK =  \n");
+        sql.append("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_SNSN  \n");
+        sql.append("WHERE (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0) \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT)) AS SEG_CURRENT_USE, \n");
+
+        sql.append("(SELECT SUM(D_HOURS.NUMBER_VALUE) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_HOURS \n");
+        sql.append("WHERE D_HOURS.SN_CUSTOM_DATA_PK =  \n");
+        sql.append("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_SNSN  \n");
+        sql.append("WHERE (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0) \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT)) AS SEG_TOTAL_HOURS, \n");
+
+        sql.append("(SELECT SUM(D_USE.NUMBER_VALUE) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_USE \n");
+        sql.append("WHERE D_USE.SN_CUSTOM_DATA_PK =  \n");
+        sql.append("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_SNSN  \n");
+        sql.append("WHERE (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0) \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT)) AS SEG_TOTAL_USE, \n");
+
+        sql.append("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_SNSN  \n");
+        sql.append("WHERE (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0) \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT) AS HOURS_CUSTOM_DATA_PK, \n");
+
+        sql.append("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_SNSN  \n");
+        sql.append("WHERE (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_USE <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_USE_WARN <> 0) \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT) AS USE_CUSTOM_DATA_PK, \n");
+
+        sql.append("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_SNSN  \n");
+        sql.append("WHERE ((G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0) \n");
+        sql.append("OR (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_USE <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_USE_WARN <> 0)) \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT) AS SN_CUSTOM_DATA_PK, \n");
+
         sql.append("G_UI_ELEMENTS.LABEL AS SEGMENT_NAME, \n");
         sql.append("G_UI_ELEMENTS.ELEMENT_TYPE AS SEGMENT_TYPE, \n");
-        sql.append("G_UI_ELEMENTS.SEGMENT_STYLE AS SEGMENT_STYLE");
+        sql.append("G_UI_ELEMENTS.SEGMENT_STYLE AS SEGMENT_STYLE \n");
 
         sql.append("FROM SN_LOG_EVENT_SUMMARY SN_LOG_EVENT_SUMMARY \n");
         sql.append("INNER JOIN SN_LOG_EVENT SN_LOG_EVENT \n");
@@ -505,30 +547,6 @@ public class SnEventDAO extends BaseDAO{
         sql.append("INNER JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT \n");
         sql.append("ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
         sql.append("AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
-
-        sql.append("LEFT JOIN (SELECT MAX(D_LAST.SN_CUSTOM_DATA_PK) AS SN_CUSTOM_DATA_PK, \n");
-        sql.append("D_LAST(D_SNSN.NUMBER_VALUE) AS SEG_TOTAL_HOURS, \n");
-        sql.append("D_LAST(D_SNSN.NUMBER_VALUE) AS SEG_TOTAL_USE \n");
-        sql.append("FROM SN_CUSTOM_DATA D_SNSN \n");
-        sql.append("WHERE ((D_SNSN.INTERVAL_HOURS <> 0 OR D_SNSN.INTERVAL_HOURS_WARN <> 0 OR D_SNSN.LIFE_LIMIT_HOURS <> 0 OR D_SNSN.LIFE_HOURS_WARNS <> O)) \n");
-        sql.append("OR (D_SNSN.INTERVAL_USE <> 0 OR D_SNSN.INTERVAL_USE_WARN <> 0 OR D_SNSN.LIFE_LIMIT_USE <> 0 OR D_SNSN.LIFE_USE_WARN <> O)) \n");
-        sql.append("AND SN_EVENT_SEGMENT_REL.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT) SEG_LAST \n");
-
-        sql.append("LEFT JOIN (SELECT MAX(D_LAST_HOURS.SN_CUSTOM_DATA_PK) AS SN_CURRENT_DATA_PK \n");
-        sql.append("WHERE (D_LAST_HOURS.INTERVAL_HOURS <> 0 OR D_LAST_HOURS.INTERVAL_HOURS_WARN <> 0 OR D_LAST_HOURS.LIFE_LIMIT_HOURS <> 0 OR D_LAST_HOURS.LIFE_HOURS_WARNS <> O) \n");
-        sql.append("AND SN_EVENT_SEGMENT_REL.ELEMENT_ID = D_LAST_HOURS.ELEMENT_ID AND D_LAST_HOURS.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT)) SEG_LAST_HOURS \n");
-
-        sql.append("LEFT JOIN (SELECT D_HOURS.NUMBER_VALUE AS SEG_CURRENT_HOURS, \n");
-        sql.append("FROM SN_CUSTOM_DATA D_HOURS \n");
-        sql.append("WHERE D_HOURS.SN_CUSTOM_DATA_PK = SEG_LAST_HOURS.SN_CUSTOM_DATA_PK \n");
-
-        sql.append("LEFT JOIN (SELECT MAX(D_LAST_USE.SN_CUSTOM_DATA_PK) AS SN_CURRENT_DATA_PK \n");
-        sql.append("WHERE (D_LAST_USE.INTERVAL_USE <> 0 OR D_LAST_USE.INTERVAL_USE_WARN <> 0 OR D_LAST_USE.LIFE_LIMIT_USE <> 0 OR D_LAST_USE.LIFE_USE_WARNS <> O) \n");
-        sql.append("AND SN_EVENT_SEGMENT_REL.ELEMENT_ID = D_LAST_USE.ELEMENT_ID AND D_LAST_USE.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT)) SEG_LAST_USE \n");
-
-        sql.append("LEFT JOIN (SELECT D_USE.NUMBER_VALUE AS SEG_CURRENT_USE, \n");
-        sql.append("FROM SN_CUSTOM_DATA D_USE \n");
-        sql.append("WHERE D_USE.SN_CUSTOM_DATA_PK = SEG_LAST_USE.SN_CUSTOM_DATA_PK \n");
 
         sql.append("LEFT JOIN G_ITEM_MASTER_INT_CONTROL \n");
         sql.append("ON G_ITEM_MASTER_INT_CONTROL.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
@@ -550,7 +568,7 @@ public class SnEventDAO extends BaseDAO{
         sql.append("AND SN_EVENT_SEGMENT_REL.BUSINESS_UNIT = SN_EVENT.BUSINESS_UNIT \n");
         sql.append("AND SN_EVENT_SEGMENT_REL.R_STATUS = 'A' \n");
         sql.append("AND SN_EVENT_SEGMENT_REL.REVISION = \n");
-        sql.append("(SELECT MAX(SN_CUSTOM_DATA.REVISION) FROM SN_EVENT_SEGMENT_REL SN_EVENT_SEGMENT_REL_X \n");
+        sql.append("(SELECT MAX(SN_EVENT_SEGMENT_REL_X.REVISION) FROM SN_EVENT_SEGMENT_REL SN_EVENT_SEGMENT_REL_X \n");
         sql.append("WHERE SN_EVENT_SEGMENT_REL_X.EVENT_TYPE = SN_EVENT.EVENT_TYPE \n");
         sql.append("AND SN_EVENT_SEGMENT_REL_X.BUSINESS_UNIT = SN_EVENT.BUSINESS_UNIT \n");
         sql.append("AND SN_EVENT_SEGMENT_REL_X.REVISION <= SN_EVENT.REVISION) \n");
@@ -566,7 +584,7 @@ public class SnEventDAO extends BaseDAO{
         sql.append("AND G_ITEM_MASTER_REL_SEGMENT.R_STATUS = 'A' \n");
 
         sql.append("WHERE \n");
-        sql.append("SN_LOG_EVENT_SUMMARY.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("SN_LOG_EVENT_SUMMARY.BUSINESS_UNIT IN :businessUnits \n");
 
         if (!logEventSummaryHistory.isEmpty() || !intControlHistory.isEmpty() || !relSegmentHistory.isEmpty() || !segmentHistory.isEmpty()) {
             sql.append(" AND (\n");
@@ -581,9 +599,14 @@ public class SnEventDAO extends BaseDAO{
                 parts.add("G_ITEM_MASTER_REL_SEGMENT.G_ITEM_MASTER_REL_SEGMENT_PK NOT IN ( :relSegmentHistory ) \n");
             }
             if (!segmentHistory.isEmpty()) {
-                parts.add("SEG_LAST_HOURS.SN_CUSTOM_DATA_PK NOT ( :segmentHistory ) \n");
-                parts.add("SEG_LAST_USE.SN_CUSTOM_DATA_PK NOT ( :segmentHistory ) \n");
-                parts.add("SEG_LAST.SN_CUSTOM_DATA_PK NOT IN ( :segmentHistory ) \n");
+                parts.add("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n" +
+                          "FROM SN_CUSTOM_DATA D_SNSN  \n" +
+                          "WHERE (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0) \n" +
+                          "AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT) NOT IN ( :segmentHistory ) \n");
+                parts.add("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n" +
+                          "FROM SN_CUSTOM_DATA D_SNSN  \n" +
+                          "WHERE (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_USE <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_USE_WARN <> 0) \n" +
+                          "AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT) NOT IN ( :segmentHistory ) \n");
             }
             sql.append(String.join("OR ", parts));
             sql.append(") \n");
@@ -596,7 +619,6 @@ public class SnEventDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("businessUnit", businessUnitList.get(0));
         query.setParameter("businessUnits", businessUnitList);
 
 
@@ -612,7 +634,6 @@ public class SnEventDAO extends BaseDAO{
         if (!segmentHistory.isEmpty()) {
             query.setParameter("segmentHistory", segmentHistory);
         }
-        query.setParameter("rStatus", "A");
 
         List<Object[]> data = query.list();
         return data.stream().map(item -> new SnAllLogEventInfoDTO(item)).collect(Collectors.toList());
@@ -1259,9 +1280,9 @@ public class SnEventDAO extends BaseDAO{
         }
 
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            sql.append("(SELECT ISNULL(COUNT(NCLINE.NCSN), 0) \n");
+            sql.append("(SELECT ISNULL(SUM(NCLINE.DEFECT_QTY), 0) \n");
         } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sql.append("(SELECT COALESCE(COUNT(NCLINE.NCSN), 0) \n");
+            sql.append("(SELECT COALESCE(SUM(NCLINE.DEFECT_QTY), 0) \n");
         }
 
         sql.append("FROM NONCONFORM \n");
