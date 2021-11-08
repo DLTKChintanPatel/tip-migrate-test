@@ -138,6 +138,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import static java.util.Objects.isNull;
@@ -204,6 +205,9 @@ public class SecurityGroupService {
     
     @Autowired
     private CmTypeDAO cmTypeDAO;
+
+    @Autowired
+    private UserService userService;
 
     @Transactional
     public GetItemMasterUiConfigResponseDTO getItemMasterUiConfig(GetItemMasterUiConfigRequestDTO req) {
@@ -465,6 +469,9 @@ public class SecurityGroupService {
                 listRequest.setSecurityGroup(request.getSecurityGroup());
                 listRequest.setBusinessUnit(request.getBusinessUnit());
                 response = this.getSecToNcTypeRelList(listRequest);
+                // Update allow/deny map so user does not have to logout for changes to be in effect
+                Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(request.getBusinessUnit(), businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit()), userInfo.getSecurityGroups());
+                userInfo.setAllowDenyMap(allowDenyMap);
             }
         }
         return response;
