@@ -1,4 +1,4 @@
-// LINT_TAG 134661080C2E51BA37CA991402375631881C29E6D46D93DF7F8AD1DA569B654A
+// LINT_TAG 5F23953B1176B722EC9F2E6576AD5040151E4B180AD13510F96BA37997704388
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7350,12 +7350,18 @@ public class InterfaceToTipQaDataService {
                 String loginAliasLowercase = stgPersonnel.getLoginidAlias();
                 if (!isNullorEmpty(stgPersonnel.getLoginid())) {
                     loginIdLowercase = stgPersonnel.getLoginid().toLowerCase();
+                    uniqueIdentifier = "Login ID: " + stgPersonnel.getLoginid();
                 }
                 if (!isNullorEmpty(loginAliasLowercase)) {
                     loginAliasLowercase = loginAliasLowercase.toLowerCase();
                 }
+
+                if(!isNullorEmpty(stgPersonnel.getPersonnelId())) {
+                    uniqueIdentifier += (uniqueIdentifier.length() > 0 ? ", " : "") + "Personnel ID: " + stgPersonnel.getPersonnelId();
+                }
+
                 boolean personnelIdSkipped = false;
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Processing Record: " + uniqueIdentifier, logs);
                 List<StgPersonnelBum> stgPersonnelBums = null;
                 Boolean savePersonnelOrAcids = Boolean.FALSE;
                 Boolean savePersonnelOrAcidsBum = Boolean.FALSE;
