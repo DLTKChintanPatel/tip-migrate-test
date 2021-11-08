@@ -1,4 +1,4 @@
-// LINT_TAG DA4596C2691C83C7FFF3D660B9155E3EB0448133FA3A87A405E2ADB2AA6CEBE3
+// LINT_TAG EB06C05784C84D27A3F77D7F15B34B3450B3A5F4BE47680800910149C6152C0A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -46,6 +46,7 @@ import com.tiptech.tipqaservices.dto.RskProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -115,6 +116,9 @@ public class RiskManagementReportService extends BaseDAO {
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
 
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
+
     public BaseDTO deleteRskProcessReportRecord(RskProcessReportDeleteRequestDTO request){
         BaseDTO response = new BaseDTO();
         RskProcessReport rskProcessReport = rskProcessReportDAO.getRskProcessReportRecordData(request.getRskRptType(),
@@ -182,7 +186,7 @@ public class RiskManagementReportService extends BaseDAO {
         ReportResponseDTO response = new ReportResponseDTO();
 
         if ("listOfAllRsk".equals(request.getReportOption())) {
-            response = fillJasperReportForAllRsk(request.getRsksnList(), request.getBusinessUnit());
+            response = fillJasperReportForAllRsk(request.getRsksnList(), request.getBusinessUnit(), request.isHeaderImage());
             reportToWriteList.add(new ReportRequestToWriteDTO(response, null));
         } else {
             String webAppContextPath = context.getRealPath("");
@@ -210,22 +214,24 @@ public class RiskManagementReportService extends BaseDAO {
         return response;
     }
 
-    public ReportResponseDTO fillJasperReportForAllRsk(List<Long> rsksnList, String businessUnit) throws JRException, IllegalArgumentException {
+    public ReportResponseDTO fillJasperReportForAllRsk(List<Long> rsksnList, String businessUnit, boolean showHeaderImage) throws JRException, IllegalArgumentException, IOException {
         /* Fetching All RSK Records */
         List<RskListResultDTO> rskDataList = new ArrayList<>();
 
-        if(!rsksnList.isEmpty()){
+        if (!rsksnList.isEmpty()) {
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
             rskDataList = riskManagementDAO.getRskList(null, null, null,
                     businessUnit, businessUnitList, null, new QueryOptionsDTO(), 0, 0L, rsksnList);
         }
 
         /* Convert List to JRBeanCollectionDataSource */
-        JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(rskDataList);
+        JRBeanCollectionDataSource rskListDataSource = new JRBeanCollectionDataSource(rskDataList);
 
         /* Map to hold Jasper report Parameters */
         Map<String, Object> parameters = new HashMap<>();
-        parameters.put("ItemDataSource", itemsJRBean);
+        parameters.put("rskListDataSource", rskListDataSource);
+        parameters.put("companyImage", reportService.getCompanyLogo());
+        parameters.put("showGraphicHeader", showHeaderImage);
 
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
@@ -238,9 +244,12 @@ public class RiskManagementReportService extends BaseDAO {
         return response;
     }
 
-    private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, RskReportRequestDTO request, List<Long> attachmentList) throws IOException, JRException, IllegalArgumentException, SQLException {
+    private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, RskReportRequestDTO request, List<Long> attachmentList) throws Exception {
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        RskRecord rskRecord = riskManagementDAO.getRskRecordByRskSn(request.getRsksn(), request.getBusinessUnit());
+        RskRecord rskRecordFromDb = riskManagementDAO.getRskRecordByRskSn(request.getRsksn(), request.getBusinessUnit());
+        RskRecord rskRecord = new RskRecord();
+        copyProperties(rskRecordFromDb, rskRecord);
+        timeZoneConvertService.convertTimeZoneForRskRecord(rskRecord);
         RskListResultDTO rskData = new RskListResultDTO();
 
         copyProperties(rskRecord, rskData);
@@ -405,8 +414,14 @@ public class RiskManagementReportService extends BaseDAO {
     }
 
     private void fillApprovalData(List<RskAppr> approvalRows, RskRecord rskRecord, boolean showBlankApproval,
-                                  List<String> approvalCommentDataSource, List<String> attachmentNames, List<Long> attachments) throws SQLException{
-        approvalRows.addAll(riskManagementDAO.getRskApprovals(rskRecord.getRsksn(), rskRecord.getBusinessUnit()));
+                                  List<String> approvalCommentDataSource, List<String> attachmentNames, List<Long> attachments) throws Exception {
+        List<RskAppr> rskApprList = riskManagementDAO.getRskApprovals(rskRecord.getRsksn(), rskRecord.getBusinessUnit());
+        for (RskAppr item : rskApprList) {
+            RskAppr cloneRskAppr = new RskAppr();
+            copyProperties(item, cloneRskAppr);
+            timeZoneConvertService.convertTimeZoneForRskAppr(cloneRskAppr);
+            approvalRows.add(cloneRskAppr);
+        }
         if(showBlankApproval && approvalRows.isEmpty()) {
             approvalRows.add(new RskAppr());
         }
@@ -417,7 +432,7 @@ public class RiskManagementReportService extends BaseDAO {
         }
 
         //attachments
-        if(!isNull(rskRecord.getAttachGrpAppr())  && (rskRecord.getAttachGrpAppr() > 0)){
+        if (rskRecord.getAttachGrpAppr() > 0) {
             attachments.add(rskRecord.getAttachGrpAppr());
             attachmentNames.addAll(reportService.getAttachmentFileNameList(rskRecord.getAttachGrpAppr(), rskRecord.getBusinessUnit(), "A","RSK"));
         }
@@ -427,15 +442,6 @@ public class RiskManagementReportService extends BaseDAO {
                                     List<Long> attachmentList) throws SQLException {
         RskProcessingReportDTO rskProcess = new RskProcessingReportDTO();
         copyProperties(rskRecord, rskProcess);
-
-        rskProcess.setProcessingText(getTextForRskReport(rskRecord.getProcessingMtsn(), rskRecord.getBusinessUnit(), true));
-
-//        if(!isNull(rskRecord.getRiskAttachmentGrp())  && (rskRecord.getRiskAttachmentGrp() > 0)){
-//            attachmentList.add(rskRecord.getRiskAttachmentGrp());
-//        }
-        if(!isNull(rskRecord.getProcessingAttachGrp())  && (rskRecord.getProcessingAttachGrp() > 0)){
-            attachmentList.add(rskRecord.getProcessingAttachGrp());
-        }
 
         List <DataSegmentForReportDTO> dataSegmentList = getCustomDataForRskScreen(rskTypePk, rskRecord.getTypeRev(),
                 EnumTypes.RSK_SCREEN_NAME.RSK_PROCESSING.getValue(), rskRecord.getRsksn(), rskRecord.getBusinessUnit(), attachmentList);
@@ -493,14 +499,17 @@ public class RiskManagementReportService extends BaseDAO {
         return String.valueOf(obj);
     }
 
-    private List<RskAging> fillRskActionHistory(List<RskAging> response, RskRecord rskRecord, List<Long> attachmentList) {
-        response.addAll(riskManagementDAO.getRskActionHistory(rskRecord.getRsksn(), rskRecord.getBusinessUnit()));
-        for(RskAging actionHistory : response){
+    private void fillRskActionHistory(List<RskAging> response, RskRecord rskRecord, List<Long> attachmentList) throws Exception {
+        List<RskAging> rskAgingList = riskManagementDAO.getRskActionHistory(rskRecord.getRsksn(), rskRecord.getBusinessUnit());
+        for (RskAging actionHistory : rskAgingList) {
+            RskAging cloneActionHistory = new RskAging();
+            copyProperties(actionHistory, cloneActionHistory);
+            timeZoneConvertService.convertTimeZoneForRskAging(cloneActionHistory);
+            response.add(cloneActionHistory);
             if(!isNull(actionHistory.getAttachmentGrp()) && actionHistory.getAttachmentGrp() > 0){
                 attachmentList.add(actionHistory.getAttachmentGrp());
             }
         }
-        return response;
     }
 
     private void fillTaskPlanData(List<RskTaskPlanDataSourceDTO> rskTaskPlanData,RskRecord rskRecord, boolean includeDetail, List<Long> attachmentList) throws SQLException {
