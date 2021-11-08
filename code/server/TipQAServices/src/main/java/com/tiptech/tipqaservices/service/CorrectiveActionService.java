@@ -1,4 +1,4 @@
-// LINT_TAG D3E9873DEF05D1542DB569EFFE37B3D12D37B752FBF3842E85A24111DA70FBDE
+// LINT_TAG 40987A98C32FF42844B66FFB78ED26D8781737AF8C7B5188C46C4A21E3A7C870
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -242,6 +242,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -3338,7 +3339,7 @@ public class CorrectiveActionService extends BaseDAO {
 
     public RiskAssessmentLevelListResponseDTO getRiskAssessmentLevels(RiskAssessmentLevelListRequestDTO request) {
         RiskAssessmentLevelListResponseDTO response = new RiskAssessmentLevelListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GRiskAssessmentLevel> riskAssessmentLevelList = gRiskAssessmentLevelDAO.getRiskAssessmentLevelsByQuery(request, businessUnitList);
         response.setRiskAssessmentLevelList(riskAssessmentLevelList);
         return response;
@@ -3350,8 +3351,8 @@ public class CorrectiveActionService extends BaseDAO {
 
         //Save or Update
         if (request.getGRiskAssessmentLevelPk() == 0) {
-            GRiskAssessmentLevel riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), businessUnitList);
-            if (riskAssessmentLevel != null) {
+            List <GRiskAssessmentLevel> riskAssessmentLevels = gRiskAssessmentLevelDAO.getRiskAssessmentLevelList(request.getRiskAssessmentLevel(), businessUnitList);
+            if (!riskAssessmentLevels.isEmpty()) {
                 response.setMessage("DUPLICATE_RISK_ASSESSMENT_LEVEL_EXISTS");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
@@ -3367,7 +3368,7 @@ public class CorrectiveActionService extends BaseDAO {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
-        riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), businessUnitList);
+        riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), Arrays.asList(request.getBusinessUnit()));
         if(riskAssessmentLevel == null) {
             response.setMessage("SAVING_UPDATING_RISK_ASSESSMENT_LEVEL_FAILED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

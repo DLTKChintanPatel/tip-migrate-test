@@ -1,4 +1,4 @@
-// LINT_TAG 7B33DFBC6B4A6EAF7BA53043D7901F09A1AB8F77E04857DDC0C58B6B38EA91C4
+// LINT_TAG D0304236F0BF2A44A607D4589FC04F7302C9F202D4ABEF16325E0E6885216197
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -631,7 +631,7 @@ public class ComplaintHandlingService {
     
     public ProductGroupListResponseDTO getProductGroupList(ProductGroupListRequestDTO req) {
         ProductGroupListResponseDTO response = new ProductGroupListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(req.getProductGroup(), req.getProductGroupDesc(), req.getRStatus(), businessUnits);
         response.setProductGroupList(productGroupList);
         return response;
@@ -641,7 +641,7 @@ public class ComplaintHandlingService {
     public ProductGroupUpdateResponseDTO saveUpdateProductGroup(ProductGroupUpdateRequestDTO req) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         ProductGroupUpdateResponseDTO response = new ProductGroupUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(session, req.getProductGroupRecord().getProductGroup(), null, null, businessUnitList);
 
         if (!isNull(productGroupList) && !productGroupList.isEmpty() && req.isIsNew()) {
@@ -676,7 +676,7 @@ public class ComplaintHandlingService {
 
     public ProductSubgroupListResponseDTO getProductSubgroupList(ProductSubgroupListRequestDTO req) {
         ProductSubgroupListResponseDTO response = new ProductSubgroupListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<ChProductSubgroup> productSubgroupList = productGroupDAO.getProductSubgroupList(req.getProductSubgroup(), req.getProductSubgroupDesc(), req.getRStatus(), businessUnits);
         response.setProductSubgroupList(productSubgroupList);
         return response;
@@ -686,7 +686,7 @@ public class ComplaintHandlingService {
     public ProductSubgroupUpdateResponseDTO saveUpdateProductSubgroup(ProductSubgroupUpdateRequestDTO req) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         ProductSubgroupUpdateResponseDTO response = new ProductSubgroupUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<ChProductSubgroup> productSubgroupList = productGroupDAO.getProductSubgroupList(session, req.getProductSubgroupRecord().getProductSubgroup(), null, null, businessUnits);
 
         if (!isNull(productSubgroupList) && !productSubgroupList.isEmpty() && req.isIsNew()) {
@@ -4034,7 +4034,6 @@ public class ComplaintHandlingService {
     
     public BaseDTO deleteChType(ChTypeSaveUpdateRequestDTO request) throws SQLException {
         BaseDTO response = new BaseDTO();
-        String businessUnit = request.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         ChType chType = complaintHandlingDAO.getChType(null, request.getChType().getChType(), businessUnitList, "A");
         if(chType != null) {

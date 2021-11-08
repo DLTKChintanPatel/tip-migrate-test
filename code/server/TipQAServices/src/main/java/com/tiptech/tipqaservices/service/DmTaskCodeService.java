@@ -1,4 +1,4 @@
-// LINT_TAG D8898B2539D3F364E1BC729D911EF2EFF0DE7ACD6A43AE2060A585904E117A51
+// LINT_TAG 90596897311DC394680862F7919545C89B3C5EFC88D633DE77B40DFA4D315924
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,13 +59,13 @@ public class DmTaskCodeService {
 
     public SaveOrUpdateDmTaskCodeResponseDTO updateDmTaskCode(SaveOrUpdateDmTaskCodeRequestDTO request) throws Exception {
         SaveOrUpdateDmTaskCodeResponseDTO response = new SaveOrUpdateDmTaskCodeResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        //List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GTaskCode gTaskCode = dmTaskCodeDAO.getDMTaskCode(businessUnitList, request.getGTaskCode().getTaskCode(), request.getGTaskCode().getRStatus());
-        
-        if(gTaskCode != null && request.isIsNew()) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GTaskCode gTaskCode;
+        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(businessUnitList, request.getGTaskCode().getTaskCode(), null, null, null, null, null, null, null, null, null);
+
+        if(!dmTaskCodeList.isEmpty() && request.isIsNew()) {
            response.setMessage("DUPLICATE_TASK_CODE");
-        } else if(gTaskCode == null && !request.isIsNew()) {
+        } else if(!dmTaskCodeList.isEmpty() && !request.isIsNew()) {
             response.setMessage("RECORD_NOT_FOUND");
         } else {
             gTaskCode = request.getGTaskCode();
@@ -88,7 +88,7 @@ public class DmTaskCodeService {
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
         List<GTaskCode> finalTaskCodeList = new ArrayList<GTaskCode>();
         
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         String rstat = req.getRStatus();
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";

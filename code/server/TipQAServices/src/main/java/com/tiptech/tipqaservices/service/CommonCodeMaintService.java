@@ -1,4 +1,4 @@
-// LINT_TAG 9E9697E84171925E03302B9C884CF083EE19D6D248845C7CA5B45B66DC8F25D
+// LINT_TAG E7245427640C768AD287C78B5A6F55E9580F8051841B2D8F061491F0F852BC80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2456,7 +2456,7 @@ public class CommonCodeMaintService {
 
     public PartCriticalityListResponseDTO listPartCriticalities(PartCriticalityListRequestDTO req) {
         PartCriticalityListResponseDTO response = new PartCriticalityListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GPartCriticality> findingCodes = partCriticalityDAO.listPartCriticalities(businessUnits, req);
         response.setPartCriticalityList(findingCodes);
         return response;
@@ -2465,7 +2465,7 @@ public class CommonCodeMaintService {
     public PartCriticalityUpdateResponseDTO updateSavePartCriticality(PartCriticalityUpdateRequestDTO request) throws Exception {
         PartCriticalityUpdateResponseDTO response = new PartCriticalityUpdateResponseDTO();
         if(!isNullorEmpty(request.getPartCriticality().getPartCriticalityCode()) && !request.getPartCriticality().getPartCriticalityCode().trim().isEmpty()) {
-            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
             PartCriticalityListRequestDTO listRequest = new PartCriticalityListRequestDTO();
             listRequest.setBusinessUnit(request.getPartCriticality().getBusinessUnit());
             listRequest.setPartCriticalityCode(request.getPartCriticality().getPartCriticalityCode());
