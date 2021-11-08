@@ -1,4 +1,4 @@
-// LINT_TAG EAC2C69BBEA4A9C419D0278C1B1E9EAFB770161CD298B095D06D86C5B79D178F
+// LINT_TAG 5AD3D374396F2698898DEF935810E3FD63FC7A0492CC054A8AC87DEF266FC2F2
 'use strict';
 
 class RskTaskPlanService {
@@ -271,32 +271,32 @@ class RskTaskPlanService {
                 "caption":   lang.REEVALUATION,
                 "columns":   [
                     {
-                        "alignment":    'center',
-                        "dataField":    'reEvalSeverity',
-                        "dataType":     'number',
-                        "caption":      lang.SEVERITY,
-                        "allowEditing": true,
-                        "lookup":       {
+                        "alignment":          'center',
+                        "dataField":          'reEvalSeverity',
+                        "dataType":           'number',
+                        "caption":            lang.SEVERITY,
+                        "allowEditing":       true,
                         "headerCellTemplate": (columnHeader, headerInfo) => {
                             columnHeader.addClass("red-color");
                             columnHeader.append(`${lang.SEVERITY} *`);
                         },
+                        "lookup": {
                             "dataSource":  this.severityList,
                             "valueExpr":   "value",
                             "displayExpr": "label"
                         }
                     },
                     {
-                        "alignment":    'center',
-                        "dataField":    'reEvalLikelihood',
-                        "dataType":     'number',
-                        "caption":      lang.LIKELIHOOD,
-                        "allowEditing": true,
-                        "lookup":       {
+                        "alignment":          'center',
+                        "dataField":          'reEvalLikelihood',
+                        "dataType":           'number',
+                        "caption":            lang.LIKELIHOOD,
+                        "allowEditing":       true,
                         "headerCellTemplate": (columnHeader, headerInfo) => {
                             columnHeader.addClass("red-color");
                             columnHeader.append(`${lang.LIKELIHOOD} *`);
                         },
+                        "lookup": {
                             "dataSource":  this.likelihoodList,
                             "valueExpr":   "value",
                             "displayExpr": "label"
