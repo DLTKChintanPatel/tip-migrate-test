@@ -1,11 +1,11 @@
-// LINT_TAG BF7D4B89C9709F4EA655E5B109D6C7F626419823A7411029966B02839E2AF9B2
+// LINT_TAG 177568288545CD0AA15D356AEF53780C9D6328388CFF6CB63CF3B29B11519C3A
 package com.tiptech.tipqadatamodel.dao;
 
 /**
  *
  * @author Paul
  */
-import com.tiptech.tipqadatamodel.domain.StgSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -281,7 +281,7 @@ public class SerialDAO extends BaseDAO {
         }
 
         sb.append( "SELECT COUNT(1) \n" );
-        sb.append( "FROM STG_SN_TRANS_TMP \n" );
+        sb.append( "FROM STG_SERIAL_ASSIGN \n" );
         sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) AND \n" );
 //        sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
         sb.append(getInClause("PART_NUMBER", partsWithQuote));
@@ -304,7 +304,7 @@ public class SerialDAO extends BaseDAO {
 
         stgSnTransTmpSelect( sb );
 
-        sb.append( "FROM STG_SN_TRANS_TMP \n" );
+        sb.append( "FROM STG_SERIAL_ASSIGN \n" );
         sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) \n" );
         sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
         sb.append( "AND SERIALNUM = :serialNum \n" );

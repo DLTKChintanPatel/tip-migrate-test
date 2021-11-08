@@ -1,4 +1,4 @@
-// LINT_TAG B2EBCEC65D12F7C5997F3688543508934908A30D65F66BDE5F566C975F5C2749
+// LINT_TAG A2D43B47A0F9056897B8033EAC8260DE39C1DB269C2DC164612DB3C66404A070
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1717,7 +1717,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         for (StgSnTransTmp sn : finalList) {
             if (totalSn >= orderQty) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SN_TRANS_TMP combined %d already met or exceeds the Quantity Requested %d",
+                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SERIAL_ASSIGN combined %d already met or exceeds the Quantity Requested %d",
                                 workOrder.getWorkOrder(), totalSn, orderQty), logs);
                 break;
             }
@@ -1838,7 +1838,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         int totalSn = existingSerialList.size() + existingStgSerialList.size() + finalList.size();
         if (totalSn >= orderQty) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SN_TRANS_TMP combined %d already met or exceeds the Quantity Requested %d",
+                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SERIAL_ASSIGN combined %d already met or exceeds the Quantity Requested %d",
                             workOrder.getWorkOrder(), totalSn, orderQty), logs);
             return false;
         }
@@ -1917,7 +1917,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         int totalSn = existingSerialList.size() + existingStgSerialList.size();
         if (totalSn >= orderQty) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SN_TRANS_TMP combined %d already met or exceeds the Quantity Requested %d",
+                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SERIAL_ASSIGN combined %d already met or exceeds the Quantity Requested %d",
                             workOrder.getWorkOrder(), totalSn, orderQty), logs);
             return false;
         }

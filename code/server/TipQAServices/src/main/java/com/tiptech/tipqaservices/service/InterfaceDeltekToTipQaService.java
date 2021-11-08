@@ -1,4 +1,4 @@
-// LINT_TAG F35DF25BBFC68E1036070EED5A6C7B22538A23AD251633763807EB72C0C8601
+// LINT_TAG 14F1078F729DEADDB159C879D8266679521381E9FD0543795BA2393EDC659988
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1059,7 +1059,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         for (StgSnTransTmp sn : finalList) {
             if (totalSn >= orderQty) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SN_TRANS_TMP combined %d already met or exceeds the Quantity Requested %d",
+                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SERIAL_ASSIGN combined %d already met or exceeds the Quantity Requested %d",
                                 workOrder.getWorkOrder(), totalSn, orderQty));
                 break;
             }
@@ -1153,7 +1153,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         int totalSn = existingSerialList.size() + existingIntSerialList.size();
         if (totalSn >= orderQty) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SN_TRANS_TMP combined %d already met or exceeds the Quantity Requested %d",
+                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SERIAL_ASSIGN combined %d already met or exceeds the Quantity Requested %d",
                             workOrder.getWorkOrder(), totalSn, orderQty));
             return false;
         }
