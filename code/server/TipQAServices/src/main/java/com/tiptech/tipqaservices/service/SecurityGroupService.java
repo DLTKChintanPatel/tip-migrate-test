@@ -1,4 +1,4 @@
-// LINT_TAG EA831AE700847CE0657497AE927EDD8397089224CCE82E1CFCFAE87B989B8372
+// LINT_TAG 8417B7DED3A78E4545331D06DCC883C35E1ACA087BF065A8D2AB78A7146E0BDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,6 +138,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import static java.util.Objects.isNull;
@@ -204,6 +205,9 @@ public class SecurityGroupService {
     
     @Autowired
     private CmTypeDAO cmTypeDAO;
+
+    @Autowired
+    private UserService userService;
 
     @Transactional
     public GetItemMasterUiConfigResponseDTO getItemMasterUiConfig(GetItemMasterUiConfigRequestDTO req) {
@@ -465,6 +469,9 @@ public class SecurityGroupService {
                 listRequest.setSecurityGroup(request.getSecurityGroup());
                 listRequest.setBusinessUnit(request.getBusinessUnit());
                 response = this.getSecToNcTypeRelList(listRequest);
+                // Update allow/deny map so user does not have to logout for changes to be in effect
+                Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(request.getBusinessUnit(), businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit()), userInfo.getSecurityGroups());
+                userInfo.setAllowDenyMap(allowDenyMap);
             }
         }
         return response;
