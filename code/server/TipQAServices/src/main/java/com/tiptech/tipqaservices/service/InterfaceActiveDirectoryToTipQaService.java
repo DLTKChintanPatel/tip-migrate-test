@@ -1,4 +1,4 @@
-// LINT_TAG CC57F0CF896258D26ACAAE18515A60C16F7BC8EFBC1E5F6FC85CF28349F97559
+// LINT_TAG 80A648A26998DF2D85AB83DD1403BD719D09977C91B8744C678D4D973947F7C4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
@@ -264,6 +264,9 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
     }
 
     private void populateLoginIdAliasAndLoginIdMap(List<String> searchableLoginIdAliasList, Map<String, String> missingManagerLoginIdAliasAndLoginIdPair) {
+        if(isNull(searchableLoginIdAliasList) || searchableLoginIdAliasList.size() == 0 ) {
+            return;
+        }
         List<Object[]> loginIdAndAliasPairFromDb = acIdsDAO.getLoginIdAliasAndLoginIdList(searchableLoginIdAliasList);
         if(!isNull(loginIdAndAliasPairFromDb) && loginIdAndAliasPairFromDb.size() > 0) {
 
@@ -298,6 +301,9 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
 
     private void populateMissingBumLoginIdAliasInfoFromActiveDirectory(List<String> missingManagerDnList, LdapTemplate activeDirectoryContext,
                                                                             Map<String, String> missingManagerDnLoginIdAliasPair, String loginIdAdMap) throws Exception {
+        if(isNull(missingManagerDnList) || missingManagerDnList.size() == 0 ) {
+            return;
+        }
         String filterForGettingAllManagerLogin  = "(&(objectCategory=person)(objectclass=user)(|(distinguishedName="
                                                             + String.join(")(distinguishedName=", missingManagerDnList) + ")))";
         List<Attributes> dnAndLoginIdAliasList = activeDirectoryContext.search(
@@ -381,7 +387,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
     private String populateLoginIdForPersonnel(String loginIdAlias) {
         String loginId = acIdsDAO.getExistingLoginIdRelatedToAlias(loginIdAlias);
         if(isNullorEmpty(loginId)) {
-            stgPersonnelDAO.generateLoginId(7);
+            loginId = stgPersonnelDAO.generateLoginId(7);
         }
         return loginId;
     }
