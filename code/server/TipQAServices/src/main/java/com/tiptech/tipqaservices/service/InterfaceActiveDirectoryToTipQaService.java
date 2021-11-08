@@ -1,6 +1,7 @@
-// LINT_TAG 9FD0A178673A32DE467F5DEC06BF422F2B2915A88B19C0BC20101F21639388C9
+// LINT_TAG CC57F0CF896258D26ACAAE18515A60C16F7BC8EFBC1E5F6FC85CF28349F97559
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
 import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
 import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
 import com.tiptech.tipqadatamodel.domain.ActiveDirectoryAndDatabaseFieldMap;
@@ -19,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.ldap.core.AttributesMapper;
 import org.springframework.ldap.core.LdapTemplate;
+import org.springframework.ldap.query.SearchScope;
 import org.springframework.stereotype.Repository;
 
 import javax.naming.NamingEnumeration;
@@ -57,6 +59,9 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
     @Autowired
     private StgPersonnelBumDAO stgPersonnelBumDAO;
 
+    @Autowired
+    private AcIdsDAO acIdsDAO;
+
     private static final String separatorOfSecurityGroup = ",";
 
     void integrateActiveDirectoryIntoPersonnelAgent(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -94,7 +99,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
                 return;
             }
             try {
-                currentDate = populateStgPersonnel(activeDirectoryContext, activeDirToStgTableMap, agentInfo, logId, hostLastImportDate, logDTO, lastRan);
+                currentDate = populateStgPersonnel(activeDirectoryContext, activeDirToStgTableMap, agentInfo, hostLastImportDate, logDTO, lastRan);
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
@@ -191,7 +196,8 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
     }
 
     List<StgPersonnel> mapActiveDirectoryWithStgPersonnel(List<Attributes> userInfoFromActiveDirectory, AgentInfoDTO agentInfo, Map<String, String> activeDirToStgTableMap,
-                                                          Map<String, String> securityGrpNameAndDnMap, Date hostLastImportDate,  Map<String, StgPersonnelBum> relationalBumRec) throws Exception {
+                                                          Map<String, String> securityGrpNameAndDnMap, Date hostLastImportDate,  Map<String, StgPersonnelBum> relationalBumRec,
+                                                          Map<String, String> personnelRecToProcess) throws Exception {
         List<StgPersonnel> stgPersonnelList = new ArrayList<>();
         for (Attributes userInfo : userInfoFromActiveDirectory) {
             StgPersonnel stgPersonnel = populateStgPersonnelFromActiveDir(userInfo, activeDirToStgTableMap, agentInfo, securityGrpNameAndDnMap);
@@ -199,6 +205,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
             stgPersonnelBum.setLoginid(stgPersonnel.getLoginid());
             stgPersonnel.setHostLastImportDate(hostLastImportDate);
             relationalBumRec.put(stgPersonnel.getLoginid(), stgPersonnelBum);
+            personnelRecToProcess.put(stgPersonnel.getDistinguishedName(), stgPersonnel.getLoginid());
             stgPersonnelList.add(stgPersonnel);
         }
 
@@ -207,28 +214,142 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
     }
 
     public Date populateStgPersonnel(LdapTemplate activeDirectoryContext, Map<String, String> activeDirToStgTableMap, AgentInfoDTO agentInfo,
-                                     long logId, Date hostLastImportDate, InterfaceAgentLogDTO logDTO, Date lastRanDate) throws Exception {
+                                     Date hostLastImportDate, InterfaceAgentLogDTO logDTO, Date lastRanDate) throws Exception {
         List<Attributes> userInfoFromActiveDirectory = getUserFromActiveDirectory(activeDirectoryContext, lastRanDate);
 
         Map<String, String> securityGrpNameAndDnMap = getSecurityGrpNameAndDnMap(activeDirectoryContext);
         Date currentDate = null;
         Map<String, StgPersonnelBum> relationalBumRec = new HashMap<>();
+        Map<String, String> availableLoginIdInfo = new HashMap<>();
+        List<StgPersonnel> remainingStgPersonnelList = new ArrayList<>();
         List<StgPersonnel> stgPersonnelList = mapActiveDirectoryWithStgPersonnel(userInfoFromActiveDirectory, agentInfo, activeDirToStgTableMap,
-                securityGrpNameAndDnMap, hostLastImportDate, relationalBumRec);
+                securityGrpNameAndDnMap, hostLastImportDate, relationalBumRec, availableLoginIdInfo);
+        List<String> missingManagerDnList = new ArrayList<>();
 
         for (StgPersonnel stgPersonnel : stgPersonnelList) {
-            agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Personnel : " + stgPersonnel.getPersonnelId() + " Login Id : " + stgPersonnel.getLoginidAlias());
-            stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
-            StgPersonnelBum stgPersonnelBum = relationalBumRec.containsKey(stgPersonnel.getLoginid()) ? relationalBumRec.get(stgPersonnel.getLoginid()) : null;
-            if(!isNull(stgPersonnelBum)) {
-                stgPersonnelBumDAO.saveOrUpdatePersonnelBum(stgPersonnelBum, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+            if(!canPopulateManagerInfoWithCurrentAvailableData(stgPersonnel, relationalBumRec, availableLoginIdInfo)) {
+                remainingStgPersonnelList.add(stgPersonnel);
+                missingManagerDnList.add(relationalBumRec.get(stgPersonnel.getLoginid()).getAcSupervisor());
             }
+        }
+
+        populateRemainingPersonnelRecord(remainingStgPersonnelList, missingManagerDnList, relationalBumRec,
+                activeDirectoryContext, activeDirToStgTableMap.get("LOGINID"));
+
+        for(StgPersonnel stgPersonnel: stgPersonnelList) {
+            StgPersonnelBum stgPersonnelBum = relationalBumRec.get(stgPersonnel.getLoginid());
+            saveStgPersonnel(stgPersonnel, logDTO, stgPersonnelBum);
             Date hostRecordDate = stgPersonnel.getHostLastModifiedDate();
-            if (hostRecordDate != null) {
+            if(hostRecordDate!=null) {
                 currentDate = hostRecordDate;
             }
         }
+
         return currentDate;
+    }
+
+    private void populateRemainingPersonnelRecord( List<StgPersonnel> remainingStgPersonnelList, List<String> missingManagerDnList,
+                                                   Map<String, StgPersonnelBum> relationalBumRec, LdapTemplate activeDirectoryContext, String loginIdAdMap) throws Exception {
+        if(isNull(remainingStgPersonnelList) || remainingStgPersonnelList.size() == 0) {
+            return;
+        }
+        Map<String, String> missingManagerDnLoginIdAliasPair = new HashMap<>();
+        List<String> searchableLoginIdAliasList = new ArrayList<>();
+        populateMissingBumLoginIdAliasInfoFromActiveDirectory(missingManagerDnList, activeDirectoryContext, missingManagerDnLoginIdAliasPair, loginIdAdMap);
+        replaceDnWithLoginIdAlias(remainingStgPersonnelList, relationalBumRec, missingManagerDnLoginIdAliasPair, searchableLoginIdAliasList);
+        Map<String, String> missingManagerLoginIdAliasAndLoginIdPair = new HashMap<>();
+        populateLoginIdAliasAndLoginIdMap(searchableLoginIdAliasList, missingManagerLoginIdAliasAndLoginIdPair);
+        replaceLoginIdAliasWithLoginId(remainingStgPersonnelList, relationalBumRec, missingManagerLoginIdAliasAndLoginIdPair);
+        return;
+    }
+
+    private void populateLoginIdAliasAndLoginIdMap(List<String> searchableLoginIdAliasList, Map<String, String> missingManagerLoginIdAliasAndLoginIdPair) {
+        List<Object[]> loginIdAndAliasPairFromDb = acIdsDAO.getLoginIdAliasAndLoginIdList(searchableLoginIdAliasList);
+        if(!isNull(loginIdAndAliasPairFromDb) && loginIdAndAliasPairFromDb.size() > 0) {
+
+            for(Object[] loginIdAndAliasPair: loginIdAndAliasPairFromDb) {
+                String loginId = (String) loginIdAndAliasPair[0];
+                String loginIdAlias = (String) loginIdAndAliasPair[1];
+                if(!isNullorEmpty(loginIdAlias) && !missingManagerLoginIdAliasAndLoginIdPair.containsKey(loginIdAlias)) {
+                    missingManagerLoginIdAliasAndLoginIdPair.put(loginIdAlias, loginId);
+                }
+            }
+        }
+    }
+
+    private void replaceDnWithLoginIdAlias( List<StgPersonnel> remainingStgPersonnelList, Map<String, StgPersonnelBum> relationalBumRec,
+                                            Map<String, String> missingManagerDnLoginIdAliasPair, List<String> searchableLoginIdAliasList) {
+        for(StgPersonnel stgPersonnel : remainingStgPersonnelList) {
+            StgPersonnelBum stgPersonnelBum = relationalBumRec.get(stgPersonnel.getLoginid());
+            populateTmAndAcSupervisorLoginId(stgPersonnelBum, missingManagerDnLoginIdAliasPair);
+            if(!isNull(stgPersonnelBum) && !isNullorEmpty(stgPersonnelBum.getAcSupervisor())) {
+                searchableLoginIdAliasList.add(stgPersonnelBum.getAcSupervisor());
+            }
+        }
+    }
+
+    private void replaceLoginIdAliasWithLoginId( List<StgPersonnel> remainingStgPersonnelList, Map<String, StgPersonnelBum> relationalBumRec,
+                                            Map<String, String> missingManagerDnLoginIdAliasPair) {
+        for(StgPersonnel stgPersonnel : remainingStgPersonnelList) {
+            StgPersonnelBum stgPersonnelBum = relationalBumRec.get(stgPersonnel.getLoginid());
+            populateTmAndAcSupervisorLoginId(stgPersonnelBum, missingManagerDnLoginIdAliasPair);
+        }
+    }
+
+    private void populateMissingBumLoginIdAliasInfoFromActiveDirectory(List<String> missingManagerDnList, LdapTemplate activeDirectoryContext,
+                                                                            Map<String, String> missingManagerDnLoginIdAliasPair, String loginIdAdMap) throws Exception {
+        String filterForGettingAllManagerLogin  = "(&(objectCategory=person)(objectclass=user)(|(distinguishedName="
+                                                            + String.join(")(distinguishedName=", missingManagerDnList) + ")))";
+        List<Attributes> dnAndLoginIdAliasList = activeDirectoryContext.search(
+                query()
+                        .base("")
+                        .attributes("distinguishedName", loginIdAdMap)
+                        .searchScope(SearchScope.SUBTREE).filter(filterForGettingAllManagerLogin) ,
+                        (AttributesMapper<Attributes>) attrs -> attrs);
+
+        for (Attributes dnAndLoginIdAlias : dnAndLoginIdAliasList) {
+            if (dnAndLoginIdAlias.get("sAMAccountName") != null && dnAndLoginIdAlias.get("distinguishedName") != null
+                    && dnAndLoginIdAlias.get("sAMAccountName").get() != null && dnAndLoginIdAlias.get("distinguishedName").get() != null) {
+                missingManagerDnLoginIdAliasPair.put((String) dnAndLoginIdAlias.get("distinguishedName").get(), (String) dnAndLoginIdAlias.get("sAMAccountName").get());
+            }
+        }
+    }
+
+    private boolean canPopulateManagerInfoWithCurrentAvailableData(StgPersonnel stgPersonnel, Map<String, StgPersonnelBum> relationalBumRec,
+                                                                   Map<String, String> availableLoginIdInfo) {
+        StgPersonnelBum stgPersonnelBum = relationalBumRec.containsKey(stgPersonnel.getLoginid()) ? relationalBumRec.get(stgPersonnel.getLoginid()) : null;
+        if(isManagerInfoMissing(stgPersonnelBum, stgPersonnel, availableLoginIdInfo)) {
+            return false;
+        }
+        populateTmAndAcSupervisorLoginId(stgPersonnelBum, availableLoginIdInfo);
+        return  true;
+    }
+
+    private void saveStgPersonnel(StgPersonnel stgPersonnel, InterfaceAgentLogDTO logDTO, StgPersonnelBum stgPersonnelBum) throws  Exception {
+        agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Personnel : " + stgPersonnel.getPersonnelId()
+                + " Login Id : " + stgPersonnel.getLoginidAlias());
+        stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+        if(!isNull(stgPersonnelBum)) {
+            stgPersonnelBumDAO.saveOrUpdatePersonnelBum(stgPersonnelBum, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+        }
+    }
+
+    private void populateTmAndAcSupervisorLoginId(StgPersonnelBum stgPersonnelBum, Map<String, String> availableLoginIdInfo) {
+        if(isNull(stgPersonnelBum)) {
+            return;
+        }
+        stgPersonnelBum.setTmSupervisor(getLoginIdForManager(availableLoginIdInfo, stgPersonnelBum.getTmSupervisor()));
+        stgPersonnelBum.setAcSupervisor(getLoginIdForManager(availableLoginIdInfo, stgPersonnelBum.getAcSupervisor()));
+    }
+
+    private String getLoginIdForManager( Map<String, String> personnelRecToProcess, String distinguishedName ) {
+        return personnelRecToProcess.get(distinguishedName);
+    }
+
+    private boolean isManagerInfoMissing(StgPersonnelBum stgPersonnelBum, StgPersonnel stgPersonnel, Map<String, String> personnelRecToProcess) {
+        return !isNull(stgPersonnelBum) && !isNullorEmpty(stgPersonnelBum.getAcSupervisor())
+                && !stgPersonnel.getDistinguishedName().equals(stgPersonnelBum.getAcSupervisor())
+                        && isNull(personnelRecToProcess.get(stgPersonnelBum.getAcSupervisor()));
     }
 
     private String getValueFromActiveDirectoryAttribute(Attributes userInfo, String activeDirKeyword) throws Exception {
@@ -257,11 +378,19 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         return personnelBum;
     }
 
+    private String populateLoginIdForPersonnel(String loginIdAlias) {
+        String loginId = acIdsDAO.getExistingLoginIdRelatedToAlias(loginIdAlias);
+        if(isNullorEmpty(loginId)) {
+            stgPersonnelDAO.generateLoginId(7);
+        }
+        return loginId;
+    }
+
     StgPersonnel populateStgPersonnelFromActiveDir(Attributes userInfo, Map<String, String> activeDirToStgTableMap, AgentInfoDTO agentInfo, Map<String, String> securityGrpNameAndDnMap) throws Exception {
         StgPersonnel personnel = new StgPersonnel();
         personnel.setPersonnelId(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_ID")));
-        personnel.setLoginid(stgPersonnelDAO.generateLoginId(7));
         personnel.setLoginidAlias(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("LOGINID")));
+        personnel.setLoginid(populateLoginIdForPersonnel(personnel.getLoginidAlias()));
         personnel.setFirstname(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("FIRSTNAME")));
         personnel.setMiddleInitial(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("MIDDLE_INITIAL")));
         personnel.setLastname(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("LASTNAME")));
@@ -298,6 +427,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         personnel.setReceiveRskEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_RSK_EMAIL")));
         personnel.setReceiveCmEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_CM_EMAIL")));
         personnel.setReceiveApqEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_APQ_EMAIL")));
+        personnel.setDistinguishedName(getValueFromActiveDirectoryAttribute(userInfo, "distinguishedName"));
         populateDefaultValuesForPersonnel(personnel, agentInfo);
         populateSecurityGroup(userInfo, personnel, securityGrpNameAndDnMap);
         return personnel;
