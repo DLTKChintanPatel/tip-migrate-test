@@ -40,6 +40,13 @@ class TransferController extends ComponentController {
                 let tempLData = null;
                 let langObj = {};
                 let mruObj = {};
+                if(result.data.langList) {
+                    result.data.langList.forEach(language => {
+                        if (language.isEnabled == true) {
+                            tempLData = {language: language.langLocale}
+                        }
+                    });
+                }
                 if (tempLData == null) {
                     mruObj = {
                         "workorder": [],
