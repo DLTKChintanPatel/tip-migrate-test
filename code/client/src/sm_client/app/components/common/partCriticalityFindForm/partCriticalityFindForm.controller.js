@@ -1,4 +1,4 @@
-// LINT_TAG 7DFCFADDBECEE6B563D678B2FD4AAC3EBB5071927487AE29DA44A30AF2721278
+// LINT_TAG E370207EB1FE0F5CF70B53DAD5B85BF19CEDA36C4B5BD1F369F2FEF398888941
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -108,6 +108,11 @@ class PartCriticalityFindFormController {
                 "alignment": 'center',
                 "dataField": 'description',
                 "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
 
