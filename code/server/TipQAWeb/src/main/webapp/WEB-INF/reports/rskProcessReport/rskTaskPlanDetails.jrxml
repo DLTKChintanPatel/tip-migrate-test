@@ -19,13 +19,13 @@
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{rskTreeList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["taskPlanSubReport.jasper"]]></subreportExpression>
 			</subreport>
-			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="1" width="555" height="15" backcolor="#A1A1A1" uuid="38d73699-6c59-403d-8d72-a9069d7244fe">
+			<textField textAdjust="ScaleFont">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="1" width="555" height="16" backcolor="#A1A1A1" uuid="feddbe98-09ec-4386-ad17-1f2f91611de6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Left">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				<textElement textAlignment="Left" markup="none">
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Task Plan Summary"]]></textFieldExpression>
 			</textField>
@@ -37,13 +37,12 @@
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{rskTreeList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["taskPlanDetailsL1.jasper"]]></subreportExpression>
 			</subreport>
-			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#A1A1A1" uuid="a1eb30cc-9006-4a51-af41-3a15136ed093">
+			<textField textAdjust="ScaleFont">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="1" width="555" height="16" backcolor="#A1A1A1" uuid="c5e495fd-3a3b-429a-b3c6-bf4ae9bb398b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Left">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				<textElement textAlignment="Left" markup="none">
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Task Plan Details"]]></textFieldExpression>
 			</textField>
