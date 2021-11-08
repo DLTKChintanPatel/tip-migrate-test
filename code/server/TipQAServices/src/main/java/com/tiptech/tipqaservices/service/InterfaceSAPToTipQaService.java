@@ -1,4 +1,4 @@
-// LINT_TAG 1E4AC8FCBFB0B3624E01A4492A6A6214A32F85E94F5609F774825A9CC00296F
+// LINT_TAG C0DA460C1FED732FCE8D5565A0008E145454B4B9FF79D2EC54B6BFF0625BC4A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.StgSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.SAPAgentServiceName;
 import com.tiptech.tipqadatamodel.domain.SAPOptions;
@@ -2014,6 +2015,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     private StgSnTransTmp populateSnAssignFromJSON(JsonNode hostSnAssign, StgWorkOrder stgWorkOrder, AgentInfoDTO agentInfo) {
         StgSnTransTmp stgSnTransTmp = new StgSnTransTmp();
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+        SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
         GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), agentInfo.getBusinessUnit());
         List<GWorkOrderType> typeList = stgWorkOrderDAO.getWorkOrderType(stgWorkOrder.getWorkOrderType(),
                 businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
@@ -2023,7 +2025,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         }
         stgSnTransTmp.setWorkOrder(hostSnAssign.get("Aufnr").asText());
         stgSnTransTmp.setSerialnum(hostSnAssign.get("Serial").asText());
-        stgSnTransTmp.setOperation(hostSnAssign.get("Ktsch").asText());
+        String operation = hostSnAssign.get("Ktsch").asText();
+        if (isNullorEmpty(operation)) {
+            operation = snSetup.getDefaultOpcodeConfig() != null ? snSetup.getDefaultOpcodeConfig() :
+                    EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue();
+        }
+        stgSnTransTmp.setOperation(operation);
         stgSnTransTmp.setStepOrder(hostSnAssign.get("Vornr").asLong());
         stgSnTransTmp.setHostMrpType(agentInfo.getMrpType());
         stgSnTransTmp.setPartNumber(stgWorkOrder.getPartNumber());

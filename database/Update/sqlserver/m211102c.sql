@@ -56,20 +56,6 @@ Begin
     insert into CONDITIONAL_OP_GROUP ([NAME], QUERY) values ('eventType', 'select distinct e.event_type as "VAL" from sn_event e inner join sn_log_event l on e.business_unit = l.business_unit where e.business_unit in ( :buList ) order by e.event_type asc');
   end;
 
-  select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'controlType' and MODULE_TYPE = 'FM';
-  if @cnt < 1
-  begin
-    insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('controlType', 'FM', 'CONTROL_TYPE', 1, 'controlType');
-  end;
-
-  select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'eventType' and MODULE_TYPE = 'FM';
-  if @cnt < 1
-  begin
-    insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('eventType', 'FM', 'EVENT_TYPE', 2, 'eventType');
-  end;
-
   select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'intervalHours' and MODULE_TYPE = 'FM';
   if @cnt < 1
   begin
@@ -109,21 +95,21 @@ Begin
   if @cnt < 1
   begin
     insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('intervalUseWarn', 'FM', 'INTERVAL_HOURS_WARN', 8, 'numeric');
+	values ('intervalUseWarn', 'FM', 'INTERVAL_USE_WARN', 8, 'numeric');
   end;
 
   select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'intervalUseLifeLimit' and MODULE_TYPE = 'FM';
   if @cnt < 1
   begin
     insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('intervalUseLifeLimit', 'FM', 'INTERVAL_HOURS_LIFE_LIMIT', 9, 'numeric');
+	values ('intervalUseLifeLimit', 'FM', 'INTERVAL_USE_LIFE_LIMIT', 9, 'numeric');
   end;
 
   select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'intervalUseLifeLimitWarn' and MODULE_TYPE = 'FM';
   if @cnt < 1
   begin
     insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('intervalUseLifeLimitWarn', 'FM', 'INTERVAL_HOURS_LIFE_LIMIT_WARN', 10, 'numeric');
+	values ('intervalUseLifeLimitWarn', 'FM', 'INTERVAL_USE_LIFE_LIMIT_WARN', 10, 'numeric');
   end;
 
   select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'segmentType' and MODULE_TYPE = 'FM';

@@ -1,4 +1,4 @@
-// LINT_TAG D251487FDB085A9BFECA68C7D3FDDC05C3FE415CEE19D61394057944D39981EB
+// LINT_TAG 313AA5FDBE0CA21C15B98CEC0E8C6AB9D1EA72DB387C73A0687113D0FE4BE518
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -917,10 +917,13 @@ public class RiskManagementService extends BaseDAO {
         return nextStatus;
     }
 
-    public String validateRskRecordProcessToNextStatus(Session session, String nextStatus, RskRecord rskRecord,
-                                                       RskProcessStatusRequestDTO req, boolean noApprovalsExists) {
+    public String validateRskRecordProcessToNextStatus(Session session, String nextStatus, RskRecord rskRecord, RskProcessStatusRequestDTO req,
+                                                       boolean noApprovalsExists, List<RskTaskPlan> rskTaskPlanList) {
         switch (nextStatus) {
             case "WA":
+                if(rskTaskPlanList.isEmpty()) {
+                    return "RISK_RECORD_CANNOT_BE_PROCESSED_WITH_NO_TASK_PLAN_ITEMS_IDENTIFIED";
+                }
                 if(noApprovalsExists && isNullorEmpty(req.getApprovalOrLoginId())) {
                     return "REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS"; // special message that will prompt for reassign form
                 }
@@ -994,7 +997,7 @@ public class RiskManagementService extends BaseDAO {
                     response.setValidationFailed(true);
                 } else {
                     errorMsg = this.validateRskRecordProcessToNextStatus(session, nextStatus, rskRecord, req,
-                            (approvalsList == null || approvalsList.isEmpty()));
+                            (approvalsList == null || approvalsList.isEmpty()), rskTaskPlanList);
                 }
                 if (!isNullorEmpty(errorMsg)) {
                     response.setMessage(errorMsg);
