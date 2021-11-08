@@ -1447,7 +1447,7 @@ public class TraceableConfigurationListService {
                             businessUnits, snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit()));
                 }
                 catch(Exception e){
-                    logger.error("Email sending failed due to " + e.getCause().getMessage());
+                    logger.error("Email sending failed.", e);
                 }
             }
         } else {
