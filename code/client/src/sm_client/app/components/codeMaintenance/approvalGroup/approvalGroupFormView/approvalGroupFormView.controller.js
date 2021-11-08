@@ -1,4 +1,4 @@
-// LINT_TAG 188D8D3EAF307D807BC389A314FB8521C2F5078F39C688E861864D402C86687C
+// LINT_TAG 56E0BD7BF673C56573817FCDC42081688C149729D5054BC9E10BFB4E19B19BA6
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -57,7 +57,7 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
         } else {
             // empty record
             this.domain.deleteDisable = true;
-            if (this.isNew) {
+            if (this.domain.isNew) {
                 this.domain.screenIsViewOnly = false;
                 this.domain.createNewDisable = true;
             } else {
@@ -95,7 +95,7 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
         this.segmentRecord.sendReminderEmail = "F";
         this.segmentRecord.rstatus = "A";
 
-        this.isNew = true;
+        this.domain.isNew = true;
         this.setUserAccess();
         this.dataModified();
     }
@@ -108,8 +108,8 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
         } else {
             this.saveRecord(this.segmentRecord).then( () => {
                 this.loadData();
-                if (this.isNew) {
-                    this.isNew = false;
+                if (this.domain.isNew) {
+                    this.domain.isNew = false;
                     this.$state.go( 'app.approvalgroup.approvalgroupformview.amloginidrelation', {}, { "reload": 'app.approvalgroup.approvalgroupformview.amloginidrelation' } );
                 }
                 this.setUserAccess();
@@ -129,8 +129,8 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
         this.setUserAccess();
         this.dataChanged = false;
         this.domain.saveDataDisable = true;
-        if (this.isNew) {
-            this.isNew = false;
+        if (this.domain.isNew) {
+            this.domain.isNew = false;
             this.$state.go( 'app.approvalgroup.approvalgroupformview.amloginidrelation', {}, { "reload": 'app.approvalgroup.approvalgroupformview.amloginidrelation' } );
         }
     }

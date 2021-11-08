@@ -1,4 +1,4 @@
-// LINT_TAG 2257E3DB52C1F80F3291E511028CDC7625125C84B9A24695783775A21BEC5FE6
+// LINT_TAG 7ACB40047C57761611A264A917D7C2BD1C89DC48ABA2AB62332AD68F26649F3D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -100,6 +100,9 @@ class PartNumberFindFormController {
     findPartNumbers () {
         angular.element( '#fpnumResult' ).trigger( 'click' );
         this.partNumberQueryListGridData = [];
+        if ( this.findForm.partNumber ) {
+            this.dataService.addMRUEntry( "partNumberMRU", this.findForm.partNumber );
+        }
         let params = {
             "partNumber":             this.findForm.partNumber ? ( this.findForm.partNumber ).toUpperCase() : this.findForm.partNumber,
             "partGroup":              this.findForm.partGroup ? ( this.findForm.partGroup ).toUpperCase() : this.findForm.partGroup,

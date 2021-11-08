@@ -1,4 +1,4 @@
-// LINT_TAG 9630913DFE8006FADFEB61A3CAB9C1AEE4D2A05E3F0E29DD2546DCBCCBF85D86
+// LINT_TAG B8EC02A5CE1173C617B6ED1B839134F828752EB5936629BABEBC2E4009DD795F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -216,7 +216,7 @@ class ConditionFormatController extends ComponentController {
         let params = {
             "moduleType": this.moduleType
         };
-        self.dataService.getConditionalFormatSetup(params).then(data => {
+        return self.dataService.getConditionalFormatSetup(params).then(data => {
             $log.info("getSetup: ", data);
             if (data.data.message) {
                 self.warningMessage = self.getVariMessage(data.data.message);
@@ -295,7 +295,7 @@ class ConditionFormatController extends ComponentController {
                     self.opsrc[name] = val;
                 });
                 //
-                self.getSavedCF(self);
+                return self.getSavedCF(self);
             }
         });
     }
@@ -304,7 +304,7 @@ class ConditionFormatController extends ComponentController {
         let params = {
             "moduleType": self.moduleType
         };
-        self.dataService.getConditionalFormatList(params).then(data => {
+        return self.dataService.getConditionalFormatList(params).then(data => {
             $log.info("getConditionalFormatList: ", data);
             if (data.data.message) {
                 self.warningMessage = self.getVariMessage(data.data.message);
@@ -1327,7 +1327,7 @@ export function setupConditionFormat(pageScope, moduleType) {
     $log.info("setupConditionFormat");
     parentScope = pageScope;
     cfc.moduleType = moduleType;
-    cfc.getSetup(cfc);
+    return cfc.getSetup(cfc);
 }
 
 export function openConditionFormat() {
