@@ -1,4 +1,4 @@
-// LINT_TAG E7245427640C768AD287C78B5A6F55E9580F8051841B2D8F061491F0F852BC80
+// LINT_TAG F381B34D1A46988878D1D27F33FA322FCBB2AFD917A536554A480170C8351489
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -431,6 +431,7 @@ import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ItemMasterRelSegmentDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelResponseDTO;
@@ -2158,8 +2159,11 @@ public class CommonCodeMaintService {
     public FactoryCodeUpdateResponseDTO updateSaveFactoryCode(FactoryCodeUpdateRequestDTO request) throws Exception {
         FactoryCodeUpdateResponseDTO response = new FactoryCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        GFactoryCode factoryCode = factoryDAO.getFactory(request.getFactoryRecord().getFactoryCode(), businessUnits);
-        if(factoryCode != null && request.isIsNew() == true) {
+        ListFactoryCodeRequestDTO listFactoryCodeRequestDTO = new ListFactoryCodeRequestDTO();
+        listFactoryCodeRequestDTO.setFactoryCode(request.getFactoryRecord().getFactoryCode());
+        listFactoryCodeRequestDTO.setRStatus("A");
+        List<GFactoryCode> gFactoryCodes = factoryDAO.listFactoryCodes(businessUnits, listFactoryCodeRequestDTO);
+        if(!gFactoryCodes.isEmpty() && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_FACTORY_CODE");
         } else {
             if(request.getFactoryRecord() != null) {
@@ -2167,7 +2171,7 @@ public class CommonCodeMaintService {
                 request.getFactoryRecord().setRevisedBy(userInfo.getLoginId());
             }
             factoryDAO.updateSaveFactoryCode(request.getFactoryRecord(), request.isIsNew());
-            response.setFactoryRecord(factoryDAO.getFactory(request.getFactoryRecord().getFactoryCode(), businessUnits));
+            response.setFactoryRecord(factoryDAO.getFactory(request.getFactoryRecord().getFactoryCode(), Arrays.asList(request.getBusinessUnit())));
         }
         return response;
     }
@@ -2175,14 +2179,14 @@ public class CommonCodeMaintService {
     public CommCodeUpdateResponseDTO updateSaveCommodityCode(CommCodeUpdateRequestDTO request) throws Exception {
         CommCodeUpdateResponseDTO response = new CommCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        GCommCode commCode = gCommCodeDAO.getCommodityCode(request.getCommRecord().getCommRefNum(), businessUnits);
-        if(commCode != null && request.isIsNew() == true) {
+        List<GCommCode> gCommCodes = gCommCodeDAO.getCommodityCodeList(request.getCommRecord().getCommRefNum(), null, businessUnits);
+        if(!gCommCodes.isEmpty() && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_COMM_CODE");
         } else {
             request.getCommRecord().setRevisedBy(userInfo.getLoginId());
             request.getCommRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             gCommCodeDAO.updateSaveCommodityCode(request.getCommRecord(), request.isIsNew());
-            response.setCommRecord(gCommCodeDAO.getCommodityCode(request.getCommRecord().getCommRefNum(), businessUnits));
+            response.setCommRecord(gCommCodeDAO.getCommodityCode(request.getCommRecord().getCommRefNum(), Arrays.asList(request.getBusinessUnit())));
         }
         return response;
     }
@@ -7270,9 +7274,10 @@ public class CommonCodeMaintService {
     public EndUsePartModelUpdateResponseDTO updateSaveEndUsePartModel(EndUsePartModelUpdateRequestDTO request) {
         EndUsePartModelUpdateResponseDTO response = new EndUsePartModelUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        GModelNumber gModelNumber = gModelNumberDAO.getModelNumberByModelNumber(businessUnitList,
+        GModelNumber gModelNumber;
+        List<GModelNumber> gModelNumbers = gModelNumberDAO.getModelNumberByModelNumberList(businessUnitList,
                 request.getEndUsePartModel().getModelNumber());
-        if (gModelNumber != null && request.isIsNew()) {
+        if (!gModelNumbers.isEmpty() && request.isIsNew()) {
             response.setMessage("DUPLICATE_END_USE_PART_MODEL");
         } else {
             gModelNumber = request.getEndUsePartModel();
@@ -7379,8 +7384,10 @@ public class CommonCodeMaintService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GCategory gCategory = null;
         if (request.getgCategory().getGCategoryPk() == 0) {
-            gCategory = gCategoryDAO.getGCategoryByCategory(request.getgCategory().getCategory(), businessUnitList);
-            if (gCategory != null) {
+            GCategoryListRequestDTO gCategoryListRequestDTO = new GCategoryListRequestDTO();
+            gCategoryListRequestDTO.setCategory(request.getgCategory().getCategory());
+            List<GCategory> categoryList = gCategoryDAO.getGCategoryList(gCategoryListRequestDTO, businessUnitList);
+            if (!categoryList.isEmpty()) {
                 response.setMessage("DUPLICATE_CATEGORY_CODE");
                 return response;
             } else {
@@ -7392,7 +7399,7 @@ public class CommonCodeMaintService {
         gCategory.setDateRevised(dateUtils.getCurrentUTCDate());
         gCategory.setRevisedBy(userInfo.getLoginId());
         gCategoryDAO.saveOrUpdate(gCategory);
-        response.setgCategory(gCategoryDAO.getGCategoryByCategory(gCategory.getCategory(), businessUnitList));
+        response.setgCategory(gCategoryDAO.getGCategoryByCategory(gCategory.getCategory(), Arrays.asList(request.getBusinessUnit())));
         return response;
     }
 
