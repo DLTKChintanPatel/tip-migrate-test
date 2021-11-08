@@ -1,4 +1,4 @@
-// LINT_TAG EB06C05784C84D27A3F77D7F15B34B3450B3A5F4BE47680800910149C6152C0A
+// LINT_TAG DD16E4017B22FBD1D6C375A4CC0AC5B2540A62D42806A867FC395AB2622BB1BC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -319,7 +319,7 @@ public class RiskManagementReportService extends BaseDAO {
         fillRskActionHistory(rskHistoryData, rskRecord, attachmentList);
         JRBeanCollectionDataSource rskActionHistoryDataSource = new JRBeanCollectionDataSource(rskHistoryData);
 
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         parameters.put("companyLogo", reportService.getCompanyLogo());
 
         parameters.put("showGraphicHeader", request.isHeaderImage() ? "T": "F");
