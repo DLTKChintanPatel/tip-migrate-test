@@ -1,4 +1,4 @@
-// LINT_TAG 12D542C7277AFC35ABFA4431C00EA363E8A8201B477991847BBDC195868BDC7D
+// LINT_TAG EAC2C69BBEA4A9C419D0278C1B1E9EAFB770161CD298B095D06D86C5B79D178F
 'use strict';
 
 class RskTaskPlanService {
@@ -277,6 +277,10 @@ class RskTaskPlanService {
                         "caption":      lang.SEVERITY,
                         "allowEditing": true,
                         "lookup":       {
+                        "headerCellTemplate": (columnHeader, headerInfo) => {
+                            columnHeader.addClass("red-color");
+                            columnHeader.append(`${lang.SEVERITY} *`);
+                        },
                             "dataSource":  this.severityList,
                             "valueExpr":   "value",
                             "displayExpr": "label"
@@ -289,6 +293,10 @@ class RskTaskPlanService {
                         "caption":      lang.LIKELIHOOD,
                         "allowEditing": true,
                         "lookup":       {
+                        "headerCellTemplate": (columnHeader, headerInfo) => {
+                            columnHeader.addClass("red-color");
+                            columnHeader.append(`${lang.LIKELIHOOD} *`);
+                        },
                             "dataSource":  this.likelihoodList,
                             "valueExpr":   "value",
                             "displayExpr": "label"
