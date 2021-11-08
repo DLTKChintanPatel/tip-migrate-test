@@ -1,4 +1,4 @@
-// LINT_TAG 80A648A26998DF2D85AB83DD1403BD719D09977C91B8744C678D4D973947F7C4
+// LINT_TAG 33DA8806BAF24C745B0A92AC85F1EB50F19DA55517B79BA1C86BD7F87CA71028
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
@@ -314,9 +314,9 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
                         (AttributesMapper<Attributes>) attrs -> attrs);
 
         for (Attributes dnAndLoginIdAlias : dnAndLoginIdAliasList) {
-            if (dnAndLoginIdAlias.get("sAMAccountName") != null && dnAndLoginIdAlias.get("distinguishedName") != null
-                    && dnAndLoginIdAlias.get("sAMAccountName").get() != null && dnAndLoginIdAlias.get("distinguishedName").get() != null) {
-                missingManagerDnLoginIdAliasPair.put((String) dnAndLoginIdAlias.get("distinguishedName").get(), (String) dnAndLoginIdAlias.get("sAMAccountName").get());
+            if (dnAndLoginIdAlias.get(loginIdAdMap) != null && dnAndLoginIdAlias.get("distinguishedName") != null
+                    && dnAndLoginIdAlias.get(loginIdAdMap).get() != null && dnAndLoginIdAlias.get("distinguishedName").get() != null) {
+                missingManagerDnLoginIdAliasPair.put((String) dnAndLoginIdAlias.get("distinguishedName").get(), (String) dnAndLoginIdAlias.get(loginIdAdMap).get());
             }
         }
     }
