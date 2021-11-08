@@ -1,4 +1,4 @@
-// LINT_TAG 8AB5151DCB7D553930C3964792F2D0349C353F344BA40DA2483FDBF400F5E30A
+// LINT_TAG 40181F488AD34CD7F2D07DEE59C3570362291B5180F4987955DC43F37B00ED73
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -191,12 +191,12 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         switch (operation) {
             case "INLIST8":
                 if (!itemList.trim().isEmpty()) {
-                    result = "G_UI_ELEMENT.ELEMENT_TYPE IN ( " + itemList + " )";
+                    result = "G_UI_ELEMENTS.ELEMENT_TYPE IN ( " + itemList + " )";
                 }
                 break;
             case "NOTINLIST8":
                 if (!itemList.trim().isEmpty()) {
-                    result = "G_UI_ELEMENT.ELEMENT_TYPE NOT IN ( " + itemList + " )";
+                    result = "G_UI_ELEMENTS.ELEMENT_TYPE NOT IN ( " + itemList + " )";
                 }
                 break;
             default:
