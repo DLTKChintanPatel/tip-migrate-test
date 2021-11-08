@@ -1,4 +1,4 @@
-// LINT_TAG 40CFABACAF95ED5B342C397BEAD5125B2AB70A76C3D32AAEB5A495E4F47884C7
+// LINT_TAG ECD26A7A33F70BDFC452A28402923D8CD4207CC13DBA1FF6A59508292CFFB72C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -10,11 +10,16 @@ import com.tiptech.tipqadatamodel.domain.SnLogEvent;
 import com.tiptech.tipqadatamodel.domain.SnLogEventHist;
 import com.tiptech.tipqadatamodel.domain.SnLogEventSummary;
 import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryDTO;
-import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryExtraDTO;
 import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryHist;
 import com.tiptech.tipqadatamodel.dto.EventPartNumberRelDTO;
 import com.tiptech.tipqadatamodel.dto.EventSegmentRelDTO;
+import com.tiptech.tipqadatamodel.dto.MtbfReportingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MtbfReportingResultDTO;
+import com.tiptech.tipqadatamodel.dto.SnAllLogEventInfoDTO;
 import com.tiptech.tipqadatamodel.dto.SnLogEventDTO;
+import com.tiptech.tipqadatamodel.dto.SnLogEventSummaryExtraDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -437,6 +442,204 @@ public class SnEventDAO extends BaseDAO{
     }
 
     @Transactional
+    public List<SnAllLogEventInfoDTO> getAllLogEventInfo(String sqlCondition, List<String> businessUnitList,
+                                                         List<Long> logEventSummaryHistory, List<Long> intControlHistory,
+                                                         List<Long> relSegmentHistory, List<Long> segmentHistory) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT DISTINCT \n");
+        sql.append("SN_LOG_EVENT_SUMMARY.SN_LOG_EVENT_SUMMARY_PK, \n");
+        sql.append("SN_LOG_EVENT_SUMMARY.PART_NUMBER, \n");
+        sql.append("SN_LOG_EVENT_SUMMARY.SERIAL_NUMBER, \n");
+        sql.append("SN_LOG_EVENT_SUMMARY.CURRENT_INTERVAL_HOURS, \n");
+        sql.append("SN_LOG_EVENT_SUMMARY.TOTAL_INTERVAL_HOURS, \n");
+        sql.append("SN_LOG_EVENT_SUMMARY.CURRENT_INTERVAL_USE, \n");
+        sql.append("SN_LOG_EVENT_SUMMARY.TOTAL_INTERVAL_USE, \n");
+        sql.append("SN_LOG_EVENT_SUMMARY.BUSINESS_UNIT, \n");
+        sql.append("SN_LOG_EVENT_SUMMARY.R_STATUS, \n");
+        sql.append("SN_LOG_EVENT_SUMMARY.WHO_MODIFIED, \n");
+        sql.append("SN_LOG_EVENT_SUMMARY.DATE_MODIFIED, \n");
+        sql.append("SN_LOG_EVENT_SUMMARY.REVISION, \n");
+        sql.append("G_ITEM_MASTER.PART_DESC, \n");
+        sql.append("G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER, \n");
+        sql.append("G_ITEM_MASTER_EXT.INTERVAL_CONTROLLED_ITEM, \n");
+        sql.append("G_ITEM_MASTER_INT_CONTROL.G_ITEM_MASTER_INT_CONTROL_PK, \n");
+        sql.append("H.INTERVAL AS HOURS_INTERVAL, \n");
+        sql.append("H.WARN_AT AS HOURS_WARN_AT, \n");
+        sql.append("H.LIFE_LIMITED AS HOURS_LIFE_LIMITED, \n");
+        sql.append("H.LIFE_LIMIT AS HOURS_LIFE_LIMIT, \n");
+        sql.append("H.LIFE_LIMIT_WARN_AT AS HOURS_LIFE_LIMIT_WARN_AT, \n");
+        sql.append("U.INTERVAL AS USE_INTERVAL, \n");
+        sql.append("U.WARN_AT AS USE_WARN_AT, \n");
+        sql.append("U.LIFE_LIMITED AS USE_LIFE_LIMITED, \n");
+        sql.append("U.LIFE_LIMIT AS USE_LIFE_LIMIT, \n");
+        sql.append("U.LIFE_LIMIT_WARN_AT AS USE_LIFE_LIMIT_WARN_AT, \n");
+        sql.append("G_ITEM_MASTER_REL_SEGMENT.G_ITEM_MASTER_REL_SEGMENT_PK, \n");
+        sql.append("G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS AS SEG_INTERVAL_HOURS, \n");
+        sql.append("G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN AS SEG_INTERVAL_HOURS_WARN, \n");
+        sql.append("G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS AS SEG_LIFE_LIMIT_HOURS, \n");
+        sql.append("G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN AS SEG_LIFE_HOURS_WARN, \n");
+        sql.append("G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE AS SEG_INTERVAL_USE, \n");
+        sql.append("G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE_WARN AS SEG_INTERVAL_USE_WARN, \n");
+        sql.append("G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_USE AS SEG_LIFE_LIMIT_USE, \n");
+        sql.append("G_ITEM_MASTER_REL_SEGMENT.LIFE_USE_WARN AS SEG_LIFE_USE_WARN, \n");
+
+        sql.append("(SELECT MAX(D_HOURS.NUMBER_VALUE) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_HOURS \n");
+        sql.append("WHERE D_HOURS.SN_CUSTOM_DATA_PK =  \n");
+        sql.append("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_SNSN  \n");
+        sql.append("WHERE (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0) \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT)) AS SEG_CURRENT_HOURS, \n");
+
+        sql.append("(SELECT MAX(D_USE.NUMBER_VALUE) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_USE \n");
+        sql.append("WHERE D_USE.SN_CUSTOM_DATA_PK =  \n");
+        sql.append("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_SNSN  \n");
+        sql.append("WHERE (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0) \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT)) AS SEG_CURRENT_USE, \n");
+
+        sql.append("(SELECT SUM(D_HOURS.NUMBER_VALUE) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_HOURS \n");
+        sql.append("WHERE D_HOURS.SN_CUSTOM_DATA_PK =  \n");
+        sql.append("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_SNSN  \n");
+        sql.append("WHERE (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0) \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT)) AS SEG_TOTAL_HOURS, \n");
+
+        sql.append("(SELECT SUM(D_USE.NUMBER_VALUE) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_USE \n");
+        sql.append("WHERE D_USE.SN_CUSTOM_DATA_PK =  \n");
+        sql.append("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_SNSN  \n");
+        sql.append("WHERE (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0) \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT)) AS SEG_TOTAL_USE, \n");
+
+        sql.append("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_SNSN  \n");
+        sql.append("WHERE (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0) \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT) AS HOURS_CUSTOM_DATA_PK, \n");
+
+        sql.append("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_SNSN  \n");
+        sql.append("WHERE (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_USE <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_USE_WARN <> 0) \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT) AS USE_CUSTOM_DATA_PK, \n");
+
+        sql.append("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n");
+        sql.append("FROM SN_CUSTOM_DATA D_SNSN  \n");
+        sql.append("WHERE ((G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0) \n");
+        sql.append("OR (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_USE <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_USE_WARN <> 0)) \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT) AS SN_CUSTOM_DATA_PK, \n");
+
+        sql.append("G_UI_ELEMENTS.LABEL AS SEGMENT_NAME, \n");
+        sql.append("G_UI_ELEMENTS.ELEMENT_TYPE AS SEGMENT_TYPE, \n");
+        sql.append("G_UI_ELEMENTS.SEGMENT_STYLE AS SEGMENT_STYLE \n");
+
+        sql.append("FROM SN_LOG_EVENT_SUMMARY SN_LOG_EVENT_SUMMARY \n");
+        sql.append("INNER JOIN SN_LOG_EVENT SN_LOG_EVENT \n");
+        sql.append("ON SN_LOG_EVENT.PART_NUMBER = SN_LOG_EVENT_SUMMARY.PART_NUMBER \n");
+        sql.append("AND SN_LOG_EVENT.SERIAL_NUMBER = SN_LOG_EVENT_SUMMARY.SERIAL_NUMBER \n");
+        sql.append("AND SN_LOG_EVENT.BUSINESS_UNIT = SN_LOG_EVENT_SUMMARY.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN G_ITEM_MASTER G_ITEM_MASTER \n");
+        sql.append("ON G_ITEM_MASTER.PART_NUMBER = SN_LOG_EVENT_SUMMARY.PART_NUMBER \n");
+        sql.append("AND G_ITEM_MASTER.BUSINESS_UNIT IN :businessUnits \n");
+        sql.append("INNER JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT \n");
+        sql.append("ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+        sql.append("AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+
+        sql.append("LEFT JOIN G_ITEM_MASTER_INT_CONTROL \n");
+        sql.append("ON G_ITEM_MASTER_INT_CONTROL.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+        sql.append("AND G_ITEM_MASTER_INT_CONTROL.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER_INT_CONTROL H \n");
+        sql.append("ON H.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+        sql.append("AND H.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+        sql.append("AND H.CONTROL_TYPE = 'Hours' \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER_INT_CONTROL U \n");
+        sql.append("ON U.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+        sql.append("AND U.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+        sql.append("AND U.CONTROL_TYPE = 'Use' \n");
+        sql.append("LEFT JOIN SN_EVENT SN_EVENT \n");
+        sql.append("ON SN_EVENT.EVENT_TYPE = SN_LOG_EVENT.EVENT_TYPE \n");
+        sql.append("AND SN_EVENT.REVISION = SN_LOG_EVENT.EVENT_REVISION \n");
+        sql.append("AND SN_EVENT.BUSINESS_UNIT IN :businessUnits \n");
+        sql.append("LEFT JOIN SN_EVENT_SEGMENT_REL SN_EVENT_SEGMENT_REL \n");
+        sql.append("ON SN_EVENT_SEGMENT_REL.EVENT_TYPE = SN_EVENT.EVENT_TYPE \n");
+        sql.append("AND SN_EVENT_SEGMENT_REL.BUSINESS_UNIT = SN_EVENT.BUSINESS_UNIT \n");
+        sql.append("AND SN_EVENT_SEGMENT_REL.R_STATUS = 'A' \n");
+        sql.append("AND SN_EVENT_SEGMENT_REL.REVISION = \n");
+        sql.append("(SELECT MAX(SN_EVENT_SEGMENT_REL_X.REVISION) FROM SN_EVENT_SEGMENT_REL SN_EVENT_SEGMENT_REL_X \n");
+        sql.append("WHERE SN_EVENT_SEGMENT_REL_X.EVENT_TYPE = SN_EVENT.EVENT_TYPE \n");
+        sql.append("AND SN_EVENT_SEGMENT_REL_X.BUSINESS_UNIT = SN_EVENT.BUSINESS_UNIT \n");
+        sql.append("AND SN_EVENT_SEGMENT_REL_X.REVISION <= SN_EVENT.REVISION) \n");
+        sql.append("LEFT JOIN G_UI_ELEMENTS G_UI_ELEMENTS \n");
+        sql.append("ON SN_EVENT_SEGMENT_REL.ELEMENT_ID = G_UI_ELEMENTS.ELEMENT_ID AND SN_EVENT_SEGMENT_REL.ORIG_BUSINESS_UNIT = G_UI_ELEMENTS.BUSINESS_UNIT \n");
+        sql.append("AND G_UI_ELEMENTS.REVISION = \n");
+        sql.append("(SELECT MAX(G_UI_ELEMENTS_X.REVISION) FROM G_UI_ELEMENTS G_UI_ELEMENTS_X \n");
+        sql.append("WHERE G_UI_ELEMENTS_X.ELEMENT_ID = SN_EVENT_SEGMENT_REL.ELEMENT_ID \n");
+        sql.append("AND G_UI_ELEMENTS_X.BUSINESS_UNIT = SN_EVENT_SEGMENT_REL.ORIG_BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER_REL_SEGMENT G_ITEM_MASTER_REL_SEGMENT \n");
+        sql.append("ON G_ITEM_MASTER_REL_SEGMENT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.BUSINESS_UNIT = G_ITEM_MASTER.BuSINESS_UNIT \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.R_STATUS = 'A' \n");
+
+        sql.append("WHERE \n");
+        sql.append("SN_LOG_EVENT_SUMMARY.BUSINESS_UNIT IN :businessUnits \n");
+
+        if (!logEventSummaryHistory.isEmpty() || !intControlHistory.isEmpty() || !relSegmentHistory.isEmpty() || !segmentHistory.isEmpty()) {
+            sql.append(" AND (\n");
+            List<String> parts = new ArrayList<>();
+            if (!logEventSummaryHistory.isEmpty()) {
+                parts.add("SN_LOG_EVENT_SUMMARY.SN_LOG_EVENT_SUMMARY_PK NOT IN ( :logEventSummaryHistory ) \n");
+            }
+            if (!intControlHistory.isEmpty()) {
+                parts.add("G_ITEM_MASTER_INT_CONTROL.G_ITEM_MASTER_INT_CONTROL_PK NOT IN ( :intControlHistory ) \n");
+            }
+            if (!relSegmentHistory.isEmpty()) {
+                parts.add("G_ITEM_MASTER_REL_SEGMENT.G_ITEM_MASTER_REL_SEGMENT_PK NOT IN ( :relSegmentHistory ) \n");
+            }
+            if (!segmentHistory.isEmpty()) {
+                parts.add("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n" +
+                          "FROM SN_CUSTOM_DATA D_SNSN  \n" +
+                          "WHERE (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0) \n" +
+                          "AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT) NOT IN ( :segmentHistory ) \n");
+                parts.add("(SELECT MAX(D_SNSN.SN_CUSTOM_DATA_PK) \n" +
+                          "FROM SN_CUSTOM_DATA D_SNSN  \n" +
+                          "WHERE (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_USE <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_USE_WARN <> 0) \n" +
+                          "AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = D_SNSN.ELEMENT_ID AND D_SNSN.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT) NOT IN ( :segmentHistory ) \n");
+            }
+            sql.append(String.join("OR ", parts));
+            sql.append(") \n");
+        }
+
+        if (!isNullorEmpty(sqlCondition)) {
+            sql.append("AND " + sqlCondition);
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnits", businessUnitList);
+
+
+        if (!logEventSummaryHistory.isEmpty()) {
+            query.setParameter("logEventSummaryHistory", logEventSummaryHistory);
+        }
+        if (!intControlHistory.isEmpty()) {
+            query.setParameter("intControlHistory", intControlHistory);
+        }
+        if (!relSegmentHistory.isEmpty()) {
+            query.setParameter("relSegmentHistory", relSegmentHistory);
+        }
+        if (!segmentHistory.isEmpty()) {
+            query.setParameter("segmentHistory", segmentHistory);
+        }
+
+        List<Object[]> data = query.list();
+        return data.stream().map(item -> new SnAllLogEventInfoDTO(item)).collect(Collectors.toList());
+    }
+
+    @Transactional
     public List<SnLogEventSummaryExtraDTO> getLogEventSummaryFull(String partNumber, String serialNumber, String businessUnit, List<String> businessUnits, String rStatus) {
         StringBuilder sql = new StringBuilder(2048);
 
@@ -589,7 +792,7 @@ public class SnEventDAO extends BaseDAO{
             sql.append("INNER JOIN G_UI_ELEMENTS UE \n");
             sql.append("ON R.ELEMENT_ID = UE.ELEMENT_ID AND R.ORIG_BUSINESS_UNIT = UE.BUSINESS_UNIT \n");
             sql.append("AND UE.REVISION = \n");
-            sql.append("(SELECT MAX(UF.REVISION) FROM G_UI_ELEMENTS UF \n");
+            sql.append("(SELECT MAX(G_UI_ELEMENTS_X.REVISION) FROM G_UI_ELEMENTS UF \n");
             sql.append("WHERE UF.ELEMENT_ID = R.ELEMENT_ID \n");
             sql.append("AND UF.BUSINESS_UNIT = R.ORIG_BUSINESS_UNIT) \n");
         }
@@ -923,5 +1126,406 @@ public class SnEventDAO extends BaseDAO{
 
         List<Object[]> data = query.list();
         return data.stream().map(item -> new SnLogEventDTO(item)).collect(Collectors.toList());
+    }
+
+    public List<MtbfReportingResultDTO> getRecordsForMtbfReporting(List<String> buList, MtbfReportingRequestDTO req) {
+        StringBuilder sql = new StringBuilder(1024);
+
+        queryForMtbfReporting(sql, req);
+
+        logger.debug(sql.toString());
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        populateSqlConditionalValuesForTrackingReport(query, req, buList);
+
+        List<Object[]> queryResponse = query.list();
+
+        List<MtbfReportingResultDTO> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            MtbfReportingResultDTO dto = new MtbfReportingResultDTO(item);
+            response.add(dto);
+        }
+
+        return response;
+    }
+
+    void queryForMtbfReporting(StringBuilder sql, MtbfReportingRequestDTO req) {
+        sql.append("SELECT DISTINCT SN_LOG_EVENT.PART_NUMBER, \n");
+        sql.append("SN_LOG_EVENT.SERIAL_NUMBER, \n");
+        sql.append("SN_LOG_EVENT.EVENT_TYPE, \n");
+
+        if ("dataSegment".equals(req.getDataSource()) || "segmentName".equals(req.getOrderBy())) {
+            sql.append("G_UI_ELEMENTS.LABEL, \n");
+        } else {
+            sql.append("NULL AS LABEL, \n");
+        }
+
+        if ("defectCode".equals(req.getOrderBy())) {
+            sql.append("NCLINE_A.DEFECT_CODE, \n");
+        } else {
+            sql.append("NULL AS DEFECT_CODE, \n");
+        }
+
+        if ("dataSegment".equals(req.getDataSource())) {
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append("(SELECT ISNULL(MAX(SN_CUSTOM_DATA_B.NUMBER_VALUE), 0) \n");
+            } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                sql.append("(SELECT COALESCE(MAX(SN_CUSTOM_DATA_B.NUMBER_VALUE), 0) \n");
+            }
+            sql.append("FROM SN_CUSTOM_DATA SN_CUSTOM_DATA_B \n");
+            sql.append("WHERE SN_CUSTOM_DATA_A.ELEMENT_ID = SN_CUSTOM_DATA_B.ELEMENT_ID \n");
+            sql.append("AND SN_CUSTOM_DATA_A.BUSINESS_UNIT = SN_CUSTOM_DATA_B.BUSINESS_UNIT \n");
+
+            if (req.getDateEvaluateFrom() != null) {
+                sql.append("AND SN_CUSTOM_DATA_B.DATE_MODIFIED < :dateEvaluateFrom \n");
+            } else {
+                sql.append("AND 1 = 0 \n");
+            }
+
+            sql.append(") AS DATA_BEFORE, \n");
+
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append("(SELECT ISNULL(MAX(SN_CUSTOM_DATA_C.NUMBER_VALUE), 0) \n");
+            } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                sql.append("(SELECT COALESCE(MAX(SN_CUSTOM_DATA_C.NUMBER_VALUE), 0) \n");
+            }
+            sql.append("FROM SN_CUSTOM_DATA SN_CUSTOM_DATA_C \n");
+            sql.append("WHERE SN_CUSTOM_DATA_A.ELEMENT_ID = SN_CUSTOM_DATA_C.ELEMENT_ID \n");
+            sql.append("AND SN_CUSTOM_DATA_A.BUSINESS_UNIT = SN_CUSTOM_DATA_C.BUSINESS_UNIT \n");
+
+            if (req.getDateEvaluateFrom() != null) {
+                sql.append("AND SN_CUSTOM_DATA_C.DATE_MODIFIED >= :dateEvaluateFrom \n");
+            }
+
+            if (req.getDateEvaluateTo() != null) {
+                sql.append("AND SN_CUSTOM_DATA_C.DATE_MODIFIED <= :dateEvaluateTo \n");
+            }
+
+            sql.append(") AS DATA_AFTER, \n");
+        } else {
+            if("Hours".equals(req.getReportType())) {
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                    sql.append("(SELECT ISNULL(MAX(SN_LOG_EVENT_SUMMARY_HIST_A.CURRENT_INTERVAL_HOURS), 0) \n");
+                } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    sql.append("(SELECT COALESCE(MAX(SN_LOG_EVENT_SUMMARY_HIST_A.CURRENT_INTERVAL_HOURS), 0) \n");
+                }
+            } else {
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                    sql.append("(SELECT ISNULL(MAX(SN_LOG_EVENT_SUMMARY_HIST_A.CURRENT_INTERVAL_USE), 0) \n");
+                } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    sql.append("(SELECT COALESCE(MAX(SN_LOG_EVENT_SUMMARY_HIST_A.CURRENT_INTERVAL_USE), 0) \n");
+                }
+            }
+
+            sql.append("FROM SN_LOG_EVENT_SUMMARY_HIST SN_LOG_EVENT_SUMMARY_HIST_A \n");
+            sql.append("WHERE SN_LOG_EVENT_SUMMARY_HIST_A.PART_NUMBER = SN_LOG_EVENT.PART_NUMBER \n");
+            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_A.SERIAL_NUMBER = SN_LOG_EVENT.SERIAL_NUMBER \n");
+            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_A.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
+
+            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_A.SN_LOG_EVENT_SUMMARY_HIST_PK = \n");
+            sql.append("(SELECT MAX(SN_LOG_EVENT_SUMMARY_HIST_C.SN_LOG_EVENT_SUMMARY_HIST_PK) \n");
+            sql.append("FROM SN_LOG_EVENT_SUMMARY_HIST SN_LOG_EVENT_SUMMARY_HIST_C \n");
+            sql.append("WHERE SN_LOG_EVENT_SUMMARY_HIST_C.PART_NUMBER = SN_LOG_EVENT.PART_NUMBER \n");
+            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_C.SERIAL_NUMBER = SN_LOG_EVENT.SERIAL_NUMBER \n");
+            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_C.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
+
+            if (req.getDateEvaluateFrom() != null) {
+                sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_C.DATE_MODIFIED < :dateEvaluateFrom \n");
+            } else {
+                sql.append("AND 1 = 0 \n");
+            }
+
+            sql.append(") \n");
+
+
+            sql.append(") AS DATA_BEFORE, \n");
+
+            if("Hours".equals(req.getReportType())) {
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                    sql.append("(SELECT ISNULL(MAX(SN_LOG_EVENT_SUMMARY_HIST_B.CURRENT_INTERVAL_HOURS), 0) \n");
+                } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    sql.append("(SELECT COALESCE(MAX(SN_LOG_EVENT_SUMMARY_HIST_B.CURRENT_INTERVAL_HOURS), 0) \n");
+                }
+            } else {
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                    sql.append("(SELECT ISNULL(MAX(SN_LOG_EVENT_SUMMARY_HIST_B.CURRENT_INTERVAL_USE), 0) \n");
+                } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    sql.append("(SELECT COALESCE(MAX(SN_LOG_EVENT_SUMMARY_HIST_B.CURRENT_INTERVAL_USE), 0) \n");
+                }
+            }
+
+            sql.append("FROM SN_LOG_EVENT_SUMMARY_HIST SN_LOG_EVENT_SUMMARY_HIST_B \n");
+            sql.append("WHERE SN_LOG_EVENT_SUMMARY_HIST_B.PART_NUMBER = SN_LOG_EVENT.PART_NUMBER \n");
+            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_B.SERIAL_NUMBER = SN_LOG_EVENT.SERIAL_NUMBER \n");
+            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_B.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
+
+            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_B.SN_LOG_EVENT_SUMMARY_HIST_PK = \n");
+            sql.append("(SELECT MAX(SN_LOG_EVENT_SUMMARY_HIST_D.SN_LOG_EVENT_SUMMARY_HIST_PK) \n");
+            sql.append("FROM SN_LOG_EVENT_SUMMARY_HIST SN_LOG_EVENT_SUMMARY_HIST_D \n");
+            sql.append("WHERE SN_LOG_EVENT_SUMMARY_HIST_D.PART_NUMBER = SN_LOG_EVENT.PART_NUMBER \n");
+            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_D.SERIAL_NUMBER = SN_LOG_EVENT.SERIAL_NUMBER \n");
+            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_D.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
+
+            if (req.getDateEvaluateFrom() != null) {
+                sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_D.DATE_MODIFIED >= :dateEvaluateFrom \n");
+            }
+
+            if (req.getDateEvaluateTo() != null) {
+                sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_D.DATE_MODIFIED <= :dateEvaluateTo \n");
+            }
+            sql.append(") \n");
+
+            sql.append(") AS DATA_AFTER, \n");
+        }
+
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append("(SELECT ISNULL(SUM(NCLINE.DEFECT_QTY), 0) \n");
+        } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("(SELECT COALESCE(SUM(NCLINE.DEFECT_QTY), 0) \n");
+        }
+
+        sql.append("FROM NONCONFORM \n");
+        sql.append("INNER JOIN NC_SERIAL_MASTER \n");
+        sql.append("ON NC_SERIAL_MASTER.NCSN = NONCONFORM.NCSN \n");
+        sql.append("AND NC_SERIAL_MASTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
+        sql.append("AND NC_SERIAL_MASTER.SN = SN_LOG_EVENT.SERIAL_NUMBER \n");
+        sql.append("INNER JOIN NCLINE \n");
+        sql.append("ON NCLINE.NCSN = NONCONFORM.NCSN \n");
+        sql.append("AND NCLINE.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN G_DEFECT_CODES \n");
+        sql.append("ON NCLINE.DEFECT_CODE = G_DEFECT_CODES.DEFECT_CODE \n");
+        sql.append("AND G_DEFECT_CODES.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("AND G_DEFECT_CODES.APPLIES_TO_MTBF_REPORTING = 'T' \n");
+        sql.append("WHERE NONCONFORM.NC_PN = SN_LOG_EVENT.PART_NUMBER \n");
+        sql.append("AND NONCONFORM.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
+
+        if (StringUtils.isNotEmpty(req.getProgramCode())) {
+            if (req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
+                sql.append("AND NONCONFORM.NC_PROGRAMCODE LIKE :programCode \n");
+            } else {
+                sql.append("AND NONCONFORM.NC_PROGRAMCODE = :programCode \n");
+            }
+        }
+
+        if (req.getDateEvaluateFrom() != null) {
+            sql.append("AND NONCONFORM.NC_DATE_CREAT >= :dateEvaluateFrom \n");
+        }
+
+        if (req.getDateEvaluateTo() != null) {
+            sql.append("AND NONCONFORM.NC_DATE_CREAT <= :dateEvaluateTo \n");
+        }
+
+        sql.append(") AS DEFECTS_COUNT \n");
+
+        sql.append("FROM SN_LOG_EVENT \n");
+        sql.append("INNER JOIN G_ITEM_MASTER \n");
+        sql.append("ON SN_LOG_EVENT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+        sql.append("AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("INNER JOIN G_ITEM_MASTER_EXT \n");
+        sql.append("ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+        sql.append("AND G_ITEM_MASTER_EXT.BUSINESS_UNIT =  G_ITEM_MASTER.BUSINESS_UNIT \n");
+        sql.append("AND G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING = 'T' \n");
+        sql.append("INNER JOIN SN_EVENT \n");
+        sql.append("ON SN_LOG_EVENT.EVENT_TYPE = SN_EVENT.EVENT_TYPE \n");
+        sql.append("AND SN_EVENT.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("INNER JOIN SN_EVENT_SEGMENT_REL \n");
+        sql.append("ON SN_EVENT_SEGMENT_REL.EVENT_TYPE = SN_EVENT.EVENT_TYPE \n");
+        sql.append("AND SN_EVENT_SEGMENT_REL.BUSINESS_UNIT = SN_EVENT.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN G_UI_ELEMENTS \n");
+        sql.append("ON G_UI_ELEMENTS.ELEMENT_ID = SN_EVENT_SEGMENT_REL.ELEMENT_ID \n");
+        sql.append("AND G_UI_ELEMENTS.BUSINESS_UNIT = SN_EVENT_SEGMENT_REL.ORIG_BUSINESS_UNIT \n");
+        sql.append("AND G_UI_ELEMENTS.ELEMENT_TYPE = 'number' \n");
+        sql.append("INNER JOIN SN_CUSTOM_DATA SN_CUSTOM_DATA_A \n");
+        sql.append("ON SN_CUSTOM_DATA_A.ELEMENT_ID = G_UI_ELEMENTS.ELEMENT_ID \n");
+        sql.append("AND SN_CUSTOM_DATA_A.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
+
+        if ("defectCode".equals(req.getOrderBy())) {
+
+            sql.append("LEFT JOIN NONCONFORM NONCONFORM_A \n");
+            sql.append("ON NONCONFORM_A.NC_PN = SN_LOG_EVENT.PART_NUMBER \n");
+            sql.append("AND NONCONFORM_A.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN NC_SERIAL_MASTER NC_SERIAL_MASTER_A \n");
+            sql.append("ON NC_SERIAL_MASTER_A.NCSN = NONCONFORM_A.NCSN \n");
+            sql.append("AND NC_SERIAL_MASTER_A.BUSINESS_UNIT = NONCONFORM_A.BUSINESS_UNIT \n");
+            sql.append("AND NC_SERIAL_MASTER_A.SN = SN_LOG_EVENT.SERIAL_NUMBER \n");
+            sql.append("LEFT JOIN NCLINE_A \n");
+            sql.append("ON NCLINE_A.NCSN = NONCONFORM_A.NCSN \n");
+            sql.append("AND NCLINE_A.BUSINESS_UNIT = NONCONFORM_A.BUSINESS_UNIT \n");
+
+            if (StringUtils.isNotEmpty(req.getProgramCode())) {
+                if (req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
+                    sql.append("AND NONCONFORM_A.NC_PROGRAMCODE LIKE :programCode \n");
+                } else {
+                    sql.append("AND NONCONFORM_A.NC_PROGRAMCODE = :programCode \n");
+                }
+            }
+
+        }
+
+        sql.append("WHERE SN_LOG_EVENT.BUSINESS_UNIT IN (:buList) \n");
+
+        addQueryConditions(sql, req);
+        addOrderByConditionForTrackingReport(sql, req.getOrderBy());
+    }
+
+    private void addQueryConditions(StringBuilder sql, MtbfReportingRequestDTO req) {
+
+        if (req.getDateEvaluateFrom() != null) {
+            sql.append("AND SN_LOG_EVENT.EVENT_DATE >= :dateEvaluateFrom \n");
+        }
+
+        if (req.getDateEvaluateTo() != null) {
+            sql.append("AND SN_LOG_EVENT.EVENT_DATE <= :dateEvaluateTo \n");
+        }
+
+        if (StringUtils.isNotEmpty(req.getEventType())) {
+            if (req.getEventType().contains("%") || req.getEventType().contains("_")) {
+                sql.append("AND SN_LOG_EVENT.EVENT_TYPE LIKE :eventType \n");
+            } else {
+                sql.append("AND SN_LOG_EVENT.EVENT_TYPE = :eventType \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getSegmentType())) {
+            if (req.getSegmentType().contains("%") || req.getSegmentType().contains("_")) {
+                sql.append("AND G_UI_ELEMENTS.ELEMENT_TYPE LIKE :segmentType \n");
+            } else {
+                sql.append("AND G_UI_ELEMENTS.ELEMENT_TYPE = :segmentType \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getSegmentName())) {
+            if (req.getSegmentName().contains("%") || req.getSegmentName().contains("_")) {
+                sql.append("AND G_UI_ELEMENTS.LABEL LIKE :segmentName \n");
+            } else {
+                sql.append("AND G_UI_ELEMENTS.LABEL = :segmentName \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getPartNumber())) {
+            if (req.getPartNumber().contains("%") || req.getPartNumber().contains("_")) {
+                sql.append("AND SN_LOG_EVENT.PART_NUMBER LIKE :partNumber \n");
+            } else {
+                sql.append("AND SN_LOG_EVENT.PART_NUMBER = :partNumber \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getSerialNumber())) {
+            if (req.getSerialNumber().contains("%") || req.getSerialNumber().contains("_")) {
+                sql.append("AND SN_LOG_EVENT.SERIAL_NUMBER LIKE :serialNumber \n");
+            } else {
+                sql.append("AND SN_LOG_EVENT.SERIAL_NUMBER = :serialNumber \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getModelNumber())) {
+            if (req.getModelNumber().contains("%") || req.getModelNumber().contains("_")) {
+                sql.append("AND G_ITEM_MASTER.MODEL_NUMBER LIKE :modelNumber \n");
+            } else {
+                sql.append("AND G_ITEM_MASTER.MODEL_NUMBER = :modelNumber \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getPartCriticalityCode())) {
+            if (req.getPartCriticalityCode().contains("%") || req.getPartCriticalityCode().contains("_")) {
+                sql.append("AND G_ITEM_MASTER.PART_CRITICALITY_CODE LIKE :partCriticalityCode \n");
+            } else {
+                sql.append("AND G_ITEM_MASTER.PART_CRITICALITY_CODE = :partCriticalityCode \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getCommRefNum())) {
+            if (req.getCommRefNum().contains("%") || req.getCommRefNum().contains("_")) {
+                sql.append("AND G_ITEM_MASTER.COMM_REF_NUM LIKE :commRefNum \n");
+            } else {
+                sql.append("AND G_ITEM_MASTER.COMM_REF_NUM = :commRefNum \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getProductGroup())) {
+            if (req.getProductGroup().contains("%") || req.getProductGroup().contains("_")) {
+                sql.append("AND G_ITEM_MASTER.PROD_GROUP LIKE :productGroup \n");
+            } else {
+                sql.append("AND G_ITEM_MASTER.PROD_GROUP = :productGroup \n");
+            }
+        }
+    }
+
+    private void addOrderByConditionForTrackingReport(StringBuilder sql, String orderBy) {
+        switch (orderBy) {
+            case "eventType":
+                sql.append("ORDER BY SN_LOG_EVENT.EVENT_TYPE ");
+                break;
+            case "segmentName":
+                sql.append("ORDER BY G_UI_ELEMENTS.LABEL ");
+                break;
+            case "defectCode":
+                sql.append("ORDER BY NCLINE_A.DEFECT_CODE ");
+                break;
+            case "partNumber":
+                sql.append("ORDER BY SN_LOG_EVENT.PART_NUMBER ");
+                break;
+            case "serialNumber":
+                sql.append("ORDER BY SN_LOG_EVENT.SERIAL_NUMBER ");
+                break;
+            default:
+                sql.append("ORDER BY SN_LOG_EVENT.EVENT_TYPE ");
+                break;
+        }
+
+    }
+
+    private void populateSqlConditionalValuesForTrackingReport(NativeQuery query, MtbfReportingRequestDTO req, List<String> buList) {
+        query.setParameterList("buList", buList);
+
+        if (req.getDateEvaluateFrom() != null) {
+            query.setParameter("dateEvaluateFrom", req.getDateEvaluateFrom());
+        }
+
+        if (req.getDateEvaluateTo() != null) {
+            query.setParameter("dateEvaluateTo", req.getDateEvaluateTo());
+        }
+
+        if (StringUtils.isNotEmpty(req.getEventType())) {
+            query.setParameter("eventType", req.getEventType());
+        }
+
+        if (StringUtils.isNotEmpty(req.getSegmentName())) {
+            query.setParameter("segmentName", req.getSegmentName());
+        }
+
+        if (StringUtils.isNotEmpty(req.getSegmentType())) {
+            query.setParameter("segmentType", req.getSegmentType());
+        }
+
+        if (StringUtils.isNotEmpty(req.getPartNumber())) {
+            query.setParameter("partNumber", req.getPartNumber());
+        }
+
+        if (StringUtils.isNotEmpty(req.getSerialNumber())) {
+            query.setParameter("serialNumber", req.getSerialNumber());
+        }
+
+        if (StringUtils.isNotEmpty(req.getModelNumber())) {
+            query.setParameter("modelNumber", req.getModelNumber());
+        }
+
+        if (StringUtils.isNotEmpty(req.getPartCriticalityCode())) {
+            query.setParameter("partCriticalityCode", req.getPartCriticalityCode());
+        }
+
+        if (StringUtils.isNotEmpty(req.getCommRefNum())) {
+            query.setParameter("commRefNum", req.getCommRefNum());
+        }
+
+        if (StringUtils.isNotEmpty(req.getProductGroup())) {
+            query.setParameter("productGroup", req.getProductGroup());
+        }
+
+        if (StringUtils.isNotEmpty(req.getProgramCode())) {
+            query.setParameter("programCode", req.getProgramCode());
+        }
+
     }
 }

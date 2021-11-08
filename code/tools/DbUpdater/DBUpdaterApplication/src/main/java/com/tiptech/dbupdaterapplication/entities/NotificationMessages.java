@@ -1,3 +1,4 @@
+// LINT_TAG EEFA07ECB40B7E735C1FC5136A31E95D98ED783F6D90DE55A6C81F7A22165446
 package com.tiptech.dbupdaterapplication.entities;
 
 public class NotificationMessages {

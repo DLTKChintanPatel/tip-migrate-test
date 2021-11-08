@@ -1,10 +1,9 @@
-// LINT_TAG 11067DF75A18CD43A2908A82F10A1876A5204F187CD1019574AAEC6BDE1B4794
-package com.tiptech.tipqadatamodel.domain;
+// LINT_TAG B8AD932EF576393C7A8ECF75D0C493A5CA40D7FAE45766BFE764FA5162256B5B
+package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -12,7 +11,7 @@ import java.util.Date;
 
 import static java.util.Objects.isNull;
 
-public class SnLogEventSummaryExtraDTO extends BaseDTO {
+public class SnAllLogEventInfoDTO extends BaseDTO {
     private long snLogEventSummaryPk;
     private String partNumber;
     private String serialNumber;
@@ -30,10 +29,9 @@ public class SnLogEventSummaryExtraDTO extends BaseDTO {
     private long revision;
     private String partDesc;
     private String traceBySerialNumber;
-    private String partPlanner;
-    private String commRefNum;
-    private String prodGroup;
     private String intervalControlledItem;
+    private Long gItemMasterIntControlPk;
+
     private Long hoursInterval;
     private Long hoursWarnAt;
     private String hoursLifeLimited;
@@ -45,7 +43,28 @@ public class SnLogEventSummaryExtraDTO extends BaseDTO {
     private Long useLifeLimit;
     private Long useLifeLimitWarnAt;
 
-    public SnLogEventSummaryExtraDTO(Object[] data) {
+    private Long gItemMasterRelSegmentPk;
+    private Long segIntervalHours;
+    private Long segIntervalHoursWarn;
+    private Long segLifeLimitHours;
+    private Long segLifeHoursWarn;
+    private Long segIntervalUse;
+    private Long segIntervalUseWarn;
+    private Long segLifeLimitUse;
+    private Long segLifeUseWarn;
+    private Long segCurrentHours;
+    private Long segCurrentUse;
+    private Long segTotalHours;
+    private Long segTotalUse;
+    private Long hoursSnCustomDataPk;
+    private Long useSnCustomDataPk;
+    private Long SnCustomDataPk;
+
+    private String segmentName;
+    private String segmentType;
+    private String segmentStyle;
+
+    public SnAllLogEventInfoDTO(Object[] data) {
         int index = 0;
         setSnLogEventSummaryPk(((Number) data[index++]).longValue());
         setPartNumber((String) data[index++]);
@@ -61,10 +80,9 @@ public class SnLogEventSummaryExtraDTO extends BaseDTO {
         setRevision(((Number) data[index++]).longValue());
         setPartDesc((String) data[index++]);
         setTraceBySerialNumber((String) data[index++]);
-        setPartPlanner((String) data[index++]);
-        setCommRefNum((String) data[index++]);
-        setProdGroup((String) data[index++]);
         setIntervalControlledItem((String) data[index++]);
+        setgItemMasterIntControlPk(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
         setHoursInterval(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
         index++;
         setHoursWarnAt(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
@@ -83,6 +101,41 @@ public class SnLogEventSummaryExtraDTO extends BaseDTO {
         index++;
         setUseLifeLimitWarnAt(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
         index++;
+        setgItemMasterRelSegmentPk(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setSegIntervalHours(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setSegIntervalHoursWarn(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setSegLifeLimitHours(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setSegLifeHoursWarn(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setSegIntervalUse(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setSegIntervalUseWarn(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setSegLifeLimitUse(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setSegLifeUseWarn(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setSegCurrentHours(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setSegCurrentUse(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setSegTotalHours(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setSegTotalUse(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setHoursSnCustomDataPk(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setUseSnCustomDataPk(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setSnCustomDataPk(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setSegmentName((String) data[index++]);
+        setSegmentType((String) data[index++]);
+        setSegmentStyle((String) data[index++]);
     }
 
     public long getSnLogEventSummaryPk() {
@@ -197,36 +250,20 @@ public class SnLogEventSummaryExtraDTO extends BaseDTO {
         this.traceBySerialNumber = traceBySerialNumber;
     }
 
-    public String getPartPlanner() {
-        return partPlanner;
-    }
-
-    public void setPartPlanner(String partPlanner) {
-        this.partPlanner = partPlanner;
-    }
-
-    public String getCommRefNum() {
-        return commRefNum;
-    }
-
-    public void setCommRefNum(String commRefNum) {
-        this.commRefNum = commRefNum;
-    }
-
-    public String getProdGroup() {
-        return prodGroup;
-    }
-
-    public void setProdGroup(String prodGroup) {
-        this.prodGroup = prodGroup;
-    }
-
     public String getIntervalControlledItem() {
         return intervalControlledItem;
     }
 
     public void setIntervalControlledItem(String intervalControlledItem) {
         this.intervalControlledItem = intervalControlledItem;
+    }
+
+    public Long getgItemMasterIntControlPk() {
+        return gItemMasterIntControlPk;
+    }
+
+    public void setgItemMasterIntControlPk(Long gItemMasterIntControlPk) {
+        this.gItemMasterIntControlPk = gItemMasterIntControlPk;
     }
 
     public Long getHoursInterval() {
@@ -307,5 +344,157 @@ public class SnLogEventSummaryExtraDTO extends BaseDTO {
 
     public void setUseLifeLimitWarnAt(Long useLifeLimitWarnAt) {
         this.useLifeLimitWarnAt = useLifeLimitWarnAt;
+    }
+
+    public Long getgItemMasterRelSegmentPk() {
+        return gItemMasterRelSegmentPk;
+    }
+
+    public void setgItemMasterRelSegmentPk(Long gItemMasterRelSegmentPk) {
+        this.gItemMasterRelSegmentPk = gItemMasterRelSegmentPk;
+    }
+
+    public Long getSegIntervalHours() {
+        return segIntervalHours;
+    }
+
+    public void setSegIntervalHours(Long segIntervalHours) {
+        this.segIntervalHours = segIntervalHours;
+    }
+
+    public Long getSegIntervalHoursWarn() {
+        return segIntervalHoursWarn;
+    }
+
+    public void setSegIntervalHoursWarn(Long segIntervalHoursWarn) {
+        this.segIntervalHoursWarn = segIntervalHoursWarn;
+    }
+
+    public Long getSegLifeLimitHours() {
+        return segLifeLimitHours;
+    }
+
+    public void setSegLifeLimitHours(Long segLifeLimitHours) {
+        this.segLifeLimitHours = segLifeLimitHours;
+    }
+
+    public Long getSegLifeHoursWarn() {
+        return segLifeHoursWarn;
+    }
+
+    public void setSegLifeHoursWarn(Long segLifeHoursWarn) {
+        this.segLifeHoursWarn = segLifeHoursWarn;
+    }
+
+    public Long getSegIntervalUse() {
+        return segIntervalUse;
+    }
+
+    public void setSegIntervalUse(Long segIntervalUse) {
+        this.segIntervalUse = segIntervalUse;
+    }
+
+    public Long getSegIntervalUseWarn() {
+        return segIntervalUseWarn;
+    }
+
+    public void setSegIntervalUseWarn(Long segIntervalUseWarn) {
+        this.segIntervalUseWarn = segIntervalUseWarn;
+    }
+
+    public Long getSegLifeLimitUse() {
+        return segLifeLimitUse;
+    }
+
+    public void setSegLifeLimitUse(Long segLifeLimitUse) {
+        this.segLifeLimitUse = segLifeLimitUse;
+    }
+
+    public Long getSegLifeUseWarn() {
+        return segLifeUseWarn;
+    }
+
+    public void setSegLifeUseWarn(Long segLifeUseWarn) {
+        this.segLifeUseWarn = segLifeUseWarn;
+    }
+
+    public Long getSegTotalHours() {
+        return segTotalHours;
+    }
+
+    public void setSegTotalHours(Long segTotalHours) {
+        this.segTotalHours = segTotalHours;
+    }
+
+    public Long getSegCurrentHours() {
+        return segCurrentHours;
+    }
+
+    public void setSegCurrentHours(Long segCurrentHours) {
+        this.segCurrentHours = segCurrentHours;
+    }
+
+    public Long getSegCurrentUse() {
+        return segCurrentUse;
+    }
+
+    public void setSegCurrentUse(Long segCurrentUse) {
+        this.segCurrentUse = segCurrentUse;
+    }
+
+    public Long getSegTotalUse() {
+        return segTotalUse;
+    }
+
+    public void setSegTotalUse(Long segTotalUse) {
+        this.segTotalUse = segTotalUse;
+    }
+
+    public Long getSnCustomDataPk() {
+        return SnCustomDataPk;
+    }
+
+    public Long getHoursSnCustomDataPk() {
+        return hoursSnCustomDataPk;
+    }
+
+    public void setHoursSnCustomDataPk(Long hoursSnCustomDataPk) {
+        this.hoursSnCustomDataPk = hoursSnCustomDataPk;
+    }
+
+    public Long getUseSnCustomDataPk() {
+        return useSnCustomDataPk;
+    }
+
+    public void setUseSnCustomDataPk(Long useSnCustomDataPk) {
+        this.useSnCustomDataPk = useSnCustomDataPk;
+    }
+
+    public void setSnCustomDataPk(Long SnCustomDataPk) {
+        this.SnCustomDataPk = SnCustomDataPk;
+    }
+
+    public String getSegmentName() {
+        return segmentName;
+    }
+
+    public void setSegmentName(String segmentName) {
+        this.segmentName = segmentName;
+    }
+
+    public String getSegmentType() {
+        return segmentType;
+    }
+
+    public void setSegmentType(String segmentType) {
+        this.segmentType = segmentType;
+    }
+
+    public String getSegmentStyle() {
+        return segmentStyle;
+    }
+
+    public void setSegmentStyle(String segmentStyle) {
+        this.segmentStyle = segmentStyle;
     }
 }
