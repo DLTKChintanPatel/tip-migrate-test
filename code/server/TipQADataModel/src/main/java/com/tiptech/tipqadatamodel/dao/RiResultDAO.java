@@ -1,4 +1,4 @@
-// LINT_TAG 1DE458F9956D118E3088A53EB509F4C7D3F04AE57A17F0E09A50461FF8D786AB
+// LINT_TAG 4682DDBBC861C02BB5BEF7F1C0ED85A435F424E1802E99231B33383E775CCE2B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
@@ -420,6 +420,20 @@ public class RiResultDAO extends BaseDAO {
         query.setParameter("risn", risn);
         query.setParameter("busUnit", businessUnit);
         
+        int result = query.executeUpdate();
+        return result;
+    }
+
+    public int deleteHardSrcResults(Session session, Long risn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("DELETE FROM RI_SRC_RESULT \n");
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        sql.append("  AND SRCSN = :risn "); // risn is being used instead of srcsn while fetching criteria as they contain the same value, we are doing the same here following existing usage
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("risn", risn);
+        query.setParameter("busUnit", businessUnit);
+
         int result = query.executeUpdate();
         return result;
     }

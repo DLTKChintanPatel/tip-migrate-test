@@ -1,4 +1,4 @@
-// LINT_TAG C87D7266011BE0E820F21EA7D62D074257C1578363AFFF0903866EC8F56419B7
+// LINT_TAG D83838771E9E6EF7529905C32C989899B8341FAB0A2F63AFDBAC0145C5FB27EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -104,6 +104,8 @@ import com.tiptech.tipqaservices.dto.FindStandardTextResponseDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
+import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
@@ -225,6 +227,23 @@ public class LookupController {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new FindFormPartCriticalityListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/find/partGroup", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetPartGroupResponseDTO findPartGroup(@RequestBody GetPartGroupForAMRequestDTO req) throws Exception{
+        GetPartGroupResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getPartGroupList(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new GetPartGroupResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

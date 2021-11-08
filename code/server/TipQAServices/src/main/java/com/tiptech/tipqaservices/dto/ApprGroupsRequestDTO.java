@@ -1,4 +1,4 @@
-// LINT_TAG 9F620391D5D280E97DFAA45BEB8FB30ECC3EFABC698AB117120AE07C6337A18C
+// LINT_TAG 7E7F7F2D134544A4193860AB0C682B3EDDA77CB284AEB27B431CFB0F91D31EFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ public class ApprGroupsRequestDTO extends RequestDTO {
     private String module;
     private boolean approval;
     private boolean beingUpdatedFromAgent;
+    private boolean isCreating;
     
     public ApprGroupsRequestDTO() {}
 
@@ -96,6 +97,13 @@ public class ApprGroupsRequestDTO extends RequestDTO {
 
     public void setBeingUpdatedFromAgent(boolean beingUpdatedFromAgent) {
         this.beingUpdatedFromAgent = beingUpdatedFromAgent;
+    }
+    public boolean isIsCreating() {
+        return isCreating;
+    }
+
+    public void setIsCreating(boolean isCreating) {
+        this.isCreating = isCreating;
     }
 
     @Override

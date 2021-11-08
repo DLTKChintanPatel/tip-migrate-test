@@ -1,4 +1,4 @@
-// LINT_TAG 50456DA03FA838EEFFB7CA3D98956D2F4C94851EC093103A14D97578010847D4
+// LINT_TAG EA5E2A68C7CCB84FEF91E518DC0954FAA6C0DAD354E4561724AA3AABFC836776
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,7 +59,7 @@ public class PartCriticalityDAO extends BaseDAO {
         return partCriticalityList;
     }
     
-        public List<FindFormPartCriticalityResponseDTO> getPartCriticalityList(FindFormPartCriticalityRequestDTO req) {
+        public List<FindFormPartCriticalityResponseDTO> getPartCriticalityList(FindFormPartCriticalityRequestDTO req, List<String> businessUnitList) {
         List<FindFormPartCriticalityResponseDTO> response = new ArrayList<FindFormPartCriticalityResponseDTO>();
         
         if(req.getBusinessUnit() != null) {
@@ -68,7 +68,7 @@ public class PartCriticalityDAO extends BaseDAO {
             sql.append("PART_CRITICALITY.PART_CRITICALITY_DESC, \n");
             sql.append("PART_CRITICALITY.BUSINESS_UNIT ");
             sql.append("FROM G_PART_CRITICALITY PART_CRITICALITY ");
-            sql.append("WHERE PART_CRITICALITY.BUSINESS_UNIT = :businessUnit ");
+            sql.append("WHERE PART_CRITICALITY.BUSINESS_UNIT IN (:businessUnit) ");
             if(req.getPartCriticalityCode() != null) {
                 if(req.getPartCriticalityCode().contains("%")) {
                    sql.append("AND PART_CRITICALITY.PART_CRITICALITY_CODE LIKE :partCriticalityCode ");
@@ -93,7 +93,7 @@ public class PartCriticalityDAO extends BaseDAO {
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             
-            query.setParameter("businessUnit", req.getBusinessUnit());
+            query.setParameterList("businessUnit", businessUnitList);
             if(req.getPartCriticalityCode() != null) {
                 query.setParameter("partCriticalityCode", req.getPartCriticalityCode());
             }

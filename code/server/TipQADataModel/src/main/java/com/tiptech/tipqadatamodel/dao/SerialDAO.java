@@ -1,11 +1,11 @@
-// LINT_TAG 525AE6250DE6331E80E176778D7438F3AB327638BA141399980E0E49CBB95FEC
+// LINT_TAG BF7D4B89C9709F4EA655E5B109D6C7F626419823A7411029966B02839E2AF9B2
 package com.tiptech.tipqadatamodel.dao;
 
 /**
  *
  * @author Paul
  */
-import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.StgSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -29,7 +29,7 @@ public class SerialDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    private void intSnTransTmpSelect ( StringBuilder sb ) {
+    private void stgSnTransTmpSelect(StringBuilder sb ) {
         sb.append( "SELECT ACCEPTED, \n" );       // 0
         sb.append( "AMBIENT, \n" );
         sb.append( "ASSET_ID, \n" );
@@ -147,8 +147,8 @@ public class SerialDAO extends BaseDAO {
         sb.append( "WORK_ORDER \n" );             // 114
     }
 
-    private IntSnTransTmp intSnTransTmpConvert ( Object[] item ) {
-        IntSnTransTmp result = new IntSnTransTmp();
+    private StgSnTransTmp stgSnTransTmpConvert(Object[] item ) {
+        StgSnTransTmp result = new StgSnTransTmp();
         result.setAccepted( (String) item[0] );
         result.setAmbient( (String) item[1] );
         result.setAssetId( (String) item[2] );
@@ -268,11 +268,11 @@ public class SerialDAO extends BaseDAO {
         return result;
     }
     
-    public long getIntSnTransTmpCount(List<String> buList, List<String> partList, String serialNum, String opCode ) {
-        return getIntSnTransTmpCount(sessionFactory.getCurrentSession(), buList, partList, serialNum, opCode);
+    public long getStgSnTransTmpCount(List<String> buList, List<String> partList, String serialNum, String opCode ) {
+        return getStgSnTransTmpCount(sessionFactory.getCurrentSession(), buList, partList, serialNum, opCode);
     }
 
-    public long getIntSnTransTmpCount(Session session, List<String> buList, List<String> partList, String serialNum, String opCode ) {
+    public long getStgSnTransTmpCount(Session session, List<String> buList, List<String> partList, String serialNum, String opCode ) {
         StringBuilder sb = new StringBuilder( 256 );
 
         List<String> partsWithQuote = new ArrayList<>();
@@ -281,7 +281,7 @@ public class SerialDAO extends BaseDAO {
         }
 
         sb.append( "SELECT COUNT(1) \n" );
-        sb.append( "FROM INT_SN_TRANS_TMP \n" );
+        sb.append( "FROM STG_SN_TRANS_TMP \n" );
         sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) AND \n" );
 //        sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
         sb.append(getInClause("PART_NUMBER", partsWithQuote));
@@ -299,12 +299,12 @@ public class SerialDAO extends BaseDAO {
         return result;
     }
 
-    public IntSnTransTmp getLastSnTransTmp ( List<String> buList, List<String> partList, String serialNum ) throws Exception {
+    public StgSnTransTmp getLastSnTransTmp (List<String> buList, List<String> partList, String serialNum ) throws Exception {
         StringBuilder sb = new StringBuilder( 2560 );
 
-        intSnTransTmpSelect( sb );
+        stgSnTransTmpSelect( sb );
 
-        sb.append( "FROM INT_SN_TRANS_TMP \n" );
+        sb.append( "FROM STG_SN_TRANS_TMP \n" );
         sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) \n" );
         sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
         sb.append( "AND SERIALNUM = :serialNum \n" );
@@ -313,17 +313,17 @@ public class SerialDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.addEntity( IntSnTransTmp.class );
+        query.addEntity( StgSnTransTmp.class );
 
         query.setParameterList( "buList", buList );
         query.setParameterList( "partList", partList );
         query.setParameter( "serialNum", serialNum );
 
         List<Object[]> qlist = query.list();
-        IntSnTransTmp response = null;
+        StgSnTransTmp response = null;
         if ( qlist != null && qlist.size() > 0 ) {
             // most recent record
-            response = intSnTransTmpConvert( qlist.get( 0 ) );
+            response = stgSnTransTmpConvert( qlist.get( 0 ) );
         }
         return response;
     }

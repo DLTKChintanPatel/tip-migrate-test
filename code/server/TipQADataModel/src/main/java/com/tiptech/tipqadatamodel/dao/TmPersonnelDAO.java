@@ -1,4 +1,4 @@
-// LINT_TAG C95BEAF20D0626E4ABDE149FF90BB602F7926468497062721474F8A2FEF7AD44
+// LINT_TAG 208C576CE8C59B2B4AE59EE86B8A95293E0478EF70C12DF6E802C4E21E67C704
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,7 +60,7 @@ public class TmPersonnelDAO {
     private DateUtils dateUtils;
     
     
-    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(String businessUnit, QueryOptionsDTO qOptions, List<String> addCrit, int limit) {
+    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(List<String> businessUnits, QueryOptionsDTO qOptions, List<String> addCrit, int limit) {
         StringBuilder sql = new StringBuilder( 1024 );
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -101,7 +101,7 @@ public class TmPersonnelDAO {
             sql.append("\n");
         }
         
-        sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT IN (:businessUnit) ");
         String qStr = sql.toString();
         logger.debug(qStr);
         
@@ -109,7 +109,7 @@ public class TmPersonnelDAO {
         NativeQuery query = session.createNativeQuery(qStr);
         
         if(qStr.contains("businessUnit")) {
-            query.setParameter("businessUnit", businessUnit);
+            query.setParameterList("businessUnit", businessUnits);
         }
         if (limit > 0) {
             query.setMaxResults(limit);

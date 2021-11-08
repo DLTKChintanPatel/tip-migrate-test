@@ -1,4 +1,4 @@
-// LINT_TAG DEE0F1878ED9B84AC1B1A26A19B3874381CB26E15FFB37E5A5D1120FA83E144C
+// LINT_TAG 9E9697E84171925E03302B9C884CF083EE19D6D248845C7CA5B45B66DC8F25D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1167,6 +1167,9 @@ public class CommonCodeMaintService {
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
 
+    @Autowired
+    private FleetManagementConditionalProcessingService fleetManagementConditionalProcessingService;
+
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
         GtPwadminResponseDTO response = new GtPwadminResponseDTO();
@@ -1523,6 +1526,9 @@ public class CommonCodeMaintService {
                 return response;
             }
         }
+
+        fleetManagementConditionalProcessingService.process();
+
         return response;
     }
 

@@ -1,28 +1,25 @@
-// LINT_TAG FAB8C79566E73D8AFBD9149EF5E045AA778B14BD1F19815BED9E43B74C1D22C6
+// LINT_TAG 3D66BFA67429B466A765C0EAA14897F805676CBB47FF1D3947EECC2D870FC263
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dto.OperationCustomElement;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.commons.lang3.time.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Calendar;
-import java.util.Date;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 public abstract class ConditionalFormatQueryProcessingService<T> {
-
-    @Autowired
-    private SecurityDAO securityDAO;
 
     @Autowired
     private BusinessUnitDAO businessUnitDao;
@@ -186,7 +183,194 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
 
         return result;
     }
-    
+
+    public String processMatchFmSegmentType(String operation, JsonNode conditionValueList) {
+        String result = "";
+
+        String itemList = getList(conditionValueList);
+        switch (operation) {
+            case "INLIST8":
+                if (!itemList.trim().isEmpty()) {
+                    result = "G_UI_ELEMENT.ELEMENT_TYPE IN ( " + itemList + " )";
+                }
+                break;
+            case "NOTINLIST8":
+                if (!itemList.trim().isEmpty()) {
+                    result = "G_UI_ELEMENT.ELEMENT_TYPE NOT IN ( " + itemList + " )";
+                }
+                break;
+            default:
+                break;
+        }
+        return result;
+    }
+
+    public String processMatchEventType(String operation, JsonNode conditionValueList) {
+        String result = "";
+
+        String itemList = getList(conditionValueList);
+        switch (operation) {
+            case "INLIST9":
+                if (!itemList.trim().isEmpty()) {
+                    result = "SN_LOG_EVENT.EVENT_TYPE IN ( " + itemList + " )";
+                }
+                break;
+            case "NOTINLIST9":
+                if (!itemList.trim().isEmpty()) {
+                    result = "SN_LOG_EVENT.EVENT_TYPE NOT IN ( " + itemList + " )";
+                }
+                break;
+            default:
+                break;
+        }
+        return result;
+    }
+
+    public String processMatchControlType(String operation, JsonNode conditionValueList) {
+        String result = "";
+
+        String itemList = getList(conditionValueList);
+        List<String> resultParts = new ArrayList<>();
+        switch (operation) {
+            case "INLIST10":
+                if (!itemList.trim().isEmpty()) {
+                    resultParts.add("G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE IN (" + itemList + ")");
+                }
+                if (itemList.contains("Hours")) {
+                    resultParts.add("(G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR " +
+                            "G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR " +
+                            "G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR " +
+                            "G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0)");
+                }
+                if (itemList.contains("Use")) {
+                    resultParts.add("(G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE <> 0 OR " +
+                            "G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE_WARN <> 0 OR " +
+                            "G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_USE <> 0 OR " +
+                            "G_ITEM_MASTER_REL_SEGMENT.LIFE_USE_WARN <> 0)");
+                }
+                result = "(" + String.join(" OR ", resultParts) + ")";
+                break;
+            case "NOTINLIST10":
+                if (!itemList.trim().isEmpty()) {
+                    resultParts.add("G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE NOT IN (" + itemList + ")");
+                }
+                if (itemList.contains("Hours")) {
+                    resultParts.add("(G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS = 0 AND " +
+                            "G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN = 0 AND " +
+                            "G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS = 0 AND " +
+                            "G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN = 0 AND)");
+                }
+                if (itemList.contains("Use")) {
+                    resultParts.add("(G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE = 0 AND " +
+                            "G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE_WARN = 0 AND " +
+                            "G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_USE = 0 AND " +
+                            "G_ITEM_MASTER_REL_SEGMENT.LIFE_USE_WARN = 0 AND)");
+                }
+                result = "(" + String.join(" AND ", resultParts) + ")";
+
+                break;
+            default:
+                break;
+        }
+        return result;
+    }
+
+    public String processMatchInterval(String controlType, String operation, long conditionValue) {
+        String base = "(G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE = '" + controlType + "') AND (G_ITEM_MASTER_INT_CONTROL.INTERVAL";
+        String rel = "G_ITEM_MASTER_REL_SEGMENT.INTERVAL_" + controlType;
+        String result = "";
+        switch (operation) {
+            case "EQUALS":
+                result = "(" + base + " = " + conditionValue + " OR " + rel + " = " + conditionValue + "))";
+                break;
+            case "NOTEQ":
+                result = "(" + base + " <> " + conditionValue + " OR " + rel + " <> " + conditionValue + "))";
+                break;
+            case "GTEQ":
+                result = "(" + base + " >= " + conditionValue + " OR " + rel + " >= " + conditionValue + "))";
+                break;
+            case "LTEQ":
+                result = "(" + base + " <= " + conditionValue + " OR " + rel + " <= " + conditionValue + "))";
+                break;
+            default:
+                break;
+        }
+
+        return result;
+    }
+
+    public String processMatchIntervalWarn(String controlType, String operation, long conditionValue) {
+        String base = "(G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE = '" + controlType + "') AND (G_ITEM_MASTER_INT_CONTROL.WARN_AT";
+        String rel = "G_ITEM_MASTER_REL_SEGMENT.INTERVAL_" + controlType + "_WARN";
+        String result = "";
+        switch (operation) {
+            case "EQUALS":
+                result = "(" + base + " = " + conditionValue + " OR " + rel + " = " + conditionValue + "))";
+                break;
+            case "NOTEQ":
+                result = "(" + base + " <> " + conditionValue + " OR " + rel + " <> " + conditionValue + "))";
+                break;
+            case "GTEQ":
+                result = "(" + base + " >= " + conditionValue + " OR " + rel + " >= " + conditionValue + "))";
+                break;
+            case "LTEQ":
+                result = "(" + base + " <= " + conditionValue + " OR " + rel + " <= " + conditionValue + "))";
+                break;
+            default:
+                break;
+        }
+
+        return result;
+    }
+
+    public String processMatchLifeLimit(String controlType, String operation, long conditionValue) {
+        String base = "(G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE = '" + controlType + "') AND (G_ITEM_MASTER_INT_CONTROL.LIFE_LIMIT";
+        String rel = "G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_" + controlType;
+        String result = "";
+        switch (operation) {
+            case "EQUALS":
+                result = "(" + base + " = " + conditionValue + " OR " + rel + " = " + conditionValue + "))";
+                break;
+            case "NOTEQ":
+                result = "(" + base + " <> " + conditionValue + " OR " + rel + " <> " + conditionValue + "))";
+                break;
+            case "GTEQ":
+                result = "(" + base + " >= " + conditionValue + " OR " + rel + " >= " + conditionValue + "))";
+                break;
+            case "LTEQ":
+                result = "(" + base + " <= " + conditionValue + " OR " + rel + " <= " + conditionValue + "))";
+                break;
+            default:
+                break;
+        }
+
+        return result;
+    }
+
+    public String processMatchLifeLimitWarn(String controlType, String operation, long conditionValue) {
+        String base = "(G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE = '" + controlType + "') AND (G_ITEM_MASTER_INT_CONTROL.LIFE_LIMIT_WARN_AT";
+        String rel = "G_ITEM_MASTER_REL_SEGMENT.LIFE_" + controlType + "_WARN";
+        String result = "";
+        switch (operation) {
+            case "EQUALS":
+                result = "(" + base + " = " + conditionValue + " OR " + rel + " = " + conditionValue + "))";
+                break;
+            case "NOTEQ":
+                result = "(" + base + " <> " + conditionValue + " OR " + rel + " <> " + conditionValue + "))";
+                break;
+            case "GTEQ":
+                result = "(" + base + " >= " + conditionValue + " OR " + rel + " >= " + conditionValue + "))";
+                break;
+            case "LTEQ":
+                result = "(" + base + " <= " + conditionValue + " OR " + rel + " <= " + conditionValue + "))";
+                break;
+            default:
+                break;
+        }
+
+        return result;
+    }
+
     private String processQueryFormatCriteria(JsonNode criteria) {
         StringBuilder sql = new StringBuilder(1024);
         JsonNode columnValueNode = criteria.get("columnValue");

@@ -1,4 +1,4 @@
-// LINT_TAG E4EAA06DC1152546E94FC691D11955A628C25CF9DAF365BCC50B79A167B2DE4A
+// LINT_TAG B85B8A0C01B548BA7D76248D140B0EE105EC13623B0150053094C74FFF6243EC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
@@ -26,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductStd;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmTaskPlan;
+import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.FmeRecord;
@@ -45,7 +47,6 @@ import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.domain.TEscalationOptions;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
-import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
 import com.tiptech.tipqadatamodel.dto.ApqSubscriptionInfoDTO;
@@ -61,13 +62,14 @@ import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.RskSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.RskTaskPlanDTO;
+import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.SnAllLogEventInfoDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
-import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
 import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
-import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
@@ -177,6 +179,9 @@ public class NotificationTemplateService {
 
     @Autowired
     private ApprovalGroupService approvalGroupService;
+
+    @Autowired
+    private SnSetupDAO snSetupDAO;
 
     public GetNotificationTemplateResponseDTO getNotificationTemplates(GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
@@ -5205,6 +5210,148 @@ public class NotificationTemplateService {
                     emailOptions);
         }
         
+        return response;
+    }
+
+    public Boolean writeEmailRecordForFleetManagementConditionalFormat(SnAllLogEventInfoDTO record, ConditionalFormat conditionalFormat, String toLoginId) throws Exception {
+        Boolean response = false;
+        AcIds ownerAcId = businessUnitDAO.getAcIds(conditionalFormat.getOwnerId());
+
+        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(record.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+        TEmailOptions emailOptions = new TEmailOptions();
+        if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+            emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+        }
+
+        List<String> buList = new ArrayList<>();
+        if (ownerAcId != null) {
+            buList.add(ownerAcId.getDfltBusinessUnit());
+        }
+
+        SnSetupDTO snSetup = snSetupDAO.getSnSetup(ownerAcId.getDfltBusinessUnit());
+        if (isNull(snSetup)) {
+            return false;
+        }
+
+        if (isNullorEmpty(snSetup.getIntervalWarningTemplate())) {
+            return false;
+        }
+
+        GNotificationTemplate notificationTemplateDb =
+                notificationTemplateDAO.getNotificationTemplate(snSetup.getIntervalWarningTemplate(), "FM", buList);
+        GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+        if (notificationTemplateDb != null) {
+            BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+        } else {
+            return false;
+        }
+
+        String text = notificationTemplate.getContentText();
+
+        if (!isNullorEmpty(record.getPartNumber()) && !record.getPartNumber().trim().isEmpty()) {
+            text = text.replaceAll(generateKeyForFields(false, "Part Number"), sanitizeString(record.getPartNumber()));
+        }
+        if (!isNullorEmpty(record.getSerialNumber()) && !record.getSerialNumber().trim().isEmpty()) {
+            text = text.replaceAll(generateKeyForFields(false, "Serial Number"), sanitizeString(record.getSerialNumber()));
+        }
+        if (!isNull(record.getHoursWarnAt())) {
+            text = text.replaceAll(generateKeyForFields(false, "Interval Hours Warn"), record.getHoursWarnAt().toString());
+        }
+        if (!isNull(record.getCurrentIntervalHours())) {
+            text = text.replaceAll(generateKeyForFields(false, "Interval Current Hours"), ((Long) record.getCurrentIntervalHours()).toString());
+        }
+        if (!isNull(record.getHoursLifeLimitWarnAt())) {
+            text = text.replaceAll(generateKeyForFields(false, "Life Limit Hours Warn"), record.getHoursLifeLimitWarnAt().toString());
+        }
+        if (!isNull(record.getHoursLifeLimit())) {
+            text = text.replaceAll(generateKeyForFields(false, "Life Limit Hours"), record.getHoursLifeLimit().toString());
+        }
+        if (!isNull(record.getTotalIntervalHours())) {
+            text = text.replaceAll(generateKeyForFields(false, "Total Hours"), ((Long) record.getTotalIntervalHours()).toString());
+        }
+        if (!isNull(record.getUseWarnAt())) {
+            text = text.replaceAll(generateKeyForFields(false, "Interval Use Warn"), record.getUseWarnAt().toString());
+        }
+        if (!isNull(record.getCurrentIntervalUse())) {
+            text = text.replaceAll(generateKeyForFields(false, "Interval Current Use"), ((Long) record.getCurrentIntervalUse()).toString());
+        }
+        if (!isNull(record.getUseLifeLimitWarnAt())) {
+            text = text.replaceAll(generateKeyForFields(false, "Life Limit Use Warn"), record.getUseLifeLimitWarnAt().toString());
+        }
+        if (!isNull(record.getUseLifeLimit())) {
+            text = text.replaceAll(generateKeyForFields(false, "Life Limit Use"), record.getUseLifeLimit().toString());
+        }
+        if (!isNull(record.getTotalIntervalUse())) {
+            text = text.replaceAll(generateKeyForFields(false, "Total Use"), ((Long) record.getTotalIntervalUse()).toString());
+        }
+        if (!isNullorEmpty(record.getSegmentName()) && !record.getSegmentName().trim().isEmpty()) {
+            text = text.replaceAll(generateKeyForFields(false, "Segment Name"), sanitizeString(record.getSegmentName()));
+        }
+        if (!isNullorEmpty(record.getSegmentType()) && !record.getSegmentType().trim().isEmpty()) {
+            text = text.replaceAll(generateKeyForFields(false, "Segment Type"), sanitizeString(record.getSegmentType()));
+        }
+        if (!isNullorEmpty(record.getSegmentStyle()) && !record.getSegmentStyle().trim().isEmpty()) {
+            text = text.replaceAll(generateKeyForFields(false, "Segment Style"), sanitizeString(record.getSegmentStyle()));
+        }
+        if (!isNull(record.getSegIntervalHoursWarn())) {
+            text = text.replaceAll(generateKeyForFields(false, "Segment Interval Hours Warn"), record.getSegIntervalHoursWarn().toString());
+        }
+        if (!isNull(record.getSegCurrentHours())) {
+            text = text.replaceAll(generateKeyForFields(false, "Segment Interval Current Hours"), ((Long) record.getSegCurrentHours()).toString());
+        }
+        if (!isNull(record.getSegLifeLimitHours())) {
+            text = text.replaceAll(generateKeyForFields(false, "Segment Life Limit Hours Warn"), record.getSegLifeLimitHours().toString());
+        }
+        if (!isNull(record.getSegLifeHoursWarn())) {
+            text = text.replaceAll(generateKeyForFields(false, "Segment Life Limit Hours"), record.getSegLifeHoursWarn().toString());
+        }
+        if (!isNull(record.getSegTotalHours())) {
+            text = text.replaceAll(generateKeyForFields(false, "Segment Total Hours"), ((Long) record.getSegTotalHours()).toString());
+        }
+        if (!isNull(record.getSegIntervalUseWarn())) {
+            text = text.replaceAll(generateKeyForFields(false, "Segment Interval Use Warn"), record.getSegIntervalUseWarn().toString());
+        }
+        if (!isNull(record.getSegCurrentUse())) {
+            text = text.replaceAll(generateKeyForFields(false, "Segment Interval Current Use"), ((Long) record.getSegCurrentUse()).toString());
+        }
+        if (!isNull(record.getSegLifeLimitUse())) {
+            text = text.replaceAll(generateKeyForFields(false, "Segment Life Limit Use Warn"), record.getSegLifeLimitUse().toString());
+        }
+        if (!isNull(record.getSegLifeUseWarn())) {
+            text = text.replaceAll(generateKeyForFields(false, "Segment Life Limit Use"), record.getSegLifeUseWarn().toString());
+        }
+        if (!isNull(record.getSegTotalUse())) {
+            text = text.replaceAll(generateKeyForFields(false, "Segment Total Use"), ((Long) record.getSegTotalUse()).toString());
+        }
+        text = text.replaceAll(generateKeyForFields(false, "Sysdate"), LocalDateTime.now().toString());
+        text = text.replaceAll(generateKeyForFields(false, "Current User"), userInfo.getLoginId());
+
+        notificationTemplate.setContentText(text);
+
+//        if (notificationTemplate == null) {
+//            notificationTemplate = new GNotificationTemplate();
+//            notificationTemplate.setBusinessUnit(record.getBusinessUnit());
+//            notificationTemplate.setContent("");
+//            notificationTemplate.setContentText(text);
+//            notificationTemplate.setFromEmail("SMTP_USERNAME");
+//            notificationTemplate.setModuleType(conditionalFormat.getModuleType());
+//            notificationTemplate.setSubject("Conditional Format Warning Notification");
+//            notificationTemplate.setDescription(conditionalFormat.getFormatName());
+//        }
+
+        Date today = dateUtils.getCurrentUTCDate();
+        List<String> toEmails = new ArrayList<>();
+        AcIds acIds = businessUnitDAO.getAcIds(toLoginId);
+        if (acIds != null && acIds.getEmail() != null && acIds.getEmail() != null && !acIds.getEmail().trim().isEmpty()) {
+            toEmails.add(acIds.getEmail());
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
+            emailMsg.setMessageType(conditionalFormat.getModuleType());
+            response = sendEmailAndInsertLogEmail(emailMsg, today,
+                    getEmailErrorTextHeader(conditionalFormat.getModuleType(), "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
+                    getEmailSuccessfulMessage(conditionalFormat.getModuleType(), "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
+                    emailOptions);
+        }
+
         return response;
     }
 

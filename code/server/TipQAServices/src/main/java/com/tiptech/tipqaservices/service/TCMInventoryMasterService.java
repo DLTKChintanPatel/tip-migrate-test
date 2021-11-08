@@ -1,4 +1,4 @@
-// LINT_TAG A327770E7DA6795B6EC97196F5FD26B91B2370B438E143C9B234742CC089368
+// LINT_TAG 2FA61DEC345CC2A314E21A3BB43C8684D3669A1B01B4C76037E2348E01CB605F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2015,7 +2015,7 @@ public class TCMInventoryMasterService {
     public TCMInventoryListDTO getTcmInventoryList(TCMInventoryFindFormQueryRequestDTO req) {
         TCMInventoryListDTO tcmInventoryListDTO = new TCMInventoryListDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(buList, req.getInventoryItemNumber(), null);
+        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(buList, req.getInventoryItemNumber(), "A");
 
         if(!isNull(inventory)){
             List<TcmInventory> inventoryList = new ArrayList<>();
