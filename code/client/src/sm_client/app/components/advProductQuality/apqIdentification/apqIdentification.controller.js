@@ -1,4 +1,4 @@
-// LINT_TAG FC1A6E09E752A9840B9EBE74C029BF27B5BAAA3ACD9646B987A0FA37044A6F7D
+// LINT_TAG A0CE7D7BA12FB2227504F9C2298349B84F0B8192819E3A3AC90E80083D5AF275
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -97,7 +97,7 @@ class ApqIdentificationController extends AdvProductQualityController {
             this.initializeApqIdentificationFields();
         });
 
-        $scope.$on(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST, () => {
+        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
 
