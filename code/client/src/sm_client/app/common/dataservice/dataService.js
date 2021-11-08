@@ -1,4 +1,4 @@
-// LINT_TAG 82EB445CFCC52902A12133D5542614589D6BE7F5E0C97A5CB2E413DF8478D8DD
+// LINT_TAG FB8339366E599B7E5064ACA6408CDEB57B64A0A0A57A0865C2B328623490142A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2173,7 +2173,7 @@ class DataService {
     }
 
     findPartGroupList(params) {
-        return this.doPut('audit/getPartGroupListForPartGroupToCommonCritRel', params);
+        return this.doPut('find/partGroup', params);
     }
 
     savePartGroupList(params) {

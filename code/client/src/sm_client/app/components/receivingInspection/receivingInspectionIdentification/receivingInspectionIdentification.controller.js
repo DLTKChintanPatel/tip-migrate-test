@@ -1,4 +1,4 @@
-// LINT_TAG D081FA03549551797AC7DB57038E5097B812067A1FA849AB58E897FEAAE9A87C
+// LINT_TAG 279555DDEEE80434AE497470E484C3DA14C09FBDA385CD4167694A7DDB891F19
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -114,7 +114,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.domain.modifiedRiIdentRec.transactList = res.transactList;
             });
         });
-        $scope.$on(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST, () => {
+        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
 

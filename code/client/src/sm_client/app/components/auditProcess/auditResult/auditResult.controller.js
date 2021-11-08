@@ -1,4 +1,4 @@
-// LINT_TAG 3AC212316FF1E14D9D0B198404BBC9609DAD6909CA5CCCB74A4227F7FB62624B
+// LINT_TAG E4A52618E569878F0DDBF90CD3D94CBD743A6B3BC8AAD799C5AF0C79A7547C39
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -748,7 +748,7 @@ class AuditResultController extends AuditProcessController {
         };
         if (this.isFromAmUIConfig && this.amTypeDomain) {
             element.localizationService = this.amTypeDomain.localizationService;
-            element.labelEditEnabled = this.userData.isWebAdmin && !this.amTypeDomain.recordIsEdited;
+            element.labelEditEnabled = this.userData.isWebAdmin;
         }
         return element;
     }
