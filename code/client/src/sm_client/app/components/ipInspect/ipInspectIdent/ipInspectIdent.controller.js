@@ -1,4 +1,4 @@
-// LINT_TAG 933944F1F2D3647E26B2D85A45F71A81C14068B8BD28AAC783CEDB8CCAC786B
+// LINT_TAG D12BA0457038008B98476E2A78ADF3CB0714FFDAE862C2BFE60160D37B0C3AF4
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1103,6 +1103,20 @@ class IpInspectIdentController extends IpInspectController {
                     }
                 });
         }
+        this.dateRevisedLabelElement = this.createTipUiElementForNonUiConfigLabel("DATE_REVISED");
+        this.revisedByLabelElement = this.createTipUiElementForNonUiConfigLabel("REVISED_BY");
+        this.revisionLabelElement = this.createTipUiElementForNonUiConfigLabel("REVISION");
+    }
+
+    createTipUiElementForNonUiConfigLabel(displayLabelID) {
+        let element =  {
+            displayLabelID
+        };
+        if (this.isFromIpUiConfig && this.iptypeparamsdomain) {
+            element.localizationService = this.iptypeparamsdomain.localizationService;
+            element.labelEditEnabled = this.userData.isWebAdmin;
+        }
+        return element;
     }
 
     drilldownStartedBy () {
