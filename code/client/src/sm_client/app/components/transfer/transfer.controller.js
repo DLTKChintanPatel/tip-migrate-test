@@ -1,4 +1,4 @@
-// LINT_TAG 1F39B935A8EFCC79202B201C4472B12B9E131652F5E923D74663738A6C1EC34E
+// LINT_TAG 2E1A9A7248D2B4D3376628779E0792C1BEA423078610EDFA65DAA80AA651ED2A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -40,10 +40,10 @@ class TransferController extends ComponentController {
                 let tempLData = null;
                 let langObj = {};
                 let mruObj = {};
-                if(result.data.langList) {
+                if (result.data.langList) {
                     result.data.langList.forEach(language => {
                         if (language.isEnabled == true) {
-                            tempLData = {language: language.langLocale}
+                            tempLData = { "language": language.langLocale };
                         }
                     });
                 }
@@ -197,8 +197,8 @@ class TransferController extends ComponentController {
         let originalUrl = window.location.href;
         //This is for redirecting to nonconformance identification from other app
         if (this.userData.userParameters && this.userData.userParameters.urlParams) {
-			//if logged in using saml, need to get url parameters from relayState
-            originalUrl = originalUrl.replace("index.spa.html#", "index.spa.html"+this.userData.userParameters.urlParams+"#");
+            //if logged in using saml, need to get url parameters from relayState
+            originalUrl = originalUrl.replace("index.spa.html#", "index.spa.html" + this.userData.userParameters.urlParams + "#");
         }
         let url = new URL(originalUrl);
         if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) {
