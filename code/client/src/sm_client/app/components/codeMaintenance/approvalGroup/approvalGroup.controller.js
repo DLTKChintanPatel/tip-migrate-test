@@ -1,4 +1,4 @@
-// LINT_TAG 3EE2DD2E878A6D079540EE32E39EE01D0FD89CF45CBCDD1F6FCDE2830E7A0C3
+// LINT_TAG 8772ECA20E4A72C57F00B991DC6C3F24F98B4DDC49E552B554FC2CE5B2B6796
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -57,12 +57,15 @@ class ApprovalGroupController extends ComponentController {
             return (elem.approvalGroup == record.approvalGroup && elem.businessUnit == record.businessUnit);
         });
         let done = false;
+        let deferred = this.$q.defer();
         let params = angular.copy(record);
-        return this.dataService.updateApprovalGroup(params).then( data => {
+        params.isCreating = this.domain.isNew;
+        this.dataService.updateApprovalGroup(params).then( data => {
             $log.info("updateApprovalGroup:", data);
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 angular.element("#warningModal").modal("show");
+                deferred.reject();
             } else {
                 done = data.data.success;
                 if (done) {
@@ -76,13 +79,16 @@ class ApprovalGroupController extends ComponentController {
                         angular.copy(record, this.domain.currentSelectedRecord);
                         this.domain.currentRecordIndex = idx;
                     }
+                    deferred.resolve();
                 } else {
                     // should never get here
                     this.warningMessage = this.vari[0].UPDATE_FAILED;
                     angular.element("#agWarningModal").modal("show");
+                    deferred.reject();
                 }
             }
         });
+        return deferred.promise;
     }
 
     updateRecord(record, newStatus) {

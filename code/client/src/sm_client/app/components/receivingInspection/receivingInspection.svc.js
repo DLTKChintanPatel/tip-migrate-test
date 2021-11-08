@@ -1,4 +1,4 @@
-// LINT_TAG 6BAD143A26B259A1C8C998F369BF48D33CF67F10CAF0AB2CD9DCC99511EA6F13
+// LINT_TAG FCD26CB87D6AB5F6A69422C04D475CC979740B722262B29B6625B0AD847583D
 'use strict';
 
 class ReceivingInspectionService {
@@ -92,6 +92,10 @@ class ReceivingInspectionService {
 
     getRiPwAdmin (params) {
         return this.dataService.getRiPwAdmin(params).then(result => result.data);
+    }
+
+    getItemMaster(params) {
+        return this.dataService.getItemMaster(params).then(result => result.data);
     }
 
     getPurchasingDetailsColumns(lang) {

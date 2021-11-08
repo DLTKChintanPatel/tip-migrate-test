@@ -1,4 +1,4 @@
-// LINT_TAG 4A4A03C3CA1351F5C4CB18BD52882E1EA13F49DC716C702E9FB389DBF1752885
+// LINT_TAG 1283EF08C98847D25CB9411D79FC4C09E60CB6B0C3A1AB0E527CD3EE4FFAB10C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -217,6 +217,9 @@ class WorkOrderController extends MasterDataController {
             };
             if (this.domain.newRecord && this.workOrderData.workOrder) {
                 this.dataService.addMRUEntry('workOrderMRU', this.workOrderData.workOrder);
+            }
+            if (this.domain.newRecord && this.workOrderData.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.workOrderData.partNumber);
             }
             this.dataService.saveOrUpdateWorkOrderData(params).then(data => {
                 $log.info('woList: ', data);

@@ -7,7 +7,7 @@
             </div>
             <div class="col-sm-8">
                 <div class="pull-right">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromChUIConfig || vm.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (vm.domain.chType && (vm.domain.chType.businessUnit != vm.userData.businessUnit))"
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromChUIConfig || vm.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (vm.domain.chType && (vm.domain.chType.businessUnit != vm.userData.businessUnit)) || !vm.userData.isWebAdmin"
                         ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isWorkflowEnabled"
                         ng-click="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button>
