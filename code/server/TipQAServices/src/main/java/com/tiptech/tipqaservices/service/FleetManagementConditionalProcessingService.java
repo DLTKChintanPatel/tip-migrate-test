@@ -1,4 +1,4 @@
-// LINT_TAG 3CA8262B37AE427E3DBFF85EC327C06A54C6E2B45467A48BF0B1D4CF31845495
+// LINT_TAG 77FB9E350820A0176B3398A94FC2C119D505C46E81858B3FE666B8260EDC92A3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -85,7 +85,7 @@ public class FleetManagementConditionalProcessingService extends ConditionalForm
                 result = processMatchFmSegmentType(operationValueString, criteriaValueString);
                 break;
             case "segmentName":
-                result = processMatchText("G_UI_ELEMENT.LABEL", operationValueString, criteriaValueString.asText());
+                result = processMatchText("G_UI_ELEMENTS.LABEL", operationValueString, criteriaValueString.asText());
             default:
                 break;
         }

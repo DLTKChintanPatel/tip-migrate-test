@@ -1,4 +1,4 @@
-// LINT_TAG 20D8A026DBE4883E55AB6F6B4B113FB9F106BCB92D4C6723049A11437A4031B
+// LINT_TAG 272D7EADCC6FE43A46B8F676126035AB60FEFE759E54C87C52828DAC4F0B1F7E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -54,13 +54,13 @@ import java.util.List;
 @Service(value = "CriteriaService")
 @Scope("singleton")
 public class CriteriaService {
-    
-    @Autowired 
+
+    @Autowired
     private CriteriaDAO criteriaDAO;
-    
+
     @Autowired
     private BusinessUnitService businessUnitService;
-    
+
     @Autowired
     private OperationCodeService operationCodeService;
 
@@ -95,7 +95,7 @@ public class CriteriaService {
         response.setCommonCriteriaList(criteriaDAO.lookupCommonCriteria(businessUnits));
         return response;
     }
-    
+
     public SingleCommonCriteriaLookupResponseDTO lookupSingleCommonCriteria(SingleCommonCriteriaLookupRequestDTO request) throws Exception{
         String businessUnit = request.getBusinessUnit();
         String critCode = request.getCritCode();
@@ -111,21 +111,21 @@ public class CriteriaService {
         SingleCommonCriteriaLookupResponseDTO response = new SingleCommonCriteriaLookupResponseDTO(singleCriteria, sampleSize);
         return response;
     }
-    
+
     public IpCommodityCodeToCommonCriteriaResponseListDTO getIpCommodityToCommonCritList(IpCommodityToCommonCritRequestDTO request) throws Exception{
         List<String> businessUnits = null;
         businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        IpCommodityCodeToCommonCriteriaResponseListDTO response = criteriaDAO.getIpCommodityToCommonCriteriaList(request.getCommRefNum(), businessUnits);
+        IpCommodityCodeToCommonCriteriaResponseListDTO response = criteriaDAO.getIpCommodityToCommonCriteriaList(request.getCommRefNum(), businessUnits,null);
         return response;
     }
-    
+
     public IpCommodityToCommonCritResponseDTO getIpCommodityToCommonCriteria(IpCommodityToCommonCritRequestDTO request){
         List<String> businessUnits = new ArrayList<String>();
         businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         IpCommodityToCommonCritResponseDTO response = criteriaDAO.getIpCommodityToCommonCriteria(request.getCommRefNum(), request.getCritCode(), businessUnits);
         return response;
     }
-        
+
     public BaseDTO createOrUpdateIpCommodityToCommonCriteria(IpCommodityToCommonCritRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -172,10 +172,10 @@ public class CriteriaService {
         ipCommToCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
         ipCommToCritExt.setrStatus("A");
         criteriaDAO.saveOrUpdate(ipCommToCritExt);
-        
+
         return response;
     }
-    
+
     private boolean isNewCritRelationValid(String commRefNum, String critCode, List<String> businessUnitList, BaseDTO response){
         boolean critExists = criteriaDAO.commonCriteriaExists(critCode, businessUnitList);
         if(!critExists){
@@ -189,7 +189,7 @@ public class CriteriaService {
         }
         return true;
     }
-    
+
     public BaseDTO createOrUpdateMultipleIpCommToCommonCriteria(IpCommodityToCommonCritListRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList;
@@ -202,11 +202,11 @@ public class CriteriaService {
             else{
                 criteriaDAO.createOrUpdateIpCommodityToCommonCriteria(ipCommToCrit, businessUnitList);
             }
-            
+
         }
         return response;
     }
-    
+
     public BaseDTO deleteIpCommodityToCommonCriteria(IpCommodityToCommonCritRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         criteriaDAO.deleteIpCommodityToCommonCriteria(request);

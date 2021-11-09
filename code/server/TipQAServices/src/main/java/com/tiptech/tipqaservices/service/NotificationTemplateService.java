@@ -1,4 +1,4 @@
-// LINT_TAG A41862F35B9E116EFEBDFEC3873826E0617D94EB18B8B0724626AB5C08C9A24C
+// LINT_TAG 9F3FA0D8CA6E956E821B5BE9B153B47B74FEA3FE93E50A3E6B0E5A1F4BBCC41F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.domain.TEscalationOptions;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
 import com.tiptech.tipqadatamodel.dto.ApqSubscriptionInfoDTO;
@@ -5323,7 +5324,19 @@ public class NotificationTemplateService {
         if (!isNull(record.getSegTotalUse())) {
             text = text.replaceAll(generateKeyForFields(false, "Segment Total Use"), ((Long) record.getSegTotalUse()).toString());
         }
-        text = text.replaceAll(generateKeyForFields(false, "Sysdate"), LocalDateTime.now().toString());
+
+        Date now = dateUtils.getCurrentUTCDate();
+
+        if(!isNull(userInfo)) {
+            UserTimeZoneInfo timeZoneInfo = userInfo.getTimeZoneInfo();
+            if (timeZoneInfo != null && timeZoneInfo.getTimeZone() != null) {
+                now = dateUtils.convertTimeZone(now, "UTC", timeZoneInfo.getTimeZone());
+            }
+        }
+
+        String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(now);
+
+        text = text.replaceAll(generateKeyForFields(false, "Sysdate"), formattedDate);
         text = text.replaceAll(generateKeyForFields(false, "Current User"), userInfo.getLoginId());
 
         notificationTemplate.setContentText(text);
