@@ -26,7 +26,7 @@
         <div class="row" ng-hide="!vm.isFromSupplierCategoryUIConfig">
             <div class="col-sm-12">
                 <div class="pull-right">
-                    <button class="btn btn-sm btn-primary" type="button" name="button"
+                    <button ng-hide="!vm.userData.isWebAdmin" class="btn btn-sm btn-primary" type="button" name="button"
                         ng-disabled="vm.supplierCategoryDomain.isSrSetupReadOnly"
                         ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}
                     </button>

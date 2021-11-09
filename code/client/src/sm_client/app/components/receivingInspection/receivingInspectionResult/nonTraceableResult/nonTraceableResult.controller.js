@@ -1,4 +1,4 @@
-// LINT_TAG AAB97D5B21E4435629F8100D62CAD54B5EB64EEEF4C560FD7865E17A559FED35
+// LINT_TAG 4BFF5B0DBFE6355C98394068D8D487583DD75A52756163D5CE3F5E59D86896B4
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -71,7 +71,7 @@ class NonTraceableResultController extends RIResultController {
             self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
             self.loadUILayout();
         });
-        $scope.$on(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST, () => {
+        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
 

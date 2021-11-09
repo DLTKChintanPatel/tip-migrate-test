@@ -1,4 +1,4 @@
-// LINT_TAG BAAA23F049E5874F7B3570279768F192ADF74F4F93252BFC727584AFCD898A33
+// LINT_TAG 1E0850D783F0234A1243D365F932919CA805E1C00EDD4317997420160A2AEE46
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -30,6 +30,8 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.pageWidth = "hide";
         this.showChartView = "true";
         this.nodeMap = {};
+        this.conditionalFormatEmailTemplate = "";
+        this.getSnSetup();
 
         this.domain.allAttachmentBarSettings = [];
 
@@ -84,7 +86,9 @@ class TcManageIndentureController extends TraceableConfigurationController {
         });
 
         $scope.$on('CONDITIONFORMAT_READY', (event, val) => {
-            setupConditionFormat(this, this.enums.CONDITIONAL_FORMAT_MODULE_NAMES.FLEET_MANAGEMENT);
+            setupConditionFormat(this, this.enums.CONDITIONAL_FORMAT_MODULE_NAMES.FLEET_MANAGEMENT).then(() => {
+                this.refreshGrid();
+            });
         });
     }
 
@@ -95,7 +99,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
         };
         this.dataService.getTcManageIndentureList(params).then(result => result.data).then(data => {
             if (data.message) {
-                this.warningMessage = data.message;
+                this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMessageTcDetail').modal('show');
             } else {
                 this.traceableconfigurationdomain.manageIndenturedList = data;
@@ -105,6 +109,20 @@ class TcManageIndentureController extends TraceableConfigurationController {
                 this.populateGridWithCustomDataSegments();
             }
         });
+    }
+
+    //get SnSetup Data
+    getSnSetup() {
+        return this.dataService.getSnSetup()
+            .then(data => {
+                $log.info('get snSetup: ', data.data);
+                if (data.data.message) {
+                    this.warningMessage = this.getVariMessage(data.data.message);
+                    angular.element("#warningMessageTcDetail").modal("show");
+                } else {
+                    this.snSetup = data.data.snSetup;
+                }
+            });
     }
 
     showEventIntervalSegmentsChanged () {
@@ -180,6 +198,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
     }
 
     getTreeListGridConfig() {
+        let self = this;
         let gridConfig = new TreeListController().getGridDefaultConfig();
         gridConfig['columns'] = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], this.traceableconfigurationdomain.showEventIntervalSegments);
         gridConfig['height'] = 550;
@@ -245,13 +264,13 @@ class TcManageIndentureController extends TraceableConfigurationController {
                 this.tcManageIndentureGenericName,
                 this.gridConfigList,
                 this.vari[0]);
-            if (self.userData.licenseInfo.fleetManagement) {
+            if (this.userData.licenseInfo.fleetManagement) {
                 let settings = {
                     "location": "after",
                     "widget":   "dxButton",
                     "options":  {
-                        "hint":     self.vari[0].CONDITIONAL_FORMATTING,
-                        "disabled": true,
+                        "hint":     this.vari[0].CONDITIONAL_FORMATTING,
+                        "disabled": false,
                         "icon":     "fa fa-dashboard",
                         "onClick":  function() {
                             openConditionFormat();
@@ -282,6 +301,11 @@ class TcManageIndentureController extends TraceableConfigurationController {
         getterMap[conditionalFormatMap.intervalUseLifeLimitWarn.columnValue] = (data) => data.uselifeLimitWarnAt;
 
         formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap);
+    }
+
+    refreshGrid () {
+        let treeList = getTreeListInstance(this.tcManageIndentureContainer);
+        treeList.refresh();
     }
 
     traceableIndenturedListsData(data) {
@@ -392,7 +416,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
             "keyId":       `customDataSegment:${customDataSegment.snCustomDataPk}`,
             "parentId":    row.keyId,
             "segmentName": gUiElement.label,
-            "segmentType": gUiElement.segmentType
+            "segmentType": gUiElement.elementType
         };
         if (gUiElement.elementType == 'number') {
             if (relSegment.segmentStyleHours == true || relSegment.segmentStyleHours == 'T') {

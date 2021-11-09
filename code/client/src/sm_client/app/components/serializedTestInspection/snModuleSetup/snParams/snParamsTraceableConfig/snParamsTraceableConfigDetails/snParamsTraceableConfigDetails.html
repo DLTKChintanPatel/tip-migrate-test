@@ -186,17 +186,6 @@
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
-                        <div class="row" ng-if="vm.userData.licenseInfo.fleetManagement">
-                            <div class="col-sm-6">
-                                <label style="float:right">{{vm.vari[0].INTERVAL_WARNING_TEMPLATE}}</label>
-                            </div>
-                            <div class="col-sm-6">
-                                <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.intervalWarningTemplate" ng-disabled="!vm.domain.setScreenAccess()"/>
-                                <span ng-click="vm.openIntervalWarningTemplateFind()" ng-if="vm.domain.setScreenAccess()"
-                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                            </div>
-                        </div>
                     </fieldset>
                 </div>
                 <div class="col-md-4 col-sm-6 col-xs-6 ">
@@ -245,6 +234,17 @@
                 </div>
                 <div class="col-md-1 col-sm-6 col-xs-6 ">
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.includeWoTravelerInGenealogy" ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_WO_TRAVELER_IN_GENEALOGY, 'INCLUDE_WO_TRAVELER_IN_GENEALOGY', 'ffc9fc66582f5817f4db2f2bb3a4cb910ece6a549c5c1b84194ceb860ce9ecfb:10')"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows" ng-if="vm.userData.licenseInfo.fleetManagement">
+                <div class="col-sm-6">
+                    <label style="float:right">{{vm.vari[0].INTERVAL_WARNING_TEMPLATE}}</label>
+                </div>
+                <div class="col-sm-6">
+                    <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.intervalWarningTemplate" ng-disabled="!vm.domain.setScreenAccess()"/>
+                    <span ng-click="vm.openIntervalWarningTemplateFind()" ng-if="vm.domain.setScreenAccess()"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>

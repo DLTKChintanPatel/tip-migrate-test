@@ -5,7 +5,7 @@
                 <div class="col-md-4 col-sm-6">
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}">{{vm.vari[0].APPROVAL_GROUP}}</label>
-                        <input type="text" class="form-control" ng-readonly="vm.domain.screenIsViewOnly || !vm.isNew " ng-model="vm.segmentRecord.approvalGroup" maxlength="8" capitalize="true" ng-change="vm.dataModified();" name="none" autocomplete="off"
+                        <input type="text" class="form-control" ng-readonly="vm.domain.screenIsViewOnly || !vm.domain.isNew " ng-model="vm.segmentRecord.approvalGroup" maxlength="8" capitalize="true" ng-change="vm.dataModified();" name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP, 'Approval_Group', 'c46d5b1ba97d4000cddf9b5c255e9dc46cf13990616fcb4d97a099b67a9b7058:0')" >
                     </div>
                 </div>
