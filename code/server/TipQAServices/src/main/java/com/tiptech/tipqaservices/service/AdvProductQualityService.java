@@ -1,4 +1,4 @@
-// LINT_TAG 1C5D6683EE778BF28EEDE0767516206A6EB2FCD6655FFC5956A03C78B4AB75FF
+// LINT_TAG 1077C5700DD7EFB9A6F132EBC28E143BC68AA7D38E59E6D516ACD4938F296CCD
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -779,7 +779,8 @@ public class AdvProductQualityService extends BaseDAO {
 
     private ReportResponseDTO fillApqTrackingReport(String compiledReportFilePath, ApqTrackingReportRequestDTO req) throws Exception {
 
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        //List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList = Arrays.asList(req.getBusinessUnit());
 
         SimpleDateFormat sdfLong = new SimpleDateFormat("MMMM dd, yyyy hh:mm:ss a");
 

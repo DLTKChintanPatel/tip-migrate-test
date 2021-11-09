@@ -1,4 +1,4 @@
-// LINT_TAG 805722D2876F66F969BFBD3ED100C51C4C2028BA5C93DDC347AAD1FA3DB98CE2
+// LINT_TAG F0C5F420304378CDCB11E29F2F6D9FDBC4EB85A45E1431CB6A7B9149C806B91A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -245,7 +245,8 @@ public class GtReportService {
         String dateFrom = df.format(req.getDateCreatedFrom());
         String dateRange = dateFrom + " TO " + dateTo;
         
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        //List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnitList = Arrays.asList(req.getBusinessUnit());
         List<CalibrationScheduleListDTO> reportList = new ArrayList<>();
         List<CalibrationScheduleDTO> scheduleGroups = gtReportsDAO.calibrationScheduleGroup(req, businessUnitList);
         Long totalCount = 0L;
@@ -530,7 +531,8 @@ public class GtReportService {
         String dateFrom = df.format(req.getDateCreatedFrom());
         String dateRange = dateFrom + " TO " + dateTo;
         
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        //List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnitList = Arrays.asList(req.getBusinessUnit());
         List<PmScheduleListDTO> reportList = new ArrayList<>();
         List<PmScheduleDTO> scheduleGroups = gtReportsDAO.pmScheduleGroup(req, businessUnitList);
         Long totalCount = 0L;
@@ -710,7 +712,8 @@ public class GtReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         List<GtOverdueAssetsEmployeeTransactionReportPrintDTO> gtOverdueAssetList = new ArrayList<>();
         Map parameters = new HashMap();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = Arrays.asList(request.getBusinessUnit());
         gtOverdueAssetList.addAll(gtReportsDAO.getOverDueAssetsForEmployeeTransaction(request, parameters, businessUnits));
         JRBeanCollectionDataSource gtOverdueAssetSource = new JRBeanCollectionDataSource(gtOverdueAssetList);
         parameters.put("reportHeader", "Overdue Assets");
@@ -726,7 +729,8 @@ public class GtReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         List<GtOverdueAssetsSupplierTransactionReportPrintDTO> gtOverdueAssetList = new ArrayList<>();
         Map parameters = new HashMap();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = Arrays.asList(request.getBusinessUnit());
         gtOverdueAssetList.addAll(gtReportsDAO.getOverDueAssetsForSupplierTransaction(request, parameters, businessUnits));
         JRBeanCollectionDataSource gtOverdueAssetSource = new JRBeanCollectionDataSource(gtOverdueAssetList);
         parameters.put("reportHeader", "Overdue Assets");
@@ -750,7 +754,7 @@ public class GtReportService {
     public ReportResponseDTO fillCalibrationHistory(String compiledReportFilePath, GtCalibrationHistoryRequestDTO request) throws JRException {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
-        businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        //businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<GtCalibrationHistorySubReportDTO> gtCalHistSubReports = gtReportsDAO.getCalibrationHistoryReportData(request);
         JRBeanCollectionDataSource assetNumberGroupByDataSource = new JRBeanCollectionDataSource(gtCalHistSubReports);
         JRBeanCollectionDataSource groupByDataSource = new JRBeanCollectionDataSource(gtCalHistSubReports);

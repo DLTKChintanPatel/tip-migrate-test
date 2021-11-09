@@ -1,4 +1,4 @@
-// LINT_TAG 4CBA142692D2347AC4FC8CD52C0BE1EFF7E6626E3B29F4A12AB88240461F81AF
+// LINT_TAG 2AE998A647BE9AD149ADAA14FAE114C97D7E39793C93923F9B76FCE21903157A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3238,6 +3238,9 @@ public class CommonCodeMaintService {
     public GtStockRoomResponseListDTO getStockRoom(GtStockRoomRequestDTO req) {
         GtStockRoomResponseListDTO response = new GtStockRoomResponseListDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        if(req.isCurrentBUOnly()) {
+            businessUnits = Arrays.asList(req.getBusinessUnit());
+        }
         List<GtStockRoom> stockroom = gtStockRoomDAO.getStockRoom(businessUnits, req);
         List<GtStockRoomResponseDTO> stockroomList = new ArrayList<GtStockRoomResponseDTO>();
         for(GtStockRoom sr : stockroom) {
@@ -4238,6 +4241,9 @@ public class CommonCodeMaintService {
     public GtTypeResponseDTO getGtType(GtTypeRequestDTO req) {
         GtTypeResponseDTO response = new GtTypeResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        if(req.isCurrentBUOnly()) {
+            businessUnits = Arrays.asList(req.getBusinessUnit());
+        }
         List<GtType> gtType = gtTypeDAO.getGtType(businessUnits, req);
         List<GtType> gtTypeList = new ArrayList<GtType>();
 
