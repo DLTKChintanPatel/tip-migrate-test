@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.GtLocation;
 
 public class GtAssetToStockRoomDTO extends GtLocation {
     private long gtAssetToStockRoomRelPk;
+    private String toolNum;
 
     public long getGtAssetToStockRoomRelPk() {
         return gtAssetToStockRoomRelPk;
@@ -14,4 +15,11 @@ public class GtAssetToStockRoomDTO extends GtLocation {
         this.gtAssetToStockRoomRelPk = gtAssetToStockRoomRelPk;
     }
 
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
+    }
 }

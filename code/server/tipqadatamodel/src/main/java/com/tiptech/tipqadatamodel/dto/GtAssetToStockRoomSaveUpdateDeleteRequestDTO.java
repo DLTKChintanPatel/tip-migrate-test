@@ -3,7 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
 
-public class GtAssetToStockRoomSaveUpdateDeleteRequestDTO {
+public class GtAssetToStockRoomSaveUpdateDeleteRequestDTO extends BaseDTO {
     private boolean deleting;
     private boolean creating;
     private boolean updating;

@@ -2,7 +2,7 @@
 <!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
 
 <hibernate-mapping>
-    <class name="com.tiptech.tipqadatamodel.domain.GtAssetToStockRoomRel" optimistic-lock="version" table="GT_ASSET_TO_STOCK_ROM_REL">
+    <class name="com.tiptech.tipqadatamodel.domain.GtAssetToStockRoomRel" optimistic-lock="version" table="GT_ASSET_TO_STOCK_ROOM_REL">
         <comment> GT ASSET TO STOCK ROOM LOCATION RELATION TABLE </comment>
         <id name="gtAssetToStockRoomRelPk" type="long">
             <column name="GT_ASSET_TO_STOCK_ROOM_REL_PK" precision="10" scale="0"/>

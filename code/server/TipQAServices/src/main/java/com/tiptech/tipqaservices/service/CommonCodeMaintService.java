@@ -1,4 +1,4 @@
-// LINT_TAG 796A3630B400D169519C47800ED00A42D59DDA61AA5DD91D8D78C81830C7B7D5
+// LINT_TAG 14581B4024C93B271CFF4B13F130B5996FE8B7ABF40B7F19E94216F8AD1CDDFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,6 +61,7 @@ import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.dao.GTransactLogDAO;
+import com.tiptech.tipqadatamodel.dao.GtAssetToStockRoomRelDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
@@ -209,6 +210,7 @@ import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GtAssetToStockRoomRel;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
@@ -379,6 +381,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
 import com.tiptech.tipqadatamodel.dto.GtAssetInventoryUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomDTO;
 import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomSaveUpdateDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtAssetinventoryResponseDTO;
@@ -1168,6 +1171,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    private GtAssetToStockRoomRelDAO gtAssetToStockRoomRelDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -5771,8 +5777,29 @@ public class CommonCodeMaintService {
         return true;
     }
 
-    public GtAssetToStockRoomResponseDTO saveUpdateDeleteAssetToStockRoomRel(GtAssetToStockRoomSaveUpdateDeleteRequestDTO requestDTO) {
+    public GtAssetToStockRoomResponseDTO saveUpdateDeleteAssetToStockRoomRel(GtAssetToStockRoomSaveUpdateDeleteRequestDTO request) {
         GtAssetToStockRoomResponseDTO response = new GtAssetToStockRoomResponseDTO();
+        List<GtAssetToStockRoomDTO> assetToStockRoomLocationList = request.getAssetToStockRoomLocationList();
+        if(request.isCreating()) {
+            for(GtAssetToStockRoomDTO gtAssetToStockRoom : assetToStockRoomLocationList) {
+                GtAssetToStockRoomRel gtAssetToStockRoomRel = new GtAssetToStockRoomRel();
+                copyProperties(gtAssetToStockRoom, gtAssetToStockRoomRel);
+                gtAssetToStockRoomRel.setToolNum(request.getToolNum());
+                gtAssetToStockRoomRelDAO.saveUpdateGtAssetToStockRoomRel(gtAssetToStockRoomRel);
+            }
+        }
+        return response;
+    }
+
+    public GtAssetToStockRoomSaveUpdateDeleteRequestDTO getGtAssetToStockRoomRelationList(GtAssetToStockRoomDTO request) {
+        GtAssetToStockRoomSaveUpdateDeleteRequestDTO response = new GtAssetToStockRoomSaveUpdateDeleteRequestDTO();
+        List<String> businssUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+        response.setAssetToStockRoomLocationList(gtAssetToStockRoomRelDAO.getGtAssetToStockRoomRelationList(
+                request.getToolNum(),
+                request.getStockRoom(),
+                request.getGtype(),
+                businssUnitList
+        ));
         return response;
     }
 

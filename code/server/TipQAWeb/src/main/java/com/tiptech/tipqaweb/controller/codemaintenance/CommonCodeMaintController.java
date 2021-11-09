@@ -1,4 +1,4 @@
-// LINT_TAG C4F7F480F832AC6EA8B648DF317E02FC07A3DAED2A966616E95202112096DBB6
+// LINT_TAG 8C5FC7FD2C21FACFCFC51CADE626D50CAA987B63007AFC1D32C6C2AA55E4C889
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,6 +116,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtAssetInventoryUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomDTO;
 import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomSaveUpdateDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtAssetinventoryResponseDTO;
@@ -3389,6 +3390,21 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtAssetToStockRoomResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+
+    }
+
+    @RequestMapping(value = "/gt/getGtRoomLocationRelList", method = RequestMethod.PUT)
+    public GtAssetToStockRoomSaveUpdateDeleteRequestDTO getGtRoomLocationRelList(@RequestBody GtAssetToStockRoomDTO request) {
+        GtAssetToStockRoomSaveUpdateDeleteRequestDTO response = null;
+        try {
+            response = commonCodeMaintService.getGtAssetToStockRoomRelationList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtAssetToStockRoomSaveUpdateDeleteRequestDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
