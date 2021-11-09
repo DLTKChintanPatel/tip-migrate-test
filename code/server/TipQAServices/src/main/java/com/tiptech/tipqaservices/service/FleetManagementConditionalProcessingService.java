@@ -1,4 +1,4 @@
-// LINT_TAG 3CEC67C4B2F272B6C41614CCBC1C231B6BCD3501BFEB5FD22A2B57FDFEC7A3C3
+// LINT_TAG 77FB9E350820A0176B3398A94FC2C119D505C46E81858B3FE666B8260EDC92A3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -17,8 +17,12 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 @Service(value = "FleetManagementConditionalProcessingService")
 @Scope("singleton")
@@ -81,7 +85,7 @@ public class FleetManagementConditionalProcessingService extends ConditionalForm
                 result = processMatchFmSegmentType(operationValueString, criteriaValueString);
                 break;
             case "segmentName":
-                result = processMatchText("G_UI_ELEMENT.LABEL", operationValueString, criteriaValueString.asText());
+                result = processMatchText("G_UI_ELEMENTS.LABEL", operationValueString, criteriaValueString.asText());
             default:
                 break;
         }
@@ -90,7 +94,7 @@ public class FleetManagementConditionalProcessingService extends ConditionalForm
     }
 
     public void process() throws Exception {
-        List<ConditionalFormat> conditionalFormatList = conditionalFormatDAO.getAllEnabled(EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.TCM_VIEW_ALLOCATION.getValue());
+        List<ConditionalFormat> conditionalFormatList = conditionalFormatDAO.getAllEnabled(EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.FLEET_MANAGEMENT.getValue());
         List<SnAllLogEventInfoDTO> allLogEventInfo = new ArrayList<>();
 
         for (ConditionalFormat conditionalFormat : conditionalFormatList) {
@@ -107,12 +111,19 @@ public class FleetManagementConditionalProcessingService extends ConditionalForm
                         .stream().map(ConditionalFormatEmailHistory::getRefTableNamePk).distinct().collect(Collectors.toList());
                 allLogEventInfo = snEventDAO.getAllLogEventInfo(sqlCondition, businessUnitList, logEventSummaryHistory, intControlHistory,
                         relSegmentHistory, segmentHistory);
-                processEmailNotification(allLogEventInfo, conditionalFormat);
+                processEmailNotification(allLogEventInfo, conditionalFormat, logEventSummaryHistory, intControlHistory, relSegmentHistory, segmentHistory);
             }
         }
     }
 
-    private void processEmailNotification(List<SnAllLogEventInfoDTO> recordList, ConditionalFormat conditionalFormat) throws Exception{
+    private void processEmailNotification(List<SnAllLogEventInfoDTO> recordList, ConditionalFormat conditionalFormat,
+                                          List<Long> logEventSummaryHistory, List<Long> intControlHistory,
+                                          List<Long> relSegmentHistory, List<Long> segmentHistory) throws Exception{
+        Set<Long> logEventSummarySet = new HashSet<>(logEventSummaryHistory);
+        Set<Long> intControlSet = new HashSet<>(intControlHistory);
+        Set<Long> relSegmentSet = new HashSet<>(relSegmentHistory);
+        Set<Long> segmentSet = new HashSet<>(segmentHistory);
+
         Date currentDbDate = dateUtils.getCurrentUTCDate();
         for (SnAllLogEventInfoDTO record : recordList) {
             List<ConditionalFormatEmailRecipient> recipients = conditionalFormatDAO.getEmailRecipientList(conditionalFormat.getOwnerId(), conditionalFormat.getFormatName(), conditionalFormat.getModuleType());
@@ -123,47 +134,67 @@ public class FleetManagementConditionalProcessingService extends ConditionalForm
             }
 
             if (isSuccess) {
-                ConditionalFormatEmailHistory emailHistory = new ConditionalFormatEmailHistory();
-                emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
-                emailHistory.setRefTableName(EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.SN_LOG_EVENT_SUMMARY.getValue());
-                emailHistory.setRefTableNamePk(record.getSnLogEventSummaryPk());
-                emailHistory.setProcessedDate(currentDbDate);
-                emailHistoryDAO.saveEmailHistory(emailHistory);
+                ConditionalFormatEmailHistory emailHistory;
 
-                emailHistory = new ConditionalFormatEmailHistory();
-                emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
-                emailHistory.setRefTableName(EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.G_ITEM_MASTER_INT_CONTROL.getValue());
-                emailHistory.setRefTableNamePk(record.getgItemMasterIntControlPk());
-                emailHistory.setProcessedDate(currentDbDate);
-                emailHistoryDAO.saveEmailHistory(emailHistory);
+                if(!isNull(record.getSnLogEventSummaryPk()) && !logEventSummarySet.contains(record.getSnLogEventSummaryPk())) {
+                    logEventSummarySet.add(record.getSnLogEventSummaryPk());
+                    emailHistory = new ConditionalFormatEmailHistory();
+                    emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
+                    emailHistory.setRefTableName(EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.SN_LOG_EVENT_SUMMARY.getValue());
+                    emailHistory.setRefTableNamePk(record.getSnLogEventSummaryPk());
+                    emailHistory.setProcessedDate(currentDbDate);
+                    emailHistoryDAO.saveEmailHistory(emailHistory);
+                }
 
-                emailHistory = new ConditionalFormatEmailHistory();
-                emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
-                emailHistory.setRefTableName(EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.G_ITEM_MASTER_REL_SEGMENT.getValue());
-                emailHistory.setRefTableNamePk(record.getgItemMasterRelSegmentPk());
-                emailHistory.setProcessedDate(currentDbDate);
-                emailHistoryDAO.saveEmailHistory(emailHistory);
+                if(!isNull(record.getgItemMasterIntControlPk()) && !intControlSet.contains(record.getgItemMasterIntControlPk())) {
+                    intControlSet.add(record.getgItemMasterIntControlPk());
+                    emailHistory = new ConditionalFormatEmailHistory();
+                    emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
+                    emailHistory.setRefTableName(EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.G_ITEM_MASTER_INT_CONTROL.getValue());
+                    emailHistory.setRefTableNamePk(record.getgItemMasterIntControlPk());
+                    emailHistory.setProcessedDate(currentDbDate);
+                    emailHistoryDAO.saveEmailHistory(emailHistory);
+                }
 
-                emailHistory = new ConditionalFormatEmailHistory();
-                emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
-                emailHistory.setRefTableName(EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.SN_CUSTOM_DATA.getValue());
-                emailHistory.setRefTableNamePk(record.getHoursSnCustomDataPk());
-                emailHistory.setProcessedDate(currentDbDate);
-                emailHistoryDAO.saveEmailHistory(emailHistory);
+                if(!isNull(record.getgItemMasterRelSegmentPk()) && !relSegmentSet.contains(record.getgItemMasterRelSegmentPk())) {
+                    relSegmentSet.add(record.getgItemMasterRelSegmentPk());
+                    emailHistory = new ConditionalFormatEmailHistory();
+                    emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
+                    emailHistory.setRefTableName(EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.G_ITEM_MASTER_REL_SEGMENT.getValue());
+                    emailHistory.setRefTableNamePk(record.getgItemMasterRelSegmentPk());
+                    emailHistory.setProcessedDate(currentDbDate);
+                    emailHistoryDAO.saveEmailHistory(emailHistory);
+                };
 
-                emailHistory = new ConditionalFormatEmailHistory();
-                emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
-                emailHistory.setRefTableName(EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.SN_CUSTOM_DATA.getValue());
-                emailHistory.setRefTableNamePk(record.getUseSnCustomDataPk());
-                emailHistory.setProcessedDate(currentDbDate);
-                emailHistoryDAO.saveEmailHistory(emailHistory);
+                if(!isNull(record.getHoursSnCustomDataPk()) && !segmentSet.contains(record.getHoursSnCustomDataPk())) {
+                    segmentSet.add(record.getHoursSnCustomDataPk());
+                    emailHistory = new ConditionalFormatEmailHistory();
+                    emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
+                    emailHistory.setRefTableName(EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.SN_CUSTOM_DATA.getValue());
+                    emailHistory.setRefTableNamePk(record.getHoursSnCustomDataPk());
+                    emailHistory.setProcessedDate(currentDbDate);
+                    emailHistoryDAO.saveEmailHistory(emailHistory);
+                }
 
-                emailHistory = new ConditionalFormatEmailHistory();
-                emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
-                emailHistory.setRefTableName(EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.SN_CUSTOM_DATA.getValue());
-                emailHistory.setRefTableNamePk(record.getSnCustomDataPk());
-                emailHistory.setProcessedDate(currentDbDate);
-                emailHistoryDAO.saveEmailHistory(emailHistory);
+                if(!isNull(record.getUseSnCustomDataPk()) && !segmentSet.contains(record.getUseSnCustomDataPk())) {
+                    segmentSet.add(record.getUseSnCustomDataPk());
+                    emailHistory = new ConditionalFormatEmailHistory();
+                    emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
+                    emailHistory.setRefTableName(EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.SN_CUSTOM_DATA.getValue());
+                    emailHistory.setRefTableNamePk(record.getUseSnCustomDataPk());
+                    emailHistory.setProcessedDate(currentDbDate);
+                    emailHistoryDAO.saveEmailHistory(emailHistory);
+                }
+
+                if(!isNull(record.getSnCustomDataPk()) && !segmentSet.contains(record.getSnCustomDataPk())) {
+                    segmentSet.add(record.getSnCustomDataPk());
+                    emailHistory = new ConditionalFormatEmailHistory();
+                    emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
+                    emailHistory.setRefTableName(EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.SN_CUSTOM_DATA.getValue());
+                    emailHistory.setRefTableNamePk(record.getSnCustomDataPk());
+                    emailHistory.setProcessedDate(currentDbDate);
+                    emailHistoryDAO.saveEmailHistory(emailHistory);
+                }
             }
         }
     }
