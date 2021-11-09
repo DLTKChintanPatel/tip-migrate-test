@@ -1,4 +1,4 @@
-// LINT_TAG A4435B13CD985FC72D40ED0296ADF3FEC4B3E28505A476176B7BAA62A99A688B
+// LINT_TAG BF60F26FA62D11822F9ABDB719451276E0FA1C0100AAAC60874AB29237F0DC09
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -2656,41 +2656,10 @@ public class CriteriaDAO extends BaseDAO{
         return null;
     }
 
-    public boolean canDeleteRiCommonCritList(String critCode,List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiClauseToCrit.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("critCode", critCode));
-        boolean response = cr.list().isEmpty() ? true : false;
-
-        cr = session.createCriteria(RiCommToCrit.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("critCode", critCode));
-        response = response & cr.list().isEmpty() ? true : false;
-
-        cr = session.createCriteria(RiPgrpToCrit.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("critCode", critCode));
-        response = response & cr.list().isEmpty() ? true : false;
-        return response;
+    public <T> List<T> getCriteriaCodeRelationList(Class<T> className, String critCode, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(className, conditions);
     }
-
-    public boolean canDeleteIpCommonCritList(String critCode,List<String> businessUnits) {
-        //Session session = sessionFactory.getCurrentSession();
-        IpCommodityCodeToCommonCriteriaResponseListDTO ipCommodityToCommonCriteriaResp = getIpCommodityToCommonCriteriaList(null,businessUnits,critCode);
-        boolean response = ipCommodityToCommonCriteriaResp.getIpCommodityToCommonCriteriaList().isEmpty() ? true : false;
-
-        OperationCodeToCommonCriteriaResponseListDTO operationToCommonCriteriaResp = getOperationToCommonCriteriaList(null,businessUnits,critCode);
-        response = response & operationToCommonCriteriaResp.getCriteriaList().isEmpty() ? true : false;
-
-        PartGroupToCommonCriteriaListResponseDTO partGroupToCommonCriteriaResp = getPartGroupToCommonCriteriaList(null,businessUnits,critCode);
-        response = response & partGroupToCommonCriteriaResp.getCriteriaList().isEmpty() ? true : false;
-
-        IpProcessToCommonCriteriaListResponseDTO ipProcessToCommonCriteriaResp = getIpProcessToCommonCriteriaList(null,businessUnits,critCode);
-        response = response & ipProcessToCommonCriteriaResp.getCriteriaList().isEmpty() ? true : false;
-
-        return response;
-    }
-
-
 }

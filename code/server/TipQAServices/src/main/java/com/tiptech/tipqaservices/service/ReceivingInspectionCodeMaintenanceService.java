@@ -1,4 +1,4 @@
-// LINT_TAG C90FA15877322CC9B7EDF895E8BE63D2038585F738B5428FCE38EACE3261E7F
+// LINT_TAG 929506B42ED32DAB7433054F89EF1C975CCEFC1F8983C06F51B647EAB971E84B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,8 +102,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListPartition;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.QIFValidator;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
@@ -353,7 +353,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         RiCommCritHist maxRevCritHist = null;
         if(request.isIsDeleting()){
             List<String> bu = businessUnitService.getBusinessUnitList(requestData.getBusinessUnit());
-            if (criteriaDAO.canDeleteRiCommonCritList(requestData.getCritCode(),bu)) {
+            if (canDeleteRiCommonCritList(requestData.getCritCode(),bu)) {
                 riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
                 riCommCritDAO.deleteRiCommonCriteria(riCriteria);
             } else {
@@ -2889,6 +2889,25 @@ public class ReceivingInspectionCodeMaintenanceService {
         response = new BaseDTO();
         response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         response.setMessage("Criteria Update Request Successful");
+        return response;
+    }
+
+    public boolean canDeleteRiCommonCritList(String critCode,List<String> businessUnits) {
+
+        boolean response;
+        List<RiClauseToCrit> clauseToCritList = criteriaDAO.getCriteriaCodeRelationList(RiClauseToCrit.class,critCode,businessUnits);
+        response = clauseToCritList.isEmpty() ? true : false;
+        if (!response) {
+            return response;
+        }
+        List<RiCommToCrit> commToCritList = criteriaDAO.getCriteriaCodeRelationList(RiCommToCrit.class,critCode,businessUnits);
+        response = commToCritList.isEmpty() ? true : false;
+        if (!response) {
+            return response;
+        }
+        List<RiPgrpToCrit> pgrpToCritList = criteriaDAO.getCriteriaCodeRelationList(RiPgrpToCrit.class,critCode,businessUnits);
+        response = pgrpToCritList.isEmpty() ? true : false;
+
         return response;
     }
 

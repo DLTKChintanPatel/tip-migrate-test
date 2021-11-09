@@ -1,4 +1,4 @@
-// LINT_TAG 6B467B8857CAE3731134B016E6FD9FC1C5AD7892751EE830B131DEC0641149A3
+// LINT_TAG 123876919095F07F8F5FE3860CA4C8EEC001CC0B6B4E1C63E215B32D00100D5B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -103,6 +103,7 @@ import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IPLotResultSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.IpCommodityCodeToCommonCriteriaResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.IpCriteriaSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
@@ -113,6 +114,7 @@ import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryResultDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationValidationDTO;
 import com.tiptech.tipqadatamodel.dto.IpMeasurementDetailSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
@@ -125,6 +127,8 @@ import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseListDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeIPCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
@@ -5525,7 +5529,7 @@ public class InspectionService {
     public BaseDTO deleteIpCommonCriteria(IpCommonCriteriaBaseRequestDTO request) throws Exception{
         BaseDTO response = new BaseDTO();
         List<String> bu = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        if (criteriaDAO.canDeleteIpCommonCritList(request.getCritCode(),bu)) {
+        if (canDeleteIpCommonCritList(request.getCritCode(),bu)) {
             IpCommCrit iprecord = inspectionDAO.getIpCommonCriteriaByCritCode(request.getCritCode(), request.getBusinessUnit());
             List<IpCritRequiredTools> ipCritRequiredTools = inspectionDAO.getIpCriteriaReqToolList(iprecord.getCritCode(), iprecord.getCritRev(), 0L, iprecord.getBusinessUnit());
             inspectionDAO.deleteIpCommonCriteria(iprecord, ipCritRequiredTools);
@@ -7847,5 +7851,30 @@ public class InspectionService {
             isValid = false;
         }
         return isValid;
+    }
+
+    public boolean canDeleteIpCommonCritList(String critCode,List<String> businessUnits) {
+        IpCommodityCodeToCommonCriteriaResponseListDTO ipCommodityToCommonCriteriaResp = criteriaDAO.getIpCommodityToCommonCriteriaList(null,businessUnits,critCode);
+        boolean response = ipCommodityToCommonCriteriaResp.getIpCommodityToCommonCriteriaList().isEmpty() ? true : false;
+        if (!response) {
+            return response;
+        }
+
+        OperationCodeToCommonCriteriaResponseListDTO operationToCommonCriteriaResp = criteriaDAO.getOperationToCommonCriteriaList(null,businessUnits,critCode);
+        response = operationToCommonCriteriaResp.getCriteriaList().isEmpty() ? true : false;
+        if (!response) {
+            return response;
+        }
+
+        PartGroupToCommonCriteriaListResponseDTO partGroupToCommonCriteriaResp = criteriaDAO.getPartGroupToCommonCriteriaList(null,businessUnits,critCode);
+        response = partGroupToCommonCriteriaResp.getCriteriaList().isEmpty() ? true : false;
+        if (!response) {
+            return response;
+        }
+
+        IpProcessToCommonCriteriaListResponseDTO ipProcessToCommonCriteriaResp = criteriaDAO.getIpProcessToCommonCriteriaList(null,businessUnits,critCode);
+        response = ipProcessToCommonCriteriaResp.getCriteriaList().isEmpty() ? true : false;
+
+        return response;
     }
 }
