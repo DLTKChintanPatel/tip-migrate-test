@@ -2,14 +2,14 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 11/04/2021
+       date: 11/09/2021
    versions: 10.0.0.16
       issue: TWJ-5955
        desc: Add table STG_SERIAL_ASSIGN 
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm211104a'
+select @filename = 'm211109a'
 DECLARE @res int
 DECLARE @ex int
 
