@@ -18,7 +18,7 @@
                     ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.deleteTestStationData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="!vm.domain.saveDataDisable || vm.domain.viewOnly || !vm.relationDataEdited"
                     ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.saveStockRoomLocationRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="!vm.domain.saveDataDisable || vm.domain.viewOnly || vm.relationDataEdited == false || vm.disSaveCancleBtn()"
+            <button class="btn" title="Cancel" ng-disabled="!vm.domain.saveDataDisable || vm.domain.viewOnly || vm.relationDataEdited == false"
                     ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.rowCancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
         </div>
     </div>
