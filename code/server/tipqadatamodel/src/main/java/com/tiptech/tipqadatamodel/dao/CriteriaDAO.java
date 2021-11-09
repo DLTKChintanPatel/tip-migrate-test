@@ -912,10 +912,10 @@ public class CriteriaDAO extends BaseDAO{
             record.setBusinessUnit((String)element[3]);
             record.setOrigBusinessUnit((String)element[4]);
             record.setAmPgrpToCritPk(((BigDecimal)element[5]).longValue());
-            record.setWhoModified((String)element[7]);
-            record.setDateModified(element[8] != null ? (Date)element[8] : null);
+            record.setWhoModified((String)element[6]);
+            record.setDateModified(element[7] != null ? (Date)element[7] : null);
 //            record.setrStatus((String)element[8]);
-            record.setCritDesc((String)element[9]);
+            record.setCritDesc((String)element[8]);
             response.add(record);
         }
         return response;
