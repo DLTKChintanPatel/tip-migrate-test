@@ -1,4 +1,4 @@
-// LINT_TAG 1B4F8E096EEF6FC1BA8D4E7407A2101726A5F7FA6F781CBA427F71AADEE39BA8
+// LINT_TAG FE2520F37908CE99297D9D8FB277F2108B4EAD4AF3D49A13B5D3D3CD3FA4A5BB
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 import static java.util.Objects.isNull;
@@ -15,10 +16,10 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
     private long snLogEventSummaryPk;
     private String partNumber;
     private String serialNumber;
-    private long currentIntervalHours;
-    private long totalIntervalHours;
-    private long currentIntervalUse;
-    private long totalIntervalUse;
+    private BigDecimal currentIntervalHours;
+    private BigDecimal totalIntervalHours;
+    private BigDecimal currentIntervalUse;
+    private BigDecimal totalIntervalUse;
     private String businessUnit;
     @JsonProperty("RStatus")
     private String RStatus;
@@ -55,10 +56,10 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
     private Long segIntervalUseWarn;
     private Long segLifeLimitUse;
     private Long segLifeUseWarn;
-    private Long segCurrentHours;
-    private Long segCurrentUse;
-    private Long segTotalHours;
-    private Long segTotalUse;
+    private BigDecimal segCurrentHours;
+    private BigDecimal segCurrentUse;
+    private BigDecimal segTotalHours;
+    private BigDecimal segTotalUse;
     private Long hoursSnCustomDataPk;
     private Long useSnCustomDataPk;
     private Long SnCustomDataPk;
@@ -72,10 +73,14 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
         setSnLogEventSummaryPk(((Number) data[index++]).longValue());
         setPartNumber((String) data[index++]);
         setSerialNumber((String) data[index++]);
-        setCurrentIntervalHours(((Number) data[index++]).longValue());
-        setTotalIntervalHours(((Number) data[index++]).longValue());
-        setCurrentIntervalUse(((Number) data[index++]).longValue());
-        setTotalIntervalUse(((Number) data[index++]).longValue());
+        setCurrentIntervalHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+        index++;
+        setTotalIntervalHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+        index++;
+        setCurrentIntervalUse(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+        index++;
+        setTotalIntervalUse(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+        index++;
         setBusinessUnit((String) data[index++]);
         setRStatus((String) data[index++]);
         setWhoModified((String) data[index++]);
@@ -124,13 +129,13 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
         index++;
         setSegLifeUseWarn(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
         index++;
-        setSegCurrentHours(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setSegCurrentHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setSegCurrentUse(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setSegCurrentUse(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setSegTotalHours(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setSegTotalHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setSegTotalUse(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setSegTotalUse(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
         setHoursSnCustomDataPk(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
         index++;
@@ -167,35 +172,35 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
         this.serialNumber = serialNumber;
     }
 
-    public long getCurrentIntervalHours() {
+    public BigDecimal getCurrentIntervalHours() {
         return currentIntervalHours;
     }
 
-    public void setCurrentIntervalHours(long currentIntervalHours) {
+    public void setCurrentIntervalHours(BigDecimal currentIntervalHours) {
         this.currentIntervalHours = currentIntervalHours;
     }
 
-    public long getTotalIntervalHours() {
+    public BigDecimal getTotalIntervalHours() {
         return totalIntervalHours;
     }
 
-    public void setTotalIntervalHours(long totalIntervalHours) {
+    public void setTotalIntervalHours(BigDecimal totalIntervalHours) {
         this.totalIntervalHours = totalIntervalHours;
     }
 
-    public long getCurrentIntervalUse() {
+    public BigDecimal getCurrentIntervalUse() {
         return currentIntervalUse;
     }
 
-    public void setCurrentIntervalUse(long currentIntervalUse) {
+    public void setCurrentIntervalUse(BigDecimal currentIntervalUse) {
         this.currentIntervalUse = currentIntervalUse;
     }
 
-    public long getTotalIntervalUse() {
+    public BigDecimal getTotalIntervalUse() {
         return totalIntervalUse;
     }
 
-    public void setTotalIntervalUse(long totalIntervalUse) {
+    public void setTotalIntervalUse(BigDecimal totalIntervalUse) {
         this.totalIntervalUse = totalIntervalUse;
     }
 
@@ -431,35 +436,35 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
         this.segLifeUseWarn = segLifeUseWarn;
     }
 
-    public Long getSegTotalHours() {
+    public BigDecimal getSegTotalHours() {
         return segTotalHours;
     }
 
-    public void setSegTotalHours(Long segTotalHours) {
+    public void setSegTotalHours(BigDecimal segTotalHours) {
         this.segTotalHours = segTotalHours;
     }
 
-    public Long getSegCurrentHours() {
+    public BigDecimal getSegCurrentHours() {
         return segCurrentHours;
     }
 
-    public void setSegCurrentHours(Long segCurrentHours) {
+    public void setSegCurrentHours(BigDecimal segCurrentHours) {
         this.segCurrentHours = segCurrentHours;
     }
 
-    public Long getSegCurrentUse() {
+    public BigDecimal getSegCurrentUse() {
         return segCurrentUse;
     }
 
-    public void setSegCurrentUse(Long segCurrentUse) {
+    public void setSegCurrentUse(BigDecimal segCurrentUse) {
         this.segCurrentUse = segCurrentUse;
     }
 
-    public Long getSegTotalUse() {
+    public BigDecimal getSegTotalUse() {
         return segTotalUse;
     }
 
-    public void setSegTotalUse(Long segTotalUse) {
+    public void setSegTotalUse(BigDecimal segTotalUse) {
         this.segTotalUse = segTotalUse;
     }
 

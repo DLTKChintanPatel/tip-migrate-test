@@ -1,4 +1,4 @@
-// LINT_TAG 802208CC032E3F48790C353BE0FA8C5757AE3B14B69EE7B9AA0D4F4DB8671674
+// LINT_TAG 49B4645DE114FC0AED89CF5AA1A73AD889132A9E22EA6D3129C9CCC883F8987A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -5270,7 +5270,7 @@ public class NotificationTemplateService {
                 text = text.replaceAll(generateKeyForFields(false, "Interval Hours Warn"), record.getHoursWarnAt().toString());
             }
             if (!isNull(record.getCurrentIntervalHours())) {
-                text = text.replaceAll(generateKeyForFields(false, "Interval Current Hours"), ((Long) record.getCurrentIntervalHours()).toString());
+                text = text.replaceAll(generateKeyForFields(false, "Interval Current Hours"), record.getCurrentIntervalHours().toString());
             }
             if (!isNull(record.getHoursLifeLimitWarnAt())) {
                 text = text.replaceAll(generateKeyForFields(false, "Life Limit Hours Warn"), record.getHoursLifeLimitWarnAt().toString());
@@ -5279,13 +5279,13 @@ public class NotificationTemplateService {
                 text = text.replaceAll(generateKeyForFields(false, "Life Limit Hours"), record.getHoursLifeLimit().toString());
             }
             if (!isNull(record.getTotalIntervalHours())) {
-                text = text.replaceAll(generateKeyForFields(false, "Total Hours"), ((Long) record.getTotalIntervalHours()).toString());
+                text = text.replaceAll(generateKeyForFields(false, "Total Hours"), record.getTotalIntervalHours().toString());
             }
             if (!isNull(record.getUseWarnAt())) {
                 text = text.replaceAll(generateKeyForFields(false, "Interval Use Warn"), record.getUseWarnAt().toString());
             }
             if (!isNull(record.getCurrentIntervalUse())) {
-                text = text.replaceAll(generateKeyForFields(false, "Interval Current Use"), ((Long) record.getCurrentIntervalUse()).toString());
+                text = text.replaceAll(generateKeyForFields(false, "Interval Current Use"), record.getCurrentIntervalUse().toString());
             }
             if (!isNull(record.getUseLifeLimitWarnAt())) {
                 text = text.replaceAll(generateKeyForFields(false, "Life Limit Use Warn"), record.getUseLifeLimitWarnAt().toString());
@@ -5294,7 +5294,7 @@ public class NotificationTemplateService {
                 text = text.replaceAll(generateKeyForFields(false, "Life Limit Use"), record.getUseLifeLimit().toString());
             }
             if (!isNull(record.getTotalIntervalUse())) {
-                text = text.replaceAll(generateKeyForFields(false, "Total Use"), ((Long) record.getTotalIntervalUse()).toString());
+                text = text.replaceAll(generateKeyForFields(false, "Total Use"), record.getTotalIntervalUse().toString());
             }
             if (!isNullorEmpty(record.getSegmentName()) && !record.getSegmentName().trim().isEmpty()) {
                 text = text.replaceAll(generateKeyForFields(false, "Segment Name"), sanitizeString(record.getSegmentName()));
@@ -5309,7 +5309,7 @@ public class NotificationTemplateService {
                 text = text.replaceAll(generateKeyForFields(false, "Segment Interval Hours Warn"), record.getSegIntervalHoursWarn().toString());
             }
             if (!isNull(record.getSegCurrentHours())) {
-                text = text.replaceAll(generateKeyForFields(false, "Segment Interval Current Hours"), ((Long) record.getSegCurrentHours()).toString());
+                text = text.replaceAll(generateKeyForFields(false, "Segment Interval Current Hours"), record.getSegCurrentHours().toString());
             }
             if (!isNull(record.getSegLifeLimitHours())) {
                 text = text.replaceAll(generateKeyForFields(false, "Segment Life Limit Hours Warn"), record.getSegLifeLimitHours().toString());
@@ -5318,13 +5318,13 @@ public class NotificationTemplateService {
                 text = text.replaceAll(generateKeyForFields(false, "Segment Life Limit Hours"), record.getSegLifeHoursWarn().toString());
             }
             if (!isNull(record.getSegTotalHours())) {
-                text = text.replaceAll(generateKeyForFields(false, "Segment Total Hours"), ((Long) record.getSegTotalHours()).toString());
+                text = text.replaceAll(generateKeyForFields(false, "Segment Total Hours"), record.getSegTotalHours().toString());
             }
             if (!isNull(record.getSegIntervalUseWarn())) {
                 text = text.replaceAll(generateKeyForFields(false, "Segment Interval Use Warn"), record.getSegIntervalUseWarn().toString());
             }
             if (!isNull(record.getSegCurrentUse())) {
-                text = text.replaceAll(generateKeyForFields(false, "Segment Interval Current Use"), ((Long) record.getSegCurrentUse()).toString());
+                text = text.replaceAll(generateKeyForFields(false, "Segment Interval Current Use"), record.getSegCurrentUse().toString());
             }
             if (!isNull(record.getSegLifeLimitUse())) {
                 text = text.replaceAll(generateKeyForFields(false, "Segment Life Limit Use Warn"), record.getSegLifeLimitUse().toString());
@@ -5333,7 +5333,7 @@ public class NotificationTemplateService {
                 text = text.replaceAll(generateKeyForFields(false, "Segment Life Limit Use"), record.getSegLifeUseWarn().toString());
             }
             if (!isNull(record.getSegTotalUse())) {
-                text = text.replaceAll(generateKeyForFields(false, "Segment Total Use"), ((Long) record.getSegTotalUse()).toString());
+                text = text.replaceAll(generateKeyForFields(false, "Segment Total Use"), record.getSegTotalUse().toString());
             }
 
             Date now = dateUtils.getCurrentUTCDate();
