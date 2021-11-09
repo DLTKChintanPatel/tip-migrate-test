@@ -1,4 +1,4 @@
-// LINT_TAG 98F0D8FBDDBE2E753FF07278823C683A793C73C64730DC823B304F13C914205A
+// LINT_TAG 5050CCC465EB7102AEFBA74C884CE24AEC485401BA70EC5277997B305F78F0C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,6 +71,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -250,7 +251,7 @@ public class ItemMasterService {
             GItemMaster itemMasterRecord = null;
             long GItemMasterPkTemp = 0;
             if(req.isIsUpdating()){
-                itemMasterRecord = itemDAO.getItemMaster(request.getPartNumber(),businessUnitList);
+                itemMasterRecord = itemDAO.getItemMaster(request.getPartNumber(), Arrays.asList(request.getBusinessUnit()));
                 if(itemMasterRecord == null){
                     response.setMessage("ITEM_MASTER_RECORD_NOT_FOUND");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -260,10 +261,9 @@ public class ItemMasterService {
 //                    request.setRevision(itemMasterRecord.getR);
                 }
             }else if(req.isIsCreating()){
-                GItemMaster existingItemMasterRecord = itemDAO.getItemMasterActiveInactive(request.getPartNumber()
-                        , businessUnitList);
-                if(existingItemMasterRecord != null) {
-                    String responseMessage = "A_DUPLICATE_PART_NUMBER_RECORD_ALREADY_EXISTS "+  existingItemMasterRecord.getRStatus();
+                List<GItemMaster> itemMasters = itemDAO.getItemMasterListFromAllCBUByPn(businessUnitList, request.getPartNumber());
+                if(!itemMasters.isEmpty()) {
+                    String responseMessage = "A_DUPLICATE_PART_NUMBER_RECORD_ALREADY_EXISTS "+  itemMasters.get(0).getRStatus();
                     response.setMessage(responseMessage);
                 } else {
                     itemMasterRecord = new GItemMaster();

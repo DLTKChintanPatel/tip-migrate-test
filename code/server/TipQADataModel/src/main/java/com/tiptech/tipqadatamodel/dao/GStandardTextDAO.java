@@ -1,4 +1,4 @@
-// LINT_TAG 6F7265C8C2AF13B163E618CFC08E088499FF05F9B2D4F776F05C8FD6ED5485BB
+// LINT_TAG 2E9DA94AEC14AB6BF7176AA92E0753106F78CB067DBD4E10F31EF46B8F02204F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,14 +7,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GStandardText;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -23,6 +17,13 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -44,14 +45,13 @@ public class GStandardTextDAO extends BaseDAO{
         List<GStandardText> siStdLines = cr.list();
         return siStdLines;
     }
-    
-    public GStandardText getStandardTextRecord(List<String> businessUnitList, String shortDesc) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GStandardText.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("shortDesc", shortDesc));
-        GStandardText standardText = (GStandardText) cr.uniqueResult();
-        return standardText;
+
+    public List<GStandardText> getStandardTextList(String shortDesc, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "shortDesc", shortDesc));
+        List<GStandardText> response =  queryList(GStandardText.class, conditions);
+        return response;
     }
     
     public List<GStandardText> getCriteriaStatusList(GStandardText standardText, String RStatus, List<String> businessUnitList) {

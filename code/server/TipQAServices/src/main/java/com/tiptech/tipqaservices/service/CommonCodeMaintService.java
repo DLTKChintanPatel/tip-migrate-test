@@ -1,4 +1,4 @@
-// LINT_TAG 608E35DC6139369FD0AFF191916B6825B3B20874BD063B219D718672FE3BDA81
+// LINT_TAG 402207BB4C7A6E5A366168F670C6914335ECBD1AE73466377BCA53B04247650D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2147,12 +2147,12 @@ public class CommonCodeMaintService {
     public WorkOrderTypeUpdateResponseDTO updateSaveWorkOrderType(WorkOrderTypeUpdateRequestDTO request) throws Exception {
         WorkOrderTypeUpdateResponseDTO response = new WorkOrderTypeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GWorkOrderType workOrderType = workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), businessUnits);
-        if(workOrderType != null && request.isIsNew() == true) {
+        List<GWorkOrderType> workOrderTypeList = workOrderDAO.getWorkOrderTypeList(request.getWorkRecord().getWorkOrderType(), businessUnits);
+        if(!workOrderTypeList.isEmpty() && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_WORK_ORDER_TYPE");
         } else {
             workOrderDAO.updateSaveWorkOrderType(request.getWorkRecord(), request.isIsNew());
-            response.setWorkRecord(workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), businessUnits));
+            response.setWorkRecord(workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), Arrays.asList(request.getBusinessUnit())));
         }
         return response;
     }
@@ -6112,8 +6112,8 @@ public class CommonCodeMaintService {
     public StandardTextUpdateResponseDTO updateSaveStandardText(StandardTextUpdateRequestDTO req) throws SQLException, Exception, InvalidParameterException {
         StandardTextUpdateResponseDTO response = new StandardTextUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GStandardText standardText = gStandardTextDAO.getStandardTextRecord(businessUnits, req.getStandardText().getShortDesc());
-        if(standardText != null && req.isIsNew() == true) {
+        List<GStandardText> standardTextList = gStandardTextDAO.getStandardTextList(req.getStandardText().getShortDesc(), businessUnits);
+        if(!standardTextList.isEmpty() && req.isIsNew() == true) {
             response.setMessage("DUPLICATE_STANDARD_TEXT_DESCRIPTION");
         } else {
             if(req.isTextUpdated() == true) {
@@ -6883,24 +6883,24 @@ public class CommonCodeMaintService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
-        GRepairOrders repairOrder = gRepairOrdersDAO.getRepairOrders(session, request.getRepairOrderRecord().getRepairNumber(), businessUnits);
-        if(repairOrder != null && request.isIsNew()) {
-            response.setMessage("DUPLICATE_REPAIR_ORDER");
-        } else {
-            if(repairOrder != null) {
-                BeanUtils.copyProperties(request.getRepairOrderRecord(), repairOrder);
-            } else {
-                repairOrder = request.getRepairOrderRecord();
+
+        if(request.isIsNew()) {
+            List<GRepairOrders> repairOrders = gRepairOrdersDAO.getRepairOrderList(request.getRepairOrderRecord().getRepairNumber(), businessUnits);
+            if (!repairOrders.isEmpty()) {
+                response.setMessage("DUPLICATE_REPAIR_ORDER");
+                return response;
             }
-            if(request.isIsNew()) {
-                repairOrder.setRStatus("A");
-                repairOrder.setDateCreated(dateUtils.getCurrentUTCDate());
-            }
-            repairOrder.setDateModified(dateUtils.getCurrentUTCDate());
-            repairOrder.setWhoModified(userInfo.getLoginId());
-            session.saveOrUpdate(repairOrder);
-            response.setRepairOrderRecord(gRepairOrdersDAO.getRepairOrders(session, request.getRepairOrderRecord().getRepairNumber(), businessUnits));
         }
+
+        GRepairOrders repairOrder = request.getRepairOrderRecord();
+        if(request.isIsNew()) {
+            repairOrder.setRStatus("A");
+            repairOrder.setDateCreated(dateUtils.getCurrentUTCDate());
+        }
+        repairOrder.setDateModified(dateUtils.getCurrentUTCDate());
+        repairOrder.setWhoModified(userInfo.getLoginId());
+        session.saveOrUpdate(repairOrder);
+        response.setRepairOrderRecord(gRepairOrdersDAO.getRepairOrders(session, request.getRepairOrderRecord().getRepairNumber(), Arrays.asList(request.getBusinessUnit())));
 
         return response;
     }
