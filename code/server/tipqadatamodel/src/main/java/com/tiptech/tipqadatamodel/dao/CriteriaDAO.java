@@ -501,8 +501,11 @@ public class CriteriaDAO extends BaseDAO{
        
     public List<AmCommToCrit> getActiveOrDeactiveAmCommToCritList(String commRef, List<String> businessUnits, boolean activatedCriterias) {
         StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT AM_COMM_TO_CRIT.*,\n" +
-                        "  AM_COMM_CRIT.CRIT_DESC\n" +
+            sql.append("SELECT AM_COMM_TO_CRIT.COMM_REF_NUM, AM_COMM_TO_CRIT.CRIT_CODE, \n" +
+                        "  AM_COMM_TO_CRIT.CRIT_CODE_ORDER, AM_COMM_TO_CRIT.BUSINESS_UNIT, \n" +
+                        "  AM_COMM_TO_CRIT.ORIG_BUSINESS_UNIT, AM_COMM_TO_CRIT.AM_COMM_TO_CRIT_PK,\n" +
+                        "  AM_COMM_TO_CRIT.WHO_MODIFIED, AM_COMM_TO_CRIT.DATE_MODIFIED, \n" +
+                        "  AM_COMM_TO_CRIT.R_STATUS, AM_COMM_CRIT.CRIT_DESC \n" +
                         " FROM AM_COMM_TO_CRIT\n" +
                         " JOIN AM_COMM_CRIT\n" +
                         " ON AM_COMM_TO_CRIT.CRIT_CODE = AM_COMM_CRIT.CRIT_CODE\n" +
@@ -689,8 +692,11 @@ public class CriteriaDAO extends BaseDAO{
     
     public List<AmProcessToCrit> getActiveOrDeactiveAmProcessToCritList(String processCode, List<String> businessUnits, boolean activatedCriterias){
         StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT AM_PROCESS_TO_CRIT.* ,\n" +
-                        "  AM_COMM_CRIT.CRIT_DESC \n" +
+            sql.append("SELECT AM_PROCESS_TO_CRIT.PROCESS_CODE, AM_PROCESS_TO_CRIT.CRIT_CODE,\n" +
+                        "  AM_PROCESS_TO_CRIT.CRIT_CODE_ORDER, AM_PROCESS_TO_CRIT.BUSINESS_UNIT, \n" +
+                        "  AM_PROCESS_TO_CRIT.ORIG_BUSINESS_UNIT, AM_PROCESS_TO_CRIT.AM_PROCESS_TO_CRIT_PK, \n" +
+                        "  AM_PROCESS_TO_CRIT.WHO_MODIFIED, AM_PROCESS_TO_CRIT.DATE_MODIFIED,  \n" +
+                        "  AM_PROCESS_TO_CRIT.R_STATUS, AM_COMM_CRIT.CRIT_DESC  \n" +
                         " FROM AM_PROCESS_TO_CRIT \n" +
                         " JOIN AM_COMM_CRIT \n" +
                         " ON AM_PROCESS_TO_CRIT.CRIT_CODE = AM_COMM_CRIT.CRIT_CODE \n" +
@@ -708,12 +714,7 @@ public class CriteriaDAO extends BaseDAO{
         //Add parameters in:
         query.setParameterList("businessUnitList", businessUnits);
         query.setParameter("processCode", processCode);
-//        if(activatedCriterias){
-//            query.setParameter("rStatus", "A");
-//        }
-//        else{
-//            query.setParameter("rStatus", "I");
-//        }
+
         //Execute query and get response:
          List<Object[]> queryResponseList = query.list();
         List<AmProcessToCrit> response = new ArrayList<>();
@@ -780,8 +781,11 @@ public class CriteriaDAO extends BaseDAO{
 
     public List<AmAuditToCrit> getActiveOrDeactiveAmAuditTypeToCritList(String auditTypeCode, List<String> businessUnits, boolean activatedCriterias){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT AM_AUDIT_TO_CRIT.* ,\n" +
-                    "  AM_COMM_CRIT.CRIT_DESC \n" +
+        sql.append("SELECT AM_AUDIT_TO_CRIT.AUDIT_TYPE_CODE, AM_AUDIT_TO_CRIT.CRIT_CODE, \n" +
+                    "  AM_AUDIT_TO_CRIT.CRIT_CODE_ORDER, AM_AUDIT_TO_CRIT.BUSINESS_UNIT, \n" +
+                    "  AM_AUDIT_TO_CRIT.ORIG_BUSINESS_UNIT, AM_AUDIT_TO_CRIT.AM_AUDIT_TO_CRIT_PK, \n" +
+                    "  AM_AUDIT_TO_CRIT.R_STATUS, AM_AUDIT_TO_CRIT.DATE_MODIFIED, \n" +
+                    "  AM_AUDIT_TO_CRIT.WHO_MODIFIED, AM_COMM_CRIT.CRIT_DESC \n" +
                     " FROM AM_AUDIT_TO_CRIT \n" +
                     " JOIN AM_COMM_CRIT \n" +
                     " ON AM_AUDIT_TO_CRIT.CRIT_CODE = AM_COMM_CRIT.CRIT_CODE \n" +
@@ -875,8 +879,11 @@ public class CriteriaDAO extends BaseDAO{
     
     public List<AmPgrpToCrit> getActiveOrDeactiveAmPartGroupToCritList(String partGroup, List<String> businessUnits, boolean activatedCriterias) {
         StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT AM_PGRP_TO_CRIT.* ,\n" +
-                        "  AM_COMM_CRIT.CRIT_DESC \n" +
+            sql.append("SELECT AM_PGRP_TO_CRIT.PART_GROUP, AM_PGRP_TO_CRIT.CRIT_CODE, \n" +
+                            "  AM_PGRP_TO_CRIT.CRIT_CODE_ORDER, AM_PGRP_TO_CRIT.BUSINESS_UNIT, \n" +
+                            "  AM_PGRP_TO_CRIT.ORIG_BUSINESS_UNIT, AM_PGRP_TO_CRIT.AM_PGRP_TO_CRIT_PK, \n" +
+                            "  AM_PGRP_TO_CRIT.WHO_MODIFIED, AM_PGRP_TO_CRIT.DATE_MODIFIED, \n" +
+                            "  AM_COMM_CRIT.CRIT_DESC \n" +
                         " FROM AM_PGRP_TO_CRIT \n" +
                         " JOIN AM_COMM_CRIT \n" +
                         " ON AM_PGRP_TO_CRIT.CRIT_CODE = AM_COMM_CRIT.CRIT_CODE \n" +
@@ -893,12 +900,7 @@ public class CriteriaDAO extends BaseDAO{
         //Add parameters in:
         query.setParameterList("businessUnitList", businessUnits);
         query.setParameter("partGroup", partGroup);
-//        if(activatedCriterias){
-//            query.setParameter("rStatus", "A");
-//        }
-//        else{
-//            query.setParameter("rStatus", "I");
-//        }
+
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         List<AmPgrpToCrit> response = new ArrayList<>();
@@ -910,10 +912,10 @@ public class CriteriaDAO extends BaseDAO{
             record.setBusinessUnit((String)element[3]);
             record.setOrigBusinessUnit((String)element[4]);
             record.setAmPgrpToCritPk(((BigDecimal)element[5]).longValue());
-            record.setWhoModified((String)element[7]);
-            record.setDateModified(element[8] != null ? (Date)element[8] : null);
+            record.setWhoModified((String)element[6]);
+            record.setDateModified(element[7] != null ? (Date)element[7] : null);
 //            record.setrStatus((String)element[8]);
-            record.setCritDesc((String)element[9]);
+            record.setCritDesc((String)element[8]);
             response.add(record);
         }
         return response;
