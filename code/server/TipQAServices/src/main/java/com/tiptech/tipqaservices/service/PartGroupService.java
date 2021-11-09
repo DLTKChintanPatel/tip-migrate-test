@@ -1,4 +1,4 @@
-// LINT_TAG 83683DC421E4DEC0EEDF92B7DFEA1634E57357661A720FAC7809446788F5AFDE
+// LINT_TAG 6D9154CAB17D0761DDCA694751F0F061CD8C0CBE734B936B24DA0BADAAF6EE33
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,21 +13,21 @@ import com.tiptech.tipqadatamodel.domain.IpPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.IpPgrpToCritExt;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
-import java.util.ArrayList;
-import java.util.List;
-
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -36,19 +36,19 @@ import org.springframework.stereotype.Service;
 @Service(value = "PartGroupService")
 @Scope("singleton")
 public class PartGroupService {
-    
+
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
-    
+
     @Autowired
     private BusinessUnitService businessUnitService;
-    
+
     @Autowired
     private OperationCodeService operationCodeService;
-    
+
     @Autowired
     private UserInfo userInfo;
-    
+
     @Autowired
     private CriteriaDAO criteriaDAO;
 
@@ -57,15 +57,15 @@ public class PartGroupService {
 
     @Autowired
     private DateUtils dateUtils;
-    
+
     public GetPartGroupResponseDTO getPartGroupList(){
-        
+
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
         GetPartGroupResponseDTO response = new GetPartGroupResponseDTO();
         response.setPartGroupList(gPartGroupDAO.getPartGroupList(businessUnitList));
         return response;
     }
-    
+
     public PartGroupToCommonCriteriaResponseDTO getPartGroupToCommonCriteria(PartGroupToCommonCriteriaRequestDTO request){
         List<String> businessUnits = new ArrayList<String>();
         businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
@@ -80,18 +80,18 @@ public class PartGroupService {
         response.setOriginatingBusinessUnit(ipPgroupToCrit.getOriginatingBusinessUnit());
         response.setBusinessUnit(ipPgroupToCrit.getBusinessUnit());
         response.setWarehouse(ipPgroupToCrit.getWarehouse());
-                
+
         return response;
     }
-    
+
     public PartGroupToCommonCriteriaListResponseDTO getPartGroupToCommonCriteriaList(PartGroupToCommonCriteriaRequestDTO request){
         List<String> businessUnits = new ArrayList<String>();
         businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        PartGroupToCommonCriteriaListResponseDTO response = criteriaDAO.getPartGroupToCommonCriteriaList(request.getPartGroup(), businessUnits);
-        
+        PartGroupToCommonCriteriaListResponseDTO response = criteriaDAO.getPartGroupToCommonCriteriaList(request.getPartGroup(), businessUnits, null);
+
         return response;
     }
-    
+
     public BaseDTO createOrUpdatePartGroupToCommonCriteria(PartGroupToCommonCriteriaRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
@@ -152,10 +152,10 @@ public class PartGroupService {
         ipPgrpToCritExt.setIpPgrpToCritPk(ipPgrpToCritPk);
 
         criteriaDAO.saveOrUpdate(ipPgrpToCritExt);
-        
+
         return response;
     }
-    
+
     public BaseDTO createOrUpdateMultiplePgToCommonCriteria(PartGroupToCommonCriteriaListRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList;
