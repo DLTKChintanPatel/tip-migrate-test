@@ -65,6 +65,7 @@ REM for /d %%a in (*) do (zip -r -p "%%~na.zip" ".\%%a\*")
 REM RMDIR /S /Q .\oracle .\sqlserver
 zip -r -p tipqa-help.zip tipqa-help
 copy /B tipqa-help.zip .\sqm_installer\sm_installation_root\tipqa-help.zip
+copy /B tipqa-help.zip .\product\tipqa-help.zip
 del .\tipqa-help.zip
 
 cd product
@@ -73,8 +74,9 @@ mkdir dbupdater
 icacls domainXmlFiles /grant Everyone:F
 icacls dbupdater /grant Everyone:F 
 icacls TipQAWeb /grant Everyone:F 
-zip -r -p TipQAApplication.zip  TipQAWeb domainXmlFiles dbupdater DB-Updater.jar TipQAWeb.war
+zip -r -p TipQAApplication.zip  TipQAWeb domainXmlFiles dbupdater DB-Updater.jar TipQAWeb.war tipqa-help.zip
 RMDIR /S /Q  .\dbupdater .\domainXmlFiles .\TipQAWeb
+del .\tipqa-help.zip
 cd ..
 cd ..
 goto :EOF
