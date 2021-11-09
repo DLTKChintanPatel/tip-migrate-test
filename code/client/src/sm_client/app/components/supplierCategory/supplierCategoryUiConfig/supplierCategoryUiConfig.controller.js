@@ -7,19 +7,6 @@ class SupplierCategoryUiConfigController extends SupplierCategoryController {
     constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $timeout) {
         super(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
-        this.domain = suppliercategorydomain;
-        this.userData = this.dataService.getUser().getUserData();
-        if (this.isSrSetupReadOnly()) {
-            this.domain.isSrSetupReadOnly = true;
-        }
-    }
-    isSrSetupReadOnly() {
-        if (this.domain.srCategorySpecificData && this.domain.srCategorySpecificData.supplierCategory
-            && this.domain.srCategorySpecificData.supplierCategory.businessUnit != this.userData.businessUnit) {
-            return true;
-        } else {
-            return false;
-        }
     }
 }
 

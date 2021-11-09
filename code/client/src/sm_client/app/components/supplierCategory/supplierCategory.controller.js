@@ -1,4 +1,4 @@
-// LINT_TAG 6C1C96664248E2AE955298F5BBDC59A83A7EA6BCC5CC25A5B605BB51B05A2AA3
+// LINT_TAG A57D7902E62934CD5E461C33E9A078A404067CBBB83E73BC9EDA1C056403C0B7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -47,7 +47,7 @@ class SupplierCategoryController extends ComponentController {
             this.$state.go('error', { "data": this.warningMessage });
         } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "E") {
             this.gridCanEdit = true;
-            this.domain.isSrSetupReadOnly = false;
+            this.domain.isSrSetupReadOnly = this.isSrSetupReadOnly();
             this.domain.isHeaderDisabled = false;
         } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "V") {
             this.gridCanEdit = false;
@@ -2008,6 +2008,12 @@ class SupplierCategoryController extends ComponentController {
 
     showWarningMessage(msg) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    isSrSetupReadOnly() {
+        return this.domain.srCategorySpecificData &&
+        this.domain.srCategorySpecificData.supplierCategory &&
+        this.domain.srCategorySpecificData.supplierCategory.businessUnit != this.userData.businessUnit;
     }
 }
 
