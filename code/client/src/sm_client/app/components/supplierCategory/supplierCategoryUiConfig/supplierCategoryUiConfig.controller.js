@@ -1,4 +1,4 @@
-// LINT_TAG 4B06C13D90FE1B4171D8A35EC1F9BDEB779CB42050C522081D17AA2FBB26E4B6
+// LINT_TAG 21F6E648C1F080265F1C9EFE64B5120AB8997635A4EBD6F781CA22C634D30136
 'use strict';
 import $log from 'hlog';
 import SupplierCategoryController from '../supplierCategory.controller';
@@ -7,12 +7,6 @@ class SupplierCategoryUiConfigController extends SupplierCategoryController {
     constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $timeout) {
         super(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
-        this.domain = suppliercategorydomain;
-        this.userData = this.dataService.getUser().getUserData();
-        if (this.domain.srCategorySpecificData && this.domain.srCategorySpecificData.supplierCategory
-            && this.domain.srCategorySpecificData.supplierCategory.businessUnit != this.userData.businessUnit) {
-            this.domain.isSrSetupReadOnly = true;
-        }
     }
 }
 
