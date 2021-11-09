@@ -1,4 +1,4 @@
-// LINT_TAG 909651ED47259F74AB6ADD4B2A9AFA289C41D96E5A586034167521565445F0A5
+// LINT_TAG 95E6EA5D255591A7824EC7D50EE37A7305437EAAF5AA227A23E67DF8B9FA38E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1489,7 +1489,7 @@ public class QueryService {
                 " AND %1%.BUSINESS_UNIT = %5%.BUSINESS_UNIT" +
                 " AND %5%.ELEMENT_ID = %2% ";
         if(!tablesWithoutScreenName.contains(tableName)) {
-            selectQuery += " AND %5%.SCREEN_NAME = '%3%' )";
+            selectQuery += " AND (%5%.SCREEN_NAME = '%3%' or %5%.SCREEN_NAME = 'popup') )";
         } else {
             selectQuery += " )";
         }
