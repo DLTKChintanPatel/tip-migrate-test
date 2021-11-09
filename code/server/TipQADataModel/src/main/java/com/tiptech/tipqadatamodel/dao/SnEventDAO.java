@@ -1,4 +1,4 @@
-// LINT_TAG A675EADF1EDC07EEF112E6B7B8ED6484E64C7CCEF7E07E4A119321B322ABB552
+// LINT_TAG 31D04B306DE4F657CD405BFD2D04C29C4ED7F5B7D5ACB1F51ADB894277E61686
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -463,12 +463,13 @@ public class SnEventDAO extends BaseDAO{
         sql.append("G_ITEM_MASTER.PART_DESC, \n");
         sql.append("G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER, \n");
         sql.append("G_ITEM_MASTER_EXT.INTERVAL_CONTROLLED_ITEM, \n");
-        sql.append("G_ITEM_MASTER_INT_CONTROL.G_ITEM_MASTER_INT_CONTROL_PK, \n");
+        sql.append("H.G_ITEM_MASTER_INT_CONTROL_PK AS H_ITEM_MASTER_INT_CONTROL_PK, \n");
         sql.append("H.INTERVAL AS HOURS_INTERVAL, \n");
         sql.append("H.WARN_AT AS HOURS_WARN_AT, \n");
         sql.append("H.LIFE_LIMITED AS HOURS_LIFE_LIMITED, \n");
         sql.append("H.LIFE_LIMIT AS HOURS_LIFE_LIMIT, \n");
         sql.append("H.LIFE_LIMIT_WARN_AT AS HOURS_LIFE_LIMIT_WARN_AT, \n");
+        sql.append("U.G_ITEM_MASTER_INT_CONTROL_PK AS U_ITEM_MASTER_INT_CONTROL_PK, \n");
         sql.append("U.INTERVAL AS USE_INTERVAL, \n");
         sql.append("U.WARN_AT AS USE_WARN_AT, \n");
         sql.append("U.LIFE_LIMITED AS USE_LIFE_LIMITED, \n");
@@ -538,6 +539,14 @@ public class SnEventDAO extends BaseDAO{
         sql.append("AND SN_LOG_EVENT.SERIAL_NUMBER = SN_LOG_EVENT_SUMMARY.SERIAL_NUMBER \n");
         sql.append("AND SN_LOG_EVENT.BUSINESS_UNIT = SN_LOG_EVENT_SUMMARY.BUSINESS_UNIT \n");
 
+        sql.append("AND SN_LOG_EVENT.SN_LOG_EVENT_PK = \n");
+        sql.append("(SELECT MAX(SN_LOG_EVENT_X.SN_LOG_EVENT_PK) FROM SN_LOG_EVENT SN_LOG_EVENT_X \n");
+        sql.append("WHERE SN_LOG_EVENT_X.PART_NUMBER = SN_LOG_EVENT_SUMMARY.PART_NUMBER \n");
+        sql.append("AND SN_LOG_EVENT_X.SERIAL_NUMBER = SN_LOG_EVENT_SUMMARY.SERIAL_NUMBER \n");
+        sql.append("AND SN_LOG_EVENT_X.BUSINESS_UNIT = SN_LOG_EVENT_SUMMARY.BUSINESS_UNIT \n");
+        sql.append("AND SN_LOG_EVENT_X.EVENT_TYPE = SN_LOG_EVENT.EVENT_TYPE \n");
+        sql.append("AND SN_LOG_EVENT_X.EVENT_REVISION = SN_LOG_EVENT.EVENT_REVISION) \n");
+
         sql.append("INNER JOIN SN_EVENT SN_EVENT \n");
         sql.append("ON SN_EVENT.EVENT_TYPE = SN_LOG_EVENT.EVENT_TYPE \n");
         sql.append("AND SN_EVENT.REVISION = SN_LOG_EVENT.EVENT_REVISION \n");
@@ -560,9 +569,9 @@ public class SnEventDAO extends BaseDAO{
         sql.append("ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
         sql.append("AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
 
-        sql.append("LEFT JOIN G_ITEM_MASTER_INT_CONTROL \n");
-        sql.append("ON G_ITEM_MASTER_INT_CONTROL.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
-        sql.append("AND G_ITEM_MASTER_INT_CONTROL.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+//        sql.append("LEFT JOIN G_ITEM_MASTER_INT_CONTROL \n");
+//        sql.append("ON G_ITEM_MASTER_INT_CONTROL.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+//        sql.append("AND G_ITEM_MASTER_INT_CONTROL.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN G_ITEM_MASTER_INT_CONTROL H \n");
         sql.append("ON H.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
         sql.append("AND H.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
@@ -572,23 +581,24 @@ public class SnEventDAO extends BaseDAO{
         sql.append("AND U.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
         sql.append("AND U.CONTROL_TYPE = 'Use' \n");
 
-        sql.append("LEFT JOIN G_ITEM_MASTER_REL_SEGMENT G_ITEM_MASTER_REL_SEGMENT \n");
-        sql.append("ON G_ITEM_MASTER_REL_SEGMENT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
-        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
-        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.R_STATUS = 'A' \n");
-
         sql.append("LEFT JOIN G_UI_ELEMENTS G_UI_ELEMENTS \n");
         sql.append("ON SN_EVENT_SEGMENT_REL.ELEMENT_ID = G_UI_ELEMENTS.ELEMENT_ID AND SN_EVENT_SEGMENT_REL.ORIG_BUSINESS_UNIT = G_UI_ELEMENTS.BUSINESS_UNIT \n");
-        sql.append("AND G_UI_ELEMENTS.ELEMENT_ID IN \n");
-        sql.append("(SELECT SN_CUSTOM_DATA_X.ELEMENT_ID  \n");
-        sql.append("FROM SN_CUSTOM_DATA SN_CUSTOM_DATA_X \n");
-        sql.append("WHERE ((G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0) \n");
-        sql.append("OR (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_USE <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_USE_WARN <> 0)) \n");
-        sql.append("AND SN_EVENT_SEGMENT_REL.ELEMENT_ID = SN_CUSTOM_DATA_X.ELEMENT_ID AND SN_CUSTOM_DATA_X.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT) \n");
+//        sql.append("AND G_UI_ELEMENTS.ELEMENT_ID IN \n");
+//        sql.append("(SELECT SN_CUSTOM_DATA_X.ELEMENT_ID  \n");
+//        sql.append("FROM SN_CUSTOM_DATA SN_CUSTOM_DATA_X \n");
+//        sql.append("WHERE ((G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_HOURS <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_HOURS_WARN <> 0) \n");
+//        sql.append("OR (G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE <> 0 OR G_ITEM_MASTER_REL_SEGMENT.INTERVAL_USE_WARN <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_USE <> 0 OR G_ITEM_MASTER_REL_SEGMENT.LIFE_USE_WARN <> 0)) \n");
+//        sql.append("AND SN_EVENT_SEGMENT_REL.ELEMENT_ID = SN_CUSTOM_DATA_X.ELEMENT_ID AND SN_CUSTOM_DATA_X.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT) \n");
         sql.append("AND G_UI_ELEMENTS.REVISION = \n");
         sql.append("(SELECT MAX(G_UI_ELEMENTS_X.REVISION) FROM G_UI_ELEMENTS G_UI_ELEMENTS_X \n");
         sql.append("WHERE G_UI_ELEMENTS_X.ELEMENT_ID = SN_EVENT_SEGMENT_REL.ELEMENT_ID \n");
         sql.append("AND G_UI_ELEMENTS_X.BUSINESS_UNIT = SN_EVENT_SEGMENT_REL.ORIG_BUSINESS_UNIT) \n");
+
+        sql.append("LEFT JOIN G_ITEM_MASTER_REL_SEGMENT G_ITEM_MASTER_REL_SEGMENT \n");
+        sql.append("ON G_ITEM_MASTER_REL_SEGMENT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.R_STATUS = 'A' \n");
+        sql.append("AND G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID = SN_EVENT_SEGMENT_REL.ELEMENT_ID \n");
 
         sql.append("LEFT JOIN SN_CUSTOM_DATA SN_CUSTOM_DATA_Z \n");
         sql.append("ON SN_EVENT_SEGMENT_REL.ELEMENT_ID = SN_CUSTOM_DATA_Z.ELEMENT_ID AND SN_CUSTOM_DATA_Z.SNSN = SN_LOG_EVENT.SN_LOG_EVENT_PK AND SN_CUSTOM_DATA_Z.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
@@ -620,7 +630,17 @@ public class SnEventDAO extends BaseDAO{
             }
             if (!intControlHistory.isEmpty()) {
                 StringBuilder sql1 = new StringBuilder(1024 + (intControlHistory.size() * 10));
-                sql1.append("G_ITEM_MASTER_INT_CONTROL.G_ITEM_MASTER_INT_CONTROL_PK NOT IN ( ");
+                sql1.append("H.G_ITEM_MASTER_INT_CONTROL_PK NOT IN ( ");
+                for(int i = 0; i < intControlHistory.size(); i++) {
+                    if (i > 0) {
+                        sql1.append(", ");
+                    }
+                    sql1.append(intControlHistory.get(i));
+                }
+                sql1.append(" ) \n");
+                parts.add(sql1.toString());
+                sql1 = new StringBuilder(1024 + (intControlHistory.size() * 10));
+                sql1.append("U.G_ITEM_MASTER_INT_CONTROL_PK NOT IN ( ");
                 for(int i = 0; i < intControlHistory.size(); i++) {
                     if (i > 0) {
                         sql1.append(", ");
