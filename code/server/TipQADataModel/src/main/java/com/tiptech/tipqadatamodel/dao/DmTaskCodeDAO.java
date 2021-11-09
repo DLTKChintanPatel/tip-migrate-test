@@ -1,4 +1,4 @@
-// LINT_TAG FF10757CB0C2CE0D0CA074797CB8DC035497FD5AF7361B841ADB6A23274F4D2
+// LINT_TAG 72BF982EC432D89134D5690EEF920B6C7BBD64E4DC2EBCFD5559704D5F4A77AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static java.util.Objects.isNull;
@@ -157,6 +158,13 @@ public class DmTaskCodeDAO extends BaseDAO{
         List<GTaskCode> list = cr.list();
         return list;
         
+    }
+
+    public List<GTaskCode> getTaskCodeList(String taskCode, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "taskCode", taskCode));
+        return queryList(GTaskCode.class, conditions);
     }
     
     public List<GTaskCode> getDMTaskCodeList() {

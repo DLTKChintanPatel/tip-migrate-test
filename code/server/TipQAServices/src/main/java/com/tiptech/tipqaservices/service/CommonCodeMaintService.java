@@ -1,4 +1,4 @@
-// LINT_TAG C1A2756D503549F2959F9EE6E5AF1C75F1A4AE159274C3039FDF4EA85C8CC4E4
+// LINT_TAG 608E35DC6139369FD0AFF191916B6825B3B20874BD063B219D718672FE3BDA81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2180,7 +2180,7 @@ public class CommonCodeMaintService {
     public CommCodeUpdateResponseDTO updateSaveCommodityCode(CommCodeUpdateRequestDTO request) throws Exception {
         CommCodeUpdateResponseDTO response = new CommCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<GCommCode> gCommCodes = gCommCodeDAO.getCommodityCodeList(request.getCommRecord().getCommRefNum(), null, businessUnits);
+        List<GCommCode> gCommCodes = gCommCodeDAO.getCommodityCodeList(request.getCommRecord().getCommRefNum(), businessUnits);
         if(!gCommCodes.isEmpty() && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_COMM_CODE");
         } else {
@@ -2194,14 +2194,14 @@ public class CommonCodeMaintService {
 
     public PartGroupUpdateResponseDTO updateSavePartGroup(PartGroupUpdateRequestDTO request) throws Exception {
         PartGroupUpdateResponseDTO response = new PartGroupUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GPartGroup partGroup = gPartGroupDAO.getPartGroup(request.getPartGroupRecord().getPartGroup(), businessUnits);
-        if(partGroup != null && request.isIsNew() == true) {
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GPartGroup> partGroups = gPartGroupDAO.getPartGroupForPartGroupQuery(businessUnits, request.getPartGroupRecord().getPartGroup(), null);
+        if(!partGroups.isEmpty() && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_PART_GROUP");
         } else {
             GPartGroup updatedGPartGroup;
-            if(partGroup != null) {
-                updatedGPartGroup = partGroup;
+            if(!partGroups.isEmpty()) {
+                updatedGPartGroup = partGroups.get(0);
             } else {
                 updatedGPartGroup = new GPartGroup();
                 updatedGPartGroup.setGPartGroupPk(request.getPartGroupRecord().getGPartGroupPk());
@@ -2213,7 +2213,7 @@ public class CommonCodeMaintService {
             updatedGPartGroup.setRevisedBy(userInfo.getLoginId());
             updatedGPartGroup.setDateRevised(dateUtils.getCurrentUTCDate());
             gPartGroupDAO.updateSaveGPartGroup(updatedGPartGroup, request.isIsNew());
-            response.setPartGroup(gPartGroupDAO.getPartGroupAsDTO(request.getPartGroupRecord().getPartGroup(), businessUnits));
+            response.setPartGroup(gPartGroupDAO.getPartGroupAsDTO(request.getPartGroupRecord().getPartGroup(), Arrays.asList(request.getBusinessUnit())));
         }
         return response;
     }
@@ -2318,7 +2318,7 @@ public class CommonCodeMaintService {
 
     public CommCodeListResponseDTO listCommodityCodes(ListCommCodeRequestDTO req) {
         CommCodeListResponseDTO response = new CommCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GCommCode> commodityCodes = gCommCodeDAO.listCommodityCodes(req, businessUnits);
         response.setCommCodeList(commodityCodes);
         return response;
@@ -2374,7 +2374,7 @@ public class CommonCodeMaintService {
 
     public ActionCodeListResponseDTO listActionCodes(ActionCodeListRequestDTO req) {
         ActionCodeListResponseDTO response = new ActionCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GActionCodes> actionCodes = gActionCodeDAO.listActionCodes(businessUnits, req);
         response.setActionCodeList(actionCodes);
         return response;
@@ -2419,7 +2419,7 @@ public class CommonCodeMaintService {
 
     public FindingCodeListResponseDTO listFindingCodes(FindingCodeListRequestDTO req) {
         FindingCodeListResponseDTO response = new FindingCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GFindingCodes> findingCodes = gFindingCodeDAO.listFindingCodes(businessUnits, req);
         response.setFindingCodeList(findingCodes);
         return response;
@@ -2508,7 +2508,7 @@ public class CommonCodeMaintService {
 
     public PartGroupListResponseDTO listPartGroups(PartGroupListRequestDTO req) {
         PartGroupListResponseDTO response = new PartGroupListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<PartGroupDTO> partGroups = gPartGroupDAO.listPartGroups(req, businessUnits);
         response.setPartGroupList(partGroups);
         return response;
@@ -7375,7 +7375,7 @@ public class CommonCodeMaintService {
 
     public GCategoryListResponseDTO getGCategoryList(GCategoryListRequestDTO request) {
         GCategoryListResponseDTO response = new GCategoryListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setgCategoryList(gCategoryDAO.getGCategoryList(request, businessUnitList));
         return response;
     }

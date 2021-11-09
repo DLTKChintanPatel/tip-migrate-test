@@ -1,4 +1,4 @@
-// LINT_TAG 90596897311DC394680862F7919545C89B3C5EFC88D633DE77B40DFA4D315924
+// LINT_TAG 5EC930DB2BC6F070330FEB65A3A3D3318524E552DE189F682E0070BBDDBE6EF3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,7 +61,7 @@ public class DmTaskCodeService {
         SaveOrUpdateDmTaskCodeResponseDTO response = new SaveOrUpdateDmTaskCodeResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GTaskCode gTaskCode;
-        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(businessUnitList, request.getGTaskCode().getTaskCode(), null, null, null, null, null, null, null, null, null);
+        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getTaskCodeList(request.getGTaskCode().getTaskCode(), businessUnitList);
 
         if(!dmTaskCodeList.isEmpty() && request.isIsNew()) {
            response.setMessage("DUPLICATE_TASK_CODE");

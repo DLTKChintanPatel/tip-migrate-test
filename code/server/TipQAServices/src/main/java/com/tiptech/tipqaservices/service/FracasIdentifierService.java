@@ -1,4 +1,4 @@
-// LINT_TAG EC43935CC37DA0E951C20D23611A9858428701F8A0C37D2CF978347C6DE44B2B
+// LINT_TAG A0B4B8AE58B5D24D9BC4C9423E552CA1219C36CC6CE885175593E5FF97DD23F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,9 +14,6 @@ import com.tiptech.tipqaservices.dto.FracasIdentifierListRequestDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierRequestDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierResponseDTO;
-import java.sql.SQLException;
-import java.util.List;
-import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.codehaus.plexus.util.StringUtils;
@@ -26,6 +23,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.sql.SQLException;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -58,7 +59,7 @@ public class FracasIdentifierService {
             rstatus = "A";
         }
         FracasIdentifierListResponseDTO response = new FracasIdentifierListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GFracasIdentifier> fracasList = fracasIdentifierDAO.getFracasIdentifierList(businessUnits, rstatus, req.getFracasIdentifier(), req.getDescription());
         response.setgFracasIdentifierList(fracasList);
         return response;
