@@ -1,4 +1,4 @@
-// LINT_TAG 5765D04F9CE2254FC5D4992E590CB952E2602E1ACC20DF15343FA36C9DACA08F
+// LINT_TAG 6C1C96664248E2AE955298F5BBDC59A83A7EA6BCC5CC25A5B605BB51B05A2AA3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -229,18 +229,16 @@ class SupplierCategoryController extends ComponentController {
     }
 
     createLocalizationService(dataService, timeout) {
-        if (this.objectIsEmpty(this.domain.localizationService)) {
-            this.domain.localizationService = new LocalizationService(dataService, timeout, {
-                "labelEditEnabled":     this.isUiLabelEditEnabled(),
-                "exceptionOccurred":    (message) => this.showWarningMessage(message),
-                "selectingNewLanguage": () => {
-                    return this.isSelectingNewLanguageAllowed();
-                },
-                "onNewLangSelected": () => {
-                    this.$scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
-                }
-            });
-        }
+        this.domain.localizationService = new LocalizationService(dataService, timeout, {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.$scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
+            }
+        });
         return this.domain.localizationService;
     }
 

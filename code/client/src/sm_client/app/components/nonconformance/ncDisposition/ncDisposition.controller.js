@@ -1,4 +1,4 @@
-// LINT_TAG 840BAEDACDB349D7394417E3E7399C14DDD387F50B615ED9BAC356933978D92A
+// LINT_TAG 422A93BD2DC9F914BC658365CB720985697872225894706F9B97FFB7FBBB4336
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1315,7 +1315,7 @@ class ncDispositionController extends NonconformanceController {
         let params = {
             "currentLetter":    this.ncLineItem.ncLetter,
             "fromState":        this.$state.current.name,
-            "recordIsViewOnly": !(this.domain.userHasEditAccess && this.screenPerm && this.domain.relatedNcTypeAllowsEdit),
+            "recordIsViewOnly": !(this.domain.userHasEditAccess && this.screenPerm && this.domain.relatedNcTypeAllowsEdit) || this.domain.lockedByOther,
             "lineNumber":       this.ncLineItem.lineNumber,
             "currentNumber":    this.scope.currentNumber,
             "currentDisp":      this.ncLineItem.disposition

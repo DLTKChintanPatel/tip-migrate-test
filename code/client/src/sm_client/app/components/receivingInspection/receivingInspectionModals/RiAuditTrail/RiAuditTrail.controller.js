@@ -1,4 +1,4 @@
-// LINT_TAG 2302DAB84487A70146B8600BA9EBF964C43C42E89B341D8EB5934591F824A255
+// LINT_TAG DCB10C3BBAB306B3AB976885093DB13DCD47E1B70C3D511ED7BE218945DDBF4
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -25,6 +25,7 @@ class RiAuditTrailController extends ReceivingInspectionController {
         this.messageDialogBoxService = messageDialogBoxService;
         childScope = this;
         this.modalParams = null;
+        this.auditTrailModalEnabled = false;
         this.riIdentAuditGridContainer = this.enums.RI_IDENT_AUDIT_GRID_CONTAINER;
         this.riIdentAuditGenericName = this.enums.RI_IDENT_AUDIT_GENERIC_NAME;
         this.riIdentAuditGridData = [];
@@ -35,7 +36,12 @@ class RiAuditTrailController extends ReceivingInspectionController {
         this.riTransactAuditGridConfig = this.getRiTransactAuditGridConfig(this);
     }
 
+    disableModal() {
+        this.auditTrailModalEnabled = false;
+    }
+
     viewAuditTrail() {
+        this.auditTrailModalEnabled = true;
         let params = {
             "risn":         this.modalParams.risn,
             "businessUnit": this.modalParams.businessUnit
@@ -57,11 +63,13 @@ class RiAuditTrailController extends ReceivingInspectionController {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.riTransactAuditGridData = data1.histList;
-                        // getGridInstance(this.riIdentAuditGridContainer).refresh();
-                        // getGridInstance(this.riTransactAuditGridContainer).refresh();
-                        // getGridInstance(this.riIdentAuditGridContainer).repaint();
-                        // getGridInstance(this.riTransactAuditGridContainer).repaint();
                         angular.element('#riAuditTrailModal').modal('show');
+                        setTimeout(function () {
+                            getGridInstance(this.riIdentAuditGridContainer).refresh();
+                            getGridInstance(this.riIdentAuditGridContainer).repaint();
+                            getGridInstance(this.riTransactAuditGridContainer).refresh();
+                            getGridInstance(this.riTransactAuditGridContainer).repaint();
+                        }, 300);
                     }
                 });
             }
@@ -89,6 +97,7 @@ class RiAuditTrailController extends ReceivingInspectionController {
         };
         gridConfig.height = 250;
         gridConfig.width = "100%";
+        //gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
