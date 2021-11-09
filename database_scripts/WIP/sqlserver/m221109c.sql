@@ -40,7 +40,7 @@ Begin
 		select @cnt = count(1) from q_join where join_table = 'NC_CUSTOM_DATA' and q_type = 'NC' and join_level = 1;
 		if @cnt < 1
 		BEGIN
-			insert into q_join (join_table, q_type, join_text, join_level) values('LEFT JOIN NC_CUSTOM_DATA %1% ON NONCONFORM.NCSN = %1%.NCSN AND NONCONFORM.BUSINESS_UNIT = %1%.BUSINESS_UNIT AND %1%.ELEMENT_ID = %2% AND (%1%.SCREEN_NAME = ''%3%'' or %1%.SCREEN_NAME = ''popup'') AND %1%.REVISION = %4%', 1);
+			insert into q_join (join_table, q_type, join_text, join_level) values('NC_CUSTOM_DATA', 'NC', 'LEFT JOIN NC_CUSTOM_DATA %1% ON NONCONFORM.NCSN = %1%.NCSN AND NONCONFORM.BUSINESS_UNIT = %1%.BUSINESS_UNIT AND %1%.ELEMENT_ID = %2% AND (%1%.SCREEN_NAME = ''%3%'' or %1%.SCREEN_NAME = ''popup'') AND %1%.REVISION = %4%', 1);
 		End;
 		else
 		BEGIN
