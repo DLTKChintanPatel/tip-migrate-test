@@ -1,4 +1,4 @@
-// LINT_TAG B8AD932EF576393C7A8ECF75D0C493A5CA40D7FAE45766BFE764FA5162256B5B
+// LINT_TAG 1B4F8E096EEF6FC1BA8D4E7407A2101726A5F7FA6F781CBA427F71AADEE39BA8
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -30,13 +30,16 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
     private String partDesc;
     private String traceBySerialNumber;
     private String intervalControlledItem;
-    private Long gItemMasterIntControlPk;
 
+
+    private Long hoursItemMasterIntControlPk;
     private Long hoursInterval;
     private Long hoursWarnAt;
     private String hoursLifeLimited;
     private Long hoursLifeLimit;
     private Long hoursLifeLimitWarnAt;
+
+    private Long useItemMasterIntControlPk;
     private Long useInterval;
     private Long useWarnAt;
     private String useLifeLimited;
@@ -81,7 +84,7 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
         setPartDesc((String) data[index++]);
         setTraceBySerialNumber((String) data[index++]);
         setIntervalControlledItem((String) data[index++]);
-        setgItemMasterIntControlPk(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setHoursItemMasterIntControlPk(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
         index++;
         setHoursInterval(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
         index++;
@@ -91,6 +94,8 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
         setHoursLifeLimit(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
         index++;
         setHoursLifeLimitWarnAt(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        index++;
+        setUseItemMasterIntControlPk(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
         index++;
         setUseInterval(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
         index++;
@@ -258,12 +263,12 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
         this.intervalControlledItem = intervalControlledItem;
     }
 
-    public Long getgItemMasterIntControlPk() {
-        return gItemMasterIntControlPk;
+    public Long getHoursItemMasterIntControlPk() {
+        return hoursItemMasterIntControlPk;
     }
 
-    public void setgItemMasterIntControlPk(Long gItemMasterIntControlPk) {
-        this.gItemMasterIntControlPk = gItemMasterIntControlPk;
+    public void setHoursItemMasterIntControlPk(Long hoursItemMasterIntControlPk) {
+        this.hoursItemMasterIntControlPk = hoursItemMasterIntControlPk;
     }
 
     public Long getHoursInterval() {
@@ -304,6 +309,14 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
 
     public void setHoursLifeLimitWarnAt(Long hoursLifeLimitWarnAt) {
         this.hoursLifeLimitWarnAt = hoursLifeLimitWarnAt;
+    }
+
+    public Long getUseItemMasterIntControlPk() {
+        return useItemMasterIntControlPk;
+    }
+
+    public void setUseItemMasterIntControlPk(Long useItemMasterIntControlPk) {
+        this.useItemMasterIntControlPk = useItemMasterIntControlPk;
     }
 
     public Long getUseInterval() {
