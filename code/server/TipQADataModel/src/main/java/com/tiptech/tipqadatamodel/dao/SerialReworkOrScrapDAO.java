@@ -1,7 +1,7 @@
-// LINT_TAG A4B227C7177D67BC89E6850DC6EB3BEA98472F93E8409157B06B796CB1EA2AF6
+// LINT_TAG 806CCD1553C4C8602301758430BA978C5D47C8D2F364FA4B051123CECE4BF489
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.StgSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import java.util.List;
@@ -39,7 +39,7 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
         if (null != snTransHistList && snTransHistList.size() > 0) {
             return true;
         } else if (isFromInterface) {
-            cr = session.createCriteria(StgSnTransTmp.class);
+            cr = session.createCriteria(StgSerialAssign.class);
             cr.add(Restrictions.eq("operation", operationCode));
             cr.add(Restrictions.eq("businessUnit", businessUnit));
             cr.add(Restrictions.eq("partNumber", partNumber));
@@ -54,7 +54,7 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
             }else{
                 cr.add(Restrictions.isNull("stepOrderSub"));
             }            
-            List<StgSnTransTmp> snTransTmpList  = cr.list();
+            List<StgSerialAssign> snTransTmpList  = cr.list();
             return null != snTransTmpList && snTransTmpList.size() > 0;
         } else {
             return false;

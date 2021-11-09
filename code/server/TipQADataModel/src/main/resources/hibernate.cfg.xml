@@ -990,6 +990,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtConsumables.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtInventoryTrans.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtConsumableUse.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/StgSnTransTmp.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgSerialAssign.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>
