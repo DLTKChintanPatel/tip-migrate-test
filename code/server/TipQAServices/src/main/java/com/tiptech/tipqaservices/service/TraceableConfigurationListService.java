@@ -1,4 +1,4 @@
-// LINT_TAG F195B70172570290364EDA7AAD39DF81B8B22B52F38E14497E40DDD8D99EB75C
+// LINT_TAG 798ADEA72F14C37339596E1238045BBF7997B697BA5242C381597D018A7E9ABB
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1447,7 +1447,7 @@ public class TraceableConfigurationListService {
                             businessUnits, snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit()));
                 }
                 catch(Exception e){
-                    logger.error("Email sending failed due to " + e.getCause().getMessage());
+                    logger.error("Email sending failed.", e);
                 }
             }
         } else {

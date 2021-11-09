@@ -1,4 +1,4 @@
-// LINT_TAG F381B34D1A46988878D1D27F33FA322FCBB2AFD917A536554A480170C8351489
+// LINT_TAG C1A2756D503549F2959F9EE6E5AF1C75F1A4AE159274C3039FDF4EA85C8CC4E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1459,6 +1459,7 @@ public class CommonCodeMaintService {
             if (!isNull(viewResponse)) {
                 items = viewResponse.getTraceableIndenturedTreeView().stream().map(node ->
                                 new CreateLogEventStateDTO(node.getPartNumber(), node.getSerialNumber(), node.getBusinessUnit()))
+                        .filter(item -> !isNullorEmpty(item.getPartNumber()) && !isNullorEmpty(item.getSerialNumber()) && !isNullorEmpty(item.getBusinessUnit()))
                         .collect(Collectors.toList());
             }
         }
