@@ -82,13 +82,12 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 			</line>
-			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#A1A1A1" uuid="08722087-635b-4acb-b0a3-ea11b7f52c07">
+			<textField textAdjust="ScaleFont">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="16" backcolor="#A1A1A1" uuid="ce321368-7303-453c-9631-4bfa569c92c8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				<textElement textAlignment="Center" markup="none">
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["RSK Approvals"]]></textFieldExpression>
 			</textField>
@@ -96,35 +95,35 @@
 	</columnHeader>
 	<detail>
 		<band height="16" splitType="Stretch">
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="0" y="0" width="69" height="15" uuid="3f09c8ac-59b2-4d8c-a207-a4f2f489ab29">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{revision}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="69" y="0" width="82" height="15" uuid="8374c282-54c2-4c9b-9aca-96c4d78b3f76">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{presp}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="290" y="0" width="186" height="16" uuid="b5630336-6f35-49d5-b3e3-43ed34fc7647">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{datetimeAppr}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="150" y="0" width="140" height="16" uuid="6371736b-aa7a-4597-a2de-e33b1c746af9">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{approvedby}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="476" y="0" width="80" height="16" uuid="509db623-c047-428e-89ef-1bfd990ba02d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>

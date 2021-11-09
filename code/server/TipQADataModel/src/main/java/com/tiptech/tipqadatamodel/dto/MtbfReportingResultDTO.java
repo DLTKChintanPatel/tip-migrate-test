@@ -1,8 +1,10 @@
-// LINT_TAG EC4339421D7606E923DB4BA14196293B17D1B15E40402EB4AB20E5A820C4DB7B
+// LINT_TAG 42F9774370101AFE42CF783F7DF833E4467178A4D1FB55D41B52B2DD494E4413
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+
+import static java.util.Objects.isNull;
 
 public class MtbfReportingResultDTO {
     private String partNumber;
@@ -12,7 +14,7 @@ public class MtbfReportingResultDTO {
     private Long beforeInterval;
     private Long afterInterval;
     private Long totalInterval;
-    private Long defectCount;
+    private BigDecimal defectCount;
     private BigDecimal mtbf;
 
     public MtbfReportingResultDTO(Object[] item) {
@@ -24,10 +26,10 @@ public class MtbfReportingResultDTO {
         index++;
         setBeforeInterval(((Number) item[index++]).longValue());
         setAfterInterval(((Number) item[index++]).longValue());
-        setDefectCount(((Number) item[index++]).longValue());
+        setDefectCount(!isNull(item[index]) ? new BigDecimal(((Number) item[index]).toString()) : BigDecimal.ZERO);
         setTotalInterval(getAfterInterval() - getBeforeInterval());
-        if (getDefectCount() > 0) {
-            setMtbf(BigDecimal.valueOf(afterInterval).subtract(BigDecimal.valueOf(beforeInterval)).divide(BigDecimal.valueOf(defectCount), 4, RoundingMode.HALF_EVEN));
+        if (getDefectCount().compareTo(BigDecimal.ZERO) > 0) {
+            setMtbf(BigDecimal.valueOf(afterInterval).subtract(BigDecimal.valueOf(beforeInterval)).divide(defectCount, 4, RoundingMode.HALF_EVEN));
         } else {
             setMtbf(null);
         }
@@ -89,11 +91,11 @@ public class MtbfReportingResultDTO {
         this.totalInterval = totalInterval;
     }
 
-    public Long getDefectCount() {
+    public BigDecimal getDefectCount() {
         return defectCount;
     }
 
-    public void setDefectCount(Long defectCount) {
+    public void setDefectCount(BigDecimal defectCount) {
         this.defectCount = defectCount;
     }
 

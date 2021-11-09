@@ -38,13 +38,13 @@
 	<field name="attachment" class="java.lang.String"/>
 	<field name="dataSegmentList" class="java.util.ArrayList"/>
 	<columnHeader>
-		<band height="15">
-			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#A1A1A1" uuid="136bf4df-6ea0-4f3f-b92a-e536853e84f5">
+		<band height="16">
+			<textField textAdjust="ScaleFont">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="16" backcolor="#A1A1A1" uuid="0271a91d-babd-4a34-9e3b-6ff3874d018a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				<textElement textAlignment="Center" markup="none">
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Closure Information"]]></textFieldExpression>
 			</textField>
@@ -66,13 +66,13 @@
 				</textElement>
 				<text><![CDATA[Revised By:]]></text>
 			</staticText>
-			<textField>
+			<textField textAdjust="ScaleFont">
 				<reportElement x="389" y="0" width="166" height="14" uuid="397d5b9d-77a2-47c4-9734-0a434b676d49">
 					<printWhenExpression><![CDATA[new Boolean($F{dateRev}!= null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{dateRev}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField textAdjust="ScaleFont">
 				<reportElement x="150" y="0" width="150" height="14" uuid="291703f1-648c-445b-9481-aca43fe8844f">
 					<printWhenExpression><![CDATA[new Boolean($F{revisedBy}!= null)]]></printWhenExpression>
 				</reportElement>
@@ -85,7 +85,7 @@
 				</textElement>
 				<text><![CDATA[RSK Document Complete:]]></text>
 			</staticText>
-			<textField>
+			<textField textAdjust="ScaleFont">
 				<reportElement x="150" y="20" width="150" height="14" uuid="241137d9-52f2-45f8-8b33-3eaefdc97c7a">
 					<printWhenExpression><![CDATA[new Boolean($F{revisedBy}!= null)]]></printWhenExpression>
 				</reportElement>
@@ -93,7 +93,7 @@
 			</textField>
 		</band>
 		<band height="32" splitType="Stretch">
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="150" y="0" width="405" height="30" isPrintWhenDetailOverflows="true" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
 					<printWhenExpression><![CDATA[new Boolean($F{closCom}!= null)]]></printWhenExpression>
 				</reportElement>
