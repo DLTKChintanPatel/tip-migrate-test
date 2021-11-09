@@ -1,4 +1,4 @@
-// LINT_TAG EDB92AEBA36F1352D3302DCDB41C48BE15635333B1CC0FA764BE9EE9E51743D6
+// LINT_TAG BCA7A981692C7B17177182BA40CE0E77FEFA5081FBA9078D26E94D6025210457
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -151,7 +151,11 @@ public class AttachmentsService {
     }
     
     public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest) throws SQLException {
-        aRequest.setLoginId(userInfo.getLoginId());
+        return updateAttachment(aRequest, userInfo.getLoginId());
+    }
+
+    public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest, String loginId) throws SQLException {
+        aRequest.setLoginId(loginId);
         return attachmentsDAO.updateAttachment(aRequest);
     }
     
