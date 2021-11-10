@@ -11343,6 +11343,10 @@ RECORDING_OF_THIS_ASSET_IN_SFE_WILL_SET_ALLOCATED_MATERIAL_TO_BE_CURED_UPON_OP_C
 RECORDING_OF_THIS_ASSET_IN_SFE_INITS_MECHANICAL_HANDLING_LIFE_EXPIRATION = Recording of this Asset in SFE Initiates Mechanical Handling Life Expiration
 MATERIAL_HANDLING_LIFE_EXPIRATION_DATE = Material Handling Life Expiration Date
 REMAINING_HANDLING_LIFE_MINUTES_AT_CURE = Remaining Handling Life Minutes at Cure
+BY_RISK = By Risk
+BY_POTENTIAL_AREAS_OF_IMPACT = By Potential Areas of Impact
+BY_RISK_RATIO = By Risk Ratio
+RISK_MANAGEMENT_REPORT = Risk Management Report
 RISK_EVALUATION_INDICATOR_WARNING = Please set a numeric value from 1 to 10 for each "Risk Evaluation Indicator"
 ENTER_VALID_DATE_RANGE_FOR_EVALUATION_PERIOD = Enter valid date range for Evaluation Period
 EVALUATION_PERIOD = Evaluation Period

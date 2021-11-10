@@ -1,4 +1,4 @@
-// LINT_TAG 134661080C2E51BA37CA991402375631881C29E6D46D93DF7F8AD1DA569B654A
+// LINT_TAG D03321146BA493F010ACE4D063CF0298FA96B19040090C818D9F27F7A445E872
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,7 +95,7 @@ import com.tiptech.tipqadatamodel.dao.StgRepairOrderDAO;
 import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
 import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
 import com.tiptech.tipqadatamodel.dao.StgSnConfigDAO;
-import com.tiptech.tipqadatamodel.dao.StgSnTransTmpDAO;
+import com.tiptech.tipqadatamodel.dao.StgSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.StgSpecificCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoCustomerDAO;
@@ -172,7 +172,7 @@ import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.HostToQAOptions;
 import com.tiptech.tipqadatamodel.domain.Identifiable;
 import com.tiptech.tipqadatamodel.domain.ImCustomData;
-import com.tiptech.tipqadatamodel.domain.StgSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Ncline;
@@ -780,7 +780,7 @@ public class InterfaceToTipQaDataService {
     private NonconformanceDAO nonconformanceDAO;
 
     @Autowired
-    private StgSnTransTmpDAO stgSnTransTmpDAO;
+    private StgSerialAssignDAO stgSerialAssignDAO;
 
     private Map<Class, Map<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
@@ -4146,12 +4146,12 @@ public class InterfaceToTipQaDataService {
             }
 
             // process serial/lot assignment;
-            List<StgSnTransTmp> stgSnList = stgWorkOrderDAO.getOrderedStgSnTransForWorkOrder(
+            List<StgSerialAssign> stgSnList = stgWorkOrderDAO.getOrderedStgSnTransForWorkOrder(
                     stgWorkOrder == null ? null : stgWorkOrder.getWorkOrder(), businessUnit, "A");
             if(stgSnList != null) {
                 agentRecordProcessCount = stgSnList.size();
             }
-            for (StgSnTransTmp stgSn : stgSnList) {
+            for (StgSerialAssign stgSn : stgSnList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
                 }
@@ -4199,9 +4199,9 @@ public class InterfaceToTipQaDataService {
                 }
             }
             for (String rStatus : rStatusList) {
-                List<StgSnTransTmp> stgSnPendingList = stgWorkOrderDAO.getOrderedStgSnTransForWorkOrder(
+                List<StgSerialAssign> stgSnPendingList = stgWorkOrderDAO.getOrderedStgSnTransForWorkOrder(
                         stgWorkOrder == null ? null : stgWorkOrder.getWorkOrder(), businessUnit, rStatus);
-                for (StgSnTransTmp transTmp : stgSnPendingList) {
+                for (StgSerialAssign transTmp : stgSnPendingList) {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
@@ -4220,7 +4220,7 @@ public class InterfaceToTipQaDataService {
                         if (isNull(woInfo)) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                     String.format("%s Work Order not found", transTmp.getWorkOrder()), logs);
-                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, logs, false);
+                            response = changeStgSerialAssignRStatus(transTmp, logId, agentInfo, logs, false);
                             continue;
                         }
 
@@ -4240,7 +4240,7 @@ public class InterfaceToTipQaDataService {
                                                 "This serial number <%s> is already part of either an active or " +
                                                  "inactive Configuration",
                                                 transTmp.getSerialnum()), logs);
-                                response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, logs, false);
+                                response = changeStgSerialAssignRStatus(transTmp, logId, agentInfo, logs, false);
                                 continue;
                             }
                         }
@@ -4259,7 +4259,7 @@ public class InterfaceToTipQaDataService {
                                             "No BOM with an exact match was found for this Part Number <%s>, Work " +
                                              "Order <%s> and Part Revision <%s>",
                                             transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev), logs);
-                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, logs, false);
+                            response = changeStgSerialAssignRStatus(transTmp, logId, agentInfo, logs, false);
                             continue;
                         }
 
@@ -4277,7 +4277,7 @@ public class InterfaceToTipQaDataService {
                                             "No Lower Level BOM was found for this Part Number <%s>, Work Order <%s> " +
                                              "and Part Revision <%s>",
                                             transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev), logs);
-                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, logs, false);
+                            response = changeStgSerialAssignRStatus(transTmp, logId, agentInfo, logs, false);
                             continue;
                         }
 
@@ -4318,13 +4318,13 @@ public class InterfaceToTipQaDataService {
                         }
 
                         if (hasCreatedTraceableConfig) {
-                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, logs, true);
+                            response = changeStgSerialAssignRStatus(transTmp, logId, agentInfo, logs, true);
                         } else {
-                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, logs, false);
+                            response = changeStgSerialAssignRStatus(transTmp, logId, agentInfo, logs, false);
                         }
                     }
                     if("A".equals(transTmp.getrStatus())) {
-                        changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, logs, true);
+                        changeStgSerialAssignRStatus(transTmp, logId, agentInfo, logs, true);
                     }
                 }
             }
@@ -4373,7 +4373,7 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
-    private boolean createTraceableConfigurationFromSubAgentWoProcessSn(StgSnTransTmp transTmp, String partRev, BigDecimal lotQty,
+    private boolean createTraceableConfigurationFromSubAgentWoProcessSn(StgSerialAssign transTmp, String partRev, BigDecimal lotQty,
                                                                         AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs,
                                                                         TcmInventory inventory) {
         boolean hasCreatedTraceableConfig;
@@ -4418,7 +4418,7 @@ public class InterfaceToTipQaDataService {
         return newTcmInventory;
     }
 
-    private SnProcRequestDTO getSnProcRequestDtoFromStgSn(StgSnTransTmp stgSn, SnSetup snSetup) {
+    private SnProcRequestDTO getSnProcRequestDtoFromStgSn(StgSerialAssign stgSn, SnSetup snSetup) {
         SnProcRequestDTO snReqDto = new SnProcRequestDTO();
         copyProperties(stgSn, snReqDto, getNullPropertyNames(stgSn));
         snReqDto.setNcQtyNc(0L);
@@ -4430,17 +4430,17 @@ public class InterfaceToTipQaDataService {
         return snReqDto;
     }
 
-    private Boolean changeStgSnTransTmpRStatus(StgSnTransTmp stgSnTransTmp, long logId, AgentInfoDTO agentInfo,
-                                               List<AgentLogDTO> logs, Boolean isSuccess) throws Exception {
+    private Boolean changeStgSerialAssignRStatus(StgSerialAssign stgSerialAssign, long logId, AgentInfoDTO agentInfo,
+                                                 List<AgentLogDTO> logs, Boolean isSuccess) throws Exception {
         Boolean response = false;
         try {
-            if (stgSnTransTmp != null) {
+            if (stgSerialAssign != null) {
                 if (!isSuccess) {
-                    stgSnTransTmp.setrStatus("E");
+                    stgSerialAssign.setrStatus("E");
                 } else {
-                    stgSnTransTmp.setrStatus("C");
+                    stgSerialAssign.setrStatus("C");
                 }
-                response = stgSnTransTmpDAO.saveOrUpdateStgSnTransTmpAsLotCodeSubagent(stgSnTransTmp, logId, agentInfo, logs);
+                response = stgSerialAssignDAO.saveOrUpdateStgSerialAssignAsLotCodeSubagent(stgSerialAssign, logId, agentInfo, logs);
             }
         } catch (Exception e) {
             logger.error(e);
@@ -4449,7 +4449,7 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
-    private TcCreateRequestDTO getTraceableReqDtoFromStgSn(StgSnTransTmp stgSn, String partRev, BigDecimal lotQty,
+    private TcCreateRequestDTO getTraceableReqDtoFromStgSn(StgSerialAssign stgSn, String partRev, BigDecimal lotQty,
                                                            String lotCode, String inventoryItemNumber,
                                                            String workOrder) {
         TcCreateRequestDTO traceableReqDto = new TcCreateRequestDTO();

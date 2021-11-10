@@ -1,4 +1,4 @@
-// LINT_TAG E6CCB3D79256DFCF9EA2AEAE4D77438791BAAA7D6C0183001EACE4B593CBD78A
+// LINT_TAG AD388D6518E3E3C157DC895AC2DB6002A324BFCBBFE44E5AF73DE9FBE27B6998
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -210,7 +210,7 @@ public class SerialService {
             String serialNum = serialList.get( i );
 
             if (isFromInterface) {
-                long cnt = serialDAO.getStgSnTransTmpCount(session, buList, partList, serialNum, scrapOpCode);
+                long cnt = serialDAO.getStgSerialAssignCount(session, buList, partList, serialNum, scrapOpCode);
                 if (cnt > 0) {
                     response.add(serialNum);
                     continue;

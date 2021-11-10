@@ -591,7 +591,7 @@
     </property>
     <property name="createSnTransRecord" type="string">
       <column length="1" name="CREATE_SN_TRANS_RECORD" not-null="true">
-        <comment>When set to (T)rue IP will create write a Test Inspection record to the SN interface table (STG_SN_TRANS_TMP).</comment>
+        <comment>When set to (T)rue IP will create write a Test Inspection record to the SN interface table (STG_SERIAL_ASSIGN).</comment>
       </column>
     </property>
     <property name="enableConfigUpdate" type="string">

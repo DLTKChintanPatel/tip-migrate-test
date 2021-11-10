@@ -1,11 +1,11 @@
-// LINT_TAG 791F3C0ADF9ACDD96221CD64FE6143F21611202915AB1E8872E59B5B655C8FC0
+// LINT_TAG B1284912956544D636E7F45CDA4967BF4F42C069223E1CCEE26B93E8AEEDB61D
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
 import java.util.Date;
 
-public class StgSnTransTmp extends StgMasterBase {
-     private long stgSnTransTmpPk;
+public class StgSerialAssign extends StgMasterBase {
+     private long stgSerialAssignPk;
      private String serialnum;
      private String partNumber;
      private String workOrder;
@@ -117,12 +117,12 @@ public class StgSnTransTmp extends StgMasterBase {
      private String createConfiguration;
      private Long opcodeRevision;
 
-    public long getStgSnTransTmpPk() {
-        return this.stgSnTransTmpPk;
+    public long getStgSerialAssignPk() {
+        return this.stgSerialAssignPk;
     }
     
-    public void setStgSnTransTmpPk(long stgSnTransTmpPk) {
-        this.stgSnTransTmpPk = stgSnTransTmpPk;
+    public void setStgSerialAssignPk(long stgSerialAssignPk) {
+        this.stgSerialAssignPk = stgSerialAssignPk;
     }
     public String getSerialnum() {
         return this.serialnum;

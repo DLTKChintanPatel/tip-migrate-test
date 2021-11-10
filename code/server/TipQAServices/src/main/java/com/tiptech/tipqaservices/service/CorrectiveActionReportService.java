@@ -1,4 +1,4 @@
-// LINT_TAG 5DC07EF3BB783B776CE124D57FE4A5FD0175EC6632FEECEA9001F9FD4DDCC511
+// LINT_TAG 87A4CF9C8B8C9A8907A4BE3E73C4C0BEB5C37BE1823052BB792564934C5706C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -133,6 +133,7 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
@@ -1751,7 +1752,8 @@ public class CorrectiveActionReportService {
 
     private void fillCaPareto(List<CaParetoDTO> caParetoGroupDataSource, CaParetoRequestDTO req,
                               Map<String, String> groupMap) {
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = Arrays.asList(req.getBusinessUnit());
         if (!isNull(userInfo.getRestrictCustomer())) {
             req.setCustomerNumber(userInfo.getRestrictCustomer());
         }
@@ -2422,7 +2424,8 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
                                                        CaReportsActionPendingRequestDTO request) throws JRException,
                                                         IllegalArgumentException, SQLException {
         ArrayList<CaActionPendingReportPrintDTO> caActionPendingList = new ArrayList<>();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = Arrays.asList(request.getBusinessUnit());
         caActionPendingList.addAll(correctiveActionDAO.getCaActionPendingListForReport(request, userInfo.getLoginId(),
                 userInfo.getBusinessUnit(), businessUnits));
         JRBeanCollectionDataSource caActionPendingReportDataSource = new JRBeanCollectionDataSource(
