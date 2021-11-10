@@ -1,4 +1,4 @@
-// LINT_TAG 2302DAB84487A70146B8600BA9EBF964C43C42E89B341D8EB5934591F824A255
+// LINT_TAG 8A1BB1BE460DC15F35081AFB290123ED49AE34C4DBD2CA5B95C58437B2A8013
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -57,11 +57,14 @@ class RiAuditTrailController extends ReceivingInspectionController {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.riTransactAuditGridData = data1.histList;
-                        // getGridInstance(this.riIdentAuditGridContainer).refresh();
-                        // getGridInstance(this.riTransactAuditGridContainer).refresh();
-                        // getGridInstance(this.riIdentAuditGridContainer).repaint();
-                        // getGridInstance(this.riTransactAuditGridContainer).repaint();
                         angular.element('#riAuditTrailModal').modal('show');
+                        let self = this;
+                        setTimeout( () => {
+                            getGridInstance(self.riIdentAuditGridContainer).refresh();
+                            getGridInstance(self.riIdentAuditGridContainer).repaint();
+                            getGridInstance(self.riTransactAuditGridContainer).refresh();
+                            getGridInstance(self.riTransactAuditGridContainer).repaint();
+                        }, 100);
                     }
                 });
             }
@@ -89,6 +92,7 @@ class RiAuditTrailController extends ReceivingInspectionController {
         };
         gridConfig.height = 250;
         gridConfig.width = "100%";
+        //gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };

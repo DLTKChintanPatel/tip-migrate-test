@@ -1,4 +1,4 @@
-// LINT_TAG A9CC9DB75B32CFF6A8C09211C7B5CCD194F98DBA54982E9CCD537413DF9680F2
+// LINT_TAG FAA29E0E8088F24F73D91F70EF5BFF9C00FC80DD88F0A0835A8DF69AE943E4EA
 'use strict';
 import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -188,7 +188,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
 
     openAssetTypeFindForm() {
         angular.element('#toolTypeFindFormQuery').modal('show');
-        openToolTypeFindForm(this);
+        openToolTypeFindForm(this, false, true);
     }
 
     toolTypeFindFormGridClickOK(row) {
@@ -212,7 +212,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
 
     openStockRoomForm() {
         angular.element('#stockRoomFindFormQuery').modal('show');
-        openStockRoomFindForm(this);
+        openStockRoomFindForm(this, false, true);
     }
 
     stockRoomFindFormGridClickOK(row) {

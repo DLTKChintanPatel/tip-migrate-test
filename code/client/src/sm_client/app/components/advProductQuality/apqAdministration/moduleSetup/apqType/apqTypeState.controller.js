@@ -1,4 +1,4 @@
-// LINT_TAG 6569F6A2C8E1ADFEEB8322E3E9E63D5BAADB76EB191C5316E3822B91BB64236B
+// LINT_TAG B5E0E943829B9DBF3403CC4ED7BD433448F86F3D2B69C7F79277A073A79D22CC
 'use strict';
 
 import ApqTypeController from './apqType.controller';
@@ -20,18 +20,16 @@ class ApqTypeStateController extends ApqTypeController {
     }
 
     createLocalizationService(dataService, timeout) {
-        if (this.objectIsEmpty(this.domain.localizationService)) {
-            this.domain.localizationService = new LocalizationService(dataService, timeout, {
-                "labelEditEnabled":     this.isUiLabelEditEnabled(),
-                "exceptionOccurred":    (message) => this.showWarningMessage(message),
-                "selectingNewLanguage": () => {
-                    return this.isSelectingNewLanguageAllowed();
-                },
-                "onNewLangSelected": () => {
-                    this.scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
-                }
-            });
-        }
+        this.domain.localizationService = new LocalizationService(dataService, timeout, {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
+            }
+        });
         return this.domain.localizationService;
     }
 

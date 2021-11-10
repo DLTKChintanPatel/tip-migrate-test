@@ -1,4 +1,4 @@
-// LINT_TAG 9C46E916AF44151767BC2A07543BB5C5ED16699A52171F3BB0550DA681C23DFF
+// LINT_TAG 71BC1CAD6CF54150071330A99015B9FB4C455C70865C4C1164149FD4173E6DDC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -8,6 +8,7 @@ import Enums from '../../common/enums';
 
 var parentScope = {};
 var multiSelect = false;
+var currentBusinessUnitOnly = false;
 
 class ToolTypeFindFormController {
     constructor($stateParams, $state, $q, $scope, $compile, $timeout, dataService) {
@@ -49,9 +50,10 @@ class ToolTypeFindFormController {
         angular.element('#toolTypeQueryResultTab').trigger('click');
         this.toolTypeListGridData = [];
         let params = {
-            "gtype":        this.findForm.gtype,
-            "gtypeDesc":    this.findForm.gtypeDesc,
-            "businessUnit": this.userData.businessUnit
+            "gtype":         this.findForm.gtype,
+            "gtypeDesc":     this.findForm.gtypeDesc,
+            "businessUnit":  this.userData.businessUnit,
+            "currentBUOnly": currentBusinessUnitOnly
         };
         this.dataService.getGTTypeList(params).then(data => {
             if (data.data.message) {
@@ -191,7 +193,7 @@ class ToolTypeFindFormController {
     }
 }
 
-export function openToolTypeFindForm(pageScope, selectionModeMultiple) {
+export function openToolTypeFindForm(pageScope, selectionModeMultiple, currentBuOnly) {
     angular.element('#toolTypeQueryTab').trigger('click');
     parentScope = pageScope;
 
@@ -204,6 +206,8 @@ export function openToolTypeFindForm(pageScope, selectionModeMultiple) {
     } else {
         multiSelect = false;
     }
+
+    currentBusinessUnitOnly = currentBuOnly ? currentBuOnly == true ? true : false : false;
 }
 
 export default ToolTypeFindFormController;

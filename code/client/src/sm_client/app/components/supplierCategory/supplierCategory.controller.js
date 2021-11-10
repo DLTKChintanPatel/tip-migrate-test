@@ -1,4 +1,4 @@
-// LINT_TAG 5765D04F9CE2254FC5D4992E590CB952E2602E1ACC20DF15343FA36C9DACA08F
+// LINT_TAG A57D7902E62934CD5E461C33E9A078A404067CBBB83E73BC9EDA1C056403C0B7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -47,7 +47,7 @@ class SupplierCategoryController extends ComponentController {
             this.$state.go('error', { "data": this.warningMessage });
         } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "E") {
             this.gridCanEdit = true;
-            this.domain.isSrSetupReadOnly = false;
+            this.domain.isSrSetupReadOnly = this.isSrSetupReadOnly();
             this.domain.isHeaderDisabled = false;
         } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "V") {
             this.gridCanEdit = false;
@@ -229,18 +229,16 @@ class SupplierCategoryController extends ComponentController {
     }
 
     createLocalizationService(dataService, timeout) {
-        if (this.objectIsEmpty(this.domain.localizationService)) {
-            this.domain.localizationService = new LocalizationService(dataService, timeout, {
-                "labelEditEnabled":     this.isUiLabelEditEnabled(),
-                "exceptionOccurred":    (message) => this.showWarningMessage(message),
-                "selectingNewLanguage": () => {
-                    return this.isSelectingNewLanguageAllowed();
-                },
-                "onNewLangSelected": () => {
-                    this.$scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
-                }
-            });
-        }
+        this.domain.localizationService = new LocalizationService(dataService, timeout, {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.$scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
+            }
+        });
         return this.domain.localizationService;
     }
 
@@ -2010,6 +2008,12 @@ class SupplierCategoryController extends ComponentController {
 
     showWarningMessage(msg) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    isSrSetupReadOnly() {
+        return this.domain.srCategorySpecificData &&
+        this.domain.srCategorySpecificData.supplierCategory &&
+        this.domain.srCategorySpecificData.supplierCategory.businessUnit != this.userData.businessUnit;
     }
 }
 

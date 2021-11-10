@@ -1,4 +1,4 @@
-// LINT_TAG 2E5F4DBC6DBABE1F5836DC0E71FDC9FDFD34DE08A58CE38055B68B071926CE8B
+// LINT_TAG 612C0E7CB02FCAACD09054DAC40DB92B7C3D8B0249A76E81D84CBBFBC2718402
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -146,7 +146,7 @@ class DmParentDocumentController extends dmEvaluationController {
             self.cancelChanges();
         });
 
-        $scope.$on(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST, () => {
+        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
 
@@ -3423,7 +3423,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 ...this.classificationView,
                 ...this.linkView,
                 ...this.nonconfomView,
-		...this.confManagementView
+                ...this.confManagementView
             ]
                 .forEach(element => {
                     if (element) {
