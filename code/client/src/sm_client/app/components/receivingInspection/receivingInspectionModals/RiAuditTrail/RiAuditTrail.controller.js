@@ -1,4 +1,4 @@
-// LINT_TAG DCB10C3BBAB306B3AB976885093DB13DCD47E1B70C3D511ED7BE218945DDBF4
+// LINT_TAG 8A1BB1BE460DC15F35081AFB290123ED49AE34C4DBD2CA5B95C58437B2A8013
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -25,7 +25,6 @@ class RiAuditTrailController extends ReceivingInspectionController {
         this.messageDialogBoxService = messageDialogBoxService;
         childScope = this;
         this.modalParams = null;
-        this.auditTrailModalEnabled = false;
         this.riIdentAuditGridContainer = this.enums.RI_IDENT_AUDIT_GRID_CONTAINER;
         this.riIdentAuditGenericName = this.enums.RI_IDENT_AUDIT_GENERIC_NAME;
         this.riIdentAuditGridData = [];
@@ -36,12 +35,7 @@ class RiAuditTrailController extends ReceivingInspectionController {
         this.riTransactAuditGridConfig = this.getRiTransactAuditGridConfig(this);
     }
 
-    disableModal() {
-        this.auditTrailModalEnabled = false;
-    }
-
     viewAuditTrail() {
-        this.auditTrailModalEnabled = true;
         let params = {
             "risn":         this.modalParams.risn,
             "businessUnit": this.modalParams.businessUnit
@@ -64,12 +58,13 @@ class RiAuditTrailController extends ReceivingInspectionController {
                     } else {
                         this.riTransactAuditGridData = data1.histList;
                         angular.element('#riAuditTrailModal').modal('show');
-                        setTimeout(function () {
-                            getGridInstance(this.riIdentAuditGridContainer).refresh();
-                            getGridInstance(this.riIdentAuditGridContainer).repaint();
-                            getGridInstance(this.riTransactAuditGridContainer).refresh();
-                            getGridInstance(this.riTransactAuditGridContainer).repaint();
-                        }, 300);
+                        let self = this;
+                        setTimeout( () => {
+                            getGridInstance(self.riIdentAuditGridContainer).refresh();
+                            getGridInstance(self.riIdentAuditGridContainer).repaint();
+                            getGridInstance(self.riTransactAuditGridContainer).refresh();
+                            getGridInstance(self.riTransactAuditGridContainer).repaint();
+                        }, 100);
                     }
                 });
             }
