@@ -778,7 +778,8 @@ class ChIdentificationController extends ComplaintHandlingController {
 
         if (this.chRecord.chQtyCh > this.chRecord.chLotQty) {
             this.lookUpUIElementById.chQtyCh.drawRedBorder = true;
-            this.lookUpUIElementById.chLotQty.drawRedBorder = true;
+            // no item for lotQty no border is needed
+            //this.lookUpUIElementById.chLotQty.drawRedBorder = true;
             this.warningMessage = this.vari[0].CH_QTY_GREATER_THAN_LOT_QTY;
             this.focusId = 'chQtyCh';
             angular.element('#warningMessChIdent').modal('show');
@@ -2188,6 +2189,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             this.chRecord.customerType = this.chType.dfltCustomerType;
             this.chRecord.sourceCode = this.chType.dfltSourceCode;
             this.chRecord.chQtyCh = this.chType.dfltChQtyCh;
+            this.chRecord.chLotQty = this.chType.dfltChLotQty;
             this.chRecord.chnumber = this.chType.chType + '-NEW';
             this.chRecord.systemic = "T";
             this.chRecord.chStatus = 'NEW';

@@ -1,4 +1,4 @@
-// LINT_TAG 1EC85E3D2F478C7F808CED02966D9CA7877CC5F7CDB59C93F0DA18B14E5C889D
+// LINT_TAG 5C92D7758139F740A3DD738E6CFC498471C611CF5B222CDCC6EE5D920B9965E0
 'use strict';
 import $log from 'hlog';
 
@@ -11,11 +11,11 @@ import { openCommodityFindForm } from '../../../common/commodityFindForm/commodi
 import { openPoNumberFindForm } from '../../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
-import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openModelNumberFindForm } from '../../../common/modelNumberFindForm/modelNumberFindForm.controller';
 import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
 import { openProductGroupFindForm } from '../../../common/productGroupFindForm/productGroupFindForm.controller';
 import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class RskTrackingReportController extends RskReportsController {
     constructor(dataService, $state, $q, $scope, rskReportsDomain, rskReportsService, rskTrackingReportService, messageDialogBoxService) {
@@ -146,7 +146,7 @@ class RskTrackingReportController extends RskReportsController {
         let params = {
             "rskStatusList": status,
             "rskTypeList":   this.record.rskType,
-            "whoModified":   this.record.whoModified ? this.record.whoModified : null,
+            "owner":         this.record.owner ? this.record.owner : null,
             "poLine":        this.record.poLine ? this.record.poLine : null,
             "groupBy":       this.record.groupBy,
             "businessUnit":  this.userData.businessUnit,
@@ -165,7 +165,7 @@ class RskTrackingReportController extends RskReportsController {
 
     resetFields() {
         let nullableFields = [
-            "rskType", "partBuyer", "planner", "partNumber", "modelNumber", "whoModified", "customer", "supplierNumber", "siteCode", "poNumber", "dateCreatedFrom", "dateCreatedTo", "dateDueFrom", "dateDueTo", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "poLine", "rskDrawNum"
+            "rskType", "partBuyer", "planner", "partNumber", "modelNumber", "owner", "customer", "supplierNumber", "siteCode", "poNumber", "dateCreatedFrom", "dateCreatedTo", "dateDueFrom", "dateDueTo", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "poLine", "rskDrawNum"
         ];
 
         nullableFields.forEach(fieldName => {
@@ -313,15 +313,17 @@ class RskTrackingReportController extends RskReportsController {
         }
     }
 
-    openLoginIdForm() {
-        angular.element("#loginIdQuery").modal("show");
-        openLoginIdFindForm(this, false);
+    openPersonApprovalGroupModal() {
+        openPersonApprovalGroupModal(this, "LOGIN_OR_APPROVAL_GROUP");
     }
 
-    loginIdFindFormGridClickOK(selectedRowsData) {
-        angular.element("#loginIdQuery").modal("hide");
-        if (selectedRowsData && selectedRowsData.length > 0) {
-            this.record.whoModified = selectedRowsData[0].loginId;
+    approvalGroupFindFormGridClickOK(selectedRows) {
+        if (selectedRows && selectedRows[0]) {
+            if (selectedRows[0].apprGrp) {
+                this.record.owner = selectedRows[0].apprGrp;
+            } else if (selectedRows[0].loginId) {
+                this.record.owner = selectedRows[0].loginId;
+            }
         }
     }
 

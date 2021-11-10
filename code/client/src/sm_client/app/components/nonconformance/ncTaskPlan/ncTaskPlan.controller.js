@@ -1,4 +1,4 @@
-// LINT_TAG 67845D2385B1765CCF91A716524B282A6508200EEE8553B98124D75BF25E0E70
+// LINT_TAG B231EABF285693851352625B1ED74D23064210DB22907EC8F05DA7A424417840
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -127,6 +127,27 @@ class NcTaskPlanController extends NonconformanceController {
         //         super.lockNc(this.ncRecord.ncsn);
         //     }
         // }
+        if (this.ncRecord && this.ncRecord.ncsn > 0) {
+            //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+            this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
+                if (!this.objectIsEmpty(data)) {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMessNcTask').modal('show');
+                    } else if ( data.isLocked && this.domain.lockedByOther) {
+                        this.recordIsViewOnly = true;
+                        if (data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessNcTask').modal('show');
+                        }
+                    } else {
+                        if (this.notificationService) {
+                            this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        }
+                    }
+                }
+            });
+        }
     }
 
     initAttachmentBars () {
