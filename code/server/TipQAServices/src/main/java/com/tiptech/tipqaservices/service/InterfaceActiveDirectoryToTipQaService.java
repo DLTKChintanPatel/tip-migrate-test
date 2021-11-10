@@ -1,4 +1,4 @@
-// LINT_TAG 33DA8806BAF24C745B0A92AC85F1EB50F19DA55517B79BA1C86BD7F87CA71028
+// LINT_TAG 7CD5CD355B7A3BDAE5B256EBEF41F7FDFE117C9A707802FDEF4805072BAE7CBF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
@@ -196,7 +196,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
     }
 
     List<StgPersonnel> mapActiveDirectoryWithStgPersonnel(List<Attributes> userInfoFromActiveDirectory, AgentInfoDTO agentInfo, Map<String, String> activeDirToStgTableMap,
-                                                          Map<String, String> securityGrpNameAndDnMap, Date hostLastImportDate,  Map<String, StgPersonnelBum> relationalBumRec,
+                                                          Map<String, String> securityGrpNameAndDnMap, Date hostLastImportDate, Map<String, StgPersonnelBum> relationalBumRec,
                                                           Map<String, String> personnelRecToProcess) throws Exception {
         List<StgPersonnel> stgPersonnelList = new ArrayList<>();
         for (Attributes userInfo : userInfoFromActiveDirectory) {
@@ -221,21 +221,27 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         Date currentDate = null;
         Map<String, StgPersonnelBum> relationalBumRec = new HashMap<>();
         Map<String, String> availableLoginIdInfo = new HashMap<>();
-        List<StgPersonnel> remainingStgPersonnelList = new ArrayList<>();
+        List<StgPersonnel> remainingPersonnelListMissingMngr = new ArrayList<>();
+
+        //Reading User info from active directory and assigning Loginid information.
         List<StgPersonnel> stgPersonnelList = mapActiveDirectoryWithStgPersonnel(userInfoFromActiveDirectory, agentInfo, activeDirToStgTableMap,
                 securityGrpNameAndDnMap, hostLastImportDate, relationalBumRec, availableLoginIdInfo);
         List<String> missingManagerDnList = new ArrayList<>();
 
         for (StgPersonnel stgPersonnel : stgPersonnelList) {
-            if(!canPopulateManagerInfoWithCurrentAvailableData(stgPersonnel, relationalBumRec, availableLoginIdInfo)) {
-                remainingStgPersonnelList.add(stgPersonnel);
+            // Check if manger info is available or not. If not available then adding to a list for later update.
+            // If available then updating Bum data With proper loginId info.
+            if(!checkMngrInfoExistenceAndPopulateIfExist(stgPersonnel, relationalBumRec, availableLoginIdInfo)) {
+                remainingPersonnelListMissingMngr.add(stgPersonnel);
                 missingManagerDnList.add(relationalBumRec.get(stgPersonnel.getLoginid()).getAcSupervisor());
             }
         }
 
-        populateRemainingPersonnelRecord(remainingStgPersonnelList, missingManagerDnList, relationalBumRec,
+        //Now populate All Remaining Personnel Bum record's Supervisor info taking from active directory and Database.
+        populateRemainingPersonnelRecord(remainingPersonnelListMissingMngr, missingManagerDnList, relationalBumRec,
                 activeDirectoryContext, activeDirToStgTableMap.get("LOGINID"));
 
+        //Now Populating all Stg Personnel Info into Database.
         for(StgPersonnel stgPersonnel: stgPersonnelList) {
             StgPersonnelBum stgPersonnelBum = relationalBumRec.get(stgPersonnel.getLoginid());
             saveStgPersonnel(stgPersonnel, logDTO, stgPersonnelBum);
@@ -248,18 +254,22 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         return currentDate;
     }
 
-    private void populateRemainingPersonnelRecord( List<StgPersonnel> remainingStgPersonnelList, List<String> missingManagerDnList,
+    private void populateRemainingPersonnelRecord( List<StgPersonnel> remainingPersonnelListMissingMngr, List<String> missingManagerDnList,
                                                    Map<String, StgPersonnelBum> relationalBumRec, LdapTemplate activeDirectoryContext, String loginIdAdMap) throws Exception {
-        if(isNull(remainingStgPersonnelList) || remainingStgPersonnelList.size() == 0) {
+        if(isNull(remainingPersonnelListMissingMngr) || remainingPersonnelListMissingMngr.size() == 0) {
             return;
         }
         Map<String, String> missingManagerDnLoginIdAliasPair = new HashMap<>();
         List<String> searchableLoginIdAliasList = new ArrayList<>();
+        //Making a Map on Dn as Key and LoginidAlias as value.
         populateMissingBumLoginIdAliasInfoFromActiveDirectory(missingManagerDnList, activeDirectoryContext, missingManagerDnLoginIdAliasPair, loginIdAdMap);
-        replaceDnWithLoginIdAlias(remainingStgPersonnelList, relationalBumRec, missingManagerDnLoginIdAliasPair, searchableLoginIdAliasList);
+        //Replacing Bum records supervisor info with Loginid Alias and prepare a list of Strings which will contain loginidalias
+        replaceDnWithLoginIdAlias(remainingPersonnelListMissingMngr, relationalBumRec, missingManagerDnLoginIdAliasPair, searchableLoginIdAliasList);
         Map<String, String> missingManagerLoginIdAliasAndLoginIdPair = new HashMap<>();
+        //Query and make a Map where loginidAlias as Key and loginid as value. Reading data from Database.
         populateLoginIdAliasAndLoginIdMap(searchableLoginIdAliasList, missingManagerLoginIdAliasAndLoginIdPair);
-        replaceLoginIdAliasWithLoginId(remainingStgPersonnelList, relationalBumRec, missingManagerLoginIdAliasAndLoginIdPair);
+        //Updating all bum records' supervisor with proper loginid.
+        replaceLoginIdAliasWithLoginId(remainingPersonnelListMissingMngr, relationalBumRec, missingManagerLoginIdAliasAndLoginIdPair);
         return;
     }
 
@@ -321,7 +331,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         }
     }
 
-    private boolean canPopulateManagerInfoWithCurrentAvailableData(StgPersonnel stgPersonnel, Map<String, StgPersonnelBum> relationalBumRec,
+    private boolean checkMngrInfoExistenceAndPopulateIfExist(StgPersonnel stgPersonnel, Map<String, StgPersonnelBum> relationalBumRec,
                                                                    Map<String, String> availableLoginIdInfo) {
         StgPersonnelBum stgPersonnelBum = relationalBumRec.containsKey(stgPersonnel.getLoginid()) ? relationalBumRec.get(stgPersonnel.getLoginid()) : null;
         if(isManagerInfoMissing(stgPersonnelBum, stgPersonnel, availableLoginIdInfo)) {

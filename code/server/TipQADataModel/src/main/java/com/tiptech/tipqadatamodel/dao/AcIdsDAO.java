@@ -1,4 +1,4 @@
-// LINT_TAG C30093F8AAF544CAE69439983A8939054D32E8CA6867CE4765C411FADFD190E6
+// LINT_TAG E753E43BDAC4094E5C9CB55A4520324F751324FEEF2A715F65E2FD7B7B9D5B78
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -195,41 +195,35 @@ public class AcIdsDAO extends BaseDAO {
         String loginId = "";
         StringBuilder sb = new StringBuilder(2048);
         sb.append("SELECT DISTINCT COALESCE(  \n");
-        sb.append("A.LOGINID, P.LOGINID ) \n");
-        sb.append("FROM AC_IDS A FULL OUTER JOIN STG_PERSONNEL P ON A.LOGINID_ALIAS = P.LOGINID_ALIAS AND P.R_STATUS in ('A', 'E') \n");
-        sb.append("WHERE A.LOGINID_ALIAS = :loginIdAlias OR P.LOGINID_ALIAS = :loginIdAlias \n");
+        sb.append("AI.LOGINID, SP.LOGINID ) \n");
+        sb.append("FROM AC_IDS AI FULL OUTER JOIN STG_PERSONNEL SP ON AI.LOGINID_ALIAS = SP.LOGINID_ALIAS AND SP.R_STATUS in ('A', 'E') \n");
+        sb.append("WHERE AI.LOGINID_ALIAS = :loginIdAlias OR SP.LOGINID_ALIAS = :loginIdAlias \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
 
         query.setParameter("loginIdAlias", loginIdAlias);
         List<Object> loginIdList = query.getResultList();
-
-        if(loginIdList.size() > 0) {
-            loginId = (String)loginIdList.get(0);
+        if (loginIdList.size() > 0) {
+            loginId = (String) loginIdList.get(0);
         }
         return loginId;
     }
 
+    @Transactional
     public List<Object[]> getLoginIdAliasAndLoginIdList(List<String> loginIdAlias) {
         Session session = null;
         List<Object[]> list = null;
-        try {
-            session = sessionFactory.openSession();
-            CriteriaBuilder builder = session.getCriteriaBuilder();
+        session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
 
-            CriteriaQuery<Object[]> criteria = builder.createQuery(Object[].class);
-            Root<AcIds> root = criteria.from(AcIds.class);
-            final List<Predicate> predicates = new ArrayList<>(1);
-            predicates.add(builder.in(root.get("loginidAlias")).value(loginIdAlias));
-            criteria.multiselect(root.get("loginid"), root.get("loginidAlias")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        CriteriaQuery<Object[]> criteria = builder.createQuery(Object[].class);
+        Root<AcIds> root = criteria.from(AcIds.class);
+        final List<Predicate> predicates = new ArrayList<>(1);
+        predicates.add(builder.in(root.get("loginidAlias")).value(loginIdAlias));
+        criteria.multiselect(root.get("loginid"), root.get("loginidAlias")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
-            list = session.createQuery(criteria).getResultList();
-        } finally {
-            if(session != null) {
-                session.close();
-            }
-        }
-        return  list;
+        list = session.createQuery(criteria).getResultList();
+        return list;
     }
 }
