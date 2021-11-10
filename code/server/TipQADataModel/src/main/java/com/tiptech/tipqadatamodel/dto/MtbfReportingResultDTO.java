@@ -1,4 +1,4 @@
-// LINT_TAG 42F9774370101AFE42CF783F7DF833E4467178A4D1FB55D41B52B2DD494E4413
+// LINT_TAG B7606819E2F82DAF10C2017DEE7377E987314D74AF866901F4138207FB745F05
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -11,9 +11,9 @@ public class MtbfReportingResultDTO {
     private String serialNumber;
     private String eventType;
     private String segmentName;
-    private Long beforeInterval;
-    private Long afterInterval;
-    private Long totalInterval;
+    private BigDecimal beforeInterval;
+    private BigDecimal afterInterval;
+    private BigDecimal totalInterval;
     private BigDecimal defectCount;
     private BigDecimal mtbf;
 
@@ -24,12 +24,18 @@ public class MtbfReportingResultDTO {
         setEventType((String) item[index++]);
         setSegmentName((String) item[index++]);
         index++;
-        setBeforeInterval(((Number) item[index++]).longValue());
-        setAfterInterval(((Number) item[index++]).longValue());
+        setBeforeInterval(!isNull(item[index]) ? new BigDecimal(((Number) item[index]).toString()) : null);
+        index++;
+        setAfterInterval(!isNull(item[index]) ? new BigDecimal(((Number) item[index]).toString()) : null);
+        index++;
         setDefectCount(!isNull(item[index]) ? new BigDecimal(((Number) item[index]).toString()) : BigDecimal.ZERO);
-        setTotalInterval(getAfterInterval() - getBeforeInterval());
-        if (getDefectCount().compareTo(BigDecimal.ZERO) > 0) {
-            setMtbf(BigDecimal.valueOf(afterInterval).subtract(BigDecimal.valueOf(beforeInterval)).divide(defectCount, 4, RoundingMode.HALF_EVEN));
+        if (!isNull(getAfterInterval()) && !isNull(getBeforeInterval())) {
+            setTotalInterval(getAfterInterval().subtract(getBeforeInterval()));
+        } else {
+            setTotalInterval(null);
+        }
+        if (!isNull(getTotalInterval())&& getDefectCount().compareTo(BigDecimal.ZERO) > 0) {
+            setMtbf(getTotalInterval().divide(defectCount, 4, RoundingMode.HALF_EVEN));
         } else {
             setMtbf(null);
         }
@@ -67,27 +73,27 @@ public class MtbfReportingResultDTO {
         this.segmentName = segmentName;
     }
 
-    public Long getBeforeInterval() {
+    public BigDecimal getBeforeInterval() {
         return beforeInterval;
     }
 
-    public void setBeforeInterval(Long beforeInterval) {
+    public void setBeforeInterval(BigDecimal beforeInterval) {
         this.beforeInterval = beforeInterval;
     }
 
-    public Long getAfterInterval() {
+    public BigDecimal getAfterInterval() {
         return afterInterval;
     }
 
-    public void setAfterInterval(Long afterInterval) {
+    public void setAfterInterval(BigDecimal afterInterval) {
         this.afterInterval = afterInterval;
     }
 
-    public Long getTotalInterval() {
+    public BigDecimal getTotalInterval() {
         return totalInterval;
     }
 
-    public void setTotalInterval(Long totalInterval) {
+    public void setTotalInterval(BigDecimal totalInterval) {
         this.totalInterval = totalInterval;
     }
 

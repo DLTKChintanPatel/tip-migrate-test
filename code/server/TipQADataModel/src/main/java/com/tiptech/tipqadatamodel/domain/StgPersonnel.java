@@ -1,4 +1,4 @@
-// LINT_TAG D891F7CD6F643C42E07B139799F04507EB1F90DF849CDBD6C5830441933C50F8
+// LINT_TAG 688FBB45F9E7524FB6A23B3105404293E9CDB36E2D062939FF0126599F867114
 package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -59,6 +59,7 @@ public class StgPersonnel extends StgMasterBase {
     private Clob securityGroupsClob;
     //non-db field
     private String securityGroups;
+    private String distinguishedName;
 
     public String getReceiveFmeEmail() {
         return receiveFmeEmail;
@@ -414,5 +415,13 @@ public class StgPersonnel extends StgMasterBase {
 
     public void setReceiveApqEmail(String receiveApqEmail) {
         this.receiveApqEmail = receiveApqEmail;
+    }
+
+    public String getDistinguishedName() {
+        return distinguishedName;
+    }
+
+    public void setDistinguishedName(String distinguishedName) {
+        this.distinguishedName = distinguishedName;
     }
 }

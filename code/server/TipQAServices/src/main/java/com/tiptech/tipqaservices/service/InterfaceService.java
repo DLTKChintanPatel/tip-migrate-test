@@ -1,4 +1,4 @@
-// LINT_TAG DBDF444E896084130DF5FD36CAC73E148AA95047BFA6C6A3E3D8A7D82DA4BDA2
+// LINT_TAG 7218C93225A069A64E1FD00F1E7C9680020ADBB58A27499ED405124100834E68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3256,6 +3256,13 @@ public class InterfaceService {
                 activeDirectoryAndDatabaseFieldMaps.add(this.getActiveDirDbColMapObject(column, null));
             }
         }
+        activeDirectoryAndDatabaseFieldMaps = activeDirectoryAndDatabaseFieldMaps.stream().map((activeDirectoryAndDatabaseFieldMap) -> {
+            if("AC_SUPERVISOR".equals(activeDirectoryAndDatabaseFieldMap.databaseField)
+                    || "TM_SUPERVISOR".equals(activeDirectoryAndDatabaseFieldMap.databaseField)) {
+                activeDirectoryAndDatabaseFieldMap.activeDirectoryField = "manager";
+            }
+            return activeDirectoryAndDatabaseFieldMap;
+        }).collect(Collectors.toList());;
         response.setActiveDirectoryAndDatabaseFieldMapList(activeDirectoryAndDatabaseFieldMaps);
         return response;
     }

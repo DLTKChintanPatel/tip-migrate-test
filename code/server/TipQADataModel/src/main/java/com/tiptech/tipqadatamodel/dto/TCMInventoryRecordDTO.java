@@ -1,4 +1,4 @@
-// LINT_TAG FC713F6522ECDBE6F92C8EACF215A28872A9DF1EACA028B7A628D54DDF5AADBD
+// LINT_TAG 4AEFFC6EA7B787FF6B7C98E74708BDC25D9116ACDB0E0ADE4D08C627718B97B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,9 +10,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -38,8 +38,8 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private long commentMtsn;
     private long revision;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private String receiverDisposition;
     private String certificateNumber;
@@ -65,8 +65,8 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private String msdsNumber;
     private long poReleaseNum;
     private long remainingRoomMinutes;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateReceiverCompleted;
     private String mslLevel;
     private long shelfLifeWarningDays;
@@ -74,8 +74,8 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private long roomLifeWarningMinutes;
     private Long attachmentGrp;
     private String workOrder;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateContainerOpened;
     private String containerOpened;
     private String project;
