@@ -48,7 +48,9 @@
 					<printWhenExpression><![CDATA[$F{text} != null && !$F{text}.isEmpty()]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="3"/>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{text}]]></textFieldExpression>
 			</textField>
 		</band>
