@@ -9,8 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -21,6 +19,9 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -171,6 +172,14 @@ public class GtToolFamilyDAO extends BaseDAO {
         if (StringUtils.isNotEmpty(rStatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
         }
+        List<GtToolFamily> response = queryList(GtToolFamily.class, conditions);
+        return response;
+    }
+
+    public List<GtToolFamily> getDuplicateGtToolFamily(String toolFamily, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "toolFamily", toolFamily));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         List<GtToolFamily> response = queryList(GtToolFamily.class, conditions);
         return response;
     }

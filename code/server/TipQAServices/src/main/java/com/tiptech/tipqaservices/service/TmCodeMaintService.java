@@ -7,58 +7,19 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
-import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
-import com.tiptech.tipqadatamodel.domain.TmJobCode;
-import com.tiptech.tipqadatamodel.domain.TmPersonnelClass;
-import com.tiptech.tipqadatamodel.domain.TmPersonnelType;
-import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
-import com.tiptech.tipqadatamodel.domain.TmSetup;
-import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
-import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
-import com.tiptech.tipqadatamodel.domain.TmTrainingType;
-import com.tiptech.tipqadatamodel.dto.JobTypeListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.JobTypeListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.JobTypeUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.JobTypeUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PersonnelClassListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PersonnelClassListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PersonnelClassUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PersonnelClassUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PersonnelTypeListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PersonnelTypeListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PersonnelTypeUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PersonnelTypeUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RoomSetupListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RoomSetupListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RoomSetupUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RoomSetupUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SkillClassificationListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SkillClassificationListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SkillClassificationUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SkillClassificationUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SurveyFollowUpListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SurveyFollowUpListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SurveyFollowUpUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SurveyFollowUpUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TmParametersListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TmParametersListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TrainingMethodListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TrainingMethodListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TrainingMethodUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TrainingMethodUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TrainingTypeListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TrainingTypeListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TrainingTypeUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TrainingTypeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.TmSetupUpdateRequestDTO;
-import java.io.IOException;
-import java.security.InvalidParameterException;
-//import com.tiptech.tipqadatamodel.util.DateUtils;
-import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.io.IOException;
+import java.security.InvalidParameterException;
+import java.util.List;
+
+//import com.tiptech.tipqadatamodel.util.DateUtils;
 
 /**
  *
@@ -109,17 +70,17 @@ public class TmCodeMaintService {
 
         return response;
     }
-    
+
     public PersonnelClassListResponseDTO getPersonnelClassList(PersonnelClassListRequestDTO request) throws Exception {
         PersonnelClassListResponseDTO response = new PersonnelClassListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setPersonnelClassList(tmCodeMaintDAO.getPersonnelClassList(request.getPersonnelClass(), request.getPersonnelClassDesc(), request.getrStatus(), businessUnits));
         return response;
     }
-    
+
     public PersonnelClassUpdateResponseDTO updateSavePersonnelClass(PersonnelClassUpdateRequestDTO request) throws Exception {
         PersonnelClassUpdateResponseDTO response = new PersonnelClassUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         TmPersonnelClass personnelClass = tmCodeMaintDAO.getPersonnelClass(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits);
         if (personnelClass != null && request.getIsNew() == true) {
             if ("I".equals(personnelClass.getRStatus())) {

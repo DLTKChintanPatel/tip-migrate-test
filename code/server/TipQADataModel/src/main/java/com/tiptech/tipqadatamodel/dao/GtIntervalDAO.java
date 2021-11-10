@@ -7,10 +7,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtInterval;
-
 import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -19,6 +17,8 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  *
@@ -84,12 +84,12 @@ public class GtIntervalDAO {
         GtInterval response = (GtInterval) cr.uniqueResult();
         return response;
     }
-    public GtInterval duplicateIntervalType(String intervalType, List<String> businessUnits) {
+    public List<GtInterval> duplicateIntervalType(String intervalType, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtInterval.class);
         cr.add(Restrictions.eq("intervalType", intervalType));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        GtInterval response = (GtInterval) cr.uniqueResult();
+        List<GtInterval> response = cr.list();
         return response;
     }
 
