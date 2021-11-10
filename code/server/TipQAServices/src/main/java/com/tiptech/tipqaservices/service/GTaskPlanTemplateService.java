@@ -1,4 +1,4 @@
-// LINT_TAG 2FA2C22673EC7D8E838B6209EC0480011E9AE74AD5442A38CB82374393E8691A
+// LINT_TAG DB307256768E3FA1E875C9B2BB794C4B3337EABDB91DCA2D089BA9C941B3CBE4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -106,7 +106,7 @@ public class GTaskPlanTemplateService {
                if (gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()!= null && gTaskPlanTemplateUpper.getGtaskPlanTemplateLower().size() > 0 ) {
                     List<GTaskPlanTemplateLower> gtaskPlanTemplateLoweList = new ArrayList<GTaskPlanTemplateLower>();
                     for (GTaskPlanTemplateLower gTaskPlanTemplateLower : gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()) {
-                        gTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMtsn(), new Long(0)));
+                        gTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMtsn(), 0L));
                         gtaskPlanTemplateLoweList.add(gTaskPlanTemplateLower);
                     }
                     gTaskPlanTemplateUpper.setGtaskPlanTemplateLower(gtaskPlanTemplateLoweList);
@@ -135,7 +135,7 @@ public class GTaskPlanTemplateService {
                         gTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMtsn(), gTaskPlanTemplateLowerExisted.getTaskPlanMtsn()));
                         }
                         if(gTaskPlanTemplateLower.getTemplateLLSN()==0){
-                            gTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMtsn(), new Long(0)));
+                            gTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMtsn(), 0L));
                         }
                         
                         gtaskPlanTemplateLoweList.add(gTaskPlanTemplateLower);
