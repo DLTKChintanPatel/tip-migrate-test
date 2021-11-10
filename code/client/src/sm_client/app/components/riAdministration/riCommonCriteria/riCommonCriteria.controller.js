@@ -1,4 +1,4 @@
-// LINT_TAG BA4EAC6B8EAA8B192E045B168AF7A7BDEE84C045952BA240D6C50ED9C52885AD
+// LINT_TAG 605078E696C2D1E4606C25F0081F4A30A2F501AF19A318CE73672C908F001CDF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -273,7 +273,7 @@ class RiCommonCriteriaController extends ComponentController {
                         self.warningMessage = self.vari[0][data.data.message];
                         angular.element("#riCommCriteriaParentWarningModal").modal("show");
                     } else {
-                        self.warningMessage = data.data.message;
+                        self.warningMessage = self.getVariMessage(data.data.message);
                         angular.element("#riCommCriteriaParentWarningModal").modal("show");
                     }
                 } else {
