@@ -1,4 +1,4 @@
-// LINT_TAG F331EE7362CA47681A352610CAC4EA5FA4B570DF9B267EA113123525FDE4C628
+// LINT_TAG 74875315CF9C483362984D623CFF00907CD84FF530E5F686DD128CFE90619B22
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -406,8 +406,8 @@ public class RiskManagementDAO extends BaseDAO {
             }
         }
 
-        if (StringUtils.isNotEmpty(req.getWhoModified())) {
-            if (req.getWhoModified().contains("%") || req.getWhoModified().contains("_")) {
+        if (StringUtils.isNotEmpty(req.getOwner())) {
+            if (req.getOwner().contains("%") || req.getOwner().contains("_")) {
                 sql.append("AND RSK_RECORD.OWNER LIKE :owner \n");
             } else {
                 sql.append("AND RSK_RECORD.OWNER = :owner \n");
@@ -524,9 +524,6 @@ public class RiskManagementDAO extends BaseDAO {
 
         String groupBy = req.getGroupBy();
         switch (groupBy) {
-//            case "rskType":
-//                sql.append("ORDER BY RSK_RECORD.RSK_TYPE, ");
-//                break;
             case "customer":
                 sql.append("ORDER BY RSK_RECORD.CUSTOMER_NUMBER, ");
                 break;
@@ -539,8 +536,14 @@ public class RiskManagementDAO extends BaseDAO {
             case "partNumber":
                 sql.append("ORDER BY RSK_RECORD.RSK_PN, ");
                 break;
-            case "supplierNumber":
-                sql.append("ORDER BY RSK_RECORD.RSK_SUPPLIER, ");
+            case "risk":
+                sql.append("ORDER BY RSK_TASK_PLAN.RISK, ");
+                break;
+            case "ptAreasOfImp":
+                sql.append("ORDER BY RSK_TASK_PLAN.PT_AREAS_OF_IMP, ");
+                break;
+            case "riskRatio":
+                sql.append("ORDER BY RSK_TASK_PLAN.RISK_RATIO, ");
                 break;
             default:
                 sql.append("ORDER BY RSK_RECORD.RSK_TYPE, ");
@@ -591,8 +594,8 @@ public class RiskManagementDAO extends BaseDAO {
             query.setParameter("modelNumber", req.getModelNumber());
         }
 
-        if (StringUtils.isNotEmpty(req.getWhoModified())) {
-            query.setParameter("owner", req.getWhoModified());
+        if (StringUtils.isNotEmpty(req.getOwner())) {
+            query.setParameter("owner", req.getOwner());
         }
 
         if (StringUtils.isNotEmpty(req.getCustomer())) {

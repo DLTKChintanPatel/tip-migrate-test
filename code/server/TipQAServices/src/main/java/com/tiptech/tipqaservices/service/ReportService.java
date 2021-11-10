@@ -1,4 +1,4 @@
-// LINT_TAG 48F3DB6A375C1E84215BB09266AF363470A3C759551FF497EFFEB09613B4C341
+// LINT_TAG 778301482C15DC40F106353946744A372490F226E1C80829D727C271C97483A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -880,7 +880,7 @@ public class ReportService {
             case "attachmentbarWithTextarea":
                 dataSegmentForReport.setFieldValue(memoService.getMemoText(new MemoRequestDTO(moduleName, "A", customElementData.getTextMtsn(), customElementData.getBusinessUnit()), customElementData.getBusinessUnit()).getText());
                 if (!isNull(customElementData.getAttachmentGrp()) && (customElementData.getAttachmentGrp() > 0)) {
-                    dataSegmentForReport.setAttachmentNames(getAttachmentFileNameList(customElementData.getAttachmentGrp(), customElementData.getBusinessUnit(), "A", "NC"));
+                    dataSegmentForReport.setAttachmentNames(getAttachmentFileNameList(customElementData.getAttachmentGrp(), customElementData.getBusinessUnit(), "A", moduleName));
                     dataSegmentForReport.setAttachmentType(true);
                     attachmentList.add(customElementData.getAttachmentGrp());
                 }

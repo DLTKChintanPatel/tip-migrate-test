@@ -1,4 +1,4 @@
-// LINT_TAG E2DB2FED339F7B2601CD322303F0D41CA43DDB68AAD36A8CFA892B36DE9EC281
+// LINT_TAG 13B56867AC30BD30B5A384BA26A79926F92FD8E6EF89AF829E3311551FF31F3C
 package com.tiptech.tipqadatamodel.util;
 import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.core.JsonParser;
