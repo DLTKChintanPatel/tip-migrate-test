@@ -3239,6 +3239,9 @@ public class CommonCodeMaintService {
     public GtStockRoomResponseListDTO getStockRoom(GtStockRoomRequestDTO req) {
         GtStockRoomResponseListDTO response = new GtStockRoomResponseListDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        if(req.isCurrentBUOnly()) {
+            businessUnits = Arrays.asList(req.getBusinessUnit());
+        }
         List<GtStockRoom> stockroom = gtStockRoomDAO.getStockRoom(businessUnits, req);
         List<GtStockRoomResponseDTO> stockroomList = new ArrayList<GtStockRoomResponseDTO>();
         for(GtStockRoom sr : stockroom) {
@@ -4239,6 +4242,9 @@ public class CommonCodeMaintService {
     public GtTypeResponseDTO getGtType(GtTypeRequestDTO req) {
         GtTypeResponseDTO response = new GtTypeResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        if(req.isCurrentBUOnly()) {
+            businessUnits = Arrays.asList(req.getBusinessUnit());
+        }
         List<GtType> gtType = gtTypeDAO.getGtType(businessUnits, req);
         List<GtType> gtTypeList = new ArrayList<GtType>();
 
