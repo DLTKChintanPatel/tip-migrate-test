@@ -1,4 +1,4 @@
-// LINT_TAG 7AF80567859C2D1D9D97FE83C154CED8320B2595B87A504EB475AE5E33DB63DE
+// LINT_TAG 8D1FDF55417BD5583A312EB5494DEB29472BF167CB89FD7A442D6A0F864076B1
 'use strict';
 import $log from 'hlog';
 
@@ -131,7 +131,7 @@ class optionsService {
                         .appendTo(cellElement)
                         .dxSelectBox({
                             "dataSource":        self.activeDirectoryAttributesList,
-                            "readOnly":          false,
+                            "readOnly":          cellInfo.data.DatabaseField == 'TM_SUPERVISOR' || cellInfo.data.DatabaseField == 'AC_SUPERVISOR',
                             "value":             cellInfo.data.ActiveDirectoryField,
                             "searchEnabled":     true,
                             "acceptCustomValue": true,
