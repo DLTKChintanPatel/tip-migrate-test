@@ -1,4 +1,4 @@
-// LINT_TAG 842D898B458383C2C2823F8058BF45784A0FDCBCAE9DE67291908494A20D0E28
+// LINT_TAG 7E56E76E536DD98D8F9E5B621282D767CDBCC6EEF8D03D118A3B9D83450AFA87
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -2548,8 +2548,15 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     }
 
     canAddOrRemoveTraceability() {
-        return (this.isSerialized() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length)
-            || (!this.isTraceable() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length);
+        return (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W"
+        && ((this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T')
+            ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true))
+        && !this.domain.isRecordInactive();
+    }
+
+    canAddOrRemoveSerial() {
+        return this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W"
+        && !this.domain.isRecordInactive();
     }
 
     // Change size based on Admin UI Pan open/close

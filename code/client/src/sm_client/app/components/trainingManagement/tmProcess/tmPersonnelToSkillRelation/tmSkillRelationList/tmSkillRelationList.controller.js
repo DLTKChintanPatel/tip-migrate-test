@@ -1,4 +1,4 @@
-// LINT_TAG BC00579E4465D49AB4D13D32D6B688D0A2D3599B614FC96E429F66121199D821
+// LINT_TAG C043C9E8C1963BDE719B0A23A1984C3B2596A4489341C12F5B410D8C1064E95C
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -547,6 +547,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
     loadSkillRelatedData() {
         this.loadTestGridData();
         this.commentAttachmentSetting.attachmentGrp = this.selectedSkillRowData ? this.selectedSkillRowData.attachmentGrp : 0;
+        this.commentAttachmentSetting.businessUnit = this.selectedSkillRowData ? this.selectedSkillRowData.businessUnit : this.userData.businessUnit;
         if (this.domain.selectedListRow && this.selectedSkillRowData) {
             if (this.selectedSkillRowData.commentText && this.selectedSkillRowData.isCommentTextRevised == 'T') {
                 // Do nothing
@@ -851,6 +852,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         this.commentsTextAudit = "";
         if (selectedRows && selectedRows[0]) {
             this.commentAttachmentAuditSetting.attachmentGrp = selectedRows[0].attachmentGrp;
+            this.commentAttachmentAuditSetting.businessUnit = selectedRows[0].businessUnit;
             if (selectedRows[0].skillRelMtsn > 0) {
                 let memoRequestDto = {
                     "moduleType":   "G",

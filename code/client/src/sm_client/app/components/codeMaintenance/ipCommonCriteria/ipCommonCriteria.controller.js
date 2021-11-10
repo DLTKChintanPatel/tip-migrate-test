@@ -1,4 +1,4 @@
-// LINT_TAG 616582916D4D21CAD6893F4E119657C6497A7B8090D392AAEAABC5B8E5228269
+// LINT_TAG E65D4084319B5835305DE51EBAE941DFE6DE7364F2381BA5CAFA9F9A6E07E6D2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -54,14 +54,17 @@ class IpCommonCriteriaController extends ComponentController {
         this.domain.modifiedCritRecord = null;
         this.domain.selectedListRow = record;
         this.domain.recordCreationInProcess = false;
-        this.domain.deleteDisable = this.domain.accessType != "E" || record.businessUnit != this.userData.businessUnit;
-        this.domain.createNewDisable = this.domain.accessType != "E";
-
+        this.setScreenDisables();
         this.updateButtons();
         this.updateHeaderInfo( record );
         this.updateTextRevision();
         this.checkCustomTolerance();
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+    }
+
+    setScreenDisables () {
+        this.domain.deleteDisable = this.domain.accessType != "E" || this.domain.selectedListRow.businessUnit != this.userData.businessUnit;
+        this.domain.createNewDisable = this.domain.accessType != "E";
     }
 
     updateTextRevision () {

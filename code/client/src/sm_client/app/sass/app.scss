@@ -5101,9 +5101,13 @@ a.title, a > span.title {
 }
 
 .char-dimension-pane-active {
-  height: 100%;
-  border-left: 2px solid black;
+  max-height: 900px;
+  border: 2px solid black;
+  border-right: 0px;
   background-color: #e1e5eC;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: 10px;
 }
 
 #approval-group-relation td {
@@ -5157,4 +5161,17 @@ a.title, a > span.title {
 
 .tipui-label {
   word-wrap: break-word;
+}
+
+.input-white-bk {
+  background: white !important;
+}
+
+.bordered-circle {
+  border:2px solid black;    
+  border-radius:50%;
+  -moz-border-radius:50%;
+  -webkit-border-radius:50%;
+  vertical-align:middle;
+  display:inline-block;
 }

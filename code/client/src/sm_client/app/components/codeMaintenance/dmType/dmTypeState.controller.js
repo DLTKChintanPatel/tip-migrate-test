@@ -1,4 +1,4 @@
-// LINT_TAG 8AAA89000267BA1561CCD94B43BD24E1469103ADE0EBA64EB3A191267FC7984A
+// LINT_TAG B8D4D5433C79599D9621FE2C928E908608F6B5A426F28BF77467A8F52750A309
 'use strict';
 import $log from 'hlog';
 import DMTypeController from './dmtype.controller';
@@ -21,18 +21,16 @@ class DMTypeStateController extends DMTypeController {
     }
 
     createLocalizationService(dataService, timeout) {
-        if (this.objectIsEmpty(this.domain.localizationService)) {
-            this.domain.localizationService = new LocalizationService(dataService, timeout, {
-                "labelEditEnabled":     this.isUiLabelEditEnabled(),
-                "exceptionOccurred":    (message) => this.showWarningMessage(message),
-                "selectingNewLanguage": () => {
-                    return this.isSelectingNewLanguageAllowed();
-                },
-                "onNewLangSelected": () => {
-                    this.scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
-                }
-            });
-        }
+        this.domain.localizationService = new LocalizationService(dataService, timeout, {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
+            }
+        });
         return this.domain.localizationService;
     }
 

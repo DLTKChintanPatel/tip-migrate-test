@@ -1,4 +1,4 @@
-// LINT_TAG 70D6F9EB5A88188A79C49EE9A0E446CA78EF6F76724BF2DDD0FCA4E17D6645B7
+// LINT_TAG 2532E11DFC1F4297047C3DDB5538CD09E7A76DB998DE066FD50AFB8773F95E33
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -437,7 +437,7 @@ class WorkInstructionController extends ComponentController {
         if (this.domain.workInstructions.queryType == 'workOrder') {
             openMassUpdateWorkOrder(this, this.domain.workInstructions.specificInstructionsHeader);
         } else if (this.domain.workInstructions.queryType == 'routing') {
-            openRouteCodeFindForm(this, true, true, 0);
+            openRouteCodeFindForm(this, true, false, 0);
             angular.element('#routeCodeQuery').modal('show');
         }
     }

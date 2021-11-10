@@ -1,4 +1,4 @@
-// LINT_TAG 7478500B372920A6BBBD6E585AD75A81940150F90BB5629FA67FC48631618432
+// LINT_TAG 7A61431CD83980DA332C11AF28B7F8F3765B7750766CBF0346277BD5C021766E
 'use strict';
 
 import RskTypeController from './rskType.controller';
@@ -20,18 +20,16 @@ class RskTypeStateController extends RskTypeController {
     }
 
     createLocalizationService(dataService, timeout) {
-        if (this.objectIsEmpty(this.domain.localizationService)) {
-            this.domain.localizationService = new LocalizationService(dataService, timeout, {
-                "labelEditEnabled":     this.isUiLabelEditEnabled(),
-                "exceptionOccurred":    (message) => this.showWarningMessage(message),
-                "selectingNewLanguage": () => {
-                    return this.isSelectingNewLanguageAllowed();
-                },
-                "onNewLangSelected": () => {
-                    this.scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
-                }
-            });
-        }
+        this.domain.localizationService = new LocalizationService(dataService, timeout, {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
+            }
+        });
         return this.domain.localizationService;
     }
 

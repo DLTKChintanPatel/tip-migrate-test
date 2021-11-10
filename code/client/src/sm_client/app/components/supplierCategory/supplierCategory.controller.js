@@ -1,4 +1,4 @@
-// LINT_TAG 97A2F09FADFF6F7D437AE11158E41CCCEF2742BAB246A7FDDECB0A6903D88684
+// LINT_TAG A57D7902E62934CD5E461C33E9A078A404067CBBB83E73BC9EDA1C056403C0B7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -42,14 +42,17 @@ class SupplierCategoryController extends ComponentController {
         if (!this.userData.menuAccessMap.SRfrmSrSetup468) {
             this.gridCanEdit = false;
             this.domain.isSrSetupReadOnly = true;
+            this.domain.isHeaderDisabled = true;
             this.warningMessage = this.vari[0].NOT_AUTH_ACCESS_SR_SETUP_WARNING_MESSAGE;
             this.$state.go('error', { "data": this.warningMessage });
         } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "E") {
             this.gridCanEdit = true;
-            this.domain.isSrSetupReadOnly = false;
+            this.domain.isSrSetupReadOnly = this.isSrSetupReadOnly();
+            this.domain.isHeaderDisabled = false;
         } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "V") {
             this.gridCanEdit = false;
             this.domain.isSrSetupReadOnly = true;
+            this.domain.isHeaderDisabled = true;
         }
         this.supplierCategoryService = supplierCategoryService;
         $scope.$on('UPDATE_LANG', function(event, arg) {
@@ -226,18 +229,16 @@ class SupplierCategoryController extends ComponentController {
     }
 
     createLocalizationService(dataService, timeout) {
-        if (this.objectIsEmpty(this.domain.localizationService)) {
-            this.domain.localizationService = new LocalizationService(dataService, timeout, {
-                "labelEditEnabled":     this.isUiLabelEditEnabled(),
-                "exceptionOccurred":    (message) => this.showWarningMessage(message),
-                "selectingNewLanguage": () => {
-                    return this.isSelectingNewLanguageAllowed();
-                },
-                "onNewLangSelected": () => {
-                    this.$scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
-                }
-            });
-        }
+        this.domain.localizationService = new LocalizationService(dataService, timeout, {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.$scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
+            }
+        });
         return this.domain.localizationService;
     }
 
@@ -498,7 +499,7 @@ class SupplierCategoryController extends ComponentController {
         this.isCategoryUpdating = false;
         let params = {
             "loginId":          this.userData.loginId,
-            "businessUnit":     this.userData.businessUnit,
+            "businessUnit":     categoryInfo.businessUnit,
             "supplierCategory": categoryInfo.srCategory
         };
 
@@ -644,6 +645,28 @@ class SupplierCategoryController extends ComponentController {
 
         this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
         this.qualitativeTotal(this.qicWeightsData);
+
+        if (!this.userData.menuAccessMap.SRfrmSrSetup468) {
+            this.gridCanEdit = false;
+            this.domain.isSrSetupReadOnly = true;
+            this.domain.isHeaderDisabled = true;
+            this.warningMessage = this.vari[0].NOT_AUTH_ACCESS_SR_SETUP_WARNING_MESSAGE;
+            this.$state.go('error', { "data": this.warningMessage });
+        } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "E") {
+            if (this.srCategorySpecificData.supplierCategory.businessUnit == this.userData.businessUnit) {
+                this.gridCanEdit = true;
+                this.domain.isSrSetupReadOnly = false;
+                this.domain.isHeaderDisabled = false;
+            } else {
+                this.gridCanEdit = false;
+                this.domain.isSrSetupReadOnly = true;
+                this.domain.isHeaderDisabled = false;
+            }
+        } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "V") {
+            this.gridCanEdit = false;
+            this.domain.isSrSetupReadOnly = true;
+            this.domain.isHeaderDisabled = true;
+        }
     }
 
     updateCategoryList() {
@@ -1120,6 +1143,7 @@ class SupplierCategoryController extends ComponentController {
     }
 
     addNewSrCategory() {
+        this.domain.isSrSetupReadOnly = false;
         this.domain.isCategoryCreating = true;
         this.domain.dataModified();
         this.domain.currentSelectedCategoryRecord = null;
@@ -1984,6 +2008,12 @@ class SupplierCategoryController extends ComponentController {
 
     showWarningMessage(msg) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    isSrSetupReadOnly() {
+        return this.domain.srCategorySpecificData &&
+        this.domain.srCategorySpecificData.supplierCategory &&
+        this.domain.srCategorySpecificData.supplierCategory.businessUnit != this.userData.businessUnit;
     }
 }
 

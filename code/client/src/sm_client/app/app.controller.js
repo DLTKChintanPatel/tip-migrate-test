@@ -1,4 +1,4 @@
-// LINT_TAG 88C4F05A0545832D81226FD2CFB823722570A4093BE6E1399A717E182E366A51
+// LINT_TAG F04B1D211D144F8A5ADC9D29F2DE100F05AFAFE1905D0CB2EE8059C91AC0E714
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2525,9 +2525,22 @@ class AppController extends ComponentController {
                             }
                         ]
                     },
-                    /*{
-                        "menuName": lang.REPORTS
-                    },*/
+                    {
+                        "menuName": lang.REPORTS,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('SNfrmMTBFReporting1147') && this.userData.licenseInfo.fleetManagement,
+                                        "name":       lang.MTBF_REPORTING,
+                                        "url":        "app.snreports.mtbfreporting",
+                                        "parentName": "app.snreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmMTBFReporting1147 ? this.userData.menuAccessMap.SNfrmMTBFReporting1147.accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
                     {
                         "menuName": lang.ADMINISTRATION,
                         "ul":       [
@@ -2592,7 +2605,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnSetup482 ? this.userData.menuAccessMap.SNfrmSnSetup482.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnDeviceHistRptSetup482'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnDeviceHistRptSetup482') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.SN_PROCESS_REPORT_TYPE,
                                         "url":        "app.snprocreporttype.snprocreporttypelist",
                                         "parentName": "app.snprocreporttype",
@@ -4308,6 +4321,15 @@ class AppController extends ComponentController {
                                 "moduleAccess": 'GTfrmViewToolGTTransactions233'
                             },
                             {
+                                "isVisible":    this.userCanViewPageForGt('GTfrmConsumableTransaction231') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                "name":         lang.CONSUMABLE_TRANSACTION,
+                                "url":          "app.consumabletransaction.outtransaction",
+                                "parentName":   "app.consumabletransaction",
+                                "accessType":   this.userData && this.userData.menuAccessMap.GTfrmConsumableTransaction231 ? this.userData.menuAccessMap.GTfrmConsumableTransaction231.accessType : "N",
+                                "moduleName":   "GT",
+                                "moduleAccess": 'GTfrmConsumableTransaction231'
+                            },
+                            {
                                 "isVisible":    this.userCanViewPageForGt('GTfrmGageRRAnalysis231'),
                                 "name":         lang.GAGE_R_R_ANALYSIS,
                                 "url":          "app.gagerr.gagerrquery",
@@ -4484,6 +4506,20 @@ class AppController extends ComponentController {
                                 "moduleAccess": 'GTfrmReprintRpt245'
                             }
                         ]
+                    },
+                    {
+                        "name": lang.CONSUMABLE_INVENTORY,
+                        "li":   [
+                            {
+                                "isVisible":    this.userCanViewPageForGt('GTfrmReorderPoint1156'),
+                                "name":         lang.REORDER_POINT,
+                                "url":          "app.codemaintenance.reorderpoint",
+                                "parentName":   "app.codemaintenance.reorderpoint",
+                                "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmReorderPoint1156 ? this.userData.gtData.gtAccessMap.GTfrmReorderPoint1156.accessType : "N",
+                                "moduleName":   "GT",
+                                "moduleAccess": 'GTfrmReorderPoint1156'
+                            }
+                        ]
                     }
                 ]
             });
@@ -4590,6 +4626,42 @@ class AppController extends ComponentController {
                 ]
             });
         }
+
+        if (this.userData.gtData) {
+            gtAdmin.push({
+                "name": lang.CONSUMABLE_INVENTORY,
+                "li":   [
+                    {
+                        "isVisible":    this.userCanViewPageForGt('GTfrmConsumableItem1150'),
+                        "name":         lang.CONSUMABLE_ITEM,
+                        "url":          "app.consumableitem.consumableitemquery",
+                        "parentName":   "app.consumableitem",
+                        "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmConsumableItem1150 ? this.userData.gtData.gtAccessMap.GTfrmConsumableItem1150.accessType : "N",
+                        "moduleName":   "GT",
+                        "moduleAccess": 'GTfrmConsumableItem1150'
+                    },
+                    {
+                        "isVisible":    this.userCanViewPageForGt('GTfrmConsumableInventory1150'),
+                        "name":         lang.CONSUMABLE_INVENTORY,
+                        "url":          "app.consumableinventory.consumableinventoryquery",
+                        "parentName":   "app.consumableinventory",
+                        "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmConsumableInventory1150 ? this.userData.gtData.gtAccessMap.GTfrmConsumableInventory1150.accessType : "N",
+                        "moduleName":   "GT",
+                        "moduleAccess": 'GTfrmConsumableInventory1150'
+                    },
+                    {
+                        "isVisible":    this.userCanViewPageForGt('GTfrmViewConsumableTransactions1150'),
+                        "name":         lang.VIEW_CONSUMABLE_TRANSACTIONS,
+                        "url":          "app.viewconsumabletransactions.viewconsumabletransactionsquery",
+                        "parentName":   "app.viewconsumabletransactions",
+                        "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmViewConsumableTransactions1150 ? this.userData.gtData.gtAccessMap.GTfrmViewConsumableTransactions1150.accessType : "N",
+                        "moduleName":   "GT",
+                        "moduleAccess": 'GTfrmViewConsumableTransactions1150'
+                    }
+                ]
+            });
+        }
+
         menuItemArr.push({
             "menuName": lang.ADMINISTRATION,
             "ul":       gtAdmin
@@ -4638,7 +4710,7 @@ class AppController extends ComponentController {
                             },
                             {
                                 "isVisible":    this.userCanViewPageForGt('GTfrmGtStatusCodes262'),
-                                "name":         lang.ASSET_STATUS,
+                                "name":         lang.TOOLCONSUMABLE_STATUS,
                                 "url":          "app.codemaintenance.assetstatus.assetstatusquery",
                                 "parentName":   "app.codemaintenance.assetstatus",
                                 "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtStatusCodes262 ? this.userData.gtData.gtAccessMap.GTfrmGtStatusCodes262.accessType : "N",

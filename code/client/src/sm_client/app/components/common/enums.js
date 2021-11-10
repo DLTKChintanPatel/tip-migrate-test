@@ -1,4 +1,4 @@
-// LINT_TAG 20D58FD27B2B729F9164002B90A7731225269D9D3EC5DE42B05E00C6F928A9F2
+// LINT_TAG 537F075B6E10A76F3641F737882B4F64575D3A1BB275B53AFF1652CF0AF1B6CD
 'use strict';
 
 class Enums {
@@ -1942,15 +1942,19 @@ class Enums {
         this.DEFUALT_FROM_EMAIL = "donotreply@tipqa.com";
 
         this.CONDITIONAL_FORMAT_OPERATION_GROUPS = {
-            "text":    'text',
-            "tcmDate": 'tcmDate',
-            "numeric": 'numeric'
+            "text":          'text',
+            "tcmDate":       'tcmDate',
+            "numeric":       'numeric',
+            "fmSegmentType": 'fmSegmentType',
+            "eventType":     'eventType',
+            "controlType":   'controlType'
         };
 
         this.CONDITIONAL_FORMAT_MODULE_NAMES = {
             "TCM_INVENTORY_MASTER": "TCM_INVENTORY_MASTER",
             "TCM_VIEW_TRANSACTION": "TCM_VIEW_TRANSACTION",
-            "TCM_VIEW_ALLOCATION":  "TCM_VIEW_ALLOCATION"
+            "TCM_VIEW_ALLOCATION":  "TCM_VIEW_ALLOCATION",
+            "FLEET_MANAGEMENT":     "FM"
         };
 
         this.CONDITIONAL_FORMAT = {
@@ -1999,6 +2003,56 @@ class Enums {
                     "operation":   'tcmDate',
                     "columnValue": 'coolerExpirationDate'
                 }
+            },
+            "FLEET_MANAGEMENT": {
+                // "controlType": {
+                //     "operation":   'controlType',
+                //     "columnValue": 'controlType'
+                // },
+                // "eventType": {
+                //     "operation":   'eventType',
+                //     "columnValue": 'eventType'
+                // },
+                "segmentName": {
+                    "operation":   'text',
+                    "columnValue": 'segmentName'
+                },
+                "segmentType": {
+                    "operation":   'fmSegmentType',
+                    "columnValue": 'segmentType'
+                },
+                "intervalHours": {
+                    "operation":   'numeric',
+                    "columnValue": 'intervalHours'
+                },
+                "intervalHoursWarn": {
+                    "operation":   'numeric',
+                    "columnValue": 'intervalHoursWarn'
+                },
+                "intervalHoursLifeLimit": {
+                    "operation":   'numeric',
+                    "columnValue": 'intervalHoursLifeLimit'
+                },
+                "intervalHoursLifeLimitWarn": {
+                    "operation":   'numeric',
+                    "columnValue": 'intervalHoursLifeLimitWarn'
+                },
+                "intervalUse": {
+                    "operation":   'numeric',
+                    "columnValue": 'intervalUse'
+                },
+                "intervalUseWarn": {
+                    "operation":   'numeric',
+                    "columnValue": 'intervalUseWarn'
+                },
+                "intervalUseLifeLimit": {
+                    "operation":   'numeric',
+                    "columnValue": 'intervalUseLifeLimit'
+                },
+                "intervalUseLifeLimitWarn": {
+                    "operation":   'numeric',
+                    "columnValue": 'intervalUseLifeLimitWarn'
+                }
             }
         };
 
@@ -2045,6 +2099,26 @@ class Enums {
         //find form use cases
         this.FIND_FORM_USE_CASES = {};
         this.FIND_FORM_USE_CASES.CM_TYPE_SELECT = "cmTypeSelect";
+
+        // Consumable Item Grid
+        this.CONSUMABLE_ITEM_LIST_GRID_CONTAINER = "consumableItemListGridContainer";
+        this.CONSUMABLE_ITEM_LIST_GENERIC_NAME = "consumableItemListGenericName";
+
+        // Consumable Inventory Grid
+        this.CONSUMABLE_INV_LIST_GRID_CONTAINER = "consumableItemListGridContainer";
+        this.CONSUMABLE_INV_LIST_GENERIC_NAME = "consumableItemListGenericName";
+
+        // View Consumable Transactions Grid
+        this.VIEW_CONSUMABLE_TRANSACTIONS_GRID_CONTAINER = "viewConsumableTransactionsListGridContainer";
+        this.VIEW_CONSUMABLE_TRANSACTIONS_GENERIC_NAME = "viewConsumableTransactionsListGenericName";
+
+        // Consumable Transaction Out Grid
+        this.CONSUMABLE_TRANSACTION_OUT_GRID_CONTAINER = "consumableTransactionOutListGridContainer";
+        this.CONSUMABLE_TRANSACTION_OUT_GENERIC_NAME = "consumableTransactionOutListGenericName";
+
+        // Consumable Transaction In Grid
+        this.CONSUMABLE_TRANSACTION_IN_GRID_CONTAINER = "consumableTransactionInListGridContainer";
+        this.CONSUMABLE_TRANSACTION_IN_GENERIC_NAME = "consumableTransactionInListGenericName";
     }
 }
 

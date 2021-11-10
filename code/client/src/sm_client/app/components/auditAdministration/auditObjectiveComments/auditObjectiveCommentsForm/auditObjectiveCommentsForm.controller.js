@@ -1,4 +1,4 @@
-// LINT_TAG 7D40AAFC2CA268E1EC19CE0E19C184FC0E6F75D4ADFAB3A0495325F0185FDF4F
+// LINT_TAG CE68096701F8B86D1BD04567302FA714A775134D46B968BC725F9F73719957A8
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -69,7 +69,7 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
             params.moduleType = "AM";
             params.rStatus = this.domain.currentAOCRecord.rStatus;
             params.mtsn = this.domain.currentAOCRecord.objCommentMtsn;
-            params.businessUnit = this.userData.businessUnit;
+            params.businessUnit = this.domain.currentAOCRecord.businessUnit;
 
             let self = this;
             this.auditObjectiveCommentsFormService.getMemoText(params).then(data => {

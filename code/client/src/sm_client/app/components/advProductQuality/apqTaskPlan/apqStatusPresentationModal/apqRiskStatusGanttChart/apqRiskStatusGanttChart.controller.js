@@ -1,4 +1,4 @@
-// LINT_TAG B5D292385DCE3CB11752FA7D2C8D3F9C910BE534E470D90977AF627D97A54D8
+// LINT_TAG B3B6BF2C062F528C5A737238E02B80CAF0C8FA005E6CA839F0F5DF2694243BB9
 'use strict';
 import $log from 'hlog';
 
@@ -141,8 +141,9 @@ class ApqRiskStatusGanttChartController {
         let startTime = undefined;
         if (apqTask && apqTask.isHeader == "T") {
             startTime = lodash.min(childTaskList.map(childTask => this.getStartTimeForChildTask(childTask)));
-        } else {
-            startTime = this.getStartTimeForChildTask(apqTask);
+        }
+        if (apqTask) {
+            startTime = lodash.min([ this.getStartTimeForChildTask(apqTask), startTime ]);
         }
         return startTime;
     }
@@ -155,8 +156,9 @@ class ApqRiskStatusGanttChartController {
         let endTime = undefined;
         if (apqTask && apqTask.isHeader == "T") {
             endTime = lodash.max(childTaskList.map(childTask => this.getEndTimeForChildTask(childTask)));
-        } else {
-            endTime = this.getEndTimeForChildTask(apqTask);
+        }
+        if (apqTask) {
+            endTime = lodash.max([ this.getEndTimeForChildTask(apqTask), endTime ]);
         }
         return endTime;
     }

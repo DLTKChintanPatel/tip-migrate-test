@@ -1,4 +1,4 @@
-// LINT_TAG 3DCEF32557510CB0BE3BC196E5972CE651467F37B85F389195FDE39C459EBB40
+// LINT_TAG FFEF9394933613E8FCF08FEB3EFD254A881D76AD32EB92F5E173B25463149B8D
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -242,49 +242,6 @@ class RskTaskPlanController extends RiskManagementController {
             e.component.selectRowsByIndexes(e.rowIndex);
         };
 
-        gridConfig.onRowUpdating = ( e ) =>{
-            // $log.info( 'onRowUpdating', e );
-            self.isModified = true;
-            self.isTaskPlanGridCellUpdating = true;
-            e.cancel = self.$q((resolve, reject) => {
-                if ((e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo))
-                    || (e.newData.owner && (e.oldData.owner != e.newData.owner))) {
-                    let field = (e.newData.assignTo && e.oldData.assignTo != e.newData.assignTo) ? "assignTo" : "owner";
-                    let params = {
-                        "loginId":      e.newData[field],
-                        "businessUnit": self.userData.businessUnit
-                    };
-
-                    self.rskTaskPlanService.validateAssignToData( params ).then( data =>{
-                        if ( data.message ) {
-                            if ( data.message.includes( "INVALID" ) ) {
-                                e.component.cancelEditData();
-                                let msgKey = field == "assignTo" ?
-                                    "ENTER_VALID_LOGINID_OR_APPROVAL_GROUP" :
-                                    "THE_LOGIN_ID_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID";
-                                self.showMessageBox(msgKey, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    self.focusCellByTaskPlan(field, e.key);
-                                    reject(self.getVariMessage(msgKey));
-                                });
-                            } else {
-                                self.showMessageBox(data.message, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    reject(self.getVariMessage(data.message));
-                                });
-                            }
-                        } else {
-                            e.key.assignTo = e.newData.assignTo;
-                            self.isModified = true;
-                            resolve();
-                        }
-                    } );
-                } else {
-                    resolve();
-                }
-            });
-        };
-        // gridConfig.onRowUpdated(e => {
-        //     this.saveTaskPlans();
-        // });
         gridConfig.customizeColumns = (columns) => {
             // Do nothing on purpose; this is to override the default grid behavior which breaks bands.
         };
@@ -294,6 +251,40 @@ class RskTaskPlanController extends RiskManagementController {
         };
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
+    }
+
+    validateAndSetLoginIdData(loginId, rowIndex, cellElement, field, self) {
+        let params = {
+            "loginId":      loginId,
+            "businessUnit": self.userData.businessUnit
+        };
+
+        self.rskTaskPlanService.validateAssignToData( params ).then( data =>{
+            if ( data.message ) {
+                if ( data.message.includes( "INVALID" ) ) {
+                    let msgKey = field == "assignTo" ?
+                        "ENTER_VALID_LOGINID_OR_APPROVAL_GROUP" :
+                        "THE_LOGIN_ID_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID";
+                    self.showMessageBox(msgKey, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        self.focusCellByTaskPlan(field, null, rowIndex, cellElement);
+                    });
+                } else {
+                    self.showMessageBox(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            } else {
+                self.setOwnerOrAssignToData(loginId, field, rowIndex, self);
+            }
+        } );
+    }
+
+    setOwnerOrAssignToData(loginId, field, rowIndex, self) {
+        let datagrid = getGridInstance(this.rskTaskPlanGridContainer);
+        let key = datagrid.getKeyByRowIndex(rowIndex);
+        let index = this.rskTaskPlanGridData.findIndex(row => row.rskTaskPlanPk === key.rskTaskPlanPk);
+        if (index > -1) {
+            self.rskTaskPlanGridData[index][field] = loginId;
+            self.isModified = true;
+        }
     }
 
     drillDownInfoForAssignTo(index, dataField) {
@@ -612,11 +603,16 @@ class RskTaskPlanController extends RiskManagementController {
         });
     }
 
-    focusCellByTaskPlan(field, taskPlan) {
+    focusCellByTaskPlan(field, taskPlan, rowIndex, cellElement) {
         let dataGrid = getGridInstance(this.rskTaskPlanGridContainer);
-        let rowIndex = dataGrid.getRowIndexByKey(taskPlan);
+        if (!rowIndex) {
+            rowIndex = dataGrid.getRowIndexByKey(taskPlan);
+        }
+        if (!cellElement) {
+            cellElement = dataGrid.getCellElement(rowIndex, field);
+        }
         if (rowIndex >= 0) {
-            dataGrid.focus(dataGrid.getCellElement(rowIndex, field));
+            dataGrid.focus(cellElement);
             dataGrid.editCell(rowIndex, field);
             dataGrid.selectRowsByIndexes(rowIndex);
         }
@@ -771,6 +767,14 @@ class RskTaskPlanController extends RiskManagementController {
             },
             {
                 "fieldName": "likelihood",
+                "msgKey":    "ENTER_LIKELIHOOD_VALUE"
+            },
+            {
+                "fieldName": "reEvalSeverity",
+                "msgKey":    "ENTER_SEVERITY_VALUE"
+            },
+            {
+                "fieldName": "reEvalLikelihood",
                 "msgKey":    "ENTER_LIKELIHOOD_VALUE"
             }
         ];

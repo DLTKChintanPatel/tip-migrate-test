@@ -1,4 +1,4 @@
-// LINT_TAG ABF013358B3976DE216AB46C1A5F5A57495B9AB09703DD97647D31D406F17875
+// LINT_TAG A156CF20928673047C7090CFFBBDDD2737A0CE38A20D85F39BB0C0BFA136D8F
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller';
@@ -99,19 +99,21 @@ class TaskCodeFormViewController extends TaskCodeController {
         this.memoTextEdited = false;
         this.memoText = "";
         this.taskCodeAttachSettings.attachmentGrp = 0;
+        this.taskCodeAttachSettings.businessUnit = this.userData.businessUnit;
         this.domain.currentSelectedRecord = this.record;
     }
 
     recordChange() {
         this.record = angular.copy(this.domain.currentSelectedRecord);
         this.taskCodeAttachSettings.attachmentGrp = this.record.attachGrpTaskPlan;
+        this.taskCodeAttachSettings.businessUnit = this.record.businessUnit;
         this.memoTextEdited = false;
         if (this.record.taskPlanMtsn && this.record.taskPlanMtsn > 0) {
             let params = {
                 "rStatus":      "A",
                 "mtsn":         this.record.taskPlanMtsn,
                 "moduleType":   "NC",
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.record.businessUnit
             };
             this.dataService.getMemo( params )
                 .then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 7DD298857A6BB9C7FD0FBB5617BFCD03EF9A2F6831A040E0159BDCA521B8EE5
+// LINT_TAG C29F4CF6649313F111BB093CB5901730A25A1A7F3CF2B1D6697E0969B7CFBA37
 'use strict';
 
 class LetterDistributionListService {
@@ -139,7 +139,12 @@ class LetterDistributionListService {
                 "dataField": 'dateRevised',
                 "format":    'MM/dd/yyyy HH:mm:ss',
                 "caption":   lang.DATE_REVISED
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
         ];
         return columns;
     }

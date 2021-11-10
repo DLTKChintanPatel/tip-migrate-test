@@ -81,9 +81,16 @@
                 <div class="col-md-4 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_STARTED_FROM}}" >{{vm.vari[0].DATE_STARTED_FROM}}</label>
                 </div>
-                <div class="col-md-6 col-sm-6 ">
-                    <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateStartedFrom"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_STARTED_FROM, 'Date_Started', 'b7bad2a5693a78f802cffe589e8a8fa65210b9d25e565cda1d86f42ca80a14df:7')">
+                <div class="col-md-6 col-sm-6">
+                    <tip-date-field
+                        type="date"
+                        max='2999-12-31'
+                        min='1753-01-01'
+                        ng-model="vm.domain.queryObject.dateStartedFrom"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_STARTED_FROM, 'Date_Started', 'b7bad2a5693a78f802cffe589e8a8fa65210b9d25e565cda1d86f42ca80a14df:7')"
+                        class-name="form-control"
+                        show-message-in-modal="true">
+                    </tip-date-field>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -91,8 +98,15 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_STARTED_TO}}">{{vm.vari[0].DATE_STARTED_TO}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateStartedTo"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_STARTED_TO, 'Date_Started', 'b7bad2a5693a78f802cffe589e8a8fa65210b9d25e565cda1d86f42ca80a14df:8')">
+                    <tip-date-field
+                        type="date"
+                        max='2999-12-31'
+                        min='1753-01-01'
+                        ng-model="vm.domain.queryObject.dateStartedTo"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_STARTED_TO, 'Date_Started', 'b7bad2a5693a78f802cffe589e8a8fa65210b9d25e565cda1d86f42ca80a14df:8')"
+                        class-name="form-control"
+                        show-message-in-modal="true">
+                    </tip-date-field>
                 </div>
             </div>
             <div class="row margin-btn-rows">

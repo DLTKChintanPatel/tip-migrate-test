@@ -1,4 +1,4 @@
-// LINT_TAG 848BDFDA078E34461F3B920E739E7E275D3195353B2A5AAB6C889E335B8C4ECF
+// LINT_TAG F99C82CD046A9DB3C52A66C7D55FB4171BADB2E7402FB4FF5270643D35241F56
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -81,6 +81,7 @@ class dmTypeCommentsController extends dmTypeController {
 
     loadCommentData (dmType) {
         this.commentAttachmentSetting.attachmentGrp = dmType.attachmentGrp;
+        this.commentAttachmentSetting.businessUnit = dmType.businessUnit;
         if (dmType && dmType.commentsMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "DM",

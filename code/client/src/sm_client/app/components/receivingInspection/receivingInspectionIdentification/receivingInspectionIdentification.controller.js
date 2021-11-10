@@ -1,4 +1,4 @@
-// LINT_TAG 860985ED97DB2915D5B7DCF91E5B17650AE365E8CBE0D769ABBD59C0A9EC08D1
+// LINT_TAG 279555DDEEE80434AE497470E484C3DA14C09FBDA385CD4167694A7DDB891F19
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -114,7 +114,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.domain.modifiedRiIdentRec.transactList = res.transactList;
             });
         });
-        $scope.$on(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST, () => {
+        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
 
@@ -2220,8 +2220,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     canAddOrRemoveSerial() {
-        return !this.domain.lockedByOther && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W" &&
-                !(this.domain.modifiedRiIdentRec.riRecord.inspStatus == 'C' && this.domain.riPwAdmin.editClosedSerial == 'F');
+        return !this.domain.lockedByOther && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W";
     }
 
     // Change size based on Admin UI Pan open/close

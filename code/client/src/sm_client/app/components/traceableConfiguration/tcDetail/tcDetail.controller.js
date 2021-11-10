@@ -1,4 +1,4 @@
-// LINT_TAG 94F004C99A64A7C1CC68177115E37B4CAE73D265B57790EDDC9D6F29C68AB948
+// LINT_TAG B425A1264F8E8116D014B5EED8696A13D63679003973E65C2C988ED1ABB05A61
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -5223,7 +5223,7 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             }
         }
-        if (this.snUpperLevel) {
+        if (this.snUpperLevel && this.snUpperLevel.ulsn) {
             let params = {
                 "upperLevelElementIdList": upperLevelElementIdList,
                 "lowerLevelElementIdList": lowerLevelElementIdList,
@@ -5621,7 +5621,7 @@ class TcDetailController extends TraceableConfigurationController {
     /** Save custom element data in DB **/
     saveCustomElementsData() {
         let dataToSave = this.createCustomElementDataDtoForUpperLevel();
-        if (this.snUpperLevel) {
+        if (this.snUpperLevel && this.snUpperLevel.ulsn) {
             let params = {
                 "customElementsData": dataToSave,
                 "loginId":            this.userData.loginId,

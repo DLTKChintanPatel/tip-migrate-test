@@ -1,4 +1,4 @@
-// LINT_TAG AFDD7B86EDB312933F011D279B0791E8821A4ABD6150EBCB69FE33E1274776AA
+// LINT_TAG 7ACB40047C57761611A264A917D7C2BD1C89DC48ABA2AB62332AD68F26649F3D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -82,6 +82,12 @@ class PartNumberFindFormController {
         } else {
             this.disableIntervalControlledItem = false;
         }
+        if (params && params.forceAvailableForMtbf != null && params.forceAvailableForMtbf != undefined) {
+            this.findForm.availableForMtbf = params.forceAvailableForMtbf;
+            this.disableAvailableForMtbf = true;
+        } else {
+            this.disableAvailableForMtbf = false;
+        }
     }
 
     isNullOrEmpty ( field ) {
@@ -94,6 +100,9 @@ class PartNumberFindFormController {
     findPartNumbers () {
         angular.element( '#fpnumResult' ).trigger( 'click' );
         this.partNumberQueryListGridData = [];
+        if ( this.findForm.partNumber ) {
+            this.dataService.addMRUEntry( "partNumberMRU", this.findForm.partNumber );
+        }
         let params = {
             "partNumber":             this.findForm.partNumber ? ( this.findForm.partNumber ).toUpperCase() : this.findForm.partNumber,
             "partGroup":              this.findForm.partGroup ? ( this.findForm.partGroup ).toUpperCase() : this.findForm.partGroup,
@@ -108,6 +117,7 @@ class PartNumberFindFormController {
             "riPlanningRequired":     this.findForm.riPlanningRequired == true ? 'T' : ( this.findForm.riPlanningRequired == false ? 'F' : this.findForm.riPlanningRequired ),
             "traceBySerialNumber":    this.findForm.intervalControlledItem == true ? 'T' : (this.findForm.intervalControlledItem == false ? 'F' : this.findForm.intervalControlledItem),
             "intervalControlledItem": this.findForm.intervalControlledItem == true ? 'T' : (this.findForm.intervalControlledItem == false ? 'F' : this.findForm.intervalControlledItem),
+            "availableForMtbf":       this.findForm.availableForMtbf == true ? 'T' : (this.findForm.availableForMtbf == false ? 'F' : this.findForm.availableForMtbf),
             "itemType":               this.findForm.itemType,
             "businessUnit":           this.userData.businessUnit
         };
