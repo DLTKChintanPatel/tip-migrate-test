@@ -1,4 +1,4 @@
-// LINT_TAG B2C0DC146D0ADC9EB199B10065F865F103C3CC2F459E7717B3D8C9423EE13993
+// LINT_TAG 2D4249FDA01489C1DD7C6B606A521BA2C2131C5BA1D3B7D207356D8BDEF977BF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -271,10 +271,10 @@ public class SnEventDAO extends BaseDAO{
         sql.append("R.WHO_MODIFIED, \n");
         sql.append("R.DATE_MODIFIED, \n");
         sql.append("IM.PART_DESC, \n");
-        sql.append("(SELECT CASE WHEN IH.CONTROL_TYPE = 'Hours' THEN 'T' ELSE 'F' END) AS CONTROL_TYPE_HOURS, \n");
-        sql.append("(SELECT CASE WHEN IU.CONTROL_TYPE = 'Use' THEN 'T' ELSE 'F' END) AS CONTROL_TYPE_USE, \n");
-        sql.append("(SELECT CASE WHEN IH.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END) AS LIFE_LIMIT_HOURS, \n");
-        sql.append("(SELECT CASE WHEN IU.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END) AS LIFE_LIMIT_USE, \n");
+        sql.append("(CASE WHEN IH.CONTROL_TYPE = 'Hours' THEN 'T' ELSE 'F' END) AS CONTROL_TYPE_HOURS, \n");
+        sql.append("(CASE WHEN IU.CONTROL_TYPE = 'Use' THEN 'T' ELSE 'F' END) AS CONTROL_TYPE_USE, \n");
+        sql.append("(CASE WHEN IH.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END) AS LIFE_LIMIT_HOURS, \n");
+        sql.append("(CASE WHEN IU.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END) AS LIFE_LIMIT_USE, \n");
         sql.append("R.REVISION \n");
 
         sql.append("FROM SN_EVENT_PART_NUMBER_REL R \n");

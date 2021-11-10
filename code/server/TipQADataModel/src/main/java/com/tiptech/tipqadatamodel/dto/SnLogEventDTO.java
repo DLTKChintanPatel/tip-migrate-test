@@ -1,9 +1,10 @@
-// LINT_TAG 85748F2CE86ECC50C1973C4D099CF2A3A121F47D3FFE9784DFD10CFA52A45B69
+// LINT_TAG DEE48CE53CED37ADE83A3C7A599BE1B11D9D8E736CDAD84995E4DBEB3A37A20C
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -23,7 +24,7 @@ public class SnLogEventDTO extends BaseDTO {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date eventDate;
-    private Long intervalItemHours;
+    private BigDecimal intervalItemHours;
     private String incrIntervalItemUse;
     private Long commentsMtsn;
     private long attachmentGrp;
@@ -61,34 +62,35 @@ public class SnLogEventDTO extends BaseDTO {
     public SnLogEventDTO(Object[] data) {
         int index = 0;
         setSnLogEventPk(((Number) data[index++]).longValue());
-        setUuid((String) data[index++]);
-        setPartNumber((String) data[index++]);
-        setSerialNumber((String) data[index++]);
-        setWorkOrder((String) data[index++]);
-        setEventType((String) data[index++]);
+        setUuid(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setPartNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setSerialNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setWorkOrder(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setEventType(StringHelper.getStringValueFromQueryResult(data[index++]));
         setEventRevision(((Number) data[index++]).longValue());
         setEventDate((Date) data[index++]);
-        setIntervalItemHours(((Number) data[index++]).longValue());
-        setIncrIntervalItemUse((String) data[index++]);
-        setBusinessUnit((String) data[index++]);
-        setRStatus((String) data[index++]);
-        setWhoModified((String) data[index++]);
+        setIntervalItemHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+        index++;
+        setIncrIntervalItemUse(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setBusinessUnit(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setRStatus(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setWhoModified(StringHelper.getStringValueFromQueryResult(data[index++]));
         setDateModified((Date) data[index++]);
         setRevision(((Number) data[index++]).longValue());
         setSnEventPk(((Number) data[index++]).longValue());
-        setEventBusinessUnit((String) data[index++]);
-        setEventDescription((String) data[index++]);
-        setCascadeEvent((String) data[index++]);
-        setIncrIntervalItems((String) data[index++]);
-        setIncrIntItemHours((String) data[index++]);
-        setIncrIntItemUse((String) data[index++]);
-        setResetIntervalItems((String) data[index++]);
-        setResetIntItemHours((String) data[index++]);
-        setResetIntItemUse((String) data[index++]);
-        setIncrUseSegAdvInterval((String) data[index++]);
-        setIncrUseSegResetInterval((String) data[index++]);
-        setIncrHoursSegAdvInterval((String) data[index++]);
-        setIncrHoursSegResetInterval((String) data[index++]);
+        setEventBusinessUnit(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setEventDescription(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setCascadeEvent(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setIncrIntervalItems(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setIncrIntItemHours(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setIncrIntItemUse(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setResetIntervalItems(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setResetIntItemHours(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setResetIntItemUse(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setIncrUseSegAdvInterval(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setIncrUseSegResetInterval(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setIncrHoursSegAdvInterval(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setIncrHoursSegResetInterval(StringHelper.getStringValueFromQueryResult(data[index++]));
         setCurrentIntervalHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
         index++;
         setTotalIntervalHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
@@ -166,11 +168,11 @@ public class SnLogEventDTO extends BaseDTO {
         this.eventDate = eventDate;
     }
 
-    public Long getIntervalItemHours() {
+    public BigDecimal getIntervalItemHours() {
         return intervalItemHours;
     }
 
-    public void setIntervalItemHours(Long intervalItemHours) {
+    public void setIntervalItemHours(BigDecimal intervalItemHours) {
         this.intervalItemHours = intervalItemHours;
     }
 
