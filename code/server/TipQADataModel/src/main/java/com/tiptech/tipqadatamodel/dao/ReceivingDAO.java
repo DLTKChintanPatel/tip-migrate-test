@@ -1,4 +1,4 @@
-// LINT_TAG C71292FEB1242BD337F97A4FED77C45598A3DC07A54BEC0A7BD3EB12C7B83A7E
+// LINT_TAG 51A4F82AF741A61E28337963756AC5252E119AA8E634812D362F4809595DE025
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3858,18 +3858,39 @@ public class ReceivingDAO extends BaseDAO {
         Date now = dateUtils.getCurrentUTCDate();
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT PO_NUMBER, LINE_NUMBER, PART_NUMBER, PROJECT, INSP_PRIORITY FROM RI_PRIORITY ");
-        sql.append(" WHERE ( (PO_NUMBER = :poNumber AND LINE_NUMBER = :lineNumber) ");
-        sql.append(" OR (PROJECT = :project) ");
-        sql.append(" OR (PART_NUMBER = :partNumber) ");
-        sql.append(" ) AND CLEAR_DATE > :now ");
-        sql.append(" AND BUSINESS_UNIT IN :businessUnitList ");
+        sql.append(" WHERE ((1=1 \n");
+        if (!isNullorEmpty(poNumber)) {
+            sql.append("AND PO_NUMBER = :poNumber  \n");
+        }
+        if (!isNull(lineNumber)) {
+            sql.append("AND LINE_NUMBER = :lineNumber \n");
+        }
+        sql.append(")");
+        if (!isNullorEmpty(project)) {
+            sql.append("OR (PROJECT = :project) \n");
+        }
+        if (!isNullorEmpty(partNumber)) {
+            sql.append(" OR (PART_NUMBER = :partNumber) ");
+        }
+        sql.append(") \n");
+        sql.append(" AND CLEAR_DATE > :now \n");
+        sql.append(" AND BUSINESS_UNIT IN :businessUnitList \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("poNumber", poNumber);
-        query.setParameter("lineNumber", lineNumber);
-        query.setParameter("project", project);
-        query.setParameter("partNumber", partNumber);
+        if (!isNullorEmpty(poNumber)) {
+            query.setParameter("poNumber", poNumber);
+        }
+        if (!isNull(lineNumber)) {
+            query.setParameter("lineNumber", lineNumber);
+        }
+        if (!isNullorEmpty(project)) {
+            query.setParameter("project", project);
+        }
+        if (!isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+
         query.setParameter("now", now);
         query.setParameterList("businessUnitList", businessUnits);
         List<Object[]> queryResult = query.list();
