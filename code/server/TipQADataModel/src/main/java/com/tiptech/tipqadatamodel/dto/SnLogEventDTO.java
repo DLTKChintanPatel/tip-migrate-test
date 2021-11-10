@@ -1,12 +1,14 @@
-// LINT_TAG 522DA23FB3085F4CD57E3BED05DD33F04D2CF26431CCB1D83822F0607645FBF
+// LINT_TAG DEE48CE53CED37ADE83A3C7A599BE1B11D9D8E736CDAD84995E4DBEB3A37A20C
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 import static java.util.Objects.isNull;
@@ -22,7 +24,7 @@ public class SnLogEventDTO extends BaseDTO {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date eventDate;
-    private Long intervalItemHours;
+    private BigDecimal intervalItemHours;
     private String incrIntervalItemUse;
     private Long commentsMtsn;
     private long attachmentGrp;
@@ -48,10 +50,10 @@ public class SnLogEventDTO extends BaseDTO {
     private String incrUseSegResetInterval;
     private String incrHoursSegAdvInterval;
     private String incrHoursSegResetInterval;
-    private long currentIntervalHours;
-    private long totalIntervalHours;
-    private long currentIntervalUse;
-    private long totalIntervalUse;
+    private BigDecimal currentIntervalHours;
+    private BigDecimal totalIntervalHours;
+    private BigDecimal currentIntervalUse;
+    private BigDecimal totalIntervalUse;
 
     public SnLogEventDTO () {
         super();
@@ -60,38 +62,43 @@ public class SnLogEventDTO extends BaseDTO {
     public SnLogEventDTO(Object[] data) {
         int index = 0;
         setSnLogEventPk(((Number) data[index++]).longValue());
-        setUuid((String) data[index++]);
-        setPartNumber((String) data[index++]);
-        setSerialNumber((String) data[index++]);
-        setWorkOrder((String) data[index++]);
-        setEventType((String) data[index++]);
+        setUuid(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setPartNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setSerialNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setWorkOrder(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setEventType(StringHelper.getStringValueFromQueryResult(data[index++]));
         setEventRevision(((Number) data[index++]).longValue());
         setEventDate((Date) data[index++]);
-        setIntervalItemHours(((Number) data[index++]).longValue());
-        setIncrIntervalItemUse((String) data[index++]);
-        setBusinessUnit((String) data[index++]);
-        setRStatus((String) data[index++]);
-        setWhoModified((String) data[index++]);
+        setIntervalItemHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+        index++;
+        setIncrIntervalItemUse(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setBusinessUnit(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setRStatus(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setWhoModified(StringHelper.getStringValueFromQueryResult(data[index++]));
         setDateModified((Date) data[index++]);
         setRevision(((Number) data[index++]).longValue());
         setSnEventPk(((Number) data[index++]).longValue());
-        setEventBusinessUnit((String) data[index++]);
-        setEventDescription((String) data[index++]);
-        setCascadeEvent((String) data[index++]);
-        setIncrIntervalItems((String) data[index++]);
-        setIncrIntItemHours((String) data[index++]);
-        setIncrIntItemUse((String) data[index++]);
-        setResetIntervalItems((String) data[index++]);
-        setResetIntItemHours((String) data[index++]);
-        setResetIntItemUse((String) data[index++]);
-        setIncrUseSegAdvInterval((String) data[index++]);
-        setIncrUseSegResetInterval((String) data[index++]);
-        setIncrHoursSegAdvInterval((String) data[index++]);
-        setIncrHoursSegResetInterval((String) data[index++]);
-        setCurrentIntervalHours(((Number) data[index++]).longValue());
-        setTotalIntervalHours(((Number) data[index++]).longValue());
-        setCurrentIntervalUse(((Number) data[index++]).longValue());
-        setTotalIntervalUse(((Number) data[index++]).longValue());
+        setEventBusinessUnit(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setEventDescription(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setCascadeEvent(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setIncrIntervalItems(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setIncrIntItemHours(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setIncrIntItemUse(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setResetIntervalItems(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setResetIntItemHours(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setResetIntItemUse(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setIncrUseSegAdvInterval(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setIncrUseSegResetInterval(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setIncrHoursSegAdvInterval(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setIncrHoursSegResetInterval(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setCurrentIntervalHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+        index++;
+        setTotalIntervalHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+        index++;
+        setCurrentIntervalUse(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+        index++;
+        setTotalIntervalUse(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+        index++;
         setCommentsMtsn(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
         index++;
         setAttachmentGrp(((Number) data[index++]).longValue());
@@ -161,11 +168,11 @@ public class SnLogEventDTO extends BaseDTO {
         this.eventDate = eventDate;
     }
 
-    public Long getIntervalItemHours() {
+    public BigDecimal getIntervalItemHours() {
         return intervalItemHours;
     }
 
-    public void setIntervalItemHours(Long intervalItemHours) {
+    public void setIntervalItemHours(BigDecimal intervalItemHours) {
         this.intervalItemHours = intervalItemHours;
     }
 
@@ -329,35 +336,35 @@ public class SnLogEventDTO extends BaseDTO {
         this.incrHoursSegResetInterval = incrHoursSegResetInterval;
     }
 
-    public long getCurrentIntervalHours() {
+    public BigDecimal getCurrentIntervalHours() {
         return currentIntervalHours;
     }
 
-    public void setCurrentIntervalHours(long currentIntervalHours) {
+    public void setCurrentIntervalHours(BigDecimal currentIntervalHours) {
         this.currentIntervalHours = currentIntervalHours;
     }
 
-    public long getTotalIntervalHours() {
+    public BigDecimal getTotalIntervalHours() {
         return totalIntervalHours;
     }
 
-    public void setTotalIntervalHours(long totalIntervalHours) {
+    public void setTotalIntervalHours(BigDecimal totalIntervalHours) {
         this.totalIntervalHours = totalIntervalHours;
     }
 
-    public long getCurrentIntervalUse() {
+    public BigDecimal getCurrentIntervalUse() {
         return currentIntervalUse;
     }
 
-    public void setCurrentIntervalUse(long currentIntervalUse) {
+    public void setCurrentIntervalUse(BigDecimal currentIntervalUse) {
         this.currentIntervalUse = currentIntervalUse;
     }
 
-    public long getTotalIntervalUse() {
+    public BigDecimal getTotalIntervalUse() {
         return totalIntervalUse;
     }
 
-    public void setTotalIntervalUse(long totalIntervalUse) {
+    public void setTotalIntervalUse(BigDecimal totalIntervalUse) {
         this.totalIntervalUse = totalIntervalUse;
     }
 

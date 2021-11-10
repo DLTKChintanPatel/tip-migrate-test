@@ -1,5 +1,7 @@
-// LINT_TAG 42F9774370101AFE42CF783F7DF833E4467178A4D1FB55D41B52B2DD494E4413
+// LINT_TAG 90179B2FD5B57EF70ABD62CE1D4EE7087C418A72F8BEF1E70A39A16397CC30F9
 package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -11,25 +13,31 @@ public class MtbfReportingResultDTO {
     private String serialNumber;
     private String eventType;
     private String segmentName;
-    private Long beforeInterval;
-    private Long afterInterval;
-    private Long totalInterval;
+    private BigDecimal beforeInterval;
+    private BigDecimal afterInterval;
+    private BigDecimal totalInterval;
     private BigDecimal defectCount;
     private BigDecimal mtbf;
 
-    public MtbfReportingResultDTO(Object[] item) {
+    public MtbfReportingResultDTO(Object[] data) {
         int index = 0;
-        setPartNumber((String) item[index++]);
-        setSerialNumber((String) item[index++]);
-        setEventType((String) item[index++]);
-        setSegmentName((String) item[index++]);
+        setPartNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setSerialNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setEventType(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setSegmentName(StringHelper.getStringValueFromQueryResult(data[index++]));
         index++;
-        setBeforeInterval(((Number) item[index++]).longValue());
-        setAfterInterval(((Number) item[index++]).longValue());
-        setDefectCount(!isNull(item[index]) ? new BigDecimal(((Number) item[index]).toString()) : BigDecimal.ZERO);
-        setTotalInterval(getAfterInterval() - getBeforeInterval());
-        if (getDefectCount().compareTo(BigDecimal.ZERO) > 0) {
-            setMtbf(BigDecimal.valueOf(afterInterval).subtract(BigDecimal.valueOf(beforeInterval)).divide(defectCount, 4, RoundingMode.HALF_EVEN));
+        setBeforeInterval(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
+        index++;
+        setAfterInterval(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
+        index++;
+        setDefectCount(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+        if (!isNull(getAfterInterval()) && !isNull(getBeforeInterval())) {
+            setTotalInterval(getAfterInterval().subtract(getBeforeInterval()));
+        } else {
+            setTotalInterval(null);
+        }
+        if (!isNull(getTotalInterval())&& getDefectCount().compareTo(BigDecimal.ZERO) > 0) {
+            setMtbf(getTotalInterval().divide(defectCount, 4, RoundingMode.HALF_EVEN));
         } else {
             setMtbf(null);
         }
@@ -67,27 +75,27 @@ public class MtbfReportingResultDTO {
         this.segmentName = segmentName;
     }
 
-    public Long getBeforeInterval() {
+    public BigDecimal getBeforeInterval() {
         return beforeInterval;
     }
 
-    public void setBeforeInterval(Long beforeInterval) {
+    public void setBeforeInterval(BigDecimal beforeInterval) {
         this.beforeInterval = beforeInterval;
     }
 
-    public Long getAfterInterval() {
+    public BigDecimal getAfterInterval() {
         return afterInterval;
     }
 
-    public void setAfterInterval(Long afterInterval) {
+    public void setAfterInterval(BigDecimal afterInterval) {
         this.afterInterval = afterInterval;
     }
 
-    public Long getTotalInterval() {
+    public BigDecimal getTotalInterval() {
         return totalInterval;
     }
 
-    public void setTotalInterval(Long totalInterval) {
+    public void setTotalInterval(BigDecimal totalInterval) {
         this.totalInterval = totalInterval;
     }
 

@@ -1,8 +1,9 @@
-// LINT_TAG BEA689D3B9E0036A501F435108634EF25CA324031375297BB91390C59B5E2982
+// LINT_TAG 72801BD07AA5EBBD4AEDF3D3D9B7553C527F72ECCB1CD84C07D4C6C2ACF28BC0
 package com.tiptech.tipqadatamodel.dto;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
 import com.tiptech.tipqadatamodel.domain.SnEventPartNumberRel;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.util.Date;
 
@@ -32,18 +33,18 @@ public class EventPartNumberRelDTO extends SnEventPartNumberRel {
         super();
         int i = 0;
         setSnEventPartNumberRelPk(((Number) data[i++]).longValue());
-        setEventType((String) data[i++]);
-        setBusinessUnit((String) data[i++]);
-        setPartNumber((String) data[i++]);
-        setOrigBusinessUnit((String) data[i++]);
-        setRStatus((String) data[i++]);
-        setWhoModified((String) data[i++]);
+        setEventType(StringHelper.getStringValueFromQueryResult(data[i++]));
+        setBusinessUnit(StringHelper.getStringValueFromQueryResult(data[i++]));
+        setPartNumber(StringHelper.getStringValueFromQueryResult(data[i++]));
+        setOrigBusinessUnit(StringHelper.getStringValueFromQueryResult(data[i++]));
+        setRStatus(StringHelper.getStringValueFromQueryResult(data[i++]));
+        setWhoModified(StringHelper.getStringValueFromQueryResult(data[i++]));
         setDateModified((Date) data[i++]);
-        setPartDesc((String) data[i++]);
-        setControlTypeHours((String) data[i++]);
-        setControlTypeUse((String) data[i++]);
-        setLifeLimitHours((String) data[i++]);
-        setLifeLimitUse((String) data[i++]);
+        setPartDesc(StringHelper.getStringValueFromQueryResult(data[i++]));
+        setControlTypeHours(StringHelper.getStringValueFromQueryResult(data[i++]));
+        setControlTypeUse(StringHelper.getStringValueFromQueryResult(data[i++]));
+        setLifeLimitHours(StringHelper.getStringValueFromQueryResult(data[i++]));
+        setLifeLimitUse(StringHelper.getStringValueFromQueryResult(data[i++]));
         setRevision(((Number) data[i++]).longValue());
     }
 
