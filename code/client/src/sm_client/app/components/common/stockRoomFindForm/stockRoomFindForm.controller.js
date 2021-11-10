@@ -1,4 +1,4 @@
-// LINT_TAG 70886818A2EAD7701965449854B3B20B9D60B4EAFD8E17CA47E92C5CAE6A96C6
+// LINT_TAG 7B15B4B12E02BB1781A35A5DAA28139D9A1948D02FBE45854AE8F00681587695
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -8,6 +8,7 @@ import Enums from '../../common/enums';
 
 var parentScope = {};
 var multiSelect = false;
+var currentBusinessUnitOnly = false;
 class StockRoomFindFormController {
     constructor($stateParams, $state, $q, $scope, $compile, $timeout, dataService) {
         this.name = 'stockRoomFindForm';
@@ -50,7 +51,8 @@ class StockRoomFindFormController {
         let params = {
             "stockRoom":     this.findForm.stockRoom,
             "stockRoomDesc": this.findForm.stockRoomDesc,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit":  this.userData.businessUnit,
+            "currentBUOnly": currentBusinessUnitOnly
         };
         this.dataService.listStockRoom(params).then(data => {
             if (data.data.message) {
@@ -189,7 +191,7 @@ class StockRoomFindFormController {
     }
 }
 
-export function openStockRoomFindForm(pageScope, selectionModeMultiple) {
+export function openStockRoomFindForm(pageScope, selectionModeMultiple, currentBuOnly) {
     angular.element('#stockRoomQueryTab').trigger('click');
     parentScope = pageScope;
 
@@ -202,6 +204,8 @@ export function openStockRoomFindForm(pageScope, selectionModeMultiple) {
     } else {
         multiSelect = false;
     }
+
+    currentBusinessUnitOnly = currentBuOnly ? currentBuOnly == true ? true : false : false;
 }
 
 export default StockRoomFindFormController;

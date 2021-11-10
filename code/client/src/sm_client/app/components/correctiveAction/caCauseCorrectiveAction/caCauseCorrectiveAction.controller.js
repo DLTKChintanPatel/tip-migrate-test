@@ -1,4 +1,4 @@
-// LINT_TAG 20FFF8FB1AD229116206EC595F09FD25D120C87C8CB2597AB80E26F2DE5E46D6
+// LINT_TAG 88D7D3E6D1A53E15B977B59394308C31A86CB0FDBB1DBF1ADFAC104D1E4653B0
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -2079,7 +2079,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         let params = {
             "currentLetter":  this.caLineItem.caLetter,
             "fromState":      this.$state.current.name,
-            "screenReadOnly": !this.domain.userHasEditAccess || !this.domain.relatedCaTypeAllowsEdit
+            "screenReadOnly": !this.domain.userHasEditAccess || !this.domain.relatedCaTypeAllowsEdit || this.domain.lockedByOther
         };
 
         if (this.isEditingRecord()) {
