@@ -33,8 +33,8 @@
         <comment>Date Revised</comment>
       </column>
     </property>
-    <property name="intervalItemHours" type="long">
-      <column name="INTERVAL_ITEM_HOURS" precision="10" scale="0"/>
+    <property name="intervalItemHours" type="big_decimal">
+      <column name="INTERVAL_ITEM_HOURS" precision="14" scale="4"/>
     </property>
     <property name="incrIntervalItemUse" type="string">
       <column length="1" name="INCR_INTERVAL_ITEM_USE" not-null="true" default="'F'"/>

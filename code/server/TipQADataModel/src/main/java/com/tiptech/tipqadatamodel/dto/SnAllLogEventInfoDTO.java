@@ -1,9 +1,10 @@
-// LINT_TAG FE2520F37908CE99297D9D8FB277F2108B4EAD4AF3D49A13B5D3D3CD3FA4A5BB
+// LINT_TAG 440B72525CE836BB12EE47E15F64F664821EDE7B70A28D5391B5076AA1B44A05
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -32,30 +33,29 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
     private String traceBySerialNumber;
     private String intervalControlledItem;
 
-
     private Long hoursItemMasterIntControlPk;
-    private Long hoursInterval;
-    private Long hoursWarnAt;
+    private BigDecimal hoursInterval;
+    private BigDecimal hoursWarnAt;
     private String hoursLifeLimited;
-    private Long hoursLifeLimit;
-    private Long hoursLifeLimitWarnAt;
+    private BigDecimal hoursLifeLimit;
+    private BigDecimal hoursLifeLimitWarnAt;
 
     private Long useItemMasterIntControlPk;
-    private Long useInterval;
-    private Long useWarnAt;
+    private BigDecimal useInterval;
+    private BigDecimal useWarnAt;
     private String useLifeLimited;
-    private Long useLifeLimit;
-    private Long useLifeLimitWarnAt;
+    private BigDecimal useLifeLimit;
+    private BigDecimal useLifeLimitWarnAt;
 
     private Long gItemMasterRelSegmentPk;
-    private Long segIntervalHours;
-    private Long segIntervalHoursWarn;
-    private Long segLifeLimitHours;
-    private Long segLifeHoursWarn;
-    private Long segIntervalUse;
-    private Long segIntervalUseWarn;
-    private Long segLifeLimitUse;
-    private Long segLifeUseWarn;
+    private BigDecimal segIntervalHours;
+    private BigDecimal segIntervalHoursWarn;
+    private BigDecimal segLifeLimitHours;
+    private BigDecimal segLifeHoursWarn;
+    private BigDecimal segIntervalUse;
+    private BigDecimal segIntervalUseWarn;
+    private BigDecimal segLifeLimitUse;
+    private BigDecimal segLifeUseWarn;
     private BigDecimal segCurrentHours;
     private BigDecimal segCurrentUse;
     private BigDecimal segTotalHours;
@@ -71,8 +71,8 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
     public SnAllLogEventInfoDTO(Object[] data) {
         int index = 0;
         setSnLogEventSummaryPk(((Number) data[index++]).longValue());
-        setPartNumber((String) data[index++]);
-        setSerialNumber((String) data[index++]);
+        setPartNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setSerialNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
         setCurrentIntervalHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
         index++;
         setTotalIntervalHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
@@ -81,53 +81,53 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
         index++;
         setTotalIntervalUse(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
         index++;
-        setBusinessUnit((String) data[index++]);
-        setRStatus((String) data[index++]);
-        setWhoModified((String) data[index++]);
+        setBusinessUnit(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setRStatus(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setWhoModified(StringHelper.getStringValueFromQueryResult(data[index++]));
         setDateModified((Date) data[index++]);
         setRevision(((Number) data[index++]).longValue());
-        setPartDesc((String) data[index++]);
-        setTraceBySerialNumber((String) data[index++]);
-        setIntervalControlledItem((String) data[index++]);
+        setPartDesc(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setTraceBySerialNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setIntervalControlledItem(StringHelper.getStringValueFromQueryResult(data[index++]));
         setHoursItemMasterIntControlPk(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
         index++;
-        setHoursInterval(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setHoursInterval(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setHoursWarnAt(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setHoursWarnAt(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setHoursLifeLimited((String) data[index++]);
-        setHoursLifeLimit(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setHoursLifeLimited(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setHoursLifeLimit(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setHoursLifeLimitWarnAt(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setHoursLifeLimitWarnAt(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
         setUseItemMasterIntControlPk(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
         index++;
-        setUseInterval(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setUseInterval(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setUseWarnAt(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setUseWarnAt(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setUseLifeLimited((String) data[index++]);
-        setUseLifeLimit(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setUseLifeLimited(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setUseLifeLimit(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setUseLifeLimitWarnAt(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setUseLifeLimitWarnAt(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
         setgItemMasterRelSegmentPk(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
         index++;
-        setSegIntervalHours(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setSegIntervalHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setSegIntervalHoursWarn(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setSegIntervalHoursWarn(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setSegLifeLimitHours(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setSegLifeLimitHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setSegLifeHoursWarn(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setSegLifeHoursWarn(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setSegIntervalUse(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setSegIntervalUse(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setSegIntervalUseWarn(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setSegIntervalUseWarn(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setSegLifeLimitUse(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setSegLifeLimitUse(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setSegLifeUseWarn(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
+        setSegLifeUseWarn(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
         setSegCurrentHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
@@ -143,9 +143,9 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
         index++;
         setSnCustomDataPk(!isNull(data[index]) ? ((Number) data[index]).longValue() : null);
         index++;
-        setSegmentName((String) data[index++]);
-        setSegmentType((String) data[index++]);
-        setSegmentStyle((String) data[index++]);
+        setSegmentName(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setSegmentType(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setSegmentStyle(StringHelper.getStringValueFromQueryResult(data[index++]));
     }
 
     public long getSnLogEventSummaryPk() {
@@ -276,19 +276,19 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
         this.hoursItemMasterIntControlPk = hoursItemMasterIntControlPk;
     }
 
-    public Long getHoursInterval() {
+    public BigDecimal getHoursInterval() {
         return hoursInterval;
     }
 
-    public void setHoursInterval(Long hoursInterval) {
+    public void setHoursInterval(BigDecimal hoursInterval) {
         this.hoursInterval = hoursInterval;
     }
 
-    public Long getHoursWarnAt() {
+    public BigDecimal getHoursWarnAt() {
         return hoursWarnAt;
     }
 
-    public void setHoursWarnAt(Long hoursWarnAt) {
+    public void setHoursWarnAt(BigDecimal hoursWarnAt) {
         this.hoursWarnAt = hoursWarnAt;
     }
 
@@ -300,19 +300,19 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
         this.hoursLifeLimited = hoursLifeLimited;
     }
 
-    public Long getHoursLifeLimit() {
+    public BigDecimal getHoursLifeLimit() {
         return hoursLifeLimit;
     }
 
-    public void setHoursLifeLimit(Long hoursLifeLimit) {
+    public void setHoursLifeLimit(BigDecimal hoursLifeLimit) {
         this.hoursLifeLimit = hoursLifeLimit;
     }
 
-    public Long getHoursLifeLimitWarnAt() {
+    public BigDecimal getHoursLifeLimitWarnAt() {
         return hoursLifeLimitWarnAt;
     }
 
-    public void setHoursLifeLimitWarnAt(Long hoursLifeLimitWarnAt) {
+    public void setHoursLifeLimitWarnAt(BigDecimal hoursLifeLimitWarnAt) {
         this.hoursLifeLimitWarnAt = hoursLifeLimitWarnAt;
     }
 
@@ -324,19 +324,19 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
         this.useItemMasterIntControlPk = useItemMasterIntControlPk;
     }
 
-    public Long getUseInterval() {
+    public BigDecimal getUseInterval() {
         return useInterval;
     }
 
-    public void setUseInterval(Long useInterval) {
+    public void setUseInterval(BigDecimal useInterval) {
         this.useInterval = useInterval;
     }
 
-    public Long getUseWarnAt() {
+    public BigDecimal getUseWarnAt() {
         return useWarnAt;
     }
 
-    public void setUseWarnAt(Long useWarnAt) {
+    public void setUseWarnAt(BigDecimal useWarnAt) {
         this.useWarnAt = useWarnAt;
     }
 
@@ -348,19 +348,19 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
         this.useLifeLimited = useLifeLimited;
     }
 
-    public Long getUseLifeLimit() {
+    public BigDecimal getUseLifeLimit() {
         return useLifeLimit;
     }
 
-    public void setUseLifeLimit(Long useLifeLimit) {
+    public void setUseLifeLimit(BigDecimal useLifeLimit) {
         this.useLifeLimit = useLifeLimit;
     }
 
-    public Long getUseLifeLimitWarnAt() {
+    public BigDecimal getUseLifeLimitWarnAt() {
         return useLifeLimitWarnAt;
     }
 
-    public void setUseLifeLimitWarnAt(Long useLifeLimitWarnAt) {
+    public void setUseLifeLimitWarnAt(BigDecimal useLifeLimitWarnAt) {
         this.useLifeLimitWarnAt = useLifeLimitWarnAt;
     }
 
@@ -372,67 +372,67 @@ public class SnAllLogEventInfoDTO extends BaseDTO {
         this.gItemMasterRelSegmentPk = gItemMasterRelSegmentPk;
     }
 
-    public Long getSegIntervalHours() {
+    public BigDecimal getSegIntervalHours() {
         return segIntervalHours;
     }
 
-    public void setSegIntervalHours(Long segIntervalHours) {
+    public void setSegIntervalHours(BigDecimal segIntervalHours) {
         this.segIntervalHours = segIntervalHours;
     }
 
-    public Long getSegIntervalHoursWarn() {
+    public BigDecimal getSegIntervalHoursWarn() {
         return segIntervalHoursWarn;
     }
 
-    public void setSegIntervalHoursWarn(Long segIntervalHoursWarn) {
+    public void setSegIntervalHoursWarn(BigDecimal segIntervalHoursWarn) {
         this.segIntervalHoursWarn = segIntervalHoursWarn;
     }
 
-    public Long getSegLifeLimitHours() {
+    public BigDecimal getSegLifeLimitHours() {
         return segLifeLimitHours;
     }
 
-    public void setSegLifeLimitHours(Long segLifeLimitHours) {
+    public void setSegLifeLimitHours(BigDecimal segLifeLimitHours) {
         this.segLifeLimitHours = segLifeLimitHours;
     }
 
-    public Long getSegLifeHoursWarn() {
+    public BigDecimal getSegLifeHoursWarn() {
         return segLifeHoursWarn;
     }
 
-    public void setSegLifeHoursWarn(Long segLifeHoursWarn) {
+    public void setSegLifeHoursWarn(BigDecimal segLifeHoursWarn) {
         this.segLifeHoursWarn = segLifeHoursWarn;
     }
 
-    public Long getSegIntervalUse() {
+    public BigDecimal getSegIntervalUse() {
         return segIntervalUse;
     }
 
-    public void setSegIntervalUse(Long segIntervalUse) {
+    public void setSegIntervalUse(BigDecimal segIntervalUse) {
         this.segIntervalUse = segIntervalUse;
     }
 
-    public Long getSegIntervalUseWarn() {
+    public BigDecimal getSegIntervalUseWarn() {
         return segIntervalUseWarn;
     }
 
-    public void setSegIntervalUseWarn(Long segIntervalUseWarn) {
+    public void setSegIntervalUseWarn(BigDecimal segIntervalUseWarn) {
         this.segIntervalUseWarn = segIntervalUseWarn;
     }
 
-    public Long getSegLifeLimitUse() {
+    public BigDecimal getSegLifeLimitUse() {
         return segLifeLimitUse;
     }
 
-    public void setSegLifeLimitUse(Long segLifeLimitUse) {
+    public void setSegLifeLimitUse(BigDecimal segLifeLimitUse) {
         this.segLifeLimitUse = segLifeLimitUse;
     }
 
-    public Long getSegLifeUseWarn() {
+    public BigDecimal getSegLifeUseWarn() {
         return segLifeUseWarn;
     }
 
-    public void setSegLifeUseWarn(Long segLifeUseWarn) {
+    public void setSegLifeUseWarn(BigDecimal segLifeUseWarn) {
         this.segLifeUseWarn = segLifeUseWarn;
     }
 

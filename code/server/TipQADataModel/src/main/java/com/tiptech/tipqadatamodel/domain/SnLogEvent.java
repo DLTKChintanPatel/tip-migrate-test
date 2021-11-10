@@ -1,4 +1,4 @@
-// LINT_TAG 8B6304AEAF5F45D9E63B7B78B1BB2ECF7C9380E8CAB486D9F4643756A1A4F8FB
+// LINT_TAG A147F1E3DAEEF4D185DBA1155632553BDAA943700405457CD96A7B302B759C86
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class SnLogEvent extends DomainBase {
@@ -20,7 +21,7 @@ public class SnLogEvent extends DomainBase {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date eventDate;
-    private Long intervalItemHours;
+    private BigDecimal intervalItemHours;
     private String incrIntervalItemUse;
     private Long commentsMtsn;
     private long attachmentGrp;
@@ -103,11 +104,11 @@ public class SnLogEvent extends DomainBase {
         this.eventDate = eventDate;
     }
 
-    public Long getIntervalItemHours() {
+    public BigDecimal getIntervalItemHours() {
         return intervalItemHours;
     }
 
-    public void setIntervalItemHours(Long intervalItemHours) {
+    public void setIntervalItemHours(BigDecimal intervalItemHours) {
         this.intervalItemHours = intervalItemHours;
     }
 
