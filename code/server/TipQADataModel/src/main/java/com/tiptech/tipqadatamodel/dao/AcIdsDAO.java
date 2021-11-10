@@ -1,4 +1,4 @@
-// LINT_TAG DE342551FEAE02CE150BE9EB92F140E22A8691D4D96EA493B153BD2794DA776C
+// LINT_TAG C30093F8AAF544CAE69439983A8939054D32E8CA6867CE4765C411FADFD190E6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -194,20 +194,19 @@ public class AcIdsDAO extends BaseDAO {
     public String getExistingLoginIdRelatedToAlias(String loginIdAlias) {
         String loginId = "";
         StringBuilder sb = new StringBuilder(2048);
-        sb.append("SELECT DISTINCT  \n");
-        sb.append("A.LOGINID, P.LOGINID STG_LOGINID  \n");
+        sb.append("SELECT DISTINCT COALESCE(  \n");
+        sb.append("A.LOGINID, P.LOGINID ) \n");
         sb.append("FROM AC_IDS A FULL OUTER JOIN STG_PERSONNEL P ON A.LOGINID_ALIAS = P.LOGINID_ALIAS AND P.R_STATUS in ('A', 'E') \n");
-        sb.append("WHERE A.LOGINID_ALIAS = :loginIdAlias \n");
+        sb.append("WHERE A.LOGINID_ALIAS = :loginIdAlias OR P.LOGINID_ALIAS = :loginIdAlias \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
 
         query.setParameter("loginIdAlias", loginIdAlias);
-        List<Object[]> loginIdList = query.getResultList();
+        List<Object> loginIdList = query.getResultList();
 
         if(loginIdList.size() > 0) {
-            Object[] topLoginId = loginIdList.get(0);
-            loginId = StringHelper.isNullorEmpty((String) topLoginId[0]) ? (String) topLoginId[1] : (String) topLoginId[0];
+            loginId = (String)loginIdList.get(0);
         }
         return loginId;
     }
