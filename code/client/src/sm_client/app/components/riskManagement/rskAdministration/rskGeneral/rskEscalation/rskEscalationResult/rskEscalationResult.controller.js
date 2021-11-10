@@ -1,4 +1,4 @@
-// LINT_TAG CF835B702F5C03880A15B9E7A10682D39D2B315398DEDC086ED6749A1E990B29
+// LINT_TAG 1FF6E41ECD78290F4AF70CD8D207091D38A3BA664A89BC1A135ADE6E50593829
 'use strict';
 import $log from 'hlog';
 import rskEscalationController from '../rskEscalation.controller';
@@ -94,11 +94,19 @@ class rskEscalationResultController extends rskEscalationController {
                     } else {
                         this.domain.EscalationList = data.rskList;
                         this.domain.originalGridData = angular.copy(data.rskList);
+                        this.updateCurrentSelectedRecord(data.rskList);
                         this.rskChanged(this);
                         this.domain.disabledNavigationBar = false;
                     }
                 });
         });
+    }
+
+    updateCurrentSelectedRecord(rskRecords) {
+        if (!rskRecords || rskRecords.length == 0) {
+            return;
+        }
+        this.domain.selectedEscalation = rskRecords.find((rskRecord) => rskRecord.rsknumber == this.domain.selectedEscalation.rsknumber);
     }
 
     //Find Form Start
