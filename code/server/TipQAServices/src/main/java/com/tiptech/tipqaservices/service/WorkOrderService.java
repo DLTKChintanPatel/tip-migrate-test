@@ -1,4 +1,4 @@
-// LINT_TAG E0AA81760982E816EF05D3873CE89992D28A6720BED69897DADC9D0587289466
+// LINT_TAG 96D80DF2D4AB8BF886136F3FEB327497842E113F1F618668E22360223CFFD1D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -617,7 +617,7 @@ public class WorkOrderService {
             String partNumber = gSerialAssignList.get(0).getPartNumber();
             List<String> assignedSerials = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
             //Get serials which are dispositioned to scrap or distroyed
-            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( session, partNumber, request.getBusinessUnit(), assignedSerials );
+            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( session, partNumber, request.getBusinessUnit(), assignedSerials, false );
             for(String serialNuber : serialWithFailedDisposition.getSerialList()) {
                 for(GSerialAssign serialAssignObj : gSerialAssignList) {
                     if(serialAssignObj.getSerialnum().equals(serialNuber) ) {
@@ -3092,7 +3092,7 @@ public class WorkOrderService {
             instruction.setWhoModified(userInfo.getLoginId());
             instruction.setDateModified(currentDBDate);
             instruction.setPartNumber(isNullorEmpty(workOrder.getPartNumber()) ? snSetup.getSubstPartNumber() : workOrder.getPartNumber());
-            instruction.setPartRevision(isNullorEmpty(workOrder.getPartRevision()) ? snSetup.getSubstPartRev() : workOrder.getPartRevision());
+            instruction.setPartRevision(isNullorEmpty(workOrder.getPartRevision()) ? snSetup.getSubstPartRevSpecInst() : workOrder.getPartRevision());
             instruction.setMrpRouteRev(workOrder.getMrpRouteRev());
             instruction.setAlternate(workOrder.getAlternate());
             instruction.setStepOrder(step.getStepOrder());

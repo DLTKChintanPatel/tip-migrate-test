@@ -1,4 +1,4 @@
-// LINT_TAG 25E463EEF001CD11ED79EB9F5126AEBAA08B69696E8BE11E5B9C613BC97DA430
+// LINT_TAG 80D428BC88D2D611D888CED0CAE0DF2B42551DF602DA92093C426053C42E85F1
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -31,6 +31,7 @@ public class TCMAllocationStatusDTO {
     private String active;
     private String hostTransactionTypeId;
     private String transactionType;
+    private String reactiveWhenDuplicate;
 
     public TCMAllocationStatusDTO() {
     }
@@ -135,6 +136,14 @@ public class TCMAllocationStatusDTO {
 
     public void setTransactionType(String transactionType) {
         this.transactionType = transactionType;
+    }
+
+    public String getReactiveWhenDuplicate() {
+        return reactiveWhenDuplicate;
+    }
+
+    public void setReactiveWhenDuplicate(String reactiveWhenDuplicate) {
+        this.reactiveWhenDuplicate = reactiveWhenDuplicate;
     }
     
     public boolean validate() throws Exception {

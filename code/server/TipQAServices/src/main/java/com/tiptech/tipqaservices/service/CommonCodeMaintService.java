@@ -1,4 +1,4 @@
-// LINT_TAG 95D8508E0D135E0F2B736BF44A2B354D39836C4A2DAC31F39E666EF654C7FF73
+// LINT_TAG C1A2756D503549F2959F9EE6E5AF1C75F1A4AE159274C3039FDF4EA85C8CC4E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1167,6 +1167,9 @@ public class CommonCodeMaintService {
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
 
+    @Autowired
+    private FleetManagementConditionalProcessingService fleetManagementConditionalProcessingService;
+
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
         GtPwadminResponseDTO response = new GtPwadminResponseDTO();
@@ -1455,6 +1458,7 @@ public class CommonCodeMaintService {
             if (!isNull(viewResponse)) {
                 items = viewResponse.getTraceableIndenturedTreeView().stream().map(node ->
                                 new CreateLogEventStateDTO(node.getPartNumber(), node.getSerialNumber(), node.getBusinessUnit()))
+                        .filter(item -> !isNullorEmpty(item.getPartNumber()) && !isNullorEmpty(item.getSerialNumber()) && !isNullorEmpty(item.getBusinessUnit()))
                         .collect(Collectors.toList());
             }
         }
@@ -1523,6 +1527,9 @@ public class CommonCodeMaintService {
                 return response;
             }
         }
+
+        fleetManagementConditionalProcessingService.process();
+
         return response;
     }
 
@@ -3232,6 +3239,9 @@ public class CommonCodeMaintService {
     public GtStockRoomResponseListDTO getStockRoom(GtStockRoomRequestDTO req) {
         GtStockRoomResponseListDTO response = new GtStockRoomResponseListDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        if(req.isCurrentBUOnly()) {
+            businessUnits = Arrays.asList(req.getBusinessUnit());
+        }
         List<GtStockRoom> stockroom = gtStockRoomDAO.getStockRoom(businessUnits, req);
         List<GtStockRoomResponseDTO> stockroomList = new ArrayList<GtStockRoomResponseDTO>();
         for(GtStockRoom sr : stockroom) {
@@ -4232,6 +4242,9 @@ public class CommonCodeMaintService {
     public GtTypeResponseDTO getGtType(GtTypeRequestDTO req) {
         GtTypeResponseDTO response = new GtTypeResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        if(req.isCurrentBUOnly()) {
+            businessUnits = Arrays.asList(req.getBusinessUnit());
+        }
         List<GtType> gtType = gtTypeDAO.getGtType(businessUnits, req);
         List<GtType> gtTypeList = new ArrayList<GtType>();
 

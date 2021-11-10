@@ -198,10 +198,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         } 
     }
 
-    void insertIntoRCVTransactionsLotInterface (Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp, Boolean insertLotNumber, Boolean insertLotExpirationDate, Transaction tx,long id, AgentInfoDTO agentInfo) throws Exception {
+    void insertIntoRCVTransactionsLotInterface (Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp, Boolean insertLotNumber, Boolean insertLotExpirationDate, String sendReceiverNumberAsLotCode, Transaction tx,long id, AgentInfoDTO agentInfo) throws Exception {
 
         try {
             Date now = dateUtils.getDateTime();
+            String lotCode = gHostTransDisp.getLotCode();
+            if (("T").equals(sendReceiverNumberAsLotCode)) {
+                lotCode = gHostTransDisp.getQaOrderNumber();
+            }
             Long transactionOwner = getTransactionOwner(agentInfo);
             StringBuilder sql = new StringBuilder();
             sql.append(" INSERT INTO APPS.RCV_LOTS_INTERFACE");
@@ -234,7 +238,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("creationDate", gHostTrans.getDateModified());
             query.setParameter("createdBy", transactionOwner);
             if (insertLotNumber) {
-                query.setParameter("lotNumber", gHostTransDisp.getLotCode());
+                query.setParameter("lotNumber", lotCode);
             }
             query.setParameter("transactionQuantity",gHostTransDisp.getQuantity());
             query.setParameter("transactionDate", gHostTrans.getDateModified());
@@ -3162,7 +3166,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
             StringBuilder sql = new StringBuilder(1024);
             if(rcvTableExists) {
-                insertIntoRCVTransactionsLotInterface(session, gHostTrans, gHostTransDisp, insertLotNumber, insertLotExpirationDate, tx, interfaceTransactionId, agentInfo);
+                insertIntoRCVTransactionsLotInterface(session, gHostTrans, gHostTransDisp, insertLotNumber, insertLotExpirationDate, sendReceiverNumberAsLotCode, tx, interfaceTransactionId, agentInfo);
             }
 
             if(mtlTableExists) {

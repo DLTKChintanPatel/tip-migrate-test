@@ -48,7 +48,12 @@ public class GSamplePlanDAO extends BaseDAO{
     public List<GSamplePlans> getSamplePlanList(Session session, String businessUnit, String module) {
         Criteria ca = session.createCriteria(GSamplePlans.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
-        if("IP".equals(module)) {
+        if("IR".equals(module)) {
+            ca.add(
+                    Restrictions.or(
+                            Restrictions.eq("samplForIpTrace", "T"),
+                            Restrictions.eq("samplForRiTrace", "T")));
+        } else if("IP".equals(module)) {
             ca.add(Restrictions.eq("samplForIpTrace", "T"));
         } else if("RI".equals(module)) {
             ca.add(Restrictions.eq("samplForRiTrace", "T"));

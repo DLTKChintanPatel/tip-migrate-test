@@ -1,7 +1,7 @@
-// LINT_TAG 115A8B08EFDFA48DBAF433B7A32AC30475CC3E9996FF66667DC4D6A8E237B78A
+// LINT_TAG 806CCD1553C4C8602301758430BA978C5D47C8D2F364FA4B051123CECE4BF489
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import java.util.List;
@@ -16,7 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class SerialReworkOrScrapDAO extends BaseDAO{
 
-    public Boolean getSerialIsRework(String operationCode, String businessUnit, String partNumber, String serialnum, Long stepOrder, Long stepOrderSub){
+    public Boolean getSerialIsRework(String operationCode, String businessUnit, String partNumber, String serialnum, Long stepOrder, Long stepOrderSub, boolean isFromInterface){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnTransHist.class);
         cr.add(Restrictions.eq("operation", operationCode));
@@ -38,8 +38,8 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
         
         if (null != snTransHistList && snTransHistList.size() > 0) {
             return true;
-        } else {
-            cr = session.createCriteria(IntSnTransTmp.class);
+        } else if (isFromInterface) {
+            cr = session.createCriteria(StgSerialAssign.class);
             cr.add(Restrictions.eq("operation", operationCode));
             cr.add(Restrictions.eq("businessUnit", businessUnit));
             cr.add(Restrictions.eq("partNumber", partNumber));
@@ -54,39 +54,28 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
             }else{
                 cr.add(Restrictions.isNull("stepOrderSub"));
             }            
-            List<IntSnTransTmp> snTransTmpList  = cr.list();
+            List<StgSerialAssign> snTransTmpList  = cr.list();
             return null != snTransTmpList && snTransTmpList.size() > 0;
+        } else {
+            return false;
         }
     }
     
     public Boolean getSerialIsScrapped(String dfltScrapOpCode, String businessUnit, String partNumber, String serialNum, String snUniqueOrSnPn){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IntSnTransTmp.class);
-        cr.add(Restrictions.eq("operation", dfltScrapOpCode));
+        Criteria cr = session.createCriteria(SnTransCurr.class);
+        cr.add(Restrictions.eq("lastOperation", dfltScrapOpCode));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if ("P".equals(snUniqueOrSnPn)) {
-                        cr.add(Restrictions.eq("partNumber", partNumber));
-        };
         cr.add(Restrictions.eq("serialnum", serialNum));
-        List<IntSnTransTmp> snTransTmpList  = cr.list();
-
-        if (null != snTransTmpList && snTransTmpList.size() > 0) {
+        if ("P".equals(snUniqueOrSnPn)) {
+          cr.add(Restrictions.eq("partNumber", partNumber));
+        };
+        List<SnTransCurr> snTransCurrList = cr.list();               
+        if (null != snTransCurrList && snTransCurrList.size() > 0) {
             return true;
         } else {
-            cr = session.createCriteria(SnTransCurr.class);
-            cr.add(Restrictions.eq("lastOperation", dfltScrapOpCode));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            cr.add(Restrictions.eq("serialnum", serialNum));
-            if ("P".equals(snUniqueOrSnPn)) {
-              cr.add(Restrictions.eq("partNumber", partNumber));
-            };
-            List<SnTransCurr> snTransCurrList = cr.list();               
-            if (null != snTransCurrList && snTransCurrList.size() > 0) {
-                return true;
-            } else {
-                return ncHasScrappedDisposition(businessUnit, partNumber, serialNum, snUniqueOrSnPn);
-           }
-        }
+            return ncHasScrappedDisposition(businessUnit, partNumber, serialNum, snUniqueOrSnPn);
+       }
     }
     
     public Boolean ncHasScrappedDisposition(String businessUnit, String partNumber, String serialnum, String snUniqueOrSnPn){

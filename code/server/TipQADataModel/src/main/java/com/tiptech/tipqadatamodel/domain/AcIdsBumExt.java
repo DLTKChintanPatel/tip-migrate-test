@@ -1,4 +1,4 @@
-// LINT_TAG 2EB1F8279C69808129DE02191AD9F4893BB873C000A7B5BE5BDF2D2DEC35358C
+// LINT_TAG 7F2432E84D42F7FD56D341FF1F470B155757AE6B2466A398B3FAD71AF7256070
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,7 +28,7 @@ public class AcIdsBumExt extends DomainBase {
         this.tcmAccess = "F";
         this.apqAccess = "F";
         this.dmViewerOnly = "F";
-        this.rskAccess = "T";
+        this.rskAccess = "F";
         this.fmeAccess = "F";
         this.cmAccess = "F";
     }

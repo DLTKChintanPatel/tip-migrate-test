@@ -1,4 +1,4 @@
-// LINT_TAG EEBEE5E15EF13E73CA9C33A4781E774664B26FBE58891889F3162BE93B70209D
+// LINT_TAG 2BFE1E67B868F1387C583C9E27FEC338893FFDC457FDF3927299848891C2CB61
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1062,6 +1062,10 @@ public class CustomElementDAO extends BaseDAO {
             sql.append("AND C.EVENT_TYPE = :eventType \n");
             sql.append("AND C.BUSINESS_UNIT = :eventBusinessUnit \n");
             sql.append("AND C.APPLIES_TO_EVENT = 'T' \n");
+            sql.append("AND C.REVISION = \n");
+            sql.append("(SELECT E.REVISION FROM SN_EVENT E \n");
+            sql.append("WHERE E.EVENT_TYPE = :eventType \n");
+            sql.append("AND E.BUSINESS_UNIT = :eventBusinessUnit) \n");
         }
 
         sql.append("INNER JOIN\n" +

@@ -1,7 +1,12 @@
-// LINT_TAG 28BB9ED5BFDCB90353BA4DCB259E27E7B7C31DFA481ED0FF158258191A65E804
+// LINT_TAG 99AC960034D5EC1E5DBABA995F9394552413C0C787632F9E96C2F654AA016876
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -19,17 +24,24 @@ public class GtInventory  extends DomainBase {
      private String location;
      private Long reorder;
      private Long qtyOnHand;
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date lastActivity;
      private Long reorderQty;
      private String RStatus;
      private String unitOfMeasure;
      private Long commentsMtsn;
      private String businessUnit;
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private long attachmentGrp;
      private BigDecimal cost;
      private BigDecimal extendedCost;
+
+     // Non-DB field
+     private String itemDesc;
 
     public GtInventory() {
     }
@@ -192,9 +204,13 @@ public class GtInventory  extends DomainBase {
         this.extendedCost = extendedCost;
     }
 
+    public String getItemDesc() {
+        return itemDesc;
+    }
 
-
-
+    public void setItemDesc(String itemDesc) {
+        this.itemDesc = itemDesc;
+    }
 }
 
 

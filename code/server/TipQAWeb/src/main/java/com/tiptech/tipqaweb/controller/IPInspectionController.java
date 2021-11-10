@@ -1,4 +1,4 @@
-// LINT_TAG EDC5C3D233A0FC4AAA9E6FABD38730FC7795EEA1C61ED57174DEFC756690D05F
+// LINT_TAG 20D5C079D4E8677C79F4ACAA95E1177C8D61FA893131157812BDCADF43757906
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -29,74 +29,7 @@ import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.AddCommonCriteriaRequestDTO;
-import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
-import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
-import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
-import com.tiptech.tipqaservices.dto.FaiListDTO;
-import com.tiptech.tipqaservices.dto.GProcessCodeByOperationRequestDTO;
-import com.tiptech.tipqaservices.dto.GProcessCodeResponseDTO;
-import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
-import com.tiptech.tipqaservices.dto.GetAQLListResponseDTO;
-import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
-import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
-import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
-import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
-import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
-import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
-import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
-import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
-import com.tiptech.tipqaservices.dto.IPInstructionsListRequestDTO;
-import com.tiptech.tipqaservices.dto.IPInstructionsListResponseDTO;
-import com.tiptech.tipqaservices.dto.IPOfflineInspectDetailRequestDTO;
-import com.tiptech.tipqaservices.dto.IPOfflineInspectionListResponseDTO;
-import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
-import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListRequestDTO;
-import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
-import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
-import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
-import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
-import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
-import com.tiptech.tipqaservices.dto.IpBlankCritRequestDTO;
-import com.tiptech.tipqaservices.dto.IpCheckSkipLotRecordRequestDTO;
-import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
-import com.tiptech.tipqaservices.dto.IpCriteriaBaseRequestDTO;
-import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
-import com.tiptech.tipqaservices.dto.IpCriteriaListResponseDTO;
-import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
-import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
-import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
-import com.tiptech.tipqaservices.dto.IpModifyKeyDataRequestDTO;
-import com.tiptech.tipqaservices.dto.IpNcHistoryResponseDTO;
-import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
-import com.tiptech.tipqaservices.dto.IpRecordListResponseDTO;
-import com.tiptech.tipqaservices.dto.IpRecordsByDpmSnRequestDTO;
-import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
-import com.tiptech.tipqaservices.dto.IpSampLevelSaveUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.IpSampleLevelListResponseDTO;
-import com.tiptech.tipqaservices.dto.IpSetupDTO;
-import com.tiptech.tipqaservices.dto.IpSkipLotAuditTrailResponseDTO;
-import com.tiptech.tipqaservices.dto.IpSkipLotListResponseDTO;
-import com.tiptech.tipqaservices.dto.IpSkipLotSaveUpdateRequestResponseDTO;
-import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
-import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
-import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
-import com.tiptech.tipqaservices.dto.QIFUploadDTO;
-import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveIpMaintenanceRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveIpNumCustDataCalcHistRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveIpNumCustDataCalcHistResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
-import com.tiptech.tipqaservices.dto.SerialMapDTO;
-import com.tiptech.tipqaservices.dto.SuccessDTO;
-import com.tiptech.tipqaservices.dto.UploadIpCriteriaResponseDTO;
-import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.service.InspectionService;
 import com.tiptech.tipqaservices.service.IpInspectionReportService;
 import com.tiptech.tipqaservices.service.IpToolUsageService;
@@ -144,10 +77,10 @@ public class IPInspectionController {
 
     @Autowired
     private PushNotificationService pushNotificationService;
-    
+
     @Autowired
     private ServletContext context;
-    
+
     @Autowired
     private UserInfo userInfo;
 
@@ -156,7 +89,7 @@ public class IPInspectionController {
 
     @Autowired
     private IpInspectionReportService ipInspectionReportService;
-    
+
     @RequestMapping(value = "ip/ipSetup", method = RequestMethod.PUT)
     public IpSetupDTO getIpSetup() {
         IpSetupDTO response = null;
@@ -192,7 +125,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ip/setup", method = RequestMethod.PUT)
     public IPSetupResponseDTO getIPSetup(/* @RequestBody IPSetupRequestDTO req */) {
         IPSetupResponseDTO response = null;
@@ -209,7 +142,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ip/findFaiRecord", method = RequestMethod.PUT)
     public IpFaiDetaillistResponseDTO findFaiIpRecord(@RequestBody IPFaiRecordRequestDTO req) {
         IpFaiDetaillistResponseDTO response = null;
@@ -226,7 +159,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/IPInspection", method = RequestMethod.PUT)
     public InspectionResponseDTO ipInspection(@RequestBody InspectionListingRequestDTO req) {
         InspectionResponseDTO inspectionResponseDTO = null;
@@ -251,11 +184,11 @@ public class IPInspectionController {
         }
         return inspectionResponseDTO;
     }
-    
+
     @RequestMapping(value = "ip/woSerialList", method = RequestMethod.PUT)
     public SerialMapDTO getWorkOrderSerialList(@RequestBody IPWorkOrderSerialListRequestDTO req) {
         SerialMapDTO response = null;
-        
+
         try {
             if (req != null && req.validate()) {
                 response = inspectionService.getWorkOrderSerialList(req);
@@ -266,10 +199,10 @@ public class IPInspectionController {
             response = new SerialMapDTO();
             response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        } 
-        
+        }
+
         return response;
-        
+
     }
 
     @RequestMapping(value = "/IPInspection/memotext", method = RequestMethod.PUT)
@@ -319,7 +252,7 @@ public class IPInspectionController {
         }
         return req;
     }
-    
+
     @RequestMapping(value = "ip/create", method = RequestMethod.PUT)
     public IPInspectionResponseDTO createIpRecord(@RequestBody IPInspectionResponseDTO req) {
         IPInspectionResponseDTO response = null;
@@ -337,7 +270,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ip/update", method = RequestMethod.PUT)
     public IPInspectionResponseDTO updateIpRecord(@RequestBody IPInspectionResponseDTO req) {
         IPInspectionResponseDTO response = null;
@@ -360,7 +293,7 @@ public class IPInspectionController {
         SaveInspectionRowRequestDTO response;
         try {
             if (req != null && req.validate()) {
-                response = inspectionService.saveInspectionRow(req);
+                response = inspectionService.saveInspectionRow(req, false);
             } else {
                 throw new Exception( "ipInspectionSave has no request parameters." );
             }
@@ -373,7 +306,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/IPInspection/deleteIpRecord", method = RequestMethod.PUT)
     public BaseDTO deleteIpRecord(@RequestBody IpRecordDeleteRequestDTO req) throws Exception {
         BaseDTO response = null;
@@ -392,7 +325,7 @@ public class IPInspectionController {
                 response = inspectionService.deleteIpRecord(req);
 
                 lockRes = recordLockingService.unLockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit());
-            } 
+            }
         } catch (Throwable e) {
             response = new BaseDTO();
             logger.error(e.getMessage(), e);
@@ -422,7 +355,7 @@ public class IPInspectionController {
         try {
             if (req != null && req.validate()) {
                 //logger.debug("try saveInspectionRow");
-                inspectionService.saveInspectionRow(req);
+                inspectionService.saveInspectionRow(req, false);
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
@@ -432,7 +365,7 @@ public class IPInspectionController {
         }
         return req;
     }
-    
+
     @RequestMapping(value = "ip/unlockLogout", method = RequestMethod.PUT)
     public @ResponseBody
     RecordLockingResponseDTO unlockLogout(@RequestBody SaveInspectionRowRequestDTO aRequest, HttpServletRequest request) {
@@ -450,7 +383,7 @@ public class IPInspectionController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
-        }     
+        }
         try {
             if (aRequest != null && aRequest.validate()) {
                 //logger.debug("Lock has been removed succesfully on closing the Browser.");
@@ -486,7 +419,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ipInspection/addCommonCriteria", method = RequestMethod.PUT)
     public InsertCommonCriteriaResponseDTO addCommonCriteria( @RequestBody AddCommonCriteriaRequestDTO req ) {
         InsertCommonCriteriaResponseDTO response = null;
@@ -550,7 +483,7 @@ public class IPInspectionController {
         }
         return resp;
     }
-    
+
     @RequestMapping(value = "ip/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody
     IpPwAdminResponseDTO getPwAdmin() {
@@ -564,7 +497,7 @@ public class IPInspectionController {
         }
         return response;
     }
-        
+
     @RequestMapping(value = "/IPInspection/getIpFaiDetailList", method = RequestMethod.PUT)
     public IpFaiDetaillistResponseDTO getIpFaiDetailList(@RequestBody IpFaiDetaillistRequestDTO req) {
         IpFaiDetaillistResponseDTO response = null;
@@ -580,7 +513,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/IPInspection/getIpNcHistory", method = RequestMethod.PUT)
     public IpNcHistoryResponseDTO getIpNcHistory(@RequestBody IpNcHistoryRequestDTO req) {
         IpNcHistoryResponseDTO response = null;
@@ -596,7 +529,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ip/getAutoFillingInspectionProcessCodes", method = RequestMethod.PUT)
     public GetProcessCodesResponseDTO getAutoFillingInspectionProcessCodes(@RequestBody AutoFillInspectionProcessCodeRequestDTO request){
         GetProcessCodesResponseDTO response = null;
@@ -612,7 +545,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ipMaintenance/getIpSpecificCrit", method = RequestMethod.PUT)
     public IpSpecificCriteriaResponseDTO getIpSpecificCriteriaQueryResult(@RequestBody IpSpecificCriteriaRequestDTO request){
         IpSpecificCriteriaResponseDTO response = null;
@@ -628,12 +561,14 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ipMaintenance/getSpecCritDetailDropDownInfo", method = RequestMethod.PUT)
-    public IpCriteriaDetailDropDownInfoResponseDTO getSpecCritDetailDropDownInfo(){
+    public IpCriteriaDetailDropDownInfoResponseDTO getSpecCritDetailDropDownInfo(@RequestBody DefaultListsForCriteriaRequestDTO request){
         IpCriteriaDetailDropDownInfoResponseDTO response = null;
         try {
-            response = inspectionService.getSpecCritDetailDropDownInfo();
+            if (request != null && request.validate()) {
+                response = inspectionService.getSpecCritDetailDropDownInfo(request.getAppliesToModule());
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new IpCriteriaDetailDropDownInfoResponseDTO();
@@ -658,7 +593,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "fai/saveFirstReceipt", method = RequestMethod.PUT)
     public FaiDTO saveFirstReceipt( @RequestBody FaiDTO req ) {
         FaiDTO response = null;
@@ -674,7 +609,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "fai/deleteFirstReceipt", method = RequestMethod.PUT)
     public FaiDTO deleteFirstReceipt( @RequestBody FaiDTO req ) {
         FaiDTO response = null;
@@ -690,7 +625,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/getAqlSampleList", method = RequestMethod.PUT)
     public GetAQLListResponseDTO getAqlSampleList( @RequestBody GetAQLListRequestDTO req ) {
         GetAQLListResponseDTO response = null;
@@ -706,7 +641,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ipMaintenance/saveIpCriteria", method = RequestMethod.PUT)
     public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(@RequestBody SaveIpCriteriaRequestDTO request) throws Throwable {
         SaveIpCriteriaRequestDTO response = null;
@@ -722,7 +657,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ipMaintenance/createMultipleIpCriteriaFromCopyWiz", method = RequestMethod.PUT)
     public SaveMultipleIpSpecCritRequestDTO createMultipleIpCriteriaFromCopyWiz(@RequestBody SaveMultipleIpSpecCritRequestDTO request){
         SaveMultipleIpSpecCritRequestDTO response = null;
@@ -738,7 +673,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ipMaintenance/validateIpSpecCritList", method = RequestMethod.PUT)
     public SaveMultipleIpSpecCritRequestDTO validateIpSpecCritList(@RequestBody SaveMultipleIpSpecCritRequestDTO request){
         SaveMultipleIpSpecCritRequestDTO response = null;
@@ -754,8 +689,8 @@ public class IPInspectionController {
         }
         return response;
     }
-    
-    
+
+
     @RequestMapping(value = "ipMaintenance/getIpCriteriaUsageList", method = RequestMethod.PUT)
     public CriteriaUsageListResponseDTO getIpCriteriaUsageList(@RequestBody CriteriaUsageListRequestDTO request){
         CriteriaUsageListResponseDTO response = null;
@@ -771,8 +706,8 @@ public class IPInspectionController {
         }
         return response;
     }
-    
-    
+
+
     @RequestMapping(value = "ipMaintenance/getIpCriteriaHistory", method = RequestMethod.PUT)
     public GetIpCriteriaHistAuditTrailResponseDTO getIpCriteriaHistory(@RequestBody IpCriteriaBaseRequestDTO request){
         GetIpCriteriaHistAuditTrailResponseDTO response = null;
@@ -788,7 +723,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ipMaintenance/getIpCommonCriteriaHistory", method = RequestMethod.PUT)
     public GetIpCommonCriteriaHistAuditTrailResponseDTO getIpCommonCriteriaHistory(@RequestBody IpCommonCriteriaBaseRequestDTO request){
         GetIpCommonCriteriaHistAuditTrailResponseDTO response = null;
@@ -804,7 +739,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ipMaintenance/saveIpCommonCriteria", method = RequestMethod.PUT)
     public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(@RequestBody SaveIpCommonCriteriaRequestDTO request)throws Throwable{
         SaveIpCommonCriteriaRequestDTO response = null;
@@ -820,7 +755,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ipMaintenance/deleteIpCriteria", method = RequestMethod.PUT)
     public BaseDTO deleteIpCriteria(@RequestBody IpCriteriaBaseRequestDTO request){
         BaseDTO response = null;
@@ -836,13 +771,13 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ipMaintenance/deleteIpCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO deleteIpCommonCriteria(@RequestBody IpCommonCriteriaBaseRequestDTO request){
         BaseDTO response = null;
         try {
             if ( request != null && request.validate() ) {
-                inspectionService.deleteIpCommonCriteria(request);
+                response = inspectionService.deleteIpCommonCriteria(request);
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -856,7 +791,7 @@ public class IPInspectionController {
     public BaseDTO getIpProcessToCommonCriteriaList(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
         try {
-            response = processCodeService.getIpProcessToCommonCriteriaList(request);            
+            response = processCodeService.getIpProcessToCommonCriteriaList(request);
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new BaseDTO();
@@ -865,7 +800,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "getIpProcessToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO getIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
@@ -879,7 +814,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "createOrUpdateIpProcessToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO createOrUpdateIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
@@ -893,7 +828,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "insertMultipleIpProcessToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO insertMultipleIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaListRequestDTO request){
         BaseDTO response = null;
@@ -907,7 +842,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "deleteIpProcessToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO deleteIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
@@ -921,7 +856,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ip/getDefaultCriteria", method = RequestMethod.PUT)
     public @ResponseBody IpGetDefaultCritResponseDTO getDefaultCriteria(@RequestBody GetDefaultCritRequestDTO aRequest) {
         IpGetDefaultCritResponseDTO response = null;
@@ -937,7 +872,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ip/getCommonCritDetailDropDownInfo", method = RequestMethod.PUT)
     public @ResponseBody CriteriaDetailDropDownInfoResponseDTO getRiCritDetailDropDownInfo(){
         CriteriaDetailDropDownInfoResponseDTO response = null;
@@ -951,7 +886,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ip/updateIpDefaultCriteria", method = RequestMethod.PUT)
     public @ResponseBody IpGetDefaultCritResponseDTO updateRiDefaultCriteria(@RequestBody IpUpdateDefaultCritRequestDTO aRequest) {
         IpGetDefaultCritResponseDTO response = null;
@@ -967,7 +902,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ip/reverseInspectionRecord", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO reverseInspectionRecord(@RequestBody IpReverseRequestDTO req) {
         BaseDTO response = null;
@@ -994,7 +929,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ip/ipMaintenanceSave", method = RequestMethod.PUT)
     public IPInspectionResponseDTO ipMaintenanceSave(@RequestBody SaveIpMaintenanceRequestDTO req) {
         IPInspectionResponseDTO response;
@@ -1013,7 +948,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "sn/getIpRecordsByDpmSn", method = RequestMethod.PUT)
     public IpRecordListResponseDTO getInspectionRecordsByDpmSn(@RequestBody IpRecordsByDpmSnRequestDTO req) {
         IpRecordListResponseDTO response;
@@ -1032,7 +967,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ip/getIpTraceableConfigurationSetup", method = RequestMethod.PUT)
     public IpTraceableConfigurationSetupResponseDTO getIpTraceableConfigurationSetup(@RequestBody IpTraceableConfigurationSetupRequestDTO request) {
         IpTraceableConfigurationSetupResponseDTO response;
@@ -1067,12 +1002,12 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ip/uploadIpCriteria", method = RequestMethod.PUT)
     public UploadIpCriteriaResponseDTO uploadIpCriteria (@RequestBody QIFUploadDTO request){
         UploadIpCriteriaResponseDTO response = null;
         try {
-            response = inspectionService.uploadIpCriteria(request);            
+            response = inspectionService.uploadIpCriteria(request);
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
             response = new UploadIpCriteriaResponseDTO();
@@ -1081,12 +1016,12 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ip/uploadIpInspection", method = RequestMethod.PUT)
     public QIFUploadDTO uploadIpInspection (@RequestBody QIFUploadDTO request){
         QIFUploadDTO response = null;
         try {
-            response = inspectionService.uploadIpInspection(request);            
+            response = inspectionService.uploadIpInspection(request);
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
             response = new QIFUploadDTO();
@@ -1095,7 +1030,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ip/getIpCriteriaReqToolList", method = RequestMethod.PUT)
     public IpCriteriaReqToolListResponseDTO getIpCriteriaReqToolList(@RequestBody IpCriteriaReqToolListRequestDTO request){
         IpCriteriaReqToolListResponseDTO response = null;
@@ -1111,12 +1046,12 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ip/uploadIpCriteriaResults", method = RequestMethod.PUT)
     public SaveInspectionRowRequestDTO uploadIpCriteriaResults (@RequestBody QIFUploadDTO request){
         SaveInspectionRowRequestDTO response = null;
         try {
-            response = inspectionService.uploadIpCriteriaResults(request);            
+            response = inspectionService.uploadIpCriteriaResults(request);
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
             response = new SaveInspectionRowRequestDTO();
@@ -1125,7 +1060,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ip/getCustomDataCalcRunTimeData", method = RequestMethod.PUT)
     public GetCustomDataCalcRunTimeDataResponseDTO getCustomDataCalcRunTimeData(@RequestBody GetCustomDataCalcRunTimeDataRequestDTO request) {
         GetCustomDataCalcRunTimeDataResponseDTO response = new GetCustomDataCalcRunTimeDataResponseDTO();
@@ -1140,7 +1075,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ip/saveIpNumCustomDataCalcHist", method = RequestMethod.PUT)
     public SaveIpNumCustDataCalcHistResponseDTO saveIpNumCustDataCalcHist(@RequestBody SaveIpNumCustDataCalcHistRequestDTO request) {
         SaveIpNumCustDataCalcHistResponseDTO response = new SaveIpNumCustDataCalcHistResponseDTO();
@@ -1175,7 +1110,7 @@ public class IPInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ip/offlineInspectDetailList", method = RequestMethod.PUT)
     public IPOfflineInspectionListResponseDTO getIPOfflineInspectDetailList(@RequestBody IPOfflineInspectDetailRequestDTO req) {
         IPOfflineInspectionListResponseDTO response = null;
@@ -1205,7 +1140,7 @@ public class IPInspectionController {
                 String filename = attachment.getFilename();
                 ContentDisposition contentDisposition = ContentDisposition.builder("inline")
                         .filename(filename)
-                        .build(); 
+                        .build();
                 headers.setContentDisposition(contentDisposition);
                 headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");

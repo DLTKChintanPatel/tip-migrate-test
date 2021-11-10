@@ -1,4 +1,4 @@
-// LINT_TAG 6B37FA40A7403D3F5EA154984B4783705553049554EAA5B488316166D5081F79
+// LINT_TAG AF51B8BFD0F4985BD3CB62FCE11AC54379DE3B9521399A6C92687440CA4E0FD5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.StgRepairOrderDAO;
 import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
 import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
+import com.tiptech.tipqadatamodel.dao.StgSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoCustomerDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
@@ -38,7 +39,8 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
-import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.SAPAgentServiceName;
 import com.tiptech.tipqadatamodel.domain.SAPOptions;
 import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
@@ -199,6 +201,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     @Autowired
     private StgLocationCodesDAO stgLocationCodesDAO;
+    
+    @Autowired
+    private StgSerialAssignDAO stgSerialAssignDAO;
 
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
@@ -2007,9 +2012,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return response;
     }
 
-    private IntSnTransTmp populateSnAssignFromJSON(JsonNode hostSnAssign, StgWorkOrder stgWorkOrder, AgentInfoDTO agentInfo) {
-        IntSnTransTmp intSnTransTmp = new IntSnTransTmp();
+    private StgSerialAssign populateSnAssignFromJSON(JsonNode hostSnAssign, StgWorkOrder stgWorkOrder, AgentInfoDTO agentInfo) {
+        StgSerialAssign stgSerialAssign = new StgSerialAssign();
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+        SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
         GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), agentInfo.getBusinessUnit());
         List<GWorkOrderType> typeList = stgWorkOrderDAO.getWorkOrderType(stgWorkOrder.getWorkOrderType(),
                 businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
@@ -2017,22 +2023,27 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         if (!(typeList.isEmpty() || typeList.get(0) == null)) {
             workOrderType = typeList.get(0);
         }
-        intSnTransTmp.setWorkOrder(hostSnAssign.get("Aufnr").asText());
-        intSnTransTmp.setSerialnum(hostSnAssign.get("Serial").asText());
-        intSnTransTmp.setOperation(hostSnAssign.get("Ktsch").asText());
-        intSnTransTmp.setStepOrder(hostSnAssign.get("Vornr").asLong());
-        intSnTransTmp.setHostMrpType(agentInfo.getMrpType());
-        intSnTransTmp.setPartNumber(stgWorkOrder.getPartNumber());
-        intSnTransTmp.setComponent(stgWorkOrder.getPartNumber());
-        intSnTransTmp.setPartRev(stgWorkOrder.getPartRevision());
-        intSnTransTmp.setOperator(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-        intSnTransTmp.setHostLastImportDate(stgWorkOrder.getHostLastImportDate());
-        intSnTransTmp.setHostOrganization(stgWorkOrder.getHostOrganization());
-        intSnTransTmp.setBusinessUnit(agentInfo.getBusinessUnit());
-        intSnTransTmp.setOpdatetime(stgWorkOrder.getHostLastImportDate());
-        intSnTransTmp.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? stgWorkOrder.getWorkOrder(): stgWorkOrder.getLotCode());
-        intSnTransTmp.setFromHost("T");
-        intSnTransTmp.setrStatus("A");
+        stgSerialAssign.setWorkOrder(hostSnAssign.get("Aufnr").asText());
+        stgSerialAssign.setSerialnum(hostSnAssign.get("Serial").asText());
+        String operation = hostSnAssign.get("Ktsch").asText();
+        if (isNullorEmpty(operation)) {
+            operation = snSetup.getDefaultOpcodeConfig() != null ? snSetup.getDefaultOpcodeConfig() :
+                    EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue();
+        }
+        stgSerialAssign.setOperation(operation);
+        stgSerialAssign.setStepOrder(hostSnAssign.get("Vornr").asLong());
+        stgSerialAssign.setHostMrpType(agentInfo.getMrpType());
+        stgSerialAssign.setPartNumber(stgWorkOrder.getPartNumber());
+        stgSerialAssign.setComponent(stgWorkOrder.getPartNumber());
+        stgSerialAssign.setPartRev(stgWorkOrder.getPartRevision());
+        stgSerialAssign.setOperator(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        stgSerialAssign.setHostLastImportDate(stgWorkOrder.getHostLastImportDate());
+        stgSerialAssign.setHostOrganization(stgWorkOrder.getHostOrganization());
+        stgSerialAssign.setBusinessUnit(agentInfo.getBusinessUnit());
+        stgSerialAssign.setOpdatetime(stgWorkOrder.getHostLastImportDate());
+        stgSerialAssign.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? stgWorkOrder.getWorkOrder(): stgWorkOrder.getLotCode());
+        stgSerialAssign.setFromHost("T");
+        stgSerialAssign.setrStatus("A");
         String autoCreateConfig = "F";
         if ("T".equals(buObject.getAutoCreateConfiguration())
                 && (itemMaster != null && "T".equals(itemMaster.getConfigurationRequired()))
@@ -2042,18 +2053,18 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 && "F".equals(workOrderType.getSuppressAutoCreateTc())) {
             autoCreateConfig = "T";
         }
-        intSnTransTmp.setCreateConfiguration(autoCreateConfig);
-        return intSnTransTmp;
+        stgSerialAssign.setCreateConfiguration(autoCreateConfig);
+        return stgSerialAssign;
     }
 
     private void processSubAgentSnAssign(ArrayNode hostSnAssignList, StgWorkOrder stgWorkOrder, InterfaceAgentLogDTO logDTO) throws Exception{
         try {
             for(JsonNode hostSnAssign : hostSnAssignList) {
-                IntSnTransTmp intSnTransTmp = populateSnAssignFromJSON(hostSnAssign, stgWorkOrder, logDTO.getAgentInfo());
+                StgSerialAssign stgSerialAssign = populateSnAssignFromJSON(hostSnAssign, stgWorkOrder, logDTO.getAgentInfo());
                 agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Serial Assign Record: Work Order: " + intSnTransTmp.getWorkOrder() + " Serial Number: " +
-                        intSnTransTmp.getSerialnum());
-                businessUnitDAO.saveOrUpdateObject(intSnTransTmp);
+                        "Serial Assign Record: Work Order: " + stgSerialAssign.getWorkOrder() + " Serial Number: " +
+                        stgSerialAssign.getSerialnum());
+                stgSerialAssignDAO.saveOrUpdateStgSerialAssign(stgSerialAssign, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
             }
         } catch (Exception ex) {
             logExceptionForAgent(ex,"InterfaceSAPToTipQaService.processSubAgentSnAssign", logDTO);

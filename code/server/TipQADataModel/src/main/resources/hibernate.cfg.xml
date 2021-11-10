@@ -719,7 +719,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgWoPickList.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgWoCustomer.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgWorkOrderRouteHeader.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/IntSnTransTmp.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgWorkOrderOperationSteps.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgLocationCodes.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgReceiver.hbm.xml"/>
@@ -972,7 +971,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnEventPartNumberRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnEventSegmentRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ConditionalFormatEmailHistory.hbm.xml"/>
-    	<mapping resource="com/tiptech/tipqadatamodel/domain/CmTaskPlan.hbm.xml"/>
+	<mapping resource="com/tiptech/tipqadatamodel/domain/CmTaskPlan.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmTaskPlanHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmApprovals.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmTaskPlanTmplt.hbm.xml"/>
@@ -988,6 +987,10 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnLogEventHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnLogEventSummary.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnLogEventSummaryHist.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/QSavedQueryAcIdRel.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtConsumables.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtInventoryTrans.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtConsumableUse.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgSerialAssign.hbm.xml"/>
+	<mapping resource="com/tiptech/tipqadatamodel/domain/QSavedQueryAcIdRel.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>
