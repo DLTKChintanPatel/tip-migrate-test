@@ -1,4 +1,4 @@
-// LINT_TAG D794651BC84F9B0C956D0F4512CADC827A8AD164F44D98615533B01EF147F9F8
+// LINT_TAG 9BAE08CFC7F53A0E2044BD412943FD70088F2174B59CAEF281D4776EDE877EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.StgSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -130,26 +130,26 @@ public class StgWorkOrderDAO extends BaseDAO{
         return response;
     }
     
-    public List<StgSnTransTmp> getStgSnTransForWorkOrder(String workOrder, String businessUnit){
+    public List<StgSerialAssign> getStgSnTransForWorkOrder(String workOrder, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgSnTransTmp.class);
+        Criteria cr = session.createCriteria(StgSerialAssign.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("rStatus", "A"));
-        List<StgSnTransTmp> response = (List<StgSnTransTmp>) cr.list();
+        List<StgSerialAssign> response = (List<StgSerialAssign>) cr.list();
         return response;
     }
     
-    public List<StgSnTransTmp> getOrderedStgSnTransForWorkOrder(String workOrder, String businessUnit, String rStatus){
+    public List<StgSerialAssign> getOrderedStgSnTransForWorkOrder(String workOrder, String businessUnit, String rStatus){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgSnTransTmp.class);
+        Criteria cr = session.createCriteria(StgSerialAssign.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("rStatus", rStatus));
         if(workOrder != null) {
             cr.add(Restrictions.eq("workOrder", workOrder));
         }
         cr.addOrder(Order.asc("opdatetime"));
-        List<StgSnTransTmp> response = (List<StgSnTransTmp>) cr.list();
+        List<StgSerialAssign> response = (List<StgSerialAssign>) cr.list();
         return response;
     }
     

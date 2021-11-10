@@ -1,4 +1,4 @@
-// LINT_TAG 40987A98C32FF42844B66FFB78ED26D8781737AF8C7B5188C46C4A21E3A7C870
+// LINT_TAG 1C1C9DC155AFAAA6FD238974763DCF49F6F471F546C8D7C2AF8413AA0A95F91B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3420,7 +3420,8 @@ public class CorrectiveActionService extends BaseDAO {
         CaTaskPlanTemplateNameResponseDTO response = null;
 
         for (int i = 0; i < request.getTaskPlanTemplateLowerData().size() && isNull(response); i++) {
-            GCaCode caCodeData = correctiveActionDAO.getCaCodeData(request.getTaskPlanTemplateLowerData().get(i).getCorrectCode(), request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
+            GCaCode caCodeData = correctiveActionDAO.getCaCodeData(request.getTaskPlanTemplateLowerData().get(i).getCorrectCode(), businessUnits);
             if (!isNull(caCodeData)) {
 //                List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
 //                List<CaTaskPlanTemplateLower> existingRecs = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTaskPlanTemplateLowerData().get(i).getTemplateUlsn(), businessUnits, request.getTaskPlanTemplateLowerData().get(i).getCorrectCode());
