@@ -1,4 +1,4 @@
-// LINT_TAG 95E6EA5D255591A7824EC7D50EE37A7305437EAAF5AA227A23E67DF8B9FA38E6
+// LINT_TAG D9BA2253211DDE4DB04C8265959165EFA3FD5840B76C94EE1797B71F553E8620
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -210,6 +210,7 @@ public class QueryService {
         List<QSavedQueryDTO> queries = response.getQueries();
         for (QSavedQueryDTO q : queries) {
             q.setSecurityGroups(queryDAO.getActiveQSavedQuerySecGrpRelList(q.getId()));
+            q.setLoginIds(queryDAO.getActiveQSavedQueryAcIdRelList(q.getId()));
         }
         response.setQueries(queries);
        
@@ -300,6 +301,7 @@ public class QueryService {
         if(userQuery.getOwnerId().equals(userInfo.getLoginId()) && userQuery.getqType().equals(req.getQueryType())) {
             result = queryDAO.deleteUserQuery(userQuery);
             queryDAO.deavtivateAllSecGrp(req.getId());
+            queryDAO.deactivateAllAcIdRel(req.getId());
         }
         response.setSuccess(result);
         return response;
