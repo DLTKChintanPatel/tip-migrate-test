@@ -11316,7 +11316,7 @@ SEGMENT_LIFE_LIMIT_USE = Segment Life Limit Use
 SEGMENT_TOTAL_USE = Segment Total Use
 SYSDATE = Sysdate
 CURRENT_USER = Current User
-SUMMARY_CHANGE_ITEMS_FOR_THIS_REVISION = Summary Change Items For This RevisionOPERATION_ALREADY_EXISTS_FOR_PLAN = Operation already exists as part of manufacturing plan.
+SUMMARY_CHANGE_ITEMS_FOR_THIS_REVISION = Summary Change Items For This Revision
 DUPLICATE_CONSUMABLE_ITEM_EXISTS = A duplicate Consumable Item Record already exists in the database
 PLEASE_ENTER_CONSUMABLE_ITEM_NUM = Please enter a valid Consumable Item value before continuing
 DUPLICATE_CONSUMABLE_INV_EXISTS = A duplicate Consumable Item Number already exists in the database
