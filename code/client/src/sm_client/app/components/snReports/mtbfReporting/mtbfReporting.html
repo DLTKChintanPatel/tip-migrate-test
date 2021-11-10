@@ -157,7 +157,7 @@
                     <div class="col-md-4">
                         <div class="row">
                             <div class="col-md-12">
-                                <fieldset class="scheduler-border">
+                                <fieldset class="scheduler-border" ng-disabled="vm.record.dataSource == 'dataSegment'">
                                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_TYPE}}">
                                         {{vm.vari[0].REPORT_TYPE}}
                                     </legend>

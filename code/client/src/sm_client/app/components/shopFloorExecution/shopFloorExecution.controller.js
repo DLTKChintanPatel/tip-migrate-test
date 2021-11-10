@@ -1,4 +1,4 @@
-// LINT_TAG FA068C1B64C6E9632119893419ABB45BE02D365D69F0DE45368DBD8D75BB7B60
+// LINT_TAG 8BAC41323E11718E4A25683837CCE7544066D8E6D079B3AAEE41A079C832D756
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12039,9 +12039,10 @@ class ShopFloorExecutionController extends ComponentController {
         }
         this.lowerLevelTransactionTypeList = this.getLowerLevelTransactionTypeList();
         if (!this.suppressingMatAllocForInventory) {
+            let lotNumber = inventoryItemLotCode || this.hasSelectedLotCode ? inventoryItemLotCode : this.currentLowerRecord.lotCode;
             this.getLowerLevelTransactMaterialGridData({
-                "lotNumber": inventoryItemLotCode || this.hasSelectedLotCode ? inventoryItemLotCode : this.currentLowerRecord.lotCode,
-                // "serialnum": this.selectedSerialNumber ? this.selectedSerialNumber : this.currentLowerRecord.llSerialNumber
+                "lotNumber": this.currentLowerRecord.traceByLotCode == "T" ? lotNumber : null,
+                "serialnum": this.selectedSerialNumber ? this.selectedSerialNumber : this.currentLowerRecord.llSerialNumber
             })
                 .then(data => {
                     this.initialDataForTransactMaterialModal();
