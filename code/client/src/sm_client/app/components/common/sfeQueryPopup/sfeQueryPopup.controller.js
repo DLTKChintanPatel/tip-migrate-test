@@ -1,8 +1,9 @@
-// LINT_TAG B6C19CBB3F947F7A824593D107FE85C9BD78311B396E722EEE063DAA6B74CF2
+// LINT_TAG 7DE4FE14FEC66B793488DD9ED85DE660BD10207D9F5AC7F523B00BDC5A5DE149
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 import ComponentController from '../../components.controller';
 
@@ -50,6 +51,7 @@ class SFEQueryPopupController extends ComponentController {
 
         this.allowedSecurityGroups = [];
         this.selectedSecurityGroups = [];
+        this.selectedLoginIds = [];
 
         this.dropdownSettings = {
             "scrollableHeight": '150px',
@@ -267,17 +269,19 @@ class SFEQueryPopupController extends ComponentController {
                     for (let item of tempQueries) {
                         let queryDetails = JSON.parse(item.conditions);
                         let newq = {
-                            "id":             item.id,
-                            "name":           item.name,
-                            "isDefault":      (item.qDefault === 'T'),
-                            "conditions":     queryDetails.conditions,
-                            "queryType":      "SFE_WO",
-                            "savePublic":     item.savePublic == 'T',
-                            "securityGroups": item.securityGroups
+                            "id":                item.id,
+                            "name":              item.name,
+                            "isDefault":         item.qDefault,
+                            "conditions":        queryDetails.conditions,
+                            "queryType":         "SFE_WO",
+                            "savePublic":        item.savePublic,
+                            "securityGroups":    item.securityGroups ? item.securityGroups : [],
+                            "loginIds":          item.loginIds ? item.loginIds : [],
+                            "supervisedLoginId": item.supervisedLoginId
                         };
                         self.savedQueriesWO.push(newq);
 
-                        if (newq.isDefault) {
+                        if (newq.isDefault == "T") {
                             self.defaultQueryWO = newq;
                             self.defaultQueryWOId = newq.id;
                             if (self.queryType === "SFE_WO") {
@@ -295,19 +299,21 @@ class SFEQueryPopupController extends ComponentController {
                     for (var item of tempQueries) {
                         let queryDetails = JSON.parse(item.conditions);
                         var newq = {
-                            "id":             item.id,
-                            "name":           item.name,
-                            "isDefault":      (item.qDefault === 'T'),
-                            "conditions":     queryDetails.conditions,
-                            "queryType":      "SFE_TI",
-                            "isMachine":      (item.qMachine === 'T'),
-                            "savePublic":     item.savePublic == 'T',
-                            "securityGroups": item.securityGroups
+                            "id":                item.id,
+                            "name":              item.name,
+                            "isDefault":         item.qDefault,
+                            "conditions":        queryDetails.conditions,
+                            "queryType":         "SFE_TI",
+                            "isMachine":         (item.qMachine === 'T'),
+                            "savePublic":        item.savePublic,
+                            "securityGroups":    item.securityGroups ? item.securityGroups : [],
+                            "loginIds":          item.loginIds ? item.loginIds : [],
+                            "supervisedLoginId": item.supervisedLoginId
 
                         };
                         self.savedQueriesTI.push(newq);
 
-                        if (newq.isDefault) {
+                        if (newq.isDefault == "T") {
                             self.defaultQueryTI = newq;
                             self.defaultQueryTIId = newq.id;
                             if (self.queryType === "SFE_TI") {
@@ -348,10 +354,7 @@ class SFEQueryPopupController extends ComponentController {
                 }
 
                 if (data.data.securityGroupList) {
-                    self.allowedSecurityGroups = data.data.securityGroupList.map(row => {
-                        row.label = row.securityGroup;
-                        return row;
-                    });
+                    self.prepareSecGrpSelection(data.data.securityGroupList);
                 }
             }
         });
@@ -384,7 +387,17 @@ class SFEQueryPopupController extends ComponentController {
             angular.element('#qpWarningMess').modal('show');
             return;
         }
-        this.initSaveQueryModal();
+
+        if (!this.currentQuery) {
+            this.currentQuery = {
+                "isDefault":         "F",
+                "queryType":         "SFE_WO",
+                "savePublic":        "F",
+                "securityGroups":    [],
+                "loginIds":          [],
+                "supervisedLoginId": "F"
+            };
+        }
         angular.element('#SaveQueryModal').modal('show');
     }
 
@@ -414,11 +427,15 @@ class SFEQueryPopupController extends ComponentController {
         }
 
         var params = {
-            "id":         qId,
-            "name":       this.currentQuery.name,
-            "queryType":  this.queryType,
-            "qDefault":   this.currentQuery.isDefault,
-            "conditions": JSON.stringify(q)
+            "id":                qId,
+            "name":              this.currentQuery.name,
+            "queryType":         this.queryType,
+            "qDefault":          this.currentQuery.isDefault,
+            "conditions":        JSON.stringify(q),
+            "savePublic":        this.currentQuery.savePublic,
+            "supervisedLoginId": this.currentQuery.supervisedLoginId,
+            "securityGroups":    this.selectedSecurityGroups,
+            "loginIds":          this.currentQuery.loginIds
         };
 
         var self = this;
@@ -494,7 +511,7 @@ class SFEQueryPopupController extends ComponentController {
         let query = {
             "id":        -1,
             "name":      "blank",
-            "isDefault": false
+            "isDefault": "F"
         };
         query.conditions = [];
         this.defaultQuery = query;
@@ -1144,7 +1161,12 @@ class SFEQueryPopupController extends ComponentController {
         }
     }
 
-    initSaveQueryModal() {
+    prepareSecGrpSelection(securityGroupList) {
+        this.allowedSecurityGroups = securityGroupList.map(row => {
+            row.label = row.securityGroup;
+            return row;
+        });
+
         this.selectedSecurityGroups = [];
         if (this.allowedSecurityGroups && this.allowedSecurityGroups.length > 0) {
             if (this.allowedSecurityGroups.length == 1) {
@@ -1157,6 +1179,40 @@ class SFEQueryPopupController extends ComponentController {
                 });
             }
         }
+    }
+
+    findLoginId () {
+        let params = {
+            "supervisor": this.userData.loginId
+        };
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this, true, params);
+    }
+
+    loginIdFindFormGridClickOK (rows) {
+        angular.element('#loginIdQuery').modal('hide');
+        this.addLoginIds(rows);
+    }
+
+    addLoginIds(loginIds) {
+        loginIds.forEach(newId => {
+            let index = this.currentQuery.loginIds.findIndex(id => id.loginId == newId.loginId);
+            if (index == -1) {
+                this.currentQuery.loginIds.push({
+                    "loginId": newId.loginId,
+                    "label":   this.prepareLoginIdListLabel(newId)
+                });
+            }
+        });
+    }
+
+    prepareLoginIdListLabel(newId) {
+        return newId.loginId + "\t" +  newId.firstName + "\t" + newId.lastName;
+    }
+
+    removeLoginIds() {
+        this.currentQuery.loginIds = this.currentQuery.loginIds.filter(id =>
+            !this.selectedLoginIds.includes(id));
     }
 }
 

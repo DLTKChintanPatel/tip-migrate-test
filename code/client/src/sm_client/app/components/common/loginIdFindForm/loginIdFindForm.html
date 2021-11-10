@@ -72,7 +72,8 @@
                             <label >{{vm.vari[0].SUPERVISOR}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.supervisor" ng-focus="vm.helpModalListener(vm.vari[0].SUPERVISOR, 'Supervisor')" name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.supervisor" ng-disabled="vm.supervisorFixed"
+                            ng-focus="vm.helpModalListener(vm.vari[0].SUPERVISOR, 'Supervisor')" name="none" autocomplete="off"/>
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.drilldownSupervisor()">
                                 <i class="glyphicon glyphicon-info-sign" />
                             </span>

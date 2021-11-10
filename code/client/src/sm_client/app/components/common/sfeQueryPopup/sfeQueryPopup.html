@@ -112,53 +112,57 @@
 </div> -->
 
 <div class="modal" id="SaveQueryModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1070;">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 60%;">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 50%;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.lang.SAVE_QUERY_MODAL_TITLE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="col-sm-12">
-                    <div class="row">
-                        {{vm.lang.SAVE_QUERY_MODAL_DESC}}
-                    </div>
-                    <div class="row">
-                        <input type="text" ng-model="vm.currentQuery.name" class="form-control" autocomplete="off"/>
-                    </div>
-                    <div class="col-sm-5">
-                        <div class="row">
-                            <input type="checkbox" ng-model="vm.currentQuery.isDefault"/>
-                            <label> {{vm.lang.MARK_AS_DEFAULT}} </label>
+                    <div class="margin-btn-rows">
+                        <div class="col-sm-10">
+                            <label>{{vm.lang.SAVE_QUERY_MODAL_DESC}}</label>
                         </div>
-                        <div class="row">
-                            <input type="checkbox" ng-model="vm.currentQuery.savePublic"/>
-                            <label> {{vm.lang.PUBLIC}} </label>
+                    </div>
+                    <div class="margin-btn-rows">
+                        <div class="col-sm-10">
+                            <input type="text" ng-model="vm.currentQuery.name" class="form-control" autocomplete="off"/>
                         </div>
-                        <div class="row">
-                            <label>{{vm.lang.SECURITY_GROUPS}}</label>
-                            <div selected-model="vm.selectedSecurityGroups" options="vm.allowedSecurityGroups" extra-settings="vm.dropdownSettings" style="width:500px;" ng-if="!vm.isSingleSecGrp" disabled="!vm.newQuery.savePublic"></div>
-                            <div ng-if="vm.isSingleSecGrp">
-                                <input type="checkbox" ng-checked="vm.newQuery.savePublic" disabled/>
-                                <label>{{vm.selectedSecurityGroups[0].label}}</label>
+                    </div>
+                    <div class="margin-btn-rows">
+                        <div class="col-sm-4">
+                            <div class="margin-btn-rows">
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.currentQuery.isDefault"/>
+                                <label> {{vm.lang.MARK_AS_DEFAULT}} </label>
+                            </div>
+                            <div class="margin-btn-rows">
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.currentQuery.savePublic"/>
+                                <label> {{vm.lang.PUBLIC}} </label>
+                            </div>
+                            <div class="margin-btn-rows">
+                                <label>{{vm.lang.SECURITY_GROUPS}}</label>
+                                <div ng-dropdown-multiselect="" selected-model="vm.selectedSecurityGroups" 
+                                options="vm.allowedSecurityGroups" extra-settings="vm.dropdownSettings" style="width:500px;" 
+                                ng-if="!vm.isSingleSecGrp" disabled="vm.currentQuery.savePublic != 'T'"></div>
+                                <div ng-if="vm.isSingleSecGrp">
+                                    <input type="checkbox" ng-checked="vm.currentQuery.savePublic == 'T'" disabled/>
+                                    <label>{{vm.selectedSecurityGroups[0].label}}</label>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-sm-7">
-                        <div class="row">
-                            <div class="col-sm-6">
+                        <div class="col-sm-8">
+                            <div class="margin-btn-rows">
                                 <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.currentQuery.supervisedLoginId"/>
                                 <label> {{vm.lang.SUPERVISED_LOGIN_ID}} </label>
+                                <button type="button" class="btn-sm btn-primary" ng-click="vm.findLoginId()" 
+                                    ng-disabled="vm.currentQuery.supervisedLoginId != 'T'">{{vm.lang.FIND_LOGIN_ID}}</button>
+                                <button class="btn" title="Delete" ng-click="vm.removeLoginIds()" 
+                                    ng-disabled="!vm.selectedLoginIds || vm.selectedLoginIds.length == 0"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                             </div>
-                            <div class="col-sm-5">
-                                <button type="button" class="btn-sm btn-primary" ng-click="vm.findLoginId()">{{vm.lang.FIND_LOGIN_ID}}</button>
+                            <div class="margin-btn-rows">
+                                <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>
+                                <select ng-model="vm.selectedLoginIds" style="height:inherit" multiple class="form-control" ng-options="x.loginId as x.label for x in vm.currentQuery.loginIds"></select>
                             </div>
-                            <div class="col-sm-1">
-                                <button class="btn" title="Delete" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>
-                            <select ng-model="vm.selectedLoginIds" style="height:inherit" multiple class="form-control" ng-options="x for x in vm.currentQuery.loginIds"></select>
                         </div>
                     </div>
                 </div>
