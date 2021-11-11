@@ -100,6 +100,15 @@ public class TmCodeMaintDAO extends BaseDAO{
         TmPersonnelClass tmPersonnelClass = (TmPersonnelClass) cr.uniqueResult();   
         return tmPersonnelClass;        
     }
+
+    public List<TmPersonnelClass> getDuplicatePersonnelClass(String value, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnelClass.class);
+        cr.add(Restrictions.eq("personnelClass", value));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<TmPersonnelClass> tmPersonnelClass = cr.list();
+        return tmPersonnelClass;
+    }
     
     public List<TmPersonnelClass> getPersonnelClassList(String personnelClass, String personnelClassDesc, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();

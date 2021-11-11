@@ -81,9 +81,9 @@ public class TmCodeMaintService {
     public PersonnelClassUpdateResponseDTO updateSavePersonnelClass(PersonnelClassUpdateRequestDTO request) throws Exception {
         PersonnelClassUpdateResponseDTO response = new PersonnelClassUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        TmPersonnelClass personnelClass = tmCodeMaintDAO.getPersonnelClass(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits);
-        if (personnelClass != null && request.getIsNew() == true) {
-            if ("I".equals(personnelClass.getRStatus())) {
+        List<TmPersonnelClass> personnelClassList = tmCodeMaintDAO.getDuplicatePersonnelClass(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits);
+        if (!personnelClassList.isEmpty() && request.getIsNew() == true) {
+            if ("I".equals(personnelClassList.get(0).getRStatus())) {
                 response.setMessage("INACTIVE_PERSONNEL_CLASS");
             } else {
                 response.setMessage("DUPLICATE_PERSONNEL_CLASS");
