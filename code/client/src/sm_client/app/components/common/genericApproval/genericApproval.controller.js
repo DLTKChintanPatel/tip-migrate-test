@@ -1,4 +1,4 @@
-// LINT_TAG BE87FA41ED4926C398B38CD8A5ACC575E7347E9770BA05213CA267A786D2CF0E
+// LINT_TAG C8A88E3286B1B05E4B66B35A656B06A545759DDA033242271053E1F87E4BAAAF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -204,6 +204,10 @@ class GaApprovalsController extends ComponentController {
                     this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => (a.revision == b.revision) ? (a.asmntOrder - b.asmntOrder) : (b.revision - a.revision));
                     //When user reload the page then vari is null that's why we are passing empty object to prevent exception
                     this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
+                    let dataGrid = getGridInstance(this.gaApprovalsGridContainer);
+                    if (dataGrid) {
+                        dataGrid.deselectAll();
+                    }
                 }
             } );
     }
@@ -213,14 +217,21 @@ class GaApprovalsController extends ComponentController {
         gridConfig.columns = this.gaApprovalsService.getApprovalsGridColumns(vari, this.$scope, this.$compile, this.planItem);
         gridConfig.columnAutoWidth = true;
         gridConfig.height = 300;
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.pageSize = 8;
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
             'editing.allowUpdating': "vm.gridcanedit",
             'editing.allowDeleting': "vm.gridcanedit",
             'editing.allowAdding':   "vm.gridcanedit",
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -236,9 +247,13 @@ class GaApprovalsController extends ComponentController {
             if ( dataGrid ) {
                 var keys = dataGrid.getSelectedRowKeys();
                 if ( keys.length == 0 ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    this.gaRowData = e.component.getSelectedRowsData( 0 )[0];
-                    this.selectedRowData = this.gaRowData;
+                    if (this.gaApprovalsGridData && this.gaApprovalsGridData.length > 0) {
+                        this.gaRowData = this.gaApprovalsGridData.filter(row => row.transactedBy == null)[0];
+                        if (this.gaRowData) {
+                            e.component.selectRows(this.gaRowData, false);
+                            this.selectedRowData = this.gaRowData;
+                        }
+                    }
                 }
             }
             if ((this.sfeSetup.alwAddRequirement == "T") && (!this.isViewOnly())) {
