@@ -1,4 +1,4 @@
-// LINT_TAG E88B47DCC43C7A2D835E67D9B339BCF6588DF5F049400DF1ACCC83102D2074EC
+// LINT_TAG C3CF14D4FF74ED5ABAC5E8634904F124B4A61A05F5345E1B41B06D7B2F75F5D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,6 +61,7 @@ import com.tiptech.tipqadatamodel.domain.GtCustTrans;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtMasterExt;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtNumResult;
@@ -1219,6 +1220,8 @@ public class GageAndToolService {
                 newGtMaster.setGtStatusCode(isNullorEmpty(newGtMaster.getGtStatusCode())? "NEW" : newGtMaster.getGtStatusCode());
                 newGtMaster.setStatusCodeLogin(loginid);
                 newGtMaster.setStatusCodeDate(now);
+                updateGtMasterExtension(req, newGtMaster);
+
                 boolean updateGtType = this.generateToolNumberAndPopulateGtTypeField(newGtMaster, gtType);
                 if(isNullorEmpty(newGtMaster.getToolNum())) {
                     response.setMessage("ENTER_ASSET_NUMBER_VALUE");
@@ -1299,6 +1302,7 @@ public class GageAndToolService {
                     if (!isNull(gtMaster.getCalDueDate()) && !isNull(gtType.getEscOverdueCalib())) {
                         gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscOverdueCalib(), gtMaster.getBusinessUnit()));
                     }
+                    updateGtMasterExtension(req, gtMaster);
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
                     gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), gtMaster.getToolNum());
                 }
@@ -1306,6 +1310,17 @@ public class GageAndToolService {
         }
         BeanUtils.copyProperties(gtMaster, response);
         return response;
+    }
+
+    public void updateGtMasterExtension(GtMasterRequestDTO gtMaster, GtMaster gtMasterToUpdate) {
+        GtMasterExt gtMasterExt = gtMasterToUpdate.getGtMasterExt();
+        if(gtMasterExt == null) {
+            gtMasterExt = new GtMasterExt();
+        }
+        copyProperties(gtMaster.getGtMasterExt(), gtMasterExt);
+        copyProperties(gtMasterToUpdate, gtMasterExt);
+        gtMasterToUpdate.setGtMasterExt(gtMasterExt);
+        gtMasterExt.setGtMaster(gtMasterToUpdate);
     }
     
     private void updateMemoText(GtMasterRequestDTO req, GtMaster gtMaster) {

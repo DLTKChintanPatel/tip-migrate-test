@@ -8,6 +8,9 @@ public class GtAssetToStockRoomSaveUpdateDeleteRequestDTO extends BaseDTO {
     private boolean creating;
     private boolean updating;
     private String toolNum;
+    private String businessUnit;
+    private String stockRoom;
+    private String gtype;
     private List<GtAssetToStockRoomDTO> assetToStockRoomLocationList;
 
     public boolean isDeleting() {
@@ -48,5 +51,29 @@ public class GtAssetToStockRoomSaveUpdateDeleteRequestDTO extends BaseDTO {
 
     public void setAssetToStockRoomLocationList(List<GtAssetToStockRoomDTO> assetToStockRoomLocationList) {
         this.assetToStockRoomLocationList = assetToStockRoomLocationList;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getStockRoom() {
+        return stockRoom;
+    }
+
+    public void setStockRoom(String stockRoom) {
+        this.stockRoom = stockRoom;
+    }
+
+    public String getGtype() {
+        return gtype;
+    }
+
+    public void setGtype(String gtype) {
+        this.gtype = gtype;
     }
 }

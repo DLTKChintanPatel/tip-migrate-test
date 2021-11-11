@@ -1,4 +1,4 @@
-// LINT_TAG 4A3B31D7BB2BE5C5252E333B4ADBAD721D2BFF7CAA16F2E22FBB2B345A25B6D
+// LINT_TAG 4B2B4D2459203AB1310407003BB9640255AAC4CB412A912D2906F2C4911FE66A
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -9,6 +9,9 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -21,7 +24,26 @@ public class GtAssetToStockRoomRelDAO extends BaseDAO {
         saveOrUpdate(gtAssetToStockRoomRel);
     }
 
-    public List<GtAssetToStockRoomDTO> getGtAssetToStockRoomRelationList(String toolNum, String stockRoom, String gtType, List<String> buList) {
+    public GtAssetToStockRoomRel getGtAssetToStockRoomRel(String toolNum, String stockRoom, String gType, String location, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtAssetToStockRoomRel> criteria = builder.createQuery(GtAssetToStockRoomRel.class);
+        Root<GtAssetToStockRoomRel> root = criteria.from(GtAssetToStockRoomRel.class);
+        criteria.select(root).where(
+                builder.equal(root.get("toolNum"), toolNum),
+                builder.equal(root.get("stockRoom"), stockRoom),
+                builder.equal(root.get("gtype"), gType),
+                builder.equal(root.get("location"), location),
+                builder.in(root.get("businessUnit")).value(buList)
+        );
+        List<GtAssetToStockRoomRel> gtAssetToStockRoomRels =  session.createQuery(criteria).list();
+        if(gtAssetToStockRoomRels == null || gtAssetToStockRoomRels.isEmpty()) {
+            return null;
+        }
+        return gtAssetToStockRoomRels.get(0);
+    }
+
+    public List<GtAssetToStockRoomDTO> getGtAssetToStockRoomRelationList(String toolNum, String stockRoom, String gType, List<String> buList) {
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT A.GT_ASSET_TO_STOCK_ROOM_REL_PK, ");
         sql.append("  A.TOOL_NUM, ");
@@ -51,7 +73,7 @@ public class GtAssetToStockRoomRelDAO extends BaseDAO {
         query.setParameter("toolNum", toolNum);
         query.setParameter("stockRoom", stockRoom);
         query.setParameter("toolNum", toolNum);
-        query.setParameter("gType", gtType);
+        query.setParameter("gType", gType);
         List<Object[]> queryList = query.list();
         List<GtAssetToStockRoomDTO> response = new ArrayList<>();
         for(Object[] queryResult : queryList) {

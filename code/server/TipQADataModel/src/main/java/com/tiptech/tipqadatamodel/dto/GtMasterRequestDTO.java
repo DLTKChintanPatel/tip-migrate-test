@@ -1,4 +1,4 @@
-// LINT_TAG D277A91E866C73F082CDD5E8E0420BF0DE75992A834A25D2D5CAD8438F613748
+// LINT_TAG 2BE70C1BD7AA68EFF8A2FAA19D45C6F815227230A318B2A2EE2B2EF5FE338126
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.GtMasterExt;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -200,6 +201,8 @@ public class GtMasterRequestDTO extends BaseDTO {
     //For copy wizard
     private String fromCopyWizard;
     private String sourceToolNum;
+
+    private GtMasterExt gtMasterExt;
 
     /**
      * @return the toolNum
@@ -1984,4 +1987,11 @@ public class GtMasterRequestDTO extends BaseDTO {
         this.sourceToolNum = sourceToolNum;
     }
 
+    public GtMasterExt getGtMasterExt() {
+        return gtMasterExt;
+    }
+
+    public void setGtMasterExt(GtMasterExt gtMasterExt) {
+        this.gtMasterExt = gtMasterExt;
+    }
 }

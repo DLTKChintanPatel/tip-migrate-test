@@ -11318,3 +11318,4 @@ SYSDATE = Sysdate
 CURRENT_USER = Current User
 ASSET_NUMBER_TO_STOCK_ROOM_LOCATION_RELATION = Use Asset Number to Stock Room Location Relation
 PLEASE_ENABLE_ASSET_TO_STOCK_ROOM_LOCATION_BEFORE_CONTINUING = Please Enable Asset to Stock Room Location Before Continuing
+PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION = Please Enter a Valid Stock Room Location

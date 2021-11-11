@@ -1,4 +1,4 @@
-// LINT_TAG 14581B4024C93B271CFF4B13F130B5996FE8B7ABF40B7F19E94216F8AD1CDDFC
+// LINT_TAG F2512FAFC044E3F3697677B64D45DAEC243329110ED825EE1C268EF3ABD0246B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5779,26 +5779,49 @@ public class CommonCodeMaintService {
 
     public GtAssetToStockRoomResponseDTO saveUpdateDeleteAssetToStockRoomRel(GtAssetToStockRoomSaveUpdateDeleteRequestDTO request) {
         GtAssetToStockRoomResponseDTO response = new GtAssetToStockRoomResponseDTO();
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
         List<GtAssetToStockRoomDTO> assetToStockRoomLocationList = request.getAssetToStockRoomLocationList();
-        if(request.isCreating()) {
-            for(GtAssetToStockRoomDTO gtAssetToStockRoom : assetToStockRoomLocationList) {
-                GtAssetToStockRoomRel gtAssetToStockRoomRel = new GtAssetToStockRoomRel();
-                copyProperties(gtAssetToStockRoom, gtAssetToStockRoomRel);
+        for(GtAssetToStockRoomDTO gtAssetToStockRoom : assetToStockRoomLocationList) {
+            GtAssetToStockRoomRel gtAssetToStockRoomRel = gtAssetToStockRoomRelDAO.getGtAssetToStockRoomRel(
+                    request.getToolNum(),
+                    gtAssetToStockRoom.getStockRoom(),
+                    gtAssetToStockRoom.getGtype(),
+                    gtAssetToStockRoom.getLocation(),
+                    businessUnitList
+            );
+            if(request.isCreating() && gtAssetToStockRoomRel != null) {
+                response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
+                return response;
+            } else if(!request.isCreating() && gtAssetToStockRoomRel == null) {
+                response.setMessage("RECORD_NOT_FOUND");
+                return response;
+            }
+            gtAssetToStockRoomRel = new GtAssetToStockRoomRel();
+            copyProperties(gtAssetToStockRoom, gtAssetToStockRoomRel);
+            if(request.isDeleting()) {
+                gtAssetToStockRoomRelDAO.deleteObject(gtAssetToStockRoomRel);
+            } else {
                 gtAssetToStockRoomRel.setToolNum(request.getToolNum());
                 gtAssetToStockRoomRelDAO.saveUpdateGtAssetToStockRoomRel(gtAssetToStockRoomRel);
             }
         }
+        response.setGtAssetToStockRoomList(gtAssetToStockRoomRelDAO.getGtAssetToStockRoomRelationList(
+                request.getToolNum(),
+                request.getStockRoom(),
+                request.getGtype(),
+                businessUnitList
+        ));
         return response;
     }
 
     public GtAssetToStockRoomSaveUpdateDeleteRequestDTO getGtAssetToStockRoomRelationList(GtAssetToStockRoomDTO request) {
         GtAssetToStockRoomSaveUpdateDeleteRequestDTO response = new GtAssetToStockRoomSaveUpdateDeleteRequestDTO();
-        List<String> businssUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
         response.setAssetToStockRoomLocationList(gtAssetToStockRoomRelDAO.getGtAssetToStockRoomRelationList(
                 request.getToolNum(),
                 request.getStockRoom(),
                 request.getGtype(),
-                businssUnitList
+                businessUnitList
         ));
         return response;
     }
