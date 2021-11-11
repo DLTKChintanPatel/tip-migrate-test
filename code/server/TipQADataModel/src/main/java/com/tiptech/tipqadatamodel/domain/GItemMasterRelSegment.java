@@ -1,4 +1,4 @@
-// LINT_TAG 1ADC91B51F80F597F3DD68E1E9415AB099C6F9D585A1CC3EE9117C47B8518771
+// LINT_TAG 628700BE2CEF717B9F302127D59CB57D092140DD859FA902B6313C85A2969DF3
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -20,15 +21,15 @@ public class GItemMasterRelSegment extends DomainBase {
     private long elementId;
     private String origBusinessUnit;
     private String RStatus;
-    private long intervalHours;
-    private long intervalHoursWarn;
-    private long lifeLimitHours;
-    private long lifeHoursWarn;
-    private long intervalUse;
-    private long intervalUseWarn;
-    private long lifeLimitUse;
-    private long lifeUseWarn;
-    private long lifeUse;
+    private BigDecimal intervalHours;
+    private BigDecimal intervalHoursWarn;
+    private BigDecimal lifeLimitHours;
+    private BigDecimal lifeHoursWarn;
+    private BigDecimal intervalUse;
+    private BigDecimal intervalUseWarn;
+    private BigDecimal lifeLimitUse;
+    private BigDecimal lifeUseWarn;
+    private BigDecimal lifeUse;
     private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
@@ -85,75 +86,75 @@ public class GItemMasterRelSegment extends DomainBase {
         this.RStatus = RStatus;
     }
 
-    public long getIntervalHours() {
+    public BigDecimal getIntervalHours() {
         return intervalHours;
     }
 
-    public void setIntervalHours(long intervalHours) {
+    public void setIntervalHours(BigDecimal intervalHours) {
         this.intervalHours = intervalHours;
     }
 
-    public long getIntervalHoursWarn() {
+    public BigDecimal getIntervalHoursWarn() {
         return intervalHoursWarn;
     }
 
-    public void setIntervalHoursWarn(long intervalHoursWarn) {
+    public void setIntervalHoursWarn(BigDecimal intervalHoursWarn) {
         this.intervalHoursWarn = intervalHoursWarn;
     }
 
-    public long getLifeLimitHours() {
+    public BigDecimal getLifeLimitHours() {
         return lifeLimitHours;
     }
 
-    public void setLifeLimitHours(long lifeLimitHours) {
+    public void setLifeLimitHours(BigDecimal lifeLimitHours) {
         this.lifeLimitHours = lifeLimitHours;
     }
 
-    public long getLifeHoursWarn() {
+    public BigDecimal getLifeHoursWarn() {
         return lifeHoursWarn;
     }
 
-    public void setLifeHoursWarn(long lifeHoursWarn) {
+    public void setLifeHoursWarn(BigDecimal lifeHoursWarn) {
         this.lifeHoursWarn = lifeHoursWarn;
     }
 
-    public long getIntervalUse() {
+    public BigDecimal getIntervalUse() {
         return intervalUse;
     }
 
-    public void setIntervalUse(long intervalUse) {
+    public void setIntervalUse(BigDecimal intervalUse) {
         this.intervalUse = intervalUse;
     }
 
-    public long getIntervalUseWarn() {
+    public BigDecimal getIntervalUseWarn() {
         return intervalUseWarn;
     }
 
-    public void setIntervalUseWarn(long intervalUseWarn) {
+    public void setIntervalUseWarn(BigDecimal intervalUseWarn) {
         this.intervalUseWarn = intervalUseWarn;
     }
 
-    public long getLifeLimitUse() {
+    public BigDecimal getLifeLimitUse() {
         return lifeLimitUse;
     }
 
-    public void setLifeLimitUse(long lifeLimitUse) {
+    public void setLifeLimitUse(BigDecimal lifeLimitUse) {
         this.lifeLimitUse = lifeLimitUse;
     }
 
-    public long getLifeUseWarn() {
+    public BigDecimal getLifeUseWarn() {
         return lifeUseWarn;
     }
 
-    public void setLifeUseWarn(long lifeUseWarn) {
+    public void setLifeUseWarn(BigDecimal lifeUseWarn) {
         this.lifeUseWarn = lifeUseWarn;
     }
 
-    public long getLifeUse() {
+    public BigDecimal getLifeUse() {
         return lifeUse;
     }
 
-    public void setLifeUse(long lifeUse) {
+    public void setLifeUse(BigDecimal lifeUse) {
         this.lifeUse = lifeUse;
     }
 

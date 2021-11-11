@@ -1,10 +1,12 @@
-// LINT_TAG 417F3E285833E67DC57DBFA5801C571A540E4322CB8DC0EB8068F0242F6064EF
+// LINT_TAG A2E391EF6D0149771395DCBCDAB30DCF8476E2931EEA0C4CABF0DD2CD68CE02D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.domain;
+
+import java.math.BigDecimal;
 
 /**
  *
@@ -16,11 +18,11 @@ public class GItemMasterIntControl {
     private String partNumber;
     private String businessUnit;
     private String controlType;
-    private Long interval;
-    private Long warnAt;
+    private BigDecimal interval;
+    private BigDecimal warnAt;
     private String lifeLimited;
-    private Long lifeLimit;
-    private Long lifeLimitWarnAt;
+    private BigDecimal lifeLimit;
+    private BigDecimal lifeLimitWarnAt;
 
     public long getgItemMasterIntControlPk() {
         return gItemMasterIntControlPk;
@@ -57,19 +59,19 @@ public class GItemMasterIntControl {
         this.controlType = controlType;
     }
 
-    public Long getInterval() {
+    public BigDecimal getInterval() {
         return interval;
     }
 
-    public void setInterval(Long interval) {
+    public void setInterval(BigDecimal interval) {
         this.interval = interval;
     }
 
-    public Long getWarnAt() {
+    public BigDecimal getWarnAt() {
         return warnAt;
     }
 
-    public void setWarnAt(Long warnAt) {
+    public void setWarnAt(BigDecimal warnAt) {
         this.warnAt = warnAt;
     }
 
@@ -81,19 +83,19 @@ public class GItemMasterIntControl {
         this.lifeLimited = lifeLimited;
     }
 
-    public Long getLifeLimit() {
+    public BigDecimal getLifeLimit() {
         return lifeLimit;
     }
 
-    public void setLifeLimit(Long lifeLimit) {
+    public void setLifeLimit(BigDecimal lifeLimit) {
         this.lifeLimit = lifeLimit;
     }
 
-    public Long getLifeLimitWarnAt() {
+    public BigDecimal getLifeLimitWarnAt() {
         return lifeLimitWarnAt;
     }
 
-    public void setLifeLimitWarnAt(Long lifeLimitWarnAt) {
+    public void setLifeLimitWarnAt(BigDecimal lifeLimitWarnAt) {
         this.lifeLimitWarnAt = lifeLimitWarnAt;
     }
 
