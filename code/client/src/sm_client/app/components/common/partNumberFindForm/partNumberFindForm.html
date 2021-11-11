@@ -118,6 +118,12 @@
                                     <label>{{vm.vari[0].INTERVAL_CONTROLLED_ITEM}}</label>
                         </div>
                     </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <div id="availableForMtbf" dx-check-box='{value: undefined}' ng-disabled="vm.disableAvailableForMtbf" ng-model="vm.findForm.availableForMtbf"></div>
+                                    <label>{{vm.vari[0].AVAILABLE_FOR_MTBF_REPORTING}}</label>
+                        </div>
+                    </div>
                 </div>
                 <div id="findPartNumberQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.clickPartNumberOkFunction()">
                     <div class="row margin-btn-rows">

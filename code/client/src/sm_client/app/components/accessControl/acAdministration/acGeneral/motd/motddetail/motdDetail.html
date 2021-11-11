@@ -189,13 +189,13 @@
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
                     <label style="width: 85px" for="ac">{{vm.vari[0].MOTD_DM_VIEWER}}</label>
-                    <div id="appliesToDmv" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.isScreenReadOnly || vm.recordIsReadOnly '}}"
+                    <div id="appliesToDmv" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || vm.domain.readOnly || vm.recordIsReadOnly '}}"
                     ng-model="vm.record.appliesToDmv" ng-change="vm.valueChanged()"
                     ng-focus="vm.helpModalListener(vm.vari[0].MOTD_DM_VIEWER, 'MOTD_Settings_DM_Viewers', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:17')" ></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 85px" for="am">{{vm.vari[0].UNRESTRICTED}}</label>
-                    <div id="dmvUnrestricted" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.isScreenReadOnly || vm.recordIsReadOnly '}}"
+                    <div id="dmvUnrestricted" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || vm.domain.readOnly || vm.recordIsReadOnly '}}"
                     ng-model="vm.record.dmvUnrestricted" ng-change="vm.valueChanged()"
                     ng-focus="vm.helpModalListener(vm.vari[0].UNRESTRICTED, 'MOTD_Settings_DM_Viewers', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:18')" ></div>
                 </div>

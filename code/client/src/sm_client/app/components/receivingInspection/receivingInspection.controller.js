@@ -1,4 +1,4 @@
-// LINT_TAG 89498C3581694DB6F6B113F03A6158C811A7CC2D8217164F980A06DC730AB792
+// LINT_TAG 98639C2F366F28BF621FF91F6D86E0974E5BEC41663DDB1EAECA2451C10E5080
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1363,7 +1363,7 @@ class ReceivingInspectionController extends ComponentController {
             "businessUnit":                this.userData.businessUnit,
             "fetchFlowableCustomElements": true
         };
-        this.receivingInspectionIdentificationService.getItemMaster(params).then(data => {
+        this.receivingInspectionService.getItemMaster(params).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.itemMaster && data.flowableCustomElements && data.flowableCustomElements.length > 0) {

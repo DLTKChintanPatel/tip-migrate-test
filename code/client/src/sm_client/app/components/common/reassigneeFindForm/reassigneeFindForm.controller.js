@@ -1,4 +1,4 @@
-// LINT_TAG ECC9D0C6A9A8A8437885D26A6EDC534FFC9E528C374D922C64F7EE1B0F193DCC
+// LINT_TAG 7DF7AF44B70DD6903DDEDDE9A744376C930F176131B6D1A5D8150F10F1B27804
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -393,6 +393,10 @@ class ReassigneeFindFormController {
         } else if (fromModuleScreen == "RSK" && thisScope.parentType.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
                 this.showReassignCommentRequired = true;
+                if (thisScope.parentType.reasCmntPrmpt == 'T') {
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING;
+                    angular.element('#warningMess').modal('show');
+                }
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
             }

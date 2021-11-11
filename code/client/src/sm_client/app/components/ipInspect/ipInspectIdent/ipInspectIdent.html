@@ -2,12 +2,12 @@
     <div class="white-bk" id="ipInspectIdentId">
         <div class="row col-sm-12">
             <div class="form-group col-xs-12 col-sm-6 col-md-4">
-                <label>{{vm.vari[0].DATE_REVISED}}</label>
+                <tipqa-ui-label element="vm.dateRevisedLabelElement" lang="vm.vari[0]" parent-selector=".form-group" class="tipui-label"></tipqa-ui-label>
                 <input type="text" class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.dateModified"  name="none" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:0')" />
             </div>
             <div class="form-group col-xs-12 col-sm-6 col-md-4">
-                <label>{{vm.vari[0].REVISED_BY}}</label>
+                <tipqa-ui-label element="vm.revisedByLabelElement" lang="vm.vari[0]" parent-selector=".form-group" class="tipui-label"></tipqa-ui-label>
                 <div class="row">
                     <div class="col-sm-12">
                         <input type="text" class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.whoModified"  name="none" autocomplete="off"
@@ -17,7 +17,7 @@
                 </div>
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
-                <label>{{vm.vari[0].REVISION}}</label>
+                <tipqa-ui-label element="vm.revisionLabelElement" lang="vm.vari[0]" parent-selector=".form-group" class="tipui-label"></tipqa-ui-label>
                 <input type="text" validate-number class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.revision"
                 ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:2')" />
             </div>

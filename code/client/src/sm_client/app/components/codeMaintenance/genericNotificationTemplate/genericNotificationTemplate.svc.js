@@ -1,4 +1,4 @@
-// LINT_TAG 2F3105B3E3DBA466E1350900172CD4866F815B11EB631B8B6270A9612F6D42D0
+// LINT_TAG 7E914E2D991960799DDB160750EDDB243E7A1CB2DF2B0AA5DDBD73C6642FC01C
 'use strict';
 
 class genericNotificationTemplateService {
@@ -235,6 +235,39 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'Task Due Date', 'displayValue': 'Task Due Date' }
             ];
         }
+
+        if (moduleType == 'FM') {
+            return [
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'Serial Number', 'displayValue': 'Serial Number' },
+                { 'displayKey': 'Interval Hours Warn', 'displayValue': 'Interval Hours Warn' },
+                { 'displayKey': 'Interval Current Hours', 'displayValue': 'Interval Current Hours' },
+                { 'displayKey': 'Life Limit Hours Warn', 'displayValue': 'Life Limit Hours Warn' },
+                { 'displayKey': 'Life Limit Hours', 'displayValue': 'Life Limit Hours' },
+                { 'displayKey': 'Total Hours', 'displayValue': 'Total Hours' },
+                { 'displayKey': 'Interval Use Warn', 'displayValue': 'Interval Use Warn' },
+                { 'displayKey': 'Interval Current Use', 'displayValue': 'Interval Current Use' },
+                { 'displayKey': 'Life Limit Use Warn', 'displayValue': 'Life Limit Use Warn' },
+                { 'displayKey': 'Life Limit Use', 'displayValue': 'Life Limit Use' },
+                { 'displayKey': 'Total Use', 'displayValue': 'Total Use' },
+                { 'displayKey': 'Segment Name', 'displayValue': 'Segment Name' },
+                { 'displayKey': 'Segment Type', 'displayValue': 'Segment Type' },
+                { 'displayKey': 'Segment Style', 'displayValue': 'Segment Style' },
+                { 'displayKey': 'Segment Interval Hours Warn', 'displayValue': 'Segment Interval Hours Warn' },
+                { 'displayKey': 'Segment Interval Current Hours', 'displayValue': 'Segment Interval Current Hours' },
+                { 'displayKey': 'Segment Life Limit Hours Warn', 'displayValue': 'Segment Life Limit Hours Warn' },
+                { 'displayKey': 'Segment Life Limit Hours', 'displayValue': 'Segment Life Limit Hours' },
+                { 'displayKey': 'Segment Total Hours', 'displayValue': 'Segment Total Hours' },
+                { 'displayKey': 'Segment Interval Use Warn', 'displayValue': 'Segment Interval Use Warn' },
+                { 'displayKey': 'Segment Interval Current Use', 'displayValue': 'Segment Interval Current Use' },
+                { 'displayKey': 'Segment Life Limit Use Warn', 'displayValue': 'Segment Life Limit Use Warn' },
+                { 'displayKey': 'Segment Life Limit Use', 'displayValue': 'Segment Life Limit Use' },
+                { 'displayKey': 'Segment Total Use', 'displayValue': 'Segment Total Use' },
+                { 'displayKey': 'Sysdate', 'displayValue': 'Sysdate' },
+                { 'displayKey': 'Current User', 'displayValue': 'Current User' }
+            ];
+        }
+
         return [];
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG A325C6CD1DD995E86EE82E665D360A6DCD8C6AF7838709438764BE814FD1BCF0
+// LINT_TAG 3309A32D92AD33EBD7520CA473A5EE00E286AB2D3BA2E89B85990F783912FA82
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller';
@@ -89,7 +89,9 @@ class StandardClosureFormViewController extends StandardClosureController {
             self.memoText = "";
             self.memoTextEdited = false;
             self.standardClosureAttachSettings.attachmentGrp = 0;
+            self.standardClosureAttachSettings.businessUnit = self.userData.businessUnit;
             self.closureDmAttachSettings.attachmentGrp = 0;
+            self.closureDmAttachSettings.businessUnit = self.userData.businessUnit;
             // self.resetAttach();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
@@ -139,14 +141,16 @@ class StandardClosureFormViewController extends StandardClosureController {
     recordChange() {
         this.record = angular.copy(this.domain.currentSelectedRecord);
         this.standardClosureAttachSettings.attachmentGrp = this.record.attachmentGrp;
+        this.standardClosureAttachSettings.businessUnit = this.record.businessUnit;
         this.closureDmAttachSettings.attachmentGrp = this.record.attachmentGrpTemplate;
+        this.closureDmAttachSettings.businessUnit = this.record.businessUnit;
         this.memoTextEdited = false;
         if (this.record.standCloseMtsn && this.record.standCloseMtsn > 0) {
             let params = {
                 "rStatus":      "A",
                 "mtsn":         this.record.standCloseMtsn,
                 "moduleType":   "NC",
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.record.businessUnit
             };
             this.dataService.getMemo( params )
                 .then( data => {

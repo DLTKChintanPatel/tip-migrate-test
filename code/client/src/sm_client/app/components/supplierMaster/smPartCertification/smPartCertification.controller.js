@@ -1,4 +1,4 @@
-// LINT_TAG F6F3091B90F29E4AEB02B308E26F8CB5C46A785764418CD57931260E87750239
+// LINT_TAG F66A159E2F3C98A53041101A757178FD1C1466F6CFDD3E38AC39FC90C6263990
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -495,6 +495,7 @@ class SmListController extends SupplierMasterController {
         if (row) {
             this.updateMemoText(row);
             this.commentAttachSettings.attachmentGrp =   row.pnCertAttachmentGrp;
+            this.commentAttachSettings.businessUnit = row.businessUnit;
             // this.selectedRowIndex = gridGetRowIndexByKey(this.smProcessCapabilityGridContainer, row);
         }
     }
@@ -504,7 +505,7 @@ class SmListController extends SupplierMasterController {
             "moduleType":   "G",
             "rStatus":      "A",
             "mtsn":         rowData.pnCertMtsn,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": rowData.businessUnit
         };
         if (commentTextReqDto.mtsn != null && commentTextReqDto.mtsn != 0) {
             this.smPartCertificationService.getMemoText(commentTextReqDto)

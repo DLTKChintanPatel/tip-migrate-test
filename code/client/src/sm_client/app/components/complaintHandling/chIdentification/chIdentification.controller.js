@@ -1,4 +1,4 @@
-// LINT_TAG DF83D32DDCF18D98471758CB214874A31D0BB8DB551154AA89FAA3FBE9366824
+// LINT_TAG D95C55406B0430F46B5E630DD5D42CB8F18CD67054ED5628662A2392BAC02DE5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -774,17 +774,6 @@ class ChIdentificationController extends ComplaintHandlingController {
         if (!this.validData) {
             angular.element('#warningMessChIdent').modal('show');
             return false;
-        }
-
-        if (this.chRecord.chQtyCh > this.chRecord.chLotQty) {
-            this.lookUpUIElementById.chQtyCh.drawRedBorder = true;
-            this.lookUpUIElementById.chLotQty.drawRedBorder = true;
-            this.warningMessage = this.vari[0].CH_QTY_GREATER_THAN_LOT_QTY;
-            this.focusId = 'chQtyCh';
-            angular.element('#warningMessChIdent').modal('show');
-            return false;
-        } else {
-            this.lookUpUIElementById.chQtyCh.drawRedBorder = false;
         }
 
         return true;
@@ -2188,6 +2177,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             this.chRecord.customerType = this.chType.dfltCustomerType;
             this.chRecord.sourceCode = this.chType.dfltSourceCode;
             this.chRecord.chQtyCh = this.chType.dfltChQtyCh;
+            //this.chRecord.chLotQty = this.chType.dfltChLotQty;
             this.chRecord.chnumber = this.chType.chType + '-NEW';
             this.chRecord.systemic = "T";
             this.chRecord.chStatus = 'NEW';

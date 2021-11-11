@@ -1,4 +1,4 @@
-// LINT_TAG 99D523BF810AEED40C8861A3BDDAEADDB4AB95C2F0DFA54A5B5B9E31E8A3D1C8
+// LINT_TAG 6C4FC2649DA034C11BC55DAF60365E4BECE577EEFDDABAF1F3128E93D2181F22
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -129,6 +129,7 @@ class StockRoomLocFindFormController {
     clickStockRoomLocationOkFunction() {
         let dataGrid = getGridInstance(this.stockLocationListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
+        angular.element('#stockRoomFamilyQuery').modal('hide');
         parentScope.stockRoomLocFindFormGridClickOK(selectedRows);
     }
 
@@ -190,6 +191,7 @@ class StockRoomLocFindFormController {
 }
 
 export function openStockRoomLocFindForm(pageScope, selectionModeMultiple) {
+    angular.element('#stockRoomFamilyQuery').modal('show');
     angular.element('#findStockLocQuery').trigger('click');
     parentScope = pageScope;
 

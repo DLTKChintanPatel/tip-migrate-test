@@ -1,4 +1,4 @@
-// LINT_TAG 7187BB6B4BBD1136BA6D399BD0D62C7073E157CE68C7206FEFC26D6A95912719
+// LINT_TAG 8CC160F0572CE3946B0134EF53079FE1260F506676769B96ADECBC362CB4598
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -176,7 +176,12 @@ class PartGroupListController extends PartGroupController {
                 "dataField": 'dateRevised',
                 "format":    'MM/dd/yyyy HH:mm:ss',
                 "caption":   lang.DATE_REVISED
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
         ];
         return columns;
     }

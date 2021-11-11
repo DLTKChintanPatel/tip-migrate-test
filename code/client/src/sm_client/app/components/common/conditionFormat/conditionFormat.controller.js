@@ -1,4 +1,4 @@
-// LINT_TAG 90D10ADAE2775E729BEB91FC1FFA67800C321A0637A2C8BEA91614A17C658796
+// LINT_TAG B8EC02A5CE1173C617B6ED1B839134F828752EB5936629BABEBC2E4009DD795F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -216,7 +216,7 @@ class ConditionFormatController extends ComponentController {
         let params = {
             "moduleType": this.moduleType
         };
-        self.dataService.getConditionalFormatSetup(params).then(data => {
+        return self.dataService.getConditionalFormatSetup(params).then(data => {
             $log.info("getSetup: ", data);
             if (data.data.message) {
                 self.warningMessage = self.getVariMessage(data.data.message);
@@ -295,7 +295,7 @@ class ConditionFormatController extends ComponentController {
                     self.opsrc[name] = val;
                 });
                 //
-                self.getSavedCF(self);
+                return self.getSavedCF(self);
             }
         });
     }
@@ -304,7 +304,7 @@ class ConditionFormatController extends ComponentController {
         let params = {
             "moduleType": self.moduleType
         };
-        self.dataService.getConditionalFormatList(params).then(data => {
+        return self.dataService.getConditionalFormatList(params).then(data => {
             $log.info("getConditionalFormatList: ", data);
             if (data.data.message) {
                 self.warningMessage = self.getVariMessage(data.data.message);
@@ -1327,7 +1327,7 @@ export function setupConditionFormat(pageScope, moduleType) {
     $log.info("setupConditionFormat");
     parentScope = pageScope;
     cfc.moduleType = moduleType;
-    cfc.getSetup(cfc);
+    return cfc.getSetup(cfc);
 }
 
 export function openConditionFormat() {
@@ -1390,6 +1390,54 @@ function doesTcmDateCriteriaMatch(crit, value) {
     return false;
 }
 
+function doesFmSegmentTypeMatch(crit, value) {
+    let arr = crit.criteriaValue;
+    if (value && arr) {
+        let contained = arr.findIndex(val => value == val) >= 0;
+        switch (crit.operationValue) {
+            case "INLIST8":
+                return contained;
+            case "NOTINLIST8":
+                return !contained;
+            default:
+                break;
+        }
+    }
+    return false;
+}
+
+function doesEventTypeMatch(crit, value) {
+    let arr = crit.criteriaValue;
+    if (value && arr) {
+        let contained = arr.findIndex(val => value == val) >= 0;
+        switch (crit.operationValue) {
+            case "INLIST9":
+                return contained;
+            case "NOTINLIST9":
+                return !contained;
+            default:
+                break;
+        }
+    }
+    return false;
+}
+
+function doesControlTypeMatch(crit, value) {
+    let arr = crit.criteriaValue;
+    if (value && arr) {
+        let contained = arr.findIndex(val => value == val) >= 0;
+        switch (crit.operationValue) {
+            case "INLIST10":
+                return contained;
+            case "NOTINLIST10":
+                return !contained;
+            default:
+                break;
+        }
+    }
+    return false;
+}
+
 function doesNumericCriteriaMatch(crit, value) {
     let arr = crit.criteriaValue;
     if (value && crit.criteriaValue) {
@@ -1441,6 +1489,12 @@ export function doesCriteriaMatch(crit, value, operationGroup) {
                 return doesTcmDateCriteriaMatch(crit, value);
             case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.numeric:
                 return doesNumericCriteriaMatch(crit, value);
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.fmSegmentType:
+                return doesFmSegmentTypeMatch(crit, value);
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.eventType:
+                return doesEventTypeMatch(crit, value);
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.controlType:
+                return doesControlTypeMatch(crit, value);
             default:
                 break;
         }

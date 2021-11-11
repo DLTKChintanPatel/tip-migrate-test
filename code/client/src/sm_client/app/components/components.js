@@ -1,4 +1,4 @@
-// LINT_TAG FCBA976A36202D168152E27DAD937195BFFF82B2FD6C82DED636EAA92D96587
+// LINT_TAG 3BEBD4887DEDEE54D9FC8C8387D3384886A185E235D7F200FC7ACD50553FFBD3
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -219,6 +219,12 @@ import changeManagement from './changeManagement/changeManagement';
 import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
+import consumableItem from './gageAndTool/consumableInventory/consumableItem/consumableItem';
+import consumableInventory from './gageAndTool/consumableInventory/consumableInventory/consumableInventory';
+import viewConsumableTransactions from './gageAndTool/consumableInventory/viewConsumableTransactions/viewConsumableTransactions';
+import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
+import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
+import snReports from './snReports/snReports';
 
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
@@ -443,6 +449,12 @@ export default angular.module('app.components', [
     events.name,
     dmViewer.name,
     logEvents.name,
-    cmReports.name
+    cmReports.name,
+    consumableItem.name,
+    consumableInventory.name,
+    viewConsumableTransactions.name,
+    consumableTransaction.name,
+    reorderPoint.name,
+    snReports.name
 ])
     .controller('ComponentController', ComponentController);

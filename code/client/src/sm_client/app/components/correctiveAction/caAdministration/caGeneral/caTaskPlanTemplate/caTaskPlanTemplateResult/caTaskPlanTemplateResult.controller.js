@@ -1,5 +1,5 @@
 
-// LINT_TAG AE10E6D1129F23EC426CD85FDB4E382A08C6CCE6EAC1A70B863678D2BB284349
+// LINT_TAG 364729292D85A6632195E080C033803CB5D617BA637E491220BCD33F0E1AF9B2
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -163,6 +163,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         this.dataObject = {};
         this.caCodeNotes = "";
         this.caCodeAttachSettings.attachmentGrp = 0;
+        this.caCodeAttachSettings.businessUnit = this.userData.businessUnit;
         this.disabledLowerDataField = true;
         this.disabledUpperDataField = false;
         this.dataObject.whoModified = this.userData.loginId;
@@ -327,6 +328,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         dataGrid.selectRowsByIndexes(this.selectedCaCodeIndex);
         this.caCodeNotes = "";
         this.caCodeAttachSettings.attachmentGrp = 0;
+        this.caCodeAttachSettings.businessUnit = this.userData.businessUnit;
     }
 
     findNextSequenceNumber () {
@@ -699,7 +701,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             //            this.LocationGridkey.taskPlanType = data.taskPlanType;
             this.LocationGridkey.whoModified = data.whoModified;
             this.LocationGridkey.dateModified = this.getCurrentDate();
-            this.LocationGridkey.businessUnit = data.businessUnit;
+            this.LocationGridkey.businessUnit = this.userData.businessUnit;
             this.LocationGridkey.codeEdited = true;
             this.selectedCaCode = this.LocationGridkey;
             this.domain.caCodeDataEdited = true;
@@ -774,7 +776,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                 // "taskPlanType": "B",
                 "whoModified":             this.userData.loginId,
                 "dateModified":            this.getCurrentDate(),
-                "businessUnit":            data[i].businessUnit,
+                "businessUnit":            this.userData.businessUnit,
                 "assignTo":                data[i].assignTo,
                 "attachGrpTaskPlan":       data[i].attachGrpTaskPlan,
                 "memoText":                data[i].memoText,
@@ -832,6 +834,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     getCaCodeNotesData(data) {
         if (data) {
             this.caCodeAttachSettings.attachmentGrp = data.attachGrpTaskPlan;
+            this.caCodeAttachSettings.businessUnit = data.businessUnit;
             this.caCodeNotes = data.memoText;
         } else {
             this.caCodeAttachSettings.attachmentGrp = 0;

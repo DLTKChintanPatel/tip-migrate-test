@@ -54,7 +54,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{ vm.vari[0].OPERATION_CODE}}</label>
                     <span class="required" ng-show="vm.domain.isCreatingNewSpecificInstruction">*</span>
-                    <input id="operationCodeField" type="text" maxlength="15" ng-change="vm.domain.dataModified()"
+                    <input id="operationCodeField" type="text" maxlength="15" ng-change="vm.domain.dataModified()" ng-class="{'input-white-bk': vm.domain.isCreatingNewSpecificInstruction}"
                     ng-model="vm.domain.currentSelectedSpecificInstructionRecord.operationCode" capitalize="true" class="form-control  uppercase" readonly name="operationCodeField" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:1')" >
                     <span ng-click="vm.openOperationFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>

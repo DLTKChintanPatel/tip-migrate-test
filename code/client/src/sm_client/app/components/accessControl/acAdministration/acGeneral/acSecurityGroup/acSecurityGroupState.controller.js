@@ -1,4 +1,4 @@
-// LINT_TAG 3E5C1DD3C2E29223370FAE03F72BB60BFFE25547D5D8C84F257000149281C408
+// LINT_TAG 5B0EDB9CBC36902A19ED69F6E238EA6C0C49F70A796542F5F95D2E02FD09ADD9
 'use strict';
 import $log from 'hlog';
 import AcSecurityGroupController from './acSecurityGroup.controller';
@@ -20,18 +20,16 @@ class AcSecurityGroupStateController extends AcSecurityGroupController {
     }
 
     createLocalizationService(dataService, timeout) {
-        if (this.objectIsEmpty(this.domain.localizationService)) {
-            this.domain.localizationService = new LocalizationService(dataService, timeout, {
-                "labelEditEnabled":     this.isUiLabelEditEnabled(),
-                "exceptionOccurred":    (message) => this.showWarningMessage(message),
-                "selectingNewLanguage": () => {
-                    return this.isSelectingNewLanguageAllowed();
-                },
-                "onNewLangSelected": () => {
-                    this.scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
-                }
-            });
-        }
+        this.domain.localizationService = new LocalizationService(dataService, timeout, {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
+            }
+        });
         return this.domain.localizationService;
     }
 
