@@ -38,6 +38,7 @@ BEGIN
             R_STATUS varchar2(1) NOT NULL,
             WHO_MODIFIED varchar2(8) NULL,
             DATE_MODIFIED date NULL,
+            BUSINESS_UNIT varchar2(3) NOT NULL,
             Q_SAVED_QUERY_AC_ID_REL_PK number(10, 0) NOT NULL,
             CONSTRAINT Q_SAVED_QUERY_AC_ID_REL_PK PRIMARY KEY (Q_SAVED_QUERY_AC_ID_REL_PK)
         )';

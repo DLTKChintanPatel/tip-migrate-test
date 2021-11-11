@@ -36,6 +36,7 @@ Begin
             R_STATUS nvarchar(1) NOT NULL,
             WHO_MODIFIED nvarchar(8) NULL,
             DATE_MODIFIED datetime NULL,
+            BUSINESS_UNIT nvarchar(3) NOT NULL,
             Q_SAVED_QUERY_AC_ID_REL_PK numeric(10, 0) NOT NULL IDENTITY(1,1),
             CONSTRAINT Q_SAVED_QUERY_AC_ID_REL_PK PRIMARY KEY (Q_SAVED_QUERY_AC_ID_REL_PK)
         );

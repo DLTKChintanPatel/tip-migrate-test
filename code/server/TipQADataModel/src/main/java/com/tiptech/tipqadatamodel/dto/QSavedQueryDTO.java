@@ -1,4 +1,4 @@
-// LINT_TAG 7F2C6EAB118B6E83C7CFFA941C9FABD6E79BE5EABCB8DC280C48AAFBE502C94B
+// LINT_TAG F0B297BF88FE685AD328A22D1668281F9B4EE76FB1C95EA5FBCEA9BF1A1A77C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.QSavedQueryAcIdRel;
 import com.tiptech.tipqadatamodel.domain.QSavedQuerySecGrpRel;
 import java.util.List;
 
@@ -27,7 +26,7 @@ public class QSavedQueryDTO {
     private String businessUnit;
     private List<QSavedQuerySecGrpRel> securityGroups;
     private String supervisedLoginId;
-    private List<QSavedQueryAcIdRel> loginIds;
+    private List<QSavedQueryAcIdRelDTO> loginIds;
 
     public QSavedQueryDTO () {
     }
@@ -112,11 +111,11 @@ public class QSavedQueryDTO {
         this.businessUnit = businessUnit;
     }
 
-    public List<QSavedQueryAcIdRel> getLoginIds() {
+    public List<QSavedQueryAcIdRelDTO> getLoginIds() {
         return loginIds;
     }
 
-    public void setLoginIds(List<QSavedQueryAcIdRel> loginIds) {
+    public void setLoginIds(List<QSavedQueryAcIdRelDTO> loginIds) {
         this.loginIds = loginIds;
     }
 

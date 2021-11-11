@@ -1,4 +1,4 @@
-// LINT_TAG 687954CD3F1ECAF19CCAAF63D8B5903A1FDC39B782FAB4A2FDC290241DF368D5
+// LINT_TAG 82BDF284649D85C73E43530A26121348B78FE0B57DBD1F306374507BCD7383C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.QSavedQuerySecGrpRel;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
+import com.tiptech.tipqadatamodel.dto.QSavedQueryAcIdRelDTO;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
@@ -52,6 +53,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -1038,7 +1040,7 @@ public class QueryDAO extends BaseDAO {
         sb.append(" AND ((a.BUSINESS_UNIT = :businessUnit) OR (a.BUSINESS_UNIT IS NULL)) \n");
         sb.append(" AND ((a.SAVE_PUBLIC = 'T' AND b.R_STATUS = 'A' AND b.AC_SECURITY_GROUP_PK IN :secGroupIdList )\n OR");
         if (qType.startsWith("SFE_")) {
-            sb.append(" OR (c.R_STATUS = 'A' AND c.LOGINID = :login) \n OR");
+            sb.append(" (c.R_STATUS = 'A' AND c.LOGINID = :login) \n OR");
         }
         sb.append(" a.OWNER_ID = :login)");
 
@@ -1383,23 +1385,39 @@ public class QueryDAO extends BaseDAO {
         return conditionPassed;
     }
 
-    public List<QSavedQuerySecGrpRel> getAllQSavedQuerySecGrpRelList(long id) {
+    public List<QSavedQuerySecGrpRel> getAllQSavedQuerySecGrpRelList(Session session, long id) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "qSavedQueryId", id));
-        return queryList(QSavedQuerySecGrpRel.class, conditions);
+        return queryList(QSavedQuerySecGrpRel.class, conditions, session);
     }
 
-    public List<QSavedQueryAcIdRel> getAllQSavedQueryAcIdRelList(long id) {
+    public List<QSavedQueryAcIdRel> getAllQSavedQueryAcIdRelList(Session session, long id) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "qSavedQueryId", id));
-        return queryList(QSavedQueryAcIdRel.class, conditions);
+        return queryList(QSavedQueryAcIdRel.class, conditions, session);
     }
 
-    public List<QSavedQueryAcIdRel> getActiveQSavedQueryAcIdRelList(long id) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "qSavedQueryId", id));;
-        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
-        return queryList(QSavedQueryAcIdRel.class, conditions);
+    public List<QSavedQueryAcIdRelDTO> getActiveQSavedQueryAcIdRelList(long id) {
+        List<QSavedQueryAcIdRelDTO> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT AC_ID_REL.LOGINID, \n");
+        sb.append("     AC_IDS.FIRSTNAME, \n");
+        sb.append("     AC_IDS.LASTNAME \n");
+        sb.append(" FROM Q_SAVED_QUERY_AC_ID_REL AC_ID_REL \n");
+        sb.append(" LEFT JOIN AC_IDS AC_IDS ON \n");
+        sb.append("     AC_IDS.LOGINID = AC_ID_REL.LOGINID AND AC_IDS.DFLT_BUSINESS_UNIT = AC_ID_REL.BUSINESS_UNIT \n");
+        sb.append(" WHERE AC_ID_REL.Q_SAVED_QUERY_ID = :id \n");
+        sb.append(" AND AC_ID_REL.R_STATUS = 'A' \n");
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("id", id);
+
+        List<Object[]> qlist = query.list();
+
+        response = qlist.stream().map(QSavedQueryAcIdRelDTO::new).collect(Collectors.toList());
+        return response;
     }
 
     public int deactivateAllAcIdRel(long id) {

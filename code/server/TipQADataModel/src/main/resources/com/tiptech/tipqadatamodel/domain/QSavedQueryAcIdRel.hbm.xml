@@ -32,6 +32,11 @@
                 <comment>Date Revised: The date the revision was posted to the system.</comment>
             </column>
         </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>Business Unit: Business unit of the user.</comment>
+            </column>
+        </property>
     </class>
 
 

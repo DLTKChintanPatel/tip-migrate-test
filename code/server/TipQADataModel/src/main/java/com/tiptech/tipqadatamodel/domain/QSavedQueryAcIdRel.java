@@ -1,4 +1,4 @@
-// LINT_TAG 3E8937CED0EB39DD5527BFEA123CB5B75D4A573018F30A3B9DF80359F534EF7
+// LINT_TAG B67599FB9539AA23F1687809732D474813632A6611D5601D5808D9CDC38F0835
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -19,6 +19,7 @@ public class QSavedQueryAcIdRel extends DomainBase {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
+    private String businessUnit;
 
     public long getqSavedQueryAcIdRelPk() {
         return qSavedQueryAcIdRelPk;
@@ -66,5 +67,13 @@ public class QSavedQueryAcIdRel extends DomainBase {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 }
