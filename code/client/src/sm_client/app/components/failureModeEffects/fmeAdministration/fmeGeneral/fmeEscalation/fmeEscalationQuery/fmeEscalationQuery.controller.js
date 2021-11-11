@@ -1,4 +1,4 @@
-// LINT_TAG 32474B269B603AC6B33E635E11510300F4D0498E773D921705058C15A8D2DD98
+// LINT_TAG 3EC950837214E8888834CB94D14F383C0F3416E0D2880BA15D3BAE1725D64C12
 'use strict';
 import $log from 'hlog';
 import fmeEscalationController from '../fmeEscalation.controller';
@@ -46,7 +46,11 @@ class fmeEscalationQueryController extends fmeEscalationController {
                 } else {
                     this.fmeTypeList = data.fmeTypeList ? data.fmeTypeList : [];
                     this.fmeTypeList.forEach(fmeType => {
-                        fmeType.fullDesc = fmeType.type + TYPE_DESCRIPTION_SEPARATOR + fmeType.typeDesc;
+                        if (!this.isNullOrEmptyZeroAsNotNull(fmeType.typeDesc)) {
+                            fmeType.fullDesc = fmeType.type + TYPE_DESCRIPTION_SEPARATOR + fmeType.typeDesc;
+                        } else {
+                            fmeType.fullDesc = fmeType.type;
+                        }
                     });
                 }
             });
