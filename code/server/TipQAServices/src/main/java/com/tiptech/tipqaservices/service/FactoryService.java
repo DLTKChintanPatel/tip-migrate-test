@@ -1,4 +1,4 @@
-// LINT_TAG D9F55267507764C01F0A17EBF7D81F6397039967CD5E462A8D252EE8CDD2FF2C
+// LINT_TAG 9B0305CE242E9262ABD77D0DB241E67FCDBE9E9B5F7C6893097558EC673C43DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,7 +62,7 @@ public class FactoryService {
     
     public FactoryCodeListResponseDTO getFactoryCodesPerModule(FindFormFactoryCodeRequestDTO req) {
         FactoryCodeListResponseDTO response = new FactoryCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GFactoryCode> factoryCodes = factoryDAO.getFactoryCodesPerModule(businessUnits, req);
         response.setgFactoryCodesList(factoryCodes);
         return response;

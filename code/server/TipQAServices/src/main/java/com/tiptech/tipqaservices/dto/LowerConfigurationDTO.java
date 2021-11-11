@@ -1,13 +1,14 @@
-// LINT_TAG CE80CD396453DA480D512489FBF6DE2C688A4055754B876B01B34C1C4E3980EE
+// LINT_TAG 38F8CF45D4FB3A00F9CEAAB990858A0C39C9A6E68A8F238C17E479463FCBB246
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Map;
@@ -40,8 +41,8 @@ public class LowerConfigurationDTO {
     private String traceByHeatCode;
     private String traceByTraceCode;
     private String uidConfirmed;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date dateConfirmed;
     private String whoConfirmed;
     private String storedUid;
@@ -51,15 +52,15 @@ public class LowerConfigurationDTO {
     private Long llComponentLnNumber;
     private String llComponentType;
     private String llMakeBuy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date llEffectStartDate;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date llEffectEndDate;
     private String llComponentRelease;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date llComponentReleaseDate;
     private String llComponentBomConfigId;
     private String traceByUid;
@@ -118,11 +119,11 @@ public class LowerConfigurationDTO {
     private String container;
     private String inventoryItemNumber;
     private String traceByInventoryItemNumber;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date shelfLifeExpiration;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date shelfLifeWipExpiration;
     private Long stepOrderSub;
     private Long cureStepOrder;

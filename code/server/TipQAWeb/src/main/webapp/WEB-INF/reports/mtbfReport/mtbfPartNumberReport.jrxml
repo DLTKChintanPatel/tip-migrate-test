@@ -39,10 +39,10 @@
 	<field name="serialNumber" class="java.lang.String"/>
 	<field name="eventType" class="java.lang.String"/>
 	<field name="segmentName" class="java.lang.String"/>
-	<field name="beforeInterval" class="java.lang.Long"/>
-	<field name="afterInterval" class="java.lang.Long"/>
-	<field name="totalInterval" class="java.lang.Long"/>
-	<field name="defectCount" class="java.lang.Long"/>
+	<field name="beforeInterval" class="java.math.BigDecimal"/>
+	<field name="afterInterval" class="java.math.BigDecimal"/>
+	<field name="totalInterval" class="java.math.BigDecimal"/>
+	<field name="defectCount" class="java.math.BigDecimal"/>
 	<field name="mtbf" class="java.math.BigDecimal"/>
 	<group name="MtbfPartNumberReport" isReprintHeaderOnEachPage="true" minHeightToStartNewPage="60" keepTogether="true" preventOrphanFooter="true">
 		<groupHeader>
@@ -117,10 +117,10 @@
 						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textElement textAlignment="Center">
+					<textElement textAlignment="Left">
 						<font fontName="Times New Roman" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$P{dateEvaluateFrom}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[($P{dateEvaluateFrom} != null) ? $P{dateEvaluateFrom} : "<none>"]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight">
 					<reportElement x="220" y="10" width="110" height="13" uuid="764f5bca-29b3-4924-a6be-364cbf443816">
@@ -151,10 +151,10 @@
 						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textElement textAlignment="Center">
+					<textElement textAlignment="Left">
 						<font fontName="Times New Roman" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$P{dateEvaluateTo}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[($P{dateEvaluateTo} != null) ? $P{dateEvaluateTo} : "<none>"]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight">
 					<reportElement x="540" y="10" width="50" height="13" uuid="e2422663-8c98-4440-a081-6f5318aa16ab">
@@ -445,7 +445,6 @@
 					<font fontName="Times New Roman"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{mtbf}]]></textFieldExpression>
-				<patternExpression><![CDATA["MM/dd/yyyy"]]></patternExpression>
 			</textField>
 		</band>
 	</detail>

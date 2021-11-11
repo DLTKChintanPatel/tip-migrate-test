@@ -1,33 +1,43 @@
-// LINT_TAG EC4339421D7606E923DB4BA14196293B17D1B15E40402EB4AB20E5A820C4DB7B
+// LINT_TAG 90179B2FD5B57EF70ABD62CE1D4EE7087C418A72F8BEF1E70A39A16397CC30F9
 package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+
+import static java.util.Objects.isNull;
 
 public class MtbfReportingResultDTO {
     private String partNumber;
     private String serialNumber;
     private String eventType;
     private String segmentName;
-    private Long beforeInterval;
-    private Long afterInterval;
-    private Long totalInterval;
-    private Long defectCount;
+    private BigDecimal beforeInterval;
+    private BigDecimal afterInterval;
+    private BigDecimal totalInterval;
+    private BigDecimal defectCount;
     private BigDecimal mtbf;
 
-    public MtbfReportingResultDTO(Object[] item) {
+    public MtbfReportingResultDTO(Object[] data) {
         int index = 0;
-        setPartNumber((String) item[index++]);
-        setSerialNumber((String) item[index++]);
-        setEventType((String) item[index++]);
-        setSegmentName((String) item[index++]);
+        setPartNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setSerialNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setEventType(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setSegmentName(StringHelper.getStringValueFromQueryResult(data[index++]));
         index++;
-        setBeforeInterval(((Number) item[index++]).longValue());
-        setAfterInterval(((Number) item[index++]).longValue());
-        setDefectCount(((Number) item[index++]).longValue());
-        setTotalInterval(getAfterInterval() - getBeforeInterval());
-        if (getDefectCount() > 0) {
-            setMtbf(BigDecimal.valueOf(afterInterval).subtract(BigDecimal.valueOf(beforeInterval)).divide(BigDecimal.valueOf(defectCount), 4, RoundingMode.HALF_EVEN));
+        setBeforeInterval(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
+        index++;
+        setAfterInterval(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
+        index++;
+        setDefectCount(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+        if (!isNull(getAfterInterval()) && !isNull(getBeforeInterval())) {
+            setTotalInterval(getAfterInterval().subtract(getBeforeInterval()));
+        } else {
+            setTotalInterval(null);
+        }
+        if (!isNull(getTotalInterval())&& getDefectCount().compareTo(BigDecimal.ZERO) > 0) {
+            setMtbf(getTotalInterval().divide(defectCount, 4, RoundingMode.HALF_EVEN));
         } else {
             setMtbf(null);
         }
@@ -65,35 +75,35 @@ public class MtbfReportingResultDTO {
         this.segmentName = segmentName;
     }
 
-    public Long getBeforeInterval() {
+    public BigDecimal getBeforeInterval() {
         return beforeInterval;
     }
 
-    public void setBeforeInterval(Long beforeInterval) {
+    public void setBeforeInterval(BigDecimal beforeInterval) {
         this.beforeInterval = beforeInterval;
     }
 
-    public Long getAfterInterval() {
+    public BigDecimal getAfterInterval() {
         return afterInterval;
     }
 
-    public void setAfterInterval(Long afterInterval) {
+    public void setAfterInterval(BigDecimal afterInterval) {
         this.afterInterval = afterInterval;
     }
 
-    public Long getTotalInterval() {
+    public BigDecimal getTotalInterval() {
         return totalInterval;
     }
 
-    public void setTotalInterval(Long totalInterval) {
+    public void setTotalInterval(BigDecimal totalInterval) {
         this.totalInterval = totalInterval;
     }
 
-    public Long getDefectCount() {
+    public BigDecimal getDefectCount() {
         return defectCount;
     }
 
-    public void setDefectCount(Long defectCount) {
+    public void setDefectCount(BigDecimal defectCount) {
         this.defectCount = defectCount;
     }
 

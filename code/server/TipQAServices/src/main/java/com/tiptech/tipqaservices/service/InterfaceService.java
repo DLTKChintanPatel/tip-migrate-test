@@ -1,4 +1,4 @@
-// LINT_TAG 782604C9F0FFEB32A0F89863292CD30169A147408A476E47B6E8F13596628556
+// LINT_TAG 7218C93225A069A64E1FD00F1E7C9680020ADBB58A27499ED405124100834E68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,7 +41,7 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
-import com.tiptech.tipqadatamodel.domain.StgSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.InterfaceOptions;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -832,7 +832,7 @@ public class InterfaceService {
                 classes.add(columnsSet2);
                 break;
             case "SNAssign":
-                columnsSet1 = getAgentMaintenanceGridColumns(StgSnTransTmp.class, "stgSnTransStamp");
+                columnsSet1 = getAgentMaintenanceGridColumns(StgSerialAssign.class, "stgSnTransStamp");
                 classes.add(columnsSet1);
                 break;
             case "Vendor":
@@ -1669,7 +1669,7 @@ public class InterfaceService {
         nonEditableColumns.add("hostMrpType");
         nonEditableColumns.add("hostTransDate");
         nonEditableColumns.add("id");
-        nonEditableColumns.add("stgSnTransTmpPk");
+        nonEditableColumns.add("stgSerialAssignPk");
         nonEditableColumns.add("itemMasterId");
         nonEditableColumns.add("locatorId");
         nonEditableColumns.add("moduleCode");
@@ -2024,8 +2024,8 @@ public class InterfaceService {
                     }
                     break;
                 case "SNAssign":
-                    List<StgSnTransTmp> snTransStampData;
-                    AgentMaintenanceGridDataQueryDTO<StgSnTransTmp> snAssignGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgSnTransTmp.class, request, true);
+                    List<StgSerialAssign> snTransStampData;
+                    AgentMaintenanceGridDataQueryDTO<StgSerialAssign> snAssignGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgSerialAssign.class, request, true);
                     snTransStampData = interfaceDAO.getStgGridDataByBuAndHostMrpType(snAssignGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
                         response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(snAssignGridDataQueryDTO));
@@ -3256,6 +3256,13 @@ public class InterfaceService {
                 activeDirectoryAndDatabaseFieldMaps.add(this.getActiveDirDbColMapObject(column, null));
             }
         }
+        activeDirectoryAndDatabaseFieldMaps = activeDirectoryAndDatabaseFieldMaps.stream().map((activeDirectoryAndDatabaseFieldMap) -> {
+            if("AC_SUPERVISOR".equals(activeDirectoryAndDatabaseFieldMap.databaseField)
+                    || "TM_SUPERVISOR".equals(activeDirectoryAndDatabaseFieldMap.databaseField)) {
+                activeDirectoryAndDatabaseFieldMap.activeDirectoryField = "manager";
+            }
+            return activeDirectoryAndDatabaseFieldMap;
+        }).collect(Collectors.toList());;
         response.setActiveDirectoryAndDatabaseFieldMapList(activeDirectoryAndDatabaseFieldMaps);
         return response;
     }

@@ -1,23 +1,27 @@
-// LINT_TAG 7CBB9DB79EDC21287EBAA1F426265F22B32B097A7078A2023E67158CBF508773
+// LINT_TAG EF048EB3DB70972698A907F68755AF8D488216901E4231A04DAC31A6977D2200
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
+
+import static java.util.Objects.isNull;
 
 public class SnLogEventSummaryDTO extends BaseDTO {
     private long snLogEventSummaryPk;
     private String partNumber;
     private String serialNumber;
-    private long currentIntervalHours;
-    private long totalIntervalHours;
-    private long currentIntervalUse;
-    private long totalIntervalUse;
+    private BigDecimal currentIntervalHours;
+    private BigDecimal totalIntervalHours;
+    private BigDecimal currentIntervalUse;
+    private BigDecimal totalIntervalUse;
     private String businessUnit;
     @JsonProperty("RStatus")
     private String RStatus;
@@ -36,23 +40,27 @@ public class SnLogEventSummaryDTO extends BaseDTO {
     public SnLogEventSummaryDTO(Object[] data) {
         int index = 0;
         setSnLogEventSummaryPk(((Number) data[index++]).longValue());
-        setPartNumber((String) data[index++]);
-        setSerialNumber((String) data[index++]);
-        setCurrentIntervalHours(((Number) data[index++]).longValue());
-        setTotalIntervalHours(((Number) data[index++]).longValue());
-        setCurrentIntervalUse(((Number) data[index++]).longValue());
-        setTotalIntervalUse(((Number) data[index++]).longValue());
-        setBusinessUnit((String) data[index++]);
-        setRStatus((String) data[index++]);
-        setWhoModified((String) data[index++]);
+        setPartNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setSerialNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setCurrentIntervalHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+        index++;
+        setTotalIntervalHours(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+        index++;
+        setCurrentIntervalUse(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+        index++;
+        setTotalIntervalUse(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+        index++;
+        setBusinessUnit(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setRStatus(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setWhoModified(StringHelper.getStringValueFromQueryResult(data[index++]));
         setDateModified((Date) data[index++]);
         setRevision(((Number) data[index++]).longValue());
-        setPartDesc((String) data[index++]);
-        setTraceBySerialNumber((String) data[index++]);
-        setPartPlanner((String) data[index++]);
-        setCommRefNum((String) data[index++]);
-        setProdGroup((String) data[index++]);
-        setIntervalControlledItem((String) data[index++]);
+        setPartDesc(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setTraceBySerialNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setPartPlanner(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setCommRefNum(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setProdGroup(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setIntervalControlledItem(StringHelper.getStringValueFromQueryResult(data[index++]));
     }
 
     public long getSnLogEventSummaryPk() {
@@ -79,35 +87,35 @@ public class SnLogEventSummaryDTO extends BaseDTO {
         this.serialNumber = serialNumber;
     }
 
-    public long getCurrentIntervalHours() {
+    public BigDecimal getCurrentIntervalHours() {
         return currentIntervalHours;
     }
 
-    public void setCurrentIntervalHours(long currentIntervalHours) {
+    public void setCurrentIntervalHours(BigDecimal currentIntervalHours) {
         this.currentIntervalHours = currentIntervalHours;
     }
 
-    public long getTotalIntervalHours() {
+    public BigDecimal getTotalIntervalHours() {
         return totalIntervalHours;
     }
 
-    public void setTotalIntervalHours(long totalIntervalHours) {
+    public void setTotalIntervalHours(BigDecimal totalIntervalHours) {
         this.totalIntervalHours = totalIntervalHours;
     }
 
-    public long getCurrentIntervalUse() {
+    public BigDecimal getCurrentIntervalUse() {
         return currentIntervalUse;
     }
 
-    public void setCurrentIntervalUse(long currentIntervalUse) {
+    public void setCurrentIntervalUse(BigDecimal currentIntervalUse) {
         this.currentIntervalUse = currentIntervalUse;
     }
 
-    public long getTotalIntervalUse() {
+    public BigDecimal getTotalIntervalUse() {
         return totalIntervalUse;
     }
 
-    public void setTotalIntervalUse(long totalIntervalUse) {
+    public void setTotalIntervalUse(BigDecimal totalIntervalUse) {
         this.totalIntervalUse = totalIntervalUse;
     }
 

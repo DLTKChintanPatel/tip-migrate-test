@@ -1,4 +1,4 @@
-// LINT_TAG F00A297D922D5CC2F17829B2A8BAEEE948AE642FE95C5FCE29E221162FCD4A20
+// LINT_TAG 2205F771D21AC2B97E63BAD274192F185C367CFEFCA5ED5033C215ABCF1DE48
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,11 @@ package com.tiptech.tipqadatamodel.util;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
+import org.apache.commons.io.FilenameUtils;
+import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.util.ResourceUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.BufferedOutputStream;
@@ -18,9 +21,12 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.Blob;
 import java.sql.SQLException;
@@ -70,8 +76,15 @@ public final class FileUtils {
     }
 
     public static boolean doesDirectoryExist(String directory) {
-        File directoryObj = new File(directory);
-        return directoryObj.exists();
+        Path path = Paths.get(directory);
+        //Looks for Symbolic links, and returns true for existing directories
+        boolean dirExists = (Files.exists(path) && !Files.notExists(path));
+        if(!dirExists) {
+            //Addresses locked File/directories
+            File lockedFile = new File(directory);
+            dirExists = lockedFile.exists();
+        }
+        return dirExists;
     }
 
     public static boolean createDirectoryIfNotExists(String directory) {
@@ -263,6 +276,16 @@ public final class FileUtils {
         if (!destFilePath.startsWith(destDirPath + File.separator)) {
             throw new IOException("Entry is outside of the target dir: " + zipEntry.getName());
         }
+    }
+
+    public static byte[] readFileFromLink(String link) throws IOException {
+        URL url = new URL(link);
+        try(InputStream is = url.openStream()) {
+            return IOUtils.toByteArray(is);
+        }
+    }
+    public static String readFilenameFromLink(String link) {
+        return FilenameUtils.getName(link);
     }
 
 }

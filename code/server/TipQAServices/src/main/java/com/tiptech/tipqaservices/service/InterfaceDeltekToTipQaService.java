@@ -1,4 +1,4 @@
-// LINT_TAG F35DF25BBFC68E1036070EED5A6C7B22538A23AD251633763807EB72C0C8601
+// LINT_TAG 52A0811C08FCE80BD48BF24110FEB13F561838D2BAEADDB739A2DCBD87B46D40
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,7 +27,7 @@ import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
 import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
 import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
-import com.tiptech.tipqadatamodel.dao.StgSnTransTmpDAO;
+import com.tiptech.tipqadatamodel.dao.StgSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
@@ -43,7 +43,7 @@ import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.StgSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.StgAltItem;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
@@ -207,7 +207,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     private SerialNumberRangeService serialNumberRangeService;
 
     @Autowired
-    private StgSnTransTmpDAO stgSnTransTmpDAO;
+    private StgSerialAssignDAO stgSerialAssignDAO;
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceDeltekToTipQaDAO.getEBSConnection();
@@ -923,12 +923,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    private void populateSnTranStampDefaultValues(StgSnTransTmp stgSnTransTmp, AgentInfoDTO agentInfo) {
-        stgSnTransTmp.setHostMrpType(agentInfo.getMrpType());
-        stgSnTransTmp.setOperator(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-        stgSnTransTmp.setFromHost("T");
-        stgSnTransTmp.setBusinessUnit(agentInfo.getBusinessUnit());
-        stgSnTransTmp.setrStatus("A");
+    private void populateSnTranStampDefaultValues(StgSerialAssign stgSerialAssign, AgentInfoDTO agentInfo) {
+        stgSerialAssign.setHostMrpType(agentInfo.getMrpType());
+        stgSerialAssign.setOperator(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        stgSerialAssign.setFromHost("T");
+        stgSerialAssign.setBusinessUnit(agentInfo.getBusinessUnit());
+        stgSerialAssign.setrStatus("A");
     }
 
     public Boolean processSubAgentWoSNAssign(SnSetup snSetup, StgWorkOrder workOrder, String[] orgIds, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
@@ -1007,10 +1007,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                             break;
                         }
-                        StgSnTransTmp stgSnTransTmp = new StgSnTransTmp();
-                        populateSnTranStampFromView(stgSnTransTmp, queryResult);
-                        populateSnTranStampDefaultValues(stgSnTransTmp, agentInfo);
-                        String partNumber = stgSnTransTmp.getPartNumber();
+                        StgSerialAssign stgSerialAssign = new StgSerialAssign();
+                        populateSnTranStampFromView(stgSerialAssign, queryResult);
+                        populateSnTranStampDefaultValues(stgSerialAssign, agentInfo);
+                        String partNumber = stgSerialAssign.getPartNumber();
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                 "Sn Assign record, Part Number : "+partNumber, logs);
                         GItemMaster itemMaster = itemDAO.getItemMaster(partNumber, agentInfo.getBusinessUnit());
@@ -1026,12 +1026,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                             continue;
                         }
                         if("T".equals(gBusinessUnit.getAutoCreateConfiguration()) && "T".equals(itemMaster.getConfigurationRequired())) {
-                            stgSnTransTmp.setCreateConfiguration("T");
+                            stgSerialAssign.setCreateConfiguration("T");
                         } else {
-                           stgSnTransTmp.setCreateConfiguration("F");
+                           stgSerialAssign.setCreateConfiguration("F");
                         }
-                        stgSnTransTmp.setHostLastImportDate(dateUtils.getDateTime());
-                        stgSnTransTmpDAO.saveOrUpdateStgSnTransTmp(stgSnTransTmp, logId, agentInfo, logs);
+                        stgSerialAssign.setHostLastImportDate(dateUtils.getDateTime());
+                        stgSerialAssignDAO.saveOrUpdateStgSerialAssign(stgSerialAssign, logId, agentInfo, logs);
                         hostRecordDate = (Date) queryResult[3];
                         if(!isNull(hostRecordDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
                             currentDate = hostRecordDate;
@@ -1050,21 +1050,21 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    public boolean saveOracleSnToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GBusinessUnit buObject, long logId, List<AgentLogDTO> logs, List<StgSnTransTmp> finalList) throws Exception {
+    public boolean saveOracleSnToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GBusinessUnit buObject, long logId, List<AgentLogDTO> logs, List<StgSerialAssign> finalList) throws Exception {
 
         List<GSerialAssign> existingSerialList = serialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
-        List<StgSnTransTmp> existingIntSerialList = stgWorkOrderDAO.getStgSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+        List<StgSerialAssign> existingIntSerialList = stgWorkOrderDAO.getStgSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         int orderQty = workOrder.getOrderQty() == null ? 0 : workOrder.getOrderQty().intValue();
         int totalSn = existingSerialList.size() + existingIntSerialList.size();
-        for (StgSnTransTmp sn : finalList) {
+        for (StgSerialAssign sn : finalList) {
             if (totalSn >= orderQty) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SN_TRANS_TMP combined %d already met or exceeds the Quantity Requested %d",
+                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SERIAL_ASSIGN combined %d already met or exceeds the Quantity Requested %d",
                                 workOrder.getWorkOrder(), totalSn, orderQty));
                 break;
             }
             totalSn++;
-            stgSnTransTmpDAO.saveOrUpdateStgSnTransTmp(sn, logId, agentInfo, logs);
+            stgSerialAssignDAO.saveOrUpdateStgSerialAssign(sn, logId, agentInfo, logs);
         }
         if (itemMaster != null) {
             businessUnitDAO.saveOrUpdateObject(itemMaster);
@@ -1148,12 +1148,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             return false;
         }
         List<GSerialAssign> existingSerialList = serialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
-        List<StgSnTransTmp> existingIntSerialList = stgWorkOrderDAO.getStgSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+        List<StgSerialAssign> existingIntSerialList = stgWorkOrderDAO.getStgSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         int orderQty = workOrder.getOrderQty() == null ? 0 : workOrder.getOrderQty().intValue();
         int totalSn = existingSerialList.size() + existingIntSerialList.size();
         if (totalSn >= orderQty) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SN_TRANS_TMP combined %d already met or exceeds the Quantity Requested %d",
+                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and STG_SERIAL_ASSIGN combined %d already met or exceeds the Quantity Requested %d",
                             workOrder.getWorkOrder(), totalSn, orderQty));
             return false;
         }
@@ -1165,10 +1165,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         List<String> autoAssignSerials = autoGenerateSerialNumber(itemMasterForGeneration, orderQty - totalSn,
                 workOrder.getWorkOrder(), logId, agentInfo);
 
-        List<StgSnTransTmp> newSnList = new ArrayList<>();
+        List<StgSerialAssign> newSnList = new ArrayList<>();
         String lastSn = itemMasterForGeneration.getLastSerialNumberUsed();
         for (String serialSn : autoAssignSerials) {
-            StgSnTransTmp newSn = new StgSnTransTmp();
+            StgSerialAssign newSn = new StgSerialAssign();
             newSn.setSerialnum(serialSn);
             newSn.setPartNumber(workOrder.getPartNumber());
             newSn.setWorkOrder(workOrder.getWorkOrder());
@@ -1195,7 +1195,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             newSnList.add(newSn);
             lastSn = serialSn;
         }
-        stgSnTransTmpDAO.saveOrUpdateStgSnTransTmp(newSnList, logId, agentInfo, logs);
+        stgSerialAssignDAO.saveOrUpdateStgSerialAssign(newSnList, logId, agentInfo, logs);
 
         itemMasterForGeneration.setLastSerialNumberUsed(lastSn);
         businessUnitDAO.saveOrUpdateObject(itemMasterForGeneration);
@@ -1294,21 +1294,21 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    private void populateStgSnTransTmpFieldsFromWorkOrder(StgSnTransTmp stgSnTransTmp, StgWorkOrder workOrder, GBusinessUnit buObject) throws SQLException {
-        stgSnTransTmp.setPartNumber(workOrder.getPartNumber());
-        stgSnTransTmp.setWorkOrder(workOrder.getWorkOrder());
-        stgSnTransTmp.setHostOrganization(workOrder.getHostOrganization());
-        stgSnTransTmp.setComponent(workOrder.getPartNumber());
-        stgSnTransTmp.setPartRev(workOrder.getPartRevision());
-        stgSnTransTmp.setLotCode(workOrder.getWorkOrder());
-        stgSnTransTmp.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
-        stgSnTransTmp.setrStatus("P");
-        stgSnTransTmp.setSerialnum(null);
-        stgSnTransTmp.setOpdatetime(dateUtils.getDateTime());
-        stgSnTransTmp.setOperator("system");
-        stgSnTransTmp.setFromHost("T");
-        stgSnTransTmp.setCreateConfiguration("T");
-        stgSnTransTmp.setAttachmentGrp(0L);
+    private void populateStgSerialAssignFieldsFromWorkOrder(StgSerialAssign stgSerialAssign, StgWorkOrder workOrder, GBusinessUnit buObject) throws SQLException {
+        stgSerialAssign.setPartNumber(workOrder.getPartNumber());
+        stgSerialAssign.setWorkOrder(workOrder.getWorkOrder());
+        stgSerialAssign.setHostOrganization(workOrder.getHostOrganization());
+        stgSerialAssign.setComponent(workOrder.getPartNumber());
+        stgSerialAssign.setPartRev(workOrder.getPartRevision());
+        stgSerialAssign.setLotCode(workOrder.getWorkOrder());
+        stgSerialAssign.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
+        stgSerialAssign.setrStatus("P");
+        stgSerialAssign.setSerialnum(null);
+        stgSerialAssign.setOpdatetime(dateUtils.getDateTime());
+        stgSerialAssign.setOperator("system");
+        stgSerialAssign.setFromHost("T");
+        stgSerialAssign.setCreateConfiguration("T");
+        stgSerialAssign.setAttachmentGrp(0L);
     }
 
     public Boolean processSubAgentWoAsLotCode(SnSetup snSetup, StgWorkOrder workOrder, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
@@ -1329,15 +1329,15 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     "F".equals(itemMaster.getTraceBySerialNumber());
 
             if (shouldRunLotCodeAgent) {
-                StgSnTransTmp stgSnTransTmp = new StgSnTransTmp();
-                populateStgSnTransTmpFieldsFromWorkOrder(stgSnTransTmp, workOrder, buObject);
-                stgSnTransTmp.setBusinessUnit(agentInfo.getBusinessUnit());
+                StgSerialAssign stgSerialAssign = new StgSerialAssign();
+                populateStgSerialAssignFieldsFromWorkOrder(stgSerialAssign, workOrder, buObject);
+                stgSerialAssign.setBusinessUnit(agentInfo.getBusinessUnit());
                 if (snSetup.getDefaultOpcodeConfig() != null) {
-                    stgSnTransTmp.setOperation(snSetup.getDefaultOpcodeConfig());
+                    stgSerialAssign.setOperation(snSetup.getDefaultOpcodeConfig());
                 } else {
-                    stgSnTransTmp.setOperation(EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
+                    stgSerialAssign.setOperation(EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
                 }
-                response = stgSnTransTmpDAO.saveOrUpdateStgSnTransTmpAsLotCodeSubagent(stgSnTransTmp, logId, agentInfo, logs);
+                response = stgSerialAssignDAO.saveOrUpdateStgSerialAssignAsLotCodeSubagent(stgSerialAssign, logId, agentInfo, logs);
             }
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processSubAgentWoAsLotCode", interfaceAgentLogDTO);
@@ -2721,9 +2721,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         serialNum.setLotCode( Objects.toString(queryResult[5], null));
         serialNum.setAction(Objects.toString(queryResult[15], null));
         serialNum.setHostSerialLotSubKey(convertBigDecimalToLong(queryResult[18]));
-        serialNum.setDateCode(Objects.toString(queryResult[19], null));
-        serialNum.setHeatCode(Objects.toString(queryResult[20], null));
-        serialNum.setTraceCode(Objects.toString(queryResult[21], null));
+        serialNum.setDateCode(Objects.toString(queryResult[3], null));
+        serialNum.setHeatCode(Objects.toString(queryResult[7], null));
+        serialNum.setTraceCode(Objects.toString(queryResult[17], null));
     }
 
     private void processSubAgentSerialNum(StgReceiver stgReceiver, AgentInfoDTO agentInfo, SessionFactory sessionFactoryDel,
@@ -2736,7 +2736,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     viewName, stgReceiver.getReceiverNum());
             for (Object[] queryResult : hostSerialNumbers) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Serial Number Record: Serial Number: " + (String) queryResult[5] , logs);
+                        "Serial Number Record: Serial Number: " + (String) queryResult[1] , logs);
                 StgSerialNum serialNum = new StgSerialNum();
                 serialNum.generateDefaultValues(agentInfo);
                 populateSerialNumRecordFromVew(serialNum, queryResult);
@@ -2986,90 +2986,90 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return value.longValue();
     }
 
-    private void populateSnTranStampFromView(StgSnTransTmp stgSnTransTmp, Object[] queryResult) {
+    private void populateSnTranStampFromView(StgSerialAssign stgSerialAssign, Object[] queryResult) {
         int fieldNo = 0;
-        stgSnTransTmp.setPartNumber(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setSerialnum(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setWorkOrder(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setPartNumber(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setSerialnum(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setWorkOrder(Objects.toString(queryResult[fieldNo++], null));
         fieldNo++; // timestamp
-        stgSnTransTmp.setOperation(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setAttachmentGrp(convertBigDecimalToLong(queryResult[fieldNo++]));
-        stgSnTransTmp.setOpdatetime((Date) queryResult[fieldNo++]);
-        stgSnTransTmp.setOperator(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setDefectnum(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setComponent(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setDesignate(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setCompvend(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setTransTmpMtsn((Long) queryResult[fieldNo++]);
-        stgSnTransTmp.setOperresp(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setQueTimeHrs((BigDecimal) queryResult[fieldNo++]); //15
-        stgSnTransTmp.setRetestInsp(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setDefectQty(convertBigDecimalToLong(queryResult[fieldNo++]));
+        stgSerialAssign.setOperation(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setAttachmentGrp(convertBigDecimalToLong(queryResult[fieldNo++]));
+        stgSerialAssign.setOpdatetime((Date) queryResult[fieldNo++]);
+        stgSerialAssign.setOperator(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setDefectnum(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setComponent(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setDesignate(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setCompvend(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setTransTmpMtsn((Long) queryResult[fieldNo++]);
+        stgSerialAssign.setOperresp(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setQueTimeHrs((BigDecimal) queryResult[fieldNo++]); //15
+        stgSerialAssign.setRetestInsp(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setDefectQty(convertBigDecimalToLong(queryResult[fieldNo++]));
         BigDecimal ncSn =  (BigDecimal) queryResult[fieldNo++];
-        stgSnTransTmp.setNcsn(ncSn == null ? null : ncSn.longValue());
+        stgSerialAssign.setNcsn(ncSn == null ? null : ncSn.longValue());
         BigDecimal chamber =  (BigDecimal) queryResult[fieldNo++];
-        stgSnTransTmp.setChamber(chamber == null ? null : chamber.byteValue());
-        stgSnTransTmp.setTestSet(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setChamber(chamber == null ? null : chamber.byteValue());
+        stgSerialAssign.setTestSet(Objects.toString(queryResult[fieldNo++], null));
         BigDecimal system =  (BigDecimal) queryResult[fieldNo++];
-        stgSnTransTmp.setSystem(system == null ? null : system.byteValue());
-        stgSnTransTmp.setStation(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setSystem(system == null ? null : system.byteValue());
+        stgSerialAssign.setStation(Objects.toString(queryResult[fieldNo++], null));
         BigDecimal channel = (BigDecimal) queryResult[fieldNo++];
-        stgSnTransTmp.setChannel(channel == null ? null : channel.byteValue());
-        stgSnTransTmp.setCycle(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setTemp(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setVoltage(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setVib(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setNotesMtsn(convertBigDecimalToLong(queryResult[fieldNo++]));
-        stgSnTransTmp.setFailureSn(convertBigDecimalToLong(queryResult[fieldNo++]));
-        stgSnTransTmp.setFailureGrouping(convertBigDecimalToLong(queryResult[fieldNo++]));
-        stgSnTransTmp.setFailureParent(convertBigDecimalToLong(queryResult[fieldNo++]));
-        stgSnTransTmp.setEssSessionSn(convertBigDecimalToLong(queryResult[fieldNo++]));
-        stgSnTransTmp.setEssTestdate((Date) queryResult[fieldNo++]);
-        stgSnTransTmp.setEssSetNumber(convertBigDecimalToLong(queryResult[fieldNo++]));
-        stgSnTransTmp.setEssSetPosition(convertBigDecimalToLong(queryResult[fieldNo++]));
-        stgSnTransTmp.setEssSetPosition(convertBigDecimalToLong(queryResult[fieldNo++]));  //35
-        stgSnTransTmp.setDefectPopupSn(convertBigDecimalToLong(queryResult[fieldNo++]));
-        stgSnTransTmp.setTestCycle(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setTestTime(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setEti(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setFailDepOnEnv(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setAmbient(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setBurninTemp(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setBurninTempDesc(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setVibrLvl(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setVibrLvlDesc(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setOtherEnv(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setBit(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setFunctional(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setAtp(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setAte(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setVisual(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setPhotometrics(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setOtherDetect(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setOtherDetectDesc(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setChannel(channel == null ? null : channel.byteValue());
+        stgSerialAssign.setCycle(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setTemp(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setVoltage(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setVib(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setNotesMtsn(convertBigDecimalToLong(queryResult[fieldNo++]));
+        stgSerialAssign.setFailureSn(convertBigDecimalToLong(queryResult[fieldNo++]));
+        stgSerialAssign.setFailureGrouping(convertBigDecimalToLong(queryResult[fieldNo++]));
+        stgSerialAssign.setFailureParent(convertBigDecimalToLong(queryResult[fieldNo++]));
+        stgSerialAssign.setEssSessionSn(convertBigDecimalToLong(queryResult[fieldNo++]));
+        stgSerialAssign.setEssTestdate((Date) queryResult[fieldNo++]);
+        stgSerialAssign.setEssSetNumber(convertBigDecimalToLong(queryResult[fieldNo++]));
+        stgSerialAssign.setEssSetPosition(convertBigDecimalToLong(queryResult[fieldNo++]));
+        stgSerialAssign.setEssSetPosition(convertBigDecimalToLong(queryResult[fieldNo++]));  //35
+        stgSerialAssign.setDefectPopupSn(convertBigDecimalToLong(queryResult[fieldNo++]));
+        stgSerialAssign.setTestCycle(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setTestTime(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setEti(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setFailDepOnEnv(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setAmbient(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setBurninTemp(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setBurninTempDesc(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setVibrLvl(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setVibrLvlDesc(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setOtherEnv(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setBit(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setFunctional(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setAtp(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setAte(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setVisual(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setPhotometrics(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setOtherDetect(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setOtherDetectDesc(Objects.toString(queryResult[fieldNo++], null));
         fieldNo++;
         fieldNo++;
-        stgSnTransTmp.setPartRev(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setPrevWorkOrder(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setNcnumber(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setNcLetter(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setLineQty(convertBigDecimalToLong(queryResult[fieldNo++]));
+        stgSerialAssign.setPartRev(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setPrevWorkOrder(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setNcnumber(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setNcLetter(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setLineQty(convertBigDecimalToLong(queryResult[fieldNo++]));
         fieldNo++;
         fieldNo++;
-        stgSnTransTmp.setWorkCenter(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setDateCode(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setAccepted(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setDateCodeQuantity(convertBigDecimalToLong(queryResult[fieldNo++]));
-        stgSnTransTmp.setLotCode(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setWorkCenter(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setDateCode(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setAccepted(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setDateCodeQuantity(convertBigDecimalToLong(queryResult[fieldNo++]));
+        stgSerialAssign.setLotCode(Objects.toString(queryResult[fieldNo++], null));
         fieldNo++;
         fieldNo++;
         fieldNo++;
         fieldNo++;
-        stgSnTransTmp.setStoredUid(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setRawUid(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setConcatenatedUid(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setLabelPrinted(Objects.toString(queryResult[fieldNo++], null));
-        stgSnTransTmp.setHostOrganization(Objects.toString(queryResult[fieldNo], null));
+        stgSerialAssign.setStoredUid(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setRawUid(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setConcatenatedUid(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setLabelPrinted(Objects.toString(queryResult[fieldNo++], null));
+        stgSerialAssign.setHostOrganization(Objects.toString(queryResult[fieldNo], null));
     }
 
     Boolean canUpdateCurrentDate(Date hostRecordDate, Date currentDate){

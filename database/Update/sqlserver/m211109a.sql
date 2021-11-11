@@ -2,14 +2,14 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 11/04/2021
+       date: 11/09/2021
    versions: 10.0.0.16
       issue: TWJ-5955
-       desc: Add table STG_SN_TRANS_TMP 
+       desc: Add table STG_SERIAL_ASSIGN 
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm211104a'
+select @filename = 'm211109a'
 DECLARE @res int
 DECLARE @ex int
 
@@ -25,10 +25,10 @@ Begin
   -- ----------------------------------------------------------------------
   --      Put all SQL statements here
   -- ----------------------------------------------------------------------
-  SET @ex = dbo.tableExists('STG_SN_TRANS_TMP');
+  SET @ex = dbo.tableExists('STG_SERIAL_ASSIGN');
   IF @ex < 1
   BEGIN
-    CREATE TABLE STG_SN_TRANS_TMP (
+    CREATE TABLE STG_SERIAL_ASSIGN (
       SN_TRANS_TMP_ID NUMERIC(10,0) IDENTITY (1,1) NOT NULL,
       SERIALNUM NVARCHAR(40) NULL,
       PART_NUMBER NVARCHAR(50) NOT NULL,
@@ -145,20 +145,20 @@ Begin
       PROJECT NVARCHAR(50) NULL,
       CREATE_CONFIGURATION NVARCHAR(1) NULL,
       OPCODE_REVISION NUMERIC(10,0) NULL,
-	  CONSTRAINT STG_SN_TRANS_TMP_PK PRIMARY KEY (SN_TRANS_TMP_ID)
+	  CONSTRAINT STG_SERIAL_ASSIGN_PK PRIMARY KEY (SN_TRANS_TMP_ID)
     );
   END;
   
-  SET @ex = dbo.indexExists('STG_SN_TRANS_TMP', 'STG_SN_TRANS_TMP001');
+  SET @ex = dbo.indexExists('STG_SERIAL_ASSIGN', 'STG_SERIAL_ASSIGN001');
   IF @ex < 1
   BEGIN
-	CREATE INDEX STG_SN_TRANS_TMP001 ON STG_SN_TRANS_TMP (SERIALNUM, PART_NUMBER, BUSINESS_UNIT);
+	CREATE INDEX STG_SERIAL_ASSIGN001 ON STG_SERIAL_ASSIGN (SERIALNUM, PART_NUMBER, BUSINESS_UNIT);
   END;
   
-  SET @ex = dbo.indexExists('STG_SN_TRANS_TMP', 'STG_SN_TRANS_TMP002');
+  SET @ex = dbo.indexExists('STG_SERIAL_ASSIGN', 'STG_SERIAL_ASSIGN002');
   IF @ex < 1
   BEGIN
-	CREATE INDEX STG_SN_TRANS_TMP002 ON STG_SN_TRANS_TMP (OPDATETIME);
+	CREATE INDEX STG_SERIAL_ASSIGN002 ON STG_SERIAL_ASSIGN (OPDATETIME);
   END;
   -- ----------------------------------------------------------------------
   -- This EXECUTE MUST be here to prevent this batch from running again
