@@ -1,4 +1,4 @@
-// LINT_TAG 68AE646B7E7CED30FC4B5F4651A52957D7FAA3D58764D1B7B1EC0C05444891CE
+// LINT_TAG 564463CF77A4E06E4FDC67291DCF8250F9D884A92FFBBC5DB26343C5CBE6A27C
 'use strict';
 import $log from 'hlog';
 import apqEscalationController from '../apqEscalation.controller';
@@ -46,7 +46,11 @@ class apqEscalationQueryController extends apqEscalationController {
                 } else {
                     this.apqTypeList = data.apqTypeList ? data.apqTypeList : [];
                     this.apqTypeList.forEach(apqType => {
-                        apqType.fullDesc = apqType.type + TYPE_DESCRIPTION_SEPARATOR + apqType.typeDesc;
+                        if (!this.isNullOrEmptyZeroAsNotNull(apqType.typeDesc)) {
+                            apqType.fullDesc = apqType.type + TYPE_DESCRIPTION_SEPARATOR + apqType.typeDesc;
+                        } else {
+                            apqType.fullDesc = apqType.type;
+                        }
                     });
                 }
             });

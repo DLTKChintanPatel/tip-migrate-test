@@ -1,4 +1,4 @@
-// LINT_TAG B64A4AD42E3F565D06A39744DCEA486BB520AA621F9EDF4006B80857EAC0ABB7
+// LINT_TAG CB9C74445A21059D2C1A952BD5085CAE0481674217AFC252250E0EFF18279162
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -54,7 +54,11 @@ class caEscalationQueryController extends caEscalationController {
                 } else {
                     this.caTypeList = data.data.caTypeList ? data.data.caTypeList : [];
                     this.caTypeList.forEach(caType => {
-                        caType.fullDesc = caType.type + TYPE_DESCRIPTION_SEPARATOR + caType.typeDesc;
+                        if (!this.isNullOrEmptyZeroAsNotNull(caType.typeDesc)) {
+                            caType.fullDesc = caType.type + TYPE_DESCRIPTION_SEPARATOR + caType.typeDesc;
+                        } else {
+                            caType.fullDesc = caType.type;
+                        }
                     });
                 }
             });
