@@ -1,7 +1,7 @@
 
     <div class="reorder-panel close-panel white-bg show-on-top" ng-class="{'close-panel':showPanel == true}" ng-init="showPanel = true">
         <div class="admin-drawer-container" style="height:100%">
-            <a class="reorder-handle" ng-click="showPanel = !showPanel" id="openCloseAdminPaneAnchor">
+            <a class="reorder-handle" ng-click="showPanel = !showPanel; vm.handleClicked(showPanel);" id="openCloseAdminPaneAnchor">
             <i class="close-ico glyphicon glyphicon-chevron-right"></i>
             <i class="open-ico glyphicon glyphicon-chevron-left"></i>
             </a>

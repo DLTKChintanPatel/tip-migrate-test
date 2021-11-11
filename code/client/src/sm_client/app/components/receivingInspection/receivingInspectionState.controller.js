@@ -1,4 +1,4 @@
-// LINT_TAG CE1B65078EF86D7B64B82F9A0143C4917F3FE07F0E5839B96625A0652134A2A9
+// LINT_TAG E12295B62AF666A9CD5B5A5A705877FE48EAA54D3A478573CD5A34C4D846A5B9
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -155,7 +155,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         promise.then(() => {
             let Promises = [];
             let preventCancelChanges = false;
-            //if (self.domain.isIdentificationTabEdited || self.domain.isResultsTabEdited) {
+            if (self.domain.isIdentificationTabEdited || self.domain.isResultsTabEdited) {
                 let params = angular.copy(self.domain.modifiedRiIdentRec);
                 self.domain.suffixFocusId = '';
                 self.saveFunction = self.saveChanges;
@@ -186,12 +186,14 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     });
                 });
                 Promises.push(promise);
-            //}
+            }
             Promise.all(Promises).then(results => {
                 if (self.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
                     self.timeout(()=>{
                         self.domain.cancelChanges();
                     }, 0);
+                }
+                if (!preventCancelChanges) {
                     self.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
                 }
             });
