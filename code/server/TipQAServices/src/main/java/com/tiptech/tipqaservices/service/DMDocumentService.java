@@ -1,4 +1,4 @@
-// LINT_TAG 1F0DB611FE5E1CA24A8046E61A9A23ADF933C237EB73D4ED9AC786D2380B182F
+// LINT_TAG B67FE756EF6E705DF67E5CE25DC7C9E1473C40A260416BE6AAC8D20911E98A8D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -183,6 +183,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
@@ -783,16 +784,16 @@ public class DMDocumentService {
     public DmTypeResponseDTO saveOrUpdateDmType(DmTypePageHeaderRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
         String success = "";
-        DmType dmType = null;
         DmTypeResponseDTO dmType1 = new DmTypeResponseDTO();
         DmTypeHist dmTypeHist = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        dmType = dmTypeDAO.getDmType(businessUnits, req.getDmTypeCode());
-         if(dmType==null){
-         dmTypeHist = dmTypeDAO.getDmTypeHist(businessUnits, req.getDmTypeCode());
+        List<DmType> dmTypeList = dmTypeDAO.getDmTypeDocumentList(businessUnits, req.getDmTypeCode(), null);
+
+        if(dmTypeList.isEmpty()) {
+            dmTypeHist = dmTypeDAO.getDmTypeHist(businessUnits, req.getDmTypeCode());
         }
         
-        if (dmType != null && req.getDmTypePk() == 0) {
+        if (!dmTypeList.isEmpty() && req.getDmTypePk() == 0) {
             dmType1.setMessage("DUPLICATE_DMTYPE_CODE");
                 return dmType1;
         } else {
@@ -839,6 +840,7 @@ public class DMDocumentService {
 
                  if(isNullorEmpty(req.getUseHistory())){
                     dmType2.setRevision(dmType.getRevision()+1); 
+                     DmType dmType = dmTypeDAO.getDmType(Arrays.asList(req.getBusinessUnit()), req.getDmTypeCode());
                  }
                 dmType2.setRevisedBy(userInfo.getLoginId());
                 dmType2.setRevisionDate(dateUtils.getCurrentUTCDate());
