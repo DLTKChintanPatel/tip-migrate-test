@@ -1,4 +1,4 @@
-// LINT_TAG B67FE756EF6E705DF67E5CE25DC7C9E1473C40A260416BE6AAC8D20911E98A8D
+// LINT_TAG A3AA034E1948A6E121D3A010D5790A1039C2F057B9146AB94376ACCC6DBFC067
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -780,7 +780,7 @@ public class DMDocumentService {
 
         return true;
     }
-    
+
     public DmTypeResponseDTO saveOrUpdateDmType(DmTypePageHeaderRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
         String success = "";
@@ -789,78 +789,78 @@ public class DMDocumentService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<DmType> dmTypeList = dmTypeDAO.getDmTypeDocumentList(businessUnits, req.getDmTypeCode(), null);
 
-        if(dmTypeList.isEmpty()) {
+        if (dmTypeList.isEmpty()) {
             dmTypeHist = dmTypeDAO.getDmTypeHist(businessUnits, req.getDmTypeCode());
         }
-        
+
         if (!dmTypeList.isEmpty() && req.getDmTypePk() == 0) {
             dmType1.setMessage("DUPLICATE_DMTYPE_CODE");
-                return dmType1;
+            return dmType1;
         } else {
-        if(dmTypeHist != null && req.getDmTypePk() == 0 && isNullorEmpty(req.getUseHistory())){
+            if (dmTypeHist != null && req.getDmTypePk() == 0 && isNullorEmpty(req.getUseHistory())) {
                 dmType1.setMessage("DUPLICATE_DMTYPE_CODE_IN_HIST");
                 return dmType1;
             } else {
                 Set<String> excludeSet = PropertyHelper.getNullPropertyNamesSet(req);
                 String[] propertiesToIgnore = new String[excludeSet.size()];
                 propertiesToIgnore = excludeSet.toArray(propertiesToIgnore);
-            if (req.getDmTypePk() == 0) {
-                DmType dmType4= new DmType();
-                DmTypeExt dmTypeExt4 = new DmTypeExt();
-                PropertyHelper.copyProperties(req, dmType4, propertiesToIgnore);
-                PropertyHelper.copyProperties(req, dmTypeExt4, propertiesToIgnore);
+                if (req.getDmTypePk() == 0) {
+                    DmType dmType4 = new DmType();
+                    DmTypeExt dmTypeExt4 = new DmTypeExt();
+                    PropertyHelper.copyProperties(req, dmType4, propertiesToIgnore);
+                    PropertyHelper.copyProperties(req, dmTypeExt4, propertiesToIgnore);
                     PropertyHelper.copyProperties(req.getDmTypeExt(), dmTypeExt4,
                             PropertyHelper.getNullPropertyNames(req.getDmTypeExt()));
                     dmType4.setCommentsMtsn(
                             memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(),
                                     Long.valueOf(0)));
-                dmType4.setRevisedBy(userInfo.getLoginId());
-                dmType4.setRevisionDate(dateUtils.getCurrentUTCDate());
-                dmType4.setDmTypeExt(dmTypeExt4);
-                dmTypeExt4.setDmType(dmType4);
-               DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType4);
-               dmType1.setDmType(dmType3);
-               dmType1.getDmType().setDmTypeExt(dmTypeExt4);
-            } else {
-                DmType dmType2 = new DmType();
-                DmTypeExt dmTypeExt2 = new DmTypeExt();
+                    dmType4.setRevisedBy(userInfo.getLoginId());
+                    dmType4.setRevisionDate(dateUtils.getCurrentUTCDate());
+                    dmType4.setDmTypeExt(dmTypeExt4);
+                    dmTypeExt4.setDmType(dmType4);
+                    DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType4);
+                    dmType1.setDmType(dmType3);
+                    dmType1.getDmType().setDmTypeExt(dmTypeExt4);
+                } else {
+                    DmType dmType2 = new DmType();
+                    DmTypeExt dmTypeExt2 = new DmTypeExt();
 
-                if(req.getDmTypeExt().getUseEmailForDm() == null) {
-                    GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
-                    req.getDmTypeExt().setUseEmailForDm(gBusinessUnit.getUseEmailForDm());
-                }
+                    if (req.getDmTypeExt().getUseEmailForDm() == null) {
+                        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+                        req.getDmTypeExt().setUseEmailForDm(gBusinessUnit.getUseEmailForDm());
+                    }
 
-                PropertyHelper.copyProperties(req, dmType2, propertiesToIgnore);
-                PropertyHelper.copyProperties(req, dmTypeExt2, propertiesToIgnore);
+                    PropertyHelper.copyProperties(req, dmType2, propertiesToIgnore);
+                    PropertyHelper.copyProperties(req, dmTypeExt2, propertiesToIgnore);
                     PropertyHelper.copyProperties(req.getDmTypeExt(), dmTypeExt2,
                             PropertyHelper.getNullPropertyNames(req.getDmTypeExt()));
 
-                dmType2.setDmTypeExt(dmTypeExt2);
-                dmTypeExt2.setDmType(dmType2);
+                    dmType2.setDmTypeExt(dmTypeExt2);
+                    dmTypeExt2.setDmType(dmType2);
 
-                 if(isNullorEmpty(req.getUseHistory())){
-                    dmType2.setRevision(dmType.getRevision()+1); 
-                     DmType dmType = dmTypeDAO.getDmType(Arrays.asList(req.getBusinessUnit()), req.getDmTypeCode());
-                 }
-                dmType2.setRevisedBy(userInfo.getLoginId());
-                dmType2.setRevisionDate(dateUtils.getCurrentUTCDate());
-                if(!isNullorEmpty(req.getUseHistory()) && ("T").equals(req.getUseHistory())){
-                    dmType2.setDmTypePk(0l);
-                }
+                    if (isNullorEmpty(req.getUseHistory())) {
+                        DmType dmType = dmTypeDAO.getDmType(Arrays.asList(req.getBusinessUnit()), req.getDmTypeCode());
+                        dmType2.setRevision(dmType.getRevision() + 1);
+                    }
+                    dmType2.setRevisedBy(userInfo.getLoginId());
+                    dmType2.setRevisionDate(dateUtils.getCurrentUTCDate());
+                    if (!isNullorEmpty(req.getUseHistory()) && ("T").equals(req.getUseHistory())) {
+                        dmType2.setDmTypePk(0l);
+                    }
 //                    Long commentsMtsnToSave = ((dmType != null && dmType.getCommentsMtsn() != null) ? dmType.getCommentsMtsn() : 0L);
                     long savedComments = memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(),
                             0L);
-                dmType2.setCommentsMtsn(savedComments);
-                DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType2);
-                dmType1.setDmType(dmType3);
-                dmType1.getDmType().setDmTypeExt(dmTypeExt2);
-            }
-             success = req.getDmTypePk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
-            response.setMessage(success);
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                    dmType2.setCommentsMtsn(savedComments);
+                    DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType2);
+                    dmType1.setDmType(dmType3);
+                    dmType1.getDmType().setDmTypeExt(dmTypeExt2);
+                }
+                success = req.getDmTypePk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
+                response.setMessage(success);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
         }
-        if(req.getDmTypePk() == 0) {
+        if (req.getDmTypePk() == 0) {
             Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), businessUnits, userInfo.getSecurityGroups());
             userInfo.setAllowDenyMap(allowDenyMap);
             dmType1.setDmTypesToEdit(allowDenyMap.get("DMTypesEdit"));
