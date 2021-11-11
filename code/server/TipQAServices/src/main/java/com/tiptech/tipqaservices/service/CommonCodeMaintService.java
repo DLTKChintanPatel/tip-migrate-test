@@ -1,4 +1,4 @@
-// LINT_TAG 402207BB4C7A6E5A366168F670C6914335ECBD1AE73466377BCA53B04247650D
+// LINT_TAG DD7CB1A77D3EDBD782803FBE74740641B32AF8F5DDF233053520448A758AA678
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1422,7 +1422,7 @@ public class CommonCodeMaintService {
             createLogEvent.setCommentsMtsn(memoService.saveMemoHtml("SN", createLogEvent.getBusinessUnit(), createLogEvent.getCommentsText(), 0L));
         }
         if (isNull(createLogEvent.getIntervalItemHours())) {
-            createLogEvent.setIntervalItemHours(0L);
+            createLogEvent.setIntervalItemHours(BigDecimal.ZERO);
         }
         if (isNullorEmpty(createLogEvent.getIncrIntervalItemUse())) {
             createLogEvent.setIncrIntervalItemUse("F");
@@ -1724,10 +1724,10 @@ public class CommonCodeMaintService {
             summary.setBusinessUnit(request.getBusinessUnit());
             summary.setPartNumber(request.getPartNumber());
             summary.setSerialNumber(request.getSerialNumber());
-            summary.setCurrentIntervalHours(0);
-            summary.setCurrentIntervalUse(0);
-            summary.setTotalIntervalHours(0);
-            summary.setTotalIntervalUse(0);
+            summary.setCurrentIntervalHours(BigDecimal.ZERO);
+            summary.setCurrentIntervalUse(BigDecimal.ZERO);
+            summary.setTotalIntervalHours(BigDecimal.ZERO);
+            summary.setTotalIntervalUse(BigDecimal.ZERO);
         }
         Date now = dateUtils.getCurrentUTCDate();
         summary.setDateModified(now);
@@ -1736,22 +1736,22 @@ public class CommonCodeMaintService {
         if ("T".equals(intervalControlled)) {
             if (hasHoursIntervalControl(intervalControl)) {
                 if (!"T".equals(request.getResetIntervalItems()) || !"T".equals(request.getResetIntItemHours())) {
-                    summary.setCurrentIntervalHours(summary.getCurrentIntervalHours() + request.getIntervalItemHours());
+                    summary.setCurrentIntervalHours(summary.getCurrentIntervalHours().add(request.getIntervalItemHours()));
                 } else {
-                    summary.setCurrentIntervalHours(0);
+                    summary.setCurrentIntervalHours(BigDecimal.ZERO);
                 }
-                summary.setTotalIntervalHours(summary.getTotalIntervalHours() + request.getIntervalItemHours());
+                summary.setTotalIntervalHours(summary.getTotalIntervalHours().add(request.getIntervalItemHours()));
             }
             if (hasUseIntervalControl(intervalControl)) {
                 if (!"T".equals(request.getResetIntervalItems()) || !"T".equals(request.getResetIntItemUse())) {
                     if ("T".equals(request.getIncrIntervalItemUse())) {
-                        summary.setCurrentIntervalUse(summary.getCurrentIntervalUse() + 1);
+                        summary.setCurrentIntervalUse(summary.getCurrentIntervalUse().add(BigDecimal.ONE));
                     }
                 } else {
-                    summary.setCurrentIntervalUse(0);
+                    summary.setCurrentIntervalUse(BigDecimal.ZERO);
                 }
                 if ("T".equals(request.getIncrIntervalItemUse())) {
-                    summary.setTotalIntervalUse(summary.getTotalIntervalUse() + 1);
+                    summary.setTotalIntervalUse(summary.getTotalIntervalUse().add(BigDecimal.ONE));
                 }
             }
         }

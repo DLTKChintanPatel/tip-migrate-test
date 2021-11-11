@@ -1070,7 +1070,7 @@ public class NotificationTemplateService {
         StringBuilder urlSb = new StringBuilder();
 
         //Append everything which is before TipQAWeb
-        if(url.indexOf("TipQAWeb") > -1) {
+        if(url.contains("TipQAWeb")) {
             urlSb.append(url, 0, url.indexOf("TipQAWeb"));
         } else {
             urlSb.append(url);

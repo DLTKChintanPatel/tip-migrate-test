@@ -13,6 +13,7 @@ import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.util.ResourceUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.BufferedOutputStream;
@@ -25,6 +26,7 @@ import java.io.OutputStream;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.Blob;
 import java.sql.SQLException;
@@ -74,8 +76,15 @@ public final class FileUtils {
     }
 
     public static boolean doesDirectoryExist(String directory) {
-        File directoryObj = new File(directory);
-        return directoryObj.exists();
+        Path path = Paths.get(directory);
+        //Looks for Symbolic links, and returns true for existing directories
+        boolean dirExists = (Files.exists(path) && !Files.notExists(path));
+        if(!dirExists) {
+            //Addresses locked File/directories
+            File lockedFile = new File(directory);
+            dirExists = lockedFile.exists();
+        }
+        return dirExists;
     }
 
     public static boolean createDirectoryIfNotExists(String directory) {
