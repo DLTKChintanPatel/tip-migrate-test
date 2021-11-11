@@ -1,4 +1,4 @@
-// LINT_TAG 7DE4FE14FEC66B793488DD9ED85DE660BD10207D9F5AC7F523B00BDC5A5DE149
+// LINT_TAG FD41383D333B7C7E465C2717AAC8C33A5FE3E2BD216752CFE5438AFDA26137A1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -11,13 +11,14 @@ var parentScope = {};
 var qpc;
 
 class SFEQueryPopupController extends ComponentController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, dataService, messageDialogBoxService) {
         super('SFEQueryPopupController', dataService, $state, $q, $scope);
         this.name = 'sfeQueryPopup';
         this.dataService = dataService;
         this.myScope = $scope;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
         qpc = this;
 
         this.colsrcTI = {};
@@ -74,22 +75,24 @@ class SFEQueryPopupController extends ComponentController {
         }
     }
 
-    setLocalType(qType) {
-        if ( qType && this.queryType !== qType ) {
+    setLocalType(qType, typeChanged) {
+        if ( (qType && this.queryType !== qType) || typeChanged) {
             this.queryType = qType;
             this.currentQuery = null;
             this.currentQueryId = null;
             this.selectQueryId = null;
             if ( qType === "SFE_WO" ) {
-                this.currentQuery = this.defaultQueryWO;
+                this.currentQuery = angular.copy(this.defaultQueryWO);
                 this.currentQueryId = this.defaultQueryWOId;
+                this.haveSupervisedDefault = this.defaultQueryWO && this.defaultQueryWO.supervisedLoginId == "T";
             } else {
                 if ( this.machineQuery ) {
-                    this.currentQuery = this.machineQuery;
+                    this.currentQuery = angular.copy(this.machineQuery);
                     this.currentQueryId = this.machineQueryId;
                 } else {
-                    this.currentQuery = this.defaultQueryTI;
+                    this.currentQuery = angular.copy(this.defaultQueryTI);
                     this.currentQueryId = this.defaultQueryTIId;
+                    this.haveSupervisedDefault = this.defaultQueryTI && this.defaultQueryTI.supervisedLoginId == "T";
                 }
             }
             if (this.queryType == "SFE_WO") {
@@ -259,14 +262,17 @@ class SFEQueryPopupController extends ComponentController {
                 self.defaultQueryTIId = null;
                 self.machineQuery = null;
                 self.machineQueryId = null;
+                self.defaultQueryId = null;
 
                 self.savedQueriesWO = [];
                 self.savedQueriesTI = [];
 
+                self.haveSupervisedDefault = false;
+
                 // Work Order
                 let tempQueries = data.data.woList;
                 if (tempQueries && tempQueries.length > 0) {
-                    for (let item of tempQueries) {
+                    self.savedQueriesWO = tempQueries.map(item => {
                         let queryDetails = JSON.parse(item.conditions);
                         let newq = {
                             "id":                item.id,
@@ -277,19 +283,30 @@ class SFEQueryPopupController extends ComponentController {
                             "savePublic":        item.savePublic,
                             "securityGroups":    item.securityGroups ? item.securityGroups : [],
                             "loginIds":          item.loginIds ? item.loginIds : [],
-                            "supervisedLoginId": item.supervisedLoginId
+                            "supervisedLoginId": item.supervisedLoginId,
+                            "ownerId":           item.ownerId
                         };
-                        self.savedQueriesWO.push(newq);
+                        return newq;
+                    });
 
-                        if (newq.isDefault == "T") {
-                            self.defaultQueryWO = newq;
-                            self.defaultQueryWOId = newq.id;
-                            if (self.queryType === "SFE_WO") {
-                                self.currentQuery = self.defaultQueryWO;
-                                self.currentQueryId = newq.id;
-                                self.selectQueryId = newq.id;
-                            }
-                            haveDefaultWO = true;
+                    let defQuery = self.savedQueriesWO.find(qry => qry.isDefault == "T" &&
+                        (qry.ownerId == this.userData.loginId ||
+                            qry.loginIds.some(id => id.loginid == this.userData.loginId)));
+                    if (!defQuery) {
+                        defQuery = self.savedQueriesWO.find(qry => qry.isDefault == "T");
+                    }
+                    if (defQuery) {
+                        self.defaultQueryWO = defQuery;
+                        self.defaultQueryWOId = defQuery.id;
+                        if (self.queryType === "SFE_WO") {
+                            self.currentQuery = angular.copy(self.defaultQueryWO);
+                            self.currentQueryId = defQuery.id;
+                            self.selectQueryId = defQuery.id;
+                            self.defaultQueryId = self.defaultQueryWOId;
+                        }
+                        haveDefaultWO = true;
+                        if (self.defaultQueryWO.supervisedLoginId == "T") {
+                            self.haveSupervisedDefault = true;
                         }
                     }
                 }
@@ -308,21 +325,12 @@ class SFEQueryPopupController extends ComponentController {
                             "savePublic":        item.savePublic,
                             "securityGroups":    item.securityGroups ? item.securityGroups : [],
                             "loginIds":          item.loginIds ? item.loginIds : [],
-                            "supervisedLoginId": item.supervisedLoginId
+                            "supervisedLoginId": item.supervisedLoginId,
+                            "ownerId":           item.ownerId
 
                         };
                         self.savedQueriesTI.push(newq);
 
-                        if (newq.isDefault == "T") {
-                            self.defaultQueryTI = newq;
-                            self.defaultQueryTIId = newq.id;
-                            if (self.queryType === "SFE_TI") {
-                                self.currentQuery = self.defaultQueryTI;
-                                self.currentQueryId = newq.id;
-                                self.selectQueryId = newq.id;
-                            }
-                            haveDefaultTI = true;
-                        }
                         if (newq.isMachine) {
                             self.machineQuery = newq;
                             self.machineQueryId = newq.id;
@@ -330,9 +338,30 @@ class SFEQueryPopupController extends ComponentController {
                         }
                     }
                     if (haveMachine && self.queryType === "SFE_TI") {
-                        self.currentQuery = self.machineQuery;
+                        self.currentQuery = angular.copy(self.machineQuery);
                         self.currentQueryId = self.machineQueryId;
                         self.selectQueryId = self.machineQueryId;
+                    }
+
+                    let defQuery = self.savedQueriesTI.find(qry => qry.isDefault == "T" &&
+                        (qry.ownerId == this.userData.loginId ||
+                            qry.loginIds.some(id => id.loginid == this.userData.loginId)));
+                    if (!defQuery) {
+                        defQuery = self.savedQueriesTI.find(qry => qry.isDefault == "T");
+                    }
+                    if (defQuery) {
+                        self.defaultQueryTI = defQuery;
+                        self.defaultQueryTIId = defQuery.id;
+                        if (self.queryType === "SFE_TI") {
+                            self.currentQuery = angular.copy(self.defaultQueryTI);
+                            self.currentQueryId = defQuery.id;
+                            self.selectQueryId = defQuery.id;
+                            self.defaultQueryId = self.defaultQueryTIId;
+                            if (self.defaultQueryTI.supervisedLoginId == "T") {
+                                self.haveSupervisedDefault = true;
+                            }
+                        }
+                        haveDefaultTI = true;
                     }
                 }
                 self.setLocalType(self.queryType);
@@ -354,7 +383,7 @@ class SFEQueryPopupController extends ComponentController {
                 }
 
                 if (data.data.securityGroupList) {
-                    self.prepareSecGrpSelection(data.data.securityGroupList);
+                    self.prepareAllowedSecGrpList(data.data.securityGroupList);
                 }
             }
         });
@@ -388,6 +417,7 @@ class SFEQueryPopupController extends ComponentController {
             return;
         }
 
+        this.currentQuery = this.getSavedQueryById(this.currentQueryId);
         if (!this.currentQuery) {
             this.currentQuery = {
                 "isDefault":         "F",
@@ -395,9 +425,14 @@ class SFEQueryPopupController extends ComponentController {
                 "savePublic":        "F",
                 "securityGroups":    [],
                 "loginIds":          [],
-                "supervisedLoginId": "F"
+                "supervisedLoginId": "F",
+                "ownerId":           this.userData.loginId
             };
         }
+        this.prepareSecGrpAcIdsSelection();
+
+        this.saveQueryReadOnly = this.currentQuery.ownerId != this.userData.loginId;
+
         angular.element('#SaveQueryModal').modal('show');
     }
 
@@ -414,7 +449,7 @@ class SFEQueryPopupController extends ComponentController {
 
         let equery;
         if (mdef !== "T") {
-            equery = this.getSavedQueryByName(this.newQueryName);
+            equery = this.getSavedQueryByName(this.currentQuery.name);
         }
 
         let q = {
@@ -434,15 +469,15 @@ class SFEQueryPopupController extends ComponentController {
             "conditions":        JSON.stringify(q),
             "savePublic":        this.currentQuery.savePublic,
             "supervisedLoginId": this.currentQuery.supervisedLoginId,
-            "securityGroups":    this.selectedSecurityGroups,
-            "loginIds":          this.currentQuery.loginIds
+            "securityGroups":    this.prepareSecGrpsForDbSave(),
+            "loginIds":          this.prepareLoginIdsForDbSave()
         };
 
         var self = this;
 
         if (mdef === 'T') {
             params = {
-                "name":       this.newQueryName,
+                "name":       this.currentQuery.name,
                 "conditions": JSON.stringify(q)
             };
             this.dataService.saveSFMachineQuery(params).then(data => {
@@ -468,7 +503,6 @@ class SFEQueryPopupController extends ComponentController {
             this.dataService.deleteSFMachineQuery().then(data => {
                 if (data.data.success) {
                     console.log('query deleted successfully');
-                    self.newQueryName = "";
                 }
                 self.getUserSavedQueries(self);
             });
@@ -479,16 +513,16 @@ class SFEQueryPopupController extends ComponentController {
             };
             this.dataService.deleteUserQuery(params).then(data => {
                 console.log('query deleted successfully');
-                self.newQueryName = "";
                 self.getUserSavedQueries(self);
             });
         }
     }
 
     getSavedQueryByName(name) {
-        return this.savedQueries.find(function (q) {
+        let savedQ = this.savedQueries.find(function (q) {
             return q.name === name;
         });
+        return angular.copy(savedQ);
     }
 
     getSavedQueryById(eid) {
@@ -501,9 +535,9 @@ class SFEQueryPopupController extends ComponentController {
         });
 
         if (woQ) {
-            return woQ;
+            return angular.copy(woQ);
         } else {
-            return tiQ;
+            return angular.copy(tiQ);
         }
     }
 
@@ -525,7 +559,7 @@ class SFEQueryPopupController extends ComponentController {
         this.currentQueryId = null;
         this.currentQuery = null;
         this.selectQueryId = null;
-        this.setLocalType(this.queryType);
+        this.setLocalType(this.queryType, true);
         this.clearFilters();
     }
 
@@ -1141,7 +1175,7 @@ class SFEQueryPopupController extends ComponentController {
             this.currentQueryId = null;
             if (this.queryType === 'SFE_WO' && this.defaultQueryWO) {
                 // WO
-                this.currentQuery = this.defaultQueryWO;
+                this.currentQuery = angular.copy(this.defaultQueryWO);
                 this.currentQueryId = this.currentQuery.id;
                 this.selectQueryId = this.currentQuery.id;
                 this.runQuery(this.currentQuery);
@@ -1149,9 +1183,9 @@ class SFEQueryPopupController extends ComponentController {
             }
             if (this.queryType === 'SFE_TI') {
                 if (this.machineQuery) {
-                    this.currentQuery = this.machineQuery;
+                    this.currentQuery = angular.copy(this.machineQuery);
                 } else if (this.defaultQueryTI) {
-                    this.currentQuery = this.defaultQueryTI;
+                    this.currentQuery = angular.copy(this.defaultQueryTI);
                 }
                 this.currentQueryId = this.currentQuery.id;
                 this.selectQueryId = this.currentQuery.id;
@@ -1161,12 +1195,14 @@ class SFEQueryPopupController extends ComponentController {
         }
     }
 
-    prepareSecGrpSelection(securityGroupList) {
+    prepareAllowedSecGrpList(securityGroupList) {
         this.allowedSecurityGroups = securityGroupList.map(row => {
             row.label = row.securityGroup;
             return row;
         });
+    }
 
+    prepareSecGrpAcIdsSelection() {
         this.selectedSecurityGroups = [];
         if (this.allowedSecurityGroups && this.allowedSecurityGroups.length > 0) {
             if (this.allowedSecurityGroups.length == 1) {
@@ -1179,6 +1215,7 @@ class SFEQueryPopupController extends ComponentController {
                 });
             }
         }
+        this.loginIdOptions = this.currentQuery.loginIds ? angular.copy(this.currentQuery.loginIds) : [];
     }
 
     findLoginId () {
@@ -1196,23 +1233,78 @@ class SFEQueryPopupController extends ComponentController {
 
     addLoginIds(loginIds) {
         loginIds.forEach(newId => {
-            let index = this.currentQuery.loginIds.findIndex(id => id.loginId == newId.loginId);
+            let index = this.loginIdOptions.findIndex(id => id.loginid == newId.loginId);
             if (index == -1) {
-                this.currentQuery.loginIds.push({
-                    "loginId": newId.loginId,
-                    "label":   this.prepareLoginIdListLabel(newId)
+                this.loginIdOptions.push({
+                    "loginid":   newId.loginId,
+                    "firstName": newId.firstName,
+                    "lastName":  newId.lastName
                 });
             }
         });
     }
 
-    prepareLoginIdListLabel(newId) {
-        return newId.loginId + "\t" +  newId.firstName + "\t" + newId.lastName;
+    removeLoginIds() {
+        let warningMessage = this.getVariMessage("DELETE_REC_YES_NO");
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.loginIdOptions = this.loginIdOptions.filter(option =>
+                        !this.selectedLoginIds.includes(option.loginid));
+                }
+            });
     }
 
-    removeLoginIds() {
-        this.currentQuery.loginIds = this.currentQuery.loginIds.filter(id =>
-            !this.selectedLoginIds.includes(id));
+    markAsDefaultDisabled() {
+        return this.saveQueryReadOnly || (this.haveSupervisedDefault && this.currentQueryId != this.defaultQueryId);
+    }
+
+    clearSelectedGroups() {
+        if (this.currentQuery.savePublic == "F") {
+            if (this.allowedSecurityGroups.length > 1) {
+                this.selectedSecurityGroups = [];
+            }
+        }
+    }
+
+    clearLoginIds() {
+        if (this.currentQuery.supervisedLoginId == "F") {
+            this.loginIdOptions = [];
+        }
+    }
+
+    prepareLoginIdsForDbSave() {
+        if (this.loginIdOptions) {
+            return this.loginIdOptions.map(id => id.loginid);
+        }
+        return [];
+    }
+
+    prepareSecGrpsForDbSave() {
+        if (this.selectedSecurityGroups) {
+            return this.selectedSecurityGroups.map(secGrp => secGrp.acIdSecGrpPk);
+        }
+        return [];
+    }
+
+    nameChanged() {
+        let name = this.currentQuery.name;
+        this.currentQuery = this.getSavedQueryByName(name);
+        if (!this.currentQuery) {
+            this.currentQuery = {
+                "name":              name,
+                "isDefault":         "F",
+                "queryType":         "SFE_WO",
+                "savePublic":        "F",
+                "securityGroups":    [],
+                "loginIds":          [],
+                "supervisedLoginId": "F",
+                "ownerId":           this.userData.loginId
+            };
+        }
+
+        this.prepareSecGrpAcIdsSelection();
+        this.saveQueryReadOnly = this.currentQuery.ownerId != this.userData.loginId;
     }
 }
 
