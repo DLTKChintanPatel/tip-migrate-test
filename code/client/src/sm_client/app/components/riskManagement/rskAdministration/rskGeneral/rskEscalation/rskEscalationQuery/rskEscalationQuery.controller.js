@@ -1,4 +1,4 @@
-// LINT_TAG 4703C7B3893440BB5DC8F9239EEF67243134A105D39D233BCE715D6E6EBDE3B7
+// LINT_TAG 3659E3F2EE26353B7B0DEC8E489F1118AF746114505A685B324CA9F91C9FA30E
 'use strict';
 import $log from 'hlog';
 import rskEscalationController from '../rskEscalation.controller';
@@ -46,7 +46,11 @@ class rskEscalationQueryController extends rskEscalationController {
                 } else {
                     this.rskTypeList = data.rskTypeList ? data.rskTypeList : [];
                     this.rskTypeList.forEach(rskType => {
-                        rskType.fullDesc = rskType.type + TYPE_DESCRIPTION_SEPARATOR + rskType.typeDesc;
+                        if (!this.isNullOrEmptyZeroAsNotNull(rskType.typeDesc)) {
+                            rskType.fullDesc = rskType.type + TYPE_DESCRIPTION_SEPARATOR + rskType.typeDesc;
+                        } else {
+                            rskType.fullDesc = rskType.type;
+                        }
                     });
                 }
             });
