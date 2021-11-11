@@ -1,4 +1,4 @@
-// LINT_TAG FE2C179497A6AE6DC96D455A9222F46223EBB03CD83893B95E7E00725C4EA2B8
+// LINT_TAG 948436239AA331137E05A95496EB3206383401719ABEFB25795C9F55E5B4C1C6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7615,7 +7615,7 @@ public class NonconformanceService {
     public NcProcessReportTypeResponseDTO saveUpdateNcProcessReportType(NcProcessReportTypeRequestDTO req) throws InvalidParameterException, IOException, Exception{
         NcProcessReportTypeResponseDTO response = new NcProcessReportTypeResponseDTO();
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        NcProcessReport processReport = nonconformanceDAO.getNcProcessReportType(req.getProcessRecord().getNcRptType(), businessUnits);
+        List<NcProcessReport> processReportList = nonconformanceDAO.getNcProcessReportTypeList(req.getProcessRecord().getNcRptType(), businessUnits);
         
         if(req.isDelete()){
             List<NcTypeRptTypeRel> typeRel = nonconformanceDAO.getNcProcessReportTypeRel(req.getProcessRecord().getNcRptType(), businessUnits);
@@ -7632,7 +7632,7 @@ public class NonconformanceService {
             return response;
         }
         
-        if(processReport != null && req.isIsNew()){
+        if(!processReportList.isEmpty() && req.isIsNew()){
             response.setMessage("DUPLICATE_NC_PROCESS_REPORT_TYPE");
             return response;
         }
