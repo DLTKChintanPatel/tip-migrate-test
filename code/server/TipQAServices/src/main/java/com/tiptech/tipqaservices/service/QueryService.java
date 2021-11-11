@@ -1,4 +1,4 @@
-// LINT_TAG 95E6EA5D255591A7824EC7D50EE37A7305437EAAF5AA227A23E67DF8B9FA38E6
+// LINT_TAG 8052E694F23FE9B2C93A7FC842526D3B0D9D93FC8A7A0F39AC398CB88CB745B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -717,6 +717,8 @@ public class QueryService {
                         String selectQuery = getSelectQueryForCustomData(parts, tName, tName2);
                         jtext = jtext.replaceAll("%4%", selectQuery);
                     }
+                    jtext = jtext.replace(" GER", " GER" + varCnt);
+
                     join.setJoinText(jtext);
                     if(jtext.contains(tName)) {
                         newSelect.setDbField(tName + "." + parts[1]);

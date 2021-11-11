@@ -1,4 +1,4 @@
-// LINT_TAG B2C0DC146D0ADC9EB199B10065F865F103C3CC2F459E7717B3D8C9423EE13993
+// LINT_TAG C366C8181C9632A5CA8B3BB4241D3DCB4797BF4E747BD8C1C036AEA4C7DE0C75
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -271,10 +271,10 @@ public class SnEventDAO extends BaseDAO{
         sql.append("R.WHO_MODIFIED, \n");
         sql.append("R.DATE_MODIFIED, \n");
         sql.append("IM.PART_DESC, \n");
-        sql.append("(SELECT CASE WHEN IH.CONTROL_TYPE = 'Hours' THEN 'T' ELSE 'F' END) AS CONTROL_TYPE_HOURS, \n");
-        sql.append("(SELECT CASE WHEN IU.CONTROL_TYPE = 'Use' THEN 'T' ELSE 'F' END) AS CONTROL_TYPE_USE, \n");
-        sql.append("(SELECT CASE WHEN IH.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END) AS LIFE_LIMIT_HOURS, \n");
-        sql.append("(SELECT CASE WHEN IU.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END) AS LIFE_LIMIT_USE, \n");
+        sql.append("(CASE WHEN IH.CONTROL_TYPE = 'Hours' THEN 'T' ELSE 'F' END) AS CONTROL_TYPE_HOURS, \n");
+        sql.append("(CASE WHEN IU.CONTROL_TYPE = 'Use' THEN 'T' ELSE 'F' END) AS CONTROL_TYPE_USE, \n");
+        sql.append("(CASE WHEN IH.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END) AS LIFE_LIMIT_HOURS, \n");
+        sql.append("(CASE WHEN IU.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END) AS LIFE_LIMIT_USE, \n");
         sql.append("R.REVISION \n");
 
         sql.append("FROM SN_EVENT_PART_NUMBER_REL R \n");
@@ -547,20 +547,20 @@ public class SnEventDAO extends BaseDAO{
         sql.append("AND SN_LOG_EVENT_X.EVENT_TYPE = SN_LOG_EVENT.EVENT_TYPE \n");
         sql.append("AND SN_LOG_EVENT_X.EVENT_REVISION = SN_LOG_EVENT.EVENT_REVISION) \n");
 
-        sql.append("INNER JOIN SN_EVENT SN_EVENT \n");
-        sql.append("ON SN_EVENT.EVENT_TYPE = SN_LOG_EVENT.EVENT_TYPE \n");
-        sql.append("AND SN_EVENT.REVISION = SN_LOG_EVENT.EVENT_REVISION \n");
-        sql.append("AND SN_EVENT.BUSINESS_UNIT IN :businessUnits \n");
+        sql.append("INNER JOIN SN_EVENT_HIST SN_EVENT_HIST \n");
+        sql.append("ON SN_EVENT_HIST.EVENT_TYPE = SN_LOG_EVENT.EVENT_TYPE \n");
+        sql.append("AND SN_EVENT_HIST.REVISION = SN_LOG_EVENT.EVENT_REVISION \n");
+        sql.append("AND SN_EVENT_HIST.BUSINESS_UNIT IN :businessUnits \n");
         sql.append("INNER JOIN SN_EVENT_SEGMENT_REL SN_EVENT_SEGMENT_REL \n");
-        sql.append("ON SN_EVENT_SEGMENT_REL.EVENT_TYPE = SN_EVENT.EVENT_TYPE \n");
-        sql.append("AND SN_EVENT_SEGMENT_REL.BUSINESS_UNIT = SN_EVENT.BUSINESS_UNIT \n");
+        sql.append("ON SN_EVENT_SEGMENT_REL.EVENT_TYPE = SN_EVENT_HIST.EVENT_TYPE \n");
+        sql.append("AND SN_EVENT_SEGMENT_REL.BUSINESS_UNIT = SN_EVENT_HIST.BUSINESS_UNIT \n");
         sql.append("AND SN_EVENT_SEGMENT_REL.R_STATUS = 'A' \n");
         sql.append("AND SN_EVENT_SEGMENT_REL.APPLIES_TO_EVENT = 'T' \n");
         sql.append("AND SN_EVENT_SEGMENT_REL.REVISION = \n");
         sql.append("(SELECT MAX(SN_EVENT_SEGMENT_REL_X.REVISION) FROM SN_EVENT_SEGMENT_REL SN_EVENT_SEGMENT_REL_X \n");
-        sql.append("WHERE SN_EVENT_SEGMENT_REL_X.EVENT_TYPE = SN_EVENT.EVENT_TYPE \n");
-        sql.append("AND SN_EVENT_SEGMENT_REL_X.BUSINESS_UNIT = SN_EVENT.BUSINESS_UNIT \n");
-        sql.append("AND SN_EVENT_SEGMENT_REL_X.REVISION <= SN_EVENT.REVISION) \n");
+        sql.append("WHERE SN_EVENT_SEGMENT_REL_X.EVENT_TYPE = SN_EVENT_HIST.EVENT_TYPE \n");
+        sql.append("AND SN_EVENT_SEGMENT_REL_X.BUSINESS_UNIT = SN_EVENT_HIST.BUSINESS_UNIT \n");
+        sql.append("AND SN_EVENT_SEGMENT_REL_X.REVISION <= SN_EVENT_HIST.REVISION) \n");
 
         sql.append("INNER JOIN G_ITEM_MASTER G_ITEM_MASTER \n");
         sql.append("ON G_ITEM_MASTER.PART_NUMBER = SN_LOG_EVENT_SUMMARY.PART_NUMBER \n");
@@ -839,7 +839,7 @@ public class SnEventDAO extends BaseDAO{
         sql.append("AND X.BUSINESS_UNIT = I.BUSINESS_UNIT \n");
 
         if (!isNullorEmpty(segment) || !isNullorEmpty(segmentResult)) {
-            sql.append("INNER JOIN SN_EVENT E \n");
+            sql.append("INNER JOIN SN_EVENT_HIST E \n");
             sql.append("ON E.EVENT_TYPE = L.EVENT_TYPE \n");
             sql.append("AND E.REVISION = L.EVENT_REVISION \n");
             sql.append("AND E.BUSINESS_UNIT IN :businessUnits \n");
@@ -1034,7 +1034,7 @@ public class SnEventDAO extends BaseDAO{
         sql.append("L.COMMENTS_MTSN, \n");
         sql.append("L.ATTACHMENT_GRP \n");
         sql.append("FROM SN_LOG_EVENT L \n");
-        sql.append("INNER JOIN SN_EVENT E \n");
+        sql.append("INNER JOIN SN_EVENT_HIST E \n");
         sql.append("ON L.EVENT_TYPE = E.EVENT_TYPE \n");
         sql.append("AND L.EVENT_REVISION = E.REVISION \n");
         sql.append("AND E.BUSINESS_UNIT IN :businessUnits \n");
@@ -1416,9 +1416,10 @@ public class SnEventDAO extends BaseDAO{
         sql.append("ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
         sql.append("AND G_ITEM_MASTER_EXT.BUSINESS_UNIT =  G_ITEM_MASTER.BUSINESS_UNIT \n");
         sql.append("AND G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING = 'T' \n");
-        sql.append("INNER JOIN SN_EVENT \n");
-        sql.append("ON SN_LOG_EVENT.EVENT_TYPE = SN_EVENT.EVENT_TYPE \n");
-        sql.append("AND SN_EVENT.BUSINESS_UNIT IN (" + buListString + ") \n");
+        sql.append("INNER JOIN SN_EVENT_HIST \n");
+        sql.append("ON SN_LOG_EVENT.EVENT_TYPE = SN_EVENT_HIST.EVENT_TYPE \n");
+        sql.append("AND SN_LOG_EVENT.EVENT_REVISION = SN_EVENT_HIST.REVISION \n");
+        sql.append("AND SN_EVENT_HIST.BUSINESS_UNIT IN (" + buListString + ") \n");
 
         if (!isNullorEmpty(req.getProgramCode())) {
 
@@ -1488,8 +1489,8 @@ public class SnEventDAO extends BaseDAO{
         }
 
         sql.append("LEFT JOIN SN_EVENT_SEGMENT_REL \n");
-        sql.append("ON SN_EVENT_SEGMENT_REL.EVENT_TYPE = SN_EVENT.EVENT_TYPE \n");
-        sql.append("AND SN_EVENT_SEGMENT_REL.BUSINESS_UNIT = SN_EVENT.BUSINESS_UNIT \n");
+        sql.append("ON SN_EVENT_SEGMENT_REL.EVENT_TYPE = SN_EVENT_HIST.EVENT_TYPE \n");
+        sql.append("AND SN_EVENT_SEGMENT_REL.BUSINESS_UNIT = SN_EVENT_HIST.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN G_UI_ELEMENTS \n");
         sql.append("ON G_UI_ELEMENTS.ELEMENT_ID = SN_EVENT_SEGMENT_REL.ELEMENT_ID \n");
         sql.append("AND G_UI_ELEMENTS.BUSINESS_UNIT = SN_EVENT_SEGMENT_REL.ORIG_BUSINESS_UNIT \n");

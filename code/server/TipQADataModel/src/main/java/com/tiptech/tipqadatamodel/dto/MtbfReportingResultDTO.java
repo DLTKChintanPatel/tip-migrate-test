@@ -1,5 +1,7 @@
-// LINT_TAG B7606819E2F82DAF10C2017DEE7377E987314D74AF866901F4138207FB745F05
+// LINT_TAG 90179B2FD5B57EF70ABD62CE1D4EE7087C418A72F8BEF1E70A39A16397CC30F9
 package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -17,18 +19,18 @@ public class MtbfReportingResultDTO {
     private BigDecimal defectCount;
     private BigDecimal mtbf;
 
-    public MtbfReportingResultDTO(Object[] item) {
+    public MtbfReportingResultDTO(Object[] data) {
         int index = 0;
-        setPartNumber((String) item[index++]);
-        setSerialNumber((String) item[index++]);
-        setEventType((String) item[index++]);
-        setSegmentName((String) item[index++]);
+        setPartNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setSerialNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setEventType(StringHelper.getStringValueFromQueryResult(data[index++]));
+        setSegmentName(StringHelper.getStringValueFromQueryResult(data[index++]));
         index++;
-        setBeforeInterval(!isNull(item[index]) ? new BigDecimal(((Number) item[index]).toString()) : null);
+        setBeforeInterval(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setAfterInterval(!isNull(item[index]) ? new BigDecimal(((Number) item[index]).toString()) : null);
+        setAfterInterval(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
         index++;
-        setDefectCount(!isNull(item[index]) ? new BigDecimal(((Number) item[index]).toString()) : BigDecimal.ZERO);
+        setDefectCount(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
         if (!isNull(getAfterInterval()) && !isNull(getBeforeInterval())) {
             setTotalInterval(getAfterInterval().subtract(getBeforeInterval()));
         } else {

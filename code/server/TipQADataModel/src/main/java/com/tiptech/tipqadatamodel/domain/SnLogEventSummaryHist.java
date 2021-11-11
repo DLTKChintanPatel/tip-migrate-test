@@ -1,4 +1,4 @@
-// LINT_TAG 33600413F9077795305761D1420A46A1FD9AA4908417AD9F7576DFD637C5F975
+// LINT_TAG E469E5AE90C619A55B519BC6DC503CEA9104A7BF6BD7277754678F7DF9570FF2
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class SnLogEventSummaryHist extends DomainBase {
@@ -14,10 +15,10 @@ public class SnLogEventSummaryHist extends DomainBase {
     private long snLogEventSummaryPk;
     private String partNumber;
     private String serialNumber;
-    private long currentIntervalHours;
-    private long totalIntervalHours;
-    private long currentIntervalUse;
-    private long totalIntervalUse;
+    private BigDecimal currentIntervalHours;
+    private BigDecimal totalIntervalHours;
+    private BigDecimal currentIntervalUse;
+    private BigDecimal totalIntervalUse;
     private String businessUnit;
     @JsonProperty("RStatus")
     private String RStatus;
@@ -62,35 +63,35 @@ public class SnLogEventSummaryHist extends DomainBase {
         this.serialNumber = serialNumber;
     }
 
-    public long getCurrentIntervalHours() {
+    public BigDecimal getCurrentIntervalHours() {
         return currentIntervalHours;
     }
 
-    public void setCurrentIntervalHours(long currentIntervalHours) {
+    public void setCurrentIntervalHours(BigDecimal currentIntervalHours) {
         this.currentIntervalHours = currentIntervalHours;
     }
 
-    public long getTotalIntervalHours() {
+    public BigDecimal getTotalIntervalHours() {
         return totalIntervalHours;
     }
 
-    public void setTotalIntervalHours(long totalIntervalHours) {
+    public void setTotalIntervalHours(BigDecimal totalIntervalHours) {
         this.totalIntervalHours = totalIntervalHours;
     }
 
-    public long getCurrentIntervalUse() {
+    public BigDecimal getCurrentIntervalUse() {
         return currentIntervalUse;
     }
 
-    public void setCurrentIntervalUse(long currentIntervalUse) {
+    public void setCurrentIntervalUse(BigDecimal currentIntervalUse) {
         this.currentIntervalUse = currentIntervalUse;
     }
 
-    public long getTotalIntervalUse() {
+    public BigDecimal getTotalIntervalUse() {
         return totalIntervalUse;
     }
 
-    public void setTotalIntervalUse(long totalIntervalUse) {
+    public void setTotalIntervalUse(BigDecimal totalIntervalUse) {
         this.totalIntervalUse = totalIntervalUse;
     }
 
