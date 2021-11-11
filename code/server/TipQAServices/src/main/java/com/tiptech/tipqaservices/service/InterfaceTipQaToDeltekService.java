@@ -1,4 +1,4 @@
-// LINT_TAG 469E94650576ACC69A0D647EFF4822EF346805ED90487F583FBB0E852DD4677F
+// LINT_TAG 3A2F54B0E3F1897FE3279F15A0285263ADFC08D8EFBFA92F629F26ED150F6EF8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -730,7 +730,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             RcminspInsphdrQcinspections receiverOutSoapRequestDTO = new RcminspInsphdrQcinspections();
             GHostReceiverStatus ghrStatus = inspectionDAO.getGHostReceiverStatus(hostTrans.getBusinessUnit(), hostTrans.getInspId());
             boolean ghrStatusExist = ghrStatus != null;
-            setHeaderFieldsOfReceiverOutRootFromHostTrans(interfaceAgentLogDTO,receiverOutSoapRequestDTO, hostTrans, ghrStatusExist, currentDate);
+            setHeaderFieldsOfReceiverOutRootFromHostTrans(receiverOutSoapRequestDTO, hostTrans, ghrStatusExist, currentDate, interfaceTimeZoneId);
             setHeaderFieldsOfReceiverInspectionDetailsFromHostTrans(receiverOutSoapRequestDTO, hostTrans, ghrStatus, inspImplId);
             hostTransDispList = gHostTransDispDAO.getGHostTransDispListForReceiver(
                     hostTrans.getQaOrderNumber(),
@@ -872,12 +872,11 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     }
 
     private void setHeaderFieldsOfReceiverOutRootFromHostTrans(
-            InterfaceAgentLogDTO interfaceAgentLogDTO ,
             RcminspInsphdrQcinspections receiverOutSoapRequestDTO,
             GHostTrans hostTrans,
             boolean ghrStatusExist,
-            Date currentDate) {
-        String interfaceTimeZoneId = getInterfaceTimeZoneId(interfaceAgentLogDTO.getAgentInfo());
+            Date currentDate,
+            String interfaceTimeZoneId) {
         receiverOutSoapRequestDTO.setTransType(ghrStatusExist
                 ? EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.SELECT
                 : EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT);
@@ -1150,7 +1149,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                     hostTransDisp.getBusinessUnit(),
                     hostTrans.getInspId(),
                     hostTransDisp.getHostSerialLotSubKey());
-            MmmsrltInvttrnlnsrltCommon commonRecord = createSingleCommonTraceableRecordFromTransDisp(agentInfoDTO, hostTransDisp, hostTrans, hostTransactStatus);
+            MmmsrltInvttrnlnsrltCommon commonRecord = createSingleCommonTraceableRecordFromTransDisp(hostTransDisp, hostTrans, hostTransactStatus);
             if(commonRecord != null) { // common record might not be null as per the current implementation
                 commonRecordList.add(commonRecord);
             }
@@ -1159,11 +1158,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         receiverOutSoapRequestDTO.getRcminspInsplnInspdetails().setMmmsrltInvttrnlnsrltCommonList(commonRecordList);
     }
 
-    private MmmsrltInvttrnlnsrltCommon createSingleCommonTraceableRecordFromTransDisp(AgentInfoDTO agentInfoDTO, GHostTransDisp transDisp, GHostTrans hostTrans, GHostTransactStatus hostTransactStatus) {
+    private MmmsrltInvttrnlnsrltCommon createSingleCommonTraceableRecordFromTransDisp(GHostTransDisp transDisp, GHostTrans hostTrans, GHostTransactStatus hostTransactStatus) {
         if (transDisp.getDisposition() != null && transDisp.getQuantity() != null) {
             if (transDisp.getDisposition().equals("A")) {
                 return createSingleCommonTraceableRecordForReceiverOut(
-                        agentInfoDTO,
                         transDisp,
                         transDisp.getQuantity(),
                         BigDecimal.ZERO,
@@ -1175,7 +1173,6 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         hostTransactStatus);
             } else if (transDisp.getDisposition().equals("N")) {
                 return createSingleCommonTraceableRecordForReceiverOut(
-                        agentInfoDTO,
                         transDisp,
                         BigDecimal.ZERO,
                         transDisp.getQuantity(),
@@ -1187,7 +1184,6 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         hostTransactStatus);
             } else if ("RSD".contains(transDisp.getDisposition())) {
                 return createSingleCommonTraceableRecordForReceiverOut(
-                        agentInfoDTO,
                         transDisp,
                         BigDecimal.ZERO,
                         BigDecimal.ZERO,
@@ -1207,7 +1203,6 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     }
 
     private MmmsrltInvttrnlnsrltCommon createSingleCommonTraceableRecordForReceiverOut(
-            AgentInfoDTO agentInfoDTO,
             GHostTransDisp sourceRecord,
             BigDecimal acceptedQty,
             BigDecimal mrbQty,
@@ -1248,7 +1243,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             commonRecord.setSerialId(sourceRecord.getSerialNum());
         }
         if(sourceRecord != null && sourceRecord.getShelfLifeExpire() != null) {
-            Date expireDate = dateUtils.convertTimeZone(sourceRecord.getShelfLifeExpire(), EnumTypes.TIMEZONE_ID.UTC.getValue(), getInterfaceTimeZoneId(agentInfoDTO));
+            Date expireDate = sourceRecord.getShelfLifeExpire();
             commonRecord.setShelfLifeExpDt(getDateStringForDeltekOutbound(expireDate));
         }
         if(ghtStatus == null && hostTrans.getInspId() != null) {

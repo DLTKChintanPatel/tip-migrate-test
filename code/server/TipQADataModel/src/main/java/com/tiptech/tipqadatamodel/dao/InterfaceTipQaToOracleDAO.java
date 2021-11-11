@@ -244,7 +244,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("transactionQuantity",gHostTransDisp.getQuantity());
             query.setParameter("transactionDate", dateUtils.convertTimeZone(gHostTrans.getDateModified(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId));
             if (insertLotExpirationDate) {
-                query.setParameter("lotExpirationDate", dateUtils.convertTimeZone(gHostTransDisp.getShelfLifeExpire(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId), StandardBasicTypes.DATE);
+                query.setParameter("lotExpirationDate", gHostTransDisp.getShelfLifeExpire(), StandardBasicTypes.DATE);
             }
             query.setParameter("lastUpdateLogin", transactionOwner);
             query.executeUpdate();
@@ -289,7 +289,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("lastUpdateLogin", transactionOwner);
             query.setParameter("transactionQuantity",gHostTransDisp.getQuantity());
             query.setParameter("lotNumber",gHostTransDisp.getLotCode());
-            query.setParameter("lotExpirationDate",dateUtils.convertTimeZone(gHostTransDisp.getShelfLifeExpire(), EnumTypes.TIMEZONE_ID.UTC.getValue(), getInterfaceTimeZoneId(agentInfo)), StandardBasicTypes.DATE);
+            query.setParameter("lotExpirationDate", gHostTransDisp.getShelfLifeExpire(), StandardBasicTypes.DATE);
             query.executeUpdate();
 
         } catch (Exception e) {
@@ -427,7 +427,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                     "TCM Material Allocation Record Failed: Invalid Transaction Type Id :"+ gHostTrans.getHostOrderNumber() +
                                     "  for Work Order " + gHostTrans.getQaOrderNumber() + ", Component Part Number " + gHostTrans.getPartNumber() + " Quantity:  "
                                             + gHostTrans.getQtyAccepted() +" Serial Number: "+ gHostTransDisp.getSerialNum()
-                                            + " Lot Expiration Date:  " + dateUtils.convertTimeZone(gHostTransDisp.getShelfLifeExpire(), EnumTypes.TIMEZONE_ID.UTC.getValue(), getInterfaceTimeZoneId(agentInfo)),logs);
+                                            + " Lot Expiration Date:  " + gHostTransDisp.getShelfLifeExpire(), logs);
                             agentRecordProcessCount--;
                             continue;
                         }
@@ -454,7 +454,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                 "Processed TCM Material Allocation Record: TCM Allocation Status used Transaction Type ID "+ gHostTrans.getHostOrderNumber() +" Interface Transaction ID"
                                     + id + "  for Work Order " + gHostTrans.getQaOrderNumber() + ", Component Part Number " + gHostTrans.getPartNumber() + " Quantity:  "
                                     + gHostTrans.getQtyAccepted() +" Serial Number: "+ gHostTransDisp.getSerialNum() +" Lot Code: " ///Lot Code Naai...
-                                    + " Lot Expiration Date:  " + dateUtils.convertTimeZone(gHostTransDisp.getShelfLifeExpire(), EnumTypes.TIMEZONE_ID.UTC.getValue(), getInterfaceTimeZoneId(agentInfo)),logs);
+                                    + " Lot Expiration Date:  " + gHostTransDisp.getShelfLifeExpire(), logs);
                         } catch (Exception e) {
                             e.printStackTrace();
                             logger.error("InterfaceTipQaToOracleDAO.processAgentMaterialTransactions Exception[307] ", e);
@@ -468,7 +468,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                 "TCM Material Allocation Record Failed: TCM Allocation Status used Transaction Type ID "+ gHostTrans.getHostOrderNumber() +" Interface Transaction ID "
                                         + id +" for Work Order  " + gHostTrans.getQaOrderNumber()
                                         + ",Component Part Number " + gHostTrans.getPartNumber() + " Quantity: " + gHostTrans.getQtyAccepted() +"Serial Number: "+ gHostTransDisp.getSerialNum() +" Lot Code: <LOT> Lot "
-                                        + "Expiration Date: " + dateUtils.convertTimeZone(gHostTransDisp.getShelfLifeExpire(), EnumTypes.TIMEZONE_ID.UTC.getValue(), getInterfaceTimeZoneId(agentInfo)) + " " + e.getMessage() ,logs, stackTrace);
+                                        + "Expiration Date: " + gHostTransDisp.getShelfLifeExpire() + " " + e.getMessage() ,logs, stackTrace);
 
                             handleAgentNotifications(e.getMessage(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                         }
@@ -872,7 +872,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                             }
                             status.setErrorMsg("");
-                            status.setHostTransDate((Date) dateUtils.convertToUTCTimezone(now, interfaceTimeZoneId));
+                            status.setHostTransDate(dateUtils.getCurrentUTCDate());
                             status.setErrorCode(EnumTypes.AGENT_STAT.SUCCESS.getValue());
 
                             status.setTranstat("C");
@@ -884,7 +884,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             logger.error("InterfaceTipQaToOracleDAO.processAgentASL Exception[710] ", e);
                             String stackTrace =  AgentUtil.getStackTraceMessage(e);
                             status.setErrorMsg(e.getMessage());
-                            status.setHostTransDate((Date) dateUtils.convertToUTCTimezone(now, interfaceTimeZoneId));
+                            status.setHostTransDate(dateUtils.getCurrentUTCDate());
                             status.setErrorCode(EnumTypes.AGENT_STAT.FAILURE.getValue());
                             status.setTranstat("E");
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -1152,7 +1152,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                             }
                             status.setErrorMsg("");
-                            status.setHostTransDate((Date) dateUtils.convertToUTCTimezone(now, interfaceTimeZoneId));
+                            status.setHostTransDate(dateUtils.getCurrentUTCDate());
                             status.setErrorCode(EnumTypes.AGENT_STAT.SUCCESS.getValue());
                             status.setTranstat("C");
                             tx.commit();
@@ -1163,7 +1163,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             }
                             logger.error("InterfaceTipQaToOracleDAO.processAgentASL Exception[956] ", e);
                             status.setErrorMsg(e.getMessage());
-                            status.setHostTransDate((Date) dateUtils.convertToUTCTimezone(now, interfaceTimeZoneId));
+                            status.setHostTransDate(dateUtils.getCurrentUTCDate());
                             status.setErrorCode(EnumTypes.AGENT_STAT.FAILURE.getValue());
                             status.setTranstat("E");
                             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -2019,14 +2019,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return defaultDelimeter;
     }
 
-    private List<Object[]> getSubInventoryList(Session session, Long organizationId, Date now) {
+    private List<Object[]> getSubInventoryList(Session session, Long organizationId, Date now, String interfaceTimeZoneId) {
         String sql = "select SECONDARY_INVENTORY_NAME, ORGANIZATION_ID " +
                 " from APPS.MTL_SECONDARY_INVENTORIES " +
                 " where ORGANIZATION_ID = :orgId " +
                 " and ((DISABLE_DATE IS NULL) or (DISABLE_DATE > :now))";
         SQLQuery sqlQuery = session.createSQLQuery(sql);
         sqlQuery.setParameter("orgId", organizationId);
-        sqlQuery.setParameter("now", now);
+        sqlQuery.setParameter("now", dateUtils.convertTimeZone(now, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId));
         return sqlQuery.list();
     }
 
@@ -2090,7 +2090,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return sql;
     }
 
-    private List<Object[]> getLocationControlCode(Session session, GHostTrans gHostTrans, Date now, Long orgId) {
+    private List<Object[]> getLocationControlCode(Session session, GHostTrans gHostTrans, Date now, Long orgId, String interfaceTimeZoneId) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select  IM.LOCATION_CONTROL_CODE,  " +
                 "  (select SUB.SUBINVENTORY_CODE from APPS.MTL_ITEM_SUB_DEFAULTS SUB " +
@@ -2116,7 +2116,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
         SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
         sqlQuery.setParameter("orgId", orgId);
-        sqlQuery.setParameter("now", now);
+        sqlQuery.setParameter("now", dateUtils.convertTimeZone(now, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId));
         sqlQuery.setParameter("partNumber", gHostTrans.getPartNumber());
         List<Object[]> queryResult = sqlQuery.list();
         return  queryResult;
@@ -2193,7 +2193,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         //getting subinventoryList
         //object[0] = SECONDARY_INVENTORY_NAME
         //object[1] = ORGANIZATION_ID
-        List<Object[]> subInventoryList = getSubInventoryList(session, orgId, now);
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        List<Object[]> subInventoryList = getSubInventoryList(session, orgId, now, interfaceTimeZoneId);
         GWarehouse warehouse = getWarehouse(gHostTrans, logId, logs);
         String wareHouseInvField = getSubInventory(warehouse, iteratorNo);
         for(Object[] subInventoryQueryResult : subInventoryList) {
@@ -2219,9 +2220,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         String dfltSubInvAcceptLoc = null;
 
         if("ACCEPT".equalsIgnoreCase(acceptRejectType)) {
-            restrictedSubInventoryExists = checkForRestrictedSubInventory(session, orgId, gHostTrans.getPartNumber(), now);
+            restrictedSubInventoryExists = checkForRestrictedSubInventory(session, orgId, gHostTrans.getPartNumber(), now, interfaceTimeZoneId);
         }
-        List<Object[]> locationControlList = getLocationControlCode(session, gHostTrans, now, orgId);
+        List<Object[]> locationControlList = getLocationControlCode(session, gHostTrans, now, orgId, interfaceTimeZoneId);
         Object [] locationControlRecord = locationControlList.get(0);
         Long locationControlCode = ((BigDecimal) locationControlRecord[0]).longValue();
         Long restrictedSubInventory; //NOPMD
@@ -2399,7 +2400,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return responseObject;
     }
 
-    private boolean checkForRestrictedSubInventory(Session session, Long organizationId, String partNumber, Date now) {
+    private boolean checkForRestrictedSubInventory(Session session, Long organizationId, String partNumber, Date now, String interfaceTimeZoneId) {
         StringBuilder sql = new StringBuilder(1024);
 
         boolean response = false;
@@ -2426,7 +2427,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("organizationId", organizationId);
         query.setParameter("partNumber", partNumber);
-        query.setParameter("now", now);
+        query.setParameter("now", dateUtils.convertTimeZone(now, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId));
 
         List<Object[]> queryResults = query.list();
 
@@ -3907,8 +3908,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         Session session = null;
         int transactionOption = agentInfo.getInterfaceOptions().getQAToOracleOptionsData().transactionOption;
-        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
-        Date now = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
+        Date now = dateUtils.getCurrentUTCDate();
         int agentRecordProcessCount = 0;
         String uniqueIdentifier = "";
 
@@ -3945,15 +3945,15 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     //No need to process GHostTransRecord with MRB qty (MRB on hold)
                     //Expectation is to have each row with unique disposition. One row can not have multiple disposition such as ACCEPT/MRB
                     gHostTransItem.setTranstat("C");
-                    gHostTransItem.setDateModified(dateUtils.convertToUTCTimezone(now, interfaceTimeZoneId));
+                    gHostTransItem.setDateModified(now);
                     gHostTransDAO.saveOrUpdateGHostTrans(gHostTransItem, false);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             "Skipping MRB disposition transactions", logs);
                 } else if ((transactionOption == 1 || (transactionOption == 0) )
                         && !anyQtyHasNegativeValue(agentInfo, gHostTransItem, logId, logs)) {
-                    processDeliveryDisable(gHostTransCurrentItem, orgId, sessionFactoryORA, logId, true, agentInfo, logs, dateUtils.convertToUTCTimezone(now, interfaceTimeZoneId));
+                    processDeliveryDisable(gHostTransCurrentItem, orgId, sessionFactoryORA, logId, true, agentInfo, logs, now);
                 } else if ((transactionOption == 2)) {
-                    processDeliveryEnable(gHostTransCurrentItem, orgId, true, sessionFactoryORA, logId, agentInfo, logs, dateUtils.convertToUTCTimezone(now, interfaceTimeZoneId));
+                    processDeliveryEnable(gHostTransCurrentItem, orgId, true, sessionFactoryORA, logId, agentInfo, logs, now);
                 }
                 gHostTransCurrentItem.clear();
             }
@@ -3985,12 +3985,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             "Skipping process as Material Transaction and Oracle Transaction is not set correctly", logs);
                     gHostTransItemForCorrection.setTranstat("C");
-                    gHostTransItemForCorrection.setDateModified(dateUtils.convertToUTCTimezone(now, interfaceTimeZoneId));
+                    gHostTransItemForCorrection.setDateModified(now);
                     gHostTransDAO.saveOrUpdateGHostTrans(gHostTransItemForCorrection, false);
                 }
                 Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItemForCorrection.getWarehouse(), logId, logs);
                 gHostTransCurrentItem.add(gHostTransItemForCorrection);
-                processReceiverOutCorrections(gHostTransCurrentItem, orgId, logId, agentInfo, sessionFactoryORA, logs, dateUtils.convertToUTCTimezone(now, interfaceTimeZoneId));
+                processReceiverOutCorrections(gHostTransCurrentItem, orgId, logId, agentInfo, sessionFactoryORA, logs, now);
 
             }
             response = true;
@@ -4103,8 +4103,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         Session sessionOra = null;
         Session session = null;
-        String interfaceTimZoneId = getInterfaceTimeZoneId(agentInfo);
-        Date now = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimZoneId);
+        Date now = dateUtils.getCurrentUTCDate();
         int agentRecordProcessCount = 0;
         String uniqueIdentifier = "";
 
@@ -4140,7 +4139,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     continue;
                 }
                 agentRecordProcessCount++;
-                record.setDateModified(dateUtils.convertToUTCTimezone(now, getInterfaceTimeZoneId(interfaceAgentLogDTO.getAgentInfo())));
+                record.setDateModified(now);
                 gHostTransDAO.saveOrUpdateGHostTrans(record, false);
             }
 
@@ -4153,7 +4152,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                 if ((notNull(gWorkOrders) && notNull(gWorkOrders.getCompletionSubinventory())) == false) {
                     record.setTranstat("E");
-                    record.setDateModified(dateUtils.convertToUTCTimezone(now, getInterfaceTimeZoneId(interfaceAgentLogDTO.getAgentInfo())));
+                    record.setDateModified(now);
                     gHostTransDAO.saveOrUpdateGHostTrans(record, false);
                 }
             }

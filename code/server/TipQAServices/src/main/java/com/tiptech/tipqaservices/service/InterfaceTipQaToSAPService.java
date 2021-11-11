@@ -1,4 +1,4 @@
-// LINT_TAG 2B9CAA182E64E41BC496E47BA19E7ADC9C250F5F2CE6F6FB203B72A83F7506EE
+// LINT_TAG CD8E1E5962EE10D41BE4D523817C643B516C59E07224E95DF52570A6C16E3CE0
 package com.tiptech.tipqaservices.service;
 
 
@@ -106,7 +106,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransDispJsonObject.put("LOT_CODE", convertToString(gHostTransDisp.getLotCode()));
         gHostTransDispJsonObject.put("DISPOSITION", convertToString(disposition));
         Date currentDate = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
-        gHostTransDispJsonObject.put("SHELF_LIFE_EXPIRE", dateFormatter.format(gHostTransDisp.getShelfLifeExpire() == null ? currentDate : dateUtils.convertTimeZone(gHostTransDisp.getShelfLifeExpire(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId)));
+        gHostTransDispJsonObject.put("SHELF_LIFE_EXPIRE", dateFormatter.format(gHostTransDisp.getShelfLifeExpire() == null ? currentDate : gHostTransDisp.getShelfLifeExpire()));
         return JsonHelper.mergeJSON(gHostTransJSONObject, gHostTransDispJsonObject);
     }
 
