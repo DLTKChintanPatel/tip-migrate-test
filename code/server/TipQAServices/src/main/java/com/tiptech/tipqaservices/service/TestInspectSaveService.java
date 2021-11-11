@@ -1,4 +1,4 @@
-// LINT_TAG C9352FC9A2BEFCFF9FA16F4418C7D3ABE83CF9AD5D243DC1EC0E36685111FF8C
+// LINT_TAG 8C7304562FE0847A31044266FF1E1DCCA5010C58E7FEEB1598C72C3F5AEB1754
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -127,7 +127,7 @@ public class TestInspectSaveService {
             snProcDTO.setTraceCode(component.getTraceCode());
             snProcDTO.setOperator(component.getOperatorResponsible());
 
-            procResponse = snProcService.executeSnProc(snProcDTO, doOutbound);
+            procResponse = snProcService.executeSnProc(snProcDTO, doOutbound, false);
             if (procResponse.isIsSuccess()) {
                 saveProcDetails(requestDTO, procResponse);
             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG A920D09EDB6498DEA183EDED0DF5B9F545A26A55073EA9CEB0187CCE6A19D42A
+// LINT_TAG B7CB9F1175A46034E21696C41BCB36F048A6EE5B7765BE443F81A1002D9DD373
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -28,7 +28,7 @@ public class RskTrackingReportRequestDTO {
     private String planner;
     private String partNumber;
     private String modelNumber;
-    private String whoModified;
+    private String owner;
     private String customer;
     private String supplierNumber;
     private String siteCode;
@@ -127,12 +127,12 @@ public class RskTrackingReportRequestDTO {
         this.modelNumber = modelNumber;
     }
 
-    public String getWhoModified() {
-        return whoModified;
+    public String getOwner() {
+        return owner;
     }
 
-    public void setWhoModified(String whoModified) {
-        this.whoModified = whoModified;
+    public void setOwner(String owner) {
+        this.owner = owner;
     }
 
     public String getCustomer() {

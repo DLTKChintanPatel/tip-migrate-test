@@ -1,4 +1,4 @@
-// LINT_TAG 792E5005F170692961C434BE4DA24AFD5CC04D3F8DE8383A068D8329142ACEA2
+// LINT_TAG E2DD54616D48A86289ECB56141945ED6C6D47D9E8DA2A34585106D6C066CE90C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,7 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -68,8 +69,8 @@ public class AuditReportService {
     @Autowired
     private ReportService reportService;
     
-    @Autowired
-    private BusinessUnitService businessUnitService;
+//    @Autowired
+//    private BusinessUnitService businessUnitService;
     
     @Autowired
     private AuditDAO auditDAO;
@@ -120,7 +121,8 @@ public class AuditReportService {
     
     private List<AmToCaRelationDTO> fillAmToCaRelationData(AmToCaRelReportDTO request) throws Exception {
         List<AmToCaRelationDTO> relationData = new ArrayList<>();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = Arrays.asList(request.getBusinessUnit());
         relationData = auditDAO.AmTypesForCaRelation(request, businessUnits);
         for(AmToCaRelationDTO temp : relationData){
             List<Correct> caList = auditDAO.getCaForAmRelation(temp.getAmsn(), request.getPartNumber(), businessUnits);
@@ -195,7 +197,8 @@ public class AuditReportService {
     
     private List<AuditCompletionDetailGroupsDTO>  fillCompletionDetailData(AuditCompletionReportDTO request) throws Exception {
         List<AuditCompletionDetailGroupsDTO>  response = new ArrayList<>();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = Arrays.asList(request.getBusinessUnit());
         List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, businessUnits, userInfo.getLoginId());
         
         for(AuditCompletionDetailGroupsDTO tempGroup : groupResults){
@@ -299,7 +302,8 @@ public class AuditReportService {
     
     private List<AuditCompletionSummaryGroupsDTO>  fillCompletionSummaryData(AuditCompletionReportDTO request, String groupByType){
         List<AuditCompletionSummaryGroupsDTO>  response = new ArrayList<>();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = Arrays.asList(request.getBusinessUnit());
         List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, businessUnits, userInfo.getLoginId());
         
         for(AuditCompletionDetailGroupsDTO tempGroup : groupResults){
@@ -403,7 +407,8 @@ public class AuditReportService {
     
     private List<auditScheduleDataDTO> fillAuditScheduleData(AuditScheduleReportRequestDTO req) throws Exception {
         List<auditScheduleDataDTO> response = new ArrayList<>();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = Arrays.asList(req.getBusinessUnit());
         GBusinessUnit buInfo = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         response = auditDAO.auditScheduleReport(req, businessUnits, userInfo.getLoginId(), buInfo);
         for (auditScheduleDataDTO item : response) {
@@ -488,7 +493,8 @@ public class AuditReportService {
     
     private List<auditScheduleCalendarDataDTO> fillAuditScheduleCalendarData(AuditScheduleCalendarReportRequestDTO req) throws Exception{
         List<auditScheduleCalendarDataDTO> response = new ArrayList<>();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = Arrays.asList(req.getBusinessUnit());
         response = auditDAO.auditScheduleCalendarReport(req, businessUnits, userInfo.getLoginId());
         for (auditScheduleCalendarDataDTO item : response) {
             timeZoneConvertService.convertTimeZoneForAuditScheduleCalendarDataDTO(item);

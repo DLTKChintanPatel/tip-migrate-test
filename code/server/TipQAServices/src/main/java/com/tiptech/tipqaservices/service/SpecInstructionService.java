@@ -1,4 +1,4 @@
-// LINT_TAG 8736A9613B9479FE8D123074855C9549FCB81ECA5C703CF899B1AAC04AE48F61
+// LINT_TAG 2052AF0C84642D2D058D3E58D67457D23BFB4461BECD3158399F23EEA5644CF7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -90,7 +90,7 @@ public class SpecInstructionService {
     private boolean ignoreInstructionWithPlanZeroForCopy(SnSpecInstructions instruction, SnSetupDTO snSetup) {
         return  !isNullorEmpty(instruction.getRouteCode()) ||
                 (!isNull(instruction.getWorkOrder()) && !snSetup.getSubstWorkOrder().equals(instruction.getWorkOrder())) ||
-                (!isNull(instruction.getPartRevision()) && !snSetup.getSubstPartRev().equals(instruction.getPartRevision()));
+                (!isNull(instruction.getPartRevision()) && !snSetup.getSubstPartRevSpecInst().equals(instruction.getPartRevision()));
 
     }
 
@@ -238,7 +238,7 @@ public class SpecInstructionService {
             concatenatedInstruction.setDateModified(dateUtils.getCurrentUTCDate());
             concatenatedInstruction.setWorkOrder(snSetup.getSubstWorkOrder());
             concatenatedInstruction.setPartNumber(isNullorEmpty(partNumber) ? snSetup.getSubstPartNumber() : partNumber);
-            concatenatedInstruction.setPartRevision(isNullorEmpty(partRevision) ? snSetup.getSubstPartRev() : partRevision);
+            concatenatedInstruction.setPartRevision(isNullorEmpty(partRevision) ? snSetup.getSubstPartRevSpecInst() : partRevision);
             concatenatedInstruction.setMrpRouteRev(mrpRouteRev);
             concatenatedInstruction.setAlternate(alternate);
             concatenatedInstruction.setStepOrder(stepOrder);

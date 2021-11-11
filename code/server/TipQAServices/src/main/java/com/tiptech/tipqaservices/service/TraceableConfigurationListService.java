@@ -1,4 +1,4 @@
-// LINT_TAG C3E447AF5C8BF43B269C441BB194A8308A02A2E073A31D2A7095A43B8BE2C61B
+// LINT_TAG 798ADEA72F14C37339596E1238045BBF7997B697BA5242C381597D018A7E9ABB
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -50,7 +50,7 @@ import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
-import com.tiptech.tipqadatamodel.domain.SnLogEventSummaryExtraDTO;
+import com.tiptech.tipqadatamodel.dto.SnLogEventSummaryExtraDTO;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
@@ -411,9 +411,6 @@ public class TraceableConfigurationListService {
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(req.getBusinessUnit());
         ValidationType validateSn = !isNullorEmpty(snSetup.getCnfgLSnValidate()) ? ValidationType.fromString(snSetup.getCnfgLSnValidate()) : ValidationType.Off;
         boolean foundSn = false;
-//        if ((ValidationType.NullAllow.equals(validateSn) || ValidationType.Off.equals(validateSn)) && isNullorEmpty(req.getSerialNumber())) {
-//            return response;
-//        }
         if (gSerialAssignRecords.size() > 1 && "F".equals(snSetup.getAllowDupLl())) {
             response.setMessage("PART_NUMBER_SERIAL_NUMBER_EXISTS_IN_MULTIPLE_LOWER_LEVEL_CONFIGURATIONS");
             return response;
@@ -425,7 +422,7 @@ public class TraceableConfigurationListService {
                 lotCodes.add(snUpperLevel.getUlLotCode());
             }
         }
-        if (lotCodes.isEmpty()) {  //&& "T".equals(snSetup.getUseSnFromRi()) temoporary comment out the snSetup according to Jim. he will provide snSetup related requirement
+        if (lotCodes.isEmpty() && "T".equals(snSetup.getUseSnFromRi())) {
             List<RiTransact> riTransactList = riTransactDAO.getRiTransactList(req.getBusinessUnit(), req.getSerialNumber(), req.getPartNumber());
             if (!riTransactList.isEmpty()) {
                 foundSn = true;
@@ -938,7 +935,7 @@ public class TraceableConfigurationListService {
     }
 
     public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
-        TcCreateResponseDTO responseDTO = traceableConfigurationListDAO.createTraceableConfiguration(requestDTO);
+        TcCreateResponseDTO responseDTO = traceableConfigurationListDAO.createTraceableConfiguration(requestDTO, false);
         return responseDTO;
     }
 
@@ -1450,7 +1447,7 @@ public class TraceableConfigurationListService {
                             businessUnits, snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit()));
                 }
                 catch(Exception e){
-                    logger.error("Email sending failed due to " + e.getCause().getMessage());
+                    logger.error("Email sending failed.", e);
                 }
             }
         } else {

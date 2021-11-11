@@ -1,4 +1,4 @@
-// LINT_TAG A5F946F981E7503FF62032CD9B872D792FDFA539AAC6812F25346FF58907CC42
+// LINT_TAG A8822437D917ADE96766FB1C724D71D2F4CB84D8207CD285E2CBDC1577AC0D7B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4034,7 +4034,6 @@ public class ComplaintHandlingService {
     
     public BaseDTO deleteChType(ChTypeSaveUpdateRequestDTO request) throws SQLException {
         BaseDTO response = new BaseDTO();
-        String businessUnit = request.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         ChType chType = complaintHandlingDAO.getChType(null, request.getChType().getChType(), businessUnitList, "A");
         if(chType != null) {

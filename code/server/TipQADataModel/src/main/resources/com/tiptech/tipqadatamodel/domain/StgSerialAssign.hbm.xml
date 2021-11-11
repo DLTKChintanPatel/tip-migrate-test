@@ -2,11 +2,11 @@
 <!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
 <!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
 <hibernate-mapping>
-  <class name="com.tiptech.tipqadatamodel.domain.IntSnTransTmp" optimistic-lock="version" table="INT_SN_TRANS_TMP">
-    <id name="intSnTransTmpPk" type="long">
+  <class name="com.tiptech.tipqadatamodel.domain.StgSerialAssign" optimistic-lock="version" table="STG_SERIAL_ASSIGN">
+    <id name="stgSerialAssignPk" type="long">
       <column name="SN_TRANS_TMP_ID" precision="10" scale="0" not-null="true"/>
         <generator class="native">
-          <param name="sequence">INT_SN_TRANS_TMP_SEQ</param>
+          <param name="sequence">STG_SERIAL_ASSIGN_SEQ</param>
         </generator>
     </id>
     <property name="serialnum" type="string">
@@ -506,7 +506,7 @@
       </column>
     </property>
     <property name="hostMrpType" type="string">
-      <column length="12" name="HOST_MRP_TYPE">
+      <column length="12" name="HOST_MRP_TYPE" not-null="true" default="'TIPQA'">
         <comment>Host MRP Type. This contains the name of the MRP system related for the current record.</comment>
       </column>
     </property>
@@ -514,7 +514,7 @@
       <column length="10" name="HOST_ORGANIZATION"/>
     </property>
     <property name="hostLastImportDate" type="timestamp">
-      <column length="7" name="HOST_LAST_IMPORT_DATE">
+      <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true">
         <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
       </column>
     </property>
@@ -555,7 +555,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "INTSNTRANSTMP001" ON "INT_SN_TRANS_TMP" ("SERIALNUM", "PART_NUMBER", "BUSINESS_UNIT") 
+      CREATE INDEX "STG_SERIAL_ASSIGN001" ON "STG_SERIAL_ASSIGN" ("SERIALNUM", "PART_NUMBER", "BUSINESS_UNIT") 
     </create>
     <drop></drop>
   </database-object>
@@ -563,7 +563,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "INTSNTRANSTMP002" ON "INT_SN_TRANS_TMP" ("OPDATETIME") 
+      CREATE INDEX "STG_SERIAL_ASSIGN002" ON "STG_SERIAL_ASSIGN" ("OPDATETIME") 
     </create>
     <drop></drop>
   </database-object>
@@ -571,7 +571,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "INT_SN_TRANS_TMP_PK" ON "INT_SN_TRANS_TMP" ("SN_TRANS_TMP_ID") 
+      CREATE UNIQUE INDEX "STG_SERIAL_ASSIGN_PK" ON "STG_SERIAL_ASSIGN" ("SN_TRANS_TMP_ID") 
     </create>
     <drop></drop>
   </database-object>
@@ -580,7 +580,7 @@
 
   <database-object>
     <create>
-      CREATE SEQUENCE  "INT_SN_TRANS_TMP_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+      CREATE SEQUENCE  "STG_SERIAL_ASSIGN_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
@@ -590,11 +590,11 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE TRIGGER "INT_SN_TRANS_TMP_TRG" 
-      BEFORE INSERT ON INT_SN_TRANS_TMP
+        CREATE OR REPLACE TRIGGER "STG_SERIAL_ASSIGN_TRG" 
+      BEFORE INSERT ON STG_SERIAL_ASSIGN
       FOR EACH ROW 
        WHEN ((NEW.SN_TRANS_TMP_ID IS NULL) OR (NEW.SN_TRANS_TMP_ID &lt; 1)) BEGIN
-       :NEW.SN_TRANS_TMP_ID := INT_SN_TRANS_TMP_SEQ.NEXTVAL; 
+       :NEW.SN_TRANS_TMP_ID := STG_SERIAL_ASSIGN_SEQ.NEXTVAL; 
       END;
     </create>
     <drop></drop>

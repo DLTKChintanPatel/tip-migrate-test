@@ -56,88 +56,74 @@ Begin
     insert into CONDITIONAL_OP_GROUP ([NAME], QUERY) values ('eventType', 'select distinct e.event_type as "VAL" from sn_event e inner join sn_log_event l on e.business_unit = l.business_unit where e.business_unit in ( :buList ) order by e.event_type asc');
   end;
 
-  select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'controlType' and MODULE_TYPE = 'FM';
-  if @cnt < 1
-  begin
-    insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('controlType', 'FM', 'CONTROL_TYPE', 1, 'controlType');
-  end;
-
-  select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'eventType' and MODULE_TYPE = 'FM';
-  if @cnt < 1
-  begin
-    insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('eventType', 'FM', 'EVENT_TYPE', 2, 'eventType');
-  end;
-
   select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'intervalHours' and MODULE_TYPE = 'FM';
   if @cnt < 1
   begin
     insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('intervalHours', 'FM', 'INTERVAL_HOURS', 2, 'numeric');
+	values ('intervalHours', 'FM', 'INTERVAL_HOURS', 3, 'numeric');
   end;
 
   select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'intervalHoursWarn' and MODULE_TYPE = 'FM';
   if @cnt < 1
   begin
     insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('intervalHoursWarn', 'FM', 'INTERVAL_HOURS_WARN', 3, 'numeric');
+	values ('intervalHoursWarn', 'FM', 'INTERVAL_HOURS_WARN', 4, 'numeric');
   end;
 
   select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'intervalHoursLifeLimit' and MODULE_TYPE = 'FM';
   if @cnt < 1
   begin
     insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('intervalHoursLifeLimit', 'FM', 'INTERVAL_HOURS_LIFE_LIMIT', 4, 'numeric');
+	values ('intervalHoursLifeLimit', 'FM', 'INTERVAL_HOURS_LIFE_LIMIT', 5, 'numeric');
   end;
 
   select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'intervalHoursLifeLimitWarn' and MODULE_TYPE = 'FM';
   if @cnt < 1
   begin
     insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('intervalHoursLifeLimitWarn', 'FM', 'INTERVAL_HOURS_LIFE_LIMIT_WARN', 5, 'numeric');
+	values ('intervalHoursLifeLimitWarn', 'FM', 'INTERVAL_HOURS_LIFE_LIMIT_WARN', 6, 'numeric');
   end;
 
   select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'intervalUse' and MODULE_TYPE = 'FM';
   if @cnt < 1
   begin
     insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('intervalUse', 'FM', 'INTERVAL_USE', 6, 'numeric');
+	values ('intervalUse', 'FM', 'INTERVAL_USE', 7, 'numeric');
   end;
 
   select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'intervalUseWarn' and MODULE_TYPE = 'FM';
   if @cnt < 1
   begin
     insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('intervalUseWarn', 'FM', 'INTERVAL_HOURS_WARN', 7, 'numeric');
+	values ('intervalUseWarn', 'FM', 'INTERVAL_USE_WARN', 8, 'numeric');
   end;
 
   select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'intervalUseLifeLimit' and MODULE_TYPE = 'FM';
   if @cnt < 1
   begin
     insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('intervalUseLifeLimit', 'FM', 'INTERVAL_HOURS_LIFE_LIMIT', 8, 'numeric');
+	values ('intervalUseLifeLimit', 'FM', 'INTERVAL_USE_LIFE_LIMIT', 9, 'numeric');
   end;
 
   select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'intervalUseLifeLimitWarn' and MODULE_TYPE = 'FM';
   if @cnt < 1
   begin
     insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('intervalUseLifeLimitWarn', 'FM', 'INTERVAL_HOURS_LIFE_LIMIT_WARN', 9, 'numeric');
+	values ('intervalUseLifeLimitWarn', 'FM', 'INTERVAL_USE_LIFE_LIMIT_WARN', 10, 'numeric');
   end;
 
   select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'segmentType' and MODULE_TYPE = 'FM';
   if @cnt < 1
   begin
     insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('segmentType', 'FM', 'SEGMENT_TYPE', 9, 'fmSegmentType');
+	values ('segmentType', 'FM', 'SEGMENT_TYPE', 11, 'fmSegmentType');
   end;
 
   select @cnt = count(1) from CONDITIONAL_FIELD where ID = 'segmentName' and MODULE_TYPE = 'FM';
   if @cnt < 1
   begin
     insert into CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME)
-	values ('segmentName', 'FM', 'SEGMENT_NAME', 9, 'text');
+	values ('segmentName', 'FM', 'SEGMENT_NAME', 12, 'text');
   end;
 
   select @cnt = count(1) from CONDITIONAL_OPERATION where ID = 'INLIST8' and OP_GROUP_NAME = 'fmSegmentType';
@@ -168,14 +154,14 @@ Begin
 	values ('NOTINLIST9', 'eventType', 'TEXT_NOT_CONTAIN', 'choicemulti', 'T');
   end;
 
-  select @cnt = count(1) from CONDITIONAL_OPERATION where ID = 'INLIST10' and OP_GROUP_NAME = 'eventType';
+  select @cnt = count(1) from CONDITIONAL_OPERATION where ID = 'INLIST10' and OP_GROUP_NAME = 'controlType';
   if @cnt < 1
   begin
     insert into CONDITIONAL_OPERATION (ID, OP_GROUP_NAME, DISPLAY_KEY, VALUE_TYPE, VALUE_ALLOWED)
 	values ('INLIST10', 'controlType', 'TEXT_CONTAINED_IN_LIST', 'choicemulti', 'T');
   end;
 
-  select @cnt = count(1) from CONDITIONAL_OPERATION where ID = 'NOTINLIST10' and OP_GROUP_NAME = 'eventType';
+  select @cnt = count(1) from CONDITIONAL_OPERATION where ID = 'NOTINLIST10' and OP_GROUP_NAME = 'controlType';
   if @cnt < 1
   begin
     insert into CONDITIONAL_OPERATION (ID, OP_GROUP_NAME, DISPLAY_KEY, VALUE_TYPE, VALUE_ALLOWED)

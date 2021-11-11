@@ -19,7 +19,6 @@
 	<parameter name="taskData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="headerFieldsData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="footerFieldsData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<parameter name="seriesNamesWithColors" class="java.lang.List"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -52,60 +51,12 @@
 						</datasetRun>
 					</dataset>
 					<ganttSeries>
-						<seriesExpression><![CDATA["Blank"]]></seriesExpression>
+						<seriesExpression><![CDATA["TaskSeries"]]></seriesExpression>
 						<taskExpression><![CDATA[$F{task}]]></taskExpression>
 						<subtaskExpression><![CDATA[$F{subTask}]]></subtaskExpression>
 						<startDateExpression><![CDATA[$F{start}]]></startDateExpression>
 						<endDateExpression><![CDATA[$F{end}]]></endDateExpression>
 						<percentExpression><![CDATA[$F{percentage}]]></percentExpression>
-					</ganttSeries>
-					<ganttSeries>
-						<seriesExpression><![CDATA["Completed"]]></seriesExpression>
-						<taskExpression><![CDATA[$F{task}]]></taskExpression>
-						<subtaskExpression><![CDATA[$F{subTask}]]></subtaskExpression>
-						<startDateExpression><![CDATA[$F{start}]]></startDateExpression>
-						<endDateExpression><![CDATA[$F{start}]]></endDateExpression>
-						<percentExpression><![CDATA[1]]></percentExpression>
-					</ganttSeries>
-					<ganttSeries>
-						<seriesExpression><![CDATA["Pending"]]></seriesExpression>
-						<taskExpression><![CDATA[$F{task}]]></taskExpression>
-						<subtaskExpression><![CDATA[$F{subTask}]]></subtaskExpression>
-						<startDateExpression><![CDATA[$F{start}]]></startDateExpression>
-						<endDateExpression><![CDATA[$F{end}]]></endDateExpression>
-						<percentExpression><![CDATA[$F{percentage}]]></percentExpression>
-					</ganttSeries>
-					<ganttSeries>
-						<seriesExpression><![CDATA["Completed"]]></seriesExpression>
-						<taskExpression><![CDATA[$F{task}]]></taskExpression>
-						<subtaskExpression><![CDATA[$F{subTask}]]></subtaskExpression>
-						<startDateExpression><![CDATA[$F{start}]]></startDateExpression>
-						<endDateExpression><![CDATA[$F{start}]]></endDateExpression>
-						<percentExpression><![CDATA[1]]></percentExpression>
-					</ganttSeries>
-					<ganttSeries>
-						<seriesExpression><![CDATA["Late"]]></seriesExpression>
-						<taskExpression><![CDATA[$F{task}]]></taskExpression>
-						<subtaskExpression><![CDATA[$F{subTask}]]></subtaskExpression>
-						<startDateExpression><![CDATA[$F{start}]]></startDateExpression>
-						<endDateExpression><![CDATA[$F{end}]]></endDateExpression>
-						<percentExpression><![CDATA[$F{percentage}]]></percentExpression>
-					</ganttSeries>
-					<ganttSeries>
-						<seriesExpression><![CDATA["Completed"]]></seriesExpression>
-						<taskExpression><![CDATA[$F{task}]]></taskExpression>
-						<subtaskExpression><![CDATA[$F{subTask}]]></subtaskExpression>
-						<startDateExpression><![CDATA[$F{start}]]></startDateExpression>
-						<endDateExpression><![CDATA[$F{start}]]></endDateExpression>
-						<percentExpression><![CDATA[1]]></percentExpression>
-					</ganttSeries>
-					<ganttSeries>
-						<seriesExpression><![CDATA["Milestone"]]></seriesExpression>
-						<taskExpression><![CDATA[$F{task}]]></taskExpression>
-						<subtaskExpression><![CDATA[$F{subTask}]]></subtaskExpression>
-						<startDateExpression><![CDATA[$F{start}]]></startDateExpression>
-						<endDateExpression><![CDATA[$F{end}]]></endDateExpression>
-						<percentExpression><![CDATA[1]]></percentExpression>
 					</ganttSeries>
 				</ganttDataset>
 				<barPlot>

@@ -1,19 +1,20 @@
-// LINT_TAG 13BC9A24D461A8EE0E415380D8F7B6C005C886BE0C5021FEC835CA5832067467
+// LINT_TAG 1FAE55A3347324A8F3C4D3136B064B1EB1721BCE8FB9226B76B8556552C9C0E3
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 import java.util.List;
 
 public class TimeLapseOperationDataResponseDTO extends BaseDTO{
     private TimeLapseOperationDataRowDTO dateTimeRow;
     private List<TimeLapseOperationDataRowDTO> gridRows;
-    @JsonSerialize( using = JsonDateDetailedSerializer.class )
-    @JsonDeserialize( using = JsonDateDetailedDeserializer.class )
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date completionDate;
     private String attribute;
     private long gOperationPk;

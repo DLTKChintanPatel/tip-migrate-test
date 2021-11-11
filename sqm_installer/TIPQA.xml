@@ -840,8 +840,8 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </unzip>
         <unzip>
             <addToUninstaller>0</addToUninstaller>
-            <destinationDirectory>${installdir}\apache-tomcat\webapps\tipqa-help/</destinationDirectory>
-            <explanation>Unzipping TipQAWeb</explanation>
+            <destinationDirectory>${installdir}\apache-tomcat\webapps</destinationDirectory>
+            <explanation>Unzipping Help Documentation</explanation>
             <zipFile>${installdir}\tipqa-help.zip</zipFile>
             <ruleList>
                 <compareValues>
@@ -850,7 +850,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                     <value2>${autoInstall}</value2>
                 </compareValues>
                 <isTrue>
-                    <value>installHelpDoc</value>
+                    <value>${installHelpDoc}</value>
                 </isTrue>
             </ruleList>
         </unzip>
@@ -2530,6 +2530,48 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                         </fileExists>
                     </ruleList>
                 </copyFile>
+                <substitute>
+                    <explanation>Setup Tomcat for HSTS</explanation>
+                    <files>${installDir}\config_backup\web.xml</files>
+                    <type>regexp</type>
+                    <onErrorActionList>
+                        <showInfo>
+                            <text>Error setting up HSTS on Tomcat.</text>
+                        </showInfo>
+                    </onErrorActionList>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <isTrue>
+                            <value>${preserveSettings}</value>
+                        </isTrue>
+                        <fileExists>
+                            <path>${installDir}\config_backup\web.xml</path>
+                        </fileExists>
+                    </ruleList>
+                    <substitutionList>
+                        <substitution>
+                            <pattern>&lt;!-- The mapping for the Set Character Encoding Filter --&gt;</pattern>
+                            <value>&lt;!-- TIPTech change for help doc --&gt;
+	&lt;filter&gt;
+		&lt;filter-name&gt;httpHeaderSecurityTomcat&lt;/filter-name&gt;
+		&lt;filter-class&gt;org.apache.catalina.filters.HttpHeaderSecurityFilter&lt;/filter-class&gt;
+		&lt;init-param&gt;
+			&lt;param-name&gt;antiClickJackingOption&lt;/param-name&gt;
+			&lt;param-value&gt;SAMEORIGIN&lt;/param-value&gt;
+		&lt;/init-param&gt;
+		&lt;/filter&gt;
+	&lt;filter-mapping&gt;
+		&lt;filter-name&gt;httpHeaderSecurityTomcat&lt;/filter-name&gt;
+		&lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+	&lt;/filter-mapping&gt;
+  	&lt;!-- The mapping for the Set Character Encoding Filter --&gt;</value>
+                        </substitution>
+                    </substitutionList>
+                </substitute>
                 <copyFile>
                     <destination>${installDir}\apache-tomcat\conf\web.xml</destination>
                     <origin>${installDir}\config_backup\web.xml</origin>
@@ -4102,8 +4144,9 @@ No will abort this installation process.</text>
             <title>TIPQA Help Documentation</title>
             <description>Install TIPQA Help Documentation</description>
             <explanation></explanation>
-            <value></value>
-            <default></default>
+            <value>true</value>
+            <default>true</default>
+            <displayStyle>checkbox-left</displayStyle>
             <ruleList>
                 <compareValues>
                     <logic>equals</logic>

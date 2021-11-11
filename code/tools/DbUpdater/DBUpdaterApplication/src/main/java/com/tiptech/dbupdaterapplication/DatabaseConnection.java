@@ -1,4 +1,4 @@
-// LINT_TAG 18785F1D3952AFB9896BA0A9FB1C629137E86FB39CD594B2A385CA49778EC4FB
+// LINT_TAG C70467F472E76C9F9F6F26FD0024769FD2650A64B6D13CFC3089F1A9DED554BB
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
@@ -294,8 +294,9 @@ public class DatabaseConnection {
                     Log.appendLog(file.getName() + "-" +s +": Error");
                     throw new Exception("SQL Error at " + file.getName() + "-" +s);
                 } else if(s.toLowerCase().contains("execute")) {
-                    if (file.getName().contains("210902b.sql")) {
-                        Notifications.addNotification(NotificationMessages.TIME_ZONE_NOTIFICATION_TEXT);
+                    String message = NotificationMessages.getMessageByFileName(file.getName());
+                    if (!message.trim().isEmpty()) {
+                        Notifications.addNotification(message);
                     }
                     Log.appendLog(file.getName() + ": Executing");
                 }

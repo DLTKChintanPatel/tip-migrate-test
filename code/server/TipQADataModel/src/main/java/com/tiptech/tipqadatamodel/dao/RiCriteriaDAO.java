@@ -1,4 +1,4 @@
-// LINT_TAG 71B322BEDC9064AF7F48930F19C621DCEC7C1E7E2FCA4C660B7E19F3E812AB4E
+// LINT_TAG 21C5420335467473B68E1ED23C9569BBA6CB8C80204CECE71FCA0AB002D01BD8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
@@ -756,7 +756,7 @@ public class RiCriteriaDAO extends BaseDAO{
     }
     
     
-    public RiCriteria getRiSpecificCrit(String critCode, String partNumber, String supplier, String partRevision, String customerNumber, String siteCode, String manufacturer, String poNumber, Long poLine, String businessUnit){
+    public RiCriteria getRiSpecificCrit(String critCode, String partNumber, String supplier, String partRevision, String customerNumber, String siteCode, String manufacturer, String poNumber, Long poLine, String businessUnit, List<String> businessUnitList){
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT * \n");
 //        if(useHistory){
@@ -765,14 +765,29 @@ public class RiCriteriaDAO extends BaseDAO{
 //        else{
         sql.append( " FROM RI_CRITERIA WHERE CRIT_CODE <> 'DFLT' \n" );
         sql.append(this.getRiSpecCritQueryString( partNumber, supplier, partRevision, customerNumber, siteCode, manufacturer, poNumber, poLine));
+        if(!isNull(businessUnitList) && businessUnitList.size() > 0) {
+            sql.append( " BUSINESS_UNIT IN (:businessUnit) ");
+        } else {
+            sql.append( " BUSINESS_UNIT = :businessUnit ");
+        }
         sql.append(" AND CRIT_REV = (").append("SELECT MAX(CRIT_REV) FROM RI_CRITERIA WHERE CRIT_CODE <> 'DFLT' \n");
-        sql.append(this.getRiSpecCritQueryString( partNumber, supplier, partRevision, customerNumber, siteCode, manufacturer, poNumber, poLine)).append(")");
+        sql.append(this.getRiSpecCritQueryString( partNumber, supplier, partRevision, customerNumber, siteCode, manufacturer, poNumber, poLine));
+        if(!isNull(businessUnitList) && businessUnitList.size() > 0) {
+            sql.append( " BUSINESS_UNIT IN (:businessUnit) ").append(")");
+        } else {
+            sql.append( " BUSINESS_UNIT = :businessUnit ").append(")");
+        }
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         //Add parameters in:
-        query.setParameter("businessUnit", businessUnit);
+        if(!isNull(businessUnitList) && businessUnitList.size() > 0) {
+            query.setParameterList("businessUnit", businessUnitList);
+        } else {
+            query.setParameter("businessUnit", businessUnit);
+        }
+
          if ( !isNullorEmpty( supplier ) ) {
             query.setParameter( "supplier", supplier );
         }
@@ -807,7 +822,13 @@ public class RiCriteriaDAO extends BaseDAO{
 //            response.setIpCriteriaHistList(ipCritListHist);
 //        }
 //        else{
-            RiCriteria riCriteria = (RiCriteria) query.uniqueResult();
+            // Keep from bad data causing errors
+            RiCriteria riCriteria = null;
+            List<RiCriteria> critList = query.list();
+            if(!isNull(critList) && critList.size() > 0) {
+                riCriteria = critList.get(0);
+            }
+            //RiCriteria riCriteria = (RiCriteria) query.uniqueResult();
 //        }
         
         return riCriteria;
@@ -829,7 +850,7 @@ public class RiCriteriaDAO extends BaseDAO{
         else{
             sql.append(" ( ");
         }
-        sql.append(" (PART_NUMBER is null)  or  (PART_NUMBER = '')) AND ");
+        sql.append(" (PART_NUMBER is null)  or  (PART_NUMBER = '') or (PART_NUMBER = 'N/A')) AND ");
 
         if(!isNullorEmpty(supplier)){
             sql.append(" ( (SUPPLIER = :supplier) or ");
@@ -837,7 +858,7 @@ public class RiCriteriaDAO extends BaseDAO{
         else{
             sql.append(" ( ");
         }
-        sql.append(" (SUPPLIER is null)  or  (SUPPLIER = '')) AND ");
+        sql.append(" (SUPPLIER is null)  or  (SUPPLIER = '') or (SUPPLIER = 'N/A')) AND ");
 
         if(!isNullorEmpty(partRevision)){
             sql.append(" ((PART_REVISION = :partRevision) or ");
@@ -845,7 +866,7 @@ public class RiCriteriaDAO extends BaseDAO{
         else{
             sql.append(" ( ");
         }
-        sql.append(" (PART_REVISION is null)  or  (PART_REVISION = '')) AND ");
+        sql.append(" (PART_REVISION is null)  or  (PART_REVISION = '') or (PART_REVISION = 'N/A')) AND ");
         
         if(!isNullorEmpty(customerNumber)){
             sql.append(" ((CUSTOMER_NUMBER = :customerNumber) or ");
@@ -853,7 +874,7 @@ public class RiCriteriaDAO extends BaseDAO{
         else{
             sql.append(" ( ");
         }
-        sql.append(" (CUSTOMER_NUMBER is null)  or  (CUSTOMER_NUMBER = '')) AND ");
+        sql.append(" (CUSTOMER_NUMBER is null)  or  (CUSTOMER_NUMBER = '') or (CUSTOMER_NUMBER = 'N/A')) AND ");
         
         if(!isNullorEmpty(siteCode)){
             sql.append(" ((SITE_CODE = :siteCode) or ");
@@ -861,7 +882,7 @@ public class RiCriteriaDAO extends BaseDAO{
         else{
             sql.append("( ");
         }
-        sql.append(" (SITE_CODE is null)  or  (SITE_CODE = '')) AND");
+        sql.append(" (SITE_CODE is null)  or  (SITE_CODE = '') or (SITE_CODE = '')) AND");
         
         if(!isNullorEmpty(manufacturer)){
             sql.append(" ((MANUFACTURER = :manufacturer) or ");
@@ -869,7 +890,7 @@ public class RiCriteriaDAO extends BaseDAO{
         else{
             sql.append("( ");
         }
-        sql.append(" (MANUFACTURER is null)  or  (MANUFACTURER = '')) AND");
+        sql.append(" (MANUFACTURER is null)  or  (MANUFACTURER = '') or (MANUFACTURER = 'N/A')) AND");
         
         if(poLine != null){
             sql.append(" ((PO_LINE = :poLine) or ");
@@ -885,10 +906,7 @@ public class RiCriteriaDAO extends BaseDAO{
         else{
             sql.append("( ");
         }
-        sql.append(" (PO_NUMBER is null)  or  (PO_NUMBER = '')) AND");
-        
-        
-        sql.append("  BUSINESS_UNIT = :businessUnit  \n");
+        sql.append(" (PO_NUMBER is null)  or  (PO_NUMBER = '') or (PO_NUMBER = 'N/A')) AND");
         
         return sql;
     }
@@ -1027,9 +1045,11 @@ public class RiCriteriaDAO extends BaseDAO{
         sql.append(" SELECT * \n");
         sql.append( " FROM RI_CRITERIA WHERE CRIT_CODE <> 'DFLT' \n" );
         sql.append(this.getRiSpecCritQueryString( partNumber, supplier, partRevision, customerNumber, siteCode, manufacturer, poNumber, poLine));
+        sql.append( " BUSINESS_UNIT = :businessUnit ");
         sql.append(" AND CRIT_REV = (").append("SELECT MAX(CRIT_REV) FROM RI_CRITERIA WHERE CRIT_CODE <> 'DFLT' \n");
         sql.append(" AND R_STATUS = 'A' AND CRIT_STATUS = 'A' \n");
         sql.append(this.getRiSpecCritQueryString( partNumber, supplier, partRevision, customerNumber, siteCode, manufacturer, poNumber, poLine)).append(")");
+        sql.append( " BUSINESS_UNIT = :businessUnit ").append(")");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

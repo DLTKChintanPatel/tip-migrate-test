@@ -1,4 +1,4 @@
-// LINT_TAG E8970BF1BFAD5C21D5AC282B57CE71376D3BDE7985957C52A3DA8EE5B83A7A47
+// LINT_TAG 7D9D8A4D1C98279026EFE3EC6011423F33722079459DF105848B3E3C0D20CE9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
-import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.StgAltItem;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
@@ -100,7 +100,7 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgGtCalResult> stgGtCalResultData;
     private List<StgGtCalStdUsed> stgGtCalStdUsedData;
     private List<StgSnConfig> stgSnConfigData;
-    private List<IntSnTransTmp> intSnTransStampData;
+    private List<StgSerialAssign> stgSnTransStampData;
     private List<StgWoPickList> stgWoPickListData;
 
     private List<StgSpecificCriteria> stgSpecificCriteriaData;
@@ -462,12 +462,12 @@ public class GetAgentMaintenanceGridGenericDataDTO {
         this.stgSnConfigData = stgSnConfigData;
     }
 
-    public List<IntSnTransTmp> getIntSnTransStampData() {
-        return intSnTransStampData;
+    public List<StgSerialAssign> getStgSnTransStampData() {
+        return stgSnTransStampData;
     }
 
-    public void setIntSnTransStampData(List<IntSnTransTmp> intSnTransStampData) {
-        this.intSnTransStampData = intSnTransStampData;
+    public void setStgSnTransStampData(List<StgSerialAssign> stgSnTransStampData) {
+        this.stgSnTransStampData = stgSnTransStampData;
     }
 
     public List<StgGageMaster> getStgGageMasterData() {

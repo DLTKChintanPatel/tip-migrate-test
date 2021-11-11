@@ -1,4 +1,4 @@
-// LINT_TAG 66AA9068FBA449356DAB29F2870EE2EF1FF56695C1BA263C518F72FA713CA8BA
+// LINT_TAG 3B256E36611E5B176D08EE84CC8B2DA4B115D14AF296AC2B7669BE4ABAB6CBC9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -55,7 +55,7 @@ public class WOStatusService {
         List<String> serialList = new ArrayList<>();
         if(request.isIsSerialized()){
             List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
-            AssignedSerialNumberForWorkOrderResponseDTO serialNumRecordsList = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getOrderNum() );
+            AssignedSerialNumberForWorkOrderResponseDTO serialNumRecordsList = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getOrderNum(), false );
 
             for(AssignedSerialNumberForWorkOrderDTO  serialNumRecord: serialNumRecordsList.getAssignedSerialNumberList()){
                 serialList.add(serialNumRecord.getSerialNum());
