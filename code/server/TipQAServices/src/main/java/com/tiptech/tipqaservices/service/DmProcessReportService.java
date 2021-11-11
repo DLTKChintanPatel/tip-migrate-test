@@ -1,4 +1,4 @@
-// LINT_TAG D2FED394D9C449905BF45594BEAACE080D333EBA40CF8BA3D86F909C381E13B1
+// LINT_TAG 6427807E2AD25833686DBECFF5AD58B23E5FC61958FF2D7E2FF0C833E152733C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,7 +59,7 @@ public class DmProcessReportService {
 
         String success = "";
 
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<DmProcessReport> dmProcessReportList = dmProcessReportDAO.getDmProcessReportList(businessUnits, req.getRptHeader());
 
         if (!dmProcessReportList.isEmpty() && req.getDmProcessReportPk() == 0) {
