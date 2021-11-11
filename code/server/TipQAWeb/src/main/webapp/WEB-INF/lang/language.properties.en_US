@@ -11316,7 +11316,7 @@ SEGMENT_LIFE_LIMIT_USE = Segment Life Limit Use
 SEGMENT_TOTAL_USE = Segment Total Use
 SYSDATE = Sysdate
 CURRENT_USER = Current User
-SUMMARY_CHANGE_ITEMS_FOR_THIS_REVISION = Summary Change Items For This RevisionOPERATION_ALREADY_EXISTS_FOR_PLAN = Operation already exists as part of manufacturing plan.
+SUMMARY_CHANGE_ITEMS_FOR_THIS_REVISION = Summary Change Items For This Revision
 DUPLICATE_CONSUMABLE_ITEM_EXISTS = A duplicate Consumable Item Record already exists in the database
 PLEASE_ENTER_CONSUMABLE_ITEM_NUM = Please enter a valid Consumable Item value before continuing
 DUPLICATE_CONSUMABLE_INV_EXISTS = A duplicate Consumable Item Number already exists in the database
@@ -11360,3 +11360,5 @@ INTERVAL_HOURS_LIFE_LIMIT_WARN = Interval Hours Life Limit Warn
 INTERVAL_USE_LIFE_LIMIT_WARN = Interval Use Life Limit Warn
 INTERVAL_WARNING_TEMPLATE = Interval Warning Template
 RISK_RECORD_CANNOT_BE_PROCESSED_WITH_NO_TASK_PLAN_ITEMS_IDENTIFIED = Risk Record cannot be processed with no Task Plan Items Identified
+CHARACTERISTIC_VIEWER=Characteristic Viewer
+DIMENSION_X_OF_Y=Dimension %1% of %2%
