@@ -1,4 +1,4 @@
-// LINT_TAG 1FF6E41ECD78290F4AF70CD8D207091D38A3BA664A89BC1A135ADE6E50593829
+// LINT_TAG DE2E1FE2DEA104970B1AB1A0BB014F13B08403A4EF9B99C51F753A8BA2688DE8
 'use strict';
 import $log from 'hlog';
 import rskEscalationController from '../rskEscalation.controller';
@@ -106,7 +106,8 @@ class rskEscalationResultController extends rskEscalationController {
         if (!rskRecords || rskRecords.length == 0) {
             return;
         }
-        this.domain.selectedEscalation = rskRecords.find((rskRecord) => rskRecord.rsknumber == this.domain.selectedEscalation.rsknumber);
+        this.domain.selectedEscalation = rskRecords.find((rskRecord) => (rskRecord.rsknumber == this.domain.selectedEscalation.rsknumber &&
+            rskRecord.businessUnit == this.domain.selectedEscalation.businessUnit ));
     }
 
     //Find Form Start
