@@ -1,4 +1,4 @@
-// LINT_TAG DD7CB1A77D3EDBD782803FBE74740641B32AF8F5DDF233053520448A758AA678
+// LINT_TAG 7EEB6CC6C534851BE223579A3BEB95C726AD7A84B1E645CCB05C2C433CA16500
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2326,7 +2326,7 @@ public class CommonCodeMaintService {
 
     public ClauseCodeListResponseDTO listClauseCodes(ClauseCodeListRequestDTO req) {
         ClauseCodeListResponseDTO response = new ClauseCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GClauseCode> clauseCodes = gClauseCodeDAO.listClauseCodes(businessUnits, req);
         response.setClauseCodeList(clauseCodes);
         return response;
@@ -2335,8 +2335,7 @@ public class CommonCodeMaintService {
     public ClauseCodeUpdateResponseDTO updateSaveClauseCode(ClauseCodeUpdateRequestDTO request) throws Exception {
         ClauseCodeUpdateResponseDTO response = new ClauseCodeUpdateResponseDTO();
         if(!isNullorEmpty(request.getClauseCode().getClauseCode()) && !request.getClauseCode().getClauseCode().trim().isEmpty()) {
-            List<String> businessUnits = new ArrayList<>();
-            businessUnits.add(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
             ClauseCodeListRequestDTO listRequest = new ClauseCodeListRequestDTO();
             listRequest.setBusinessUnit(request.getClauseCode().getBusinessUnit());
             listRequest.setClauseCode(request.getClauseCode().getClauseCode());
@@ -2356,7 +2355,7 @@ public class CommonCodeMaintService {
                 listRequest = new ClauseCodeListRequestDTO();
                 listRequest.setBusinessUnit(request.getClauseCode().getBusinessUnit());
                 listRequest.setClauseCode(request.getClauseCode().getClauseCode());
-                clauseCodes = gClauseCodeDAO.listClauseCodes(businessUnits, listRequest);
+                clauseCodes = gClauseCodeDAO.listClauseCodes(Arrays.asList(request.getBusinessUnit()), listRequest);
                 if(!clauseCodes.isEmpty()) {
                     response.setClauseCode(clauseCodes.get(0));
                 }
