@@ -147,6 +147,30 @@
             </div>
         </div>
         <br>
+        <div class="row">
+            <div class="row">
+                <div class="col-xs-3">
+                    <label>{{vm.vari[0].SHOP_FLOOR_HEADER}}</label>
+                </div>
+                <div class="col-xs-3">
+                    <label>{{vm.vari[0].ENABLE}}</label>
+                    <label class="switch">
+                        <input id="shopHeaderEnable" type="checkbox" ng-click="vm.toggleShopFloorHeaderEnable()" ng-checked="vm.sfHeaderEnableState">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="sfHeaderContainer" dx-html-editor="vm.getEditorConfigSfHeaderText()"></div>
+                </div>
+                <div class="col-sm-12">
+                    <attachmentbar settings="vm.sfHeaderAttachmentSettings" save-parent="vm.saveSfHeaderAttachment(attachmentGrp)"></attachmentbar>
+                </div>
+            </div>
+        </div>
+        <br>
+
         <!-- Table -->
         <div class="row">
             <div class="row">

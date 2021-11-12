@@ -1,4 +1,4 @@
-// LINT_TAG D23AA21FD18943A71D8CDAE259C262F628F1493DF97037262FB1F1E72406C19B
+// LINT_TAG 9D4DB83671C815F8ADB8C24E5074253149F0B1D24156BC6BD62BA4C86DD85EDC
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -14,6 +14,7 @@ import {
 } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import $log from 'hlog';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import lodash from 'lodash';
 
 class MdManufacturingPlanFormViewController extends MdManufacturingPlanController {
     constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
@@ -51,9 +52,9 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         }
 
         this.loading = false;
-
         this.initCommentsAndAttachmentBar();
         this.loadSummeryChanges();
+        this.getSfHeaderEnableState();
 
         this.scope.$on('SAVE_MANUFACTURING_PLAN_RECORD_CHANGES', (event, arg) => {
             this.domain.currentSelectedRecord.dateModified = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
@@ -64,12 +65,14 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             this.domain.currentSelectedRecord.dateModified = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
             this.initCommentsAndAttachmentBar();
             this.loadSummeryChanges();
+            this.getSfHeaderEnableState();
         });
 
         this.scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', (event, arg) => {
             this.domain.currentSelectedRecord.dateModified = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
             this.initCommentsAndAttachmentBar();
             this.loadSummeryChanges();
+            this.getSfHeaderEnableState();
         });
 
         this.scope.$on('GET_MANUFACTURING_PLAN_AUDITS', (event, arg) => {
@@ -114,9 +117,12 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.initializeChangeCommentsAttachmentBar();
         this.loadManufacturingPlanComments('#planComments');
         this.initializePlanCommentsAttachmentBar();
+        this.loadManufacturingPlanComments('#sfHeaderText');
+        this.initializeSfHeaderAttachmentBar();
         this.domain.allAttachmentBarSettings = [
             this.changeCommentsAttachmentSettings,
-            this.planCommentsAttachmentSettings
+            this.planCommentsAttachmentSettings,
+            this.sfHeaderAttachmentSettings
         ];
     }
 
@@ -150,6 +156,24 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.setupAttachBars(this.planCommentsAttachmentSettings);
     }
 
+    initializeSfHeaderAttachmentBar() {
+        this.sfHeaderAttachmentSettings = {
+            "isViewOnly":             this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !this.sfHeaderEnableState,
+            "moduleType":             "G",
+            "canInsertAttachment":    true,
+            "maxAttachmentSize":      0,
+            "allowProprietary":       false,
+            "canShowProprietary":     false,
+            "businessUnit":           "",
+            "attachmentGrp":          this.domain.currentSelectedRecord.shopFloorHeaderAttachGrp,
+            "viewingDoc":             false,
+            "maxNumberOfAttachments": 1,
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "bmp" ],
+            "insertFileOnly":         true
+        };
+        this.setupAttachBars(this.sfHeaderAttachmentSettings);
+    }
+
     saveChangeCommentsAttachment(attachmentGrp) {
         this.domain.recordEdited = true;
         this.domain.currentSelectedRecord.changeCommentsAttachmentGrp = attachmentGrp;
@@ -158,6 +182,11 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     savePlanCommentsAttachment(attachmentGrp) {
         this.domain.recordEdited = true;
         this.domain.currentSelectedRecord.planCommentsAttachmentGrp = attachmentGrp;
+    }
+
+    saveSfHeaderAttachment(attachmentGrp) {
+        this.domain.recordEdited = true;
+        this.domain.currentSelectedRecord.shopFloorHeaderAttachGrp = attachmentGrp;
     }
 
     updatememoText(commentsId) {
@@ -169,6 +198,10 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             this.domain.planCommentsTextEdited = true;
             this.domain.currentSelectedRecord.planCommentsMemoText = this.demoModel2;
             this.domain.recordEdited = true;
+        } else if (commentsId == '#sfHeaderText' && !this.loading && this.demoModel3 != this.domain.currentSelectedRecord.sfHeaderMemoText) {
+            this.domain.sfHeaderTextEdited = true;
+            this.domain.currentSelectedRecord.sfHeaderMemoText = this.demoModel3;
+            this.domain.recordEdited = true;
         }
         setTimeout(() => {
             this.scope.$apply();
@@ -177,11 +210,11 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
 
     loadManufacturingPlanComments(commentsId) {
         $(commentsId).attr('contenteditable', !(this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'));
-        if (this.domain.currentSelectedRecord && (commentsId == '#changeComments' ? !this.domain.changeCommentsTextEdited : !this.domain.planCommentsTextEdited)) {
+        if (this.isTextAreaFieldEdited(commentsId)) {
             let ManufacturingPlanCommentsRequestDto = {
                 "moduleType":   "G",
                 "rStatus":      "A",
-                "mtsn":         commentsId == '#changeComments' ? this.domain.currentSelectedRecord.changeCommentsMtsn : this.domain.currentSelectedRecord.planCommentsMtsn,
+                "mtsn":         this.getMtsnBasedOnTextArea(commentsId),
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             if (ManufacturingPlanCommentsRequestDto.mtsn != null && ManufacturingPlanCommentsRequestDto.mtsn != 0) {
@@ -195,6 +228,10 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                             this.domain.changeCommentsTextEdited = false;
                             this.domain.currentSelectedRecord.changeCommentsMemoText = data.memoHtml;
                             this.demoModel1 = data.memoHtml;
+                        } else if (commentsId == "#sfHeaderText") {
+                            this.domain.sfHeaderTextEdited = false;
+                            this.domain.currentSelectedRecord.sfHeaderMemoText = data.memoHtml;
+                            this.demoModel3 = data.memoHtml;
                         } else {
                             this.domain.planCommentsTextEdited = false;
                             this.domain.currentSelectedRecord.planCommentsMemoText = data.memoHtml;
@@ -211,6 +248,10 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                     this.domain.changeCommentsTextEdited = false;
                     this.domain.currentSelectedRecord.changeCommentsMemoText = '';
                     this.demoModel1 = "";
+                } else if (commentsId == "#sfHeaderText") {
+                    this.domain.sfHeaderTextEdited = false;
+                    this.domain.currentSelectedRecord.sfHeaderMemoText = '';
+                    this.demoModel3 = "";
                 } else {
                     this.domain.planCommentsTextEdited = false;
                     this.domain.currentSelectedRecord.planCommentsMemoText = '';
@@ -321,7 +362,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     }
 
     saveData(setManufacturingPlanRequired) {
-        this.domain.currentSelectedRecord.priorPlanOnHold = this.domain.currentSelectedRecord.priorPlanOnHoldValue === true ? 'T' : 'F';
+        this.getStringValueFromBool();
         let params = {
             "manufacturingPlan":            this.domain.currentSelectedRecord,
             "businessUnit":                 this.domain.currentSelectedRecord.businessUnit,
@@ -330,7 +371,9 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             "planCommentsText":             this.domain.currentSelectedRecord.planCommentsMemoText,
             "planCommentsUpdated":          this.domain.planCommentsTextEdited,
             "setManufacturingPlanRequired": setManufacturingPlanRequired,
-            "planningApprovalType":         setManufacturingPlanRequired ? this.selectedPlanningApprovalType : this.domain.currentSelectedRecord.planningApprovalType
+            "planningApprovalType":         setManufacturingPlanRequired ? this.selectedPlanningApprovalType : this.domain.currentSelectedRecord.planningApprovalType,
+            "shopFloorHeaderText":          this.domain.currentSelectedRecord.sfHeaderMemoText,
+            "shopFloorHeaderTextUpdated":   this.domain.sfHeaderTextEdited
 
         };
 
@@ -388,6 +431,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                 index = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
                 this.domain.currentRecordIndex = index;
                 this.setRecord();
+                this.getSfHeaderEnableState();
                 this.domain.clearFlags();
             }
         });
@@ -501,6 +545,28 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         return editorConfig;
     }
 
+    getEditorConfigSfHeaderText() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = "1.15in";
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function (delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updatememoText('#sfHeaderText');
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus == "APPROVED" || !vm.sfHeaderEnableState';
+        editorConfig.bindingOptions = {
+            "value":    'vm.demoModel3',
+            "readOnly": 'vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus == "APPROVED" || !vm.sfHeaderEnableState',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
     openAuditTrailModal() {
         let params = {
             "planNumber":   this.domain.currentSelectedRecord.planNumber,
@@ -541,6 +607,33 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             getToolBarConfig(e, self, self.mdManufacturingPlanAuditTrailListGridContainer, self.mdManufacturingPlanAuditTrailListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
+    }
+
+    isTextAreaFieldEdited(commentsId) {
+        return this.domain.currentSelectedRecord
+            && (commentsId == '#changeComments' ? !this.domain.changeCommentsTextEdited :
+                commentsId == "#sfHeaderText" ? !this.domain.sfHeaderTextEdited : !this.domain.planCommentsTextEdited);
+    }
+
+    getMtsnBasedOnTextArea(commentsId) {
+        return commentsId == '#changeComments' ? this.domain.currentSelectedRecord.changeCommentsMtsn :
+            commentsId ==  "#sfHeaderText" ? this.domain.currentSelectedRecord.shopFloorHeaderMtsn :
+                this.domain.currentSelectedRecord.planCommentsMtsn;
+    }
+
+    getSfHeaderEnableState() {
+        this.sfHeaderEnableState = lodash.get(this, 'domain.currentSelectedRecord.shopFloorHeaderEnable', null) === 'T' ? true : false;
+    }
+
+    getStringValueFromBool() {
+        this.domain.currentSelectedRecord.priorPlanOnHold = this.domain.currentSelectedRecord.priorPlanOnHoldValue === true ? 'T' : 'F';
+        this.domain.currentSelectedRecord.shopFloorHeaderEnable = this.sfHeaderEnableState === true ? 'T' : 'F';
+    }
+
+    toggleShopFloorHeaderEnable() {
+        this.sfHeaderEnableState = !this.sfHeaderEnableState;
+        this.sfHeaderAttachmentSettings.isViewOnly = !this.sfHeaderEnableState;
+        this.recordChanged();
     }
 }
 
