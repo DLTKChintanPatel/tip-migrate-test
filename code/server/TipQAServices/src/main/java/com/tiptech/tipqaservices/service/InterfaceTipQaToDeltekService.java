@@ -1,4 +1,4 @@
-// LINT_TAG 469E94650576ACC69A0D647EFF4822EF346805ED90487F583FBB0E852DD4677F
+// LINT_TAG 3A2F54B0E3F1897FE3279F15A0285263ADFC08D8EFBFA92F629F26ED150F6EF8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -69,7 +69,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
     @Autowired
     InterfaceDAO interfaceDAO;
-    
+
     @Autowired
     private AgentLog agentLog;
 
@@ -93,7 +93,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
     @Autowired
     private InspectionDAO inspectionDAO;
-    
+
 
     @Autowired
     private RiTransactDAO riTransactDAO;
@@ -109,19 +109,19 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
     @Autowired
     private InterfaceAgentNotificationService interfaceAgentNotificationService;
-    
+
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         return super.processAgentOnce(request);
     }
-    
+
     @Override
     Boolean processAgentVendorApproval(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = true;
-        
+
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
-        
+
         try {
             QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
 
@@ -142,7 +142,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                     break;
                 }
 
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, 
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Processing vendor approval record: (VNumber= " + vendorApproval.getVNumber() +
                                 ", VStatus= " + vendorApproval.getVStatus() + ")", logs);
                 processSingleVendorApprovalRecord(vendorApproval, interfaceAgentLogDTO);
@@ -322,7 +322,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             agentLog.pushAgentLog(logs, true);
         }
     }
-    
+
     @Override
     Boolean processAgentManufacturing(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = true;
@@ -725,11 +725,12 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 return;
             }
 
-            Date currentDate = dateUtils.getCurrentUTCDate();
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            Date currentDate = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
             RcminspInsphdrQcinspections receiverOutSoapRequestDTO = new RcminspInsphdrQcinspections();
             GHostReceiverStatus ghrStatus = inspectionDAO.getGHostReceiverStatus(hostTrans.getBusinessUnit(), hostTrans.getInspId());
             boolean ghrStatusExist = ghrStatus != null;
-            setHeaderFieldsOfReceiverOutRootFromHostTrans(receiverOutSoapRequestDTO, hostTrans, ghrStatusExist, currentDate);
+            setHeaderFieldsOfReceiverOutRootFromHostTrans(receiverOutSoapRequestDTO, hostTrans, ghrStatusExist, currentDate, interfaceTimeZoneId);
             setHeaderFieldsOfReceiverInspectionDetailsFromHostTrans(receiverOutSoapRequestDTO, hostTrans, ghrStatus, inspImplId);
             hostTransDispList = gHostTransDispDAO.getGHostTransDispListForReceiver(
                     hostTrans.getQaOrderNumber(),
@@ -783,7 +784,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                             hasWarning ? EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING : EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Successfully saved in DELTEK Interface" + (hasWarning ? " with Warning": ""),
                             logs);
-                    processReceiverOutRecordAfterSuccessfulResponse(hostTrans, hostTransDispList, receiverOutSoapRequestDTO, ghrStatus, agentInfo, logId, logs, currentDate, isTipInternalLotSerialAllowed);
+                    processReceiverOutRecordAfterSuccessfulResponse(hostTrans, hostTransDispList, receiverOutSoapRequestDTO, ghrStatus, agentInfo, logId, logs, dateUtils.getCurrentUTCDate(), isTipInternalLotSerialAllowed);
                     break;
                 case ERROR:
                     hostTrans.setTranstat("E");
@@ -816,7 +817,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 try {
                     gHostTransDispDAO.updateGHostTransDisp(hostTransDisp);
                 } catch (Exception sqlException) {
-                    
+
                 }
             }
             gHostTransDAO.saveOrUpdateGHostTrans(hostTrans, false);
@@ -874,14 +875,16 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             RcminspInsphdrQcinspections receiverOutSoapRequestDTO,
             GHostTrans hostTrans,
             boolean ghrStatusExist,
-            Date currentDate) {
+            Date currentDate,
+            String interfaceTimeZoneId) {
         receiverOutSoapRequestDTO.setTransType(ghrStatusExist
                 ? EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.SELECT
                 : EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT);
         receiverOutSoapRequestDTO.setInspId(hostTrans.getCostpointQcInspectId());
         receiverOutSoapRequestDTO.setInspDate(
                 getDateStringForDeltekOutbound(
-                        hostTrans.getDateModified() == null ? currentDate : hostTrans.getDateModified()
+                        hostTrans.getDateModified() == null ? currentDate : dateUtils.convertTimeZone(
+                                hostTrans.getDateModified(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId)
                 )
         );
 //        if (receiverOutSoapRequestDTO.getTransType() == EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT) {
@@ -1061,7 +1064,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             rejectionRecord.setScrpRsnCd(objectToString(hostTrans.getReasonCdScrap()));
         }
         rejectionRecord.setQuantity(quantity);
-		
+
         return rejectionRecord;
     }
 
@@ -1240,7 +1243,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             commonRecord.setSerialId(sourceRecord.getSerialNum());
         }
         if(sourceRecord != null && sourceRecord.getShelfLifeExpire() != null) {
-            commonRecord.setShelfLifeExpDt(getDateStringForDeltekOutbound(sourceRecord.getShelfLifeExpire()));
+            Date expireDate = sourceRecord.getShelfLifeExpire();
+            commonRecord.setShelfLifeExpDt(getDateStringForDeltekOutbound(expireDate));
         }
         if(ghtStatus == null && hostTrans.getInspId() != null) {
             ghtStatus = new GHostTransactStatus(0, 0, hostTrans.getInspId().longValue(), hostTrans.getBusinessUnit(), Long.valueOf(subKey));
