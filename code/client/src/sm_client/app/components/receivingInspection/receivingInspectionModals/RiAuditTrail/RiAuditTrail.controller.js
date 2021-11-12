@@ -1,4 +1,4 @@
-// LINT_TAG 8A1BB1BE460DC15F35081AFB290123ED49AE34C4DBD2CA5B95C58437B2A8013
+// LINT_TAG F1A608C854B182A295F974E561C8073C385559DF8C3764258785368C5AA71FF0
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -45,6 +45,12 @@ class RiAuditTrailController extends ReceivingInspectionController {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.riIdentAuditGridData = data.auditList;
+                angular.element('#riAuditTrailModal').modal('show');
+                let riAuditGridInstance = getGridInstance(this.riIdentAuditGridContainer);
+                setTimeout( () => {
+                    riAuditGridInstance.refresh();
+                    riAuditGridInstance.repaint();
+                }, 100);
                 for (let item of this.riIdentAuditGridData) {
                     item.dateModified = item.dateModified ? this.frmtDateDetailedToDate(item.dateModified) : null;
                 }
@@ -57,14 +63,6 @@ class RiAuditTrailController extends ReceivingInspectionController {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.riTransactAuditGridData = data1.histList;
-                        angular.element('#riAuditTrailModal').modal('show');
-                        let self = this;
-                        setTimeout( () => {
-                            getGridInstance(self.riIdentAuditGridContainer).refresh();
-                            getGridInstance(self.riIdentAuditGridContainer).repaint();
-                            getGridInstance(self.riTransactAuditGridContainer).refresh();
-                            getGridInstance(self.riTransactAuditGridContainer).repaint();
-                        }, 100);
                     }
                 });
             }

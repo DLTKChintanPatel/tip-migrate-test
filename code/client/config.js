@@ -24,7 +24,7 @@ System.config({
 
   map: {
     "AngularPlus/AngularPlus": "github:AngularPlus/AngularPlus@0.9.3",
-    "DevExpress": "npm:devextreme@20.2.7",
+    "DevExpress": "npm:devextreme@21.1.6",
     "angular": "github:angular/bower-angular@1.6.4",
     "angular-animate": "github:angular/bower-angular-animate@1.6.4",
     "angular-mocks": "npm:angular-mocks@1.6.4",
@@ -158,8 +158,20 @@ System.config({
     "github:twbs/bootstrap@3.3.7": {
       "jquery": "github:components/jquery@2.1.4"
     },
+    "npm:@babel/runtime@7.16.3": {
+      "regenerator-runtime": "npm:regenerator-runtime@0.13.9"
+    },
+    "npm:@devexpress/utils@1.3.10": {
+      "tslib": "npm:tslib@2.0.1"
+    },
     "npm:@devexpress/utils@1.3.2": {
       "tslib": "npm:tslib@2.0.1"
+    },
+    "npm:@devextreme/vdom@1.2.2": {
+      "inferno": "npm:inferno@7.4.11",
+      "inferno-compat": "npm:inferno-compat@7.4.11",
+      "inferno-create-element": "npm:inferno-create-element@7.4.11",
+      "inferno-hydrate": "npm:inferno-hydrate@7.4.11"
     },
     "npm:acorn-globals@1.0.9": {
       "acorn": "npm:acorn@2.7.0"
@@ -472,16 +484,16 @@ System.config({
       "inherits": "npm:inherits@2.0.3",
       "minimalistic-assert": "npm:minimalistic-assert@1.0.1"
     },
-    "npm:devexpress-diagram@2.0.23": {
-      "@devexpress/utils": "npm:@devexpress/utils@1.3.2",
+    "npm:devexpress-diagram@2.1.32": {
+      "@devexpress/utils": "npm:@devexpress/utils@1.3.10",
       "es6-object-assign": "npm:es6-object-assign@1.1.0",
       "process": "github:jspm/nodelibs-process@0.1.2"
     },
-    "npm:devexpress-gantt@2.0.29": {
+    "npm:devexpress-gantt@3.0.14": {
       "@devexpress/utils": "npm:@devexpress/utils@1.3.2",
-      "tslib": "npm:tslib@2.1.0"
+      "tslib": "npm:tslib@2.3.1"
     },
-    "npm:devextreme-quill@0.10.3": {
+    "npm:devextreme-quill@1.4.2": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "core-js": "npm:core-js@3.12.1",
       "eventemitter3": "npm:eventemitter3@4.0.7",
@@ -492,15 +504,20 @@ System.config({
       "process": "github:jspm/nodelibs-process@0.1.2",
       "quill-delta": "npm:quill-delta@4.2.2"
     },
-    "npm:devextreme@20.2.7": {
+    "npm:devextreme@21.1.6": {
+      "@babel/runtime": "npm:@babel/runtime@7.16.3",
+      "@devextreme/vdom": "npm:@devextreme/vdom@1.2.2",
       "crypto": "github:jspm/nodelibs-crypto@0.1.0",
-      "devexpress-diagram": "npm:devexpress-diagram@2.0.23",
-      "devexpress-gantt": "npm:devexpress-gantt@2.0.29",
-      "devextreme-quill": "npm:devextreme-quill@0.10.3",
+      "devexpress-diagram": "npm:devexpress-diagram@2.1.32",
+      "devexpress-gantt": "npm:devexpress-gantt@3.0.14",
+      "devextreme-quill": "npm:devextreme-quill@1.4.2",
       "fs": "github:jspm/nodelibs-fs@0.1.2",
-      "jszip": "npm:jszip@3.4.0",
+      "inferno": "npm:inferno@7.4.11",
+      "inferno-compat": "npm:inferno-compat@7.4.11",
+      "inferno-create-element": "npm:inferno-create-element@7.4.11",
+      "inferno-hydrate": "npm:inferno-hydrate@7.4.11",
+      "jszip": "npm:jszip@3.7.1",
       "path": "github:jspm/nodelibs-path@0.1.0",
-      "preact": "npm:preact@10.5.13",
       "process": "github:jspm/nodelibs-process@0.1.2",
       "rrule": "npm:rrule@2.6.6",
       "showdown": "npm:showdown@1.9.1",
@@ -684,6 +701,46 @@ System.config({
     "npm:immediate@3.0.6": {
       "process": "github:jspm/nodelibs-process@0.1.2"
     },
+    "npm:inferno-clone-vnode@7.4.11": {
+      "inferno": "npm:inferno@7.4.11",
+      "process": "github:jspm/nodelibs-process@0.1.2"
+    },
+    "npm:inferno-compat@7.4.11": {
+      "inferno": "npm:inferno@7.4.11",
+      "inferno-clone-vnode": "npm:inferno-clone-vnode@7.4.11",
+      "inferno-create-class": "npm:inferno-create-class@7.4.11",
+      "inferno-create-element": "npm:inferno-create-element@7.4.11",
+      "inferno-extras": "npm:inferno-extras@7.4.11",
+      "process": "github:jspm/nodelibs-process@0.1.2"
+    },
+    "npm:inferno-create-class@7.4.11": {
+      "inferno": "npm:inferno@7.4.11",
+      "process": "github:jspm/nodelibs-process@0.1.2"
+    },
+    "npm:inferno-create-element@7.4.11": {
+      "inferno": "npm:inferno@7.4.11",
+      "process": "github:jspm/nodelibs-process@0.1.2"
+    },
+    "npm:inferno-extras@7.4.11": {
+      "inferno": "npm:inferno@7.4.11",
+      "process": "github:jspm/nodelibs-process@0.1.2"
+    },
+    "npm:inferno-hydrate@7.4.11": {
+      "inferno": "npm:inferno@7.4.11",
+      "process": "github:jspm/nodelibs-process@0.1.2"
+    },
+    "npm:inferno-shared@7.4.11": {
+      "process": "github:jspm/nodelibs-process@0.1.2"
+    },
+    "npm:inferno-vnode-flags@7.4.11": {
+      "process": "github:jspm/nodelibs-process@0.1.2"
+    },
+    "npm:inferno@7.4.11": {
+      "inferno-shared": "npm:inferno-shared@7.4.11",
+      "inferno-vnode-flags": "npm:inferno-vnode-flags@7.4.11",
+      "opencollective-postinstall": "npm:opencollective-postinstall@2.0.3",
+      "process": "github:jspm/nodelibs-process@0.1.2"
+    },
     "npm:inherits@2.0.1": {
       "util": "github:jspm/nodelibs-util@0.1.0"
     },
@@ -765,7 +822,7 @@ System.config({
       "util": "github:jspm/nodelibs-util@0.1.0",
       "verror": "npm:verror@1.10.0"
     },
-    "npm:jszip@3.4.0": {
+    "npm:jszip@3.7.1": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "lie": "npm:lie@3.3.0",
       "pako": "npm:pako@1.0.11",
@@ -884,6 +941,10 @@ System.config({
     "npm:once@1.4.0": {
       "wrappy": "npm:wrappy@1.0.2"
     },
+    "npm:opencollective-postinstall@2.0.3": {
+      "path": "github:jspm/nodelibs-path@0.1.0",
+      "process": "github:jspm/nodelibs-process@0.1.2"
+    },
     "npm:optionator@0.8.2": {
       "deep-is": "npm:deep-is@0.1.3",
       "fast-levenshtein": "npm:fast-levenshtein@2.0.6",
@@ -975,9 +1036,6 @@ System.config({
       "util": "github:jspm/nodelibs-util@0.1.0",
       "zlib": "github:jspm/nodelibs-zlib@0.1.0"
     },
-    "npm:preact@10.5.13": {
-      "process": "github:jspm/nodelibs-process@0.1.2"
-    },
     "npm:process-nextick-args@2.0.0": {
       "process": "github:jspm/nodelibs-process@0.1.2"
     },
@@ -1066,6 +1124,9 @@ System.config({
       "stream": "github:jspm/nodelibs-stream@0.1.0",
       "string_decoder": "npm:string_decoder@1.1.1",
       "util-deprecate": "npm:util-deprecate@1.0.2"
+    },
+    "npm:regenerator-runtime@0.13.9": {
+      "path": "github:jspm/nodelibs-path@0.1.0"
     },
     "npm:request@2.88.0": {
       "aws-sign2": "npm:aws-sign2@0.7.0",
