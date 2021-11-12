@@ -1,4 +1,4 @@
-// LINT_TAG D6BBB0672C8DAFB2071B0757896ECD39F473C34E759BE8633EE3AA579007B42
+// LINT_TAG C2CEFC5B4B4022945DC171077927932398532DFB3AAB5DBE6F62817ADF74AB86
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -483,6 +483,14 @@ public class TrainingManagementDAO extends BaseDAO {
         cr.add(Restrictions.eq("courseId", courseId));
         TmCourseTemplates response = (TmCourseTemplates) cr.uniqueResult();
         return response;
+    }
+
+    public List<TmCourseTemplates> getTmCourseTemplateList(String courseId, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "courseId", courseId));
+
+        return queryList(TmCourseTemplates.class, conditions);
     }
 
     public boolean checkDuplicateForClassSchedule(String personnelId, long trainingClassSn, long classScheduleSn, String businessUnit, Long tmClassSchedulePk) {

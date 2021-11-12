@@ -1,4 +1,4 @@
-// LINT_TAG 71ABD579525F98DC390E8194AAB3D95AA62B5F4DF90A5074F16BCE17667CEC55
+// LINT_TAG B3AEA7FB443029E0786EBB2223C1EAF1E394F5086459BA2F6E47DD0E4DE01D9B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -126,6 +126,7 @@ import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -225,12 +226,12 @@ public class TrainingManagementService {
     }
     
     public TmSkillLevelSaveUpdateDeleteRequestDTO saveUpdateDeleteTmSkillLevel(TmSkillLevelSaveUpdateDeleteRequestDTO request) throws Exception {
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GInspSkillLevel requestData = request.getgInspSkillLevel();
         GInspSkillLevel skillLevelRec = null;
         long gInspSkillLevelPk = 0;
         if(request.isIsDeleting()){
-            skillLevelRec = inspSkillLevelDAO.checkSkillLevel(requestData.getSkillLevel(), businessUnitList);
+            skillLevelRec = inspSkillLevelDAO.checkSkillLevel(requestData.getSkillLevel(), Arrays.asList(request.getBusinessUnit()));
             skillLevelRec.setRStatus("I");
             skillLevelRec.setRevision(skillLevelRec.getRevision() + 1);
             skillLevelRec.setDateModified(dateUtils.getCurrentUTCDate());
@@ -238,7 +239,7 @@ public class TrainingManagementService {
             inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(skillLevelRec, false);
         }
         else if(request.isIsUpdating() || request.isIsReactivating()){
-            skillLevelRec = inspSkillLevelDAO.checkSkillLevel(requestData.getSkillLevel(), businessUnitList);
+            skillLevelRec = inspSkillLevelDAO.checkSkillLevel(requestData.getSkillLevel(), Arrays.asList(request.getBusinessUnit()));
             if(!isNull(skillLevelRec)){
                 gInspSkillLevelPk = skillLevelRec.getGInspSkillLevelPk();
                 if(request.isIsReactivating()){
@@ -253,9 +254,9 @@ public class TrainingManagementService {
             }
         }
         else if(request.isIsCreating()){
-            skillLevelRec = inspSkillLevelDAO.checkSkillLevel(requestData.getSkillLevel(), businessUnitList);
-            if(!isNull(skillLevelRec)){
-                if(skillLevelRec.getRStatus().equals("A")){
+            List<GInspSkillLevel> skillLevelList = inspSkillLevelDAO.getInspSkillLevelList(requestData.getSkillLevel(), "", "", "", "", "","", businessUnitList);
+            if(!skillLevelList.isEmpty()){
+                if(skillLevelList.get(0).getRStatus().equals("A")){
                     request.setMessage("ACTIVE_SKILL_LEVEL_EXIST");
                     request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return request;
@@ -1486,16 +1487,17 @@ public class TrainingManagementService {
 
     public TmCourseTemplateSaveUpdateResponseDTO saveUpdateTmCourseTemplate(TmCourseTemplateSaveUpdateRequestDTO request) throws Exception {
         TmCourseTemplateSaveUpdateResponseDTO response = new TmCourseTemplateSaveUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         if(isNullorEmpty(request.getTmCourseTemplate().getCourseId())){
             response.setMessage("ENTER_VALID_COURSE_ID");
             return response;
         }
-        TmCourseTemplates tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(request.getTmCourseTemplate().getCourseId(), businessUnits);
-        if(tmCourseTemplate != null && !(request.getTmCourseTemplate().getTmCourseTemplatesPk() > 0)){
+        List<TmCourseTemplates> tmCourseTemplates = trainingManagementDAO.getTmCourseTemplateList(request.getTmCourseTemplate().getCourseId(), businessUnits);
+        if(!tmCourseTemplates.isEmpty() && !(request.getTmCourseTemplate().getTmCourseTemplatesPk() > 0)){
             response.setMessage("DUPLICATE_COURSE_ID");
             return response;
         }
+        TmCourseTemplates tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(request.getTmCourseTemplate().getCourseId(), Arrays.asList(request.getBusinessUnit()));
 
         boolean rstatusChanged = false;
 
@@ -1507,10 +1509,10 @@ public class TrainingManagementService {
         tmCourseTemplate.setBusinessUnit(request.getBusinessUnit());
         tmCourseTemplate.setWhoModified(userInfo.getLoginId());
         tmCourseTemplate.setDateModified(dateUtils.getCurrentUTCDate());
-        
-        GInspSkillLevel skillLevel = trainingManagementDAO.getSkillLevel(tmCourseTemplate.getSkillLevel());
 
-        if(skillLevel == null) {
+        List<GInspSkillLevel> skillLevelList = inspSkillLevelDAO.getInspSkillLevelList(tmCourseTemplate.getSkillLevel(), "", "", "", "", "","", businessUnits);
+
+        if(skillLevelList.isEmpty()) {
             throw new Exception("THE_SKILL_LEVEL_ENTERED_IS_NOT_VALID");
         }
         if(!rstatusChanged) { // when deleting a record, not checking validation
@@ -1529,7 +1531,11 @@ public class TrainingManagementService {
         trainingManagementDAO.saveUpdateTmCourseTemplate(tmCourseTemplate);
         tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(tmCourseTemplate.getCourseId(), businessUnits);
         response.setTmCourseTemplate(new TmCourseTemplateDTO(tmCourseTemplate));
-        response.getTmCourseTemplate().setSkillLevelDesc(skillLevel.getSkillDesc());
+        if (!isNullorEmpty(request.getTmCourseTemplate().getSkillLevelDesc())) {
+            response.getTmCourseTemplate().setSkillLevelDesc(request.getTmCourseTemplate().getSkillLevelDesc());
+        } else if (skillLevelList.size() == 1) {
+            response.getTmCourseTemplate().setSkillLevelDesc(skillLevelList.get(0).getSkillDesc());
+        }
 
         return response;
     }
