@@ -298,17 +298,24 @@
 	<pageFooter>
 		<band height="58">
 			<textField>
-				<reportElement x="647" y="33" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
-				<textElement textAlignment="Right"/>
+				<reportElement x="632" y="33" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<textElement textAlignment="Right">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="704" y="33" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
-				<textElement textAlignment="Left"/>
+				<reportElement x="689" y="33" width="63" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<textElement textAlignment="Left">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="0" y="33" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<reportElement x="0" y="33" width="180" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<line>
