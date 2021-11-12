@@ -1,4 +1,4 @@
-// LINT_TAG 91941624F9BA982C71925200FDC2E1D05D3AFF5E52C4E5EC8AFE3FE463083FB3
+// LINT_TAG D461349FBF977736101F2040D4900268C64B1055DC2E97B1F9D78146F45FE032
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -40,6 +40,9 @@ public class ManufacturingPlanDTO {
     private long latestPlanRevision;
     private String mrpRouteRev;
     private Long cmRecordPk;
+    private Long shopFloorHeaderMtsn;
+    private long shopFloorHeaderAttachGrp;
+    private String shopFloorHeaderEnable;
     
     //G_ITEM_MASTER
     private String partDesc;
@@ -117,7 +120,11 @@ public class ManufacturingPlanDTO {
         this.cmDateCreated = (Date)element[i++];
         this.cmStatus = (String) element[i++];
         this.cmDateClosed = (Date)element[i++];
-
+        this.shopFloorHeaderMtsn = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
+        i++;
+        this.shopFloorHeaderAttachGrp = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
+        i++;
+        this.shopFloorHeaderEnable = (String) element[i];
     }
 
     public void setgManufacturingPlanPk(long gManufacturingPlanPk) {
@@ -398,5 +405,29 @@ public class ManufacturingPlanDTO {
 
     public void setCmDateClosed(Date cmDateClosed) {
         this.cmDateClosed = cmDateClosed;
+    }
+
+    public Long getShopFloorHeaderMtsn() {
+        return shopFloorHeaderMtsn;
+    }
+
+    public void setShopFloorHeaderMtsn(Long shopFloorHeaderMtsn) {
+        this.shopFloorHeaderMtsn = shopFloorHeaderMtsn;
+    }
+
+    public long getShopFloorHeaderAttachGrp() {
+        return shopFloorHeaderAttachGrp;
+    }
+
+    public void setShopFloorHeaderAttachGrp(long shopFloorHeaderAttachGrp) {
+        this.shopFloorHeaderAttachGrp = shopFloorHeaderAttachGrp;
+    }
+
+    public String getShopFloorHeaderEnable() {
+        return shopFloorHeaderEnable;
+    }
+
+    public void setShopFloorHeaderEnable(String shopFloorHeaderEnable) {
+        this.shopFloorHeaderEnable = shopFloorHeaderEnable;
     }
 }
