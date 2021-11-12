@@ -1,4 +1,4 @@
-// LINT_TAG FCBFCE9E651BC7D4B1062D286BBAD29A17640B8E0EFDC4096BE55F9C33816B81
+// LINT_TAG 2DE1D156B69417F0F09D3772DAA839A0503647DACF158236C18026C5C5DC2DA8
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -559,9 +559,12 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     doFocus() {
-        if (this.focusId) {
-            $('#' + this.focusId).focus();
-            this.focusId = "";
+        let focusId = this.focusId;
+        this.focusId = "";
+        if (focusId) {
+            this.timeout(() => {
+                $('#' + focusId).focus();
+            }, 0);
         }
     }
 

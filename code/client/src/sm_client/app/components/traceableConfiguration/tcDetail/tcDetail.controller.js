@@ -1,4 +1,4 @@
-// LINT_TAG B425A1264F8E8116D014B5EED8696A13D63679003973E65C2C988ED1ABB05A61
+// LINT_TAG 9B60FBF0BDA66A875B65850177ADDF8A886875BFC24A4B4FBEF60D3A08F4D078
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3731,15 +3731,7 @@ class TcDetailController extends TraceableConfigurationController {
         };
         if (params.operation && !this.skipValidation) {
             this.dataService.getOperation(params).then(result => result.data).then(data => {
-                if (data && data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
-                        if (newTcRecord) {
-                            $('#newTcRecord_ulOperation').focus();
-                        } else {
-                            $('#modifyTcRecord_ulOperation').focus();
-                        }
-                    });
-                } else if (data && data.appliesToTc != 'T') {
+                if (data && data.operationCode && data.appliesToTc != 'T') {    
                     this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_TC'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
                         if (newTcRecord) {
                             $('#newTcRecord_ulOperation').focus();

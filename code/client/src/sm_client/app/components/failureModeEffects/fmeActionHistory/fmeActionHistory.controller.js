@@ -1,4 +1,4 @@
-// LINT_TAG 8575AD737804764AB1EC77BF9277EDA141ECC06C46E868BBE9FB25DCAD9B9E23
+// LINT_TAG 431B07FA9BC18EC0B800F6ACC49EAF265CB59615B8B1DB968E29C7508842511
 'use strict';
 
 import $log from 'hlog';
@@ -36,6 +36,8 @@ class FmeActionHistoryController extends FailureModeEffectsController {
         this.scope.$on(this.BROADCAST_MESSAGES.FME_RECORD_CHANGED, () => {
             self.activate();
         });
+
+        this.domain.currentTab = this.name;
     }
 
     activate() {
