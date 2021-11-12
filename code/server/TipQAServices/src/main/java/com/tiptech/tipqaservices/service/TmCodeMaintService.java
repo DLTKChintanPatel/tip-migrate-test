@@ -95,7 +95,7 @@ public class TmCodeMaintService {
             request.getPersonnelClassRecord().setRevisedBy(userInfo.getLoginId());
             request.getPersonnelClassRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             tmCodeMaintDAO.saveOrUpdate(request.getPersonnelClassRecord());
-            response.setPersonnelClassRecord(tmCodeMaintDAO.getPersonnelClass(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits));
+            response.setPersonnelClassRecord(tmCodeMaintDAO.getDuplicatePersonnelClassList(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits).get(0));
         }
 
         return response;

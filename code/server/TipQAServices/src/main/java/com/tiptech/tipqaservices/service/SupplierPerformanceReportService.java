@@ -1,4 +1,4 @@
-// LINT_TAG A4542000AE2DF024D542A44E3F9F45BBE30E05748A600412324656C62C746EF8
+// LINT_TAG 45F133806676610C453C3D28B15EC7B34B4B1B8F6442E8E671F465955A0ACEA7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -689,11 +689,11 @@ public class SupplierPerformanceReportService {
 
     public SaveOrUpdateSrLetterDistributionResponseDTO saveOrUpdateSrLetterDistribution(SaveOrUpdateSrLetterDistributionRequestDTO request) {
         SaveOrUpdateSrLetterDistributionResponseDTO response = new SaveOrUpdateSrLetterDistributionResponseDTO();
-        String businessUnit = request.getSrLetterDistributionRecord().getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getSrLetterDistributionRecord().getBusinessUnit());
         String distribuitonName = request.getSrLetterDistributionRecord().getDistributionName();
-        SrLetterDistribution srLetterDistribution = supplierPerformanceReportDAO.getSrLetterDistributionByDistributionName(distribuitonName, businessUnit);
-        if(srLetterDistribution != null && request.isIsNew()) {
-            if("I".equals(request.getSrLetterDistributionRecord().getrStatus())) {
+        List<SrLetterDistribution> srLetterDistributionList = supplierPerformanceReportDAO.getSrLetterDistributionByDistributionName(distribuitonName, businessUnitList);
+        if(!srLetterDistributionList.isEmpty() && request.isIsNew()) {
+            if("I".equals(srLetterDistributionList.get(0).getrStatus())) {
                 response.setMessage("DEACTIVE_DISTRIBUTION_LETTER_EXIST");
             } else {
                 response.setMessage("DUPLICATE_DISTRIBUTION_LETTER_EXISTS");
@@ -701,7 +701,7 @@ public class SupplierPerformanceReportService {
         } else {
             request.getSrLetterDistributionRecord().setRevisedBy(userInfo.getLoginId());
             request.getSrLetterDistributionRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-            srLetterDistribution = supplierPerformanceReportDAO.saveOrUpdateSrLetterDistributionRecord(request.getSrLetterDistributionRecord(), request.isIsNew());
+            SrLetterDistribution srLetterDistribution = supplierPerformanceReportDAO.saveOrUpdateSrLetterDistributionRecord(request.getSrLetterDistributionRecord(), request.isIsNew());
             response.setSrLetterDistributionRecord(srLetterDistribution);
         }
         return response;

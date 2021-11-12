@@ -1,4 +1,4 @@
-// LINT_TAG C1A2756D503549F2959F9EE6E5AF1C75F1A4AE159274C3039FDF4EA85C8CC4E4
+// LINT_TAG 9D2A2A8EC30AB76D3BFDA8C3EE78CC7FDBDB8E0A5EA6542DE1CBEC718FB7520
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2720,11 +2720,11 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         String businessUnit = userInfo.getBusinessUnit();
         if((!("I").equals(rStatus)) && !request.getReactivate() && acPersonnelTitlePk == 0) {
-            AcPersonnelTitle personalTitleRecordFromDb = accessControlDAO.getPersonnelTitleRecord(businessUnits, personnelTitle);
-            if(!isNull(personalTitleRecordFromDb)) {
-                if(personalTitleRecordFromDb.getRStatus().equals("A")) {
+            List<AcPersonnelTitle> personalTitleRecordListFromDb = accessControlDAO.getPersonnelTitleRecord(businessUnits, personnelTitle);
+            if(!personalTitleRecordListFromDb.isEmpty()) {
+                if(personalTitleRecordListFromDb.get(0).getRStatus().equals("A")) {
                     response.setMessage("ACTIVE_RECORD_EXIST");
-                } else if(personalTitleRecordFromDb.getRStatus().equals("I")) {
+                } else if(personalTitleRecordListFromDb.get(0).getRStatus().equals("I")) {
                     response.setMessage("INACTIVE_RECORD_EXIST");
                 }
                 return response;
