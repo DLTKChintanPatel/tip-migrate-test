@@ -1,4 +1,4 @@
-// LINT_TAG CE2B1ADC8830FA8A9099421AB8B2E35A0BF89082EE7A0FFC3770856538224A50
+// LINT_TAG F6B0DE9A9E930B71C027842ED9E65748D06BC1AC53B8EA62C23F6C8BB03B5805
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2355,7 +2355,7 @@ public class BusinessUnitHelperDAO {
                 agentOptions = "{\"TQAToInforOptions.Data\":{\"HostProfileName\":\"\",\"CompanyID\":\"\",\"DbLinkName\":\"\",\"SubsitutePartNumber\":\"\",\"ActivateWorkOrderSNAssign\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
             case "deltektoqa":
-                agentOptions = "{\"TDeltekToQAOptions.Data\":{\"AllowOrgIdFilteringWorkCenter\":true,\"StartDate\":\"\",\"RevisionControl\":false,\"UnitOfMeasureControl\":false,\"SiteCodeUFR\":\"\",\"SubstitutePartNumber\":\"\",\"POLineTypes\":\"\",\"ActivateWorkOrderSNAssign\":true,\"ActivateWOCustomer\":true,\"ActivateWORouting\":true,\"ActivateWOBOM\":true,\"ActivateWorkOrderPickList\":false,\"Organizations\":[],\"NLCharsForOrgFilter\":0,\"Warehouses\":[],\"ActivateLoginCP\":false,\"ActivateCPADMIN\":false,\"ActivateSecurityGroup\":false,\"LoginIDLength\":0,\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                agentOptions = "{\"TDeltekToQAOptions.Data\":{\"AllowOrgIdFilteringWorkCenter\":true,\"StartDate\":\"\",\"RevisionControl\":false,\"UnitOfMeasureControl\":false,\"SiteCodeUFR\":\"\",\"SubstitutePartNumber\":\"\",\"POLineTypes\":\"\",\"ActivateWorkOrderSNAssign\":false,\"ActivateWOCustomer\":false,\"ActivateWORouting\":false,\"ActivateWOBOM\":false,\"ActivateWorkOrderPickList\":false,\"Organizations\":[],\"NLCharsForOrgFilter\":0,\"Warehouses\":[],\"ActivateLoginCP\":false,\"ActivateCPADMIN\":false,\"ActivateSecurityGroup\":false,\"LoginIDLength\":0,\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
             case "qatodeltek":
                 agentOptions = "{\"TQAToDeltekOptions.Data\":{\"WebServiceURL\":\"\",\"WSTokenUsername\":\"\",\"WSTokenPassword\":\"\",\"DeltekSystem\":\"\",\"OrderPmtDispCode\":\"\",\"DefaultPIDForAutoRI\":\"\",\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
