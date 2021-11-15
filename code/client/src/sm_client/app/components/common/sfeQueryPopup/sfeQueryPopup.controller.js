@@ -1,4 +1,4 @@
-// LINT_TAG 6879E018E4624296EE4C692020064BEBEC3BC2DB6325CFBC002B10E1854E520C
+// LINT_TAG D95022432D2C3986EECDAFEA31119DF60D96C17D6E74B6FFB5CACCA879AEEBE2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -1290,18 +1290,11 @@ class SFEQueryPopupController extends ComponentController {
 
     nameChanged() {
         let name = this.currentQuery.name;
-        this.currentQuery = this.getSavedQueryByName(name);
-        if (!this.currentQuery) {
-            this.currentQuery = {
-                "name":              name,
-                "isDefault":         "F",
-                "queryType":         "SFE_WO",
-                "savePublic":        "F",
-                "securityGroups":    [],
-                "loginIds":          [],
-                "supervisedLoginId": "F",
-                "ownerId":           this.userData.loginId
-            };
+        let existing = this.getSavedQueryByName(name);
+        if (!existing) {
+            this.currentQuery.isDefault = false;
+        } else {
+            this.currentQuery = existing;
         }
 
         this.prepareSecGrpAcIdsSelection();

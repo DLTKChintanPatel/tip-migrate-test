@@ -86,7 +86,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.lang.SAVE_QUERY_MODAL_TITLE}}</h5>
             </div>
-            <div class="modal-body">
+            <div class="modal-body" style="height: 380px;">
                 <div class="col-sm-12">
                     <div class="margin-btn-rows">
                         <div class="col-sm-10">
@@ -114,7 +114,7 @@
                                 <label>{{vm.lang.SECURITY_GROUPS}}</label>
                                 <div ng-dropdown-multiselect="" selected-model="vm.selectedSecurityGroups" 
                                 options="vm.allowedSecurityGroups" extra-settings="vm.dropdownSettings" style="width:500px;" 
-                                ng-if="!vm.isSingleSecGrp" ng-disabled="vm.saveQueryReadOnly || vm.currentQuery.savePublic != 'T'"></div>
+                                ng-if="!vm.isSingleSecGrp" disabled="vm.saveQueryReadOnly || vm.currentQuery.savePublic != 'T'"></div>
                                 <div ng-if="vm.isSingleSecGrp">
                                     <input type="checkbox" ng-checked="vm.currentQuery.savePublic == 'T'" disabled/>
                                     <label>{{vm.selectedSecurityGroups[0].label}}</label>
@@ -133,7 +133,7 @@
                             </div>
                             <div class="margin-btn-rows">
                                 <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>
-                                <select ng-model="vm.selectedLoginIds" style="height:inherit" multiple class="form-control">
+                                <select ng-model="vm.selectedLoginIds" style="height:130px" multiple class="form-control">
                                     <option ng-repeat="x in vm.loginIdOptions" value="{{x.loginid}}">
                                         {{x.loginid}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{x.firstName}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{x.lastName}}
                                     </option>
@@ -141,11 +141,11 @@
                             </div>
                         </div>
                     </div>
+                    <div class="margin-btn-rows pull-right" style="margin-top: 10px;">
+                        <button type="button" class="btn-sm" data-dismiss="modal">{{vm.lang.CANCEL}}</button>
+                        <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveQuery();" ng-disabled="vm.saveQueryReadOnly || !vm.currentQuery.name">{{ vm.lang.SAVE}}</button>
+                    </div>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.lang.CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveQuery();" ng-disabled="vm.saveQueryReadOnly || !vm.currentQuery.name">{{ vm.lang.SAVE}}</button>
             </div>
         </div>
     </div>
