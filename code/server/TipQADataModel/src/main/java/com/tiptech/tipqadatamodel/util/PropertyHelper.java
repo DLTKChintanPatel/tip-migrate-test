@@ -1,4 +1,4 @@
-// LINT_TAG A45AE65FE453FF9D5A72FFF9F0E6CAC555E824DAFF0C98C66A0E4B2CDE2533C0
+// LINT_TAG 350F62A47256AB42000A92742188475361180AE5FBB5312E7F21B8FF119E9972
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.BeanWrapper;
 import org.springframework.beans.BeanWrapperImpl;
@@ -122,6 +123,7 @@ public final class PropertyHelper {
         Object consolidated = aClassType.getDeclaredConstructor().newInstance();
 
         BeanWrapper newPwAdmin = new BeanWrapperImpl(consolidated);
+        List restrictiveFields = getPwAdminRestrictiveFields(aClassType);
         //java.beans.PropertyDescriptor[] newPds = newPwAdmin.getPropertyDescriptors();
         
         for (T pwAdmin: pwAdmins) {
@@ -157,7 +159,11 @@ public final class PropertyHelper {
                             newPwAdmin.setPropertyValue(pd.getName(), srcValue);
                         }
                     } else {
-                        if ("T".equals(srcValue) && (!"T".equals(consolidatedValue))) {
+                        if(!restrictiveFields.isEmpty() && restrictiveFields.indexOf(pd.getName()) > -1) {
+                            if("F".equals(srcValue) && (!"F".equals(consolidatedValue))) {
+                                newPwAdmin.setPropertyValue(pd.getName(), srcValue);
+                            }
+                        } else if ("T".equals(srcValue) && (!"T".equals(consolidatedValue))) {
                             newPwAdmin.setPropertyValue(pd.getName(), srcValue);
                         }
                         
@@ -250,6 +256,16 @@ public final class PropertyHelper {
         Number objToNumberValue = ((Number)source);
         BigDecimal numberToBigDecimalValue = ((objToNumberValue == null) ? null : new BigDecimal( objToNumberValue.toString() ));
         return numberToBigDecimalValue;
+    }
+
+    public static <T> List getPwAdminRestrictiveFields(Class<T> aClassType) {
+        List restrictiveFields = new ArrayList();
+
+        if (AmPwadmin.class == aClassType) {
+            restrictiveFields.add("alwAssignedToEditOnly");
+        }
+
+        return restrictiveFields;
     }
     
 }
