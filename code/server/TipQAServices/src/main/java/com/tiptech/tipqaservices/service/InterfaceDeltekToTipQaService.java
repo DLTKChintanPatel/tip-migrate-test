@@ -698,7 +698,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo, logs);
 
                         processSubAgentWoAsLotCode(snSetup, stgWorkOrder, interfaceAgentLogDTO);
-                        processSubAgentWoSNAssign(snSetup, stgWorkOrder, orgIds, interfaceAgentLogDTO);
+
+                        // WO SN Assign
+                        if (agentOptions != null && agentOptions.activateWorkOrderSNAssign != null && agentOptions.activateWorkOrderSNAssign && isNull(subAgentWorkOrder)) {
+                            processSubAgentWoSNAssign(snSetup, stgWorkOrder, orgIds, interfaceAgentLogDTO);
+                        }
 
                         if (!isNull(hostRecordDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
                             currentDate = hostRecordDate;
@@ -717,17 +721,17 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 }
 
                 // process Operations SubAgent
-                if(isNull(subAgentWorkOrder)) {
+                if (agentOptions.activateWORouting != null && agentOptions.activateWORouting && isNull(subAgentWorkOrder)) {
                     processSubAgentOperations(interfaceAgentLogDTO);
                 }
 
                 // WO Routing // this is WOOperation Subagent
-                if(isNull(subAgentWorkOrder)) {
+                if (agentOptions.activateWORouting != null && agentOptions.activateWORouting && isNull(subAgentWorkOrder)) {
                     processSubAgentWoRouting(interfaceAgentLogDTO);
                 }
 
                 /*Work Order BOM*/
-                if(isNull(subAgentWorkOrder)) {
+                if (agentOptions.activateWOBOM != null && agentOptions.activateWOBOM && isNull(subAgentWorkOrder)) {
                     processAgentWorkOrderBom(interfaceAgentLogDTO);
                 }
             }

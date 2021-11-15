@@ -11355,6 +11355,7 @@ INTERVAL_WARNING_TEMPLATE = Interval Warning Template
 RISK_RECORD_CANNOT_BE_PROCESSED_WITH_NO_TASK_PLAN_ITEMS_IDENTIFIED = Risk Record cannot be processed with no Task Plan Items Identified
 CHARACTERISTIC_VIEWER=Characteristic Viewer
 DIMENSION_X_OF_Y=Dimension %1% of %2%
+RSK_TYPE_CODE=RSK Type Code
 ASSET_NUMBER_TO_STOCK_ROOM_LOCATION_RELATION = Use Asset Number to Stock Room Location Relation
 PLEASE_ENABLE_ASSET_TO_STOCK_ROOM_LOCATION_BEFORE_CONTINUING = Please Enable Asset to Stock Room Location Before Continuing
 PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION = Please Enter a Valid Stock Room Location
