@@ -24,7 +24,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	UPDATE G_AGENT_OPTIONS  SET AGENT_OPTIONS = REPLACE(AGENT_OPTIONS,',"ActivateWorkOrderPickList":',',"ActivateWOCustomer":true,"ActivateWORouting":true,"ActivateWOBOM":true,"ActivateWorkOrderPickList":') 
+	UPDATE G_AGENT_OPTIONS  SET AGENT_OPTIONS = REPLACE(AGENT_OPTIONS,',"ActivateWorkOrderPickList":',',"ActivateWorkOrderSNAssign":true,"ActivateWOCustomer":true,"ActivateWORouting":true,"ActivateWOBOM":true,"ActivateWorkOrderPickList":') 
 	where AGENT_OPTIONS_PK in(SELECT INTERFACE_OPTIONS_PK FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = 'DELTEK' AND INTERFACE_TYPE = 'DELTEKTOQA' AND AGENT_TYPE = 'WorkOrder' AND INTERFACE_OPTIONS NOT LIKE '%ActivateWOCustomer%');
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
