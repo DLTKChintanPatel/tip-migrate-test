@@ -166,7 +166,7 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
         gridConfig.onEditingStart = e => {
             if (this.currentSelectedRecord.tipDefault === 'T') {
                 e.cancel = true;
-            } else if (this.currentSelectedRecord != e.data && this.domain.relationDataEdited) {
+            } else if ((JSON.stringify(this.currentSelectedRecord) !== JSON.stringify( e.data)) && this.domain.relationDataEdited) {
                 e.cancel = true;
             } else {
                 this.currentSelectedRecord = e.data;
@@ -206,6 +206,7 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
     createNew() {
         const newRecord = {
             "codeLetter":       '',
+            "lotSize":          0,
             "rStatus":          'A',
             "businessUnit":     this.userData.businessUnit,
             "tipDefault":       'F',
@@ -213,11 +214,15 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
             "gSampleLettersPk": 0
         };
         this.domain.inspectionLevelLotQtyRelGridData.push(newRecord);
+        this.originalGridData = angular.copy( this.domain.inspectionLevelLotQtyRelGridData);
         this.currentSelectedRecord = newRecord;
+
         this.domain.newRecord = true;
         this.domain.relationDataEdited = true;
         this.refreshMapSource();
+       // getGridInstance(this.inspectionLevelLotQtyRelListGridContainer).refresh();
         this.changeSelectedRow();
+
     }
 
     isSameSampleLetters(oldSampleRecord, newSampleRecord) {
@@ -325,8 +330,9 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
     }
 
     rowCancelChanges() {
-        this.domain.inspectionLevelLotQtyRelGridData = angular.copy(this.originalGridData);
+        //this.domain.inspectionLevelLotQtyRelGridData = angular.copy(this.originalGridData);
         this.domain.relationDataEdited = false;
+        this.loadLotQtyRelList();
     }
 
     setLotQtyRelRecord(record) {

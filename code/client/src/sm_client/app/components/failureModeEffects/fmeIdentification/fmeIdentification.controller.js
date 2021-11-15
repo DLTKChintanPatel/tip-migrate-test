@@ -1,4 +1,4 @@
-// LINT_TAG 833F6C11CCFC78B87D386D6E0055C455D51564F3317E851021D0DE684112F8E7
+// LINT_TAG DE7D1CF5F502F528E9BA6C2E84146219BA823FECE50EEAA825EF3D0B3B1B5BF6
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -226,7 +226,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
     }
 
     setValidationTypeBasedOnPoNumber (self) {
-        self.lookUpUIElementById['rskLn'].validationType = self.lookUpUIElementById['rskPo'].validationType;
+        self.lookUpUIElementById['fmeLn'].validationType = self.lookUpUIElementById['fmePo'].validationType;
     }
 
     setIsRequiredBasedOnPoNumber(self) {
