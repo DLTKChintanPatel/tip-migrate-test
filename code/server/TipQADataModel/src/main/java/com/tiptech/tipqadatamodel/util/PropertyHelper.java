@@ -1,4 +1,4 @@
-// LINT_TAG 3389C8AE7D5FF3D200780197F2BF593987FDC9F6642BBABD996EBC9CC9F79135
+// LINT_TAG A45AE65FE453FF9D5A72FFF9F0E6CAC555E824DAFF0C98C66A0E4B2CDE2533C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,7 +119,7 @@ public final class PropertyHelper {
             return null;
         }
         
-        Object consolidated = aClassType.newInstance();
+        Object consolidated = aClassType.getDeclaredConstructor().newInstance();
 
         BeanWrapper newPwAdmin = new BeanWrapperImpl(consolidated);
         //java.beans.PropertyDescriptor[] newPds = newPwAdmin.getPropertyDescriptors();
