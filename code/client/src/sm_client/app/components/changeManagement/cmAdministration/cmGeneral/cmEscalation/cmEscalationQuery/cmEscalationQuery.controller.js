@@ -1,4 +1,4 @@
-// LINT_TAG 68AE646B7E7CED30FC4B5F4651A52957D7FAA3D58764D1B7B1EC0C05444891CE
+// LINT_TAG D6F0F846B7C692D5269FB97A9799E99CDDD3DE0E585CED6477AD2D09823D16D7
 'use strict';
 import $log from 'hlog';
 import cmEscalationController from '../cmEscalation.controller';
@@ -46,7 +46,11 @@ class cmEscalationQueryController extends cmEscalationController {
                 } else {
                     this.cmTypeList = data.cmTypeList ? data.cmTypeList : [];
                     this.cmTypeList.forEach(cmType => {
-                        cmType.fullDesc = cmType.type + TYPE_DESCRIPTION_SEPARATOR + cmType.typeDesc;
+                        if (!this.isNullOrEmptyZeroAsNotNull(cmType.typeDesc)) {
+                            cmType.fullDesc = cmType.type + TYPE_DESCRIPTION_SEPARATOR + cmType.typeDesc;
+                        } else {
+                            cmType.fullDesc = cmType.type;
+                        }
                     });
                 }
             });
