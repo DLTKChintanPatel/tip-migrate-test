@@ -1,9 +1,10 @@
-// LINT_TAG FD41383D333B7C7E465C2717AAC8C33A5FE3E2BD216752CFE5438AFDA26137A1
+// LINT_TAG 6879E018E4624296EE4C692020064BEBEC3BC2DB6325CFBC002B10E1854E520C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+import lodash from 'lodash';
 
 import ComponentController from '../../components.controller';
 
@@ -82,15 +83,15 @@ class SFEQueryPopupController extends ComponentController {
             this.currentQueryId = null;
             this.selectQueryId = null;
             if ( qType === "SFE_WO" ) {
-                this.currentQuery = angular.copy(this.defaultQueryWO);
+                this.currentQuery = lodash.cloneDeep(this.defaultQueryWO);
                 this.currentQueryId = this.defaultQueryWOId;
                 this.haveSupervisedDefault = this.defaultQueryWO && this.defaultQueryWO.supervisedLoginId == "T";
             } else {
                 if ( this.machineQuery ) {
-                    this.currentQuery = angular.copy(this.machineQuery);
+                    this.currentQuery = lodash.cloneDeep(this.machineQuery);
                     this.currentQueryId = this.machineQueryId;
                 } else {
-                    this.currentQuery = angular.copy(this.defaultQueryTI);
+                    this.currentQuery = lodash.cloneDeep(this.defaultQueryTI);
                     this.currentQueryId = this.defaultQueryTIId;
                     this.haveSupervisedDefault = this.defaultQueryTI && this.defaultQueryTI.supervisedLoginId == "T";
                 }
@@ -299,7 +300,7 @@ class SFEQueryPopupController extends ComponentController {
                         self.defaultQueryWO = defQuery;
                         self.defaultQueryWOId = defQuery.id;
                         if (self.queryType === "SFE_WO") {
-                            self.currentQuery = angular.copy(self.defaultQueryWO);
+                            self.currentQuery = lodash.cloneDeep(self.defaultQueryWO);
                             self.currentQueryId = defQuery.id;
                             self.selectQueryId = defQuery.id;
                             self.defaultQueryId = self.defaultQueryWOId;
@@ -338,7 +339,7 @@ class SFEQueryPopupController extends ComponentController {
                         }
                     }
                     if (haveMachine && self.queryType === "SFE_TI") {
-                        self.currentQuery = angular.copy(self.machineQuery);
+                        self.currentQuery = lodash.cloneDeep(self.machineQuery);
                         self.currentQueryId = self.machineQueryId;
                         self.selectQueryId = self.machineQueryId;
                     }
@@ -353,7 +354,7 @@ class SFEQueryPopupController extends ComponentController {
                         self.defaultQueryTI = defQuery;
                         self.defaultQueryTIId = defQuery.id;
                         if (self.queryType === "SFE_TI") {
-                            self.currentQuery = angular.copy(self.defaultQueryTI);
+                            self.currentQuery = lodash.cloneDeep(self.defaultQueryTI);
                             self.currentQueryId = defQuery.id;
                             self.selectQueryId = defQuery.id;
                             self.defaultQueryId = self.defaultQueryTIId;
@@ -522,7 +523,7 @@ class SFEQueryPopupController extends ComponentController {
         let savedQ = this.savedQueries.find(function (q) {
             return q.name === name;
         });
-        return angular.copy(savedQ);
+        return lodash.cloneDeep(savedQ);
     }
 
     getSavedQueryById(eid) {
@@ -535,9 +536,9 @@ class SFEQueryPopupController extends ComponentController {
         });
 
         if (woQ) {
-            return angular.copy(woQ);
+            return lodash.cloneDeep(woQ);
         } else {
-            return angular.copy(tiQ);
+            return lodash.cloneDeep(tiQ);
         }
     }
 
@@ -1175,7 +1176,7 @@ class SFEQueryPopupController extends ComponentController {
             this.currentQueryId = null;
             if (this.queryType === 'SFE_WO' && this.defaultQueryWO) {
                 // WO
-                this.currentQuery = angular.copy(this.defaultQueryWO);
+                this.currentQuery = lodash.cloneDeep(this.defaultQueryWO);
                 this.currentQueryId = this.currentQuery.id;
                 this.selectQueryId = this.currentQuery.id;
                 this.runQuery(this.currentQuery);
@@ -1183,9 +1184,9 @@ class SFEQueryPopupController extends ComponentController {
             }
             if (this.queryType === 'SFE_TI') {
                 if (this.machineQuery) {
-                    this.currentQuery = angular.copy(this.machineQuery);
+                    this.currentQuery = lodash.cloneDeep(this.machineQuery);
                 } else if (this.defaultQueryTI) {
-                    this.currentQuery = angular.copy(this.defaultQueryTI);
+                    this.currentQuery = lodash.cloneDeep(this.defaultQueryTI);
                 }
                 this.currentQueryId = this.currentQuery.id;
                 this.selectQueryId = this.currentQuery.id;
@@ -1215,7 +1216,7 @@ class SFEQueryPopupController extends ComponentController {
                 });
             }
         }
-        this.loginIdOptions = this.currentQuery.loginIds ? angular.copy(this.currentQuery.loginIds) : [];
+        this.loginIdOptions = this.currentQuery.loginIds ? lodash.cloneDeep(this.currentQuery.loginIds) : [];
     }
 
     findLoginId () {
@@ -1259,7 +1260,7 @@ class SFEQueryPopupController extends ComponentController {
         return this.saveQueryReadOnly || (this.haveSupervisedDefault && this.currentQueryId != this.defaultQueryId);
     }
 
-    clearSelectedGroups() {
+    savePublicChanged() {
         if (this.currentQuery.savePublic == "F") {
             if (this.allowedSecurityGroups.length > 1) {
                 this.selectedSecurityGroups = [];
@@ -1267,7 +1268,7 @@ class SFEQueryPopupController extends ComponentController {
         }
     }
 
-    clearLoginIds() {
+    supervisedLoginIdChanged() {
         if (this.currentQuery.supervisedLoginId == "F") {
             this.loginIdOptions = [];
         }

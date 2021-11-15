@@ -107,7 +107,7 @@
                             </div>
                             <div class="margin-btn-rows">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.saveQueryReadOnly || vm.currentQuery.supervisedLoginId == 'T'"
-                                    ng-model="vm.currentQuery.savePublic" ng-click="vm.clearSelectedGroups()"/>
+                                    ng-model="vm.currentQuery.savePublic" ng-click="vm.savePublicChanged()"/>
                                 <label> {{vm.lang.PUBLIC}} </label>
                             </div>
                             <div class="margin-btn-rows">
@@ -124,7 +124,7 @@
                         <div class="col-sm-8">
                             <div class="margin-btn-rows">
                                 <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.saveQueryReadOnly || vm.currentQuery.savePublic == 'T'"
-                                    ng-model="vm.currentQuery.supervisedLoginId" ng-click="vm.clearLoginIds()"/>
+                                    ng-model="vm.currentQuery.supervisedLoginId" ng-click="vm.supervisedLoginIdChanged()"/>
                                 <label> {{vm.lang.SUPERVISED_LOGIN_ID}} </label>
                                 <button type="button" class="btn-sm btn-primary" ng-click="vm.findLoginId()" 
                                     ng-disabled="vm.saveQueryReadOnly || vm.currentQuery.supervisedLoginId != 'T'">{{vm.lang.FIND_LOGIN_ID}}</button>
