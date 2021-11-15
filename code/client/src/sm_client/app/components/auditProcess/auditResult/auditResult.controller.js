@@ -1,4 +1,4 @@
-// LINT_TAG 58F4016FD6E2D8FC55BB330F3C65A23916CB7A1CAA1C3CBC07A282E5F2567C37
+// LINT_TAG D9BBFD7183D7EC7687F4A7A26D47D4D28D8A8750AAE0F236D26B13498D2E057C
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -952,16 +952,16 @@ class AuditResultController extends AuditProcessController {
                     let allDefaultElements = super.createAndLoadLookUpMap([ this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView ]);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
+                        this.replaceNumericToStringId(uiLayoutObj.criticalView);
+                        this.replaceNumericToStringId(uiLayoutObj.standardView);
+                        this.replaceNumericToStringId(uiLayoutObj.adminDrawerView);
                         if (uiLayoutObj.criticalView) {
-                            this.replaceNumericToStringId(uiLayoutObj.criticalView);
                             this.criteriaSectionElements = this.mergeUiLayout(uiLayoutObj.criticalView, this.criteriaSectionElements, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.standardView) {
-                            this.replaceNumericToStringId(uiLayoutObj.standardView);
                             this.resultSectionElements = this.mergeUiLayout(uiLayoutObj.standardView, this.resultSectionElements, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.adminDrawerView) {
-                            this.replaceNumericToStringId(uiLayoutObj.adminDrawerView);
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
                     }

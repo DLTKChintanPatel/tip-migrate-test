@@ -1,4 +1,4 @@
-// LINT_TAG FBD075EC0D7BC198EE84648B7D06764C975C07DFCEF4A282E875E6DAE64DE164
+// LINT_TAG AA00674093E9D6B950D0E1F76ADF5B0A153D5B1A5261AC2C6B7219EF2DA1FAB4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -374,18 +374,18 @@ class AuditIdentificationController extends AuditProcessController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
+                        this.replaceNumericToStringId(uiLayoutObj.criticalView);
+                        this.replaceNumericToStringId(uiLayoutObj.standardView);
+                        this.replaceNumericToStringId(uiLayoutObj.adminDrawerView);
                         let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.standardView, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView) {
-                            this.replaceNumericToStringId(uiLayoutObj.criticalView);
                             this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.standardView) {
-                            this.replaceNumericToStringId(uiLayoutObj.standardView);
                             this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.adminDrawerView) {
-                            this.replaceNumericToStringId(uiLayoutObj.adminDrawerView);
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
                     }
