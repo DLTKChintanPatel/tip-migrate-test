@@ -1,4 +1,4 @@
-// LINT_TAG FB8339366E599B7E5064ACA6408CDEB57B64A0A0A57A0865C2B328623490142A
+// LINT_TAG FF03DDA53148577FA7118CB4180AB592791F58B7313FF1CF8827008B02D434B4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6909,8 +6909,8 @@ class DataService {
         return this.doPut("cm/deleteStockRoom", params);
     }
 
-    listStockRoomLocation(params) {
-        return this.doPut("cm/getStockRoomLocation", params);
+    listStockRoomLocation(params, hideLoadPanel) {
+        return this.doPut("cm/getStockRoomLocation", params, hideLoadPanel);
     }
     saveUpdateStockRoomLocation(params) {
         return this.doPut("cm/saveOrUpdateStockRoomLocation", params);

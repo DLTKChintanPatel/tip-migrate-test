@@ -1,4 +1,4 @@
-// LINT_TAG 1ECABD6017859FFFCF57EC1206EEAEE71EC9CA7DFB6912D8A1A4E1BCFD3A7FBC
+// LINT_TAG 80AAA6D731CEDE4FBF481C4D1785B97CA1FDF6A132F435E3DC93AF8D70EF90B5
 'use strict';
 import $log from 'hlog';
 import ImSetupController from '../imSetup.controller';
@@ -13,6 +13,11 @@ class ActivationController extends ImSetupController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.imSetupService = imSetupService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.loadData();
+    }
+
+    loadData() {
+        this.getGtLocationsList();
     }
 }
 

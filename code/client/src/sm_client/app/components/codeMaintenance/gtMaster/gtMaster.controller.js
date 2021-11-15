@@ -1,4 +1,4 @@
-// LINT_TAG D99B6155234711E0B5570EC9996EB1C4F05945F24FAC504FCD869262A6DBACE6
+// LINT_TAG A7E4C933D4C0F48A3FC1AD80027D3D62BF17C7D7643BCC4BFB59C1C342CABC1B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -785,6 +785,17 @@ class GTMasterController extends CodeMaintenanceController {
                 return;
             }
         }
+
+        if (this.domain.gtMaster && this.domain.gtMaster.location && this.domain.gtMaster.gtMasterExt.useAssetStockLocRel == "T") {
+            let location = this.domain.gtMaster.gtLocations.filter(row => row.location == this.domain.gtMaster.location);
+            if (!location || location.length == 0) {
+                this.warningMessage = (this.vari[0].LOCATION_RELATION_INVALID).replace("(%1)", this.domain.gtMaster.toolNum);
+                this.focusId = 'location';
+                angular.element('#warningMessGTMasterIdentification').modal('show');
+                return;
+            }
+        }
+
         if (this.domain.newRecord || this.domain.recordEdited || cleanup) {
             let gtMasterParams = {};
             gtMasterParams = angular.copy(this.domain.gtMaster);
@@ -1667,11 +1678,41 @@ class GTMasterController extends CodeMaintenanceController {
                     this.domain.gtLocations = data.data.gtLocationList;
                     this.domain.gtMaster.gtLocations = data.data.gtLocationList;
                     this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
+                    if (this.domain.gtMaster.gtMasterExt && this.domain.gtMaster.gtMasterExt.useAssetStockLocRel == "T") {
+                        this.filterStockRoomLocation();
+                    }
                 }
             });
         } else {
             this.domain.gtMaster.gtLocations = this.domain.gtLocations;
             this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
+            if (this.domain.gtMaster.gtMasterExt && this.domain.gtMaster.gtMasterExt.useAssetStockLocRel == "T") {
+                this.filterStockRoomLocation();
+            }
+        }
+    }
+
+    filterStockRoomLocation() {
+        if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
+            let params = {
+                "toolNum":      this.domain.gtMaster.toolNum,
+                "gtype":        this.userData.gtData.gtype,
+                "stockRoom":    this.userData.gtData.stockRoom,
+                "businessUnit": this.userData.businessUnit,
+            };
+            this.dataService.getAssetToStockRoomLocationRelList(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element( '#warningMessGTMasterIdentification' ).modal( 'show' );
+                    } else {
+                        let locations = data.assetToStockRoomLocationList.map(row => row.location);
+                        this.domain.gtMaster.gtLocations = this.domain.gtMaster.gtLocations.filter(row => {
+                            return locations.includes(row.location);
+                        });
+                    }
+                });
         }
     }
 }

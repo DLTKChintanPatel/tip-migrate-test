@@ -5,7 +5,7 @@
             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.useAssetStockLocRel" ng-click="vm.useAssetToStockLocRelCheckBoxClick()">
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(vm.relationDataEdited == true) || vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly " ng-click="vm.openStockRoomLocationFindForm(null, true)">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(vm.relationDataEdited == true) || vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly || vm.useAssetStockLocRel != 'T'" ng-click="vm.openStockRoomLocationFindForm(null, true)">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
             <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>

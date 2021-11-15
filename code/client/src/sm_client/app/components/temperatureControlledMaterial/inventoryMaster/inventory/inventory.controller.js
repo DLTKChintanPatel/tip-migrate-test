@@ -1,4 +1,4 @@
-// LINT_TAG 304526EF385687B2A58040DF4299BF6A3A84B74C7EC359FA26FED914E728FBC2
+// LINT_TAG 206F12DC7EA7DD8DEFCDD7F1A89DA8CCCC49A7CFE9CFCCBDFAF7997D8C843F2
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -34,6 +34,7 @@ class inventoryController extends InventoryMasterController {
         this.findFormLoaded = {};
         this.poNumChanged = false;
         this.receiverNumberList = null;
+        this.gtLocationList = [];
 
         this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
@@ -85,7 +86,7 @@ class inventoryController extends InventoryMasterController {
         $scope.$on('COMMENT_UPDATED', function(event) {
             self.memoText = self.domain.changeStatusComment;
         });
-
+        this.loadGtLocationList();
         this.setAttachmentConfig();
         this.existingInvRecGridContainer = "existingInvRecGridContainer";
         this.loadSideData();
@@ -124,6 +125,7 @@ class inventoryController extends InventoryMasterController {
             this.inventoryMasterAttachSettings.attachmentGrp = 0;
             this.record.dateRevised = null;
             this.record.dateOfInventory = new Date();
+            this.record.stockRoomLocation = this.domain.imSetup.stockRoomLocation;
         } else if (this.domain.newRecord && this.domain.copyRecordWIP) {
             this.generateCopyRecord().then(()=>{
                 this.getNextContainerVal().then(()=>{
@@ -142,6 +144,7 @@ class inventoryController extends InventoryMasterController {
             this.loadSideData();
             this.updateQRImage(this.domain.currentSelectedIM);
             this.partNumberOnly = this.isPartNumberOnly(this);
+            this.findStorageLocationOnBlur();
         }
     }
 
@@ -407,7 +410,7 @@ class inventoryController extends InventoryMasterController {
         this.dataChanged();
     }
 
-    saveData(validationSuppress, acceptedWarn) {
+    saveData(validationSuppress, acceptedWarn, suppressStockRoomValidation) {
         const self = this;
 
         let params = {
@@ -416,13 +419,14 @@ class inventoryController extends InventoryMasterController {
                 "inventoryItemNumber": this.domain.newRecord ? this.record.lotCode + '/' + this.record.container : this.record.inventoryItemNumber,
                 "rStatus":             this.domain.newRecord ? 'A' : this.record.rStatus,
             },
-            "businessUnit":       this.userData.businessUnit,
-            "commentUpdated":     this.prevMemoText == this.memoText  && !this.domain.copyRecordWIP ? false : true,
-            "commentText":        this.removeHeadAndBodyTagsFromHTML(this.memoText),
-            "isNew":              this.domain.newRecord,
-            "validationSuppress": validationSuppress ? true : false,
-            "acceptedWarn":       acceptedWarn ? true : false,
-            "numberOfCopies":     this.domain.numberOfCopies
+            "businessUnit":                this.userData.businessUnit,
+            "commentUpdated":              this.prevMemoText == this.memoText  && !this.domain.copyRecordWIP ? false : true,
+            "commentText":                 this.removeHeadAndBodyTagsFromHTML(this.memoText),
+            "isNew":                       this.domain.newRecord,
+            "validationSuppress":          validationSuppress ? true : false,
+            "acceptedWarn":                acceptedWarn ? true : false,
+            "numberOfCopies":              this.domain.numberOfCopies,
+            "suppressStockRoomValidation": suppressStockRoomValidation
         };
 
         self.queryCurrentReceiverNumber(receiverData => {
@@ -456,7 +460,22 @@ class inventoryController extends InventoryMasterController {
                                         angular.element('#manufactureDate').focus();
                                     }
                                 });
-                            } else if (data.data.message === "RECEIVER_HAS_NO_REMAINING_OPEN_QTY_PLEASE_ENTER_ALLOCATED_LOT") {
+                            } else if (data.data.message === "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION" || data.data.message === "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION") {
+                                let warningMessage = self.vari[0][data.data.message];
+                                warningMessage = warningMessage.replace("(%1%)", this.record.toolNum);
+                                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                    angular.element('#stockRoomLocation').focus();
+                                });
+                            } else if (data.data.message === "STOCK_ROOM_LOCATION_LOOKUP_WARN") {
+                                let warningMessage = self.vari[0][data.data.message];
+                                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        this.saveData(true, true, true);
+                                    } else {
+                                        angular.element('#stockRoomLocation').focus();
+                                    }
+                                });
+                            } if (data.data.message === "RECEIVER_HAS_NO_REMAINING_OPEN_QTY_PLEASE_ENTER_ALLOCATED_LOT") {
                                 self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                                 self.clearRecordMultipleCopyChanges();
                             } else if (data.data.messageType == 'ERROR' && data.data.message !== null) {
@@ -768,6 +787,7 @@ class inventoryController extends InventoryMasterController {
         if (selectedRows && selectedRows[0].toolNum) {
             self.record.toolNum = selectedRows[0].toolNum;
             self.dataChanged();
+            this.filterStockRoomLocationDropDownList(selectedRows[0]);
         }
         angular.element('#assetNumberQuery').modal('hide');
     }
@@ -794,6 +814,32 @@ class inventoryController extends InventoryMasterController {
             this.getAdditionalPartData();
         }
         this.getSupplierName(this.record.supplier);
+    }
+
+    filterStockRoomLocationDropDownList(gtMaster) {
+        if (gtMaster.gtMasterExt && gtMaster.gtMasterExt.useAssetStockLocRel === "T") {
+            let params = {
+                "businessUnit": gtMaster.businessUnit,
+                "toolNum":      gtMaster.toolNum
+            };
+            this.dataService.getAssetToStockRoomLocationRelList(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element( '#gtMasterStockRoomLocationWarningModal' ).modal( 'show' );
+                    } else {
+                        let stockRoomLocationRelationList = data.assetToStockRoomLocationList.map(row => row.location);
+                        this.gtLocationList = this.domain.gtLocationList.filter(row => stockRoomLocationRelationList.includes(row.location));
+                        if (this.gtLocationList.length === 1) {
+                            this.record.stockRoomLocation = this.gtLocationList[0].location;
+                        }
+                        this.gtLocationList.unshift({});
+                    }
+                });
+        } else {
+            this.gtLocationList = angular.copy(this.domain.gtLocationList);
+        }
     }
 
     clearPoRelatedData() {
@@ -1053,23 +1099,27 @@ class inventoryController extends InventoryMasterController {
 
     findStorageLocationOnBlur() {
         if (this.record && this.record.toolNum) {
-            let self = this;
-
-            if (self.domain.imSetup.toolNumValidate === 'O') {
-                return;
-            }
-
             let params = {
                 "toolNum":      this.record.toolNum,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.toolNumLookUp(params).then(data => {
-                if (!data.data.valid) {
+            this.dataService.findAssetNumberList(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = this.getVariMessage(data.data.message);
+                    angular.element('#warningMess').modal('show');
+                    return;
+                }
+                let valid = (data.data.gtMasterList && data.data.gtMasterList.length > 0);
+                if (!valid && this.domain.imSetup.toolNumValidate !== 'O') {
                     this.warningMessage = this.vari[0].INVALID_TOOL_NUMBER;
                     this.record.toolNum = "";
                     angular.element('#warningMess').modal('show');
+                } else {
+                    this.filterStockRoomLocationDropDownList(data.data.gtMasterList[0]);
                 }
             });
+        } else {
+            this.gtLocationList = [];
         }
     }
 

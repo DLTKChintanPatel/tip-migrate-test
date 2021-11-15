@@ -1,5 +1,5 @@
 
-// LINT_TAG 3FFCFDD14AA7212376DAC81B923FC14A2F272B05FBFB58D1D0D73FCDB2350F10
+// LINT_TAG A27163E4681BF4B8757ECB9712C1C9098BD6332154663D91DADD66C3EE68CE7A
 'use strict';
 import ComponentController from '../../components.controller';
 import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
@@ -320,6 +320,7 @@ class ImSetupController extends ComponentController {
     stockRoomFindFormGridClickOK(rows) {
         angular.element('#stockRoomFindFormQuery').modal('hide');
         if (rows.length > 0) {
+            this.getGtLocationsList();
             this.domain.currentSelectedRecord.stockRoom = rows[0].stockRoom;
         }
     }
@@ -336,8 +337,26 @@ class ImSetupController extends ComponentController {
         if (row.length > 0) {
             if (!this.screenIsViewOnly) {
                 this.domain.currentSelectedRecord.gtype = row[0].gtype;
+                this.getGtLocationsList();
             }
         }
+    }
+
+    getGtLocationsList() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "status":       "A",
+            "stockRoom":    this.domain.currentSelectedRecord.stockRoom,
+            "gtype":        this.domain.currentSelectedRecord.gtype
+        };
+        this.dataService.listStockRoomLocation(params, true).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#warningMessGTMasterIdentification').modal('show');
+            } else {
+                this.domain.currentSelectedRecord.gtLocations = data.data.gtLocationList;
+            }
+        });
     }
 }
 

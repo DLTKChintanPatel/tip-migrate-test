@@ -28,6 +28,13 @@
 									ng-options="type for type in vm.olnvOptions" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:5')"></select>
 							</div>
 						</div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12">
+                                <label >{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                                <select ng-model="vm.domain.currentSelectedRecord.stockRoomLocationValidate" class="form-control" ng-disabled="vm.isFieldReadOnly()"
+                                        ng-options="type for type in vm.olnvOptions" ></select>
+                            </div>
+                        </div>
 					</div>
 				</div>
 			</fieldset>

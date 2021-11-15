@@ -1,4 +1,4 @@
-// LINT_TAG 18EC64DC969A02D7657906936DF7FA51A1BC512BE991220E87E5D67A0684F2BC
+// LINT_TAG 17E5F8C22795CDE09574C3094C49EC402BB4400075215538A9FE41B181948CD1
 'use strict';
 
 import GTMasterController from "../gtMaster.controller";
@@ -98,7 +98,8 @@ class GTMasterStockRoomLocationController extends GTMasterController {
     stockRoomLocFindFormGridClickOK (data) {
         angular.element( '#stockRoomFamilyQuery' ).modal( 'hide' );
         if (this.isMultiSelect) {
-            this.saveMultipleLocationRel(data);
+            this.isNewRecord = true;
+            this.saveChangesInDb(data);
         } else if (data && data.length > 0) {
             this.populateDataInGrid(data[0]);
             this.dataModified();
@@ -306,11 +307,11 @@ class GTMasterStockRoomLocationController extends GTMasterController {
         if (this.domain.recordEdited) {
             this.warningMessage = this.getVariMessage('PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING');
             angular.element("#gtMasterStockRoomLocationWarningModal").modal("show");
-        } else if (this.useAssetToStockLocRel != "T") {
+        } else if (this.useAssetStockLocRel !== "T") {
             this.warningMessage = this.getVariMessage('PLEASE_ENABLE_ASSET_TO_STOCK_ROOM_LOCATION_BEFORE_CONTINUING');
             angular.element("#gtMasterStockRoomLocationWarningModal").modal("show");
         } else {
-            this.stockRoomLocationNewRecord = true;
+            this.isNewRecord = true;
             this.dataModified();
             let params = {
                 "isNew":        true,
@@ -328,16 +329,6 @@ class GTMasterStockRoomLocationController extends GTMasterController {
         }
     }
 
-    saveMultipleLocationRel(data) {
-        let param = {
-            "toolNum":                      this.domain.currentSelectedRecord.toolNum,
-            "businessUnit":                 this.userData.businessUnit,
-            "creating":                     true,
-            "assetToStockRoomLocationList": data
-        };
-        this.saveChangesInDb(param);
-    }
-
     deleteStockRoomLocationRelWarning() {
         if (this.currentStockLocationSelectedRecord) {
             this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
@@ -350,32 +341,28 @@ class GTMasterStockRoomLocationController extends GTMasterController {
     }
 
     deleteStockRoomRel() {
-        let param = {
-            "gtype":                        this.userData.gtData.gtype,
-            "stockRoom":                    this.userData.gtData.stockRoom,
-            "toolNum":                      this.domain.currentSelectedRecord.toolNum,
-            "businessUnit":                 this.userData.businessUnit,
-            "deleting":                     true,
-            "assetToStockRoomLocationList": this.currentStockLocationSelectedRecord,
-        };
-        this.saveChangesInDb(param);
+        this.isDeleting = true;
+        let data = [];
+        data.push(this.currentStockLocationSelectedRecord);
+        this.saveChangesInDb(data);
     }
 
     saveStockRoomLocationRel() {
         let data = [];
         data.push(this.currentStockLocationSelectedRecord);
-        let param = {
+        this.saveChangesInDb(data);
+    }
+
+    saveChangesInDb(data) {
+        let params = {
             "gtype":                        this.userData.gtData.gtype,
             "stockRoom":                    this.userData.gtData.stockRoom,
             "toolNum":                      this.domain.currentSelectedRecord.toolNum,
             "businessUnit":                 this.userData.businessUnit,
-            "creating":                     this.stockRoomLocationNewRecord,
+            "creating":                     this.isNewRecord,
+            "deleting":                     this.isDeleting,
             "assetToStockRoomLocationList": data
         };
-        this.saveChangesInDb(param);
-    }
-
-    saveChangesInDb(params) {
         this.dataService.saveUpdateDeleteGtRoomLocationRel(params)
             .then(data => {
                 data = data.data;
@@ -383,30 +370,51 @@ class GTMasterStockRoomLocationController extends GTMasterController {
                     this.warningMessage = this.getVariMessage(data.message);
                     angular.element( '#gtMasterStockRoomLocationWarningModal' ).modal( 'show' );
                 } else {
-                    this.gtAssetToStockRoomLocationGridData = data.gtAssetToStockRoomList;
+                    if (params.deleting) {
+                        this.removeCurrentRowFromGrid();
+                    }
+                    if (this.isMultiSelect) {
+                        this.addBatchDataInGrid(data);
+                    }
+                    this.isDeleting = false;
                     this.relationDataEdited = false;
-                    this.stockRoomLocationNewRecord = false;
+                    this.isNewRecord = false;
                 }
             });
     }
 
-    rowCancelChanges() {
-        if (this.stockRoomLocationNewRecord) {
-            this.gtAssetToStockRoomLocationGridData.splice(this.currentRecordIndex, 1);
-            if (this.gtAssetToStockRoomLocationGridData.length > 0) {
-                if (this.currentRecordIndex > 0) {
-                    this.currentRecordIndex--;
-                }
-                this.currentStockLocationSelectedRecord = this.gtAssetToStockRoomLocationGridData[this.currentRecordIndex];
-                let dataGrid = getGridInstance(this.assetToStockRoomLocationGridContainer);
-                dataGrid.selectRows(this.currentStockLocationSelectedRecord, false);
+    addBatchDataInGrid(data) {
+        for (let row in data) {
+            this.gtAssetToStockRoomLocationGridData.push(row);
+        }
+        if (this.currentRecordIndex == 0) {
+            this.currentRecordIndex = 0;
+            this.setRecord(this.gtAssetToStockRoomLocationGridData[this.currentRecordIndex]);
+        }
+    }
+
+    removeCurrentRowFromGrid() {
+        this.gtAssetToStockRoomLocationGridData.splice(this.currentRecordIndex, 1);
+        if (this.gtAssetToStockRoomLocationGridData.length > 0) {
+            if (this.currentRecordIndex > 0) {
+                this.currentRecordIndex--;
             }
+            this.currentStockLocationSelectedRecord = this.gtAssetToStockRoomLocationGridData[this.currentRecordIndex];
+            let dataGrid = getGridInstance(this.assetToStockRoomLocationGridContainer);
+            dataGrid.selectRows(this.currentStockLocationSelectedRecord, false);
+        }
+    }
+
+    rowCancelChanges() {
+        if (this.isNewRecord) {
+            this.removeCurrentRowFromGrid();
         } else {
             this.currentStockLocationSelectedRecord = this.stockRoomLocationRecordCopy;
             this.gtAssetToStockRoomLocationGridData[this.currentRecordIndex] = this.currentStockLocationSelectedRecord;
         }
         this.relationDataEdited = false;
-        this.stockRoomLocationNewRecord = false;
+        this.isNewRecord = false;
+        this.isDeleting = false;
     }
 
     prevRecord() {
@@ -479,7 +487,7 @@ class GTMasterStockRoomLocationController extends GTMasterController {
 
     actualValidateStockRoomLocation(location, rowIndex, cellElement) {
         let dataGrid = getGridInstance(this.assetToStockRoomLocationGridContainer);
-        let index = this.assetNumberList.findIndex(row => row.location == location);
+        let index = this.gtLocationList.findIndex(row => row.location == location);
         if (index > -1) {
             this.stockRoomLocationGridKey = dataGrid.getKeyByRowIndex(rowIndex);
             this.populateDataInGrid(this.gtLocationList[index]);

@@ -1,4 +1,4 @@
-// LINT_TAG CC8F20AC8A9E84983F921B9D5B4EFB73801EB67A9DC46CAF9B65BE978309236
+// LINT_TAG 46D9E2C804BFD5B2DC8AC2428350FD960BE929C25BA59B085B83A044811E78E1
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -167,6 +167,27 @@ class InventoryMasterController extends ComponentController {
                     self.domain.imSetup = data.data.imSetup;
                 }
             });
+    }
+
+    loadGtLocationList() {
+        if (!this.domain.gtLocationList || this.domain.gtLocationList.length == 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "status":       "A",
+            };
+            this.dataService.listStockRoomLocation(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.gtLocationList = data.gtLocationList;
+                        this.domain.gtLocationList = data.gtLocationList;
+                        this.domain.gtLocationList.unshift({});
+                    }
+                });
+        }
     }
 
     getPwAdmin(e) {
