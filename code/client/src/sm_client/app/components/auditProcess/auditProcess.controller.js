@@ -1,4 +1,4 @@
-// LINT_TAG 6F0B072C45433623AFEFBEB30111F9725CB93A94CD00FD5A6B9D25828F257C19
+// LINT_TAG 22EAA8F34E044525DF373DB7C9C11A280705D61134C5A462DE885AA6A0301FE2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -951,6 +951,7 @@ class AuditProcessController extends ComponentController {
                     this.displayErrorMessage(this.warningMessage);
                 } else {
                     if (data.elements && data.elements.length > 0) {
+                        this.adminDrawerView = [];
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
