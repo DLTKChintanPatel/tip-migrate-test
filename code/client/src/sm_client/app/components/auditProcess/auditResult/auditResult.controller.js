@@ -1,4 +1,4 @@
-// LINT_TAG D9BBFD7183D7EC7687F4A7A26D47D4D28D8A8750AAE0F236D26B13498D2E057C
+// LINT_TAG D9C130C550E14F2A880182D668DE5AC7FE4CED7B575022752391E93919002C66
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -228,6 +228,7 @@ class AuditResultController extends AuditProcessController {
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
+        let self = this;
         this.sortableObptions = {
             "connectWith": '#parentId .tipitem',
             'ui-floating': true,
@@ -948,13 +949,13 @@ class AuditResultController extends AuditProcessController {
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
+                    this.replaceNumericToStringId(uiLayoutObj.criticalView);
+                    this.replaceNumericToStringId(uiLayoutObj.standardView);
+                    this.replaceNumericToStringId(uiLayoutObj.adminDrawerView);
                     let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
                     let allDefaultElements = super.createAndLoadLookUpMap([ this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView ]);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        this.replaceNumericToStringId(uiLayoutObj.criticalView);
-                        this.replaceNumericToStringId(uiLayoutObj.standardView);
-                        this.replaceNumericToStringId(uiLayoutObj.adminDrawerView);
                         if (uiLayoutObj.criticalView) {
                             this.criteriaSectionElements = this.mergeUiLayout(uiLayoutObj.criticalView, this.criteriaSectionElements, allSavedElements, allDefaultElements);
                         }
