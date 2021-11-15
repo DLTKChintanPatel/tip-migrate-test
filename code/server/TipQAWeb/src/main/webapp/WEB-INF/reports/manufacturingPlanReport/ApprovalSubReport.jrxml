@@ -31,11 +31,11 @@
 	<columnHeader>
 		<band height="19">
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="296" y="2" width="160" height="18" backcolor="#A1A1A1" uuid="573115b9-bfc6-4e17-b7e9-f2aa149ad3f0">
+				<reportElement positionType="Float" mode="Opaque" x="296" y="2" width="160" height="17" backcolor="#A1A1A1" uuid="573115b9-bfc6-4e17-b7e9-f2aa149ad3f0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" markup="none">
-					<font size="14" isBold="true"/>
+					<font size="13" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Approvals]]></text>
 			</staticText>
@@ -44,7 +44,7 @@
 	<detail>
 		<band height="21">
 			<textField isBlankWhenNull="true">
-				<reportElement x="302" y="3" width="84" height="15" uuid="6f1d2696-5db4-4859-a2ae-e6c9c2c0db88"/>
+				<reportElement x="302" y="3" width="82" height="15" uuid="6f1d2696-5db4-4859-a2ae-e6c9c2c0db88"/>
 				<textElement verticalAlignment="Middle">
 					<font size="10"/>
 				</textElement>
@@ -203,7 +203,7 @@
 									<rightPen lineWidth="0.0"/>
 								</box>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font size="10" isBold="true"/>
+									<font size="8" isBold="true"/>
 								</textElement>
 								<text><![CDATA[Transacted By]]></text>
 							</staticText>
