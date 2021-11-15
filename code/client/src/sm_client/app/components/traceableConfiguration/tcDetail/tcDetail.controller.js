@@ -3731,7 +3731,15 @@ class TcDetailController extends TraceableConfigurationController {
         };
         if (params.operation && !this.skipValidation) {
             this.dataService.getOperation(params).then(result => result.data).then(data => {
-                if (data && data.operationCode && data.appliesToTc != 'T') {    
+                if (data && data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                        if (newTcRecord) {
+                            $('#newTcRecord_ulOperation').focus();
+                        } else {
+                            $('#modifyTcRecord_ulOperation').focus();
+                        }
+                    });
+                } else if (data && data.appliesToTc != 'T') {
                     this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_TC'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
                         if (newTcRecord) {
                             $('#newTcRecord_ulOperation').focus();

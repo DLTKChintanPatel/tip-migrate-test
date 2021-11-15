@@ -1,4 +1,4 @@
-// LINT_TAG 2D6F81FE311109511728C813FFB13D3BF1865CC65E8F480D2A0C6A1276F51201
+// LINT_TAG 930DA28C20C3501D7B0E23061F5C6DE5E66485D825C87B06874BEC3B4B1FECE9
 'use strict';
 
 class FmeTaskPlanService {
@@ -389,10 +389,8 @@ class FmeTaskPlanService {
                 "caption":      lang.RPN,
                 "allowEditing": false,
                 "cellTemplate": (container, options) => {
-                    if (options.data.rpn) {
-                        container.css('background-color', self.getRpnColor(options.data.rpn));
-                        container.append(options.data.rpn);
-                    }
+                    container.css('background-color', self.getRpnColor(options.data.rpn));
+                    container.append(options.data.rpn);
                 }
             },
             {
@@ -504,10 +502,8 @@ class FmeTaskPlanService {
                         "caption":      lang.RPN,
                         "allowEditing": false,
                         "cellTemplate": (container, options) => {
-                            if (options.data.reEvalRpn) {
-                                container.css('background-color', self.getRpnColor(options.data.reEvalRpn));
-                                container.append(options.data.reEvalRpn);
-                            }
+                            container.css('background-color', self.getRpnColor(options.data.reEvalRpn));
+                            container.append(options.data.reEvalRpn);
                         },
                     },
                 ]

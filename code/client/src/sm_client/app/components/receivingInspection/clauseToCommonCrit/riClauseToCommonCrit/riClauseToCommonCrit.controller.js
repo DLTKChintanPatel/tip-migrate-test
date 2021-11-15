@@ -134,7 +134,7 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if (this.currentSelectedRecord != e.data && this.relationDataEdited) {
+            if ((JSON.stringify(this.currentSelectedRecord) !== JSON.stringify( e.data)) && this.relationDataEdited) {
                 e.cancel = true;
             } else if (e.data.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
