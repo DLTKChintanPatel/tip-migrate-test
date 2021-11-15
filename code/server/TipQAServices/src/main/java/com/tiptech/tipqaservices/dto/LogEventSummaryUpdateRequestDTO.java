@@ -1,4 +1,4 @@
-// LINT_TAG 59795F9258337CB4F0F56D1DB43E5EEA8DCFA601F89FA210624D192A3825C8DC
+// LINT_TAG 83C9693759AD64A679B2DEA639CD8A43181F74ECB45E74ECE092849D47D71E02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
+import java.math.BigDecimal;
+
 /**
  *
  * @author tab
@@ -15,7 +17,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class LogEventSummaryUpdateRequestDTO extends BaseRequestDTO{
     private String partNumber;
     private String serialNumber;
-    private Long intervalItemHours;
+    private BigDecimal intervalItemHours;
     private String incrIntervalItemUse;
     private String resetIntervalItems;
     private String resetIntItemHours;
@@ -37,11 +39,11 @@ public class LogEventSummaryUpdateRequestDTO extends BaseRequestDTO{
         this.serialNumber = serialNumber;
     }
 
-    public Long getIntervalItemHours() {
+    public BigDecimal getIntervalItemHours() {
         return intervalItemHours;
     }
 
-    public void setIntervalItemHours(Long intervalItemHours) {
+    public void setIntervalItemHours(BigDecimal intervalItemHours) {
         this.intervalItemHours = intervalItemHours;
     }
 
