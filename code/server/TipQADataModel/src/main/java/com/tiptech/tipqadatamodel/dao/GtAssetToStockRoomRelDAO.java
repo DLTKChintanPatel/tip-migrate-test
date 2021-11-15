@@ -1,9 +1,10 @@
-// LINT_TAG 4B2B4D2459203AB1310407003BB9640255AAC4CB412A912D2906F2C4911FE66A
+// LINT_TAG 947D3887FD2F43244C7E5506883E1731429423CDDBF66FED178BDE086CF9506
 package com.tiptech.tipqadatamodel.dao;
 
 
 import com.tiptech.tipqadatamodel.domain.GtAssetToStockRoomRel;
 import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
@@ -63,17 +64,24 @@ public class GtAssetToStockRoomRelDAO extends BaseDAO {
         sql.append(" AND A.GTYPE = B.GTYPE ");
         sql.append(" AND A.STOCK_ROOM = B.STOCK_ROOM ");
         sql.append(" WHERE A.BUSINESS_UNIT in :businessUnitList ");
-        sql.append(" AND A.GTYPE = :gType ");
-        sql.append(" AND A.STOCK_ROOM = :stockRoom ");
         sql.append(" AND A.TOOL_NUM = :toolNum");
+        if(!StringHelper.isNullorEmpty(gType)) {
+            sql.append(" AND A.GTYPE = :gType ");
+        }
+        if(!StringHelper.isNullorEmpty(stockRoom)) {
+            sql.append(" AND A.STOCK_ROOM = :stockRoom ");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("toolNum", toolNum);
         query.setParameterList("businessUnitList", buList);
-        query.setParameter("toolNum", toolNum);
-        query.setParameter("stockRoom", stockRoom);
-        query.setParameter("toolNum", toolNum);
-        query.setParameter("gType", gType);
+        if(!StringHelper.isNullorEmpty(stockRoom)) {
+            query.setParameter("stockRoom", stockRoom);
+        }
+        if(!StringHelper.isNullorEmpty(gType)) {
+            query.setParameter("gType", gType);
+        }
         List<Object[]> queryList = query.list();
         List<GtAssetToStockRoomDTO> response = new ArrayList<>();
         for(Object[] queryResult : queryList) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3D4BA6CA5C7FD998A12AD9BF9B6B812829A2BE3491FC12CA95B7D0E785469469
+// LINT_TAG 2A7AADC38FAF4BDB1B435A1E7BF9E10861F381EB1A46B4EF00FC326632BC3203
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtMasterExt;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -552,9 +553,11 @@ public class GtMasterDAO extends BaseDAO {
         sql.append("GT_MASTER.WEIGHT, \n");
         sql.append("GT_MASTER.WHO_CONFIRMED, \n");                              // 115
         sql.append("GT_MASTER.WHO_MODIFIED, \n");
-        sql.append("GT_MASTER.STORAGE_TYPE");
+        sql.append("GT_MASTER.STORAGE_TYPE, \n");
+        sql.append("GT_MASTER_EXT.GT_MASTER_PK GT_MASTER_EXT_PK , \n");
+        sql.append("GT_MASTER_EXT.USE_ASSET_STOCK_LOC_REL ");
     }
-    
+
     public int masterLoad(Object[] item, int startIdx, GtMasterIF obj) {
         int idx = startIdx;
         
@@ -800,7 +803,14 @@ public class GtMasterDAO extends BaseDAO {
         obj.setWhoModified((String)item[idx]);
         idx++;
         obj.setStorageType((String)item[idx]);
-        
+        idx++;
+        obj.setGtMasterExt(new GtMasterExt());
+        Number gtMasterPkInExt = (Number) item[idx];
+        idx++;
+        obj.getGtMasterExt().setGtMasterPk(gtMasterPkInExt == null ? 0L : gtMasterPkInExt.longValue());
+        obj.getGtMasterExt().setBusinessUnit(obj.getBusinessUnit());
+        obj.getGtMasterExt().setUseAssetStockLocRel((String)item[idx]);
+
         return idx;
     }
     
@@ -865,6 +875,7 @@ public class GtMasterDAO extends BaseDAO {
         sql.append(" \n");
 
         sql.append(" FROM GT_MASTER \n");
+        sql.append(" LEFT JOIN GT_MASTER_EXT ON GT_MASTER.GT_MASTER_PK = GT_MASTER_EXT.GT_MASTER_PK");
         sql.append(" JOIN AC_GT_ACCESS \n");
         sql.append(" ON  AC_GT_ACCESS.GTYPE = GT_MASTER.GTYPE \n");
         sql.append(" AND AC_GT_ACCESS.STOCK_ROOM = GT_MASTER.STOCK_ROOM \n");

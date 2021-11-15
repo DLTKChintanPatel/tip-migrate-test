@@ -1,4 +1,4 @@
-// LINT_TAG 9C0EF2AB07B0366106E65346D4EB3BECB6923071193F8975D348BE376749C2E0
+// LINT_TAG 51C653E1D161B411C33EB07B32B5B1AA44D54EDF14B269337487A47DAD7ACA8F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -134,8 +134,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    G_ITEM_MASTER_EXT.REQUIRE_MANUFACTURE_DATE, \n");
         sql.append("    G_ITEM_MASTER_EXT.WARN_DAYS_PAST_MANUFACTURE, \n");
         sql.append("    TCM_INVENTORY.LIFE_LIMIT_EXP_DATE, \n");
-        sql.append("    TCM_INVENTORY.LIFE_LIMIT_DAYS \n");
-        
+        sql.append("    TCM_INVENTORY.LIFE_LIMIT_DAYS, \n");
+        sql.append("    TCM_INVENTORY.STOCK_ROOM_LOCATION \n");
+
         for(SelectDTO s : selects) {
             sql.append(", \n");
             sql.append(s.getDbField());
@@ -282,6 +283,7 @@ public class TcmInventoryDAO extends BaseDAO{
             if(item[54] != null) {
                 inventory.setLifeLimitDays(((BigDecimal) item[54]).longValue());
             }
+            inventory.setStockRoomLocation((String)item[55]);
             results.add(inventory);
         }
         

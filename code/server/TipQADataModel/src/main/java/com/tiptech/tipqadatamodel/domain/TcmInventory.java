@@ -1,4 +1,4 @@
-// LINT_TAG AC5B5A12505913856E33F8FCC4E80797C9FB702F56C86BF3C852DC03C95DE85
+// LINT_TAG 95B67BAB875689580A4C341C9E10F2A8C7634A6F5B1EB3C2607724D3E612B195
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,6 +92,7 @@ public class TcmInventory extends DomainBase {
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date lifeLimitExpDate;
+    private String stockRoomLocation;
 
 //    non db fields
     private String partDesc;
@@ -551,5 +552,13 @@ public class TcmInventory extends DomainBase {
 
     public void setLifeLimitExpDate(Date lifeLimitExpDate) {
         this.lifeLimitExpDate = lifeLimitExpDate;
+    }
+
+    public String getStockRoomLocation() {
+        return stockRoomLocation;
+    }
+
+    public void setStockRoomLocation(String stockRoomLocation) {
+        this.stockRoomLocation = stockRoomLocation;
     }
 }

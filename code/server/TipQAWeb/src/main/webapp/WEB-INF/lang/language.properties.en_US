@@ -11358,3 +11358,6 @@ DIMENSION_X_OF_Y=Dimension %1% of %2%
 ASSET_NUMBER_TO_STOCK_ROOM_LOCATION_RELATION = Use Asset Number to Stock Room Location Relation
 PLEASE_ENABLE_ASSET_TO_STOCK_ROOM_LOCATION_BEFORE_CONTINUING = Please Enable Asset to Stock Room Location Before Continuing
 PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION = Please Enter a Valid Stock Room Location
+LOCATION_RELATION_INVALID = The Stock Room Location selected has not been related to the Asset Number (%1) as a valid entry
+STOCK_ROOM_LOCATION_LOOKUP_WARN = No Stock Room Location has been selected. Do you wish to continue?
+

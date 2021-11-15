@@ -12,7 +12,7 @@ public class GtMasterExt {
     private GtMaster gtMaster;
 
     public GtMasterExt() {
-        useAssetStockLocRel = "F";
+        this.useAssetStockLocRel = "F";
     }
 
     public long getGtMasterPk() {

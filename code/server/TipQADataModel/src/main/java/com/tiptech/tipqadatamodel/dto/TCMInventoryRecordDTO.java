@@ -1,4 +1,4 @@
-// LINT_TAG 4AEFFC6EA7B787FF6B7C98E74708BDC25D9116ACDB0E0ADE4D08C627718B97B2
+// LINT_TAG DE165297A2FDB6160763629661BF602009DB803CF573952ED977CA2F0D6E7C53
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,6 +95,7 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date lifeLimitExpDate;
     private Long lifeLimitDays;
+    private String stockRoomLocation;
 
     public TCMInventoryRecordDTO() {
     }
@@ -599,5 +600,13 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setLifeLimitDays(Long lifeLimitDays) {
         this.lifeLimitDays = lifeLimitDays;
+    }
+
+    public String getStockRoomLocation() {
+        return stockRoomLocation;
+    }
+
+    public void setStockRoomLocation(String stockRoomLocation) {
+        this.stockRoomLocation = stockRoomLocation;
     }
 }

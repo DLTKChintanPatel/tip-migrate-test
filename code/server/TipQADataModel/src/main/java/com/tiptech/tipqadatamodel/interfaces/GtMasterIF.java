@@ -1,10 +1,12 @@
-// LINT_TAG 6F0F65D9BB5161A78A219158B2ACD474FFC69474219416E78D5940892A3DCE93
+// LINT_TAG 3227EEE12AA1AC89928112764B9F173855A69AE0AA180FD5D8E4D5A001A5AE64
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.interfaces;
+
+import com.tiptech.tipqadatamodel.domain.GtMasterExt;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -251,5 +253,6 @@ public interface GtMasterIF {
     public void setWhoModified(String whoModified);
     public String getStorageType();
     public void setStorageType(String storageType);
-
+    public GtMasterExt getGtMasterExt();
+    public void setGtMasterExt(GtMasterExt gtMasterExt);
 }

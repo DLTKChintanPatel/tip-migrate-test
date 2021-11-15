@@ -1,4 +1,4 @@
-// LINT_TAG FAFB00320E1A7BC7ECE2F538F7BEFE43DAB35B6DCC2E196AEBDB68F773C6E747
+// LINT_TAG 17CF68008E3D758065FBEEBBC7609C19AA8BAEA98D4B35F99DF032138720CE6C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1327,7 +1327,11 @@ public class GageAndToolService {
                     if (!isNull(gtMaster.getCalDueDate()) && !isNull(gtType.getEscOverdueCalib())) {
                         gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscOverdueCalib(), gtMaster.getBusinessUnit()));
                     }
-                    updateGtMasterExtension(req, gtMaster);
+                    if(req.getGtMasterExt() == null) {
+                        updateGtMasterExtension(req, gtMaster);
+                    } else {
+                        gtMaster.getGtMasterExt().setGtMaster(gtMaster);
+                    }
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
                     gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), gtMaster.getToolNum());
                 }
@@ -1342,8 +1346,12 @@ public class GageAndToolService {
         if(gtMasterExt == null) {
             gtMasterExt = new GtMasterExt();
         }
-        copyProperties(gtMaster.getGtMasterExt(), gtMasterExt);
         copyProperties(gtMasterToUpdate, gtMasterExt);
+        if(gtMaster.getGtMasterExt() != null) {
+            copyProperties(gtMaster.getGtMasterExt(), gtMasterExt);
+        } else {
+            gtMasterExt.setGtMasterPk(0);
+        }
         gtMasterToUpdate.setGtMasterExt(gtMasterExt);
         gtMasterExt.setGtMaster(gtMasterToUpdate);
     }

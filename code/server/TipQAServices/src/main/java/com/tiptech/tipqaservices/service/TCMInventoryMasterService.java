@@ -1,4 +1,4 @@
-// LINT_TAG 2FA61DEC345CC2A314E21A3BB43C8684D3669A1B01B4C76037E2348E01CB605F
+// LINT_TAG C93157A5CFD70CC48CA36CBFF0B707ABADDB8ED32DC10731934EB098F271838D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,9 @@ import com.tiptech.tipqadatamodel.dao.GHostTransDispDAO;
 import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GtAssetToStockRoomRelDAO;
+import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
@@ -40,6 +43,8 @@ import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GtLocation;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
@@ -61,6 +66,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
+import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialInfoRequestDTO;
@@ -123,7 +129,6 @@ import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberRequ
 import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
-
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.TIPException;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -149,7 +154,6 @@ import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.stream.Collectors;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -158,6 +162,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
+import java.util.stream.Collectors;
 
 import static java.lang.Long.max;
 import static java.util.Objects.isNull;
@@ -272,6 +277,15 @@ public class TCMInventoryMasterService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
+
+    @Autowired
+    private GtMasterDAO gtMasterDAO;
+
+    @Autowired
+    private GtLocationDAO gtLocationDAO;
+
+    @Autowired
+    private GtAssetToStockRoomRelDAO gtAssetToStockRoomRelDAO;
 
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
@@ -390,6 +404,41 @@ public class TCMInventoryMasterService {
         }
         return response;
     }
+
+
+    public String performStockRoomValidation(TCMInventorySaveOrUpdateRequestDTO request) {
+        String errorMessage = "";
+        TcmInventory tcmInventory = request.getInventory();
+        ImSetup imSetup = getImSetup(request);
+        String validationType = imSetup.getStockRoomLocationValidate();
+        if("N".equals(validationType) || "O".equals(validationType)) {
+            return errorMessage;
+        }
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(tcmInventory.getBusinessUnit());
+        GtLocation gtLocation = gtLocationDAO.getStockRoomLocation(tcmInventory.getStockRoomLocation(), "A", businessUnitList);
+        if("V".equals(validationType) && gtLocation == null ) {
+            errorMessage = "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION";
+            return errorMessage;
+        }
+        if ("L".equals(validationType) && gtLocation == null ) {
+            errorMessage = "STOCK_ROOM_LOCATION_LOOKUP_WARN";
+            return errorMessage;
+        }
+
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getInventory().getToolNum());
+        if (gtMaster != null && gtMaster.getGtMasterExt() != null && "T".equals(gtMaster.getGtMasterExt().getUseAssetStockLocRel())) {
+            List<GtAssetToStockRoomDTO> gtAssetToStockRoomRelList = gtAssetToStockRoomRelDAO.getGtAssetToStockRoomRelationList(
+                    tcmInventory.getToolNum(), null, null, businessUnitList);
+            boolean relationExist = gtAssetToStockRoomRelList.stream()
+                    .filter(item -> item.getLocation().equals(tcmInventory.getStockRoomLocation()))
+                    .findAny()
+                    .isPresent();
+            if(!relationExist) {
+                errorMessage = "LOCATION_RELATION_INVALID";
+            }
+        }
+        return errorMessage;
+    }
     
     @Transactional
     public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventory(TCMInventorySaveOrUpdateRequestDTO req, boolean shouldPerformRiRelatedUpdates) throws Throwable {
@@ -431,6 +480,13 @@ public class TCMInventoryMasterService {
         if ( StringUtils.isEmpty(response.getMessage())&& "T".equals(partObj.getRequireManufactureDate()) 
                 && reqInventory.getManufactureDate() == null && !req.isManufactureDateValidationIgnored()) {
             response.setMessage("PLEASE_ENTER_MANUFACTURE_DATE");
+        }
+
+        if(!req.isSuppressStockRoomValidation()) {
+            String errorMessage = performStockRoomValidation(req);
+            if (!"".equals(errorMessage)) {
+                response.setMessage(errorMessage);
+            }
         }
 
         TCMInventorySaveOrUpdateResponseDTO processedResponse = response;

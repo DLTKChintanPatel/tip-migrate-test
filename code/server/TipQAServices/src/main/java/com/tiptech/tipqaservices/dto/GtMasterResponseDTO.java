@@ -1,4 +1,4 @@
-// LINT_TAG 61FDB350B0C27337EE260F6EDC3ED469E0B796058E7DCB07FC6FEB0444C2DB33
+// LINT_TAG A8D2DA66AB2149A15E2E1F975D144FB65633ABEAEAEA42E4F85FA7A36C9E7C77
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.GtMasterExt;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -186,6 +187,8 @@ public class GtMasterResponseDTO extends BaseDTO {
     private Date pmDueDate;
 
     private List<CustomDataDTO> additionalFields;
+
+    private GtMasterExt gtMasterExt;
 
     /**
      * @return the toolNum
@@ -1835,4 +1838,11 @@ public class GtMasterResponseDTO extends BaseDTO {
         this.pmDueDate = pmDueDate;
     }
 
+    public GtMasterExt getGtMasterExt() {
+        return gtMasterExt;
+    }
+
+    public void setGtMasterExt(GtMasterExt gtMasterExt) {
+        this.gtMasterExt = gtMasterExt;
+    }
 }
