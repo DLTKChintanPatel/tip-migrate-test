@@ -1,4 +1,4 @@
-// LINT_TAG D841243D70036CB0B68A853E3301B56D888BC070A76086BD1B399329AE587ED6
+// LINT_TAG 84F561FE332AA1B7FEE569A91F32EDE45B3E7ADD074634C2572E410C216F51D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,11 @@ import com.tiptech.tipqadatamodel.dto.SupplierSearchDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.*;
+import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,4 +1,4 @@
-// LINT_TAG 9D2A2A8EC30AB76D3BFDA8C3EE78CC7FDBDB8E0A5EA6542DE1CBEC718FB7520
+// LINT_TAG CE7E2BF99147139F3174EF212117BF161D7E25AD74B4E0F8908C28FB39444C57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4070,7 +4070,7 @@ public class CommonCodeMaintService {
 
         GtToolFamilyResponseDTO response = new GtToolFamilyResponseDTO();
         List<String> busineesUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<GtToolFamily> gtToolFamilyList = gtToolFamilyDAO.getDuplicateGtToolFamily(req.getToolFamily(), busineesUnits);
+        List<GtToolFamily> gtToolFamilyList = gtToolFamilyDAO.getDuplicateGtToolFamilyList(req.getToolFamily(), busineesUnits);
         if(!gtToolFamilyList.isEmpty() && req.isIsNew()) {
             response.setMessage("DUPLICATE_ASSET_FAMILY");
         } else {
@@ -4082,7 +4082,7 @@ public class CommonCodeMaintService {
                 gtToolFamily.setDateModified(dateUtils.getCurrentUTCDate());
                 gtToolFamilyDAO.saveOrUpdateGtToolFamily(gtToolFamily, req.isIsNew());
             } else {
-                gtToolFamily = gtToolFamilyList.get(0);
+                gtToolFamily = gtToolFamilyDAO.getDuplicateGtToolFamily(req.getToolFamily(), req.getBusinessUnit());
                 gtToolFamily.setActivateFreqAdj(req.getActivateFreqAdj());
                 gtToolFamily.setRevision(req.getRevision());
                 gtToolFamily.setGtBadCal(req.getGtBadCal());
