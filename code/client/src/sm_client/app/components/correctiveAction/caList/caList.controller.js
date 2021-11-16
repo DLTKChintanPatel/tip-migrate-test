@@ -1,4 +1,4 @@
-// LINT_TAG B11BD0F4ADF15AF9B2E7FA467D37E41068B87D8C5903DBD3A58153DDD5A7C3E2
+// LINT_TAG CFA1E3485EF69112869957C151192029F999FDCD936C5F7E289DE0B25912A468
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -749,7 +749,7 @@ class CaListController extends CorrectiveActionController {
 
     processFormatCriteria(crit, data) {
         $log.info("processFormatCriteria: ", crit, data);
-        let arr = crit.criteriaValue;
+        let arr = crit.criteriaValue ? crit.criteriaValue : [];
         if (this.isNullOrUndefined(arr)) {
             return false;
         }
@@ -786,7 +786,7 @@ class CaListController extends CorrectiveActionController {
                             } else {
                                 return false;
                             }
-                        case "ISBLANK1":
+                        case "NOTINLIST7":
                             if (obj) {
                                 return false;
                             } else {
