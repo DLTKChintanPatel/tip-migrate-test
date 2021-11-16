@@ -1,4 +1,4 @@
-// LINT_TAG A3AA034E1948A6E121D3A010D5790A1039C2F057B9146AB94376ACCC6DBFC067
+// LINT_TAG 5686EAD5EB6C8F01C83DC9A3002D89F2DBF66FAF5582AB203F60A25F50C76B26
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -183,7 +183,6 @@ import java.lang.reflect.InvocationTargetException;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
@@ -195,6 +194,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -839,7 +839,9 @@ public class DMDocumentService {
                     dmTypeExt2.setDmType(dmType2);
 
                     if (isNullorEmpty(req.getUseHistory())) {
-                        DmType dmType = dmTypeDAO.getDmType(Arrays.asList(req.getBusinessUnit()), req.getDmTypeCode());
+                        DmType dmType = dmTypeList.stream().filter(item -> item.getBusinessUnit().equals(req.getBusinessUnit()))
+                                .collect(Collectors.toList())
+                                .get(0);
                         dmType2.setRevision(dmType.getRevision() + 1);
                     }
                     dmType2.setRevisedBy(userInfo.getLoginId());

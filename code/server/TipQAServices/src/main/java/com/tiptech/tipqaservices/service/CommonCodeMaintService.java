@@ -1,4 +1,4 @@
-// LINT_TAG 7EEB6CC6C534851BE223579A3BEB95C726AD7A84B1E645CCB05C2C433CA16500
+// LINT_TAG 4088962D15044914492F9756AF3103B8B37298C70F0FB4D1E32AA29E221DD05F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2201,7 +2201,9 @@ public class CommonCodeMaintService {
         } else {
             GPartGroup updatedGPartGroup;
             if(!partGroups.isEmpty()) {
-                updatedGPartGroup = partGroups.get(0);
+                updatedGPartGroup = partGroups.stream().filter(item -> item.getBusinessUnit().equals(request.getBusinessUnit()))
+                        .collect(Collectors.toList())
+                        .get(0);
             } else {
                 updatedGPartGroup = new GPartGroup();
                 updatedGPartGroup.setGPartGroupPk(request.getPartGroupRecord().getGPartGroupPk());

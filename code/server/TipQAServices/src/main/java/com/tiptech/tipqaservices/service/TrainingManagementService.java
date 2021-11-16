@@ -1,4 +1,4 @@
-// LINT_TAG B3AEA7FB443029E0786EBB2223C1EAF1E394F5086459BA2F6E47DD0E4DE01D9B
+// LINT_TAG 2C802767D46F245971BECDBDD25615A50746BAA27AB0327001D5E4F27CA6F6D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -132,6 +132,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -1497,7 +1498,9 @@ public class TrainingManagementService {
             response.setMessage("DUPLICATE_COURSE_ID");
             return response;
         }
-        TmCourseTemplates tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(request.getTmCourseTemplate().getCourseId(), Arrays.asList(request.getBusinessUnit()));
+        TmCourseTemplates tmCourseTemplate = tmCourseTemplates.stream().filter(item -> item.getBusinessUnit().equals(request.getTmCourseTemplate().getBusinessUnit()))
+                .collect(Collectors.toList())
+                .get(0);
 
         boolean rstatusChanged = false;
 
