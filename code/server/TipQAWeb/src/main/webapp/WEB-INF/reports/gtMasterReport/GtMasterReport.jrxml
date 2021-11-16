@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtMasterReport" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.2100000000000006"/>
@@ -63,7 +63,7 @@
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="126" y="0" width="300" height="20" backcolor="#A1A1A1" uuid="fe16bf61-110f-467e-8157-abdf87d3dfb1"/>
 				<textElement textAlignment="Center" markup="none">
-					<font size="14" isBold="true"/>
+					<font size="15" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Gage and Asset Master]]></text>
 			</staticText>
@@ -82,31 +82,43 @@
 			<staticText>
 				<reportElement x="5" y="30" width="73" height="16" uuid="e815442c-5f8e-4baf-9364-e0638bdad496"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Asset Type]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="5" y="46" width="73" height="16" uuid="7c37a362-2de2-4455-b6b3-f928667b3ca5"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Stock Room]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="98" y="30" width="100" height="16" uuid="a49d0902-a35a-4ff4-8609-ef9c2b61e5fe"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{toolType}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="98" y="46" width="100" height="16" uuid="4885a18d-b3d7-449f-95ac-f808a0b112d9"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{stockRoom}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="198" y="30" width="356" height="16" uuid="92a73216-6d5c-4750-acc9-e75a48081c19"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{toolTypeDesc}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="199" y="46" width="356" height="16" uuid="b054fa7e-579f-4e19-aea7-1047c12bdcfc"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{StockRoomDesc}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -143,10 +155,12 @@
 				</textElement>
 				<text><![CDATA[Comments]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="0" y="19" width="555" height="30" isRemoveLineWhenBlank="true" uuid="5aa00521-795b-4c1c-92c7-b6611bf166cc"/>
 				<box topPadding="1" leftPadding="5" bottomPadding="4" rightPadding="1"/>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{commentsMemo}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -158,14 +172,16 @@
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="1" y="2" width="98" height="16" backcolor="#FFFFFF" uuid="79125d80-fda7-47c2-9f9a-30e39c9ae819"/>
 				<textElement textAlignment="Center" markup="none">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Attachment(s):]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="97" y="2" width="457" height="16" isRemoveLineWhenBlank="true" uuid="c2d8a081-a3ae-4d9e-a8d7-64e375b6df3f"/>
 				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
-				<textElement markup="none"/>
+				<textElement markup="none">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{commentAttachments}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -303,10 +319,12 @@
 				</textElement>
 				<text><![CDATA[ Display the Following Message on Check/Transfer Out]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="0" y="23" width="555" height="28" isRemoveLineWhenBlank="true" uuid="a12d422c-30de-4d6b-a5c1-123d580b74e6"/>
 				<box topPadding="1" leftPadding="5" bottomPadding="4" rightPadding="1"/>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{displayCheckOutMemo}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -337,10 +355,12 @@
 			<rectangle>
 				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="2" width="555" height="50" isPrintWhenDetailOverflows="true" uuid="fff7a2e3-933c-458c-8842-419e721fe686"/>
 			</rectangle>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="0" y="21" width="555" height="30" isRemoveLineWhenBlank="true" uuid="8be24f6c-ae78-477b-94b8-de7ab28ed7c2"/>
 				<box topPadding="1" leftPadding="5" bottomPadding="4" rightPadding="1"/>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{toolLimitationMemo}]]></textFieldExpression>
 			</textField>
 			<staticText>
@@ -359,11 +379,11 @@
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="1" y="4" width="162" height="16" backcolor="#FFFFFF" uuid="0397745a-71e8-410d-970b-379c56d127f6"/>
 				<textElement textAlignment="Center" markup="none">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Asset Limitation Attachment(s):]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="162" y="4" width="392" height="16" isRemoveLineWhenBlank="true" uuid="76bc573f-f4e0-411d-a073-df2ebfdb596a"/>
 				<box topPadding="1" leftPadding="1" bottomPadding="3" rightPadding="1"/>
 				<textElement markup="none"/>
@@ -379,7 +399,7 @@
 				</textElement>
 				<text><![CDATA[QUERY]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="26" y="1" width="512" height="33" isPrintWhenDetailOverflows="true" uuid="c8d34a2e-a0b9-46e7-a72e-71e10187b651"/>
 				<box topPadding="15" leftPadding="1" bottomPadding="1" rightPadding="1">
 					<pen lineWidth="1.0"/>
@@ -389,7 +409,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Left" markup="none">
-					<font size="9"/>
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{sqlQuery}]]></textFieldExpression>
@@ -399,20 +419,27 @@
 	<pageFooter>
 		<band height="39">
 			<textField>
-				<reportElement x="450" y="14" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
-				<textElement textAlignment="Right"/>
+				<reportElement x="440" y="14" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<textElement textAlignment="Right">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="507" y="14" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
-				<textElement textAlignment="Left"/>
+				<reportElement x="497" y="14" width="58" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<textElement textAlignment="Left">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<line>
 				<reportElement x="0" y="7" width="555" height="1" uuid="5ffbe8e7-e2bc-4153-983f-02cfdea768d1"/>
 			</line>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="6" y="11" width="130" height="18" uuid="e2322631-7fba-4e4d-b4f5-3e9858585f8c"/>
+				<reportElement x="6" y="11" width="204" height="18" uuid="e2322631-7fba-4e4d-b4f5-3e9858585f8c"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 		</band>

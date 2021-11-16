@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenResourceMissingType="Error" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -54,9 +55,9 @@
 		<groupFooter>
 			<band height="45">
 				<staticText>
-					<reportElement x="20" y="1" width="40" height="21" uuid="a28ff5dd-844f-49ab-ac93-737fded9a2ed"/>
+					<reportElement x="10" y="1" width="50" height="21" uuid="a28ff5dd-844f-49ab-ac93-737fded9a2ed"/>
 					<textElement textAlignment="Center">
-						<font isBold="true" pdfFontName="Helvetica-Bold"/>
+						<font size="12" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Total]]></text>
 				</staticText>
@@ -68,7 +69,9 @@
 						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="12"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$V{totalQtyCreated}]]></textFieldExpression>
 				</textField>
 				<textField>
@@ -79,7 +82,9 @@
 						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="12"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$V{TOTAL_QTY_CLOSED}]]></textFieldExpression>
 				</textField>
 				<textField>
@@ -91,7 +96,7 @@
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="SansSerif"/>
+						<font size="12"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$V{AVG_QTY_CREATED}]]></textFieldExpression>
 				</textField>
@@ -103,7 +108,9 @@
 						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="12"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$V{AVG_QTY_CLOSED}]]></textFieldExpression>
 				</textField>
 				<textField>
@@ -114,7 +121,9 @@
 						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="12"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$V{AVG_QTY_OPEN}]]></textFieldExpression>
 				</textField>
 				<textField>
@@ -125,7 +134,9 @@
 						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="12"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$V{AVG_OPEN_OVER_30}]]></textFieldExpression>
 				</textField>
 				<textField>
@@ -136,7 +147,9 @@
 						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="12"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$V{AVG_OPEN_OVER_90}]]></textFieldExpression>
 				</textField>
 				<textField>
@@ -147,7 +160,9 @@
 						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="12"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$V{AVG_OPEN_OVER_120}]]></textFieldExpression>
 				</textField>
 				<textField>
@@ -158,7 +173,9 @@
 						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="12"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$V{AVG_OPEN_OVER_180}]]></textFieldExpression>
 				</textField>
 				<textField>
@@ -169,13 +186,15 @@
 						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="12"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$V{AVG_OPEN_OVER_365}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="20" y="25" width="40" height="16" uuid="938c2df7-04ff-40a9-9834-c79fe743d257"/>
+					<reportElement x="10" y="25" width="50" height="16" uuid="938c2df7-04ff-40a9-9834-c79fe743d257"/>
 					<textElement textAlignment="Center">
-						<font isBold="true" pdfFontName="Helvetica-Bold"/>
+						<font size="12" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Average]]></text>
 				</staticText>
@@ -187,13 +206,15 @@
 			<textField>
 				<reportElement positionType="Float" mode="Transparent" x="178" y="0" width="200" height="20" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="14" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="180" y="20" width="198" height="20" uuid="23df5994-cf17-4212-9773-9d2732e3f53c"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<reportElement x="165" y="20" width="228" height="20" uuid="23df5994-cf17-4212-9773-9d2732e3f53c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Date Range " +$P{dateRange}]]></textFieldExpression>
 			</textField>
 			<staticText>
@@ -208,7 +229,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="SansSerif" size="8" isBold="true" isUnderline="false" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true" isUnderline="false"/>
 				</textElement>
 				<text><![CDATA[Quantity Open]]></text>
 			</staticText>
@@ -219,7 +240,7 @@
 			<textField>
 				<reportElement style="BoldFont" positionType="Float" x="60" y="2" width="70" height="15" uuid="15549b70-7997-4a8f-b1e6-ebf094f02bf6"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="7" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Quantity Created"]]></textFieldExpression>
 			</textField>
@@ -229,7 +250,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="7" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Currently Open"]]></textFieldExpression>
 			</textField>
@@ -238,7 +259,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="7" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date Created"]]></textFieldExpression>
 			</textField>
@@ -248,7 +269,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="7" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Quantity Closed"]]></textFieldExpression>
 			</textField>
@@ -258,7 +279,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="7" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Over 30 Days"]]></textFieldExpression>
 			</textField>
@@ -268,7 +289,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="7" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Over 90 Days"]]></textFieldExpression>
 			</textField>
@@ -278,7 +299,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="7" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Over 120 Days"]]></textFieldExpression>
 			</textField>
@@ -288,7 +309,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="7" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Over 180 Days"]]></textFieldExpression>
 			</textField>
@@ -301,7 +322,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="7" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Over 365 Days"]]></textFieldExpression>
 			</textField>
@@ -312,63 +333,63 @@
 			<textField pattern="MM/dd/yyyy">
 				<reportElement x="0" y="1" width="60" height="19" uuid="fee069a3-e559-4b2a-a62a-12ad7dcee896"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{activityDate}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="60" y="0" width="70" height="20" uuid="1a8620f7-aaf6-4726-b824-bbb1d94ffd4d"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{qtyNcCreate}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="130" y="1" width="70" height="19" uuid="6ae004a3-1ebe-460a-b043-e18a4e6e1625"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{qtyNcClosed}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="200" y="1" width="60" height="19" uuid="d8b3b44d-a43b-4807-9b64-41aca0f77fbb"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{qtyNcOpen}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="260" y="1" width="60" height="19" uuid="249ab7b2-9ad9-4226-9301-33588d276fd0"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{qtyNcOpen30}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="320" y="1" width="60" height="19" uuid="6aace49f-c789-49c4-b350-4fb481d0f0b9"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{qtyNcOpen90}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="380" y="1" width="60" height="19" uuid="11190465-3870-4b34-82f8-5a407132d16c"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{qtyNcOpen120}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="441" y="1" width="56" height="19" uuid="4f8bbbe3-e47b-4a11-84bd-700b2ad8b40f"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{qtyNcOpen180}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="496" y="1" width="59" height="19" uuid="b3105e20-7e5f-410a-82e0-b7d3780193e1"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{qtyNcOpen365}]]></textFieldExpression>
 			</textField>
@@ -377,17 +398,24 @@
 	<pageFooter>
 		<band height="32">
 			<textField>
-				<reportElement x="450" y="13" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
-				<textElement textAlignment="Right"/>
+				<reportElement x="442" y="13" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<textElement textAlignment="Right">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="507" y="13" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
-				<textElement textAlignment="Left"/>
+				<reportElement x="499" y="13" width="56" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<textElement textAlignment="Left">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="0" y="13" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<reportElement x="0" y="13" width="164" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 		</band>

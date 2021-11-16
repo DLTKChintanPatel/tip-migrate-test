@@ -32,98 +32,98 @@
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="0" y="0" width="130" height="14" uuid="143de3f6-86ea-473c-bcaa-1555b23a4408"/>
 				<textElement textAlignment="Left">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{toolNum}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="130" y="0" width="80" height="14" uuid="f2ef6795-407e-44ad-8b2c-8abbada377ca"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{toolNumDesc} == null ? " " : $F{toolNumDesc}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="208" y="0" width="55" height="14" uuid="c34a345b-d0c9-4bf0-af22-daa0f37595d8"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{category} == null ? " " : $F{category}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="263" y="0" width="54" height="14" uuid="5bfef337-dc23-4597-9a4e-2d8ec66df435"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{commRefNum} == null ? " " : $F{commRefNum}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="317" y="1" width="65" height="14" uuid="85126095-92ef-4449-8f72-5ba34b92d27c"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{calStandard}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="382" y="0" width="59" height="14" uuid="6e8bcd4d-b7b9-4ea1-8dee-9e427c5df41b"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{calDueDate}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="441" y="0" width="50" height="14" uuid="a3519205-eaaa-4ada-bc9a-02e13952f789"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{calIntOrExt}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="491" y="0" width="60" height="14" uuid="56a1de97-7807-4d44-aef2-101ff2b9f725"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{frequency} == null ? " " : $F{frequency}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="551" y="0" width="35" height="14" uuid="fcfcc75e-6b5c-41fa-b42f-5cfaff66e262"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{calUses}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="586" y="0" width="60" height="14" uuid="20f56e17-f4f7-4357-b8fc-ae0cbe6e229d"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{calSatus}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="646" y="0" width="40" height="14" uuid="a56fc9f0-844b-4a70-b300-9a4cce2e54be"/>
 				<textElement textAlignment="Center">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{gtStatusCode} == null ? " " : $F{gtStatusCode}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="686" y="0" width="66" height="14" uuid="324b6ca2-c13b-4428-95a6-95208fbe8676"/>
 				<textElement textAlignment="Center">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{statusCodeLogin} == null ? " " : $F{statusCodeLogin}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="686" y="14" width="66" height="14" uuid="65c9a687-9cc4-46ff-a03d-a557171dfa3e"/>
 				<textElement textAlignment="Center">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{statCodeLoginFullName}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="0" y="14" width="130" height="14" uuid="da6d3f8f-979f-4a9a-b202-5d02cfbec21d"/>
 				<textElement textAlignment="Center">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{locationCode}]]></textFieldExpression>
 			</textField>
