@@ -11357,3 +11357,5 @@ CHARACTERISTIC_VIEWER=Characteristic Viewer
 DIMENSION_X_OF_Y=Dimension %1% of %2%
 SHOP_FLOOR_HEADER = Shop Floor Header
 RSK_TYPE_CODE=RSK Type Code
+ONLY_IMAGE_FILES_WITH_A_FILE_EXTENSION_OF_PNG_GIF_JPG_JPEG_BMP_WMF_ARE_ALLOWED_TO_BE_ATTACHED = Only image files with a file extension of .png, .gif, .jpg, .jpeg, .bmp, .wmf are allowed to be attached
+THE_ATTACHED_FILE_SIZE_EXCEEDS_THE_MAXIMUM_PIXELS = The attached file size exceeds the maximum %1% x %2% pixels

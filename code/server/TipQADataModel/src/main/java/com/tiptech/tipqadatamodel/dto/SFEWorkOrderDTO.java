@@ -1,4 +1,4 @@
-// LINT_TAG F88BF6104CF7A4174AF0030474F60BF3F1DDA5DEC6EF878F4E2CB57EC8A46E1A
+// LINT_TAG 7C3AA10C1E7F4310932BF0F090B3025D2FA0BF5EF5134AAA757AF81FC176A2C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,6 +111,11 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private long changeEventNum;
     private Long holdStepOrder;
     private Long holdStepOrderSub;
+    private Long shopFloorHeaderMtsn;
+    private long shopFloorHeaderAttachGrp;
+    private String shopFloorHeaderEnable;
+    private byte[] shopFloorHeaderAttachFile;
+
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
     }
@@ -747,5 +752,37 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setHoldStepOrderSub(Long holdStepOrderSub) {
         this.holdStepOrderSub = holdStepOrderSub;
+    }
+
+    public Long getShopFloorHeaderMtsn() {
+        return shopFloorHeaderMtsn;
+    }
+
+    public void setShopFloorHeaderMtsn(Long shopFloorHeaderMtsn) {
+        this.shopFloorHeaderMtsn = shopFloorHeaderMtsn;
+    }
+
+    public long getShopFloorHeaderAttachGrp() {
+        return shopFloorHeaderAttachGrp;
+    }
+
+    public void setShopFloorHeaderAttachGrp(long shopFloorHeaderAttachGrp) {
+        this.shopFloorHeaderAttachGrp = shopFloorHeaderAttachGrp;
+    }
+
+    public String getShopFloorHeaderEnable() {
+        return shopFloorHeaderEnable;
+    }
+
+    public void setShopFloorHeaderEnable(String shopFloorHeaderEnable) {
+        this.shopFloorHeaderEnable = shopFloorHeaderEnable;
+    }
+
+    public byte[] getShopFloorHeaderAttachFile() {
+        return shopFloorHeaderAttachFile;
+    }
+
+    public void setShopFloorHeaderAttachFile(byte[] shopFloorHeaderAttachFile) {
+        this.shopFloorHeaderAttachFile = shopFloorHeaderAttachFile;
     }
 }

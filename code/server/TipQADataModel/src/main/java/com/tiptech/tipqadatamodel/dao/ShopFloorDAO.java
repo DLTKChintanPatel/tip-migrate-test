@@ -1,4 +1,4 @@
-// LINT_TAG 8C3EA5A8E7AC6F820B1E5108D28FC18AD97B4A8F618FB961470E35ACCE65F628
+// LINT_TAG E3FC26CB36994E7DAB2B4C34EBC3DA27524D0C3705AEDA8934C253F5602CADC7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -209,7 +209,10 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY, \n ");
         sb.append(" G_WORK_ORDERS.CHANGE_EVENT_NUM, \n ");
         sb.append(" G_WORK_ORDERS.HOLD_STEP_ORDER, \n ");
-        sb.append(" G_WORK_ORDERS.HOLD_STEP_ORDER_SUB \n ");
+        sb.append(" G_WORK_ORDERS.HOLD_STEP_ORDER_SUB, \n ");
+        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_MTSN, \n");
+        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP, \n");
+        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE \n");
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
@@ -218,6 +221,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "LEFT JOIN G_PROJECT_TASK ON G_PROJECT_TASK.PROJECT_ID = G_WORK_ORDERS.PROJECT_ID AND G_PROJECT_TASK.TASK_ID = G_WORK_ORDERS.TASK_ID AND G_PROJECT_TASK.BUSINESS_UNIT IN (:buList) \n" );
         sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
         sb.append(" LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN (:buList) \n");
+        sb.append( "LEFT JOIN G_MANUFACTURING_PLAN ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
         for ( String join : qOptions.getJoins() ) {
             sb.append( join );
             sb.append( "\n" );
@@ -374,6 +378,9 @@ public class ShopFloorDAO extends BaseDAO {
             if(item[71] != null) {
                 dto.setHoldStepOrderSub(((BigDecimal)item[71]).longValue());
             }
+            dto.setShopFloorHeaderMtsn(item[72] == null ? 0 : ((BigDecimal)item[72]).longValue());
+            dto.setShopFloorHeaderAttachGrp(item[73] == null ? 0 : ((BigDecimal)item[73]).longValue());
+            dto.setShopFloorHeaderEnable((String)item[74]);
             response.add( dto );
         }
         return response;
