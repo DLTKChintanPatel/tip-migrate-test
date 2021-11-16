@@ -1,4 +1,4 @@
-// LINT_TAG D7B44922B1653C6FB06FF0B7561DAA60011286624C2EEBA24C729C5AE9D0F1B3
+// LINT_TAG 8BAF19C827456D6B210027CDAB8C9D2FDEEB283487818EF8420E91DECFB5C557
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -201,8 +201,10 @@ class ReceivingInspectionCriteriaService {
             "caption":      lang.VARIABLE_ACTUAL,
             "allowEditing": allowEdit,
             "cellTemplate": function (container, options) {
-                if (options.data.measure) {
+                if (options.data.measure && options.data.minDecimalPrecision != null) {
                     container.append(`${Number(options.data.measure).toFixed(options.data.minDecimalPrecision)} `);
+                } else if (options.data.measure) {
+                    container.append(`${options.data.measure}`);
                 } else {
                     container.append(`${""} `);
                 }
