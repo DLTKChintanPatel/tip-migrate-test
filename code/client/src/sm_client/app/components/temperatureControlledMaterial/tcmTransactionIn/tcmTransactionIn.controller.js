@@ -1,4 +1,4 @@
-// LINT_TAG B591AFF62BE439C9F022971C13024971ECB9D4952EBF0F7F96F0FEC3FD8AB739
+// LINT_TAG 77F2CAEC011B21AA379422EED5021B48E1D1FC72855C5003E388EA6CFC4682D3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -59,6 +59,7 @@ class TcmTransactionInController extends ComponentController {
         this.getAllocationStatusList();
         this.resetScreen();
         this.initAttachmentBars();
+        this.loadGtLocationList();
         this.getTcmSetup();
         this.tempInventoryGridData = [];
         this.materialExpirSupOverrides = [];
@@ -430,51 +431,92 @@ class TcmTransactionInController extends ComponentController {
         )) {
             this.warningOverdueFreezerOrCoolerCalibrations().then(res => {
                 if (res === true) {
-                    let params = {
-                        "inventoryList":             this.transactionGridData,
-                        "inventoryStatus":           this.currentRecord.inventoryStatus,
-                        "allocationStatus":          this.currentRecord.allocationStatus,
-                        "toolNum":                   this.currentRecord.toolNum,
-                        "businessUnit":              this.userData.businessUnit,
-                        "transactionType":           this.currentRecord.transactionType,
-                        "storageType":               this.currentRecord.storageType,
-                        "materialExpirSupOverrides": this.materialExpirSupOverrides,
-                        "loginId":                   this.userData.loginId,
-                        "validateAssetNumber":       validateAssetNumber
-                    };
-                    this.tcmTransactionInService.saveTcmTransactionInRecord(params).then(data => {
-                        if (data.message) {
-                            if (data.message == "ASSET_NUMBER_WARN") {
-                                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                        this.submitTransactions(false);
+                    this.validateStockRoomLocation().then(res => {
+                        if (res === true) {
+                            let params = {
+                                "inventoryList":             this.transactionGridData,
+                                "inventoryStatus":           this.currentRecord.inventoryStatus,
+                                "allocationStatus":          this.currentRecord.allocationStatus,
+                                "toolNum":                   this.currentRecord.toolNum,
+                                "businessUnit":              this.userData.businessUnit,
+                                "transactionType":           this.currentRecord.transactionType,
+                                "storageType":               this.currentRecord.storageType,
+                                "materialExpirSupOverrides": this.materialExpirSupOverrides,
+                                "loginId":                   this.userData.loginId,
+                                "validateAssetNumber":       validateAssetNumber,
+                                "stockRoomLocation":         this.currentRecord.stockRoomLocation
+                            };
+                            this.tcmTransactionInService.saveTcmTransactionInRecord(params).then(data => {
+                                if (data.message) {
+                                    if (data.message == "ASSET_NUMBER_WARN") {
+                                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                                this.submitTransactions(false);
+                                            } else {
+                                                this.$timeout(() => {
+                                                    $('#assetNumberFld').focus();
+                                                }, 100);
+                                            }
+                                        });
+                                        return;
+                                    } else if (data.message == "ASSET_NUMBER_INVALID" || data.message == "TOOL_NUM_REQUIRED" || data.message == "ASSET_NUMBER_INVALID_AND_NOT_EMPTY") {
+                                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                            this.$timeout(() => {
+                                                $('#assetNumberFld').focus();
+                                            }, 100);
+                                        });
+                                        return;
                                     } else {
-                                        this.$timeout(() => {
-                                            $('#assetNumberFld').focus();
-                                        }, 100);
+                                        this.showWarningMessage(data.message);
                                     }
-                                });
-                                return;
-                            } else if (data.message == "ASSET_NUMBER_INVALID" || data.message == "TOOL_NUM_REQUIRED" || data.message == "ASSET_NUMBER_INVALID_AND_NOT_EMPTY") {
-                                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    this.$timeout(() => {
-                                        $('#assetNumberFld').focus();
-                                    }, 100);
-                                });
-                                return;
-                            } else {
-                                this.showWarningMessage(data.message);
-                            }
-                        } else {
-                            if (data.transactionPkList && this.tcmSetup.autoGenLabel == 'T') {
-                                this.printSheet(data.transactionPkList);
-                            }
-                            this.resetScreen();
+                                } else {
+                                    if (data.transactionPkList && this.tcmSetup.autoGenLabel == 'T') {
+                                        this.printSheet(data.transactionPkList);
+                                    }
+                                    this.resetScreen();
+                                }
+                            });
                         }
                     });
                 }
             });
         }
+    }
+
+    validateStockRoomLocation() {
+        if (this.currentRecord && this.isNullOrEmpty(this.currentRecord.toolNum)) {
+            return new Promise((resolve, reject) => {
+                resolve(true);
+            });
+        }
+        let params = {
+            "toolNum":           this.currentRecord.toolNum,
+            "businessUnit":      this.userData.businessUnit,
+            'stockRoomLocation': this.currentRecord.stockRoomLocation
+        };
+        return this.dataService.validateStockRoomLocation(params)
+            .then(data => {
+                data = data.data;
+                if (data.data.message === "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION" || data.data.message === "LOCATION_RELATION_INVALID") {
+                    let warningMessage = self.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("(%1%)", this.record.toolNum);
+                    return  self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                        angular.element('#stockRoomLocation').focus();
+                        return false;
+                    });
+                } else if (data.data.message === "STOCK_ROOM_LOCATION_LOOKUP_WARN") {
+                    let warningMessage = self.vari[0][data.data.message];
+                    return self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
+                        if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            return true;
+                        } else {
+                            angular.element('#stockRoomLocation').focus();
+                            return false;
+                        }
+                    });
+                }
+                return true;
+            });
     }
 
     cancelTransactions() {
@@ -811,6 +853,7 @@ class TcmTransactionInController extends ComponentController {
         if (rows.length > 0) {
             this.currentRecord.toolNum = rows[0].toolNum;
             this.currentRecord.storageType = rows[0].storageType;
+            this.filterStockRoomLocationDropDownList(rows[0]);
         }
         angular.element( '#assetNumberQuery' ).modal( 'hide' );
     }
@@ -951,6 +994,71 @@ class TcmTransactionInController extends ComponentController {
                 this.pnList.sort();
             }
         });
+    }
+
+    findStorageLocationOnBlur() {
+        if (this.currentRecord && this.currentRecord.toolNum) {
+            let params = {
+                "toolNum":      this.currentRecord.toolNum,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.findAssetNumberList(params).then(data => {
+                if (data.data.message) {
+                    this.showWarningMessage(data.data.message);
+                    return;
+                }
+                let valid = (data.data.gtMasterList && data.data.gtMasterList.length > 0);
+                this.filterStockRoomLocationDropDownList(valid ? data.data.gtMasterList[0] : null);
+            });
+        } else {
+            this.gtLocationList = [];
+        }
+    }
+
+    loadGtLocationList() {
+        if (!this.domain.gtLocationList || this.domain.gtLocationList.length == 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "status":       "A",
+            };
+            this.dataService.listStockRoomLocation(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.domain.gtLocationList = data.gtLocationList;
+                        this.domain.gtLocationList.unshift({});
+                        this.gtLocationList = angular.copy(data.gtLocationList);
+                    }
+                });
+        }
+    }
+
+    filterStockRoomLocationDropDownList(gtMaster) {
+        if (gtMaster && gtMaster.gtMasterExt && gtMaster.gtMasterExt.useAssetStockLocRel === "T") {
+            let params = {
+                "businessUnit": gtMaster.businessUnit,
+                "toolNum":      gtMaster.toolNum
+            };
+            this.dataService.getAssetToStockRoomLocationRelList(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        let stockRoomLocationRelationList = data.assetToStockRoomLocationList.map(row => row.location);
+                        this.gtLocationList = this.domain.gtLocationList.filter(row => stockRoomLocationRelationList.includes(row.location));
+                        if (this.gtLocationList.length === 1) {
+                            this.record.stockRoomLocation = this.gtLocationList[0].location;
+                        }
+                        this.gtLocationList.unshift({});
+                    }
+                });
+        } else {
+            this.gtLocationList = angular.copy(this.domain.gtLocationList);
+        }
     }
 }
 

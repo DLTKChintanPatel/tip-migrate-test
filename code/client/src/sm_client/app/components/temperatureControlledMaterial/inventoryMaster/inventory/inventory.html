@@ -509,7 +509,7 @@
                         ng-class="{'required-field': vm.domain.imSetup.stockRoomLocationValidate === 'V'}"
                         ng-disabled="vm.disableEditRecord()"
                         style="width:80%" autocomplete="off"
-                        ng-options="temp.location as (temp.location  + ' - '  + (temp.locationDesc ? temp.locationDesc : '')) for temp in vm.gtLocationList"></select>
+                        ng-options="temp.location as (temp.location  + (temp.locationDesc ? ' - ' + temp.locationDesc : '')) for temp in vm.gtLocationList"></select>
             </div>
         </div>
     </div>

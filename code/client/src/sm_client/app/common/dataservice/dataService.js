@@ -1,4 +1,4 @@
-// LINT_TAG FF03DDA53148577FA7118CB4180AB592791F58B7313FF1CF8827008B02D434B4
+// LINT_TAG 48FD565343155B62853FFCDC1C3B2F9195AC848DE5779736FC8D08E86A729EAE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10978,6 +10978,10 @@ class DataService {
 
     checkInConsumableTransaction(params) {
         return this.doPut('gt/checkInConsumableTransaction', params);
+    }
+
+    validateStockRoomLocation(params) {
+        return this.doPut('tcm/validateStockRoomLocation', params);
     }
 
     static factory($q, $http, restService) {

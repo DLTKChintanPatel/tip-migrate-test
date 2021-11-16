@@ -1,4 +1,4 @@
-// LINT_TAG 9B60FBF0BDA66A875B65850177ADDF8A886875BFC24A4B4FBEF60D3A08F4D078
+// LINT_TAG 71462D31ADEF0689214A5A7F585A265982CC752BB947CEE72C9D5C3ADCA0EA27
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -4970,6 +4970,7 @@ class TcDetailController extends TraceableConfigurationController {
     assetNumberFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows[0].toolNum) {
             this.shelfLifeUpdateModalData.toolNum = selectedRows[0].toolNum;
+            this.filterStockRoomLocationDropDownList(selectedRows[0]);
         }
         angular.element('#assetNumberQuery').modal('hide');
     }
@@ -5945,6 +5946,50 @@ class TcDetailController extends TraceableConfigurationController {
                     return Promise.resolve(false);
                 }
             });
+        }
+    }
+
+    findStorageLocationOnBlur() {
+        if (this.currentRecord && this.currentRecord.toolNum) {
+            let params = {
+                "toolNum":      this.currentRecord.toolNum,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.findAssetNumberList(params).then(data => {
+                if (data.data.message) {
+                    this.showWarningMessage(data.data.message);
+                    return;
+                }
+                let valid = (data.data.gtMasterList && data.data.gtMasterList.length > 0);
+                this.filterStockRoomLocationDropDownList(valid ? data.data.gtMasterList[0] : null);
+            });
+        } else {
+            this.gtLocationList = [];
+        }
+    }
+
+    filterStockRoomLocationDropDownList(gtMaster) {
+        if (gtMaster && gtMaster.gtMasterExt && gtMaster.gtMasterExt.useAssetStockLocRel === "T") {
+            let params = {
+                "businessUnit": gtMaster.businessUnit,
+                "toolNum":      gtMaster.toolNum
+            };
+            this.dataService.getAssetToStockRoomLocationRelList(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        let stockRoomLocationRelationList = data.assetToStockRoomLocationList.map(row => row.location);
+                        this.gtLocationList = this.domain.gtLocationList.filter(row => stockRoomLocationRelationList.includes(row.location));
+                        if (this.gtLocationList.length === 1) {
+                            this.record.stockRoomLocation = this.gtLocationList[0].location;
+                        }
+                        this.gtLocationList.unshift({});
+                    }
+                });
+        } else {
+            this.gtLocationList = angular.copy(this.domain.gtLocationList);
         }
     }
 }

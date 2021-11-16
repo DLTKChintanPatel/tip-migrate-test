@@ -1,4 +1,4 @@
-// LINT_TAG 46D9E2C804BFD5B2DC8AC2428350FD960BE929C25BA59B085B83A044811E78E1
+// LINT_TAG 9D5573AB2FFE2D7C0CAB390B91220902F5C8F285EB52CEDF99BBFE976B87C521
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -182,7 +182,6 @@ class InventoryMasterController extends ComponentController {
                         this.warningMessage = this.getVariMessage(data.message);
                         angular.element('#warningMess').modal('show');
                     } else {
-                        this.gtLocationList = data.gtLocationList;
                         this.domain.gtLocationList = data.gtLocationList;
                         this.domain.gtLocationList.unshift({});
                     }
