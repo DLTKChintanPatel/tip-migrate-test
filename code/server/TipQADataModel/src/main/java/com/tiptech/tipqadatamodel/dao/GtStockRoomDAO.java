@@ -14,10 +14,6 @@ import com.tiptech.tipqadatamodel.dto.GtStockRoomDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -28,6 +24,12 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -193,6 +195,15 @@ public class GtStockRoomDAO extends BaseDAO {
         cr.add(Restrictions.eq("stockRoom", stockRoom));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         GtStockRoom response = (GtStockRoom) cr.uniqueResult();
+        return response;
+    }
+
+    public List<GtStockRoom> duplicateStockRoomList(String stockRoom, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtStockRoom.class);
+        cr.add(Restrictions.eq("stockRoom", stockRoom));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<GtStockRoom> response = cr.list();
         return response;
     }
     

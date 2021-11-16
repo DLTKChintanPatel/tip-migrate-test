@@ -1,4 +1,4 @@
-// LINT_TAG 19473D6CC38C343F939D56746E9AF2F9F002766932893FBDB61DE2946A619808
+// LINT_TAG 3D022236528A0931A363FE11BE6C9F23C3B977E2285FB1F4AD05AD651D088B6A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -21,6 +19,9 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -172,6 +173,22 @@ public class GtToolFamilyDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
         }
         List<GtToolFamily> response = queryList(GtToolFamily.class, conditions);
+        return response;
+    }
+
+    public List<GtToolFamily> getDuplicateGtToolFamilyList(String toolFamily, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "toolFamily", toolFamily));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<GtToolFamily> response = queryList(GtToolFamily.class, conditions);
+        return response;
+    }
+
+    public GtToolFamily getDuplicateGtToolFamily(String toolFamily, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "toolFamily", toolFamily));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GtToolFamily response = querySingle(GtToolFamily.class, conditions);
         return response;
     }
     
