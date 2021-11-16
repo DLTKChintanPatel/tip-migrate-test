@@ -7323,11 +7323,11 @@ public class ReceivingInspectionService {
                     int availableLength = 10 - costpointQcInspectId.length();
                     costpointQcInspectId += risnString.substring(risnString.length() - availableLength);
                 } else {
-                if ("T".equals(warehouse.getCostpointLeftpadRisn())) {
-                        costpointQcInspectId += "00000000000000".substring(0, 10 - (costpointQcInspectId.length() + risnString.length())) + risnString;
-                } else {
-                    costpointQcInspectId += riRecord.getRisn();
-                }
+                    if ("T".equals(warehouse.getCostpointLeftpadRisn())) {
+                            costpointQcInspectId += "00000000000000".substring(0, 10 - (costpointQcInspectId.length() + risnString.length())) + risnString;
+                    } else {
+                        costpointQcInspectId += riRecord.getRisn();
+                    }
                 }
                 gHostTrans.setCostpointQcInspectId(costpointQcInspectId);
                 gHostTrans.setLocationAccept(riRecord.getLocationAccept());
@@ -7725,10 +7725,10 @@ public class ReceivingInspectionService {
                 //gHostTransDisp.setInspId(riRecord.getRisn());
                 //gHostTransDisp.setShelfLifeExpire(riTransact.getShelfLifeExpire());
                 if(isDeltekInterface) {
-                if(!"T".equals(bu.getUseCauseCodePaymentDisp())) {
-                        gHostTransDisp.setPaymentDisp(bu.getCostpointDisposition());
+                    if(!"T".equals(bu.getUseCauseCodePaymentDisp())) {
+                            gHostTransDisp.setPaymentDisp(bu.getCostpointDisposition());
                     } else {
-                        gHostTransDisp.setPaymentDisp(getRiTransactPaymentDisp(riTransact, riRecord.getBusinessUnit()));
+                            gHostTransDisp.setPaymentDisp(getRiTransactPaymentDisp(riTransact, riRecord.getBusinessUnit()));
                     }
                 }
                 gHostTransDisp.setBusinessUnit(riRecord.getBusinessUnit());
@@ -10211,18 +10211,19 @@ public class ReceivingInspectionService {
             } else  if (res.getCritSn() != null && res.getCritSn() > 0) {
                 // regular criteria
                 RiCriteria crit = receivingDAO.getRiCriteria(res.getCritSn(), res.getCritRev(), res.getOriginatingBusinessUnit());
-                dto.setProcessName(crit.getCritDesc());
-                dto3.setCharNo(crit.getCritCode());
-                dto3.setRefLocation(crit.getReferenceLocation());
-                dto3.setDesignator(crit.getClassification());
-                dto3.setRequirement(crit.getCritDesc());
-                dto3.setResults(res.getFaiResultTrace());
-                String toolNum = toolList.stream()
-                        .filter( item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
-                        .map(obj -> obj.getToolNum() )
-                        .findFirst().orElse("");
-                dto3.setTooling(toolNum);
-
+                if (crit != null) {
+                    dto.setProcessName(crit.getCritDesc());
+                    dto3.setCharNo(crit.getCritCode());
+                    dto3.setRefLocation(crit.getReferenceLocation());
+                    dto3.setDesignator(crit.getClassification());
+                    dto3.setRequirement(crit.getCritDesc());
+                    dto3.setResults(res.getFaiResultTrace());
+                    String toolNum = toolList.stream()
+                            .filter(item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
+                            .map(obj -> obj.getToolNum())
+                            .findFirst().orElse("");
+                    dto3.setTooling(toolNum);
+                }
 //                if ("F".equals(crit.getAccountability()) && functionalTest == null) {
 //                    List<RiNumResult> numList = receivingDAO.getRiNumResultByCrit ( risn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
 //                    int idx = 0;
@@ -10246,17 +10247,19 @@ public class ReceivingInspectionService {
             } else {
                 // common criteria
                 RiCommCrit crit = receivingDAO.getRiCommCriteriaRecord(res.getCritCode(), res.getOriginatingBusinessUnit());
-                dto.setProcessName(crit.getCritDesc());
-                dto3.setCharNo(crit.getCritCode());
-                dto3.setRefLocation(crit.getReferenceLocation());
-                dto3.setDesignator(crit.getClassification());
-                dto3.setRequirement(crit.getCritDesc());
-                dto3.setResults(res.getFaiResultTrace());
-                String toolNum = toolList.stream()
-                        .filter( item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
-                        .map(obj -> obj.getToolNum() )
-                        .findFirst().orElse("");
-                dto3.setTooling(toolNum);
+                if (crit != null) {
+                    dto.setProcessName(crit.getCritDesc());
+                    dto3.setCharNo(crit.getCritCode());
+                    dto3.setRefLocation(crit.getReferenceLocation());
+                    dto3.setDesignator(crit.getClassification());
+                    dto3.setRequirement(crit.getCritDesc());
+                    dto3.setResults(res.getFaiResultTrace());
+                    String toolNum = toolList.stream()
+                            .filter(item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
+                            .map(obj -> obj.getToolNum())
+                            .findFirst().orElse("");
+                    dto3.setTooling(toolNum);
+                }
 
 //                if ("F".equals(crit.getAccountability()) && functionalTest == null) {
 //                    List<RiNumResult> numList = receivingDAO.getRiNumResultByCrit ( risn, res.getBusinessUnit(), res.getCritCode(), 0, 0 );
