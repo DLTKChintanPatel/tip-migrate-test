@@ -3079,7 +3079,9 @@ The installer found Java at = ${javaw_executable}</text>
         </showText>
         <showText>
             <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost/TipQAWeb/views/home.html or http://localhost/TipQAWeb/sfe/home.html</text>
+            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost/TipQAWeb/views/home.html or http://localhost/TipQAWeb/sfe/home.html
+				or https://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery
+			</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
