@@ -17,7 +17,7 @@
                                     <i class="fa fa-trash-o"></i>
                                 </button>
                                 <select ng-model="vm.selectQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.id as query.name for query in vm.savedQueries"></select>
-                                <span ng-if="vm.currentQuery.isDefault"> {{ vm.lang.USER_DEFAULT_Q }} </span>
+                                <span ng-if="vm.currentQuery.isDefault == 'T'"> {{ vm.lang.USER_DEFAULT_Q }} </span>
                                 <span ng-if="vm.currentQuery.isMachine"> {{ vm.lang.MACH_DEFAULT_Q }} </span>
                             </div>
                             <div class="col-sm-2">
@@ -80,32 +80,72 @@
     </div>
 </div>
 
-<div class="modal" id="SaveQueryModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1070;">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+<div class="modal" id="SaveQueryModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1050;">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 50%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{ vm.lang.SAVE_QUERY_MODAL_TITLE }}</h5>
+                <h5 class="modal-title">{{vm.lang.SAVE_QUERY_MODAL_TITLE}}</h5>
             </div>
-            <div class="modal-body">
-                <div class="padding-sevenpx">
-                    {{ vm.lang.SAVE_QUERY_MODAL_DESC }}
+            <div class="modal-body" style="height: 380px;">
+                <div class="col-sm-12">
+                    <div class="margin-btn-rows">
+                        <div class="col-sm-10">
+                            <label>{{vm.lang.SAVE_QUERY_MODAL_DESC}}</label>
+                        </div>
+                    </div>
+                    <div class="margin-btn-rows">
+                        <div class="col-sm-10">
+                            <input type="text" ng-model="vm.currentQuery.name" class="form-control" ng-blur="vm.nameChanged()" autocomplete="off"/>
+                        </div>
+                    </div>
+                    <div class="margin-btn-rows">
+                        <div class="col-sm-4">
+                            <div class="margin-btn-rows">
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.currentQuery.isDefault"
+                                    ng-disabled="vm.markAsDefaultDisabled()"/>
+                                <label> {{vm.lang.MARK_AS_DEFAULT}} </label>
+                            </div>
+                            <div class="margin-btn-rows">
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.saveQueryReadOnly || vm.currentQuery.supervisedLoginId == 'T'"
+                                    ng-model="vm.currentQuery.savePublic" ng-click="vm.savePublicChanged()"/>
+                                <label> {{vm.lang.PUBLIC}} </label>
+                            </div>
+                            <div class="margin-btn-rows">
+                                <label>{{vm.lang.SECURITY_GROUPS}}</label>
+                                <div ng-dropdown-multiselect="" selected-model="vm.selectedSecurityGroups" 
+                                options="vm.allowedSecurityGroups" extra-settings="vm.dropdownSettings" style="width:500px;" 
+                                ng-if="!vm.isSingleSecGrp" disabled="vm.saveQueryReadOnly || vm.currentQuery.savePublic != 'T'"></div>
+                                <div ng-if="vm.isSingleSecGrp">
+                                    <input type="checkbox" ng-checked="vm.currentQuery.savePublic == 'T'" disabled/>
+                                    <label>{{vm.selectedSecurityGroups[0].label}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-8">
+                            <div class="margin-btn-rows">
+                                <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.saveQueryReadOnly || vm.currentQuery.savePublic == 'T'"
+                                    ng-model="vm.currentQuery.supervisedLoginId" ng-click="vm.supervisedLoginIdChanged()"/>
+                                <label> {{vm.lang.SUPERVISED_LOGIN_ID}} </label>
+                                <button type="button" class="btn-sm btn-primary" ng-click="vm.findLoginId()" 
+                                    ng-disabled="vm.saveQueryReadOnly || vm.currentQuery.supervisedLoginId != 'T'">{{vm.lang.FIND_LOGIN_ID}}</button>
+                                <button class="btn" title="Delete" ng-click="vm.removeLoginIds()" 
+                                    ng-disabled="vm.saveQueryReadOnly || !vm.selectedLoginIds || vm.selectedLoginIds.length == 0"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            </div>
+                            <div class="margin-btn-rows">
+                                <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>
+                                <select ng-model="vm.selectedLoginIds" style="height:130px" multiple class="form-control">
+                                    <option ng-repeat="x in vm.loginIdOptions" value="{{x.loginid}}">
+                                        {{x.loginid}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{x.firstName}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{x.lastName}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="margin-btn-rows pull-right" style="margin-top: 10px;">
+                        <button type="button" class="btn-sm" data-dismiss="modal">{{vm.lang.CANCEL}}</button>
+                        <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveQuery();" ng-disabled="vm.saveQueryReadOnly || !vm.currentQuery.name">{{ vm.lang.SAVE}}</button>
+                    </div>
                 </div>
-                <div class="padding-sevenpx">
-                    <input type="text" ng-model="vm.newQueryName" class="form-control"  name="none" autocomplete="off"/>
-                </div>
-                <div ng-if="!vm.currentQuery.isMachine">
-                    <input type="checkbox" class="mark-as-default-checkbox" ng-model="vm.markDefault" id="defaultQueryInQueryBuilder2" />
-                    <label for="defaultQueryInQueryBuilder2" class="mark-as-default-label"> {{ vm.lang.MARK_AS_DEFAULT }} </label>
-                </div>
-                <div ng-if="vm.queryType === 'SFE_TI'">
-                    <input ng-disabled="vm.currentQuery.isMachine" type="checkbox" class="mark-as-default-checkbox" ng-model="vm.markMachine"
-                        id="machineQueryInQueryBuilder2" />
-                    <label for="machineQueryInQueryBuilder2" class="mark-as-default-label"> {{ vm.lang.MARK_AS_MACHINE }} </label>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.lang.CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveQuery();" ng-disabled="!vm.newQueryName">{{ vm.lang.SAVE}}</button>
             </div>
         </div>
     </div>
