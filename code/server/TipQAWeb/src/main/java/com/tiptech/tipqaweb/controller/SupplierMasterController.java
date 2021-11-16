@@ -1,4 +1,4 @@
-// LINT_TAG 9ABBC11CD8108FA7193043B260ED97699328B05CBD403882F85A2DCDC509D27D
+// LINT_TAG 2C9F62E3F2E5CB95F99A03A8395BC868630F3DC55F6D0E2D1FAC7B97EA265FFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1260,7 +1260,7 @@ public class SupplierMasterController {
     public BaseDTO testMigrateSupplierSiteData (@RequestBody BaseRequestDTO req) {
         BaseDTO response = new BaseDTO();
         try {
-            if ( supplierSiteMigrationService.testMigrateSupplierSiteData(req.getBusinessUnit(), "N/A") ) {
+            if ( supplierSiteMigrationService.testMigrateSupplierSiteData(req.getBusinessUnit()) ) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 response.setMessage("Voila!");
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 96D80DF2D4AB8BF886136F3FEB327497842E113F1F618668E22360223CFFD1D9
+// LINT_TAG C7984D509A38FEBD0AEFEFE2220FFB24E22AD22E4067F759FF5E1F9BAB49CB18
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1511,6 +1511,7 @@ public class WorkOrderService {
         WorkOrderQueryResult wo = woList.get(0);
         List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(wo.getWorkOrder(), wo.getBusinessUnit());
         List<String> serialNums = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
+        SnSetupDTO snSetup = snSetupDAO.getSnSetup(req.getBusinessUnit());
 
 
         //List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(req, buList, null, true);
@@ -1527,7 +1528,7 @@ public class WorkOrderService {
 //            List<SnSpecInstructions> iList = snSpecInstDAO.getSpecificInstructionDetails(req.getWorkOrder(),
 //                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub());
             List<SnSpecInstructions> instructionList = snSpecInstDAO.getSnSpecInstructionForChangeEvent(req.getWorkOrder(), req.getBusinessUnit(),
-                    dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub(), dto.getChangeEventNum());
+                    dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub(), dto.getChangeEventNum(), snSetup.getSubstWorkOrder());
 
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(item.getPlanNumber(), item.getPlanRevision(), businessUnitList);

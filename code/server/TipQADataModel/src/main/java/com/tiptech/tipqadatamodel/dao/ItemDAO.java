@@ -1,4 +1,4 @@
-// LINT_TAG C4F82DC75685EACBC00C997629929846049F338D76D8D1357A4DBA6B3C9D9C6C
+// LINT_TAG FAEC7E02FEB794975D100F0917625260426F46E9FAFD9DACAD14631D1CDD74D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3947,12 +3947,13 @@ public class ItemDAO extends BaseDAO {
         return snBomUpper;
     }
  
-    public List<SnBomUpper> getBomUpperLevelListSpecific(Session session, String partNumber, String partRev, String workOrder, String businessUnit) {
+    public List<SnBomUpper> getBomUpperLevelListSpecific(Session session, String partNumber, String partRev, String workOrder, String businessUnit,
+                                                         String substPartNumber, String substPartRev) {
         Criteria cr = session.createCriteria(SnBomUpper.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         if(!isNullorEmpty(partNumber)) {
-            if("N/A".equals(partNumber)) {
-                cr.add(Restrictions.or(Restrictions.eq("ulPartNumber", "N/A"), Restrictions.eq("ulPartNumber", ""), Restrictions.isNull("ulPartNumber")));
+            if(substPartNumber.equals(partNumber)) {
+                cr.add(Restrictions.or(Restrictions.eq("ulPartNumber", substPartNumber), Restrictions.eq("ulPartNumber", ""), Restrictions.isNull("ulPartNumber")));
             } else {
                 if(partNumber.contains("%") || partNumber.contains("_")) {
                     cr.add(Restrictions.like("ulPartNumber", partNumber));                
@@ -3969,8 +3970,8 @@ public class ItemDAO extends BaseDAO {
             }
         }
         if(!isNullorEmpty(partRev)) {
-            if("N/A".equals(partRev)) {
-                cr.add(Restrictions.or(Restrictions.eq("ulPartRev", "N/A"), Restrictions.eq("ulPartRev", ""), Restrictions.isNull("ulPartRev")));
+            if(substPartRev.equals(partRev)) {
+                cr.add(Restrictions.or(Restrictions.eq("ulPartRev", substPartRev), Restrictions.eq("ulPartRev", ""), Restrictions.isNull("ulPartRev")));
             } else {
                 if(partRev.contains("%") || partRev.contains("_")) {
                     cr.add(Restrictions.like("ulPartRev", partRev));                
@@ -4388,7 +4389,7 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public SnUpperLevel getSnUpperLevelTraceableConfiguration(LowerLevelResponseDTO request) {
+    public SnUpperLevel getSnUpperLevelTraceableConfiguration(LowerLevelResponseDTO request, String substWO) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
@@ -4407,7 +4408,7 @@ public class ItemDAO extends BaseDAO {
                 } else {
                     cr.add(Restrictions.or(
                             Restrictions.eq("workOrder", ""),
-                            Restrictions.eq("workOrder", "N/A"),
+                            Restrictions.eq("workOrder", substWO),
                             Restrictions.isNull("workOrder")));
                 }
             }

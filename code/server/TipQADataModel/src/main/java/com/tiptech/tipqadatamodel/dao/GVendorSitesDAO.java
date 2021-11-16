@@ -1,4 +1,4 @@
-// LINT_TAG F49C309B04314D796B8F14C4EBC30405604626CA642439AEA4D0A043E30AB518
+// LINT_TAG F92C36A320EF168AD8FE83A23F2C5BFED9BCB612BC277BE1F4F0AF2A4CD3A6E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,14 +7,10 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import com.tiptech.tipqadatamodel.domain.GVendorSitesHist;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -24,8 +20,13 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.LogManager;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -82,7 +83,7 @@ public class GVendorSitesDAO {
     }
     
     //TODO all calls for a vendor site list -should- use this one, others left until we can find them all and fix them.
-    public List<GVendorSites> getVendorSiteList(String supplier, String businessUnit, String rStatus, String activateSupplierBySiteCode) {
+    public List<GVendorSites> getVendorSiteList(String supplier, String businessUnit, String rStatus, String activateSupplierBySiteCode, String defaultSiteCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GVendorSites.class);
         cr.add(Restrictions.eq("VNumber", supplier));
@@ -92,21 +93,21 @@ public class GVendorSitesDAO {
         }
         if ( StringUtils.isNotEmpty(activateSupplierBySiteCode) ) {
             if ( "T".equals(activateSupplierBySiteCode) ) {
-                cr.add(Restrictions.ne("siteCode", "N/A"));
+                cr.add(Restrictions.ne("siteCode", defaultSiteCode));
             } else {
-                cr.add(Restrictions.eq("siteCode", "N/A"));
+                cr.add(Restrictions.eq("siteCode", defaultSiteCode));
             }
         }
         List<GVendorSites> vendorSites = cr.list();
         return vendorSites;
     }
 
-    public List<GVendorSites> getVendorSites(String supplier, String businessUnit) {
-        return getVendorSiteList(supplier, businessUnit, null, null);
+    public List<GVendorSites> getVendorSites(String supplier, String businessUnit, String defaultSiteCode) {
+        return getVendorSiteList(supplier, businessUnit, null, null, defaultSiteCode);
     }
     
-    public List<GVendorSites> getVendorSitesList(String supplier, String businessUnit) {
-        return getVendorSiteList(supplier, businessUnit, "A", null);
+    public List<GVendorSites> getVendorSitesList(String supplier, String businessUnit, String defaultSiteCode) {
+        return getVendorSiteList(supplier, businessUnit, "A", null, defaultSiteCode);
     }
     
     /**

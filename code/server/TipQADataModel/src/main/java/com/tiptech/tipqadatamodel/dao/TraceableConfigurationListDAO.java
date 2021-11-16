@@ -1,4 +1,4 @@
-// LINT_TAG 8819225CC23899249028D5F3E1C8D12E3516BD8F415E35A02522F2137E9F1EFF
+// LINT_TAG 4B3DEF87FF4276FA81AAB7C220DE900FE24E23F48EBEF6E9BCD5ACD8D148A949
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -564,7 +564,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return response;
     }
     
-    public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO, boolean isFromInterface) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
+    public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO, boolean isFromInterface, String substWO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
         TcCreateResponseDTO responseDTO = new TcCreateResponseDTO();
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(requestDTO.getBusinessUnit());
         List<String> buList = new ArrayList();
@@ -578,7 +578,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         Date now = dateUtils.getCurrentUTCDate();
 
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit());
-        String workOrder = !isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : "N/A";
+        String workOrder = !isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : substWO;
 
         //Validate Traceable Configuration
         if(!requestDTO.isIsLotCode()){
@@ -599,7 +599,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             if(!bomUpperLevels.isEmpty()) {
                 bomUpperLevel = bomUpperLevels.get(0);
             } else {
-                bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), "N/A", requestDTO.getPartRevision(), requestDTO.getBusinessUnit());
+                bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), substWO, requestDTO.getPartRevision(), requestDTO.getBusinessUnit());
                 if(!bomUpperLevels.isEmpty()) {
                     bomUpperLevel = bomUpperLevels.get(0);
                 } else {
@@ -607,7 +607,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                 if(!bomUpperLevels.isEmpty()) {
                     bomUpperLevel = bomUpperLevels.get(0);
                     } else {
-                        bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), "N/A", snSetup.getSubstPartRev(), requestDTO.getBusinessUnit());
+                        bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), substWO, snSetup.getSubstPartRev(), requestDTO.getBusinessUnit());
                         if (!bomUpperLevels.isEmpty()) {
                             bomUpperLevel = bomUpperLevels.get(0);
 //                            bomUpperLevel.setUlPartNumber(requestDTO.getPartRevision());
@@ -640,7 +640,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             for(int i = 0; i < serialNumberList.size(); i++) {
                 boolean success = false;
                 SnUpperLevel snUpperLevel = new SnUpperLevel();
-                this.initSnUpperLevel(requestDTO, snUpperLevel, serialNumberList.get(i));
+                this.initSnUpperLevel(requestDTO, snUpperLevel, serialNumberList.get(i), substWO);
                 snUpperLevel.setDateModified(now);
                 snUpperLevel.setWhoModified(requestDTO.getLoginId());
                 if(bomUpperLevel != null) {
@@ -755,8 +755,8 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return isSuccessful;
     }
     
-    private void initSnUpperLevel(TcCreateRequestDTO request, SnUpperLevel snUpperLevel, String serialNumber) {
-        snUpperLevel.setWorkOrder(!isNullorEmpty(request.getWorkOrder()) ? request.getWorkOrder() : "N/A");
+    private void initSnUpperLevel(TcCreateRequestDTO request, SnUpperLevel snUpperLevel, String serialNumber, String substWO) {
+        snUpperLevel.setWorkOrder(!isNullorEmpty(request.getWorkOrder()) ? request.getWorkOrder() : substWO);
         snUpperLevel.setUlPartNumber(request.getPartNumber());
         //snUpperLevel.setWorkOrder(request.getWorkOrder());
         snUpperLevel.setUlPartRev(request.getPartRevision());

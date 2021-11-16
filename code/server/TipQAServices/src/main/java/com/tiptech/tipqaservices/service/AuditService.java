@@ -1,4 +1,4 @@
-// LINT_TAG 9CC2C0F41671EAA2E7E303C8FC8CF8D316BE5395BBB16839B1296EAD69AF78A
+// LINT_TAG 850C84A55F321BD9976F5B4ED5F3C1C7630A52FC0DE407972985E2D71B3DB68F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1567,7 +1567,7 @@ public class AuditService {
             String supplier = amRecord.getSupplier();
             String siteCode = amRecord.getSiteCode();
             if ( siteCode == null ) {
-                siteCode = "N/A";
+                siteCode = userInfo.getDefaultSiteCode();
             }
             SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails(userInfo.getBusinessUnit(), supplier, siteCode);
             if ( temp != null && temp.getDefaultInternalContact1() != null && temp.getDefaultInternalContact1().length() > 0 ) {

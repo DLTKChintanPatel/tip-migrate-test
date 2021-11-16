@@ -1,4 +1,4 @@
-// LINT_TAG A617CB8595094B6C78875A78E3F0DAED97820A8F62E58D82ECCAAC9DB54ABE2A
+// LINT_TAG D2A733A6AEADDCC2B6748E2026720D30149ECD771A5B9631AED071BB6DD98D95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -339,7 +339,7 @@ public class SourceInspectionService {
         String supplierStatus = null;
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         if(!"T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
-            request.setSiteCode("N/A");
+            request.setSiteCode(userInfo.getDefaultSiteCode());
         }
         List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(request.getSupplier(), request.getSiteCode(), request.getBusinessUnit(), businessUnits);
         if(!isNull(status) && !status.isEmpty()){

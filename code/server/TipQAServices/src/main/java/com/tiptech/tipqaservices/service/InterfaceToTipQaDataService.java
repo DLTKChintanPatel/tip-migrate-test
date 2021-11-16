@@ -1,4 +1,4 @@
-// LINT_TAG 2B7F84942AF499573D3D7C8E8379EDCD4F2B6C46B03C5543F0A7A33A3E194441
+// LINT_TAG 9CC374C94FF54422FA339CDF17F93DD45F4D5AA7808218E1FEC44C62D67B8C1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4383,7 +4383,8 @@ public class InterfaceToTipQaDataService {
             String inventoryItemNumber = isNull(inventory) ? null : inventory.getInventoryItemNumber();
             String workOrder = isNull(inventory) ? null : inventory.getWorkOrder();
             TcCreateRequestDTO traceableReqDto = getTraceableReqDtoFromStgSn(transTmp, partRev, lotQty, lotCode, inventoryItemNumber, workOrder);
-            traceableConfigurationListDAO.createTraceableConfiguration(traceableReqDto, true);
+            SnSetupDTO snSetup = snSetupDAO.getSnSetup(traceableReqDto.getBusinessUnit());
+            traceableConfigurationListDAO.createTraceableConfiguration(traceableReqDto, true, snSetup.getSubstWorkOrder());
             hasCreatedTraceableConfig = true;
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId,
@@ -4716,7 +4717,7 @@ public class InterfaceToTipQaDataService {
                         boolean noSiteCodeAvailable = false;
                         if(isNull(siteCodeExistForSupplier.get(stgSites.getvNumber()))){
                             siteCodeExistForSupplier.put(stgSites.getvNumber(), true);
-                            List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList(stgSites.getvNumber(), stgSites.getBusinessUnit(), "A", null);
+                            List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList(stgSites.getvNumber(), stgSites.getBusinessUnit(), "A", null, gBusinessUnit.getDefaultSiteCode());
                             if (list.isEmpty()) {
                                 noSiteCodeAvailable = true;
                             }

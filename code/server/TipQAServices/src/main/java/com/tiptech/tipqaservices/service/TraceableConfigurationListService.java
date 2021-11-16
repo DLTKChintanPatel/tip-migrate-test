@@ -1,4 +1,4 @@
-// LINT_TAG 798ADEA72F14C37339596E1238045BBF7997B697BA5242C381597D018A7E9ABB
+// LINT_TAG AF1A717D8CA92BC4A613E722397E647AE3FF9B433E2466C92B3403077C27CE3C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -856,14 +856,14 @@ public class TraceableConfigurationListService {
         List<SnBomLower> bomUnfilteredLowerLevelList = new ArrayList<>();
         List<SnBomLower> bomLowerLevelList = new ArrayList<>();
         if (!isNullorEmpty(request.getWorkOrder())) {
-            bomUpperLevelList = itemDAO.getBomUpperLevelListSpecific(session, null, null, request.getWorkOrder(), request.getBusinessUnit());
+            bomUpperLevelList = itemDAO.getBomUpperLevelListSpecific(session, null, null, request.getWorkOrder(), request.getBusinessUnit(), snSetup.getSubstPartNumber(), snSetup.getSubstPartRev());
         } else if (!isNullorEmpty(request.getPartRev())) {
-            bomUpperLevelList = itemDAO.getBomUpperLevelListSpecific(session, request.getPartNumber(), request.getPartRev(), null, request.getBusinessUnit());
+            bomUpperLevelList = itemDAO.getBomUpperLevelListSpecific(session, request.getPartNumber(), request.getPartRev(), null, request.getBusinessUnit(), snSetup.getSubstPartNumber(), snSetup.getSubstPartRev());
         } else {
-            bomUpperLevelList = itemDAO.getBomUpperLevelListSpecific(session, request.getPartNumber(), "N/A", null, request.getBusinessUnit());
+            bomUpperLevelList = itemDAO.getBomUpperLevelListSpecific(session, request.getPartNumber(), "N/A", null, request.getBusinessUnit(), snSetup.getSubstPartNumber(), snSetup.getSubstPartRev());
         }
         for (SnBomUpper upper : bomUpperLevelList) {
-            getTraceableBOMLowerAtDepth(session, upper.getUlsn(), upper.getUlRev(), request.getBusinessUnit(), bomUnfilteredLowerLevelList, 0);
+            getTraceableBOMLowerAtDepth(session, upper.getUlsn(), upper.getUlRev(), request.getBusinessUnit(), bomUnfilteredLowerLevelList, 0, snSetup);
         }
         for (SnBomLower lower : bomUnfilteredLowerLevelList) {
             if((!isNullorEmpty(request.getCompPartNumber()) && request.getCompPartNumber().equals(lower.getLlPartNumber()) && isNullorEmpty(request.getReferenceDesignator())) ||
@@ -907,7 +907,7 @@ public class TraceableConfigurationListService {
         return false;
     }
     
-    public void getTraceableBOMLowerAtDepth(Session session, long ulsn, BigDecimal ulRev, String businessUnit, List<SnBomLower> bomLowerLevelList, long depth) {
+    public void getTraceableBOMLowerAtDepth(Session session, long ulsn, BigDecimal ulRev, String businessUnit, List<SnBomLower> bomLowerLevelList, long depth, SnSetupDTO snSetup) {
         List<SnBomLower> lowersOrig = itemDAO.getsnBomLowerList(session, businessUnit, ulsn, ulRev);
         List<SnBomLower> lowers = new ArrayList<>();
         for(SnBomLower lower : lowersOrig) {
@@ -918,9 +918,9 @@ public class TraceableConfigurationListService {
         bomLowerLevelList.addAll(lowers);
         if(depth < 4) {
             for(SnBomLower lower : lowers) {
-                List<SnBomUpper> uppers = itemDAO.getBomUpperLevelListSpecific(session, lower.getLlPartNumber(), lower.getLlPnRev(), null, businessUnit);
+                List<SnBomUpper> uppers = itemDAO.getBomUpperLevelListSpecific(session, lower.getLlPartNumber(), lower.getLlPnRev(), null, businessUnit, snSetup.getSubstPartNumber(), snSetup.getSubstPartRev());
                 for(SnBomUpper upper : uppers) {
-                    getTraceableBOMLowerAtDepth(session, upper.getUlsn(), upper.getUlRev(), businessUnit, bomLowerLevelList, depth + 1);
+                    getTraceableBOMLowerAtDepth(session, upper.getUlsn(), upper.getUlRev(), businessUnit, bomLowerLevelList, depth + 1, snSetup);
                 }
             }
         }
@@ -935,7 +935,8 @@ public class TraceableConfigurationListService {
     }
 
     public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
-        TcCreateResponseDTO responseDTO = traceableConfigurationListDAO.createTraceableConfiguration(requestDTO, false);
+        SnSetupDTO snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
+        TcCreateResponseDTO responseDTO = traceableConfigurationListDAO.createTraceableConfiguration(requestDTO, false, snSetup.getSubstWorkOrder());
         return responseDTO;
     }
 
@@ -1696,6 +1697,7 @@ public class TraceableConfigurationListService {
             buObject = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         }
 
+        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(req.getBusinessUnit());
         List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(req.getBusinessUnit(), req.getUlsn(), req.getUlRev(), businessUnits, null);
         for(LowerLevelResponseDTO lowerList1 : lowerList) {
             TraceableIndenturedChartView tempChart = new TraceableIndenturedChartView();
@@ -1799,7 +1801,7 @@ public class TraceableConfigurationListService {
 
             tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(), lowerList1.getPartDesc(), null, tempChart.getNcCount(), tempChart.getIpCount(), tempChart.getRiCount(), tempChart.getTiCount(), null, lowerList1.getLotCode(), lowerList1.getDateCode(), lowerList1.getHeatCode(), lowerList1.getTraceCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen, lowerList1.getInventoryItemNumber()));
             tempChart.setTraceableItem(isTraceableItem(lowerList1));
-            SnUpperLevel upperLevel = itemDAO.getSnUpperLevelTraceableConfiguration(lowerList1);
+            SnUpperLevel upperLevel = itemDAO.getSnUpperLevelTraceableConfiguration(lowerList1, snSetup.getSubstWorkOrder());
             if(upperLevel != null) {
                 TraceableIndenturedViewResponseDTO responseTemp = new TraceableIndenturedViewResponseDTO();
 
@@ -2076,11 +2078,13 @@ public class TraceableConfigurationListService {
         List<Long> ri = new ArrayList<>();
         List<Long> ti = new ArrayList<>();
 
+        SnSetupDTO snSetup = null;
         List<String> businessUnits = null;
         GBusinessUnit buObject = new GBusinessUnit();
         if(!isNullorEmpty(req.getBusinessUnit())) {
             businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             buObject = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+            snSetup = snSetupDAO.getSnSetup(req.getBusinessUnit());
         }
 
         List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(req.getBusinessUnit(), req.getUlsn(), req.getUlRev(), businessUnits, null);
@@ -2100,7 +2104,7 @@ public class TraceableConfigurationListService {
                 ri.addAll(riList);
             }
             
-            SnUpperLevel upperLevel = itemDAO.getSnUpperLevelTraceableConfiguration(lowerList1);
+            SnUpperLevel upperLevel = itemDAO.getSnUpperLevelTraceableConfiguration(lowerList1, isNull(snSetup) ? "N/A" : snSetup.getSubstWorkOrder());
             if(upperLevel != null) {
                 TraceableIndenturedListRec temp = new TraceableIndenturedListRec();
                 temp = getTraceableIndenturedRec(upperLevel);

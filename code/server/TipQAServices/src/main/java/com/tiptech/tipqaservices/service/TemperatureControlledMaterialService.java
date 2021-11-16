@@ -1,4 +1,4 @@
-// LINT_TAG CECA38D3DD98716AA2DCDA5ECB1D44B2A3634672342B321CA15833B7CB3884E6
+// LINT_TAG A31CB893B3E8738DE7F52308F535557DB7D451011C3E7A5BBE0689B974669EF6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -831,7 +831,7 @@ public class TemperatureControlledMaterialService {
         List<String> buList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
         List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        return temperatureControlledMaterialDAO.getBondingMaterialInformation(req.getTransactionSn(), buList, withParentBuList);
+        return temperatureControlledMaterialDAO.getBondingMaterialInformation(req.getTransactionSn(), buList, withParentBuList, userInfo.getDefaultSiteCode());
     }
 
     public ReportResponseDTO generateBondingMaterialLabel(TcmBondingMaterialLabelInformationRequestDTO request) throws JRException, IOException, Exception {
@@ -858,7 +858,7 @@ public class TemperatureControlledMaterialService {
             label.setManufacturer(request.getBusinessUnit());
         }
         else {
-            if(bondingMaterialInfo.getSiteCode() == null || bondingMaterialInfo.getSiteCode().equals("N/A")){
+            if(bondingMaterialInfo.getSiteCode() == null || bondingMaterialInfo.getSiteCode().equals(userInfo.getDefaultSiteCode())) {
                 label.setManufacturer(bondingMaterialInfo.getSupplier());
             }
             else {
