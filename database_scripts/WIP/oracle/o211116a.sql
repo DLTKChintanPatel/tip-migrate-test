@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 11/15/2021
+       date: 11/16/2021
    versions: 10.0.0.16
       issue: TWJ-5927
        desc: Increasing size of column AS_SAMP_MTHD_DFLT of RI_SETUP table
@@ -14,7 +14,7 @@ DECLARE
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o211115a';
+  filename := 'o211116a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
