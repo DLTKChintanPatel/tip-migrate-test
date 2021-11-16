@@ -1,4 +1,4 @@
-// LINT_TAG CCA307FD870745C8F61E9C2BE4371628EB8E0FF1FD3A582E508715B35C5CD0F5
+// LINT_TAG 116446D348DA613876EB7720604BC808826982E53E0CE44C7CA2228074752296
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -513,7 +513,7 @@ public class BusinessUnitService {
              */
             if ("F".equals(buFromDbOld.getActivateSupplierBySiteCode()) && "T".equals(buFromDb.getActivateSupplierBySiteCode())) {
                 //whole nine yards!
-                supplierSiteMigrationService.migrateSupplierSiteData(session, reqBuObj.getBusinessUnit(), buFromDb.getDefaultSiteCode());
+                supplierSiteMigrationService.migrateSupplierSiteData(session, reqBuObj.getBusinessUnit());
             }
         }
         else if(request.isIsCreating()){
