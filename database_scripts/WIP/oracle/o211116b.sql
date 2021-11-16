@@ -6,8 +6,7 @@
    versions: 10.0.0.16
       issue: TWJ-6015
        desc: Create table Q_SAVED_QUERY_AC_ID_REL, 
-            ADD Column SUPERVISED_LOGIN_ID in table Q_SAVED_QUERY,
-            Add DATE_RELEASED to sfe query builder for both WO and TI
+            ADD Column SUPERVISED_LOGIN_ID in table Q_SAVED_QUERY
 */
 
 DECLARE 
