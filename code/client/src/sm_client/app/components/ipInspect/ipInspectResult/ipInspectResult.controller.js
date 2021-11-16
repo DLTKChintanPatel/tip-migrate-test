@@ -1,4 +1,4 @@
-// LINT_TAG 4A5AA036C3F1501B95F29D753E70FC8EFFCA79CBE2AF80C0C8E5D36FC05D37A6
+// LINT_TAG 2B1E1055C91C84AA4A53A56B66E96A53C71E611AB377C17494C079A31982FF1D
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -947,11 +947,13 @@ class IpInspectResultController extends IpInspectController {
             this.getAvailableNcCriteria();
             if (this.failedCriteria.length > 0) {
                 this.messageDialogBoxService.show(this.getVariMessage("A_LINKED_NC_IS_REQUIRED_FOR_THIS_INSPECTION_AS_ONE_OR_MORE_CRITERIA_HAVE_A_FAIL_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.resetToOrig();
                 return;
             }
         }
         if (this.quantities.openQuantity < 1) {
             if (!this.performMilStd1916Validation()) {
+                this.resetToOrig();
                 return;
             }
             if (ignoreRequiredToolValidation || this.domain.ipSetup.toolNumbersEntered === 'N'
@@ -962,16 +964,19 @@ class IpInspectResultController extends IpInspectController {
                             //check Open nc's then save
                             this.checkOpenNc();
                         } else {
+                            this.resetToOrig();
                             angular.element('#ipWarningMessageResult').modal('show');
                         }
                     }, reason => {
                         if (reason) {
+                            this.resetToOrig();
                             this.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     }));
                 }
             }
         } else {
+            this.resetToOrig();
             this.warningMessage = this.vari[0].INSPECTION_OPEN_QTY_GREATER_THEN_ZERO;
             angular.element( '#ipWarningMessageResult' ).modal( 'show' );
         }
@@ -995,6 +1000,8 @@ class IpInspectResultController extends IpInspectController {
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.completionsClick(true, true);
+                        } else {
+                            this.resetToOrig();
                         }
                     });
             }

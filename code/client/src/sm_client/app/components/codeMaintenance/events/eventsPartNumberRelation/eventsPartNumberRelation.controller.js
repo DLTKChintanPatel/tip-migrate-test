@@ -1,4 +1,4 @@
-// LINT_TAG C2A4D134A09169DCC574189185191000B3FBA0493BBE2CC03F56825D1B2E3481
+// LINT_TAG 35A5811731616C67B6D6942B0DA211E2475F5EB84F18100FC12EBE72767259F7
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -281,28 +281,22 @@ class EventsPartNumbers extends EventsController {
                 "caption": lang.CONTROL_TYPE_HOURS
             },
             {
-                "alignment":    'center',
-                "dataField":    'lifeLimitUse',
-                "dataType":     'number',
-                "caption":      lang.LIFE_LIMIT_USE,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeLimitUse}`);
-                }
+                "alignment":          'center',
+                "dataField":          'lifeLimitUse',
+                "caption":            lang.LIFE_LIMIT_USE,
+                "dataType":           'boolean',
+                "calculateCellValue": (data) => {
+                    return (data.controlTypeUse == 'T' || data.controlTypeUse == true) && (data.lifeLimitUse == 'T' || data.lifeLimitUse == true) ? true : false;
+                },
             },
             {
-                "alignment":    'center',
-                "dataField":    'lifeLimitHours',
-                "dataType":     'number',
-                "caption":      lang.LIFE_LIMIT_HOURS,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeLimitHours}`);
-                }
+                "alignment":          'center',
+                "dataField":          'lifeLimitHours',
+                "caption":            lang.LIFE_LIMIT_HOURS,
+                "dataType":           'boolean',
+                "calculateCellValue": (data) => {
+                    return (data.controlTypeHours == 'T' || data.controlTypeHours == true) && (data.lifeLimitHours == 'T' || data.lifeLimitHours == true) ? true : false;
+                },
             },
             {
                 "alignment": 'center',

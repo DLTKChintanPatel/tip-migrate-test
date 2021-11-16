@@ -1,4 +1,4 @@
-// LINT_TAG 19C926853D55F3FF2D99478ED4E269D0DE3A715004F44C2292F905CB9668A1C9
+// LINT_TAG F6D5529665DE773481ABAA990FA1F3EB7B0A3EC248869403BAFFB37B1478FDC3
 'use strict';
 
 import $log from 'hlog';
@@ -436,7 +436,7 @@ class FmeApprovalsController extends FailureModeEffectsController {
         gridConfig.columns = this.fmeApprovalsService.getApprovalsGridColumns(this.vari[0], this.scope, this.$compile);
         gridConfig.columnAutoWidth = true;
         gridConfig.sorting = {
-            "mode": 'multiple'
+            "mode": this.fmePwadmin.alwApprGroupAdd == 'T' ? 'multiple' : 'none'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

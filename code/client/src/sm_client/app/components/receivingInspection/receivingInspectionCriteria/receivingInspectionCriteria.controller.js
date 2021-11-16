@@ -1,4 +1,4 @@
-// LINT_TAG AFAB17F5FFBF302E42590B0083D91F20146D0280B265767F5F04BC4CCED0D2DA
+// LINT_TAG A51C0B3D140BE5DFB82264B59D175EC68A6E36C8646534443ADCE442B78EF443
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3149,7 +3149,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     } else {
                         gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
                     }
-                    gridData[i].minDecimalPrecision = rows[0].minDecimalPrecision == null ? 2 : rows[0].minDecimalPrecision;
+                    gridData[i].minDecimalPrecision = rows[0].minDecimalPrecision;
                 }
                 this.customDataCalcGridData = gridData;
                 this.currentCustomGrid = angular.copy(this.customDataCalcGridData);

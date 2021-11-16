@@ -1,4 +1,4 @@
-// LINT_TAG 4842D6E415B88532991A483A8F3F4982596BB24C5477BED51626247D6616F1DE
+// LINT_TAG E26AD08D269F0308C618E4526B776140D7B9B1EB54DE68636857F186F2480B3D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5635,20 +5635,15 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    operationCodeBlurred () { //V or N - throws Error. L - OK to continue.
-        //this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
-        if (this.ncRecord.operationCode && this.ncType.operValidate == 'V') {
+    operationCodeBlurred () {
+        if (this.ncRecord.operationCode && this.ncType.operValidate && this.ncType.operValidate != 'O') {
             let params = {
                 "operation":    this.ncRecord.operationCode,
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.getOperation(params).then(result => result.data).then(data => {
-                if (data && data.appliesToNc != 'T') {
+                if (data && data.operationCode && data.appliesToNc != 'T') {
                     this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_NC'), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                        $('#operationCode').focus();
-                    });
-                } else if (data && data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         $('#operationCode').focus();
                     });
                 }

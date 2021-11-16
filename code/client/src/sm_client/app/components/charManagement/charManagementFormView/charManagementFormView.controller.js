@@ -1,4 +1,4 @@
-// LINT_TAG DC689ADE4C1B7A5E3F0B480E7249AF651674ABD8EA00304C4ECDFBEAA44FDAFE
+// LINT_TAG E6EA0BF2857D255095FB31EDB223C018A4BE3A04AF8AD2BDD98EC99D2A1215BF
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -2586,7 +2586,7 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     isSegmentsInPositiveDirection(dist, diff) {
-        return (dist > 0 && diff > 0) || (dist > 0 && diff > 0);
+        return (dist > 0 && diff > 0) || (dist < 0 && diff < 0);
     }
 
     setSegmentStartEnd(totalSegCnt, positiveDirection, xAxis) {
@@ -3044,7 +3044,7 @@ class CharManagementFormViewController extends CharManagementController {
         if (!this.inspectionTypeRi && !this.inspectionTypeIp) {
             this.charManagementRecord.inspectionType = null;
         }
-        loadDescriptionListsData();
+        this.loadDescriptionListsData();
         this.dataModified();
     }
 
