@@ -1,4 +1,4 @@
-// LINT_TAG 5050CCC465EB7102AEFBA74C884CE24AEC485401BA70EC5277997B305F78F0C4
+// LINT_TAG 63A1C158ABC2E1B9BFDCCDB85AA719D6D657C5A68ADE53FAFA3B416558EC07A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -245,7 +245,7 @@ public class ItemMasterService {
     public SaveItemMasterRequestDTO createOrUpdateItemMaster(SaveItemMasterRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         SaveItemMasterRequestDTO response = new SaveItemMasterRequestDTO();
         ItemMasterDTO request = req.getgItemMaster();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
 //        if(!isNullorEmpty(request.getNcType()) && !isNullorEmpty(request.getNcSupplier())){
         if(!isNullorEmpty(request.getBusinessUnit())){
             GItemMaster itemMasterRecord = null;
