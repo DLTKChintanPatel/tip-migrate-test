@@ -155,7 +155,8 @@
                 <div class="col-xs-3">
                     <label>{{vm.vari[0].ENABLE}}</label>
                     <label class="switch">
-                        <input id="shopHeaderEnable" type="checkbox" ng-click="vm.toggleShopFloorHeaderEnable()" ng-checked="vm.sfHeaderEnableState">
+                        <input id="shopHeaderEnable" type="checkbox" ng-click="vm.toggleShopFloorHeaderEnable()" 
+                            ng-checked="vm.sfHeaderEnableState" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'">
                         <span class="slider round"></span>
                     </label>
                 </div>

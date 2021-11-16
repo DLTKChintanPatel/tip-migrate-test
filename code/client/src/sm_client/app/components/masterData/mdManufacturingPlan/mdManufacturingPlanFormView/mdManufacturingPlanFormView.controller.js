@@ -1,4 +1,4 @@
-// LINT_TAG 9D4DB83671C815F8ADB8C24E5074253149F0B1D24156BC6BD62BA4C86DD85EDC
+// LINT_TAG 935BD1E1A981F4541F70D12E46254614D58D5F11239363D32C6BDF0693036864
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -158,18 +158,24 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
 
     initializeSfHeaderAttachmentBar() {
         this.sfHeaderAttachmentSettings = {
-            "isViewOnly":             this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !this.sfHeaderEnableState,
-            "moduleType":             "G",
-            "canInsertAttachment":    true,
-            "maxAttachmentSize":      0,
-            "allowProprietary":       false,
-            "canShowProprietary":     false,
-            "businessUnit":           "",
-            "attachmentGrp":          this.domain.currentSelectedRecord.shopFloorHeaderAttachGrp,
-            "viewingDoc":             false,
-            "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "bmp" ],
-            "insertFileOnly":         true
+            "isViewOnly":                       this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !this.sfHeaderEnableState,
+            "moduleType":                       "G",
+            "canInsertAttachment":              true,
+            "maxAttachmentSize":                0,
+            "allowProprietary":                 false,
+            "canShowProprietary":               false,
+            "businessUnit":                     "",
+            "attachmentGrp":                    this.domain.currentSelectedRecord.shopFloorHeaderAttachGrp,
+            "viewingDoc":                       false,
+            "maxNumberOfAttachments":           1,
+            "allowedFileTypes":                 [ "png", "gif", "jpg", "jpeg", "bmp", "wmf" ],
+            "insertFileOnly":                   true,
+            "enableDisableRemoveAttachOption":  true,
+            "invalidFileMessage":               this.getVariMessage("ONLY_IMAGE_FILES_WITH_A_FILE_EXTENSION_OF_PNG_GIF_JPG_JPEG_BMP_WMF_ARE_ALLOWED_TO_BE_ATTACHED"),
+            "validateAttachmentDimension":      true,
+            "maxWidthSizeOfAttachment":         50,
+            "maxHeightSizeOfAttachment":        300,
+            "invalidWidthAndHeightSizeMessage": this.getMessageForInvalidWidthAndHeight(50, 300)
         };
         this.setupAttachBars(this.sfHeaderAttachmentSettings);
     }
@@ -552,11 +558,14 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function (delta, oldDelta, source) {
-                if (source == 'user') {
-                    self.updatememoText('#sfHeaderText');
-                }
-            });
+            if (quillInstane) {
+                $(quillInstane.scrollingContainer).css("overflow", "hidden");
+                quillInstane.on('text-change', function (delta, oldDelta, source) {
+                    if (source == 'user') {
+                        self.updatememoText('#sfHeaderText');
+                    }
+                });
+            }
         };
         editorConfig.readOnly = 'vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus == "APPROVED" || !vm.sfHeaderEnableState';
         editorConfig.bindingOptions = {
@@ -623,6 +632,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
 
     getSfHeaderEnableState() {
         this.sfHeaderEnableState = lodash.get(this, 'domain.currentSelectedRecord.shopFloorHeaderEnable', null) === 'T' ? true : false;
+        this.enableDisableSfHeaderAttachSetting();
     }
 
     getStringValueFromBool() {
@@ -632,8 +642,18 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
 
     toggleShopFloorHeaderEnable() {
         this.sfHeaderEnableState = !this.sfHeaderEnableState;
-        this.sfHeaderAttachmentSettings.isViewOnly = !this.sfHeaderEnableState;
+        this.enableDisableSfHeaderAttachSetting();
         this.recordChanged();
+    }
+
+    enableDisableSfHeaderAttachSetting() {
+        this.sfHeaderAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !this.sfHeaderEnableState;
+    }
+
+    getMessageForInvalidWidthAndHeight(width, height) {
+        let warningMessage = this.getVariMessage("THE_ATTACHED_FILE_SIZE_EXCEEDS_THE_MAXIMUM_PIXELS");
+        warningMessage = warningMessage.replace("%1%", width).replace("%2%", height);
+        return warningMessage;
     }
 }
 
