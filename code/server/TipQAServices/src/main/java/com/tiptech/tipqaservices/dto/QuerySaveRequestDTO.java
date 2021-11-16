@@ -1,4 +1,4 @@
-// LINT_TAG 7B9F95C4716F4AC8A5DEB47CA705C98188B26AB73002B6013FBF29726FD22BCD
+// LINT_TAG 54CB57CA117F1F04C52E298182C2C53C61FBE9EA082121C89EC3C9B537AF0C89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,8 @@ public class QuerySaveRequestDTO {
     private String conditions;
     private String savePublic;
     private List<Long> securityGroups;
+    private String supervisedLoginId;
+    private List<String> loginIds;
     
     public QuerySaveRequestDTO() {
     }
@@ -97,5 +99,21 @@ public class QuerySaveRequestDTO {
 
     public void setSecurityGroups(List<Long> securityGroups) {
         this.securityGroups = securityGroups;
+    }
+
+    public String getSupervisedLoginId() {
+        return supervisedLoginId;
+    }
+
+    public void setSupervisedLoginId(String supervisedLoginId) {
+        this.supervisedLoginId = supervisedLoginId;
+    }
+
+    public List<String> getLoginIds() {
+        return loginIds;
+    }
+
+    public void setLoginIds(List<String> loginIds) {
+        this.loginIds = loginIds;
     }
 }
