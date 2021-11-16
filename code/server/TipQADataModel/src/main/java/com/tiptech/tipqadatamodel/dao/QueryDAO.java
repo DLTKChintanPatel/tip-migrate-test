@@ -1,4 +1,4 @@
-// LINT_TAG 82BDF284649D85C73E43530A26121348B78FE0B57DBD1F306374507BCD7383C6
+// LINT_TAG A3BE4F5C0D593D50405EDA08E20679E6A348E1E7C6090611284E5C1EB357D1A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1433,6 +1433,7 @@ public class QueryDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("id", id);
         int changeCnt = query.executeUpdate();
+        logger.info("Deactivating Query to Ac Id Relation for query ID: " + id);
         return changeCnt;
     }
 }

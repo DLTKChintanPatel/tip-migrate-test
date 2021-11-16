@@ -42,6 +42,11 @@ Begin
         );
 	end;
 	
+  SET @ex = dbo.indexExists('Q_SAVED_QUERY_AC_ID_REL', 'Q_SAVED_QUERY_AC_ID_REL001');
+  IF @ex < 1
+  BEGIN
+	CREATE INDEX Q_SAVED_QUERY_AC_ID_REL001 ON Q_SAVED_QUERY_AC_ID_REL (Q_SAVED_QUERY_ID);
+  END;
 
   set @ex = dbo.columnExists('Q_SAVED_QUERY', 'SUPERVISED_LOGIN_ID');
   if @ex < 1
