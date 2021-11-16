@@ -1,4 +1,4 @@
-// LINT_TAG D682AA5BC21EAF3986F506625AC39AB13A4635A0CBD3719C222E9907180CA8EC
+// LINT_TAG 8A5BEBE012BA8A802ED9E379B31208A6A72DE6C44DF09F9E2D077A67E35FCBB
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1284,7 +1284,10 @@ class NcListController extends NonconformanceController {
 
     processFormatCriteria(crit, data) {
         $log.info("processFormatCriteria: ", crit, data);
-        let arr = crit.criteriaValue ? crit.criteriaValue : [];
+        let arr = crit.criteriaValue;
+        if (this.isNullOrUndefined(arr)) {
+            return false;
+        }
         switch (crit.columnValue) {
             case "ncNextEscDate":
                 if (data.nextEscDate) {

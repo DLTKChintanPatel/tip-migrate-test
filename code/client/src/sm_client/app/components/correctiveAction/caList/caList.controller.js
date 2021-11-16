@@ -1,4 +1,4 @@
-// LINT_TAG CFA1E3485EF69112869957C151192029F999FDCD936C5F7E289DE0B25912A468
+// LINT_TAG 5F8C0FEF442B4F39C44DC3BDF02F47B3E26D96023383A06D58D8F3781436FFCC
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -749,7 +749,7 @@ class CaListController extends CorrectiveActionController {
 
     processFormatCriteria(crit, data) {
         $log.info("processFormatCriteria: ", crit, data);
-        let arr = crit.criteriaValue ? crit.criteriaValue : [];
+        let arr = crit.criteriaValue;
         if (this.isNullOrUndefined(arr)) {
             return false;
         }
