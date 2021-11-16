@@ -1,4 +1,4 @@
-// LINT_TAG B766970C1FC6FA3228DCC7186B1C1A2E85D047DA4A15FE7158241DFFCEDA679E
+// LINT_TAG 81E2297DCED813ADD393B6BC07585456C946291DBACCF4376CB8F8B39FBE3284
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -104,12 +104,8 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
-import java.awt.image.BufferedImage;
-import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.io.InputStream;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -827,12 +823,7 @@ public class FailureModeEffectsService extends BaseDAO {
         Map parameters = new HashMap();
         parameters.put("reportTime", sdfLong.format(new Date()));
         parameters.put("businessUnit", req.getBusinessUnit());
-        byte headerImageByteArray[] = userInfo.getReportHeaderImage();
-        if (headerImageByteArray != null) {
-            InputStream companyLogoStream = new ByteArrayInputStream(headerImageByteArray);
-            BufferedImage image = ImageIO.read(companyLogoStream);
-            parameters.put("companyLogo", image);
-        }
+        parameters.put("companyLogo", reportService.getCompanyLogo());
 
         List<FmeTrackingReportResultDTO> fmeRecordList = failureModeEffectsDAO.getFmeRecordsForTrackingReport(buList, req);
         JRBeanCollectionDataSource fmeRecord = new JRBeanCollectionDataSource(fmeRecordList);
