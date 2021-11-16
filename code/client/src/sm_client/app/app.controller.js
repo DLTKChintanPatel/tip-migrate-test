@@ -1,4 +1,4 @@
-// LINT_TAG F04B1D211D144F8A5ADC9D29F2DE100F05AFAFE1905D0CB2EE8059C91AC0E714
+// LINT_TAG 84A5AB0867C1B5033582420B0904CC36202D4673AF948EA440A05F050E639529
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1542,8 +1542,10 @@ class AppController extends ComponentController {
                         this.buHomeScreenComment = data.data.text;
                     }
                 });
+            angular.element('#businessUnitInfo').modal('show');
+            $('#businessUnitInfo .modal-content').resizable();
+            $('#businessUnitInfo .modal-dialog').draggable();
         }
-        angular.element('#businessUnitInfo').modal('show');
     }
 
     updateSelectedFavoriteMenu() {
@@ -6605,6 +6607,29 @@ class AppController extends ComponentController {
             "value":    'vm.buHomeScreenComment',
             "readOnly": 'true',  // Readonly parms or function
             "disabled": 'false'
+        };
+        editorConfig.onInitialized = function(e) {
+            var htmlEditor = e.component;
+            // const Link = htmlEditor.get("formats/link");
+            // class PrefixLink extends Link {
+            //     static sanitize(url) {
+            //         let newUrl = super.sanitize(url, this.PROTOCOL_WHITELIST) ? (url.includes('https://') ? url : `https://${url}`) : this.SANITIZED_URL;
+            //         return newUrl;
+            //     }
+            // }
+            // htmlEditor.register({ "formats/link": PrefixLink });
+            var Link = htmlEditor.get("formats/link");
+            var builtInFunc = Link.sanitize;
+            Link.sanitize = function customSanitizeLinkInput(linkValueInput) {
+                var val = linkValueInput;
+
+                // do nothing, since this implies user's already using a custom protocol
+                if (/^\w+:/.test(val));
+                else if (!/^https?:/.test(val))
+                    val = "http://" + val;
+
+                return builtInFunc.call(this, val); // retain the built-in logic
+            };
         };
         return editorConfig;
     }
