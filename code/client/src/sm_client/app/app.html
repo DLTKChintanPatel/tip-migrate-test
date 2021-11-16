@@ -732,13 +732,15 @@
 <div class="modal" id="businessUnitInfo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
+            <div class="modal-header">
+                <span>
+                    <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT_INFO}}">{{vm.vari[0].BUSINESS_UNIT_INFO}}</label>
+                    <img ng-hide="vm.userData.businessUnitObj.reportHeaderImage == null || vm.domain.currentBuRecord.businessUnitObj == '' " class="img-responsive center-block" ng-src="data:image/*;base64,{{vm.userData.businessUnitObj.reportHeaderImage}}" id="bu-header-image" style="max-height:100px;"/>
+                </span>
+            </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12">
-                        <span>
-                            <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT_INFO}}">{{vm.vari[0].BUSINESS_UNIT_INFO}}</label>
-                        </span>
-                        <img ng-hide="vm.userData.businessUnitObj.reportHeaderImage == null || vm.domain.currentBuRecord.businessUnitObj == '' " class="img-responsive center-block" ng-src="data:image/*;base64,{{vm.userData.businessUnitObj.reportHeaderImage}}" id="bu-header-image" style="max-height:100px;"/>
                         <div id="buInfoContainer" dx-html-editor="vm.getEditorConfigBuConfig()"></div>
                         <attachmentbar class="dropdown" settings="vm.buHomeScreenAttachSettings" save-parent=""></attachmentbar>
                     </div>

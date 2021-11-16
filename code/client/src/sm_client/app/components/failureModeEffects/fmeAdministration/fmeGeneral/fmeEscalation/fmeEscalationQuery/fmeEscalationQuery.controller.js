@@ -1,4 +1,4 @@
-// LINT_TAG 3EC950837214E8888834CB94D14F383C0F3416E0D2880BA15D3BAE1725D64C12
+// LINT_TAG BB1D40548DA37EE2DE42F9FB0C64A37290854B17C8573211B15B7685A3408D43
 'use strict';
 import $log from 'hlog';
 import fmeEscalationController from '../fmeEscalation.controller';
@@ -10,7 +10,6 @@ class fmeEscalationQueryController extends fmeEscalationController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.queryData = [];
         this.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
-        this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         var self = this;
         $scope.$on('tip:logout', () => {
@@ -85,22 +84,16 @@ class fmeEscalationQueryController extends fmeEscalationController {
         }
     }
 
-    selectAllOpenStatus() {
-        if (!this.allOpenStatusSelected) {
-            this.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
-            this.allOpenStatusSelected = true;
-            this.toggleBtn = this.vari[0].CLEAR;
-        } else {
-            this.queryData.selectedStatus = "";
-            this.toggleBtn = this.vari[0].ALL_OPEN;
-            this.allOpenStatusSelected = false;
-        }
+    selectAllOpenStatus () {
+        this.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
+    }
+
+    selectNoStatus () {
+        this.queryData.selectedStatus = [];
     }
 
     clearQueryData() {
-        this.queryData = [];
-        this.toggleBtn = this.vari[0].ALL_OPEN;
-        this.allOpenStatusSelected = false;
+        this.queryData = {};
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG D2C90330D7F4191E27D04EDB4382431F66AD6A287ED198FD9F022DA85140D083
+// LINT_TAG 507534AA97EC2E0F47978E95E35F4A5174E2FF29448E7E4F67F0FEE774C362EC
 'use strict';
 import $log from 'hlog';
 
@@ -174,7 +174,7 @@ class FmeTrackingReportController extends FmeReportsController {
 
     resetFields() {
         let nullableFields = [
-            "fmeType", "partBuyer", "planner", "partNumber", "modelNumber", "whoModified", "customer", "supplierNumber", "siteCode", "poNumber", "dateCreatedFrom", "dateCreatedTo", "dateDueFrom", "dateDueTo", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "poLine", "fmeDrawNum"
+            "fmeType", "partBuyer", "planner", "partNumber", "modelNumber", "owner", "customer", "supplierNumber", "siteCode", "poNumber", "dateCreatedFrom", "dateCreatedTo", "dateDueFrom", "dateDueTo", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "poLine", "fmeDrawNum"
         ];
 
         nullableFields.forEach(fieldName => {
