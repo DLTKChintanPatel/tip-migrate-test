@@ -1,4 +1,4 @@
-// LINT_TAG AD73D209B6AE99230BBBD39440C76F320E7B9142235A7CF86DE706FF2437BBA3
+// LINT_TAG C700693B492FF395B17D3FF2F4A63B274506C588C2B90BB6B2174C61AAF4D1BF
 /**
  * Base controller class
  */
@@ -1822,11 +1822,11 @@ class ComponentController {
                     "redo",
                     "separator",
                     {
-                        "formatName":   "size",
-                        "formatValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ] },
+                        "name":           "size",
+                        "acceptedValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ] },
                     {
-                        "formatName":   "font",
-                        "formatValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
+                        "name":           "font",
+                        "acceptedValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
                     },
                     "separator",
                     "bold",
@@ -1840,8 +1840,8 @@ class ComponentController {
                     "alignJustify",
                     "separator",
                     {
-                        "formatName":   "header",
-                        "formatValues": [ 1, 2, 3, 4, 5, false ]
+                        "name":           "header",
+                        "acceptedValues": [ 1, 2, 3, 4, 5, false ]
                     },
                     "separator",
                     "orderedList",
@@ -2771,7 +2771,7 @@ class ComponentController {
     }
 
     isSupportedItem(item) {
-        return !NOT_SUPPORTED_FORMATS_FOR_JASPER.has(item) && item.formatName != "header";
+        return !NOT_SUPPORTED_FORMATS_FOR_JASPER.has(item) && item.name != "header";
     }
 
     removeConsecutiveDuplicateItems(supportedItems) {
@@ -2961,11 +2961,11 @@ export function getDefaultHtmlEditorConfig() {
                 "redo",
                 "separator",
                 {
-                    "formatName":   "size",
-                    "formatValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ] },
+                    "name":           "size",
+                    "acceptedValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ] },
                 {
-                    "formatName":   "font",
-                    "formatValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
+                    "name":           "font",
+                    "acceptedValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
                 },
                 "separator",
                 "bold",
@@ -2979,8 +2979,8 @@ export function getDefaultHtmlEditorConfig() {
                 "alignJustify",
                 "separator",
                 {
-                    "formatName":   "header",
-                    "formatValues": [ 1, 2, 3, 4, 5, false ]
+                    "name":           "header",
+                    "acceptedValues": [ 1, 2, 3, 4, 5, false ]
                 },
                 "separator",
                 "orderedList",
