@@ -1,4 +1,4 @@
-// LINT_TAG 930DA28C20C3501D7B0E23061F5C6DE5E66485D825C87B06874BEC3B4B1FECE9
+// LINT_TAG 48F05CE1B87581C3D5FA7C47795AD6E8F90B3929936AECE3209EA125E707FCED
 'use strict';
 
 class FmeTaskPlanService {
@@ -425,7 +425,7 @@ class FmeTaskPlanService {
                                     "maxLength":      8,
                                     "onValueChanged": (e) => {
                                         if (self.validateAssignTo(e.value, options.data, options.rowIndex, cellElement, self)) {
-                                            if (!e.value && options.data.assignTo) {
+                                            if (options.data.assignTo && (e.value != options.data.assignTo))  {
                                                 self.clearEscalation(options.data);
                                             }
                                             options.setValue(e.value);

@@ -1,4 +1,4 @@
-// LINT_TAG E6132C5D0CFBF0C34A1C2C66BAAAC93E548A76028B52DB55C87C7A16338519EC
+// LINT_TAG 7D3FE325BBED683A12D61F1A333956D102D1020F878E76E386A787C2F3D1877A
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -191,6 +191,16 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                     e.editorOptions.onValueChanged = function ( args ) {
                         e.row.data.reEvalDetection = args.value;
                         self.updateReEvalRpn(e.row.data);
+                    };
+                } else if (e.dataField == "dateActionDue") {
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.isScreenReadOnly() && e.row.data.dateActionDue && self.domain.getFmeType() && self.domain.getFmeType().reqTaskActionDueDate == 'T') {
+                            if (!args.value) {
+                                e.row.data.assignTo = null;
+                                self.clearEscalation(e.row.data);
+                            }
+                        }
+                        e.row.data.dateActionDue = args.value;
                     };
                 }
             }
@@ -1197,7 +1207,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                 this.timeout(() => {
                     let dataGrid = getGridInstance(self.fmeTaskPlanGridContainer);
                     dataGrid.focus(cellElement);
-                    dataGrid.editCell(rowIndex, "assignTo");
+                    dataGrid.editCell(rowIndex, "dateActionDue");
                 }, 100);
             });
             return false;
