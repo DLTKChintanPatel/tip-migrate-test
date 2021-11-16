@@ -11,8 +11,6 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  column_not_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o211116a';
   res := update_begin_step(filename, '10.0.0.16');
@@ -28,12 +26,9 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 		
-        BEGIN
-            Execute Immediate 'alter table RI_SETUP modify AS_SAMP_MTHD_DFLT varchar2(20 char)';
-        EXCEPTION
-            WHEN column_not_exists THEN
-            NULL;
-        END;
+        
+        Execute Immediate 'alter table RI_SETUP modify AS_SAMP_MTHD_DFLT varchar2(20 char)';
+       
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
