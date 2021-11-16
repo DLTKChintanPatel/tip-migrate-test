@@ -1,4 +1,4 @@
-// LINT_TAG 1BF416BB4C8641289FB0A87023EC8D23284A22C4A1E28A18F60A1903342F1DB0
+// LINT_TAG 14F6F1DFB1F74810C0110D683E3E42D9AD848DCA27A1D66AC2DED41E1CCC4B4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.ImSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StockRoomValidationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryGetMaxContainerDTO;
@@ -507,4 +508,22 @@ public class TCMInventoryMasterController {
 
         return response;
     }
+
+    @RequestMapping(value = "tcm/validateStockRoomLocation", method = RequestMethod.PUT)
+    public BaseDTO validateStockRoomLocation(@RequestBody StockRoomValidationRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.validateStockRoomLocation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
 }
