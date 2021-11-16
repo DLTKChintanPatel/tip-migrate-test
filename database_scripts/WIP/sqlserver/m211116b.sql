@@ -12,7 +12,7 @@ DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
 DECLARE @currQFieldId int
-select @filename = 'm211116a'
+select @filename = 'm211116b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
