@@ -74,7 +74,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
@@ -85,7 +85,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showCustomerName})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{customerName}]]></textFieldExpression>
 			</textField>
@@ -94,7 +94,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{institution}]]></textFieldExpression>
 			</textField>
@@ -104,7 +104,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showAddress})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{address1}]]></textFieldExpression>
 			</textField>
@@ -114,7 +114,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showAddress})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{address2}]]></textFieldExpression>
 			</textField>
@@ -124,7 +124,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showAddress})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{address3}]]></textFieldExpression>
 			</textField>
@@ -134,7 +134,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showAddress})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{address4}]]></textFieldExpression>
 			</textField>
@@ -144,7 +144,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showAddress})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{address5}]]></textFieldExpression>
 			</textField>
@@ -154,7 +154,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showAddress})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{address6}]]></textFieldExpression>
 			</textField>
@@ -164,7 +164,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showAddress})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{city}]]></textFieldExpression>
 			</textField>
@@ -174,7 +174,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showAddress})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{state}]]></textFieldExpression>
 			</textField>
@@ -184,7 +184,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showAddress})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{zip}]]></textFieldExpression>
 			</textField>
@@ -193,7 +193,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<text><![CDATA[Ref: ]]></text>
 			</staticText>
@@ -201,7 +201,9 @@
 				<reportElement positionType="Float" x="20" y="150" width="110" height="12" uuid="3941d213-c06d-488f-b421-0860434161d6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement verticalAlignment="Middle"/>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{chnumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
@@ -210,7 +212,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showReportedBy})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportedByName}]]></textFieldExpression>
 			</textField>
@@ -220,7 +222,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showSalutation})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle" markup="html">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{salutation}]]></textFieldExpression>
 			</textField>
@@ -230,7 +232,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showIntroduction})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle" markup="html">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{introduction}]]></textFieldExpression>
 			</textField>
@@ -248,7 +250,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Incident:]]></text>
 			</staticText>
@@ -257,7 +259,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement markup="html">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{productComments}]]></textFieldExpression>
 			</textField>
@@ -266,7 +268,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<text><![CDATA[Letter]]></text>
 			</staticText>
@@ -275,7 +277,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<text><![CDATA[Part Number]]></text>
 			</staticText>
@@ -284,7 +286,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<text><![CDATA[Lot Number]]></text>
 			</staticText>
@@ -293,7 +295,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<text><![CDATA[Serial Numbers]]></text>
 			</staticText>
@@ -303,7 +305,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showInvestigationSummary})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<text><![CDATA[Investigation Summary:]]></text>
 			</staticText>
@@ -313,7 +315,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showInvestigationSummary})]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="html">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{investigationSummary}]]></textFieldExpression>
 			</textField>
@@ -323,7 +325,7 @@
 					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{chLetter}]]></textFieldExpression>
 			</textField>
@@ -333,7 +335,7 @@
 					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
@@ -343,7 +345,7 @@
 					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{lotNumber}]]></textFieldExpression>
 			</textField>
@@ -353,7 +355,7 @@
 					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{serialNumbers}]]></textFieldExpression>
 			</textField>
@@ -373,7 +375,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showClosing})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle" markup="html">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{closing}]]></textFieldExpression>
 			</textField>
@@ -383,7 +385,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showComplimentaryClose})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{complimentaryClose}]]></textFieldExpression>
 			</textField>
@@ -392,7 +394,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="9"/>
 				</textElement>
 				<text><![CDATA[ ]]></text>
 			</staticText>
@@ -402,7 +404,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showAuthor})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{author}]]></textFieldExpression>
 			</textField>
@@ -412,7 +414,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showAuthorTitle})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{authorTitle}]]></textFieldExpression>
 			</textField>
@@ -422,7 +424,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showSignature})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<text><![CDATA[Requestor:]]></text>
 			</staticText>
@@ -432,7 +434,7 @@
 					<printWhenExpression><![CDATA[EXACT("T",$P{showSignature})]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font fontName="Serif" size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{signature}]]></textFieldExpression>
 			</textField>

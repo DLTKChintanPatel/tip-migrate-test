@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="assetHistory" pageWidth="612" pageHeight="792" columnWidth="572" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a90083f0-e749-4a21-90ad-60088e26d50f">
 	<property name="ireport.zoom" value="1.1000000000000008"/>
 	<property name="ireport.x" value="0"/>
@@ -22,11 +23,11 @@
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="1" width="572" height="20" backcolor="#A1A1A1" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="14" isBold="true"/>
+					<font size="15" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true">
+			<textField textAdjust="StretchHeight">
 				<reportElement x="391" y="21" width="181" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
@@ -35,7 +36,9 @@
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
 				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Report Option:  " + "Gage and Asset"]]></textFieldExpression>
 			</textField>
 			<line direction="BottomUp">
@@ -45,7 +48,7 @@
 				</graphicElement>
 			</line>
 			<textField>
-				<reportElement x="0" y="21" width="222" height="19" uuid="cc1b6491-1e0a-493b-8807-d4017f2935d6">
+				<reportElement x="0" y="21" width="259" height="19" uuid="cc1b6491-1e0a-493b-8807-d4017f2935d6">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="5">
@@ -53,11 +56,13 @@
 					<leftPen lineWidth="1.0"/>
 					<bottomPen lineWidth="1.0"/>
 				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Date Range:  " + $P{dateRange}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="222" y="21" width="169" height="19" uuid="201d52ae-91da-4c31-8fcd-1df56cda1312">
+				<reportElement x="224" y="21" width="169" height="19" uuid="201d52ae-91da-4c31-8fcd-1df56cda1312">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<box rightPadding="5">
@@ -66,7 +71,9 @@
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Transaction:  " + $P{groupBy}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -86,7 +93,7 @@
 			</subreport>
 		</band>
 		<band height="46">
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement isPrintRepeatedValues="false" x="50" y="11" width="507" height="19" uuid="486a6a7e-f99c-4b00-a7f6-46e5d49f4eb5">
 					<printWhenExpression><![CDATA[new Boolean($P{query} != null)]]></printWhenExpression>
 				</reportElement>
@@ -96,13 +103,18 @@
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement textAlignment="Center"/>
+				<textElement textAlignment="Center">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{query}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="4" y="11" width="46" height="19" uuid="9d6d16f4-35f8-441a-b671-5fd056c70b41">
 					<printWhenExpression><![CDATA[new Boolean($P{query} != null)]]></printWhenExpression>
 				</reportElement>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<text><![CDATA[Query:]]></text>
 			</staticText>
 		</band>
@@ -111,16 +123,23 @@
 		<band height="32">
 			<textField>
 				<reportElement x="449" y="15" width="62" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
-				<textElement textAlignment="Right"/>
+				<textElement textAlignment="Right">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
 				<reportElement x="524" y="15" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
-				<textElement textAlignment="Left"/>
+				<textElement textAlignment="Left">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="4" y="14" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<reportElement x="4" y="14" width="166" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 		</band>
