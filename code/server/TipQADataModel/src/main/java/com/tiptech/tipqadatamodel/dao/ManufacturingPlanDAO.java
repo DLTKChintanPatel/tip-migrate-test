@@ -1,4 +1,4 @@
-// LINT_TAG A6FE1C738073056A3A3CA9B19FFDF6EC12CEF30EA7E41156E6EBE84DB396669A
+// LINT_TAG B2527EC41F449CD406A6C4EB0CA4E662C0E3D184DEF78D5D32E47B85DD442FA3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1794,7 +1794,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append(" CM_RECORD.CMNUMBER,");
         sql.append(" CM_RECORD.CM_DATE_CREAT,");
         sql.append(" CM_RECORD.CM_STATUS,");
-        sql.append(" CM_RECORD.PROCESS_DATE_CLS");
+        sql.append(" CM_RECORD.PROCESS_DATE_CLS,");
+        sql.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_MTSN,");
+        sql.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP,");
+        sql.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE");
     }
     
    public List<SnSpecInstructions> getSpecificInstructionsByOperationCodeAndPlanNumber(String operationCode, Long planNumber, Long PlanRevision, List<String> businessUnits) {
