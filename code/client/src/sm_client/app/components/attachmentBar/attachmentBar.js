@@ -1,4 +1,4 @@
-// LINT_TAG D260F4CA69E66D63CA5012BD4F41C0B7C7860955C4E9773BA8C29C8E19A77FB5
+// LINT_TAG D6BBEA9849CD9206B1EFC87603A6C5FB99F9F048E3203778EF97074C527136CB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -606,6 +606,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         }
     };
 
+    var enableDisableRemoveTab = function() {
+        thisScope.removeOptionDisable = thisScope.settings.enableDisableRemoveAttachOption
+            && (!thisScope.attachments || thisScope.attachments.length <= 0);
+    };
+
     thisScope.selectFile = function(aFile) {
         attachmentUploadDTO = aFile;
     };
@@ -950,6 +955,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 }
                 thisScope.saveParent({ "attachmentGrp": thisScope.settings.attachmentGrp });
                 enableDisableInsertTab();
+                enableDisableRemoveTab();
             }, function(response) {});
     };
 
@@ -1371,6 +1377,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                             Promise.all(promises).then(attachments => {
                                 thisScope.attachments = [].concat.apply([], attachments);
                                 enableDisableInsertTab();
+                                enableDisableRemoveTab();
                                 $timeout(() => {
                                     resolve([]);
                                 }, 0);
@@ -1382,6 +1389,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 } else {
                     thisScope.attachments = [];
                     enableDisableInsertTab();
+                    enableDisableRemoveTab();
                     $timeout(() => {
                         resolve([]);
                     });
