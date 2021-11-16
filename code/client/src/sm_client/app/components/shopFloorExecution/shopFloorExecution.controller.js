@@ -1,4 +1,4 @@
-// LINT_TAG 35D5E6FDCA0FF4F4625A277DF84CB9D19C6C49DC7D326799BCA163FC86B01F6A
+// LINT_TAG 7C6B27F692C2440F6B6569C1A5DCA66C6B21C29FE1782969029C0F185C27C9D2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -411,7 +411,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.planRevision = '';
         this.sfHeaderAttachImage = TRANSPARENT_IMAGE;
         this.sfHeaderText = '';
-        // this.showSfHeaderTextInDiv(null);
     }
 
     disableTraceabilityModalDragging() {
@@ -19095,26 +19094,11 @@ class ShopFloorExecutionController extends ComponentController {
             if (rowData.shopFloorHeaderEnable === 'T' && rowData.shopFloorHeaderMtsn) {
                 this.getMemoTextByMtsnAndModuleType(rowData.shopFloorHeaderMtsn, 'G').then(res => {
                     thisScope.sfHeaderText = res.memoHtml;
-                    // this.showSfHeaderTextInDiv(res.memoHtml);
                 });
             }
         } else {
             thisScope.sfHeaderAttachImage = TRANSPARENT_IMAGE;
             thisScope.sfHeaderText = '';
-            // this.showSfHeaderTextInDiv(null);
-        }
-    }
-
-    showSfHeaderTextInDiv(memoHtml) {
-        // if (document.getElementById('sfHeaderTextId')) {
-        //     document.getElementById('sfHeaderTextId').innerHTML = "";
-        // }
-        // const div = document.createElement('div');
-        // div.className = 'col-md-12';
-        // div.style.height = '0.75in';
-        // div.innerHTML = memoHtml;
-        if (document.getElementById('sfHeaderTextId')) {
-            // document.getElementById('sfHeaderTextId').appendChild(div);
         }
     }
 
