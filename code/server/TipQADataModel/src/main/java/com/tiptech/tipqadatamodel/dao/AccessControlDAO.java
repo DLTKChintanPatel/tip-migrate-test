@@ -1,4 +1,4 @@
-// LINT_TAG 81DDDE6B00331AD1C0732FA1CE9EFC583860D552FBBE53D2903C04D95F5728A
+// LINT_TAG 5440994E23024B2E0BBD5E4EA9BCE42A6147E49F11E593A335C70D3139A50723
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -899,6 +899,24 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         return isSuccess;
+    }
+
+    public boolean saveOrUpdateLoginId(AcIds acIds, boolean isNew, Session session) {
+        if ( isNew ) {
+            session.save( acIds );
+        } else {
+            session.update( acIds );
+        }
+
+        AcIdsAudit acIdsAudit = new AcIdsAudit();
+        PropertyHelper.copyProperties(acIds, acIdsAudit, PropertyHelper.getNullPropertyNames(acIds));
+        acIdsAudit.setAcIdsAuditPk(0);
+        session.save(acIdsAudit);
+
+        if(acIds.getRStatus().equals("I")){
+            this.deleteLoginIdApprGrpRelatedInfo(session, acIds.getLoginid());
+        }
+        return true;
     }
     
     private void deleteLoginIdApprGrpRelatedInfo(Session session, String loginId){

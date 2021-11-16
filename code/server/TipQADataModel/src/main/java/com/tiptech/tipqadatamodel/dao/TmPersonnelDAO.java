@@ -1,4 +1,4 @@
-// LINT_TAG E56B485C9632FF488D7B23E16B69DD46044360B14DEBD5FC74481E464D580610
+// LINT_TAG 92F0F885B2595562F30CB1239D8A37E56869DF3EAF77091FBDEDE1438D31808A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,40 +9,41 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
-import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdInfoRespObj;
-import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
+import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationObject;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.sql.SQLException;
-
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
 import org.hibernate.Criteria;
-import org.hibernate.Transaction;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -624,6 +625,10 @@ public class TmPersonnelDAO {
         } finally {
             session.close();
         }
+    }
+
+    public void saveOrUpdateObject(Object object, Session session) {
+        session.saveOrUpdate(object);
     }
     
     public Long getMaxPisn() {

@@ -1,4 +1,4 @@
-// LINT_TAG 9FBBC44385F503D1F2D921795C0D5A36F6064E1AD5137ACDD1419CF6B0E899A6
+// LINT_TAG 2DDD2D49821547B83426F1D48037309AAD7295E05E7EFB9AF00C0D188626EA3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -159,6 +159,13 @@ public class BaseDAO {
             session.close();
         }
         return success;
+    }
+
+    public boolean deleteObjects(List<? extends Object> objects, Session session) {
+        for(Object object : objects) {
+            session.delete(object);
+        }
+        return true;
     }
 
     public Boolean saveOrUpdateObjects(Session session, List<?> objects){
