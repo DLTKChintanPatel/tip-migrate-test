@@ -37,10 +37,15 @@
 							<rightPen lineWidth="0.5"/>
 						</box>
 						<chartTitle>
+							<font size="12"/>
 							<titleExpression><![CDATA["Pareto By " + $P{columnHeader1} + " Group By "+$P{columnHeader2}]]></titleExpression>
 						</chartTitle>
-						<chartSubtitle/>
-						<chartLegend/>
+						<chartSubtitle>
+							<font size="12"/>
+						</chartSubtitle>
+						<chartLegend>
+							<font size="12"/>
+						</chartLegend>
 					</chart>
 					<categoryDataset>
 						<dataset resetType="Report"/>
@@ -74,21 +79,21 @@
 					<text><![CDATA[Query]]></text>
 				</staticText>
 				<rectangle>
-					<reportElement stretchType="ElementGroupHeight" x="8" y="12" width="540" height="109" isPrintWhenDetailOverflows="true" uuid="33600712-0a0a-47cc-a53b-1ae066c773ab"/>
+					<reportElement stretchType="ElementGroupHeight" x="8" y="12" width="540" height="116" isPrintWhenDetailOverflows="true" uuid="33600712-0a0a-47cc-a53b-1ae066c773ab"/>
 				</rectangle>
 				<textField textAdjust="StretchHeight">
-					<reportElement stretchType="ElementGroupHeight" x="15" y="28" width="525" height="93" isPrintWhenDetailOverflows="true" uuid="979201cf-f054-420d-837f-f0a03d385cb4"/>
+					<reportElement stretchType="ElementGroupHeight" x="15" y="29" width="525" height="91" isPrintWhenDetailOverflows="true" uuid="979201cf-f054-420d-837f-f0a03d385cb4"/>
 					<textElement>
-						<font size="8"/>
+						<font size="10"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$P{sqlQuery}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="15" y="12" width="68" height="15" uuid="43df8d02-11a5-4689-a2cf-f8a1068bbeb7">
+					<reportElement x="15" y="12" width="68" height="28" uuid="43df8d02-11a5-4689-a2cf-f8a1068bbeb7">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textElement>
-						<font isBold="true"/>
+						<font size="12" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Query]]></text>
 				</staticText>
@@ -100,7 +105,7 @@
 			<textField>
 				<reportElement positionType="Float" mode="Transparent" x="1" y="0" width="554" height="40" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="16" isBold="true"/>
+					<font size="18" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
@@ -112,17 +117,24 @@
 	<pageFooter>
 		<band height="32">
 			<textField>
-				<reportElement stretchType="RelativeToBandHeight" x="450" y="13" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
-				<textElement textAlignment="Right"/>
+				<reportElement stretchType="RelativeToBandHeight" x="438" y="13" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<textElement textAlignment="Right">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="507" y="13" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
-				<textElement textAlignment="Left"/>
+				<reportElement x="496" y="13" width="58" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<textElement textAlignment="Left">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="0" y="13" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<reportElement x="0" y="13" width="150" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 		</band>

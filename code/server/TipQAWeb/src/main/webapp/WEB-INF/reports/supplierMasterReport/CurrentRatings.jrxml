@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="CurrentRatings" pageWidth="555" pageHeight="752" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="CurrentRatings" pageWidth="555" pageHeight="752" whenNoDataType="NoPages" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -34,7 +35,7 @@
 			<staticText>
 				<reportElement mode="Opaque" x="172" y="8" width="206" height="20" backcolor="#A6A6A6" uuid="d669ff84-d250-4c6d-b46c-2c4b6fec1fe9"/>
 				<textElement textAlignment="Center">
-					<font size="12"/>
+					<font size="14"/>
 				</textElement>
 				<text><![CDATA[Current Ratings]]></text>
 			</staticText>
@@ -47,7 +48,7 @@
 			<staticText>
 				<reportElement x="21" y="47" width="109" height="24" uuid="ed7c6daf-4d10-4820-acd8-4096f51e2ced"/>
 				<textElement textAlignment="Center">
-					<font fontName="SansSerif" isBold="false"/>
+					<font size="11" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Adjust Factor]]></text>
 			</staticText>
@@ -57,35 +58,35 @@
 			<staticText>
 				<reportElement x="16" y="71" width="79" height="20" uuid="4fa3d20e-a9d5-4e26-92a7-7f8dd97f0118"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Business Code]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="35" y="91" width="60" height="20" uuid="c3dc1694-36c0-48e6-b3a6-9e18e79472ca"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Labor Type]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="15" y="106" width="80" height="20" uuid="6f89cc71-f741-40e1-bc99-9883b0bc15be"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Quality Rating]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="1" y="128" width="94" height="20" uuid="2e7c7b55-6fa8-4d69-8dd0-ba532890f530"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Delivery Rating]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="425" y="46" width="100" height="20" uuid="ece5792b-cef6-4cd4-8076-4d268eb98ac6"/>
 				<textElement textAlignment="Center">
-					<font fontName="SansSerif" isBold="false"/>
+					<font size="11" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Rating Goals]]></text>
 			</staticText>
@@ -95,49 +96,49 @@
 			<staticText>
 				<reportElement x="405" y="68" width="56" height="20" uuid="94a4479a-e667-46d6-9510-d5a9070e7034"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Numeric]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="420" y="130" width="45" height="20" uuid="45674c41-c4b6-4c11-997b-830d2725748f"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Month]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="382" y="83" width="79" height="20" uuid="8fd34fe2-dc82-4863-bd84-dc6e6b93e2cf"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[% Improvement]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="418" y="148" width="47" height="20" uuid="f6d4f7eb-5efa-45d6-953d-d27ad175a8ba"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Year]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="404" y="165" width="61" height="20" uuid="76401baf-99ae-4744-9c95-9620d21fec27"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Activity]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="1" y="148" width="94" height="20" uuid="2b414716-07d1-4042-bdad-4f22e01ec796"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Price Rating]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="1" y="166" width="94" height="20" uuid="409eca88-2d6b-42a8-8512-da471886ab14"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Other Rating]]></text>
 			</staticText>
@@ -147,7 +148,7 @@
 			<staticText>
 				<reportElement x="218" y="47" width="100" height="20" uuid="88f07f76-1392-4232-9eb2-a7bab46eb726"/>
 				<textElement textAlignment="Center">
-					<font fontName="SansSerif" isBold="false"/>
+					<font size="11" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Blended Rating]]></text>
 			</staticText>
@@ -157,14 +158,14 @@
 			<staticText>
 				<reportElement x="254" y="68" width="43" height="20" uuid="91fa0200-152c-42fe-9e25-181870520ddb"/>
 				<textElement textAlignment="Center">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Overall]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="307" y="68" width="45" height="20" uuid="dbe6aa78-8404-46c2-af21-29662c24bae1"/>
 				<textElement textAlignment="Center">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Quality]]></text>
 			</staticText>
@@ -177,35 +178,35 @@
 			<staticText>
 				<reportElement x="180" y="88" width="79" height="20" uuid="7a939e19-8ec7-413d-83c6-b1e0a35851a6"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[1 Month]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="172" y="109" width="87" height="20" uuid="b12120df-dff7-4cd7-81fa-26e8498f525c"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[3 Month Average]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="172" y="131" width="86" height="20" uuid="e78f5995-1347-4384-bc1d-c37d4559fbd1"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[6 Month Average]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="157" y="152" width="102" height="20" uuid="20b2bd6d-f551-4fa1-a0e0-88e1addf7574"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[12 Month Average]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="425" y="107" width="100" height="20" uuid="2a6e3237-56ad-4aad-a53f-b20388877eea"/>
 				<textElement textAlignment="Center">
-					<font fontName="SansSerif" isBold="false"/>
+					<font size="11" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Rating Last Calculated]]></text>
 			</staticText>
@@ -217,7 +218,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VBussCode}]]></textFieldExpression>
 			</textField>
@@ -226,7 +227,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VLaborType}]]></textFieldExpression>
 			</textField>
@@ -235,7 +236,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VQualityRate}]]></textFieldExpression>
 			</textField>
@@ -244,7 +245,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VDeliverRate}]]></textFieldExpression>
 			</textField>
@@ -253,7 +254,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VPriceRate}]]></textFieldExpression>
 			</textField>
@@ -262,7 +263,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VOtherRate}]]></textFieldExpression>
 			</textField>
@@ -271,7 +272,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VOverall}]]></textFieldExpression>
 			</textField>
@@ -280,7 +281,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VQuality}]]></textFieldExpression>
 			</textField>
@@ -289,7 +290,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VOverall3}]]></textFieldExpression>
 			</textField>
@@ -298,7 +299,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VQuality3}]]></textFieldExpression>
 			</textField>
@@ -307,7 +308,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VOverall6}]]></textFieldExpression>
 			</textField>
@@ -316,7 +317,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VQuality6}]]></textFieldExpression>
 			</textField>
@@ -325,7 +326,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VOverall12}]]></textFieldExpression>
 			</textField>
@@ -334,7 +335,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VQuality12}]]></textFieldExpression>
 			</textField>
@@ -343,7 +344,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{VNumberGoal}]]></textFieldExpression>
 			</textField>
@@ -352,7 +353,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ratemonth}]]></textFieldExpression>
 			</textField>
@@ -361,7 +362,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{rateyear}]]></textFieldExpression>
 			</textField>
@@ -370,7 +371,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{activity}]]></textFieldExpression>
 			</textField>

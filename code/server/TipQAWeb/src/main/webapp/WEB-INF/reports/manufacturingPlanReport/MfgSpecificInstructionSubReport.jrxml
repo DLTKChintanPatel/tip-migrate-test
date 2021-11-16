@@ -51,7 +51,7 @@
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement verticalAlignment="Middle">
-						<font size="8"/>
+						<font size="10"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{stepOrder}]]></textFieldExpression>
 				</textField>
@@ -62,16 +62,16 @@
 					</reportElement>
 					<box leftPadding="0"/>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font size="8" isBold="true"/>
+						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Step Order: "]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="ScaleFont">
-					<reportElement x="234" y="0" width="50" height="15" uuid="2da2b97b-95c5-4399-8b97-6047b117cfc6">
+					<reportElement x="220" y="0" width="64" height="15" uuid="2da2b97b-95c5-4399-8b97-6047b117cfc6">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font size="8" isBold="true"/>
+						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Description: "]]></textFieldExpression>
 				</textField>
@@ -81,7 +81,7 @@
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					</reportElement>
 					<textElement verticalAlignment="Middle">
-						<font size="8"/>
+						<font size="10"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{operationDesc}]]></textFieldExpression>
 				</textField>
@@ -90,7 +90,7 @@
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font size="8" isBold="true"/>
+						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Sub Step Order: "]]></textFieldExpression>
 				</textField>
@@ -99,19 +99,19 @@
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement verticalAlignment="Middle">
-						<font size="8"/>
+						<font size="10"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{stepOrderSub}]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="ScaleFont">
-					<reportElement x="365" y="0" width="35" height="15" uuid="14b4ead1-7dd8-4816-87da-3ccd65711f32">
+					<reportElement x="350" y="0" width="50" height="15" uuid="14b4ead1-7dd8-4816-87da-3ccd65711f32">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>
 						<printWhenExpression><![CDATA[$F{isWas} != null]]></printWhenExpression>
 					</reportElement>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font size="8" isBold="true"/>
+						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Is/Was: "]]></textFieldExpression>
 				</textField>
@@ -122,7 +122,7 @@
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					</reportElement>
 					<textElement verticalAlignment="Middle">
-						<font size="8" isBold="false"/>
+						<font size="10" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{isWas}]]></textFieldExpression>
 				</textField>
@@ -182,7 +182,7 @@
 						</reportElement>
 						<box leftPadding="0"/>
 						<textElement textAlignment="Left" verticalAlignment="Middle">
-							<font size="10" isBold="true"/>
+							<font size="11" isBold="true"/>
 						</textElement>
 						<textFieldExpression><![CDATA["Attachments:"]]></textFieldExpression>
 					</textField>

@@ -55,11 +55,11 @@
 		</band>
 		<band height="39" splitType="Stretch">
 			<staticText>
-				<reportElement x="0" y="2" width="470" height="13" backcolor="#F0F0F0" uuid="4342043a-6947-4344-b199-76e0966a8d79">
+				<reportElement x="0" y="2" width="470" height="15" backcolor="#F0F0F0" uuid="4342043a-6947-4344-b199-76e0966a8d79">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Processing Dates]]></text>
 			</staticText>

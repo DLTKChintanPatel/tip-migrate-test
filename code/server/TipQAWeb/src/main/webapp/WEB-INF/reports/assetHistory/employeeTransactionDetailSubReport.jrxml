@@ -31,7 +31,9 @@
 					<leftPen lineWidth="1.0"/>
 					<bottomPen lineWidth="1.0"/>
 				</box>
-				<textElement verticalAlignment="Middle"/>
+				<textElement verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Employee:  "]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
@@ -66,12 +68,12 @@
 				<reportElement x="324" y="23" width="208" height="1" uuid="4ce26ce6-b13b-4673-b4fb-ecb5b8b76e45"/>
 			</line>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="12" y="23" width="59" height="50" uuid="a947c610-21f4-4e44-a502-8da8f5406b2e"/>
+				<reportElement x="12" y="23" width="68" height="50" uuid="a947c610-21f4-4e44-a502-8da8f5406b2e"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font isBold="true" isUnderline="false"/>
+					<font size="12" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Asset Number/ Description"]]></textFieldExpression>
 			</textField>
@@ -81,7 +83,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font isBold="true" isItalic="false" isUnderline="false"/>
+					<font size="12" isBold="true" isItalic="false" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date"]]></textFieldExpression>
 			</textField>
@@ -91,7 +93,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font isBold="true" isUnderline="false"/>
+					<font size="12" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room Location"]]></textFieldExpression>
 			</textField>
@@ -101,7 +103,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font isBold="true" isUnderline="false"/>
+					<font size="12" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room"]]></textFieldExpression>
 			</textField>
@@ -111,7 +113,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font isBold="true" isUnderline="false"/>
+					<font size="12" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Work Order"]]></textFieldExpression>
 			</textField>
@@ -121,7 +123,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font isBold="true" isUnderline="false"/>
+					<font size="12" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date Due"]]></textFieldExpression>
 			</textField>
@@ -131,7 +133,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font isBold="true" isUnderline="false"/>
+					<font size="12" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date"]]></textFieldExpression>
 			</textField>
@@ -141,7 +143,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font isBold="true" isUnderline="false"/>
+					<font size="12" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room Location"]]></textFieldExpression>
 			</textField>
@@ -151,7 +153,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font isBold="true" isUnderline="false"/>
+					<font size="12" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room"]]></textFieldExpression>
 			</textField>
@@ -161,21 +163,21 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font isBold="true" isUnderline="false"/>
+					<font size="12" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Issued To Location Code"]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="20" y="3" width="241" height="20" uuid="1b82fee8-ecb3-4434-ae1f-3b094200b741"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font isBold="true" isUnderline="false"/>
+					<font size="12" isBold="true" isUnderline="false"/>
 				</textElement>
 				<text><![CDATA[Check Out or Issue]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="324" y="3" width="204" height="20" uuid="e72c0954-b2c8-43ce-bd33-89dbdef982c5"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font isBold="true" isUnderline="false"/>
+					<font size="12" isBold="true" isUnderline="false"/>
 				</textElement>
 				<text><![CDATA[Check In or Restock]]></text>
 			</staticText>
