@@ -55,7 +55,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="9" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["PM Type"]]></textFieldExpression>
 			</textField>
@@ -67,7 +67,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="9" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Finish Employee"]]></textFieldExpression>
 			</textField>
@@ -79,7 +79,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="9" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["NC Number"]]></textFieldExpression>
 			</textField>
@@ -89,7 +89,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="9" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date Next   Maintenance Due"]]></textFieldExpression>
 			</textField>
@@ -101,7 +101,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="9" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Start Employee"]]></textFieldExpression>
 			</textField>
@@ -111,7 +111,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="9" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date Completed"]]></textFieldExpression>
 			</textField>
@@ -121,7 +121,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="9" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date Started"]]></textFieldExpression>
 			</textField>
@@ -131,7 +131,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="9" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date Last Maintained"]]></textFieldExpression>
 			</textField>
@@ -143,7 +143,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="9" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Status"]]></textFieldExpression>
 			</textField>
@@ -156,7 +156,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="9" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Frequency"]]></textFieldExpression>
 			</textField>
@@ -169,7 +169,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="9" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Interval"]]></textFieldExpression>
 			</textField>
@@ -178,10 +178,16 @@
 			</rectangle>
 			<textField isBlankWhenNull="true">
 				<reportElement x="36" y="2" width="100" height="20" uuid="d4033ba3-a046-4679-aaf5-750caffe5308"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{groupBy}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="140" y="2" width="100" height="20" uuid="7e6039eb-71ed-47ae-b863-75051e8b0eca"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{groupByValue2}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -194,7 +200,10 @@
 		</band>
 		<band height="33">
 			<textField isBlankWhenNull="true">
-				<reportElement x="89" y="12" width="47" height="20" uuid="614bd959-51ff-4778-907f-05713b2aa66f"/>
+				<reportElement x="89" y="12" width="71" height="20" uuid="614bd959-51ff-4778-907f-05713b2aa66f"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{subTotal}]]></textFieldExpression>
 			</textField>
 			<line>
@@ -211,6 +220,9 @@
 			</line>
 			<staticText>
 				<reportElement x="7" y="12" width="82" height="20" uuid="9e477329-a727-4c0e-b2fd-3ac8d7037e3b"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<text><![CDATA[Sub Total]]></text>
 			</staticText>
 		</band>

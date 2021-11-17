@@ -100,12 +100,12 @@ public class GtStatusDAO extends BaseDAO {
         return response;
     }
     
-    public GtStatus duplicateAssetStatus(String gtStatusCode, List<String> businessUnits) {
+    public List<GtStatus> duplicateAssetStatus(String gtStatusCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtStatus.class);
         cr.add(Restrictions.eq("gtStatusCode", gtStatusCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        GtStatus response = (GtStatus) cr.uniqueResult();
+        List<GtStatus> response = cr.list();
         return response;
     }
 

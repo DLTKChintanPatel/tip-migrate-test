@@ -53,7 +53,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Batch Number: " + $F{batchNumber}]]></textFieldExpression>
 			</textField>
@@ -63,7 +63,7 @@
 					<printWhenExpression><![CDATA[$F{workorderQty} != null && $F{workorderQty}.compareTo( new BigDecimal("1"))  > 0]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Working Quantity: " + $F{quantity}]]></textFieldExpression>
 			</textField>
@@ -73,7 +73,7 @@
 					<printWhenExpression><![CDATA[$F{workorderQty} != null && $F{workorderQty}.compareTo( new BigDecimal("1"))  > 0 && $F{batchSerials} != null]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Serial Numbers: " + $F{batchSerials}]]></textFieldExpression>
 			</textField>
@@ -90,7 +90,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Piece Level Data"]]></textFieldExpression>
 			</textField>
@@ -99,7 +99,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Batch Number: " + $F{batchNumber}]]></textFieldExpression>
 			</textField>
@@ -109,7 +109,7 @@
 					<printWhenExpression><![CDATA[$F{workorderQty} != null && $F{workorderQty}.compareTo( new BigDecimal("1"))  > 0]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Working Quantity: " + $F{quantity}]]></textFieldExpression>
 			</textField>

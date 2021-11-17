@@ -28,34 +28,34 @@
 		<band height="40" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField isBlankWhenNull="true">
-				<reportElement style="newRec" x="180" y="0" width="120" height="12" uuid="85fb17d0-24aa-4575-9fea-4196826c1c89">
+				<reportElement style="newRec" x="180" y="0" width="120" height="20" uuid="85fb17d0-24aa-4575-9fea-4196826c1c89">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8" isBold="false"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{specInstRev} == 0L ? null : "Rev: "+ $F{specInstRev}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement style="newRec" x="2" y="0" width="100" height="12" uuid="248ba5e4-9cc3-4c8e-a9eb-db3738762113"/>
+				<reportElement style="newRec" x="2" y="0" width="100" height="20" uuid="248ba5e4-9cc3-4c8e-a9eb-db3738762113"/>
 				<textElement>
-					<font size="8" isBold="false"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{specInstSn} == 0L ? null : "Instruction SN: " + $F{specInstSn}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement style="newRec" x="400" y="0" width="115" height="12" uuid="d1ca31bd-1da7-4b92-bd83-6e644fb4baa1">
+				<reportElement style="newRec" x="400" y="0" width="115" height="20" uuid="d1ca31bd-1da7-4b92-bd83-6e644fb4baa1">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{whoModified} == null ? null : "Modified By: " + $F{whoModified}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy" isBlankWhenNull="true">
-				<reportElement style="newRec" x="620" y="0" width="125" height="12" uuid="badf1306-813c-47f7-83e3-55215d8f94b0"/>
+				<reportElement style="newRec" x="620" y="0" width="125" height="20" uuid="badf1306-813c-47f7-83e3-55215d8f94b0"/>
 				<textElement textAlignment="Right">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{dateModified} == null ? null : "Date Modified: " +  new SimpleDateFormat("MM/dd/yyyy").format($F{dateModified})]]></textFieldExpression>
 			</textField>
@@ -66,7 +66,7 @@
 					<printWhenExpression><![CDATA[$F{editedSn} == true && "A".equals($F{RStatus})]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="none">
-					<font isBold="false"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{segmentList}]]></textFieldExpression>
 			</textField>
@@ -77,7 +77,7 @@
 					<printWhenExpression><![CDATA[$F{editedSn} == false || "I".equals($F{RStatus})]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="none">
-					<font isBold="false"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{segmentList}]]></textFieldExpression>
 			</textField>
