@@ -1,4 +1,4 @@
-// LINT_TAG A13CC69FB13930E264C04230DAB4DF0535F8DDA7932B7E1C446A82958F95BC8A
+// LINT_TAG 5F6C3B9E3409362D8C5A6C3ADF8CC25E7FA8E4051D3840D0108C5C291284C3B2
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -383,6 +383,7 @@ class ChApprovalsController extends ComplaintHandlingController {
                                     this.loginIdGridData = result.loginIdList;
                                     if ( this.loginIdGridData && this.loginIdGridData.length > 0 ) {
                                         this.loginIdGridConfig = this.getLoginIdGridConfig();
+                                        this.doProcessToNextStatus = true;
                                         angular.element( '#loginIdModal' ).modal( 'show' );
                                     } else {
                                         this.chRecord.chWhoResp = result.approvalGroup;
@@ -460,7 +461,7 @@ class ChApprovalsController extends ComplaintHandlingController {
         }
     }
 
-    createCHApprovalGroup ( newWhoResp ) {
+    createCHApprovalGroup ( newWhoResp, approvalGroup) {
         this.incrementOrd();
         let params = {
             "chsn":                       this.chRecord.chsn,
@@ -468,8 +469,9 @@ class ChApprovalsController extends ComplaintHandlingController {
             "locateCode":                 this.chRecord.chLocation,
             "businessUnit":               this.userData.businessUnit,
             "loginId":                    this.userData.loginId,
-            "groupId":                    newWhoResp,
+            "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
             "asmntOrder":                 this.nextOrder,
+            "isCreateApprovalGroup":      true,
             "markNoNaAppr":               this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T"
         };
         this.createApproval( params ).then( data => {
@@ -565,7 +567,7 @@ class ChApprovalsController extends ComplaintHandlingController {
         } );
     }
 
-    markNotApplicable ( markedTrue ) {
+    markNotApplicable ( markedTrue, approvalGroup ) {
         if ( !markedTrue ) {
             if ( this.selectedRowData.na != null ) {
                 this.warningMessage = "This approval has already been marked.";
@@ -585,14 +587,19 @@ class ChApprovalsController extends ComplaintHandlingController {
                 "chApprPk":       this.selectedRowData.chApprPk,
                 "asmntOrder":     this.selectedRowData.asmntOrder,
                 "revision":       this.selectedRowData.revision,
-                "markNoNaAppr":   this.selectedRowData.markNoNaAppr
+                "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
+                "apprGroup":      approvalGroup ? approvalGroup : "",
             };
             this.createOrUpdateChApproval = this.chApprovalsService.createOrUpdateChApproval( params )
                 .then( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
-                        this.warningMessage = data.message;
-                        angular.element( '#warningMessChAppr' ).modal( 'show' );
+                        if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
+                            this.getApprovalData(data.chRecord.chWhoResp, "N/A");
+                        } else {
+                            this.warningMessage = data.message;
+                            angular.element( '#warningMessChAppr' ).modal( 'show' );
+                        }
                     } else {
                         this.chData.chRecord = data.chRecord;
                         super.setHeaderInfo( this.chData.chRecord, this.parentScope );
@@ -604,7 +611,7 @@ class ChApprovalsController extends ComplaintHandlingController {
         }
     }
 
-    markAsApprove ( clickedYes ) {
+    markAsApprove ( clickedYes, approvalGroup ) {
         if ( !clickedYes ) {
             if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
                 this.warningMessage = "This approval has already been marked.";
@@ -661,14 +668,19 @@ class ChApprovalsController extends ComplaintHandlingController {
                 "chApprPk":       this.selectedRowData.chApprPk,
                 "asmntOrder":     this.selectedRowData.asmntOrder,
                 "revision":       this.selectedRowData.revision,
-                "markNoNaAppr":   this.selectedRowData.markNoNaAppr
+                "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
+                "apprGroup":      approvalGroup ? approvalGroup : ""
             };
             this.createOrUpdateChApproval = this.chApprovalsService.createOrUpdateChApproval( params )
                 .then( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
-                        this.warningMessage = data.message;
-                        angular.element( '#warningMessChAppr' ).modal( 'show' );
+                        if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
+                            this.getApprovalData(data.chRecord.chWhoResp, "ACC");
+                        } else {
+                            this.warningMessage = data.message;
+                            angular.element( '#warningMessChAppr' ).modal( 'show' );
+                        }
                     } else {
                         this.apprModelClear();
                         this.chData.chRecord = data.chRecord;
@@ -680,7 +692,7 @@ class ChApprovalsController extends ComplaintHandlingController {
         }
     }
 
-    markAsReject( clickedYes ) {
+    markAsReject( clickedYes, approvalGroup ) {
         if ( !clickedYes ) {
             if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
                 this.warningMessage = this.vari[0].APPROVAL_HAS_ALREADY_BEEN_MARKED;
@@ -737,14 +749,19 @@ class ChApprovalsController extends ComplaintHandlingController {
                 "chApprPk":       this.selectedRowData.chApprPk,
                 "asmntOrder":     this.selectedRowData.asmntOrder,
                 "revision":       this.selectedRowData.revision,
-                "markNoNaAppr":   this.selectedRowData.markNoNaAppr
+                "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
+                "apprGroup":      approvalGroup ? approvalGroup : "",
             };
             this.createOrUpdateChApproval = this.chApprovalsService.createOrUpdateChApproval( params )
                 .then( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
-                        this.warningMessage = data.message;
-                        angular.element( '#warningMessChAppr' ).modal( 'show' );
+                        if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
+                            this.getApprovalData(data.chRecord.chWhoResp, "REJ");
+                        } else {
+                            this.warningMessage = data.message;
+                            angular.element( '#warningMessChAppr' ).modal( 'show' );
+                        }
                     } else {
                         this.apprModelClear();
                         this.chData.chRecord = data.chRecord;
@@ -753,6 +770,140 @@ class ChApprovalsController extends ComplaintHandlingController {
                     }
                 } );
         }
+    }
+
+    getApprovalData(record, status) {
+        let self = this;
+        let params = {
+            "businessUnit":  this.userData.businessUnit,
+            "approvalGroup": record
+        };
+        this.chApprovalsService.getApprovalData( params )
+            .then( appData =>  {
+                if ( appData.message ) {
+                    if (self.vari[0][appData.message]) {
+                        self.warningMessage = self.vari[0][appData.message];
+                    } else {
+                        self.warningMessage = appData.message;
+                    }
+                    angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                } else {
+                    this.loginIdGridData = appData.loginIdList;
+                    if ( this.loginIdGridData && this.loginIdGridData.length > 0 ) {
+                        this.loginIdGridConfig = this.getLoginIdGridConfig();
+                        if (status === "ACC") {
+                            angular.element( '#forceLoginIdModal' ).modal( 'show' );
+                        } else if (status === "REJ") {
+                            angular.element( '#forceLoginIdModalRej' ).modal( 'show' );
+                        } else if (status === "N/A") {
+                            angular.element( '#forceLoginIdModalNa' ).modal( 'show' );
+                        }
+                    } else {
+                        if (status === "ACC") {
+                            this.markAsApprove(true, record.chWhoResp);
+                        } else if (status === "REJ") {
+                            this.markAsReject(true, record.chWhoResp);
+                        } else if (status === "N/A") {
+                            this.markNotApplicable(true, record.chWhoResp);
+                        }
+                    }
+                }
+            } );
+    }
+
+    getLoginIdGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.chApprovalsService.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            let dataGrid = getGridInstance( this.loginIdContainer );
+            if ( dataGrid ) {
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    e.component.selectRowsByIndexes( 0 );
+                    this.setData( e.component.getSelectedRowsData( 0 )[0] );
+                } else {
+                    this.setData( e.component.getSelectedRowsData( 0 ) );
+                }
+            }
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick getLoginIdGridConfig', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    setData ( data ) {
+        if ( data ) {
+            this.assignToTemp = data.loginid;
+        }
+    }
+
+    loginIdModalClickOk () {
+        this.chRecord.chWhoResp = this.assignToTemp;
+        angular.element( '#loginIdModal' ).modal( 'hide' );
+        if (this.doProcessToNextStatus) {
+            this.processToNextStatus();
+        } else {
+            super.setHeaderInfo( this.chRecord, this.parentScope );
+            //this.domain.isChUpdating = true;
+            super.reassignCh(this.chRecord.chWhoResp);
+        }
+    }
+
+    loginIdModalClickCancel() {
+        //do nothing else for now this might be disabled in the future - rjs
+        super.unlockNc(this.chRecord.chsn);
+        angular.element( '#loginIdModal' ).modal( 'hide' );
+    }
+
+    forceLoginIdModalClickCancel() {
+        //do nothing else for now this might be disabled in the future - rjs
+        super.unlockNc(this.chRecord.chsn);
+        angular.element( '#forceLoginIdModal' ).modal( 'hide' );
+    }
+
+    forceLoginIdModalClickOk() {
+        angular.element( '#forceLoginIdModal' ).modal( 'hide' );
+        this.markAsApprove(true, this.assignToTemp);
+    }
+
+    forceLoginIdModalRejClickCancel() {
+        //do nothing else for now this might be disabled in the future - rjs
+        super.unlockNc(this.chRecord.chsn);
+        angular.element( '#forceLoginIdModalRej' ).modal( 'hide' );
+    }
+
+    forceLoginIdModalRejClickOk() {
+        angular.element( '#forceLoginIdModalRej' ).modal( 'hide' );
+        this.markAsReject(true, this.assignToTemp);
+    }
+
+    forceLoginIdModalNaClickCancel() {
+        //do nothing else for now this might be disabled in the future - rjs
+        super.unlockNc(this.chRecord.chsn);
+        angular.element( '#forceLoginIdModalNa' ).modal( 'hide' );
+    }
+
+    forceLoginIdModalNaClickOk() {
+        angular.element( '#forceLoginIdModalNa' ).modal( 'hide' );
+        this.markNotApplicable(true, this.assignToTemp);
     }
 
     changeAppr () {
