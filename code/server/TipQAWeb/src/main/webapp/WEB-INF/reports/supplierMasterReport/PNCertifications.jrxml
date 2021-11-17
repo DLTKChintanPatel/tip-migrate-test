@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="PNCertifications" pageWidth="555" pageHeight="752" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="PNCertifications" pageWidth="555" pageHeight="752" whenNoDataType="NoPages" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -24,7 +25,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
@@ -33,7 +34,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{mfgPartNumber}]]></textFieldExpression>
 			</textField>
@@ -42,7 +43,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{loginId}]]></textFieldExpression>
 			</textField>
@@ -51,41 +52,43 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{certificationFlag}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="4" y="39" width="100" height="20" uuid="86edf865-065d-4abf-bca4-a8153e84ac1c"/>
 				<textElement>
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Part Number]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="99" y="39" width="152" height="20" uuid="de0b2ba2-3a83-47c3-9697-1dedd42d1405"/>
 				<textElement>
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Manufacturer Part Number]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="251" y="39" width="43" height="20" uuid="4585bc48-c3c2-4e99-b9fb-2894681d84c1"/>
 				<textElement>
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Certified]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="398" y="39" width="73" height="14" uuid="a596f8e3-9d17-4823-9ee1-e0a5d910fb8c"/>
 				<textElement>
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Revised By]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="180" y="5" width="160" height="16" backcolor="#A6A6A6" uuid="d669ff84-d250-4c6d-b46c-2c4b6fec1fe9"/>
-				<textElement textAlignment="Center"/>
+				<textElement textAlignment="Center">
+					<font size="12"/>
+				</textElement>
 				<text><![CDATA[PN Certifications]]></text>
 			</staticText>
 			<line>
@@ -103,7 +106,7 @@
 			<staticText>
 				<reportElement x="293" y="39" width="47" height="17" uuid="f1715338-9b60-4872-8377-e53a718cc60f"/>
 				<textElement textAlignment="Center">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Code]]></text>
 			</staticText>
@@ -113,21 +116,21 @@
 			<staticText>
 				<reportElement x="294" y="26" width="47" height="20" uuid="e32d3452-1975-4872-9579-49db69672a1b"/>
 				<textElement>
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Cert Rev]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="344" y="26" width="47" height="20" uuid="4f26235b-898b-4068-9082-b03ccf507138"/>
 				<textElement>
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Use In]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="344" y="39" width="47" height="17" uuid="c02f4051-640e-44d1-9e86-29037501ae10"/>
 				<textElement>
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Skip Lot]]></text>
 			</staticText>
@@ -142,14 +145,14 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{changeDate}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="477" y="39" width="78" height="17" uuid="7f120fea-1a73-4575-ad0d-9a16526be5c4"/>
 				<textElement>
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Date Revised]]></text>
 			</staticText>
@@ -158,7 +161,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{pnCertRevCode}]]></textFieldExpression>
 			</textField>
@@ -167,7 +170,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{skipLotApproved}]]></textFieldExpression>
 			</textField>

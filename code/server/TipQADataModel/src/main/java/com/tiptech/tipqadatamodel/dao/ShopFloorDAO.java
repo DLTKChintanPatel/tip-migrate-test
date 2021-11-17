@@ -1,4 +1,4 @@
-// LINT_TAG 8C3EA5A8E7AC6F820B1E5108D28FC18AD97B4A8F618FB961470E35ACCE65F628
+// LINT_TAG EA4A16F16FDD3F2F0D4B361806E478BCE361C458CBD9EF03BA5DFA6DA3B55761
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -439,7 +439,9 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.COMM_REF_NUM, \n" );
         sb.append( "G_ITEM_MASTER.PART_CRITICALITY_CODE, \n" );
         sb.append( "G_ITEM_MASTER.MSL_LEVEL, \n" );
-        sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE \n" );
+        sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE, \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_NUMBER, \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_REVISION \n" );
         
         sb.append( "FROM SN_TRANS_CURR \n" );
         sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
@@ -571,6 +573,8 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPartCriticalityCode((String) item[47] );
             dto.setMoistureSensitivityLevel((String) item[48]);
             dto.setUnitOfMeasure((String) item[49]);
+            dto.setPlanNumber(isNull(item[50]) ? 0L : ((BigDecimal) item[50]).longValue());
+            dto.setPlanRevision(isNull(item[51]) ? 0L : ((BigDecimal) item[51]).longValue());
             
             response.add( dto );
         }

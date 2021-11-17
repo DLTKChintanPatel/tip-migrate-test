@@ -1,4 +1,4 @@
-// LINT_TAG 718285E36262CEB8715DDD1C3087EBBE0A2AA08A99BB5EF12DA26BF2967ADDDC
+// LINT_TAG 4F6FBFF225AC643D7B5166234CB43E63A949EBE8421EFF79B753947A02AAA7D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,12 +53,14 @@ import com.tiptech.tipqadatamodel.dto.TrainingTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.TmSetupUpdateRequestDTO;
-import java.io.IOException;
-import java.security.InvalidParameterException;
-//import com.tiptech.tipqadatamodel.util.DateUtils;
-import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.io.IOException;
+import java.security.InvalidParameterException;
+import java.util.List;
+
+//import com.tiptech.tipqadatamodel.util.DateUtils;
 
 /**
  *
@@ -109,20 +111,20 @@ public class TmCodeMaintService {
 
         return response;
     }
-    
+
     public PersonnelClassListResponseDTO getPersonnelClassList(PersonnelClassListRequestDTO request) throws Exception {
         PersonnelClassListResponseDTO response = new PersonnelClassListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setPersonnelClassList(tmCodeMaintDAO.getPersonnelClassList(request.getPersonnelClass(), request.getPersonnelClassDesc(), request.getrStatus(), businessUnits));
         return response;
     }
-    
+
     public PersonnelClassUpdateResponseDTO updateSavePersonnelClass(PersonnelClassUpdateRequestDTO request) throws Exception {
         PersonnelClassUpdateResponseDTO response = new PersonnelClassUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        TmPersonnelClass personnelClass = tmCodeMaintDAO.getPersonnelClass(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits);
-        if (personnelClass != null && request.getIsNew() == true) {
-            if ("I".equals(personnelClass.getRStatus())) {
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<TmPersonnelClass> personnelClassList = tmCodeMaintDAO.getDuplicatePersonnelClass(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits);
+        if (!personnelClassList.isEmpty() && request.getIsNew() == true) {
+            if ("I".equals(personnelClassList.get(0).getRStatus())) {
                 response.setMessage("INACTIVE_PERSONNEL_CLASS");
             } else {
                 response.setMessage("DUPLICATE_PERSONNEL_CLASS");
@@ -134,7 +136,7 @@ public class TmCodeMaintService {
             request.getPersonnelClassRecord().setRevisedBy(userInfo.getLoginId());
             request.getPersonnelClassRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             tmCodeMaintDAO.saveOrUpdate(request.getPersonnelClassRecord());
-            response.setPersonnelClassRecord(tmCodeMaintDAO.getPersonnelClass(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits));
+            response.setPersonnelClassRecord(tmCodeMaintDAO.getDuplicatePersonnelClassList(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits).get(0));
         }
 
         return response;

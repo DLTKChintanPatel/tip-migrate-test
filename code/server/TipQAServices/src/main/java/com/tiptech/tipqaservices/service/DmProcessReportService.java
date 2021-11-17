@@ -1,4 +1,4 @@
-// LINT_TAG E67A70A63CED80191957A1AAD20A2EF09428CEFBC62447DFC5AE2F1DF6261D52
+// LINT_TAG 6427807E2AD25833686DBECFF5AD58B23E5FC61958FF2D7E2FF0C833E152733C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,12 +18,13 @@ import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.DmProcessReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.StringListResponseDTO;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  *
@@ -57,12 +58,11 @@ public class DmProcessReportService {
         DmProcessReportResponseDTO response = new DmProcessReportResponseDTO();
 
         String success = "";
-        DmProcessReport newDmProcessReport = null;
 
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        newDmProcessReport = dmProcessReportDAO.getDmProcessReport(businessUnits, req.getRptHeader());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<DmProcessReport> dmProcessReportList = dmProcessReportDAO.getDmProcessReportList(businessUnits, req.getRptHeader());
 
-        if (newDmProcessReport != null && req.getDmProcessReportPk() == 0) {
+        if (!dmProcessReportList.isEmpty() && req.getDmProcessReportPk() == 0) {
             response.setMessage("DUPLICATE_HEADER_PAGE");
         } else {
             DmProcessReport dmProcessReport = new DmProcessReport();

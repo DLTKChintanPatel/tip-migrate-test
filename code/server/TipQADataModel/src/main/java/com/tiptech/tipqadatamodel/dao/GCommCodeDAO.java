@@ -1,4 +1,4 @@
-// LINT_TAG 68A1C3A6BEBD4CC8F3B294C8651FAED3883C0078B89EAA6D8B1A17E9D11D4429
+// LINT_TAG E9B90872A0A54231CE9D277C941C2D4F7AB14F0EA314B1C24DE4F6C31F8289
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,29 +12,31 @@ import com.tiptech.tipqadatamodel.domain.GCommCodeToLoginRel;
 import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.query.NativeQuery;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -42,7 +44,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "GCommCodeDAO")
 @Transactional
-public class GCommCodeDAO {
+public class GCommCodeDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(GCommCodeDAO.class);
     
@@ -85,6 +87,14 @@ public class GCommCodeDAO {
         cr.addOrder(Order.asc("commRefNum"));
         List<GCommCode> commCodes = cr.list();   
         return commCodes;
+    }
+
+    public List<GCommCode> getCommodityCodeList(String commodityCode, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", commodityCode));
+        List<GCommCode> response =  queryList(GCommCode.class, conditions);
+        return response;
     }
     
     public GCommCode getCommodityCode(String commodityCode, List<String> businessUnitList){

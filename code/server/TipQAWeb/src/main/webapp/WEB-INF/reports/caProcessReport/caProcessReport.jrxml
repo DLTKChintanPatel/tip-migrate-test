@@ -82,7 +82,7 @@
 						<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1L)]]></printWhenExpression>
 					</reportElement>
 					<textElement textAlignment="Center">
-						<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+						<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$P{introductionTitle}]]></textFieldExpression>
 				</textField>
@@ -97,7 +97,7 @@
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Transparent" x="181" y="16" width="374" height="74" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
 				<textElement markup="html">
-					<font size="12" isBold="true"/>
+					<font size="14" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
@@ -165,7 +165,7 @@
 					<printWhenExpression><![CDATA[new Boolean($P{caIdentDataSource} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Identification"]]></textFieldExpression>
 			</textField>
@@ -183,6 +183,9 @@
 				<reportElement stretchType="RelativeToBandHeight" x="94" y="26" width="463" height="25" uuid="8a975519-eaa3-4470-bc11-8aecd0f6b9dc">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{summary}]]></textFieldExpression>
 			</textField>
 			<subreport>
@@ -195,7 +198,7 @@
 			<textField>
 				<reportElement x="15" y="26" width="79" height="26" uuid="157ab47b-3cd1-46c7-8982-4fe159e86b6b"/>
 				<textElement>
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Summary"]]></textFieldExpression>
 			</textField>
@@ -270,7 +273,7 @@
 					<printWhenExpression><![CDATA[new Boolean($P{caDiscrepancyDataSource} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Discrepancy"]]></textFieldExpression>
 			</textField>
@@ -335,7 +338,7 @@
 					<printWhenExpression><![CDATA[new Boolean($P{caCauseCorrectiveDataSource} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Cause/Corrective Action"]]></textFieldExpression>
 			</textField>
@@ -359,7 +362,7 @@
 					<printWhenExpression><![CDATA[new Boolean($P{caApprovalsDataSource} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Approvals"]]></textFieldExpression>
 			</textField>
@@ -394,7 +397,7 @@
 					<printWhenExpression><![CDATA[new Boolean($P{caFollowupDataSource} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Follow Up"]]></textFieldExpression>
 			</textField>
@@ -456,7 +459,7 @@
 					<printWhenExpression><![CDATA[new Boolean($P{caTaskPlanDataSource} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Task Plan"]]></textFieldExpression>
 			</textField>
@@ -495,7 +498,7 @@
 					<printWhenExpression><![CDATA[new Boolean($P{caClosureDataSource} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Closure"]]></textFieldExpression>
 			</textField>
@@ -507,7 +510,7 @@
 					<printWhenExpression><![CDATA[new Boolean($P{caActionHistoryDataSource} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Action History"]]></textFieldExpression>
 			</textField>
@@ -523,18 +526,22 @@
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="7" width="554" height="13" isRemoveLineWhenBlank="true" uuid="70123743-57c2-48b3-947f-8ea375cf6dcb"/>
 				<textElement markup="html">
-					<font fontName="SansSerif"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{closingText}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="25" width="554" height="15" isRemoveLineWhenBlank="true" uuid="1fae9dbd-5e12-433e-9da3-389e43dd92a0"/>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{closingAuthor}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="44" width="554" height="16" isRemoveLineWhenBlank="true" uuid="0bf7cb9e-d7f6-4cfa-8ddb-d1d5b24e8825"/>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{closingTitle}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -542,22 +549,31 @@
 	<pageFooter>
 		<band height="67" splitType="Prevent">
 			<textField>
-				<reportElement x="450" y="0" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
-				<textElement textAlignment="Right"/>
+				<reportElement x="446" y="0" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<textElement textAlignment="Right">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="507" y="0" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
-				<textElement textAlignment="Left"/>
+				<reportElement x="503" y="0" width="52" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<textElement textAlignment="Left">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="0" y="0" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<reportElement x="0" y="0" width="159" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="0" y="17" width="570" height="50" isRemoveLineWhenBlank="true" uuid="a35ea8b8-b44d-4b9e-8e6a-b4c358b5d244"/>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{reportFooter}]]></textFieldExpression>
 			</textField>
 		</band>

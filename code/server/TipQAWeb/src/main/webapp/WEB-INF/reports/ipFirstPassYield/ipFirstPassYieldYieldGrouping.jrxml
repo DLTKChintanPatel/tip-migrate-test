@@ -79,7 +79,9 @@
 			<band height="54">
 				<textField isBlankWhenNull="true">
 					<reportElement mode="Opaque" x="100" y="10" width="76" height="20" backcolor="#A1A1A1" uuid="c759a31e-80a4-4f09-9a88-7bc62a4e4a18"/>
-					<textElement verticalAlignment="Middle"/>
+					<textElement verticalAlignment="Middle">
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$F{groupByValue}]]></textFieldExpression>
 				</textField>
 				<textField>
@@ -90,7 +92,7 @@
 						<bottomPen lineWidth="1.0"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Bottom">
-						<font size="11" isBold="true"/>
+						<font size="12" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["First Pass Yield"]]></textFieldExpression>
 				</textField>
@@ -102,7 +104,7 @@
 						<bottomPen lineWidth="1.0"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Bottom">
-						<font size="11" isBold="true"/>
+						<font size="12" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["First Pass Accept"]]></textFieldExpression>
 				</textField>
@@ -114,7 +116,7 @@
 						<bottomPen lineWidth="1.0"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Bottom">
-						<font size="11" isBold="true"/>
+						<font size="12" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Quantity NC"]]></textFieldExpression>
 				</textField>
@@ -124,7 +126,7 @@
 						<bottomPen lineWidth="1.0"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Bottom">
-						<font size="11" isBold="true"/>
+						<font size="12" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Summary Yield Grouping"]]></textFieldExpression>
 				</textField>
@@ -137,13 +139,15 @@
 						<bottomPen lineWidth="1.0"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Bottom">
-						<font size="11" isBold="true"/>
+						<font size="12" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Total Inspected/Tested"]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement mode="Opaque" x="0" y="10" width="100" height="20" backcolor="#A1A1A1" uuid="7a2f13f1-1d12-4758-9bdd-7c9558172601"/>
-					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$P{groupBy}]]></textFieldExpression>
 				</textField>
 			</band>
@@ -160,7 +164,9 @@
 						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textElement textAlignment="Center"/>
+					<textElement textAlignment="Center">
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$V{inspQtySum}]]></textFieldExpression>
 				</textField>
 				<textField pattern="#.#######">
@@ -173,7 +179,9 @@
 						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textElement textAlignment="Center"/>
+					<textElement textAlignment="Center">
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$V{ncQtySum}]]></textFieldExpression>
 				</textField>
 				<textField pattern="#.#######">
@@ -186,7 +194,9 @@
 						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textElement textAlignment="Center"/>
+					<textElement textAlignment="Center">
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$V{firstPassAcceptSum}]]></textFieldExpression>
 				</textField>
 				<textField pattern="#.#######">
@@ -199,13 +209,15 @@
 						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textElement textAlignment="Center"/>
+					<textElement textAlignment="Center">
+						<font size="11"/>
+					</textElement>
 					<textFieldExpression><![CDATA[$V{firstPassYieldSum}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement x="212" y="1" width="36" height="20" uuid="6a63fa0c-01af-4757-b6ab-b3b64640a53f"/>
 					<textElement>
-						<font isBold="true"/>
+						<font size="11" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Totals]]></text>
 				</staticText>
@@ -221,110 +233,110 @@
 				<reportElement x="40" y="26" width="510" height="18" uuid="b04d3b61-7480-40e4-99c9-c1156682f2ed"/>
 			</rectangle>
 			<staticText>
-				<reportElement x="239" y="29" width="70" height="13" uuid="09acb3b7-5a2e-472e-b70e-fd62a67a7df9">
+				<reportElement x="239" y="29" width="70" height="17" uuid="09acb3b7-5a2e-472e-b70e-fd62a67a7df9">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Group By: ]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="115" y="28" width="115" height="13" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58">
+				<reportElement x="115" y="28" width="132" height="17" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font isBold="false"/>
+					<font size="11" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{dateRange}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="40" y="0" width="510" height="20" backcolor="#A1A1A1" uuid="dd719878-7425-4329-a8e9-d76c09f2c6e6"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="12" isBold="true" isStrikeThrough="false" pdfFontName="Helvetica-Bold"/>
+					<font size="14" isBold="true" isStrikeThrough="false" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="50" y="28" width="65" height="14" uuid="a5c88cc8-2068-4241-8fcf-ec1746b9c8c3">
+				<reportElement x="50" y="28" width="65" height="18" uuid="a5c88cc8-2068-4241-8fcf-ec1746b9c8c3">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Date Range: ]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="311" y="29" width="72" height="13" uuid="4894db92-1a44-4589-8e35-c3d7b3788ca2">
+				<reportElement x="311" y="29" width="72" height="17" uuid="4894db92-1a44-4589-8e35-c3d7b3788ca2">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font isBold="false"/>
+					<font size="11" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{groupBy}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="456" y="29" width="87" height="13" uuid="ca36079f-292e-455f-9057-e7ede7b57f6d">
+				<reportElement x="456" y="29" width="87" height="17" uuid="ca36079f-292e-455f-9057-e7ede7b57f6d">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font isBold="false"/>
+					<font size="11" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{yieldBy}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="390" y="29" width="61" height="13" uuid="0dcfdbfb-4ee4-4f92-b9ea-466b96b7d178">
+				<reportElement x="390" y="29" width="61" height="17" uuid="0dcfdbfb-4ee4-4f92-b9ea-466b96b7d178">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Yield By: ]]></text>
 			</staticText>
 		</band>
 	</title>
 	<detail>
-		<band height="17" splitType="Stretch">
+		<band height="19" splitType="Stretch">
 			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="-20" y="1" width="270" height="15" uuid="aec9cf48-d0f6-4c95-a1af-d14b7c93a93b"/>
+				<reportElement positionType="Float" x="-20" y="1" width="270" height="17" uuid="aec9cf48-d0f6-4c95-a1af-d14b7c93a93b"/>
 				<textElement textAlignment="Center">
-					<font size="10"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{summaryYieldGrouping}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#.#######" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="350" y="1" width="67" height="15" uuid="7a3c23c3-4313-4eb4-82c2-e2e069c120c8">
+				<reportElement positionType="Float" x="350" y="1" width="67" height="17" uuid="7a3c23c3-4313-4eb4-82c2-e2e069c120c8">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font size="10"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncQty}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#.#######" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="257" y="1" width="90" height="15" uuid="86f9dffd-0690-429a-bdd6-3bea058e2537">
+				<reportElement positionType="Float" x="257" y="1" width="90" height="17" uuid="86f9dffd-0690-429a-bdd6-3bea058e2537">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font size="10"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{inspQty}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#.#######" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="425" y="2" width="75" height="15" uuid="e130de54-c1db-4169-abbd-c5bb45c1fef9">
+				<reportElement positionType="Float" x="425" y="2" width="75" height="17" uuid="e130de54-c1db-4169-abbd-c5bb45c1fef9">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font size="10"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{firstPassAccept}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#.#######" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="508" y="2" width="75" height="15" uuid="3d49abba-5ff4-4f09-a035-af1255a47197">
+				<reportElement positionType="Float" x="508" y="2" width="75" height="17" uuid="3d49abba-5ff4-4f09-a035-af1255a47197">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font size="10"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{firstPassYield}]]></textFieldExpression>
 			</textField>
@@ -342,7 +354,9 @@
 					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement textAlignment="Center"/>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$V{inspQtySum2}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#.#######" isBlankWhenNull="true">
@@ -355,7 +369,9 @@
 					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement textAlignment="Center"/>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$V{ncQtySum2}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#.#######" isBlankWhenNull="true">
@@ -368,7 +384,9 @@
 					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement textAlignment="Center"/>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$V{firstPassAcceptSum2}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#.#######" isBlankWhenNull="true">
@@ -381,13 +399,15 @@
 					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement textAlignment="Center"/>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$V{firstPassYieldSum2}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="190" y="1" width="58" height="20" uuid="fae6b335-f210-428d-9644-e7966dada830"/>
 				<textElement>
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Grand Total]]></text>
 			</staticText>
@@ -396,16 +416,24 @@
 	<pageFooter>
 		<band height="33" splitType="Stretch">
 			<textField>
-				<reportElement x="460" y="10" width="80" height="20" uuid="9afec9d9-fd86-42b2-b9eb-6916dc13d1fb"/>
-				<textElement textAlignment="Right"/>
+				<reportElement x="457" y="10" width="80" height="20" uuid="9afec9d9-fd86-42b2-b9eb-6916dc13d1fb"/>
+				<textElement textAlignment="Right">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="543" y="10" width="40" height="20" uuid="fb774156-cb86-47d3-8cb6-2aeabae907d5"/>
+				<reportElement x="538" y="10" width="44" height="20" uuid="fb774156-cb86-47d3-8cb6-2aeabae907d5"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy h:mm a">
-				<reportElement x="-10" y="10" width="130" height="18" uuid="a353723f-b3ca-4d23-af28-22502c3ad942"/>
+				<reportElement x="-10" y="10" width="170" height="18" uuid="a353723f-b3ca-4d23-af28-22502c3ad942"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 		</band>
