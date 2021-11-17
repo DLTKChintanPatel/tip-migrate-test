@@ -1,5 +1,5 @@
-// LINT_TAG 30BDBD3010A2E86D554E3C5204811C702CF1FA9092E176B83CB7B7A7E932BE37
-package com.tiptech.updateamtypeuiconfig.main;
+// LINT_TAG CC1A4DEEDB59D026D17076453D4A5AE17D88907BAA5C07057EA294B6AB9BE973
+package com.tiptech.updateamtypeuiconfig;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;

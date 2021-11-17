@@ -1,11 +1,11 @@
-// LINT_TAG 6A6D310AAA9AA9FD46667F994B08D2658C7489D305A91E356DA899414D548EA3
+// LINT_TAG F0A4F0DE884E794A634DD046E3E2B8535EFB83045AC83AE1B30C35C5B68CB77E
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
 import com.tiptech.dbupdaterapplication.entities.CommandLineParameter;
 import com.tiptech.dbupdaterapplication.entities.NotificationMessages;
 
-import com.tiptech.updateamtypeuiconfig.main.ConvertAmTypeUiconfigResult;
+import com.tiptech.updateamtypeuiconfig.ConvertAmTypeUiconfigResult;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
@@ -150,10 +150,13 @@ public class DatabaseConnection {
 
         for(File file : listOfFiles) {
             if (file.isFile()) {
-               executeAMTypeUIConfigRecords(file, directoryName, connectionSettings);
+                if ((file.getName().contains("211117a") && "Update".equals(directoryName)) || true) {
+                    executeAMTypeUIConfigRecords(file, directoryName, connectionSettings);
+                }
                 runSQLFile(connectionSettings, serverName, file);
                 counter ++;
                 swingWorker.publish(counter);
+                break;
             }
         }
 
@@ -169,7 +172,6 @@ public class DatabaseConnection {
 
     public static void executeAMTypeUIConfigRecords(File file, String directoryName, ConnectionSettings connectionSettings) throws Exception {
         String fileName = file.getName();
-        if (fileName.contains("211117a") && "Update".equals(directoryName)) {
             try {
                 new ConvertAmTypeUiconfigResult().convertAmTypeResult(connectionSettings, fileName.substring(0, fileName.length() - 4));
             } catch (Exception e) {
@@ -178,7 +180,7 @@ public class DatabaseConnection {
                 throw e;
             }
         }
-    }
+
 
     public static void executeConvertRiResult(ConnectionSettings connectionSetting) throws Exception {
         (new ConvertRiResult()).convertRiResult(connectionSetting);
