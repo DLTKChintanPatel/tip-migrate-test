@@ -213,7 +213,17 @@ class sfeListService {
                 "alignment": 'center',
                 "dataField": 'traceCode',
                 "caption":   lang.TRACE_CODE
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planNumber',
+                "caption":   lang.MFG_PLAN_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planRevision',
+                "caption":   lang.MFG_PLAN_REVISION
+            },
         ];
 
         return columns;
@@ -434,12 +444,12 @@ class sfeListService {
             {
                 "alignment": 'center',
                 "dataField": 'planNumber',
-                "caption":   lang.PLAN_NUMBER
+                "caption":   lang.MFG_PLAN_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'planRevision',
-                "caption":   lang.PLAN_REVESION
+                "caption":   lang.MFG_PLAN_REVISION
             },
             {
                 "alignment": 'center',

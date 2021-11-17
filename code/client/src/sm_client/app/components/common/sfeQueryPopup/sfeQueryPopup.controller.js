@@ -209,7 +209,7 @@ class SFEQueryPopupController extends ComponentController {
                 for (let item2 of self.setupTI.operations) {
                     let newo = {
                         "id":         item2.id,
-                        "name":       item2.displayKey,
+                        "name":       self.getVariMessage(item2.displayKey),
                         "opGroup":    item2.qOpGroupName,
                         "valAllowed": item2.valueAllowed,
                         "valType":    item2.valueType
@@ -578,6 +578,10 @@ class SFEQueryPopupController extends ComponentController {
         let ogName = field.opGroup;
         $log.info("ogName: " + ogName);
         this.lookUpUIElementById[id + 1].dropdownselection = "op" + ogName;
+        let opmenu = this.lookUpUIElementById[id + 1];
+        if(opmenu && opmenu.dataSource) {
+            opmenu.dataSource[opmenu.bindValue] = 0;
+        }
         let valField = this.lookUpUIElementById[id + 2];
         valField.elementType = "QBinput";
         valField.defaultValue = "";
