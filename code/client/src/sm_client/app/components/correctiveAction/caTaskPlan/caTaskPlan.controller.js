@@ -1,4 +1,4 @@
-// LINT_TAG B8D8BE114B6ABF0B868145BAA82EF25F475B3FC8BD94997FB7F8AE3423FFB24C
+// LINT_TAG C5AA71B6C577965AA2675B82258F8C7FA26906F0CAB1BDB4DDB3B2F5E2FB1601
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -98,7 +98,6 @@ class CaTaskPlanController extends CorrectiveActionController {
                         this.warningMessage = this.getVariMessage(data.message);
                         angular.element('#warningMessCaTask').modal('show');
                     } else if ( data.isLocked && this.domain.lockedByOther) {
-                        //  this.setScreenViewOnly(true);
                         if (data.lockedBy != this.userData.loginId) {
                             this.warningMessage = this.generateRecordLockInfoMessage(data);
                             angular.element('#warningMessCaTask').modal('show');
@@ -352,6 +351,16 @@ class CaTaskPlanController extends CorrectiveActionController {
                     }
                 }
             } );
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly(canEditThisStatus) {
+        setTimeout(() => {
+            this.screenReadOnly = true;
+            this.gridCanEdit = false;
+            this.capaAttachSettings.isViewOnly = true;
+            this.followUpAttachSettings.isViewOnly = true;
+        });
     }
 
     updateViews () {

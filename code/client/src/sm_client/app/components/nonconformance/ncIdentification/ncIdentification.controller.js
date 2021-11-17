@@ -1,4 +1,4 @@
-// LINT_TAG E26AD08D269F0308C618E4526B776140D7B9B1EB54DE68636857F186F2480B3D
+// LINT_TAG 53D7426585CB3D7B85F2DAAB4F64A6689AF920CB7941384076664562D2D37C6D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -313,7 +313,7 @@ class NcIdentificationController extends NonconformanceController {
                     // this.domain.currentGridResults = [];
                     // this.domain.currentNcRecordIndex = 0;
                     // this.domain.setSelectedListRow( row );
-                    this.updateWithNcRecord(self.ncRecord); // TESTING THIS
+                    this.updateWithNcRecord(this.ncRecord);
                     this.setAccess();
                     this.initUISortingOptions();
                     this.loadNcIdentificationData();

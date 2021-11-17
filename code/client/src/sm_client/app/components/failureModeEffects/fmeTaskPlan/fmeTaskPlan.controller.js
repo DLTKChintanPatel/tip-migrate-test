@@ -1,4 +1,4 @@
-// LINT_TAG 7D3FE325BBED683A12D61F1A333956D102D1020F878E76E386A787C2F3D1877A
+// LINT_TAG 5AA48397DEC8C3FC305D812BAD4C9EFEF1E74078177D537C2F9AA45633CCC7F8
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -896,14 +896,38 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         });
     }
 
+    getAllDateFieldsOfFmeTaskPlan() {
+        return [ 'dateCompleted', 'dateModified', 'dateActionDue', 'dateExtended', 'nextEscDate', 'lastEscDate' ];
+    }
+
+    // Format date fields in task plans for saving
+    formatTaskPlanDatesToString (taskPlan) {
+        if (taskPlan) {
+            this.getAllDateFieldsOfFmeTaskPlan().forEach(dateField => {
+                taskPlan[dateField] = taskPlan[dateField] ? this.dateToFrmtDateDetailedCorrectHours(taskPlan[dateField]) : null;
+            });
+        }
+    }
+
+    // Format date fields in task plans for UI
+    formatTaskPlanStringToDate (taskPlan) {
+        if (taskPlan) {
+            this.getAllDateFieldsOfFmeTaskPlan().forEach(dateField => {
+                taskPlan[dateField] = taskPlan[dateField] ? this.frmtDateToDate(taskPlan[dateField]) : null;
+            });
+        }
+    }
+
     saveTaskPlans() {
         let request = {
             "fmesn":              this.fmeRecord.fmesn,
             "loginId":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
             "recordBusinessUnit": this.fmeRecord.businessUnit,
-            "fmeTaskPlans":       this.fmeTaskPlanGridData,
+            "fmeTaskPlans":       angular.copy(this.fmeTaskPlanGridData)
         };
+
+        request.fmeTaskPlans.forEach(taskPlan => this.formatTaskPlanDatesToString(taskPlan));
 
         return this.fmeTaskPlanService.saveFmeTaskPlans(request).then(data => {
             if (data.message) {
@@ -1088,6 +1112,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let newFmeTaskPlanGridData = this.filter('orderBy')(data.fmeTaskPlanList ? data.fmeTaskPlanList : [], 'taskSequence');
+                newFmeTaskPlanGridData.forEach(taskPlan => this.formatTaskPlanStringToDate(taskPlan));
                 this.fmeTaskPlanGridData.splice(0, this.fmeTaskPlanGridData.length, ...newFmeTaskPlanGridData);
                 this.originalFmeTaskPlanGridData.splice(0, this.originalFmeTaskPlanGridData.length, ...angular.copy(newFmeTaskPlanGridData));
                 this.fmeTaskPlanGridData.forEach(row => this.updateRpn(row));
