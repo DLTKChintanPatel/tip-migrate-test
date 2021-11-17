@@ -5,7 +5,8 @@
        date: 11/16/2021
    versions: 10.0.0.16
       issue: TWJ-6015
-       desc: Create table Q_SAVED_QUERY_AC_ID_REL, ADD Column SUPERVISED_LOGIN_ID in table Q_SAVED_QUERY 
+       desc: Create table Q_SAVED_QUERY_AC_ID_REL, 
+            ADD Column SUPERVISED_LOGIN_ID in table Q_SAVED_QUERY
 */
 
 DECLARE @filename varchar(10)

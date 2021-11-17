@@ -1,4 +1,4 @@
-// LINT_TAG 8EBF546A3CAFBF64BBDC8D1217FCE8681F158F658315C901EBEDFE8BD1262730
+// LINT_TAG B806B9D76011A243473E5729013D8C6E2E4A3A8E0174B1E00FFDEB6BB97F984B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,11 +16,6 @@ package com.tiptech.tipqadatamodel.dao;
  * and open the template in the editor.
  */
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -31,6 +26,11 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -215,5 +215,13 @@ public class DmProcessReportDAO extends BaseDAO {
             dmProcessReports.add(report);
         }
         return dmProcessReports;
+    }
+
+    public List<DmProcessReport> getDmProcessReportList(List<String> buList, String pageheader) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rptHeader", pageheader));
+
+        return queryList(DmProcessReport.class, conditions);
     }
 }
