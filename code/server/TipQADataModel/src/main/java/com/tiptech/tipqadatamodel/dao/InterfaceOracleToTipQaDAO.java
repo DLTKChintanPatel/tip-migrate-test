@@ -1,4 +1,4 @@
-// LINT_TAG 58AD847C97FE75F7A0FBF9EDE0C757401CE5016EA56B968271F5C585704086CE
+// LINT_TAG 746C0C393C83FB1693CF4D748EDEEB362F9B92AF4FBF5CF58835F453718CCBDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1942,6 +1942,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 continue;
             }
             StgSerialAssign newSn = new StgSerialAssign();
+            newSn.generateDefaultValues(agentInfo);
+            newSn.setHostLastImportDate(workOrder.getHostLastImportDate());
             newSn.setSerialnum(serialSn);
             newSn.setPartNumber(itemFamily.getPartNumber());
             newSn.setWorkOrder(workOrder.getWorkOrder());
