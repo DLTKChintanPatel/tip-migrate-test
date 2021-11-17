@@ -1,4 +1,4 @@
-// LINT_TAG D9C130C550E14F2A880182D668DE5AC7FE4CED7B575022752391E93919002C66
+// LINT_TAG 5F52A0CBBACEDF71D1CD16C09B9ACD1E24F3D4382102C3C9880E2FA07752E938
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -949,9 +949,6 @@ class AuditResultController extends AuditProcessController {
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
-                    this.replaceNumericToStringId(uiLayoutObj.criticalView);
-                    this.replaceNumericToStringId(uiLayoutObj.standardView);
-                    this.replaceNumericToStringId(uiLayoutObj.adminDrawerView);
                     let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
                     let allDefaultElements = super.createAndLoadLookUpMap([ this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView ]);
                     if (uiLayoutObj) {
@@ -3083,35 +3080,6 @@ class AuditResultController extends AuditProcessController {
         //set auditType record to edited
         self.amTypeDomain.recordEdited = true;
         self.amTypeDomain.saveDataDisable = false;
-    }
-
-    getMapNumericToStringIdForLayout() {
-        let map = {};
-
-        map[1] = "instructionText";
-        map[2] = "resultText";
-        map[3] = "revision";
-        map[4] = "revisionDate";
-        map[5] = "auditorsRemarks";
-        map[6] = "passFail";
-        map[8] = "dateAuditCompleted";
-        map[9] = "revisedBy";
-        map[10] = "completedByName";
-        map[11] = "dateStarted";
-        map[12] = "auditPerformedBy";
-
-        return map;
-    }
-
-    replaceNumericToStringId(arr) {
-        if (arr) {
-            let map = this.getMapNumericToStringIdForLayout();
-            arr.forEach(elem => {
-                if (map[elem.id] && !elem.isCustomElement) {
-                    elem.id = map[elem.id];
-                }
-            });
-        }
     }
 }
 

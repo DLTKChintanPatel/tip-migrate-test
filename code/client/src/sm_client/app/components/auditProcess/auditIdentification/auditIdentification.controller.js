@@ -1,4 +1,4 @@
-// LINT_TAG AA00674093E9D6B950D0E1F76ADF5B0A153D5B1A5261AC2C6B7219EF2DA1FAB4
+// LINT_TAG FB6FB68596EDE9CE81C801658A2CE668B3004C7BB34E020868C9B804ED151D69
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -374,9 +374,6 @@ class AuditIdentificationController extends AuditProcessController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        this.replaceNumericToStringId(uiLayoutObj.criticalView);
-                        this.replaceNumericToStringId(uiLayoutObj.standardView);
-                        this.replaceNumericToStringId(uiLayoutObj.adminDrawerView);
                         let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.standardView, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView) {
@@ -3020,58 +3017,6 @@ class AuditIdentificationController extends AuditProcessController {
     clickWarningNo() {
         angular.element('#warningMessYesNoAmIdent').modal('hide');
         this.doFocus();
-    }
-
-    getMapNumericToStringIdForLayout() {
-        let map = {};
-        map[25] = "approvedBy";
-        map[26] = "assignedToName";
-        map[27] = "auditApproved";
-        map[28] = "auditPerformedBy";
-        map[29] = "auditPerformedByName";
-        map[30] = "completedByName";
-        map[31] = "completedBy";
-        map[32] = "customerName";
-        map[33] = "dateApproved";
-        map[34] = "passFail";
-        map[35] = "scheduleComments";
-        map[36] = "auditTypeRev";
-        map[1] = "summary";
-        map[2] = "objCommentText";
-        map[3] = "vname";
-        map[4] = "supplier";
-        map[5] = "siteCode";
-        map[6] = "scheduledDate";
-        map[7] = "toBeAudited";
-        map[8] = "dateCompleted";
-        map[9] = "assignedTo";
-        map[10] = "location";
-        map[11] = "factoryCode";
-        map[12] = "programCode";
-        map[13] = "dateStarted";
-        map[14] = "startedBy";
-        map[15] = "project";
-        map[16] = "fracasIdentifier";
-        map[17] = "revision";
-        map[18] = "whoModified";
-        map[19] = "dateModified";
-        map[20] = "customerNumber";
-        map[21] = "auditStatus";
-        map[22] = "auditType";
-        map[23] = "businessUnit";
-        map[24] = "amsn";
-        return map;
-    }
-
-    replaceNumericToStringId(arr) {
-        if (arr) {
-            let map = this.getMapNumericToStringIdForLayout();
-            arr.forEach(elem => {
-                if (map[elem.id] && !elem.isCustomElement) {
-                    elem.id = map[elem.id];
-                }
-            });
-        }
     }
 }
 
