@@ -1,4 +1,4 @@
-// LINT_TAG 54E0F668D8607535DED0AF6E28260E7B4454226EC5BE8C8D1E6E7CCDC8E5A88
+// LINT_TAG FA3B79D9FA382BF1E45B1ACD73F06D53BB0585FBCC95F450B94D520E609A3442
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -122,6 +122,9 @@ class DmTaskPlanController extends dmProcessController {
                                 this.reSeqDisable = true;
                             } else {
                                 // super.lockDm(this.domain.dmData.dmRecord.dmsn);
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                                }
                             }
                         }
                     });
@@ -1430,6 +1433,9 @@ class DmTaskPlanController extends dmProcessController {
                     this.dmRecordLocked = false;
                 }
                 this.domain.lockedByOther = false;
+                if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn > 0 && this.notificationService) {
+                    this.notificationService.unsubscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                }
                 doLogout = false;
                 break;
             case "unloadHandler": {
@@ -1440,6 +1446,9 @@ class DmTaskPlanController extends dmProcessController {
                 super.cleanup();
                 this.unlockDocument(true);
                 this.dmRecordLocked = false;
+                if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn > 0 && this.notificationService) {
+                    this.notificationService.unsubscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                }
                 doLogout = false;
                 break;
         }
