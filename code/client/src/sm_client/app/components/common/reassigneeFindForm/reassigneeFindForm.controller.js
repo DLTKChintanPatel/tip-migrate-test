@@ -1,4 +1,4 @@
-// LINT_TAG 7DF7AF44B70DD6903DDEDDE9A744376C930F176131B6D1A5D8150F10F1B27804
+// LINT_TAG 63E54107174F1E8D93FD77C1B602258FDE428EFA5E8F18BE16A85FE1B456AE21
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -554,7 +554,7 @@ class ReassigneeFindFormController {
                     break;
                 case "CH_APPROVALS":
                     if (parentScope.addApprovalGrp || parentScope.isCreateApprovalGroup) {
-                        parentScope.createCHApprovalGroup(this.newWhoResp);
+                        parentScope.createCHApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
                     }
                     break;
                 case "CA_APPROVALS":
@@ -693,7 +693,11 @@ class ReassigneeFindFormController {
                             parentScope.createNCApprovalGroup(this.newWhoResp);
                         }
                     } else if (fromModuleScreen == "CH_APPROVALS") {
-                        parentScope.createCHApprovalGroup(this.newWhoResp);
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                            this.getAppIds();
+                        } else {
+                            parentScope.createCHApprovalGroup(this.newWhoResp, this.newWhoResp);
+                        }
                     }
                 } else if (parentScope.addApprovalGrp) {
                     if (fromModuleScreen == "CA_APPROVALS" || fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") {
@@ -705,7 +709,7 @@ class ReassigneeFindFormController {
                             parentScope.createNCApprovalGroup(this.newWhoResp);
                         }
                     } else if (fromModuleScreen == "CH_APPROVALS") {
-                        parentScope.createCHApprovalGroup(this.newWhoResp);
+                        parentScope.createCHApprovalGroup(this.newWhoResp, this.newWhoResp);
                     } else if (fromModuleScreen == "DM_APPROVALS") {
                         parentScope.approvalGroupClickOk(this.newWhoResp);
                     } else if (fromModuleScreen == "APQ_APPROVAL") {
