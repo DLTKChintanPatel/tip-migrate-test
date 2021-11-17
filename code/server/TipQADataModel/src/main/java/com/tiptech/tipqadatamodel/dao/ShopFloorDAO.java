@@ -1,4 +1,4 @@
-// LINT_TAG 8C3EA5A8E7AC6F820B1E5108D28FC18AD97B4A8F618FB961470E35ACCE65F628
+// LINT_TAG 99C2913BB955918E945D2DB76FA2B8C9C7DE8762BD851EA69A2AFB219EE1BD0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3226,7 +3226,8 @@ public class ShopFloorDAO extends BaseDAO {
                                                           boolean hasAllocationConditions,
                                                           boolean customElementRequired,
                                                           boolean timeControlledRequired,
-                                                          boolean timeLapseRequired) {
+                                                          boolean timeLapseRequired, 
+                                                          QueryOptionsDTO qOptions) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT DISTINCT G_WORK_ORDERS.G_WORK_ORDERS_PK, \n");
         sql.append("        G_WORK_ORDERS.WORK_ORDER, \n");
@@ -3335,6 +3336,7 @@ public class ShopFloorDAO extends BaseDAO {
         if(hasAllocationConditions && visitedMaterials != null && !visitedMaterials.isEmpty()) {
             query.setParameterList("visitedMaterials", visitedMaterials);
         }
+        qOptions.setQueryParameter(query, sql.toString());
 
         List<Object[]> queryResponse = query.list();
 

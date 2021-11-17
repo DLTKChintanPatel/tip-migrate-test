@@ -1,11 +1,13 @@
-// LINT_TAG 40181F488AD34CD7F2D07DEE59C3570362291B5180F4987955DC43F37B00ED73
+// LINT_TAG 59B5781065B592672EB31CA2E5D16A4C2BFCF60F1490513957A3422DD42B6886
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dto.OperationCustomElement;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.Counter;
 import org.apache.commons.lang3.time.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -27,25 +29,26 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     @Autowired
     private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
     
+    private static final String CFParameterKey = "CFParameterKey";
     
-    public abstract String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode);
+    public abstract String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode, QueryOptionsDTO qOptions, Counter counter);
     
     public boolean processRecordFieldCriteria(T record, JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode) {
         return false;
     }
     
-    private String getList(JsonNode conditionValueList) {
-        String itemList = "";
-        boolean firstItem = true;
-        for (JsonNode currentNode : conditionValueList) {
-            if (!firstItem) {
-                itemList = itemList + ", ";
-            }
+    public String getUniqueKey(Counter counter) {
+        counter.increment();
+        return CFParameterKey + Integer.toString(counter.getCount());
+    }
 
-            itemList = itemList + "'" + currentNode.asText() + "'";
-            firstItem = false;
-        }
+    private List<String> getTextList(JsonNode conditionValueList) {
+        List itemList = new ArrayList<String>();
         
+        for (JsonNode currentNode : conditionValueList) {
+            itemList.add(currentNode.asText());
+        }
+
         return itemList;
     }
     
@@ -56,19 +59,22 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     }
     
     
-    public String processMatchWorkCntr(String recordColumnName, String operation, JsonNode conditionValueList) {
+    public String processMatchWorkCntr(String recordColumnName, String operation, JsonNode conditionValueList, QueryOptionsDTO qOptions, Counter counter) {
         String result = "";
+        String key = getUniqueKey(counter);
         
-        String itemList = getList(conditionValueList);
+        List<String> itemList = getTextList(conditionValueList);
         switch (operation) {
             case "INLIST3":
-                if (!itemList.trim().isEmpty()) {
-                    result = recordColumnName + " IN (" + itemList + ")";
+                if (!itemList.isEmpty()) {
+                    result = recordColumnName + " IN (:" + key + ")";
+                    qOptions.getLists().put(key, itemList);
                 }
                 break;
             case "NOTINLIST3":
-                if (!itemList.trim().isEmpty()) {
-                    result = recordColumnName + " NOT IN (" + itemList + ")";
+                if (!itemList.isEmpty()) {
+                    result = recordColumnName + " NOT IN (:" + key + ")";
+                    qOptions.getLists().put(key, itemList);
                 }
                 break;
             default:
@@ -78,19 +84,22 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return result;
     }
     
-    public String processMatchOpCode(String recordColumnName, String operation, JsonNode conditionValueList) {
+    public String processMatchOpCode(String recordColumnName, String operation, JsonNode conditionValueList, QueryOptionsDTO qOptions, Counter counter) {
         String result = "";
+        String key = getUniqueKey(counter);
         
-        String itemList = getList(conditionValueList);
+        List<String> itemList = getTextList(conditionValueList);
         switch (operation) {
             case "INLIST4":
-                if (!itemList.trim().isEmpty()) {
-                    result = recordColumnName + " IN (" + itemList + ")";
+                if (!itemList.isEmpty()) {
+                    result = recordColumnName + " IN (:" + key + ")";
+                    qOptions.getLists().put(key, itemList);
                 }
                 break;
             case "NOTINLIST4":
-                if (!itemList.trim().isEmpty()) {
-                    result = recordColumnName + " NOT IN (" + itemList + ")";
+                if (!itemList.isEmpty()) {
+                    result = recordColumnName + " NOT IN (:" + key + ")";
+                    qOptions.getLists().put(key, itemList);
                 }
                 break;
             default:
@@ -100,19 +109,22 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return result;
     }
     
-    public String processMatchOpStatus(String recordColumnName, String operation, JsonNode conditionValueList) {
+    public String processMatchOpStatus(String recordColumnName, String operation, JsonNode conditionValueList, QueryOptionsDTO qOptions, Counter counter) {
         String result = "";
+        String key = getUniqueKey(counter);
         
-        String itemList = getList(conditionValueList);
+        List<String> itemList = getTextList(conditionValueList);
         switch (operation) {
             case "INLIST5":
-                if (!itemList.trim().isEmpty()) {
-                    result = recordColumnName + " IN (" + itemList + ")";
+                if (!itemList.isEmpty()) {
+                    result = recordColumnName + " IN (:" + key + ")";
+                    qOptions.getLists().put(key, itemList);
                 }
                 break;
             case "NOTINLIST5":
-                if (!itemList.trim().isEmpty()) {
-                    result = recordColumnName + " NOT IN (" + itemList + ")";
+                if (!itemList.isEmpty()) {
+                    result = recordColumnName + " NOT IN (:" + key + ")";
+                    qOptions.getLists().put(key, itemList);
                 }
                 break;
             default:
@@ -122,20 +134,26 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return result;
     }
     
-    public String processMatchNumeric(String recordColumnName, String operation, int conditionValue) {
+    public String processMatchNumeric(String recordColumnName, String operation, int conditionValue, QueryOptionsDTO qOptions, Counter counter) {
         String result = "";
+        String key = getUniqueKey(counter);
+        
         switch (operation) {
             case "EQUALS":
-                result = recordColumnName + " = " + conditionValue;
+                result = recordColumnName + " = :" + key;
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             case "NOTEQ":
-                result = recordColumnName + " != " + conditionValue;
+                result = recordColumnName + " != :" + key;
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             case "GTEQ":
-                result = recordColumnName + " >= " + conditionValue;
+                result = recordColumnName + " >= :" + key;
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             case "LTEQ":
-                result = recordColumnName + " <= " + conditionValue;
+                result = recordColumnName + " <= :" + key;
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             default:
                 break;
@@ -144,20 +162,26 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return result;
     }
     
-    public String processMatchText(String recordColumnName, String operation, String conditionValue) {
+    public String processMatchText(String recordColumnName, String operation, String conditionValue, QueryOptionsDTO qOptions, Counter counter) {
         String result = "";
+        String key = getUniqueKey(counter);
+        
         switch (operation) {
             case "START":
-                result = recordColumnName + " LIKE '" + conditionValue + "%'";
+                result = recordColumnName + " LIKE :" + key;
+                qOptions.getParameters().put(key, conditionValue + "%");
                 break;
             case "END":
-                result = recordColumnName + " LIKE '%" + conditionValue + "'";
+                result = recordColumnName + " LIKE :" + key;
+                qOptions.getParameters().put(key, "%" + conditionValue);
                 break;
             case "CONTAIN":
-                result = recordColumnName + " LIKE '%" + conditionValue + "%'";
+                result = recordColumnName + " LIKE :" + key;
+                qOptions.getParameters().put(key, "%" + conditionValue + "%");
                 break;
             case "NOTCONTAIN":
-                result = recordColumnName + " NOT LIKE '%" + conditionValue + "%'";
+                result = recordColumnName + " NOT LIKE :" + key;
+                qOptions.getParameters().put(key, "%" + conditionValue + "%");
                 break;
             default:
                 break;
@@ -166,8 +190,10 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return result;
     }
     
-    public String processMatchTcmDate(String recordColumnName, String operation, int conditionValue) {
+    public String processMatchTcmDate(String recordColumnName, String operation, int conditionValue, QueryOptionsDTO qOptions, Counter counter) {
         String result = "";
+        String key = getUniqueKey(counter);
+        
         if ("DAYREMAIN".equals(operation)) {
             String comparator = "<";
             if (conditionValue != 0) {
@@ -175,28 +201,33 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
             } 
             
             if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                result = "DATEDIFF(day, CAST(GETDATE() AS DATE), CAST(" + recordColumnName + " AS DATE)) " + comparator + " " + conditionValue;
+                result = "DATEDIFF(day, CAST(GETDATE() AS DATE), CAST(" + recordColumnName + " AS DATE)) " + comparator + " :" + key;
             } else {
-                result = "(TRUNC(" + recordColumnName + ") - TRUNC(CURRENT_DATE)) " + comparator + " "  + conditionValue;
+                result = "(TRUNC(" + recordColumnName + ") - TRUNC(CURRENT_DATE)) " + comparator + " :"  + key;
             }
+
+            qOptions.getParameters().put(key, conditionValue);
         }
 
         return result;
     }
 
-    public String processMatchFmSegmentType(String operation, JsonNode conditionValueList) {
+    public String processMatchFmSegmentType(String operation, JsonNode conditionValueList, QueryOptionsDTO qOptions, Counter counter) {
         String result = "";
-
-        String itemList = getList(conditionValueList);
+        String key = getUniqueKey(counter);
+        
+        List<String> itemList = getTextList(conditionValueList);
         switch (operation) {
             case "INLIST8":
-                if (!itemList.trim().isEmpty()) {
-                    result = "G_UI_ELEMENTS.ELEMENT_TYPE IN ( " + itemList + " )";
+                if (!itemList.isEmpty()) {
+                    result = "G_UI_ELEMENTS.ELEMENT_TYPE IN (:" + key + ")";
+                    qOptions.getLists().put(key, itemList);
                 }
                 break;
             case "NOTINLIST8":
-                if (!itemList.trim().isEmpty()) {
-                    result = "G_UI_ELEMENTS.ELEMENT_TYPE NOT IN ( " + itemList + " )";
+                if (!itemList.isEmpty()) {
+                    result = "G_UI_ELEMENTS.ELEMENT_TYPE NOT IN (:" + key + ")";
+                    qOptions.getLists().put(key, itemList);
                 }
                 break;
             default:
@@ -205,19 +236,22 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return result;
     }
 
-    public String processMatchEventType(String operation, JsonNode conditionValueList) {
+    public String processMatchEventType(String operation, JsonNode conditionValueList, QueryOptionsDTO qOptions, Counter counter) {
         String result = "";
-
-        String itemList = getList(conditionValueList);
+        String key = getUniqueKey(counter);
+        
+        List<String> itemList = getTextList(conditionValueList);
         switch (operation) {
             case "INLIST9":
-                if (!itemList.trim().isEmpty()) {
-                    result = "SN_LOG_EVENT.EVENT_TYPE IN ( " + itemList + " )";
+                if (!itemList.isEmpty()) {
+                    result = "SN_LOG_EVENT.EVENT_TYPE IN (:" + key + ")";
+                    qOptions.getLists().put(key, itemList);
                 }
                 break;
             case "NOTINLIST9":
-                if (!itemList.trim().isEmpty()) {
-                    result = "SN_LOG_EVENT.EVENT_TYPE NOT IN ( " + itemList + " )";
+                if (!itemList.isEmpty()) {
+                    result = "SN_LOG_EVENT.EVENT_TYPE NOT IN (:" + key + ")";
+                    qOptions.getLists().put(key, itemList);
                 }
                 break;
             default:
@@ -226,15 +260,17 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return result;
     }
 
-    public String processMatchControlType(String operation, JsonNode conditionValueList) {
+    public String processMatchControlType(String operation, JsonNode conditionValueList, QueryOptionsDTO qOptions, Counter counter) {
         String result = "";
-
-        String itemList = getList(conditionValueList);
+        String key = getUniqueKey(counter);
+        
+        List<String> itemList = getTextList(conditionValueList);
         List<String> resultParts = new ArrayList<>();
         switch (operation) {
             case "INLIST10":
-                if (!itemList.trim().isEmpty()) {
-                    resultParts.add("G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE IN (" + itemList + ")");
+                if (!itemList.isEmpty()) {
+                    resultParts.add("G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE IN (:" + key + ")");
+                    qOptions.getLists().put(key, itemList);
                 }
                 if (itemList.contains("Hours")) {
                     resultParts.add("(G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS <> 0 OR " +
@@ -251,8 +287,9 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
                 result = "(" + String.join(" OR ", resultParts) + ")";
                 break;
             case "NOTINLIST10":
-                if (!itemList.trim().isEmpty()) {
-                    resultParts.add("G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE NOT IN (" + itemList + ")");
+                if (!itemList.isEmpty()) {
+                    resultParts.add("G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE NOT IN (:" + key + ")");
+                    qOptions.getLists().put(key, itemList);
                 }
                 if (itemList.contains("Hours")) {
                     resultParts.add("(G_ITEM_MASTER_REL_SEGMENT.INTERVAL_HOURS = 0 AND " +
@@ -275,22 +312,28 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return result;
     }
 
-    public String processMatchInterval(String controlType, String operation, long conditionValue) {
+    public String processMatchInterval(String controlType, String operation, long conditionValue, QueryOptionsDTO qOptions, Counter counter) {
         String base = "(G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE = '" + controlType + "') AND (G_ITEM_MASTER_INT_CONTROL.INTERVAL";
         String rel = "G_ITEM_MASTER_REL_SEGMENT.INTERVAL_" + controlType;
         String result = "";
+        String key = getUniqueKey(counter);
+        
         switch (operation) {
             case "EQUALS":
-                result = "(" + base + " = " + conditionValue + " OR " + rel + " = " + conditionValue + "))";
+                result = "(" + base + " = :" + key + " OR " + rel + " = :" + key + "))";
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             case "NOTEQ":
-                result = "(" + base + " <> " + conditionValue + " OR " + rel + " <> " + conditionValue + "))";
+                result = "(" + base + " <> :" + key + " OR " + rel + " <> :" + key + "))";
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             case "GTEQ":
-                result = "(" + base + " >= " + conditionValue + " OR " + rel + " >= " + conditionValue + "))";
+                result = "(" + base + " >= :" + key + " OR " + rel + " >= :" + key + "))";
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             case "LTEQ":
-                result = "(" + base + " <= " + conditionValue + " OR " + rel + " <= " + conditionValue + "))";
+                result = "(" + base + " <= :" + key + " OR " + rel + " <= :" + key + "))";
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             default:
                 break;
@@ -299,22 +342,28 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return result;
     }
 
-    public String processMatchIntervalWarn(String controlType, String operation, long conditionValue) {
+    public String processMatchIntervalWarn(String controlType, String operation, long conditionValue, QueryOptionsDTO qOptions, Counter counter) {
         String base = "(G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE = '" + controlType + "') AND (G_ITEM_MASTER_INT_CONTROL.WARN_AT";
         String rel = "G_ITEM_MASTER_REL_SEGMENT.INTERVAL_" + controlType + "_WARN";
         String result = "";
+        String key = getUniqueKey(counter);
+        
         switch (operation) {
             case "EQUALS":
-                result = "(" + base + " = " + conditionValue + " OR " + rel + " = " + conditionValue + "))";
+                result = "(" + base + " = :" + key + " OR " + rel + " = :" + key + "))";
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             case "NOTEQ":
-                result = "(" + base + " <> " + conditionValue + " OR " + rel + " <> " + conditionValue + "))";
+                result = "(" + base + " <> :" + key + " OR " + rel + " <> :" + key + "))";
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             case "GTEQ":
-                result = "(" + base + " >= " + conditionValue + " OR " + rel + " >= " + conditionValue + "))";
+                result = "(" + base + " >= :" + key + " OR " + rel + " >= :" + key + "))";
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             case "LTEQ":
-                result = "(" + base + " <= " + conditionValue + " OR " + rel + " <= " + conditionValue + "))";
+                result = "(" + base + " <= :" + key + " OR " + rel + " <= :" + key + "))";
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             default:
                 break;
@@ -323,22 +372,28 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return result;
     }
 
-    public String processMatchLifeLimit(String controlType, String operation, long conditionValue) {
+    public String processMatchLifeLimit(String controlType, String operation, long conditionValue, QueryOptionsDTO qOptions, Counter counter) {
         String base = "(G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE = '" + controlType + "') AND (G_ITEM_MASTER_INT_CONTROL.LIFE_LIMIT";
         String rel = "G_ITEM_MASTER_REL_SEGMENT.LIFE_LIMIT_" + controlType;
         String result = "";
+        String key = getUniqueKey(counter);
+        
         switch (operation) {
             case "EQUALS":
-                result = "(" + base + " = " + conditionValue + " OR " + rel + " = " + conditionValue + "))";
+                result = "(" + base + " = :" + key + " OR " + rel + " = :" + key + "))";
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             case "NOTEQ":
-                result = "(" + base + " <> " + conditionValue + " OR " + rel + " <> " + conditionValue + "))";
+                result = "(" + base + " <> :" + key + " OR " + rel + " <> :" + key + "))";
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             case "GTEQ":
-                result = "(" + base + " >= " + conditionValue + " OR " + rel + " >= " + conditionValue + "))";
+                result = "(" + base + " >= :" + key + " OR " + rel + " >= :" + key + "))";
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             case "LTEQ":
-                result = "(" + base + " <= " + conditionValue + " OR " + rel + " <= " + conditionValue + "))";
+                result = "(" + base + " <= :" + key + " OR " + rel + " <= :" + key + "))";
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             default:
                 break;
@@ -347,22 +402,28 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return result;
     }
 
-    public String processMatchLifeLimitWarn(String controlType, String operation, long conditionValue) {
+    public String processMatchLifeLimitWarn(String controlType, String operation, long conditionValue, QueryOptionsDTO qOptions, Counter counter) {
         String base = "(G_ITEM_MASTER_INT_CONTROL.CONTROL_TYPE = '" + controlType + "') AND (G_ITEM_MASTER_INT_CONTROL.LIFE_LIMIT_WARN_AT";
         String rel = "G_ITEM_MASTER_REL_SEGMENT.LIFE_" + controlType + "_WARN";
         String result = "";
+        String key = getUniqueKey(counter);
+        
         switch (operation) {
             case "EQUALS":
-                result = "(" + base + " = " + conditionValue + " OR " + rel + " = " + conditionValue + "))";
+                result = "(" + base + " = :" + key + " OR " + rel + " = :" + key + "))";
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             case "NOTEQ":
-                result = "(" + base + " <> " + conditionValue + " OR " + rel + " <> " + conditionValue + "))";
+                result = "(" + base + " <> :" + key + " OR " + rel + " <> :" + key + "))";
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             case "GTEQ":
-                result = "(" + base + " >= " + conditionValue + " OR " + rel + " >= " + conditionValue + "))";
+                result = "(" + base + " >= :" + key + " OR " + rel + " >= :" + key + "))";
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             case "LTEQ":
-                result = "(" + base + " <= " + conditionValue + " OR " + rel + " <= " + conditionValue + "))";
+                result = "(" + base + " <= :" + key + " OR " + rel + " <= :" + key + "))";
+                qOptions.getParameters().put(key, conditionValue);
                 break;
             default:
                 break;
@@ -371,14 +432,14 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return result;
     }
 
-    private String processQueryFormatCriteria(JsonNode criteria) {
+    private String processQueryFormatCriteria(JsonNode criteria, QueryOptionsDTO qOptions, Counter counter) {
         StringBuilder sql = new StringBuilder(1024);
         JsonNode columnValueNode = criteria.get("columnValue");
         JsonNode operationValueNode = criteria.get("operationValue");
         JsonNode criteriaValueNode = criteria.get("criteriaValue");
 
         if (columnValueNode != null && operationValueNode != null && criteriaValueNode != null && criteriaValueNode.isArray()) {
-            String sqlCondition = processQueryFieldCriteria(columnValueNode, operationValueNode, criteriaValueNode);
+            String sqlCondition = processQueryFieldCriteria(columnValueNode, operationValueNode, criteriaValueNode, qOptions, counter);
             if (!sqlCondition.trim().isEmpty()) {
                 sql.append("(" + sqlCondition + ")");
             }
@@ -387,7 +448,7 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return sql.toString();
     }
     
-    private String processQueryFormatGroup(JsonNode conditionGroup) throws Exception {
+    private String processQueryFormatGroup(JsonNode conditionGroup, QueryOptionsDTO qOptions, Counter counter) throws Exception {
         JsonNode relationNode = conditionGroup.get("relation");
         JsonNode conditionsNode = conditionGroup.get("conditions");
         String sqlString = "";
@@ -401,9 +462,9 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
                 String condition = "";
 
                 if (currentNode.has("conditions")) {
-                    condition = processQueryFormatGroup(currentNode);
+                    condition = processQueryFormatGroup(currentNode, qOptions, counter);
                 } else {
-                    condition = processQueryFormatCriteria(currentNode);
+                    condition = processQueryFormatCriteria(currentNode, qOptions, counter);
                 }
 
                 if (!condition.trim().isEmpty()) {
@@ -428,11 +489,11 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return sqlString;
     }
     
-    public String processQuery(String conditions) throws Exception {
+    public String processQuery(String conditions, QueryOptionsDTO qOptions) throws Exception {
         StringBuilder sql = new StringBuilder(1024);
         ObjectMapper objectMapper = new ObjectMapper();
         JsonNode conditionGroup = objectMapper.readTree(conditions);
-        sql.append(processQueryFormatGroup(conditionGroup));
+        sql.append(processQueryFormatGroup(conditionGroup, qOptions, new Counter()));
         return sql.toString();
     }
     
