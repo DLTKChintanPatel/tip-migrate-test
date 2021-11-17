@@ -5,7 +5,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtRepairCd;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -14,6 +13,8 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  *
@@ -65,12 +66,12 @@ public class GtRepairCdDAO {
         return response;
     }
     
-    public GtRepairCd duplicateRepair(String repairCode,List<String> businessUnits) {
+    public List<GtRepairCd> duplicateRepair(String repairCode,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtRepairCd.class);
         cr.add(Restrictions.eq("repairCode", repairCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        GtRepairCd response = (GtRepairCd) cr.uniqueResult();
+        List<GtRepairCd> response = cr.list();
         return response;
     }
 

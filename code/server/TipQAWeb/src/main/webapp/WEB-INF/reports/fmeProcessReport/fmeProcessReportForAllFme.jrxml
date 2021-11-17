@@ -44,6 +44,10 @@
 		<field name="fmeSummary" class="java.lang.String"/>
 	</subDataset>
 	<parameter name="ItemDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="companyLogo" class="java.awt.Image"/>
+	<parameter name="showGraphicHeader" class="java.lang.String">
+		<defaultValueExpression><![CDATA["F"]]></defaultValueExpression>
+	</parameter>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -51,7 +55,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<pageHeader>
-		<band height="50">
+		<band height="51">
 			<staticText>
 				<reportElement mode="Opaque" x="130" y="0" width="508" height="24" backcolor="#A1A1A1" uuid="dae7b914-7d8c-429f-8f9f-bfcb95e8e4e5"/>
 				<textElement textAlignment="Center" verticalAlignment="Top">
@@ -60,11 +64,19 @@
 				<text><![CDATA[Failure Mode & Effects Planning Listing]]></text>
 			</staticText>
 			<line>
-				<reportElement x="0" y="24" width="752" height="1" uuid="4c30d21e-cacd-4056-9bc0-d6f7700ceb99"/>
+				<reportElement x="0" y="30" width="752" height="1" uuid="4c30d21e-cacd-4056-9bc0-d6f7700ceb99"/>
 				<graphicElement>
 					<pen lineWidth="2.0"/>
 				</graphicElement>
 			</line>
+			<image>
+				<reportElement positionType="Float" x="0" y="0" width="130" height="30" uuid="a31561c9-35cb-4704-a7d4-9f1c95c0989c">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showGraphicHeader}))]]></printWhenExpression>
+				</reportElement>
+				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
+			</image>
 		</band>
 	</pageHeader>
 	<detail>

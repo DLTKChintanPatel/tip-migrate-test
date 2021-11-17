@@ -48,7 +48,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="10" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Consumable Item Number"]]></textFieldExpression>
 			</textField>
@@ -60,7 +60,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="10" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Description"]]></textFieldExpression>
 			</textField>
@@ -72,7 +72,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="10" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Location Code"]]></textFieldExpression>
 			</textField>
@@ -82,7 +82,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="10" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Reorder Point"]]></textFieldExpression>
 			</textField>
@@ -92,27 +92,27 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="10" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Reorder Quantity"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="433" y="21" width="52" height="28" uuid="2409c2cc-702d-4caf-91d3-a1a1dde1593f"/>
+				<reportElement positionType="Float" x="433" y="21" width="56" height="28" uuid="2409c2cc-702d-4caf-91d3-a1a1dde1593f"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="10" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Quantity On Hand"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="489" y="2" width="78" height="47" uuid="48966c80-cf96-46a3-92bc-40d1cb755c3d"/>
+				<reportElement positionType="Float" x="489" y="2" width="82" height="47" uuid="48966c80-cf96-46a3-92bc-40d1cb755c3d"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="10" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Manufacturer"]]></textFieldExpression>
 			</textField>

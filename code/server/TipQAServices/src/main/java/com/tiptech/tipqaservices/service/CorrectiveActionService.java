@@ -242,6 +242,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -3341,7 +3342,7 @@ public class CorrectiveActionService extends BaseDAO {
 
     public RiskAssessmentLevelListResponseDTO getRiskAssessmentLevels(RiskAssessmentLevelListRequestDTO request) {
         RiskAssessmentLevelListResponseDTO response = new RiskAssessmentLevelListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GRiskAssessmentLevel> riskAssessmentLevelList = gRiskAssessmentLevelDAO.getRiskAssessmentLevelsByQuery(request, businessUnitList);
         response.setRiskAssessmentLevelList(riskAssessmentLevelList);
         return response;
@@ -3353,8 +3354,8 @@ public class CorrectiveActionService extends BaseDAO {
 
         //Save or Update
         if (request.getGRiskAssessmentLevelPk() == 0) {
-            GRiskAssessmentLevel riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), businessUnitList);
-            if (riskAssessmentLevel != null) {
+            List <GRiskAssessmentLevel> riskAssessmentLevels = gRiskAssessmentLevelDAO.getRiskAssessmentLevelList(request.getRiskAssessmentLevel(), businessUnitList);
+            if (!riskAssessmentLevels.isEmpty()) {
                 response.setMessage("DUPLICATE_RISK_ASSESSMENT_LEVEL_EXISTS");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
@@ -3370,7 +3371,7 @@ public class CorrectiveActionService extends BaseDAO {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
-        riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), businessUnitList);
+        riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), Arrays.asList(request.getBusinessUnit()));
         if(riskAssessmentLevel == null) {
             response.setMessage("SAVING_UPDATING_RISK_ASSESSMENT_LEVEL_FAILED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

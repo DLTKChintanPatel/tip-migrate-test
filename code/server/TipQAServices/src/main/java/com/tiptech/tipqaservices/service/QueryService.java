@@ -210,6 +210,7 @@ public class QueryService {
         List<QSavedQueryDTO> queries = response.getQueries();
         for (QSavedQueryDTO q : queries) {
             q.setSecurityGroups(queryDAO.getActiveQSavedQuerySecGrpRelList(q.getId()));
+            q.setLoginIds(queryDAO.getActiveQSavedQueryAcIdRelList(q.getId()));
         }
         response.setQueries(queries);
        
@@ -300,6 +301,7 @@ public class QueryService {
         if(userQuery.getOwnerId().equals(userInfo.getLoginId()) && userQuery.getqType().equals(req.getQueryType())) {
             result = queryDAO.deleteUserQuery(userQuery);
             queryDAO.deavtivateAllSecGrp(req.getId());
+            queryDAO.deactivateAllAcIdRel(req.getId());
         }
         response.setSuccess(result);
         return response;

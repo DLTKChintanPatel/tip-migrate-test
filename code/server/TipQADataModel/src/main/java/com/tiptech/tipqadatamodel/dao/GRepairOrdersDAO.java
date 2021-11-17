@@ -1,13 +1,8 @@
-// LINT_TAG B3EBFBD7225B4428C755E5FA84ACD7915058779C8CDAF554AB558C51BA0D764B
+// LINT_TAG 143321C2763B9C9AE8D3CEBE34079DB36E1228652B02E134216F56EAEDCABF8A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -18,6 +13,13 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -252,5 +254,13 @@ public class GRepairOrdersDAO extends BaseDAO {
 
         GRepairOrders repairOrder = (GRepairOrders) cr.uniqueResult();   
         return repairOrder;        
+    }
+
+    public List<GRepairOrders> getRepairOrderList(String repairNumber, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "repairNumber", repairNumber));
+        List<GRepairOrders> repairOrders = queryList(GRepairOrders.class, conditions);
+        return repairOrders;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG ED755A7B9F65F19F7A29B1A8F3C78D61B33CB722E7544C1F787D65FD1CCF045
+// LINT_TAG 995503CC0888872DF1BC21F9415ADAD720306EDD7138AD40EB612C39FB0D4F47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -85,6 +85,15 @@ public class GModelNumberDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "modelNumber", modelNumber));
         GModelNumber response =  querySingle(session, GModelNumber.class, conditions);
+        return response;
+    }
+
+    public List<GModelNumber> getModelNumberByModelNumberList(List<String> businessUnitList,
+                                                    String modelNumber) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "modelNumber", modelNumber));
+        List<GModelNumber> response =  queryList(GModelNumber.class, conditions);
         return response;
     }
 

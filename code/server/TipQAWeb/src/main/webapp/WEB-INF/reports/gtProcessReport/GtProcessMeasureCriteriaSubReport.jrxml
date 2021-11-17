@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="550" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="550" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="2.420000000000004"/>
@@ -56,27 +57,36 @@
 			<staticText>
 				<reportElement x="32" y="10" width="67" height="16" uuid="f8ab0141-78fb-45d8-8f84-a851239409fb"/>
 				<textElement>
-					<font isBold="true" isItalic="false"/>
+					<font size="11" isBold="true" isItalic="false"/>
 				</textElement>
 				<text><![CDATA[Criteria Code]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="208" y="10" width="94" height="16" uuid="f4b960fd-3196-43e0-b318-dd522c2b02e8"/>
 				<textElement>
-					<font isBold="true" isItalic="false"/>
+					<font size="11" isBold="true" isItalic="false"/>
 				</textElement>
 				<text><![CDATA[Criteria Revision]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="102" y="10" width="99" height="16" uuid="4f58fac0-248a-4a51-a66a-0e74ea92b76f"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{critCode}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="308" y="10" width="79" height="15" uuid="f24d85a0-5af1-405b-b917-e39e387629a0"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{critRev}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="396" y="10" width="108" height="15" uuid="6576adea-6286-4534-9027-ebfee98cb8da"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{critDesc}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -84,49 +94,49 @@
 			<staticText>
 				<reportElement x="32" y="15" width="47" height="15" uuid="65d9edfe-7a69-4d0b-adf7-98845f4cc680"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Skill Level]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="86" y="15" width="47" height="15" uuid="6c3905da-7913-4269-8d68-cce927a559a4"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Before]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="141" y="15" width="47" height="15" uuid="93f966a0-5b85-48f8-9ced-efc4c7c7bb8b"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[After]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="197" y="15" width="61" height="15" uuid="c3484f9a-0357-4441-835a-77e871aee7f0"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Criteria Status]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="302" y="0" width="61" height="35" uuid="da2f8628-45f6-43c1-8824-e91dbb0f93e9"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Measurement Required]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="479" y="0" width="37" height="35" uuid="d052b758-6b08-4acd-bb92-7e7617cab5a0"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Criteria Type]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="265" y="0" width="30" height="35" uuid="d6a4a911-db6d-4418-965f-3c8d5b14065b"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Pass or Fail]]></text>
 			</staticText>
@@ -174,14 +184,14 @@
 			<staticText>
 				<reportElement x="370" y="1" width="37" height="35" uuid="5df9fe13-1773-45a2-bfd0-27961f6a4168"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Revised By]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="416" y="15" width="54" height="15" uuid="e63a05d9-5abd-4de5-ba2e-521b65bdb8f5"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Date Revised]]></text>
 			</staticText>
@@ -197,9 +207,11 @@
 			</textField>
 		</band>
 		<band height="45" splitType="Stretch">
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="51" y="21" width="500" height="20" isRemoveLineWhenBlank="true" uuid="2f7de169-2a88-4f76-bb7c-0ce6e117bd06"/>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{instructionText}]]></textFieldExpression>
 			</textField>
 			<staticText>
@@ -211,9 +223,11 @@
 			</staticText>
 		</band>
 		<band height="43" splitType="Stretch">
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="48" y="21" width="500" height="18" isRemoveLineWhenBlank="true" uuid="eabfaf18-81e9-474d-baa0-d9c73cde8704"/>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{resultText}]]></textFieldExpression>
 			</textField>
 			<staticText>
@@ -250,7 +264,7 @@
 			<staticText>
 				<reportElement x="1" y="23" width="87" height="21" uuid="7a689905-fde8-42df-b326-71f64dff8ead"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Criteria Code]]></text>
 			</staticText>
@@ -260,35 +274,35 @@
 			<staticText>
 				<reportElement x="89" y="23" width="91" height="21" uuid="4c62f315-4ad1-46ff-ac37-c8295e92d918"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Piece]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="181" y="23" width="91" height="21" uuid="aa2d9698-9fc3-47ff-b3d5-da80dbb1519c"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Variable Actual]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="273" y="23" width="91" height="21" uuid="0d74a4e7-168a-45ee-8174-396301f08663"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Min]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="365" y="23" width="91" height="21" uuid="eadb05d9-7fcb-4437-b241-3fdf0a7f59e4"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Target]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="457" y="23" width="91" height="21" uuid="69857682-74e3-4031-9a2a-d39e81c3f986"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Max]]></text>
 			</staticText>
