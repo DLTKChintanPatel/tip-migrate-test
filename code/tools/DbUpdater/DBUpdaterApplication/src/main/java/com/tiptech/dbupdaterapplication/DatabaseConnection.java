@@ -1,4 +1,4 @@
-// LINT_TAG F0A4F0DE884E794A634DD046E3E2B8535EFB83045AC83AE1B30C35C5B68CB77E
+// LINT_TAG 700221CEA85D62CD39EE23C484B374A12EEC133AC3AA93045863412025D5F02F
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
@@ -150,13 +150,12 @@ public class DatabaseConnection {
 
         for(File file : listOfFiles) {
             if (file.isFile()) {
-                if ((file.getName().contains("211117a") && "Update".equals(directoryName)) || true) {
+                if ((file.getName().contains("211117a") && "Update".equals(directoryName))) {
                     executeAMTypeUIConfigRecords(file, directoryName, connectionSettings);
                 }
                 runSQLFile(connectionSettings, serverName, file);
                 counter ++;
                 swingWorker.publish(counter);
-                break;
             }
         }
 
