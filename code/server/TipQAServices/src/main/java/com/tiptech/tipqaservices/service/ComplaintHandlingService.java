@@ -1,4 +1,4 @@
-// LINT_TAG A8822437D917ADE96766FB1C724D71D2F4CB84D8207CD285E2CBDC1577AC0D7B
+// LINT_TAG 1EEEBAF77206E21F970AF1BDD5C6E5BED21D995CB5A338193D14A65645CC03AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3082,7 +3082,7 @@ public class ComplaintHandlingService {
     private ChIdentification processChToWA(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, List<ChApprovals> approvalGroups, ChProcessToNextStatusRequestDTO req) throws Exception {
         if(hasRequiredNc(chRecord, chTypeObj)){
             chRecord.setChStatus("WA");
-            if ((!isNull(approvalGroups) && !approvalGroups.isEmpty()) || !isNullorEmpty(req.getChWhoResp())) {
+            if (!isNull(approvalGroups) && !approvalGroups.isEmpty()) {
                 boolean found = false;
                 long lastAsmntOrder = 1;
                 if(!isNullorEmpty(req.getChWhoResp()) && !isNullorEmpty(req.getApprGroup())) {
@@ -3134,7 +3134,7 @@ public class ComplaintHandlingService {
                 } else {
                     //If no auto assign is enabled then reassign NC to first row of approval list
                     if (req.isIsCreateApprovalGroup()) {
-                        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getGroupId(), "");
+                        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, isNullorEmpty(req.getChWhoResp()) ? req.getGroupId() : req.getChWhoResp(), "");
                     } else {
                         reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, chRecord.getChAuthor(), "");
                     }
