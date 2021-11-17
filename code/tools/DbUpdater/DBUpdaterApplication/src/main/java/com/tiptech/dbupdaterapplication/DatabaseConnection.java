@@ -1,4 +1,4 @@
-// LINT_TAG B2B5DA448EFEB4A237CF38A774D96C2677C4BAA401F074CB668242A6E3BD5375
+// LINT_TAG 6A6D310AAA9AA9FD46667F994B08D2658C7489D305A91E356DA899414D548EA3
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
@@ -150,13 +150,10 @@ public class DatabaseConnection {
 
         for(File file : listOfFiles) {
             if (file.isFile()) {
-                if (file.getName().contains("211117a") && "Update".equals(directoryName)) {
-                    new ConvertAmTypeUiconfigResult().convertAmTypeResult(connectionSettings,"m211116b");
-                } else {
-                    runSQLFile(connectionSettings, serverName, file);
-                    counter ++;
-                    swingWorker.publish(counter);
-                }
+               executeAMTypeUIConfigRecords(file, directoryName, connectionSettings);
+                runSQLFile(connectionSettings, serverName, file);
+                counter ++;
+                swingWorker.publish(counter);
             }
         }
 
@@ -170,11 +167,24 @@ public class DatabaseConnection {
         MainMenu.completeProgressBar();
     }
 
+    public static void executeAMTypeUIConfigRecords(File file, String directoryName, ConnectionSettings connectionSettings) throws Exception {
+        String fileName = file.getName();
+        if (fileName.contains("211117a") && "Update".equals(directoryName)) {
+            try {
+                new ConvertAmTypeUiconfigResult().convertAmTypeResult(connectionSettings, fileName.substring(0, fileName.length() - 4));
+            } catch (Exception e) {
+                Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
+                e.printStackTrace();
+                throw e;
+            }
+        }
+    }
+
     public static void executeConvertRiResult(ConnectionSettings connectionSetting) throws Exception {
         (new ConvertRiResult()).convertRiResult(connectionSetting);
     }
 
-    public static String getMSSQLConnectionUrlForConvertRiResult(ConnectionSettings connectionSettings) {
+    public static String getMSSQLConnectionUrlForExternalUpdates(ConnectionSettings connectionSettings) {
         String connectionUrl = connectionSettings.getConnectionUrl().replace("jdbc:sqlserver://","");
         String port = null;
         String instanceName = null;
