@@ -1,4 +1,4 @@
-// LINT_TAG 1EEEBAF77206E21F970AF1BDD5C6E5BED21D995CB5A338193D14A65645CC03AB
+// LINT_TAG F1E59C6879C04DFCA3A59E5D447678659A2518EDB6A6416A4E6508A940EAE33E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
@@ -387,6 +388,9 @@ public class ComplaintHandlingService {
 
     @Autowired
     private ZGlobalIdDAO zGlobalIdDAO;
+
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
     
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
@@ -4581,7 +4585,11 @@ public class ComplaintHandlingService {
         chAppr.setChApprPk(req.getChApprPk());
         chAppr.setBusinessUnit(chRecord.getBusinessUnit());
         chAppr.setAsmntOrder(req.getAsmntOrder());
-        complaintHandlingDAO.saveChAppr(chAppr);
+        //complaintHandlingDAO.saveChAppr(chAppr);
+
+        if(req.isIsCreateApprovalGroup()){
+            complaintHandlingDAO.saveChAppr(chAppr);
+        }
         
         if(!isNullorEmpty(req.getApprovalStatus()) && chAppr.getApprovalStatus().equals("REJ")){
             ChAppr chApprNew = new ChAppr();
@@ -4595,7 +4603,23 @@ public class ComplaintHandlingService {
         
         if(isUpdate){
             assignToNextApproval(req, chRecord, req.getBusinessUnit());
-            this.updateCh(chRecord, "", true, "REASSIGN");
+            if (isNullorEmpty(req.getApprGroup())) {
+                List<String> buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+                GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, chRecord.getChWhoResp());
+                if (gApprGroupsRecord != null && gApprGroupsRecord.getForceLoginidUse().equals("T")) {
+                    response.setMessage("CHECK_APPROVAL_FORCE_APPROVAL");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                    response.setChRecord(chRecord);
+                    return response;
+                } else {
+                    complaintHandlingDAO.saveChAppr(chAppr);
+                    this.updateCh(chRecord, "", true, "REASSIGN");
+                }
+            } else if(!isNullorEmpty(req.getApprGroup())) {
+                complaintHandlingDAO.saveChAppr(chAppr);
+                chRecord.setChWhoResp(req.getApprGroup());
+                this.updateCh(chRecord, "", true, "REASSIGN");
+            }
         }
         response.setChRecord(chRecord);
         response.setIsCreateApprovalGroup(Boolean.TRUE);
@@ -4607,7 +4631,7 @@ public class ComplaintHandlingService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
         ChType chTypeObj = chTypeDAO.getChType(chRecord.getChType(), chRecord.getChTypeRev(), businessUnitList);
         for(ChAppr apprList : approvalGroups){
-            if(apprList.getDatetimeAppr() == null){
+            if(apprList.getDatetimeAppr() == null && request.getChApprPk() != apprList.getChApprPk()){
                 reassignCh(null, chRecord, request.getBusinessUnit(), chTypeObj, apprList.getPresp(), "");
                 break;
             }
