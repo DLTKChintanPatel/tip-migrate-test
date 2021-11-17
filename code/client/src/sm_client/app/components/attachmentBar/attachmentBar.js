@@ -1,4 +1,4 @@
-// LINT_TAG D6BBEA9849CD9206B1EFC87603A6C5FB99F9F048E3203778EF97074C527136CB
+// LINT_TAG EA988764301B9C6B428D951A401D0EBEECF5DC51F780D92B00B2706218BAF165
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -463,29 +463,37 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     };
 
     var isImageDimensionValid = function(selectedFile) {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
             let img = new Image();
             img.src = window.URL.createObjectURL(selectedFile);
             img.onload = () => {
                 if (img.width <= thisScope.settings.maxWidthSizeOfAttachment && img.height <= thisScope.settings.maxHeightSizeOfAttachment) {
                     resolve(true);
                 } else {
-                    reject();
-                    showMessageForInvalidWidthAndHeightSize();
+                    resolve(false);
+                    showMessageForInvalidWidthAndHeight();
                 }
             };
         });
     };
 
-    var showMessageForInvalidWidthAndHeightSize = function () {
+    var showMessageForInvalidWidthAndHeight = function () {
         let modalSettings = getDefaultModalSettings();
         modalSettings.size = 'md';
 
-        if (thisScope.settings.invalidWidthAndHeightSizeMessage) {
+        if (thisScope.settings.invalidWidthAndHeightMessage) {
             modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
-            modalSettings.modalMessage = thisScope.settings.invalidWidthAndHeightSizeMessage;
+            modalSettings.modalMessage = thisScope.settings.invalidWidthAndHeightMessage;
         }
         showModal(modalSettings);
+    };
+
+    var addOrRemoveMultipleAttribute = function(inputElem) {
+        if (thisScope.settings.maxNumberOfAttachments == 1) {
+            inputElem.removeAttribute("multiple");
+        } else {
+            inputElem.setAttribute( "multiple",  "true");
+        }
     };
 
     var doInsert = function () {
@@ -495,14 +503,13 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         if ( inputElem == null ) {
             inputElem = document.createElement( "INPUT" );
             inputElem.setAttribute( "type", "file" );
-            inputElem.setAttribute( "multiple", "true" );
+            addOrRemoveMultipleAttribute(inputElem);
             inputElem.setAttribute( "ng-model", "file" );
             inputElem.setAttribute( "ng-change", "uploadFileChecks(false)" );
             //inputElem = document.getElementById('fileSelect');
 
             inputElem.addEventListener( 'change', function ( evt ) {
                 var selectedFiles = evt.target.files;
-                //                $scope.$apply(function() {
                 fileRefList = null;
                 let imageDimensionValidPromise = [];
                 imageDimensionValidPromise.push(Promise.resolve(true));
@@ -516,12 +523,18 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                         }
                     }
                 }
-                Promise.all(imageDimensionValidPromise).then(() => {
-                    thisScope.uploadFileChecks(false);
+                Promise.all(imageDimensionValidPromise).then(res => {
+                    let isValid = true;
+                    res.forEach(val => isValid &= val);
+                    if (isValid) {
+                        thisScope.uploadFileChecks(false);
+                    }
                 });
                 evt.target.value = null; //JPC 3/16/16 Joe found that inserting the same attachment again does nothing.
                 //                });
             }, false );
+        } else {
+            addOrRemoveMultipleAttribute(inputElem);
         }
         inputElem.click();
     };
@@ -608,7 +621,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
     var enableDisableRemoveTab = function() {
         thisScope.removeOptionDisable = thisScope.settings.enableDisableRemoveAttachOption
-            && (!thisScope.attachments || thisScope.attachments.length <= 0);
+            && (!thisScope.attachments || thisScope.attachments.length == 0);
     };
 
     thisScope.selectFile = function(aFile) {

@@ -1,4 +1,4 @@
-// LINT_TAG 7C6B27F692C2440F6B6569C1A5DCA66C6B21C29FE1782969029C0F185C27C9D2
+// LINT_TAG 7C80914BE86482BF6A4D4DFFDECEAE627754E2868AFF55AF5D4CB8D993D820F8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19110,10 +19110,8 @@ class ShopFloorExecutionController extends ComponentController {
             "rStatus":      'A',
             "mtsn":         mtsn
         };
-        return this.dataService.getMemoText(params).then(data => {
-            if (data.data) {
-                return data.data;
-            }
+        return this.dataService.getMemoText(params).then(res => res.data).then(data => {
+            return data ? data : {};
         });
     }
 }

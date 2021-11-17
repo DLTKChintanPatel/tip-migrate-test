@@ -1,4 +1,4 @@
-// LINT_TAG 935BD1E1A981F4541F70D12E46254614D58D5F11239363D32C6BDF0693036864
+// LINT_TAG 2FA841FA8E7DD6AB36402A556EDB9910BF623D20C0811FD12830D93DF6BDB240
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -158,24 +158,24 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
 
     initializeSfHeaderAttachmentBar() {
         this.sfHeaderAttachmentSettings = {
-            "isViewOnly":                       this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !this.sfHeaderEnableState,
-            "moduleType":                       "G",
-            "canInsertAttachment":              true,
-            "maxAttachmentSize":                0,
-            "allowProprietary":                 false,
-            "canShowProprietary":               false,
-            "businessUnit":                     "",
-            "attachmentGrp":                    this.domain.currentSelectedRecord.shopFloorHeaderAttachGrp,
-            "viewingDoc":                       false,
-            "maxNumberOfAttachments":           1,
-            "allowedFileTypes":                 [ "png", "gif", "jpg", "jpeg", "bmp", "wmf" ],
-            "insertFileOnly":                   true,
-            "enableDisableRemoveAttachOption":  true,
-            "invalidFileMessage":               this.getVariMessage("ONLY_IMAGE_FILES_WITH_A_FILE_EXTENSION_OF_PNG_GIF_JPG_JPEG_BMP_WMF_ARE_ALLOWED_TO_BE_ATTACHED"),
-            "validateAttachmentDimension":      true,
-            "maxWidthSizeOfAttachment":         50,
-            "maxHeightSizeOfAttachment":        300,
-            "invalidWidthAndHeightSizeMessage": this.getMessageForInvalidWidthAndHeight(50, 300)
+            "isViewOnly":                      this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !this.sfHeaderEnableState,
+            "moduleType":                      "G",
+            "canInsertAttachment":             true,
+            "maxAttachmentSize":               0,
+            "allowProprietary":                false,
+            "canShowProprietary":              false,
+            "businessUnit":                    "",
+            "attachmentGrp":                   this.domain.currentSelectedRecord.shopFloorHeaderAttachGrp,
+            "viewingDoc":                      false,
+            "maxNumberOfAttachments":          1,
+            "allowedFileTypes":                [ "png", "gif", "jpg", "jpeg", "bmp", "wmf" ],
+            "insertFileOnly":                  true,
+            "enableDisableRemoveAttachOption": true,
+            "invalidFileMessage":              this.getVariMessage("ONLY_IMAGE_FILES_WITH_A_FILE_EXTENSION_OF_PNG_GIF_JPG_JPEG_BMP_WMF_ARE_ALLOWED_TO_BE_ATTACHED"),
+            "validateAttachmentDimension":     true,
+            "maxWidthSizeOfAttachment":        50,
+            "maxHeightSizeOfAttachment":       300,
+            "invalidWidthAndHeightMessage":    this.getMessageForInvalidWidthAndHeight(50, 300)
         };
         this.setupAttachBars(this.sfHeaderAttachmentSettings);
     }
@@ -216,7 +216,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
 
     loadManufacturingPlanComments(commentsId) {
         $(commentsId).attr('contenteditable', !(this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'));
-        if (this.isTextAreaFieldEdited(commentsId)) {
+        if (this.isTextAreaFieldNotEdited(commentsId)) {
             let ManufacturingPlanCommentsRequestDto = {
                 "moduleType":   "G",
                 "rStatus":      "A",
@@ -618,16 +618,30 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         return gridConfig;
     }
 
-    isTextAreaFieldEdited(commentsId) {
-        return this.domain.currentSelectedRecord
-            && (commentsId == '#changeComments' ? !this.domain.changeCommentsTextEdited :
-                commentsId == "#sfHeaderText" ? !this.domain.sfHeaderTextEdited : !this.domain.planCommentsTextEdited);
+    isTextAreaFieldNotEdited(commentsId) {
+        switch (commentsId) {
+            case "#changeComments":
+                return this.domain.currentSelectedRecord && !this.domain.changeCommentsTextEdited;
+            case "#planComments":
+                return this.domain.currentSelectedRecord && !this.domain.planCommentsTextEdited;
+            case "#sfHeaderText":
+                return this.domain.currentSelectedRecord && !this.domain.sfHeaderTextEdited;
+            default:
+                return false;
+        }
     }
 
     getMtsnBasedOnTextArea(commentsId) {
-        return commentsId == '#changeComments' ? this.domain.currentSelectedRecord.changeCommentsMtsn :
-            commentsId ==  "#sfHeaderText" ? this.domain.currentSelectedRecord.shopFloorHeaderMtsn :
-                this.domain.currentSelectedRecord.planCommentsMtsn;
+        switch (commentsId) {
+            case "#changeComments":
+                return this.domain.currentSelectedRecord.changeCommentsMtsn;
+            case "#planComments":
+                return this.domain.currentSelectedRecord.planCommentsMtsn;
+            case "#sfHeaderText":
+                return this.domain.currentSelectedRecord.shopFloorHeaderMtsn;
+            default:
+                return 0;
+        }
     }
 
     getSfHeaderEnableState() {
