@@ -1,4 +1,4 @@
-// LINT_TAG 957FD8306DA6691E25740CA83459F7C6B05F02307A880A1C84ADB23FE341DFC5
+// LINT_TAG 347E602D22064A7B8999C10B95EF4FADB1D1AE3B4D51C21102FC3CA4064BFD3
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -6,7 +6,7 @@ import ComponentController from '../../../components.controller';
 
 class TmPersonnelToSkillRelationController extends ComponentController {
     constructor ( name, dataService, tmpersonneltoskillrelationdomain, tmpersonneltoskillrelationservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, tmpersonneltoskillrelationdomain );
         this.domain = tmpersonneltoskillrelationdomain;
         if (!this.domain.startMs) {
             this.domain.startMs = dataService.getStartMs();
