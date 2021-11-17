@@ -1,9 +1,11 @@
-// LINT_TAG C70467F472E76C9F9F6F26FD0024769FD2650A64B6D13CFC3089F1A9DED554BB
+// LINT_TAG FC32ECE4B487C5BAF13125792168EFECB2193BA7F9C14B29658022A4D0BE9370
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
 import com.tiptech.dbupdaterapplication.entities.CommandLineParameter;
 import com.tiptech.dbupdaterapplication.entities.NotificationMessages;
+
+import com.tiptech.updateamtypeuiconfig.main.ConvertAmTypeUiconfigResult;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
@@ -25,7 +27,10 @@ import java.util.Arrays;
 import java.util.Properties;
 import java.util.TimeZone;
 
+
+
 import static java.util.Objects.isNull;
+
 
 public class DatabaseConnection {
 
@@ -145,9 +150,13 @@ public class DatabaseConnection {
 
         for(File file : listOfFiles) {
             if (file.isFile()) {
-                runSQLFile(connectionSettings, serverName, file);
-                counter ++;
-                swingWorker.publish(counter);
+                if (file.getName().contains("211116b") && "Update".equals(directoryName)) {
+                    new ConvertAmTypeUiconfigResult().convertAmTypeResult(connectionSettings,"m211116b");
+                } else {
+                    runSQLFile(connectionSettings, serverName, file);
+                    counter ++;
+                    swingWorker.publish(counter);
+                }
             }
         }
 

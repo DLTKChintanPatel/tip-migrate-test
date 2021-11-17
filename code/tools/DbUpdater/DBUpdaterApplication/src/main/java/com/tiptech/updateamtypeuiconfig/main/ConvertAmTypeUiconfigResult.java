@@ -1,4 +1,4 @@
-// LINT_TAG 419CE1D673798E9BAF01B1B1AC2357B320C1501CFC4AAE62C81E75DD06FB3210
+// LINT_TAG 853E4DD461152CB2DC6AA976C71E29D682D5C2A706B72FC7B7C36835A0562314
 package com.tiptech.updateamtypeuiconfig.main;
 
 import com.google.gson.JsonArray;
@@ -30,7 +30,6 @@ public class ConvertAmTypeUiconfigResult {
     private Session session;
 
     public void convertAmTypeResult (ConnectionSettings connectionSettings,String fileName) throws Exception {
-        dbType = connectionSettings.getDatabaseType();
         sessionFactory = getSessionFactoryForConfiguration(connectionSettings);
         session = sessionFactory.openSession();
         session.beginTransaction();
