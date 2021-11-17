@@ -1,4 +1,4 @@
-// LINT_TAG 2522A63061E958CCB77542E51CD5E074D16C617DD18A95ECF00EAF18DC59BD10
+// LINT_TAG AF94EB460D91A974BD3FC1E415B92C563C70F563F8FE59F89229390F29229287
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1680,10 +1680,10 @@ public class TrainingManagementService {
             }
             if((!isNullorEmpty(tmPersonnelDTO.getLoginid()) && tmPersonnelDTO.getRevision() == 1) || (tmPersonnelDTO.getRevision() > 1 && (isNullorEmpty(tmPersonnelDTO.getLoginid()) || !tmPersonnelDTO.getLoginid().equals(tmPersonnel.getLoginid())))){
                 if(!isNullorEmpty(tmPersonnelDTO.getFirstInitial()) || !isNullorEmpty(tmPersonnelDTO.getFirstname()) || !isNullorEmpty(tmPersonnelDTO.getLastname()) || !isNullorEmpty(tmPersonnelDTO.getPhone()) || !isNullorEmpty(tmPersonnelDTO.getPhoneExtension()) || !isNullorEmpty(tmPersonnelDTO.getInspStampId())){
-                    AcIds oldAcIds = accessControlDAO.getLoginId(tmPersonnelDTO.getLoginid());
-                    AcIds acIds = new AcIds();
-                    copyProperties(oldAcIds, acIds);
-                    if(!isNull(acIds)){
+                    AcIds oldAcIds = accessControlDAO.getLoginId(session, tmPersonnelDTO.getLoginid());
+                    if(!isNull(oldAcIds)){
+                        AcIds acIds = new AcIds();
+                        copyProperties(oldAcIds, acIds);
                         acIds.setFirstname(!isNullorEmpty(tmPersonnelDTO.getFirstname())? tmPersonnelDTO.getFirstname() : acIds.getFirstname());
                         acIds.setLastname(!isNullorEmpty(tmPersonnelDTO.getLastname())? tmPersonnelDTO.getLastname() : acIds.getLastname());
                         acIds.setFirstInitial(!isNullorEmpty(tmPersonnelDTO.getFirstInitial())? tmPersonnelDTO.getFirstInitial() : acIds.getFirstInitial());
@@ -1700,10 +1700,10 @@ public class TrainingManagementService {
                     }
                 }
                 if(!isNullorEmpty(tmPersonnelDTO.getDeptNum())){
-                    AcIdsBum oldAcIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(tmPersonnelDTO.getLoginid(), tmPersonnelDTO.getBusinessUnit());
-                    AcIdsBum acIdsBum = new AcIdsBum();
-                    copyProperties(oldAcIdsBum, acIdsBum);
-                    if(!isNull(acIdsBum)){
+                    AcIdsBum oldAcIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(session, tmPersonnelDTO.getLoginid(), tmPersonnelDTO.getBusinessUnit());
+                    if(!isNull(oldAcIdsBum)){
+                        AcIdsBum acIdsBum = new AcIdsBum();
+                        copyProperties(oldAcIdsBum, acIdsBum);
                         acIdsBum.setDeptNum(tmPersonnelDTO.getDeptNum());
                         acIdsBum.setRevision(acIdsBum.getRevision() + 1);
                         acIdsBum.setDateRevised(dateUtils.getCurrentUTCDate());
