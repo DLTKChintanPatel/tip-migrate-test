@@ -1,4 +1,4 @@
-// LINT_TAG AE131DCAEDE85BDC7C4C17CCD9C97D71BBE0CD70F8C4F98DBA6A13FC5DDC5B48
+// LINT_TAG D5E410961BB274232909866BB30EABD24F03E700D9DD9F6A9F728FC5B9DF8E0C
 /**
  * Base controller class
  */
@@ -134,7 +134,9 @@ class ComponentController {
 
         this.beforeunloadHandler = () => {
             $log.info("CAPTURED beforeUnload event.");
-            this.dataService.deleteFilesFromDirectory();
+            if (this.dataService.deleteOnUnload) {
+                this.dataService.deleteFilesFromDirectory();
+            }
             this.cleanup("tip:download");
             // if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
             //     this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.

@@ -1,4 +1,4 @@
-// LINT_TAG FB8339366E599B7E5064ACA6408CDEB57B64A0A0A57A0865C2B328623490142A
+// LINT_TAG 64BB80DDB7487719C85EF7A677E44E87A5FACF92DEC848B07ACBC2975B77FB74
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -46,6 +46,7 @@ class DataService {
         this.savedFiles = [];
         this.editedFiles = [];
         this.checkedInFiles = [];
+        this.deleteOnUnload = true;
     }
 
     deleteFilesFromDirectory () {
@@ -54,23 +55,6 @@ class DataService {
         this.editedFiles = [];
         return Promise.all(savedFiles.map(item => {
             return this.directoryHandle.removeEntry(item.filename).then(() => {
-            }, () => {
-            });
-        }));
-    }
-
-    registerCheckedInFile(directoryHandle, filename) {
-        this.checkedInFiles.push({
-            "directoryHandle": directoryHandle,
-            "filename":        filename
-        });
-    }
-
-    deleteCheckedInFiles () {
-        let checkedInFiles = this.checkedInFiles;
-        this.checkedInFiles = [];
-        return Promise.all(checkedInFiles.map(item => {
-            return item.directoryHandle.removeEntry(item.filename).then(() => {
             }, () => {
             });
         }));
