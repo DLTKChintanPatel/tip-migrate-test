@@ -1,4 +1,4 @@
-// LINT_TAG D95022432D2C3986EECDAFEA31119DF60D96C17D6E74B6FFB5CACCA879AEEBE2
+// LINT_TAG 16E8A141DE242D3645203579705039968244C252F883B143832A1C3DD1DD24B0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -579,7 +579,7 @@ class SFEQueryPopupController extends ComponentController {
         $log.info("ogName: " + ogName);
         this.lookUpUIElementById[id + 1].dropdownselection = "op" + ogName;
         let opmenu = this.lookUpUIElementById[id + 1];
-        if(opmenu && opmenu.dataSource) {
+        if (opmenu && opmenu.dataSource) {
             opmenu.dataSource[opmenu.bindValue] = 0;
         }
         let valField = this.lookUpUIElementById[id + 2];
