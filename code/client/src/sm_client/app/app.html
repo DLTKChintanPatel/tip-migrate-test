@@ -738,12 +738,10 @@
                     <img ng-hide="vm.userData.businessUnitObj.reportHeaderImage == null || vm.domain.currentBuRecord.businessUnitObj == '' " class="img-responsive center-block" ng-src="data:image/*;base64,{{vm.userData.businessUnitObj.reportHeaderImage}}" id="bu-header-image" style="max-height:100px;"/>
                 </span>
             </div>
-            <div class="modal-body">
-                <div class="row margin-btn-rows">
-                    <div class="slimAttachmentBar col-md-12 col-sm-12">
-                        <div id="buInfoContainer" dx-html-editor="vm.getEditorConfigBuConfig()"></div>
-                        <attachmentbar class="dropdown" settings="vm.buHomeScreenAttachSettings" save-parent=""></attachmentbar>
-                    </div>
+            <div class="modal-body" style="height: calc(100% - 220px);">
+                <div class="row margin-btn-rows" style="height: 95%;">
+                    <div id="buInfoContainer" dx-html-editor="vm.getEditorConfigBuConfig()"></div>
+                    <attachmentbar class="dropdown" settings="vm.buHomeScreenAttachSettings" save-parent=""></attachmentbar>
                 </div>
             </div>
             <div class="modal-footer">

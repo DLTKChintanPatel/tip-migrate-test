@@ -1,4 +1,4 @@
-// LINT_TAG 84A5AB0867C1B5033582420B0904CC36202D4673AF948EA440A05F050E639529
+// LINT_TAG F6E36E13061CAEB450A903036C81984982D7E2187C30075C86A9CBE477A689A6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1543,7 +1543,9 @@ class AppController extends ComponentController {
                     }
                 });
             angular.element('#businessUnitInfo').modal('show');
-            $('#businessUnitInfo .modal-content').resizable();
+            $('#businessUnitInfo .modal-content').resizable({
+                "handles": 'e, w, n, s'
+            });
             $('#businessUnitInfo .modal-dialog').draggable();
         }
     }
@@ -6601,7 +6603,7 @@ class AppController extends ComponentController {
     getEditorConfigBuConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 400;
+        editorConfig.height = '100%';
         editorConfig.readOnly = 'true'; // Readonly parms or function
         editorConfig.bindingOptions = {
             "value":    'vm.buHomeScreenComment',
