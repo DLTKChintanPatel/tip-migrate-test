@@ -1,4 +1,4 @@
-// LINT_TAG FC32ECE4B487C5BAF13125792168EFECB2193BA7F9C14B29658022A4D0BE9370
+// LINT_TAG B2B5DA448EFEB4A237CF38A774D96C2677C4BAA401F074CB668242A6E3BD5375
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
@@ -150,7 +150,7 @@ public class DatabaseConnection {
 
         for(File file : listOfFiles) {
             if (file.isFile()) {
-                if (file.getName().contains("211116b") && "Update".equals(directoryName)) {
+                if (file.getName().contains("211117a") && "Update".equals(directoryName)) {
                     new ConvertAmTypeUiconfigResult().convertAmTypeResult(connectionSettings,"m211116b");
                 } else {
                     runSQLFile(connectionSettings, serverName, file);
