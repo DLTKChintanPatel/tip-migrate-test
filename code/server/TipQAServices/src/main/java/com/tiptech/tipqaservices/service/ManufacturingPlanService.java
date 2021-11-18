@@ -1,4 +1,4 @@
-// LINT_TAG 73556E4462ADEAAC36E55F86CD4DD1695021F1D7659EEC2F36A819C3F0EB4463
+// LINT_TAG 5C019DF5229BFC9DF581857DFE805DFFD62D43FB96D092838AA6CAAE14D168BD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4366,7 +4366,7 @@ public class ManufacturingPlanService {
             GWorkOrderOperationSteps newStep = new GWorkOrderOperationSteps();
             copyProperties(oldStep, newStep);
             newStep.setFromHost("F");
-
+            newStep.setGroupId(0);
             for(GWorkOrderOperationSteps oldWoStep: oldWoSteps) {
                 if(newStep.getStepOrder() == oldWoStep.getStepOrder() && newStep.getStepOrderSub() == oldWoStep.getStepOrderSub()) {
                     newStep.setGroupId(oldWoStep.getGroupId());
