@@ -1,4 +1,4 @@
-// LINT_TAG CFDF0DB8753F3EDD99A68A58680EB613D1C088E9067D754A32F0A3D8B17231DB
+// LINT_TAG 183CD36A438AA09A0C57E757A874F7C7418C6A25D330BEA52775F63CBDC69784
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4635,7 +4635,7 @@ class AppController extends ComponentController {
                 "name": lang.CONSUMABLE_INVENTORY,
                 "li":   [
                     {
-                        "isVisible":    this.userCanViewPageForGt('GTfrmConsumableItem1150'),
+                        "isVisible":    this.userCanViewPageForGt('GTfrmConsumableItem1150') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                         "name":         lang.CONSUMABLE_ITEM,
                         "url":          "app.consumableitem.consumableitemquery",
                         "parentName":   "app.consumableitem",
@@ -4644,7 +4644,7 @@ class AppController extends ComponentController {
                         "moduleAccess": 'GTfrmConsumableItem1150'
                     },
                     {
-                        "isVisible":    this.userCanViewPageForGt('GTfrmConsumableInventory1150'),
+                        "isVisible":    this.userCanViewPageForGt('GTfrmConsumableInventory1150') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                         "name":         lang.CONSUMABLE_INVENTORY,
                         "url":          "app.consumableinventory.consumableinventoryquery",
                         "parentName":   "app.consumableinventory",
@@ -4653,7 +4653,7 @@ class AppController extends ComponentController {
                         "moduleAccess": 'GTfrmConsumableInventory1150'
                     },
                     {
-                        "isVisible":    this.userCanViewPageForGt('GTfrmViewConsumableTransactions1150'),
+                        "isVisible":    this.userCanViewPageForGt('GTfrmViewConsumableTransactions1150') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                         "name":         lang.VIEW_CONSUMABLE_TRANSACTIONS,
                         "url":          "app.viewconsumabletransactions.viewconsumabletransactionsquery",
                         "parentName":   "app.viewconsumabletransactions",

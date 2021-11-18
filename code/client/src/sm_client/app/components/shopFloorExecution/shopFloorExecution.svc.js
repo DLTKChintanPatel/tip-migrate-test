@@ -1,4 +1,4 @@
-// LINT_TAG 541370B12300A064E9097FF57010D435C7D4930CD02EDAF6540076CEA42058FF
+// LINT_TAG 342E44E4E66ECD154EB5C23416185CC9185839BB9199C23A620031253C23BA00
 'use strict';
 import $log from 'hlog';
 
@@ -1403,6 +1403,10 @@ class ShopFloorExecutionService {
 
     getDataSegmentOverrideList(params) {
         return this.dataService.getDataSegmentOverrideList(params).then(result => result.data);
+    }
+
+    getAttachment(request) {
+        return this.dataService.getAttachment(request).then(result => result.data);
     }
 }
 

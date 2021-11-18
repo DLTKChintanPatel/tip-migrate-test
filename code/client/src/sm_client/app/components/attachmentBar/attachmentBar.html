@@ -11,7 +11,7 @@
           </label>
         </div>
         <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentRemove == 'T'">
-          <input type="radio" value="remove" ng-model="maintenanceType">
+          <input type="radio" value="remove" ng-model="maintenanceType" ng-disabled="removeOptionDisable">
           <label class="smallText padLeft" for="remove">{{ vari[0].REMOVE_ATTACHMENT}}
           </label>
         </div>
