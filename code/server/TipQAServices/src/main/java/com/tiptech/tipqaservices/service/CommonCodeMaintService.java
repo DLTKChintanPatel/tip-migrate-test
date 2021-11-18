@@ -1,4 +1,4 @@
-// LINT_TAG DD7CB1A77D3EDBD782803FBE74740641B32AF8F5DDF233053520448A758AA678
+// LINT_TAG 13E9C2F9EDDB4572808F3C00DEF17052F9CBB217A26F6FCC14DFE1EA2199FA03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5802,10 +5802,10 @@ public class CommonCodeMaintService {
                     gtAssetToStockRoom.getLocation(),
                     businessUnitList
             );
-            if(request.isCreating() && gtAssetToStockRoomRel != null) {
+            if(!request.isDeleting() && gtAssetToStockRoomRel != null) {
                 response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
                 return response;
-            } else if(!request.isCreating() && gtAssetToStockRoomRel == null) {
+            } else if(request.isDeleting() &&  gtAssetToStockRoomRel == null) {
                 response.setMessage("RECORD_NOT_FOUND");
                 return response;
             }
@@ -5818,12 +5818,6 @@ public class CommonCodeMaintService {
                 gtAssetToStockRoomRelDAO.saveUpdateGtAssetToStockRoomRel(gtAssetToStockRoomRel);
             }
         }
-        response.setGtAssetToStockRoomList(gtAssetToStockRoomRelDAO.getGtAssetToStockRoomRelationList(
-                request.getToolNum(),
-                request.getStockRoom(),
-                request.getGtype(),
-                businessUnitList
-        ));
         return response;
     }
 

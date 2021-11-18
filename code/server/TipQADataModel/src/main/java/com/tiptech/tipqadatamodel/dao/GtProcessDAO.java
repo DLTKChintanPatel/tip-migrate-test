@@ -1,4 +1,4 @@
-// LINT_TAG 5B969537C05A871A4F62E3B8857A4A7396475739A6907472E8118F114ACD99B7
+// LINT_TAG DB46F97EB9F7446471A9819447D1B692AA899A670A0ADBD51784742DE34AB998
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -136,7 +136,7 @@ public class GtProcessDAO extends BaseDAO {
         }
         sql.append(" \n");
         
-        sql.append( "FROM GT_MASTER \n" );
+        sql.append( "FROM GT_MASTER LEFT JOIN GT_MASTER_EXT ON  (GT_MASTER.GT_MASTER_PK = GT_MASTER_EXT.GT_MASTER_PK) \n" );
         sql.append( "LEFT JOIN GT_CAL_RECORD ON (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) ");
         sql.append( "AND (GT_MASTER.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT) \n");
         if( "W".equals(inspStatus) ) {
