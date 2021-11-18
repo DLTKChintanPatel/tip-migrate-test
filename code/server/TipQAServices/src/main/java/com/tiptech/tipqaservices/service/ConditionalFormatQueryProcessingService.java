@@ -1,4 +1,4 @@
-// LINT_TAG 59B5781065B592672EB31CA2E5D16A4C2BFCF60F1490513957A3422DD42B6886
+// LINT_TAG EEBADE88502B4C77BBF5AF1AC97D3305C4134531424DEADF136AAAABC13057BF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -29,7 +29,7 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     @Autowired
     private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
     
-    private static final String CFParameterKey = "CFParameterKey";
+    private static final String CF_PARAMETER_KEY = "CF_PARAMETER_KEY";
     
     public abstract String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode, QueryOptionsDTO qOptions, Counter counter);
     
@@ -39,7 +39,7 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     
     public String getUniqueKey(Counter counter) {
         counter.increment();
-        return CFParameterKey + Integer.toString(counter.getCount());
+        return CF_PARAMETER_KEY + counter.getCount();
     }
 
     private List<String> getTextList(JsonNode conditionValueList) {

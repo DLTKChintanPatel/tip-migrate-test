@@ -1,4 +1,4 @@
-// LINT_TAG 9A8B235FEF3199DF1427B656FCB45232EAC91560876747CFE4CCEAF4D6FA1E4C
+// LINT_TAG 54B28E061C2299704CA838DBECE4FF9DABB28C684EA52E53B930C19D529B3693
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,9 +90,9 @@ public class QueryOptionsDTO implements Serializable {
         });
     }
 
-    private void setListParameter(NativeQuery query, String sql, String parameterName, Object parameterValue) {
+    private void setListParameter(NativeQuery query, String sql, String parameterName, List parameterValue) {
         if (sql.contains(":"+parameterName)) {
-            query.setParameter(parameterName, parameterValue);
+            query.setParameterList(parameterName, parameterValue);
         }
     }
     
