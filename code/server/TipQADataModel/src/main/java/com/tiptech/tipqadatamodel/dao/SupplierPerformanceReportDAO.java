@@ -1,4 +1,4 @@
-// LINT_TAG D841243D70036CB0B68A853E3301B56D888BC070A76086BD1B399329AE587ED6
+// LINT_TAG 84F561FE332AA1B7FEE569A91F32EDE45B3E7ADD074634C2572E410C216F51D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,8 +13,6 @@ import com.tiptech.tipqadatamodel.dto.SupplierAddressDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSearchDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -29,9 +27,8 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.NoResultException;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -349,20 +346,15 @@ order by V.V_NUMBER;
         return response;
     }
 
-    public SrLetterDistribution getSrLetterDistributionByDistributionName(String distributionName, String businessUnit){
+    public List<SrLetterDistribution> getSrLetterDistributionByDistributionName(String distributionName, List<String> businessUnitList){
+
         Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<SrLetterDistribution> criteria = builder.createQuery(SrLetterDistribution.class);
-        Root<SrLetterDistribution> root = criteria.from(SrLetterDistribution.class);
-
-        criteria.select(root).where(
-                builder.equal(root.get("businessUnit"), businessUnit),
-                builder.equal(root.get("distributionName"), distributionName)
-        );
-
-        SrLetterDistribution response;
+        Criteria cr = session.createCriteria(SrLetterDistribution.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("distributionName", distributionName));
+        List<SrLetterDistribution> response;
         try {
-            response = session.createQuery(criteria).getSingleResult();
+            response = cr.list();
         }
         catch (NoResultException ex) {
             response = null;

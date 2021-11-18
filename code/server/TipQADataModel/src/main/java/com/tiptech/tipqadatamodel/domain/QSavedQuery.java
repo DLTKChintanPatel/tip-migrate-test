@@ -1,4 +1,4 @@
-// LINT_TAG D2C069E9284552A6F52E394DD31DE0820952C3FD5C6573B92FEE12E57D5955A2
+// LINT_TAG D57190907B10BB7ECF716F81B0236B4B147F0E3E3B85F3D40178834245818EB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ public class QSavedQuery extends DomainBase {
     private String conditions;
     private String savePublic;
     private String businessUnit;
+    private String supervisedLoginId;
     
     public QSavedQuery() {
         this.savePublic = "F";
@@ -103,5 +104,13 @@ public class QSavedQuery extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getSupervisedLoginId() {
+        return supervisedLoginId;
+    }
+
+    public void setSupervisedLoginId(String supervisedLoginId) {
+        this.supervisedLoginId = supervisedLoginId;
     }
 }

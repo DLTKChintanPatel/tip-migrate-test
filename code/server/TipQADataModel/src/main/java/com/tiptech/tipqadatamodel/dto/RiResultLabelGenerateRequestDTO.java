@@ -1,6 +1,13 @@
 // LINT_TAG 705D682653D8A8A3ACACEE62D33F3EA644DC1A1F54AFBB863E8A9BBD17458727
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -13,13 +20,19 @@ public class RiResultLabelGenerateRequestDTO {
     private String partRevision;
     private String partDesc;
     private String supplier;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date shelfLifeExpire;
     private BigDecimal lotQty;
     private BigDecimal acceptedQty;
     private BigDecimal qty;
     private String inspectedBy;
     private String siteCode;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRec;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateCompleted;
     private String uom;
     private String job;

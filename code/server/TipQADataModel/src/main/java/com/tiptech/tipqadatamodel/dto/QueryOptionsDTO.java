@@ -1,4 +1,4 @@
-// LINT_TAG 3F53850DC1F71BC99F5B707C47EE3F8F29749F2F3519CA0D819F61213097FBA8
+// LINT_TAG 54B28E061C2299704CA838DBECE4FF9DABB28C684EA52E53B930C19D529B3693
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.hibernate.query.NativeQuery;
+import javax.persistence.TemporalType;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
@@ -24,6 +26,7 @@ public class QueryOptionsDTO implements Serializable {
     private List<String> joins;
     private List<String> criteria;
     private Map<String, List> lists;
+    private Map<String, Object> parameters;
     private Map<String, Date> dates;
     private List<SelectDTO> selects;
     private List<QuerySpecificDTO> specialRequests;
@@ -32,6 +35,7 @@ public class QueryOptionsDTO implements Serializable {
         this.joins = new LinkedList<>();
         this.criteria = new ArrayList<>();
         this.lists = new HashMap<>();
+        this.parameters = new HashMap<>();
         this.dates = new HashMap<>();
         this.selects = new LinkedList<>();
         this.specialRequests = new ArrayList<>();
@@ -74,6 +78,36 @@ public class QueryOptionsDTO implements Serializable {
         this.lists = new HashMap();
     }
 
+    public void setQueryParameter(NativeQuery query, String sql) {
+        lists.entrySet().forEach((condition) -> {
+            setListParameter(query, sql, condition.getKey(), condition.getValue());
+        });
+        parameters.entrySet().forEach((condition) -> {
+            setParameter(query, sql, condition.getKey(), condition.getValue());
+        });
+        dates.entrySet().forEach((condition) -> {
+            setDateParameter(query, sql, condition.getKey(), condition.getValue());
+        });
+    }
+
+    private void setListParameter(NativeQuery query, String sql, String parameterName, List parameterValue) {
+        if (sql.contains(":"+parameterName)) {
+            query.setParameterList(parameterName, parameterValue);
+        }
+    }
+    
+    private void setParameter(NativeQuery query, String sql, String parameterName, Object parameterValue) {
+        if (sql.contains(":"+parameterName)) {
+            query.setParameter(parameterName, parameterValue);
+        }
+    }
+
+    private void setDateParameter(NativeQuery query, String sql, String parameterName, Date parameterValue) {
+        if (sql.contains(":"+parameterName)) {
+            query.setParameter(parameterName, parameterValue, TemporalType.DATE);
+        }
+    }
+    
     public List<String> getJoins() {
         return joins;
     }
@@ -96,6 +130,14 @@ public class QueryOptionsDTO implements Serializable {
 
     public void setLists(Map<String, List> lists) {
         this.lists = lists;
+    }
+
+    public Map<String, Object> getParameters() {
+        return parameters;
+    }
+
+    public void setParameters(Map<String, Object> parameters) {
+        this.parameters = parameters;
     }
 
     public Map<String, Date> getDates() {

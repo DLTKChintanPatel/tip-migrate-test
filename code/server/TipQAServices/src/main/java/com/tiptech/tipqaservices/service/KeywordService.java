@@ -1,4 +1,4 @@
-// LINT_TAG 836FA58A4B6905B3E46C6E76F9FD5AC9EC1BCAE94F31559E49512CBA29FA1855
+// LINT_TAG 398157C00F461EE486FBA990E789CEC0F6BC642FE281E9D039C0BCFB72726E2D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,7 +46,7 @@ public class KeywordService {
     public KeywordResponseDTO getGKeyword(KeywordRequestDTO req) {
         KeywordResponseDTO response = new KeywordResponseDTO();
         List<String> buList = businessUnitService
-                .getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+                .getBusinessUnitList(req.getBusinessUnit());
         String rstat = req.getrStatus();
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";

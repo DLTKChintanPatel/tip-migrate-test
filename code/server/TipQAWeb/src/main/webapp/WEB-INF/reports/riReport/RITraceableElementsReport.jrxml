@@ -24,7 +24,7 @@
 			<staticText>
 				<reportElement x="4" y="12" width="90" height="19" uuid="aefce44c-ba10-4542-a485-7cbd5bc19032"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
-					<font fontName="SansSerif" size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Date Code]]></text>
 			</staticText>
@@ -33,7 +33,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="SansSerif" size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{dateCode}]]></textFieldExpression>
 			</textField>
@@ -42,21 +42,21 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{lotCode}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="4" y="26" width="90" height="19" uuid="e3320412-81da-4bfe-9b34-8335ed8bc9d3"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Lot Code]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="4" y="40" width="90" height="19" uuid="04b785b0-1b77-4633-887f-46049db56f4d"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Manufacturer]]></text>
 			</staticText>
@@ -65,14 +65,14 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{manufacturer}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="4" y="55" width="90" height="19" uuid="91e76c90-9009-41a7-969b-26b1400595fc"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Serial Number]]></text>
 			</staticText>
@@ -81,7 +81,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{systemLot}]]></textFieldExpression>
 			</textField>
@@ -90,21 +90,21 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{beginningSn}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="4" y="70" width="90" height="19" uuid="2e50b578-6439-45db-9a49-b17797decd03"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[System Lot]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="3" y="85" width="91" height="19" uuid="d499773b-1eca-45d1-98f4-0e1ce78290b6"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Shelf Life Expire]]></text>
 			</staticText>
@@ -113,7 +113,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{shelfLifeExpire}]]></textFieldExpression>
 			</textField>
@@ -128,7 +128,7 @@
 			<staticText>
 				<reportElement x="260" y="85" width="60" height="19" uuid="642374d8-dde9-453d-80fe-c60cf2192756"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle" markup="none">
-					<font fontName="SansSerif" size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[QTY]]></text>
 			</staticText>
@@ -137,14 +137,14 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="SansSerif" size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{qtySn}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="260" y="40" width="60" height="19" uuid="4d9457c9-ae6e-4f01-b0ce-4690bddeeeac"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle" markup="none">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Disp Code]]></text>
 			</staticText>
@@ -153,7 +153,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{action}]]></textFieldExpression>
 			</textField>
@@ -162,21 +162,21 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{traceCode}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="260" y="26" width="60" height="19" uuid="17acd569-c7c1-4f14-9701-6ced7d2a2cb2"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle" markup="none">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Trace Code]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="260" y="12" width="60" height="19" uuid="ef7a76c5-6006-4956-86d1-e6fa4728b2d8"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle" markup="none">
-					<font fontName="SansSerif" size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Heat Code]]></text>
 			</staticText>
@@ -185,7 +185,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="SansSerif" size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{heatCode}]]></textFieldExpression>
 			</textField>

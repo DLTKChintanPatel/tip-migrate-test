@@ -56,14 +56,14 @@
 			<textField textAdjust="ScaleFont">
 				<reportElement x="300" y="0" width="79" height="14" uuid="4e1b2799-0975-4a7d-adce-626b715d2763"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date Revised:"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
 				<reportElement x="70" y="0" width="70" height="14" uuid="d0fa1bf4-d830-417b-906e-ade1961666ad"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Revised By:"]]></textFieldExpression>
 			</textField>
@@ -71,18 +71,24 @@
 				<reportElement x="389" y="0" width="166" height="14" uuid="397d5b9d-77a2-47c4-9734-0a434b676d49">
 					<printWhenExpression><![CDATA[new Boolean($F{dateRev}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{dateRev}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
 				<reportElement x="150" y="0" width="150" height="14" uuid="291703f1-648c-445b-9481-aca43fe8844f">
 					<printWhenExpression><![CDATA[new Boolean($F{revisedBy}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{revisedBy}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
 				<reportElement x="0" y="20" width="139" height="14" uuid="04e27e97-932d-4344-a60c-b419bf71a91d"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["CM Document Complete:"]]></textFieldExpression>
 			</textField>
@@ -90,6 +96,9 @@
 				<reportElement x="150" y="20" width="150" height="14" uuid="241137d9-52f2-45f8-8b33-3eaefdc97c7a">
 					<printWhenExpression><![CDATA[new Boolean($F{revisedBy}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{cmDocumentCompleted}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -98,7 +107,9 @@
 				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="150" y="0" width="405" height="30" isPrintWhenDetailOverflows="true" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
 					<printWhenExpression><![CDATA[new Boolean($F{closCom}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{closCom}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
@@ -106,7 +117,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Comments:"]]></textFieldExpression>
 			</textField>
@@ -117,12 +128,18 @@
 				<reportElement mode="Opaque" x="1" y="0" width="554" height="18" backcolor="#A1A1A1" uuid="104a2e65-4e4a-4d8d-a4c8-1022d09c4dc8">
 					<printWhenExpression><![CDATA[new Boolean($F{attachment}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<text><![CDATA[Attachments]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight">
 				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="1" y="18" width="554" height="22" uuid="b26d1f1e-7b36-4918-b866-03b8283ca28a">
 					<printWhenExpression><![CDATA[new Boolean($F{attachment}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{attachment}]]></textFieldExpression>
 			</textField>
 		</band>
