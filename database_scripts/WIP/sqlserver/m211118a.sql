@@ -5,7 +5,7 @@
        date: 11/18/2021
     versions: 10.0.0.16
       issue: TWJ-2377
-       desc: Empty script for Updating AM type UI Config through DB Updater
+       desc: Empty script file to track whether AM type UI Config layout is updated or not through DB Updater
 */
 
 DECLARE @filename varchar(10)
@@ -25,6 +25,8 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
+  -- Empty script file to track whether AM type UI Config layout is updated or not through DB Updater
+
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
