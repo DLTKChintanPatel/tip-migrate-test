@@ -1,4 +1,4 @@
-// LINT_TAG FAF06B11AD4633611F35CCEF1C60C8963AE277F527FBE578CF717E6856822223
+// LINT_TAG 7DBFB78E4D1D045B38630266D83D8DFF4A03958DCCE1C38B868B9092F73E522E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2998,15 +2998,22 @@ public class InterfaceCronsService extends InterfaceERPService {
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                 "Started Agent Escalation For Rsk.", logs);
 
-        List<RskRecord> cmRecordList = riskManagementDAO.getRskRecordListForEscalation(agentInfo.getBusinessUnit());
+        List<RskRecord> rskRecordList = riskManagementDAO.getRskRecordListForEscalation(agentInfo.getBusinessUnit());
         Date currentDate = dateUtils.getCurrentUTCDate();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(agentInfo.getBusinessUnit());
 
-        if (cmRecordList != null && cmRecordList.size() > 0) {
-            for (RskRecord record : cmRecordList) {
+        if (rskRecordList != null && rskRecordList.size() > 0) {
+            for (RskRecord record : rskRecordList) {
                 RskTypeHist typeHist = rskTypeDAO.getRskTypeHistByRevision(record.getRskType() , record.getTypeRev() != null ?
                         record.getTypeRev() : 0, businessUnitList);
+                if (typeHist == null) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "RSK Type not found for Escalation For Rsk.",
+                            logs);
+                    continue;
+                }
                 processEscalationEmailForRskRecord(record, typeHist, currentDate, agentInfo, logId, logs);
             }
         }
@@ -3018,7 +3025,7 @@ public class InterfaceCronsService extends InterfaceERPService {
     private void processEscalationEmailForRskRecord(RskRecord recordEsc, RskTypeHist typeHist, Date currentDate,
                                                    AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
         try {
-            if (recordEsc != null && recordEsc.getNextEscDate().compareTo(currentDate) < 1) {
+            if (recordEsc != null && recordEsc.getNextEscDate() != null && recordEsc.getNextEscDate().compareTo(currentDate) < 1) {
                 String templateDescription = StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid()) ?
                         typeHist.getNotifiTempltWarnUser() : typeHist.getNotifiTempltEscalation();
                 boolean sendToSupervisor = !StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid());
@@ -3070,7 +3077,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             String stackTrace = AgentUtil.getStackTraceMessage(ex);
             agentLog.addAgentLogDetails(agentInfo, logId,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceCronsService.processEscalationEmailForCmRecord Exception evaluating Email Writing: "
+                    "InterfaceCronsService.processEscalationEmailForRskRecord Exception evaluating Email Writing: "
                             + ex.getMessage(),
                     logs, stackTrace);
             java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
