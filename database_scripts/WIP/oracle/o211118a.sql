@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: ENOSIS.
-       date: 11/17/2021
+       date: 11/18/2021
     versions: 10.0.0.16
       issue: TWJ-2377
        desc: Empty script for Updating AM type UI Config through DB Updater
@@ -14,7 +14,7 @@ DECLARE
   res NUMBER;
   
 BEGIN
-  filename := 'o211117a';
+  filename := 'o211118a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
