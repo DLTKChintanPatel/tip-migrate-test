@@ -1,4 +1,4 @@
-// LINT_TAG 350F62A47256AB42000A92742188475361180AE5FBB5312E7F21B8FF119E9972
+// LINT_TAG F8BAC567C802E243A970E16EE5F11F03B0ED2E8F49CF7F205877EB8E5C10FD99
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
-import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.BeanWrapper;
 import org.springframework.beans.BeanWrapperImpl;
@@ -261,8 +260,16 @@ public final class PropertyHelper {
     public static <T> List getPwAdminRestrictiveFields(Class<T> aClassType) {
         List restrictiveFields = new ArrayList();
 
-        if (AmPwadmin.class == aClassType) {
-            restrictiveFields.add("alwAssignedToEditOnly");
+        EnumTypes.PW_ADMIN pwAdminType= EnumTypes.PW_ADMIN.from(aClassType.getSimpleName());
+
+        if (pwAdminType != null) {
+            switch (pwAdminType) {
+                case AM_PW_ADMIN:
+                    restrictiveFields.add("alwAssignedToEditOnly");
+                    break;
+                default:
+                    
+            }
         }
 
         return restrictiveFields;
