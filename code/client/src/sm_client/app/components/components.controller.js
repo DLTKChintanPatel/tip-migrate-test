@@ -1,4 +1,4 @@
-// LINT_TAG AD73D209B6AE99230BBBD39440C76F320E7B9142235A7CF86DE706FF2437BBA3
+// LINT_TAG 4A368E3F1C10751829C939E32BBD0E85A5A6FB398FB81CE99179609549530BB3
 /**
  * Base controller class
  */
@@ -1180,6 +1180,8 @@ class ComponentController {
                         "value": self.selectedGridLayoutConfig[gridContainer].configPk,
                         "text":  self.selectedGridLayoutConfig[gridContainer].configName
                     });
+                }
+                if (!found || confirm) {
                     //Update the selectbox datasource
                     self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
                     //Set current config as active in select box
