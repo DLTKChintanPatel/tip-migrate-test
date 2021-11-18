@@ -1,4 +1,4 @@
-// LINT_TAG 3F9EF0526BEA63BED4D73AC53AE4A39E74A5F7897998C1525956CA0FDDD96D05
+// LINT_TAG 6331D49479CF8678DC84E8B13495208B94DB8DD69CF80083B6FB88FE1CA0A0EA
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -810,6 +810,26 @@ public final class EnumTypes {
 
         public String getValue() {
             return value;
+        }
+    }
+
+    public static enum PW_ADMIN {
+        AM_PW_ADMIN("AmPwadmin");
+
+        private final String value;
+        public String getValue() {
+            return value;
+        }
+
+        PW_ADMIN(String value) {
+            this.value = value;
+        }
+
+        public static PW_ADMIN from(String value) {
+            return Arrays.stream(PW_ADMIN.values())
+                    .filter(r -> r.getValue().equals(value))
+                    .findFirst()
+                    .orElse(null);
         }
     }
 }
