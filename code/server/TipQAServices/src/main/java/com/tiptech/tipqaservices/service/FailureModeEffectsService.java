@@ -1,4 +1,4 @@
-// LINT_TAG 81E2297DCED813ADD393B6BC07585456C946291DBACCF4376CB8F8B39FBE3284
+// LINT_TAG A130D970945175D2410FBC1F2D2587276CE43E6ABD561864C54E4662884BDFD4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1251,7 +1251,7 @@ public class FailureModeEffectsService extends BaseDAO {
 
     public FmeApprovalsListResponseDTO getFmeApprovalsList(FmeApprovalsListRequestDTO request) {
         FmeApprovalsListResponseDTO response = new FmeApprovalsListResponseDTO();
-        List<FmeAppr> approvalsList = failureModeEffectsDAO.getFmeApprovalsList(request.getFmesn());
+        List<FmeAppr> approvalsList = failureModeEffectsDAO.getFmeApprovalsList(request.getFmesn(), request.getBusinessUnit());
         response.setFmeApprList(approvalsList);
         return response;
     }
@@ -1259,7 +1259,7 @@ public class FailureModeEffectsService extends BaseDAO {
     public FmeApprovalsListResponseDTO saveApprovalList(FmeApprovalsListSaveRequestDTO request) {
         FmeApprovalsListResponseDTO response = new FmeApprovalsListResponseDTO();
         failureModeEffectsDAO.saveOrUpdateObjects(request.getFmeApprList());
-        response.setFmeApprList(failureModeEffectsDAO.getFmeApprovalsList(request.getFmesn()));
+        response.setFmeApprList(failureModeEffectsDAO.getFmeApprovalsList(request.getFmesn(), request.getBusinessUnit()));
         return response;
     }
 
@@ -1291,7 +1291,7 @@ public class FailureModeEffectsService extends BaseDAO {
             if (!fmeAppr.getApprovalStatus().equals("REJ")) {
                 FmeTypeHist typeHist = fmeTypeDAO.getFmeTypeHist(fmeRecord.getFmeType(), fmeRecord.getTypeRev(), businessUnitList);
                 if (!isNullorEmpty(request.getReassignTo())) {
-                    populateReassignFieldsAndSendEmail(fmeRecord, typeHist, request.getReassignTo(), null, null, true, false, failureModeEffectsDAO.getFmeApprovalsList(fmeRecord.getFmesn()));
+                    populateReassignFieldsAndSendEmail(fmeRecord, typeHist, request.getReassignTo(), null, null, true, false, failureModeEffectsDAO.getFmeApprovalsList(fmeRecord.getFmesn(), fmeRecord.getBusinessUnit()));
                     fmeRecord.setRevision(fmeRecord.getRevision() + 1);
                     fmeRecord.setWhoModified(userInfo.getLoginId());
                     fmeRecord.setDateModified(now);
@@ -1300,7 +1300,7 @@ public class FailureModeEffectsService extends BaseDAO {
                 response.setFmeRecord(fmeRecord);
             }
         }
-        response.setFmeApprList(failureModeEffectsDAO.getFmeApprovalsList(fmeRecord.getFmesn()));
+        response.setFmeApprList(failureModeEffectsDAO.getFmeApprovalsList(fmeRecord.getFmesn(), fmeRecord.getBusinessUnit()));
         return response;
     }
 

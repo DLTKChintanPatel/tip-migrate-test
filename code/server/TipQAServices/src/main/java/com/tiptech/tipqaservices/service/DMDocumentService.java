@@ -1,4 +1,4 @@
-// LINT_TAG 5686EAD5EB6C8F01C83DC9A3002D89F2DBF66FAF5582AB203F60A25F50C76B26
+// LINT_TAG 229A666F00911026AEF7508067E247E2EF5137240F6492598BE779EFCDB3722C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1198,6 +1198,7 @@ public class DMDocumentService {
         if(dmDocument != null) {
             Date now = dateUtils.getCurrentUTCDate();
             if(req.isCheckOut()) {
+                DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnitDAO.getBusinessUnitList(dmDocument.getBusinessUnit()));
                 if(dmDocument.getDateCheckedout() != null) {
                     response.setMessage("DM_DOCUMENT_IS_ALREADY_CHECKED_OUT");
                     return response;
@@ -1207,6 +1208,7 @@ public class DMDocumentService {
                 dmDocument.setDocPath("Web Download");
                 dmDocument.setDateCheckedin(null);
                 dmDocument.setCheckedinBy(null);
+                dmDocument.setCheckedoutDocPath(dmType.getDefaultDocPath());
                 updateAging = true;
             } else if(req.isCheckIn()) {
                 if(dmDocument.getDateCheckedin()!= null) {
