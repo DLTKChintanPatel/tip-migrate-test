@@ -1,4 +1,4 @@
-// LINT_TAG CC1A4DEEDB59D026D17076453D4A5AE17D88907BAA5C07057EA294B6AB9BE973
+// LINT_TAG 2890E2774934AB418004A4385B07627F6A0D923237DA9ED0C49B3B6CCCF1EB1B
 package com.tiptech.updateamtypeuiconfig;
 
 import com.google.gson.JsonArray;
@@ -8,9 +8,14 @@ import com.google.gson.JsonParser;
 import com.tiptech.dbupdaterapplication.DatabaseConnection;
 import com.tiptech.tipqadatamodel.domain.GUiLayout;
 import com.tiptech.dbupdaterapplication.ConnectionSettings;
+import com.tiptech.tipqadatamodel.util.TipUtils;
+import org.hibernate.Criteria;
+
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
+import org.hibernate.criterion.Restrictions;
+
 import org.hibernate.query.NativeQuery;
 
 import java.sql.Clob;
@@ -40,7 +45,7 @@ public class ConvertAmTypeUiconfigResult {
             for(GUiLayout gUiLayout : gUiLayouts) {
                 if (!isNull(gUiLayout.getLayout())) {
                     Clob clobObject = gUiLayout.getLayout();
-                    String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                    String clobString = TipUtils.clobToString(clobObject);
                     String layoutString = replaceIdWithStringValue(clobString,
                             "auditResult".equals(gUiLayout.getScreenName())
                                     ? numericToStringIdForAuditResult : numericToStringIdForAuditIdentification);
@@ -57,18 +62,15 @@ public class ConvertAmTypeUiconfigResult {
     }
 
     public List<GUiLayout> getGUiLayoutRecords() {
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT G.SCREEN_NAME, G.TYPE_CODE, G.BUSINESS_UNIT, G.LAYOUT, G.TYPE_REV \n");
-        sql.append("FROM G_UI_LAYOUT G \n");
-        sql.append("WHERE G.SCREEN_NAME = 'auditIdentification' OR G.SCREEN_NAME = 'auditResult'\n");
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        List<Object[]> results = query.list();
-        List<GUiLayout> response = new ArrayList<>();
-        for (Object[] result : results) {
-            GUiLayout gUiLayout = new GUiLayout(session, result);
-            response.add(gUiLayout);
-        }
-        return response;
+        Criteria cr = session.createCriteria(GUiLayout.class);
+        List<String> screenName = new ArrayList<>();
+        screenName.add("auditIdentification");
+        screenName.add("auditResult");
+        cr.add(Restrictions.in("screenName", screenName));
+
+        List<GUiLayout> results = cr.list();
+
+        return results;
     }
 
     public boolean isReadyForUpdate(String fileName) {
@@ -192,7 +194,7 @@ public class ConvertAmTypeUiconfigResult {
         config.addResource("hibernate.cfg.xml");
         config.addProperties(prop);
         config = config.configure();
-        config.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_REPEATABLE_READ));
+        config.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_SERIALIZABLE));
         SessionFactory sessionFactoryHost = config.buildSessionFactory();
         return sessionFactoryHost;
     }
