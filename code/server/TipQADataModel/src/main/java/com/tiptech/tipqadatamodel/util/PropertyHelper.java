@@ -1,4 +1,4 @@
-// LINT_TAG 3389C8AE7D5FF3D200780197F2BF593987FDC9F6642BBABD996EBC9CC9F79135
+// LINT_TAG F8BAC567C802E243A970E16EE5F11F03B0ED2E8F49CF7F205877EB8E5C10FD99
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,9 +119,10 @@ public final class PropertyHelper {
             return null;
         }
         
-        Object consolidated = aClassType.newInstance();
+        Object consolidated = aClassType.getDeclaredConstructor().newInstance();
 
         BeanWrapper newPwAdmin = new BeanWrapperImpl(consolidated);
+        List restrictiveFields = getPwAdminRestrictiveFields(aClassType);
         //java.beans.PropertyDescriptor[] newPds = newPwAdmin.getPropertyDescriptors();
         
         for (T pwAdmin: pwAdmins) {
@@ -157,7 +158,11 @@ public final class PropertyHelper {
                             newPwAdmin.setPropertyValue(pd.getName(), srcValue);
                         }
                     } else {
-                        if ("T".equals(srcValue) && (!"T".equals(consolidatedValue))) {
+                        if(!restrictiveFields.isEmpty() && restrictiveFields.indexOf(pd.getName()) > -1) {
+                            if("F".equals(srcValue) && (!"F".equals(consolidatedValue))) {
+                                newPwAdmin.setPropertyValue(pd.getName(), srcValue);
+                            }
+                        } else if ("T".equals(srcValue) && (!"T".equals(consolidatedValue))) {
                             newPwAdmin.setPropertyValue(pd.getName(), srcValue);
                         }
                         
@@ -250,6 +255,24 @@ public final class PropertyHelper {
         Number objToNumberValue = ((Number)source);
         BigDecimal numberToBigDecimalValue = ((objToNumberValue == null) ? null : new BigDecimal( objToNumberValue.toString() ));
         return numberToBigDecimalValue;
+    }
+
+    public static <T> List getPwAdminRestrictiveFields(Class<T> aClassType) {
+        List restrictiveFields = new ArrayList();
+
+        EnumTypes.PW_ADMIN pwAdminType= EnumTypes.PW_ADMIN.from(aClassType.getSimpleName());
+
+        if (pwAdminType != null) {
+            switch (pwAdminType) {
+                case AM_PW_ADMIN:
+                    restrictiveFields.add("alwAssignedToEditOnly");
+                    break;
+                default:
+                    
+            }
+        }
+
+        return restrictiveFields;
     }
     
 }

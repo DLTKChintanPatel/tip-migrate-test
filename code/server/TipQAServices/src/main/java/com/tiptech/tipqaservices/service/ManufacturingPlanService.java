@@ -1,4 +1,4 @@
-// LINT_TAG 408945723B8C15AA68A08B2637FE5BC6A61D7FE7C294EBCA728034BB8E38EE6
+// LINT_TAG 73556E4462ADEAAC36E55F86CD4DD1695021F1D7659EEC2F36A819C3F0EB4463
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1672,6 +1672,9 @@ public class ManufacturingPlanService {
                 }
                 if(request.isPlanCommentsUpdated()) {
                     manufacturinPlan.setPlanCommentsMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getPlanCommentsText(), manufacturinPlan.getPlanCommentsMtsn(), false));
+                }
+                if (request.isShopFloorHeaderTextUpdated()) {
+                    manufacturinPlan.setShopFloorHeaderMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getShopFloorHeaderText(), manufacturinPlan.getShopFloorHeaderMtsn(), false));
                 }
 
                 manufacturinPlan.setWhoModified(userInfo.getLoginId());
