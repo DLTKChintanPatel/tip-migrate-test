@@ -1,4 +1,4 @@
-// LINT_TAG E7D1B05D666465E18F73474DEEE2F50EB018BA67576B2AA746F37678DC04C0D5
+// LINT_TAG 1E39E59D0EA1F3A5D0D40B2538979AE6E0BC943DE3B59E1ED875A0ECC2A2D619
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -66,6 +66,7 @@ class CheckInTransactionController extends ComponentController {
         } else {
             this.transferTabIsDisabled = true;
         }
+        this.loadGtLocationList();
 
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -378,7 +379,7 @@ class CheckInTransactionController extends ComponentController {
                 this.loadCheckOutComment(event.selectedRowsData[0]);
             }
         };
-        treeListConfig.onRowClick = (row) => {
+        treeListConfig.onRowClick = (e, row) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.domain.recordEdited) {
                 this.currentSelectedKey = row.data.toolNum;
                 this.currentSelectedRecord = angular.copy(row.data);
@@ -662,6 +663,7 @@ class CheckInTransactionController extends ComponentController {
                         this.showWarningMessage(message);
                     } else {
                         this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
+                        this.getGtMaster(this.domain.header.toolNum, this.domain.transactionTreeData);
                         this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
                     }
                 });
@@ -892,14 +894,16 @@ class CheckInTransactionController extends ComponentController {
                 "businessUnit": this.userData.businessUnit
             };
             let transactionPromise = this.fetchTransactionData(params);
-
             if (transactionPromise) {
                 transactionPromise.then(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
                         this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
-                        this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+                        this.filterStockRoomLocationDropDownList(dataList[0], this.domain.transactionTreeData);
+                        this.$timeout(()=> {
+                            this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+                        }, 1000);
                     }
                 });
             }
@@ -996,6 +1000,72 @@ class CheckInTransactionController extends ComponentController {
             this.createRecord();
             this.domain.header.toolNum = "";
             this.focusId('gtTransactionInAssetNumber');
+        }
+    }
+
+    loadGtLocationList() {
+        if (!this.domain.gtLocationList || this.domain.gtLocationList.length === 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "status":       "A",
+            };
+            this.dataService.listStockRoomLocation(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.domain.gtLocationList = data.gtLocationList;
+                        this.domain.gtLocationList.unshift({});
+                    }
+                });
+        }
+    }
+
+    filterStockRoomLocationDropDownList(gtMaster, currentTransactionRows) {
+        if (gtMaster.gtMasterExt && gtMaster.gtMasterExt.useAssetStockLocRel === "T") {
+            let params = {
+                "toolNum":      gtMaster.toolNum,
+                "businessUnit": this.userData.businessUnit,
+            };
+            this.dataService.getAssetToStockRoomLocationRelList(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        let locations = data.assetToStockRoomLocationList.map(row => row.location);
+                        let filteredLocations = this.domain.gtLocationList.filter(row => {
+                            return locations.includes(row.location);
+                        });
+                        currentTransactionRows.forEach(row => {
+                            row.gtLocationList = filteredLocations;
+                        });
+                    }
+                });
+        } else {
+            currentTransactionRows.forEach(row => {
+                row.gtLocationList = angular.copy(this.domain.gtLocationList);
+            });
+        }
+    }
+
+    getGtMaster(toolNumber, currentTransactionRows) {
+        if (toolNumber) {
+            let params = {
+                "toolNum":      toolNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.findAssetNumberList(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = this.getVariMessage(data.data.message);
+                    angular.element('#warningMess').modal('show');
+                    return;
+                }
+                this.filterStockRoomLocationDropDownList(data.data.gtMasterList[0], currentTransactionRows);
+            });
         }
     }
 }

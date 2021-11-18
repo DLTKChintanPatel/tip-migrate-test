@@ -1,4 +1,4 @@
-// LINT_TAG A7E4C933D4C0F48A3FC1AD80027D3D62BF17C7D7643BCC4BFB59C1C342CABC1B
+// LINT_TAG B2F1E5BA5713CAFF61644CE9598821F3D54E3D5A44ECEDDD335014EB53593237
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -47,6 +47,7 @@ class GTMasterController extends CodeMaintenanceController {
         this.getAssetStatusList();
 
         this.watchGtData();
+        this.getStockRoomLocationsList();
 
         // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
         //     this.domain.userData = angular.copy(this.userData);
@@ -786,15 +787,15 @@ class GTMasterController extends CodeMaintenanceController {
             }
         }
 
-        if (this.domain.gtMaster && this.domain.gtMaster.location && this.domain.gtMaster.gtMasterExt.useAssetStockLocRel == "T") {
-            let location = this.domain.gtMaster.gtLocations.filter(row => row.location == this.domain.gtMaster.location);
-            if (!location || location.length == 0) {
-                this.warningMessage = (this.vari[0].LOCATION_RELATION_INVALID).replace("(%1)", this.domain.gtMaster.toolNum);
-                this.focusId = 'location';
-                angular.element('#warningMessGTMasterIdentification').modal('show');
-                return;
-            }
-        }
+        // if (this.domain.gtMaster && this.domain.gtMaster.location && this.domain.gtMaster.gtMasterExt.useAssetStockLocRel == "T") {
+        //     let location = this.domain.gtLocations.filter(row => row.location == this.domain.gtMaster.location);
+        //     if (!location || location.length == 0) {
+        //         this.warningMessage = (this.vari[0].LOCATION_RELATION_INVALID).replace("(%1)", this.domain.gtMaster.toolNum);
+        //         this.focusId = 'location';
+        //         angular.element('#warningMessGTMasterIdentification').modal('show');
+        //         return;
+        //     }
+        // }
 
         if (this.domain.newRecord || this.domain.recordEdited || cleanup) {
             let gtMasterParams = {};

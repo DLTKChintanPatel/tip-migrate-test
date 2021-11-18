@@ -95,14 +95,11 @@
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                                 <span ng-show="vm.gtSetup.locValidate == 'V'" class="required">*</span>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true"
-                                    id="locationFromSupplier" ng-model="vm.currentSelectedRecord.location" ng-disabled="vm.fieldReadOnly()"  name="locationFromSupplier" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:6')"/>
-                                <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openStockRoomLocFindForm()" 
-                                    style="pointer-events: auto;cursor:pointer; padding-right:20px;"
-                                    class="form-control-feedback">
-                                    <i class="fa fa-ellipsis-v"></i>
-                                </span>
+                                <select id="locationbyEmployee" ng-model="vm.currentSelectedRecord.location"
+                                        class="form-control" ng-disabled="vm.fieldReadOnly()"  ng-change="vm.valueChanged()"
+                                        ng-class="{'required-field': vm.gtSetup.locValidate == 'V'}"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:1')"
+                                        ng-options="temp.location as (temp.location  + (temp.locationDesc ?  ' - '  + temp.locationDesc : '')) for temp in vm.currentSelectedRecord.gtLocationList"></select>
                             </div>
                         </div>
                     </div>

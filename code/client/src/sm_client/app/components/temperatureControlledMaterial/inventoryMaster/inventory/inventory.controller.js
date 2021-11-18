@@ -1,4 +1,4 @@
-// LINT_TAG 206F12DC7EA7DD8DEFCDD7F1A89DA8CCCC49A7CFE9CFCCBDFAF7997D8C843F2
+// LINT_TAG 478B6CD674267DEB4C6DE2FD206A5E4C8655EA75981FAAE6E62F04106686C949
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -69,6 +69,7 @@ class inventoryController extends InventoryMasterController {
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', (event) => {
             this.handleInventoryRecordChange(event);
+            this.findStorageLocationOnBlur();
         });
 
         $scope.$on('$stateChangeStart', function (event) {
