@@ -1,4 +1,4 @@
-// LINT_TAG EF3F71DC7D394B57A4B9CBAC460AB5DA97068FD1BAD4CC6393DF7C6B6219724B
+// LINT_TAG E829B239C11AE6326FCA6A9CC6C6E839C612B2612E8C76EE10CA8D5DB3096F08
 'use strict';
 
 import ConsumableInventoryController from '../consumableInventory.controller';
@@ -75,7 +75,6 @@ class ConsumableInventoryFormViewController extends ConsumableInventoryControlle
         } else {
             this.record.gtype = this.userData.gtData.gtype;
             this.record.stockRoom = this.userData.gtData.stockRoom;
-            this.record.lastActivity = this.dateToFrmtDateDetailedWithoutAmPm(this.record.lastActivity);
             this.saveData(this.record);
         }
     }
