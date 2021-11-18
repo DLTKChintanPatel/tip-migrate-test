@@ -1,4 +1,4 @@
-// LINT_TAG 72C0DBBFBDB79560504DEF4BB35F9BCE6294EA6A4521C0823C1DB7B72A69847E
+// LINT_TAG 7E29B88E0346907F1452C33E61F71E2BCEA18F481FFF622BA090902CDA160705
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -1273,7 +1273,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     }
 
     /**Used when WD status is disabled and while processing from WCA to WA */
-    createCHApprovalGroup ( newWhoResp ) {
+    createCHApprovalGroup ( newWhoResp, approvalGroup ) {
         if ( newWhoResp ) {
             let self = this;
             let params = {
@@ -1284,7 +1284,8 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 "locateCode":                 this.chRecord.chLocation,
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    this.userData.loginId,
-                "groupId":                    newWhoResp,
+                "groupId":                    approvalGroup,
+                "chWhoResp":                  newWhoResp,
                 "isInternalUser":             this.internalUser,
                 "isCreateApprovalGroup":      true,
 

@@ -1,4 +1,4 @@
-// LINT_TAG 8389B0360CCD26910A4A00764FA2556C2E21CEE6A387790E6617D6F1BEE70183
+// LINT_TAG 9DACA98DEDC65F2AA6433EFA4254F43F354497D13A44B58665C0A441207E9174
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -10,7 +10,7 @@ import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderF
 
 class TcmWorkOrderRelationController extends ComponentController {
     constructor(name, dataService, tcmWorkOrderRelationDomain, $state, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, tcmWorkOrderRelationDomain);
         this.Scope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();

@@ -1,4 +1,4 @@
-// LINT_TAG 6D8D1BBFE5AC38D05CA7B6BA401146E786079644F0760EA082B0167D251B8C56
+// LINT_TAG C3E5C51D0AEDE8471674AAB86EA5C95E45DDEA086AC440B55AFD227116B3DB3C
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -104,42 +104,40 @@ class ConsumableTransactionController extends ComponentController {
     }
 
     getRequestEmployee() {
-        if (this.domain.header.loginId) {
-            if (this.domain.stateChanging) {
-                return;
-            } else if (this.isNullOrEmptyString(this.domain.header.loginId)) {
-                this.domain.requestingEmployee = {};
-                this.validateEmployee();
-            } else if (this.domain.requestingEmployee.loginId == this.domain.header.loginId) {
-                this.domain.header = {
-                    ...this.domain.requestingEmployee
-                };
-                if (this.domain.invalidPassword) {
-                    this.promptForPassword();
-                }
-            } else if (this.domain.gtSetup.employeeValidateTrans === 'T') {
-                let params = {
-                    "loginId":      this.domain.header.loginId,
-                    "businessUnit": this.userData.businessUnit
-                };
-                this.consumableTransactionService.getLoginIdList(params).then(data => {
-                    if (data.message) {
-                        this.showWarningMessage(data.message);
-                    } else if (!data.loginIdList || data.loginIdList.length == 0) {
-                        this.domain.requestingEmployee = {};
-                        this.validateEmployee();
-                    } else {
-                        this.domain.requestingEmployee = data.loginIdList[0];
-                        this.domain.header = {
-                            ...this.domain.requestingEmployee
-                        };
-                        this.validateEmployee();
-                        if (this.domain.requestingEmployee.loginId) {
-                            this.promptForPassword();
-                        }
-                    }
-                });
+        if (this.domain.stateChanging) {
+            return;
+        } else if (this.isNullOrEmptyString(this.domain.header.loginId)) {
+            this.domain.requestingEmployee = {};
+            this.validateEmployee();
+        } else if (this.domain.requestingEmployee.loginId == this.domain.header.loginId) {
+            this.domain.header = {
+                ...this.domain.requestingEmployee
+            };
+            if (this.domain.invalidPassword) {
+                this.promptForPassword();
             }
+        } else {
+            let params = {
+                "loginId":      this.domain.header.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.consumableTransactionService.getLoginIdList(params).then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else if (!data.loginIdList || data.loginIdList.length == 0) {
+                    this.domain.requestingEmployee = {};
+                    this.validateEmployee();
+                } else {
+                    this.domain.requestingEmployee = data.loginIdList[0];
+                    this.domain.header = {
+                        ...this.domain.requestingEmployee
+                    };
+                    this.validateEmployee();
+                    if (this.domain.requestingEmployee.loginId) {
+                        this.promptForPassword();
+                    }
+                }
+            });
         }
     }
 
@@ -175,11 +173,13 @@ class ConsumableTransactionController extends ComponentController {
         this.domain.invalidHeader = true;
         this.domain.header = {};
         this.domain.requestingEmployee = {};
-        this.doFocus('requestingEmployee');
+        this.timeout(() => {
+            this.doFocus('requestingEmployee');
+        }, 0);
     }
 
     promptForPassword() {
-        if (this.domain.gtSetup.employeeValidateTrans == 'T' && this.domain.gtSetup.promptPasswd == 'T' && this.userData.loginId != this.domain.requestingEmployee.loginId) {
+        if (this.domain.gtSetup.promptPasswd == 'T' && this.userData.loginId != this.domain.requestingEmployee.loginId) {
             angular.element("#authenticationModal").modal("show");
         }
     }
@@ -202,7 +202,7 @@ class ConsumableTransactionController extends ComponentController {
             if (warningMessage) {
                 this.domain.requestingEmployee.password = null;
                 this.showWarningMessage(warningMessage).then(() => {
-                    this.doFocus('requestingEmployee');
+                    angular.element("#authenticationModal").modal("show");
                 });
             }
         });
@@ -276,6 +276,7 @@ class ConsumableTransactionController extends ComponentController {
         if (obj) {
             this.duplicateFound = true;
         } else {
+            row.transQty = Math.min(row.qtyOnHand, 1);
             this.domain.originalGridData.push(angular.copy(row));
             this.domain.gridDataResults.push(angular.copy(row));
         }
@@ -457,17 +458,9 @@ class ConsumableTransactionController extends ComponentController {
         this.domain.currentSelectedRecord = null;
         this.domain.info.dateTaken = this.domain.transactionDate;
         this.createMapSource();
-    }
-
-    validateForTransaction() {
-        if (this.isNullOrEmptyString(this.domain.header.loginId)) {
-            this.showWarningMessage('ENTER_VALID_LOGINID').then(() => {
-                this.invalidHeader();
-            });
-            return false;
-        } else {
-            return true;
-        }
+        this.timeout(() => {
+            this.doFocus('requestingEmployee');
+        }, 0);
     }
 
     cleanup(eventType, event) {

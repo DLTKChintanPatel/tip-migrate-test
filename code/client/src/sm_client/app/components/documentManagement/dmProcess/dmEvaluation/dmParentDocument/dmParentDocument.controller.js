@@ -1,4 +1,4 @@
-// LINT_TAG 612C0E7CB02FCAACD09054DAC40DB92B7C3D8B0249A76E81D84CBBFBC2718402
+// LINT_TAG B37D0BC571E9CAF95F4CE6BD15FBF7DCD46114F2BF109A8A162E92881BCFA355
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1103,8 +1103,13 @@ class DmParentDocumentController extends dmEvaluationController {
                     if (success) {
                         return this.accessDirectoryAndVerifyFile().then(fileData => {
                             if (fileData) {
-                                this.dataService.registerCheckedInFile(fileData.directoryHandle, this.domain.dmData.dmRecord.filename);
-                                return this.registerUndoCheckOut();
+                                return this.registerUndoCheckOut().then(success => {
+                                    if (success) {
+                                        fileData.directoryHandle.removeEntry(this.domain.dmData.dmRecord.filename).then(() => {
+                                        }, () => {
+                                        });
+                                    }
+                                });
                             }
                         });
                     }
@@ -1290,8 +1295,14 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     checkIn (directoryHandle, fileHandle, comment) {
-        return this.registerCheckIn(fileHandle, comment).then(() => {
-            return this.dataService.registerCheckedInFile(directoryHandle, this.domain.dmData.dmRecord.filename);
+        return this.registerCheckIn(fileHandle, comment).then(success => {
+            if (success) {
+                return directoryHandle.removeEntry(this.domain.dmData.dmRecord.filename).then(() => {
+                }, () => {
+                });
+            } else {
+                return this.$q.resolve([]);
+            }
         });
     }
 
@@ -1330,10 +1341,13 @@ class DmParentDocumentController extends dmEvaluationController {
         return this.dataService.checkInCheckOutDmDocument(params).then(data => {
             if (data.data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
             } else if (data.data.dmDocument) {
                 this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord, data.data.dmDocument);
                 this.domain.makeDmCopy();
-                return this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
+                return this.loadUILayout(this.domain.dmData.dmType.dmTypeCode).then(() => {
+                    return true;
+                });
             }
         });
     }
@@ -1353,22 +1367,22 @@ class DmParentDocumentController extends dmEvaluationController {
                         "agingComments":    comment,
                         "loginId":          this.userData.loginId
                     };
-                    return this.dataService.checkInCheckOutDmDocument(params).then(data => {
+                    this.dataService.checkInCheckOutDmDocument(params).then(data => {
                         if (data.data.message) {
                             this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                            resolve([]);
+                            resolve(false);
                         } else if (data.data.dmDocument) {
                             this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord, data.data.dmDocument);
                             this.domain.makeDmCopy();
                             this.loadUILayout(this.domain.dmData.dmType.dmTypeCode).then(() => {
-                                resolve([]);
+                                resolve(true);
                             });
                         }
                     });
                 });
             }, () => {
                 this.messageDialogBoxService.show(this.getVariMessage('FILE_NOT_FOUND'), this.enums.MESSAGE_DIALOG_BOX.OK);
-                resolve([]);
+                resolve(false);
             });
         });
     }

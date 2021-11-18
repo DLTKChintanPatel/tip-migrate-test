@@ -1,4 +1,4 @@
-// LINT_TAG 8BAC41323E11718E4A25683837CCE7544066D8E6D079B3AAEE41A079C832D756
+// LINT_TAG 6F06CEF2A69448142BA5D1B0F50972EB44614FA734F81A31BEE0AE78655672B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -20,7 +20,7 @@ import { openNcWorkflowHoldStatusPrompt } from './../common/ncWorkflowHoldStatus
 import { openRiTraceSelect } from '../common/riTraceSelect/riTraceSelect.controller';
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
-
+const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 class ShopFloorExecutionController extends ComponentController {
     constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService, $compile) {
         super(name, dataService, $state, $q, $scope);
@@ -409,6 +409,8 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.planNumber = '';
         this.planRevision = '';
+        this.sfHeaderAttachImage = TRANSPARENT_IMAGE;
+        this.sfHeaderText = '';
     }
 
     disableTraceabilityModalDragging() {
@@ -1541,6 +1543,7 @@ class ShopFloorExecutionController extends ComponentController {
             thisScope.workOrderAttachSettings.attachmentGrp = rowData.attachmentGrp;
             thisScope.partIsOnHold = (rowData.partIsOnHold == "T");
             thisScope.woIsActive = (rowData.rstatus == "A");
+            thisScope.populateSfHeaderTextAndImage(rowData, thisScope);
         } else {
             //no selected work order, need to clear header info
             this.initializeSfeHeaderInfo();
@@ -19056,6 +19059,84 @@ class ShopFloorExecutionController extends ComponentController {
             lowerLevel.customElementDataMap[key].guiElementsFk = this.lowerLevelIdToElementMap[key].guiElementsPk;
         });
         return lowerLevel.customElementDataMap;
+    }
+
+    getEditorConfigSfHeaderText() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = "0.75in";
+        editorConfig.toolbar = {};
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            if (quillInstane) {
+                $(quillInstane.scrollingContainer).css("overflow", "hidden");
+            }
+            if (e.element) {
+                $(e.element).css('border-style', 'solid');
+            }
+        };
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.sfHeaderText',
+            "readOnly": 'true',
+            "disabled": 'false',
+        };
+        return editorConfig;
+    }
+
+    populateSfHeaderTextAndImage(rowData, thisScope) {
+        if (rowData.shopFloorHeaderEnable === 'T') {
+            thisScope.sfHeaderAttachImage = TRANSPARENT_IMAGE;
+            if (rowData.shopFloorHeaderAttachGrp) {
+                let params = this.prepareReqParamsForAttachmentFile(0, 0, rowData.shopFloorHeaderAttachGrp, "G", "A");
+                this.getAttachmentFile(params).then(res => {
+                    thisScope.sfHeaderAttachImage = res.attachment;
+                });
+            }
+            if (rowData.shopFloorHeaderMtsn) {
+                this.getMemoTextByMtsnAndModuleType(rowData.shopFloorHeaderMtsn, 'G').then(res => {
+                    thisScope.sfHeaderText = res.memoHtml;
+                });
+            }
+        } else {
+            thisScope.sfHeaderAttachImage = TRANSPARENT_IMAGE;
+            thisScope.sfHeaderText = '';
+        }
+    }
+
+    getMemoTextByMtsnAndModuleType(mtsn, moduleType) {
+        mtsn = mtsn ? mtsn : 0;
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   moduleType,
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return this.dataService.getMemoText(params).then(res => res.data).then(data => {
+            return data ? data : {};
+        });
+    }
+
+    prepareReqParamsForAttachmentFile(atSn, atRev, attachGrp, moduleType, rStatus) {
+        let params = {
+            "atSn":          atSn,
+            "atRev":         atRev,
+            "attachmentGrp": attachGrp,
+            "moduleType":    moduleType,
+            "rStatus":       rStatus,
+            "businessUnit":  this.userData.businessUnit
+        };
+        return params;
+    }
+
+    getAttachmentFile(params) {
+        return this.shopFloorExecutionService.getAttachment(params).then(data => {
+            if (data.message && data.message !== "Success: ") {
+                this.domain.messageDialogBoxService.show(this.getVariMessage(data.messsage), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+            return data ? data : {};
+        });
     }
 }
 
