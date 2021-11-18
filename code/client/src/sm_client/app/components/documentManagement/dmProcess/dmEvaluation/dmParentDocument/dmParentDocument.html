@@ -154,7 +154,7 @@
                 <div class="row"><input type="text" class="form-control" ng-model="vm.domain.dmData.dmType.defaultDocPath" ng-disabled="true"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.agingCommentModel = ''">{{vm.vari[0].RESTORE}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.agingCommentModel = ''" ng-show="vm.domain.dmData.dmType.promptForCommentsStatus == 'T'">{{vm.vari[0].RESTORE}}</button>
                 <button type="button" class="btn btn-default" ng-click="vm.checkOutModalOk()">{{vm.vari[0].OK}}</button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.checkOutModalCancel()">{{vm.vari[0].CANCEL}}</button>
             </div>
@@ -182,7 +182,7 @@
                 <div class="row"><input type="text" class="form-control" ng-model="vm.domain.dmData.dmRecord.checkedoutDocPath" ng-disabled="true"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.agingCommentModel = ''">{{vm.vari[0].RESTORE}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.agingCommentModel = ''" ng-show="vm.domain.dmData.dmType.promptForCommentsStatus == 'T'">{{vm.vari[0].RESTORE}}</button>
                 <button type="button" class="btn btn-default" ng-click="vm.checkInModalOk()">{{vm.vari[0].OK}}</button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.checkInModalCancel()">{{vm.vari[0].CANCEL}}</button>
             </div>

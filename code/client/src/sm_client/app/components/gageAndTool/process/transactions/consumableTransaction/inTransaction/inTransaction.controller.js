@@ -1,4 +1,4 @@
-// LINT_TAG 8CF807771B35B8DF18D3883FE09D0CAF9049B4D39470247ECA508CA74B5ED83
+// LINT_TAG 3FDD3A56F48BB91AD4F40EF0B387F4B89E4431BBD15929060F717D3ADB4B63E7
 'use strict';
 
 import $log from 'hlog';
@@ -126,23 +126,21 @@ class InTransactionController extends ConsumableTransactionController {
     }
 
     checkInTransactionData() {
-        if (this.validateForTransaction()) {
-            let params = {
-                ...this.domain.info,
-                "gtType":               this.userData.gtData.gtype,
-                "stockRoom":            this.userData.gtData.stockRoom,
-                "loginId":              this.domain.header.loginId,
-                "businessUnit":         this.userData.businessUnit,
-                "gtInventoryTransList": this.domain.originalGridData
-            };
-            this.inTransactionService.checkInConsumableTransaction(params).then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    this.cancelTransaction();
-                }
-            });
-        }
+        let params = {
+            ...this.domain.info,
+            "gtType":               this.userData.gtData.gtype,
+            "stockRoom":            this.userData.gtData.stockRoom,
+            "loginId":              this.domain.header.loginId,
+            "businessUnit":         this.userData.businessUnit,
+            "gtInventoryTransList": this.domain.originalGridData
+        };
+        this.inTransactionService.checkInConsumableTransaction(params).then(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.cancelTransaction();
+            }
+        });
     }
 }
 

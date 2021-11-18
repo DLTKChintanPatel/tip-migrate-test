@@ -1,4 +1,4 @@
-// LINT_TAG 211588C9B7B327C7691F5C9C9BA17CC4F562A27CB42665F65E69BE022E55E8E5
+// LINT_TAG 89E50B9C12490D0A6F417F984F7C9FA3C399155855A1A356207CCA5A5A4B22DB
 'use strict';
 const AP = new WeakMap();
 import Enums from "../../common/enums";
@@ -26,6 +26,7 @@ class MdManufacturingPlanDomain {
         this.planningTypeList = [];
         this.planCommentsTextEdited = false;
         this.changeCommentsTextEdited = false;
+        this.sfHeaderTextEdited = false;
         this.planningApprovalTypeList = [];
         this.hideReactiveBtn = true;
 
@@ -59,6 +60,7 @@ class MdManufacturingPlanDomain {
         this.newRecord = false;
         this.planCommentsTextEdited = false;
         this.changeCommentsTextEdited = false;
+        this.sfHeaderTextEdited = false;
     }
 
     static factory() {

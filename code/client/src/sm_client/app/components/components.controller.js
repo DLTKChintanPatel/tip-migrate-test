@@ -1,4 +1,4 @@
-// LINT_TAG AE131DCAEDE85BDC7C4C17CCD9C97D71BBE0CD70F8C4F98DBA6A13FC5DDC5B48
+// LINT_TAG AD73D209B6AE99230BBBD39440C76F320E7B9142235A7CF86DE706FF2437BBA3
 /**
  * Base controller class
  */
@@ -134,7 +134,9 @@ class ComponentController {
 
         this.beforeunloadHandler = () => {
             $log.info("CAPTURED beforeUnload event.");
-            this.dataService.deleteFilesFromDirectory();
+            if (this.dataService.deleteOnUnload) {
+                this.dataService.deleteFilesFromDirectory();
+            }
             this.cleanup("tip:download");
             // if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
             //     this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
@@ -1823,11 +1825,11 @@ class ComponentController {
                     "redo",
                     "separator",
                     {
-                        "formatName":   "size",
-                        "formatValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ] },
+                        "name":           "size",
+                        "acceptedValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ] },
                     {
-                        "formatName":   "font",
-                        "formatValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
+                        "name":           "font",
+                        "acceptedValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
                     },
                     "separator",
                     "bold",
@@ -1841,8 +1843,8 @@ class ComponentController {
                     "alignJustify",
                     "separator",
                     {
-                        "formatName":   "header",
-                        "formatValues": [ 1, 2, 3, 4, 5, false ]
+                        "name":           "header",
+                        "acceptedValues": [ 1, 2, 3, 4, 5, false ]
                     },
                     "separator",
                     "orderedList",
@@ -2772,7 +2774,7 @@ class ComponentController {
     }
 
     isSupportedItem(item) {
-        return !NOT_SUPPORTED_FORMATS_FOR_JASPER.has(item) && item.formatName != "header";
+        return !NOT_SUPPORTED_FORMATS_FOR_JASPER.has(item) && item.name != "header";
     }
 
     removeConsecutiveDuplicateItems(supportedItems) {
@@ -2962,11 +2964,11 @@ export function getDefaultHtmlEditorConfig() {
                 "redo",
                 "separator",
                 {
-                    "formatName":   "size",
-                    "formatValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ] },
+                    "name":           "size",
+                    "acceptedValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ] },
                 {
-                    "formatName":   "font",
-                    "formatValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
+                    "name":           "font",
+                    "acceptedValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
                 },
                 "separator",
                 "bold",
@@ -2980,8 +2982,8 @@ export function getDefaultHtmlEditorConfig() {
                 "alignJustify",
                 "separator",
                 {
-                    "formatName":   "header",
-                    "formatValues": [ 1, 2, 3, 4, 5, false ]
+                    "name":           "header",
+                    "acceptedValues": [ 1, 2, 3, 4, 5, false ]
                 },
                 "separator",
                 "orderedList",
