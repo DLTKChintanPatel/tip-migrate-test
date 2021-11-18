@@ -1,4 +1,4 @@
-// LINT_TAG 7C80914BE86482BF6A4D4DFFDECEAE627754E2868AFF55AF5D4CB8D993D820F8
+// LINT_TAG 6F06CEF2A69448142BA5D1B0F50972EB44614FA734F81A31BEE0AE78655672B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19088,10 +19088,13 @@ class ShopFloorExecutionController extends ComponentController {
     populateSfHeaderTextAndImage(rowData, thisScope) {
         if (rowData.shopFloorHeaderEnable === 'T') {
             thisScope.sfHeaderAttachImage = TRANSPARENT_IMAGE;
-            if (rowData.shopFloorHeaderEnable === 'T' && rowData.shopFloorHeaderAttachGrp > 0 && rowData.shopFloorHeaderAttachFile != null) {
-                thisScope.sfHeaderAttachImage = rowData.shopFloorHeaderAttachFile;
+            if (rowData.shopFloorHeaderAttachGrp) {
+                let params = this.prepareReqParamsForAttachmentFile(0, 0, rowData.shopFloorHeaderAttachGrp, "G", "A");
+                this.getAttachmentFile(params).then(res => {
+                    thisScope.sfHeaderAttachImage = res.attachment;
+                });
             }
-            if (rowData.shopFloorHeaderEnable === 'T' && rowData.shopFloorHeaderMtsn) {
+            if (rowData.shopFloorHeaderMtsn) {
                 this.getMemoTextByMtsnAndModuleType(rowData.shopFloorHeaderMtsn, 'G').then(res => {
                     thisScope.sfHeaderText = res.memoHtml;
                 });
@@ -19111,6 +19114,27 @@ class ShopFloorExecutionController extends ComponentController {
             "mtsn":         mtsn
         };
         return this.dataService.getMemoText(params).then(res => res.data).then(data => {
+            return data ? data : {};
+        });
+    }
+
+    prepareReqParamsForAttachmentFile(atSn, atRev, attachGrp, moduleType, rStatus) {
+        let params = {
+            "atSn":          atSn,
+            "atRev":         atRev,
+            "attachmentGrp": attachGrp,
+            "moduleType":    moduleType,
+            "rStatus":       rStatus,
+            "businessUnit":  this.userData.businessUnit
+        };
+        return params;
+    }
+
+    getAttachmentFile(params) {
+        return this.shopFloorExecutionService.getAttachment(params).then(data => {
+            if (data.message && data.message !== "Success: ") {
+                this.domain.messageDialogBoxService.show(this.getVariMessage(data.messsage), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
             return data ? data : {};
         });
     }
