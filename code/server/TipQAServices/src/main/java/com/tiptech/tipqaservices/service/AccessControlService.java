@@ -1,4 +1,4 @@
-// LINT_TAG 3AE37E89194778FA105BC86730B06339433BB0FC6DF27D8357E5D83549FF3ADE
+// LINT_TAG 37C002EC90A4405F0BA1392ECDB5D96259505637A7BA26C56E0A8E272342BF80
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -696,9 +696,9 @@ public class AccessControlService {
 
                     if(request.getDeletedCountryCodeList() != null && request.getDeletedCountryCodeList().size() > 0) {
                         for(GCountryCode countryCode: request.getDeletedCountryCodeList()) {
-                            AcIdCountryCodeRel oldAcIdCountryCodeRel = accessControlDAO.getAcIdCountryCodeRelByLoginIdAndCountryCode(request.getLoginid(), countryCode.getCountryCode());
-                            AcIdCountryCodeRel acIdCountryCodeRel = new AcIdCountryCodeRel();
-                            PropertyHelper.copyProperties(oldAcIdCountryCodeRel, acIdCountryCodeRel);
+                            AcIdCountryCodeRel acIdCountryCodeRel = accessControlDAO.getAcIdCountryCodeRelByLoginIdAndCountryCode(
+                                    request.getLoginid(), countryCode.getCountryCode(), session);
+
                             acIdCountryCodeRel.setDateModified(dateUtils.getCurrentUTCDate());
                             acIdCountryCodeRel.setWhoModified(userInfo.getLoginId());
                             acIdCountryCodeRel.setRecordStatus("REMOVED");
@@ -720,7 +720,8 @@ public class AccessControlService {
 
                     if(request.getDeletedAssociationList() != null && request.getDeletedAssociationList().size() > 0) {
                         for(AcIdAssociation association: request.getDeletedAssociationList()) {
-                            AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(association.getAssociation(), association.getAssociationType());
+                            AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(association.getAssociation(), association.getAssociationType(), session);
+
                             acIdAssociation.setDateModified(dateUtils.getCurrentUTCDate());
                             acIdAssociation.setWhoModified(userInfo.getLoginId());
                             accessControlDAO.addOrDeleteAcIdAssociation(acIdAssociation, false, session);
@@ -745,13 +746,13 @@ public class AccessControlService {
                         acIdsBum.setRevisedBy(userInfo.getLoginId());
                         accessControlDAO.saveOrUpdateAcIdsBum(acIdsBum, createNew, session);
 
-                        tx.commit();
-
                         currentBusinessUnitDTO = new CurrentBusinessUnitDTO();
                         PropertyHelper.copyProperties(acIdsBum, currentBusinessUnitDTO, PropertyHelper.getNullPropertyNames(acIdsBum));
                         getCurrentBusinessUnitDetails(currentBusinessUnitDTO);
                         response.setCurrentBusinessUnit(currentBusinessUnitDTO);
                     }
+
+                    tx.commit();
                 } else {
                     response.setMessage(errorMessage);
                 }

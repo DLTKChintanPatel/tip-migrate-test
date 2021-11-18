@@ -1,4 +1,4 @@
-// LINT_TAG 92F0F885B2595562F30CB1239D8A37E56869DF3EAF77091FBDEDE1438D31808A
+// LINT_TAG 28DAA7B51A1B314D551B2B2FCF2398701B5697AA8D9990A359189A4BEA9F548E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -584,8 +584,10 @@ public class TmPersonnelDAO {
         return personnelList;
     }
 
-    public List<TmPersonnelAudit> checkIfRecordsWithLoginidExistInAudit(String loginid) {
-        Session session = sessionFactory.getCurrentSession();
+    public List<TmPersonnelAudit> checkIfRecordsWithLoginidExistInAudit(String loginid, Session session) {
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<TmPersonnelAudit> criteria = builder.createQuery(TmPersonnelAudit.class);
         Root<TmPersonnelAudit> root = criteria.from(TmPersonnelAudit.class);

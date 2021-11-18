@@ -1,4 +1,4 @@
-// LINT_TAG AF94EB460D91A974BD3FC1E415B92C563C70F563F8FE59F89229390F29229287
+// LINT_TAG 6B0B2BBC35627B5CEF0330EE29C4CA6B759D8935BE54AFFF368030143B5CDF64
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1650,11 +1650,11 @@ public class TrainingManagementService {
                 }
             }
             if (session == null) {
-                trainingManagementDAO.deleteObjects(personnelList, session);
-            } else {
                 trainingManagementDAO.deleteObjects(personnelList);
+            } else {
+                trainingManagementDAO.deleteObjects(personnelList, session);
             }
-            List<TmPersonnelAudit> tmPersonnelAuditList = tmPersonnelDAO.checkIfRecordsWithLoginidExistInAudit(tmPersonnelDTO.getLoginid());
+            List<TmPersonnelAudit> tmPersonnelAuditList = tmPersonnelDAO.checkIfRecordsWithLoginidExistInAudit(tmPersonnelDTO.getLoginid(), session);
             if (tmPersonnelAuditList != null && tmPersonnelAuditList.size() > 0) {
                 if (session == null) {
                     trainingManagementDAO.deleteObjects(tmPersonnelAuditList);
@@ -1680,10 +1680,9 @@ public class TrainingManagementService {
             }
             if((!isNullorEmpty(tmPersonnelDTO.getLoginid()) && tmPersonnelDTO.getRevision() == 1) || (tmPersonnelDTO.getRevision() > 1 && (isNullorEmpty(tmPersonnelDTO.getLoginid()) || !tmPersonnelDTO.getLoginid().equals(tmPersonnel.getLoginid())))){
                 if(!isNullorEmpty(tmPersonnelDTO.getFirstInitial()) || !isNullorEmpty(tmPersonnelDTO.getFirstname()) || !isNullorEmpty(tmPersonnelDTO.getLastname()) || !isNullorEmpty(tmPersonnelDTO.getPhone()) || !isNullorEmpty(tmPersonnelDTO.getPhoneExtension()) || !isNullorEmpty(tmPersonnelDTO.getInspStampId())){
-                    AcIds oldAcIds = accessControlDAO.getLoginId(session, tmPersonnelDTO.getLoginid());
-                    if(!isNull(oldAcIds)){
-                        AcIds acIds = new AcIds();
-                        copyProperties(oldAcIds, acIds);
+                    AcIds acIds = session == null? accessControlDAO.getLoginId(tmPersonnelDTO.getLoginid())
+                            : accessControlDAO.getLoginId(session, tmPersonnelDTO.getLoginid());
+                    if(!isNull(acIds)){
                         acIds.setFirstname(!isNullorEmpty(tmPersonnelDTO.getFirstname())? tmPersonnelDTO.getFirstname() : acIds.getFirstname());
                         acIds.setLastname(!isNullorEmpty(tmPersonnelDTO.getLastname())? tmPersonnelDTO.getLastname() : acIds.getLastname());
                         acIds.setFirstInitial(!isNullorEmpty(tmPersonnelDTO.getFirstInitial())? tmPersonnelDTO.getFirstInitial() : acIds.getFirstInitial());
@@ -1700,10 +1699,9 @@ public class TrainingManagementService {
                     }
                 }
                 if(!isNullorEmpty(tmPersonnelDTO.getDeptNum())){
-                    AcIdsBum oldAcIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(session, tmPersonnelDTO.getLoginid(), tmPersonnelDTO.getBusinessUnit());
-                    if(!isNull(oldAcIdsBum)){
-                        AcIdsBum acIdsBum = new AcIdsBum();
-                        copyProperties(oldAcIdsBum, acIdsBum);
+                    AcIdsBum acIdsBum = session == null ? accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(tmPersonnelDTO.getLoginid(), tmPersonnelDTO.getBusinessUnit())
+                            : accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(session, tmPersonnelDTO.getLoginid(), tmPersonnelDTO.getBusinessUnit());
+                    if(!isNull(acIdsBum)){
                         acIdsBum.setDeptNum(tmPersonnelDTO.getDeptNum());
                         acIdsBum.setRevision(acIdsBum.getRevision() + 1);
                         acIdsBum.setDateRevised(dateUtils.getCurrentUTCDate());
@@ -1741,9 +1739,9 @@ public class TrainingManagementService {
             trainingManagementDAO.saveUpdateObject(tmPersonnelAudit, session);
         }
         if (request.isDeleteLoginIdRecords() != null && request.isDeleteLoginIdRecords()) {
-            AcIds oldAcIdsToUpdate = accessControlDAO.getLoginId(session, tmPersonnelDTO.getLoginid());
-            AcIds acIdsToUpdate = new AcIds();
-            copyProperties(oldAcIdsToUpdate, acIdsToUpdate);
+            AcIds acIdsToUpdate = session == null? accessControlDAO.getLoginId(tmPersonnelDTO.getLoginid()):
+                    accessControlDAO.getLoginId(session, tmPersonnelDTO.getLoginid());
+
             acIdsToUpdate.setPersonnelId(tmPersonnel.getPersonnelId());
             acIdsToUpdate.setRevision(acIdsToUpdate.getRevision() + 1);
             if (session == null) {
@@ -1755,7 +1753,8 @@ public class TrainingManagementService {
 
 
 
-        TmPersonnelBum tmPersonnelBum = trainingManagementDAO.getTmPersonalBum(tmPersonnel.getPisn(), request.getBusinessUnit(), session);
+        TmPersonnelBum tmPersonnelBum = session == null ? trainingManagementDAO.getTmPersonalBum(tmPersonnel.getPisn(), request.getBusinessUnit())
+                : trainingManagementDAO.getTmPersonalBum(tmPersonnel.getPisn(), request.getBusinessUnit(), session);
         if(tmPersonnelBum == null) {
             tmPersonnelBum = new TmPersonnelBum();
             tmPersonnelBum.setAllowBuAccess("T");
@@ -1768,9 +1767,17 @@ public class TrainingManagementService {
         if(isNullorEmpty(tmPersonnelBum.getAllowBuAccess())) {
             tmPersonnelBum.setAllowBuAccess("T");
         }
-        trainingManagementDAO.saveUpdateObject(tmPersonnelBum, session);
+        if (session == null) {
+            trainingManagementDAO.saveUpdateObject(tmPersonnelBum);
+        } else {
+            trainingManagementDAO.saveUpdateObject(tmPersonnelBum, session);
+        }
         BeanUtils.copyProperties(tmPersonnelBum , tmPersonnelBumAudit);
-        trainingManagementDAO.saveUpdateObject(tmPersonnelBumAudit, session);
+        if (session == null) {
+            trainingManagementDAO.saveUpdateObject(tmPersonnelBumAudit);
+        } else {
+            trainingManagementDAO.saveUpdateObject(tmPersonnelBumAudit, session);
+        }
 
         TmPersonnelMasterQueryListRequestDTO tmPersonnelMasterQueryListRequestDTO = new TmPersonnelMasterQueryListRequestDTO();
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelMasterQueryListRequestDTO);

@@ -1,4 +1,4 @@
-// LINT_TAG D18C64D313B598E01A8BF662BF3FA0FF772C2E90FEC1040F334F02FF254B41D4
+// LINT_TAG 869FCE2576AD4799C9BFB6DAA7BE88EC8A4F80F224E3B9E283D2B91E6658ED2E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -1137,8 +1137,10 @@ public class AccessControlDAO extends BaseDAO {
         return true;
     }
 
-    public AcIdCountryCodeRel getAcIdCountryCodeRelByLoginIdAndCountryCode(String loginid, String countryCode) {
-        Session session = sessionFactory.getCurrentSession();
+    public AcIdCountryCodeRel getAcIdCountryCodeRelByLoginIdAndCountryCode(String loginid, String countryCode, Session session) {
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(AcIdCountryCodeRel.class);
         cr.add(Restrictions.eq("loginid", loginid));
         cr.add(Restrictions.eq("countryCode", countryCode));
@@ -2357,9 +2359,16 @@ public class AccessControlDAO extends BaseDAO {
         List<AcIdAssociation> response = cr.list();
         return response;
     }
-    
+
     public AcIdAssociation getLoginAssociation(String association, String associationType) {
         Session session = sessionFactory.getCurrentSession();
+        return getLoginAssociation(association, associationType, session);
+    }
+    
+    public AcIdAssociation getLoginAssociation(String association, String associationType, Session session) {
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(AcIdAssociation.class);
         cr.add(Restrictions.eq("association", association));      
         cr.add(Restrictions.eq("associationType", associationType));
