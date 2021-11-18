@@ -29,10 +29,11 @@
 						<titleExpression><![CDATA["Receiver Delivery Performance"]]></titleExpression>
 					</chartTitle>
 					<chartSubtitle>
+						<font size="11"/>
 						<subtitleExpression><![CDATA[$P{deliveryPerformaceChartLabel}]]></subtitleExpression>
 					</chartSubtitle>
 					<chartLegend>
-						<font size="6"/>
+						<font size="9"/>
 					</chartLegend>
 				</chart>
 				<categoryDataset>

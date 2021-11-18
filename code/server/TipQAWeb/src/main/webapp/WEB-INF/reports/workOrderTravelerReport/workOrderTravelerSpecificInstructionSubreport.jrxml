@@ -23,6 +23,9 @@
 				<reportElement isPrintRepeatedValues="false" mode="Opaque" x="10" y="0" width="150" height="15" backcolor="#C2C2C2" uuid="816cc814-1c71-4129-96a9-4284b6f57bc0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Specific Instructions"]]></textFieldExpression>
 			</textField>
 		</band>

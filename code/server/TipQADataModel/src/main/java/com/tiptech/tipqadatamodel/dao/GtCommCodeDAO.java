@@ -93,13 +93,13 @@ public class GtCommCodeDAO {
         return response;
     }
     
-    public GtCommCode duplicateProcedureCode(String commRefNum, List<String> businessUnits) {
+    public List<GtCommCode> duplicateProcedureCode(String commRefNum, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCommCode.class);
         cr.add(Restrictions.eq("commRefNum", commRefNum));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         logger.log(Level.INFO, "21. About to check GtCommCode uniqueness");
-        GtCommCode response = (GtCommCode) cr.uniqueResult();
+        List<GtCommCode> response = cr.list();
         logger.log(Level.INFO, "22. Finished checking GtCommCode uniqueness :\n"+response);
         return response;
     }

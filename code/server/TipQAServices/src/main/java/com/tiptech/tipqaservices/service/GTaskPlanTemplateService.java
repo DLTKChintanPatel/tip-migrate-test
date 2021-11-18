@@ -1,4 +1,4 @@
-// LINT_TAG 445C57FAC98461DF234D41A409F480DC8D0E18F7E38B18C11DE3E40DED639179
+// LINT_TAG DB307256768E3FA1E875C9B2BB794C4B3337EABDB91DCA2D089BA9C941B3CBE4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -31,6 +31,7 @@ import org.springframework.stereotype.Service;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -105,7 +106,7 @@ public class GTaskPlanTemplateService {
                if (gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()!= null && gTaskPlanTemplateUpper.getGtaskPlanTemplateLower().size() > 0 ) {
                     List<GTaskPlanTemplateLower> gtaskPlanTemplateLoweList = new ArrayList<GTaskPlanTemplateLower>();
                     for (GTaskPlanTemplateLower gTaskPlanTemplateLower : gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()) {
-                        gTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMtsn(), new Long(0)));
+                        gTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMtsn(), 0L));
                         gtaskPlanTemplateLoweList.add(gTaskPlanTemplateLower);
                     }
                     gTaskPlanTemplateUpper.setGtaskPlanTemplateLower(gtaskPlanTemplateLoweList);
@@ -134,7 +135,7 @@ public class GTaskPlanTemplateService {
                         gTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMtsn(), gTaskPlanTemplateLowerExisted.getTaskPlanMtsn()));
                         }
                         if(gTaskPlanTemplateLower.getTemplateLLSN()==0){
-                            gTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMtsn(), new Long(0)));
+                            gTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), gTaskPlanTemplateLower.getStringTaskPlanMtsn(), 0L));
                         }
                         
                         gtaskPlanTemplateLoweList.add(gTaskPlanTemplateLower);
@@ -167,8 +168,10 @@ public class GTaskPlanTemplateService {
         GTaskPlanTemplateUpperResponseDTO response = new GTaskPlanTemplateUpperResponseDTO();
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GTaskPlanTemplateUpper gTaskPlanTemplateUpper = new GTaskPlanTemplateUpper();
-        gTaskPlanTemplateUpper = gTaskPlanTemplateDAO.getGTaskPlanTemplate(buList, req.getTaskTemplate().getTemplateName(), req.getTaskTemplate().getTemplateULSN(), req.getTaskTemplate().getRStatus());
-        if (gTaskPlanTemplateUpper != null && (req.getTaskTemplate().getTemplateULSN() == 0 || req.isIsNew() == true)) {
+        List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = gTaskPlanTemplateDAO.getTaskPlanTemplate(req.getTaskTemplate().getTemplateName(),
+                null, null, null, null, req.getTaskTemplate().getRStatus(), buList);
+
+        if (!gTaskPlanTemplateUpperList.isEmpty() && (req.getTaskTemplate().getTemplateULSN() == 0 || req.isIsNew() == true)) {
             response.setMessage("DUPLICATE_TEMPLATE_NAME");
         } else {
             gTaskPlanTemplateUpper = req.getTaskTemplate();
@@ -182,7 +185,7 @@ public class GTaskPlanTemplateService {
             } else {  
                 gTaskPlanTemplateDAO.saveOrUpdate(gTaskPlanTemplateUpper);
             }
-            gTaskPlanTemplateUpper = gTaskPlanTemplateDAO.getGTaskPlanTemplate(buList, req.getTaskTemplate().getTemplateName(), req.getTaskTemplate().getTemplateULSN(), req.getTaskTemplate().getRStatus());
+            gTaskPlanTemplateUpper = gTaskPlanTemplateDAO.getGTaskPlanTemplate(Arrays.asList(req.getBusinessUnit()), req.getTaskTemplate().getTemplateName(), req.getTaskTemplate().getTemplateULSN(), req.getTaskTemplate().getRStatus());
             response.setTaskTemplate(gTaskPlanTemplateUpper);
         }
         return response;

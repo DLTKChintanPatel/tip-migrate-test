@@ -1,4 +1,4 @@
-// LINT_TAG 28CC53A53A7EF81AC3202351264121C4610D19A1DA88A442EC61A343CB17D7D8
+// LINT_TAG 61E5FBC21CA5A34F6DFB2ABF067EA4C7DAB2E5A7E4EFCE65192E78852BFD96E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -99,6 +99,24 @@ public class TmCodeMaintDAO extends BaseDAO{
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         TmPersonnelClass tmPersonnelClass = (TmPersonnelClass) cr.uniqueResult();   
         return tmPersonnelClass;        
+    }
+
+    public List<TmPersonnelClass> getDuplicatePersonnelClassList (String value, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnelClass.class);
+        cr.add(Restrictions.eq("personnelClass", value));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<TmPersonnelClass> tmPersonnelClass = cr.list();
+        return tmPersonnelClass;
+    }
+
+    public List<TmPersonnelClass> getDuplicatePersonnelClass(String value, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnelClass.class);
+        cr.add(Restrictions.eq("personnelClass", value));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<TmPersonnelClass> tmPersonnelClass = cr.list();
+        return tmPersonnelClass;
     }
     
     public List<TmPersonnelClass> getPersonnelClassList(String personnelClass, String personnelClassDesc, String RStatus, List<String> businessUnitList){
