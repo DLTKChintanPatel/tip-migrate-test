@@ -1,4 +1,4 @@
-// LINT_TAG ABBE6FBA44BC9F473DFF7CAD91BCEA5BB719BCB6A6D34A894BF1B41582509DE7
+// LINT_TAG 1FA68C3527B45DDD774F04FA112A93A56B21B9A0486C329B95561C0992EC0E77
 'use strict';
 
 import $log from 'hlog';
@@ -252,7 +252,7 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
 
         gridConfig.stateStoring = initGridStateStoring(self, self.tcmWorkOrderGridContainer, self.tcmWorkOrderGridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.tcmWorkOrderGridContainer, self.tcmWorkOrderGridListGenericName, self.tcmWorkOrderGridConfig, self.vari[0], self.qyeryButton);
+            getToolBarConfig(e, self, self.tcmWorkOrderGridContainer, self.tcmWorkOrderGridListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
         };
 
         return gridConfig;
