@@ -1,4 +1,4 @@
-// LINT_TAG D461349FBF977736101F2040D4900268C64B1055DC2E97B1F9D78146F45FE032
+// LINT_TAG FAC4A0D80C40E935416C6AAA801CFDE90FDE765E5533354D400C506FCBAA36B5
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -124,7 +125,7 @@ public class ManufacturingPlanDTO {
         i++;
         this.shopFloorHeaderAttachGrp = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
         i++;
-        this.shopFloorHeaderEnable = (String) element[i];
+        this.shopFloorHeaderEnable =  StringHelper.getStringValueFromQueryResult(element[i]);
     }
 
     public void setgManufacturingPlanPk(long gManufacturingPlanPk) {

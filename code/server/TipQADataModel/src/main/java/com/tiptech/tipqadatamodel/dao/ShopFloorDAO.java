@@ -1,4 +1,4 @@
-// LINT_TAG E3FC26CB36994E7DAB2B4C34EBC3DA27524D0C3705AEDA8934C253F5602CADC7
+// LINT_TAG BCF1FBCB4BF659E03B02ABD4E8B316C9D9B55FE9864658615998ACB9DF1A552E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,6 +54,7 @@ import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.collections.map.HashedMap;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -380,7 +381,7 @@ public class ShopFloorDAO extends BaseDAO {
             }
             dto.setShopFloorHeaderMtsn(item[72] == null ? 0 : ((BigDecimal)item[72]).longValue());
             dto.setShopFloorHeaderAttachGrp(item[73] == null ? 0 : ((BigDecimal)item[73]).longValue());
-            dto.setShopFloorHeaderEnable((String)item[74]);
+            dto.setShopFloorHeaderEnable(StringHelper.getStringValueFromQueryResult(item[74]));
             response.add( dto );
         }
         return response;

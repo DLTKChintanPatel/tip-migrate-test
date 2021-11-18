@@ -1,4 +1,4 @@
-// LINT_TAG 7C3AA10C1E7F4310932BF0F090B3025D2FA0BF5EF5134AAA757AF81FC176A2C
+// LINT_TAG 473FA038A5F22B60576D2C29335D5CDC73D6EB890FD16FDA9F14C5E34B8B3DB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -114,7 +114,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private Long shopFloorHeaderMtsn;
     private long shopFloorHeaderAttachGrp;
     private String shopFloorHeaderEnable;
-    private byte[] shopFloorHeaderAttachFile;
 
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
@@ -776,13 +775,5 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setShopFloorHeaderEnable(String shopFloorHeaderEnable) {
         this.shopFloorHeaderEnable = shopFloorHeaderEnable;
-    }
-
-    public byte[] getShopFloorHeaderAttachFile() {
-        return shopFloorHeaderAttachFile;
-    }
-
-    public void setShopFloorHeaderAttachFile(byte[] shopFloorHeaderAttachFile) {
-        this.shopFloorHeaderAttachFile = shopFloorHeaderAttachFile;
     }
 }

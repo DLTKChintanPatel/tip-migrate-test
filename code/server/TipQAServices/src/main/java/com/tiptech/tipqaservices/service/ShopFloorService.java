@@ -1,4 +1,4 @@
-// LINT_TAG B75CCCB873CABD42BD758938E26316F5D668F67FE71EC927F547F925638A3701
+// LINT_TAG CC2FDD5C48C92767C28891A50C15E3E484909DB2DA768D734C26B36E32A9F8F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -603,7 +603,6 @@ public class ShopFloorService {
         if (max > 0 && pass.size() > max) {
             pass.subList(max, pass.size()).clear();
         }
-        getShopFloorHeaderAttachmentFile(pass);
         // TODO handle project control here??
 
         if(req.isShowRouteOperations() || "T".equals(req.getShowGroupOp())) {
@@ -6993,24 +6992,6 @@ public class ShopFloorService {
             return attResponse.stream().map(AttachmentResponseDTO::getAtSn).collect(Collectors.toList());
         } else {
             return null;
-        }
-    }
-
-    private void getShopFloorHeaderAttachmentFile(List<SFEWorkOrderDTO> sfeWoList) throws SQLException {
-        for (SFEWorkOrderDTO sfeWoDto : sfeWoList) {
-            if (sfeWoDto.getShopFloorHeaderAttachGrp() > 0) {
-                AttachmentRequestDTO attachRequest = new AttachmentRequestDTO();
-                attachRequest.setAtRev(0);
-                attachRequest.setAtSn(0);
-                attachRequest.setAttachmentGrp(sfeWoDto.getShopFloorHeaderAttachGrp());
-                attachRequest.setModuleType("G");
-                attachRequest.setBusinessUnit(sfeWoDto.getBusinessUnit());
-                attachRequest.setrStatus("A");
-                AttachmentResponseDTO attachResponse = attachmentsService.getAttachment(attachRequest);
-                if (attachResponse != null) {
-                    sfeWoDto.setShopFloorHeaderAttachFile(attachResponse.getAttachment());
-                }
-            }
         }
     }
 }
