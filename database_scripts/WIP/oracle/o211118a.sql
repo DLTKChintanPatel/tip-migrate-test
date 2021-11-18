@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 11/16/2021
+       date: 11/18/2021
    versions: 10.0.0.16
       issue: TWJ-2348
        desc: Added SHOP_FLOOR_HEADER_MTSN, SHOP_FLOOR_HEADER_ATTACH_GRP, SHOP_FLOOR_HEADER_ENABLE fields to G_MANUFACTURING_PLAN and G_MANUFACTURING_PLAN_AUDIT
@@ -17,7 +17,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o211116x';
+  filename := 'o211118a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

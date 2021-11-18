@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 11/16/2021
+       date: 11/18/2021
    versions: 10.0.0.16
       issue: TWJ-2348
        desc: Added SHOP_FLOOR_HEADER_MTSN, SHOP_FLOOR_HEADER_ATTACH_GRP, SHOP_FLOOR_HEADER_ENABLE fields to G_MANUFACTURING_PLAN and G_MANUFACTURING_PLAN_AUDIT
@@ -14,7 +14,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm211116x'
+select @filename = 'm211118a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
