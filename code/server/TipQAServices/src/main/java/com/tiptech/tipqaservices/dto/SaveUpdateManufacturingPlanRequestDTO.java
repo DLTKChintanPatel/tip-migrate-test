@@ -1,4 +1,4 @@
-// LINT_TAG 1ACDD6BA35C18A9660E300E1DA69972A24F0F72D07478E58AB3AE8C5272EDCB1
+// LINT_TAG 4E65E1C1D4887BC218803E68AC4849886D08DD2595133F97FF4FE2565B4E1AEA
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
@@ -14,6 +14,8 @@ public class SaveUpdateManufacturingPlanRequestDTO extends BaseRequestDTO{
     private boolean setManufacturingPlanRequired;
     private String planningApprovalType;
     private boolean activateOrInactivate;
+    private boolean shopFloorHeaderTextUpdated;
+    private String shopFloorHeaderText;
 
     public void setManufacturingPlan(GManufacturingPlan manufacturingPlan) {
         this.manufacturingPlan = manufacturingPlan;
@@ -77,5 +79,21 @@ public class SaveUpdateManufacturingPlanRequestDTO extends BaseRequestDTO{
 
     public boolean isActivateOrInactivate() {
         return activateOrInactivate;
+    }
+
+    public boolean isShopFloorHeaderTextUpdated() {
+        return shopFloorHeaderTextUpdated;
+    }
+
+    public void setShopFloorHeaderTextUpdated(boolean shopFloorHeaderTextUpdated) {
+        this.shopFloorHeaderTextUpdated = shopFloorHeaderTextUpdated;
+    }
+
+    public String getShopFloorHeaderText() {
+        return shopFloorHeaderText;
+    }
+
+    public void setShopFloorHeaderText(String shopFloorHeaderText) {
+        this.shopFloorHeaderText = shopFloorHeaderText;
     }
 }

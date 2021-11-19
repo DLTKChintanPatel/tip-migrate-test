@@ -1,4 +1,4 @@
-// LINT_TAG 408945723B8C15AA68A08B2637FE5BC6A61D7FE7C294EBCA728034BB8E38EE6
+// LINT_TAG 5C019DF5229BFC9DF581857DFE805DFFD62D43FB96D092838AA6CAAE14D168BD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1672,6 +1672,9 @@ public class ManufacturingPlanService {
                 }
                 if(request.isPlanCommentsUpdated()) {
                     manufacturinPlan.setPlanCommentsMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getPlanCommentsText(), manufacturinPlan.getPlanCommentsMtsn(), false));
+                }
+                if (request.isShopFloorHeaderTextUpdated()) {
+                    manufacturinPlan.setShopFloorHeaderMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getShopFloorHeaderText(), manufacturinPlan.getShopFloorHeaderMtsn(), false));
                 }
 
                 manufacturinPlan.setWhoModified(userInfo.getLoginId());
@@ -4363,7 +4366,7 @@ public class ManufacturingPlanService {
             GWorkOrderOperationSteps newStep = new GWorkOrderOperationSteps();
             copyProperties(oldStep, newStep);
             newStep.setFromHost("F");
-
+            newStep.setGroupId(0);
             for(GWorkOrderOperationSteps oldWoStep: oldWoSteps) {
                 if(newStep.getStepOrder() == oldWoStep.getStepOrder() && newStep.getStepOrderSub() == oldWoStep.getStepOrderSub()) {
                     newStep.setGroupId(oldWoStep.getGroupId());
