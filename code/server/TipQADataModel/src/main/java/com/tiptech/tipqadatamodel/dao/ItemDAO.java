@@ -1,4 +1,4 @@
-// LINT_TAG 316B3A52A361BCC8C35DE3A77DC61C40D5C74D4EB08F76250B25BD9E373DB44
+// LINT_TAG 9FFACE794BFABF61D3101DF33B3484F6DB0A8AFE008E53B4C5893AD69E89868B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2951,6 +2951,10 @@ public class ItemDAO extends BaseDAO {
             sql.append(" AND (AVAILABLE_FOR_MTBF_REPORTING = :availableForMtbfReporting) ");
         }
 
+        if(!isNull(request.getMatHandlingLifeMinutes())) {
+            sql.append(" AND (MAT_HANDLING_LIFE_MINUTES = :matHandlingLifeMinutes)\n");
+        }
+
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
         
         Session session = sessionFactory.getCurrentSession();
@@ -3255,6 +3259,10 @@ public class ItemDAO extends BaseDAO {
 
         if(!isNullorEmpty(request.getAvailableForMtbfReporting())){
             query.setParameter( "availableForMtbfReporting", request.getAvailableForMtbfReporting());
+        }
+
+        if(!isNull(request.getMatHandlingLifeMinutes())) {
+            query.setParameter( "matHandlingLifeMinutes",  request.getMatHandlingLifeMinutes());
         }
 
 //        query.setParameter("rStatus", request.getrStatus());

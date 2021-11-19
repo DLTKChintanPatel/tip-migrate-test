@@ -1,4 +1,4 @@
-// LINT_TAG D6EC905EFDE9A44EF95702B10FBF0A19B46D711FD4ECC835CEF6FCEC75C1CE0B
+// LINT_TAG A8C82BC6262028B639F631554F35DBAC13E671AB2CBBC7980E0582731F0239B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -146,6 +146,7 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
     private String cureType;
     private String intervalControlledItem;
     private String availableForMtbfReporting;
+    private Long matHandlingLifeMinutes;
 
     public String getIntervalControlledItem() {
         return intervalControlledItem;
@@ -1041,6 +1042,15 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
     public void setCureType(String cureType) {
         this.cureType = cureType;
     }
+
+    public Long getMatHandlingLifeMinutes() {
+        return matHandlingLifeMinutes;
+    }
+
+    public void setMatHandlingLifeMinutes(Long matHandlingLifeMinutes) {
+        this.matHandlingLifeMinutes = matHandlingLifeMinutes;
+    }
+
 
     @Override
     public String toString() {
