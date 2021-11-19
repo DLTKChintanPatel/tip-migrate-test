@@ -1,4 +1,4 @@
-// LINT_TAG F38CBA429A96FF6AF62611D014B6C68FAA777DE2C2B2F7C3F1E688FDAEF9C87B
+// LINT_TAG 3E6EFFE8B1C9EB69F431D7F470C870FE8C1B0E1B42FF24E2CBE4BE61E06B531D
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -743,5 +743,9 @@ public class DateUtils {
         cal.set(Calendar.SECOND, second);
         cal.set(Calendar.MILLISECOND, millis);
         return cal.getTime();
+    }
+
+    public boolean isDateGreaterOrEqualFirstDateAndLessSecondDate(Date specifiedDate, Date firstDate, Date secondDate) {
+        return specifiedDate.compareTo(firstDate) >= 0 && specifiedDate.compareTo(secondDate) < 0;
     }
 }
