@@ -1,4 +1,4 @@
-// LINT_TAG 3608E1DC396E8D35BF8B9C4414CAFCD0C90F102EA28CDBB8DE142891BC29A3E8
+// LINT_TAG 87B5E9749283631959DA5D38237486EBD72B03DC6412AC9DDE961B42A77CC8D8
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1266,7 +1266,7 @@ class AdvProductQualityController extends ComponentController {
         if (this.notificationService) {
             this.unsubscribeApqRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
-            this.subscribedRecords.push(this.getCurrentRecordSn());
+            this.domain.subscribedRecords.push(this.getCurrentRecordSn());
         }
     }
 
