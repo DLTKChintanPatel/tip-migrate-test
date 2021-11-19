@@ -1,4 +1,4 @@
-// LINT_TAG AD562B4BA304F7C01B49DCB2CEBBE3F8562B53EC2996F3C6D73634AA01BA4175
+// LINT_TAG 9E0F1F5BCD645121A931FF6135C5CCF676BB4A7154FBDC6A54F84E52DBBFC403
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -192,7 +193,7 @@ public class StgBomDAO {
         }
     }
 
-    public StgBomUpper getStgBomUpper(Object[] queryResult, AgentInfoDTO agentInfo, Map<String, String> orgMap) throws SQLException {
+    public StgBomUpper getStgBomUpper(Object[] queryResult, AgentInfoDTO agentInfo, Map<String, String> orgMap, SnSetup snSetup) throws SQLException {
 
         StgBomUpper stgBomUpper = new StgBomUpper();
 
@@ -205,7 +206,7 @@ public class StgBomDAO {
         String ulPartRev = (String) queryResult[10];
 
         if (ulPartRev == null) {
-            ulPartRev = "N/A";
+            ulPartRev = snSetup.getSubstPartRev();
         }
         stgBomUpper.setUlPartRev(ulPartRev);
         stgBomUpper.setBusinessUnit(agentInfo.getBusinessUnit());
@@ -217,7 +218,7 @@ public class StgBomDAO {
         return stgBomUpper;
     }
     
-    public StgBomUpper getStgWoBomUpper(Object[] queryResult, AgentInfoDTO agentInfo, Map<String, String> orgMap) throws SQLException {
+    public StgBomUpper getStgWoBomUpper(Object[] queryResult, AgentInfoDTO agentInfo, Map<String, String> orgMap, SnSetup snSetup) throws SQLException {
 
         StgBomUpper stgBomUpper = new StgBomUpper();
 
@@ -229,7 +230,7 @@ public class StgBomDAO {
         String ulPartRev = (String) queryResult[8];
 
         if (ulPartRev == null) {
-            ulPartRev = "N/A";
+            ulPartRev = snSetup.getSubstPartRev();
         }
         stgBomUpper.setUlPartRev(ulPartRev);
         stgBomUpper.setBusinessUnit(agentInfo.getBusinessUnit());
