@@ -1,4 +1,4 @@
-// LINT_TAG 3E6EFFE8B1C9EB69F431D7F470C870FE8C1B0E1B42FF24E2CBE4BE61E06B531D
+// LINT_TAG AF84778951DEBE2009AC399374D37104ECACA3553074B501A06F3BEF9D2E9338
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -448,7 +448,21 @@ public class DateUtils {
         long diffDays = (msTo - msFrom) / (24 * 60 * 60 * 1000);        
         return diffDays;
     };
-    
+
+    public static long getDifferenctBetweenDatesInMiliSeconds(Date fromDate, Date toDate) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(fromDate);
+        long msFrom = cal.getTimeInMillis();
+        cal.setTime(toDate);
+        long msTo = cal.getTimeInMillis();
+        return msTo-msFrom;
+    }
+
+    public static  long getDifferenceBetweenDatesInMinutes(Date fromDate, Date toDate) {
+        long diffInMinutes = getDifferenctBetweenDatesInMiliSeconds(fromDate, toDate) / (60 * 1000);
+        return diffInMinutes;
+    }
+
     /* this returns business days (monday to friday) between from and to dates */
     public static long businessDaysBetweenDates(Date fromDate, Date toDate){
         Calendar fromCal = Calendar.getInstance();
@@ -499,6 +513,14 @@ public class DateUtils {
         cal.add(Calendar.WEEK_OF_YEAR, weeks);
         Date result = cal.getTime();
         return result;        
+
+    //Add or subtract months to a Date. Add (+)months, Subtract (-)months
+    public static Date addOrSubtractMinutes(Date date, int minutes) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        cal.add(Calendar.MINUTE, minutes);
+        Date result = cal.getTime();
+        return result;
     }
     
     public static Date getLastDateOfMonth(Date date){
