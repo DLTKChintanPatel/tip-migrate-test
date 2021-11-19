@@ -1,4 +1,4 @@
-// LINT_TAG EE9155A65C6FC2D2FA702462A3699DE653EB8A20AF36754C85D999D41DD77813
+// LINT_TAG 8B768F800B45FD10F197A446DCFE1A2DEA27CA484E906A59C5CAE4411FB7B180
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1355,6 +1355,7 @@ function doesTextCriteriaMatch(crit, value) {
                     }
                     break;
                 case "CONTAIN":
+                case "INLIST11":
                     if (value.indexOf(val) > -1) {
                         return true;
                     }
@@ -1441,6 +1442,57 @@ function doesControlTypeMatch(crit, value) {
     return false;
 }
 
+function doesDateTypeMatch(crit, value) {
+    let criteriaValues = crit.criteriaValue;
+    let operation = crit.operationValue;
+    if (value && criteriaValues && criteriaValues.length > 0) {
+        let numberOfCriteriaValues = criteriaValues.length;
+        let origDateToCompare = moment(value);
+        //Date can at most be compared with a range, therefore there can be two different criterent values
+        let firstDateToCompare = moment(criteriaValues[0]);
+        let secondDateToCompare = numberOfCriteriaValues >= 2 ? moment(criteriaValues[1]) : null;
+        let nextDate = firstDateToCompare != null ? firstDateToCompare.add(1, 'days') : null;
+        switch (operation) {
+            case "DATEON":
+                return origDateToCompare.isSameOrAfter(firstDateToCompare) && origDateToCompare.isBefore(nextDate);
+            case "DATEBEFORE":
+                return origDateToCompare.isBefore(firstDateToCompare);
+            case "DATEAFTER":
+                return origDateToCompare.isAfter(firstDateToCompare);
+            case "DATEBETWEEN":
+            case "DATEINLAST":
+            case "DATEINNEXT":
+            case "DATEBEFORERANGE":
+            case "DATEAFTERRANGE":
+            case "DATEAROUNDRANGE":
+                return secondDateToCompare != null && origDateToCompare.isSameOrAfter(firstDateToCompare) && origDateToCompare.isBefore(secondDateToCompare);
+        }
+    } else {
+        //WHICH_IS_BLANK AND WHICH_IS_NOT_BLANK case
+        if (operation == 'ISBLANK2') {
+            return !value;
+        } else if (operation == 'ISNOTBLANK') {
+            return value;
+        }
+    }
+    return false;
+}
+
+function doesTransactionTypeMatch(crit, value) {
+    let criticalValues = crit.criteriaValue;
+    if (value && criticalValues && criticalValues.length > 0) {
+        if (crit.operationValue == 'EQUALS2') {
+            let critValue = criticalValues[0];
+            if (critValue == 'BOTH') {
+                return value == "IN" || value == "OUT";
+            } else {
+                return value == critValue;
+            }
+        }
+    }
+    return false;
+}
+
 function doesNumericCriteriaMatch(crit, value) {
     let arr = crit.criteriaValue;
     if (value && crit.criteriaValue) {
@@ -1498,6 +1550,10 @@ export function doesCriteriaMatch(crit, value, operationGroup) {
                 return doesEventTypeMatch(crit, value);
             case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.controlType:
                 return doesControlTypeMatch(crit, value);
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.date:
+                return doesDateTypeMatch(crit, value);
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.transactionType:
+                return doesTransactionTypeMatch(crit, value);
             default:
                 break;
         }

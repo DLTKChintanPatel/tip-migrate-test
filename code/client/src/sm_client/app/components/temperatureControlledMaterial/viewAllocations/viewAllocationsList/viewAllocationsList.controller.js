@@ -1,4 +1,4 @@
-// LINT_TAG E43286A9F87CAA7991B0A1C6B228D4F89FA8189D2ED54306CA0149E8CC781EB3
+// LINT_TAG 6C209A018F59793AAC2FE761C92ECD180F49E01A1E506B6076FABBF5E8D9CD01
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -82,6 +82,9 @@ class ViewAllocationsListController extends ViewAllocationsController {
         getterMap[conditionalFormatMap.roomTemperatureExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.roomTemperatureExpirationDate);
         getterMap[conditionalFormatMap.remainingCoolerMinutes.columnValue] = (data) => data.remainingCoolerMinutes;
         getterMap[conditionalFormatMap.coolerExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.coolerExpirationDate);
+        getterMap[conditionalFormatMap.matHandlingExpLifeDate.columnValue] = (data) => this.frmtDateToDate(data.matHandlingExpLifeDate);
+        getterMap[conditionalFormatMap.shelfLifeWipExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.shelfLifeExpirationDate);
+        getterMap[conditionalFormatMap.dateCured.columnValue] = (data) => this.frmtDateToDate(data.dateCured);
 
         formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap);
     }
