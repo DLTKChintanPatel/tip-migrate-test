@@ -1,4 +1,4 @@
-// LINT_TAG 85D4D8986EFA87A95BCBEF7478366EA4C731017D83CE5CBAD105B41B97D7CE92
+// LINT_TAG 55157A144FF699CFC37E210894C119AB4AE267455F750B1383BB5CD7048A33A7
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
@@ -56,6 +56,10 @@ class DetectionControlController extends MaintenanceController {
     }
 
     saveData(record) {
+        if (this.domain.newRecord && record.detectionControl) {
+            this.dataService.addMRUEntry('detectionControlMRU', record.detectionControl);
+        }
+
         let params = {
             "isNew":            this.domain.newRecord,
             "detectionControl": record,

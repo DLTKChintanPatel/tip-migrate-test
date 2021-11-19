@@ -1,4 +1,4 @@
-// LINT_TAG CD5676B45D3E1A51385C2FFA93ACFF07BB45BF1058F513D358A853FF7ED83AFC
+// LINT_TAG AE68445A541BDD2504741E9A031DA054FA07913A35965EE021ECD6F65A4ADDF5
 'use strict';
 import $log from 'hlog';
 import GageRRController from '../gageRR.controller';
@@ -62,6 +62,9 @@ class GageRRQueryController extends GageRRController {
     }
 
     performQuery() {
+        if (this.domain.queryObject.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+        } 
         let params = {
             "businessUnit":    this.userData.businessUnit,
             "session":         this.domain.queryObject.session,

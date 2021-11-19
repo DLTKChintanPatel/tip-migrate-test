@@ -1,4 +1,4 @@
-// LINT_TAG 4821B20556190910362FAFA7C445F9E7A62B3443F953FD237B76CD42DCA29A45
+// LINT_TAG A396263D16A1A4A77289334AF3DC4433A228BE65CDBFC9CC90A7834A831C055C
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -38,7 +38,7 @@ class caReportsListingController extends caReportsController {
         // this.supplierPartNumberMRUValues = this.dataService.getMRUList('supplierPartNumberMRU');
         this.customerNumberMRUValues = this.dataService.getMRUList('customerNumberMRU');
         this.contractMRUValues = this.dataService.getMRUList('contractMRU');
-        this.factoryCodeMRUValues = this.dataService.getMRUList('factoryCodevMRU');
+        this.factoryCodeMRUValues = this.dataService.getMRUList('factoryCodeMRU');
         this.assignedToMRUValues = this.dataService.getMRUList('assignedToMRU');
         this.projectMRUValues = this.dataService.getMRUList('projectMRU');
         this.programCodeMRUValues = this.dataService.getMRUList('programCodeMRU');
@@ -142,8 +142,8 @@ class caReportsListingController extends caReportsController {
         if (this.record.caProgramcode) {
             this.dataService.addMRUEntry('programCodeMRU', this.record.caProgramcode);
         }
-        if (this.record.canumber) {
-            this.dataService.addMRUEntry('caNumberMRU', this.record.canumber);
+        if (this.record.caNumber) {
+            this.dataService.addMRUEntry('caNumberMRU', this.record.caNumber);
         }
         if (this.record.caCommodity) {
             this.dataService.addMRUEntry('commodityCodeMRU', this.record.caCommodity);
@@ -158,7 +158,7 @@ class caReportsListingController extends caReportsController {
             this.dataService.addMRUEntry('customerNumberMRU', this.record.customerNumber);
         }
         if (this.record.caFactoryCode) {
-            this.dataService.addMRUEntry('factoryCodevMRU', this.record.caFactoryCode);
+            this.dataService.addMRUEntry('factoryCodeMRU', this.record.caFactoryCode);
         }
         if (this.record.workCenter) {
             this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);

@@ -1,4 +1,4 @@
-// LINT_TAG 2D8EE192EB84F10D6DA3BD8E3BCEAB0723FBCB386F2F02B8B3501F433B71D790
+// LINT_TAG 4A618B5D3377035A103839FE954E7323C55FC7EED00D358E7DC14731AA6F09C9
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller';
@@ -30,6 +30,12 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
 
     query() {
         $log.info( 'query' );
+        if (this.domain.query.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.domain.query.workOrder);
+        }
+        if (this.domain.query.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.query.partNumber);
+        }
         let params = angular.copy(this.domain.query);
         params.businessUnit = this.userData.businessUnit;
         params.sessionDate = params.sessionDate ? this.dateToFrmtDate(params.sessionDate) : null;

@@ -1,4 +1,4 @@
-// LINT_TAG B591AFF62BE439C9F022971C13024971ECB9D4952EBF0F7F96F0FEC3FD8AB739
+// LINT_TAG 45D533523CD705B97C6D07E3B61B7E70EC149D7B4E2D42700A91CE5CBA4DE4AE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -490,6 +490,9 @@ class TcmTransactionInController extends ComponentController {
                         this.reloadForInventoryItemNumber();
                     }, 0);
                 } else if (this.currentRecord.transactionType == 'WorkOrder' && fieldName == 'workOrder') {
+                    if (this.currentRecord.workOrder) {
+                        this.dataService.addMRUEntry('workOrderMRU', this.currentRecord.workOrder);
+                    }
                     this.reloadForWorkOrder();
                 }
             }

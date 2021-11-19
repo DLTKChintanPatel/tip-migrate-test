@@ -1,4 +1,4 @@
-// LINT_TAG 5B81BB81471963DB163E889EF9AA38B93176A6873D5207618167E25F914BD667
+// LINT_TAG 525D99B97D508BA948568548BCF4E26932943635157EDC7DCFE8DC0ACF09AC0
 'use strict';
 import RepairOrderController from '../repairOrder.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -42,6 +42,7 @@ class RepairOrderFormViewController extends RepairOrderController {
                 if (self.record.partNumber && self.record.partNumber != "") {
                     if (self.record.quantity !== null && self.record.quantity !== undefined && self.record.quantity !== "") {
                         if (self.record.quantity > 0) {
+                            self.dataService.addMRUEntry( "partNumberMRU", self.record.partNumber );
                             self.saveData(self.record);
                         } else {
                             self.messageDialogBoxService.show(self.vari[0].QUANTITY_CANNOT_BE_ZERO, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {

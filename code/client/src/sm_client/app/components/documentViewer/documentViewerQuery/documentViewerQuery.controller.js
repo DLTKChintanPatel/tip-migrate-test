@@ -1,4 +1,4 @@
-// LINT_TAG BF10EFA3FDE3F2C8ABC75F5E9630C04F4C15EBA741383031D33B3AAA46B3C1FC
+// LINT_TAG 2B7D56CB8EB7834C649E4EC8FF1D3E97D18846EEBDF9CCE43DEA581946F13D6C
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -100,6 +100,10 @@ class DocumentViewerQueryController extends DocumentViewerController {
 
     queryApply(lang) {
         var self = this;
+        if (this.dataObject.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.dataObject.partNumber);
+        }        
+
         let params = this.setBaseParams();
         this.service.retriveDMDocuments(params).then(dmDocRtn => {
             $log.info( 'DMViewerQueryResult Received: ', dmDocRtn.data );

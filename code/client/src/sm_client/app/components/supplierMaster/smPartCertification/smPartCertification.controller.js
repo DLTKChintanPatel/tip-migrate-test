@@ -1,4 +1,4 @@
-// LINT_TAG F66A159E2F3C98A53041101A757178FD1C1466F6CFDD3E38AC39FC90C6263990
+// LINT_TAG FF30A702203A008AC9DEBF7D6065F75777BA80AB99E312C6DFB841A5722691C9
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -744,6 +744,9 @@ class SmListController extends SupplierMasterController {
 
     findPartNumber () {
         angular.element('#fprtResult').trigger('click');
+        if (this.partNumberToFind) {
+            this.dataService.addMRUEntry('partNumberMRU', this.partNumberToFind);
+        }
         let request = {
             "partNumber":    this.partNumberToFind ? angular.uppercase(this.partNumberToFind) : null,
             "partGroup":     this.partGroupToFind ? angular.uppercase(this.partGroupToFind) : null,

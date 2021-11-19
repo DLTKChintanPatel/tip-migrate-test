@@ -1,4 +1,4 @@
-// LINT_TAG A7D68D10381CA528C1FB9AA1AC0293D6096976CAA8FE8A645FF82E67123054E1
+// LINT_TAG DC1A1D10CE173F51DEE8A89AED2010711560A31C66D509D1782E41A2B2194149
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -158,6 +158,12 @@ class SerialNumAssignmentsController extends ComponentController {
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             if (this.domain.selectedListRow) {
                 this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentsText);
+                if (this.domain.selectedListRow.workOrder && this.domain.selectedListRow.gserialAssignPk == 0) {
+                    this.dataService.addMRUEntry('workOrderMRU', this.domain.selectedListRow.workOrder);
+                }
+                if (this.domain.selectedListRow.partNumber && this.domain.selectedListRow.gserialAssignPk == 0) {
+                    this.dataService.addMRUEntry('partNumberMRU', this.domain.selectedListRow.partNumber);
+                }
                 let params = {
                     "gSerialAssignRecord": angular.copy(this.domain.selectedListRow),
                     "businessUnit":        this.domain.selectedListRow.businessUnit,
@@ -336,6 +342,12 @@ class SerialNumAssignmentsController extends ComponentController {
         }
         let gSerialAssignRecCopy = angular.copy(this.domain.selectedListRow);
         gSerialAssignRecCopy.opdatetime = this.domain.selectedListRow.opdatetime ? this.dateToFrmtDate(this.domain.selectedListRow.opdatetime) : null;
+        if (this.newWo) {
+            this.dataService.addMRUEntry('workOrderMRU', this.newWo);
+        }
+        if (this.newPn) {
+            this.dataService.addMRUEntry('partNumberMRU', this.newPn);
+        }
         let params = {
             "gSerialAssignRec": gSerialAssignRecCopy,
             "newPn":            this.newPn,

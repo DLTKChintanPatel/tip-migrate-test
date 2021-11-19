@@ -1,4 +1,4 @@
-// LINT_TAG 87132670F35210914F9B401B3E83803B264A6C1F8763A1FADD3367A9701D592
+// LINT_TAG 418511F7D89415D78BF12491E2DA36F5A262791DDCE07AC5B7169A27D8ACCF9B
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignmentsController from '../serialNumAssignments.controller';
@@ -84,6 +84,12 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
     }
 
     performQuery() {
+        if (this.domain.queryObject.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.domain.queryObject.workOrder);
+        }
+        if (this.domain.queryObject.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+        }
         let params = {
             "businessUnit":          this.userData.businessUnit,
             "operator":              this.domain.queryObject.operator,

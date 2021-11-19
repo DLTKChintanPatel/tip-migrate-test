@@ -1,4 +1,4 @@
-// LINT_TAG 3FE8F57840A0B9196F534D7A3ECF8FBBE71DA20DC5E20439E09A11AC28F218B2
+// LINT_TAG FB400F9550A1F14CB1BF1340DD22E6EF4C56BC480FE670BE13C023872153FB9F
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -96,6 +96,9 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
     }
 
     performQuery() {
+        if (this.domain.queryObject.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+        }
         let params = {
             "businessUnit":             this.userData.businessUnit,
             "partNumber":               this.domain.queryObject.partNumber,
