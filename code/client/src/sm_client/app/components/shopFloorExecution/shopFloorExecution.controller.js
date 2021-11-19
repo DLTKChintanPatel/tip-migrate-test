@@ -1,4 +1,4 @@
-// LINT_TAG 6F06CEF2A69448142BA5D1B0F50972EB44614FA734F81A31BEE0AE78655672B
+// LINT_TAG C9D0FC73E540266F9F2B27D4C7F119EB0FBAA95A71280571E8F994B29DEE2958
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -565,7 +565,7 @@ class ShopFloorExecutionController extends ComponentController {
                             message += this.getMessageForChangedOperationSteps(data.updatedSteps);
                         }
                         if (!this.isNullOrEmpty(message)) {
-                            this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, null, {
+                            this.showSingleWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK, null, {
                                 "isHtmlMessage": workOrderHoldStepInfoNeedToDisplay }).then(() => {
                                 this.refreshCurrentData(true);
                             });
@@ -584,7 +584,7 @@ class ShopFloorExecutionController extends ComponentController {
 
                             let warningPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
                             if (!this.isCurrentSelectedWorkOrderInProcessOfChangeEvent()) {
-                                warningPromise = this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                warningPromise = this.showSingleWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                             warningPromise.then(() => {
                                 this.refreshCurrentData(true);
@@ -599,6 +599,18 @@ class ShopFloorExecutionController extends ComponentController {
                 this.processWOAfterNotification(data);
             }
         }
+    }
+
+    showSingleWarningMessage(key, modalMode, modalHeader, additionalConfigs) {
+        if (this.domain.singleModalDialogInstance) {
+            this.domain.singleModalDialogInstance.dismiss();
+        }
+        const additionalConfigsForSingleWarning = {
+            "onModalReady": (instance) => {
+                this.domain.singleModalDialogInstance = instance;
+            }
+        };
+        return this.domain.messageDialogBoxService.show(key, modalMode, modalHeader, lodash.merge(additionalConfigsForSingleWarning, additionalConfigs));
     }
 
     isNotificationOlderThanWorkOrder(notificationData, workOrderObj) {
@@ -1654,7 +1666,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.refreshSfeOperationQuickGrid();
             } else {
                 let { message, workOrderHoldStepInfoNeedToDisplay } = this.generateChangeEventRelatedMessage(workOrderData.workOrder, workOrderData.holdStepOrder, workOrderData.holdStepOrderSub, false, "APPROVED");
-                this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, null, {
+                this.showSingleWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK, null, {
                     "isHtmlMessage": workOrderHoldStepInfoNeedToDisplay
                 }).then(() => {
                     if (!workOrderHoldStepInfoNeedToDisplay) {
