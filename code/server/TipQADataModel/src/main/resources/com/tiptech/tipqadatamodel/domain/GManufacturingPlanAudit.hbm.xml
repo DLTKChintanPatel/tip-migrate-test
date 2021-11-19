@@ -81,6 +81,21 @@
                 <comment>A numerical value used to reference the associated CM record.</comment>
             </column>
         </property>
+        <property name="shopFloorHeaderMtsn" type="java.lang.Long">
+            <column precision="10" scale="0" name="SHOP_FLOOR_HEADER_MTSN">
+                <comment>A numerical value used to reference the Shop Floor Header memo field.</comment>
+            </column>
+        </property>
+        <property name="shopFloorHeaderAttachGrp" type="long">
+            <column precision="10" scale="0" name="SHOP_FLOOR_HEADER_ATTACH_GRP" not-null="true" default="0">
+                <comment>A numerical value used to reference the Shop Floor Header attachments.</comment>
+            </column>
+        </property>
+        <property name="shopFloorHeaderEnable" type="string">
+            <column length="1" name="SHOP_FLOOR_HEADER_ENABLE">
+                <comment>Value used to determine whether or not the Shop Floor Header text will be shown in SFE.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
