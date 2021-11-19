@@ -1,4 +1,4 @@
-// LINT_TAG B6207EF6112B1A6FA94C19B25729075CC876116E5D02D1F4BADC3F3FC84C927
+// LINT_TAG 9903D1EBDE21218A50E9E30EE6AA6DDD9B679BDD563642950B8CB490B43E769B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -118,6 +118,7 @@ import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetCustomElementsFromBothOpAndSpecInstResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
@@ -1616,14 +1617,34 @@ public class ShopFloorService {
         SfeInstructinoDataForGroupManagementResponseDTO response = new SfeInstructinoDataForGroupManagementResponseDTO();
         List<SFEInstructionDataResponseDTO> responseDTOS = new ArrayList<>();
         List<SFEInstructionDataRequestDTO> requestDTOS = req.getRequestDTOs();
+
+        if(requestDTOS != null && requestDTOS.size() > 0) {
+
+            gatherAllInstructinDataForGroupManagement(responseDTOS, requestDTOS);
+
+            CustomElementGetResponseDTO customElementsAssociatedToTheGroupOp = gatherCustomElementsFromOperation(requestDTOS.get(0).getgOperationPk(),
+                    requestDTOS.get(0).getOpcodeRevision(), "SN", "shopData", requestDTOS.get(0).getBusinessUnit());
+
+            response.setCustomElementsAssociatedToTheGroupOp(customElementsAssociatedToTheGroupOp);
+        }
+
+
+        response.setResponseDTOList(responseDTOS);
+        return response;
+    }
+
+    public CustomElementGetResponseDTO gatherCustomElementsFromOperation(long operationPk, long opCodeRevision, String moduleName, String screenName, String businessUnit) throws SQLException {
+        CustomElementGetRequestDTO customElementReq = new CustomElementGetRequestDTO(operationPk, opCodeRevision, businessUnit, moduleName, screenName);
+        return customDataCaptureService.getElementsByCustomRecord(customElementReq);
+    }
+
+    public void gatherAllInstructinDataForGroupManagement(List<SFEInstructionDataResponseDTO> instructionData, List<SFEInstructionDataRequestDTO> requestDTOS) throws SQLException {
         if(requestDTOS != null && requestDTOS.size() > 0) {
             for(SFEInstructionDataRequestDTO requestDTO : requestDTOS) {
                 SFEInstructionDataResponseDTO responseDTO = getInstructionData(requestDTO);
-                responseDTOS.add(responseDTO);
+                instructionData.add(responseDTO);
             }
         }
-        response.setResponseDTOList(responseDTOS);
-        return response;
     }
 
     public List<SnSpecInstructions> getWorkInstructionUptoChangeEvent(String workOrder,
@@ -6170,6 +6191,7 @@ public class ShopFloorService {
                                 batchDto.setAllowProWOpennc(operationData.getAllowProWOpennc());
                                 batchDto.setMinToolsRequired(operationData.getMinToolsRequired());
                                 batchDto.setReqToolUsage(operationData.getReqToolUsage());
+                                batchDto.setReworkStep(operationStep.getReworkStep());
                             }
                             List<String> businessUnitList = new ArrayList<>();
                             businessUnitList.add(record.getBusinessUnit());
@@ -7114,6 +7136,37 @@ public class ShopFloorService {
         } else {
             return null;
         }
+    }
+
+    public GetCustomElementsFromBothOpAndSpecInstResponseDTO getCustomElementsFromBothOpAndSpecInst(SFEInstructionDataRequestDTO request) throws SQLException {
+        GetCustomElementsFromBothOpAndSpecInstResponseDTO response = new GetCustomElementsFromBothOpAndSpecInstResponseDTO();
+        List<CustomElementDTO> customElementsFromBothOpAndSpecInst = new ArrayList<>();
+        customElementsFromBothOpAndSpecInst.addAll(getCustomElementsFromOperation(request));
+        customElementsFromBothOpAndSpecInst.addAll(getCustomElementsFromSpecInst(request));
+        response.setCustomElementsFromOpAndSpecInst(customElementsFromBothOpAndSpecInst);
+        return response;
+    }
+
+    public List<CustomElementDTO> getCustomElementsFromOperation(SFEInstructionDataRequestDTO request) throws SQLException {
+        CustomElementGetRequestDTO customElemReq = new CustomElementGetRequestDTO(request.getgOperationPk(), request.getOpcodeRevision(),
+                request.getBusinessUnit() , "SN","shopData");
+        CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElemReq);
+        if(customElementResponse != null && customElementResponse.getElements() != null) {
+            return customElementResponse.getElements();
+        } else {
+            return new ArrayList<CustomElementDTO>(){};
+        }
+    }
+
+    public List<CustomElementDTO> getCustomElementsFromSpecInst(SFEInstructionDataRequestDTO request) throws SQLException {
+        SFEInstructionDataResponseDTO instructionResponse = getInstructionData(request);
+        List<CustomElementDTO> customElementsFromSpecInst = new ArrayList<>();
+        if(instructionResponse != null && instructionResponse.getInstructionData() != null) {
+            for(SFEInstructionDTO instructionDTO : instructionResponse.getInstructionData()) {
+                customElementsFromSpecInst.addAll(instructionDTO.getCustomElementsData());
+            }
+        }
+        return customElementsFromSpecInst;
     }
 }
 
