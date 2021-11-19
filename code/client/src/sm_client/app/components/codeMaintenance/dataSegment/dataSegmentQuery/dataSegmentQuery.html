@@ -3,7 +3,7 @@
         <div class="col-md-6 col-sm-6">
             <div class="equal-margin">
                 <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
-                <select ng-model="vm.segmentType" class="form-control" ng-options="option.name for option in vm.segmentTypeList track by option.id" ng-disabled="vm.element.isReadOnly" ng-change="vm.operationMethodSet()" ng-focus="vm.helpModalListener(vm.vari[0].SEGMENT_TYPE, 'Segment_Type')" ></select>
+                <select ng-model="vm.segmentType" class="form-control" ng-options="option.name for option in vm.filterSegmentTypeList() track by option.id" ng-disabled="vm.element.isReadOnly" ng-change="vm.operationMethodSet()" ng-focus="vm.helpModalListener(vm.vari[0].SEGMENT_TYPE, 'Segment_Type')" ></select>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEGMENT_NAME}}">{{vm.vari[0].SEGMENT_NAME}}</label>
@@ -104,19 +104,19 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATA_CAPTURE_LEVEL}}">{{vm.vari[0].DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" ng-model="vm.dataCaptureLevel" value="O" ng-focus="vm.helpModalListener(OPERATION, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:9')" />
+                        <input type="radio" ng-model="vm.dataCaptureLevel" ng-click="vm.selectDataCaptureLevel()" value="O" ng-focus="vm.helpModalListener(OPERATION, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:9')" />
                         <label>{{vm.vari[0].OPERATION}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" ng-model="vm.dataCaptureLevel" value="P" ng-focus="vm.helpModalListener(PIECE, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:10')" />
+                        <input type="radio" ng-model="vm.dataCaptureLevel" ng-click="vm.selectDataCaptureLevel()" value="P" ng-focus="vm.helpModalListener(PIECE, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:10')" />
                         <label>{{vm.vari[0].PIECE}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" ng-model="vm.dataCaptureLevel" value="" ng-focus="vm.helpModalListener(IGNORE, 'Data_Capture_Level',  '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:11')" />
+                        <input type="radio" ng-model="vm.dataCaptureLevel" ng-click="vm.selectDataCaptureLevel()" value="" ng-focus="vm.helpModalListener(IGNORE, 'Data_Capture_Level',  '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:11')" />
                         <label>{{vm.vari[0].IGNORE}}</label>
                     </div>
                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG B8EC02A5CE1173C617B6ED1B839134F828752EB5936629BABEBC2E4009DD795F
+// LINT_TAG EE9155A65C6FC2D2FA702462A3699DE653EB8A20AF36754C85D999D41DD77813
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -682,6 +682,9 @@ class ConditionFormatController extends ComponentController {
                 let op = { "valType": "" };
                 if (item.operationValue) {
                     op = self.getOpById(item.operationValue);
+                }
+                if (!op) {
+                    op = { "valType": "" };
                 }
                 $log.info("prepareUIFields op: " + op);
 

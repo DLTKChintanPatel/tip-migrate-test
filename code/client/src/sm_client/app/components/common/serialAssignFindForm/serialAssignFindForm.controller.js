@@ -1,4 +1,4 @@
-// LINT_TAG 12C534F10C6B4CECA770D0A12E3A625B2C4307F7D93E75090894DD1ECF9F5E95
+// LINT_TAG 1DEC5EB9B9FB932E6DC237BE281C97DB49245281E632B1980BE674A114627139
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -47,6 +47,14 @@ class SerialAssignFindFormController {
         angular.element( '#serialAssignListTab' ).trigger( 'click' );
 
         this.serialAssignListGridData = [];
+
+        if ( this.findForm.workOrder ) {
+            this.dataService.addMRUEntry( "workOrderMRU", this.findForm.workOrder );
+        }
+        if ( this.findForm.partNumber ) {
+            this.dataService.addMRUEntry( "partNumberMRU", this.findForm.partNumber );
+        }
+
         let params = {
             "internalSn":           this.findForm.serialNumber,
             "partNumber":           this.findForm.partNumber,
@@ -57,7 +65,6 @@ class SerialAssignFindFormController {
             "customerSerialNumber": this.findForm.customerSn,
             "assetNumber":          this.findForm.assetNumber,
             "businessUnit":         this.userData.businessUnit
-
         };
 
         this.dataService.findSerialAssignList( params ).then( data =>{

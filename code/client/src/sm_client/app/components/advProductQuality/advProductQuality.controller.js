@@ -1,4 +1,4 @@
-// LINT_TAG AFB0F096F0BAF53D377A8B3636C199017296C7B2CEFBDBDF8EDEA7BDA61778C6
+// LINT_TAG 3608E1DC396E8D35BF8B9C4414CAFCD0C90F102EA28CDBB8DE142891BC29A3E8
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,6 +23,7 @@ class AdvProductQualityController extends ComponentController {
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.advProductQualityService = advProductQualityService;
+        this.notificationService = notificationService;
         this.userData = this.dataService.getUser().getUserData();
         this.timeout = $timeout;
         this.BROADCAST_MESSAGES = {

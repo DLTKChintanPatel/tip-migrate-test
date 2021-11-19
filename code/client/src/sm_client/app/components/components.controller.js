@@ -134,6 +134,9 @@ class ComponentController {
 
         this.beforeunloadHandler = () => {
             $log.info("CAPTURED beforeUnload event.");
+            if (this.dataService.deleteOnUnload) {
+                this.dataService.deleteFilesFromDirectory();
+            }
             this.cleanup("tip:download");
             // if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
             //     this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
@@ -1822,11 +1825,11 @@ class ComponentController {
                     "redo",
                     "separator",
                     {
-                        "formatName":   "size",
-                        "formatValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ] },
+                        "name":           "size",
+                        "acceptedValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ] },
                     {
-                        "formatName":   "font",
-                        "formatValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
+                        "name":           "font",
+                        "acceptedValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
                     },
                     "separator",
                     "bold",
@@ -1840,8 +1843,8 @@ class ComponentController {
                     "alignJustify",
                     "separator",
                     {
-                        "formatName":   "header",
-                        "formatValues": [ 1, 2, 3, 4, 5, false ]
+                        "name":           "header",
+                        "acceptedValues": [ 1, 2, 3, 4, 5, false ]
                     },
                     "separator",
                     "orderedList",
@@ -2771,7 +2774,7 @@ class ComponentController {
     }
 
     isSupportedItem(item) {
-        return !NOT_SUPPORTED_FORMATS_FOR_JASPER.has(item) && item.formatName != "header";
+        return !NOT_SUPPORTED_FORMATS_FOR_JASPER.has(item) && item.name != "header";
     }
 
     removeConsecutiveDuplicateItems(supportedItems) {
@@ -2961,11 +2964,11 @@ export function getDefaultHtmlEditorConfig() {
                 "redo",
                 "separator",
                 {
-                    "formatName":   "size",
-                    "formatValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ] },
+                    "name":           "size",
+                    "acceptedValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ] },
                 {
-                    "formatName":   "font",
-                    "formatValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
+                    "name":           "font",
+                    "acceptedValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
                 },
                 "separator",
                 "bold",
@@ -2979,8 +2982,8 @@ export function getDefaultHtmlEditorConfig() {
                 "alignJustify",
                 "separator",
                 {
-                    "formatName":   "header",
-                    "formatValues": [ 1, 2, 3, 4, 5, false ]
+                    "name":           "header",
+                    "acceptedValues": [ 1, 2, 3, 4, 5, false ]
                 },
                 "separator",
                 "orderedList",

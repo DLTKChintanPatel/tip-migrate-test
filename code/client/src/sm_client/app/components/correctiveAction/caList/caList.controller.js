@@ -1,4 +1,4 @@
-// LINT_TAG B11BD0F4ADF15AF9B2E7FA467D37E41068B87D8C5903DBD3A58153DDD5A7C3E2
+// LINT_TAG 5F8C0FEF442B4F39C44DC3BDF02F47B3E26D96023383A06D58D8F3781436FFCC
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -786,7 +786,7 @@ class CaListController extends CorrectiveActionController {
                             } else {
                                 return false;
                             }
-                        case "ISBLANK1":
+                        case "NOTINLIST7":
                             if (obj) {
                                 return false;
                             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 226693FCED76AC77401C82BFC1BA1CA4EC93EC7876E21457FBA7B40222978EBC
+// LINT_TAG B9C524D3068276144FC8529B2585F5EC70034CE18719F617C5044889DC99BF03
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -143,6 +143,12 @@ class workOrderTravellerController extends ComponentController {
     }
 
     prepParamsForReport () {
+        if (this.record.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+        }
+        if (this.record.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+        }
         let params = {};
         params.workOrder = this.record.workOrder ? this.record.workOrder : "";
         params.businessUnit = this.userData.businessUnit;

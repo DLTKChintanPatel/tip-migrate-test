@@ -1,4 +1,4 @@
-// LINT_TAG 45E2C860F86C612D1A7067ECABD36ABD8273CB4B954B7E16F0098C78C7CB7D7B
+// LINT_TAG AF630D89CADD03FCDB301780E3AE9A11ACB5B5493B2D547C65D353FC29722E08
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -70,6 +70,14 @@ class NonconformanceFindFormController {
         }
 
         this.nonconformanceListGridData = [];
+
+        if ( this.findForm.workOrder ) {
+            this.dataService.addMRUEntry( "workOrderMRU", this.findForm.workOrder );
+        }
+        if ( this.findForm.partNumber ) {
+            this.dataService.addMRUEntry( "partNumberMRU", this.findForm.partNumber );
+        }
+        
         let params = {
             "ncNumber":            this.findForm.ncNumber,
             "partNumber":          this.findForm.partNumber,

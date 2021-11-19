@@ -1,4 +1,4 @@
-// LINT_TAG E66FA31A3B0FEE6B9ACFE9AB27A4A3E8F3D2D4F6CDEBA06FD3514C33E421D7B6
+// LINT_TAG F334FAE03A360C4071C99716BCA35E49B25ED0E6C66C2429F6A7D4F0DEF1C14
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -96,6 +96,9 @@ class CaReportsToAmRelationController extends caReportsController {
     // }
 
     prepParamsForReport() {
+        if (this.record.caPartNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.record.caPartNumber);
+        }
         let params = {};
         params.businessUnit = this.userData.businessUnit;
         params.caNumber = this.record.caNumber ? this.record.caNumber : "";

@@ -1,4 +1,4 @@
-// LINT_TAG 377C0B8F8034C3FF59413168D429A01499F60941043257A99BEA1EC1B6EBD707
+// LINT_TAG 1C788662D75D5876793DB8FA3DB7DE5FDD8342CE9423AF0AB5DE8DC7E84582AC
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
@@ -56,6 +56,10 @@ class FailureModeController extends MaintenanceController {
     }
 
     saveData(record) {
+        if (this.domain.newRecord && record.failureMode) {
+            this.dataService.addMRUEntry('failureModeMRU', record.failureMode);
+        }
+
         let params = {
             "isNew":        this.domain.newRecord,
             "failureMode":  record,

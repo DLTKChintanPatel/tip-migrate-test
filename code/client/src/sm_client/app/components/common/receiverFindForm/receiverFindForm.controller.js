@@ -1,4 +1,4 @@
-// LINT_TAG FFC5966EE4B64E63F40665D4ED8DDB9C2D74A1B53DDF0F9A9B8CE4259EE5972A
+// LINT_TAG A44C2F5DC8DFE9F72662B00397E4C1EE51E0F9B0CCD3F381470882DC4C099039
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -48,6 +48,10 @@ class ReceiverFindFormController {
 
     findReceiver () {
         angular.element( '#receiverListTab' ).trigger( 'click' );
+
+        if (this.findForm.partNumber) {
+            this.dataService.addMRUEntry("partNumberMRU", this.findForm.partNumber);
+        }
 
         this.receiverListGridData = [];
         let params = {

@@ -1,4 +1,4 @@
-// LINT_TAG F428C1DAB05649317ED89411C92EDA96B75597CE96179ED9F592D3401C7FA066
+// LINT_TAG BF00C13AB72320100F4BCA8760BD0DC89F8D05D13F61395BC317FF90C0616FC6
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -110,6 +110,12 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
     }
 
     performQuery(fromOperationScreen) {
+        if (this.specificInstructionQuery.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.specificInstructionQuery.workOrder);
+        }
+        if (this.specificInstructionQuery.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.specificInstructionQuery.partNumber);
+        }
         let params = {
             "operationCode": this.specificInstructionQuery.operationCode,
             "stepOrder":     this.specificInstructionQuery.stepOrder,

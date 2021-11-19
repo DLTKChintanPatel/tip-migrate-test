@@ -1,4 +1,4 @@
-// LINT_TAG 18BD269BC3C78D534957224A72048AC226E3712B0DCE17E7F47C5243C53CA6A1
+// LINT_TAG B7335291C35DD2ECE7906B9F703D672CA88ABB6C2BC71C540C230768B81F198C
 'use strict';
 import $log from 'hlog';
 import RepairOrderController from '../repairOrder.controller';
@@ -45,6 +45,9 @@ class RepairOrderQueryController extends RepairOrderController {
 
     queryData() {
         $log.info( 'queryData' );
+        if ( this.domain.queryData.partNumber ) {
+            this.dataService.addMRUEntry( "partNumberMRU", this.domain.queryData.partNumber );
+        }
         let params = {
             "repairOrder": {
                 "repairNumber":         this.domain.queryData.repairNumber,

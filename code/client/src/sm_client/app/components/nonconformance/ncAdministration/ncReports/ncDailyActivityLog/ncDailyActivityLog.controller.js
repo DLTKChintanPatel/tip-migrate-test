@@ -1,4 +1,4 @@
-// LINT_TAG AAE6555C2F7B5A24C90D71DD4D5631DBECC7B88DE619C6850D94021A4F6E9348
+// LINT_TAG 97A3E3551900D76DCC8903C87FE0A76581952DC1823E3D13E74509779A0B57CC
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -103,6 +103,9 @@ class ncDailyActivityLogController extends ncReportsController {
     // }
 
     prepParamsForReport () {
+        if (this.record.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+        }
         let params = {};
         //params.casn = this.casn;
         params.businessUnit = this.userData.businessUnit;

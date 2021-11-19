@@ -1,4 +1,4 @@
-// LINT_TAG D9988D60BB8128B17EDBB036CA36AE1924D550AEA0734C7AB2E772C44F5037CD
+// LINT_TAG 990E81D8CB7EA9210B868D78D49CC03CA453E0704B7843BFC2D6EB212E1A3775
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -85,6 +85,10 @@ class ncWorkOrderSpecificRouterController extends ncReportsController {
     // }
 
     prepParamsForReport() {
+        if (this.record.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+        }
+        
         let params = {};
         params.businessUnit = this.userData.businessUnit;
         params.workOrder = this.record.workOrder ? this.record.workOrder : "";

@@ -1,4 +1,4 @@
-// LINT_TAG D0856FAC745684FF949C008A7B65C681887D0D844B813AEDD84458003170C52E
+// LINT_TAG 66F758507D0B8A51D4E7C0774EA7C8C330CFD368BF5785C843981CF987B72373
 'use strict';
 import $log from 'hlog';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
@@ -497,6 +497,9 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
         }
 
         if (!error) {
+            if (this.domain.selectedIpMasterRec.ipMasterPk == 0 && this.domain.selectedIpMasterRec.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.domain.selectedIpMasterRec.partNumber);
+            }
             let editedSamplingLevelList = this.ipMasterRelationSamplingList.filter(item => (item.isEdited == "T" || item.ipMasterPk == 0) );
             let params = {
                 "ipMaster":             this.domain.selectedIpMasterRec,

@@ -1,4 +1,4 @@
-// LINT_TAG 53A6D4C5DBCDBE1BF4DEDE444D8A571CCB9D00737A9B06520E3216A9D5D6A61F
+// LINT_TAG 5A0CD17ED5387B782C246AE80A6962ED1A7F14504E7EB1A5DD5E2078980FBC34
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -48,6 +48,15 @@ class TraceableBOMQueryController extends TraceableBOMController {
     }
 
     performQuery() {
+        if (this.domain.query.ulWorkOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.domain.query.ulWorkOrder);
+        }
+        if (this.domain.query.ulPartNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.query.ulPartNumber);
+        }
+        if (this.domain.query.llPartNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.query.llPartNumber);
+        }
         let params = {
             ...this.domain.query,
             "businessUnit":         this.userData.businessUnit,

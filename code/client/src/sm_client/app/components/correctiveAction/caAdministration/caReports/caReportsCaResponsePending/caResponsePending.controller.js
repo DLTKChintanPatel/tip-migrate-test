@@ -1,4 +1,4 @@
-// LINT_TAG AA584D63522BE3D5E55169B41B0587DFFF38DCB37613836995B52A48BB84CCC3
+// LINT_TAG 7FF382D1E65A314E4C35A4DCCDADEEB07082669F1C15C40C88A227F67F624513
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -38,7 +38,7 @@ class caResponsePendingController extends caReportsController {
         this.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
         this.customerNumberMRUValues = this.dataService.getMRUList('customerNumberMRU');
         this.contractMRUValues = this.dataService.getMRUList('contractMRU');
-        this.factoryCodeMRUValues = this.dataService.getMRUList('factoryCodevMRU');
+        this.factoryCodeMRUValues = this.dataService.getMRUList('factoryCodeMRU');
         this.assignedToMRUValues = this.dataService.getMRUList('assignedToMRU');
         this.projectMRUValues = this.dataService.getMRUList('projectMRU');
         this.programCodeMRUValues = this.dataService.getMRUList('programCodeMRU');
@@ -64,6 +64,7 @@ class caResponsePendingController extends caReportsController {
         this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo, '#dateFrom')) {
             this.domain.downloadReportScope = this;
+            this.updateMRUs();
             angular.element('#downloadCommentsModel').modal('show');
         }
     }
@@ -147,8 +148,8 @@ class caResponsePendingController extends caReportsController {
         if (this.record.caProgramcode) {
             this.dataService.addMRUEntry('programCodeMRU', this.record.caProgramcode);
         }
-        if (this.record.canumber) {
-            this.dataService.addMRUEntry('caNumberMRU', this.record.canumber);
+        if (this.record.caNumber) {
+            this.dataService.addMRUEntry('caNumberMRU', this.record.caNumber);
         }
         if (this.record.caCommodity) {
             this.dataService.addMRUEntry('commodityCodeMRU', this.record.caCommodity);
@@ -163,7 +164,7 @@ class caResponsePendingController extends caReportsController {
             this.dataService.addMRUEntry('customerNumberMRU', this.record.customerNumber);
         }
         if (this.record.caFactoryCode) {
-            this.dataService.addMRUEntry('factoryCodevMRU', this.record.caFactoryCode);
+            this.dataService.addMRUEntry('factoryCodeMRU', this.record.caFactoryCode);
         }
         if (this.record.workCenter) {
             this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);

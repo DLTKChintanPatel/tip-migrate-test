@@ -1,4 +1,4 @@
-// LINT_TAG F29E919E63AE80D20F5C2C94087C3BA23FF0D8E6317D3306ACEF8F079A4C9443
+// LINT_TAG 36627891D445971AD3CD5A77C87F7AD99D2AEDF978F6822B91DDBB8EA3EC49BA
 'use strict';
 import $log from 'hlog';
 
@@ -93,6 +93,49 @@ class chApprovalsService {
                 "sortOrder": 'asc',
                 "visible":   false
             }
+        ];
+        return columns;
+    }
+
+    getLoginIdGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang.APPROVAL_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_MODIFIED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.WHO_MODIFIED
+            }
+
         ];
         return columns;
     }

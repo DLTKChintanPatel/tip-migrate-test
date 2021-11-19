@@ -1,4 +1,4 @@
-// LINT_TAG 4C1DC783EFB00939D6B8387A1941DD06C918D39229078EAB20CF33E7D0984143
+// LINT_TAG 188D6537A22C552545A283E687B931CF5664A71797B3C87E14D680D45F9395E4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -59,6 +59,9 @@ class DetectionControlFindFormController {
 
     findDetectionControls () {
         this.detectionControlListGridData = [];
+        if ( this.findForm.detectionControl ) {
+            this.dataService.addMRUEntry( "detectionControlMRU", this.findForm.detectionControl );
+        }
         let params = {
             "detectionControl": this.findForm.detectionControl,
             "rStatus":          'A',

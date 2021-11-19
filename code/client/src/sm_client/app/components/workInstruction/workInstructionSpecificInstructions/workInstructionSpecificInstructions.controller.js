@@ -1,4 +1,4 @@
-// LINT_TAG 8C06710313C9C9204325DE8ADBEB9C89161253FAE171BB52193A71044AE135C4
+// LINT_TAG 3233390394BDB94D872727B1802764B7B49FA3DFDC09764BE6DF39DEFFF32E6A
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -345,6 +345,13 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     saveSpecificInstruction() {
         saveAttachmentBars(this.domain.specificInstructionAttachmentBarSettings).then(() => {
             this.domain.workInstructions.specificInstructionsHeader.whoModified = this.userData.loginId;
+
+            if (this.domain.workInstructions.specificInstructionsHeader.workOrder) {
+                this.dataService.addMRUEntry('workOrderMRU', this.domain.workInstructions.specificInstructionsHeader.workOrder);
+            }
+            if (this.domain.workInstructions.specificInstructionsHeader.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.domain.workInstructions.specificInstructionsHeader.partNumber);
+            }
 
             let params = {
                 "isSpecificInstructionDetailUpdated":  true,

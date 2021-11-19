@@ -1,4 +1,4 @@
-// LINT_TAG 2CE6EEC069798239FB30EADA7A70EACB4DC31942EE686E3A2A4E72324CB3052
+// LINT_TAG 3F80860116E6653205A6EED182FD571FD58B46C5A43F50451E6AD8C0062A6068
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -62,6 +62,13 @@ class ChVoidComplaintQueryController extends ChVoidComplaintController {
 
         chDateAwareTo = chDateAwareTo ? moment(new Date(chDateAwareTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
         dateOfIncidentTo = dateOfIncidentTo ? moment(new Date(dateOfIncidentTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
+
+        if (this.domain.queryData.partNumber) {
+            this.dataService.addMRUEntry("partNumberMRU", this.domain.queryData.partNumber);
+        }
+        if (this.domain.queryData.customerNumber) {
+            this.dataService.addMRUEntry("customerMRU", this.domain.queryData.customerNumber);
+        }
 
         let params = {
             "chnumber":           this.domain.queryData.chnumber,

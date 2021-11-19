@@ -51,16 +51,6 @@
     <div class="row">
         <div class="col-md-6 col-md-12">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_CONTACT}}">{{vm.vari[0].PRIMARY_CONTACT}}</label>
-
-            <!-- <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.primaryGtLocationContact"
-                capitalize="true">
-                <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
-                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-
-            <datalist id="partNumberMRUList">
-                <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
-            </datalist> -->
-
             <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.primaryGtLocationContact"
                 ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].PRIMARY_CONTACT, 'Stock_Room_Contact', '2e2695a073b6c4e3a1080f0f7fbfc714a5151f6e5410f36aae7139bcef8cdcf2:5')" >
@@ -68,7 +58,6 @@
                 class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
             </span>
-
         </div>
     </div>
     <div class="row">

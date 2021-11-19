@@ -155,7 +155,9 @@ class riLabelController extends ReceivingInspectionController {
             }
         }
         let dataGrid = getGridInstance(this.riPrintSerialLabelGridContainer);
-        dataGrid.deselectAll();
+        if(dataGrid) {
+            dataGrid.deselectAll();
+        }
     }
 
     printLabel (qty) {
@@ -172,14 +174,15 @@ class riLabelController extends ReceivingInspectionController {
             "partRevision":    this.domain.modifiedRiIdentRec.riRecord.partRevision,
             "partDesc":        this.domain.riIdentRec.partDesc,
             "supplier":        this.domain.modifiedRiIdentRec.riRecord.supplier,
-            "shelfLifeExpire": this.frmtDateToDate(this.domain.modifiedRiIdentRec.riRecord.shelfLifeExpire),
+            "shelfLifeExpire":  ((this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length >=1) ?
+                                this.dateToFrmtDate(this.domain.modifiedRiIdentRec.transactList[0].shelfLifeExpire):null),
             "lotQty":          this.domain.modifiedRiIdentRec.riRecord.lotQty,
             "acceptedQty":     this.domain.modifiedRiIdentRec.riRecord.qtyAccepted,
             "qty":             qty,
             "inspectedBy":     this.domain.modifiedRiIdentRec.riRecord.inspBy,
             "siteCode":        this.domain.modifiedRiIdentRec.riRecord.siteCode,
-            "dateRec":         this.frmtDateToDate(this.domain.modifiedRiIdentRec.riRecord.dateRec),
-            "dateCompleted":   this.frmtDateToDate(this.domain.modifiedRiIdentRec.riRecord.dateCompleted),
+            "dateRec":         this.dateToFrmtDate(this.domain.modifiedRiIdentRec.riRecord.dateRec),
+            "dateCompleted":   this.dateToFrmtDateDetailed(this.domain.modifiedRiIdentRec.riRecord.dateCompleted),
             "uom":             this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
             "job":             this.domain.modifiedRiIdentRec.riRecord.wdsProject,
             "iitype":          this.domain.modifiedRiIdentRec.riRecord.iitype,
@@ -227,7 +230,8 @@ class riLabelController extends ReceivingInspectionController {
             "partDesc":        this.domain.riIdentRec.partDesc,
             "partRevision":    this.domain.modifiedRiIdentRec.riRecord.partRevision,
             "supplier":        this.domain.modifiedRiIdentRec.riRecord.supplier,
-            "shelfLifeExpire": this.frmtDateToDate(this.domain.modifiedRiIdentRec.riRecord.shelfLifeExpire),
+            "shelfLifeExpire":  ((this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length >=1) ?
+                                    this.dateToFrmtDate(this.domain.modifiedRiIdentRec.transactList[0].shelfLifeExpire):null),
             "lotQty":          this.domain.modifiedRiIdentRec.riRecord.lotQty,
             "acceptedQty":     this.domain.modifiedRiIdentRec.riRecord.qtyAccepted,
             "inspectedBy":     this.domain.modifiedRiIdentRec.riRecord.inspBy,
@@ -235,7 +239,7 @@ class riLabelController extends ReceivingInspectionController {
             "siteCode":        this.domain.modifiedRiIdentRec.riRecord.siteCode,
             "wdsProject":      this.domain.modifiedRiIdentRec.riRecord.wdsProject,
             "projectDesc":     this.domain.riIdentRec.projectDesc,
-            "dateCompleted":   this.frmtDateToDate(this.domain.modifiedRiIdentRec.riRecord.dateCompleted),
+            "dateCompleted":   this.dateToFrmtDateDetailed(this.domain.modifiedRiIdentRec.riRecord.dateCompleted),
             "uom":             this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
             "serialList":      this.domain.RITraceableResultData.map( entry => {
                 return {

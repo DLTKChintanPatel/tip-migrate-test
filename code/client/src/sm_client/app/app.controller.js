@@ -1,4 +1,4 @@
-// LINT_TAG F04B1D211D144F8A5ADC9D29F2DE100F05AFAFE1905D0CB2EE8059C91AC0E714
+// LINT_TAG 183CD36A438AA09A0C57E757A874F7C7418C6A25D330BEA52775F63CBDC69784
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1170,12 +1170,11 @@ class AppController extends ComponentController {
         };
 
         this.actuallyLogout = (deleteFiles) => {
+            dataService.deleteOnUnload = deleteFiles;
             if (deleteFiles) {
                 dataService.deleteFilesFromDirectory().then(() => {
-                    dataService.deleteCheckedInFiles().then(() => {
-                        this.$scope.$parent.$broadcast("tip:logout", "logout");
-                        console.log("app.controller logout invoked");
-                    });
+                    this.$scope.$parent.$broadcast("tip:logout", "logout");
+                    console.log("app.controller logout invoked");
                 });
             } else {
                 this.$scope.$parent.$broadcast("tip:logout", "logout");
@@ -1542,8 +1541,12 @@ class AppController extends ComponentController {
                         this.buHomeScreenComment = data.data.text;
                     }
                 });
+            angular.element('#businessUnitInfo').modal('show');
+            $('#businessUnitInfo .modal-content').resizable({
+                "handles": 'e, w, n, s'
+            });
+            $('#businessUnitInfo .modal-dialog').draggable();
         }
-        angular.element('#businessUnitInfo').modal('show');
     }
 
     updateSelectedFavoriteMenu() {
@@ -4632,7 +4635,7 @@ class AppController extends ComponentController {
                 "name": lang.CONSUMABLE_INVENTORY,
                 "li":   [
                     {
-                        "isVisible":    this.userCanViewPageForGt('GTfrmConsumableItem1150'),
+                        "isVisible":    this.userCanViewPageForGt('GTfrmConsumableItem1150') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                         "name":         lang.CONSUMABLE_ITEM,
                         "url":          "app.consumableitem.consumableitemquery",
                         "parentName":   "app.consumableitem",
@@ -4641,7 +4644,7 @@ class AppController extends ComponentController {
                         "moduleAccess": 'GTfrmConsumableItem1150'
                     },
                     {
-                        "isVisible":    this.userCanViewPageForGt('GTfrmConsumableInventory1150'),
+                        "isVisible":    this.userCanViewPageForGt('GTfrmConsumableInventory1150') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                         "name":         lang.CONSUMABLE_INVENTORY,
                         "url":          "app.consumableinventory.consumableinventoryquery",
                         "parentName":   "app.consumableinventory",
@@ -4650,7 +4653,7 @@ class AppController extends ComponentController {
                         "moduleAccess": 'GTfrmConsumableInventory1150'
                     },
                     {
-                        "isVisible":    this.userCanViewPageForGt('GTfrmViewConsumableTransactions1150'),
+                        "isVisible":    this.userCanViewPageForGt('GTfrmViewConsumableTransactions1150') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                         "name":         lang.VIEW_CONSUMABLE_TRANSACTIONS,
                         "url":          "app.viewconsumabletransactions.viewconsumabletransactionsquery",
                         "parentName":   "app.viewconsumabletransactions",
@@ -6599,12 +6602,35 @@ class AppController extends ComponentController {
     getEditorConfigBuConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 400;
+        editorConfig.height = '100%';
         editorConfig.readOnly = 'true'; // Readonly parms or function
         editorConfig.bindingOptions = {
             "value":    'vm.buHomeScreenComment',
             "readOnly": 'true',  // Readonly parms or function
             "disabled": 'false'
+        };
+        editorConfig.onInitialized = function(e) {
+            var htmlEditor = e.component;
+            // const Link = htmlEditor.get("formats/link");
+            // class PrefixLink extends Link {
+            //     static sanitize(url) {
+            //         let newUrl = super.sanitize(url, this.PROTOCOL_WHITELIST) ? (url.includes('https://') ? url : `https://${url}`) : this.SANITIZED_URL;
+            //         return newUrl;
+            //     }
+            // }
+            // htmlEditor.register({ "formats/link": PrefixLink });
+            var Link = htmlEditor.get("formats/link");
+            var builtInFunc = Link.sanitize;
+            Link.sanitize = function customSanitizeLinkInput(linkValueInput) {
+                var val = linkValueInput;
+
+                // do nothing, since this implies user's already using a custom protocol
+                if (/^\w+:/.test(val));
+                else if (!/^https?:/.test(val))
+                    val = "http://" + val;
+
+                return builtInFunc.call(this, val); // retain the built-in logic
+            };
         };
         return editorConfig;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG FF9802785BE5BFB34AA3904C44C5FB0E6036E48A7BA49B6CB1E26B25A3C48F6
+// LINT_TAG E95E3DCD02DA2FA29797E61E6D369C313906C354047E17A10B4DC3452A747591
 'use strict';
 import $log from 'hlog';
 import JsBarcode from 'jsbarcode';
@@ -6,7 +6,7 @@ import ComponentController from './../../components.controller';
 
 class ViewAllocationsController extends ComponentController {
     constructor ( name, dataService, viewAllocationsDomain, viewAllocationsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, viewAllocationsDomain );
         this.domain = viewAllocationsDomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;

@@ -1,4 +1,4 @@
-// LINT_TAG 7270A668B6CA0113F9DEF4E67F35A0205EA93CC41F195B763B256D42EB62BF96
+// LINT_TAG 5EE5612AFC7D8A1C881B0129086C2E0CB43756477F3E8830A1863C90B3099A6D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -301,6 +301,12 @@ class TraceableElementTransactionsController extends ComponentController {
             if (this.domain.selectedGridRow) {
                 this.domain.selectedGridRow.opdatetime = this.dateToFrmtDate(this.domain.selectedGridRow.opdatetime);
                 this.domain.selectedGridRow.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedGridRow.commentText);
+                if (this.domain.selectedGridRow.workOrder && (!isDeleting || this.domain.selectedGridRow.snTransHistPk == 0)) {
+                    this.dataService.addMRUEntry('workOrderMRU', this.domain.selectedGridRow.workOrder);
+                }
+                if (this.domain.selectedGridRow.partNumber && (!isDeleting || this.domain.selectedGridRow.snTransHistPk == 0)) {
+                    this.dataService.addMRUEntry('partNumberMRU', this.domain.selectedGridRow.partNumber);
+                }
                 let params = {
                     "snTransHistRecord": this.domain.selectedGridRow,
                     "businessUnit":      this.domain.selectedGridRow.businessUnit,

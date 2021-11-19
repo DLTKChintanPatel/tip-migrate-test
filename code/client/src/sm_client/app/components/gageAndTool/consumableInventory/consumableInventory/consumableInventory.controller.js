@@ -1,4 +1,4 @@
-// LINT_TAG 90BD14A703360B7EB62EBABE72F9B5CB574B8B0CA1FF06CBF4E9FEEF80F99E1B
+// LINT_TAG 1FC58A148E4B63104D69A4D87955B09AC82C75B3B4936939A26DBE634849543C
 'use strict';
 
 import ComponentController from '../../../components.controller';
@@ -139,11 +139,12 @@ class ConsumableInventoryController extends ComponentController {
 
     saveData(record) {
         let params = {
-            "consumableInventory": record,
+            "consumableInventory": angular.copy(record),
             "comments":            this.domain.comments,
             "commentsUpdated":     this.domain.commentsUpdated,
             "businessUnit":        this.userData.businessUnit
         };
+        params.consumableInventory.lastActivity = this.dateToFrmtDate(record.lastActivity);
         this.consumableInventoryService.saveOrUpdateConsumableInventory(params).then(data => {
             if (data.message) {
                 if (data.message === "DUPLICATE_CONSUMABLE_INV_EXISTS") {

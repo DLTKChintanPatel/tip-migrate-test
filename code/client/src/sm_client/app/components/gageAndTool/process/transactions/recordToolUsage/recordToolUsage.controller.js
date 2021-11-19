@@ -1,4 +1,4 @@
-// LINT_TAG B12C66C70ECA70B8A2C2305AE1FB14784663481E2CC37E6DC48FAAB6F58BC6B8
+// LINT_TAG 6C4699CC0E4F1CF65AC3F90F97BA3BCB1D2BB411402318D6A851F4B243628794
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -277,6 +277,9 @@ class RecordToolUsageController extends ComponentController {
     saveRecordToolChanges() {
         if (this.selectedRecordTool.toolNumber) {
             if (!this.gridAssetList.includes(this.selectedRecordTool.toolNumber)) {
+                if (this.domain.workOrder) {
+                    this.dataService.addMRUEntry('workOrderMRU', this.domain.workOrder);
+                }
                 let params = {
                     "workOrder":     this.domain.workOrder,
                     "operationCode": this.domain.operationCode,

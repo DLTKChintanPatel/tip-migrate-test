@@ -1,4 +1,4 @@
-// LINT_TAG CF314295A29F60AA04C33D4E40A9CC70E66EE27C48AFB286B4BDC0454629D54D
+// LINT_TAG 4938E162AF6EB8B07BE004BA4B203C4EBA680DFB335DA2615FB7830D3A0BC09B
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -101,6 +101,9 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
     }
 
     performQuery() {
+        if (this.specificcriteriadomain.queryObject.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.specificcriteriadomain.queryObject.partNumber);
+        }
         let params = {
             "critCode":              this.specificcriteriadomain.queryObject.critCode,
             "operationCode":         this.specificcriteriadomain.queryObject.operationCode,

@@ -1,4 +1,4 @@
-// LINT_TAG E6132C5D0CFBF0C34A1C2C66BAAAC93E548A76028B52DB55C87C7A16338519EC
+// LINT_TAG 5AA48397DEC8C3FC305D812BAD4C9EFEF1E74078177D537C2F9AA45633CCC7F8
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -191,6 +191,16 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                     e.editorOptions.onValueChanged = function ( args ) {
                         e.row.data.reEvalDetection = args.value;
                         self.updateReEvalRpn(e.row.data);
+                    };
+                } else if (e.dataField == "dateActionDue") {
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.isScreenReadOnly() && e.row.data.dateActionDue && self.domain.getFmeType() && self.domain.getFmeType().reqTaskActionDueDate == 'T') {
+                            if (!args.value) {
+                                e.row.data.assignTo = null;
+                                self.clearEscalation(e.row.data);
+                            }
+                        }
+                        e.row.data.dateActionDue = args.value;
                     };
                 }
             }
@@ -886,14 +896,38 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         });
     }
 
+    getAllDateFieldsOfFmeTaskPlan() {
+        return [ 'dateCompleted', 'dateModified', 'dateActionDue', 'dateExtended', 'nextEscDate', 'lastEscDate' ];
+    }
+
+    // Format date fields in task plans for saving
+    formatTaskPlanDatesToString (taskPlan) {
+        if (taskPlan) {
+            this.getAllDateFieldsOfFmeTaskPlan().forEach(dateField => {
+                taskPlan[dateField] = taskPlan[dateField] ? this.dateToFrmtDateDetailedCorrectHours(taskPlan[dateField]) : null;
+            });
+        }
+    }
+
+    // Format date fields in task plans for UI
+    formatTaskPlanStringToDate (taskPlan) {
+        if (taskPlan) {
+            this.getAllDateFieldsOfFmeTaskPlan().forEach(dateField => {
+                taskPlan[dateField] = taskPlan[dateField] ? this.frmtDateToDate(taskPlan[dateField]) : null;
+            });
+        }
+    }
+
     saveTaskPlans() {
         let request = {
             "fmesn":              this.fmeRecord.fmesn,
             "loginId":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
             "recordBusinessUnit": this.fmeRecord.businessUnit,
-            "fmeTaskPlans":       this.fmeTaskPlanGridData,
+            "fmeTaskPlans":       angular.copy(this.fmeTaskPlanGridData)
         };
+
+        request.fmeTaskPlans.forEach(taskPlan => this.formatTaskPlanDatesToString(taskPlan));
 
         return this.fmeTaskPlanService.saveFmeTaskPlans(request).then(data => {
             if (data.message) {
@@ -1078,6 +1112,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let newFmeTaskPlanGridData = this.filter('orderBy')(data.fmeTaskPlanList ? data.fmeTaskPlanList : [], 'taskSequence');
+                newFmeTaskPlanGridData.forEach(taskPlan => this.formatTaskPlanStringToDate(taskPlan));
                 this.fmeTaskPlanGridData.splice(0, this.fmeTaskPlanGridData.length, ...newFmeTaskPlanGridData);
                 this.originalFmeTaskPlanGridData.splice(0, this.originalFmeTaskPlanGridData.length, ...angular.copy(newFmeTaskPlanGridData));
                 this.fmeTaskPlanGridData.forEach(row => this.updateRpn(row));
@@ -1197,7 +1232,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                 this.timeout(() => {
                     let dataGrid = getGridInstance(self.fmeTaskPlanGridContainer);
                     dataGrid.focus(cellElement);
-                    dataGrid.editCell(rowIndex, "assignTo");
+                    dataGrid.editCell(rowIndex, "dateActionDue");
                 }, 100);
             });
             return false;

@@ -1,4 +1,4 @@
-// LINT_TAG E26AD08D269F0308C618E4526B776140D7B9B1EB54DE68636857F186F2480B3D
+// LINT_TAG 87CCA32F2432B2088B84FA049184216F12F244E7A69C9DC38E274D45A68CFB81
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -313,7 +313,7 @@ class NcIdentificationController extends NonconformanceController {
                     // this.domain.currentGridResults = [];
                     // this.domain.currentNcRecordIndex = 0;
                     // this.domain.setSelectedListRow( row );
-                    this.updateWithNcRecord(self.ncRecord); // TESTING THIS
+                    this.updateWithNcRecord(this.ncRecord);
                     this.setAccess();
                     this.initUISortingOptions();
                     this.loadNcIdentificationData();
@@ -965,6 +965,9 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveNcIdentificationData(ncRecordParams) {
+        if (ncRecordParams.nonconformance.ncPn) {
+            this.dataService.addMRUEntry('partNumberMRU', ncRecordParams.nonconformance.ncPn);
+        }
         this.ncIdentificationService.saveNcIdentification(ncRecordParams)
             .then(data => {
                 $log.info('saveNcDataToDb Received: ', data);
