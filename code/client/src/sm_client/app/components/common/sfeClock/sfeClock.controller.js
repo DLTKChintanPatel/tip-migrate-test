@@ -1,4 +1,4 @@
-// LINT_TAG 30C70F172F1F88D08B21D43CABEC16768C4C961B04C5A751C66D6E92AF2E629D
+// LINT_TAG 8F1EFE00A5D0CE8AAB69E6C150726EA5208B2B03E7AB0EBE7D520DA8F9FAEF8E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -77,7 +77,7 @@ class SFEClockController extends ComponentController {
                     self.failOnWarn = true;
                     angular.element('#sfeClockWarning').modal('show');
                 } else {
-                    if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
+                    if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.operationStepInfo.operationCode )) {
                         this.updateSelectedOperationStatus(data.data.clockedOnOperationStatus);
                     }
                     // resolve
@@ -270,7 +270,7 @@ class SFEClockController extends ComponentController {
         this.isNcNumberDisabled = true;
         this.multiFlag = true;
 
-        if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.reworkStep == "T") {
+        if (this.operationInfo && this.operationInfo.reworkStep == "T") {
             this.laborType = "REW";
             this.isNcNumberDisabled = false;
             this.laborTypeDisable = true;
@@ -386,7 +386,7 @@ class SFEClockController extends ComponentController {
         this.isNcNumberDisabled = true;
         this.laborTypeDisable = false;
         this.isNcNumberDisabled = true;
-        if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.reworkStep == "T") {
+        if (this.operationInfo && this.operationInfo.reworkStep == "T") {
             this.laborType = "REW";
             this.isNcNumberDisabled = false;
             this.laborTypeDisable = true;
@@ -566,16 +566,22 @@ class SFEClockController extends ComponentController {
     }
 
     updateSelectedOperationStatus(updatedOperationStatus) {
-        this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus = updatedOperationStatus;
-        let selectedStep = this.sfeDomain.currentOperationInfo.woOperationStepRecord;
+        this.operationStepInfo.operationStatus = updatedOperationStatus;
+        let selectedStep = this.operationStepInfo;
         //Update operation quick grid if on instructions tab
-        let correspondingQuickGridRecord = this.findCorrespondingGridRecord(this.sfeDomain.sfeOperationQuickGridData, selectedStep);
-        if (correspondingQuickGridRecord) {
-            correspondingQuickGridRecord.operationStatus = selectedStep.operationStatus;
-        }
+        this.showUpdatedOperationStatusInGrid(this.sfeDomain.sfeOperationQuickGridData, selectedStep);
 
         //update operation grid if on operations tab
-        let correspondingOperationGridRecord = this.findCorrespondingGridRecord(this.sfeDomain.originalOperationGridData, selectedStep);
+        this.showUpdatedOperationStatusInGrid(this.sfeDomain.originalOperationGridData, selectedStep);
+
+        if (this.fromGroupManagement) {
+            //update work order grid in case of group management
+            this.showUpdatedOperationStatusInGrid(this.sfeDomain.groupManagementWoGridData, selectedStep);
+        }
+    }
+
+    showUpdatedOperationStatusInGrid(gridData, selectedStep) {
+        let correspondingOperationGridRecord = this.findCorrespondingGridRecord(gridData, selectedStep);
         if (correspondingOperationGridRecord) {
             correspondingOperationGridRecord.operationStatus = selectedStep.operationStatus;
         }
@@ -678,7 +684,7 @@ class SFEClockController extends ComponentController {
                                             angular.element('#sfeClockMultiModal').modal('hide');
                                         });
                                     } else {
-                                        if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == self.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
+                                        if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == self.operationStepInfo.operationCode )) {
                                             self.updateSelectedOperationStatus(data.data.clockedOnOperationStatus);
                                         }
                                         // resolve
@@ -723,7 +729,7 @@ class SFEClockController extends ComponentController {
                                         angular.element('#sfeClockMultiModal').modal('hide');
                                     });
                                 } else {
-                                    if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
+                                    if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.operationStepInfo.operationCode )) {
                                         this.updateSelectedOperationStatus(data.data.clockedOnOperationStatus);
                                     }
                                     // resolve
@@ -794,10 +800,10 @@ class SFEClockController extends ComponentController {
         params.loginId = this.userId;
         params.businessUnit = this.userData.businessUnit;
         if (this.userData.businessUnitObj && this.userData.businessUnitObj.allowClockMultipleOp == 'T') {
-            params.workOrder = this.sfeDomain.selectedWorkOrderData.workOrder;
-            params.operationCode = this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode;
-            params.stepOrder = this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0;
-            params.stepOrderSub = this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null;
+            params.workOrder = this.workOrderInfo.workOrder;
+            params.operationCode = this.operationStepInfo.operationCode;
+            params.stepOrder = this.operationStepInfo.stepOrder ? this.operationStepInfo.stepOrder : 0;
+            params.stepOrderSub = this.operationStepInfo.stepOrderSub ? this.operationStepInfo.stepOrderSub : null;
         }
         let self = this;
         this.dataService.getSfeClockState(params).then(data => {
@@ -820,6 +826,13 @@ class SFEClockController extends ComponentController {
 
     setUserId(id) {
         this.userId = id;
+    }
+
+    setWorkOrderAndOperationInfo(fromGroupManagement) {
+        this.workOrderInfo = this.sfeDomain ? fromGroupManagement ? this.sfeDomain.selectedGroupManagementWoTabListingRow : this.sfeDomain.selectedWorkOrderData : null;
+        this.operationInfo = this.sfeDomain ? fromGroupManagement ? this.sfeDomain.selectedGroupManagementWoTabListingRow : this.sfeDomain.currentOperationInfo : null;
+        this.operationStepInfo = this.sfeDomain ? fromGroupManagement ? this.sfeDomain.selectedGroupManagementWoTabListingRow : this.sfeDomain.currentOperationInfo.woOperationStepRecord : null;
+        this.fromGroupManagement = fromGroupManagement;
     }
 
     openNcNumberFindForm() {
@@ -877,10 +890,10 @@ class SFEClockController extends ComponentController {
             } else {
                 let params = {
                     "businessUnit":              this.userData.businessUnit,
-                    "workOrder":                 this.sfeDomain.selectedWorkOrderData.workOrder,
-                    "operationCode":             this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode,
-                    "stepOrder":                 this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
-                    "stepOrderSub":              this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null,
+                    "workOrder":                 this.workOrderInfo.workOrder,
+                    "operationCode":             this.operationStepInfo.operationCode,
+                    "stepOrder":                 this.operationStepInfo.stepOrder ? this.operationStepInfo.stepOrder : 0,
+                    "stepOrderSub":              this.operationStepInfo.stepOrderSub ? this.operationStepInfo.stepOrderSub : null,
                     "allowViewAllWorkOrderTime": this.pagescope.sfePwadmin.allowViewAllWorkOrderTime,
                     "loginId":                   this.userData.loginId
                 };
@@ -1107,11 +1120,12 @@ class SFEClockController extends ComponentController {
     }
 }
 
-export function runClockOn(userId, domain, pageScope) {
+export function runClockOn(userId, domain, pageScope, fromGroupManagement) {
     $log.info("performClockOn");
     parentScope = pageScope;
     scthis.setSfeDomain(domain);
     scthis.setUserId(userId);
+    scthis.setWorkOrderAndOperationInfo(fromGroupManagement);
     scthis.vari = pageScope.vari;
     scthis.userData = pageScope.userData;
     if (pageScope.userData.businessUnitObj.allowClockMultipleOp == 'T') {
@@ -1127,6 +1141,7 @@ export function runClockOff(userId, domain, pageScope) {
     parentScope = pageScope;
     scthis.setSfeDomain(domain);
     scthis.setUserId(userId);
+    scthis.setWorkOrderAndOperationInfo(false);
     scthis.vari = pageScope.vari;
     scthis.userData = pageScope.userData;
     return scthis.clockOff();
@@ -1136,6 +1151,7 @@ export function runMultiClock(pageScope) {
     $log.info("runMultiClock");
     parentScope = pageScope;
     scthis.setSfeDomain(pageScope.domain);
+    scthis.setWorkOrderAndOperationInfo(false);
     scthis.vari = pageScope.vari;
     scthis.userData = pageScope.userData;
     return scthis.clockMulti();
