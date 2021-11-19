@@ -1,4 +1,4 @@
-// LINT_TAG C63DF60A7453F1883D2C2DF1DAAEAA89A9D1447E704DEE097AC29DE66002FE33
+// LINT_TAG B3B20600A22E4CCCEDB1C6B22BA0F3AD652ECBCF25A7219F6CE183999126987E
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -91,6 +91,9 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
     }
 
     performQuery() {
+        if (this.domain.queryObject.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+        }
         let params = {
             "rStatus":             this.domain.queryObject.active ? 'A' : 'I',
             "critCode":            this.domain.queryObject.critCode,

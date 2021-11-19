@@ -1,4 +1,4 @@
-// LINT_TAG ECFAC102CDE91E9ECB7BC9E8F80BAF66B08482DC1F3411811D3A2EF0D81920ED
+// LINT_TAG F909AD4CE60C55C8CE9BBDDF9BCD2D40ADD11D324BDE341FBC7F441BAAB46DF4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -59,6 +59,9 @@ class FailureModeFindFormController {
 
     findFailureModes () {
         this.failureModeListGridData = [];
+        if ( this.findForm.failureMode ) {
+            this.dataService.addMRUEntry( "failureModeMRU", this.findForm.failureMode );
+        }
         let params = {
             "failureMode":  this.findForm.failureMode,
             "rStatus":      'A',

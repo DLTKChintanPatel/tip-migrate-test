@@ -1,4 +1,4 @@
-// LINT_TAG 6C50E533EB715399344DD150383DFAEC3B1403D8BF5817B46E3B73CD34A0F635
+// LINT_TAG 67D606624883C1FABE54F13F03E8A891D07094763E4043ABD41C1C8DFBC159D0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -169,6 +169,9 @@ class GageRRController extends ComponentController {
 
     saveDataToDb() {
         $log.info( "saveDataToDb" );
+        if (this.domain.selectedListRow.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.selectedListRow.partNumber);
+        }
         let params = {};
         params.header = this.domain.selectedListRow;
         params.details = this.domain.details;

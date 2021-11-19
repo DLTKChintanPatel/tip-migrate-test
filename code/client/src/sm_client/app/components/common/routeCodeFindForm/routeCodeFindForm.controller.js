@@ -1,4 +1,4 @@
-// LINT_TAG 6ED309EEFE29FA639986CA171C36783099C8F50354C364DEEEF6E66D30CE0EB0
+// LINT_TAG 943886218CB287E9CCE45522D425CC2A47F9F3444D4ADA63DD5EAE9F2FC146DE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -47,6 +47,10 @@ class RouteCodeFindFormController {
 
     findRouteCode() {
         angular.element('#routeCodeListTab').trigger('click');
+
+        if (this.findForm.partNumber) {
+            this.dataService.addMRUEntry("partNumberMRU", this.findForm.partNumber);
+        }
 
         this.routeCodeListGridData = [];
         let params = {

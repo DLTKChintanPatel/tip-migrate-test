@@ -1,4 +1,4 @@
-// LINT_TAG CB7693500A685BAC5ED1B3315024109E24F6E1F8ED2D3583C5A50F809A4CEBBC
+// LINT_TAG E67EDA9314C7A367231650A468DD8E6D59FFEEED9F1A84996C590B145E679ACA
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -115,6 +115,13 @@ class ncReportsParetoController extends ncReportsController {
         let type = [];
         for (let i = 0; i < this.record.ncType.length; i++) {
             type.push(this.record.ncType[i].typeCode);
+        }
+
+        if (this.record.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+        }
+        if (this.record.ncPn) {
+            this.dataService.addMRUEntry('partNumberMRU', this.record.ncPn);
         }
 
         let params = {

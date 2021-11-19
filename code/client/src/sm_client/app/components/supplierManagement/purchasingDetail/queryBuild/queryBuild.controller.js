@@ -1,4 +1,4 @@
-// LINT_TAG B57154588022F522A2A9C4F23DAC04574508C90F8595EF278D9AF2208E3BE7CF
+// LINT_TAG AF969A83676A27AADBAB71086402D0AC85F983DA0DE4E16707CE211A1A3446B1
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -78,6 +78,9 @@ class QueryBuildController extends PurchasingDetailController {
     }
 
     getQueryData() {
+        if (this.purchaseData.partNumSearch) {
+            this.dataService.addMRUEntry('partNumberMRU', this.purchaseData.partNumSearch);
+        }
         this.queryBuildService.opLineIndex = -1;
         this.queryBuildService.origPoLine = null;
         this.queryBuildService.firstLoad = true;

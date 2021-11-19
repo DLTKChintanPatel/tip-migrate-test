@@ -1,4 +1,4 @@
-// LINT_TAG A9784932AA8678C942CC4B3CEBAD3763035E130AC1D1DAFB7C4D3C205C222BE4
+// LINT_TAG 51FA0F8F6B0FBE02DBA952249BE349CF74013A7A87EC2A1A80EC59D850663ADE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -376,6 +376,9 @@ class SourceCreateController extends ComponentController {
     }
 
     siDbCreate() {
+        if (this.siPoPartNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.siPoPartNumber);
+        }
         let params = {
             "supplier":        this.supplier,
             "siteCode":        this.siteCode,

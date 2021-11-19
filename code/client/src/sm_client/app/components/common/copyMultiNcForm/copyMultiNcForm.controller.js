@@ -1,4 +1,4 @@
-// LINT_TAG DFB7E8AD496BB94D3D4E30583AD49F388B0685EE915494391E7C60317AAF55E5
+// LINT_TAG C1C8BB89A3E17B6EC87317426A7C49737626D1512BB6D7CC231F748755109BB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -591,6 +591,12 @@ class CopyMultiNcFormController {
         }
         // validate
         let request = this.buildTrialReq();
+        if ( request.workOrder ) {
+            this.dataService.addMRUEntry( "workOrderMRU", request.workOrder );
+        }
+        if ( request.ncPn ) {
+            this.dataService.addMRUEntry( "partNumberMRU", request.ncPn );
+        }
         this.dataService.nonconformanceCreate(request).then(data => {
             $log.info("nonconformanceCreate", data);
             if (data.data.message) {

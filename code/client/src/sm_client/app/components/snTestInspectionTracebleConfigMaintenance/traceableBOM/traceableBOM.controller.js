@@ -1,4 +1,4 @@
-// LINT_TAG 4A2C71FD8F1DFF76B7B0836404958103C3176318F4D19072344E6EE6D93E4E89
+// LINT_TAG C3A126563D22A09347F45768F44B7BE3F0D2C788E3D9756BD92B9EB1673EBF83
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -461,6 +461,14 @@ class TraceableBOMController extends ComponentController {
                     this.domain.traceableBOMLowerRelGridData.forEach(bmlower => {
                         bmlower.traceByInventoryItemNumber = bmlower.traceByInventoryItemNumber == true ? 'T' : 'F';
                     });
+                }
+
+                let updateMRU = this.domain.newRecord || this.domain.modKeyData || this.domain.copyUlsn; 
+                if (this.domain.currentSelectedRecord.workOrder && updateMRU) {
+                    this.dataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.workOrder);
+                }
+                if (this.domain.currentSelectedRecord.ulPartNumber && updateMRU) {
+                    this.dataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.ulPartNumber);
                 }
 
                 let params = {
