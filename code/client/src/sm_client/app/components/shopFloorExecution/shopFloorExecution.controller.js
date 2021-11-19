@@ -1,4 +1,4 @@
-// LINT_TAG 6F06CEF2A69448142BA5D1B0F50972EB44614FA734F81A31BEE0AE78655672B
+// LINT_TAG 96CFFAE4FC81AF6A696C92F7003AAF197265ABDFB160471CB1C5F24E2127981B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10238,7 +10238,7 @@ class ShopFloorExecutionController extends ComponentController {
     startCreateConfig () {
         this.tccData = {};
         let selectedRows = this.createConfigRowsData;
-        this.tccData.workOrder =  this.domain.selectedWorkOrderData.workOrder ? this.domain.selectedWorkOrderData.workOrder : 'N/A';
+        this.tccData.workOrder =  this.domain.selectedWorkOrderData.workOrder ? this.domain.selectedWorkOrderData.workOrder : (this.snSetup ? this.snSetup.substWorkOrder : 'N/A');
         this.tccData.partNumber = this.domain.selectedWorkOrderData.partNumber;
         this.tccData.partRevision = this.domain.selectedWorkOrderData.partRevision ? this.domain.selectedWorkOrderData.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
         this.tccData.serialNumberList = [];
@@ -10425,7 +10425,7 @@ class ShopFloorExecutionController extends ComponentController {
             params.partRevision = this.BOMPartRevRowSelectedData.ulPartRev;
             this.bomPartRevExits = false;
         } else {
-            params.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
+            params.partRevision = this.configurationPartRev ? this.configurationPartRev :  (this.snSetup ? this.snSetup.substPartRev : 'N/A');
         }
         params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
         params.skipBomUpperLevelValidation = this.skipBomUpperLevelValidation ? this.skipBomUpperLevelValidation : false;

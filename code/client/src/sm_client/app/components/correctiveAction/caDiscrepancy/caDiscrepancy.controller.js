@@ -1,4 +1,4 @@
-// LINT_TAG 1175FE5B14DA8A5DDE9ED67E7325D35C3097B4195A1663D616C8EA517C4AF496
+// LINT_TAG 19C4375EAE6290A4EBF79BE234E6A9C442CACCE50A4540436D9A4CC861D5388F
 
 'use strict';
 import $log from 'hlog';
@@ -2335,7 +2335,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         if ( this.caRecord && this.caRecord.caSupplier ) {
             let params = {
                 "supplier":     this.caRecord.caSupplier,
-                "siteCode":     this.isNullOrEmpty( this.caRecord.siteCode ) ? 'N/A' : this.caRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.caRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.caRecord.siteCode,
                 "businessUnit": this.caRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{

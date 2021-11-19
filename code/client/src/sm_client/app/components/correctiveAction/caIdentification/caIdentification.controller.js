@@ -1,4 +1,4 @@
-// LINT_TAG E9D93DF5512BAFE2F1EB4C7A38204BED4B953CEE0C84D2E5F08AFEDE73AA4307
+// LINT_TAG 7BB1F604B2C8307D0C56759E5E40DE0220231446727BA7F6981B3F965EDCD837
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2671,7 +2671,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if ( this.caRecord && this.caRecord.caSupplier ) {
             let params = {
                 "supplier":     this.caRecord.caSupplier,
-                "siteCode":     this.isNullOrEmpty( this.caRecord.siteCode ) ? 'N/A' : this.caRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.caRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.caRecord.siteCode,
                 "businessUnit": this.caRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts(params).then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 51FA0F8F6B0FBE02DBA952249BE349CF74013A7A87EC2A1A80EC59D850663ADE
+// LINT_TAG 1AB05A92C5CBB1309B3C19A36FD1350906F7BEF8B79247B8FD8E789BC7EA6B16
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -183,7 +183,7 @@ class SourceCreateController extends ComponentController {
         if ( this.supplier ) {
             let params = {
                 "supplier":     this.supplier,
-                "siteCode":     this.isNullOrEmpty(this.siteCode) ? 'N/A' : this.siteCode,
+                "siteCode":     this.isNullOrEmpty(this.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.siteCode,
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.getSupplierDefaultContacts(params).then(data => {

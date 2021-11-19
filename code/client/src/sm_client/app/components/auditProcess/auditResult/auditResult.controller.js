@@ -1,4 +1,4 @@
-// LINT_TAG E4A52618E569878F0DDBF90CD3D94CBD743A6B3BC8AAD799C5AF0C79A7547C39
+// LINT_TAG 49B79F6328594F6BD031DCA4019458E04DF9D19CBFDE095372FD4F60BA2A23CC
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2636,7 +2636,7 @@ class AuditResultController extends AuditProcessController {
         if (selected && selected.supplier) {
             let params = {
                 "supplier":     selected.supplier,
-                "siteCode":     this.isNullOrEmpty(selected.siteCode) ? 'N/A' : selected.siteCode,
+                "siteCode":     this.isNullOrEmpty(selected.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : selected.siteCode,
                 "businessUnit": selected.businessUnit
             };
             this.dataService.getSupplierDefaultContacts(params).then(data =>{

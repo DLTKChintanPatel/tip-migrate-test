@@ -1,4 +1,4 @@
-// LINT_TAG 6AF74067C05B658C59056AE0F17E13E1D74298EDAE5FBDFB9D18C9024A88C84E
+// LINT_TAG A16A127F6EA6819237119BE35C281BC70EDD2B7F0347DD755092D9B4192BBEB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2345,7 +2345,7 @@ class AuditIdentificationController extends AuditProcessController {
         if (this.amRecord && this.amRecord.supplier) {
             let params = {
                 "supplier":     this.amRecord.supplier,
-                "siteCode":     this.isNullOrEmpty(this.amRecord.siteCode) ? 'N/A' : this.amRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty(this.amRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.amRecord.siteCode,
                 "businessUnit": this.amRecord.businessUnit
             };
             var self = this;
