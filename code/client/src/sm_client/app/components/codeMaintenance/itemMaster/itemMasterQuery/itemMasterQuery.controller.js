@@ -1,4 +1,4 @@
-// LINT_TAG 5380FE56E659114EC8834C0F8D6398E8C5756C37FF0A7C408108C3C2F7376BA1
+// LINT_TAG F8AA06F46565401862C661303F852E70242C628E191EE236FEF854BFC36F0323
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -327,6 +327,7 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.temperatureControlledItem = undefined;
         this.itemmasterdomain.queryObj.roomLifeMinutes = null;
         this.itemmasterdomain.queryObj.coolerLifeMinutes = null;
+        this.itemmasterdomain.queryObj.matHandlingLifeMinutes = null;
         this.itemmasterdomain.queryObj.requalificationLimit = null;
         this.itemmasterdomain.queryObj.cureType = null;
         this.itemmasterdomain.queryObj.unitOfMeasure = null;
@@ -2042,6 +2043,25 @@ class ItemMasterQueryController extends ItemMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "COOLER_LIFE_MINUTES"
+            },
+            {
+                "id":                      "matHandlingLifeMinutes",
+                "elementType":             "number",
+                "displayLabelID":          "MATERIAL_HANDLING_LIFE_MINUTES",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemmasterdomain.queryObj",
+                "bindValue":               "matHandlingLifeMinutes",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "ngEnterEventName":        "handleEnterKey",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "MATERIAL_HANDLING_LIFE_MINUTES"
             },
             {
                 "id":                      "requalificationLimit",
