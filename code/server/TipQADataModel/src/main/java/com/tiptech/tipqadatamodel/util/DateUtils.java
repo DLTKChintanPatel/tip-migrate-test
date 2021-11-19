@@ -1,4 +1,4 @@
-// LINT_TAG AF84778951DEBE2009AC399374D37104ECACA3553074B501A06F3BEF9D2E9338
+// LINT_TAG DE0728A995D8AC106146A3163DDB1EE7890841AC46524FE75454A4B4872821CB
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -39,15 +39,15 @@ import java.util.stream.Collectors;
 @Component(value = "DateUtils")
 @Scope("singleton")
 public class DateUtils {
-    
+
     @Autowired
     UtilDAO utilDAO;
-    
+
     @Autowired
     GWorkDaysDAO gWorkDaysDAO;
-    
+
     public static final String oracleISOSql = "YYYY-MM-DD HH24:MI:SS";
-    
+
     private static enum GAgeHoursEnum {
         H1(0), //12:00 AM
         H2(1), //01:00 AM
@@ -73,9 +73,9 @@ public class DateUtils {
         H22(21),
         H23(22),
         H24(23);
-        
+
         private final int hourOfTheDayIndicator;
-        
+
         private GAgeHoursEnum(int hourOfTheDayIndicator) {
             this.hourOfTheDayIndicator = hourOfTheDayIndicator;
         }
@@ -84,11 +84,11 @@ public class DateUtils {
             return hourOfTheDayIndicator;
         }
     }
-    
+
     /**
      * This method calculates the working time in minutes between the given date range.
      * The values from G_AGE_HOURS and G_WORK_DAYS are used to determine the value.
-     * 
+     *
      * @param startDate
      * @param endDate
      * @param businessUnit
@@ -98,11 +98,11 @@ public class DateUtils {
         if(startDate == null || endDate == null || (endDate.compareTo(startDate) < 0)) {
             throw new IllegalArgumentException("Date parameters are incorrect");
         }
-        
+
         Date startDateWithoutTime = truncate(startDate);
         Date endDateWithoutTime = truncate(endDate);
         int workingTimeInMins = 0;
-        
+
         /**
          * STEP 1: Determine the sum of working hours between the start and end dates [exclusive sum]
          */
@@ -146,9 +146,9 @@ public class DateUtils {
         }
         /**
          * STEP3 : Account for the minute value in start time. This captures the
-         * minutes worked before the next hour 
-         * ( Only if startDate is less than endDate 
-         *  or 
+         * minutes worked before the next hour
+         * ( Only if startDate is less than endDate
+         *  or
          *  startDate is same as endDate and but action hours are not same)
          */
         if(startDateWithoutTime.compareTo(endDateWithoutTime) < 0 || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours())) {
@@ -201,16 +201,16 @@ public class DateUtils {
         }
         return workingTimeInMins;
     }
-    
+
     public int getWorkingTimeBetweenTheDates(Session session, Date startDate, Date endDate, String businessUnit) {
         if(startDate == null || endDate == null || (endDate.compareTo(startDate) < 0)) {
             throw new IllegalArgumentException("Date parameters are incorrect");
         }
-        
+
         Date startDateWithoutTime = truncate(startDate);
         Date endDateWithoutTime = truncate(endDate);
         int workingTimeInMins = 0;
-        
+
         /**
          * STEP 1: Determine the sum of working hours between the start and end dates [exclusive sum]
          */
@@ -255,9 +255,9 @@ public class DateUtils {
         }
         /**
          * STEP3 : Account for the minute value in start time. This captures the
-         * minutes worked before the next hour 
-         * ( Only if startDate is less than endDate 
-         *  or 
+         * minutes worked before the next hour
+         * ( Only if startDate is less than endDate
+         *  or
          *  startDate is same as endDate and but action hours are not same)
          */
         if(startDateWithoutTime.compareTo(endDateWithoutTime) < 0 || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours())) {
@@ -312,7 +312,7 @@ public class DateUtils {
         }
         return workingTimeInMins;
     }
-    
+
 
     public Date getDateTime() throws SQLException {
         return getCurrentUTCDate();
@@ -326,7 +326,7 @@ public class DateUtils {
         Date result = cal.getTime();
         return result;
     };
-    
+
     public Date getDate() {
         Calendar cal = Calendar.getInstance();
         cal.set(Calendar.HOUR_OF_DAY, 0);
@@ -336,7 +336,7 @@ public class DateUtils {
         Date result = cal.getTime();
         return result;
     };
-    
+
     /**
      * @return the Date upto the hour stripping off min, sec, and mil-seconds.
      */
@@ -348,20 +348,20 @@ public class DateUtils {
         Date result = cal.getTime();
         return result;
     };
-    
+
     //Add a number of Days to a Date.
     public static Date addDay(Date date, int days) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);
         cal.add(Calendar.DAY_OF_YEAR, days);
         Date result = cal.getTime();
-        return result;        
+        return result;
     }
-    
+
     public Date getTruncateDBDate() throws SQLException {
         return DateUtils.truncate(utilDAO.getCurrentUTCDate());
     }
-    
+
     public Date getCurrentDBDateForCountdown() throws SQLException {
         Date currentDBDate = utilDAO.getDBCurrentDateForCountdown();
         return currentDBDate;
@@ -371,9 +371,9 @@ public class DateUtils {
         java.sql.Date currentDBDate = new java.sql.Date(utilDAO.getCurrentUTCDate().getTime());
         return currentDBDate;
     }
-    
+
     public static String formatDateTime(Date dateOrNull) {
-       return (dateOrNull == null ? null: DateFormat.getDateTimeInstance().format(dateOrNull)); 
+       return (dateOrNull == null ? null: DateFormat.getDateTimeInstance().format(dateOrNull));
     }
 
     public static Date getFirstDateOfMonth(int year, int month) {
@@ -386,7 +386,7 @@ public class DateUtils {
         cal.set(Calendar.MILLISECOND, 0);
         return cal.getTime();
     }
-    
+
     public static Date getLastDateOfMonth(int year, int month) {
         Calendar cal = Calendar.getInstance();
         cal.set(year, month-1, 1);  //month 0 based; e.g. 0 for jan, 1 for feb and so on.
@@ -397,7 +397,7 @@ public class DateUtils {
         cal.set(Calendar.MILLISECOND, 999);
         return cal.getTime();
     }
-    
+
     public static Date truncate(Date date) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);
@@ -417,7 +417,7 @@ public class DateUtils {
         Date result = cal.getTime();
         return result;
     };
-    
+
     public static Date endDate(Date date) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);
@@ -429,7 +429,7 @@ public class DateUtils {
         Date result = cal.getTime();
         return result;
     };
-    
+
     public static long differenceInDays(Date fromDate, Date toDate) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(fromDate);
@@ -475,7 +475,7 @@ public class DateUtils {
         int toWeek = toCal.get(Calendar.DAY_OF_WEEK);
         toCal.add(Calendar.DAY_OF_WEEK, -toWeek + 1);
 
-        //end Saturday to start Saturday 
+        //end Saturday to start Saturday
         long days = (toCal.getTimeInMillis() - fromCal.getTimeInMillis())/(1000 * 60 * 60 * 24);
         long daysWithoutSunday = days - (days * 2 / 7);
 
@@ -487,32 +487,33 @@ public class DateUtils {
         }
         return daysWithoutSunday - fromWeek + toWeek;
     }
-    
+
     //Add or subtract seconds to a Date. Add (+)seconds, Subtract (-)seconds
     public static Date addOrSubtractSeconds(Date date, int seconds) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);
         cal.add(Calendar.SECOND, seconds);
         Date result = cal.getTime();
-        return result;        
+        return result;
     }
-    
+
     //Add or subtract months to a Date. Add (+)months, Subtract (-)months
     public static Date addOrSubtractMonths(Date date, int months) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);
         cal.add(Calendar.MONTH, months);
         Date result = cal.getTime();
-        return result;        
+        return result;
     }
-    
+
     //Add or subtract weeks to a Date. Add (+)weeks, Subtract (-)weeks
     public static Date addOrSubtractWeeks(Date date, int weeks) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);
         cal.add(Calendar.WEEK_OF_YEAR, weeks);
         Date result = cal.getTime();
-        return result;        
+        return result;
+    }
 
     //Add or subtract months to a Date. Add (+)months, Subtract (-)months
     public static Date addOrSubtractMinutes(Date date, int minutes) {
@@ -522,14 +523,14 @@ public class DateUtils {
         Date result = cal.getTime();
         return result;
     }
-    
+
     public static Date getLastDateOfMonth(Date date){
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);
         cal.set(Calendar.DAY_OF_MONTH, cal.getActualMaximum(Calendar.DAY_OF_MONTH));
         return cal.getTime();
     }
-    
+
         //Add or subtract business days to a Date. Add (+)days, Subtract (-)days
     public static Date addOrSubtractBusinessDays(Date date, int days) {
         Calendar cal = Calendar.getInstance();
@@ -540,9 +541,9 @@ public class DateUtils {
         } else if(days < 0) {
             result =  subtractBusinessDays(date,  Math.abs(days));
         }
-        return result;        
+        return result;
     }
-    
+
     private static Date addBusinessDays(Date date, int noOfDaysToAdd) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);
@@ -562,7 +563,7 @@ public class DateUtils {
         cal.add(Calendar.DAY_OF_YEAR, noOfDaysToAdd);
         return cal.getTime();
     }
-    
+
     private static Date subtractBusinessDays(Date date, int noOfDaysToSubtract) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);
@@ -576,7 +577,7 @@ public class DateUtils {
         return cal.getTime();
 
     }
-    
+
     private static boolean isGivenDayAWeekDay(int day) {
         boolean weekDay = false;
         if (day != Calendar.SATURDAY && day != Calendar.SUNDAY) {
@@ -584,7 +585,7 @@ public class DateUtils {
         }
         return weekDay;
     }
-    
+
     public static int getYearFromDate(Date date) {
         int result = -1;
         if (!Objects.isNull(date)) {
@@ -605,12 +606,12 @@ public class DateUtils {
         }
         return result;
     }
-    
+
     public static Date getPreviousMonthYear(Date date) {
         Date previousMonth = addOrSubtractMonths(date, -1);
         return previousMonth;
     }
-    
+
     public static Date getDateFromISOString(String iso) {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         Date date;
