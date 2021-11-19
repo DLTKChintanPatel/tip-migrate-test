@@ -1,4 +1,4 @@
-// LINT_TAG C366C8181C9632A5CA8B3BB4241D3DCB4797BF4E747BD8C1C036AEA4C7DE0C75
+// LINT_TAG 34C3D41F4743A5C46610D427EF0C8067608A30989B6425EAA3016C0588FE94D9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dto.MtbfReportingResultDTO;
 import com.tiptech.tipqadatamodel.dto.SnAllLogEventInfoDTO;
 import com.tiptech.tipqadatamodel.dto.SnLogEventDTO;
 import com.tiptech.tipqadatamodel.dto.SnLogEventSummaryExtraDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
@@ -444,7 +445,8 @@ public class SnEventDAO extends BaseDAO{
     @Transactional
     public List<SnAllLogEventInfoDTO> getAllLogEventInfo(String sqlCondition, List<String> businessUnitList,
                                                          List<Long> logEventSummaryHistory, List<Long> intControlHistory,
-                                                         List<Long> relSegmentHistory, List<Long> segmentHistory) {
+                                                         List<Long> relSegmentHistory, List<Long> segmentHistory,
+                                                         QueryOptionsDTO qOptions) {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT DISTINCT \n");
@@ -686,7 +688,7 @@ public class SnEventDAO extends BaseDAO{
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnits", businessUnitList);
-
+        qOptions.setQueryParameter(query, sql.toString());
 
 //        if (!logEventSummaryHistory.isEmpty()) {
 //            query.setParameter("logEventSummaryHistory", logEventSummaryHistory);

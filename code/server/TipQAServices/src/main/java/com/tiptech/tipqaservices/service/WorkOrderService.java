@@ -1,4 +1,4 @@
-// LINT_TAG C7984D509A38FEBD0AEFEFE2220FFB24E22AD22E4067F759FF5E1F9BAB49CB18
+// LINT_TAG 84EC34DB9BBF39EBAEC1FB30CA68106E64C050A7744F379E283619ACF545682C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2964,7 +2964,7 @@ public class WorkOrderService {
         return elementList.stream().filter(element -> elementType.equals(element.getElementType())).findAny().orElse(null);
     }
 
-    public void cloneSpecInstToWorkOrderOrRouteForOperationStep(GWorkOrderOperationSteps step,
+    public boolean cloneSpecInstToWorkOrderOrRouteForOperationStep(GWorkOrderOperationSteps step,
                                                                 GWorkOrders workOrder,
                                                                 GOperation origOperation,
                                                                 List<SnSpecInstructions> instructionsList,
@@ -2990,7 +2990,7 @@ public class WorkOrderService {
                 workOrder.getWorkOrder()
         );
         if(existingSpecInstForCurrentPlan != null && !existingSpecInstForCurrentPlan.isEmpty()) {
-            return;
+            return false;
         }
 
         boolean isCommonOperation = origOperation != null && "T".equals(origOperation.getCommonOperation());
@@ -3008,7 +3008,7 @@ public class WorkOrderService {
         Long planNumber = usePlanNumberOfOperation ? origOperation.getPlanNumber(): step.getPlanNumber();
         Long planRevision = usePlanNumberOfOperation ? origOperation.getPlanRevision(): step.getPlanRevision();
         if (planNumber == 0 && planRevision == 0) {
-            return;
+            return true;
         }
         List <SnSpecInstructions> instructions = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(
                 planNumber,
@@ -3021,7 +3021,7 @@ public class WorkOrderService {
                 stepOrderSub,
                 step.getPlanNumber() == 0L|| usePlanNumberOfOperation);
         if ((instructions == null || instructions.isEmpty()) && stepIsAlreadyRelatedToTheToWorkOrder) {
-            return;
+            return false;
         }
         boolean cloneOnlyGenericInstructions = false; // instructions with PN = N/A or NULL
         boolean cloneOnyInstructionsMatchedWithTargetPlan = false;
@@ -3106,7 +3106,7 @@ public class WorkOrderService {
                 dataSegmentsOfPlanZeroInsts.put(instruction.getSpecInstSn(), dataSegments);
             }
         }
-
+        return false;
     }
 
 
@@ -3125,9 +3125,9 @@ public class WorkOrderService {
         if(operation != null){
             GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
             BeanUtils.copyProperties(woOpStepResult, step);
-            cloneSpecInstToWorkOrderOrRouteForOperationStep(step, workOrder, operation, instructions, dataSegmentsOfPlanZeroInsts, businessUnits, null, null, stepOrder, subStepOrder, previousSpecInstPkToUpdateSpecInstSn);
+            boolean clonePlanZeroInstruction = cloneSpecInstToWorkOrderOrRouteForOperationStep(step, workOrder, operation, instructions, dataSegmentsOfPlanZeroInsts, businessUnits, null, null, stepOrder, subStepOrder, previousSpecInstPkToUpdateSpecInstSn);
 
-            if((operation.getPlanNumber() == 0 && !"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && !ignoreCloningSpecInst))){
+            if(clonePlanZeroInstruction && (operation.getPlanNumber() == 0 && !"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && !ignoreCloningSpecInst))){
                 specInstructionService.cloneSpecicInstForOpStepWithPlanZero(operation.getOperationCode(), woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub(), workOrder.getPartNumber(),
                         workOrder.getPartRevision(), woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), workOrder.getMrpRouteRev(), workOrder.getAlternate(), operation.getBusinessUnit(),
                         instructions, dataSegmentsOfPlanZeroInsts, businessUnits, null, null, previousSpecInstPkToUpdateSpecInstSn);

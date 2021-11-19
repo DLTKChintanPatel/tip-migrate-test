@@ -1,4 +1,4 @@
-// LINT_TAG AACA65CA5754AB4F7CC3BB20AF542C1370D4B911B360C0C14EFA7EFDA456F16
+// LINT_TAG EA8DC330745EE2F83CD6994CE22684B7F92332819B6F7F1AF14C2C78A0E41365
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -48,6 +48,9 @@ public class GManufacturingPlanAudit extends DomainBase {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date cmDateClosed;
+    private Long shopFloorHeaderMtsn;
+    private long shopFloorHeaderAttachGrp;
+    private String shopFloorHeaderEnable;
 
     public void setgManufacturingPlanAuditPk(long gManufacturingPlanAuditPk) {
         this.gManufacturingPlanAuditPk = gManufacturingPlanAuditPk;
@@ -273,4 +276,27 @@ public class GManufacturingPlanAudit extends DomainBase {
         this.cmRecordPk = cmRecordPk;
     }
 
+    public Long getShopFloorHeaderMtsn() {
+        return shopFloorHeaderMtsn;
+    }
+
+    public void setShopFloorHeaderMtsn(Long shopFloorHeaderMtsn) {
+        this.shopFloorHeaderMtsn = shopFloorHeaderMtsn;
+    }
+
+    public long getShopFloorHeaderAttachGrp() {
+        return shopFloorHeaderAttachGrp;
+    }
+
+    public void setShopFloorHeaderAttachGrp(long shopFloorHeaderAttachGrp) {
+        this.shopFloorHeaderAttachGrp = shopFloorHeaderAttachGrp;
+    }
+
+    public String getShopFloorHeaderEnable() {
+        return shopFloorHeaderEnable;
+    }
+
+    public void setShopFloorHeaderEnable(String shopFloorHeaderEnable) {
+        this.shopFloorHeaderEnable = shopFloorHeaderEnable;
+    }
 }

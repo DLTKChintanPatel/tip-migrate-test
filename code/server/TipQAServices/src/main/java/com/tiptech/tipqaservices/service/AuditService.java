@@ -1,4 +1,4 @@
-// LINT_TAG 850C84A55F321BD9976F5B4ED5F3C1C7630A52FC0DE407972985E2D71B3DB68F
+// LINT_TAG E60244C9C256755E3B7B975B341FD09C69A5E0C844D88505DDBBA763914E9F9C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -754,6 +754,7 @@ public class AuditService {
             amRecord.setAuditedNotified("F");
             amRecord.setAuditApproved("F");
             amRecord.setRStatus("A");
+            amRecord.setAssignedTo(userInfo.getLoginId());
         }
     }
     
