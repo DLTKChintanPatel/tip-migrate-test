@@ -16,7 +16,7 @@
 						<div class="equal-margin has-feedback form-group">
 							<label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
 							<input id = "stockRoomTcm" ng-disabled="vm.isFieldReadOnly()" type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.stockRoom" capitalize="true" maxlength = "2"
-							name="none" autocomplete="off" ng-change="vm.getGtLocationsList()" ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Default_Stock_Room')" >
+							name="none" autocomplete="off" ng-blur="vm.getGtLocationsList()" ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Default_Stock_Room')" >
 							<span ng-click="vm.openStockRoomFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
 						</div>
 					</div>
@@ -26,7 +26,7 @@
 						<div class="equal-margin has-feedback form-group">
 							<label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_TYPE}}">{{vm.vari[0].ASSET_TYPE}}</label>
 							<input id = "gtypeTcm" type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.gtype" capitalize="true" name="none" autocomplete="off" maxlength="4"
-							ng-disabled="vm.isFieldReadOnly()" ng-change="vm.getGtLocationsList()" ng-focus="vm.helpModalListener(vm.vari[0].ASSET_TYPE, 'Asset_Type')" >
+							ng-disabled="vm.isFieldReadOnly()" ng-blur="vm.getGtLocationsList()" ng-focus="vm.helpModalListener(vm.vari[0].ASSET_TYPE, 'Asset_Type')" >
 							<span ng-click="vm.openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
 						</div>
 					</div>

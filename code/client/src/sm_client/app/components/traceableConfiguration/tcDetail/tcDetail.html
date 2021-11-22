@@ -1060,8 +1060,6 @@
                         <input type="text" class="form-control uppercase" ng-model="vm.shelfLifeUpdateModalData.toolNum"  ng-blur="vm.findStorageLocationOnBlur()" ng-class="[{'required-field': vm.imSetup.reqToolNum == 'T' }]">
                         <span ng-click="vm.openAssetNumberFindForm(true)"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
-                </div>
-                <div class="row">
                     <div class="col-md-6">
                         <select id="stockRoomLocation" ng-model="vm.shelfLifeUpdateModalData.stockRoomLocation"
                                 class="form-control"
@@ -1069,6 +1067,7 @@
                                 ng-options="temp.location as (temp.location  + (temp.locationDesc ?  ' - '  + temp.locationDesc : '')) for temp in vm.gtLocationList"></select>
                     </div>
                 </div>
+
             </div>
             <div class="modal-footer">
                 <div class="col-md-6">

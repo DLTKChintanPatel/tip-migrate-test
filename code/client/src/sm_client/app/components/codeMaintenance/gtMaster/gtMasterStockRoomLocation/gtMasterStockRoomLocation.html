@@ -2,20 +2,20 @@
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
             <label>{{vm.vari[0].ASSET_NUMBER_TO_STOCK_ROOM_LOCATION_RELATION}}</label>
-            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-disabled="vm.isGtMasterDisabled() || vm.gtAssetToStockRoomLocationGridData.length > 0" ng-model="vm.useAssetStockLocRel" ng-click="vm.useAssetToStockLocRelCheckBoxClick()">
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-disabled="vm.isGtMasterDisabled() || vm.originalGridData.length > 0" ng-model="vm.useAssetStockLocRel" ng-click="vm.useAssetToStockLocRelCheckBoxClick()">
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
             <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.isGtMasterDisabled() || vm.useAssetStockLocRel != 'T' || !vm.domain.saveDataDisable || vm.relationDataEdited"
                     ng-click="vm.openStockRoomLocationFindForm(null, true)">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-disabled="vm.isGtMasterDisabled() || !vm.domain.saveDataDisable || vm.relationDataEdited "
+            <button class="btn" title="Beginning" ng-disabled="vm.isGtMasterDisabled() || !vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" ng-disabled="vm.isGtMasterDisabled() || !vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" ng-disabled="vm.isGtMasterDisabled() || !vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End" ng-disabled="vm.isGtMasterDisabled() || !vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="New" ng-disabled="vm.isGtMasterDisabled() || !vm.domain.saveDataDisable || vm.relationDataEdited"
                     ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.addStockRoomLocationRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="vm.isGtMasterDisabled() || !vm.domain.saveDataDisable ||  vm.relationDataEdited || || vm.useAssetStockLocRel != 'T'"
+            <button class="btn" title="Delete" ng-disabled="vm.isGtMasterDisabled() || !vm.domain.saveDataDisable ||  vm.relationDataEdited || vm.useAssetStockLocRel != 'T'"
                     ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.deleteStockRoomLocationRelWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="vm.isGtMasterDisabled() || !vm.domain.saveDataDisable || !vm.relationDataEdited"
                     ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="!vm.domain.currentSelectedRecord || vm.saveStockRoomLocationRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -32,7 +32,7 @@
                      gridconfig="vm.assetToStockRoomLocationGridConfig"
                      stategenericname="vm.assetToStockRoomLocationGridGenericName"
                      selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridStandardListContainer]"
-                     results="vm.gtAssetToStockRoomLocationGridData"
+                     results="vm.originalGridData"
                      gridcanedit="vm.gridCanEdit"
                      securitygroups= "vm.securityGroups"
                      savestate="vm.saveGridConfigOkClick"

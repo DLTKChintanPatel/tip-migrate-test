@@ -1,12 +1,11 @@
-// LINT_TAG 1E39E59D0EA1F3A5D0D40B2538979AE6E0BC943DE3B59E1ED875A0ECC2A2D619
+// LINT_TAG CB71885473A8DF7488C3975389412D16FEFEFF9107FC3E94BD5C02D82F067B2E
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import ComponentController from '../../../../components.controller';
 import TreeListController, { getTreeListInstance } from "../../../../treeList/treeList.controller";
 import { openAssetNumberFindForm } from '../../../../common/assetNumberFindForm/assetNumberFindForm.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../../grid/grid.controller';
-import GridController from './../../../../grid/grid.controller';
+import GridController, { getGridInstance } from './../../../../grid/grid.controller';
 import { openMaintenanceDetails } from './../../../common/maintenanceDetails/maintenanceDetails.controller';
 
 class CheckInTransactionController extends ComponentController {
@@ -662,9 +661,18 @@ class CheckInTransactionController extends ComponentController {
                         message = message.replace('%1%', this.domain.header.toolNum);
                         this.showWarningMessage(message);
                     } else {
-                        this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
-                        this.getGtMaster(this.domain.header.toolNum, this.domain.transactionTreeData);
-                        this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+                        this.getGtMaster(this.domain.header.toolNum)
+                            .then(result => {
+                                if (result.message) {
+                                    let message = this.getVariMessage(result.message);
+                                    this.showWarningMessage(message);
+                                }
+                                this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
+                                this.domain.transactionTreeData.forEach(row => {
+                                    row.gtLocationList = result.locations;
+                                });
+                                this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+                            });
                     }
                 });
             }
@@ -899,11 +907,20 @@ class CheckInTransactionController extends ComponentController {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
-                        this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
-                        this.filterStockRoomLocationDropDownList(dataList[0], this.domain.transactionTreeData);
-                        this.$timeout(()=> {
-                            this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
-                        }, 1000);
+                        this.filterStockRoomLocationDropDownList(dataList[0])
+                            .then(result => {
+                                if (result.message) {
+                                    this.warningMessage = this.getVariMessage(result.message);
+                                    angular.element('#warningMess').modal('show');
+                                }
+                                this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
+                                this.domain.transactionTreeData.forEach(row => {
+                                    row.gtLocationList = result.locations;
+                                });
+                                this.$timeout(()=> {
+                                    this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+                                }, 1000);
+                            });
                     }
                 });
             }
@@ -1023,50 +1040,43 @@ class CheckInTransactionController extends ComponentController {
         }
     }
 
-    filterStockRoomLocationDropDownList(gtMaster, currentTransactionRows) {
+    filterStockRoomLocationDropDownList(gtMaster) {
         if (gtMaster.gtMasterExt && gtMaster.gtMasterExt.useAssetStockLocRel === "T") {
             let params = {
                 "toolNum":      gtMaster.toolNum,
                 "businessUnit": this.userData.businessUnit,
             };
-            this.dataService.getAssetToStockRoomLocationRelList(params)
+            return this.dataService.getAssetToStockRoomLocationRelList(params)
                 .then(data => {
                     data = data.data;
                     if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        angular.element('#warningMess').modal('show');
+                        return  { 'message': data.message };
                     } else {
-                        let locations = data.assetToStockRoomLocationList.map(row => row.location);
+                        let locations = data.assetToStockRoomLocationList.map(row => row.location + "#" + row.gtType + "#" + row.stockRoom) ;
                         let filteredLocations = this.domain.gtLocationList.filter(row => {
-                            return locations.includes(row.location);
+                            return locations.includes(row.location + "#" + row.gtType + "#" + row.stockRoom);
                         });
-                        currentTransactionRows.forEach(row => {
-                            row.gtLocationList = filteredLocations;
-                        });
+                        return { 'locations': filteredLocations };
                     }
                 });
         } else {
-            currentTransactionRows.forEach(row => {
-                row.gtLocationList = angular.copy(this.domain.gtLocationList);
+            return new Promise((resolve) => {
+                resolve( { 'locations': angular.copy(this.domain.gtLocationList) });
             });
         }
     }
 
-    getGtMaster(toolNumber, currentTransactionRows) {
-        if (toolNumber) {
-            let params = {
-                "toolNum":      toolNumber,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.findAssetNumberList(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = this.getVariMessage(data.data.message);
-                    angular.element('#warningMess').modal('show');
-                    return;
-                }
-                this.filterStockRoomLocationDropDownList(data.data.gtMasterList[0], currentTransactionRows);
-            });
-        }
+    getGtMaster(toolNumber) {
+        let params = {
+            "toolNum":      toolNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.findAssetNumberList(params).then(data => {
+            if (data.data.message) {
+                return { 'message': data.data.message };
+            }
+            return this.filterStockRoomLocationDropDownList(data.data.gtMasterList[0]);
+        });
     }
 }
 

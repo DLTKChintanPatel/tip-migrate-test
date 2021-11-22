@@ -1,4 +1,4 @@
-// LINT_TAG C0CE4B159B308BA794045AFA11059D6BE0E2DE68321EE8D1C7B879D4B5A9C45D
+// LINT_TAG D5C8F5E6CE82A0314A031C69B8342F0E1BF3809378951FAC7B2100AE216E0431
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -525,29 +525,28 @@ class TraceableConfigurationController extends ComponentController {
     }
 
     validateStockRoomLocation() {
-        if (this.currentRecord && this.isNullOrEmpty(this.currentRecord.toolNum)) {
-            return new Promise((resolve, reject) => {
+        if (this.shelfLifeUpdateModalData && !this.shelfLifeUpdateModalData.toolNum) {
+            return new Promise((resolve) => {
                 resolve(true);
             });
         }
         let params = {
-            "toolNum":           this.currentRecord.toolNum,
+            "toolNum":           this.shelfLifeUpdateModalData.toolNum,
             "businessUnit":      this.userData.businessUnit,
-            'stockRoomLocation': this.currentRecord.stockRoomLocation
+            'stockRoomLocation': this.shelfLifeUpdateModalData.stockRoomLocation
         };
         return this.dataService.validateStockRoomLocation(params)
             .then(data => {
-                data = data.data;
                 if (data.data.message === "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION" || data.data.message === "LOCATION_RELATION_INVALID") {
-                    let warningMessage = self.vari[0][data.data.message];
-                    warningMessage = warningMessage.replace("(%1%)", this.record.toolNum);
-                    return  self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("(%1%)", this.shelfLifeUpdateModalData.toolNum);
+                    return  this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         angular.element('#stockRoomLocation').focus();
                         return false;
                     });
                 } else if (data.data.message === "STOCK_ROOM_LOCATION_LOOKUP_WARN") {
-                    let warningMessage = self.vari[0][data.data.message];
-                    return self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
+                    let warningMessage = this.vari[0][data.data.message];
+                    return this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
                         if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
                             return true;
                         } else {

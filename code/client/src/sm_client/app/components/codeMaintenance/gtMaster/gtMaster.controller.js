@@ -1,4 +1,4 @@
-// LINT_TAG B2F1E5BA5713CAFF61644CE9598821F3D54E3D5A44ECEDDD335014EB53593237
+// LINT_TAG 20CACC1F440CD9884C0B0CDEEA7DC3177DB38D4884146EECA1131167003DEF5F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1709,9 +1709,10 @@ class GTMasterController extends CodeMaintenanceController {
                         angular.element( '#warningMessGTMasterIdentification' ).modal( 'show' );
                     } else {
                         let locations = data.assetToStockRoomLocationList.map(row => row.location);
-                        this.domain.gtMaster.gtLocations = this.domain.gtMaster.gtLocations.filter(row => {
+                        this.domain.gtMaster.gtLocations = this.domain.gtLocations.filter(row => {
                             return locations.includes(row.location);
                         });
+                        this.domain.gtMaster.gtLocations.unshift({});
                     }
                 });
         }

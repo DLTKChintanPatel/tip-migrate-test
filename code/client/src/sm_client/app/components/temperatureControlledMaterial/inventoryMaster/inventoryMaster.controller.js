@@ -1,4 +1,4 @@
-// LINT_TAG 9D5573AB2FFE2D7C0CAB390B91220902F5C8F285EB52CEDF99BBFE976B87C521
+// LINT_TAG 64AEFF45BE38EB9FEFBD7EDBF00947D69410B30FC68709680A096C47F54C8C42
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -51,6 +51,7 @@ class InventoryMasterController extends ComponentController {
         this.setChangeStatusAttachmentConfig();
         this.setAccess();
         this.getActiveStatuses();
+        this.getPwAdmin();
 
         this.qrOpts = {
             "margin": 1,
@@ -189,28 +190,25 @@ class InventoryMasterController extends ComponentController {
         }
     }
 
-    getPwAdmin(e) {
-        const self = this;
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "moduleType":   'TCM'
-        };
+    getPwAdmin() {
+        if (!this.domain.pwAdmin || Object.keys(this.domain.pwAdmin).length == 0) {
+            const self = this;
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "moduleType":   'TCM'
+            };
 
-        this.dataService.getModuleSetupData(params)
-            .then(data => {
-                if (data.data.message) {
-                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    self.domain.pwAdmin = data.data.tcmPwadmin;
-                    $('#inventoryMasterMemo').attr('contenteditable', data.data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
-                    $('#changeStatusMemo').attr('contenteditable', data.data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
-                    self.timeout(() => {
-                        e.component.option({
-                            "disabled": !self.domain.pwAdmin.conditionalFormattingAllowance
-                        });
-                    }, 0);
-                }
-            });
+            this.dataService.getModuleSetupData(params)
+                .then(data => {
+                    if (data.data.message) {
+                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        self.domain.pwAdmin = data.data.tcmPwadmin;
+                        $('#inventoryMasterMemo').attr('contenteditable', data.data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
+                        $('#changeStatusMemo').attr('contenteditable', data.data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
+                    }
+                });
+        }
     }
 
     setAccess() {

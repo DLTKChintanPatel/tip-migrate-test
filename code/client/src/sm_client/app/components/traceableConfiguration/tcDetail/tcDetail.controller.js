@@ -1,4 +1,4 @@
-// LINT_TAG 71462D31ADEF0689214A5A7F585A265982CC752BB947CEE72C9D5C3ADCA0EA27
+// LINT_TAG FD7BD6EB558E77323FA0C1F53F5F410EF8FD1943B314B374BC7D4137B72A0CD6
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -5950,9 +5950,9 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     findStorageLocationOnBlur() {
-        if (this.currentRecord && this.currentRecord.toolNum) {
+        if (this.shelfLifeUpdateModalData && this.shelfLifeUpdateModalData.toolNum) {
             let params = {
-                "toolNum":      this.currentRecord.toolNum,
+                "toolNum":      this.shelfLifeUpdateModalData.toolNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.findAssetNumberList(params).then(data => {
@@ -5980,16 +5980,21 @@ class TcDetailController extends TraceableConfigurationController {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
-                        let stockRoomLocationRelationList = data.assetToStockRoomLocationList.map(row => row.location);
-                        this.gtLocationList = this.domain.gtLocationList.filter(row => stockRoomLocationRelationList.includes(row.location));
+                        let stockRoomLocationRelationList = data.assetToStockRoomLocationList.map(row =>
+                            row.location + "#" + row.gtype + "#" + row.stockRoom);
+                        this.gtLocationList = this.domain.gtLocationList.filter(row =>
+                            stockRoomLocationRelationList.includes(row.location + "#" + row.gtype + "#" + row.stockRoom));
                         if (this.gtLocationList.length === 1) {
                             this.record.stockRoomLocation = this.gtLocationList[0].location;
                         }
                         this.gtLocationList.unshift({});
                     }
                 });
+        } else if (gtMaster) {
+            this.gtLocationList = this.domain.gtLocationList.filter(row => row.gtype == gtMaster.gtype && row.stockRoom == gtMaster.stockRoom);
+            this.gtLocationList.unshift({});
         } else {
-            this.gtLocationList = angular.copy(this.domain.gtLocationList);
+            this.gtLocationList = [];
         }
     }
 }

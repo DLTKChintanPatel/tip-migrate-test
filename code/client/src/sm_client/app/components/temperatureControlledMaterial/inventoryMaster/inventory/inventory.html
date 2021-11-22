@@ -40,7 +40,7 @@
             <div class="row">
                 <input id="toolNumInput" ng-disabled="vm.disableFldBasedOnCondition()" capitalize="true" maxlength="50"
                        ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.showToolNumAsterisk()}" 
-                       type="text" ng-model="vm.record.toolNum" ng-blur="vm.findStorageLocationOnBlur()"
+                       type="text" ng-model="vm.record.toolNum" ng-blur="vm.findStorageLocationOnBlur(true)"
                        style="width:80%" name="toolNumInput" autocomplete="off"
                        ng-focus="vm.helpModalListener(vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER, 'STORAGE_LOCATION_ASSET_NUMBER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:2')">
                 <span ng-hide="vm.disableFldBasedOnCondition()"
@@ -505,7 +505,7 @@
             </div>
             <div class="row">
                 <select id="stockRoomLocation" ng-model="vm.record.stockRoomLocation"
-                        class="form-control"
+                        class="form-control" ng-change="vm.dataChanged()"
                         ng-class="{'required-field': vm.domain.imSetup.stockRoomLocationValidate === 'V'}"
                         ng-disabled="vm.disableEditRecord()"
                         style="width:80%" autocomplete="off"

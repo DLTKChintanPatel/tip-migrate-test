@@ -1,4 +1,4 @@
-// LINT_TAG 77F2CAEC011B21AA379422EED5021B48E1D1FC72855C5003E388EA6CFC4682D3
+// LINT_TAG 7D32049A9D1B49E5343DA3162692702FECF3559E4C7AD4E5588A120F79C60982
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -484,8 +484,8 @@ class TcmTransactionInController extends ComponentController {
     }
 
     validateStockRoomLocation() {
-        if (this.currentRecord && this.isNullOrEmpty(this.currentRecord.toolNum)) {
-            return new Promise((resolve, reject) => {
+        if (this.currentRecord && this.currentRecord.toolNum) {
+            return new Promise((resolve) => {
                 resolve(true);
             });
         }
@@ -496,17 +496,16 @@ class TcmTransactionInController extends ComponentController {
         };
         return this.dataService.validateStockRoomLocation(params)
             .then(data => {
-                data = data.data;
                 if (data.data.message === "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION" || data.data.message === "LOCATION_RELATION_INVALID") {
-                    let warningMessage = self.vari[0][data.data.message];
-                    warningMessage = warningMessage.replace("(%1%)", this.record.toolNum);
-                    return  self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("(%1%)", this.currentRecord.toolNum);
+                    return  this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         angular.element('#stockRoomLocation').focus();
                         return false;
                     });
                 } else if (data.data.message === "STOCK_ROOM_LOCATION_LOOKUP_WARN") {
-                    let warningMessage = self.vari[0][data.data.message];
-                    return self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
+                    let warningMessage = this.vari[0][data.data.message];
+                    return this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
                         if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
                             return true;
                         } else {
@@ -1048,8 +1047,10 @@ class TcmTransactionInController extends ComponentController {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
-                        let stockRoomLocationRelationList = data.assetToStockRoomLocationList.map(row => row.location);
-                        this.gtLocationList = this.domain.gtLocationList.filter(row => stockRoomLocationRelationList.includes(row.location));
+                        let stockRoomLocationRelationList = data.assetToStockRoomLocationList.map(row =>
+                            row.location + "#" + row.gtype + "#" + row.stockRoom);
+                        this.gtLocationList = this.domain.gtLocationList.filter(row =>
+                            stockRoomLocationRelationList.includes(row.location + "#" + row.gtype + "#" + row.stockRoom));
                         if (this.gtLocationList.length === 1) {
                             this.record.stockRoomLocation = this.gtLocationList[0].location;
                         }
@@ -1057,7 +1058,8 @@ class TcmTransactionInController extends ComponentController {
                     }
                 });
         } else {
-            this.gtLocationList = angular.copy(this.domain.gtLocationList);
+            this.gtLocationList = this.domain.gtLocationList.filter(row => row.gtype == gtMaster.gtype && row.stockRoom == gtMaster.stockRoom);
+            this.gtLocationList.unshift({});
         }
     }
 }
