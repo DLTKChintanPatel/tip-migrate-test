@@ -1,4 +1,4 @@
-// LINT_TAG 2FDF07C044F28A48E461B02B9611F8682789AE4B26CBBB0C5CCEFC8716A2060
+// LINT_TAG 8CA45DC1CD29361FB0919BC41FB8D753389175EB41BDE195F6F61186336050D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -184,10 +184,12 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
                 qOptions.getParameters().put(key, "%" + conditionValue + "%");
                 break;
             case "INLIST11":
-                String conditionValueList = getConditionValueListFromCriteriaNode(criteriaValueNode);
-                result = recordColumnName + " IN ( :" + key + " )";
-                qOptions.getParameters().put(key, conditionValueList);
-                break;
+                List<String> conditionValueList = getConditionValueListFromCriteriaNode(criteriaValueNode);
+                if(!conditionValueList.isEmpty()) {
+                    result = recordColumnName + " IN ( :" + key + " )";
+                    qOptions.getLists().put(key, conditionValueList);
+                    break;
+                }
             default:
                 break;
         }
@@ -775,19 +777,14 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return result;
     }
 
-    public String getConditionValueListFromCriteriaNode(JsonNode criteriaValueNode) {
-        StringBuilder sb = new StringBuilder(2048);
+    public List<String> getConditionValueListFromCriteriaNode(JsonNode criteriaValueNode) {
+        List<String> conditionValues = new ArrayList<>();
         int numberOfCriteriaValues = criteriaValueNode.size();
         if(numberOfCriteriaValues > 0) {
-            for(int index = 0; index < numberOfCriteriaValues; index++) {
-                sb.append("'");
-                sb.append(criteriaValueNode.get(index).asText());
-                sb.append("'");
-                if(index < (numberOfCriteriaValues - 1)) {
-                    sb.append(" , ");
-                }
+            for(JsonNode criteriaValue : criteriaValueNode) {
+                conditionValues.add(criteriaValue.asText());
             }
         }
-        return sb.toString();
+        return conditionValues;
     }
 }
