@@ -1,4 +1,4 @@
-// LINT_TAG 6C209A018F59793AAC2FE761C92ECD180F49E01A1E506B6076FABBF5E8D9CD01
+// LINT_TAG 528B4D32EBEAF606643193D0759C1976347F203F30BE9351C9B88B588601F033
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -514,13 +514,13 @@ class ViewAllocationsListController extends ViewAllocationsController {
             {
                 "alignment": 'center',
                 "dataField": 'matHandlingExpLifeDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.MATERIAL_HANDLING_LIFE_EXPIRATION_DATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'remHandlingLifeMinCure',
-                "caption":   lang.REMAINING_COOLER_MINUTES
+                "caption":   lang.REMAINING_HANDLING_LIFE_MINUTES_AT_CURE
             },
         ];
         return columns;
