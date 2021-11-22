@@ -2,7 +2,9 @@
 #
 # This should be invoked with:
 #
-# python fix_file_bus.py <CSV file path> <base filesystem path> <output CSV file path>
+# python fix_file_bus.py <CSV file path> <base filesystem path> <output CSV file path> [<encoding>]
+#
+# If <encoding> is not specified it will default to 'utf-8'.
 
 import sys
 import csv
