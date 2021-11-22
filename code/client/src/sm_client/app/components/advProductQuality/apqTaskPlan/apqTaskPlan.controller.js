@@ -1,4 +1,4 @@
-// LINT_TAG E3469FF03F07A2E3A6793D4B7027669A5FA812E246420EFC1267E0378827490B
+// LINT_TAG ADB396EB133B50BD1368C575E5D2EBBBD63F8C89EEE8D38188801054E8DDA030
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -31,6 +31,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.apqTypeTaskPlanTempRelList = [];
         this.currentSelectedRecordApqType = null;
         this.allAttachmentBarSettings = [];
+        this.timeout = $timeout;
         this.activate(false);
 
         $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
@@ -274,10 +275,10 @@ class ApqTaskPlanController extends AdvProductQualityController {
             } else if ( e.key.dateCompleted && e.newData.completedBy != undefined
                             && !self.isNullOrEmptyZeroAsNotNull(e.oldData.completedBy)
                                 && self.isNullOrEmptyZeroAsNotNull(e.newData.completedBy) ) {
+                e.component.cancelEditData();
                 self.showMessageBox('PLEASE_ENTER_COMPLETE_BY', this.enums.MESSAGE_DIALOG_BOX.OK)
                     .then((res) => {
                         self.focusOnACell("completedBy", self);
-                        e.newData.completedBy = e.oldData.completedBy;
                     });
                 self.isTaskPlanGridCellUpdating = false;
                 d.reject();
@@ -335,7 +336,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
             if ( data.message ) {
                 if ( data.message.includes( "INVALID" ) ) {
                     gridEvent.component.cancelEditData();
-                    self.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', this.enums.MESSAGE_DIALOG_BOX.OK);
+                    self.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', this.enums.MESSAGE_DIALOG_BOX.OK).then (() =>{
+                        self.focusOnACell(field, self);
+                    });
                 }
                 self.isTaskPlanGridCellUpdating = false;
                 deferred.reject();
@@ -348,9 +351,8 @@ class ApqTaskPlanController extends AdvProductQualityController {
     }
 
     focusOnACell(cellName, self) {
-        let dataGrid = getGridInstance(self.apqTaskPlanGridContainer);
         let index = gridGetRowIndexByKey(self.apqTaskPlanGridContainer, self.currentSelectedTask);
-        dataGrid.focus(dataGrid.getCellElement(index, cellName));
+        self.setFocusOnAParticularCellOfGrid(index, self.apqTaskPlanGridContainer, cellName, self.timeout);
     }
 
     allowEditDateCompleteAndCompleteBy(self) {
