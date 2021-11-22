@@ -1,4 +1,4 @@
-// LINT_TAG BD142FC7997CFCDB0CB7E7CB59064F592D63CE6BC08F9C3E924AD78C175D4EBB
+// LINT_TAG D7450F86697EB8F595B63A900683BEA786D8FE86A7DABB6CADA1F21C1FD6EA63
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -796,6 +796,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         "specificInstructionCommentText":      this.updateHtml5ToSave(),
                         "snSpecificInstruction":               this.specificInstructionRecord
                     };
+                }
+                if (this.specificInstructionRecord.workOrder && this.specificInstructionRecord.workOrder != 'N/A' && this.specificInstructionRecord.snSpecInstructionsPk == 0) {
+                    this.dataService.addMRUEntry('workOrderMRU', this.specificInstructionRecord.workOrder);
+                }
+                if (this.specificInstructionRecord.partNumber && this.specificInstructionRecord.snSpecInstructionsPk == 0) {
+                    this.dataService.addMRUEntry('partNumberMRU', this.specificInstructionRecord.partNumber);
                 }
                 this.specificInstructionDetailsService.saveOrUpdateSpecificInstructionData( params ).then( data =>{
                     if ( data.message == "DUPLICATE_ACTIVE_SPECIFIC_INSTRUCTION" ) {

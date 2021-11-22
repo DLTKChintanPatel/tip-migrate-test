@@ -1,4 +1,4 @@
-// LINT_TAG 1C25698E893C8BED2C6E7881F8037B43ADADCA047928814052E2F5F47E622AE6
+// LINT_TAG 983DF63B5DEB41DDA7CF71F332EFAF9AA9B2860C287AABF81FA160817D94CB31
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -435,6 +435,9 @@ class TetsInspectionCreateController extends TestInspectController {
             this.componentDetails.defectCode = selectedDefectCode ? selectedDefectCode.defectCode : null;
             this.componentDetails.defectQty = this.dataObject.defectQty;
             componentArr = [ this.componentDetails ];
+            if (this.componentDetails.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.componentDetails.partNumber);
+            }
         }
         componentArr.forEach(row => {
             row.partNumber = row.partNumber ? row.partNumber.toUpperCase() : row.partNumber;
@@ -452,6 +455,10 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.toolUsageData.forEach(function (item) {
             temp.push(item.toolNum);
         });
+
+        if (this.dataObject.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.dataObject.partNumber);
+        }
 
         this.dataObject.inspPartRevision = this.dataObject.inspPartRevision ? this.dataObject.inspPartRevision.toUpperCase() : "";
         return {
@@ -1913,6 +1920,9 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     saveDateCodeEntry() {
+        if (this.currentDateCodeEntry.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.currentDateCodeEntry.partNumber);
+        }
         this.dateCodeEntry = angular.copy(this.currentDateCodeEntry);
     }
     resetDateCodeEntry() {

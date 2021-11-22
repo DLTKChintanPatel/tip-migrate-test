@@ -1,4 +1,4 @@
-// LINT_TAG FA3B79D9FA382BF1E45B1ACD73F06D53BB0585FBCC95F450B94D520E609A3442
+// LINT_TAG 7E42F40F84F338FF4FD51ADEF9571D9654328846030524ADA111F183784A9E6B
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -183,6 +183,16 @@ class DmTaskPlanController extends dmProcessController {
         this.setupAttachBars( this.taskResultsAttachSettings );
         this.setupAttachBars( this.dmTaskPlanCodeAttachSettings );
         this.setupAttachBars( this.dmTaskTemplateCodeAttachSettings );
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly(canEditThisStatus) {
+        setTimeout(() => {
+            this.addDeleteDisable = true;
+            this.gridCanEdit = false;
+            this.dispoTaskInsAttachSettings.isViewOnly = true;
+            this.taskResultsAttachSettings.isViewOnly = true;
+        });
     }
 
     getTaskPlanGridConfig ( self ) {

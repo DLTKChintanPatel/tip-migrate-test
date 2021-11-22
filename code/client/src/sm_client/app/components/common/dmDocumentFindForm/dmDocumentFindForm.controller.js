@@ -1,4 +1,4 @@
-// LINT_TAG A712F2DA030825864504EDC507DE6BEE1D66BC1B60B27ED2FE2550F5D43A5917
+// LINT_TAG ECB74AED1AD92484A1FDB21B95C26D81760108979FE8A5BB3FE854C81E4FCA25
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -121,6 +121,10 @@ class DmDocumentFindFormController extends ComponentController {
         this.findDmDocumentQuery = false;
         this.findDmDocumentQueryResult = true;
         this.dmDocumentListGridData = [];
+
+        if (this.findForm.partNumber) {
+            this.dataService.addMRUEntry("partNumberMRU", this.findForm.partNumber);
+        }
 
         if (this.findForm.dateCreatedFrom && !this.findForm.dateCreatedTo) {
             this.findForm.dateCreatedTo = this.findForm.dateCreatedFrom;

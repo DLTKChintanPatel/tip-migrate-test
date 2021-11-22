@@ -1,4 +1,4 @@
-// LINT_TAG C85BCA14B2192AAC4A08517C5104E8BF7B473B7902CE0A1D282D65BF975A613B
+// LINT_TAG 38ACB9A6AE20EBAEC11EA06AACE045883E3F667B818AD59689F9C8C0B652834E
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRelController from '../internalCustSerialNumRel.controller';
@@ -78,6 +78,12 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
     }
 
     performQuery() {
+        if (this.domain.queryObject.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.domain.queryObject.workOrder);
+        }
+        if (this.domain.queryObject.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+        }
         let params = {
             "businessUnit":          this.userData.businessUnit,
             "operator":              this.domain.queryObject.operator,

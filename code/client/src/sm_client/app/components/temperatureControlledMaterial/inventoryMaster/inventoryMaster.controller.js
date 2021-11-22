@@ -46,6 +46,7 @@ class InventoryMasterController extends ComponentController {
         });
 
         this.getImSetup();
+        this.getPwAdmin();
         this.activate();
         this.setRequalificationAttachmentConfig();
         this.setChangeStatusAttachmentConfig();
@@ -169,7 +170,7 @@ class InventoryMasterController extends ComponentController {
             });
     }
 
-    getPwAdmin(e) {
+    getPwAdmin() {
         const self = this;
         let params = {
             "businessUnit": this.userData.businessUnit,

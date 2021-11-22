@@ -1,4 +1,4 @@
-// LINT_TAG 53D7426585CB3D7B85F2DAAB4F64A6689AF920CB7941384076664562D2D37C6D
+// LINT_TAG 87CCA32F2432B2088B84FA049184216F12F244E7A69C9DC38E274D45A68CFB81
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -965,6 +965,9 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveNcIdentificationData(ncRecordParams) {
+        if (ncRecordParams.nonconformance.ncPn) {
+            this.dataService.addMRUEntry('partNumberMRU', ncRecordParams.nonconformance.ncPn);
+        }
         this.ncIdentificationService.saveNcIdentification(ncRecordParams)
             .then(data => {
                 $log.info('saveNcDataToDb Received: ', data);

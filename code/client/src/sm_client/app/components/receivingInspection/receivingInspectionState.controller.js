@@ -1,4 +1,4 @@
-// LINT_TAG E12295B62AF666A9CD5B5A5A705877FE48EAA54D3A478573CD5A34C4D846A5B9
+// LINT_TAG EE1D0676805BD82642C42596E8DA40F321F48E26EAB7977AF50EB53E60E48884
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -959,6 +959,10 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     previewCriteria() {
+        if (this.previewCriteriaFields.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.previewCriteriaFields.partNumber);
+        }
+
         let params = angular.copy(this.previewCriteriaFields);
 
         params.risn = this.domain.currentSelectedRI.risn;

@@ -1,4 +1,4 @@
-// LINT_TAG 8E2D5C2EABE71029B6EA65C1306EBA2EE582706604B4AA38DE6279838A83ECAA
+// LINT_TAG 863EFCE25DB38BF9F4675C5AF013D09FA66BB60725136F903160750C8A2A3A6D
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -150,6 +150,12 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
     }
 
     performQuery() {
+        if (this.domain.queryObject.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.domain.queryObject.workOrder);
+        }
+        if (this.domain.queryObject.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+        }
         let params = {
             "businessUnit":                this.userData.businessUnit,
             "rStatus":                     this.domain.queryObject.rstatus == "T" ? "A" : "I",

@@ -1,4 +1,4 @@
-// LINT_TAG 9EF81435B98A5C6DFA233F6B1867BF657DB547955B7B0B46FED5196669982DAD
+// LINT_TAG 9A64E968C1D1C7F54C5D9A82F0A4F756B65533BD775720FC8A6EC118C39CE71
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -80,6 +80,13 @@ class InventoryItemNumberFindFormController extends ComponentController {
         $log.info( "findInventoryItemNumber" );
         angular.element( '#fiinResultTab' ).trigger( 'click' );
         this.inventoryItemNumberListGridData = [];
+
+        if ( this.findForm.workOrder ) {
+            this.dataService.addMRUEntry( "workOrderMRU", this.findForm.workOrder );
+        }
+        if ( this.findForm.partNumber ) {
+            this.dataService.addMRUEntry( "partNumberMRU", this.findForm.partNumber );
+        }
 
         let params = {
             "inventoryItemNumber": this.findForm.inventoryItemNumber,
