@@ -1,4 +1,4 @@
-// LINT_TAG 81DDDE6B00331AD1C0732FA1CE9EFC583860D552FBBE53D2903C04D95F5728A
+// LINT_TAG 869FCE2576AD4799C9BFB6DAA7BE88EC8A4F80F224E3B9E283D2B91E6658ED2E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -870,20 +870,8 @@ public class AccessControlDAO extends BaseDAO {
         try {
             transaction = session.beginTransaction();
             transaction.setTimeout( 1000 );
-            if ( isNew ) {
-                session.save( acIds );
-            } else {
-                session.update( acIds );
-            }
 
-            AcIdsAudit acIdsAudit = new AcIdsAudit();
-            PropertyHelper.copyProperties(acIds, acIdsAudit, PropertyHelper.getNullPropertyNames(acIds));
-            acIdsAudit.setAcIdsAuditPk(0);
-            session.save(acIdsAudit);
-            
-            if(acIds.getRStatus().equals("I")){
-                this.deleteLoginIdApprGrpRelatedInfo(session, acIds.getLoginid());
-            }
+            saveOrUpdateLoginId(acIds, isNew, session);
 
             transaction.commit();
             session.close();
@@ -899,6 +887,24 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         return isSuccess;
+    }
+
+    public boolean saveOrUpdateLoginId(AcIds acIds, boolean isNew, Session session) {
+        if ( isNew ) {
+            session.save( acIds );
+        } else {
+            session.update( acIds );
+        }
+
+        AcIdsAudit acIdsAudit = new AcIdsAudit();
+        PropertyHelper.copyProperties(acIds, acIdsAudit, PropertyHelper.getNullPropertyNames(acIds));
+        acIdsAudit.setAcIdsAuditPk(0);
+        session.save(acIdsAudit);
+
+        if(acIds.getRStatus().equals("I")){
+            this.deleteLoginIdApprGrpRelatedInfo(session, acIds.getLoginid());
+        }
+        return true;
     }
     
     private void deleteLoginIdApprGrpRelatedInfo(Session session, String loginId){
@@ -916,13 +922,7 @@ public class AccessControlDAO extends BaseDAO {
             transaction = session.beginTransaction();
             transaction.setTimeout( 1000 );
 
-            AcIdsAudit acIdsAudit = new AcIdsAudit();
-            PropertyHelper.copyProperties(acIds, acIdsAudit, PropertyHelper.getNullPropertyNames(acIds));
-            acIdsAudit.setAcIdsAuditPk(0);
-
-            session.save( acIds );
-            session.save(acIdsAudit);
-            saveLoginIdSecurityGroups(securityGroups, session);
+            saveLoginIdWithSecurityGroups(acIds, securityGroups, session);
 
             transaction.commit();
             session.close();
@@ -934,6 +934,16 @@ public class AccessControlDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+
+    public void saveLoginIdWithSecurityGroups(AcIds acIds, List<AcIdSecgrpRel> securityGroups, Session session) throws Exception {
+        AcIdsAudit acIdsAudit = new AcIdsAudit();
+        PropertyHelper.copyProperties(acIds, acIdsAudit, PropertyHelper.getNullPropertyNames(acIds));
+        acIdsAudit.setAcIdsAuditPk(0);
+
+        session.save( acIds );
+        session.save(acIdsAudit);
+        saveLoginIdSecurityGroups(securityGroups, session);
     }
 
     public void saveLoginIdSecurityGroups(List<AcIdSecgrpRel> securityGroups, Session session) {
@@ -960,18 +970,9 @@ public class AccessControlDAO extends BaseDAO {
         try {
             transaction = session.beginTransaction();
             transaction.setTimeout(1000);
-            if (isNew) {
-                session.save(acIdsBum);
-            } else {
-                session.update(acIdsBum);
-            }
-            saveOrUpdateAcIdsBumExtTable(session, acIdsBum);
 
-            AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
-            PropertyHelper.copyProperties(acIdsBum, acIdsBumAudit, PropertyHelper.getNullPropertyNames(acIdsBum));
-            acIdsBumAudit.setAcIdsBumAuditPk(0);
-            session.save(acIdsBumAudit);
-            saveAcIdsBumAuditExtTable(session, acIdsBumAudit);
+            saveOrUpdateAcIdsBum(acIdsBum, isNew, session);
+
             transaction.commit();
             session.close();
             isSuccess = true;
@@ -986,6 +987,23 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         return isSuccess;
+    }
+
+    public boolean saveOrUpdateAcIdsBum(AcIdsBum acIdsBum, boolean isNew, Session session) throws Exception {
+        if (isNew) {
+            session.save(acIdsBum);
+        } else {
+            session.update(acIdsBum);
+        }
+        saveOrUpdateAcIdsBumExtTable(session, acIdsBum);
+
+        AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
+        PropertyHelper.copyProperties(acIdsBum, acIdsBumAudit, PropertyHelper.getNullPropertyNames(acIdsBum));
+        acIdsBumAudit.setAcIdsBumAuditPk(0);
+        session.save(acIdsBumAudit);
+        saveAcIdsBumAuditExtTable(session, acIdsBumAudit);
+
+        return true;
     }
 
     public void saveOrUpdateAcIdsBumExtTable(Session session, AcIdsBum login) throws Exception {
@@ -1085,16 +1103,8 @@ public class AccessControlDAO extends BaseDAO {
         try {
             transaction = session.beginTransaction();
             transaction.setTimeout(1000);
-            if (added) {
-                session.save(countryCode);
-            } else {
-                session.delete(countryCode);
-            }
 
-            AcIdCountryCodeRelAudit countryCodeAudit = new AcIdCountryCodeRelAudit();
-            PropertyHelper.copyProperties(countryCode, countryCodeAudit, PropertyHelper.getNullPropertyNames(countryCode));
-            countryCodeAudit.setAcIdCntryCodeRelAuditPk(0);
-            session.save(countryCodeAudit);
+            addOrDeleteAcIdCountryCode(countryCode, added, session);
 
             transaction.commit();
             session.close();
@@ -1112,8 +1122,25 @@ public class AccessControlDAO extends BaseDAO {
         return isSuccess;
     }
 
-    public AcIdCountryCodeRel getAcIdCountryCodeRelByLoginIdAndCountryCode(String loginid, String countryCode) {
-        Session session = sessionFactory.getCurrentSession();
+    public boolean addOrDeleteAcIdCountryCode(AcIdCountryCodeRel countryCode, boolean added, Session session) {
+        if (added) {
+            session.save(countryCode);
+        } else {
+            session.delete(countryCode);
+        }
+
+        AcIdCountryCodeRelAudit countryCodeAudit = new AcIdCountryCodeRelAudit();
+        PropertyHelper.copyProperties(countryCode, countryCodeAudit, PropertyHelper.getNullPropertyNames(countryCode));
+        countryCodeAudit.setAcIdCntryCodeRelAuditPk(0);
+        session.save(countryCodeAudit);
+
+        return true;
+    }
+
+    public AcIdCountryCodeRel getAcIdCountryCodeRelByLoginIdAndCountryCode(String loginid, String countryCode, Session session) {
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(AcIdCountryCodeRel.class);
         cr.add(Restrictions.eq("loginid", loginid));
         cr.add(Restrictions.eq("countryCode", countryCode));
@@ -2332,9 +2359,16 @@ public class AccessControlDAO extends BaseDAO {
         List<AcIdAssociation> response = cr.list();
         return response;
     }
-    
+
     public AcIdAssociation getLoginAssociation(String association, String associationType) {
         Session session = sessionFactory.getCurrentSession();
+        return getLoginAssociation(association, associationType, session);
+    }
+    
+    public AcIdAssociation getLoginAssociation(String association, String associationType, Session session) {
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(AcIdAssociation.class);
         cr.add(Restrictions.eq("association", association));      
         cr.add(Restrictions.eq("associationType", associationType));
@@ -2349,17 +2383,9 @@ public class AccessControlDAO extends BaseDAO {
         try {
             transaction = session.beginTransaction();
             transaction.setTimeout(1000);
-            if (added) {
-                session.save(association);
-            } else {
-                session.delete(association);
-            }
 
-            AcIdAssociationAudit associationAudit = new AcIdAssociationAudit();
-            PropertyHelper.copyProperties(association, associationAudit, PropertyHelper.getNullPropertyNames(association));
-            associationAudit.setAcIdAssociationAuditPk(0);
-            associationAudit.setRecordStatus(added ? "ADDED" : "REMOVED");
-            session.save(associationAudit);
+            addOrDeleteAcIdAssociation(association, added, session);
+
             transaction.commit();
             isSuccess = true;
         } catch ( Exception e ) {
@@ -2374,6 +2400,22 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         return isSuccess;
+    }
+
+    public boolean addOrDeleteAcIdAssociation(AcIdAssociation association, boolean added, Session session) {
+        if (added) {
+            session.save(association);
+        } else {
+            session.delete(association);
+        }
+
+        AcIdAssociationAudit associationAudit = new AcIdAssociationAudit();
+        PropertyHelper.copyProperties(association, associationAudit, PropertyHelper.getNullPropertyNames(association));
+        associationAudit.setAcIdAssociationAuditPk(0);
+        associationAudit.setRecordStatus(added ? "ADDED" : "REMOVED");
+        session.save(associationAudit);
+
+        return true;
     }
     
     public List<AcIdAssociationAudit> getLoginAssociationsAudit(String loginID) {
