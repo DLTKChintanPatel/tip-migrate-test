@@ -1,4 +1,4 @@
-// LINT_TAG AD73D209B6AE99230BBBD39440C76F320E7B9142235A7CF86DE706FF2437BBA3
+// LINT_TAG 82355B36477A05A58B0B68FF144ACBF766A7144DF581A3D653BB47EF25F76536
 /**
  * Base controller class
  */
@@ -990,7 +990,7 @@ class ComponentController {
                     });
                     self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
                     delete self.configListMap[gridContainer][self.selectedGridLayoutConfig[gridContainer].configPk];
-                    self.selectedGridLayoutConfig[gridContainer] = {};
+                    self.mapSecurityGroupAndSelectGridLayoutConfig(gridContainer);
                     self.restoreOriginalGridConfig(gridContainer);
                 }
             });
@@ -1061,6 +1061,10 @@ class ComponentController {
         });
 
         this.selectBoxInstance[gridContainer] = instance;
+        this.mapSecurityGroupAndSelectGridLayoutConfig(gridContainer);
+    }
+
+    mapSecurityGroupAndSelectGridLayoutConfig(gridContainer) {
         //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
         this.securityGroups[gridContainer] = {};
         this.selectedGridLayoutConfig[gridContainer] = {};
@@ -1119,6 +1123,7 @@ class ComponentController {
         angular.element('#' + gridContainer + 'Config').modal('hide');
         angular.element('#' + gridContainer + 'SavePrompt').modal('hide');
         let self = pageScope;
+        let overWriteConfigPk = null;
         for (let config in self.configListMap[gridContainer]) {
             if (self.configListMap[gridContainer][config].configName === self.selectedGridLayoutConfig[gridContainer].configName) {
                 if (!confirm) {
@@ -1130,6 +1135,8 @@ class ComponentController {
                         this.warningMessage = this.lang.CAN_NOT_CHANGE_WARN;
                         angular.element('#' + gridContainer + 'Warn').modal('show');
                         return;
+                    } else {
+                        overWriteConfigPk = config;
                     }
                 }
             }
@@ -1152,8 +1159,9 @@ class ComponentController {
             angular.element('#' + gridContainer + 'Warn').modal('show');
             return;
         }
+        let configPk = self.selectedGridLayoutConfig[gridContainer].configPk || overWriteConfigPk;
         //Save the settings in database
-        self.dataService.updateGridLayoutCofig(self.getUser(), genericConfigName, self.selectedGridLayoutConfig[gridContainer].configPk, self.selectedGridLayoutConfig[gridContainer].configName, gridSetting, self.selectedGridLayoutConfig[gridContainer].isPublic, securityGroups).then(result => {
+        self.dataService.updateGridLayoutCofig(self.getUser(), genericConfigName, configPk, self.selectedGridLayoutConfig[gridContainer].configName, gridSetting, self.selectedGridLayoutConfig[gridContainer].isPublic, securityGroups).then(result => {
             if (!result.data.message && result.data.success) {
                 let newConfig = {
                     "configName":      self.selectedGridLayoutConfig[gridContainer].configName,
@@ -1180,6 +1188,8 @@ class ComponentController {
                         "value": self.selectedGridLayoutConfig[gridContainer].configPk,
                         "text":  self.selectedGridLayoutConfig[gridContainer].configName
                     });
+                }
+                if (!found || confirm) {
                     //Update the selectbox datasource
                     self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
                     //Set current config as active in select box
