@@ -1,4 +1,4 @@
-// LINT_TAG 528B4D32EBEAF606643193D0759C1976347F203F30BE9351C9B88B588601F033
+// LINT_TAG EB9E7A55FE5831FB201218B3E6C37258B60D074FCC1A37FC55A0C5BDD4121BBA
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -515,6 +515,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
                 "alignment": 'center',
                 "dataField": 'matHandlingExpLifeDate',
                 "dataType":  'datetime',
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang.MATERIAL_HANDLING_LIFE_EXPIRATION_DATE
             },
             {
