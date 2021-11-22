@@ -32,8 +32,11 @@ def create_file(old_bu, old_filename, base_path):
 
 # The main body of the script
 def main():
-    if len(sys.argv) == 3:
-        with open(sys.argv[1], newline='') as csv_in_file:
+    argv = sys.argv[:]
+    if len(argv) == 3:
+        argv.append('utf-8')
+    if len(argv) == 4:
+        with open(argv[1], newline='', encoding=argv[3]) as csv_in_file:
             first_row = True
             csv_reader = csv.reader(csv_in_file)
             for row in csv_reader:
@@ -46,13 +49,9 @@ def main():
                             row[3] == 'NEW_FILENAME'
                     first_row = False
                 if not skip_row:
-                    row = create_file(row[0], row[2], sys.argv[2])
-                    if row:
-                        csv_writer.writerow(row)
-                        csv_out_file.close()      
-                        csv_in_file.close()
+                    create_file(row[0], row[2], argv[2])
     else:
-        sys.exit('Usage: python %s <csv-file-path> <base-path>' % sys.argv[0])
+        sys.exit('Usage: python %s <csv-file-path> <base-path> [<encoding>]' % argv[0])
 
 # The script's entry point
 if __name__ == '__main__':

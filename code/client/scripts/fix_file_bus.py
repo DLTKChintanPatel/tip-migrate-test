@@ -60,7 +60,7 @@ def test_identical(path0, path1):
 
 # The main body of the script
 def main():
-    argv = sys.argv
+    argv = sys.argv[:]
     if len(argv) == 4:
         argv.append('utf-8')
     if len(argv) == 5:
