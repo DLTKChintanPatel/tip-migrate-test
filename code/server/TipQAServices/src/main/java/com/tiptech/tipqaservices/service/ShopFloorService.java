@@ -1,4 +1,4 @@
-// LINT_TAG BC72974FA7A61D493D3AA86D7221E35A71EC2FD044194FEC200B1C80A54338CD
+// LINT_TAG 97B4008257299EAB9092B9842D5F2E41912AC794EA54B57784E6A8AE603FED76
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6013,6 +6013,10 @@ public class ShopFloorService {
         Date now = dateUtils.getCurrentUTCDate();
         String whoModified = userInfo.getLoginId();
         for(ImMaterialAllocation matAllocRecord : materialAllocations) {
+            if("T".equals(matAllocRecord.getIsCured())) {
+                //if the material is already cured, then do nothing
+                continue;
+            }
             boolean needToUpdate = false;
             if(initiateMaterialHandlingLifeFunc) {
                 needToUpdate = performMatHandlingLifeFunc(matAllocRecord, now);
