@@ -1,4 +1,4 @@
-// LINT_TAG FDF055C44687341E8D08F561F2D5A0B252312BA3F98EDD8755EE87E464C2C9D
+// LINT_TAG 2AB51C287915FCD146012B164475C3605B74191560F518FEB579B5FC0A0DAFA1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeAging;
@@ -695,10 +695,11 @@ public class FailureModeEffectsDAO extends BaseDAO {
         session.save(object);
     }
 
-    public List<FmeAppr> getFmeApprovalsList(Long fmesn) {
+    public List<FmeAppr> getFmeApprovalsList(Long fmesn, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "fmesn", fmesn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "revision"));
         return queryList(FmeAppr.class, conditions, orderConditions);

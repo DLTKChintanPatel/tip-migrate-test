@@ -1,4 +1,4 @@
-// LINT_TAG EA4A16F16FDD3F2F0D4B361806E478BCE361C458CBD9EF03BA5DFA6DA3B55761
+// LINT_TAG 8C3EA5A8E7AC6F820B1E5108D28FC18AD97B4A8F618FB961470E35ACCE65F628
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,6 +54,7 @@ import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.collections.map.HashedMap;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -209,7 +210,10 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY, \n ");
         sb.append(" G_WORK_ORDERS.CHANGE_EVENT_NUM, \n ");
         sb.append(" G_WORK_ORDERS.HOLD_STEP_ORDER, \n ");
-        sb.append(" G_WORK_ORDERS.HOLD_STEP_ORDER_SUB \n ");
+        sb.append(" G_WORK_ORDERS.HOLD_STEP_ORDER_SUB, \n ");
+        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_MTSN, \n");
+        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP, \n");
+        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE \n");
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
@@ -218,6 +222,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "LEFT JOIN G_PROJECT_TASK ON G_PROJECT_TASK.PROJECT_ID = G_WORK_ORDERS.PROJECT_ID AND G_PROJECT_TASK.TASK_ID = G_WORK_ORDERS.TASK_ID AND G_PROJECT_TASK.BUSINESS_UNIT IN (:buList) \n" );
         sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
         sb.append(" LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN (:buList) \n");
+        sb.append( "LEFT JOIN G_MANUFACTURING_PLAN ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
         for ( String join : qOptions.getJoins() ) {
             sb.append( join );
             sb.append( "\n" );
@@ -374,6 +379,9 @@ public class ShopFloorDAO extends BaseDAO {
             if(item[71] != null) {
                 dto.setHoldStepOrderSub(((BigDecimal)item[71]).longValue());
             }
+            dto.setShopFloorHeaderMtsn(item[72] == null ? 0 : ((BigDecimal)item[72]).longValue());
+            dto.setShopFloorHeaderAttachGrp(item[73] == null ? 0 : ((BigDecimal)item[73]).longValue());
+            dto.setShopFloorHeaderEnable(StringHelper.getStringValueFromQueryResult(item[74]));
             response.add( dto );
         }
         return response;
@@ -3230,7 +3238,8 @@ public class ShopFloorDAO extends BaseDAO {
                                                           boolean hasAllocationConditions,
                                                           boolean customElementRequired,
                                                           boolean timeControlledRequired,
-                                                          boolean timeLapseRequired) {
+                                                          boolean timeLapseRequired, 
+                                                          QueryOptionsDTO qOptions) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT DISTINCT G_WORK_ORDERS.G_WORK_ORDERS_PK, \n");
         sql.append("        G_WORK_ORDERS.WORK_ORDER, \n");
@@ -3339,6 +3348,7 @@ public class ShopFloorDAO extends BaseDAO {
         if(hasAllocationConditions && visitedMaterials != null && !visitedMaterials.isEmpty()) {
             query.setParameterList("visitedMaterials", visitedMaterials);
         }
+        qOptions.setQueryParameter(query, sql.toString());
 
         List<Object[]> queryResponse = query.list();
 
