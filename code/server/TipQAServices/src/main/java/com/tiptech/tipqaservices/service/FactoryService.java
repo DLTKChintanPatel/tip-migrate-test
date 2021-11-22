@@ -1,4 +1,4 @@
-// LINT_TAG 9B0305CE242E9262ABD77D0DB241E67FCDBE9E9B5F7C6893097558EC673C43DF
+// LINT_TAG 5BFFA7807F8F2357B12789F9E0EF35B0B3C0480BA3451F5F6D328326E5E36D92
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,13 +12,14 @@ import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -70,7 +71,7 @@ public class FactoryService {
     
     public FactoryCodeListResponseDTO listFactoryCodes(ListFactoryCodeRequestDTO req) {
         FactoryCodeListResponseDTO response = new FactoryCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GFactoryCode> factoryCodes = factoryDAO.listFactoryCodes(businessUnits, req);
         response.setgFactoryCodesList(factoryCodes);
         return response;

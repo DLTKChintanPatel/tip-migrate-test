@@ -1,4 +1,4 @@
-// LINT_TAG 8CE14B1B690D4F92EBF76A2065EB770077CEEC42C0B2A2F701F1D30A93CBDBA7
+// LINT_TAG 6ED59D8FA60D92A10C0E765B6E1000F73F68B90C0429AD13E4ED6A500BC13386
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -53,6 +53,18 @@ public class DeltekToQAOptions {
     
     @JsonProperty("ActivateWorkOrderPickList")
     public Boolean activateWorkOrderPickList;
+
+    @JsonProperty("ActivateWOCustomer")
+    public Boolean activateWOCustomer;
+
+    @JsonProperty("ActivateWORouting")
+    public Boolean activateWORouting;
+
+    @JsonProperty("ActivateWOBOM")
+    public Boolean activateWOBOM;
+
+    @JsonProperty("ActivateWorkOrderSNAssign")
+    public Boolean activateWorkOrderSNAssign;
     
     @JsonProperty("OrganizationID")
     public String organizationID; // TODO: need to be removed
@@ -103,6 +115,10 @@ public class DeltekToQAOptions {
                 ", adminLoginId='" + adminLoginId + '\'' +
                 ", errorLoggingName='" + errorLoggingName + '\'' +
                 ", activateWorkOrderPickList=" + activateWorkOrderPickList +
+                ", activateWOCustomer=" + activateWOCustomer +
+                ", activateWORouting=" + activateWORouting +
+                ", activateWOBOM=" + activateWOBOM +
+                ", activateWorkOrderSNAssign=" + activateWorkOrderSNAssign +
                 ", organizationID='" + organizationID + '\'' +
                 ", warehouseID='" + warehouseID + '\'' +
                 ", numberOfLeftMostCharacters=" + numberOfLeftMostCharacters +

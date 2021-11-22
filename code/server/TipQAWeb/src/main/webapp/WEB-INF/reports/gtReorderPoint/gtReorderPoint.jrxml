@@ -39,7 +39,7 @@
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="108" y="0" width="342" height="20" backcolor="#999999" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="14" isBold="true"/>
+					<font size="15" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
@@ -73,34 +73,34 @@
 				<subreportExpression><![CDATA["gtReorderPointSubReport.jasper"]]></subreportExpression>
 			</subreport>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="67" y="0" width="70" height="20" backcolor="#999999" uuid="a371a6d5-ed43-4adc-b266-40ec11a5e369"/>
+				<reportElement positionType="Float" mode="Opaque" x="80" y="0" width="82" height="20" backcolor="#999999" uuid="a371a6d5-ed43-4adc-b266-40ec11a5e369"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font size="10" isBold="false"/>
+					<font size="12" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{toolType}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="207" y="0" width="80" height="20" backcolor="#999999" uuid="9949f478-e584-4172-9a7a-e139b5745bdb"/>
+				<reportElement positionType="Float" mode="Opaque" x="236" y="0" width="90" height="20" backcolor="#999999" uuid="9949f478-e584-4172-9a7a-e139b5745bdb"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font size="10" isBold="false"/>
+					<font size="12" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{stockRoom}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="67" height="20" backcolor="#999999" uuid="d82cce77-2e00-4b00-9cad-f6c9e929c2ad">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="80" height="20" backcolor="#999999" uuid="d82cce77-2e00-4b00-9cad-f6c9e929c2ad">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[ "Asset Type"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Asset Type"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="137" y="0" width="70" height="20" backcolor="#999999" uuid="632cfbba-6a2e-4e58-9d86-764ea5cf4bf1">
+				<reportElement positionType="Float" mode="Opaque" x="154" y="0" width="82" height="20" backcolor="#999999" uuid="632cfbba-6a2e-4e58-9d86-764ea5cf4bf1">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room"]]></textFieldExpression>
 			</textField>
@@ -109,16 +109,24 @@
 	<pageFooter>
 		<band height="28" splitType="Stretch">
 			<textField>
-				<reportElement x="478" y="8" width="53" height="20" uuid="9afec9d9-fd86-42b2-b9eb-6916dc13d1fb"/>
-				<textElement textAlignment="Right"/>
+				<reportElement x="448" y="8" width="77" height="20" uuid="9afec9d9-fd86-42b2-b9eb-6916dc13d1fb"/>
+				<textElement textAlignment="Right">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="538" y="8" width="34" height="20" uuid="fb774156-cb86-47d3-8cb6-2aeabae907d5"/>
+				<reportElement x="527" y="8" width="44" height="20" uuid="fb774156-cb86-47d3-8cb6-2aeabae907d5"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="11" y="10" width="122" height="18" uuid="a353723f-b3ca-4d23-af28-22502c3ad942"/>
+				<reportElement x="11" y="10" width="152" height="18" uuid="a353723f-b3ca-4d23-af28-22502c3ad942"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<line>

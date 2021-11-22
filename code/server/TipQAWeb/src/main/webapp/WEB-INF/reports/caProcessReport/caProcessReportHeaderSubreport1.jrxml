@@ -22,7 +22,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fieldLabel}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="60" y="0" width="70" height="20" isPrintWhenDetailOverflows="true" uuid="15e7355f-cdda-4e0d-8cd2-c64af1e0ed0c">
 					<printWhenExpression><![CDATA[new Boolean($F{fieldLabel} != "barcode")]]></printWhenExpression>
 				</reportElement>

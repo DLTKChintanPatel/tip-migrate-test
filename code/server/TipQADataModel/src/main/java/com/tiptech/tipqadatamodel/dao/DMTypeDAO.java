@@ -1,4 +1,4 @@
-// LINT_TAG 50F436E8D9D199620299218879A9811B5BFA4C822E369B62FC1ECAD0B8D004B5
+// LINT_TAG 2C2C3B25FFFF4FE4AFC8CA4D83FD7CCA27D69665A67AC70745AB6FAFF285E256
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -226,7 +226,7 @@ public class DMTypeDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(DmType.class);
         cr.add(Restrictions.in("businessUnit", businessUnit));
-        if (!StringHelper.isNullorEmpty(typeDesc)) {
+        if (!StringHelper.isNullorEmpty(dmTypeCode)) {
             cr.add(Restrictions.eq("dmTypeCode", dmTypeCode));
         }
 

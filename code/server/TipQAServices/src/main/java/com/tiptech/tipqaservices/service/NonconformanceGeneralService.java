@@ -1,4 +1,4 @@
-// LINT_TAG F2A9690A6EE7849DE79704E8DB0CACE231E53FA4C56AAC22457A56B3BF5E865E
+// LINT_TAG 920024A854F36D5B7D85C04F3736F40038781392518ED4F309798423CB2C1DDF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -69,7 +69,6 @@ import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractListResponseDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationDataResponseDTO;
@@ -120,15 +119,18 @@ import com.tiptech.tipqaservices.dto.ProjectProgramRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDayOfWeekRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveEscalationDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -420,7 +422,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         ZNextId ncTaskPlanTemplateUpperNext = null;
         NcTaskPlanTemplateUpper obj = new NcTaskPlanTemplateUpper();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         
         if(request.getTemplateUlsn() == 0) {
             //If new

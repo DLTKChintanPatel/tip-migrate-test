@@ -1,4 +1,4 @@
-// LINT_TAG 1C1C9DC155AFAAA6FD238974763DCF49F6F471F546C8D7C2AF8413AA0A95F91B
+// LINT_TAG EED5BA2C616F96F23E3CB2BFC6D4CF4F718F6D01CB1C8555DC37DF10E7706DC3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -242,6 +242,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -793,36 +794,39 @@ public class CorrectiveActionService extends BaseDAO {
         }
         
         List<CAListResultDTO> caRecordsWithCauseCode = exportLicenseSvc.filterExportUnrestricted(expitems);
-        
-        //Filter those which doesn't have cause code
-        for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
-            boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
-            //TWJ-4571 Now grabbing max type record not rev specific
-            CaTypeHist caTypes = caTypeDAO.getCaTypeHist(caRecord.getCaType(), null, businessUnitList);
-            if(isNullorEmpty(userInfo.getRestrictSupplier())) {
-                caRecords.add(caRecord);    //If internal user
-            } else if(userInfo.getLoginId().equals(caRecord.getCaWhoResp()) &&  !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
-                caRecords.add(caRecord);
-            } else if ("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
-                caRecords.add(caRecord);
-            } else {
-                List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
-                boolean hasCauseCode = false;
-                for (int i = 0; i < calineCaCo.size() && !hasCauseCode; i++) {
-                    //hasCauseCode = hasCauseCode ? hasCauseCode : !isNullorEmpty(calineCaCo.get(i).getCauseCode());
-                    //TWJ-4571 - We now need to evaluate the cause code for either charge supplier with failure or allow viewable from the portal with assigned cause.
-                    if(!hasCauseCode && !isNullorEmpty(calineCaCo.get(i).getCauseCode())) {
-                        GCauseCodes cause = gCauseCodesDAO.getCauseCode(calineCaCo.get(i).getCauseCode(), businessUnitList);
-                        if(!isNull(cause) && ("T".equals(cause.getChargeV()) || "T".equals(cause.getAllowPortalView()))){
-                            hasCauseCode = true;
+
+        //Moving nonrestricted user out of for loop
+        if(isNullorEmpty(userInfo.getRestrictSupplier())) {
+            caRecords.addAll(caRecordsWithCauseCode);
+        } else {
+            //Filter those which doesn't have cause code
+            for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
+                boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
+                //TWJ-4571 Now grabbing max type record not rev specific
+                CaTypeHist caTypes = caTypeDAO.getCaTypeHist(caRecord.getCaType(), null, businessUnitList);
+                if (userInfo.getLoginId().equals(caRecord.getCaWhoResp()) && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
+                    caRecords.add(caRecord);
+                } else if ("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
+                    caRecords.add(caRecord);
+                } else {
+                    List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
+                    boolean hasCauseCode = false;
+                    for (int i = 0; i < calineCaCo.size() && !hasCauseCode; i++) {
+                        //hasCauseCode = hasCauseCode ? hasCauseCode : !isNullorEmpty(calineCaCo.get(i).getCauseCode());
+                        //TWJ-4571 - We now need to evaluate the cause code for either charge supplier with failure or allow viewable from the portal with assigned cause.
+                        if (!hasCauseCode && !isNullorEmpty(calineCaCo.get(i).getCauseCode())) {
+                            GCauseCodes cause = gCauseCodesDAO.getCauseCode(calineCaCo.get(i).getCauseCode(), businessUnitList);
+                            if (!isNull(cause) && ("T".equals(cause.getChargeV()) || "T".equals(cause.getAllowPortalView()))) {
+                                hasCauseCode = true;
+                            }
                         }
                     }
+                    if (hasCauseCode && hasSite) {
+                        caRecords.add(caRecord);
+                    }
                 }
-                if (hasCauseCode && hasSite) {
-                    caRecords.add(caRecord);
-                }
-            }
 
+            }
         }
 
         HashMap<String, String> caTypesAvailableToViewOnly = new HashMap<>();
@@ -3338,7 +3342,7 @@ public class CorrectiveActionService extends BaseDAO {
 
     public RiskAssessmentLevelListResponseDTO getRiskAssessmentLevels(RiskAssessmentLevelListRequestDTO request) {
         RiskAssessmentLevelListResponseDTO response = new RiskAssessmentLevelListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GRiskAssessmentLevel> riskAssessmentLevelList = gRiskAssessmentLevelDAO.getRiskAssessmentLevelsByQuery(request, businessUnitList);
         response.setRiskAssessmentLevelList(riskAssessmentLevelList);
         return response;
@@ -3350,8 +3354,8 @@ public class CorrectiveActionService extends BaseDAO {
 
         //Save or Update
         if (request.getGRiskAssessmentLevelPk() == 0) {
-            GRiskAssessmentLevel riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), businessUnitList);
-            if (riskAssessmentLevel != null) {
+            List <GRiskAssessmentLevel> riskAssessmentLevels = gRiskAssessmentLevelDAO.getRiskAssessmentLevelList(request.getRiskAssessmentLevel(), businessUnitList);
+            if (!riskAssessmentLevels.isEmpty()) {
                 response.setMessage("DUPLICATE_RISK_ASSESSMENT_LEVEL_EXISTS");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
@@ -3367,7 +3371,7 @@ public class CorrectiveActionService extends BaseDAO {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
-        riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), businessUnitList);
+        riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), Arrays.asList(request.getBusinessUnit()));
         if(riskAssessmentLevel == null) {
             response.setMessage("SAVING_UPDATING_RISK_ASSESSMENT_LEVEL_FAILED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

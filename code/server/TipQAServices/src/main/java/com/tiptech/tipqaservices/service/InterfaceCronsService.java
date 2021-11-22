@@ -1,4 +1,4 @@
-// LINT_TAG 19AD32DBA004A2CEB29BC5B9E84CF554D098F4DB48B712992598A0653F33E202
+// LINT_TAG 7DBFB78E4D1D045B38630266D83D8DFF4A03958DCCE1C38B868B9092F73E522E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,9 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.ProcessAgentEscalationChDTO;
+import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
+import com.tiptech.tipqadatamodel.dao.RskTaskPlanDAO;
+import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -69,6 +72,9 @@ import com.tiptech.tipqadatamodel.domain.GtTypeExt;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.RskRecord;
+import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
+import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.SrLetterDistribution;
 import com.tiptech.tipqadatamodel.domain.TSRLetterDistributionOptions;
 import com.tiptech.tipqadatamodel.domain.TSRMonthlyResultOptions;
@@ -85,6 +91,7 @@ import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationCaDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationDmDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationNcDTO;
+import com.tiptech.tipqadatamodel.dto.RskTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
@@ -233,7 +240,16 @@ public class InterfaceCronsService extends InterfaceERPService {
 
     @Autowired
     private CmTypeDAO cmTypeDAO;
-    
+
+    @Autowired
+    private RiskManagementDAO riskManagementDAO;
+
+    @Autowired
+    private RskTypeDAO rskTypeDAO;
+
+    @Autowired
+    private RskTaskPlanDAO rskTaskPlanDAO;
+
     @Override
     Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
 
@@ -295,6 +311,11 @@ public class InterfaceCronsService extends InterfaceERPService {
             processAgentEscalationForCm(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForCmTaskPlanning");
             processAgentEscalationForCmTaskPlanning(agentInfo, logId, logs);
+            logger.debug("processAgentEscalationForRsk");
+            processAgentEscalationForRsk(agentInfo, logId, logs);
+            logger.debug("processAgentEscalationForRskTaskPlanning");
+            processAgentEscalationForRskTaskPlanning(agentInfo, logId, logs);
+
             
             logger.debug("processAgentEscalation Complete");
         
@@ -2971,5 +2992,230 @@ public class InterfaceCronsService extends InterfaceERPService {
     private void clearEscFieldsForCm(CmRecord cmRecord) {
         cmRecord.setNextEscDate(null);
         cmRecord.setLastEscLoginid(null);
+    }
+
+    private void processAgentEscalationForRsk(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Started Agent Escalation For Rsk.", logs);
+
+        List<RskRecord> rskRecordList = riskManagementDAO.getRskRecordListForEscalation(agentInfo.getBusinessUnit());
+        Date currentDate = dateUtils.getCurrentUTCDate();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(agentInfo.getBusinessUnit());
+
+        if (rskRecordList != null && rskRecordList.size() > 0) {
+            for (RskRecord record : rskRecordList) {
+                RskTypeHist typeHist = rskTypeDAO.getRskTypeHistByRevision(record.getRskType() , record.getTypeRev() != null ?
+                        record.getTypeRev() : 0, businessUnitList);
+                if (typeHist == null) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "RSK Type not found for Escalation For Rsk.",
+                            logs);
+                    continue;
+                }
+                processEscalationEmailForRskRecord(record, typeHist, currentDate, agentInfo, logId, logs);
+            }
+        }
+
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Completed Agent Escalation For Rsk.", logs);
+    }
+
+    private void processEscalationEmailForRskRecord(RskRecord recordEsc, RskTypeHist typeHist, Date currentDate,
+                                                   AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        try {
+            if (recordEsc != null && recordEsc.getNextEscDate() != null && recordEsc.getNextEscDate().compareTo(currentDate) < 1) {
+                String templateDescription = StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid()) ?
+                        typeHist.getNotifiTempltWarnUser() : typeHist.getNotifiTempltEscalation();
+                boolean sendToSupervisor = !StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid());
+                agentLog.addAgentLogDetails(agentInfo, logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Started to send email for RSK Record with Rsksn: " + recordEsc.getRsksn() + ".",
+                        logs);
+
+                EmailResponseDTO emailResponse = notificationTemplateService.writeEmailRecordForRskEscalation(recordEsc,
+                        templateDescription,
+                        null,
+                        false,
+                        null);
+
+                if (emailResponse != null && emailResponse.isSentSuccess()) {
+                    Long escOverdue = getEscOverdueByRskStatus(typeHist, recordEsc.getRskStatus());
+                    if (escOverdue == null
+                            || (sendToSupervisor && emailResponse.isSupervisorNotFound())
+                            || emailResponse.getLastSuccessfulSentId() == null) {
+                        clearEscFieldsForRsk(recordEsc);
+                    } else {
+                        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(),
+                                recordEsc.getBusinessUnit());
+                        if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                            clearEscFieldsForRsk(recordEsc);
+                        } else {
+                            recordEsc.setNextEscDate(nextDateInRange.calculateNextDate(currentDate, escOverdue.intValue(), recordEsc.getBusinessUnit()));
+                            recordEsc.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                        }
+                    }
+                    recordEsc.setRevision(recordEsc.getRevision() + 1);
+                    recordEsc.setDateModified(currentDate);
+                    recordEsc.setWhoModified("system");
+                    riskManagementDAO.saveOrUpdateRskRecord(recordEsc);
+
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email sent successfully.",
+                            logs);
+                } else if (emailResponse != null && !emailResponse.isSentSuccess()) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email was not sent.",
+                            logs);
+                }
+            }
+
+        } catch (Exception ex) {
+            String stackTrace = AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsService.processEscalationEmailForRskRecord Exception evaluating Email Writing: "
+                            + ex.getMessage(),
+                    logs, stackTrace);
+            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    private Long getEscOverdueByRskStatus(RskTypeHist rskTypeHist, String cmStatus){
+        Long response = null;
+        switch (cmStatus) {
+            case "NEW":
+                response = rskTypeHist.getEscOverdueNew();
+                break;
+            case "WA":
+                response = rskTypeHist.getEscOverdueWa();
+                break;
+            case "WCL":
+                response = rskTypeHist.getEscOverdueWcl();
+                break;
+            case "WP":
+                response = rskTypeHist.getEscOverdueWp();
+                break;
+            default:
+                break;
+        }
+        return response;
+    }
+
+    private void clearEscFieldsForRsk(RskRecord rskRecord) {
+        rskRecord.setNextEscDate(null);
+        rskRecord.setLastEscLoginid(null);
+    }
+
+    private void processAgentEscalationForRskTaskPlanning (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+
+        agentLog.addAgentLogDetails(agentInfo, logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Started Agent Escalation For Rsk Task Planning.",
+                logs);
+
+        List<RskTaskPlanDTO> taskPlanList = rskTaskPlanDAO.convertRskTaskPlanDTOList(rskTaskPlanDAO.getRskTaskPlanListForEscalation(agentInfo.getBusinessUnit()));
+        Date currentDate = dateUtils.getCurrentUTCDate();
+        List<String> buList = new ArrayList<>();
+        buList.add(agentInfo.getBusinessUnit());
+
+        if (taskPlanList != null && taskPlanList.size() > 0) {
+            for (RskTaskPlanDTO record : taskPlanList) {
+                RskRecord rskRecord = riskManagementDAO.getRskRecordByRskSn(record.getRsksn(), record.getBusinessUnit());
+                if ("VD".equals(rskRecord.getRskStatus()) || "CLS".equals(rskRecord.getRskStatus())) {
+                    continue;
+                }
+                RskTypeHist typeHist = rskTypeDAO.getRskTypeHistByRevision(rskRecord.getRskType(), rskRecord.getTypeRev(), buList);
+                if (typeHist == null) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "RSK Type not found for Escalation For Rsk Task Plan.",
+                            logs);
+                    continue;
+                }
+                processEscaltionEmailForRskTaskPlan(record, rskRecord, typeHist, currentDate, agentInfo, logId, logs);
+            }
+        }
+        agentLog.addAgentLogDetails(agentInfo, logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Completed Agent Escalation For Rsk Task Planning.",
+                logs);
+    }
+
+    private void processEscaltionEmailForRskTaskPlan(RskTaskPlanDTO rskTaskPlan, RskRecord rskRecord, RskTypeHist typeHist,
+                                                    Date currentDate, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        try {
+            if (rskTaskPlan != null && rskTaskPlan.getNextEscDate() != null && rskTaskPlan.getNextEscDate().compareTo(currentDate) < 1) {
+                String templateDescription = typeHist.getNotifiTempltTaskCompleted();
+                boolean sendToSupervisor = !StringHelper.isNullorEmpty(rskTaskPlan.getLastEscLoginid());
+                agentLog.addAgentLogDetails(agentInfo, logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Started to send email for RSK Task Planning with RSKSN: " + rskTaskPlan.getRsksn()
+                                + " and TPSN: " + rskTaskPlan.getTpsn() + ".",
+                        logs);
+
+                EmailResponseDTO emailResponse = notificationTemplateService.writeEmailRecordForRskEscalation(rskRecord,
+                        templateDescription,
+                        null,
+                        true,
+                        rskTaskPlan);
+
+                if (emailResponse != null && emailResponse.isSentSuccess()) {
+                    Long escOverdue = typeHist.getEscOverdueWp();
+                    if (escOverdue == null
+                            || (sendToSupervisor && emailResponse.isSupervisorNotFound())
+                            || emailResponse.getLastSuccessfulSentId() == null) {
+                        clearEscFieldsForRskTaskPlan(rskTaskPlan);
+                    } else {
+                        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(),
+                                rskTaskPlan.getBusinessUnit());
+                        if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                            clearEscFieldsForRskTaskPlan(rskTaskPlan);
+                        } else {
+                            rskTaskPlan.setNextEscDate(nextDateInRange.calculateNextDate(currentDate,
+                                    escOverdue.intValue(),
+                                    rskTaskPlan.getBusinessUnit()));
+                            rskTaskPlan.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                        }
+                    }
+                    rskTaskPlan.setRevision(rskTaskPlan.getRevision() + 1);
+                    rskTaskPlan.setDateModified(currentDate);
+                    rskTaskPlan.setWhoModified("system");
+
+                    RskTaskPlan rskTaskPlanCopy = new RskTaskPlan();
+                    copyProperties(rskTaskPlan, rskTaskPlanCopy);
+                    rskTaskPlanDAO.saveOrUpdateRskTaskPlan(rskTaskPlanCopy);
+
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email sent successfully.",
+                            logs);
+                } else if (emailResponse != null && !emailResponse.isSentSuccess()) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email was not sent.",
+                            logs);
+
+                }
+            }
+
+        } catch (Exception ex) {
+            String stackTrace = AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsService.processAgentEscalationForRskTaskPlanning Exception evaluating Email Writing: "
+                            + ex.getMessage(),
+                    logs, stackTrace);
+            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
+    }
+
+    private void clearEscFieldsForRskTaskPlan(RskTaskPlanDTO rskTaskPlan) {
+        rskTaskPlan.setNextEscDate(null);
+        rskTaskPlan.setLastEscLoginid(null);
     }
 }

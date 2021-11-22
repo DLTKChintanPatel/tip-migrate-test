@@ -43,7 +43,9 @@
 			</image>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="50" y="0" width="700" height="18" isRemoveLineWhenBlank="true" uuid="892c5253-222c-4bf8-838b-e2c1263d8339"/>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{text}]]></textFieldExpression>
 			</textField>
 		</band>

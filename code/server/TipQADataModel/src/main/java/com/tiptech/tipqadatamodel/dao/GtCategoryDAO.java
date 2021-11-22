@@ -9,7 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtCategory;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -18,6 +17,8 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  *
@@ -67,13 +68,13 @@ public class GtCategoryDAO extends BaseDAO{
         GtCategory response = (GtCategory) cr.uniqueResult();
         return response;
     }
-    public GtCategory duplicateAssetCategory(String category,List<String> businessUnits) {
+    public List<GtCategory> duplicateAssetCategory(String category,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCategory.class);
         cr.add(Restrictions.eq("category", category));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        GtCategory response = (GtCategory) cr.uniqueResult();
+        List<GtCategory> response = cr.list();
         return response;
     }
     public GtCategory getCategory(String category,String businessUnit) {

@@ -1,4 +1,4 @@
-// LINT_TAG 74875315CF9C483362984D623CFF00907CD84FF530E5F686DD128CFE90619B22
+// LINT_TAG D981A09D2D049B72326B6DBBF1FCE86E5C04E2C0AA5198BA4424F34A8E141039
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -311,6 +311,11 @@ public class RiskManagementDAO extends BaseDAO {
         } finally {
             session.close();
         }
+    }
+
+    public void saveOrUpdateRskRecord(RskRecord rskRecord) {
+        Session session = sessionFactory.getCurrentSession();
+        updateRskRecord(session, rskRecord);
     }
 
     public void updateRskRecord(Session session, RskRecord rskRecord) {

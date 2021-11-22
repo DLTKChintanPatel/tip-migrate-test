@@ -1,4 +1,4 @@
-// LINT_TAG A411D5DEDB55992721C9ADD1563C9EA7A623F1EEDDC322C3B3C780A5558E8FF1
+// LINT_TAG 1F160106738270247F07ACC33AB50FFCB19BA97265FDA33C2C494395EE225FC7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
+import com.tiptech.tipqadatamodel.domain.FmeAppr;
 import com.tiptech.tipqadatamodel.domain.FmeRecordHist;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
@@ -654,7 +655,7 @@ public class AuditTrailService {
 
     public AuditTrailResponseDTO getFmeAuditTrailRecords(String fmesn, String businessUnit) throws Exception {
         AuditTrailResponseDTO response = new AuditTrailResponseDTO();
-        String[] tableNames = {"FAILURE_MODE_EFFECTS", "PROCESSING", "TASK_PLANNING", "CLOSURE"};
+        String[] tableNames = {"FAILURE_MODE_EFFECTS", "PROCESSING", "TASK_PLANNING", "APPROVALS", "CLOSURE"};
         List<AuditTrailRecordDTO> records = new ArrayList<>();
         Map<String, List<AuditTrailColumnDTO>> fmeAuditTrailColumns = getFmeAuditTrailColumns();
         List<Object> fmeRecordHist = null;
@@ -662,12 +663,12 @@ public class AuditTrailService {
             AuditTrailRecordDTO auditTrailRecord = new AuditTrailRecordDTO();
             auditTrailRecord.setTableName(tableName);
             auditTrailRecord.setColumnNames(fmeAuditTrailColumns.get(tableName));
-            if(tableName == "TASK_PLANNING") {
+            if("TASK_PLANNING".equals(tableName) || "APPROVALS".equals(tableName)) {
                 auditTrailRecord.setRowData(getFmeAuditTrailRowData(tableName, fmesn, businessUnit));
             } else {
                 if(fmeRecordHist == null) {
                     fmeRecordHist = getFmeAuditTrailRowData(tableName, fmesn, businessUnit);
-}
+                }
                 auditTrailRecord.setRowData(fmeRecordHist);
             }
 
@@ -753,6 +754,17 @@ public class AuditTrailService {
                 collect(Collectors.toList());
         columnResponse.put("TASK_PLANNING", columnDtos);
 
+        allFields = getAllFields(new ArrayList(), FmeAppr.class);
+        columnDtos = allFields.stream().
+                filter(item -> (!item.getName().toUpperCase().endsWith("PK"))).
+                map(column -> {
+                    AuditTrailColumnDTO auditTrailColumn = new AuditTrailColumnDTO();
+                    auditTrailColumn.setDataField(column.getName());
+                    return auditTrailColumn;
+                }).
+                collect(Collectors.toList());
+        columnResponse.put("APPROVALS", columnDtos);
+
         return columnResponse;
     }
 
@@ -769,6 +781,8 @@ public class AuditTrailService {
             case "TASK_PLANNING":
                 rowData = auditTrailDao.getAuditTrail((Class)FmeTaskPlanHist.class, criteria, businessUnit);
                 break;
+            case "APPROVALS":
+                rowData = auditTrailDao.getAuditTrail((Class)FmeAppr.class, criteria, businessUnit);
             default:
                 break;
         }
