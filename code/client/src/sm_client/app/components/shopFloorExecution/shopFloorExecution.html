@@ -651,7 +651,7 @@
                             {{vm.vari[0].DATA_COLLECTION}}
                         </a>
                     </li>
-                    <li id="operationNotesTab" ng-if="!vm.domain.shopDataOpenedFromGroupManagement" role="presentation" class="tablinks active" ng-class="{'disabled': vm.unsavedChangesInDataCollectionTab()}" onclick="openTab(event, 'operationNotes')">
+                    <li id="operationNotesTab" role="presentation" class="tablinks active" ng-class="{'disabled': vm.unsavedChangesInDataCollectionTab()}" onclick="openTab(event, 'operationNotes')">
                         <a id="mtffopnote" ng-attr-title="{{vm.vari[0].SFE_OPERATION_NOTES}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].SFE_OPERATION_NOTES}}
                         </a>
@@ -3004,7 +3004,7 @@
                     <div class="row">
                         <label>{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
                     </div>
-                    <div class='row'>
+                    <div class='row margin-btn-rows'>
                         <div class="col-md-12">
                             <div class="row">
                                 <div class="col-md-2">
@@ -3032,7 +3032,6 @@
                             </div>
                         </div>
                     </div>
-                    <br/>
                     <div class="row">
                         <!-- notes-->
                         <div id="resultInstructionsContainerGm" class="col-md-12">

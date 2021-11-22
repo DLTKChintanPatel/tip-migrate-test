@@ -1,4 +1,4 @@
-// LINT_TAG 64BB80DDB7487719C85EF7A677E44E87A5FACF92DEC848B07ACBC2975B77FB74
+// LINT_TAG 88F274630E0739BA4D6158046A2C8A4E935ED2845816344B7E4C7BDD48D6B03
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10954,6 +10954,14 @@ class DataService {
 
     checkInConsumableTransaction(params) {
         return this.doPut('gt/checkInConsumableTransaction', params);
+    }
+
+    getCustomElementsFromBothOpAndSpecInst(params) {
+        return this.doPut('sf/getCustomElementsFromBothOpAndSpecInst', params);
+    }
+
+    applyCustomDataChangesFromShopDataToAllBatchesInAGroup(params) {
+        return this.doPut('sn/dataCapture/applyCustomChangesToAllBatchInGroupFromShopData', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,7 +1,7 @@
-// LINT_TAG 61F72CCCC23F4965F519A3F572DEF58C55A1FDB650C6623F17200C5C05DE8A0D
+// LINT_TAG 869D9DEF41128E8160F06F60115D6DA4DB8C8D260659836C7D4853D4972BBF17
 'use strict';
 import $log from 'hlog';
-import lodash, { defer } from 'lodash';
+import lodash from 'lodash';
 import { openAssetNumberFindForm } from '../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openInventoryItemNumberFindForm } from '../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
@@ -2608,9 +2608,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.takeActionOnClockSelection();
     }
 
-    clockOff() {
+    clockOff(fromGroupManagement) {
         let self = this;
-        return runClockOff(this.userData.loginId, this.domain, this).then(result => {
+        return runClockOff(this.userData.loginId, this.domain, this, fromGroupManagement).then(result => {
             $log.info("clockOff: ", result);
             if (result.clockedOff) {
                 if (result.userId == self.userData.loginId) {
@@ -5273,7 +5273,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 if (this.clockOnActive && data.data.isStepComplete == true) {
                                     // if (this.userData.businessUnitObj.allowMultiTime != "T" && this.userData.businessUnitObj.allowClockMultipleOp != 'T') {
                                     this.domain.offClockOffWarn = true;
-                                    this.clockOff().then(() => {
+                                    this.clockOff(!this.objectIsEmpty(groupManagementInfo)).then(() => {
                                         this.domain.offClockOffWarn = false;
                                         this.advanceOperation(groupManagementInfo);
                                         this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
@@ -6196,7 +6196,6 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     loadCustomElements(groupManagementInfo, customElementList) {
-        let deferred = this.$q.defer();
         this.customDataCalculationElements = [];
         this.elementIdtoCustomElement = {};
         this.editedCustomDataCalcId = null;
@@ -6220,7 +6219,6 @@ class ShopFloorExecutionController extends ComponentController {
             if (!this.isNullOrEmpty(customElementList)) {
                 this.assignCustomElements(customElementList, groupManagementInfo);
             }
-            deferred.resolve();
         } else {
             let params = {
                 "moduleFk":   this.domain.currentOperationInfo.operation.goperationPk,
@@ -6230,15 +6228,12 @@ class ShopFloorExecutionController extends ComponentController {
             };
             this.setHasCustomElementData(params.moduleFk, params.moduleRev, params.moduleName);
             if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-                this.shopFloorExecutionService.getAllCustomElements(params).then(data => {
+                return this.shopFloorExecutionService.getAllCustomElements(params).then(data => {
                     this.assignCustomElements(data);
-                    deferred.resolve();
                 });
-            } else {
-                deferred.resolve();
             }
         }
-        return deferred.promise;
+        return Promise.resolve();
     }
 
     assignCustomElements(data, groupManagementInfo) {
@@ -8978,17 +8973,19 @@ class ShopFloorExecutionController extends ComponentController {
     cancelOperationData () {
         cancelAttachmentBars([ this.operationAttachSettings ]).then(() => {
             this.timeout(() => {
-                this.getOperationNotesData();
+                let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
+                this.getOperationNotesData(groupManagementInfo);
             }, 0);
         });
     }
 
     saveOperationData() {
         saveAttachmentBars([ this.operationAttachSettings ]).then(() => {
+            let operationStepObj = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : this.domain.currentOperationInfo.woOperationStepRecord;
             let request = {
-                "stepSn":                 this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+                "stepSn":                 operationStepObj.stepSn,
                 "text":                   this.operationNotes.text,
-                "stepOrderAttachmentGrp": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp,
+                "stepOrderAttachmentGrp": operationStepObj.stepOrderAttachmentGrp,
                 "businessUnit":           this.userData.businessUnit
             };
             this.shopFloorExecutionService.updateOperationNotes(request)
@@ -8999,7 +8996,8 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.operationNotes = data;
                         this.domain.setSfeOperationNotesData(data);
-                        this.startOperationIfNotStarted();
+                        let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
+                        this.startOperationIfNotStarted(groupManagementInfo);
                         this.isOperationNotesEdited = false;
                     }
                 });
@@ -17616,7 +17614,7 @@ class ShopFloorExecutionController extends ComponentController {
     validateDataSegmentListingForSerializedGroupCreation(opStepToDataSegmentListingMap, opStepObj, previousListing) {
         let deferred = this.$q.defer();
         this.findDataSegmentListingForOpStep(opStepToDataSegmentListingMap, opStepObj).then(currentDataSegmentListing => {
-            if (!previousListing && previousListing != currentDataSegmentListing) {
+            if (previousListing && previousListing != currentDataSegmentListing) {
                 let message = this.getVariMessage("THE_WORK_ORDER_SERIAL_NUMBER_HAS_DATA_SEGMENTS_THAT_DO_NOT_MATCH_THE_PREVIOUS_ENTRY_FOR_THE_GROUP");
                 message = message.replace("%1%", currentDataSegmentListing);
                 message = message.replace("%2%", previousListing);
@@ -17694,7 +17692,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     formOpStepKeyToMapDsListing(opStep) {
         //forming unique key to map data segment listing associated to the selected operation step
-        return opStep.workOrder + opStep.stepOrder + opStep.stepOrderSub;
+        return opStep.workOrder + '#' + opStep.stepOrder + '#' +  opStep.stepOrderSub;
     }
 
     addAdditionalInfoForValidSerializedGroupCreateRow(rowData) {
@@ -19369,8 +19367,12 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     disableShopDataFromGroupManagement() {
+        let startLoginId = lodash.get(this, "domain.selectedGroupManagementWoTabListingRow.startLoginId", null);
+        let customElementsInOp = lodash.get(this, "domain.customElementsAssociatedToTheGroupOp.elements", []);
+
         //shop data will be disabled until the group is started or if there is no custom elements associated to the group operation
-        return this.objectIsEmpty(this.domain.customElementsAssociatedToTheGroupOp) || !this.domain.customElementsAssociatedToTheGroupOp.elements || this.domain.customElementsAssociatedToTheGroupOp.elements.length == 0 || this.domain.sfeViewOnly || this.isNullOrEmpty(this.domain.startLoginId);
+        return customElementsInOp.length == 0 || this.domain.sfeViewOnly
+            || this.isNullOrEmpty(startLoginId);
     }
 
     clickGroupManagementWorkOrderTab() {
