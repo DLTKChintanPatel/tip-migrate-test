@@ -1,4 +1,4 @@
-// LINT_TAG CBCD945CD63953FCE2BD3EE05C01427FFEDA8F7B7166B93D79381E878D850F4E
+// LINT_TAG 8392A7816927D0E18BCF42E5A778009FE22220242EA9DBE3196935B2706E13FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2934,6 +2934,12 @@ public class ShopFloorDAO extends BaseDAO {
     public List<SnAssetCustomData> getSnAssetCustomDataBySnCustomDataPk(long snCustomDataPk) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "snCustomDataPk", snCustomDataPk));
+        return queryList(SnAssetCustomData.class, conditions);
+    }
+
+    public List<SnAssetCustomData> getSnAssetCustomDataListBySnCustomPkList(List<Long> snCustomDataPkList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "snCustomDataPk", snCustomDataPkList));
         return queryList(SnAssetCustomData.class, conditions);
     }
 

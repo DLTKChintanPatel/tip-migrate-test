@@ -1,4 +1,4 @@
-// LINT_TAG 6F5FCBEA7DDF06DC1C96E4C8F0003D61524308805C86909D93B3B633E2962D34
+// LINT_TAG A6FA055ABB386198DAFBEA03DE85A5DF404FF973596B8EB9BFDDA1EB14BB360
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -804,9 +805,9 @@ public class GtMasterDAO extends BaseDAO {
         idx++;
         obj.setStorageType((String)item[idx]);
         idx++;
-        obj.setSetAllocMatCureOnOpComp((String)item[idx]);
+        obj.setSetAllocMatCureOnOpComp(StringHelper.getStringValueFromQueryResult(item[idx]));
         idx++;
-        obj.setInitMachHandlExpInSfe((String)item[idx]);
+        obj.setInitMachHandlExpInSfe(StringHelper.getStringValueFromQueryResult(item[idx]));
         return idx;
     }
     

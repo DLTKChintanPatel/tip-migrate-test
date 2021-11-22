@@ -1,4 +1,4 @@
-// LINT_TAG 9903D1EBDE21218A50E9E30EE6AA6DDD9B679BDD563642950B8CB490B43E769B
+// LINT_TAG BC72974FA7A61D493D3AA86D7221E35A71EC2FD044194FEC200B1C80A54338CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5957,14 +5957,10 @@ public class ShopFloorService {
 
     public List<SnAssetCustomData> findSnAssetCustomDataRecordsFromCustomElementDataList(List <SnCustomData> customElementsData, String batchNumber) {
         List<SnAssetCustomData> assetCustomDataList = new ArrayList<>();
-        for(SnCustomData elementData : customElementsData) {
-            if(batchNumber == null || batchNumber.equals(elementData.getBatchNumber())) {
-                GUiElements element = customElementDao.getUiElementByElementId(elementData.getElementId());
-                if(element != null && "recordAsset".equals(element.getElementType())) {
-                    List<SnAssetCustomData> assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(elementData.getSnCustomDataPk());
-                    assetCustomDataList.addAll(assetCustomData);
-                }
-            }
+        customElementsData = customElementsData.stream().filter(record -> (batchNumber == null || batchNumber.equals(record.getBatchNumber()))).collect(Collectors.toList());
+        List<Long> customElementPks = customElementsData.stream().map(SnCustomData :: getSnCustomDataPk).collect(Collectors.toList());
+        if(!customElementPks.isEmpty()) {
+            assetCustomDataList.addAll(shopFloorDAO.getSnAssetCustomDataListBySnCustomPkList(customElementPks));
         }
         return assetCustomDataList;
     }
@@ -6192,6 +6188,7 @@ public class ShopFloorService {
                                 batchDto.setMinToolsRequired(operationData.getMinToolsRequired());
                                 batchDto.setReqToolUsage(operationData.getReqToolUsage());
                                 batchDto.setReworkStep(operationStep.getReworkStep());
+                                batchDto.setStepOrderAttachmentGrp(operationStep.getStepOrderAttachmentGrp());
                             }
                             List<String> businessUnitList = new ArrayList<>();
                             businessUnitList.add(record.getBusinessUnit());
