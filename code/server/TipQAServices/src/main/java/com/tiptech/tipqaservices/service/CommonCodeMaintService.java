@@ -1,4 +1,4 @@
-// LINT_TAG CE7E2BF99147139F3174EF212117BF161D7E25AD74B4E0F8908C28FB39444C57
+// LINT_TAG 99591D09FAEA1B35162DA1876B7FAA3D39E95D340B816C549A7EAE5C0B129C25
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1182,7 +1182,12 @@ public class CommonCodeMaintService {
 
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setBinRecordList(gBinLocationCodesDAO.getBinLocationCodes(request.getBinLocationCode(), request.getBinLocationCodeDesc(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -1788,7 +1793,12 @@ public class CommonCodeMaintService {
 
     public CauseCodeListResponseDTO getCauseCodeList(CauseCodeListRequestDTO request) throws Exception {
         CauseCodeListResponseDTO response = new CauseCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setCauseRecordList(gCauseCodesDAO.getCmCauseCodeList(request.getCauseCodeQuery(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -1811,7 +1821,12 @@ public class CommonCodeMaintService {
 
     public ApprRejectListResponseDTO getApprRejectList(ApprRejectListRequestDTO request) throws Exception {
         ApprRejectListResponseDTO response = new ApprRejectListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setApprRejectList(gApprRejectDAO.getApprRejectList(request.getApprRejectQuery(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -1838,7 +1853,12 @@ public class CommonCodeMaintService {
 
     public CorrectiveActionCodeListResponseDTO getCorrectiveActionCodeList(CorrectiveActionCodeListRequestDTO request) {
         CorrectiveActionCodeListResponseDTO response = new CorrectiveActionCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setCorrectiveRecordList(correctiveActionDAO.getCorrectiveActionCodeList(request.getCorrectCode(), request.getCorrectLongDesc(), request.getNcTrace(), request.getCaTrace(), request.getChTrace(), request.getAppliesToFracas(), request.getAppliesToSpr(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -1861,8 +1881,13 @@ public class CommonCodeMaintService {
 
     public DesignAuthorityListResponseDTO getDesignAuthorityList(DesignAuthorityListRequestDTO request) {
         DesignAuthorityListResponseDTO response = new DesignAuthorityListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setDesignAuthorityList(designAuthorityDAO.getBinLocationCodes(request.getDesignAuthority(), request.getDescription(), request.getrStatus(), businessUnits));
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        response.setDesignAuthorityList(designAuthorityDAO.getDesignAuthorityList(request.getDesignAuthority(), request.getDescription(), request.getrStatus(), businessUnits));
         return response;
     }
 
@@ -1935,7 +1960,12 @@ public class CommonCodeMaintService {
 
     public DefectLocationListResponseDTO getDefectLocationList(DefectLocationListRequestDTO request) {
         DefectLocationListResponseDTO response = new DefectLocationListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setDefectRecordList(defectLocationDAO.getDefectLocationList(businessUnits, request.getrStatus(), request.getDefectLocation()));
         return response;
     }
@@ -2027,7 +2057,12 @@ public class CommonCodeMaintService {
 
     public ComplaintCodeListResponseDTO getComplaintCodeList(ComplaintCodeListRequestDTO request) {
         ComplaintCodeListResponseDTO response = new ComplaintCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setComplaintRecordList(gComplaintCodeDAO.getComplaintCodes(request.getComplaintCode(), request.getComplaintDesc(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -2139,7 +2174,12 @@ public class CommonCodeMaintService {
 
     public WorkOrderTypeListResponseDTO getWorkOrderTypeList(WorkOrderTypeListRequestDTO request) {
         WorkOrderTypeListResponseDTO response = new WorkOrderTypeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setWorkRecordList(workOrderDAO.getWorkOrderTypeList(request.getWorkOrderType(), request.getWorkOrderTypeDesc(), request.getAutoAssignSerialNumbers(), request.getSuppressAutoCreateTc(), request.getrStatus(), request.getUpdateUidOnReassign(), businessUnits));
         return response;
     }
@@ -2320,7 +2360,12 @@ public class CommonCodeMaintService {
 
     public CommCodeListResponseDTO listCommodityCodes(ListCommCodeRequestDTO req) {
         CommCodeListResponseDTO response = new CommCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<GCommCode> commodityCodes = gCommCodeDAO.listCommodityCodes(req, businessUnits);
         response.setCommCodeList(commodityCodes);
         return response;
@@ -2375,7 +2420,12 @@ public class CommonCodeMaintService {
 
     public ActionCodeListResponseDTO listActionCodes(ActionCodeListRequestDTO req) {
         ActionCodeListResponseDTO response = new ActionCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+             businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<GActionCodes> actionCodes = gActionCodeDAO.listActionCodes(businessUnits, req);
         response.setActionCodeList(actionCodes);
         return response;
@@ -2420,7 +2470,12 @@ public class CommonCodeMaintService {
 
     public FindingCodeListResponseDTO listFindingCodes(FindingCodeListRequestDTO req) {
         FindingCodeListResponseDTO response = new FindingCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<GFindingCodes> findingCodes = gFindingCodeDAO.listFindingCodes(businessUnits, req);
         response.setFindingCodeList(findingCodes);
         return response;
@@ -2462,7 +2517,12 @@ public class CommonCodeMaintService {
 
     public PartCriticalityListResponseDTO listPartCriticalities(PartCriticalityListRequestDTO req) {
         PartCriticalityListResponseDTO response = new PartCriticalityListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<GPartCriticality> findingCodes = partCriticalityDAO.listPartCriticalities(businessUnits, req);
         response.setPartCriticalityList(findingCodes);
         return response;
@@ -2509,7 +2569,12 @@ public class CommonCodeMaintService {
 
     public PartGroupListResponseDTO listPartGroups(PartGroupListRequestDTO req) {
         PartGroupListResponseDTO response = new PartGroupListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<PartGroupDTO> partGroups = gPartGroupDAO.listPartGroups(req, businessUnits);
         response.setPartGroupList(partGroups);
         return response;
@@ -2517,7 +2582,12 @@ public class CommonCodeMaintService {
 
     public ProgramCodeListResponseDTO getProgramCodeList(ProgramCodeListRequestDTO request) {
         ProgramCodeListResponseDTO response = new ProgramCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setProgramCodes(programDAO.getProgramCodeList(request.getProgramCode(), request.getProgramDesc(), request.getAppliesToFracas(), request.getUseAutogenTraceInRi(), request.getUseProgramMrbAppr(), request.getrStatus(), businessUnits, request.getLoginId()));
         return response;
     }
@@ -2549,7 +2619,12 @@ public class CommonCodeMaintService {
 
     public ProcessCodeListResponseDTO getProcessCodeList(ProcessCodeListRequestDTO request) {
         ProcessCodeListResponseDTO response = new ProcessCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setProcessCodeList(processDAO.getProcessCodeList(
                 request.getProcessCode(),
                 request.getProcessDesc(),
@@ -2827,7 +2902,12 @@ public class CommonCodeMaintService {
 
     public LocationCodeListResponseDTO getLocationCodeList(LocationCodeListRequestDTO req) {
         LocationCodeListResponseDTO response = new LocationCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         response.setLocCodeList(gLocationCodeDAO.getLocationList(req, businessUnits));
         return response;
     }
@@ -5952,7 +6032,12 @@ public class CommonCodeMaintService {
 
     public CriteriaStatusListResponseDTO getCriteriaStatusList(CriteriaStatusListRequestDTO request) throws Exception {
         CriteriaStatusListResponseDTO response = new CriteriaStatusListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setCriteriaStatusList(gOperationStatusDAO.getCriteriaStatusList(request.getCriteriaStatus(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -6004,7 +6089,12 @@ public class CommonCodeMaintService {
 
     public ClassCodeListResponseDTO getClassCodeList(ClassCodeListRequestDTO request) throws Exception {
         ClassCodeListResponseDTO response = new ClassCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setClassCodeList(gClassCodeDAO.getClassCodeList(request.getClassification(), request.getDescription(), request.getClassCriticalityCode(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -6041,7 +6131,12 @@ public class CommonCodeMaintService {
 
     public ManufacturerListResponseDTO getManufacturerList(FindFormManufacturerRequestDTO request) throws Exception {
         ManufacturerListResponseDTO response = new ManufacturerListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setManufacturer(gManufacturerDAO.getManufacturerListWeb(businessUnits, request));
         return response;
     }
@@ -6086,7 +6181,12 @@ public class CommonCodeMaintService {
 
     public StandardTextListResponseDTO getStandardTextList(StandardTextListRequestDTO request) throws Exception {
         StandardTextListResponseDTO response = new StandardTextListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<GStandardText> stdTextList = gStandardTextDAO.getCriteriaStatusList(request.getStandardText(), request.getrStatus(), businessUnits);
         if(!isNullorEmpty(request.getModule())) {
             switch(request.getModule()) {
@@ -6882,7 +6982,12 @@ public class CommonCodeMaintService {
 
     public RepairOrderListResponseDTO getRepairOrderList(RepairOrderListRequestDTO request) throws Exception {
         RepairOrderListResponseDTO response = new RepairOrderListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setRepairOrderList(gRepairOrdersDAO.getRepairOrderList(request.getRepairOrder(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -7039,7 +7144,12 @@ public class CommonCodeMaintService {
 
     public GPlanningApprovalTypeListResponseDTO getPlanningApprovalTypeList(GPlanningApprovalTypeListRequestDTO req) {
         GPlanningApprovalTypeListResponseDTO response = new GPlanningApprovalTypeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getListOfCBUAndMBU();
+        List<String> businessUnitList;
+        if(req.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<GPlanningApprovalType> planningApprovalTypes = planningApprovalTypeDAO.getPlanningApprovalTypeList(req, businessUnitList);
         response.setApprovalList(planningApprovalTypes);
         return response;
@@ -7277,7 +7387,12 @@ public class CommonCodeMaintService {
 
     public EndUsePartModelListResponseDTO getEndUsePartModelList(EndUsePartModelListRequestDTO request) {
         EndUsePartModelListResponseDTO response = new EndUsePartModelListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setEndUsePartModelList(gModelNumberDAO.getModelNumberList(businessUnitList,
                 request.getModelNumber(),
                 request.getModelDesc(),
@@ -7390,7 +7505,12 @@ public class CommonCodeMaintService {
 
     public GCategoryListResponseDTO getGCategoryList(GCategoryListRequestDTO request) {
         GCategoryListResponseDTO response = new GCategoryListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setgCategoryList(gCategoryDAO.getGCategoryList(request, businessUnitList));
         return response;
     }

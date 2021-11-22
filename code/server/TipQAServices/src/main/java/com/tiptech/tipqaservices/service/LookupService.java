@@ -1,4 +1,4 @@
-// LINT_TAG B27E9E01A90BFE15B0C3299B6FCE7F2F06CA52C41BEA2D1383B147FB182AEB0C
+// LINT_TAG E0FE5DAD1EE54858D36FD96C25E36E12D92B876C7EA8D9642D8D6A32BE09DC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -662,7 +662,12 @@ public class LookupService {
     public GetContractListRequestDTO getContractList(GetContractRequestDTO gContractReq) {
         GetContractListRequestDTO response = new GetContractListRequestDTO();
         List<GProject> contractList = new ArrayList<>();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<String> businessUnitList;
+        if(gContractReq.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(gContractReq.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(gContractReq.getBusinessUnit());
+        }
         if(isNullorEmpty(gContractReq.getLoginId())){
             gContractReq.setLoginId(userInfo.getLoginId());
         }
@@ -771,7 +776,12 @@ public class LookupService {
 
     public FindFormWorkCenterResponseDTO getWorkCenterList(FindFormWorkCenterRequestDTO req) {
         FindFormWorkCenterResponseDTO response = new FindFormWorkCenterResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<GWorkCenter> workCenterList = workCenter.getWorkCenterList(req, businessUnits);
         response.setWorkCenterList(workCenterList);
         return response;
@@ -932,7 +942,13 @@ public class LookupService {
 
     public DefectCodeListResponseDTO getDefectCodesList(DefectCodeFindFormRequestDTO req) {
         DefectCodeListResponseDTO response = new DefectCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
+
         List<GDefectCodes> defectCodes = defectCodesDAO.getDefectCodesList(req, businessUnits);
         response.setgDefectCodes(defectCodes);
         return response;
