@@ -60,10 +60,13 @@ def test_identical(path0, path1):
 
 # The main body of the script
 def main():
-    if len(sys.argv) == 4:
-        if not test_identical(sys.argv[1], sys.argv[3]):
-            with open(sys.argv[1], 'r', newline='') as csv_in_file:
-                with open(sys.argv[3], 'w', newline='') as csv_out_file:
+    argv = sys.argv
+    if len(argv) == 4:
+        argv.append('utf-8')
+    if len(argv) == 5:
+        if not test_identical(argv[1], argv[3]):
+            with open(argv[1], 'r', newline='', encoding=argv[4]) as csv_in_file:
+                with open(argv[3], 'w', newline='', encoding=argv[4]) as csv_out_file:
                     first_row = True
                     csv_reader = csv.reader(csv_in_file)
                     csv_writer = csv.writer(csv_out_file)
@@ -80,7 +83,7 @@ def main():
                             first_row = False
                         if not skip_row:
                             row = copy_file(row[0], row[1], row[2], row[3], \
-                                            sys.argv[2])
+                                            argv[2])
                             if row:
                                 csv_writer.writerow(row)
                     csv_out_file.close()      
@@ -88,7 +91,7 @@ def main():
         else:
             sys.exit('Input CSV file cannot be the same as output CSV file')
     else:
-        sys.exit('Usage: python %s <csv-file-path> <base-path> <output-csv-file-path>' % sys.argv[0])
+        sys.exit('Usage: python %s <csv-file-path> <base-path> <output-csv-file-path> [<encoding>]' % argv[0])
 
 # The script's entry point
 if __name__ == '__main__':
