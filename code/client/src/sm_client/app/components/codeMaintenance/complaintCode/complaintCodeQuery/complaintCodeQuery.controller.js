@@ -1,4 +1,4 @@
-// LINT_TAG 82CFA6386C8DC66EDB0120B00D23665D07CEDE721F86001A519F5C5989960F65
+// LINT_TAG 11DFE5AD36891EE707A60E91744CD228AFA75A84DA3548B425045A9967EC54B
 'use strict';
 import $log from 'hlog';
 import ComplaintCodeController from '../complaintCode.controller';
@@ -26,6 +26,7 @@ class ComplaintCodeQueryController extends ComplaintCodeController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class ComplaintCodeQueryController extends ComplaintCodeController {
             "complaintCode": this.domain.queryData.complaintCode,
             "complaintDesc": this.domain.queryData.complaintDesc,
             "rStatus":       this.domain.active == true ? "A" : "I",
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit":  this.userData.businessUnit,
+            "queryLbu":      this.domain.queryData.usingChildren
         };
         this.dataService.getComplaintCodeList( params )
             .then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG C704DE067E063E04C4540154D040B242B01A774654489F5CD2F88E3E8C975784
+// LINT_TAG 482C191CBBF23F838CDE152CDD2DDEC07824EB69D266B278779A6D67E8ACE8EB
 'use strict';
 import $log from 'hlog';
 
@@ -15,24 +15,24 @@ class MachineCodeDomain {
         this.currentSelectedRecord = {};
         this.originalGridData = [];
         this.originalGridDataResults = [];
-        this.isScreenReadOnly =false;
+        this.isScreenReadOnly = false;
         this.queryData = {
-            allowQueryLbu: false,
-            active: true
+            "allowQueryLbu": false,
+            "active":        true
         };
         this.mapSource = {};
     }
 
     createMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.originalGridData.slice(),
-            paginate: false
+            "store":    this.originalGridData.slice(),
+            "paginate": false
         });
     }
 
     dumpToLog () {
         $log.info( 'machineCodeDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new MachineCodeDomain();

@@ -1,4 +1,4 @@
-// LINT_TAG B10BCB1E9E6C7A065E5B319BE1619061B4EE32B6E3EB66CC764B76339782FB
+// LINT_TAG 187F6F388F9CA06A08BC4915CBD799D863F83D8CC7D8ADEE405A57E345ACE531
 'use strict';
 import $log from 'hlog';
 import WorkCenterController from '../workCenter.controller';
@@ -26,6 +26,7 @@ class WorkCenterQueryController extends WorkCenterController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -35,6 +36,7 @@ class WorkCenterQueryController extends WorkCenterController {
             "description":  this.domain.queryData.wcDesc,
             "businessUnit": this.userData.businessUnit,
             "rStatus":      this.domain.active == true ? "A" : "I",
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.dataService.findWorkCenterList( params )
             .then( data => {

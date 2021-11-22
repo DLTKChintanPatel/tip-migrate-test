@@ -1,4 +1,4 @@
-// LINT_TAG 7AE7711CEA9BB6A71FFE4B2CF2244A3CDFE29165E4808FDC817E0F580C59C7AE
+// LINT_TAG 1292364DE33C302F4AF842F254E260D45AC2401A973C77865FFCFEAC9E2202A8
 'use strict';
 import $log from 'hlog';
 
@@ -12,6 +12,7 @@ class EndUsePartModelDomain {
         AP.set(this, {});
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

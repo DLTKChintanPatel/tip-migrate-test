@@ -1,4 +1,4 @@
-// LINT_TAG 134254943812CA0B6D15B333F26A744BF2ED2E89B5FE626B4646E1106D760D36
+// LINT_TAG 77873026DA3B489838989A5B57F155CF61712DBBD99B694FEFAAF71855FAD850
 'use strict';
 import $log from 'hlog';
 
@@ -17,7 +17,8 @@ class StandardTextDomain {
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.queryData = {
-            "active": true
+            "active":        true,
+            "usingChildren": false
         };
         this.mapSource = {};
         this.allAttachmentBarSettings = [];

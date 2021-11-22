@@ -1,4 +1,4 @@
-// LINT_TAG 39A57B85CD16B1BE87D6B8F6BD47DAAD3EBB7FC1744D111BC881CC0B0DD42551
+// LINT_TAG F5A0FFE0F8D7743DC75B051500914C8F90F5E6247BC4972A4FB1731DD24E7706
 'use strict';
 import $log from 'hlog';
 import ProcessCodeController from '../processCode.controller';
@@ -24,6 +24,7 @@ class ProcessCodeQueryController extends ProcessCodeController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -45,7 +46,8 @@ class ProcessCodeQueryController extends ProcessCodeController {
             "processSpec":       this.domain.queryData.processSpec,
             "specialProcess":    this.domain.queryData.specialProcess,
             "rStatus":           this.domain.active == true ? "A" : "I",
-            "businessUnit":      this.userData.businessUnit
+            "businessUnit":      this.userData.businessUnit,
+            "queryLbu":          this.domain.queryData.usingChildren
         };
         this.dataService.getProcessCodeList( params )
             .then( data => {

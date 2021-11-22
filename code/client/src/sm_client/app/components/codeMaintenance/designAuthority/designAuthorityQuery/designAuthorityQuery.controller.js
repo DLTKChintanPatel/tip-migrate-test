@@ -1,4 +1,4 @@
-// LINT_TAG 9C8C01D707DC9B5C123144AF342B987734A1E6B337730127C54A0D171099F39
+// LINT_TAG AA987FB8B1DAA33AC3DF9AFDED91A73222C0707ACEAD174F048C02348D644457
 'use strict';
 import $log from 'hlog';
 import DesignAuthorityController from '../designAuthority.controller';
@@ -26,6 +26,7 @@ class DesignAuthorityQueryController extends DesignAuthorityController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class DesignAuthorityQueryController extends DesignAuthorityController {
             "designAuthority": this.domain.queryData.designAuthority,
             "description":     this.domain.queryData.description,
             "rStatus":         this.domain.active == true ? "A" : "I",
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit":    this.userData.businessUnit,
+            "queryLbu":        this.domain.queryData.usingChildren
         };
         this.dataService.getDesignAuthorityList( params )
             .then( data => {

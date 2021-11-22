@@ -1,4 +1,4 @@
-// LINT_TAG 1C58566FAF4D81B6832EB0F24EFD424876FAEEE7CEDF4AF09833398138420478
+// LINT_TAG FC4E54192A44B82F687A50FB9AF24989B6A1D23A8E3E54FDE10EE0CC7A69742
 'use strict';
 import $log from 'hlog';
 import WorkOrderTypeController from '../workOrderType.controller';
@@ -24,6 +24,7 @@ class WorkOrderTypeQueryController extends WorkOrderTypeController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -35,7 +36,8 @@ class WorkOrderTypeQueryController extends WorkOrderTypeController {
             "suppressAutoCreateTc":    this.domain.queryData.suppressAutoCreateTc == true ? "T" : this.domain.queryData.suppressAutoCreateTc == false ? "F" : null,
             "updateUidOnReassign":     this.domain.queryData.updateUidOnReassign == true ? "T" : this.domain.queryData.updateUidOnReassign == false ? "F" : null,
             "rStatus":                 this.domain.active == true ? "A" : "I",
-            "businessUnit":            this.userData.businessUnit
+            "businessUnit":            this.userData.businessUnit,
+            "queryLbu":                this.domain.queryData.usingChildren
         };
         this.dataService.getWorkOrderTypeList( params )
             .then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 3664881D3ABEC962CC9C006B1E5DB3D1D4EEEDABE589E0768903F9AF7F95B67B
+// LINT_TAG 207D700EACDEE4D94EA28532132DB71B84E0B369716376F4BD169D063BE73E58
 'use strict';
 import $log from 'hlog';
 
@@ -19,7 +19,8 @@ class MDTaskCodeDomain {
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.queryData = {
-            "active": true
+            "active":        true,
+            "usingChildren": false
         };
         this.mapSource = {};
         this.allAttachmentBarSettings = [];

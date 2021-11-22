@@ -1,4 +1,4 @@
-// LINT_TAG EC88848B4C972E9381B6A5336CF7CDFCE4BDFE9F9D6C228F9B0947F230635F41
+// LINT_TAG B4EDF262ADF79E68A21F5B6F592B7960D546683C1A3F54148EA491F4E23EA3DF
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -25,6 +25,7 @@ class LocationCodeQueryController extends LocationCodeController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     convertToTF(flag) {
@@ -53,6 +54,7 @@ class LocationCodeQueryController extends LocationCodeController {
             "appliesToRi":              this.convertToTF(this.domain.queryData.appliesToRi),
             "appliesToSn":              this.convertToTF(this.domain.queryData.appliesToSn),
             "appliesToTm":              this.convertToTF(this.domain.queryData.appliesToTm),
+            "queryLbu":                 this.domain.queryData.usingChildren
         };
 
         this.listLocationCodes(params)

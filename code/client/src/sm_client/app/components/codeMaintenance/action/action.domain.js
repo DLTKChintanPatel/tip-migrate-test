@@ -1,4 +1,4 @@
-// LINT_TAG CA92F2F700E32F96092ABBC09F80B67851385AD3EE6E82BE206D5C933677C7D1
+// LINT_TAG 2FDBD549CBCAA9128D993FD7A2FE285A447B97A04E760F52107052CC1C5D03C
 'use strict';
 import $log from 'hlog';
 
@@ -17,7 +17,8 @@ class ActionDomain {
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.query = {
-            "active": true
+            "active":        true,
+            "usingChildren": false
         };
         this.mapSource = {};
     }

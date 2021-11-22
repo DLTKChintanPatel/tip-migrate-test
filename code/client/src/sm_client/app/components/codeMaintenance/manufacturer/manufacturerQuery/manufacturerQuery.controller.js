@@ -1,4 +1,4 @@
-// LINT_TAG CC390ECECB3AF78E619FE33AD0EBF36303156B0D3788C1340A066216D01B401D
+// LINT_TAG 3CED197A4FA6E8E3CCCEBEE032373B9A54A6A343157073D225ACD46F06533F48
 'use strict';
 import $log from 'hlog';
 import ManufacturerController from '../manufacturer.controller';
@@ -19,21 +19,23 @@ class ManufacturerQueryController extends ManufacturerController {
         $log.info('clearQuery');
         this.domain.queryData = {};
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
         $log.info('queryData');
         let params = {
-            manufacturer: this.domain.queryData.manufacturer,
-            manufacturerDesc: this.domain.queryData.manufacturerDesc,
-            city: this.domain.queryData.city,
-            state: this.domain.queryData.state,
-            zip: this.domain.queryData.zip,
-            country: this.domain.queryData.country,
-            issuingAgencyCode: this.domain.queryData.issuingAgencyCode,
-            enterpriseIdentifier: this.domain.queryData.enterpriseIdentifier,
-            rStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "manufacturer":         this.domain.queryData.manufacturer,
+            "manufacturerDesc":     this.domain.queryData.manufacturerDesc,
+            "city":                 this.domain.queryData.city,
+            "state":                this.domain.queryData.state,
+            "zip":                  this.domain.queryData.zip,
+            "country":              this.domain.queryData.country,
+            "issuingAgencyCode":    this.domain.queryData.issuingAgencyCode,
+            "enterpriseIdentifier": this.domain.queryData.enterpriseIdentifier,
+            "rStatus":              this.domain.active == true ? "A" : "I",
+            "businessUnit":         this.userData.businessUnit,
+            "queryLbu":             this.domain.queryData.usingChildren
         };
         this.manufacturerQueryService.getManufacturerList(params)
             .then(data => {
@@ -51,16 +53,15 @@ class ManufacturerQueryController extends ManufacturerController {
             });
     }
 
-    openCountryCodeFindForm(){
+    openCountryCodeFindForm() {
         angular.element('#countryCodeQuery').modal('show');
         openCountryCodeFindForm(this);
     }
 
-    countryCodeFindFormGridClickOK(data){
+    countryCodeFindFormGridClickOK(data) {
         angular.element('#countryCodeQuery').modal('hide');
         this.domain.queryData.country = data[0].countryCode;
     }
-
 }
 
 export default ManufacturerQueryController;

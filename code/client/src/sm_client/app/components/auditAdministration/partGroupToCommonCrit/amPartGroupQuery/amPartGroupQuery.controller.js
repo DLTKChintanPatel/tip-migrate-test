@@ -1,4 +1,4 @@
-// LINT_TAG F0C0386118CEA6B6BA11B7BCB48C033D79D9331C0F0A40996558463C1C5D004E
+// LINT_TAG D7D629A5A7DBF3E948AE3732995EA11D7F7181291C0C4D26E11BFC437472A95B
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -41,11 +41,6 @@ class AmPartGroupQueryController extends PartGroupToCommonRelationController {
         this.partGroupDesc = "";
         this.partGroup = "";
         this.usingChildren = false;
-    }
-
-    showChildBUCheckBox() {
-        let a = this.userData.businessUnitObj.buIsMasterBu == 'T' && this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T';
-        return a;
     }
 }
 

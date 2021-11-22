@@ -1,35 +1,35 @@
-// LINT_TAG B9D00FD4A7A8AFDCD276F7EE552A8A8F6A0913469692E6CF8954C422B5E4C572
+// LINT_TAG 4E8C20E88F14EEC1ED7BB0CDA0E7AB7EDDD4D7A243E800306D8DA0F1D52DE43E
 'use strict';
 import $log from 'hlog';
-import FindingCodeController from '../findingCode.controller'
+import FindingCodeController from '../findingCode.controller';
 
 class FindingCodeQueryController extends FindingCodeController {
     constructor(findingCodeQueryService, dataService, $state, findingCodeDomain, $stateParams, $q, $scope, $location, $timeout, findingCodeService, messageDialogBoxService) {
-        super("findingCodeQuery", findingCodeService, dataService, $state, findingCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("findingCodeQuery", findingCodeService, dataService, $state, findingCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.findingCodeQueryService = findingCodeQueryService;
         this.parentScope = $scope.$parent.$parent;
-    } 
+    }
 
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = {
-            includeChild: false,
-            active: true
+            "includeChild": false,
+            "active":       true
         };
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            findingCode: this.domain.queryData.findingCode,
-            findingCodeDesc: this.domain.queryData.findingCodeDesc,
-            isReplacementFinding: this.domain.queryData.isReplacementFinding == null ? null : (this.domain.queryData.isReplacementFinding == true ? "T" : "F"),
-            isDfltReplacementFinding: this.domain.queryData.isDfltReplacementFinding == null ? null : (this.domain.queryData.isDfltReplacementFinding == true ? "T" : "F"),
-            RStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            includeChild: this.domain.queryData.includeChild
+            "findingCode":              this.domain.queryData.findingCode,
+            "findingCodeDesc":          this.domain.queryData.findingCodeDesc,
+            "isReplacementFinding":     this.domain.queryData.isReplacementFinding == null ? null : (this.domain.queryData.isReplacementFinding == true ? "T" : "F"),
+            "isDfltReplacementFinding": this.domain.queryData.isDfltReplacementFinding == null ? null : (this.domain.queryData.isDfltReplacementFinding == true ? "T" : "F"),
+            "RStatus":                  this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":             this.userData.businessUnit,
+            "queryLbu":                 this.domain.queryData.includeChild
         };
         this.findingCodeQueryService.getFindingCodeList( params )
             .then( data => {
@@ -39,7 +39,7 @@ class FindingCodeQueryController extends FindingCodeController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let modifiedData = [];
-                    if(data.findingCodeList != null) {
+                    if (data.findingCodeList != null) {
                         modifiedData = data.findingCodeList.map(row => {
                             this.convertDataForUI(row);
                             return row;
@@ -53,7 +53,6 @@ class FindingCodeQueryController extends FindingCodeController {
                 }
             } );
     }
-  
 }
 
 export default FindingCodeQueryController;

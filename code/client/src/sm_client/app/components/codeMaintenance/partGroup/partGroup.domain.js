@@ -1,4 +1,4 @@
-// LINT_TAG 8FCC55527901917AE1F3ACDAF1DD58DE08A9489D350BF512E2210694F0415F99
+// LINT_TAG E339F9F1CAC007043A1102233A72A1F05D55D76CA505BB8CD2F62845B92A12F1
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class PartGroupDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

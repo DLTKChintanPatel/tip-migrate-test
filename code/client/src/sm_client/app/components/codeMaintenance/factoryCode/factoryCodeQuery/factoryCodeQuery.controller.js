@@ -1,4 +1,4 @@
-// LINT_TAG F9AC339C6E5F9F14E172F88743ED8944807D6F3F65C7764B90268E60D7DA899F
+// LINT_TAG 241DAD440FD977BACB978CDAAE0184175A08009555AD4F546D2F3EDB7792B335
 'use strict';
 import $log from 'hlog';
 import FactoryCodeController from '../factoryCode.controller';
@@ -22,6 +22,7 @@ class FactoryCodeQueryController extends FactoryCodeController {
         $log.info('clearQuery');
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -36,7 +37,8 @@ class FactoryCodeQueryController extends FactoryCodeController {
             "appliesToRi":  this.convertCheckbox(this.domain.queryData.appliesToRi),
             "appliesToNc":  this.convertCheckbox(this.domain.queryData.appliesToNc),
             "appliesToCa":  this.convertCheckbox(this.domain.queryData.appliesToCa),
-            "appliesToDm":  this.convertCheckbox(this.domain.queryData.appliesToDm)
+            "appliesToDm":  this.convertCheckbox(this.domain.queryData.appliesToDm),
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.listFactoryCodes(params)
             .then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG AE6DC454B6A626579AF371ED511C7906AD794ED2DF5536DD94CA1618C469B11
+// LINT_TAG 96DC9226BF775FD3FF6B5C7C640180E2C875E65FA835E6784FD7F8DAA8F3A857
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
@@ -23,6 +23,7 @@ class mdRoutingQueryController extends mdRoutingController {
         this.vari = this.dataService.returnLanguage();
         this.queryData = [];
         this.active = true;
+        this.usingChildren = false;
         this.timeout = $timeout;
         this.findFormLoaded = {};
 
@@ -100,7 +101,8 @@ class mdRoutingQueryController extends mdRoutingController {
             "toolNumber":       this.queryData.toolNumber ? this.queryData.toolNumber.toUpperCase() : "",
             "skillLevel":       this.queryData.skillLevel ? this.queryData.skillLevel.toUpperCase() : "",
             "rStatus":          (this.active == true ? "A" : "I"),
-            "planNumber":       this.queryData.planNumber
+            "planNumber":       this.queryData.planNumber,
+            "queryLbu":         this.usingChildren
         };
         this.dataService.getRoutingList(params)
             .then(data => {
@@ -124,6 +126,7 @@ class mdRoutingQueryController extends mdRoutingController {
         self.queryData = {};
         self.queryRouteType = {};
         self.active = true;
+        self.usingChildren = false;
     }
 
     openNcNumber() {

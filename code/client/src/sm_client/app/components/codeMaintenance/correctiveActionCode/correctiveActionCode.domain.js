@@ -1,4 +1,4 @@
-// LINT_TAG C49292027E03E4ADFD1BD57609141E1B284F07B265D4D1C104816ACC73F4016B
+// LINT_TAG 5EB3C3E88B8840ED698E765D9139EBEB383AF79ACAD807BF06359854E12079CC
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class CorrectiveActionCodeDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

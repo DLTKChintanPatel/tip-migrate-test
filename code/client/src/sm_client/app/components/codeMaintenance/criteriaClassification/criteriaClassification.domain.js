@@ -1,3 +1,4 @@
+// LINT_TAG FA2D6CEDAA8616E9F19013DD07225BBFCD2D14F4FBB76642F1265EE9A1CFEC8B
 'use strict';
 import $log from 'hlog';
 
@@ -14,23 +15,24 @@ class CriteriaClassificationDomain {
         this.currentSelectedRecord = {};
         this.originalGridData = [];
         this.originalGridDataResults = [];
-        this.isScreenReadOnly =false;
+        this.isScreenReadOnly = false;
         this.queryData = {
-            active: true
+            "active":        true,
+            "usingChildren": false
         };
         this.mapSource = {};
     }
 
     createMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.originalGridData.slice(),
-            paginate: false
+            "store":    this.originalGridData.slice(),
+            "paginate": false
         });
     }
 
     dumpToLog () {
         $log.info( 'criteriaClassificationDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new CriteriaClassificationDomain();

@@ -1,4 +1,4 @@
-// LINT_TAG C896FF61CE6E1E765F0DE3C3B937C0965E9F35F1D859D6A8EDCBD2DDE537475
+// LINT_TAG 6C2B0EC2B87BEA9DE465242D2694FCC86E87760AF80442F6DBCD5AE715A73163
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class CommodityCodeDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

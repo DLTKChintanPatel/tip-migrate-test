@@ -1,4 +1,4 @@
-// LINT_TAG FCF180825467145CD93C221B28CEE391614212A42E7F463A949B9877FB923C88
+// LINT_TAG 493C4FBACACAF0E6EDADB4BE3D0BE4AEC7595E154C3BED4DD4E54EA9248B384
 'use strict';
 import $log from 'hlog';
 import ProductSubgroupController from '../productSubgroup.controller';
@@ -27,6 +27,7 @@ class ProductSubgroupQueryController extends ProductSubgroupController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -35,7 +36,8 @@ class ProductSubgroupQueryController extends ProductSubgroupController {
             "productSubgroup":     this.domain.queryData.productSubgroup,
             "productSubgroupDesc": this.domain.queryData.productSubgroupDesc,
             "rstatus":             this.domain.active == true ? "A" : "I",
-            "businessUnit":        this.userData.businessUnit
+            "businessUnit":        this.userData.businessUnit,
+            "queryLbu":            this.domain.queryData.usingChildren
         };
         this.dataService.getProductSubgroupList( params )
             .then( data => {

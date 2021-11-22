@@ -1,4 +1,4 @@
-// LINT_TAG D1F8C1EDE23ACBE1201C5C817FB6A4CFF27A602AF6FBE91D1E9F7412073DFA3B
+// LINT_TAG BBE66F28460680A58C7F9222EC2E1E2F9EBB4711FBC252B8E968DFEAF31CBBFA
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionCodeController from '../correctiveActionCode.controller';
@@ -26,6 +26,7 @@ class CorrectiveActionCodeQueryController extends CorrectiveActionCodeController
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -39,7 +40,8 @@ class CorrectiveActionCodeQueryController extends CorrectiveActionCodeController
             "appliesToFracas": this.domain.queryData.appliesToFracas == true ? "T" : this.domain.queryData.appliesToFracas == false ? "F" : null,
             "appliesToSpr":    null,
             "rStatus":         this.domain.active == true ? "A" : "I",
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit":    this.userData.businessUnit,
+            "queryLbu":        this.domain.queryData.usingChildren
         };
         this.dataService.getCorrectiveActionCodeList( params )
             .then( data => {

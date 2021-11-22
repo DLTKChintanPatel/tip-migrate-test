@@ -1,4 +1,4 @@
-// LINT_TAG 9EC8FE052C10C353EAE5FF61BDBCB29376FC225AE8B35BB1E50C8A428F77D4AE
+// LINT_TAG 22C47D46617EE62B52AEDBDE8D8905649124AE01A68445C810051C9E9427F8E9
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class CauseCodeDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

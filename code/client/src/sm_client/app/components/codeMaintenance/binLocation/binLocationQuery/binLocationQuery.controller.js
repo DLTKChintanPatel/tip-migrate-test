@@ -1,4 +1,4 @@
-// LINT_TAG FD0FE66C245C0AE08282400C1BB8D46CFCC556A40A8C37332104F5BB8F00A411
+// LINT_TAG 60E1612EADC5D8FE9162A67864569463AEFD5EA3FAD2AB1781D6C8C5957ADB8C
 'use strict';
 import $log from 'hlog';
 import BinLocationController from '../binLocation.controller';
@@ -26,6 +26,7 @@ class BinLocationQueryController extends BinLocationController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class BinLocationQueryController extends BinLocationController {
             "binLocationCode":     this.domain.queryData.binLocationCode,
             "binLocationCodeDesc": this.domain.queryData.binLocationCodeDesc,
             "rStatus":             this.domain.active == true ? "A" : "I",
-            "businessUnit":        this.userData.businessUnit
+            "businessUnit":        this.userData.businessUnit,
+            "queryLbu":            this.domain.queryData.usingChildren
         };
         this.dataService.getBinLocationList( params )
             .then( data => {

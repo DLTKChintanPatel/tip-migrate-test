@@ -1,4 +1,4 @@
-// LINT_TAG FEF7EC009B563D03AE167BCA151C7DD4B9A8FA4B6AE2F711E8FDDC1FE7C03E5C
+// LINT_TAG 4DB99D6176C08B73F2ED98098D8028B6F6FD5A9C6B32021F8D0AC874B2E14DCA
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -47,6 +47,7 @@ class CustomerMasterQueryController extends CustomerMasterController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -62,7 +63,8 @@ class CustomerMasterQueryController extends CustomerMasterController {
             "issuingAgencyCode":    this.domain.queryData.issuingAgencyCode,
             "enterpriseIdentifier": this.domain.queryData.enterpriseIdentifier,
             "RStatus":              this.domain.active == true ? "A" : "I",
-            "businessUnit":         this.userData.businessUnit
+            "businessUnit":         this.userData.businessUnit,
+            "queryLbu":             this.domain.queryData.usingChildren
         };
         this.dataService.getCustomerMasterQueryResult( params )
             .then( data => {

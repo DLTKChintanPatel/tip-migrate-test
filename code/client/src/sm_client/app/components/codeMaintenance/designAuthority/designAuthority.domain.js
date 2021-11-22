@@ -1,4 +1,4 @@
-// LINT_TAG CFD4531C8745075B7D2BE58305CA936336E028114BBD736790B46DE50D6C5036
+// LINT_TAG 19EB3636DD47CCC2213F8295044B604B448C21385A22A1488E7C6FD9813DE9B3
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class DesignAuthorityDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

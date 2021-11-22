@@ -1,4 +1,4 @@
-// LINT_TAG AF3668D22B48D144219B1B806C78CB58EC980C5DA137C66256F4934031910214
+// LINT_TAG B567D81A4E198054E435634115D4EE0C676F32D30BF205078134B191C641C393
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller';
@@ -22,7 +22,8 @@ class ProjectQueryController extends ProjectController {
         $log.info('clearQuery');
         this.domain.active = true;
         this.domain.queryData = {
-            "contractType": ""
+            "contractType":  "",
+            "usingChildren": false
         };
         this.domain.active = true;
     }
@@ -38,7 +39,8 @@ class ProjectQueryController extends ProjectController {
             "appliesToFracas": this.domain.queryData.appliesToFracas == true ? 'T' : (this.domain.queryData.appliesToFracas == false ? 'F' : null),
             "RStatus":         this.domain.active == true ? "A" : "I",
             "businessUnit":    this.userData.businessUnit,
-            "loginId":         this.userData.loginId
+            "loginId":         this.userData.loginId,
+            "queryLbu":        this.domain.queryData.usingChildren
         };
         this.projectQueryService.getProjectList(params)
             .then(data => {

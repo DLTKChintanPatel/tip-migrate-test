@@ -1,4 +1,4 @@
-// LINT_TAG B1A01B742450796A698FD9996951F61E0BB8C3CB40AD93F4A20A5854E42CDD1F
+// LINT_TAG BA33FB89929FE45DE6B57EC66665AEA235F47ECE4935BDAE0348A5B6037BF008
 'use strict';
 import $log from 'hlog';
 
@@ -13,7 +13,8 @@ class ProjectDomain {
         this.active = true;
         this.includeChild = false;
         this.queryData = {
-            "contractType": ''
+            "contractType":  '',
+            "usingChildren": false
         };
         this.recordEdited = false;
         this.newRecord = false;

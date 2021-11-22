@@ -1,4 +1,4 @@
-// LINT_TAG 46110DD5DBB74F4CFD96AC6937AFD8AB7B5B15668A04FA769B363FB80A9C26C1
+// LINT_TAG FADFF00F5BF6F0F76B365E818C5740F0CDA4C9C8F25A1D2B47AE30A12F90E5D4
 'use strict';
 
 import MDCategoryCodeController from './../mdCategoryCode.controller';
@@ -41,6 +41,7 @@ class MDCategoryCodeQueryController extends MDCategoryCodeController {
             "categoryDesc": this.domain.queryData.categoryDesc,
             "businessUnit": this.userData.businessUnit,
             "RStatus":      this.domain.active ? "A" : "I",
+            "queryLbu":     this.domain.queryData.usingChildren
         };
 
         this.convertBooleanQueryDataToString(params, this.domain.booleanFields);

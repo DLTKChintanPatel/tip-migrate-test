@@ -1,4 +1,4 @@
-// LINT_TAG 1156918106EB8F8FB74DC560EF2A439815099016C42F7D44DC53048B8A23AB2B
+// LINT_TAG F674E579C85694E019D1C997E2C3A14411A5368D3B0A2254E7ECE7BD7C96912F
 'use strict';
 import $log from 'hlog';
 import FracasController from '../fracas.controller';
@@ -26,6 +26,7 @@ class FracasQueryController extends FracasController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class FracasQueryController extends FracasController {
             "fracasIdentifier": this.domain.queryData.fracasIdentifier,
             "description":      this.domain.queryData.description,
             "rStatus":          this.domain.active == true ? "A" : "I",
-            "businessUnit":     this.userData.businessUnit
+            "businessUnit":     this.userData.businessUnit,
+            "queryLbu":         this.domain.queryData.usingChildren
         };
         this.dataService.getgFracasIdentifierList( params )
             .then( data => {

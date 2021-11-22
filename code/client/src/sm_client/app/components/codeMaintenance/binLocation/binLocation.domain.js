@@ -1,4 +1,4 @@
-// LINT_TAG 1A9DF68D7E12010C06ED3BF562F830CED3863060934E9697A9E1EF7EDCAF9975
+// LINT_TAG 42DF77564F3B3141A44C00371C815E717BC8B40251AE64BBD4857459136B1FD5
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class BinLocationDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

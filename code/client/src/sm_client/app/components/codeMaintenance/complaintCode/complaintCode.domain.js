@@ -1,4 +1,4 @@
-// LINT_TAG 88992FBB115FFA345C026BE887EFEBFD0C41BD17D3BB33BDA79DBDF9FC4DC408
+// LINT_TAG CD1BFE6BDC2F607737E0813FE84AF422628DFFF74191FD7448F834835D970318
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class complaintCodeDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
