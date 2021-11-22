@@ -1,4 +1,4 @@
-// LINT_TAG CAB8CFF0694D5195478C931EC99DD47DDEA71AB51AEE383F7A5C1BBBADC96118
+// LINT_TAG 23A2C1F5675F777CF12B402A7D61909BD8F3F42E963A376E8EC82932213FA182
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -262,17 +262,13 @@ class FmeListController extends FailureModeEffectsController {
         this.domain.showDetailed = showDetailed;
         let datagrid = getGridInstance(this.fmeListGridContainer);
         datagrid.beginUpdate();
+        let summaryColumns = this.fmeListService.getSummaryPartListGridColumns(vari[0], this, this.$compile);
         let detailedColumns = this.fmeListService.getDetailedPartListGridColumns(vari[0], this, this.$compile);
-        if (this.fmeListGridConfig && this.fmeListGridConfig.columns) {
-            for (let column of this.fmeListGridConfig.columns) {
-                for (let detailedColumn of detailedColumns) {
-                    if (column.dataField == detailedColumn.dataField) {
-                        datagrid.columnOption(column.dataField, 'visible', this.domain.showDetailed);
-                        break;
-                    }
-                }
-            }
+        let allColumns = summaryColumns.slice();
+        if (showDetailed) {
+            allColumns.splice(allColumns.length, 0, ...detailedColumns);
         }
+        datagrid.option('columns', allColumns);
         datagrid.endUpdate();
     }
 
