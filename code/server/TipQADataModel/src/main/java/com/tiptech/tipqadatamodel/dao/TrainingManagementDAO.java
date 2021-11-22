@@ -1,4 +1,4 @@
-// LINT_TAG FF2E2E9707AC283F4A45593981A50D97A4AA1B2B7AC8368D7D4F3ECEDB6680BB
+// LINT_TAG E846848C9328FF40715E74084978CBC8A9CB6538837346FC9A05075BE91F0F36
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -1431,33 +1431,6 @@ public class TrainingManagementDAO extends BaseDAO {
 
     public void saveUpdateObject(Object object, Session session) throws Exception{
         session.saveOrUpdate(object);
-    }
-    
-    public boolean deleteObject(Object object) {
-        Transaction tx = null;
-        boolean success = true;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.delete(object);
-            tx.commit();
-            session.close();
-            success = true;
-        } catch (Exception e) {
-            tx.rollback();
-            success = false;
-            session.close();
-            throw e;
-        } finally {
-            session.close();
-        }
-        return success;
-    }
-
-    public boolean deleteObject(Object object, Session session) {
-        session.delete(object);
-        return true;
     }
     
     public List<TmPersonnelBumAudit> getTmPersonnelBumAuditList(long pisn, String businessUnit) {
