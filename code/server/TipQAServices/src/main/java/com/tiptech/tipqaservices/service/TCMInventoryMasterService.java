@@ -1,4 +1,4 @@
-// LINT_TAG D1B8C5C92FECC8ECFAFF27FDC0594CBF37E9FAE51694E3F3B162B79382A09838
+// LINT_TAG 78833A4EE64456347FCBDD739C4592F8A979A1C82B0645B7D3FDCC78A05B8D96
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -447,15 +447,6 @@ public class TCMInventoryMasterService {
         if ( StringUtils.isEmpty(response.getMessage())&& "T".equals(partObj.getRequireManufactureDate()) 
                 && reqInventory.getManufactureDate() == null && !req.isManufactureDateValidationIgnored()) {
             response.setMessage("PLEASE_ENTER_MANUFACTURE_DATE");
-        }
-
-        if(!req.isSuppressStockRoomValidation()) {
-            StockRoomValidationRequestDTO validationRequest = new StockRoomValidationRequestDTO();
-            BeanUtils.copyProperties(req.getInventory(), validationRequest);
-            BaseDTO validationResponse = validateStockRoomLocation(validationRequest);
-            if (validationResponse.getMessage() != null) {
-                response.setMessage(validationResponse.getMessage());
-            }
         }
 
         TCMInventorySaveOrUpdateResponseDTO processedResponse = response;
@@ -2094,22 +2085,26 @@ public class TCMInventoryMasterService {
     public BaseDTO validateStockRoomLocation(StockRoomValidationRequestDTO request) {
         BaseDTO response = new BaseDTO();
         ImSetup imSetup = getImSetup(request);
-        String validationType = imSetup.getStockRoomLocationValidate();
-        if("N".equals(validationType) || "O".equals(validationType)) {
+        ValidationType validation = ValidationType.fromString( imSetup.getStockRoomLocationValidate());
+        if(validation == ValidationType.Off || ( validation == ValidationType.NullAllow && StringHelper.isNullorEmpty(request.getToolNum()))) {
             return response;
         }
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());
         List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
-        GtLocation gtLocation = gtLocationDAO.getStockRoomLocation(request.getStockRoomLocation(), "A", businessUnitList);
-        if("V".equals(validationType) && gtLocation == null ) {
+        GtLocation gtLocation = null;
+        if(gtMaster != null) {
+            gtLocation = gtLocationDAO.getStockRoomLocation(request.getStockRoomLocation(), gtMaster.getGtype(),
+                    gtMaster.getStockRoom(), "A", businessUnitList);
+        }
+        if((validation == ValidationType.Validation || validation == ValidationType.NullAllow) && gtLocation == null ) {
             response.setMessage("PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION");
             return response;
         }
-        if ("L".equals(validationType) && gtLocation == null ) {
+        if (validation == ValidationType.Lookup && gtLocation == null ) {
             response.setMessage("STOCK_ROOM_LOCATION_LOOKUP_WARN");
             return response;
         }
 
-        GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());
         if (gtMaster != null && gtMaster.getGtMasterExt() != null && "T".equals(gtMaster.getGtMasterExt().getUseAssetStockLocRel())) {
             List<GtAssetToStockRoomDTO> gtAssetToStockRoomRelList = gtAssetToStockRoomRelDAO.getGtAssetToStockRoomRelationList(
                     request.getToolNum(), null, null, businessUnitList);
