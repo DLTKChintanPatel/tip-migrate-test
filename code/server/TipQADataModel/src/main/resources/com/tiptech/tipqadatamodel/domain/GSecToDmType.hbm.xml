@@ -108,4 +108,11 @@
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_SEC_TO_DM_TYPE02" ON "G_SEC_TO_DM_TYPE" ("SECURITY_GROUP", "BUSINESS_UNIT", "DENY_VIEW_EDIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>
