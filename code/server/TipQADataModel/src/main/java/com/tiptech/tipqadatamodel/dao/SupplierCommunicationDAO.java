@@ -1,25 +1,20 @@
-// LINT_TAG 172EF758F7DCCF08D36ACC99867AF71F4ACFC2CAEEE5013AEF956769D710EF3
+// LINT_TAG 768CA13CB132BA0104B23F85673B0B0E969529F43B7C49D679C7A0DFCBBC1142
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.CmChangePriority;
-import com.tiptech.tipqadatamodel.domain.GClassCode;
+
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
 import com.tiptech.tipqadatamodel.domain.SrVendorLetterQm;
 import com.tiptech.tipqadatamodel.dto.SupplierCommunicationSaveResponseDTO;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 
 @Repository(value = "SupplierCommunicationDAO")
 @Transactional
@@ -42,7 +37,7 @@ public class SupplierCommunicationDAO extends BaseDAO{
         return response;
     }
     
-    public SupplierCommunicationSaveResponseDTO saveLetterSetup(SrVendorLetter letterSetup, SrVendorLetterQm letterSetupQm, String databaseType){
+    public SupplierCommunicationSaveResponseDTO saveLetterSetup(SrVendorLetter letterSetup, SrVendorLetterQm letterSetupQm, String databaseType, SrVendorLetter letterSetupPrevDef){
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -52,6 +47,9 @@ public class SupplierCommunicationDAO extends BaseDAO{
             tx.setTimeout(1000); 
             Boolean isNewRecord = (letterSetup.getSrVendorLetterPk() < 1);
             session.saveOrUpdate(letterSetup);
+            if (!Objects.isNull(letterSetupPrevDef) && letterSetup.getSrVendorLetterPk() != letterSetupPrevDef.getSrVendorLetterPk()) {
+                session.saveOrUpdate(letterSetupPrevDef);
+            }
             
             if (isNewRecord){
                 letterSetupQm.setSrVendorLetterPk(letterSetup.getSrVendorLetterPk());
@@ -119,6 +117,6 @@ public class SupplierCommunicationDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "useAsPortalDefault", "T"));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        return queryList(SrVendorLetter.class, conditions).get(0);
+        return querySingle(SrVendorLetter.class, conditions);
     }
 }

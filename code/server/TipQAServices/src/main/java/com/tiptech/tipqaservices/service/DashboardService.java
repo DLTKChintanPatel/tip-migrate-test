@@ -1,4 +1,4 @@
-// LINT_TAG 3D92F3DED310FAE1A230F25D6E22BBFD9439C5207B3A25E199E84A3D2S8B679
+// LINT_TAG 5AC796EA6DC7A852D3E527215EDA470FD4A4F4DD965D96B1523DDCB1F6711A2F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -699,13 +699,33 @@ public class DashboardService {
         startMonth = startMonth + 2;  //Calendar.MONTH is 1 less from current so add 1. getSupplierRatesForBlendRating sql query doesn't return current result if startMonth = ratingMonth so add another 1. So add total 2.
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         SrVendorLetter letterSetupDef = supplierCommunicationDao.getLetterSetupPortalDefaultRecord(businessUnitList);
-        long targetMonths = Math.max(letterSetupDef.getPeriodsDelvryChart() - 1, letterSetupDef.getPeriodsQualityChart() - 1);
-        response.setQualityPerformanceChartMonths(letterSetupDef.getPeriodsQualityChart() - 1);
-        response.setDeliveryPerformanceChartMonths(letterSetupDef.getPeriodsDelvryChart() - 1);
-        Date activityDateLimit = com.tiptech.tipqadatamodel.util.DateUtils.truncate(com.tiptech.tipqadatamodel.util.DateUtils.addOrSubtractMonths(com.tiptech.tipqadatamodel.util.DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonths));
+        long targetMonthsDeliveryChart = Objects.isNull(letterSetupDef) ? 0 : letterSetupDef.getPeriodsDelvryChart() - 1;
+        long targetMonthsQualityChart = Objects.isNull(letterSetupDef) ? 0 : letterSetupDef.getPeriodsQualityChart() - 1;
+        Date activityDateLimitDeliveryChart = com.tiptech.tipqadatamodel.util.DateUtils.truncate(com.tiptech.tipqadatamodel.util.DateUtils.addOrSubtractMonths(com.tiptech.tipqadatamodel.util.DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsDeliveryChart));
+        Date activityDateLimitQualityChart = com.tiptech.tipqadatamodel.util.DateUtils.truncate(com.tiptech.tipqadatamodel.util.DateUtils.addOrSubtractMonths(com.tiptech.tipqadatamodel.util.DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsQualityChart));
         //endYear and endMonth are in the past
-        int endYear = com.tiptech.tipqadatamodel.util.DateUtils.getYearFromDate(activityDateLimit);
-        int endMonth = com.tiptech.tipqadatamodel.util.DateUtils.getMonthFromDate(activityDateLimit);
+        int endYearDeliveryChart = com.tiptech.tipqadatamodel.util.DateUtils.getYearFromDate(activityDateLimitDeliveryChart);
+        int endMonthDeliveryChart = com.tiptech.tipqadatamodel.util.DateUtils.getMonthFromDate(activityDateLimitDeliveryChart);
+        int endYearQualityChart = com.tiptech.tipqadatamodel.util.DateUtils.getYearFromDate(activityDateLimitQualityChart);
+        int endMonthQualityChart = com.tiptech.tipqadatamodel.util.DateUtils.getMonthFromDate(activityDateLimitQualityChart);
+        int endYear;
+        int endMonth;
+        if (endYearDeliveryChart == endYearQualityChart) {
+            endYear = endYearDeliveryChart;
+            endMonth = Math.min(endMonthDeliveryChart, endMonthQualityChart);
+        } else if (endYearDeliveryChart > endYearQualityChart) {
+            endYear = endYearQualityChart;
+            endMonth = endMonthQualityChart;
+        } else {
+            endYear = endYearDeliveryChart;
+            endMonth = endMonthDeliveryChart;
+        }
+        response.setEndYearDeliveryChart(endYearDeliveryChart);
+        response.setEndMonthDeliveryChart(endMonthDeliveryChart);
+        response.setEndYearQualityChart(endYearQualityChart);
+        response.setEndMonthQualityChart(endMonthQualityChart);
+        response.setShowDeliveryChart(letterSetupDef.getShowDelvryChart());
+        response.setShowQualityChart(letterSetupDef.getShowQualityChart());
         boolean bySiteCode = (request.isActivateSupplierBySiteCode());
             
         //Get all supplier sitecode code combination
