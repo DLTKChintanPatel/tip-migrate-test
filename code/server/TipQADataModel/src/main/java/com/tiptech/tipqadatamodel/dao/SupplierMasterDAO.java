@@ -1,4 +1,4 @@
-// LINT_TAG DCA1A2FA3EAC8B0D5880F5F751BBF2602E121009824E4E3BC6FC5355FF920D9
+// LINT_TAG 442B9EDF7489BEB54CA9053994C0B2550F47A5DCD613EB7FEE10EB1AA47FA099
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -506,12 +506,12 @@ public class SupplierMasterDAO {
         return response;
     }
     
-    public List<GVendorSites> getSiteDetailsList(String businessUnit, String vNumber, String rStatus, String manageBySite) {
+    public List<GVendorSites> getSiteDetailsList(String businessUnit, String vNumber, String rStatus, String manageBySite, String defaultSiteCode) {
         Session session = sessionFactory.getCurrentSession();
-        return getSiteDetailsList(session, businessUnit, vNumber, rStatus, manageBySite);
+        return getSiteDetailsList(session, businessUnit, vNumber, rStatus, manageBySite, defaultSiteCode);
     }
     
-    public List<GVendorSites> getSiteDetailsList(Session session, String businessUnit, String vNumber, String rStatus, String manageBySite) {
+    public List<GVendorSites> getSiteDetailsList(Session session, String businessUnit, String vNumber, String rStatus, String manageBySite, String defaultSiteCode) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GVendorSites> criteria = builder.createQuery(GVendorSites.class);
         Root<GVendorSites> root = criteria.from(GVendorSites.class);
@@ -522,7 +522,7 @@ public class SupplierMasterDAO {
         predicates.add(builder.equal(root.get("VNumber"), vNumber));
         predicates.add(builder.equal(root.get("RStatus"), rStatus));
         if(!isNullorEmpty(manageBySite) && "F".equals(manageBySite)){
-            predicates.add(builder.equal(root.get("siteCode"), "N/A"));
+            predicates.add(builder.equal(root.get("siteCode"), defaultSiteCode));
         }
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));

@@ -1511,6 +1511,7 @@ public class WorkOrderService {
         WorkOrderQueryResult wo = woList.get(0);
         List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(wo.getWorkOrder(), wo.getBusinessUnit());
         List<String> serialNums = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
+        SnSetupDTO snSetup = snSetupDAO.getSnSetup(req.getBusinessUnit());
 
 
         //List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(req, buList, null, true);
@@ -1527,7 +1528,7 @@ public class WorkOrderService {
 //            List<SnSpecInstructions> iList = snSpecInstDAO.getSpecificInstructionDetails(req.getWorkOrder(),
 //                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub());
             List<SnSpecInstructions> instructionList = snSpecInstDAO.getSnSpecInstructionForChangeEvent(req.getWorkOrder(), req.getBusinessUnit(),
-                    dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub(), dto.getChangeEventNum());
+                    dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub(), dto.getChangeEventNum(), snSetup.getSubstWorkOrder());
 
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(item.getPlanNumber(), item.getPlanRevision(), businessUnitList);

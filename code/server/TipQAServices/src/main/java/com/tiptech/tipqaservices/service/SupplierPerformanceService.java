@@ -1,4 +1,4 @@
-// LINT_TAG 64D89D814C9057B9DFA94A6F9B0C8132C961623426162FA0CA4B0EBF448C2B4
+// LINT_TAG 8E14E1FA3372B7C8FD863A568361B3A3B51DE929D7B67BC4E739FA465A0C49A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -167,6 +167,9 @@ public class SupplierPerformanceService {
     
     @Autowired
     private AgentLog agentLog;
+
+    @Autowired
+    private UserInfo userInfo;
 
     private static <T> List<T> makeUniqueList(List<T> list) {
         List<String> uniqueStrings = new ArrayList<>();
@@ -373,7 +376,7 @@ public class SupplierPerformanceService {
                     List<GVendorSites> supplierSites = null;
                     if ("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
                         logger.debug("ActivateSupplierBySiteCode");
-                        supplierSites = gVendorSitesDAO.getVendorSites(spSupplierSearch.getSupplier(), request.getBusinessUnit());
+                        supplierSites = gVendorSitesDAO.getVendorSites(spSupplierSearch.getSupplier(), request.getBusinessUnit(), userInfo.getDefaultSiteCode());
                     }
                     logger.debug("supplierSites");
                     if (supplierSites != null && !supplierSites.isEmpty()) {
@@ -954,10 +957,10 @@ public class SupplierPerformanceService {
         if ((request.getSupplier() != null && request.getSupplier().contentEquals("%")) || !isNull(gVendor)) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             if (!isNull(gVendor)) {
-                List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSitesList(gVendor.getVNumber(), gVendor.getBusinessUnit());
+                List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSitesList(gVendor.getVNumber(), gVendor.getBusinessUnit(), userInfo.getDefaultSiteCode());
                 List<String> siteCodes = new ArrayList<>();
                 for(GVendorSites gVendorSite : gVendorSitesList){
-                    if(!"N/A".equals(gVendorSite.getSiteCode())) {
+                    if(!userInfo.getDefaultSiteCode().equals(gVendorSite.getSiteCode())) {
                         siteCodes.add(gVendorSite.getSiteCode());
                     }
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 123876919095F07F8F5FE3860CA4C8EEC001CC0B6B4E1C63E215B32D00100D5B
+// LINT_TAG 74616AE8601E6E4BAFB210CA5714A9DBAAAF3681EC5AE3B97B2A9A9981697BE9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6862,7 +6862,7 @@ public class InspectionService {
         if (request.isNewRecord()) {
             existingRecord = ipSkipLotDAO.getIpSkipLotRecord(ipSkipLotRecord.getPartGroup(),
                     ipSkipLotRecord.getPartNumber(), !controlSampleFaSkipInMbuParam ? null : ipSkipLotRecord.getOperationCode(), (!controlSampleFaSkipInMbuParam || "T".equals(ipSetup.getIgnorePartRev())) ? null : ipSkipLotRecord.getPartRevision(),
-                    "A", request.getBusinessUnit(), false);
+                    "A", request.getBusinessUnit(), false, ipSetup.getDfltKeyValue());
             if (!isNull(existingRecord)) {
                 if (!isNullorEmpty(existingRecord.getPartGroup())) {
                     response.setMessage("DUPLICATE_PART_GROUP");
@@ -6873,15 +6873,15 @@ public class InspectionService {
             }
             ipSkipLotRecord.setRevision(1);
             if(StringUtils.isEmpty(ipSkipLotRecord.getPartNumber())) {
-                ipSkipLotRecord.setPartNumber("N/A");
+                ipSkipLotRecord.setPartNumber(ipSetup.getDfltKeyValue());
             }
             if(StringUtils.isEmpty(ipSkipLotRecord.getOperationCode())) {
-                ipSkipLotRecord.setOperationCode("N/A");
+                ipSkipLotRecord.setOperationCode(ipSetup.getDfltKeyValue());
             }
         } else {
             existingRecord = ipSkipLotDAO.getIpSkipLotRecord(ipSkipLotRecord.getPartGroup(),
                     ipSkipLotRecord.getPartNumber(), ipSkipLotRecord.getOperationCode(), ipSkipLotRecord.getPartRevision(),
-                    "A", request.getBusinessUnit(), false);
+                    "A", request.getBusinessUnit(), false, ipSetup.getDfltKeyValue());
             if (isNull(existingRecord)) {
                 response.setMessage("IP_SKIP_LOT_NOT_FOUND");
                 return response;
@@ -6890,7 +6890,7 @@ public class InspectionService {
         }
         ipSkipLotRecord.setWhoModified(userInfo.getLoginId());
         ipSkipLotRecord.setDateModified(dateUtils.getCurrentUTCDate());
-        response.setIpSkipLotRecord(saveAndFetchIpSkipLot(request.getIpSkipLotRecord(), request.isNewRecord(), request.getBusinessUnit()));
+        response.setIpSkipLotRecord(saveAndFetchIpSkipLot(request.getIpSkipLotRecord(), request.isNewRecord(), request.getBusinessUnit(), ipSetup));
         return response;
     }
 
@@ -6898,6 +6898,7 @@ public class InspectionService {
         IpSkipLotSaveUpdateRequestResponseDTO response = new IpSkipLotSaveUpdateRequestResponseDTO();
         IpSkipLot ipSkipLotRecord = null;
         List<IpSkipLot> ipSkipLotList = new ArrayList<>();
+        IpSetup ipSetup = ipSetupDAO.getIpSetup(request.getBusinessUnit());
         if (!isNullorEmpty(request.getPartNumber())) {
             ipSkipLotList = ipSkipLotDAO.getIpSkipLotListByPartNumber(request.getPartNumber(), "A", request.getBusinessUnit());
         }
@@ -6936,7 +6937,7 @@ public class InspectionService {
             if (itemMaster != null && !isNullorEmpty(itemMaster.getPartGroup())) {
                 ipSkipLotRecord = ipSkipLotDAO.getIpSkipLotRecord(itemMaster.getPartGroup(),
                         null, null, null, "A",
-                        request.getBusinessUnit(), true);
+                        request.getBusinessUnit(), true, ipSetup.getDfltKeyValue());
             }
         }
         if (isNull(ipSkipLotRecord)) {
@@ -6954,7 +6955,7 @@ public class InspectionService {
                 newIpSkipLot.setOperationCode(request.getOperationCode());
                 newIpSkipLot.setWhoModified(userInfo.getLoginId());
                 newIpSkipLot.setDateModified(currentDate);
-                ipSkipLotRecord = this.saveAndFetchIpSkipLot(newIpSkipLot, true, request.getBusinessUnit());
+                ipSkipLotRecord = this.saveAndFetchIpSkipLot(newIpSkipLot, true, request.getBusinessUnit(), ipSetup);
             }
 
             if (ipSkipLotRecord.getQualLotsCompl() < ipSkipLotRecord.getQualLotsReq()) {
@@ -7057,11 +7058,11 @@ public class InspectionService {
         }
     }
 
-    private IpSkipLot saveAndFetchIpSkipLot(IpSkipLot ipSkipLot, boolean isNew, String businessUnit) {
+    private IpSkipLot saveAndFetchIpSkipLot(IpSkipLot ipSkipLot, boolean isNew, String businessUnit, IpSetup ipSetup) {
         ipSkipLotDAO.saveOrUpdateIpSkipLot(ipSkipLot, isNew);
         return ipSkipLotDAO.getIpSkipLotRecord(ipSkipLot.getPartGroup(),
                 ipSkipLot.getPartNumber(), ipSkipLot.getOperationCode(), ipSkipLot.getPartRevision(),
-                "A", businessUnit, false);
+                "A", businessUnit, false, ipSetup.getDfltKeyValue());
     }
 
     public IpSkipLotAuditTrailResponseDTO getIpSkipLotAuditTrail(IpSkipLotAuditTrailRequestDTO request) {
@@ -7784,7 +7785,7 @@ public class InspectionService {
     }
 
     private void populateDefaultValuesForIpMaster(IpMaster ipMaster, IpSetup ipSetup) {
-        String defaultValue = isNullorEmpty(ipSetup.getDfltKeyValue()) ? "N/A" : ipSetup.getDfltKeyValue();
+        String defaultValue = ipSetup.getDfltKeyValue();
         if(isNullorEmpty(ipMaster.getOperationCode())) {
             ipMaster.setOperationCode(defaultValue);
         }

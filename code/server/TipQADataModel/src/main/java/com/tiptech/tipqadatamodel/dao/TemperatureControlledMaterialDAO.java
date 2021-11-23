@@ -1,4 +1,4 @@
-// LINT_TAG 5B4BC80D0E5583608ECD6C87B195B8F772C14E6A090CD658E749CE1210D06017
+// LINT_TAG A17B28A8AE762D75EE446B792D1027A65FDF667763B04552F761CC383A05B61
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -517,7 +517,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return dto;
     }
     
-    public TcmBondingMaterialLabelDTO getBondingMaterialInformation(String transactionSn, List<String> buList, List<String> withParentBuList) throws SQLException {
+    public TcmBondingMaterialLabelDTO getBondingMaterialInformation(String transactionSn, List<String> buList, List<String> withParentBuList, String defaultSiteCode) throws SQLException {
 
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT  ");
@@ -572,7 +572,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
             response.setCurrentDate(dateUtils.getCurrentUTCDate());
             response.setExpirationTime(response.getRoomTemperatureExpirationDate());
             String concatenatedSupplierSiteCode = response.getSupplier();
-            if(!StringHelper.isNullorEmpty(response.getSiteCode()) && !("N/A".equals(response.getSiteCode()))) {
+            if(!StringHelper.isNullorEmpty(response.getSiteCode()) && !(defaultSiteCode.equals(response.getSiteCode()))) {
                 concatenatedSupplierSiteCode = concatenatedSupplierSiteCode.concat(" - ".concat(response.getSiteCode()));
             }
             response.setConcatenatedSupplierSiteCode(concatenatedSupplierSiteCode);
