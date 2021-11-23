@@ -1,33 +1,33 @@
-// LINT_TAG 32249675760DE92ABF92385E8683B7F2D4B7A59B5A3749AA073D3C39F5BD6955
+// LINT_TAG 4D6DE08051AA5FA85E0429FCB1E00E312141ADC01B49589449B60429DE7DA383
 'use strict';
 import $log from 'hlog';
-import MachineCodeController from '../machineCode.controller'
+import MachineCodeController from '../machineCode.controller';
 
 class MachineCodeQueryController extends MachineCodeController {
     constructor(machineCodeQueryService, dataService, $state, machineCodeDomain, $stateParams, $q, $scope, $location, $timeout, machineCodeService, messageDialogBoxService) {
-        super("machineCodeQuery", machineCodeService, dataService, $state, machineCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("machineCodeQuery", machineCodeService, dataService, $state, machineCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.machineCodeQueryService = machineCodeQueryService;
         this.parentScope = $scope.$parent.$parent;
-    } 
+    }
 
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = {
-            allowQueryLbu: false,
-            active: true
+            "allowQueryLbu": false,
+            "active":        true
         };
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            machine: this.domain.queryData.machine,
-            machineDesc: this.domain.queryData.machineDesc,
-            RStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            allowQueryLbu: this.domain.queryData.allowQueryLbu
+            "machine":      this.domain.queryData.machine,
+            "machineDesc":  this.domain.queryData.machineDesc,
+            "RStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.allowQueryLbu
         };
         this.machineCodeQueryService.listSpcMachines( params )
             .then( data => {
@@ -44,7 +44,6 @@ class MachineCodeQueryController extends MachineCodeController {
                 }
             } );
     }
-  
 }
 
 export default MachineCodeQueryController;

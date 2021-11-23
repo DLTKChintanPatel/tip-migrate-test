@@ -1,4 +1,4 @@
-// LINT_TAG 82355B36477A05A58B0B68FF144ACBF766A7144DF581A3D653BB47EF25F76536
+// LINT_TAG 4B63FE28F79F38B7B32528B0FA94D09A3CC1D3B6AFC9C63B565680CF8EB60A46
 /**
  * Base controller class
  */
@@ -328,6 +328,10 @@ class ComponentController {
                 "custom": "custom"
             }
         };
+    }
+
+    showChildBUCheckBox() {
+        return this.userData.businessUnitObj.buIsMasterBu == 'T' && this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T';
     }
 
     /**

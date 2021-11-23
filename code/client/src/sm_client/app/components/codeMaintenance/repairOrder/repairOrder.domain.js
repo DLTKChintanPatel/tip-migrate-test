@@ -1,4 +1,4 @@
-// LINT_TAG 9935358A239B5B4565021D6B13F3879FB30146066ABF680386B80D03F7714DC6
+// LINT_TAG A9F1945339E542EDF39F768E2BB8CC39EBB66B87A4283A19E5E138A7CC9AC146
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class RepairOrderDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

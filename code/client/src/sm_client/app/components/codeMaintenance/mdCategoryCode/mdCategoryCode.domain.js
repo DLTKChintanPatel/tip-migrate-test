@@ -1,4 +1,4 @@
-// LINT_TAG A11E8273312775FD584EE60608F7DDEAF8E2D35147DA584CAF88E06EB6046EA4
+// LINT_TAG 739CB10F9CEAF219C99BD2FA6D91D24AE6A18457504B19A0F7F761F42B40CC2
 'use strict';
 
 import $log from 'hlog';
@@ -12,6 +12,7 @@ class MDCategoryCodeDomain {
 
     clearQueryData() {
         this.queryData = {};
+        this.queryData.usingChildren = false;
     }
 
     clear() {
@@ -19,6 +20,7 @@ class MDCategoryCodeDomain {
         this.memoMap = new Map();
         this.active = true;
         this.queryData = {};
+        this.queryData.usingChildren = false;
         this.queryDataRow = {};
         this.mapSource = [];
         this.approvalGroupGridData = [];

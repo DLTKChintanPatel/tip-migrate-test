@@ -1,4 +1,4 @@
-// LINT_TAG B7335291C35DD2ECE7906B9F703D672CA88ABB6C2BC71C540C230768B81F198C
+// LINT_TAG D5813924BEC3695E5FA060E23F8D3984212CDC5104DFDC2268D6848786806955
 'use strict';
 import $log from 'hlog';
 import RepairOrderController from '../repairOrder.controller';
@@ -41,6 +41,7 @@ class RepairOrderQueryController extends RepairOrderController {
         if (this.userData.restrictCustomer) {
             this.domain.queryData.customerNumber = this.userData.restrictCustomer;
         }
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -69,7 +70,8 @@ class RepairOrderQueryController extends RepairOrderController {
                 "qtyInWip":             this.domain.queryData.qtyInWip,
             },
             "rStatus":      this.domain.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.dataService.getRepairOrderList( params )
             .then( data => {

@@ -3,6 +3,7 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-12 col-md-12">
                 <div class="pull-right">
+                    <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.itemmasterdomain.queryObj.usingChildren" class="dx-check-box-font-fix"></div></span>
                     <div dx-check-box="{ value: true, text: vm.vari[0].ACTIVE, bindingOptions: { disabled: 'vm.isFromUIConfig' } }" ng-model="vm.itemmasterdomain.queryObj.activeDeactive"></div>
                     <button class="btn btn-md  btn-default" ng-disabled="vm.isFromUIConfig" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                     <button class="btn btn-md  btn-primary" ng-disabled="vm.isFromUIConfig" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>

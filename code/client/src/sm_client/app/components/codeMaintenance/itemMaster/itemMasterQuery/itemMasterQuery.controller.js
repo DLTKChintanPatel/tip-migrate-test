@@ -1,4 +1,4 @@
-// LINT_TAG 9232F200A3B7CF340B3467C6281AB62CB2A3D2F0C4054B50391DA67EC0FAD834
+// LINT_TAG CEC656AE44F2590AF5E8135510CBA0240F8A3392B095B279ECFF55F388A958B6
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -335,6 +335,7 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.routeNumber = null;
         this.itemmasterdomain.queryObj.intervalControlledItem = undefined;
         this.itemmasterdomain.queryObj.availableForMtbfReporting = undefined;
+        this.itemmasterdomain.queryObj.usingChildren = false;
     }
 
     handleEnterKey () {
@@ -448,6 +449,7 @@ class ItemMasterQueryController extends ItemMasterController {
         queryParam.emailReceipt = (this.itemmasterdomain.queryObj.emailReceipt == true || this.itemmasterdomain.queryObj.emailReceipt == false) ? ((this.itemmasterdomain.queryObj.emailReceipt == true) ? "T" : "F") : undefined;
         queryParam.intervalControlledItem = (this.itemmasterdomain.queryObj.intervalControlledItem == true || this.itemmasterdomain.queryObj.intervalControlledItem == false) ? ((this.itemmasterdomain.queryObj.intervalControlledItem == true) ? "T" : "F") : undefined;
         queryParam.availableForMtbfReporting = (this.itemmasterdomain.queryObj.availableForMtbfReporting == true || this.itemmasterdomain.queryObj.availableForMtbfReporting == false) ? ((this.itemmasterdomain.queryObj.availableForMtbfReporting == true) ? "T" : "F") : undefined;
+        queryParam.queryLbu = this.itemmasterdomain.queryObj.usingChildren;
     }
 
     clear() {

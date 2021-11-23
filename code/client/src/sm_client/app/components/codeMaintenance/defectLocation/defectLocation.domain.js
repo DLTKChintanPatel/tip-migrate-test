@@ -1,4 +1,4 @@
-// LINT_TAG E912F63243EC597606A49238D401238618A97BB0BE4270AE68AC04C46E02BFBB
+// LINT_TAG 120CECB0B3808E3C7633C9DACE2F8290BFC4EBCA40DEAD91B8D7B093C04DEE4E
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class DefectLocationDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

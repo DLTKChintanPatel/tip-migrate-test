@@ -1,4 +1,4 @@
-// LINT_TAG 4F32EC58BB366C8D8114BDCB68F649DD53CD12D9CF20FC6ED56C560C7503892A
+// LINT_TAG 286FD29A744B931374928EDF559692834747AD9E5EF125EC75B13585FC358BE0
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class ApprRejectDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

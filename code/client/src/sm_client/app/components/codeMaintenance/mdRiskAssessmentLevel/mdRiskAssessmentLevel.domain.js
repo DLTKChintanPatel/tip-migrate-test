@@ -1,4 +1,4 @@
-// LINT_TAG 9B66AC0CF4D1CC25698D1DEEA5BC4DFABAA35D90B7F33BDD393741CE65D570FB
+// LINT_TAG C3032BBA4B4E9A5828C1FEF1062EF80950076F75535C0F275FECF730661713A7
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class MDRiskAssessmentLevelDomain {
         this.mapSource = [];
         this.memoMap = new Map();
         this.queryData = {};
+        this.queryData.usingChildren = false;
         this.active = true;
         this.approvalGroupGridData = [];
         this.queryDataRow = {};
@@ -17,9 +18,9 @@ class MDRiskAssessmentLevelDomain {
         this.mdRiskAssessmentLevelGridData = [];
     }
 
-
     clearQueryData() {
         this.queryData = {};
+        this.queryData.usingChildren = false;
     }
 
     clear () {
