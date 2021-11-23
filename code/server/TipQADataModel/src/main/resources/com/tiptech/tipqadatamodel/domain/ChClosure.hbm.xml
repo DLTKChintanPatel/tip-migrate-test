@@ -114,6 +114,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "CH_CLOSURE002" ON "CH_CLOSURE" ("BUSINESS_UNIT", "CHSN")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>
