@@ -5,7 +5,7 @@
        date: 11/23/2021
    versions: 10.0.0.16
       issue: TWJ-5802
-       desc: Add index SN_CUSTOM_DATA001 on table SN_CUSTOM_DATA
+       desc: Add index SN_CUSTOM_DATA001, SN_CUSTOM_DATA002 on table SN_CUSTOM_DATA
 */
 
 DECLARE 
@@ -28,7 +28,14 @@ BEGIN
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
 		BEGIN
-			execute immediate 'CREATE INDEX SN_CUSTOM_DATA001 ON SN_CUSTOM_DATA (BUSINESS_UNIT, SNSN)';
+			execute immediate 'CREATE INDEX SN_CUSTOM_DATA001 ON SN_CUSTOM_DATA (BUSINESS_UNIT, ELEMENT_ID, R_STATUS, REVISION, SCREEN_NAME, SNSN)';
+		EXCEPTION
+		  WHEN object_exists THEN
+			NULL;
+		END;
+		
+		BEGIN
+			execute immediate 'CREATE INDEX SN_CUSTOM_DATA002 ON SN_CUSTOM_DATA (BUSINESS_UNIT, ELEMENT_ID, R_STATUS, REVISION, SCREEN_NAME, SERIAL_NUM, SN_TRANS_HIST_SNSN, SNSN)';
 		EXCEPTION
 		  WHEN object_exists THEN
 			NULL;
