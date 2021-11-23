@@ -45,4 +45,11 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_UI_ELEMENTS_REVISIONS002" ON "G_UI_ELEMENTS_REVISIONS" ("MODULE_SN", "BUSINESS_UNIT", "MODULE_NAME")
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

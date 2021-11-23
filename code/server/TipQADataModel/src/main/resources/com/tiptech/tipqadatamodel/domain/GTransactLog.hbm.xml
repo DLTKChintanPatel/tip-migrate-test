@@ -100,6 +100,12 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_TRANSACT_LOG001" ON "G_TRANSACT_LOG" ("BUSINESS_UNIT", "LOGINID", "USER_TYPE", "TRANSACT_DATE")
+    </create>
+    <drop></drop>
+  </database-object>
 
 
   <database-object>
