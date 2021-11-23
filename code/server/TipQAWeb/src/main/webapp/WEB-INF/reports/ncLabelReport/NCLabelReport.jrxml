@@ -74,7 +74,7 @@
 				<text><![CDATA[WO Number:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement style="Column header" x="1" y="77" width="40" height="12" forecolor="#000000" uuid="c2bb60e2-c876-4f16-a34e-5460d91e6341">
+				<reportElement style="Column header" x="1" y="77" width="36" height="12" forecolor="#000000" uuid="c2bb60e2-c876-4f16-a34e-5460d91e6341">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -84,7 +84,7 @@
 				<text><![CDATA[NC Qty:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement style="Detail" x="45" y="77" width="28" height="12" uuid="0d6e06a8-fb00-49fb-a9df-2fee9f205dfd">
+				<reportElement style="Detail" x="37" y="77" width="38" height="12" uuid="0d6e06a8-fb00-49fb-a9df-2fee9f205dfd">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -239,7 +239,7 @@
 				<text><![CDATA[Author:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement style="Detail" x="44" y="179" width="147" height="12" uuid="bd9bc7e5-d6b4-4c95-a267-52336a57607e">
+				<reportElement style="Detail" x="44" y="179" width="172" height="12" uuid="bd9bc7e5-d6b4-4c95-a267-52336a57607e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
