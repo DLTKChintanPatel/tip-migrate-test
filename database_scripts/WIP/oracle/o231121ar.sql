@@ -16,7 +16,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o231121sc';
+  filename := 'o231121ar';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -31,7 +31,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
     BEGIN
-      execute immediate 'CREATE INDEX OPERATION_TIME_LAPSE_DATA001 on OPERATION_TIME_LAPSE_DATA (OP_CODE_REVISION, G_OPERATION_PK, G_UI_ELEMENT_PK, MODULE_PK)';
+      execute immediate 'CREATE INDEX OPERATION_TIME_LAPSE_DATA001 on OPERATION_TIME_LAPSE_DATA (G_OPERATION_PK, G_UI_ELEMENT_PK, MODULE_PK, OP_CODE_REVISION)';
     EXCEPTION
       WHEN object_exists THEN
       NULL;
