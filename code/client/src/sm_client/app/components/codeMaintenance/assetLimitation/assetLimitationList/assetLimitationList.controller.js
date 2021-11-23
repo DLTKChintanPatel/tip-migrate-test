@@ -1,9 +1,9 @@
-// LINT_TAG F8345339D8ADC7236E89E906FA28E5025314B2EF9EA7098E99218FD41815B7E3
+// LINT_TAG 95687CD1EC05498F25BFF60B0407730B7AC214CC2A540B20A1DF5A82C027C90
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 
 class AssetLimitationListController extends AssetLimitationController {
     constructor(assetLimitationListService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, assetlimitationservice) {
@@ -23,15 +23,16 @@ class AssetLimitationListController extends AssetLimitationController {
 
         let self = this;
 
-        this.routingListGridData = [];
-        if (this.domain.originalGridData) {
-            this.routingListGridData = this.domain.originalGridData;
-        }
-
         this.domain.mapSource = new DevExpress.data.DataSource({
-            "store":    this.domain.originalGridData,
+            "store":    this.domain.originalGridData.slice(),
             "paginate": false
         });
+
+        this.domain.currentGridResults = this.domain.mapSource.store()._array.slice();
+
+        this.sortOptions = null;
+        this.filter = null;
+        this.firstLoad = true;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.updateGridRow();
@@ -43,7 +44,9 @@ class AssetLimitationListController extends AssetLimitationController {
 
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false ).then(() => {
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+        });
     }
 
     getListGridConfigs (self) {
@@ -54,55 +57,68 @@ class AssetLimitationListController extends AssetLimitationController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.paging = {
+            "pageSize": 8
+        };
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
             superOnContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
-            if (self.domain && self.domain.originalGridData && self.domain.originalGridData.length > 0) {
-                let filter = e.component.getCombinedFilter();
-                $log.info('filter', e.component);
-                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-
-                self.domain.mapSource.filter(filter ? filter : null);
-                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
-
-                if (filter || sortOptions) {
-                    self.domain.mapSource.load().done(items => {
-                        self.domain.currentGridResults = items;
-                        self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
-                    });
-                } else {
+            if (self.domain.originalGridData.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    self.domain.gridSettings.selectedRowKeys = [];
+                    e.component.state(self.domain.gridSettings);
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.currentSelectedRecord == null) {
+                        self.domain.currentSelectedRecord = self.domain.currentGridResults[0];
+                    }
                     self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    if (self.domain.currentRecordIndex >= 0) {
+                        self.updateGridRow();
+                    }
                 }
-
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes(0);
-                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord)];
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.currentGridResults = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
                 }
             }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
+
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
+            if (e.selectedRowsData.length > 0) {
+                self.domain.currentSelectedRecord = e.selectedRowsData[0];
+                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+            }
         };
+
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab();
                 } else {
-                    this.domain.currentSelectedRecord = e.data;
-                    this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
                 }
             }
         };
+
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
@@ -144,6 +160,29 @@ class AssetLimitationListController extends AssetLimitationController {
             }
         ];
         return columns;
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(this.domain.currentSelectedRecord);
+        if (this.domain.currentRecordIndex == -1) {
+            if (this.domain.currentGridResults.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = this.domain.currentGridResults[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.updateGridRow();
+    }
+
+    clearGridSelection() {
+        this.domain.currentRecordIndex = -1;
+        this.domain.currentSelectedRecord = null;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
     }
 }
 
