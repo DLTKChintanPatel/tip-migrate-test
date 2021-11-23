@@ -1,4 +1,4 @@
-// LINT_TAG 74EDE9B8749E4779820DF7BBD523123465AB5A9C107E2EC5A6876A059DB0385E
+// LINT_TAG AD881FEA4C910E0E5BEF9B1CF299CAE3E97404E0BDA078E346D6DB4939FE12B1
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1314,7 +1314,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             let self = this;
             let params = {
                 "supplier":     this.ncRecord.ncSupplier,
-                "siteCode":     this.isNullOrEmpty( this.ncRecord.siteCode ) ? 'N/A' : this.ncRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.ncRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data => {

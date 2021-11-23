@@ -1,4 +1,4 @@
-// LINT_TAG 36CDF581FF332AC7756866E14005AC1E88B02324CB5BE89B7FA6DAEEFB3D67E9
+// LINT_TAG CE3C0C2378B46612F8E4D44A28D8D6693CB35723C06F023D482BBE275EC9E3EB
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -25,7 +25,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         this.smDomainData.smLine =  {};
         this.smAssociatedSubtiersGridData = [];
         this.gridCanEdit = false;
-        this.currentSiteCode = this.domain.currentSiteCode ? this.domain.currentSiteCode : 'N/A';
+        this.currentSiteCode = this.domain.currentSiteCode ? this.domain.currentSiteCode : this.userData.businessUnitObj.defaultSiteCode;
 
         let self = this;
         $scope.$on('UPDATE_LANG', function(event, arg) {

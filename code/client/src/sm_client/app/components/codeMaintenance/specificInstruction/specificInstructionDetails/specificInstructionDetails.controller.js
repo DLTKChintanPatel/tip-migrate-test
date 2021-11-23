@@ -1,4 +1,4 @@
-// LINT_TAG D7450F86697EB8F595B63A900683BEA786D8FE86A7DABB6CADA1F21C1FD6EA63
+// LINT_TAG 5464C39BC3E74910D5A42FCAF1D48E04CADF54D4329BB3FB45F38FED55A0F22D
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -236,8 +236,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.specificInstructionRecord.RStatus = "A";
         this.specificInstructionRecord.businessUnit = this.userData.businessUnit;
         this.specificInstructionRecord.routeCode = null;
-        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : ((initialValues && initialValues.workOrder) ? initialValues.workOrder : this.isFromMfgPlan ? "N/A" : "");
-        this.specificInstructionRecord.partRevision = isForCopyHeader ? this.originalSpecificInstruction.partRevision : ((initialValues && initialValues.partRevision) ? initialValues.partRevision : "");
+        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : ((initialValues && initialValues.workOrder) ? initialValues.workOrder : this.isFromMfgPlan ? this.domain.snSetupObj.substWorkOrder : "");
+        this.specificInstructionRecord.partRevision = isForCopyHeader ? this.originalSpecificInstruction.partRevision : ((initialValues && initialValues.partRevision) ? initialValues.partRevision : this.domain.snSetupObj.substPartRevSpecInst);
         this.specificInstructionRecord.specInstRev = 1;
         this.specificInstructionRecord.whoModified = this.userData.loginId;
         this.specificInstructionRecord.routeCode = null;
@@ -252,7 +252,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.loadSpecificInstrucion();
                 this.specificInstructionRecord.planApprovalStatus = "NEW";
                 this.specificInstructionRecord.planningApprovalType = this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType;
-                this.specificInstructionRecord.workOrder = 'N/A';
+                this.specificInstructionRecord.workOrder = this.domain.snSetupObj.substWorkOrder;
                 this.specificInstructionRecord.snSpecInstructionsPk = 0;
                 this.specificInstructionRecord.specInstRev = 1;
             }

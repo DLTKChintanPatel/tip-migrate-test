@@ -1,4 +1,4 @@
-// LINT_TAG 87CCA32F2432B2088B84FA049184216F12F244E7A69C9DC38E274D45A68CFB81
+// LINT_TAG 8E684B95402ACDAF918CB1416B03DB78AFA9404E211B96EC4A001CD899E7464E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1076,7 +1076,7 @@ class NcIdentificationController extends NonconformanceController {
         if (this.ncRecord && this.ncRecord.ncSupplier) {
             let params = {
                 "supplier":     this.ncRecord.ncSupplier,
-                "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
 

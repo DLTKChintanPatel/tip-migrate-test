@@ -2640,7 +2640,7 @@ class AuditResultController extends AuditProcessController {
         if (selected && selected.supplier) {
             let params = {
                 "supplier":     selected.supplier,
-                "siteCode":     this.isNullOrEmpty(selected.siteCode) ? 'N/A' : selected.siteCode,
+                "siteCode":     this.isNullOrEmpty(selected.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : selected.siteCode,
                 "businessUnit": selected.businessUnit
             };
             this.dataService.getSupplierDefaultContacts(params).then(data =>{
