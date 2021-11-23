@@ -17,10 +17,10 @@ set clientHash=%~2
 set teamcityBuildNum=%~3
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DteamcityBuildNum=%teamcityBuildNum% -DexcludedFolders="asset/**, handheldasset/**"
 
-cd TipQAWeb
+Rem cd TipQAWeb
 
-call mvn antrun:run
-cd ..
+Rem call mvn antrun:run
+Rem cd ..
 
 copy /B TipQAWeb\target\TipQAWeb.war ..\product\TipQAWeb.war
 copy /B TipQAWeb\target\TipQAWeb_obf.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
