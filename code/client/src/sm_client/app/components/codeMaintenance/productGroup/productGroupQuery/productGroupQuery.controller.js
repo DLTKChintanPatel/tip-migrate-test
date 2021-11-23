@@ -1,4 +1,4 @@
-// LINT_TAG 46124B6F312352D961C6CEB7DA62CCA1F8C6629B53E4CAD6D0BA1D2F8440C8CA
+// LINT_TAG 1BADAA88F27711F3C759BAB524418E4E4BF90C06ACDFE243BEC98BC13D0D09A1
 'use strict';
 import $log from 'hlog';
 import ProductGroupController from '../productGroup.controller';
@@ -27,6 +27,7 @@ class ProductGroupQueryController extends ProductGroupController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -35,7 +36,8 @@ class ProductGroupQueryController extends ProductGroupController {
             "productGroup":     this.domain.queryData.productGroup,
             "productGroupDesc": this.domain.queryData.productGroupDesc,
             "rstatus":          this.domain.active == true ? "A" : "I",
-            "businessUnit":     this.userData.businessUnit
+            "businessUnit":     this.userData.businessUnit,
+            "queryLbu":         this.domain.queryData.usingChildren
         };
         this.dataService.getProductGroupList( params )
             .then( data => {

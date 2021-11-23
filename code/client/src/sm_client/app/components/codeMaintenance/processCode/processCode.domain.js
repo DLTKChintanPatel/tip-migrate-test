@@ -1,4 +1,4 @@
-// LINT_TAG 63273710033F29BF84543986BF7497B12DD59F82BE6046606F9EACFE286856B
+// LINT_TAG F2A367EFFBC0B4F8F3F7A0592A017B6B5E4A44521467D18D73EBE74473488FED
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class ProcessCodeDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

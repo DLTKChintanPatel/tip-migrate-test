@@ -1,4 +1,4 @@
-// LINT_TAG 477A092DE6D67944BB1EE3563EB2A51FB3F3375E6AF46141A2F69FF886FD59C4
+// LINT_TAG 2D6726726C015F003ECF8A5705A145FAC627ACFE6F2EECE6C086B0FEC5E02883
 'use strict';
 import $log from 'hlog';
 import StandardTextController from '../standardText.controller';
@@ -15,7 +15,8 @@ class StandardTextQueryController extends StandardTextController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = {
-            "active": true
+            "active":        true,
+            "usingChildren": false
         };
     }
 
@@ -47,6 +48,7 @@ class StandardTextQueryController extends StandardTextController {
             "standardText": this.domain.queryData,
             "rStatus":      this.domain.queryData.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.standardTextQueryService.getStandardTextList( params )
             .then( data => {

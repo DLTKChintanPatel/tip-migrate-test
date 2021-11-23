@@ -1,4 +1,4 @@
-// LINT_TAG 2B81D552E6450002957EE777B5FA7E193FF9526ED797EFB0144810905E84AF18
+// LINT_TAG C80852FC967359A08749C38B8B614BD8CBBF183C75133EBE19A573F11E744008
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from '../planningApprovalType.controller';
@@ -32,6 +32,7 @@ class PlanningApprovalTypeQueryController extends PlanningApprovalTypeController
             "requireCompleteCm": (this.domain.queryModel.requireCompleteCm != null && this.domain.queryModel.requireCompleteCm != undefined) ? (this.domain.queryModel.requireCompleteCm == true ? "T" : "F") : null,
             "active":            this.domain.queryModel.active,
             "businessUnit":      this.userData.businessUnit,
+            "queryLbu":          this.domain.queryModel.usingChildren
         };
 
         this.domain.isActiveQuery = this.domain.queryModel.active;

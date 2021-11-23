@@ -1,4 +1,4 @@
-// LINT_TAG 98EFDA8806031B2E1C08A144A0CEC13F09A18CB57D0BFDCA1633C35B728BDA2C
+// LINT_TAG D984302FF4695927F25A568BB233B84FE81BB4213462FF1F89247DE44F4769D
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class FracasDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

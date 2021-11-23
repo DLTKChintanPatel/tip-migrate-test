@@ -1,4 +1,4 @@
-// LINT_TAG 3EA5A5288E8ABA1D76F2374F5CE1B164FED087BC6B895CBCA85561EBD3D73B3F
+// LINT_TAG 11DE81436D5B6A318ABA731D6AA2A04D2759762270D21AA78F3EA7E6D98ADBDA
 'use strict';
 import $log from 'hlog';
 import EndUsePartModelController from '../endUsePartModel.controller';
@@ -21,16 +21,18 @@ class EndUsePartModelQueryController extends EndUsePartModelController {
     clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = {};
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
         $log.info('queryData');
         let params = {
-            "modelNumber": this.domain.queryData.modelNumber,
-            "modelDesc":   this.domain.queryData.modelDesc,
-            "loginid":     this.domain.queryData.loginid,
+            "modelNumber":  this.domain.queryData.modelNumber,
+            "modelDesc":    this.domain.queryData.modelDesc,
+            "loginid":      this.domain.queryData.loginid,
             "rStatus":      this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.endUsePartModelQueryService.getEndUsePartModelList(params)
             .then(data => {

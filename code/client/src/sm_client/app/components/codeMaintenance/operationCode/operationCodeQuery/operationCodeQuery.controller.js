@@ -1,4 +1,4 @@
-// LINT_TAG 32521B9D0DFA053D13053F4FE361102B880173F0E29E451F8AF3B8D9E1ABC842
+// LINT_TAG 8610658BE9CBE5A9C157B52FC808C9D926EA7873898D6BB4EA9D7BF16132B0F7
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -85,6 +85,7 @@ class OperationCodeQueryController extends OperationCodeController {
         this.commonOperation = undefined;
         this.cloneAssociatedSpecInst = undefined;
         this.approvalGroup = "";
+        this.usingChildren = false;
     }
 
     performQuery() {
@@ -117,7 +118,8 @@ class OperationCodeQueryController extends OperationCodeController {
             "cloneAssociatedSpecInst":   this.cloneAssociatedSpecInst === true ? 'T' : (this.cloneAssociatedSpecInst === false ? 'F' : this.cloneAssociatedSpecInst),
             "allowProcessPreReleaseTcm": this.allowProcessPreReleaseTcm === true ? 'T' : (this.allowProcessPreReleaseTcm === false ? 'F' : this.allowProcessPreReleaseTcm),
             "allowGrpOpCompletion":      this.allowGroupOpCompletion === true ? 'T' : (this.allowGroupOpCompletion === false ? 'F' : this.allowGroupOpCompletion),
-            "approvalGroup":             this.approvalGroup
+            "approvalGroup":             this.approvalGroup,
+            "queryLbu":                  this.usingChildren
         };
         this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data =>{
             if (data.message) {
