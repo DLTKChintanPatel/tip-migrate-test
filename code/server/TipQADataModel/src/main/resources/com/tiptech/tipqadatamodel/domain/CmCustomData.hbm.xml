@@ -102,6 +102,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX CM_CUSTOM_DATA001 ON CM_CUSTOM_DATA ("BUSINESS_UNIT", "CMSN", "SCREEN_NAME", "ELEMENT_ID")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
   <database-object>
     <create>
