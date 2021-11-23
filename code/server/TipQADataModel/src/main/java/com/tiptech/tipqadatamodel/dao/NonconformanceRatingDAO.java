@@ -1,4 +1,4 @@
-// LINT_TAG 47CE58273A372C7A0B7953611753ECD305039D09F48659FE5FA512A69138F8EA
+// LINT_TAG 91106861871DF0DDA26BE74406AEA145F495D1CEF6F4F749CB6491CB7C1B69CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,7 +48,7 @@ public class NonconformanceRatingDAO {
     private SrSetupDAO srSetupDAO;
     
     public List<SupplierNCRecord> getSupplierNonconformanceRecords(SpSupplierSearch spSupplierSearch, 
-            SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList, Date startDateOfMonth, Date endDateOfMonth){
+            SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList, Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers){
         StringBuilder sql = new StringBuilder(2048);
         
         sql.append("select N.NCSN, N.NCNUMBER, N.NC_STATUS, N.TYPE_SR_CLASS, ");
@@ -56,7 +56,11 @@ public class NonconformanceRatingDAO {
         sql.append("N.NC_DATE_CLS, N.NC_DATE_APPR, N.NC_SUPPLIER, N.SITE_CODE, ");
         sql.append("N.NC_TYPE, N.NC_TYPE_REV, N.BUSINESS_UNIT ");
         sql.append("from NONCONFORM N, NC_TYPE_HIST NT ");
-        sql.append("where (N.NC_SUPPLIER in (select V_NUMBER from G_VENDOR where (V_NUMBER = :SUPPLIER or PARENT_V_NUMBER = :SUPPLIER) ");
+        if(includeChildSuppliers) {
+            sql.append("where (N.NC_SUPPLIER in (select V_NUMBER from G_VENDOR where (V_NUMBER = :SUPPLIER or PARENT_V_NUMBER = :SUPPLIER) ");
+        } else {
+            sql.append("where (N.NC_SUPPLIER in (select V_NUMBER from G_VENDOR where (V_NUMBER = :SUPPLIER) ");
+        }
         sql.append("and (BUSINESS_UNIT in (:BU_MBU_LIST) or BUSINESS_UNIT IN (:CHILD_BU_LIST)))) ");
         
         switch (spSupplierSearch.getCalcType()) {
@@ -179,7 +183,7 @@ public class NonconformanceRatingDAO {
     
     public List<SpSupplierSearch> getSuppliersForNcRating(SupplierPerformanceRequestDTO request, 
             SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
-            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitMBUList){
+            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitMBUList, boolean includeChildSuppliers){
         StringBuilder sql = new StringBuilder(2048);
         StringBuilder sqlCommon = new StringBuilder(2048);
         StringBuilder sqlChildSupplier = new StringBuilder(2048);
@@ -313,9 +317,11 @@ public class NonconformanceRatingDAO {
             sqlChildSupplier.append(" (CV.PARENT_V_NUMBER IS NOT NULL) ");
         }
         sqlChildSupplier.append(" AND (CV.BUSINESS_UNIT = N.BUSINESS_UNIT))) ");
-        
-        sql.append(sqlChildSupplier);            
-        
+
+        if(includeChildSuppliers) {
+            sql.append(sqlChildSupplier);
+        }
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         logger.debug("getSuppliersForNcRating query: "+sql.toString());

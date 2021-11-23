@@ -1,4 +1,4 @@
-// LINT_TAG DB7142369B3B919F0CAD50FE4EC5C885C84F52BCD90C88EE29C635BEA7DBF533
+// LINT_TAG 7B06526AC6A17DF9F19EC827D8358F11EE2F001D8E4925C7FD57D97EF6BE3342
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -82,17 +82,17 @@ public class SupplierPerformancePoService {
 
     public List<SupplierPORecord> getSupplierPORecords(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth, String whichDueDate) {
+            Date startDateOfMonth, Date endDateOfMonth, String whichDueDate, boolean includeChildSuppliers) {
         
         List<SupplierPORecord> poList = new ArrayList();
         
         /* Current Month PO Records */
         poList.addAll(supplierPerformancePoDAO.getSupplierPORecords(spSupplierSearch, srSetup,
-             startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList, whichDueDate, false));
+             startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList, whichDueDate, false, includeChildSuppliers));
         
         /* Prior perid outstanding PO Records (prior months)*/
         poList.addAll(supplierPerformancePoDAO.getSupplierPORecords(spSupplierSearch, srSetup,
-             startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList, whichDueDate, true));
+             startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList, whichDueDate, true, includeChildSuppliers));
         
         return poList;
     }
@@ -304,7 +304,7 @@ public class SupplierPerformancePoService {
     private List<SupplierPODelivery> calculatePODelivery(SpSupplierSearch spSupplierSearch,
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList, 
-            Date startDateOfMonth, Date endDateOfMonth) throws Exception {
+            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers) throws Exception {
         
         List<SupplierPODelivery> poDeliveries = new ArrayList<>();
         SpPoDelivery poDeliveryRating = spSupplierRatingResult.getPoDelivery();
@@ -326,7 +326,7 @@ public class SupplierPerformancePoService {
         }
 
         List<SupplierPORecord> poRecords = getSupplierPORecords(spSupplierSearch, srSetup,
-                childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, whichDueDate);
+                childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, whichDueDate, includeChildSuppliers);
         
         if (!StringHelper.isNullorEmpty(srSetup.getPoRateMethod()) && (srSetup.getPoEarlyShipDays() != null || srSetup.getPoLateShipDays() != null)) {
             Date now = dateUtils.getCurrentUTCDate();
@@ -438,11 +438,11 @@ public class SupplierPerformancePoService {
     public List<SupplierPODelivery> executePoDeliveryRating(SpSupplierSearch spSupplierSearch, 
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult, 
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth) throws Exception {
+            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers) throws Exception {
                 
         List<SupplierPODelivery> poDeliveries = calculatePODelivery(spSupplierSearch, request,
                 srSetup, spSupplierRatingResult, childBusinessUnitList, businessUnitMBUList, 
-                startDateOfMonth, endDateOfMonth);
+                startDateOfMonth, endDateOfMonth, includeChildSuppliers);
 
         return poDeliveries;
     }
