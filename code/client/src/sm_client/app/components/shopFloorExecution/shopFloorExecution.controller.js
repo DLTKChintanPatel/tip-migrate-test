@@ -1,4 +1,4 @@
-// LINT_TAG C9D0FC73E540266F9F2B27D4C7F119EB0FBAA95A71280571E8F994B29DEE2958
+// LINT_TAG 73C972945F77AF522A64BB13F00F238D91A27358C5B89F7D992511615BCEA9A4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11851,6 +11851,8 @@ class ShopFloorExecutionController extends ComponentController {
                     this.currentLowerRecord = {};
                 }
                 this.currentLowerRecord.availableQuantity = 0;
+                result.snTransactMaterialGridDataList = result.snTransactMaterialGridDataList.filter(material => material.serialnum === filter.serialnum);
+                result.gLotTransactMaterialGridDataList = result.gLotTransactMaterialGridDataList.filter(material => material.lotNumber === filter.lotNumber);
                 if (this.currentLowerRecord.traceBySerialNumber == "T" && result.snTransactMaterialGridDataList && result.snTransactMaterialGridDataList.length > 0) {
                     result.snTransactMaterialGridDataList.forEach(element => {
                         element.isLotTransaction = false;
@@ -11866,7 +11868,6 @@ class ShopFloorExecutionController extends ComponentController {
                         this.currentLowerRecord.availableQuantity += element.transactionQuantity;
                     });
                 }
-                this.filterTransactMaterials(filter);
                 // result.woPickListTransactMaterialGridDataList.forEach(element => {
                 //     element.transactionType = "N";
                 //     element.partNumber = element.component;
@@ -11879,22 +11880,6 @@ class ShopFloorExecutionController extends ComponentController {
                 // this.transactionTypeDropDownChange();
             }
         });
-    }
-
-    filterTransactMaterials(filter) {
-        let filterProperties = [ "lotNumber", "serialnum" ];
-        let doesPassFilter = (material) => {
-            let passed = true;
-            filterProperties.forEach(property => {
-                let filterValue = lodash.get(filter, property, null);
-                let materialValue = lodash.get(material, property, null);
-                if (!this.isNullOrEmpty(filterValue) && filterValue != materialValue) {
-                    passed = false;
-                }
-            });
-            return passed;
-        };
-        this.lowerLevelTransactMaterialGridData = this.lowerLevelTransactMaterialGridData.filter(doesPassFilter);
     }
 
     getLowerLevelTransactionTypeList() {
