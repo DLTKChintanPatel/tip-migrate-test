@@ -1,4 +1,4 @@
-// LINT_TAG F305F90FC2F36BAD8BA6BEE90A08E02B721D996EB9BE82022DA63A83E530E812
+// LINT_TAG 89A4772388A354F7417A8759B6017D82B1E4D437F1CA84628AEA92FCF8094AEB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2381,8 +2381,14 @@ public class CustomDataCaptureService {
     public FindCustomElementsResponseDTO findCutomElements(FindCustomElementsRequestDTO request) throws SQLException {
         FindCustomElementsResponseDTO response = new FindCustomElementsResponseDTO();
         Session session = sessionFactory.getCurrentSession();
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<GUiElements> customElements = customElementDao.findCustomElements(
-                session, request.getLabel(), request.getElementType(), request.getBusinessUnit(),
+                session, request.getLabel(), request.getElementType(), businessUnits,
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(), 
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
                 request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToCM(), request.getAppliesToSN(),

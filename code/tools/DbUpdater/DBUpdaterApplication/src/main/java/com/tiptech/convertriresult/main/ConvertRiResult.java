@@ -1,4 +1,4 @@
-// LINT_TAG E24D3A28E59C1EE3D8352E03BC04929F8D3451659033B6BEC14786C9B9DFA40F
+// LINT_TAG B7F4FE84555CD0FD30526AF1E07772EC490A2A830EA3848014245C2D70CB6D63
 package com.tiptech.convertriresult.main;
 
 import com.tiptech.convertriresult.util.RiResultIdent;
@@ -182,7 +182,7 @@ public class ConvertRiResult {
         } else if ("mssql".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
             dialect = "com.tiptech.tipqadatamodel.util.TipSqlServerDialect";
             driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
-            connectionUrl = DatabaseConnection.getMSSQLConnectionUrlForConvertRiResult(connectionSettings);
+            connectionUrl = DatabaseConnection.getMSSQLConnectionUrlForExternalUpdates(connectionSettings);
         } else {
             throw new IllegalArgumentException("dbType must be Oracle or MSSQL");
         }

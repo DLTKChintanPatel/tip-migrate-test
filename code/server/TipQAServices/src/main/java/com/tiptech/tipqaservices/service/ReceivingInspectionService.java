@@ -1,4 +1,4 @@
-// LINT_TAG 4B445C923E2025FCAEA0BD7C6CA68C8147AF2468D539A09D3A0CBBF047474773
+// LINT_TAG 2A6B0B1460D75C8060885714E26D60746DEFDD7F5540422F1DD704ACDBE640B7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7494,6 +7494,21 @@ public class ReceivingInspectionService {
                 List<SrReceiver> srReceiverList = srReceiverDAO.getSrReceiverListOrderByLotQty(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
 
                 //Insert each disposition into seperate row of G_HOST_TRANS
+                if (riRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
+                    while (riRecordQtyMrb.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
+                        BigDecimal lotQty = srReceiverList.get(0).getLotQty();
+                        String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
+                        BigDecimal qtyToInsert = riRecordQtyMrb.min(lotQty);
+                        saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
+                        riRecordQtyMrb = riRecordQtyMrb.subtract(qtyToInsert);
+                        lotQty = lotQty.subtract(qtyToInsert);
+                        if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
+                            srReceiverList.remove(0);
+                        } else {
+                            srReceiverList.get(0).setLotQty(lotQty);
+                        }
+                    }
+                }
                 if ((riRecordQtyAccepted.compareTo(BigDecimal.ZERO) != 0)) {
                     while (riRecordQtyAccepted.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
                         BigDecimal lotQty = srReceiverList.get(0).getLotQty();
@@ -7516,21 +7531,6 @@ public class ReceivingInspectionService {
                         BigDecimal qtyToInsert = riRecordQtyRejected.min(lotQty);
                         saveGHostTables(BigDecimal.ZERO, qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
                         riRecordQtyRejected = riRecordQtyRejected.subtract(qtyToInsert);
-                        lotQty = lotQty.subtract(qtyToInsert);
-                        if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
-                            srReceiverList.remove(0);
-                        } else {
-                            srReceiverList.get(0).setLotQty(lotQty);
-                        }
-                    }
-                }
-                if (riRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
-                    while (riRecordQtyMrb.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
-                        BigDecimal lotQty = srReceiverList.get(0).getLotQty();
-                        String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
-                        BigDecimal qtyToInsert = riRecordQtyMrb.min(lotQty);
-                        saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
-                        riRecordQtyMrb = riRecordQtyMrb.subtract(qtyToInsert);
                         lotQty = lotQty.subtract(qtyToInsert);
                         if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
                             srReceiverList.remove(0);
@@ -7596,15 +7596,19 @@ public class ReceivingInspectionService {
                 Map<String, BigDecimal> dispositionToQtyMap = hostOrderNumberToQtyMap.get(hostOrderNumber);
                 for(String disposition : dispositionToQtyMap.keySet()) {
                     BigDecimal qty = dispositionToQtyMap.get(disposition);
+                    //Insert MRB qty first so if there is any negative qty, then we meed to insert qty decrement before inserting qty to increment
+                    if ("N".equals(disposition)) {
+                        saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qty, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
+                    }
+                }
+                for(String disposition : dispositionToQtyMap.keySet()) {
+                    BigDecimal qty = dispositionToQtyMap.get(disposition);
                     switch (disposition) {
                         case "A":
                             saveGHostTables(qty, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
                             break;
                         case "R":
                             saveGHostTables(BigDecimal.ZERO, qty, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
-                            break;
-                        case "N":
-                            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qty, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
                             break;
                         case "S":
                             saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qty, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);

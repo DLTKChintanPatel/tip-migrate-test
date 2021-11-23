@@ -1,4 +1,4 @@
-// LINT_TAG 2BFE1E67B868F1387C583C9E27FEC338893FFDC457FDF3927299848891C2CB61
+// LINT_TAG 9CA4FF8848E8563D0BDFF47A9714195E740587BE24598EDAAE8A707A9465D030
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,6 +59,7 @@ import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
@@ -1049,7 +1050,14 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public List<GUiElements> findCustomElements(
-            Session session, String label, String elementType, String businessUnit, String appliesToOperation, 
+            Session session, String label, String elementType, String businessUnit, String appliesToOperation,
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus) {
+        return findCustomElements(session, label, elementType, Arrays.asList(businessUnit), appliesToOperation,
+                appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq, appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, RStatus);
+    }
+
+    public List<GUiElements> findCustomElements(
+            Session session, String label, String elementType, List<String> businessUnits, String appliesToOperation,
             String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
@@ -1146,7 +1154,7 @@ public class CustomElementDAO extends BaseDAO {
             }
         }
         
-        sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" AND BUSINESS_UNIT IN (:businessUnits) \n");
         sql.append(" GROUP BY ELEMENT_ID\n");
                     
         sql.append("  ) B\n" +
@@ -1165,7 +1173,7 @@ public class CustomElementDAO extends BaseDAO {
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GUiElements.class);
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnits", businessUnits);
 
         if(!isNullorEmpty(forEventType) && !isNullorEmpty(forEventBusinessUnit)) {
             query.setParameter("eventType", forEventType);

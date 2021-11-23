@@ -7572,6 +7572,7 @@ public class InterfaceToTipQaDataService {
                                 if (acIdsBum == null) {
                                     acIdsBum = new AcIdsBum();
                                     acIdsBum.setAllowBuAccess("T");
+                                    acIdsBum.setWebAdministrator("F");
                                     newRecord = Boolean.TRUE;
                                 }
                                 String[] properties = {"revision", "loginid"};
@@ -7587,7 +7588,6 @@ public class InterfaceToTipQaDataService {
                                         "I")) {
                                     acIdsBum.setAllowBuAccess("F");
                                 }
-                                acIdsBum.setWebAdministrator("F");
                                 acIdsBum.setRevision(acIdsBum.getRevision() + 1);
                                 savePersonnelOrAcidsBum = acIdsBumDAO.saveOrUpdateAcIdsBum(acIdsBum, newRecord, agentInfo,
                                         logId, logs);

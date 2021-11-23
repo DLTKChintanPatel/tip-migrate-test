@@ -1,4 +1,4 @@
-// LINT_TAG 22C59D7E5BFA6B556FCA3BBA14EA522022C64AEFE934C92F06585AF6EEE4D670
+// LINT_TAG 293A7396FC8FDC8A820691C3AD69350C1B9A2E196888919F9C238B02180F846
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -303,7 +303,12 @@ public class CustomerService {
 
     public CustomerMasterQueryResponseDTO getCustomerMasterQueryResult(CustomerMasterQueryRequestDTO request) {
         CustomerMasterQueryResponseDTO response = new CustomerMasterQueryResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
 
         List<GCustomer> customerList = customerDAO.getCustomerInfo(request, businessUnitList);
         response.setCustomerMasterQueryList(customerList);

@@ -1,4 +1,4 @@
-// LINT_TAG B44145A576D6CA5B1EDD7AD70F3AB39BCC0BB87ED5D497972F7DB2911C60A663
+// LINT_TAG F975A17184FB23BF566F7AD06E1207F3AB3DC89BCAB2D3F2D938AD1B7D146624
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -4050,7 +4050,7 @@ public class TraceableConfigurationListService {
                 writeCsv(topLevelFolderPath + File.separator + csvReport.getFilename(), csvReport.getAttachment());
 
                 SnSetupDTO snSetup = snSetUpDAO.getSnSetup(request.getSelectedIndenturedRecord().getBusinessUnit());
-                if("T".equals(snSetup.getIncludeWoTravelerInGenealogy())){
+                if("T".equals(snSetup.getIncludeWoTravelerInGenealogy()) && request.isIncludeWoTravelerReport()) {
                     includeWoTravelerReportInGenealogyForHeader(request.getSelectedIndenturedRecord(), topLevelFolderPath, request.isIncludeBatchData(), request.isIncludeInstructions(), request.isIncludeTimeCharges());
                 }
 
@@ -4210,7 +4210,7 @@ public class TraceableConfigurationListService {
                 }
             }
             SnSetupDTO snSetup = snSetUpDAO.getSnSetup(request.getSelectedIndenturedRecord().getBusinessUnit());
-            if("T".equals(snSetup.getIncludeWoTravelerInGenealogy())){
+            if("T".equals(snSetup.getIncludeWoTravelerInGenealogy()) && request.isIncludeWoTravelerReport()) {
                 includeWoTravelerReportInGenealogy(travelerReportMap, printableItem, partNumber, serialNumber, lotCode, request.isIncludeBatchData(), request.isIncludeInstructions(), request.isIncludeTimeCharges());
             }
         }

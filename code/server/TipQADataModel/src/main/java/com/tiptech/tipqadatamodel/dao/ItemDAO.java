@@ -1,4 +1,4 @@
-// LINT_TAG FAEC7E02FEB794975D100F0917625260426F46E9FAFD9DACAD14631D1CDD74D
+// LINT_TAG 41C977101670079848F8FBBD95D2AC6EF07FC2BD69FA96C920BC555DF1CB5CE4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2335,7 +2335,7 @@ public class ItemDAO extends BaseDAO {
     @Transactional
     public List<GetItemMasterQueryResponseObject> getItemMasterQueryResult(GetItemMasterQueryRequestDTO request, List<String> businessUnitList, int limit) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT \n");
+        sql.append("SELECT DISTINCT \n");
         int cnt = getGItemMasterFields(sql);
         logger.debug(cnt + " GItemMasterFields.");
         sql.append(", \n");
@@ -2345,6 +2345,14 @@ public class ItemDAO extends BaseDAO {
             
         sql.append("FROM G_ITEM_MASTER ");
         sql.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.G_ITEM_MASTER_PK = G_ITEM_MASTER.G_ITEM_MASTER_PK \n");
+
+        if (!isNullorEmpty(request.getSegmentName())) {
+            sql.append("LEFT JOIN G_ITEM_MASTER_REL_SEGMENT ON G_ITEM_MASTER_REL_SEGMENT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+            sql.append("AND G_ITEM_MASTER_REL_SEGMENT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN G_UI_ELEMENTS ON G_UI_ELEMENTS.ELEMENT_ID = G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID \n");
+            sql.append("AND G_UI_ELEMENTS.BUSINESS_UNIT = G_ITEM_MASTER_REL_SEGMENT.ORIG_BUSINESS_UNIT \n");
+        }
+
         sql.append("WHERE (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))");
         sql.append("  AND (R_STATUS = :RStatus) ");
         if(!isNullorEmpty(request.getPartNumber())){
@@ -2948,6 +2956,15 @@ public class ItemDAO extends BaseDAO {
             sql.append(" AND (AVAILABLE_FOR_MTBF_REPORTING = :availableForMtbfReporting) ");
         }
 
+        if(!isNullorEmpty(request.getSegmentName())){
+            if(request.getSegmentName().contains("_") || request.getSegmentName().contains("%")){
+                sql.append(" AND (G_UI_ELEMENTS.LABEL like :segmentName) ");
+            }
+            else{
+                sql.append(" AND (G_UI_ELEMENTS.LABEL = :segmentName) ");
+            }
+        }
+
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
         
         Session session = sessionFactory.getCurrentSession();
@@ -3252,6 +3269,10 @@ public class ItemDAO extends BaseDAO {
 
         if(!isNullorEmpty(request.getAvailableForMtbfReporting())){
             query.setParameter( "availableForMtbfReporting", request.getAvailableForMtbfReporting());
+        }
+
+        if(!isNullorEmpty(request.getSegmentName())){
+            query.setParameter( "segmentName", request.getSegmentName());
         }
 
 //        query.setParameter("rStatus", request.getrStatus());
