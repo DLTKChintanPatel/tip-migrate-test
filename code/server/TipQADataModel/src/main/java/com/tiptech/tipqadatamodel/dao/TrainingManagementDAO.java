@@ -1,4 +1,4 @@
-// LINT_TAG C2CEFC5B4B4022945DC171077927932398532DFB3AAB5DBE6F62817ADF74AB86
+// LINT_TAG E846848C9328FF40715E74084978CBC8A9CB6538837346FC9A05075BE91F0F36
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -1351,12 +1351,16 @@ public class TrainingManagementDAO extends BaseDAO {
     }
 
     public List<TmPersonnelBumJob> getTmPersonnelBumJobList (long pisn, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmPersonnelBumJob.class);
-        cr.add(Restrictions.eq("pisn", pisn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<TmPersonnelBumJob> response = cr.list();
-        return response;
+        return getTmPersonnelBumJobList(pisn, businessUnit, null);
+    }
+
+    public List<TmPersonnelBumJob> getTmPersonnelBumJobList (long pisn, String businessUnit, Session session) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "pisn", pisn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        List<TmPersonnelBumJob> tmPersonnelBumJobList = session == null? queryList(TmPersonnelBumJob.class, conditions) : queryList(TmPersonnelBumJob.class, conditions, session);
+        return tmPersonnelBumJobList;
     }
     
     public Long getNextPisn(){
@@ -1380,20 +1384,28 @@ public class TrainingManagementDAO extends BaseDAO {
     }
     
     public TmPersonnelBum getTmPersonalBum (long pisn, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmPersonnelBum.class);
-        cr.add(Restrictions.eq("pisn", pisn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        TmPersonnelBum tmPersonalBum = (TmPersonnelBum) cr.uniqueResult();   
-        return tmPersonalBum;        
+        return getTmPersonalBum(pisn, businessUnit, null);
+    }
+
+    public TmPersonnelBum getTmPersonalBum (long pisn, String businessUnit, Session session) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "pisn", pisn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        TmPersonnelBum tmPersonalBum = session == null? querySingle(TmPersonnelBum.class, conditions) : querySingle(session, TmPersonnelBum.class, conditions);
+        return tmPersonalBum;
     }
 
     public List<TmPersonnelBumAudit> getTmPersonalBumAudit (long pisn, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmPersonnelBumAudit.class);
-        cr.add(Restrictions.eq("pisn", pisn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<TmPersonnelBumAudit> tmPersonalBumList = cr.list();
+        return getTmPersonalBumAudit(pisn, businessUnit, null);
+    }
+
+    public List<TmPersonnelBumAudit> getTmPersonalBumAudit (long pisn, String businessUnit, Session session) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "pisn", pisn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        List<TmPersonnelBumAudit> tmPersonalBumList = session == null? queryList(TmPersonnelBumAudit.class, conditions) : queryList(TmPersonnelBumAudit.class, conditions, session);
         return tmPersonalBumList;
     }
 
@@ -1416,27 +1428,9 @@ public class TrainingManagementDAO extends BaseDAO {
             throw e;
         }
     }
-    
-    public boolean deleteObject(Object object) {
-        Transaction tx = null;
-        boolean success = true;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.delete(object);
-            tx.commit();
-            session.close();
-            success = true;
-        } catch (Exception e) {
-            tx.rollback();
-            success = false;
-            session.close();
-            throw e;
-        } finally {
-            session.close();
-        }
-        return success;
+
+    public void saveUpdateObject(Object object, Session session) throws Exception{
+        session.saveOrUpdate(object);
     }
     
     public List<TmPersonnelBumAudit> getTmPersonnelBumAuditList(long pisn, String businessUnit) {
