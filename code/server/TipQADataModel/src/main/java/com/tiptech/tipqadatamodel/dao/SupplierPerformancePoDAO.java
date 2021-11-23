@@ -1,4 +1,4 @@
-// LINT_TAG 93C7671B6B7774E6E3AC5E5EFFE020DB15EEDBF5AD1E08A3230875015621110B
+// LINT_TAG CDCA28EA8144A5AE7A0DB6BE955CB9C955146F7C6B6787960798C8B0E384E5B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,7 +48,7 @@ public class SupplierPerformancePoDAO {
     
     public List<SpSupplierSearch> getPoSuppliersForRating(SupplierPerformanceRequestDTO request, 
             EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
-            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitMBUList) {
+            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitMBUList, boolean includeChildSuppliers) {
         
         StringBuilder sql = new StringBuilder(2048);
         StringBuilder sqlCommon = new StringBuilder(2048);
@@ -133,7 +133,7 @@ public class SupplierPerformancePoDAO {
                 break;
         }
                 
-        sqlCommon.append(" AND V.PARENT_V_NUMBER is not NULL "); 
+        //sqlCommon.append(" AND V.PARENT_V_NUMBER is not NULL ");
         sql.append(sqlCommon); 
         sqlChildSupplier.append(sqlCommon);
         
@@ -158,8 +158,10 @@ public class SupplierPerformancePoDAO {
             sqlChildSupplier.append(" (CV.PARENT_V_NUMBER IS NOT NULL) ");
         }
         sqlChildSupplier.append(" AND (CV.BUSINESS_UNIT = P.BUSINESS_UNIT))) ");
-        
-        sql.append(sqlChildSupplier);
+
+        if(includeChildSuppliers) {
+            sql.append(sqlChildSupplier);
+        }
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -210,7 +212,7 @@ public class SupplierPerformancePoDAO {
 
     public List<SupplierPORecord> getSupplierPORecords(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, Date startDateOfMonth, Date endDateOfMonth, List<String> childBusinessUnitList, 
-            List<String> businessUnitMBUList, String whichDueDate, Boolean isPriorOutstanding) {    
+            List<String> businessUnitMBUList, String whichDueDate, Boolean isPriorOutstanding, boolean includeChildSuppliers) {
         
         StringBuilder sql = new StringBuilder(2048);
         
@@ -262,7 +264,11 @@ public class SupplierPerformancePoDAO {
         sql.append("    (select PART_BUYER from G_ITEM_MASTER where PART_NUMBER = p.PART_NUMBER and BUSINESS_UNIT in (:BU_MBU_LIST)) as PART_BUYER ");
         sql.append("  FROM RI_PO_LINE_ITEM P, RI_PO_LINE_SHIPMENT H ");
         sql.append(" WHERE (P.SUPPLIER IN (SELECT V_NUMBER FROM G_VENDOR ");
-        sql.append("   WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
+        if(includeChildSuppliers) {
+            sql.append("   WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
+        } else {
+            sql.append("   WHERE (V_NUMBER = :SUPPLIER) ");
+        }
         sql.append("   AND (G_VENDOR.BUSINESS_UNIT in (:BU_MBU_LIST) or G_VENDOR.BUSINESS_UNIT IN (:CHILD_BU_LIST)))) ");
         /* To support Multiple Master BU, we MUST limit results to either the current
             LBU when ran from there, or if in the MBU we must find records in itself 
