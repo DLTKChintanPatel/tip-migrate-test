@@ -49,7 +49,12 @@
     <drop></drop>
   </database-object>
 
-
+  <database-object>
+    <create>
+      CREATE INDEX "GT_INTERVAL001" ON "GT_INTERVAL" ("BUSINESS_UNIT", "INTERVAL_TYPE", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
 
   <database-object>
     <create>
