@@ -29,7 +29,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 		BEGIN
-			execute immediate 'CREATE INDEX CM_CUSTOM_DATA001 ON CM_CUSTOM_DATA (BUSINESS_UNIT, CMSN, SCREEN_NAME, ELEMENT_ID)';
+			execute immediate 'CREATE INDEX CM_CUSTOM_DATA001 ON CM_CUSTOM_DATA (BUSINESS_UNIT, CMSN, ELEMENT_ID, SCREEN_NAME, REVISION)';
 		EXCEPTION
 		  WHEN object_exists THEN
 			NULL;

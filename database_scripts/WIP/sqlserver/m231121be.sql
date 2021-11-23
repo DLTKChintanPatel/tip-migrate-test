@@ -31,7 +31,7 @@ Begin
 		  SET @ex = dbo.indexExists('CM_CUSTOM_DATA', 'CM_CUSTOM_DATA001');
 		  IF @ex < 1
 		  BEGIN
-			CREATE INDEX CM_CUSTOM_DATA001 ON CM_CUSTOM_DATA (BUSINESS_UNIT, CMSN, SCREEN_NAME, ELEMENT_ID);
+			CREATE INDEX CM_CUSTOM_DATA001 ON CM_CUSTOM_DATA (BUSINESS_UNIT, CMSN, ELEMENT_ID, SCREEN_NAME, REVISION);
 		  END;
     
 	-- ----------------------------------------------------------------------
