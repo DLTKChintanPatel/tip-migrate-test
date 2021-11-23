@@ -31,12 +31,6 @@ Begin
 	BEGIN
 		CREATE INDEX NC_TYPE_EXT001 ON NC_TYPE_EXT (BUSINESS_UNIT, TYPE_CODE);
 	END;
-	
-	SET @ex = dbo.indexExists('NC_TYPE_EXT', 'NC_TYPE_EXT002');
-	IF @ex < 1
-	BEGIN
-		CREATE INDEX NC_TYPE_EXT002 ON NC_TYPE_EXT (BUSINESS_UNIT, NC_TYPE_PK);
-	END;
     
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
