@@ -1,4 +1,4 @@
-// LINT_TAG 869D9DEF41128E8160F06F60115D6DA4DB8C8D260659836C7D4853D4972BBF17
+// LINT_TAG DBBBAA893B257EF3C2A92BA9A76ACCDF4A77EA11F905440E52AE37CA6EEA540E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11796,7 +11796,8 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.selectedTab == '') {
             var element = this.customDataCaptureView.find(x => x.elementType == 'timeControlled');
             var showMaterialExpirationPrompt = element && element.requireInventoryItems == 'T' ? true : false;
-            this.loadPromptInventoryGridData(showMaterialExpirationPrompt);
+            let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
+            this.loadPromptInventoryGridData(showMaterialExpirationPrompt, groupManagementInfo);
             let pieceLevelDataGridInstance = getGridInstance(this.pieceLevelDataCaptureGridContainer);
             if (pieceLevelDataGridInstance) {
                 pieceLevelDataGridInstance.refresh();
