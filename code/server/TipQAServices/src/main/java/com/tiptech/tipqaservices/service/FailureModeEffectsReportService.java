@@ -1,4 +1,4 @@
-// LINT_TAG 74BD416D8CFD0BBA84BAF541FEADF2EC8112FAF738C227EC8B33CAA8B0F7B460
+// LINT_TAG 76F5800D5B41D8712F8F9823857CABCA6C15EC89DD9989C0F3FD74506B136209
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -48,7 +48,6 @@ import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
-import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
@@ -185,7 +184,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         ReportResponseDTO response = new ReportResponseDTO();
 
         if ("listOfAllFme".equals(request.getReportOption())) {
-            response = fillJasperReportForAllFme(request.getFmesnList(), request.getBusinessUnit());
+            response = fillJasperReportForAllFme(request, request.getFmesnList(), request.getBusinessUnit());
             reportToWriteList.add(new ReportRequestToWriteDTO(response, null));
         } else {
             String webAppContextPath = context.getRealPath("");
@@ -213,7 +212,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         return response;
     }
 
-    public ReportResponseDTO fillJasperReportForAllFme(List<Long> fmesnList, String businessUnit) throws JRException, IllegalArgumentException {
+    public ReportResponseDTO fillJasperReportForAllFme(FmeReportRequestDTO request, List<Long> fmesnList, String businessUnit) throws Exception {
         /* Fetching All FME Records */
         List<FmeListResultDTO> fmeDataList = new ArrayList<>();
 
@@ -229,6 +228,9 @@ public class FailureModeEffectsReportService extends BaseDAO {
         /* Map to hold Jasper report Parameters */
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("ItemDataSource", itemsJRBean);
+
+        parameters.put("companyLogo", reportService.getCompanyLogo());
+        parameters.put("showGraphicHeader", request.isHeaderImage() ? "T": "F");
 
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");

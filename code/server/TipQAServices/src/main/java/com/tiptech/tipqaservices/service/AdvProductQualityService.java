@@ -1,4 +1,4 @@
-// LINT_TAG 1077C5700DD7EFB9A6F132EBC28E143BC68AA7D38E59E6D516ACD4938F296CCD
+// LINT_TAG A19B1326878EBE801E14E921F6FC2BE3998E2992C50116ADE73E9097CEE411A2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1459,7 +1459,9 @@ public class AdvProductQualityService extends BaseDAO {
             taskPlanFromReq.setTaskComplete("T");
             taskPlanFromReq.setPercentComplete(BigDecimal.valueOf(100));
             taskPlanFromReq.setDateCompleted(dateToday);
-            taskPlanFromReq.setCompletedBy(loginId);
+            if(isNullorEmpty(taskPlanFromReq.getCompletedBy())) {
+                taskPlanFromReq.setCompletedBy(loginId);
+            }
         }
 
         // Clear copleted date and completed by field on reopening

@@ -1,4 +1,4 @@
-// LINT_TAG EB0B7C933EBC2F2123C36564AB1186F1661B557C82ED1193A3E680F64D2933A4
+// LINT_TAG 1351FA73516398959766EC7E922D139A2F1553248AEE109A2E88E2DA8DC6A677
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3792,6 +3792,14 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         NcProcessReport result = (NcProcessReport)cr.uniqueResult();
         return result;
+    }
+
+    public List<NcProcessReport> getNcProcessReportTypeList(String ncRptType, List<String> buList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncRptType", ncRptType));
+
+        return queryList(NcProcessReport.class, conditions);
     }
 
     public List<NcTypeRptTypeRel> getNcProcessReportTypeRel(String value, List<String> businessUnits) {

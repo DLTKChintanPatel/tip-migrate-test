@@ -1,4 +1,4 @@
-// LINT_TAG 49B4645DE114FC0AED89CF5AA1A73AD889132A9E22EA6D3129C9CCC883F8987A
+// LINT_TAG 34828D8F95FD3502F75AF382D502709A4F35AB600796B165AE3D60092EFD8440
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4796,7 +4796,7 @@ public class NotificationTemplateService {
 
             return sendCommonRecordEmail(notificationTemplate, templateDescription,
                     primaryLogins, ccLogins, emailByLogin,
-                    "Failure Mode & Effects", rskRecord.getRskWhoResp(), rtype, rskRecord.getRsknumber(),
+                    "Risk Management", rskRecord.getRskWhoResp(), rtype, rskRecord.getRsknumber(),
                     emailOptions, escalation);
         } else {
             return true;

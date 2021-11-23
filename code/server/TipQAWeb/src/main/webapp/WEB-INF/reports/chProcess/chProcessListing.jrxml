@@ -30,7 +30,7 @@
 			<staticText>
 				<reportElement x="220" y="4" width="310" height="30" uuid="7efe1b93-e82e-4348-88ab-804a3e6b7de6"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Times New Roman" size="18"/>
+					<font size="20"/>
 				</textElement>
 				<text><![CDATA[CH Process Listing]]></text>
 			</staticText>
@@ -51,7 +51,7 @@
 		<band height="14" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement x="0" y="0" width="70" height="13" uuid="6b5e9ff9-ccc4-451f-ac8b-5b852eff3f55">
+				<reportElement x="0" y="-5" width="70" height="18" uuid="6b5e9ff9-ccc4-451f-ac8b-5b852eff3f55">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -64,12 +64,12 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Times New Roman" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[CH Number]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="75" y="0" width="46" height="13" uuid="ec1b6421-05a6-43b3-b0bc-cd8c99b4bb34">
+				<reportElement x="75" y="-5" width="46" height="18" uuid="ec1b6421-05a6-43b3-b0bc-cd8c99b4bb34">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -77,12 +77,12 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Times New Roman" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Status]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="125" y="0" width="66" height="13" uuid="f6b0faaf-46fa-4f1b-9d97-d9537aa0e6d1">
+				<reportElement x="125" y="-5" width="66" height="18" uuid="f6b0faaf-46fa-4f1b-9d97-d9537aa0e6d1">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -90,12 +90,12 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Times New Roman" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Date Created]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="196" y="0" width="66" height="13" uuid="007ff685-4e29-4c7d-93b8-0f5e4c07de3a">
+				<reportElement x="196" y="-5" width="66" height="18" uuid="007ff685-4e29-4c7d-93b8-0f5e4c07de3a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -103,12 +103,12 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Times New Roman" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Lot Quantity]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="270" y="0" width="293" height="13" uuid="80cbed1a-05f7-41df-9a18-9b8cd2594e56">
+				<reportElement x="270" y="-5" width="293" height="18" uuid="80cbed1a-05f7-41df-9a18-9b8cd2594e56">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -116,12 +116,12 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Times New Roman" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Part Number]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="570" y="0" width="104" height="13" uuid="e307bb68-3005-4727-8068-48fed8c3bacc">
+				<reportElement x="570" y="-5" width="104" height="18" uuid="e307bb68-3005-4727-8068-48fed8c3bacc">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -129,12 +129,12 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Times New Roman" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Customer]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="680" y="0" width="70" height="13" uuid="171eb78b-a065-4de7-8584-d17f2ef2c373">
+				<reportElement x="680" y="-5" width="70" height="18" uuid="171eb78b-a065-4de7-8584-d17f2ef2c373">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -142,84 +142,84 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Times New Roman" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Business Unit]]></text>
 			</staticText>
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="14" splitType="Stretch">
+		<band height="20" splitType="Stretch">
 			<textField isBlankWhenNull="true">
-				<reportElement x="0" y="0" width="75" height="13" uuid="22faf083-77f8-4288-afd1-02460e0727a2">
+				<reportElement x="0" y="0" width="75" height="18" uuid="22faf083-77f8-4288-afd1-02460e0727a2">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Top">
-					<font fontName="Times New Roman"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{chnumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="86" y="0" width="30" height="13" uuid="8fa44b3b-c6c7-4c0c-b99c-e9dced908f25">
+				<reportElement x="86" y="0" width="30" height="18" uuid="8fa44b3b-c6c7-4c0c-b99c-e9dced908f25">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Top">
-					<font fontName="Times New Roman"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{chStatus}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="127" y="0" width="64" height="13" uuid="76c02553-524f-4b0f-b29d-d8172771f579">
+				<reportElement x="127" y="0" width="64" height="18" uuid="76c02553-524f-4b0f-b29d-d8172771f579">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Top">
-					<font fontName="Times New Roman"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{dateCreate}]]></textFieldExpression>
 				<patternExpression><![CDATA["MM/dd/yyyy"]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="202" y="0" width="50" height="13" uuid="fa7a9137-34c8-4fb8-8123-6fca4e14bbcd">
+				<reportElement x="202" y="0" width="50" height="18" uuid="fa7a9137-34c8-4fb8-8123-6fca4e14bbcd">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">
-					<font fontName="Times New Roman"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{chLotQty}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="280" y="0" width="280" height="13" uuid="a33e6b16-da7c-412c-9e86-9b64d9881c7a">
+				<reportElement x="280" y="0" width="280" height="18" uuid="a33e6b16-da7c-412c-9e86-9b64d9881c7a">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font fontName="Times New Roman"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="570" y="0" width="103" height="13" uuid="7e36fe8e-fac7-4dde-a18e-deda15848810">
+				<reportElement x="570" y="0" width="103" height="18" uuid="7e36fe8e-fac7-4dde-a18e-deda15848810">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font fontName="Times New Roman"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{customerNumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="700" y="0" width="41" height="13" uuid="e39b25bd-ad61-405e-81f2-771f101e44de">
+				<reportElement x="700" y="0" width="41" height="18" uuid="e39b25bd-ad61-405e-81f2-771f101e44de">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font fontName="Times New Roman"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{businessUnit}]]></textFieldExpression>
 			</textField>
@@ -228,24 +228,30 @@
 	<pageFooter>
 		<band height="54" splitType="Stretch">
 			<textField pattern="&quot;MM/dd/yyyy hh:mm:ss a&quot;">
-				<reportElement x="14" y="20" width="240" height="13" uuid="be3bfb97-a648-4e1d-b07d-6fbc57350cb9">
+				<reportElement x="14" y="20" width="240" height="20" uuid="be3bfb97-a648-4e1d-b07d-6fbc57350cb9">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement verticalAlignment="Middle"/>
+				<textElement verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="599" y="20" width="80" height="13" uuid="391077c2-d33a-425f-b2d8-7319f362a2ed">
+				<reportElement x="599" y="20" width="80" height="20" uuid="391077c2-d33a-425f-b2d8-7319f362a2ed">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Right"/>
+				<textElement textAlignment="Right">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="679" y="20" width="60" height="13" uuid="7e82efc7-2ade-4a61-a7b8-4c69cf2611d3">
+				<reportElement x="679" y="20" width="60" height="20" uuid="7e82efc7-2ade-4a61-a7b8-4c69cf2611d3">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Left"/>
+				<textElement textAlignment="Left">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -254,13 +260,13 @@
 		<band height="62" splitType="Stretch">
 			<printWhenExpression><![CDATA[LEN($P{reportSql}) > 0]]></printWhenExpression>
 			<staticText>
-				<reportElement x="41" y="3" width="100" height="13" uuid="a0d31271-3b54-41fb-ae1d-fb12c585676d">
+				<reportElement x="41" y="3" width="100" height="27" uuid="a0d31271-3b54-41fb-ae1d-fb12c585676d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<printWhenExpression><![CDATA[LEN($P{reportSql}) > 0]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font fontName="Times New Roman" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[SQL Query:]]></text>
 			</staticText>
@@ -269,7 +275,7 @@
 					<printWhenExpression><![CDATA[LEN($P{reportSql}) > 0]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font fontName="Times New Roman"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportSql}]]></textFieldExpression>
 			</textField>

@@ -1,4 +1,4 @@
-// LINT_TAG A8822437D917ADE96766FB1C724D71D2F4CB84D8207CD285E2CBDC1577AC0D7B
+// LINT_TAG 2CAC028C392B56C67E3CD5F9ACBB1EE6B5EA1645A99C5F568E11CECF2D72735A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
@@ -387,6 +388,9 @@ public class ComplaintHandlingService {
 
     @Autowired
     private ZGlobalIdDAO zGlobalIdDAO;
+
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
     
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
@@ -631,7 +635,12 @@ public class ComplaintHandlingService {
     
     public ProductGroupListResponseDTO getProductGroupList(ProductGroupListRequestDTO req) {
         ProductGroupListResponseDTO response = new ProductGroupListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(req.getProductGroup(), req.getProductGroupDesc(), req.getRStatus(), businessUnits);
         response.setProductGroupList(productGroupList);
         return response;
@@ -641,7 +650,7 @@ public class ComplaintHandlingService {
     public ProductGroupUpdateResponseDTO saveUpdateProductGroup(ProductGroupUpdateRequestDTO req) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         ProductGroupUpdateResponseDTO response = new ProductGroupUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(session, req.getProductGroupRecord().getProductGroup(), null, null, businessUnitList);
 
         if (!isNull(productGroupList) && !productGroupList.isEmpty() && req.isIsNew()) {
@@ -676,7 +685,12 @@ public class ComplaintHandlingService {
 
     public ProductSubgroupListResponseDTO getProductSubgroupList(ProductSubgroupListRequestDTO req) {
         ProductSubgroupListResponseDTO response = new ProductSubgroupListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<ChProductSubgroup> productSubgroupList = productGroupDAO.getProductSubgroupList(req.getProductSubgroup(), req.getProductSubgroupDesc(), req.getRStatus(), businessUnits);
         response.setProductSubgroupList(productSubgroupList);
         return response;
@@ -686,7 +700,7 @@ public class ComplaintHandlingService {
     public ProductSubgroupUpdateResponseDTO saveUpdateProductSubgroup(ProductSubgroupUpdateRequestDTO req) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         ProductSubgroupUpdateResponseDTO response = new ProductSubgroupUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<ChProductSubgroup> productSubgroupList = productGroupDAO.getProductSubgroupList(session, req.getProductSubgroupRecord().getProductSubgroup(), null, null, businessUnits);
 
         if (!isNull(productSubgroupList) && !productSubgroupList.isEmpty() && req.isIsNew()) {
@@ -3082,7 +3096,7 @@ public class ComplaintHandlingService {
     private ChIdentification processChToWA(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, List<ChApprovals> approvalGroups, ChProcessToNextStatusRequestDTO req) throws Exception {
         if(hasRequiredNc(chRecord, chTypeObj)){
             chRecord.setChStatus("WA");
-            if ((!isNull(approvalGroups) && !approvalGroups.isEmpty()) || !isNullorEmpty(req.getChWhoResp())) {
+            if (!isNull(approvalGroups) && !approvalGroups.isEmpty()) {
                 boolean found = false;
                 long lastAsmntOrder = 1;
                 if(!isNullorEmpty(req.getChWhoResp()) && !isNullorEmpty(req.getApprGroup())) {
@@ -3134,7 +3148,7 @@ public class ComplaintHandlingService {
                 } else {
                     //If no auto assign is enabled then reassign NC to first row of approval list
                     if (req.isIsCreateApprovalGroup()) {
-                        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getGroupId(), "");
+                        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, isNullorEmpty(req.getChWhoResp()) ? req.getGroupId() : req.getChWhoResp(), "");
                     } else {
                         reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, chRecord.getChAuthor(), "");
                     }
@@ -4581,7 +4595,11 @@ public class ComplaintHandlingService {
         chAppr.setChApprPk(req.getChApprPk());
         chAppr.setBusinessUnit(chRecord.getBusinessUnit());
         chAppr.setAsmntOrder(req.getAsmntOrder());
-        complaintHandlingDAO.saveChAppr(chAppr);
+        //complaintHandlingDAO.saveChAppr(chAppr);
+
+        if(req.isIsCreateApprovalGroup()){
+            complaintHandlingDAO.saveChAppr(chAppr);
+        }
         
         if(!isNullorEmpty(req.getApprovalStatus()) && chAppr.getApprovalStatus().equals("REJ")){
             ChAppr chApprNew = new ChAppr();
@@ -4595,7 +4613,23 @@ public class ComplaintHandlingService {
         
         if(isUpdate){
             assignToNextApproval(req, chRecord, req.getBusinessUnit());
-            this.updateCh(chRecord, "", true, "REASSIGN");
+            if (isNullorEmpty(req.getApprGroup())) {
+                List<String> buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+                GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, chRecord.getChWhoResp());
+                if (gApprGroupsRecord != null && gApprGroupsRecord.getForceLoginidUse().equals("T")) {
+                    response.setMessage("CHECK_APPROVAL_FORCE_APPROVAL");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                    response.setChRecord(chRecord);
+                    return response;
+                } else {
+                    complaintHandlingDAO.saveChAppr(chAppr);
+                    this.updateCh(chRecord, "", true, "REASSIGN");
+                }
+            } else if(!isNullorEmpty(req.getApprGroup())) {
+                complaintHandlingDAO.saveChAppr(chAppr);
+                chRecord.setChWhoResp(req.getApprGroup());
+                this.updateCh(chRecord, "", true, "REASSIGN");
+            }
         }
         response.setChRecord(chRecord);
         response.setIsCreateApprovalGroup(Boolean.TRUE);
@@ -4607,7 +4641,7 @@ public class ComplaintHandlingService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
         ChType chTypeObj = chTypeDAO.getChType(chRecord.getChType(), chRecord.getChTypeRev(), businessUnitList);
         for(ChAppr apprList : approvalGroups){
-            if(apprList.getDatetimeAppr() == null){
+            if(apprList.getDatetimeAppr() == null && request.getChApprPk() != apprList.getChApprPk()){
                 reassignCh(null, chRecord, request.getBusinessUnit(), chTypeObj, apprList.getPresp(), "");
                 break;
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 17CF68008E3D758065FBEEBBC7609C19AA8BAEA98D4B35F99DF032138720CE6C
+// LINT_TAG 1D74A748EDC4093680D1A0211D0BBDEC26EA6A2AD3A553C732DBC92FE79DCDC4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6012,10 +6012,10 @@ public class GageAndToolService {
         if (!ListUtils.isListNullOrEmpty(itemNumList)) {
             List<GtConsumables> consumableItemList = gtConsumablesDAO.getConsumableItemByItemNumberList(itemNumList, businessUnitList);
             for (GtInventory consumableInv : consumableInventoryList) {
-                GtConsumables  consumableItem = consumableItemList.stream().
+                GtConsumables consumableItem = consumableItemList.stream().
                         filter(x -> x.getItemNumber().equals(consumableInv.getItemNumber())).
                         findFirst().orElse(null);
-                if (!isNull(consumableInv)) {
+                if (!isNull(consumableItem)) {
                     consumableInv.setItemDesc(consumableItem.getItemDesc());
                 }
             }
@@ -6027,6 +6027,14 @@ public class GageAndToolService {
     public GtInventorySaveUpdateResponseDTO saveOrUpdateConsumableInventory(GtInventorySaveUpdateRequestDTO request) {
         GtInventorySaveUpdateResponseDTO response = new GtInventorySaveUpdateResponseDTO();
         GtInventory consumableInventory = request.getConsumableInventory();
+        GtConsumables consumableItem = gtConsumablesDAO.getConsumableItemByItemNumber(
+                consumableInventory.getItemNumber(),
+                Arrays.asList(request.getBusinessUnit())
+        );
+        if (isNull(consumableItem)) {
+            response.setMessage("PLEASE_ENTER_CONSUMABLE_ITEM_NUM");
+            return response;
+        }
         if (consumableInventory.getGtInventoryPk() == 0) {
             List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
             GtInventory previousRecord = gtInventoryDAO.getConsumableInventoryByItemNumber(consumableInventory.getItemNumber(), businessUnitList);

@@ -1,4 +1,4 @@
-// LINT_TAG 58AD847C97FE75F7A0FBF9EDE0C757401CE5016EA56B968271F5C585704086CE
+// LINT_TAG C450D27910D1F80800DC10A64062C0B38016511CF51C0E38D0DEBDAD51D3D8E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -348,6 +348,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
                     currentDate = lastRan;
+                    SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
 
                     List<Object[]> hostBomList = query.list();
                     for (Object[] queryResult : hostBomList) {
@@ -360,7 +361,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         String transType = queryResult[1] == null ? null: queryResult[1].toString();
                         String typeRecord = queryResult[2].toString();
 
-                        StgBomUpper stgBomUpper = stgBomDAO.getStgBomUpper(queryResult, agentInfo, orgIdCodeMap);
+                        StgBomUpper stgBomUpper = stgBomDAO.getStgBomUpper(queryResult, agentInfo, orgIdCodeMap, snSetup);
                         stgBomUpper.setTransType("BILL".equals(typeRecord) ? transType : "A");
                         stgBomUpper.setHostLastModifiedDate(hostRecordDate);
 
@@ -1346,6 +1347,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostWoBomList = (List<Object[]>) queryList;
                     ProcessSubAgentDTO processAgentDTO = new ProcessSubAgentDTO(agentInfo, logId, logs, orgIdCodeMap, currentDate, lastStgUpperProcessed);
                     Map<String, Boolean> processedWorkOrderMap = convertListToMap(processedWorkOrder);
+                    SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
                     for (Object[] queryResult: hostWoBomList) {
 
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -1356,7 +1358,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             needToValidateWoBomList.add(queryResult);
                             continue;
                         }
-                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult);
+                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, snSetup);
                         currentDate = processAgentDTO.getCurrentDate();
                     }
 
@@ -1381,7 +1383,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             processAgentDTO.setCurrentDate(currentDate);
                             continue;
                         }
-                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult);
+                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, snSetup);
                         currentDate = processAgentDTO.getCurrentDate();
                     }
                 } finally {
@@ -1398,7 +1400,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    private boolean processWorkOrderBOMRecordToStage(ProcessSubAgentDTO processSubAgentDTO, Object[] queryResult) throws Exception{
+    private boolean processWorkOrderBOMRecordToStage(ProcessSubAgentDTO processSubAgentDTO, Object[] queryResult, SnSetup snSetup) throws Exception{
         boolean response = false;
         AgentInfoDTO agentInfo = processSubAgentDTO.getAgentInfo();
         List<AgentLogDTO> logs = processSubAgentDTO.getLogs();
@@ -1410,7 +1412,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Date hostRecordDate = (Date) queryResult[0];
         String transType = queryResult[1] == null ? null : queryResult[1].toString();
         String typeRecord = queryResult[2].toString();
-        StgBomUpper stgBomUpper = stgBomDAO.getStgWoBomUpper(queryResult, agentInfo, orgIdCodeMap);
+        StgBomUpper stgBomUpper = stgBomDAO.getStgWoBomUpper(queryResult, agentInfo, orgIdCodeMap, snSetup);
         stgBomUpper.setTransType("BILL".equals(typeRecord) ? transType : "A");
         stgBomUpper.setHostLastModifiedDate(hostRecordDate);
 
@@ -1942,6 +1944,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 continue;
             }
             StgSerialAssign newSn = new StgSerialAssign();
+            newSn.generateDefaultValues(agentInfo);
+            newSn.setHostLastImportDate(workOrder.getHostLastImportDate());
             newSn.setSerialnum(serialSn);
             newSn.setPartNumber(itemFamily.getPartNumber());
             newSn.setWorkOrder(workOrder.getWorkOrder());

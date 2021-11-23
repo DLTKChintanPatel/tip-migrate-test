@@ -20,20 +20,20 @@
 	<field name="fieldLabel" class="java.lang.String"/>
 	<field name="fieldValue" class="java.lang.String"/>
 	<detail>
-		<band height="15" splitType="Stretch">
+		<band height="20" splitType="Stretch">
 			<property name="com.jaspersoft.studio.layout"/>
 			<printWhenExpression><![CDATA[$F{fieldValue} != null && $F{fieldValue}.trim() !=""]]></printWhenExpression>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="0" width="110" height="15" isPrintInFirstWholeBand="true" uuid="245fa4df-edfd-4114-b482-6f7d931ff802"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="0" width="110" height="20" isPrintInFirstWholeBand="true" uuid="245fa4df-edfd-4114-b482-6f7d931ff802"/>
 				<textElement textAlignment="Left">
-					<font size="10" isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fieldLabel}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="110" y="0" width="190" height="15" isPrintInFirstWholeBand="true" uuid="15e7355f-cdda-4e0d-8cd2-c64af1e0ed0c"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="110" y="0" width="190" height="20" isPrintInFirstWholeBand="true" uuid="15e7355f-cdda-4e0d-8cd2-c64af1e0ed0c"/>
 				<textElement>
-					<font size="9"/>
+					<font size="12"/>
 					<paragraph lineSpacing="Single" lineSpacingSize="0.0"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fieldValue}]]></textFieldExpression>

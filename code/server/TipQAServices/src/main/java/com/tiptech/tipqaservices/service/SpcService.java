@@ -1,4 +1,4 @@
-// LINT_TAG 7AA44D408EB45420020D8517C40128D75B2CE94CE32A40CB19D1E5CF84A7AC1E
+// LINT_TAG 1FC9E9FB454EA6D8E6944F5C9D2B21CB4C263F5A2DEDA481EB16198A639314B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,7 +32,6 @@ import com.tiptech.tipqadatamodel.dto.SpcSubgroupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListResponseDTO;
@@ -149,7 +148,12 @@ public class SpcService {
 
     public SpcMachineListResponseDTO listSpcMachines(SpcMachineListRequestDTO req) {
         SpcMachineListResponseDTO response = new SpcMachineListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<SpcMachines> spcMachines = spcMachineDAO.listSpcMachines(businessUnits, req);
         response.setSpcMachineList(spcMachines);
         return response;
@@ -158,7 +162,7 @@ public class SpcService {
     public SpcMachineUpdateResponseDTO updateSaveSpcMachine(SpcMachineUpdateRequestDTO request) throws Exception {
         SpcMachineUpdateResponseDTO response = new SpcMachineUpdateResponseDTO();
         if (!isNullorEmpty(request.getSpcMachine().getMachine()) && !request.getSpcMachine().getMachine().trim().isEmpty()) {
-            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
             SpcMachineListRequestDTO listRequest = new SpcMachineListRequestDTO();
             listRequest.setBusinessUnit(request.getSpcMachine().getBusinessUnit());
             listRequest.setMachine(request.getSpcMachine().getMachine());

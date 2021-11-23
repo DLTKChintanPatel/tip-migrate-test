@@ -1,14 +1,15 @@
-// LINT_TAG 9B7CC734B81210620FE7B278AE232FD01B598539D0E24A58E8B4FD4784884358
+// LINT_TAG 4B0B47A4062FB44D90FFEA183965ABB5F9DF73B7C51B8649D00D2BB75E375E0A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
-import java.util.ArrayList;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
 import javax.persistence.criteria.CriteriaBuilder;
+import java.util.ArrayList;
 import java.util.List;
 
 @Repository(value = "TCMInventoryStatusDAO")
@@ -83,5 +84,12 @@ public class TCMInventoryStatusDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "title", inventoryStatus));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(TCMInventoryStatus.class, conditions);
+    }
+
+    public List<TCMInventoryStatus> getInventoryStatusByStatusList(String inventoryStatus, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "title", inventoryStatus));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(TCMInventoryStatus.class, conditions);
     }
 }

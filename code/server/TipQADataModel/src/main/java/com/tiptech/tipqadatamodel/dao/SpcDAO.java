@@ -1,4 +1,4 @@
-// LINT_TAG AD32FC679401429A761AE94CD601BE63E0BEBDD11D82CF36346E9709B1719896
+// LINT_TAG 1C38C617CE83DC850365F98BD165FC64DD1783859C07C31025E291C4441FCD2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,18 +23,6 @@ import com.tiptech.tipqadatamodel.dto.SpcPointListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.hibernate.Query;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -43,6 +31,20 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -873,7 +875,9 @@ public class SpcDAO extends BaseDAO {
         }
         if (!isNullorEmpty(request.getWorkOrder())) {
             if (request.getWorkOrder().contains("%") || request.getWorkOrder().contains("_")) {
-                sb.append("      AND S.WORK_ORDER LIKE :workOrder\n");
+                if (!"%".equals(request.getWorkOrder())) {
+                    sb.append("      AND S.WORK_ORDER LIKE :workOrder\n");
+                }
             } else {
                 sb.append("      AND S.WORK_ORDER = :workOrder\n");
             }
@@ -942,7 +946,7 @@ public class SpcDAO extends BaseDAO {
         if (!isNull(request.getCritSn())) {
             query.setParameter("critSn", request.getCritSn());
         }
-        if (!isNullorEmpty(request.getWorkOrder())) {
+        if (!isNullorEmpty(request.getWorkOrder()) && !"%".equals(request.getWorkOrder())) {
             query.setParameter("workOrder", request.getWorkOrder());
         }
         if (!isNullorEmpty(request.getReceiverNum())) {

@@ -1,4 +1,4 @@
-// LINT_TAG C4F82DC75685EACBC00C997629929846049F338D76D8D1357A4DBA6B3C9D9C6C
+// LINT_TAG 41C977101670079848F8FBBD95D2AC6EF07FC2BD69FA96C920BC555DF1CB5CE4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2335,7 +2335,7 @@ public class ItemDAO extends BaseDAO {
     @Transactional
     public List<GetItemMasterQueryResponseObject> getItemMasterQueryResult(GetItemMasterQueryRequestDTO request, List<String> businessUnitList, int limit) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT \n");
+        sql.append("SELECT DISTINCT \n");
         int cnt = getGItemMasterFields(sql);
         logger.debug(cnt + " GItemMasterFields.");
         sql.append(", \n");
@@ -2345,6 +2345,14 @@ public class ItemDAO extends BaseDAO {
             
         sql.append("FROM G_ITEM_MASTER ");
         sql.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.G_ITEM_MASTER_PK = G_ITEM_MASTER.G_ITEM_MASTER_PK \n");
+
+        if (!isNullorEmpty(request.getSegmentName())) {
+            sql.append("LEFT JOIN G_ITEM_MASTER_REL_SEGMENT ON G_ITEM_MASTER_REL_SEGMENT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+            sql.append("AND G_ITEM_MASTER_REL_SEGMENT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN G_UI_ELEMENTS ON G_UI_ELEMENTS.ELEMENT_ID = G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID \n");
+            sql.append("AND G_UI_ELEMENTS.BUSINESS_UNIT = G_ITEM_MASTER_REL_SEGMENT.ORIG_BUSINESS_UNIT \n");
+        }
+
         sql.append("WHERE (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))");
         sql.append("  AND (R_STATUS = :RStatus) ");
         if(!isNullorEmpty(request.getPartNumber())){
@@ -2948,6 +2956,15 @@ public class ItemDAO extends BaseDAO {
             sql.append(" AND (AVAILABLE_FOR_MTBF_REPORTING = :availableForMtbfReporting) ");
         }
 
+        if(!isNullorEmpty(request.getSegmentName())){
+            if(request.getSegmentName().contains("_") || request.getSegmentName().contains("%")){
+                sql.append(" AND (G_UI_ELEMENTS.LABEL like :segmentName) ");
+            }
+            else{
+                sql.append(" AND (G_UI_ELEMENTS.LABEL = :segmentName) ");
+            }
+        }
+
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
         
         Session session = sessionFactory.getCurrentSession();
@@ -3252,6 +3269,10 @@ public class ItemDAO extends BaseDAO {
 
         if(!isNullorEmpty(request.getAvailableForMtbfReporting())){
             query.setParameter( "availableForMtbfReporting", request.getAvailableForMtbfReporting());
+        }
+
+        if(!isNullorEmpty(request.getSegmentName())){
+            query.setParameter( "segmentName", request.getSegmentName());
         }
 
 //        query.setParameter("rStatus", request.getrStatus());
@@ -3947,12 +3968,13 @@ public class ItemDAO extends BaseDAO {
         return snBomUpper;
     }
  
-    public List<SnBomUpper> getBomUpperLevelListSpecific(Session session, String partNumber, String partRev, String workOrder, String businessUnit) {
+    public List<SnBomUpper> getBomUpperLevelListSpecific(Session session, String partNumber, String partRev, String workOrder, String businessUnit,
+                                                         String substPartNumber, String substPartRev) {
         Criteria cr = session.createCriteria(SnBomUpper.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         if(!isNullorEmpty(partNumber)) {
-            if("N/A".equals(partNumber)) {
-                cr.add(Restrictions.or(Restrictions.eq("ulPartNumber", "N/A"), Restrictions.eq("ulPartNumber", ""), Restrictions.isNull("ulPartNumber")));
+            if(substPartNumber.equals(partNumber)) {
+                cr.add(Restrictions.or(Restrictions.eq("ulPartNumber", substPartNumber), Restrictions.eq("ulPartNumber", ""), Restrictions.isNull("ulPartNumber")));
             } else {
                 if(partNumber.contains("%") || partNumber.contains("_")) {
                     cr.add(Restrictions.like("ulPartNumber", partNumber));                
@@ -3969,8 +3991,8 @@ public class ItemDAO extends BaseDAO {
             }
         }
         if(!isNullorEmpty(partRev)) {
-            if("N/A".equals(partRev)) {
-                cr.add(Restrictions.or(Restrictions.eq("ulPartRev", "N/A"), Restrictions.eq("ulPartRev", ""), Restrictions.isNull("ulPartRev")));
+            if(substPartRev.equals(partRev)) {
+                cr.add(Restrictions.or(Restrictions.eq("ulPartRev", substPartRev), Restrictions.eq("ulPartRev", ""), Restrictions.isNull("ulPartRev")));
             } else {
                 if(partRev.contains("%") || partRev.contains("_")) {
                     cr.add(Restrictions.like("ulPartRev", partRev));                
@@ -4388,7 +4410,7 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public SnUpperLevel getSnUpperLevelTraceableConfiguration(LowerLevelResponseDTO request) {
+    public SnUpperLevel getSnUpperLevelTraceableConfiguration(LowerLevelResponseDTO request, String substWO) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
@@ -4407,7 +4429,7 @@ public class ItemDAO extends BaseDAO {
                 } else {
                     cr.add(Restrictions.or(
                             Restrictions.eq("workOrder", ""),
-                            Restrictions.eq("workOrder", "N/A"),
+                            Restrictions.eq("workOrder", substWO),
                             Restrictions.isNull("workOrder")));
                 }
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 32F14FADF74B7F05EC13E04AEDE9AC6C4CFDC77EF7BD1BD1F86F80D011A9AE2E
+// LINT_TAG 48C6558731F9D322E2A2C1B485BDBB955E8EDF0609CEC8BDA0D9D673B84F906F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,9 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
-import java.util.List;
-import static java.util.Objects.isNull;
-
 import com.tiptech.tipqadatamodel.domain.GVendorSurveyHist;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -23,6 +20,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author Dhaivat
@@ -34,7 +35,7 @@ public class GVendorSurveyDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
-        
+
     public boolean isSurveyApprovalClassUsed(String surveyApprovalClass, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GVendorSurvey.class);
@@ -72,7 +73,7 @@ public class GVendorSurveyDAO {
        }
     }
     
-    public GVendorSurvey getGVendorSurvey(String supplier, String siteCode, String businessUnit, boolean manageSupplierBySiteCode){
+    public GVendorSurvey getGVendorSurvey(String supplier, String siteCode, String businessUnit, boolean manageSupplierBySiteCode, String defaultSiteCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GVendorSurvey.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -80,7 +81,7 @@ public class GVendorSurveyDAO {
         if(manageSupplierBySiteCode){
             cr.add(Restrictions.eq("siteCode", siteCode));
         } else {
-            cr.add(Restrictions.eq("siteCode", "N/A"));
+            cr.add(Restrictions.eq("siteCode", defaultSiteCode));
         }
         GVendorSurvey survey = (GVendorSurvey) cr.uniqueResult();
         if ( survey == null ) {

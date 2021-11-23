@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtToolClass;
 import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -18,6 +17,8 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  *
@@ -70,13 +71,13 @@ public class GtToolClassDAO {
         GtToolClass response = (GtToolClass) cr.uniqueResult();
         return response;
     }
-    public GtToolClass duplicateAssetClassification(String toolClass, List<String> businessUnits) {
+    public List<GtToolClass> duplicateAssetClassification(String toolClass, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtToolClass.class);
         cr.add(Restrictions.eq("toolClass", toolClass));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        GtToolClass response = (GtToolClass) cr.uniqueResult();
+        List<GtToolClass> response = cr.list();
         return response;
     }
 

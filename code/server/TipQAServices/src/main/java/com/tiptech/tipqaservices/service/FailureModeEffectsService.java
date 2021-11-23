@@ -1,4 +1,4 @@
-// LINT_TAG B766970C1FC6FA3228DCC7186B1C1A2E85D047DA4A15FE7158241DFFCEDA679E
+// LINT_TAG 2E3CCEB6993E807EA8AE794ECC471F2F288686F89D48E318DA93E1F0A3A22F30
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -104,12 +104,8 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
-import java.awt.image.BufferedImage;
-import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.io.InputStream;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -396,7 +392,7 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private String validateFmeRecord(Session session, FmeRecord fmeRecord, FmeTypeHist fmeTypeHist,
-                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException {
+                                     boolean userAcceptAllWarning, boolean fromIdentification, boolean onSave) throws JsonProcessingException {
         Map<String, String> fails = new HashMap();
         String businessUnit = fmeRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
@@ -414,7 +410,7 @@ public class FailureModeEffectsService extends BaseDAO {
         //  for NC Type, and should be corrected there not worked around in code
 
         this.validateFmeRecordIdentification(session, fmeRecord, fmeTypeHist, userAcceptAllWarning || !fromIdentification, fails, businessUnitList);
-        if(!fromIdentification) { // While creating there will be no owner field in identification
+        if(!fromIdentification && !onSave) { // While creating there will be no owner field in identification
             this.validateFmeRecordAtNew(session, fmeRecord, fmeTypeHist, userAcceptAllWarning, fails);
             if("WP".equals(fmeRecord.getFmeStatus())) {
                 this.validateFmeRecordAtWp(fmeRecord, fails);
@@ -534,13 +530,13 @@ public class FailureModeEffectsService extends BaseDAO {
                 this.updateMemoTextsForFmeRecord(session, req, fmeRecordToSave);
                 canSave = req.isIsCreating() || (req.isIsUpdating() && this.isFmeRecordModified(originalFmeRecordInDB, fmeRecordToSave));
                 boolean fromIdentification = !isNullorEmpty(req.getScreenName()) && EnumTypes.FME_SCREEN_NAME.FME_IDENTIFICATION.getValue().equals(req.getScreenName());
-                String errorMsg = this.validateFmeRecord(session, fmeRecordToSave, fmeTypeHist, req.isUserAcceptedAllWarnings(), fromIdentification);
+                String errorMsg = this.validateFmeRecord(session, fmeRecordToSave, fmeTypeHist, req.isUserAcceptedAllWarnings(), fromIdentification, true);
                 if (!isNullorEmpty(errorMsg)) {
                     response.setMessage(errorMsg);
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     response.setValidationFailed(true);
                 } else if (canSave) {
-                    if(req.isIsCreating() || shouldUpdateEscalationFields(originalFmeRecordInDB, fmeRecordToSave)) {
+                    if((!isNull(fmeRecordToSave.getDueDate()) || !"WP".equals(fmeRecordToSave.getFmeStatus())) && (req.isIsCreating() || shouldUpdateEscalationFields(originalFmeRecordInDB, fmeRecordToSave))) {
                         setEscalationFields(fmeTypeHist, fmeRecordToSave);
                     }
                     failureModeEffectsDAO.updateFmeRecord(session, fmeRecordToSave);
@@ -827,12 +823,7 @@ public class FailureModeEffectsService extends BaseDAO {
         Map parameters = new HashMap();
         parameters.put("reportTime", sdfLong.format(new Date()));
         parameters.put("businessUnit", req.getBusinessUnit());
-        byte headerImageByteArray[] = userInfo.getReportHeaderImage();
-        if (headerImageByteArray != null) {
-            InputStream companyLogoStream = new ByteArrayInputStream(headerImageByteArray);
-            BufferedImage image = ImageIO.read(companyLogoStream);
-            parameters.put("companyLogo", image);
-        }
+        parameters.put("companyLogo", reportService.getCompanyLogo());
 
         List<FmeTrackingReportResultDTO> fmeRecordList = failureModeEffectsDAO.getFmeRecordsForTrackingReport(buList, req);
         JRBeanCollectionDataSource fmeRecord = new JRBeanCollectionDataSource(fmeRecordList);
@@ -994,7 +985,7 @@ public class FailureModeEffectsService extends BaseDAO {
                 approvalsList = fmeTypeDAO.getFmeTypeApprGroupRelList(session, typeHist.getType(), buList);
             }
             if (isAllowedToProcessFmeRecord(currentStatus, fmePwAdmin) && !isNullorEmpty(nextStatus)) {
-                String errorMsg = this.validateFmeRecord(session, fmeRecord, typeHist, true, false);
+                String errorMsg = this.validateFmeRecord(session, fmeRecord, typeHist, req.isUserAcceptedAllWarnings(), false, false);
                 if (!isNullorEmpty(errorMsg)) {
                     response.setValidationFailed(true);
                 } else {
@@ -1260,7 +1251,7 @@ public class FailureModeEffectsService extends BaseDAO {
 
     public FmeApprovalsListResponseDTO getFmeApprovalsList(FmeApprovalsListRequestDTO request) {
         FmeApprovalsListResponseDTO response = new FmeApprovalsListResponseDTO();
-        List<FmeAppr> approvalsList = failureModeEffectsDAO.getFmeApprovalsList(request.getFmesn());
+        List<FmeAppr> approvalsList = failureModeEffectsDAO.getFmeApprovalsList(request.getFmesn(), request.getBusinessUnit());
         response.setFmeApprList(approvalsList);
         return response;
     }
@@ -1268,7 +1259,7 @@ public class FailureModeEffectsService extends BaseDAO {
     public FmeApprovalsListResponseDTO saveApprovalList(FmeApprovalsListSaveRequestDTO request) {
         FmeApprovalsListResponseDTO response = new FmeApprovalsListResponseDTO();
         failureModeEffectsDAO.saveOrUpdateObjects(request.getFmeApprList());
-        response.setFmeApprList(failureModeEffectsDAO.getFmeApprovalsList(request.getFmesn()));
+        response.setFmeApprList(failureModeEffectsDAO.getFmeApprovalsList(request.getFmesn(), request.getBusinessUnit()));
         return response;
     }
 
@@ -1300,7 +1291,7 @@ public class FailureModeEffectsService extends BaseDAO {
             if (!fmeAppr.getApprovalStatus().equals("REJ")) {
                 FmeTypeHist typeHist = fmeTypeDAO.getFmeTypeHist(fmeRecord.getFmeType(), fmeRecord.getTypeRev(), businessUnitList);
                 if (!isNullorEmpty(request.getReassignTo())) {
-                    populateReassignFieldsAndSendEmail(fmeRecord, typeHist, request.getReassignTo(), null, null, true, false, failureModeEffectsDAO.getFmeApprovalsList(fmeRecord.getFmesn()));
+                    populateReassignFieldsAndSendEmail(fmeRecord, typeHist, request.getReassignTo(), null, null, true, false, failureModeEffectsDAO.getFmeApprovalsList(fmeRecord.getFmesn(), fmeRecord.getBusinessUnit()));
                     fmeRecord.setRevision(fmeRecord.getRevision() + 1);
                     fmeRecord.setWhoModified(userInfo.getLoginId());
                     fmeRecord.setDateModified(now);
@@ -1309,7 +1300,7 @@ public class FailureModeEffectsService extends BaseDAO {
                 response.setFmeRecord(fmeRecord);
             }
         }
-        response.setFmeApprList(failureModeEffectsDAO.getFmeApprovalsList(fmeRecord.getFmesn()));
+        response.setFmeApprList(failureModeEffectsDAO.getFmeApprovalsList(fmeRecord.getFmesn(), fmeRecord.getBusinessUnit()));
         return response;
     }
 

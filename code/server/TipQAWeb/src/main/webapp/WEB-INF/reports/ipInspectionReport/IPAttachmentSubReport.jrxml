@@ -15,7 +15,7 @@
 			<textField>
 				<reportElement positionType="Float" isPrintRepeatedValues="false" mode="Opaque" x="30" y="0" width="113" height="16" isRemoveLineWhenBlank="true" backcolor="#A1A1A1" uuid="eb3dd787-995d-4b8e-9bea-50f340e93b46"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Attachments"]]></textFieldExpression>
 			</textField>
@@ -25,6 +25,9 @@
 				<reportElement x="31" y="3" width="200" height="16" isRemoveLineWhenBlank="true" uuid="d3291b89-e6b0-4511-bb9e-0b72a16a0a3b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{_THIS}]]></textFieldExpression>
 			</textField>
 		</band>

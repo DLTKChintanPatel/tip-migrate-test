@@ -43,7 +43,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Started By"]]></textFieldExpression>
 			</textField>
@@ -57,7 +57,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Pass or Fail"]]></textFieldExpression>
 			</textField>
@@ -71,7 +71,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["NC Status"]]></textFieldExpression>
 			</textField>
@@ -85,7 +85,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Supplier"]]></textFieldExpression>
 			</textField>
@@ -99,7 +99,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Certification Number"]]></textFieldExpression>
 			</textField>
@@ -113,14 +113,14 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["NC Sequence Number"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="150" y="33" width="92" height="15" uuid="ac89c1df-c091-4802-8f35-cb96ae5a6e28"/>
 				<textElement verticalAlignment="Middle">
-					<font size="10"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{startDate}]]></textFieldExpression>
 			</textField>
@@ -134,7 +134,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date Started"]]></textFieldExpression>
 			</textField>
@@ -148,7 +148,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date PM Completed"]]></textFieldExpression>
 			</textField>
@@ -162,7 +162,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Asset Status"]]></textFieldExpression>
 			</textField>
@@ -176,7 +176,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date Revised"]]></textFieldExpression>
 			</textField>
@@ -190,7 +190,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Location Code"]]></textFieldExpression>
 			</textField>
@@ -204,91 +204,91 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Completed By"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="150" y="48" width="92" height="15" uuid="2b4e8643-c0b7-4719-9620-218c44f61c14"/>
 				<textElement verticalAlignment="Middle">
-					<font size="10"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{supplier}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="150" y="62" width="92" height="15" uuid="584e8183-b8ac-430e-877a-b7f36a195c28"/>
 				<textElement verticalAlignment="Middle">
-					<font size="10"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{cirtificateNumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="150" y="77" width="92" height="15" uuid="ec25b6fc-4e5d-46b6-9c40-284fc7fdbdaf"/>
 				<textElement verticalAlignment="Middle">
-					<font size="10"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{completeDate}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="393" y="33" width="92" height="15" uuid="8fa4ed6f-f1a7-4b6b-bf59-25574ae8231a"/>
 				<textElement verticalAlignment="Middle">
-					<font size="10"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{endLogin}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="150" y="122" width="92" height="15" uuid="fc081ab8-78d9-41b8-a93d-924f3dde8fed"/>
 				<textElement verticalAlignment="Middle">
-					<font size="10"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{toolStatus}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="393" y="63" width="92" height="15" uuid="122e54b7-a3af-4eef-b226-04fdf561bf77"/>
 				<textElement verticalAlignment="Middle">
-					<font size="10"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncNumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="393" y="48" width="92" height="15" uuid="de48f0eb-2bdb-4caf-b14f-7808a0a9a31b"/>
 				<textElement verticalAlignment="Middle">
-					<font size="10"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{passOrFail}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="393" y="78" width="92" height="15" uuid="42c4b767-c636-4da9-9a59-2e80af44dfdf"/>
 				<textElement verticalAlignment="Middle">
-					<font size="10"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncStatus}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="150" y="92" width="92" height="15" uuid="f80aef00-ff7a-4c72-b48b-9c1646ae7aab"/>
 				<textElement verticalAlignment="Middle">
-					<font size="10"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{startedBy}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="393" y="92" width="92" height="15" uuid="dd8eecf3-3454-4e83-81dc-4fb1d6567958"/>
 				<textElement verticalAlignment="Middle">
-					<font size="10"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{whoModified}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="393" y="107" width="92" height="15" uuid="a9b90a69-61ee-4323-ba63-606b6fb9e29b"/>
 				<textElement verticalAlignment="Middle">
-					<font size="10"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{dateModified}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="393" y="122" width="92" height="15" uuid="671528b0-5777-4ee6-b4a8-a1b182298305"/>
 				<textElement verticalAlignment="Middle">
-					<font size="10"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{locationCode}]]></textFieldExpression>
 			</textField>
@@ -302,56 +302,56 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Revised By"]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="1" y="159" width="79" height="15" uuid="406fba0c-fc7e-41ed-a8fc-3d845d0fd89a"/>
 				<textElement textAlignment="Center">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[PM Type]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="80" y="159" width="79" height="15" uuid="4845e68b-0973-435c-8095-03a712a87724"/>
 				<textElement textAlignment="Center">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Procedure Code]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="165" y="137" width="67" height="37" uuid="e0775301-b8d9-4b13-9a2f-7f7f4bb02dfc"/>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Date Current PM Due]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="238" y="148" width="79" height="26" uuid="27420467-f7b1-46d5-8cba-b91488aa3ed0"/>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Date Next PM Due]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="317" y="159" width="79" height="15" uuid="0364ae01-370e-4582-8741-77d8c680ee23"/>
 				<textElement textAlignment="Center">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Frequency]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="396" y="159" width="79" height="15" uuid="7b5704cc-ab48-4c63-8a89-bc12ca3dabd0"/>
 				<textElement textAlignment="Center">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Interval]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="485" y="133" width="55" height="41" uuid="acfcaad1-72eb-490f-a937-60bd47abed32"/>
+				<reportElement x="475" y="135" width="80" height="42" uuid="acfcaad1-72eb-490f-a937-60bd47abed32"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Maintained (I)nternal, (E)xternal
 ]]></text>

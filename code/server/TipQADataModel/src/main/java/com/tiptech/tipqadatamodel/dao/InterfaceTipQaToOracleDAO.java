@@ -202,7 +202,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
         try {
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
-            Date now = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
+//            Date now = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
             String lotCode = gHostTransDisp.getLotCode();
             if (("T").equals(sendReceiverNumberAsLotCode)) {
                 lotCode = gHostTransDisp.getQaOrderNumber();
@@ -222,7 +222,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
             sql.append(" )");
             sql.append(" VALUES (");
-            sql.append(" :transactionInterfaceId, :lastUpdateDate, :lastUpdatedBy, :creationDate, :createdBy, :transactionQuantity, :transactionDate, :lastUpdateLogin ");
+            sql.append(" :transactionInterfaceId, SYSDATE, :lastUpdatedBy, SYSDATE, :createdBy, :transactionQuantity, :transactionDate, :lastUpdateLogin ");
             if (insertLotExpirationDate) {
                 sql.append(" , :lotExpirationDate");
             }
@@ -234,9 +234,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             SQLQuery query = sessionOra.createSQLQuery(sql.toString());
 
             query.setParameter("transactionInterfaceId",id);
-            query.setParameter("lastUpdateDate",now);
+//            query.setParameter("lastUpdateDate",now);
             query.setParameter("lastUpdatedBy", transactionOwner);
-            query.setParameter("creationDate", dateUtils.convertTimeZone(gHostTrans.getDateModified(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId));
+//            query.setParameter("creationDate", dateUtils.convertTimeZone(gHostTrans.getDateModified(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId));
             query.setParameter("createdBy", transactionOwner);
             if (insertLotNumber) {
                 query.setParameter("lotNumber", lotCode);
@@ -304,7 +304,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
         try {
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
-            Date now = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
+//            Date now = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
             Long transactionOwner = getTransactionOwner(agentInfo);
             StringBuilder sql = new StringBuilder();
             sql.append(" INSERT INTO APPS.RCV_SERIALS_INTERFACE ");
@@ -314,7 +314,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             //sql.append(" , REQUEST_ID , PROGRAM_APPLICATION_ID, PROGRAM_ID, PROGRAM_UPDATE_DATE, TO_SERIAL_NUM, VENDOR_SERIAL_NUM, VENDOR_LOT_NUM, ITEM_ID, ORGANIZATION_ID ");
             sql.append(" )");
             sql.append(" VALUES( ");
-            sql.append(" :transactionInterfaceId, :lastUpdateDate, :lastUpdatedBy, :creationDate, :createdBy, :lastUpdateLogin, :transactionDate, :fmSerialNumber, :lotNumber ");
+            sql.append(" :transactionInterfaceId, SYSDATE, :lastUpdatedBy, SYSDATE, :createdBy, :lastUpdateLogin, :transactionDate, :fmSerialNumber, :lotNumber ");
             sql.append(" ");
             sql.append(" )");
             sql.append(" ");
@@ -323,9 +323,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
             Date creationDate = dateUtils.convertTimeZone(gHostTrans.getDateModified(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
             query.setParameter("transactionInterfaceId",id);
-            query.setParameter("lastUpdateDate",now);
+//            query.setParameter("lastUpdateDate",now);
             query.setParameter("lastUpdatedBy", transactionOwner);
-            query.setParameter("creationDate",creationDate);
+//            query.setParameter("creationDate",creationDate);
             query.setParameter("createdBy", transactionOwner);
             query.setParameter("lastUpdateLogin", transactionOwner);
             query.setParameter("transactionDate", creationDate);

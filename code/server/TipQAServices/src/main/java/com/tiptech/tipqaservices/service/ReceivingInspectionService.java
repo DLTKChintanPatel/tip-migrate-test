@@ -1,4 +1,4 @@
-// LINT_TAG E053995B4E5C2B069762F752F1154ABAB7A0B1E7EA279C0B39E172EFE505B963
+// LINT_TAG 2A6B0B1460D75C8060885714E26D60746DEFDD7F5540422F1DD704ACDBE640B7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1857,11 +1857,11 @@ public class ReceivingInspectionService {
             riMaster.setRStatus("A");
             riMaster.setPartNumber(rimastRequest.getPartNumber());
             riMaster.setBusinessUnit(rimastRequest.getBusinessUnit());
-            riMaster.setPartRevision(!isNull(rimastRequest.getPartRevision()) ? rimastRequest.getPartRevision() : "N/A");
+            riMaster.setPartRevision(!isNull(rimastRequest.getPartRevision()) ? rimastRequest.getPartRevision() : riSetup.getSubstPartRev());
             riMaster.setPartFamily(!isNull(rimastRequest.getPartFamily()) ? rimastRequest.getPartFamily() : "N/A");
             riMaster.setManufacturer(!isNull(rimastRequest.getManufacturer()) ? rimastRequest.getManufacturer() : "N/A");
             riMaster.setSupplier(!isNull(rimastRequest.getSupplier()) ? rimastRequest.getSupplier() : "N/A");
-            riMaster.setSiteCode(!isNull(rimastRequest.getSiteCode()) ? rimastRequest.getSiteCode() : "N/A");
+            riMaster.setSiteCode(!isNull(rimastRequest.getSiteCode()) ? rimastRequest.getSiteCode() : userInfo.getDefaultSiteCode());
             riMaster.setUseAsSkipLot("T");
             riMaster.setUseAsFirstRcpt("F");
 
@@ -7323,11 +7323,11 @@ public class ReceivingInspectionService {
                     int availableLength = 10 - costpointQcInspectId.length();
                     costpointQcInspectId += risnString.substring(risnString.length() - availableLength);
                 } else {
-                if ("T".equals(warehouse.getCostpointLeftpadRisn())) {
-                        costpointQcInspectId += "00000000000000".substring(0, 10 - (costpointQcInspectId.length() + risnString.length())) + risnString;
-                } else {
-                    costpointQcInspectId += riRecord.getRisn();
-                }
+                    if ("T".equals(warehouse.getCostpointLeftpadRisn())) {
+                            costpointQcInspectId += "00000000000000".substring(0, 10 - (costpointQcInspectId.length() + risnString.length())) + risnString;
+                    } else {
+                        costpointQcInspectId += riRecord.getRisn();
+                    }
                 }
                 gHostTrans.setCostpointQcInspectId(costpointQcInspectId);
                 gHostTrans.setLocationAccept(riRecord.getLocationAccept());
@@ -7494,6 +7494,21 @@ public class ReceivingInspectionService {
                 List<SrReceiver> srReceiverList = srReceiverDAO.getSrReceiverListOrderByLotQty(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
 
                 //Insert each disposition into seperate row of G_HOST_TRANS
+                if (riRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
+                    while (riRecordQtyMrb.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
+                        BigDecimal lotQty = srReceiverList.get(0).getLotQty();
+                        String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
+                        BigDecimal qtyToInsert = riRecordQtyMrb.min(lotQty);
+                        saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
+                        riRecordQtyMrb = riRecordQtyMrb.subtract(qtyToInsert);
+                        lotQty = lotQty.subtract(qtyToInsert);
+                        if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
+                            srReceiverList.remove(0);
+                        } else {
+                            srReceiverList.get(0).setLotQty(lotQty);
+                        }
+                    }
+                }
                 if ((riRecordQtyAccepted.compareTo(BigDecimal.ZERO) != 0)) {
                     while (riRecordQtyAccepted.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
                         BigDecimal lotQty = srReceiverList.get(0).getLotQty();
@@ -7516,21 +7531,6 @@ public class ReceivingInspectionService {
                         BigDecimal qtyToInsert = riRecordQtyRejected.min(lotQty);
                         saveGHostTables(BigDecimal.ZERO, qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
                         riRecordQtyRejected = riRecordQtyRejected.subtract(qtyToInsert);
-                        lotQty = lotQty.subtract(qtyToInsert);
-                        if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
-                            srReceiverList.remove(0);
-                        } else {
-                            srReceiverList.get(0).setLotQty(lotQty);
-                        }
-                    }
-                }
-                if (riRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
-                    while (riRecordQtyMrb.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
-                        BigDecimal lotQty = srReceiverList.get(0).getLotQty();
-                        String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
-                        BigDecimal qtyToInsert = riRecordQtyMrb.min(lotQty);
-                        saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
-                        riRecordQtyMrb = riRecordQtyMrb.subtract(qtyToInsert);
                         lotQty = lotQty.subtract(qtyToInsert);
                         if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
                             srReceiverList.remove(0);
@@ -7596,15 +7596,19 @@ public class ReceivingInspectionService {
                 Map<String, BigDecimal> dispositionToQtyMap = hostOrderNumberToQtyMap.get(hostOrderNumber);
                 for(String disposition : dispositionToQtyMap.keySet()) {
                     BigDecimal qty = dispositionToQtyMap.get(disposition);
+                    //Insert MRB qty first so if there is any negative qty, then we meed to insert qty decrement before inserting qty to increment
+                    if ("N".equals(disposition)) {
+                        saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qty, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
+                    }
+                }
+                for(String disposition : dispositionToQtyMap.keySet()) {
+                    BigDecimal qty = dispositionToQtyMap.get(disposition);
                     switch (disposition) {
                         case "A":
                             saveGHostTables(qty, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
                             break;
                         case "R":
                             saveGHostTables(BigDecimal.ZERO, qty, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
-                            break;
-                        case "N":
-                            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qty, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
                             break;
                         case "S":
                             saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qty, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
@@ -7725,10 +7729,10 @@ public class ReceivingInspectionService {
                 //gHostTransDisp.setInspId(riRecord.getRisn());
                 //gHostTransDisp.setShelfLifeExpire(riTransact.getShelfLifeExpire());
                 if(isDeltekInterface) {
-                if(!"T".equals(bu.getUseCauseCodePaymentDisp())) {
-                        gHostTransDisp.setPaymentDisp(bu.getCostpointDisposition());
+                    if(!"T".equals(bu.getUseCauseCodePaymentDisp())) {
+                            gHostTransDisp.setPaymentDisp(bu.getCostpointDisposition());
                     } else {
-                        gHostTransDisp.setPaymentDisp(getRiTransactPaymentDisp(riTransact, riRecord.getBusinessUnit()));
+                            gHostTransDisp.setPaymentDisp(getRiTransactPaymentDisp(riTransact, riRecord.getBusinessUnit()));
                     }
                 }
                 gHostTransDisp.setBusinessUnit(riRecord.getBusinessUnit());
@@ -9442,11 +9446,11 @@ public class ReceivingInspectionService {
                 riMaster.setRStatus("A");
                 riMaster.setPartNumber(riRecord.getPartNumber());
                 riMaster.setBusinessUnit(buForRiMaster);
-                riMaster.setPartRevision(!isNull(riRecord.getPartRevision()) ? riRecord.getPartRevision() : "N/A");
+                riMaster.setPartRevision(!isNull(riRecord.getPartRevision()) ? riRecord.getPartRevision() : riSetup.getSubstPartRev());
                 riMaster.setPartFamily(!isNull(riRecord.getPartFamily()) ? riRecord.getPartFamily() : "N/A");
                 riMaster.setManufacturer(!isNull(riRecord.getManufacturer()) ? riRecord.getManufacturer() : "N/A");
                 riMaster.setSupplier(!isNull(riRecord.getSupplier()) ? riRecord.getSupplier() : "N/A");
-                riMaster.setSiteCode(!isNull(riRecord.getSiteCode()) ? riRecord.getSiteCode() : "N/A");
+                riMaster.setSiteCode(!isNull(riRecord.getSiteCode()) ? riRecord.getSiteCode() : userInfo.getDefaultSiteCode());
                 riMaster.setUseAsSkipLot("T");  //Record Used In Skip Lot Checking
                 riMaster.setUseAsFirstRcpt("F");
                 riMaster.setSkipFrequency(template.getSkipFrequency());
@@ -10211,18 +10215,19 @@ public class ReceivingInspectionService {
             } else  if (res.getCritSn() != null && res.getCritSn() > 0) {
                 // regular criteria
                 RiCriteria crit = receivingDAO.getRiCriteria(res.getCritSn(), res.getCritRev(), res.getOriginatingBusinessUnit());
-                dto.setProcessName(crit.getCritDesc());
-                dto3.setCharNo(crit.getCritCode());
-                dto3.setRefLocation(crit.getReferenceLocation());
-                dto3.setDesignator(crit.getClassification());
-                dto3.setRequirement(crit.getCritDesc());
-                dto3.setResults(res.getFaiResultTrace());
-                String toolNum = toolList.stream()
-                        .filter( item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
-                        .map(obj -> obj.getToolNum() )
-                        .findFirst().orElse("");
-                dto3.setTooling(toolNum);
-
+                if (crit != null) {
+                    dto.setProcessName(crit.getCritDesc());
+                    dto3.setCharNo(crit.getCritCode());
+                    dto3.setRefLocation(crit.getReferenceLocation());
+                    dto3.setDesignator(crit.getClassification());
+                    dto3.setRequirement(crit.getCritDesc());
+                    dto3.setResults(res.getFaiResultTrace());
+                    String toolNum = toolList.stream()
+                            .filter(item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
+                            .map(obj -> obj.getToolNum())
+                            .findFirst().orElse("");
+                    dto3.setTooling(toolNum);
+                }
 //                if ("F".equals(crit.getAccountability()) && functionalTest == null) {
 //                    List<RiNumResult> numList = receivingDAO.getRiNumResultByCrit ( risn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
 //                    int idx = 0;
@@ -10246,17 +10251,19 @@ public class ReceivingInspectionService {
             } else {
                 // common criteria
                 RiCommCrit crit = receivingDAO.getRiCommCriteriaRecord(res.getCritCode(), res.getOriginatingBusinessUnit());
-                dto.setProcessName(crit.getCritDesc());
-                dto3.setCharNo(crit.getCritCode());
-                dto3.setRefLocation(crit.getReferenceLocation());
-                dto3.setDesignator(crit.getClassification());
-                dto3.setRequirement(crit.getCritDesc());
-                dto3.setResults(res.getFaiResultTrace());
-                String toolNum = toolList.stream()
-                        .filter( item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
-                        .map(obj -> obj.getToolNum() )
-                        .findFirst().orElse("");
-                dto3.setTooling(toolNum);
+                if (crit != null) {
+                    dto.setProcessName(crit.getCritDesc());
+                    dto3.setCharNo(crit.getCritCode());
+                    dto3.setRefLocation(crit.getReferenceLocation());
+                    dto3.setDesignator(crit.getClassification());
+                    dto3.setRequirement(crit.getCritDesc());
+                    dto3.setResults(res.getFaiResultTrace());
+                    String toolNum = toolList.stream()
+                            .filter(item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
+                            .map(obj -> obj.getToolNum())
+                            .findFirst().orElse("");
+                    dto3.setTooling(toolNum);
+                }
 
 //                if ("F".equals(crit.getAccountability()) && functionalTest == null) {
 //                    List<RiNumResult> numList = receivingDAO.getRiNumResultByCrit ( risn, res.getBusinessUnit(), res.getCritCode(), 0, 0 );

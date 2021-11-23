@@ -1,4 +1,4 @@
-// LINT_TAG D8898B2539D3F364E1BC729D911EF2EFF0DE7ACD6A43AE2060A585904E117A51
+// LINT_TAG B318AFCC8D06E63DFF73AABC617C363E2E87078A52BA40E272B5867AC77B272F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 //import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
@@ -59,16 +60,15 @@ public class DmTaskCodeService {
 
     public SaveOrUpdateDmTaskCodeResponseDTO updateDmTaskCode(SaveOrUpdateDmTaskCodeRequestDTO request) throws Exception {
         SaveOrUpdateDmTaskCodeResponseDTO response = new SaveOrUpdateDmTaskCodeResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        //List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GTaskCode gTaskCode = dmTaskCodeDAO.getDMTaskCode(businessUnitList, request.getGTaskCode().getTaskCode(), request.getGTaskCode().getRStatus());
-        
-        if(gTaskCode != null && request.isIsNew()) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(businessUnitList, request.getGTaskCode().getTaskCode(), null, null, null, null,null, null, null, null, null);
+
+        if(!dmTaskCodeList.isEmpty() && request.isIsNew()) {
            response.setMessage("DUPLICATE_TASK_CODE");
-        } else if(gTaskCode == null && !request.isIsNew()) {
+        } else if(dmTaskCodeList.isEmpty() && !request.isIsNew()) {
             response.setMessage("RECORD_NOT_FOUND");
         } else {
-            gTaskCode = request.getGTaskCode();
+            GTaskCode gTaskCode = request.getGTaskCode();
             
             if(request.isTaskPlanUpdated()){
                 gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", request.getBusinessUnit(), request.getTaskPlanText(), request.getGTaskCode().getTaskPlanMtsn()));
@@ -77,7 +77,7 @@ public class DmTaskCodeService {
             gTaskCode.setDateModified(dateUtils.getCurrentUTCDate());
             gTaskCode.setWhoModified(userInfo.getLoginId());
             dmTaskCodeDAO.saveOrUpdate(gTaskCode);
-            response.setGTaskCode(dmTaskCodeDAO.getDMTaskCode(businessUnitList, gTaskCode.getTaskCode(), gTaskCode.getRStatus()));
+            response.setGTaskCode(dmTaskCodeDAO.getDMTaskCode(Arrays.asList(request.getBusinessUnit()), gTaskCode.getTaskCode(), gTaskCode.getRStatus()));
         }
         
         return response;
@@ -87,8 +87,12 @@ public class DmTaskCodeService {
     public DmTaskCodeResponseDTO getDmTaskCode(GTaskCodeRequestDTO req) {
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
         List<GTaskCode> finalTaskCodeList = new ArrayList<GTaskCode>();
-        
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> buList;
+        if(req.getQueryLbu()) {
+            buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         String rstat = req.getRStatus();
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";

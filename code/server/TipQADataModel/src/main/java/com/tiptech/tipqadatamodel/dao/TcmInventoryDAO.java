@@ -1,4 +1,4 @@
-// LINT_TAG 51C653E1D161B411C33EB07B32B5B1AA44D54EDF14B269337487A47DAD7ACA8F
+// LINT_TAG 1E722D7E065FE7F88C4E0849EC267BC02084390A900BA81220AA4AD973D18D4A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1736,7 +1736,7 @@ public class TcmInventoryDAO extends BaseDAO{
     }
 
     @Transactional
-    public List<TCMInventoryRecordDTO> getAllActiveTcmInventory(String sqlCondition, List<String> businessUnitList, List<Long> historyList) {
+    public List<TCMInventoryRecordDTO> getAllActiveTcmInventory(String sqlCondition, List<String> businessUnitList, List<Long> historyList, QueryOptionsDTO qOptions) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT DISTINCT TCM_INVENTORY.TCM_INVENTORY_PK, \n");
         sql.append("        TCM_INVENTORY.PART_NUMBER, \n");
@@ -1754,6 +1754,7 @@ public class TcmInventoryDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
+        qOptions.setQueryParameter(query, sql.toString());
         if (historyList.size() > 0) {
             query.setParameterList("historyList", historyList);
         }
@@ -1782,7 +1783,7 @@ public class TcmInventoryDAO extends BaseDAO{
     }
 
     @Transactional
-    public List<ViewTransactionDTO> getAllActiveViewTransaction(String sqlCondition, List<String> businessUnitList, List<Long> historyList) {
+    public List<ViewTransactionDTO> getAllActiveViewTransaction(String sqlCondition, List<String> businessUnitList, List<Long> historyList, QueryOptionsDTO qOptions) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT DISTINCT TCM_TRANSACTION.TCM_TRANSACTION_PK, \n");
         sql.append("        TCM_INVENTORY.PART_NUMBER, \n");
@@ -1807,6 +1808,7 @@ public class TcmInventoryDAO extends BaseDAO{
         if (historyList.size() > 0) {
             query.setParameterList("historyList", historyList);
         }
+        qOptions.setQueryParameter(query, sql.toString());
 
         List<Object[]> queryResponse = query.list();
         List<ViewTransactionDTO> results = new ArrayList();
@@ -1832,7 +1834,7 @@ public class TcmInventoryDAO extends BaseDAO{
     }
 
     @Transactional
-    public List<ViewAllocationDTO> getAllActiveViewAllocation(String sqlCondition, List<String> businessUnitList, List<Long> historyList) {
+    public List<ViewAllocationDTO> getAllActiveViewAllocation(String sqlCondition, List<String> businessUnitList, List<Long> historyList, QueryOptionsDTO qOptions) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT DISTINCT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, \n");
         sql.append("        TCM_INVENTORY.PART_NUMBER, \n");
@@ -1865,6 +1867,7 @@ public class TcmInventoryDAO extends BaseDAO{
         if (historyList.size() > 0) {
             query.setParameterList("historyList", historyList);
         }
+        qOptions.setQueryParameter(query, sql.toString());
         
         List<Object[]> queryResponse = query.list();
         List<ViewAllocationDTO> results = new ArrayList();

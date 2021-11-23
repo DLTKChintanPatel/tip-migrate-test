@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncToCaRelReport" pageWidth="595" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="986df25b-e37a-409b-8b7a-156832c78897">
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncToCaRelReport" pageWidth="595" pageHeight="792" whenNoDataType="NoPages" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="986df25b-e37a-409b-8b7a-156832c78897">
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
@@ -21,7 +22,7 @@
 			<staticText>
 				<reportElement x="46" y="10" width="462" height="20" uuid="2044a03f-c809-4f1f-8691-20cd0b878b45"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="12" isBold="true"/>
+					<font size="14" isBold="true"/>
 				</textElement>
 				<text><![CDATA[NC to CA Relation]]></text>
 			</staticText>
@@ -39,7 +40,7 @@
 					<printWhenExpression><![CDATA[new Boolean($F{showQuery} == true)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Query]]></text>
 			</staticText>
@@ -47,6 +48,9 @@
 				<reportElement positionType="Float" x="0" y="97" width="554" height="122" uuid="23f834b4-8485-4417-b328-b2d9bc2dc21a">
 					<printWhenExpression><![CDATA[new Boolean($F{showQuery} == true)]]></printWhenExpression>
 				</reportElement>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{query}]]></textFieldExpression>
 			</textField>
 			<subreport>
@@ -59,7 +63,10 @@
 	<pageFooter>
 		<band height="51" splitType="Stretch">
 			<textField pattern="h.mm.ss a">
-				<reportElement x="92" y="17" width="100" height="20" uuid="b30e31c9-02bb-4a3f-8d5f-417ecf859fec"/>
+				<reportElement x="127" y="17" width="116" height="20" uuid="b30e31c9-02bb-4a3f-8d5f-417ecf859fec"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<line>
@@ -69,16 +76,24 @@
 				</graphicElement>
 			</line>
 			<textField>
-				<reportElement x="436" y="17" width="80" height="20" uuid="691cb848-dc85-487e-9c0b-96d6a1f17d49"/>
-				<textElement textAlignment="Right"/>
+				<reportElement x="429" y="17" width="80" height="20" uuid="691cb848-dc85-487e-9c0b-96d6a1f17d49"/>
+				<textElement textAlignment="Right">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="516" y="17" width="40" height="20" uuid="17dc9298-4411-4e5e-baa4-d71d8279527b"/>
+				<reportElement x="511" y="17" width="44" height="20" uuid="17dc9298-4411-4e5e-baa4-d71d8279527b"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy">
-				<reportElement x="12" y="17" width="100" height="20" uuid="48dad640-19c1-439d-bbfa-846dd99c9f6b"/>
+				<reportElement x="12" y="17" width="118" height="20" uuid="48dad640-19c1-439d-bbfa-846dd99c9f6b"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 		</band>
