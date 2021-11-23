@@ -146,10 +146,17 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE  INDEX "STG_ROUTE_CODE001" ON "STG_ROUTE_CODE" ("BUSINESS_UNIT", "TRANS_TYPE", "R_STATUS");
+        </create>
+        <drop></drop>
+    </database-object>
 
 
 
-  <database-object>
+
+    <database-object>
     <create>
       CREATE SEQUENCE  "STG_ROUTE_CODE_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
     </create>
