@@ -1,4 +1,4 @@
-// LINT_TAG C3CD4FF67EEDF7F84850FEF28BEBF5AAF578B78BE7893464F593670BE7CE4156
+// LINT_TAG 66B232EAA94549185C07501FE76545A7172D7E1BE736B38A277D57425DC08806
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,15 @@ public class FindCustomElementsRequestDTO {
     private String machineCapable;
     @JsonProperty("RStatus")
     private String RStatus;
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public boolean isIsFromDataSegmentQuery() {
         return isFromDataSegmentQuery;

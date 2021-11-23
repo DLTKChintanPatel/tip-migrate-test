@@ -1,4 +1,4 @@
-// LINT_TAG EED5BA2C616F96F23E3CB2BFC6D4CF4F718F6D01CB1C8555DC37DF10E7706DC3
+// LINT_TAG 87331401348F2151F98E5B6B437D30CA9C716D13E44BD035F28E093145CD6DE9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3342,7 +3342,12 @@ public class CorrectiveActionService extends BaseDAO {
 
     public RiskAssessmentLevelListResponseDTO getRiskAssessmentLevels(RiskAssessmentLevelListRequestDTO request) {
         RiskAssessmentLevelListResponseDTO response = new RiskAssessmentLevelListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<GRiskAssessmentLevel> riskAssessmentLevelList = gRiskAssessmentLevelDAO.getRiskAssessmentLevelsByQuery(request, businessUnitList);
         response.setRiskAssessmentLevelList(riskAssessmentLevelList);
         return response;

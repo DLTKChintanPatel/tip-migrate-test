@@ -1,4 +1,4 @@
-// LINT_TAG 9CBDD88E3D7CE369651FF611702B7B2FA5C7A65F32317B91D89F83F38CCF732C
+// LINT_TAG 26690D5F42043D6C93C31952412ECC269C02FB9537445402A485268FEED753A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,6 +56,15 @@ public class OperationCodeQueryRequestDTO {
     private String allowGrpOpCompletion;
     //filter based on sfe params
     private List<String> launchExternalTypeList;
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public long getGOperationPk() {
         return GOperationPk;
