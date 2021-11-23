@@ -5,13 +5,13 @@
        date: 11/23/2021
    versions: 10.0.0.16
       issue: TWJ-5802
-       desc: Add Index to table STG_SN_CONFIG
+       desc: Add Index to table STG_ROUTE_CODE
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm231121cq'
+select @filename = 'm231121ba'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -28,10 +28,10 @@ Begin
 
 
 	
-  SET @ex = dbo.indexExists('STG_SN_CONFIG', 'STG_SN_CONFIG001');
+  SET @ex = dbo.indexExists('STG_ROUTE_CODE', 'STG_ROUTE_CODE001');
   IF @ex < 1
   BEGIN
-        CREATE  INDEX STG_SN_CONFIG001 ON STG_SN_CONFIG (BUSINESS_UNIT, TRANS_TYPE, R_STATUS)
+     CREATE  INDEX STG_ROUTE_CODE001 ON STG_ROUTE_CODE (BUSINESS_UNIT, TRANS_TYPE, R_STATUS);
   END;
     
 	-- ----------------------------------------------------------------------
