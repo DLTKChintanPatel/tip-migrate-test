@@ -11367,3 +11367,6 @@ MFG_PLAN_REVISION=Mfg. Plan Revision
 CURRENT_TASK_PLAN_ROW_IS_NOT_ALLOWED_ASSIGNEE_IS_NOT_PROPER = The current Task Plan row is not assigned to you so Completion Editing is not allowed
 SAVE_CLOSE = Save/Close
 PLEASE_ENTER_COMPLETE_BY = Please enter a Completed By value before continuing
+PART_NUMBER_IS_NOT_TRACEABLE_BY_SERIAL_NUMBER = Part Number (%1%) is not traceable by Serial Number
+PART_NUMBER_DOES_NOT_EXIST = Part Number (%1%) does not exist
+WORK_ORDER_DOES_NOT_EXIST = Work Order (%1%) does not exist
