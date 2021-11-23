@@ -5,7 +5,7 @@
        date: 11/23/2021
    versions: 10.0.0.16
       issue: TWJ-5802
-       desc: Add Index to table GT_CUST_TRANS
+       desc: Add Index to table GT_MASTER_USAGE
 */
 
 
@@ -15,7 +15,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o211123b';
+  filename := 'o211123ac';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -30,7 +30,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
     BEGIN
-      execute immediate 'CREATE INDEX GT_CUST_TRANS003 ON GT_CUST_TRANS (BUSINESS_UNIT, TOOL_NUM, TOOL_NUM_STATUS)';
+      execute immediate 'CREATE INDEX GT_MASTER_USAGE003 ON GT_MASTER_USAGE (BUSINESS_UNIT, TOOL_NUM, OPERATION, STEP_ORDER, STEP_ORDER_SUB)';
     EXCEPTION
       WHEN object_exists THEN
       NULL;

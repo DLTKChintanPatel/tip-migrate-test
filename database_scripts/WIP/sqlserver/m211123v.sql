@@ -5,13 +5,13 @@
        date: 11/23/2021
    versions: 10.0.0.16
       issue: TWJ-5802
-       desc: Add Index to table GT_MASTER
+       desc: Add Index to table GT_CRIT_REQ_TOOLS
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm211123g'
+select @filename = 'm211123w'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -28,10 +28,10 @@ Begin
 
 
 	
-  SET @ex = dbo.indexExists('GT_MASTER', 'GT_MASTER006');
+  SET @ex = dbo.indexExists('GT_CRIT_REQ_TOOLS', 'GT_CRIT_REQ_TOOLS001');
   IF @ex < 1
   BEGIN
-	CREATE INDEX GT_MASTER006 ON GT_MASTER (BUSINESS_UNIT, R_STATUS, GT_STATUS_CODE);
+	CREATE INDEX GT_CRIT_REQ_TOOLS001 ON GT_CRIT_REQ_TOOLS (BUSINESS_UNIT, CRIT_SN, CRIT_CODE, CRIT_REV);
   END;
     
 	-- ----------------------------------------------------------------------

@@ -5,7 +5,7 @@
        date: 11/23/2021
    versions: 10.0.0.16
       issue: TWJ-5802
-       desc: Add Index to table GT_FED_SUPPLY_CODE_EXT
+       desc: Add Index to table GT_MASTER
 */
 
 
@@ -15,7 +15,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o211123d';
+  filename := 'o211123ab';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -30,7 +30,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
     BEGIN
-      execute immediate 'CREATE INDEX GT_FED_SUPPLY_CODE_EXT001 ON GT_FED_SUPPLY_CODE_EXT (BUSINESS_UNIT, FED_SUPPLY_CODE)';
+      execute immediate 'CREATE INDEX GT_MASTER006 ON GT_MASTER (BUSINESS_UNIT, R_STATUS, GT_STATUS_CODE)';
     EXCEPTION
       WHEN object_exists THEN
       NULL;

@@ -5,13 +5,13 @@
        date: 11/23/2021
    versions: 10.0.0.16
       issue: TWJ-5802
-       desc: Add Index to table GT_INTERVAL_RESULT
+       desc: Add Index to table GT_MASTER
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm211123f'
+select @filename = 'm211123ab'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -28,10 +28,10 @@ Begin
 
 
 	
-  SET @ex = dbo.indexExists('GT_INTERVAL_RESULT', 'GT_INTERVAL_RESULT002');
+  SET @ex = dbo.indexExists('GT_MASTER', 'GT_MASTER006');
   IF @ex < 1
   BEGIN
-	CREATE INDEX GT_INTERVAL_RESULT002 ON GT_INTERVAL_RESULT (BUSINESS_UNIT, TOOL_NUM, R_STATUS, INTERVAL_TYPE);
+	CREATE INDEX GT_MASTER006 ON GT_MASTER (BUSINESS_UNIT, R_STATUS, GT_STATUS_CODE);
   END;
     
 	-- ----------------------------------------------------------------------

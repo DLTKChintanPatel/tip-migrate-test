@@ -5,7 +5,7 @@
        date: 11/23/2021
    versions: 10.0.0.16
       issue: TWJ-5802
-       desc: Add Index to table GT_CRIT_REQ_TOOLS
+       desc: Add Index to table GT_CUSTOM_DATA
 */
 
 
@@ -15,7 +15,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o211123a';
+  filename := 'o211123x';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -30,7 +30,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
     BEGIN
-      execute immediate 'CREATE INDEX GT_CRIT_REQ_TOOLS001 ON GT_CRIT_REQ_TOOLS (BUSINESS_UNIT, CRIT_SN, CRIT_CODE, CRIT_REV)';
+      execute immediate 'CREATE INDEX GT_CUSTOM_DATA001 ON GT_CUSTOM_DATA (BUSINESS_UNIT, TOOL_NUM, ELEMENT_ID, SCREEN_NAME, REVISION)';
     EXCEPTION
       WHEN object_exists THEN
       NULL;

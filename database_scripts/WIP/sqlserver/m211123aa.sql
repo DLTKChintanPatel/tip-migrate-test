@@ -5,13 +5,13 @@
        date: 11/23/2021
    versions: 10.0.0.16
       issue: TWJ-5802
-       desc: Add Index to table GT_CRIT_REQ_TOOLS
+       desc: Add Index to table GT_INTERVAL_RESULT
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm211123a'
+select @filename = 'm211123aa'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -28,10 +28,10 @@ Begin
 
 
 	
-  SET @ex = dbo.indexExists('GT_CRIT_REQ_TOOLS', 'GT_CRIT_REQ_TOOLS001');
+  SET @ex = dbo.indexExists('GT_INTERVAL_RESULT', 'GT_INTERVAL_RESULT002');
   IF @ex < 1
   BEGIN
-	CREATE INDEX GT_CRIT_REQ_TOOLS001 ON GT_CRIT_REQ_TOOLS (BUSINESS_UNIT, CRIT_SN, CRIT_CODE, CRIT_REV);
+	CREATE INDEX GT_INTERVAL_RESULT002 ON GT_INTERVAL_RESULT (BUSINESS_UNIT, TOOL_NUM, R_STATUS, INTERVAL_TYPE);
   END;
     
 	-- ----------------------------------------------------------------------

@@ -5,7 +5,7 @@
        date: 11/23/2021
    versions: 10.0.0.16
       issue: TWJ-5802
-       desc: Add Index to table GT_INTERVAL_RESULT
+       desc: Add Index to table GT_INTERVAL
 */
 
 
@@ -15,7 +15,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o211123f';
+  filename := 'o211123z';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -30,7 +30,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
     BEGIN
-      execute immediate 'CREATE INDEX GT_INTERVAL_RESULT002 ON GT_INTERVAL_RESULT (BUSINESS_UNIT, TOOL_NUM, R_STATUS, INTERVAL_TYPE)';
+      execute immediate 'CREATE INDEX GT_INTERVAL001 ON GT_INTERVAL (BUSINESS_UNIT, INTERVAL_TYPE, R_STATUS)';
     EXCEPTION
       WHEN object_exists THEN
       NULL;
