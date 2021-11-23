@@ -9,7 +9,7 @@
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm21112mbo'
+select @filename = 'm21112bo'
 DECLARE @res int
 DECLARE @ex int
 
