@@ -31,7 +31,7 @@ Begin
   SET @ex = dbo.indexExists('GT_MASTER', 'GT_MASTER006');
   IF @ex < 1
   BEGIN
-	CREATE INDEX GT_MASTER006 ON GT_MASTER (BUSINESS_UNIT, R_STATUS, GT_STATUS_CODE);
+	CREATE INDEX GT_MASTER006 ON GT_MASTER (BUSINESS_UNIT, GT_STATUS_CODE, R_STATUS);
   END;
     
 	-- ----------------------------------------------------------------------

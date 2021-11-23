@@ -30,7 +30,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
     BEGIN
-      execute immediate 'CREATE INDEX GT_MASTER006 ON GT_MASTER (BUSINESS_UNIT, R_STATUS, GT_STATUS_CODE)';
+      execute immediate 'CREATE INDEX GT_MASTER006 ON GT_MASTER (BUSINESS_UNIT, GT_STATUS_CODE, R_STATUS)';
     EXCEPTION
       WHEN object_exists THEN
       NULL;
