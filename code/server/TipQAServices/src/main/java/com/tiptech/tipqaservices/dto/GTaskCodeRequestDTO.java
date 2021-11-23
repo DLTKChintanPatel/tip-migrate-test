@@ -1,4 +1,4 @@
-// LINT_TAG 745026E44F1A16EDF4E582F18F11F0B09984B101EE340500CA6CACFA4B09B4D6
+// LINT_TAG 1166303660DB80FC9CB331916382534AB706012FC000999152CB6D644417FF54
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,15 @@ public class GTaskCodeRequestDTO extends RequestDTO {
      private String riskAssesmentRequired;
      private String alwScheduleStatImpactApq;
      private String appliesToCM;
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public String getAppliesToAPQ() {
         return appliesToAPQ;

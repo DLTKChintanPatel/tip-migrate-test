@@ -1,4 +1,4 @@
-// LINT_TAG C512DAF60C3B01D78D5CA4C40A02AA5E39EB55E9E13347B41CE0A4FF4BF3BD7F
+// LINT_TAG 40FC214049CAE35ADC4DE8E803256A0D3BBF68A9D4061867D5B383FC8F671575
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.FmeAppr;
@@ -16,6 +16,7 @@ public class FmeProcessStatusRequestDTO extends BaseRequestDTO {
     private long reassignCommentAttachmentGrp;
     private String approvalOrLoginId;
     private List<FmeAppr> fmeApprList; // not used in client side
+    private boolean userAcceptedAllWarnings;
 
     public long getFmesn() {
         return fmesn;
@@ -87,6 +88,14 @@ public class FmeProcessStatusRequestDTO extends BaseRequestDTO {
 
     public void setFmeApprList(List<FmeAppr> fmeApprList) {
         this.fmeApprList = fmeApprList;
+    }
+
+    public boolean isUserAcceptedAllWarnings() {
+        return userAcceptedAllWarnings;
+    }
+
+    public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
+        this.userAcceptedAllWarnings = userAcceptedAllWarnings;
     }
 
     @Override

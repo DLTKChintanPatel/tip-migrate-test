@@ -1,9 +1,11 @@
-// LINT_TAG C70467F472E76C9F9F6F26FD0024769FD2650A64B6D13CFC3089F1A9DED554BB
+// LINT_TAG 8E3D9CCDC9E75C2E64027D1EF1C7365CFDBED37BDF89A0A3824B4F43B5653918
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
 import com.tiptech.dbupdaterapplication.entities.CommandLineParameter;
 import com.tiptech.dbupdaterapplication.entities.NotificationMessages;
+
+import com.tiptech.updateamtypeuiconfig.ConvertAmTypeUiconfigResult;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
@@ -25,7 +27,10 @@ import java.util.Arrays;
 import java.util.Properties;
 import java.util.TimeZone;
 
+
+
 import static java.util.Objects.isNull;
+
 
 public class DatabaseConnection {
 
@@ -145,6 +150,9 @@ public class DatabaseConnection {
 
         for(File file : listOfFiles) {
             if (file.isFile()) {
+                if ((file.getName().contains("211119a") && "Update".equals(directoryName))) {
+                    executeAMTypeUIConfigRecords(file, directoryName, connectionSettings);
+                }
                 runSQLFile(connectionSettings, serverName, file);
                 counter ++;
                 swingWorker.publish(counter);
@@ -161,11 +169,23 @@ public class DatabaseConnection {
         MainMenu.completeProgressBar();
     }
 
+    public static void executeAMTypeUIConfigRecords(File file, String directoryName, ConnectionSettings connectionSettings) throws Exception {
+        String fileName = file.getName();
+            try {
+                new ConvertAmTypeUiconfigResult().convertAmTypeResult(connectionSettings, fileName.substring(0, fileName.length() - 4));
+            } catch (Exception e) {
+                Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
+                e.printStackTrace();
+                throw e;
+            }
+        }
+
+
     public static void executeConvertRiResult(ConnectionSettings connectionSetting) throws Exception {
         (new ConvertRiResult()).convertRiResult(connectionSetting);
     }
 
-    public static String getMSSQLConnectionUrlForConvertRiResult(ConnectionSettings connectionSettings) {
+    public static String getMSSQLConnectionUrlForExternalUpdates(ConnectionSettings connectionSettings) {
         String connectionUrl = connectionSettings.getConnectionUrl().replace("jdbc:sqlserver://","");
         String port = null;
         String instanceName = null;

@@ -1,4 +1,4 @@
-// LINT_TAG A0B4B8AE58B5D24D9BC4C9423E552CA1219C36CC6CE885175593E5FF97DD23F7
+// LINT_TAG F9FA35BD07664DE5447DF42ED9017A642E1E095E24762A610F44B99A5B6D2451
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,7 +59,12 @@ public class FracasIdentifierService {
             rstatus = "A";
         }
         FracasIdentifierListResponseDTO response = new FracasIdentifierListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<GFracasIdentifier> fracasList = fracasIdentifierDAO.getFracasIdentifierList(businessUnits, rstatus, req.getFracasIdentifier(), req.getDescription());
         response.setgFracasIdentifierList(fracasList);
         return response;

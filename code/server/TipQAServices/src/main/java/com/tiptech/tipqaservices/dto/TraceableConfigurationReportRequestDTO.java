@@ -1,4 +1,4 @@
-// LINT_TAG 1991C2F35BB039574F9C46EF34947A0DCD3F2213CE1529CBAE1BA991F68D2778
+// LINT_TAG 605D16F3DBEB2D938C68AF618C9CE098BB8257322B1DE7EFF1DE7F3019903E9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ public class TraceableConfigurationReportRequestDTO extends BaseRequestDTO{
     private boolean includeTimeCharges;
     private List<Long> lowerLevelCustomElementIds;
     private List<Long> upperLevelCustomElementIds;
+    private boolean includeWoTravelerReport;
 
     public boolean isGenerateCH() {
         return generateCH;
@@ -130,5 +131,13 @@ public class TraceableConfigurationReportRequestDTO extends BaseRequestDTO{
 
     public void setUpperLevelCustomElementIds(List<Long> upperLevelCustomElementIds) {
         this.upperLevelCustomElementIds = upperLevelCustomElementIds;
+    }
+
+    public boolean isIncludeWoTravelerReport() {
+        return includeWoTravelerReport;
+    }
+
+    public void setIncludeWoTravelerReport(boolean includeWoTravelerReport) {
+        this.includeWoTravelerReport = includeWoTravelerReport;
     }
 }

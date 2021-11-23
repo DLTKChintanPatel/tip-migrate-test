@@ -1,4 +1,4 @@
-// LINT_TAG 34C3D41F4743A5C46610D427EF0C8067608A30989B6425EAA3016C0588FE94D9
+// LINT_TAG BE41277D3EDE56AD68742E313C04A38C2009064F63910608813DEFE861A6C190
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -849,6 +849,7 @@ public class SnEventDAO extends BaseDAO{
             sql.append("ON R.EVENT_TYPE = E.EVENT_TYPE \n");
             sql.append("AND R.BUSINESS_UNIT = E.BUSINESS_UNIT \n");
             sql.append("AND R.R_STATUS = 'A' \n");
+            sql.append("AND R.APPLIES_TO_EVENT = 'T' \n");
             sql.append("AND R.REVISION = \n");
             sql.append("(SELECT MAX(RM.REVISION) FROM SN_EVENT_SEGMENT_REL RM \n");
             sql.append("WHERE RM.EVENT_TYPE = E.EVENT_TYPE \n");
@@ -860,7 +861,7 @@ public class SnEventDAO extends BaseDAO{
             sql.append("INNER JOIN G_UI_ELEMENTS UE \n");
             sql.append("ON R.ELEMENT_ID = UE.ELEMENT_ID AND R.ORIG_BUSINESS_UNIT = UE.BUSINESS_UNIT \n");
             sql.append("AND UE.REVISION = \n");
-            sql.append("(SELECT MAX(G_UI_ELEMENTS_X.REVISION) FROM G_UI_ELEMENTS UF \n");
+            sql.append("(SELECT MAX(UF.REVISION) FROM G_UI_ELEMENTS UF \n");
             sql.append("WHERE UF.ELEMENT_ID = R.ELEMENT_ID \n");
             sql.append("AND UF.BUSINESS_UNIT = R.ORIG_BUSINESS_UNIT) \n");
         }
@@ -1050,6 +1051,7 @@ public class SnEventDAO extends BaseDAO{
             sql.append("ON R.EVENT_TYPE = E.EVENT_TYPE \n");
             sql.append("AND R.BUSINESS_UNIT = E.BUSINESS_UNIT \n");
             sql.append("AND R.R_STATUS = 'A' \n");
+            sql.append("AND R.APPLIES_TO_EVENT = 'T' \n");
             sql.append("AND R.REVISION = \n");
             sql.append("(SELECT MAX(RM.REVISION) FROM SN_EVENT_SEGMENT_REL RM \n");
             sql.append("WHERE RM.EVENT_TYPE = E.EVENT_TYPE \n");
@@ -1493,6 +1495,7 @@ public class SnEventDAO extends BaseDAO{
         sql.append("LEFT JOIN SN_EVENT_SEGMENT_REL \n");
         sql.append("ON SN_EVENT_SEGMENT_REL.EVENT_TYPE = SN_EVENT_HIST.EVENT_TYPE \n");
         sql.append("AND SN_EVENT_SEGMENT_REL.BUSINESS_UNIT = SN_EVENT_HIST.BUSINESS_UNIT \n");
+        sql.append("AND SN_EVENT_SEGMENT_REL.APPLIES_TO_EVENT = 'T' \n");
         sql.append("LEFT JOIN G_UI_ELEMENTS \n");
         sql.append("ON G_UI_ELEMENTS.ELEMENT_ID = SN_EVENT_SEGMENT_REL.ELEMENT_ID \n");
         sql.append("AND G_UI_ELEMENTS.BUSINESS_UNIT = SN_EVENT_SEGMENT_REL.ORIG_BUSINESS_UNIT \n");

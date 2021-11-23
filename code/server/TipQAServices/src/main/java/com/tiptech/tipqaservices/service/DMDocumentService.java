@@ -1,4 +1,4 @@
-// LINT_TAG 229A666F00911026AEF7508067E247E2EF5137240F6492598BE779EFCDB3722C
+// LINT_TAG D103E04BE0947472AF015995BE493A26ACA4D5030E5F3FF2E405879E2D64ADCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,7 @@ import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -2473,16 +2474,18 @@ public class DMDocumentService {
                 updateAttachReqDTO.setModuleType("RI");
                 RiRecord riRecord = receivingDAO.getRiRecord(dmDocument.getBusinessUnit(), dmDocument.getDocLinkSn(),
                         null);
-                updateAttachReqDTO.setAttachmentGrp(riRecord.getAttachmentGrp());
-                AttachmentResponseDTO attachResponse = attachmentsDAO.updateAttachment(updateAttachReqDTO,
-                        updateAttachReqDTO.getAttachmentGrp());
-                if(riRecord.getAttachmentGrp() == 0){
-                    riRecord.setAttachmentGrp(attachResponse.getAttachmentGrp());
-                    riRecord.setRevision(riRecord.getRevision() + 1);        
-                    riRecord.setWhoModified(userInfo.getLoginId());
-                    Date currentDBDate = dateUtils.getCurrentUTCDate();
-                    riRecord.setDateModified(currentDBDate);
-                    receivingDAO.saveRiRecord(riRecord);
+                if(!isDmRecordAlreadyAttached(updateAttachReqDTO, "RI", riRecord.getAttachmentGrp())) {
+                    updateAttachReqDTO.setAttachmentGrp(riRecord.getAttachmentGrp());
+                    AttachmentResponseDTO attachResponse = attachmentsDAO.updateAttachment(updateAttachReqDTO,
+                            updateAttachReqDTO.getAttachmentGrp());
+                    if (riRecord.getAttachmentGrp() == 0) {
+                        riRecord.setAttachmentGrp(attachResponse.getAttachmentGrp());
+                        riRecord.setRevision(riRecord.getRevision() + 1);
+                        riRecord.setWhoModified(userInfo.getLoginId());
+                        Date currentDBDate = dateUtils.getCurrentUTCDate();
+                        riRecord.setDateModified(currentDBDate);
+                        receivingDAO.saveRiRecord(riRecord);
+                    }
                 }
             }        
             if(("PO").equals(dmDocument.getDocLinkFrom())){
@@ -2498,6 +2501,27 @@ public class DMDocumentService {
                 }
             }   
         }
+    }
+
+    private boolean isDmRecordAlreadyAttached(AttachmentUpdateRequestDTO dmAttachUpdateReqDTO, String moduleType, long attachmentGrp) throws SQLException {
+        if(attachmentGrp != 0) {
+            AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO();
+            attachmentRequestDTO.setAttachmentGrp(attachmentGrp);
+            attachmentRequestDTO.setBusinessUnit(dmAttachUpdateReqDTO.getBusinessUnit());
+            attachmentRequestDTO.setModuleType(moduleType);
+            attachmentRequestDTO.setrStatus("A");
+            attachmentRequestDTO.setDefinitionOnly(true);
+            List<AttachmentResponseDTO> responseDTOList = attachmentsDAO.getAttachmentList(attachmentRequestDTO);
+            for(AttachmentResponseDTO responseDTO: responseDTOList) {
+                if (StringHelper.areEqual(dmAttachUpdateReqDTO.getBusinessUnit(), responseDTO.getBusinessUnit())
+                        && responseDTO.getDmsn() != null
+                        && responseDTO.getDmsn().equals(dmAttachUpdateReqDTO.getDmsn())
+                        && StringHelper.areEqual(dmAttachUpdateReqDTO.getDocRev(), responseDTO.getDocRev())) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
      
     public ReassignDmResponseDTO reassignDmDocument(ReassignDmRequestDTO req) throws Exception, Throwable{

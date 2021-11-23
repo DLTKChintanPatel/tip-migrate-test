@@ -1,4 +1,4 @@
-// LINT_TAG 63A1C158ABC2E1B9BFDCCDB85AA719D6D657C5A68ADE53FAFA3B416558EC07A0
+// LINT_TAG B9CD13CE82F1651C1B15454B01770306B0C88F1877A5CE00DDA285222F92BED5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -218,7 +218,12 @@ public class ItemMasterService {
     
     public GetItemMasterQueryResponseDTO getItemMasterQueryResult(GetItemMasterQueryRequestDTO request){
         GetItemMasterQueryResponseDTO response = new GetItemMasterQueryResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int)setup.getMaxRecordCount();
         int maxplus = 0;

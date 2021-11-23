@@ -1,4 +1,4 @@
-// LINT_TAG 451C9817ACB09A29FB80947F8DA273322D9532A907CD5D798CF9885308B9EF7D
+// LINT_TAG B318AFCC8D06E63DFF73AABC617C363E2E87078A52BA40E272B5867AC77B272F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,8 +87,12 @@ public class DmTaskCodeService {
     public DmTaskCodeResponseDTO getDmTaskCode(GTaskCodeRequestDTO req) {
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
         List<GTaskCode> finalTaskCodeList = new ArrayList<GTaskCode>();
-        
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList;
+        if(req.getQueryLbu()) {
+            buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         String rstat = req.getRStatus();
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";
