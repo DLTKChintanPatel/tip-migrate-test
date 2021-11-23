@@ -44,6 +44,12 @@ Begin
             CONSTRAINT CM_APPR_PK PRIMARY KEY (CM_APPR_PK)
           );
 	end;
+
+    SET @ex = dbo.indexExists('CM_APPR', 'CM_APPR001');
+    if @ex < 1
+    BEGIN
+        CREATE UNIQUE INDEX CM_APPR001 ON CM_APPR (CMSN,PRESP,REVISION,BUSINESS_UNIT);
+    END;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
