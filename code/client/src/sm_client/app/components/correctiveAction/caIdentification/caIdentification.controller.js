@@ -1,4 +1,4 @@
-// LINT_TAG 7BB1F604B2C8307D0C56759E5E40DE0220231446727BA7F6981B3F965EDCD837
+// LINT_TAG E8344EA745A75056A3BD04361AFA4508A6246DB3252948E5C6ABD4BA094CAA38
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1298,14 +1298,15 @@ class CaIdentificationController extends CorrectiveActionController {
             },
             {
                 "id":                      "customerDueDate",
-                "elementType":             "date",
+                "elementType":             "tipDate",
                 "displayLabelID":          "CUSTOMER_DUE_DATE",
                 "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
                 "drawRedBorder":           false,
+                "isReadOnly":              true,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "customerDueDate",
+                "max":                     "9999-12-31",
+                "min":                     "1900-01-01",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -4900,7 +4901,7 @@ class CaIdentificationController extends CorrectiveActionController {
                         if ((self.caRecord.caStatus == 'NEW' || ((self.caRecord.caStatus == 'WA' || self.caRecord.caStatus == 'WCL' || self.caRecord.caStatus == 'CLS')
                                 && self.caType && self.caType.editAssocPartsWoReverse == 'T')) && self.domain.userHasEditAccess && self.domain.relatedCaTypeAllowsEdit) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPartNumberFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.identScope));

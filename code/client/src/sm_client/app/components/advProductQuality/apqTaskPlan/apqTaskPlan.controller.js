@@ -1,4 +1,4 @@
-// LINT_TAG ABFAD95C52B118216661F3ADE29FD5DAD447BBC55141FA5F116566F278BD288A
+// LINT_TAG ADB396EB133B50BD1368C575E5D2EBBBD63F8C89EEE8D38188801054E8DDA030
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -31,6 +31,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.apqTypeTaskPlanTempRelList = [];
         this.currentSelectedRecordApqType = null;
         this.allAttachmentBarSettings = [];
+        this.timeout = $timeout;
         this.activate(false);
 
         $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
@@ -74,11 +75,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.gridCanEdit = !this.isScreenReadOnly() && this.apqRecord.apqStatus === "WP";
         this.isScreenViewOnly = !this.gridCanEdit;
         this.isTaskPlanRestrictToClose = false;
-
-        if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
-            this.lockApq(this.apqRecord.apqsn);
-            this.subscribeApqRecord();
-        }
+        this.restrictedDiffLoginApprovalCompletion = lodash.get(this.domain.apqData, 'apqType.restrictTaskCompletion', "F") == "T";
 
         if (this.domain.apqData.apqType.restrictTaskCompletion === 'T' && (this.userData.loginId !== this.apqRecord.apqWhoResp)) {
             this.isTaskPlanRestrictToClose = true;
@@ -184,6 +181,11 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     || (e.column.dataField == 'dateExtended' && !e.data.dateActionDue)) {
                     console.log("cancel edit ", e.data);
                     e.cancel = true;
+                } else if ((e.column.dataField == 'dateCompleted' && !self.isOkToCompleteTask(self.currentSelectedTask))) {
+                    e.cancel = true;
+                } else if ((e.column.dataField == 'dateCompleted' || e.column.dataField == 'completedBy') &&
+                        !self.allowEditDateCompleteAndCompleteBy(self)) {
+                    e.cancel = true;
                 }
             }
         };
@@ -231,8 +233,10 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 $log.info( 'onCellClick', e );
                 if (self.domain.apqData.apqType.editTaskPlanDateComplete == 'T') {
                     e.component.columnOption("dateCompleted", "allowEditing", true);
+                    e.component.columnOption("completedBy", "allowEditing", true);
                 } else {
                     e.component.columnOption("dateCompleted", "allowEditing", false);
+                    e.component.columnOption("completedBy", "allowEditing", false);
                 }
                 if (e.column && (!e.column.type || e.column.type != "selection")) {
                     e.component.selectRowsByIndexes( e.rowIndex );
@@ -252,6 +256,13 @@ class ApqTaskPlanController extends AdvProductQualityController {
             }
             this.indexNeedsToBeSelectedAfterUpdate = -1;
             this.isTaskPlanGridCellUpdating = false;
+            if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+                this.lockApq(this.apqRecord.apqsn);
+                this.subscribeApqRecord();
+            }
+            if (e.key.dateCompleted && self.isNullOrEmptyZeroAsNotNull(e.key.completedBy)) {
+                e.key.completedBy = self.userData.loginId;
+            }
         };
         gridConfig.onRowUpdating = ( e ) =>{
             $log.info( 'onRowUpdating', e );
@@ -260,24 +271,19 @@ class ApqTaskPlanController extends AdvProductQualityController {
             e.cancel = d.promise();
             self.isTaskPlanGridCellUpdating = true;
             if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
-                let params = {
-                    "loginId":      e.newData.assignTo,
-                    "businessUnit": self.userData.businessUnit
-                };
-                self.apqTaskPlanService.validateAssignToData( params ).then( data =>{
-                    if ( data.message ) {
-                        if ( data.message.includes( "INVALID" ) ) {
-                            e.component.cancelEditData();
-                            self.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', this.enums.MESSAGE_DIALOG_BOX.OK);
-                        }
-                        self.isTaskPlanGridCellUpdating = false;
-                        d.reject();
-                    } else {
-                        e.key.assignTo = e.newData.assignTo;
-                        self.isModified = true;
-                        d.resolve();
-                    }
-                } );
+                self.loginInputValidityTest(d, e, "assignTo", self);
+            } else if ( e.key.dateCompleted && e.newData.completedBy != undefined
+                            && !self.isNullOrEmptyZeroAsNotNull(e.oldData.completedBy)
+                                && self.isNullOrEmptyZeroAsNotNull(e.newData.completedBy) ) {
+                e.component.cancelEditData();
+                self.showMessageBox('PLEASE_ENTER_COMPLETE_BY', this.enums.MESSAGE_DIALOG_BOX.OK)
+                    .then((res) => {
+                        self.focusOnACell("completedBy", self);
+                    });
+                self.isTaskPlanGridCellUpdating = false;
+                d.reject();
+            } else if (e.newData.completedBy && (e.oldData.completedBy != e.newData.completedBy)) {
+                self.loginInputValidityTest(d, e, "completedBy", self);
             } else {
                 d.resolve();
             }
@@ -319,6 +325,50 @@ class ApqTaskPlanController extends AdvProductQualityController {
         };
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
+    }
+
+    loginInputValidityTest(deferred, gridEvent, field, self) {
+        let params = {
+            "loginId":      gridEvent.newData[field],
+            "businessUnit": self.userData.businessUnit
+        };
+        self.apqTaskPlanService.validateAssignToData( params ).then( data =>{
+            if ( data.message ) {
+                if ( data.message.includes( "INVALID" ) ) {
+                    gridEvent.component.cancelEditData();
+                    self.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', this.enums.MESSAGE_DIALOG_BOX.OK).then (() =>{
+                        self.focusOnACell(field, self);
+                    });
+                }
+                self.isTaskPlanGridCellUpdating = false;
+                deferred.reject();
+            } else {
+                gridEvent.key[field] = gridEvent.newData[field];
+                self.isModified = true;
+                deferred.resolve();
+            }
+        } );
+    }
+
+    focusOnACell(cellName, self) {
+        let index = gridGetRowIndexByKey(self.apqTaskPlanGridContainer, self.currentSelectedTask);
+        self.setFocusOnAParticularCellOfGrid(index, self.apqTaskPlanGridContainer, cellName, self.timeout);
+    }
+
+    allowEditDateCompleteAndCompleteBy(self) {
+        return self.loginIdApprGrpValidity(self) && lodash.get(self.currentSelectedTask, "taskComplete", "F") == "F";
+    }
+
+    loginIdApprGrpValidity(self) {
+        return !self.restrictedDiffLoginApprovalCompletion || self.validLoginIdOrApprovalGroup(self);
+    }
+
+    validLoginIdOrApprovalGroup (self) {
+        let loginIdOrAppGrp = lodash.get(this.currentSelectedTask, 'assignTo', '');
+        if (self.isNullOrEmptyZeroAsNotNull(loginIdOrAppGrp)) {
+            return false;
+        }
+        return self.isSameLoginIdOrValidApprGrpMember(self.userData.loginId, loginIdOrAppGrp, self.enums.MODULE_NAME.APQ);
     }
 
     // APQ Task Plan Grid Section
@@ -366,19 +416,37 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.saveTaskPlans();
     }
 
+    isOkToCompleteTask(row) {
+        if ( !this.loginIdApprGrpValidity(this) ) {
+            this.showMessageBox('CURRENT_TASK_PLAN_ROW_IS_NOT_ALLOWED_ASSIGNEE_IS_NOT_PROPER', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if (row && row.isHeader == "T" && !this.isAssociatedTaskPlansOfHeaderCompleted(row)) {
+            this.showMessageBox('ONE_OR_MORE_TASKS_ASSOCIATED_TO_THIS_HEADER_TASK_ARE_NOT_COMPLETE', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if (row.riskAssessmentReq == "T" && (!row.riskAssessmentLevel || row.riskAssessmentLevel == "" || row.riskAssessmentLevel == undefined)) {
+            this.showMessageBox('RSK_ASSESSMENT_EVALUATION_REQUIRED_FOR_TASK', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
+    }
+
     clickComplete() {
         let row = this.getSelectedRow();
-        if (row) {
-            if (row && row.isHeader == "T" && !this.isAssociatedTaskPlansOfHeaderCompleted(row)) {
-                this.showMessageBox('ONE_OR_MORE_TASKS_ASSOCIATED_TO_THIS_HEADER_TASK_ARE_NOT_COMPLETE', this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (row.riskAssessmentReq == "T" && (!row.riskAssessmentLevel || row.riskAssessmentLevel == "" || row.riskAssessmentLevel == undefined)) {
-                this.showMessageBox('RSK_ASSESSMENT_EVALUATION_REQUIRED_FOR_TASK', this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                row.taskReopening = row.taskComplete;
-                row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
-                this.saveTaskPlans();
-            }
+        if (row && this.isOkToCompleteTask(row)) {
+            row.taskReopening = row.taskComplete;
+            row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
+            this.saveTaskPlans();
         }
+    }
+
+    populateManualCompletionTaskCompleteFlag() {
+        this.apqTaskPlanGridData = this.apqTaskPlanGridData.map( (taskPlan) => {
+            if ( taskPlan.dateCompleted && taskPlan.taskComplete != 'T' ) {
+                taskPlan.taskReopening = 'F';
+                taskPlan.taskCompleting = 'T';
+            }
+            return taskPlan;
+        });
     }
 
     saveTaskPlans() {
@@ -409,6 +477,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 deferred.resolve(false);
             });
         } else {
+            this.populateManualCompletionTaskCompleteFlag();
             saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
                 let request = {
                     "apqsn":              this.apqRecord.apqsn,
@@ -426,12 +495,23 @@ class ApqTaskPlanController extends AdvProductQualityController {
                         this.isModified = false;
                         this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
                         this.prepareApqTaskPlanGridData();
+                        this.setCurrentSelectedTask(this.apqTaskPlanGridData);
                         deferred.resolve(true);
                     }
                 });
             });
         }
         return deferred.promise;
+    }
+
+    setCurrentSelectedTask(newUpdatedTaskList) {
+        let row = this.getSelectedRow();
+        if (!row || !newUpdatedTaskList) {
+            return;
+        }
+        this.currentSelectedTask = newUpdatedTaskList.find((task) => (row.tpsn == task.tpsn
+            && row.apqsn == task.apqsn && row.businessUnit == task.businessUnit));
+        return;
     }
 
     // Task Description Memo Section
@@ -1081,6 +1161,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
 
     updateViews() {
         let row = this.getSelectedRow();
+        this.currentSelectedTask = row;
         if (row) {
             let index = this.apqTaskPlanGridData.findIndex(element => element.taskCode === row.taskCode);
             if (index >= 0) {

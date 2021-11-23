@@ -1,4 +1,4 @@
-// LINT_TAG 3B59468EE902BFB869B14A7AFECC91F18C9FAFB138EFE13D0D337978AD173CAF
+// LINT_TAG AE1286E70984368D443312FDD2022D406E505789AC3D43D61083765F665EEF7F
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -44,11 +44,6 @@ class AmCommodityQueryController extends CommodityToCommonRelation {
     clearFields() {
         this.description = "";
         this.commodityCode = "";
-    }
-
-    showChildBUCheckBox() {
-        let a = this.userData.businessUnitObj.buIsMasterBu == 'T' && this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T';
-        return a;
     }
 }
 

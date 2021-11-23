@@ -1,4 +1,4 @@
-// LINT_TAG AC3198137E17981D0ADE440E451AB8747FB86922579435F91D0C2A90530A2A55
+// LINT_TAG 8583134E26E9BEC58473C1C40FB407746DB165D3610A34FE314CC4B1BAEDEE05
 'use strict';
 import $log from 'hlog';
 
@@ -12,6 +12,7 @@ class ManufacturerDomain {
         AP.set(this, {});
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

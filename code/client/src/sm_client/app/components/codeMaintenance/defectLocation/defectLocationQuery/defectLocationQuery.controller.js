@@ -1,4 +1,4 @@
-// LINT_TAG 27CDE7DFEC9ABA522E577C8A12FEEEBBE6DE33B76DD8A9A54174882B1D797BEB
+// LINT_TAG 6606E838657D2536F04A462B8A7A899D4FF59F2C2426849B70B3AB726CC0EF66
 'use strict';
 import $log from 'hlog';
 import DefectLocationController from '../defectLocation.controller';
@@ -26,6 +26,7 @@ class DefectLocationQueryController extends DefectLocationController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -41,7 +42,8 @@ class DefectLocationQueryController extends DefectLocationController {
                 "appliesToSfe":   this.domain.queryData.appliesToSfe == true ? "T" : this.domain.queryData.appliesToSfe == false ? "F" : null,
                 "defectLocation": this.domain.queryData.defectLocation,
                 "defectLocDesc":  this.domain.queryData.defectLocDesc,
-            }
+            },
+            "queryLbu": this.domain.queryData.usingChildren
         };
         this.dataService.getDefectLocationList( params )
             .then( data => {

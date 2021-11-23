@@ -1,4 +1,4 @@
-// LINT_TAG 5380FE56E659114EC8834C0F8D6398E8C5756C37FF0A7C408108C3C2F7376BA1
+// LINT_TAG CEC656AE44F2590AF5E8135510CBA0240F8A3392B095B279ECFF55F388A958B6
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -11,6 +11,7 @@ import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGro
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
 import { openCommodityFindForm } from '../../../common/commodityFindForm/commodityFindForm.controller';
 import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
+import { openDataSegmentFindForm } from '../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import lodash from 'lodash';
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
@@ -334,6 +335,7 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.routeNumber = null;
         this.itemmasterdomain.queryObj.intervalControlledItem = undefined;
         this.itemmasterdomain.queryObj.availableForMtbfReporting = undefined;
+        this.itemmasterdomain.queryObj.usingChildren = false;
     }
 
     handleEnterKey () {
@@ -447,6 +449,7 @@ class ItemMasterQueryController extends ItemMasterController {
         queryParam.emailReceipt = (this.itemmasterdomain.queryObj.emailReceipt == true || this.itemmasterdomain.queryObj.emailReceipt == false) ? ((this.itemmasterdomain.queryObj.emailReceipt == true) ? "T" : "F") : undefined;
         queryParam.intervalControlledItem = (this.itemmasterdomain.queryObj.intervalControlledItem == true || this.itemmasterdomain.queryObj.intervalControlledItem == false) ? ((this.itemmasterdomain.queryObj.intervalControlledItem == true) ? "T" : "F") : undefined;
         queryParam.availableForMtbfReporting = (this.itemmasterdomain.queryObj.availableForMtbfReporting == true || this.itemmasterdomain.queryObj.availableForMtbfReporting == false) ? ((this.itemmasterdomain.queryObj.availableForMtbfReporting == true) ? "T" : "F") : undefined;
+        queryParam.queryLbu = this.itemmasterdomain.queryObj.usingChildren;
     }
 
     clear() {
@@ -1763,6 +1766,24 @@ class ItemMasterQueryController extends ItemMasterController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
+        },
+        {
+            "id":                      "segmentName",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "SEGMENT_NAME",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "itemmasterdomain.queryObj",
+            "bindValue":               "segmentName",
+            "ngChangeEventName":       "dataChanged",
+            "ngClickEventName":        "openDataSegmentFindForm",
+            "maxlength":               40,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
         },
         ];
         this.durationView = [ {
@@ -3587,6 +3608,24 @@ class ItemMasterQueryController extends ItemMasterController {
     partCriticalityFindFormGridClickOK(selectedRow) {
         if (selectedRow && selectedRow.partCriticalityCode) {
             this.itemmasterdomain.queryObj.partCriticalityCode = selectedRow.partCriticalityCode;
+        }
+    }
+
+    openDataSegmentFindForm () {
+        this.findFormLoaded.dataSegment = true;
+        this.timeout(() => {
+            let params = {
+                "appliesTo": 'fleetManagement'
+            };
+            openDataSegmentFindForm(this, true, params);
+        }, 0);
+    }
+
+    dataSegmentFindFormGridClickOK (rows) {
+        if (rows && rows.length > 0) {
+            rows.forEach(row => {
+                this.itemmasterdomain.queryObj.segmentName = row.label;
+            });
         }
     }
 

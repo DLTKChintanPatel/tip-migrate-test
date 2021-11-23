@@ -251,7 +251,7 @@
                                             <div class="row">
                                                 <div class="col-md-10">
                                                     <label ng-attr-title="{{vm.vari[0].INTERVAL_ITEM_HOURS}}">{{vm.vari[0].INTERVAL_ITEM_HOURS}}</label>
-                                                    <input type="text" validate-number class="form-control" max="999999999" min="0" ng-disabled="vm.recordViewOnly || !vm.eventRecord.incrIntervalItems || !vm.eventRecord.incrIntItemHours" ng-model="vm.record.intervalItemHours" ng-blur="vm.dataChanged()" name="none" autocomplete="off"/>
+                                                    <input type="text" validate-number class="form-control" max="999999999" min="0" ng-disabled="vm.recordViewOnly || vm.eventRecord.incrIntervalItems != 'T' || vm.eventRecord.incrIntItemHours != 'T'" ng-model="vm.record.intervalItemHours" ng-blur="vm.dataChanged()" name="none" autocomplete="off"/>
                                                 </div>
                                                 <div class="col-md-2">
                                                     <span ng-click="vm.showEventInfo()" ng-disabled="vm.uiconfigdomain" style="pointer-events: auto;cursor:pointer">
@@ -262,7 +262,7 @@
                                             <div class="row">
                                                 <div class="col-md-11">
                                                     <label ng-attr-title="{{vm.vari[0].INCREMENT_INTERVAL_ITEM_USE}}">{{vm.vari[0].INCREMENT_INTERVAL_ITEM_USE}}</label>
-                                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.recordViewOnly || !vm.eventRecord.incrIntervalItems || !vm.eventRecord.incrIntItemUse" ng-model="vm.record.incrIntervalItemUse" ng-blur="vm.dataChanged()" name="none" autocomplete="off"/>
+                                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.recordViewOnly || vm.eventRecord.incrIntervalItems != 'T' || vm.eventRecord.incrIntItemUse != 'T'" ng-model="vm.record.incrIntervalItemUse" ng-blur="vm.dataChanged()" name="none" autocomplete="off"/>
                                                 </div>
                                             </div>
                                         </fieldset>

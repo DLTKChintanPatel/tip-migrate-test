@@ -1,4 +1,4 @@
-// LINT_TAG D4C0955463FC6B6CA2D25BA99E83AEB5E9325ABC72CC8603071BDF6743928B93
+// LINT_TAG 5D31C7E8F6511799E3799DF4219D2B471F938F77FEDE61D788DC6F08D020C30A
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class customerMasterDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

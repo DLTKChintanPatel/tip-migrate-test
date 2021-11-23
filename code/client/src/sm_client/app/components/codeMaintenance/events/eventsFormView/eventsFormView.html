@@ -34,41 +34,41 @@
                             <div class="col-sm-12">
                                 <div class="row">
                                     <div class="col-sm-12">
-                                        <input type="checkbox" ng-model="vm.record.incrIntervalItems" ng-disabled="vm.recordViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" nng-attr-title="{{vm.vari[0].INCREMENT_INTERVAL_ITEMS}}">
+                                        <input type="checkbox" ng-model="vm.record.incrIntervalItems" ng-disabled="vm.recordViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateIncrIntervalItems()" nng-attr-title="{{vm.vari[0].INCREMENT_INTERVAL_ITEMS}}">
                                         <label ng-attr-title="{{vm.vari[0].INCREMENT_INTERVAL_ITEMS}}">{{vm.vari[0].INCREMENT_INTERVAL_ITEMS}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-2"></div>
                                     <div class="col-sm-10">
-                                        <input type="checkbox" ng-model="vm.record.incrIntItemHours" ng-disabled="vm.recordViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" nng-attr-title="{{vm.vari[0].HOURS}}">
+                                        <input type="checkbox" ng-model="vm.record.incrIntItemHours" ng-disabled="vm.recordViewOnly || vm.record.incrIntervalItems != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" nng-attr-title="{{vm.vari[0].HOURS}}">
                                         <label ng-attr-title="{{vm.vari[0].HOURS}}">{{vm.vari[0].HOURS}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-2"></div>
                                     <div class="col-sm-10">
-                                        <input type="checkbox" ng-model="vm.record.incrIntItemUse" ng-disabled="vm.recordViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" nng-attr-title="{{vm.vari[0].USE}}">
+                                        <input type="checkbox" ng-model="vm.record.incrIntItemUse" ng-disabled="vm.recordViewOnly || vm.record.incrIntervalItems != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" nng-attr-title="{{vm.vari[0].USE}}">
                                         <label ng-attr-title="{{vm.vari[0].USE}}">{{vm.vari[0].USE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-12">
-                                        <input type="checkbox" ng-model="vm.record.resetIntervalItems" ng-disabled="vm.recordViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" nng-attr-title="{{vm.vari[0].RESET_INTEVAL}}">
+                                        <input type="checkbox" ng-model="vm.record.resetIntervalItems" ng-disabled="vm.recordViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateResetIntervalItems()" nng-attr-title="{{vm.vari[0].RESET_INTEVAL}}">
                                         <label ng-attr-title="{{vm.vari[0].RESET_INTERVAL}}">{{vm.vari[0].RESET_INTERVAL}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-2"></div>
                                     <div class="col-sm-10">
-                                        <input type="checkbox" ng-model="vm.record.resetIntItemHours" ng-disabled="vm.recordViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" nng-attr-title="{{vm.vari[0].HOURS}}">
+                                        <input type="checkbox" ng-model="vm.record.resetIntItemHours" ng-disabled="vm.recordViewOnly || vm.record.resetIntervalItems != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" nng-attr-title="{{vm.vari[0].HOURS}}">
                                         <label ng-attr-title="{{vm.vari[0].HOURS}}">{{vm.vari[0].HOURS}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-2"></div>
                                     <div class="col-sm-10">
-                                        <input type="checkbox" ng-model="vm.record.resetIntItemUse" ng-disabled="vm.recordViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" nng-attr-title="{{vm.vari[0].USE}}">
+                                        <input type="checkbox" ng-model="vm.record.resetIntItemUse" ng-disabled="vm.recordViewOnly || vm.record.resetIntervalItems != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" nng-attr-title="{{vm.vari[0].USE}}">
                                         <label ng-attr-title="{{vm.vari[0].USE}}">{{vm.vari[0].USE}}</label>
                                     </div>
                                 </div>
@@ -152,7 +152,7 @@
                             </div>
                         </div>
                         <div class="col-sm-3">
-                            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.newRecord" ng-click="vm.auditTrail()" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.newRecord || !vm.record || !vm.record.businessUnit" ng-click="vm.auditTrail()" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}">{{vm.vari[0].AUDIT_TRAIL}}</button>
                         </div>
                     </div>
                 </fieldset>
