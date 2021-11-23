@@ -11,7 +11,8 @@
                     </div>
                     <div class="row" ng-if="vm.domain.currentSelectedRecord && vm.domain.currentSelectedRecord.partDesc">
                         <div class="col-md-12 col-sm-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.domain.currentSelectedRecord.partDesc}}">{{vm.domain.currentSelectedRecord.partDesc}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.partDesc" readonly name="none">
                         </div>
                     </div>
                     <div class="row">

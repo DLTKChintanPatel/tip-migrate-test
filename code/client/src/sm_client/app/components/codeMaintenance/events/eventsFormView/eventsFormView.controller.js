@@ -1,4 +1,4 @@
-// LINT_TAG 6E089794ECBD6B90818A7A4D0962D9FB147D71FB756AE294806ED4FE647657DB
+// LINT_TAG 86CD367EFA73BB815610868712DF0E55828AE43B9F468DFF05BCC588CDAB0A46
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -107,6 +107,26 @@ class EventsFormViewController extends EventsController {
         };
     }
 
+    updateIncrIntervalItems () {
+        this.timeout(() => {
+            if (this.record.incrIntervalItems != 'T') {
+                this.record.incrIntItemHours = 'F';
+                this.record.incrIntItemUse = 'F';
+            }
+            this.domain.recordIsEdited();
+        }, 0);
+    }
+
+    updateResetIntervalItems () {
+        this.timeout(() => {
+            if (this.record.resetIntervalItems != 'T') {
+                this.record.resetIntItemHours = 'F';
+                this.record.resetIntItemUse = 'F';
+            }
+            this.domain.recordIsEdited();
+        }, 0);
+    }
+
     auditTrail () {
         let params = {
             "eventType":    this.record.eventType,
@@ -131,6 +151,9 @@ class EventsFormViewController extends EventsController {
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             'dataSource': 'vm.results'
+        };
+        gridConfig.groupPanel = {
+            "emptyPanelText": ''
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

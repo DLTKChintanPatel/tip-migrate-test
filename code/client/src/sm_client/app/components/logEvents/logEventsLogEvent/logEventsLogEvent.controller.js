@@ -1,4 +1,4 @@
-// LINT_TAG 385FB0F126AC420A4FE64C842BB16B2A7C48348ED3336794CC7FE67B2F9A1B46
+// LINT_TAG EA75868389FA80B24B22E703418A99F7DA48BAEBEBFB60232D19835CD5DF1659
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -263,7 +263,7 @@ class LogEventsLogEventController extends LogEventsController {
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    self.navToFormViewTab(e);
+                    self.viewEvent(e.rowIndex);
                 } else {
                     self.domain.currentLogEventIndex = self.domain.currentLogEventGridResults.indexOf(e.data);
                     self.domain.currentSelectedLogEvent = self.domain.currentLogEventGridResults[self.domain.currentLogEventIndex];
