@@ -79,32 +79,40 @@ class securityGroupListController extends LoginIdController {
     }
 
     loadData() {
-        let params = {
-            "loginId": this.domain.currentSelectedLoginIdRecord.loginid
-        };
+
+        
         if (this.domain.isCreatingNew) {
             this.domain.securityGroupGridData = this.domain.securityGroupGridData || [];
         } else {
-            this.securityGroupListService.getSecurityGroupListData(params).then(data => {
-                if (data.securityGroupList) {
-                    data.securityGroupList = data.securityGroupList.map(row => {
-                        row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
-                        row.allowMaintainPublicGrids = (row.allowMaintainPublicGrids == 'T') ? true : false;
-                        // if (row.dateModified) {
-                        //     row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
-                        // }
-                        return row;
-                    });
-                    this.domain.securityGroupGridData = data.securityGroupList;
-                    this.unChangedSecurityGroupList = lodash.cloneDeep(this.domain.securityGroupGridData);
-                    this.mapSource = new DevExpress.data.DataSource({
-                        "store":    this.domain.securityGroupGridData.slice(),
-                        "paginate": false
-                    });
-                } else {
-                    this.domain.securityGroupGridData = [];
-                }
-            });
+            if(this.domain && 
+                this.domain.currentSelectedLoginIdRecord && 
+                this.domain.currentSelectedLoginIdRecord.loginid) {
+                let params = {
+                    "loginId": this.domain.currentSelectedLoginIdRecord.loginid
+                };
+                this.securityGroupListService.getSecurityGroupListData(params).then(data => {
+                    if (data.securityGroupList) {
+                        data.securityGroupList = data.securityGroupList.map(row => {
+                            row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
+                            row.allowMaintainPublicGrids = (row.allowMaintainPublicGrids == 'T') ? true : false;
+                            // if (row.dateModified) {
+                            //     row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
+                            // }
+                            return row;
+                        });
+                        this.domain.securityGroupGridData = data.securityGroupList;
+                        this.unChangedSecurityGroupList = lodash.cloneDeep(this.domain.securityGroupGridData);
+                        this.mapSource = new DevExpress.data.DataSource({
+                            "store":    this.domain.securityGroupGridData.slice(),
+                            "paginate": false
+                        });
+                    } else {
+                        this.domain.securityGroupGridData = [];
+                    }
+                });
+            } else {
+                this.domain.securityGroupGridData = [];
+            }
         }
 
         if (!this.securityGroupListGridConfig) {
