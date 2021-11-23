@@ -129,4 +129,11 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "NC_TYPE_EXT001" ON "NC_TYPE_EXT" ("BUSINESS_UNIT", "NC_TYPE_PK", "TYPE_CODE")
+        </create>
+        <drop></drop>
+    </database-object>
+
 </hibernate-mapping>
