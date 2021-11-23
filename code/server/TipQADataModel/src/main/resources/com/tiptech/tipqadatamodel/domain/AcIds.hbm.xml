@@ -243,6 +243,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AC_IDS002" ON "AC_IDS" ("LOGINID_ALIAS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>

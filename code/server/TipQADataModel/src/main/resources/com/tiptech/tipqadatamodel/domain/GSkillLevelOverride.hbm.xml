@@ -51,4 +51,19 @@
             </column>
         </property>
     </class>
+
+    <database-object>
+        <create>
+            CREATE INDEX "G_SKILL_LEVEL_OVERRIDE001" ON "G_SKILL_LEVEL_OVERRIDE" ("BUSINESS_UNIT", "MOD_LINK_PK", "MOD_LINK_FROM", "OVERRIDDEN_FOR")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "G_SKILL_LEVEL_OVERRIDE002" ON "G_SKILL_LEVEL_OVERRIDE" ("DATE_APPROVED")
+        </create>
+        <drop></drop>
+    </database-object>
+
 </hibernate-mapping>
