@@ -1,4 +1,4 @@
-// LINT_TAG 60B00A0D56AD71BFAF4709D31D0B8335AE10D3D8D9901854B752805C732E4EC4
+// LINT_TAG D58D21F5F3430C5E77A18D392B1C6664E1CA9FC4E12AA3A029A79A1B48E9AD21
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpSkipLot;
@@ -75,7 +75,7 @@ public class IpSkipLotDAO extends BaseDAO{
     }
 
     public IpSkipLot getIpSkipLotRecord(String partGroup, String partNumber, String operationCode, String partRevision,
-                                        String rStatus, String businessUnit, boolean isForSkipping) {
+                                        String rStatus, String businessUnit, boolean isForSkipping, String defaultSubstitueValue) {
         List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
         conditions.add(new BaseDAO.QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "rStatus", rStatus));
@@ -84,7 +84,7 @@ public class IpSkipLotDAO extends BaseDAO{
         } else {
             conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "partNumber", partNumber));
 
-            if (!isNullorEmpty(operationCode) && (!isForSkipping || !"N/A".equals(operationCode))) {
+            if (!isNullorEmpty(operationCode) && (!isForSkipping || !defaultSubstitueValue.equals(operationCode))) {
                 conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "operationCode", operationCode));
             }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 929506B42ED32DAB7433054F89EF1C975CCEFC1F8983C06F51B647EAB971E84B
+// LINT_TAG 9B0E7CF14431D03A2348E7D4705FC827EC010737C32109BAF116485A05E22595
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -846,7 +846,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
         }
         else if (request.isIsCreating() && isNullorEmpty(riSetup.getSubstPartRev()) && isNullorEmpty(riCriteria.getPartRevision())) {
-            riCriteria.setPartRevision("N/A");
+            riCriteria.setPartRevision(riSetup.getSubstPartRev());
         }
         if(request.isIsCreating() && !"T".equals(riSetup.getReqCritApproval())) {
             riCriteria.setCritStatus("A");
@@ -2497,7 +2497,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             riMaster.setPartFamily(partFamily);
         }
         if(isNull(riMaster.getSiteCode())){
-            riMaster.setSiteCode("N/A");
+            riMaster.setSiteCode(userInfo.getDefaultSiteCode());
         }
 
         riMaster.setPartRevision(partRevision);

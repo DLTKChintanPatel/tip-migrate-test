@@ -1,4 +1,4 @@
-// LINT_TAG 4FB0E449D266EC95DD0F0FD0234D500612823BBD15E012D70B8443B568112041
+// LINT_TAG 5D5FFC56E8BDB9C63FCD48568279E84F6995E76CE95548A7D476A65E800D37B2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -74,7 +74,7 @@ public class SnSpecInstDAO extends BaseDAO {
 
     public List<SnSpecInstructions> getSnSpecInstructionForChangeEvent(String workOrder, String businessUnit,
                                                                  String operationCode, long stepOrder,
-                                                                 long stepOrderSub, long changeEventNum) {
+                                                                 long stepOrderSub, long changeEventNum, String substWO) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(
                 " SELECT * FROM SN_SPEC_INSTRUCTIONS sn1  " +
@@ -92,7 +92,7 @@ public class SnSpecInstDAO extends BaseDAO {
 
         List<String> woList = new ArrayList<>();
         woList.add(workOrder);
-        woList.add("N/A");
+        woList.add(substWO);
         query.setParameter("woList", woList);
 
         query.setParameter("operationCode", operationCode);
