@@ -1,4 +1,4 @@
-// LINT_TAG 976AFA746620A41DC9BEDA245E06059664008E8AC4A3415F0EEBE4F9122F4088
+// LINT_TAG DB3FB058D6A748E2F4DC5684AE8F7C6C445DEB506247ED2942A3536D5833A190
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -24,6 +24,7 @@ class PartGroupQueryController extends PartGroupController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -34,6 +35,7 @@ class PartGroupQueryController extends PartGroupController {
             "clauseCode":    this.domain.queryData.clauseCode ? this.domain.queryData.clauseCode : null,
             "RStatus":       this.domain.active == true ? "A" : "I",
             "businessUnit":  this.userData.businessUnit,
+            "queryLbu":      this.domain.queryData.usingChildren
         };
         this.listPartGroups( params )
             .then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 660F0AFB686824F2904D1AA206D00B16F8881041C594DEA182470B33F317BB90
+// LINT_TAG 8D843CF539F8FF08D9921FBF1671631C0C7F2153DEFE0E482A4AFCCD2955A644
 'use strict';
 import $log from 'hlog';
 import CriteriaClassificationController from '../criteriaClassification.controller';
@@ -15,7 +15,8 @@ class CriteriaClassificationQueryController extends CriteriaClassificationContro
     clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = {
-            "active": true
+            "active":        true,
+            "usingChildren": false
         };
     }
 
@@ -27,6 +28,7 @@ class CriteriaClassificationQueryController extends CriteriaClassificationContro
             "classCriticalityCode": this.domain.queryData.classCriticalityCode,
             "rStatus":              this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":         this.userData.businessUnit,
+            "queryLbu":             this.domain.queryData.usingChildren
         };
         this.criteriaClassificationQueryService.getClassCodeList(params)
             .then( data => {

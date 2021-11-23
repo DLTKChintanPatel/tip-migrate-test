@@ -1,4 +1,4 @@
-// LINT_TAG ADD973EB1DC0DBF0EC9FFA6F32A8436306313F335AC45D6AC47633798FF72C9A
+// LINT_TAG 44267CF4F5ED4DE0993B0624E1FE4D504E684C808EA63B124F9B58C00C81A4F9
 'use strict';
 
 class ApqTaskPlanService {
@@ -271,11 +271,9 @@ class ApqTaskPlanService {
                 "dataType":  "date"
             },
             {
-                "alignment":    'center',
-                "dataField":    'completedBy',
-                "caption":      lang.COMPLETED_BY,
-                "cssClass":     'readonly',
-                "allowEditing": false
+                "alignment": 'center',
+                "dataField": 'completedBy',
+                "caption":   lang.COMPLETED_BY
             },
             {
                 "alignment":    'center',

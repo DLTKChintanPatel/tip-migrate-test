@@ -1,4 +1,4 @@
-// LINT_TAG 35A5811731616C67B6D6942B0DA211E2475F5EB84F18100FC12EBE72767259F7
+// LINT_TAG A7BF450EDD487B8972A2B907F27A1E818B4959F88B91F2E55F7230D832681F70
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -105,6 +105,7 @@ class EventsPartNumbers extends EventsController {
         this.findFormLoaded.partNumber = true;
         this.timeout(() => {
             let params = {
+                "forceTraceBySerialNumber":    'T',
                 "forceIntervalControlledItem": 'T'
             };
             openPartNumberFindForm(this, false, params);

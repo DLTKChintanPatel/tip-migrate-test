@@ -1,4 +1,4 @@
-// LINT_TAG DB6C75924B3CF27309E82F1B1C31B66B15A95011DB5273DCFC0309B45FCAD2ED
+// LINT_TAG 3B97FB382AC607472A4D92F4033DE239DF74CF263CDC23D6790CB8E63BC0A580
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class ProductGroupDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

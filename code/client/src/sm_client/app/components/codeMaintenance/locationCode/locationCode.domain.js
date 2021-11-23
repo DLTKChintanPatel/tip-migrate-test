@@ -1,4 +1,4 @@
-// LINT_TAG 7124D172B118D74B8922BF0E050348F9A2F966FED02E523304FA3C2448935A9E
+// LINT_TAG CAC7E48AD50018DF641D925E0E70E16A57049173AE053EA5687B5CF6A94A7023
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class locationCodeDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

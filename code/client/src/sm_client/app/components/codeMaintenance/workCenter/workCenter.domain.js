@@ -1,4 +1,4 @@
-// LINT_TAG 82DDC1E717711FF00323BDE0D48308CBE17EFFD2C663E9DA9806E2F635D322BE
+// LINT_TAG 40A1F853AD2AFEBE10D03F11384D5997FCCAF38492E247C04DAA82A521AED9D3
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class WorkCenterDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

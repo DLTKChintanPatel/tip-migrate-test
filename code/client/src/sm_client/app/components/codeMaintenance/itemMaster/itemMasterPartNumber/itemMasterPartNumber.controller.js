@@ -1,4 +1,4 @@
-// LINT_TAG D0487ABA0FC6F4CE03B241391845BE5DCD2FCF68B47128016AE4CDA70DBDCAE2
+// LINT_TAG D64908BC2919ECABC2A64F1958759DD5AACEB3B6678A02D646C0028907361D04
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -253,6 +253,10 @@ class ItemMasterPartNumber extends ItemMasterController {
         gridConfig.onEditorPreparing = ( e ) => {
             if (e.parentType == 'dataRow') {
                 e.editorOptions.onValueChanged = function ( args ) {
+                    if (e.dataField == 'lifeLimited' && (args.value == 'F' || args.value == false)) {
+                        e.row.data.lifeLimit = null;
+                        e.row.data.lifeLimitWarnAt = null;
+                    }
                     e.row.data[e.dataField] = args.value;
                     self.dataChanged();
                 };
@@ -3329,6 +3333,27 @@ class ItemMasterPartNumber extends ItemMasterController {
     }
 
     saveIntervalControl () {
+        let dataGrid = getGridInstance(this.intervalControlListGridContainer);
+        for (let row of this.intervalControlListGridData) {
+            let index = dataGrid.getRowIndexByKey(row);
+            if (!row.interval && row.interval != 0) {
+                this.messageDialogBoxService.show(this.getVariMessage('PLEASE_FILL_IN_ALL_REQUIRED_FIELDS'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.timeout(() => {
+                        dataGrid.focus(dataGrid.getCellElement(index, 'interval'));
+                        dataGrid.editCell(index, 'interval');
+                    }, 100);
+                });
+                return;
+            } else if ((row.lifeLimited == 'T' || row.lifeLimited == true) && !row.lifeLimit && row.lifeLimit != 0) {
+                this.messageDialogBoxService.show(this.getVariMessage('PLEASE_FILL_IN_ALL_REQUIRED_FIELDS'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.timeout(() => {
+                        dataGrid.focus(dataGrid.getCellElement(index, 'lifeLimit'));
+                        dataGrid.editCell(index, 'lifeLimit');
+                    }, 100);
+                });
+                return;
+            }
+        }
         let intervalControlList = angular.copy(this.intervalControlListGridData);
         intervalControlList.forEach(intervalControl => {
             intervalControl.lifeLimited = intervalControl.lifeLimited ? 'T' : 'F';

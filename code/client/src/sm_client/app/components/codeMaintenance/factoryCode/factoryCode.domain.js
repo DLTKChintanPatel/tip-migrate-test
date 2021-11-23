@@ -1,4 +1,4 @@
-// LINT_TAG F574BBE7A79D3DC7BB62C560F973C6D92A40523AE01EC8A62AE7EFF6C7224B24
+// LINT_TAG C46B6C6649E589AB9200A7D75F79D99E901E68117067B9FC2534AE1ABB4FA106
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class FactoryCodeDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

@@ -1,4 +1,4 @@
-// LINT_TAG 337E0263DB2D99BD8BB54ADA6BAD316BBB31F9D71DAF654B0F0928A18059868F
+// LINT_TAG 5017101002DB36B7EDFCACAE2EDEE9520B2643B5A71D03F2FB2FEA6229364455
 'use strict';
 import $log from 'hlog';
 import CauseCodeController from '../causeCode.controller';
@@ -28,6 +28,7 @@ class CauseCodeQueryController extends CauseCodeController {
         this.domain.queryData = [];
         this.domain.queryData.preventClosureIfUsed = "";
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -53,7 +54,8 @@ class CauseCodeQueryController extends CauseCodeController {
                 "costpointDisposition": this.domain.queryData.costpointDisposition,
             },
             "rStatus":      this.domain.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.dataService.getCauseCodeList( params )
             .then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG EE791CE66F6D57794A5B99A69964419E5E4A416174D993BFB812FB5F2D267E6B
+// LINT_TAG EB541209FEE39E029C73B9815800C310B6A1D27E4955178B6E72843117EF81FE
 'use strict';
 import $log from 'hlog';
 import InventoryStatusController from '../inventoryStatus.controller';
@@ -31,15 +31,12 @@ class InventoryStatusListController extends InventoryStatusController {
         }
 
         this.gridParameters = {
-            "containerName":            this.vari[0].INVENTORY_STATUS_GRID_CONTAINER,
-            "stateGenericName":         this.vari[0].INVENTORY_STATUS_GENERIC_NAME,
-            "lang":                     this.vari[0],
-            "securityGroups":           this.securityGroups,
-            "savestate":                this.saveGridConfigOkClick,
-            "deletestate":              this.onGridConfigDeleteClick,
-            "selectedgridlayoutconfig":
-                this.selectedGridLayoutConfig[
-                    this.vari[0].INVENTORY_STATUS_GRID_CONTAINER]
+            "containerName":    this.vari[0].INVENTORY_STATUS_GRID_CONTAINER,
+            "stateGenericName": this.vari[0].INVENTORY_STATUS_GENERIC_NAME,
+            "lang":             this.vari[0],
+            "securityGroups":   this.securityGroups,
+            "savestate":        this.saveGridConfigOkClick,
+            "deletestate":      this.onGridConfigDeleteClick
         };
         this.gridParameters.gridConfig = this.getListGridConfig(this);
 
@@ -127,14 +124,6 @@ class InventoryStatusListController extends InventoryStatusController {
             "dataSource": 'vm.results'
         };
 
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self,
-                self.gridParameters.containerName,
-                self.gridParameters.stateGenericName,
-                self.gridConfigList,
-                self.vari[0]);
-        };
-
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.updateFocusedRow(e.data);
@@ -178,6 +167,12 @@ class InventoryStatusListController extends InventoryStatusController {
         let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             superOnRowScroll(e);
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridParameters.containerName, self.gridParameters.stateGenericName);
+
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridParameters.containerName, self.gridParameters.stateGenericName, self.gridConfigList, self.vari[0], false, gridConfig.columns);
         };
 
         return gridConfig;

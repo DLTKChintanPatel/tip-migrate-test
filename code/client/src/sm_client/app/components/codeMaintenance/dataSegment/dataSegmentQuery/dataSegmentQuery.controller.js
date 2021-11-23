@@ -1,4 +1,4 @@
-// LINT_TAG E0369F4A4D27638EB27E3B1204EE3D110B2B28D3CEF4B9C8998AA5D96E83DC8C
+// LINT_TAG F8B769580826EFA55C3C0F29626ED33426B56B47F5AA5CE87B152A728D9FDED2
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -76,6 +76,7 @@ class DataSegmentQueryController extends DataSegmentController {
         this.domain.createNewDisable = false;
         this.domain.saveDataDisable = true;
         this.domain.active = this.domain.active == false ? false : true;
+        this.domain.usingChildren = this.domain.usingChildren == true ? true : false;
     }
 
     filterSegmentTypeList() {
@@ -140,7 +141,8 @@ class DataSegmentQueryController extends DataSegmentController {
             "appliesToFleetManagement": this.appliesToFleetManagement == true ? "T" : (this.appliesToFleetManagement == false ? 'F' : this.appliesToFleetManagement),
             "dataCaptureLevel":         this.dataCaptureLevel,
             "isFromDataSegmentQuery":   true,
-            "RStatus":                  this.domain.active == true ? "A" : "I"
+            "RStatus":                  this.domain.active == true ? "A" : "I",
+            "queryLbu":                 this.domain.usingChildren
         };
         this.dataSegmentQueryService.findCustomElement(params).then(data =>{
             if (data.message) {

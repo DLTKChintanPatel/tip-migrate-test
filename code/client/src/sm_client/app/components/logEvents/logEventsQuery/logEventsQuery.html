@@ -50,7 +50,7 @@
         <div class="col-md-4 col-sm-8">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EVENT_TYPE}}">{{vm.vari[0].EVENT_TYPE}}</label>
-                <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.queryData.eventType" capitalize="true" name="none" autocomplete="off" >
+                <select ng-model="vm.domain.queryData.eventType" class="form-control" ng-options="x for x in vm.eventTypeList"></select>
             </div>
         </div>
     </div>
@@ -58,10 +58,13 @@
         <div class="col-md-4 col-sm-8">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEGMENT}}">{{vm.vari[0].SEGMENT}}</label>
-                <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.segment" name="none" autocomplete="off" >
+                <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.segment" name="none" autocomplete="off" list="segmentMRUList">
                 <span ng-click="vm.openDataSegmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
+                <datalist id="segmentMRUList">
+                    <option ng-repeat="segmentMRUData in vm.segmentMRUValues" value="{{segmentMRUData}}"></option>
+                </datalist>
             </div>
         </div>
     </div>

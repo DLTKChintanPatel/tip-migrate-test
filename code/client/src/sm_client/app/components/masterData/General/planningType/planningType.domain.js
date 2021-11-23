@@ -1,4 +1,4 @@
-// LINT_TAG 3600DD7721207C7FCD380EF80022EEA4760C8D05EB701565B3FD073AB74CA0E6
+// LINT_TAG A498CA87CCF21A9CA180CA65CCFA428B84EEEE99B6A66CF1E234F79CEBAAA19F
 'use strict';
 import $log from 'hlog';
 
@@ -15,23 +15,24 @@ class PlanningTypeDomain {
         this.currentSelectedRecord = {};
         this.originalGridData = [];
         this.originalGridDataResults = [];
-        this.isScreenReadOnly =false;
+        this.isScreenReadOnly = false;
         this.query = {
-            active: true
+            "active":        true,
+            "usingChildren": false
         };
         this.mapSource = {};
     }
 
     createMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.originalGridData.slice(),
-            paginate: false
+            "store":    this.originalGridData.slice(),
+            "paginate": false
         });
     }
 
     dumpToLog () {
         $log.info( 'planningTypeDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new PlanningTypeDomain();

@@ -1,6 +1,7 @@
-// LINT_TAG 1E0850D783F0234A1243D365F932919CA805E1C00EDD4317997420160A2AEE46
+// LINT_TAG E336E17F174233F78347A5D7252112F0A3F348A2CD822BF25A1BFB516F1FD731
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import TreeListController from '../../treeList/treeList.controller';
 import NodeViewController from '../../nodeView/nodeView.controller';
@@ -557,7 +558,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
     }
 
     printTraceableConfigReport(optionSelected) {
-        if (!optionSelected) {
+        if (!optionSelected && this.doesUserHaveSfeLicense()) {
             angular.element('#travelerReportOptionModal').modal('show');
             return;
         }
@@ -578,7 +579,8 @@ class TcManageIndentureController extends TraceableConfigurationController {
             "includeInstructions":         this.includeInstructions,
             "includeTimeCharges":          this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false,
             "lowerLevelCustomElementIds":  this.domain.lowerLevelCustomElementIds,
-            "upperLevelCustomElementIds":  this.domain.upperLevelCustomElementIds
+            "upperLevelCustomElementIds":  this.domain.upperLevelCustomElementIds,
+            "includeWoTravelerReport":     this.doesUserHaveSfeLicense()
         };
         downloadFileFromServer('PUT', 'tc/traceableConfigurationPrintFunction', params, null, true);
     }
@@ -775,6 +777,10 @@ class TcManageIndentureController extends TraceableConfigurationController {
         if (traceableItemsOnlyFilter) {
             treeList.filter(traceableItemsOnlyFilter);
         }
+    }
+
+    doesUserHaveSfeLicense() {
+        return lodash.get(this, "userData.licenseInfo.sfe", false);
     }
 }
 

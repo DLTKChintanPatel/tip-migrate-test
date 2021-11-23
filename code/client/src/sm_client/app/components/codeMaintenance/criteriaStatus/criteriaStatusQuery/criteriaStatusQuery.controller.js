@@ -1,21 +1,22 @@
-// LINT_TAG 1D7F28EA303F17F704F94903AD7E471134B2218DB546B3CB3A9561BFDBCB8208
+// LINT_TAG 788E92044AC49B264FCA38355DED951CA51EA1EE96BB0227E42AE449C4F996EC
 'use strict';
 import $log from 'hlog';
-import CriteriaStatusController from '../criteriaStatus.controller'
+import CriteriaStatusController from '../criteriaStatus.controller';
 
 class CriteriaStatusQueryController extends CriteriaStatusController {
     constructor(criteriaStatusQueryService, dataService, $state, criteriaStatusDomain, $stateParams, $q, $scope, $location, $timeout, criteriaStatusService, messageDialogBoxService) {
-        super("criteriaStatusQuery", criteriaStatusService, dataService, $state, criteriaStatusDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("criteriaStatusQuery", criteriaStatusService, dataService, $state, criteriaStatusDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.criteriaStatusQueryService = criteriaStatusQueryService;
         this.parentScope = $scope.$parent.$parent;
-    } 
+    }
 
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = {
-            active: true
+            "active":        true,
+            "usingChildren": false
         };
     }
 
@@ -38,13 +39,14 @@ class CriteriaStatusQueryController extends CriteriaStatusController {
         item.suppressCriteriaMeasureGt = item.suppressCriteriaMeasureGtValue == null ? null : (item.suppressCriteriaMeasureGtValue == true ? 'T' : 'F');
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         this.convertDataForQuery(this.domain.queryData);
         let params = {
-            criteriaStatus: this.domain.queryData,
-            rStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "criteriaStatus": this.domain.queryData,
+            "rStatus":        this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":   this.userData.businessUnit,
+            "queryLbu":       this.domain.queryData.usingChildren
         };
         this.criteriaStatusQueryService.getCriteriaStatusList( params )
             .then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 87567FED113466977929032DAA62F007353D297688B4FC3692139FB3E89261ED
+// LINT_TAG C16FBCC30B39BEDC140002EAB7B91D6C61B681EDB8F514CEE0793416B69148E9
 'use strict';
 import $log from 'hlog';
 import ActionController from '../action.controller';
@@ -28,7 +28,8 @@ class ActionQueryController extends ActionController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.query = {
-            "active": true
+            "active":        true,
+            "usingChildren": false
         };
     }
 
@@ -39,7 +40,8 @@ class ActionQueryController extends ActionController {
             "actionCodeDesc":      this.domain.query.actionCodeDesc,
             "isReplacementAction": this.domain.query.isReplacementAction === true ? 'T' : this.domain.query.isReplacementAction === false ? 'F' : null,
             "RStatus":             this.domain.query.active == true ? "A" : "I",
-            "businessUnit":        this.userData.businessUnit
+            "businessUnit":        this.userData.businessUnit,
+            "queryLbu":            this.domain.query.usingChildren
         };
         this.actionQueryService.listActionCodes( params )
             .then( data => {
