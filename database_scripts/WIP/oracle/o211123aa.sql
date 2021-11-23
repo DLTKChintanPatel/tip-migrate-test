@@ -30,7 +30,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
     BEGIN
-      execute immediate 'CREATE INDEX GT_INTERVAL_RESULT002 ON GT_INTERVAL_RESULT (BUSINESS_UNIT, TOOL_NUM, R_STATUS, INTERVAL_TYPE)';
+      execute immediate 'CREATE INDEX GT_INTERVAL_RESULT002 ON GT_INTERVAL_RESULT (BUSINESS_UNIT, TOOL_NUM, INTERVAL_TYPE)';
     EXCEPTION
       WHEN object_exists THEN
       NULL;

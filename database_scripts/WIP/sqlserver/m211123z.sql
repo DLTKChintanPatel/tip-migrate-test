@@ -31,7 +31,7 @@ Begin
   SET @ex = dbo.indexExists('GT_INTERVAL', 'GT_INTERVAL001');
   IF @ex < 1
   BEGIN
-	CREATE INDEX GT_INTERVAL001 ON GT_INTERVAL (BUSINESS_UNIT, INTERVAL_TYPE, R_STATUS);
+	CREATE INDEX GT_INTERVAL001 ON GT_INTERVAL (BUSINESS_UNIT, INTERVAL_TYPE);
   END;
     
 	-- ----------------------------------------------------------------------
