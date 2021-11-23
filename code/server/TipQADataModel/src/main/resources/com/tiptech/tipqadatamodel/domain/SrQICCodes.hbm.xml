@@ -60,6 +60,14 @@
   </database-object>
 
 
+    <database-object>
+        <create>
+            CREATE INDEX "SR_QIC_CODES001" ON "SR_QIC_CODES" ("BUSINESS_UNIT", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
 
   <database-object>
     <create>
