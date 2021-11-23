@@ -1,4 +1,4 @@
-// LINT_TAG D5E1E6B250F3DF7A2B643924F45716976922B0DECB631E718BD4CE9A82A90511
+// LINT_TAG A6436E761B82D8298FC06D1125E9BA508D02DD202942E4BF7280C4929C4AC8AB
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -246,6 +246,13 @@ class WorkInstructionQueryController extends WorkInstructionController {
             params.dashboardBU = this.stateParam.data.params.businessUnit;
             params.isFromDashboard = true;
             params.dashboardSelectedGroup = this.stateParam.data.params.approvalGroup ? this.stateParam.data.params.approvalGroup : "";
+        }
+
+        if (this.domain.dataObject.mdWorkOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.domain.dataObject.mdWorkOrder);
+        }
+        if (this.domain.dataObject.mdPartNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.dataObject.mdPartNumber);
         }
 
         this.dataService.getWOQueryResult( params ).then( data => {

@@ -58,10 +58,10 @@ class PotentialAreasOfImpactFormViewController extends PotentialAreasOfImpactCon
 
     setUserAccess() {
         this.viewOnly = false;
-        if (this.segmentRecord && !this.isNullOrEmpty(this.segmentRecord.potAreaOfImpactName)) {
+        if (this.segmentRecord && !this.isNullOrUndefined(this.segmentRecord.potAreaOfImpactName)) {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = this.domain.screenIsViewOnly ? true : false;
-            this.viewOnly = this.segmentRecord.RStatus == 'I' | this.domain.screenIsViewOnly;
+            this.viewOnly = ((this.segmentRecord.RStatus == 'I') || (this.domain.screenIsViewOnly));
         } else {
             this.domain.deleteDisable = true;
             if (this.domain.isNew) {
@@ -71,6 +71,7 @@ class PotentialAreasOfImpactFormViewController extends PotentialAreasOfImpactCon
                 this.viewOnly = true;
             }
         }
+        this.domain.screenIsViewOnly =  this.viewOnly;
     }
 
     loadData() {
@@ -88,6 +89,7 @@ class PotentialAreasOfImpactFormViewController extends PotentialAreasOfImpactCon
         this.segmentRecord.businessUnit = this.userData.businessUnit;
         this.segmentRecord.RStatus = "A";
         this.segmentRecord.revisedBy = this.userData.loginId;
+        this.segmentRecord.potAreaOfImpactName = "";
         this.domain.isNew = true;
         this.domain.saveDataDisable = false;
         this.setUserAccess();

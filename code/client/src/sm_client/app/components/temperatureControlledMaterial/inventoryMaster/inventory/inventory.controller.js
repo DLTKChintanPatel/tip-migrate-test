@@ -1,4 +1,4 @@
-// LINT_TAG 3B96977B99B1C6374D389AE63E3AC361485C7015643C95522486C86642009A28
+// LINT_TAG 763991D644D6C72808783FFC9F8D60F6D9ED60D9A1303B685D29589A2D688491
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -415,6 +415,13 @@ class inventoryController extends InventoryMasterController {
 
     saveData(validationSuppress, acceptedWarn) {
         const self = this;
+
+        if (this.domain.newRecord && this.record.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+        }
+        if (this.domain.newRecord && this.record.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+        }
 
         let params = {
             "inventory": {

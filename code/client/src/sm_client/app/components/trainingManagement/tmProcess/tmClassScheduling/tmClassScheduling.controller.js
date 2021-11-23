@@ -1,4 +1,4 @@
-// LINT_TAG A348A453BEAF3AB8F73E25CAE7B6A75B4D2C3DEE912DD53E44DB1CE25900819
+// LINT_TAG 7B380818C2FA00791929D445167C1B045579EB15F0704D8E0C3E1A37C531EB0
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -10,7 +10,7 @@ class TmClassSchedulingController extends ComponentController {
     constructor ( name, dataService, tmclassschedulingdomain, tmclassschedulingservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService ) {
     //constructor(tmclassschedulingservice, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile) {
         //super('tmClassScheduling', dataService, tmclassschedulingdomain, $state, $stateParams, $q, $scope, $compile);
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, tmclassschedulingdomain );
         this.domain = tmclassschedulingdomain;
         if (!this.domain.startMs) {
             this.domain.startMs = dataService.getStartMs();

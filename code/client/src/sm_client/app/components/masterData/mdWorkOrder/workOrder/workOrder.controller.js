@@ -1,4 +1,4 @@
-// LINT_TAG 1283EF08C98847D25CB9411D79FC4C09E60CB6B0C3A1AB0E527CD3EE4FFAB10C
+// LINT_TAG 2F4D0727C3C391C2CF845E14DB979ED376C5D9C69D741BD6E58A5C57B4959D2F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -218,7 +218,7 @@ class WorkOrderController extends MasterDataController {
             if (this.domain.newRecord && this.workOrderData.workOrder) {
                 this.dataService.addMRUEntry('workOrderMRU', this.workOrderData.workOrder);
             }
-            if (this.domain.newRecord && this.workOrderData.partNumber) {
+            if (this.workOrderData.partNumber) {
                 this.dataService.addMRUEntry('partNumberMRU', this.workOrderData.partNumber);
             }
             this.dataService.saveOrUpdateWorkOrderData(params).then(data => {

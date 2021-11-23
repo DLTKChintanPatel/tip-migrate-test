@@ -1,4 +1,4 @@
-// LINT_TAG DEBD33F8D02C05F0215F3CA9925B91BA296D1BF6BC37D1DD5BA383C7555BD96B
+// LINT_TAG 7243A1479EC0DB2911D9D8F7979F7D705CC0DB87F0F6482A9DD841923F1277E5
 'use strict';
 import $log from 'hlog';
 import ApprRejectController from '../apprReject.controller';
@@ -23,6 +23,7 @@ class ApprRejectQueryController extends ApprRejectController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -37,7 +38,8 @@ class ApprRejectQueryController extends ApprRejectController {
                 "appliesToNc":    this.domain.queryData.appliesToNc == true ? "T" : this.domain.queryData.appliesToNc == false ? "F" : null
             },
             "rStatus":      this.domain.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.dataService.getApprRejectList( params )
             .then( data => {

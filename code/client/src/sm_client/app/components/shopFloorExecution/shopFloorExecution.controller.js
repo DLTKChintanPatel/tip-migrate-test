@@ -1,4 +1,4 @@
-// LINT_TAG 8BAC41323E11718E4A25683837CCE7544066D8E6D079B3AAEE41A079C832D756
+// LINT_TAG 73C972945F77AF522A64BB13F00F238D91A27358C5B89F7D992511615BCEA9A4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -20,7 +20,7 @@ import { openNcWorkflowHoldStatusPrompt } from './../common/ncWorkflowHoldStatus
 import { openRiTraceSelect } from '../common/riTraceSelect/riTraceSelect.controller';
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
-
+const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 class ShopFloorExecutionController extends ComponentController {
     constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService, $compile) {
         super(name, dataService, $state, $q, $scope);
@@ -409,6 +409,8 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.planNumber = '';
         this.planRevision = '';
+        this.sfHeaderAttachImage = TRANSPARENT_IMAGE;
+        this.sfHeaderText = '';
     }
 
     disableTraceabilityModalDragging() {
@@ -563,7 +565,7 @@ class ShopFloorExecutionController extends ComponentController {
                             message += this.getMessageForChangedOperationSteps(data.updatedSteps);
                         }
                         if (!this.isNullOrEmpty(message)) {
-                            this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, null, {
+                            this.showSingleWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK, null, {
                                 "isHtmlMessage": workOrderHoldStepInfoNeedToDisplay }).then(() => {
                                 this.refreshCurrentData(true);
                             });
@@ -582,7 +584,7 @@ class ShopFloorExecutionController extends ComponentController {
 
                             let warningPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
                             if (!this.isCurrentSelectedWorkOrderInProcessOfChangeEvent()) {
-                                warningPromise = this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                warningPromise = this.showSingleWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                             warningPromise.then(() => {
                                 this.refreshCurrentData(true);
@@ -597,6 +599,18 @@ class ShopFloorExecutionController extends ComponentController {
                 this.processWOAfterNotification(data);
             }
         }
+    }
+
+    showSingleWarningMessage(key, modalMode, modalHeader, additionalConfigs) {
+        if (this.domain.singleModalDialogInstance) {
+            this.domain.singleModalDialogInstance.dismiss();
+        }
+        const additionalConfigsForSingleWarning = {
+            "onModalReady": (instance) => {
+                this.domain.singleModalDialogInstance = instance;
+            }
+        };
+        return this.domain.messageDialogBoxService.show(key, modalMode, modalHeader, lodash.merge(additionalConfigsForSingleWarning, additionalConfigs));
     }
 
     isNotificationOlderThanWorkOrder(notificationData, workOrderObj) {
@@ -1541,6 +1555,7 @@ class ShopFloorExecutionController extends ComponentController {
             thisScope.workOrderAttachSettings.attachmentGrp = rowData.attachmentGrp;
             thisScope.partIsOnHold = (rowData.partIsOnHold == "T");
             thisScope.woIsActive = (rowData.rstatus == "A");
+            thisScope.populateSfHeaderTextAndImage(rowData, thisScope);
         } else {
             //no selected work order, need to clear header info
             this.initializeSfeHeaderInfo();
@@ -1651,7 +1666,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.refreshSfeOperationQuickGrid();
             } else {
                 let { message, workOrderHoldStepInfoNeedToDisplay } = this.generateChangeEventRelatedMessage(workOrderData.workOrder, workOrderData.holdStepOrder, workOrderData.holdStepOrderSub, false, "APPROVED");
-                this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, null, {
+                this.showSingleWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK, null, {
                     "isHtmlMessage": workOrderHoldStepInfoNeedToDisplay
                 }).then(() => {
                     if (!workOrderHoldStepInfoNeedToDisplay) {
@@ -10235,7 +10250,7 @@ class ShopFloorExecutionController extends ComponentController {
     startCreateConfig () {
         this.tccData = {};
         let selectedRows = this.createConfigRowsData;
-        this.tccData.workOrder =  this.domain.selectedWorkOrderData.workOrder ? this.domain.selectedWorkOrderData.workOrder : 'N/A';
+        this.tccData.workOrder =  this.domain.selectedWorkOrderData.workOrder ? this.domain.selectedWorkOrderData.workOrder : (this.snSetup ? this.snSetup.substWorkOrder : 'N/A');
         this.tccData.partNumber = this.domain.selectedWorkOrderData.partNumber;
         this.tccData.partRevision = this.domain.selectedWorkOrderData.partRevision ? this.domain.selectedWorkOrderData.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
         this.tccData.serialNumberList = [];
@@ -10422,7 +10437,7 @@ class ShopFloorExecutionController extends ComponentController {
             params.partRevision = this.BOMPartRevRowSelectedData.ulPartRev;
             this.bomPartRevExits = false;
         } else {
-            params.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
+            params.partRevision = this.configurationPartRev ? this.configurationPartRev :  (this.snSetup ? this.snSetup.substPartRev : 'N/A');
         }
         params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
         params.skipBomUpperLevelValidation = this.skipBomUpperLevelValidation ? this.skipBomUpperLevelValidation : false;
@@ -11836,6 +11851,8 @@ class ShopFloorExecutionController extends ComponentController {
                     this.currentLowerRecord = {};
                 }
                 this.currentLowerRecord.availableQuantity = 0;
+                result.snTransactMaterialGridDataList = result.snTransactMaterialGridDataList.filter(material => material.serialnum === filter.serialnum);
+                result.gLotTransactMaterialGridDataList = result.gLotTransactMaterialGridDataList.filter(material => material.lotNumber === filter.lotNumber);
                 if (this.currentLowerRecord.traceBySerialNumber == "T" && result.snTransactMaterialGridDataList && result.snTransactMaterialGridDataList.length > 0) {
                     result.snTransactMaterialGridDataList.forEach(element => {
                         element.isLotTransaction = false;
@@ -11851,7 +11868,6 @@ class ShopFloorExecutionController extends ComponentController {
                         this.currentLowerRecord.availableQuantity += element.transactionQuantity;
                     });
                 }
-                this.filterTransactMaterials(filter);
                 // result.woPickListTransactMaterialGridDataList.forEach(element => {
                 //     element.transactionType = "N";
                 //     element.partNumber = element.component;
@@ -11864,22 +11880,6 @@ class ShopFloorExecutionController extends ComponentController {
                 // this.transactionTypeDropDownChange();
             }
         });
-    }
-
-    filterTransactMaterials(filter) {
-        let filterProperties = [ "lotNumber", "serialnum" ];
-        let doesPassFilter = (material) => {
-            let passed = true;
-            filterProperties.forEach(property => {
-                let filterValue = lodash.get(filter, property, null);
-                let materialValue = lodash.get(material, property, null);
-                if (!this.isNullOrEmpty(filterValue) && filterValue != materialValue) {
-                    passed = false;
-                }
-            });
-            return passed;
-        };
-        this.lowerLevelTransactMaterialGridData = this.lowerLevelTransactMaterialGridData.filter(doesPassFilter);
     }
 
     getLowerLevelTransactionTypeList() {
@@ -19056,6 +19056,84 @@ class ShopFloorExecutionController extends ComponentController {
             lowerLevel.customElementDataMap[key].guiElementsFk = this.lowerLevelIdToElementMap[key].guiElementsPk;
         });
         return lowerLevel.customElementDataMap;
+    }
+
+    getEditorConfigSfHeaderText() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = "0.75in";
+        editorConfig.toolbar = {};
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            if (quillInstane) {
+                $(quillInstane.scrollingContainer).css("overflow", "hidden");
+            }
+            if (e.element) {
+                $(e.element).css('border-style', 'solid');
+            }
+        };
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.sfHeaderText',
+            "readOnly": 'true',
+            "disabled": 'false',
+        };
+        return editorConfig;
+    }
+
+    populateSfHeaderTextAndImage(rowData, thisScope) {
+        if (rowData.shopFloorHeaderEnable === 'T') {
+            thisScope.sfHeaderAttachImage = TRANSPARENT_IMAGE;
+            if (rowData.shopFloorHeaderAttachGrp) {
+                let params = this.prepareReqParamsForAttachmentFile(0, 0, rowData.shopFloorHeaderAttachGrp, "G", "A");
+                this.getAttachmentFile(params).then(res => {
+                    thisScope.sfHeaderAttachImage = res.attachment;
+                });
+            }
+            if (rowData.shopFloorHeaderMtsn) {
+                this.getMemoTextByMtsnAndModuleType(rowData.shopFloorHeaderMtsn, 'G').then(res => {
+                    thisScope.sfHeaderText = res.memoHtml;
+                });
+            }
+        } else {
+            thisScope.sfHeaderAttachImage = TRANSPARENT_IMAGE;
+            thisScope.sfHeaderText = '';
+        }
+    }
+
+    getMemoTextByMtsnAndModuleType(mtsn, moduleType) {
+        mtsn = mtsn ? mtsn : 0;
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   moduleType,
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return this.dataService.getMemoText(params).then(res => res.data).then(data => {
+            return data ? data : {};
+        });
+    }
+
+    prepareReqParamsForAttachmentFile(atSn, atRev, attachGrp, moduleType, rStatus) {
+        let params = {
+            "atSn":          atSn,
+            "atRev":         atRev,
+            "attachmentGrp": attachGrp,
+            "moduleType":    moduleType,
+            "rStatus":       rStatus,
+            "businessUnit":  this.userData.businessUnit
+        };
+        return params;
+    }
+
+    getAttachmentFile(params) {
+        return this.shopFloorExecutionService.getAttachment(params).then(data => {
+            if (data.message && data.message !== "Success: ") {
+                this.domain.messageDialogBoxService.show(this.getVariMessage(data.messsage), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+            return data ? data : {};
+        });
     }
 }
 

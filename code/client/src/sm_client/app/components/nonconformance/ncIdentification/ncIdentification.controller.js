@@ -1,4 +1,4 @@
-// LINT_TAG E26AD08D269F0308C618E4526B776140D7B9B1EB54DE68636857F186F2480B3D
+// LINT_TAG 8E684B95402ACDAF918CB1416B03DB78AFA9404E211B96EC4A001CD899E7464E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -313,7 +313,7 @@ class NcIdentificationController extends NonconformanceController {
                     // this.domain.currentGridResults = [];
                     // this.domain.currentNcRecordIndex = 0;
                     // this.domain.setSelectedListRow( row );
-                    this.updateWithNcRecord(self.ncRecord); // TESTING THIS
+                    this.updateWithNcRecord(this.ncRecord);
                     this.setAccess();
                     this.initUISortingOptions();
                     this.loadNcIdentificationData();
@@ -965,6 +965,9 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveNcIdentificationData(ncRecordParams) {
+        if (ncRecordParams.nonconformance.ncPn) {
+            this.dataService.addMRUEntry('partNumberMRU', ncRecordParams.nonconformance.ncPn);
+        }
         this.ncIdentificationService.saveNcIdentification(ncRecordParams)
             .then(data => {
                 $log.info('saveNcDataToDb Received: ', data);
@@ -1073,7 +1076,7 @@ class NcIdentificationController extends NonconformanceController {
         if (this.ncRecord && this.ncRecord.ncSupplier) {
             let params = {
                 "supplier":     this.ncRecord.ncSupplier,
-                "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
 

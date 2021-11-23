@@ -1,4 +1,4 @@
-// LINT_TAG 49A262FAA92FBACF7E807A1EFCA5FB5F17981B40CF56A53C8D9A36915D1977C3
+// LINT_TAG F99237AD3CC24FAE6119D18FC580AB6FE854BC1B1AE022AB99063929B0EE1F65
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -15,9 +15,31 @@ class LogEventsQueryController extends LogEventsController {
         this.logEventsQueryService = logEventsQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = logEventsDomain;
-        this.partNumberMRUValues = this.dataService.getMRUList( "partNumberMRU" );
-        this.workOrderMRUValues = this.dataService.getMRUList( "workOrderMRU" );
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.segmentMRUValues = this.dataService.getMRUList("segmentMRU");
+        this.eventTypeList = [ '' ];
         this.findFormLoaded = {};
+        this.getEventTypeList();
+    }
+
+    getEventTypeList () {
+        let params = {
+            "eventType":    null,
+            "description":  null,
+            "rStatus":      'A',
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getEventList(params).then( data => {
+            if (data.data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.data.eventList) {
+                    this.eventTypeList = data.data.eventList.map(event => event.eventType);
+                    this.eventTypeList.splice(0, 0, '');
+                }
+            }
+        });
     }
 
     clearQuery() {
@@ -30,6 +52,9 @@ class LogEventsQueryController extends LogEventsController {
         }
         if (this.domain.queryData.workOrder) {
             this.dataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
+        }
+        if (this.domain.queryData.segment) {
+            this.dataService.addMRUEntry('segmentMRU', this.domain.queryData.segment);
         }
         let params = {
             "partNumber":    this.domain.queryData.partNumber,
@@ -58,7 +83,10 @@ class LogEventsQueryController extends LogEventsController {
     openPartNumberFindForm () {
         this.findFormLoaded.partNumberFindForm = true;
         this.timeout(() => {
-            openPartNumberFindForm( this, true );
+            let params = {
+                "forceTraceBySerialNumber": 'T'
+            };
+            openPartNumberFindForm(this, true, params);
         }, 0);
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG DB52220706E18B7BA0C27A87D90C6BD6CAE3FCD62398C2CFAE2AAAC7154623AB
+// LINT_TAG C7BC64F51E06138576AACA7D4C8854941AC745F0A14C3625A243C3941455C05F
 'use strict';
 import $log from 'hlog';
 import ViewDpmResultsController from '../viewDpmResults.controller';
@@ -63,6 +63,9 @@ class ViewDpmResultsQueryController extends ViewDpmResultsController {
     }
 
     performQuery() {
+        if (this.domain.queryObject.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+        }
         let params = {
             "businessUnit":       this.userData.businessUnit,
             "partNumber":         this.domain.queryObject.partNumber,

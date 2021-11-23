@@ -1,4 +1,4 @@
-// LINT_TAG 43139DD253030AFE5CAC7F567FF4D802CE91BE501EF5F28597B91E47C503A0BA
+// LINT_TAG 3AD558A13B18984F90BAC58A3D1C5CD1ED4B00E1824225C76D24348EA7325626
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -7,7 +7,7 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/at
 
 class LoginIdController extends ComponentController {
     constructor ( name, dataService, loginIdDomain, loginIdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super( name, dataService, $state, $q, $scope, $timeout );
+        super( name, dataService, $state, $q, $scope, loginIdDomain );
         this.messageDialogBoxService = messageDialogBoxService;
         this.domain = loginIdDomain;
         this.Scope = $scope;

@@ -1,4 +1,4 @@
-// LINT_TAG B85D7BA21997219893EDBD75BA2AECCBE9328C83A745B6222F339CBC3BA16D56
+// LINT_TAG 1405AB0B08EF0A6D83C4E1460078F37DE21EC17025B725559AD88FBBECBB5E98
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -2471,7 +2471,7 @@ class SourceResultsController extends SourceInspectionController {
         if (selected && selected.supplier) {
             let params = {
                 "supplier":     selected.supplier,
-                "siteCode":     ((selected.riRecord && selected.riRecord.siteCode) ?  selected.riRecord.siteCode : 'N/A'),
+                "siteCode":     ((selected.riRecord && selected.riRecord.siteCode) ?  selected.riRecord.siteCode : this.userData.businessUnitObj.defaultSiteCode),
                 "businessUnit": selected.businessUnit
             };
             this.dataService.getSupplierDefaultContacts(params).then(data => {

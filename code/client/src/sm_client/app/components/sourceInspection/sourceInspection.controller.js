@@ -1,4 +1,4 @@
-// LINT_TAG 37487C84FBBAA278D8815AAD3F7351622FCED484450213500EE8BBC291B0C9B1
+// LINT_TAG 859A72233A75A110D6586D7FE14E2E08FDC691A6B85D0C19DBA7B9A7B537A4B8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -237,7 +237,7 @@ class SourceInspectionController extends ComponentController {
         if ( this.supplier ) {
             let params = {
                 "supplier":     this.supplier,
-                "siteCode":     this.isNullOrEmpty(this.siteCode) ? 'N/A' : this.siteCode,
+                "siteCode":     this.isNullOrEmpty(this.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.siteCode,
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.getSupplierDefaultContacts(params).then(data => {

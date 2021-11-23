@@ -1,4 +1,4 @@
-// LINT_TAG 5A9AA9F77A4C5A9D64CFFCD86B7BD4688C9DB4E886F0F93E9AB58F7559E0B8D8
+// LINT_TAG FAAC4F8966FBC7D6078E12B6D241094448D6EC4C48F9D6A3C5AD9B08D831E5D1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -261,6 +261,10 @@ class RiFaiInspectController extends RiFaiController {
         // validate required fields
         if ( self.validateRecord( self ) ) {
             $log.info( "saveRecord" );
+
+            if (self.domain.isNewRecord && self.domain.currentRecord.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', self.domain.currentRecord.partNumber);
+            }
 
             let param = angular.copy(self.domain.currentRecord);
             //Convert date object into mm/dd/yyyy format

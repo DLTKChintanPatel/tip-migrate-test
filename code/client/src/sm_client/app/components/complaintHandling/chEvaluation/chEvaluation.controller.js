@@ -1,4 +1,4 @@
-// LINT_TAG 95C92A008E4CC4BE635AF6A211860CD56EC3E8DF4AF2ACC9C0E2FF733FC82B15
+// LINT_TAG 61FFA816398D5369A9E3A3A9B9EBEC4DEA9F43CF973C1CE1ACC92C3BE3C62F73
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -803,7 +803,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         if ( this.chRecord && this.chRecord.chSupplier) {
             let params = {
                 "supplier":     this.chRecord.chSupplier,
-                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? 'N/A' : this.chRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{
@@ -2002,7 +2002,7 @@ class ChEvaluationController extends ComplaintHandlingController {
     }
 
     /**Used when WD status is disabled and while processing from WPD to WA */
-    createCHApprovalGroup ( newWhoResp ) {
+    createCHApprovalGroup ( newWhoResp, approvalGroup ) {
         if ( newWhoResp ) {
             let params = {
 
@@ -2012,7 +2012,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "locateCode":                 this.chRecord.chLocation,
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    this.userData.loginId,
-                "groupId":                    newWhoResp,
+                "groupId":                    approvalGroup,
+                "chWhoResp":                  newWhoResp,
                 "isInternalUser":             this.internalUser,
                 "isCreateApprovalGroup":      true,
 

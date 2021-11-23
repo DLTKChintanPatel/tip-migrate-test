@@ -1,4 +1,4 @@
-// LINT_TAG D5C8F5E6CE82A0314A031C69B8342F0E1BF3809378951FAC7B2100AE216E0431
+// LINT_TAG 137097C1AF6292C6C73A4C3D87353F6DC4010B99BE7BAB5C555EBE9B5EF7B300
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -714,6 +714,9 @@ class TraceableConfigurationController extends ComponentController {
     }
 
     prepParamsForReport() {
+        if (this.processReport.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.processReport.partNumber);
+        }
         let params = {
             ...this.processReport,
             'businessUnit': this.userData.businessUnit

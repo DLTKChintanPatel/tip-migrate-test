@@ -1,4 +1,4 @@
-// LINT_TAG B10DE11D93E44AACDB3A1C1B5D50CEFA933F29F3BEB4ADC510A66A29160458F6
+// LINT_TAG 1F8ED70D56A446426F84F215887D1D18B4BF29CDB2C97096A45D0AE1E58586B3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -9,6 +9,7 @@ import Enums from '../../common/enums';
 var parentScope = {};
 var multiSelect = false;
 var additionalParams = {};
+var thisScope;
 
 class LoginIdFindFormController {
     constructor($stateParams, $state, $q, $scope, $compile, $timeout, dataService) {
@@ -37,6 +38,7 @@ class LoginIdFindFormController {
         this.loginIdListGridData = [];
         this.findForm = {};
         this.isOKDisabled = false;
+        thisScope = this;
     }
 
     isNullOrEmpty(field) {
@@ -298,6 +300,13 @@ export function openLoginIdFindForm(pageScope, selectionModeMultiple, params) {
 
     if (params) {
         additionalParams = params;
+        if (params.supervisor) {
+            thisScope.findForm.supervisor = params.supervisor;
+            thisScope.supervisorFixed = true;
+        } else {
+            thisScope.findForm.supervisor = null;
+            thisScope.supervisorFixed = false;
+        }
     } else {
         additionalParams = {};
     }

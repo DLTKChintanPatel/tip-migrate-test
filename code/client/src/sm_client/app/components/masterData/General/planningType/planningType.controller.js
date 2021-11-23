@@ -1,4 +1,4 @@
-// LINT_TAG FCC7254BAA75DF0C399B391EB8DBC104653C479AD8C4033BD65AF32BB3954064
+// LINT_TAG 3DC850621EA4EB195E2E411E13819AAB3520A53134BF0CDF6EB0358341912FC1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -166,7 +166,8 @@ class PlanningTypeController extends ComponentController {
             "planningType": this.domain.query.planningType,
             "planningDesc": this.domain.query.planningDesc,
             "rStatus":      this.domain.query.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.query.usingChildren
         };
         $log.info('PARAMS = ', params);
         this.planningTypeService.listPlanningTypes( params )

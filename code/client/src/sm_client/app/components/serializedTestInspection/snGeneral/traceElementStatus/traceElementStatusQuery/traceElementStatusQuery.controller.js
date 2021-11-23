@@ -1,4 +1,4 @@
-// LINT_TAG 9D77EB47323763C0C64C8045963C8E76BD39F7166F4C72002981C8310E6294FF
+// LINT_TAG 9BCD89BA595B8B11E59AF02AEB3CFEC9D08250557F6B6AB34771A538660AC173
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -127,6 +127,12 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
     }
 
     performQuery() {
+        if (this.domain.queryObject.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.domain.queryObject.workOrder);
+        }
+        if (this.domain.queryObject.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+        }
         let params = {
             "businessUnit":        this.userData.businessUnit,
             "partNumber":          this.domain.queryObject.partNumber,

@@ -1,4 +1,4 @@
-// LINT_TAG 1F6245EEF44C1BEF8501A68C74FFDEBC56ACFB7CD3EDD9836D55C1E96182CC73
+// LINT_TAG 36B4C8BB13EBD9B9E7EEC4B6871195D9EC2B390B098C97B90D075D605FDCF11D
 'use strict';
 
 import $log from 'hlog';
@@ -37,10 +37,14 @@ class ConsumableInventoryFindFormController {
         this.consumableInventoryListGridConfig = this.getConsumableInventoryListGridConfig();
         this.consumableInventoryListGridData = [];
         this.findForm = {};
+        this.MRUList = this.dataService.getMRUList("consumableInventoryMRU");
     }
 
     findConsumableInventory() {
         this.consumableInventoryListGridData = [];
+        if (this.findForm.itemNumber) {
+            this.dataService.addMRUEntry("consumableInventoryMRU", this.findForm.itemNumber);
+        }
         let params = {
             ...this.findForm,
             "rStatus":                  "A",

@@ -1,4 +1,4 @@
-// LINT_TAG 64AEFF45BE38EB9FEFBD7EDBF00947D69410B30FC68709680A096C47F54C8C42
+// LINT_TAG 21E1699660BC231BF6B4CB834C7ECF175EC88AD48F9975A74C436CAED9F8C17F
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -8,7 +8,7 @@ import moment from 'moment';
 import QRCode from 'qrcode';
 class InventoryMasterController extends ComponentController {
     constructor(name, dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, inventoryMasterDomain);
         this.domain = inventoryMasterDomain;
         this.inventoryMasterService = inventoryMasterService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -46,6 +46,7 @@ class InventoryMasterController extends ComponentController {
         });
 
         this.getImSetup();
+        this.getPwAdmin();
         this.activate();
         this.setRequalificationAttachmentConfig();
         this.setChangeStatusAttachmentConfig();
@@ -170,33 +171,12 @@ class InventoryMasterController extends ComponentController {
             });
     }
 
-    loadGtLocationList() {
-        if (!this.domain.gtLocationList || this.domain.gtLocationList.length == 0) {
-            let params = {
-                "businessUnit": this.userData.businessUnit,
-                "status":       "A",
-            };
-            this.dataService.listStockRoomLocation(params)
-                .then(data => {
-                    data = data.data;
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.domain.gtLocationList = data.gtLocationList;
-                        this.domain.gtLocationList.unshift({});
-                    }
-                });
-        }
-    }
-
-    getPwAdmin() {
-        if (!this.domain.pwAdmin || Object.keys(this.domain.pwAdmin).length == 0) {
-            const self = this;
-            let params = {
-                "businessUnit": this.userData.businessUnit,
-                "moduleType":   'TCM'
-            };
+    getPwAdmin(e) {
+        const self = this;
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'TCM'
+        };
 
             this.dataService.getModuleSetupData(params)
                 .then(data => {

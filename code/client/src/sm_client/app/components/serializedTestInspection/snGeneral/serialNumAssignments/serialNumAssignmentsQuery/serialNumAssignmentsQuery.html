@@ -57,7 +57,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" >{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.workOrder" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:5')">
+                    <input type="text" class="form-control" list="workOrderMRUList" ng-model="vm.domain.queryObject.workOrder" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:5')">
                     <datalist id="workOrderMRUList">
                         <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                     </datalist>

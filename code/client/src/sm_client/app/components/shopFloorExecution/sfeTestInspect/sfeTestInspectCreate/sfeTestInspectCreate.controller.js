@@ -1,4 +1,4 @@
-// LINT_TAG 59282CBCECA497F383964FBA70F32DB37C326DEC1A9BEDCE725EC2B108DEC4DC
+// LINT_TAG CD118AA899124FFF696DD60F717893CD7EBCAF9CE46E775FB45A22AC703F9C1E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -855,6 +855,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.componentDetails.defectCode = JSON.parse(this.dataObject.selectedDefectCode).defectCode;
             this.componentDetails.defectQty = this.dataObject.defectQty;
             componentArr = [ this.componentDetails ];
+            if (this.componentDetails.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.componentDetails.partNumber);
+            }
         }
         componentArr.forEach(row => {
             row.partNumber = row.partNumber ? row.partNumber.toUpperCase() : row.partNumber;
@@ -2315,6 +2318,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.currentDateCodeEntry = angular.copy(this.dateCodeEntry);
     }
     saveDateCodeEntry() {
+        if (this.currentDateCodeEntry.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.currentDateCodeEntry.partNumber);
+        }
         this.dateCodeEntry = angular.copy(this.currentDateCodeEntry);
     }
     resetDateCodeEntry() {

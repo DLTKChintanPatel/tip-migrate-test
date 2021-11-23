@@ -1,4 +1,4 @@
-// LINT_TAG AFB0F096F0BAF53D377A8B3636C199017296C7B2CEFBDBDF8EDEA7BDA61778C6
+// LINT_TAG 87B5E9749283631959DA5D38237486EBD72B03DC6412AC9DDE961B42A77CC8D8
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,6 +23,7 @@ class AdvProductQualityController extends ComponentController {
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.advProductQualityService = advProductQualityService;
+        this.notificationService = notificationService;
         this.userData = this.dataService.getUser().getUserData();
         this.timeout = $timeout;
         this.BROADCAST_MESSAGES = {
@@ -1265,7 +1266,7 @@ class AdvProductQualityController extends ComponentController {
         if (this.notificationService) {
             this.unsubscribeApqRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
-            this.subscribedRecords.push(this.getCurrentRecordSn());
+            this.domain.subscribedRecords.push(this.getCurrentRecordSn());
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 917B13E929E15114B15D3F0CAD1DBCDC0AD364F7A2E465F7321A8B8AB683D514
+// LINT_TAG 11D38CB0E51236E9815E15242A9671B6A0EC59D294A6A64AA0AEE8916D2E85CB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -119,6 +119,9 @@ class ProcessMonthlyResultsController extends ComponentController {
                 params.processType = "UI";
                 params.debugMode = false;
             } else {
+                if (this.partNumber) {
+                    this.dataService.addMRUEntry('partNumberMRU', this.partNumber);
+                }
                 params = {
                     "businessUnit":          userData.businessUnit,
                     "ratingBySupplier":      this.domain.resultType == "bySupplier",

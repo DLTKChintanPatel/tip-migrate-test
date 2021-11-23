@@ -1,4 +1,4 @@
-// LINT_TAG FD7BD6EB558E77323FA0C1F53F5F410EF8FD1943B314B374BC7D4137B72A0CD6
+// LINT_TAG DFC926C3423A7C1808BCCFEA897694A5622FAFE246917903A2F28DF7D1CC2EBA
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3510,6 +3510,12 @@ class TcDetailController extends TraceableConfigurationController {
                 this.domain.listRefreshForDetail = true;
             }
             let updateOperation = this.modifyTcRecord.ulOperation != this.snUpperLevel.ulOperation;
+            if (this.modifyTcRecord.workOrder) {
+                this.dataService.addMRUEntry('workOrderMRU', this.modifyTcRecord.workOrder);
+            }
+            if (this.modifyTcRecord.ulPartNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.modifyTcRecord.ulPartNumber);
+            }
             this.clickSave(this.modifyTcRecord).then(() => {
                 if (updateOperation) {
                     let params = {
@@ -4015,6 +4021,12 @@ class TcDetailController extends TraceableConfigurationController {
     createIndependentTc() {
         if (!this.validateCreateTcData()) {
             return;
+        }
+        if (this.newTcRecord.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.newTcRecord.workOrder);
+        }
+        if (this.newTcRecord.ulPartNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.newTcRecord.ulPartNumber);
         }
         let params = this.newTcRecord;
         params.configEffDate = params.configEffDate ? this.dateToFrmtDate(params.configEffDate) : null,

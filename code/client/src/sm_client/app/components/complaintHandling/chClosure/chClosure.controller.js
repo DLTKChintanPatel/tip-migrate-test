@@ -1,4 +1,4 @@
-// LINT_TAG BDA837ED45BBE8B3DE90DC9D9AD1412234F9767983013284DE0060CD5441B564
+// LINT_TAG 4A56B286DE58A75CD4D9D6C43921B2B0D7ED9BBB68D4E3DB24A665166DF4343E
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -983,7 +983,7 @@ class chClosureController extends ComplaintHandlingController {
         if ( this.chRecord && this.chRecord.chSupplier) {
             let params = {
                 "supplier":     this.chRecord.chSupplier,
-                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? 'N/A' : this.chRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{

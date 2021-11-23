@@ -1,4 +1,4 @@
-// LINT_TAG E6B4D1132AC1485384BBD2E2C3CF235252C75B7A96D881C939B21D52EDD0C13D
+// LINT_TAG C3084E6C1A84B6A3C0A6748360A6A081A5F72BE050EEFACCCCC75EA0B5A333D5
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from './../mdTaskCode.controller';
@@ -27,7 +27,8 @@ class MDTaskCodeQueryController extends MDTaskCodeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = {
-            "active": true
+            "active":        true,
+            "usingChildren": false
         };
         this.setDefaultFieldValues();
     }
@@ -45,7 +46,8 @@ class MDTaskCodeQueryController extends MDTaskCodeController {
             "appliesToCM":              this.domain.queryData.appliesToCM ? this.domain.queryData.appliesToCM === true ? "T" : "F" : this.domain.queryData.appliesToCM === false ? "F" : null,
             "header":                   this.domain.queryData.header ? this.domain.queryData.header === true ? "T" : "F" : this.domain.queryData.header === false ? "F" : null,
             "riskAssesmentRequired":    this.domain.queryData.riskAssesmentRequired ? this.domain.queryData.riskAssesmentRequired === true ? "T" : "F" : this.domain.queryData.riskAssesmentRequired === false ? "F" : null,
-            "alwScheduleStatImpactApq": this.domain.queryData.alwScheduleStatImpactApq ? this.domain.queryData.alwScheduleStatImpactApq === true ? "T" : "F" : this.domain.queryData.alwScheduleStatImpactApq === false ? "F" : null
+            "alwScheduleStatImpactApq": this.domain.queryData.alwScheduleStatImpactApq ? this.domain.queryData.alwScheduleStatImpactApq === true ? "T" : "F" : this.domain.queryData.alwScheduleStatImpactApq === false ? "F" : null,
+            "queryLbu":                 this.domain.queryData.usingChildren
         };
         this.dataService.getMDTaskCode( params )
             .then( data => {

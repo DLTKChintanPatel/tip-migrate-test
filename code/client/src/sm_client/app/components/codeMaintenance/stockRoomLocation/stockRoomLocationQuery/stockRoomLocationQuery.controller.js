@@ -1,4 +1,4 @@
-// LINT_TAG 3D9758FE24D38EB274033B9BB55B2B08944636CBBA4BB7D9C37F9E7197A5646
+// LINT_TAG A8BB4608882CDDE4C6B6FD01EB578867778358B6F6A25AF92A20FF57108E02F5
 'use strict';
 import $log from 'hlog';
 import StockRoomLocationController from '../stockRoomLocation.controller';
@@ -15,7 +15,6 @@ class StockRoomLocationQueryController extends StockRoomLocationController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.stockRoomLocationService = stockroomlocationservice;
         this.domain = stockroomlocationdomain;
-        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
         $scope.$on('RECORD_CHANGED', function () {
             $log.info('recordChanged');
         });

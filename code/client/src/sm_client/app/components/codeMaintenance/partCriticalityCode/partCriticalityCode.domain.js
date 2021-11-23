@@ -1,4 +1,4 @@
-// LINT_TAG 3600DD7721207C7FCD380EF80022EEA4760C8D05EB701565B3FD073AB74CA0E6
+// LINT_TAG CC4CCFB224BD4D47D54A7149D7F951499923B4999BA8F4ADBA8C9023048F3C88
 'use strict';
 import $log from 'hlog';
 
@@ -15,23 +15,24 @@ class PartCriticalityCodeDomain {
         this.currentSelectedRecord = {};
         this.originalGridData = [];
         this.originalGridDataResults = [];
-        this.isScreenReadOnly =false;
+        this.isScreenReadOnly = false;
         this.query = {
-            active: true
+            "active":        true,
+            "usingChildren": false
         };
         this.mapSource = {};
     }
 
     createMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.originalGridData.slice(),
-            paginate: false
+            "store":    this.originalGridData.slice(),
+            "paginate": false
         });
     }
 
     dumpToLog () {
         $log.info( 'partCriticalityCodeDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new PartCriticalityCodeDomain();
