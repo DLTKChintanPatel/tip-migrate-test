@@ -1,4 +1,4 @@
-// LINT_TAG EF7ECF04F8897AF251CD1AC7475128E6528CC939396CD7853369F2C0F724BB47
+// LINT_TAG 6150570507EE28D5BCF818A7C12EA6C7043FC1FFE73DE732B610EFD80E7E40D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2269,7 +2269,9 @@ public class NonconformanceReportService {
         
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "ncLabelReport" + File.separator + "NCLabelReport.jasper";
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "ncLabelReport" + File.separator;
+        String fileName = (request.getNcLabelVersion() == 1) ? "NCLabelReport.jasper" : "NCLabelReport2.jasper";
+        compiledReportFilePath += fileName;
         response = this.fillNcLabel(compiledReportFilePath, request);
         return response;
     }
