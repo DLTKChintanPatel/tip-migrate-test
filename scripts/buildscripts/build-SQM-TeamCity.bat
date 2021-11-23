@@ -23,7 +23,11 @@ Rem call mvn antrun:run
 Rem cd ..
 
 copy /B TipQAWeb\target\TipQAWeb.war ..\product\TipQAWeb.war
-copy /B TipQAWeb\target\TipQAWeb_obf.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
+Rem copy /B TipQAWeb\target\TipQAWeb_obf.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
+
+Rem this is necessary because ant is not invoked.
+copy /B TipQAWeb\target\TipQAWeb.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
+
 MKDIR ..\product\TipQAWeb\WEB-INF\database_scripts
 xcopy /s TipQAWeb\target\TipQAWeb\WEB-INF\database_scripts ..\product\TipQAWeb\WEB-INF\database_scripts
 MKDIR ..\product\TipQAWeb\WEB-INF\lib
