@@ -16,7 +16,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o231121sa';
+  filename := 'o231121ap';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -31,7 +31,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
     BEGIN
-      execute immediate 'CREATE INDEX NC_TYPE_EXT001 on NC_TYPE_EXT (BUSINESS_UNIT, NC_TYPE_PK, TYPE_CODE)';
+      execute immediate 'CREATE INDEX NC_TYPE_EXT001 on NC_TYPE_EXT (BUSINESS_UNIT, TYPE_CODE)';
+    EXCEPTION
+      WHEN object_exists THEN
+      NULL;
+    END;
+	
+	BEGIN
+      execute immediate 'CREATE INDEX NC_TYPE_EXT002 on NC_TYPE_EXT (BUSINESS_UNIT, NC_TYPE_PK)';
     EXCEPTION
       WHEN object_exists THEN
       NULL;

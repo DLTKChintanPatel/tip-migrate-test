@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm231121sa'
+select @filename = 'm231121ap'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -29,7 +29,13 @@ Begin
 	SET @ex = dbo.indexExists('NC_TYPE_EXT', 'NC_TYPE_EXT001');
 	IF @ex < 1
 	BEGIN
-		CREATE INDEX NC_TYPE_EXT001 ON NC_TYPE_EXT (BUSINESS_UNIT, NC_TYPE_PK, TYPE_CODE);
+		CREATE INDEX NC_TYPE_EXT001 ON NC_TYPE_EXT (BUSINESS_UNIT, TYPE_CODE);
+	END;
+	
+	SET @ex = dbo.indexExists('NC_TYPE_EXT', 'NC_TYPE_EXT002');
+	IF @ex < 1
+	BEGIN
+		CREATE INDEX NC_TYPE_EXT002 ON NC_TYPE_EXT (BUSINESS_UNIT, NC_TYPE_PK);
 	END;
     
 	-- ----------------------------------------------------------------------
