@@ -36,13 +36,6 @@ BEGIN
       WHEN object_exists THEN
       NULL;
     END;
-	
-	BEGIN
-      execute immediate 'CREATE INDEX NC_TYPE_EXT_HIST002 on NC_TYPE_EXT_HIST (BUSINESS_UNIT, NC_TYPE_PK)';
-    EXCEPTION
-      WHEN object_exists THEN
-      NULL;
-    END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
