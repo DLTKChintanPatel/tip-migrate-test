@@ -82,4 +82,11 @@
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_PROCESS_TO_DEFECT_REL002" ON "G_PROCESS_TO_DEFECT_REL" ("BUSINESS_UNIT", "PROCESS_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

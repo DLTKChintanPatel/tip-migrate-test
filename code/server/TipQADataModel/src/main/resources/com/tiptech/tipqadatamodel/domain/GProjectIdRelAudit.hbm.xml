@@ -83,4 +83,11 @@
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "GPROJECTIDRELAUDIT002" ON "G_PROJECT_ID_REL_AUDIT" ("BUSINESS_UNIT", "PROJECT", "LOGINID")
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

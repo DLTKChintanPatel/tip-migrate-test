@@ -1,4 +1,4 @@
-// LINT_TAG 22BF3BAF6E4ABE48373BE23CDB677E02B30786DECE450D8E054FDD5DC73FDC12
+// LINT_TAG 12882C13E25D1B14F35A8BB5E9BA43EE02F4C367464E733AB51CB01816D503F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -131,7 +131,11 @@ public class SupplierCommunicationService {
     public SupplierCommunicationSaveResponseDTO saveLetterSetup(SupplierCommunicationSaveRequestDTO request)throws SQLException {
         SupplierCommunicationSaveResponseDTO response = new SupplierCommunicationSaveResponseDTO();
         SrVendorLetter letterSetup = request.getLetterSetup();
-        Boolean isNewRecord = (letterSetup.getSrVendorLetterPk() < 1);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        SrVendorLetter letterSetupPrevDef = supplierCommunicationDao.getLetterSetupPortalDefaultRecord(businessUnitList);
+        if (letterSetup.getUseAsPortalDefault().equals("T") && !Objects.isNull(letterSetupPrevDef) && letterSetupPrevDef.getSrVendorLetterPk() != letterSetup.getSrVendorLetterPk()) {
+            letterSetupPrevDef.setUseAsPortalDefault("F");
+        }
         SupplierCommunicationMemo memoText = request.getMemoText();
         if (memoText.isUpdateAddressText()){
             long addressMtsn = memoService.saveMemo("SR", letterSetup.getBusinessUnit(), memoText.getAddressText(), letterSetup.getAddressMtsn());
@@ -170,7 +174,7 @@ public class SupplierCommunicationService {
         
         letterSetup.setRevisedBy(request.getLoginId());
         letterSetup.setRevisionDate(dateUtils.getCurrentUTCDate());
-        response = supplierCommunicationDao.saveLetterSetup(letterSetup, request.getLetterSetupQm(), request.getDatabaseType());
+        response = supplierCommunicationDao.saveLetterSetup(letterSetup, request.getLetterSetupQm(), request.getDatabaseType(), letterSetupPrevDef);
         return response;
     } 
     

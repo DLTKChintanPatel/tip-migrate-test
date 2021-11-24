@@ -44,7 +44,13 @@
     <drop></drop>
   </database-object>
 
-
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "RI_SUB_TIER_ASSOCIATION" ON "RI_SUB_TIER_ASSOCIATION" ("RI_RECORD_PK", "BUSINESS_UNIT", "SUB_TIER_SUPPLIER_NAME", "SUB_TIER_SUPPLIER_NUMBER")
+        </create>
+        <drop></drop>
+    </database-object>
+    
 
   <database-object>
     <create>

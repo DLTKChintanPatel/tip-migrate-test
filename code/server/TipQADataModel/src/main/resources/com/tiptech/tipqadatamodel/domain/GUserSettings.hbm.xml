@@ -55,6 +55,34 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_USER_SETTINGS002" ON "G_USER_SETTINGS" ("MODULE", "SETTING_TYPE", "GENERIC_NAME", "SPECIFIC_NAME", "VERSION")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_USER_SETTINGS003" ON "G_USER_SETTINGS" ("LOGINID", "MODULE", "SPECIFIC_NAME", "SETTING_TYPE", "GENERIC_NAME")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_USER_SETTINGS004" ON "G_USER_SETTINGS" ("MODULE", "SPECIFIC_NAME", "SETTING_TYPE", "GENERIC_NAME")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_USER_SETTINGS005" ON "G_USER_SETTINGS" ("LOGINID", "MODULE", "VERSION", "SPECIFIC_NAME", "GENERIC_NAME")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

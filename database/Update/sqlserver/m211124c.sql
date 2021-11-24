@@ -3,15 +3,15 @@
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
        date: 11/24/2021
-   versions: WEB
+   versions: 10.0.0.16
       issue: TWJ-6084
-       desc: Add SET_ALLOC_MAT_CURE_ON_OP_COMP and INIT_MACH_HANDL_EXP_IN_SFE in GT_MASTER and GT_MASTER_HIST
+       desc: Add MAT_HANDLING_LIFE_MINUTES and MAT_HANDLING_LIFE_WARN_MINUTES in G_ITEM_MASTER_EXT
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm211124d'
+select @filename = 'm211124c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -26,28 +26,16 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	set @ex = dbo.columnExists('GT_MASTER', 'SET_ALLOC_MAT_CURE_ON_OP_COMP');
+	set @ex = dbo.columnExists('G_ITEM_MASTER_EXT', 'MAT_HANDLING_LIFE_MINUTES');
 	if @ex < 1
 	begin
-		ALTER TABLE GT_MASTER ADD SET_ALLOC_MAT_CURE_ON_OP_COMP NVARCHAR(1) NULL DEFAULT 'F' WITH VALUES;
+		ALTER TABLE G_ITEM_MASTER_EXT ADD MAT_HANDLING_LIFE_MINUTES NUMERIC(10,0) NULL;
 	end;
 	
-	set @ex = dbo.columnExists('GT_MASTER', 'INIT_MACH_HANDL_EXP_IN_SFE');
+	set @ex = dbo.columnExists('G_ITEM_MASTER_EXT', 'MAT_HANDLING_LIFE_WARN_MINUTES');
 	if @ex < 1
 	begin
-		ALTER TABLE GT_MASTER ADD INIT_MACH_HANDL_EXP_IN_SFE NVARCHAR(1) NULL DEFAULT 'F' WITH VALUES;
-	end;
-
-    set @ex = dbo.columnExists('GT_MASTER_HIST', 'SET_ALLOC_MAT_CURE_ON_OP_COMP');
-	if @ex < 1
-	begin
-		ALTER TABLE GT_MASTER_HIST ADD SET_ALLOC_MAT_CURE_ON_OP_COMP NVARCHAR(1) NULL DEFAULT 'F' WITH VALUES;
-	end;
-	
-	set @ex = dbo.columnExists('GT_MASTER_HIST', 'INIT_MACH_HANDL_EXP_IN_SFE');
-	if @ex < 1
-	begin
-		ALTER TABLE GT_MASTER_HIST ADD INIT_MACH_HANDL_EXP_IN_SFE NVARCHAR(1) NULL DEFAULT 'F' WITH VALUES;
+		ALTER TABLE G_ITEM_MASTER_EXT ADD MAT_HANDLING_LIFE_WARN_MINUTES NUMERIC(10,0) NULL;
 	end;
     
 	
