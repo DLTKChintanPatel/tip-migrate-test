@@ -1,4 +1,4 @@
-// LINT_TAG F99237AD3CC24FAE6119D18FC580AB6FE854BC1B1AE022AB99063929B0EE1F65
+// LINT_TAG 1B1265DE90619C84E51C4BE99C87F290C06A1D835918B032ACC819E43C912AF0
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -36,6 +36,7 @@ class LogEventsQueryController extends LogEventsController {
             } else {
                 if (data.data.eventList) {
                     this.eventTypeList = data.data.eventList.map(event => event.eventType);
+                    this.eventTypeList = this.eventTypeList.sort((a, b) => a > b ? 1 : -1);
                     this.eventTypeList.splice(0, 0, '');
                 }
             }
