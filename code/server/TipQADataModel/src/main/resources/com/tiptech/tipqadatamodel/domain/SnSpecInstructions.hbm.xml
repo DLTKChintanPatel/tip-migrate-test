@@ -136,6 +136,69 @@
     </create>
     <drop></drop>
   </database-object>
+  
+  <database-object>
+    <create>
+      CREATE INDEX "SN_SPEC_INSTRUCTIONS004" ON "SN_SPEC_INSTRUCTIONS" ("BUSINESS_UNIT", "OPERATION_CODE", "PART_NUMBER", "STEP_ORDER", "STEP_ORDER_SUB", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_SPEC_INSTRUCTIONS005" ON "SN_SPEC_INSTRUCTIONS" ("BUSINESS_UNIT", "OPERATION_CODE", "SPEC_INST_REV", "STEP_ORDER", "STEP_ORDER_SUB", "WORK_ORDER")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_SPEC_INSTRUCTIONS006" ON "SN_SPEC_INSTRUCTIONS" ("BUSINESS_UNIT", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_SPEC_INSTRUCTIONS007" ON "SN_SPEC_INSTRUCTIONS" ("BUSINESS_UNIT", "R_STATUS", "WORK_ORDER")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_SPEC_INSTRUCTIONS008" ON "SN_SPEC_INSTRUCTIONS" ("BUSINESS_UNIT", "SPEC_INST_REV", "WORK_ORDER")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_SPEC_INSTRUCTIONS009" ON "SN_SPEC_INSTRUCTIONS" ("BUSINESS_UNIT", "SPEC_INST_SN", "CHANGE_EVENT_NUM")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_SPEC_INSTRUCTIONS010" ON "SN_SPEC_INSTRUCTIONS" ("BUSINESS_UNIT", "SPEC_INST_SN", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_SPEC_INSTRUCTIONS011" ON "SN_SPEC_INSTRUCTIONS" ("BUSINESS_UNIT", "WORK_ORDER")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_SPEC_INSTRUCTIONS012" ON "SN_SPEC_INSTRUCTIONS" ("BUSINESS_UNIT", "OPERATION_CODE", "PART_NUMBER", "PART_REVISION", "R_STATUS", "WORK_ORDER")
+    </create>
+    <drop></drop>
+  </database-object>
 
 
 

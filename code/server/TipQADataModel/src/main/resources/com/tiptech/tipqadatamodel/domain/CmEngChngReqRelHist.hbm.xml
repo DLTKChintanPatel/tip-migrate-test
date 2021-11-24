@@ -122,7 +122,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX CM_ENG_CHNG_REQ_REL_HIST001 ON CM_ENG_CHNG_REQ_REL_HIST ("BUSINESS_UNIT", "CMSN")
+            CREATE INDEX "CM_ENG_CHNG_REQ_REL_HIST001" ON "CM_ENG_CHNG_REQ_REL_HIST" ("BUSINESS_UNIT", "CMSN")
         </create>
         <drop></drop>
     </database-object>
