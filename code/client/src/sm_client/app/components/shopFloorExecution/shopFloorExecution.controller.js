@@ -1,4 +1,4 @@
-// LINT_TAG 78E46F19D6F7DF9DCC2175C9F4F415BD0F73F07676BC77E0C449A8D8185BE708
+// LINT_TAG 73C972945F77AF522A64BB13F00F238D91A27358C5B89F7D992511615BCEA9A4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10329,7 +10329,7 @@ class ShopFloorExecutionController extends ComponentController {
     startCreateConfig () {
         this.tccData = {};
         let selectedRows = this.createConfigRowsData;
-        this.tccData.workOrder =  this.domain.selectedWorkOrderData.workOrder ? this.domain.selectedWorkOrderData.workOrder : 'N/A';
+        this.tccData.workOrder =  this.domain.selectedWorkOrderData.workOrder ? this.domain.selectedWorkOrderData.workOrder : (this.snSetup ? this.snSetup.substWorkOrder : 'N/A');
         this.tccData.partNumber = this.domain.selectedWorkOrderData.partNumber;
         this.tccData.partRevision = this.domain.selectedWorkOrderData.partRevision ? this.domain.selectedWorkOrderData.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
         this.tccData.serialNumberList = [];
@@ -10516,7 +10516,7 @@ class ShopFloorExecutionController extends ComponentController {
             params.partRevision = this.BOMPartRevRowSelectedData.ulPartRev;
             this.bomPartRevExits = false;
         } else {
-            params.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
+            params.partRevision = this.configurationPartRev ? this.configurationPartRev :  (this.snSetup ? this.snSetup.substPartRev : 'N/A');
         }
         params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
         params.skipBomUpperLevelValidation = this.skipBomUpperLevelValidation ? this.skipBomUpperLevelValidation : false;
@@ -11931,6 +11931,8 @@ class ShopFloorExecutionController extends ComponentController {
                     this.currentLowerRecord = {};
                 }
                 this.currentLowerRecord.availableQuantity = 0;
+                result.snTransactMaterialGridDataList = result.snTransactMaterialGridDataList.filter(material => material.serialnum === filter.serialnum);
+                result.gLotTransactMaterialGridDataList = result.gLotTransactMaterialGridDataList.filter(material => material.lotNumber === filter.lotNumber);
                 if (this.currentLowerRecord.traceBySerialNumber == "T" && result.snTransactMaterialGridDataList && result.snTransactMaterialGridDataList.length > 0) {
                     result.snTransactMaterialGridDataList.forEach(element => {
                         element.isLotTransaction = false;
@@ -11946,7 +11948,6 @@ class ShopFloorExecutionController extends ComponentController {
                         this.currentLowerRecord.availableQuantity += element.transactionQuantity;
                     });
                 }
-                this.filterTransactMaterials(filter);
                 // result.woPickListTransactMaterialGridDataList.forEach(element => {
                 //     element.transactionType = "N";
                 //     element.partNumber = element.component;
@@ -11959,22 +11960,6 @@ class ShopFloorExecutionController extends ComponentController {
                 // this.transactionTypeDropDownChange();
             }
         });
-    }
-
-    filterTransactMaterials(filter) {
-        let filterProperties = [ "lotNumber", "serialnum" ];
-        let doesPassFilter = (material) => {
-            let passed = true;
-            filterProperties.forEach(property => {
-                let filterValue = lodash.get(filter, property, null);
-                let materialValue = lodash.get(material, property, null);
-                if (!this.isNullOrEmpty(filterValue) && filterValue != materialValue) {
-                    passed = false;
-                }
-            });
-            return passed;
-        };
-        this.lowerLevelTransactMaterialGridData = this.lowerLevelTransactMaterialGridData.filter(doesPassFilter);
     }
 
     getLowerLevelTransactionTypeList() {

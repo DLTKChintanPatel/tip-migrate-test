@@ -1,4 +1,4 @@
-// LINT_TAG D95C55406B0430F46B5E630DD5D42CB8F18CD67054ED5628662A2392BAC02DE5
+// LINT_TAG B50479CA040749E0B813EFDC2CD2758EB8DDC658286590181FAA8F918CCF9A97
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -667,7 +667,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         if (this.chRecord && this.chRecord.chSupplier) {
             let params = {
                 "supplier":     this.chRecord.chSupplier,
-                "siteCode":     this.isNullOrEmpty(this.chRecord.siteCode) ? 'N/A' : this.chRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty(this.chRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2B1E1055C91C84AA4A53A56B66E96A53C71E611AB377C17494C079A31982FF1D
+// LINT_TAG 4F42F11E3D1C60DD138A3BBDD0424D7D7A070CF9A0952038780D915884B1376B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3158,7 +3158,7 @@ class IpInspectResultController extends IpInspectController {
             params.partRevision = this.BOMPartRevRowSelectedData.ulPartRev;
             this.bomPartRevExits = false;
         } else {
-            params.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
+            params.partRevision = this.configurationPartRev ? this.configurationPartRev : (this.snSetup ? this.snSetup.substPartRev : 'N/A');
         }
         params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
         params.skipBomUpperLevelValidation = this.skipBomUpperLevelValidation ? this.skipBomUpperLevelValidation : false;

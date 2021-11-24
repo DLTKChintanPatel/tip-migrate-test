@@ -1,4 +1,4 @@
-// LINT_TAG 63BC812F0F00DE35B8C80C010414EDD54B696DE30F627B0D02423019305F9FBE
+// LINT_TAG 66A3E6AD1B8F160E663EE73934609D73C27483ECAB0B48A45804209AA499688A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -427,7 +427,7 @@ class CaApprovalsController extends CorrectiveActionController {
         if ( this.caRecord && this.caRecord.caSupplier ) {
             let params = {
                 "supplier":     this.caRecord.caSupplier,
-                "siteCode":     this.isNullOrEmpty( this.caRecord.siteCode ) ? 'N/A' : this.caRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.caRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.caRecord.siteCode,
                 "businessUnit": this.caRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{

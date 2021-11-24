@@ -1,4 +1,4 @@
-// LINT_TAG 88D7D3E6D1A53E15B977B59394308C31A86CB0FDBB1DBF1ADFAC104D1E4653B0
+// LINT_TAG 813130736953AA2EEB54DCE796485F0E23F7D3DBECCC06FEEED9E928F371B5C4
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -2095,7 +2095,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.caRecord && this.caRecord.caSupplier ) {
             let params = {
                 "supplier":     this.caRecord.caSupplier,
-                "siteCode":     this.isNullOrEmpty( this.caRecord.siteCode ) ? 'N/A' : this.caRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.caRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.caRecord.siteCode,
                 "businessUnit": this.caRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{

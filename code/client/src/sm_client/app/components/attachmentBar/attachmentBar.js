@@ -1,4 +1,4 @@
-// LINT_TAG EA988764301B9C6B428D951A401D0EBEECF5DC51F780D92B00B2706218BAF165
+// LINT_TAG 52B42B07A094A12BB29CB2DBCE478A04A3ADD83CCC9408A9DCD24C50A413DC2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1371,7 +1371,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                                             attachmentExtra.latestDmStatus = data.data.resultList[0].latestDmStatus;
                                             attachmentExtra.isDmTemplate = data.data.resultList[0].isFillInTemplate == 'T';
                                             attachmentExtra.filenameShort = data.data.resultList[0].filename;
-                                            attachmentExtra.filename = data.data.resultList[0].filename;
+                                            if (data.data.resultList[0].filename || data.data.resultList[0].dmStatus == 'REL') {
+                                                attachmentExtra.filename = data.data.resultList[0].filename;
+                                            }
                                             return [ attachmentExtra ];
                                         } else {
                                             return [];

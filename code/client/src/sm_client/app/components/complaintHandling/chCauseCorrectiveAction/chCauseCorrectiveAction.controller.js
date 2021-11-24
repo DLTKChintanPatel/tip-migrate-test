@@ -1,4 +1,4 @@
-// LINT_TAG 7E29B88E0346907F1452C33E61F71E2BCEA18F481FFF622BA090902CDA160705
+// LINT_TAG 3D670B1342864489EABF0C62F8FF03FA2EAB3DB1823BCD577DEEF44DB7FA7FA
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -1167,7 +1167,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
             let self = this;
             let params = {
                 "supplier":     this.chRecord.chSupplier,
-                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? 'N/A' : this.chRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data => {

@@ -2345,7 +2345,7 @@ class AuditIdentificationController extends AuditProcessController {
         if (this.amRecord && this.amRecord.supplier) {
             let params = {
                 "supplier":     this.amRecord.supplier,
-                "siteCode":     this.isNullOrEmpty(this.amRecord.siteCode) ? 'N/A' : this.amRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty(this.amRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.amRecord.siteCode,
                 "businessUnit": this.amRecord.businessUnit
             };
             var self = this;

@@ -1,4 +1,4 @@
-// LINT_TAG C3E5C51D0AEDE8471674AAB86EA5C95E45DDEA086AC440B55AFD227116B3DB3C
+// LINT_TAG 7922F83CEA9E0D075428899D0821171898B625C6397AB5CA36C8E862BBBBC8AD
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -104,40 +104,39 @@ class ConsumableTransactionController extends ComponentController {
     }
 
     getRequestEmployee() {
-        if (this.domain.stateChanging) {
-            return;
-        } else if (this.isNullOrEmptyString(this.domain.header.loginId)) {
-            this.domain.requestingEmployee = {};
-            this.validateEmployee();
-        } else if (this.domain.requestingEmployee.loginId == this.domain.header.loginId) {
-            this.domain.header = {
-                ...this.domain.requestingEmployee
-            };
-            if (this.domain.invalidPassword) {
-                this.promptForPassword();
-            }
-        } else {
-            let params = {
-                "loginId":      this.domain.header.loginId,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.consumableTransactionService.getLoginIdList(params).then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else if (!data.loginIdList || data.loginIdList.length == 0) {
-                    this.domain.requestingEmployee = {};
-                    this.validateEmployee();
-                } else {
-                    this.domain.requestingEmployee = data.loginIdList[0];
-                    this.domain.header = {
-                        ...this.domain.requestingEmployee
-                    };
-                    this.validateEmployee();
-                    if (this.domain.requestingEmployee.loginId) {
-                        this.promptForPassword();
-                    }
+        if (this.domain.header.loginId) {
+            if (this.domain.stateChanging) {
+                return;
+            } else if (this.domain.requestingEmployee.loginId == this.domain.header.loginId) {
+                this.domain.header = {
+                    ...this.domain.requestingEmployee
+                };
+                if (this.domain.invalidPassword) {
+                    this.promptForPassword();
                 }
-            });
+            } else {
+                let params = {
+                    "loginId":      this.domain.header.loginId,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.consumableTransactionService.getLoginIdList(params).then(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else if (!data.loginIdList || data.loginIdList.length == 0) {
+                        this.domain.requestingEmployee = {};
+                        this.validateEmployee();
+                    } else {
+                        this.domain.requestingEmployee = data.loginIdList[0];
+                        this.domain.header = {
+                            ...this.domain.requestingEmployee
+                        };
+                        this.validateEmployee();
+                        if (this.domain.requestingEmployee.loginId) {
+                            this.promptForPassword();
+                        }
+                    }
+                });
+            }
         }
     }
 
@@ -147,25 +146,35 @@ class ConsumableTransactionController extends ComponentController {
                 this.showWarningMessage("ENTER_VALID_LOGINID").then(() => {
                     this.invalidHeader();
                 });
+                return Promise.reject();
+            } else {
+                return Promise.resolve();
             }
         } else if (this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.OFF) {
             this.domain.invalidHeader = false;
+            return Promise.resolve();
         } else if (this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.NULL_ALLOW && this.isNullOrEmptyString(this.domain.header.loginId)) {
             this.domain.invalidHeader = false;
+            return Promise.resolve();
         } else if (this.objectIsEmpty(this.domain.requestingEmployee)) {
             if (this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.VALIDATION) {
                 this.showWarningMessage('ENTER_VALID_LOGINID').then(() => {
                     this.invalidHeader();
                 });
+                return Promise.reject();
             } else {
-                this.messageDialogBoxService.show('THE_REQUESTING_EMPLOYEE_IS_NOT_A_VALID_LOGIN_ID_DO_YOU_WISH_TO_CONTINUE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                return this.messageDialogBoxService.show('THE_REQUESTING_EMPLOYEE_IS_NOT_A_VALID_LOGIN_ID_DO_YOU_WISH_TO_CONTINUE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                     if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.domain.invalidHeader = false;
+                        return Promise.resolve();
                     } else {
                         this.invalidHeader();
+                        return Promise.reject();
                     }
                 });
             }
+        } else {
+            return Promise.resolve();
         }
     }
 
