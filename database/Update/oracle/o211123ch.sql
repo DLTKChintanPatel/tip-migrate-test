@@ -30,7 +30,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
     BEGIN
-      execute immediate 'CREATE INDEX STG_SPECIFIC_CRITERIA001 ON STG_SPECIFIC_CRTIERIA (BUSINESS_UNIT, TRANS_TYPE, R_STATUS)';
+      execute immediate 'CREATE INDEX STG_SPECIFIC_CRITERIA001 ON STG_SPECIFIC_CRITERIA (BUSINESS_UNIT, TRANS_TYPE, R_STATUS)';
     EXCEPTION
       WHEN object_exists THEN
       NULL;
