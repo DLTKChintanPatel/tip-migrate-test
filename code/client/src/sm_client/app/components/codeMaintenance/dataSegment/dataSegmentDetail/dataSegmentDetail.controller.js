@@ -1,4 +1,4 @@
-// LINT_TAG 67223630B432DC643E29D8D9E93DF96DE1D029EA27BD0DFC316C91EE385F7255
+// LINT_TAG 7E3E897B122128BFE960EF5F76E97B7BBDB49AEF86A7277F093BCAF2427B5126
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -219,6 +219,7 @@ class DataSegmentDetailController extends DataSegmentController {
 
     isSegmentStyleDisabled () {
         switch (this.selectedElementType.id) {
+            case 'checkbox':
             case 'date':
             case 'datetimewithstamp':
             case 'textarea':

@@ -1,4 +1,4 @@
-// LINT_TAG 133EBF68B25D03A643E8ECDC7FDD80DA86ED8FE8E3F5C0333085A8509FA0E1C1
+// LINT_TAG EB9E7A55FE5831FB201218B3E6C37258B60D074FCC1A37FC55A0C5BDD4121BBA
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -82,6 +82,9 @@ class ViewAllocationsListController extends ViewAllocationsController {
         getterMap[conditionalFormatMap.roomTemperatureExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.roomTemperatureExpirationDate);
         getterMap[conditionalFormatMap.remainingCoolerMinutes.columnValue] = (data) => data.remainingCoolerMinutes;
         getterMap[conditionalFormatMap.coolerExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.coolerExpirationDate);
+        getterMap[conditionalFormatMap.matHandlingExpLifeDate.columnValue] = (data) => this.frmtDateToDate(data.matHandlingExpLifeDate);
+        getterMap[conditionalFormatMap.shelfLifeWipExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.shelfLifeExpirationDate);
+        getterMap[conditionalFormatMap.dateCured.columnValue] = (data) => this.frmtDateToDate(data.dateCured);
 
         formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap);
     }
@@ -507,7 +510,19 @@ class ViewAllocationsListController extends ViewAllocationsController {
                 "alignment": 'center',
                 "dataField": 'remainingCoolerMinutes',
                 "caption":   lang.REMAINING_COOLER_MINUTES
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'matHandlingExpLifeDate',
+                "dataType":  'datetime',
+                "format":    "MM/dd/yyyy hh:mm:ss a",
+                "caption":   lang.MATERIAL_HANDLING_LIFE_EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'remHandlingLifeMinCure',
+                "caption":   lang.REMAINING_HANDLING_LIFE_MINUTES_AT_CURE
+            },
         ];
         return columns;
     }

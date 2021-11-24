@@ -1,4 +1,4 @@
-// LINT_TAG 3AE92E4ECB277DA83165C54875CF72B3D831C181A06F101E6C18FAD9EAE159A8
+// LINT_TAG 58A9DC7C95AF690980FB5041A9BE2B3615FF056F3C90F556E1C1095C6C2C56C1
 'use strict';
 
 import $log from 'hlog';
@@ -236,24 +236,26 @@ class OutTransactionController extends ConsumableTransactionController {
     }
 
     checkOutTransactionData(warningAccepted = [], continueDespiteFails = false) {
-        let params = {
-            ...this.domain.info,
-            "gtType":               this.userData.gtData.gtype,
-            "stockRoom":            this.userData.gtData.stockRoom,
-            "loginId":              this.domain.header.loginId,
-            "warningAccepted":      warningAccepted,
-            "businessUnit":         this.userData.businessUnit,
-            "continueCheckOut":     continueDespiteFails,
-            "gtInventoryTransList": this.domain.originalGridData
-        };
-        this.outTransactionService.checkOutConsumableTransaction(params).then(data => {
-            if (data.message) {
-                this.showWarningMessage(data.message);
-            } else if (!this.objectIsEmpty(data.fails)) {
-                this.validateCheckOutServerSide(data.fails);
-            } else {
-                this.cancelTransaction();
-            }
+        this.validateEmployee().then(() => {
+            let params = {
+                ...this.domain.info,
+                "gtType":               this.userData.gtData.gtype,
+                "stockRoom":            this.userData.gtData.stockRoom,
+                "loginId":              this.domain.header.loginId,
+                "warningAccepted":      warningAccepted,
+                "businessUnit":         this.userData.businessUnit,
+                "continueCheckOut":     continueDespiteFails,
+                "gtInventoryTransList": this.domain.originalGridData
+            };
+            this.outTransactionService.checkOutConsumableTransaction(params).then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else if (!this.objectIsEmpty(data.fails)) {
+                    this.validateCheckOutServerSide(data.fails);
+                } else {
+                    this.cancelTransaction();
+                }
+            });
         });
     }
 
