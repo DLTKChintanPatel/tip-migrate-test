@@ -1,4 +1,4 @@
-// LINT_TAG 1E722D7E065FE7F88C4E0849EC267BC02084390A900BA81220AA4AD973D18D4A
+// LINT_TAG B47158FA646899CFE96384FFBCBF1FB7EC4E572935A62993A9834ACC53B555
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -931,7 +931,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
         sql.append("        TCM_TRANSACTION.DATE_REVISED, ");
         sql.append("        TCM_TRANSACTION.REVISED_BY, ");
-        sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION ");
+        sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE \n");
         
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
@@ -958,6 +959,10 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("        AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        LEFT JOIN IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION \n");
+        sql.append("        ON IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER\n");
+        sql.append("        AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT\n");
+
         
         for(String join : qOptions.getJoins()) {
             sql.append(join);
@@ -1049,7 +1054,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        IM_MATERIAL_ALLOCATION.SUPPRESS_MAT_ALLOC_TO_HOST, ");
         sql.append("        IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE, ");
         sql.append("        IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES, ");
-        sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION");
+        sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.REM_HANDLING_LIFE_MIN_CURE ");
 
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
@@ -1696,7 +1703,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE, ");
         sql.append("       IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES, ");
         sql.append("       TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
-        sql.append("       TCM_TRANSACTION.ROOM_TEMP_EXPIRATION ");
+        sql.append("       TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
+        sql.append("       TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
+        sql.append("       IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE ");
         sql.append("FROM IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
         sql.append("LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");

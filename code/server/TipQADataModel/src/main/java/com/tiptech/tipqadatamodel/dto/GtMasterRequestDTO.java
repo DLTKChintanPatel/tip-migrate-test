@@ -1,4 +1,4 @@
-// LINT_TAG D277A91E866C73F082CDD5E8E0420BF0DE75992A834A25D2D5CAD8438F613748
+// LINT_TAG 5FFB7CB6E99D3AE1F195EB3AB6BF76C28A4CB23FD237E6427B037CC461C173F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -189,6 +189,8 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String catalogText;
     private String toolLimitationComments;
     private String storageType;
+    private String setAllocMatCureOnOpComp;
+    private String initMachHandlExpInSfe;
 
 
     //is call from Interface - Agent variable
@@ -1982,6 +1984,22 @@ public class GtMasterRequestDTO extends BaseDTO {
 
     public void setSourceToolNum(String sourceToolNum) {
         this.sourceToolNum = sourceToolNum;
+    }
+
+    public String getSetAllocMatCureOnOpComp() {
+        return setAllocMatCureOnOpComp;
+    }
+
+    public void setSetAllocMatCureOnOpComp(String setAllocMatCureOnOpComp) {
+        this.setAllocMatCureOnOpComp = setAllocMatCureOnOpComp;
+    }
+
+    public String getInitMachHandlExpInSfe() {
+        return initMachHandlExpInSfe;
+    }
+
+    public void setInitMachHandlExpInSfe(String initMachHandlExpInSfe) {
+        this.initMachHandlExpInSfe = initMachHandlExpInSfe;
     }
 
 }

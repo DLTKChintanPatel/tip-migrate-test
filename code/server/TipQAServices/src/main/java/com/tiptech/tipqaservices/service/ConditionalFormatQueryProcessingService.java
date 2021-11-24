@@ -1,4 +1,4 @@
-// LINT_TAG EEBADE88502B4C77BBF5AF1AC97D3305C4134531424DEADF136AAAABC13057BF
+// LINT_TAG 8CA45DC1CD29361FB0919BC41FB8D753389175EB41BDE195F6F61186336050D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -31,7 +31,7 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     
     private static final String CF_PARAMETER_KEY = "CF_PARAMETER_KEY";
     
-    public abstract String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode, QueryOptionsDTO qOptions, Counter counter);
+    public abstract String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode, QueryOptionsDTO qOptions, Counter counter) throws Exception;
     
     public boolean processRecordFieldCriteria(T record, JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode) {
         return false;
@@ -162,10 +162,10 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return result;
     }
     
-    public String processMatchText(String recordColumnName, String operation, String conditionValue, QueryOptionsDTO qOptions, Counter counter) {
+    public String processMatchText(String recordColumnName, String operation, JsonNode criteriaValueNode, QueryOptionsDTO qOptions, Counter counter) {
         String result = "";
         String key = getUniqueKey(counter);
-        
+        String conditionValue = criteriaValueNode.get(0).asText();
         switch (operation) {
             case "START":
                 result = recordColumnName + " LIKE :" + key;
@@ -183,6 +183,13 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
                 result = recordColumnName + " NOT LIKE :" + key;
                 qOptions.getParameters().put(key, "%" + conditionValue + "%");
                 break;
+            case "INLIST11":
+                List<String> conditionValueList = getConditionValueListFromCriteriaNode(criteriaValueNode);
+                if(!conditionValueList.isEmpty()) {
+                    result = recordColumnName + " IN ( :" + key + " )";
+                    qOptions.getLists().put(key, conditionValueList);
+                    break;
+                }
             default:
                 break;
         }
@@ -432,7 +439,7 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return result;
     }
 
-    private String processQueryFormatCriteria(JsonNode criteria, QueryOptionsDTO qOptions, Counter counter) {
+    private String processQueryFormatCriteria(JsonNode criteria, QueryOptionsDTO qOptions, Counter counter) throws Exception {
         StringBuilder sql = new StringBuilder(1024);
         JsonNode columnValueNode = criteria.get("columnValue");
         JsonNode operationValueNode = criteria.get("operationValue");
@@ -704,5 +711,80 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         ObjectMapper objectMapper = new ObjectMapper();
         JsonNode conditionGroup = objectMapper.readTree(conditions);
         return processRecordFormatGroup(conditionGroup, record);
+    }
+
+    public String processMatchDate(String recordColumnName, String operation, Date conditionValue1, Date conditionValue2, QueryOptionsDTO qOptions, Counter counter) {
+        String result = "";
+        String key1 = getUniqueKey(counter);
+        String key2 = getUniqueKey(counter);
+        if(conditionValue1 != null) {
+            switch (operation) {
+                case "DATEON":
+                    result = recordColumnName + " >= :" + key1 + " AND " + recordColumnName + " < " + dateUtils.addDays(conditionValue1, 1);
+                    qOptions.getParameters().put(key1, "'" + conditionValue1.toString() + "'");
+                    break;
+                case "DATEBEFORE":
+                    result = recordColumnName + " < :" + key1;
+                    qOptions.getParameters().put(key1, "'" + conditionValue1.toString() + "'");
+                    break;
+                case "DATEAFTER":
+                    result = recordColumnName + " >= :" + key1;
+                    qOptions.getParameters().put(key1, "'" + conditionValue1.toString() + "'");
+                    break;
+                case "DATEBETWEEN":
+                case "DATEINLAST":
+                case "DATEINNEXT":
+                case "DATEBEFORERANGE":
+                case "DATEAFTERRANGE":
+                case "DATEAROUNDRANGE":
+                    if(conditionValue2 != null) {
+                        result = recordColumnName + " >= :" + key1 + " AND  " + recordColumnName + " < :" + key2;
+                        qOptions.getParameters().put(key1, "'" + conditionValue1.toString() + "'");
+                        qOptions.getParameters().put(key2, "'" + conditionValue2.toString() + "'");
+                    }
+                    break;
+                default:
+                    break;
+            }
+        } else {
+            //IS_BLANK and IS_NOT_BLANK case
+            if("ISBLANK2".equals(operation)) {
+                result = recordColumnName + " is null ";
+            } else if("ISNOTBLANK".equals(operation)) {
+                result = recordColumnName + " is not null";
+            }
+        }
+
+        return result;
+    }
+
+
+    public String processMatchTransactType(String recordColumnName, String operation, String conditionValue, QueryOptionsDTO qOptions, Counter counter) {
+        String result = "";
+        String key = getUniqueKey(counter);
+        switch(operation) {
+            case "EQUALS2":
+                if("BOTH".equals(conditionValue)) {
+                    result = recordColumnName + " = 'IN' OR " + recordColumnName + " = 'OUT'";
+                } else {
+                    result = recordColumnName + " = :" + key;
+                    qOptions.getParameters().put(key, conditionValue);
+                }
+                break;
+            default:
+                break;
+        }
+        return result;
+    }
+
+    public List<String> getConditionValueListFromCriteriaNode(JsonNode criteriaValueNode) {
+        List<String> conditionValues = new ArrayList<>();
+        int numberOfCriteriaValues = criteriaValueNode.size();
+        if(numberOfCriteriaValues > 0) {
+            for(JsonNode criteriaValue : criteriaValueNode) {
+                conditionValues.add(criteriaValue.asText());
+            }
+        }
+        return conditionValues;
     }
 }
