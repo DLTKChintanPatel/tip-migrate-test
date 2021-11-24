@@ -1,4 +1,4 @@
-// LINT_TAG C9D0FC73E540266F9F2B27D4C7F119EB0FBAA95A71280571E8F994B29DEE2958
+// LINT_TAG 78E46F19D6F7DF9DCC2175C9F4F415BD0F73F07676BC77E0C449A8D8185BE708
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6288,6 +6288,7 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                     }
                 }
+                let orderQty = this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.orderQty : groupManagementInfo.workOrderQty;
                 //For operation level
                 for (let i = 0; i < this.customDataCaptureView.length; i++) {
                     //
@@ -6304,7 +6305,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.customDataCaptureView[i].isReadOnlyOrig = this.customDataCaptureView[i].isReadOnly;
                     this.customDataCaptureView[i].isVisible = true;
                     this.customDataCaptureView[i].canDelete = false;
-                    if (this.domain.selectedWorkOrderData.orderQty == 1) {
+                    if (orderQty == 1) {
                         this.customDataCaptureView[i].ngClickEventName = 'preventPriorCheckOnCustomElement';
                     }
                     this.customDataCaptureView[i].startStampClickEventName = 'startStampClickEvent';
@@ -7662,7 +7663,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.pieceLevelDataToDelete && this.pieceLevelDataToDelete.length > 0) {
                 this.deactivatePieceLevelData(this.pieceLevelDataToDelete);
             }
-            this.initSaveMaterialAllocationCustomData(customElementsDataToSave, angular.copy(this.customElementMaterialAllocation), angular.copy(this.deletedMaterialAllocation)).then( () => {
+            this.initSaveMaterialAllocationCustomData(customElementsDataToSave, angular.copy(this.customElementMaterialAllocation), angular.copy(this.deletedMaterialAllocation), groupManagementInfo).then( () => {
                 if (this.domain.isNewBatch) {
                     this.domain.currentSelectedBatchIndex = this.newBatchIndex;
                 }
@@ -8315,7 +8316,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    initSaveMaterialAllocationCustomData(dataToSave, customElementMaterialAllocation, deletedMaterialAllocationList) {
+    initSaveMaterialAllocationCustomData(dataToSave, customElementMaterialAllocation, deletedMaterialAllocationList, groupManagementInfo) {
         let deferred = this.$q.defer();
         if (dataToSave) {
             let promises = dataToSave.map(data => {
@@ -8337,8 +8338,8 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
             Promise.all(promises).then(data => {
-                this.getSavedElementsData().then(() => {
-                    this.loadUILayout();
+                this.getSavedElementsData(null, groupManagementInfo).then(() => {
+                    this.loadUILayout(groupManagementInfo);
                     deferred.resolve();
                 });
             });
