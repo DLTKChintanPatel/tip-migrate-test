@@ -5,7 +5,7 @@
        date: 11/23/2021
    versions: 10.0.0.16
       issue: TWJ-5802
-       desc: Create index for CM_RECORD table
+       desc: Create index for DATA_SEGMENT_SUP_OVERRIDE table
 */
 
 DECLARE 
@@ -14,7 +14,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o231121bf';
+  filename := 'o211123bg';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -29,23 +29,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 		BEGIN
-			execute immediate 'CREATE INDEX CM_RECORD002 ON CM_RECORD (CM_STATUS, BUSINESS_UNIT)';
-		EXCEPTION
-		  WHEN object_exists THEN
-			NULL;
-		END;
-
-
-		BEGIN
-			execute immediate 'CREATE INDEX CM_RECORD003 ON CM_RECORD (CM_TYPE, BUSINESS_UNIT)';
-		EXCEPTION
-		  WHEN object_exists THEN
-			NULL;
-		END;
-
-
-		BEGIN
-			execute immediate 'CREATE INDEX CM_RECORD004 ON CM_RECORD(BUSINESS_UNIT, CMNUMBER)';
+			execute immediate 'CREATE INDEX DATA_SEGMENT_SUP_OVERRIDE001 ON DATA_SEGMENT_SUP_OVERRIDE(BATCH_PK, ELEMENT_ID, BUSINESS_UNIT)';
 		EXCEPTION
 		  WHEN object_exists THEN
 			NULL;

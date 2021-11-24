@@ -5,13 +5,13 @@
        date: 11/23/2021
    versions: 10.0.0.16
       issue: TWJ-5802
-       desc: Add Index to table CM_CUSTOM_DATA
+       desc: Add Index to table CM_ENG_CHNG_REQ_REL
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm231121be'
+select @filename = 'm211123bc'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -28,10 +28,10 @@ Begin
 
 
 			
-		  SET @ex = dbo.indexExists('CM_CUSTOM_DATA', 'CM_CUSTOM_DATA001');
+		  SET @ex = dbo.indexExists('CM_ENG_CHNG_REQ_REL', 'CM_ENG_CHNG_REQ_REL001');
 		  IF @ex < 1
 		  BEGIN
-			CREATE INDEX CM_CUSTOM_DATA001 ON CM_CUSTOM_DATA (BUSINESS_UNIT, CMSN, ELEMENT_ID, SCREEN_NAME, REVISION);
+			CREATE INDEX CM_ENG_CHNG_REQ_REL001 ON CM_ENG_CHNG_REQ_REL (BUSINESS_UNIT, CMSN);
 		  END;
     
 	-- ----------------------------------------------------------------------

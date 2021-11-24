@@ -76,6 +76,14 @@
 
     <database-object>
         <create>
+            CREATE INDEX CM_APPR002 ON CM_APPR("BUSINESS_UNIT", "CMSN")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
             CREATE SEQUENCE  "CM_APPR_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
         </create>
         <drop></drop>

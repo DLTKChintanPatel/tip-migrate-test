@@ -5,13 +5,13 @@
        date: 11/23/2021
    versions: 10.0.0.16
       issue: TWJ-5802
-       desc: Add Index to table DATA_SEGMENT_SUP_OVERRIDE
+       desc: Add Index to table CM_ENG_CHNG_REQ_REL_HIST
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm231121bg'
+select @filename = 'm211123bd'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -28,10 +28,10 @@ Begin
 
 
 			
-		  SET @ex = dbo.indexExists('DATA_SEGMENT_SUP_OVERRIDE', 'DATA_SEGMENT_SUP_OVERRIDE001');
+		  SET @ex = dbo.indexExists('CM_ENG_CHNG_REQ_REL_HIST', 'CM_ENG_CHNG_REQ_REL_HIST001');
 		  IF @ex < 1
 		  BEGIN
-			CREATE INDEX DATA_SEGMENT_SUP_OVERRIDE001 ON DATA_SEGMENT_SUP_OVERRIDE(BATCH_PK, ELEMENT_ID, BUSINESS_UNIT);
+			CREATE INDEX CM_ENG_CHNG_REQ_REL_HIST001 ON CM_ENG_CHNG_REQ_REL_HIST (BUSINESS_UNIT, CMSN);
 		  END;
     
 	-- ----------------------------------------------------------------------

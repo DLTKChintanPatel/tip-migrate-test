@@ -5,7 +5,7 @@
        date: 11/23/2021
    versions: 10.0.0.16
       issue: TWJ-5802
-       desc: Create index for CM_CUSTOM_DATA table
+       desc: Create index for CM_ENG_CHNG_REQ_REL table
 */
 
 DECLARE 
@@ -14,7 +14,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o231121be';
+  filename := 'o211123bc';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -28,8 +28,8 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-		BEGIN
-			execute immediate 'CREATE INDEX CM_CUSTOM_DATA001 ON CM_CUSTOM_DATA (BUSINESS_UNIT, CMSN, ELEMENT_ID, SCREEN_NAME, REVISION)';
+   		BEGIN
+			execute immediate 'CREATE INDEX CM_ENG_CHNG_REQ_REL001 ON CM_ENG_CHNG_REQ_REL (BUSINESS_UNIT, CMSN)';
 		EXCEPTION
 		  WHEN object_exists THEN
 			NULL;
