@@ -40,12 +40,70 @@
     <fileset dir="${unwar.dir}/WEB-INF/lib" includes="*.jar"/>
 </path>
 
-<!-- This is for mocking purpose only. Just renaming files to obfuscation output files.
- Need to remove it once obfuscation fixed for JDK16-->
-<move todir="${obfuscation.dir}" includeemptydirs="false">
-    <fileset dir="${obfuscation.dir}" includes="*.jar"/>
-    <mapper type="glob" from="*.jar" to="*_obf.jar"/>
-</move>
+<taskdef resource="proguard/ant/task.properties" classpath="proguard-ant.jar" />
+<proguard>
+
+    -injars      ${obfuscation.dir}/TipQAWeb.jar
+    -outjars     ${obfuscation.dir}/TipQAWeb_obf.jar
+    -injars      ${obfuscation.dir}/TipQADataModel-1.0.0.jar
+    -outjars     ${obfuscation.dir}/TipQADataModel-1.0.0_obf.jar
+    -injars      ${obfuscation.dir}/TipQAServices-1.0.0.jar
+    -outjars     ${obfuscation.dir}/TipQAServices-1.0.0_obf.jar
+    -injars      ${obfuscation.dir}/web.xml.jar
+    -outjars     ${obfuscation.dir}/web.xml_obf.jar
+    -libraryjars ${java.home}/jmods
+    -libraryjars ${unwar.dir}/WEB-INF/lib
+
+    -keepattributes
+
+    -keep class !com.tiptech.** {
+        *;
+    }
+
+    -keep class com.tiptech.tipqadatamodel.domain.** {
+        *;
+    }
+
+    -keep class com.tiptech.tipqadatamodel.dto.** {
+        *;
+    }
+
+    -keep class com.tiptech.tipqaservices.dto.** {
+        *;
+    }
+
+    -keep class com.tiptech.tipqadatamodel.util.TipCustomDialectResolver {
+        *;
+    }
+
+    -keep class com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory {
+        *;
+    }
+
+    -keep class com.tiptech.tipqadatamodel.dto.BaseDTO {
+        *;
+    }
+
+    -keepclasseswithmembers public class ** {
+        public static void main(java.lang.String[]);
+    }
+
+    -keepclassmembernames class ** {
+        java.lang.Class class$(java.lang.String);
+        java.lang.Class class$(java.lang.String, boolean);
+    }
+
+    -dontwarn javax.ws.rs.Consumes
+    -dontwarn javax.ws.rs.Produces
+    -dontwarn javax.ws.rs.core.MediaType
+    -dontwarn com.tiptech.tipqaservices.interfaces.TipQaCommodity
+    -dontwarn com.tiptech.tipqaservices.service.DeltekInterfaceRestService
+    -dontwarn com.tiptech.tipqaservices.service.InterfaceRestService
+    -dontwarn com.tiptech.tipqaservices.service.TipQaCommodityAgent
+    -dontwarn com.tiptech.tipqaservices.service.impl.AzureDeltekRestServiceImpl
+    -dontwarn com.tiptech.tipqaservices.service.impl.OktaDeltekRestServiceImpl
+
+</proguard>
 
 <!-- move our newly obfuscated classes back into the lib area -->
 <move todir="${unwar.dir}/WEB-INF/lib">

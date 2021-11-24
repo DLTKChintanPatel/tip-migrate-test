@@ -1,4 +1,4 @@
-// LINT_TAG 975239D47EE678CE148F634FC6B53D1AFBEC4045D9E039A5544F7468B0EBCA2E
+// LINT_TAG 8CDC4DCE8FB735AD512CD6086BA40811A4C202CA44BB14251FC837091C5F40A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,10 +51,10 @@ public class SupplierPerformanceRIQualityService {
     
     public List<SupplierRIQuality> getSupplierRIQualityRecords(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth) {
+            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers) {
         
         List<SupplierRIQuality> resultList = supplierPerformanceRIQualityDAO.getSupplierRIQualityRecords(
-             spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+             spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, includeChildSuppliers);
         
         return resultList;
     }
@@ -146,7 +146,7 @@ public class SupplierPerformanceRIQualityService {
     private List<SupplierRIQuality> calculateReceivingQuality(SpSupplierSearch spSupplierSearch,
             SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth) throws Exception {
+            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers) throws Exception {
 
         SpRIQuality riQualityRating = spSupplierRatingResult.getRiQuality();
         SpQuality qualityPieces = riQualityRating.getQualityPieces();
@@ -154,7 +154,7 @@ public class SupplierPerformanceRIQualityService {
 
                     
         List<SupplierRIQuality> resultList = getSupplierRIQualityRecords(spSupplierSearch, 
-                srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+                srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, includeChildSuppliers);
 
         calculateRIQualityResult(srSetup, riQualityRating, resultList);
 
@@ -195,11 +195,11 @@ public class SupplierPerformanceRIQualityService {
     public List<SupplierRIQuality> executeRIQualityRating(SpSupplierSearch spSupplierSearch,
             SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth) throws Exception {
+            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers) throws Exception {
         
         List<SupplierRIQuality> riQualities = calculateReceivingQuality(spSupplierSearch,
             srSetup, spSupplierRatingResult, childBusinessUnitList, 
-            businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+            businessUnitMBUList, startDateOfMonth, endDateOfMonth, includeChildSuppliers);
         
         return riQualities;
     }
