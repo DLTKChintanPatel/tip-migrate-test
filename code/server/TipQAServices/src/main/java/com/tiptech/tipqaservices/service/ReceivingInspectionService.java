@@ -1,4 +1,4 @@
-// LINT_TAG 18E73815F1F59C0759FD832882A97D57689F1B6F0C8FC369622BD1DD6FB2E6E6
+// LINT_TAG 8AA0C7A51F97AF871217CF874D03D0206FF1169DAB191BF1296E84DFA6E16148
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7513,14 +7513,14 @@ public class ReceivingInspectionService {
         if(transactList == null || transactList.isEmpty()) {
             if("F".equals(bu.getSendOnlyCompletedReceiver())) {
                 //send the difference only
+                if(!isNull(oldRecord.getQtyMrb())) {
+                    riRecordQtyMrb = riRecordQtyMrb.subtract(oldRecord.getQtyMrb());
+                }
                 if(!isNull(oldRecord.getQtyAccepted())) {
                     riRecordQtyAccepted = riRecordQtyAccepted.subtract(oldRecord.getQtyAccepted());
                 }
                 if(!isNull(oldRecord.getQtyRejected())) {
                     riRecordQtyRejected = riRecordQtyRejected.subtract(oldRecord.getQtyRejected());
-                }
-                if(!isNull(oldRecord.getQtyMrb())) {
-                    riRecordQtyMrb = riRecordQtyMrb.subtract(oldRecord.getQtyMrb());
                 }
                 if(!isNull(oldRecord.getQtyScrap())) {
                     riRecordQtyScrap = riRecordQtyScrap.subtract(oldRecord.getQtyScrap());
