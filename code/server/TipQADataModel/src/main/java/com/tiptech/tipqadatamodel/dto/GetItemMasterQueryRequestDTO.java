@@ -146,6 +146,7 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
     private String cureType;
     private String intervalControlledItem;
     private String availableForMtbfReporting;
+    private Long matHandlingLifeMinutes;
     private String segmentName;
 
     public String getIntervalControlledItem() {
@@ -1043,6 +1044,14 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
         this.cureType = cureType;
     }
 
+    public Long getMatHandlingLifeMinutes() {
+        return matHandlingLifeMinutes;
+    }
+
+    public void setMatHandlingLifeMinutes(Long matHandlingLifeMinutes) {
+        this.matHandlingLifeMinutes = matHandlingLifeMinutes;
+    }
+
     public String getSegmentName() {
         return segmentName;
     }
@@ -1050,6 +1059,7 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
     public void setSegmentName(String segmentName) {
         this.segmentName = segmentName;
     }
+
 
     @Override
     public String toString() {

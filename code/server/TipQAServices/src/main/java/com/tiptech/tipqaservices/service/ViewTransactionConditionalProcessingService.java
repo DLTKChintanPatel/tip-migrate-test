@@ -1,4 +1,4 @@
-// LINT_TAG 95D416D4D565C3E70FB2A21E2A064781B5BB3B8DE1466A422F0D7BCA5C1DFBE9
+// LINT_TAG 69A776E154664789A16C4C9DBD9A8D2B43FD6879F78AABE671A2470A3FE06228
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -50,13 +50,28 @@ public class ViewTransactionConditionalProcessingService extends ConditionalForm
         String result = "";
         switch (columnValueString) {
             case "partNumber":
-                result = processMatchText("TCM_INVENTORY.PART_NUMBER", operationValueString, criteriaValueString.asText(), qOptions, counter);
+                result = processMatchText("TCM_INVENTORY.PART_NUMBER", operationValueString, criteriaValueNode, qOptions, counter);
                 break;
             case "shelfLifeExpirationDate":
                 result = processMatchTcmDate("TCM_TRANSACTION.SHELF_LIFE_EXPIRATION_DATE", operationValueString, criteriaValueString.asInt(), qOptions, counter);
                 break;
             case "roomTemperatureExpirationDate":
                 result = processMatchTcmDate("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION", operationValueString, criteriaValueString.asInt(), qOptions, counter);
+                break;
+            case "coolerExpirationDate":
+                result = processMatchTcmDate("IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE", operationValueString, criteriaValueString.asInt(), qOptions, counter);
+                break;
+            case "shelfLifeWipExpirationDate":
+                result = processMatchTcmDate("TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE", operationValueString, criteriaValueString.asInt(), qOptions, counter);
+                break;
+            case "remainingRoomMinutes":
+                result = processMatchNumeric("TCM_TRANSACTION.REMAINING_ROOM_MINUTES", operationValueString, criteriaValueString.asInt(), qOptions, counter);
+                break;
+            case "inventoryStatus":
+                result = processMatchText("TCM_TRANSACTION.INVENTORY_STATUS", operationValueString, criteriaValueNode, qOptions, counter);
+                break;
+            case "transactionType":
+                result = processMatchTransactType("TCM_TRANSACTION.STATUS_TYPE", operationValueString, criteriaValueString.asText(), qOptions, counter);
                 break;
             default:
                 break;

@@ -833,17 +833,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903d68';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-        set @ex = dbo.columnExists('RI_FIRST_ARTICLE', 'FIRST_DATE');
-		if @ex > 0
-		begin
-			UPDATE RI_FIRST_ARTICLE SET FIRST_DATE = DATEADD(MI, @timeDifferece, FIRST_DATE) WHERE FIRST_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
 
     set @currentFileName = 'm210903d69';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
@@ -889,18 +878,6 @@ Begin
 		if @ex > 0
 		begin
 			UPDATE RI_FIRST_ARTICLE_AUDIT SET DATE_MODIFIED = DATEADD(MI, @timeDifferece, DATE_MODIFIED) WHERE DATE_MODIFIED IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903d73';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-        set @ex = dbo.columnExists('RI_FIRST_ARTICLE_AUDIT', 'FIRST_DATE');
-		if @ex > 0
-		begin
-			UPDATE RI_FIRST_ARTICLE_AUDIT SET FIRST_DATE = DATEADD(MI, @timeDifferece, FIRST_DATE) WHERE FIRST_DATE IS NOT NULL;
 		end;
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
@@ -973,18 +950,6 @@ Begin
 		if @ex > 0
 		begin
 			UPDATE RI_MASTER SET LAST_SKIP_DATE = DATEADD(MI, @timeDifferece, LAST_SKIP_DATE) WHERE LAST_SKIP_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903d80';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-        set @ex = dbo.columnExists('RI_MASTER', 'FIRST_DATE');
-		if @ex > 0
-		begin
-			UPDATE RI_MASTER SET FIRST_DATE = DATEADD(MI, @timeDifferece, FIRST_DATE) WHERE FIRST_DATE IS NOT NULL;
 		end;
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
@@ -4913,18 +4878,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903d408';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-        set @ex = dbo.columnExists('TCM_INVENTORY', 'SHELF_LIFE_EXPIRATION_DATE');
-		if @ex > 0
-		begin
-			UPDATE TCM_INVENTORY SET SHELF_LIFE_EXPIRATION_DATE = DATEADD(MI, @timeDifferece, SHELF_LIFE_EXPIRATION_DATE) WHERE SHELF_LIFE_EXPIRATION_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
     set @currentFileName = 'm210903d409';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
 	if @res = 0
@@ -4949,17 +4902,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903d411';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-        set @ex = dbo.columnExists('TCM_INVENTORY', 'SHELF_LIFE_WIP_EXPIRATION_DATE');
-		if @ex > 0
-		begin
-			UPDATE TCM_INVENTORY SET SHELF_LIFE_WIP_EXPIRATION_DATE = DATEADD(MI, @timeDifferece, SHELF_LIFE_WIP_EXPIRATION_DATE) WHERE SHELF_LIFE_WIP_EXPIRATION_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
 
     set @currentFileName = 'm210903d412';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
@@ -4997,18 +4939,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903d415';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-        set @ex = dbo.columnExists('TCM_INVENTORY_HIST', 'SHELF_LIFE_EXPIRATION_DATE');
-		if @ex > 0
-		begin
-			UPDATE TCM_INVENTORY_HIST SET SHELF_LIFE_EXPIRATION_DATE = DATEADD(MI, @timeDifferece, SHELF_LIFE_EXPIRATION_DATE) WHERE SHELF_LIFE_EXPIRATION_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
     set @currentFileName = 'm210903d416';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
 	if @res = 0
@@ -5017,18 +4947,6 @@ Begin
 		if @ex > 0
 		begin
 			UPDATE TCM_INVENTORY_HIST SET DATE_RECEIVER_COMPLETED = DATEADD(MI, @timeDifferece, DATE_RECEIVER_COMPLETED) WHERE DATE_RECEIVER_COMPLETED IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903d417';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-        set @ex = dbo.columnExists('TCM_INVENTORY_HIST', 'SHELF_LIFE_WIP_EXPIRATION_DATE');
-		if @ex > 0
-		begin
-			UPDATE TCM_INVENTORY_HIST SET SHELF_LIFE_WIP_EXPIRATION_DATE = DATEADD(MI, @timeDifferece, SHELF_LIFE_WIP_EXPIRATION_DATE) WHERE SHELF_LIFE_WIP_EXPIRATION_DATE IS NOT NULL;
 		end;
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
@@ -5069,17 +4987,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903d421';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-        set @ex = dbo.columnExists('TCM_TRANSACTION', 'DATE_OF_INVENTORY');
-		if @ex > 0
-		begin
-			UPDATE TCM_TRANSACTION SET DATE_OF_INVENTORY = DATEADD(MI, @timeDifferece, DATE_OF_INVENTORY) WHERE DATE_OF_INVENTORY IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
 
     set @currentFileName = 'm210903d422';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
@@ -5093,17 +5000,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903d423';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-        set @ex = dbo.columnExists('TCM_TRANSACTION', 'SHELF_LIFE_EXPIRATION_DATE');
-		if @ex > 0
-		begin
-			UPDATE TCM_TRANSACTION SET SHELF_LIFE_EXPIRATION_DATE = DATEADD(MI, @timeDifferece, SHELF_LIFE_EXPIRATION_DATE) WHERE SHELF_LIFE_EXPIRATION_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
 
     set @currentFileName = 'm210903d424';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
@@ -5285,18 +5181,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903d439';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-        set @ex = dbo.columnExists('TM_PERSONNEL', 'DATE_ASSIGNED');
-		if @ex > 0
-		begin
-			UPDATE TM_PERSONNEL SET DATE_ASSIGNED = DATEADD(MI, @timeDifferece, DATE_ASSIGNED) WHERE DATE_ASSIGNED IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
     set @currentFileName = 'm210903d440';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
 	if @res = 0
@@ -5317,18 +5201,6 @@ Begin
 		if @ex > 0
 		begin
 			UPDATE TM_JOB_CODE SET DATE_REVISED = DATEADD(MI, @timeDifferece, DATE_REVISED) WHERE DATE_REVISED IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903d442';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-        set @ex = dbo.columnExists('TM_PERSONNEL', 'DATE_HIRED');
-		if @ex > 0
-		begin
-			UPDATE TM_PERSONNEL SET DATE_HIRED = DATEADD(MI, @timeDifferece, DATE_HIRED) WHERE DATE_HIRED IS NOT NULL;
 		end;
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
@@ -5549,17 +5421,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903d461';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-        set @ex = dbo.columnExists('TM_PERSONNEL_AUDIT', 'DATE_ASSIGNED');
-		if @ex > 0
-		begin
-			UPDATE TM_PERSONNEL_AUDIT SET DATE_ASSIGNED = DATEADD(MI, @timeDifferece, DATE_ASSIGNED) WHERE DATE_ASSIGNED IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
 
     set @currentFileName = 'm210903d462';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
@@ -5569,18 +5430,6 @@ Begin
 		if @ex > 0
 		begin
 			UPDATE TM_PERSONNEL_AUDIT SET HOST_LAST_IMPORT_DATE = DATEADD(MI, @timeDifferece, HOST_LAST_IMPORT_DATE) WHERE HOST_LAST_IMPORT_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903d463';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-        set @ex = dbo.columnExists('TM_PERSONNEL_AUDIT', 'DATE_HIRED');
-		if @ex > 0
-		begin
-			UPDATE TM_PERSONNEL_AUDIT SET DATE_HIRED = DATEADD(MI, @timeDifferece, DATE_HIRED) WHERE DATE_HIRED IS NOT NULL;
 		end;
     execute update_end_step @p_update_filename = @currentFileName;
 	end;

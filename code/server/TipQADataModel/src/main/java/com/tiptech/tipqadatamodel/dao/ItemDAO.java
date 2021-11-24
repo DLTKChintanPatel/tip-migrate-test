@@ -2111,9 +2111,12 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER_EXT.INTERVAL_CONTROLLED_ITEM, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING");
+        sql.append("G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING, \n");
         cnt++;
-        
+        sql.append("G_ITEM_MASTER_EXT.MAT_HANDLING_LIFE_MINUTES, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.MAT_HANDLING_LIFE_WARN_MINUTES \n");
+        cnt++;
         return cnt;
     }
     
@@ -2956,6 +2959,10 @@ public class ItemDAO extends BaseDAO {
             sql.append(" AND (AVAILABLE_FOR_MTBF_REPORTING = :availableForMtbfReporting) ");
         }
 
+        if(!isNull(request.getMatHandlingLifeMinutes())) {
+            sql.append(" AND (MAT_HANDLING_LIFE_MINUTES = :matHandlingLifeMinutes)\n");
+        }
+
         if(!isNullorEmpty(request.getSegmentName())){
             if(request.getSegmentName().contains("_") || request.getSegmentName().contains("%")){
                 sql.append(" AND (G_UI_ELEMENTS.LABEL like :segmentName) ");
@@ -3269,6 +3276,10 @@ public class ItemDAO extends BaseDAO {
 
         if(!isNullorEmpty(request.getAvailableForMtbfReporting())){
             query.setParameter( "availableForMtbfReporting", request.getAvailableForMtbfReporting());
+        }
+
+        if(!isNull(request.getMatHandlingLifeMinutes())) {
+            query.setParameter( "matHandlingLifeMinutes",  request.getMatHandlingLifeMinutes());
         }
 
         if(!isNullorEmpty(request.getSegmentName())){

@@ -105,6 +105,13 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE  INDEX "STG_WO_OPERATION_STEPS001" ON "STG_WORK_ORDER_OPERATION_STEPS" ("BUSINESS_UNIT", "TRANS_TYPE", "WORK_ORDER_ROUTE_HEADER_ID", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
+
 
 
 

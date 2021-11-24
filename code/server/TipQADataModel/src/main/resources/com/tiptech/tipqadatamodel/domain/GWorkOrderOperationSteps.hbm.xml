@@ -223,8 +223,20 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_WORK_ORDER_OPERATION_STEPS4" ON "G_WORK_ORDER_OPERATION_STEPS" ("BUSINESS_UNIT", "WORK_ORDER")
+    </create>
+    <drop></drop>
+  </database-object>
 
-
+  <database-object>
+    <create>
+      CREATE INDEX "G_WORK_ORDER_OPERATION_STEPS5" ON "G_WORK_ORDER_OPERATION_STEPS" ("WORK_ORDER", "BUSINESS_UNIT", "CHANGE_EVENT_NUM")
+    </create>
+    <drop></drop>
+  </database-object>
+  
   <database-object>
     <create>
       CREATE SEQUENCE  "G_WORK_ORDER_OPER_STEPS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 

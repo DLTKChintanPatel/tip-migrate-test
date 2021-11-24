@@ -83,6 +83,16 @@
                 <comment>Item is available for MTBF reporting.</comment>
             </column>
         </property>
+        <property name="matHandlingLifeMinutes" type="java.lang.Long">
+            <column name="MAT_HANDLING_LIFE_MINUTES" precision="10" scale="0">
+                <comment>To calculate material handling life</comment>
+            </column>
+        </property>
+        <property name="matHandlingLifeWarnMinutes" type="java.lang.Long">
+            <column name="MAT_HANDLING_LIFE_WARN_MINUTES" precision="10" scale="0">
+                <comment>To calculate expiration for material handling life</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
