@@ -1,4 +1,4 @@
-// LINT_TAG 5AC796EA6DC7A852D3E527215EDA470FD4A4F4DD965D96B1523DDCB1F6711A2F
+// LINT_TAG 94517574D7EBBBCA4FDC58F89CC8956532F4D5AA59EE4CFCDBB62F8B2102B54B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -724,8 +724,8 @@ public class DashboardService {
         response.setEndMonthDeliveryChart(endMonthDeliveryChart);
         response.setEndYearQualityChart(endYearQualityChart);
         response.setEndMonthQualityChart(endMonthQualityChart);
-        response.setShowDeliveryChart(letterSetupDef.getShowDelvryChart());
-        response.setShowQualityChart(letterSetupDef.getShowQualityChart());
+        response.setShowDeliveryChart(Objects.isNull(letterSetupDef) ? "F" : letterSetupDef.getShowDelvryChart());
+        response.setShowQualityChart(Objects.isNull(letterSetupDef) ? "F" : letterSetupDef.getShowQualityChart());
         boolean bySiteCode = (request.isActivateSupplierBySiteCode());
             
         //Get all supplier sitecode code combination

@@ -1,4 +1,4 @@
-// LINT_TAG 768CA13CB132BA0104B23F85673B0B0E969529F43B7C49D679C7A0DFCBBC1142
+// LINT_TAG 36DC8AFEEAABEFCD122C924498C950CD9C36E14CB231A3FF962D8889C4F4E99
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -117,6 +117,7 @@ public class SupplierCommunicationDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "useAsPortalDefault", "T"));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        return querySingle(SrVendorLetter.class, conditions);
+        List<SrVendorLetter> results = queryList(SrVendorLetter.class, conditions);
+        return results.size() == 0 ? null : results.get(0);
     }
 }
