@@ -1,4 +1,4 @@
-// LINT_TAG 82E6E0CB96D4B13B975A2546E37767C93E21DB5B5E5AA409521A28F7D0E82EA5
+// LINT_TAG 958DA704F2D0426B6255056796856C6D747B33B1BBBC8353F0B40619882B290E
 'use strict';
 import $log from 'hlog';
 
@@ -40,7 +40,10 @@ class ApqRiskStatusGanttChartController {
 
     addSpikeToHeaderTaskPlans() {
         let ganttInstance = getGanttInstance(this.ganttContainer);
-        let visibleTasksId = ganttInstance.getVisibleTaskKeys();
+        let visibleTasksId = [];
+        if (ganttInstance) {
+            visibleTasksId = ganttInstance.getVisibleTaskKeys();
+        }
         let taskElementList = $('#' + this.ganttContainer + ' .dx-gantt-task');
         for (let idx = 0; idx < visibleTasksId.length; idx++) {
             let matchedParentId = this.parentIdxList.find(parentId => parentId == visibleTasksId[idx]);
