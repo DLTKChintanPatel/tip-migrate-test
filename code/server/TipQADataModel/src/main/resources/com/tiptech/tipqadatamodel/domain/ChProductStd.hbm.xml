@@ -95,6 +95,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "CH_PRODUCT_STD002" ON "CH_PRODUCT_STD" ("BUSINESS_UNIT", "CHSN")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>
