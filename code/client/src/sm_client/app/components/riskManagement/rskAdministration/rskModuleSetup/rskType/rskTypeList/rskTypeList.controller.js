@@ -1,4 +1,4 @@
-// LINT_TAG F113805371A78DDB036D95B55B33AF2A2C4E0DA46ECA97793A867AD6BFAEBB0D
+// LINT_TAG 2CD8E1634F4E863EB8B14E0C7D5FA44624431D0ACE7C5C71CE3DE7B05118D06B
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../rskType.controller';
@@ -133,11 +133,16 @@ class RskTypeListController extends RskTypeController {
                             $log.info('My filtered datasource', items);
                             self.domain.rskTypeGridResults = items;
                             if (!self.domain.firstLoad) {
-                                let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                                let newCurrentRecordIndex = items.findIndex((item) => {
+                                    return item.businessUnit == self.domain.currentSelectedRecord.businessUnit
+                                            && item.type == self.domain.currentSelectedRecord.type;
+                                });
                                 if (newCurrentRecordIndex === -1) {
                                     self.domain.currentRecordIndex = 0;
                                     self.setRecord(self.domain.rskTypeGridResults[self.domain.currentRecordIndex]);
                                     self.changeSelectedRow();
+                                } else {
+                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
                                 }
                             } else {
                                 self.domain.firstLoad = false;
@@ -156,7 +161,9 @@ class RskTypeListController extends RskTypeController {
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.rskTypeGridResults.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.rskTypeGridResults.findIndex(( rskType ) => {
+                    return rskType.businessUnit == e.data.businessUnit && rskType.type == e.data.type;
+                });
                 this.changeSelectedRow();
             }
         };
