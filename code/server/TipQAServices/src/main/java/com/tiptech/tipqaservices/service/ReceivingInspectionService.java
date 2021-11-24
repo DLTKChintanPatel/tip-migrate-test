@@ -1,4 +1,4 @@
-// LINT_TAG 2A6B0B1460D75C8060885714E26D60746DEFDD7F5540422F1DD704ACDBE640B7
+// LINT_TAG 18E73815F1F59C0759FD832882A97D57689F1B6F0C8FC369622BD1DD6FB2E6E6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7344,6 +7344,48 @@ public class ReceivingInspectionService {
             logger.log( Level.DEBUG, "save gHostTrans data" );
             gHostTrans.setPaymentDisp(bu.getCostpointDisposition());
             gHostTrans.setPaymentDispDit(bu.getCostpointDitPaymentDisp());
+
+            //TWJ-6322 - The purpose of this code is to insert extra row before inserting actual row in G_HOST_TRANS to prevent over calculation of QTY in case of correction (eg Accepting MRB qty)
+            if(gHostTrans.getGHostTransPk() == 0) {
+                GHostTrans ghtPreCorrection = new GHostTrans();
+                org.springframework.beans.BeanUtils.copyProperties(gHostTrans, ghtPreCorrection);
+                ghtPreCorrection.setQtyAccepted(!isNull(oldRecord.getQtyAccepted()) ? oldRecord.getQtyAccepted() : BigDecimal.ZERO);
+                ghtPreCorrection.setQtyRejected(!isNull(oldRecord.getQtyRejected()) ? oldRecord.getQtyRejected() : BigDecimal.ZERO);
+                ghtPreCorrection.setQtyMrb(!isNull(oldRecord.getQtyMrb()) ? oldRecord.getQtyMrb() : BigDecimal.ZERO);
+                ghtPreCorrection.setQtyScrap(!isNull(oldRecord.getQtyScrap()) ? oldRecord.getQtyScrap() : BigDecimal.ZERO);
+                ghtPreCorrection.setQtyDestroyed(!isNull(oldRecord.getQtyDestroyed()) ? oldRecord.getQtyDestroyed() : BigDecimal.ZERO);
+                boolean needCorrection = false;
+                if(oldRecord.getQtyMrb() != null && riRecord.getQtyMrb() != null && oldRecord.getQtyMrb().compareTo(riRecord.getQtyMrb()) > 0) {
+                    //If we come here, that means MRB quantity is corrected
+                    ghtPreCorrection.setQtyMrb(riRecord.getQtyMrb());
+                    needCorrection = true;
+                }
+                if(oldRecord.getQtyScrap() != null && riRecord.getQtyScrap() != null && oldRecord.getQtyScrap().compareTo(riRecord.getQtyScrap()) > 0) {
+                    //If we come here, that means Scrap quantity is corrected
+                    ghtPreCorrection.setQtyScrap(riRecord.getQtyScrap());
+                    needCorrection = true;
+                }
+                if(oldRecord.getQtyRejected() != null && riRecord.getQtyRejected() != null && oldRecord.getQtyRejected().compareTo(riRecord.getQtyRejected()) > 0) {
+                    //If we come here, that means REJ quantity is corrected
+                    ghtPreCorrection.setQtyRejected(riRecord.getQtyRejected());
+                    needCorrection = true;
+                }
+                if(oldRecord.getQtyAccepted() != null && riRecord.getQtyAccepted() != null && oldRecord.getQtyAccepted().compareTo(riRecord.getQtyAccepted()) > 0) {
+                    //If we come here, that means ACC quantity is corrected
+                    ghtPreCorrection.setQtyAccepted(riRecord.getQtyAccepted());
+                    needCorrection = true;
+                }
+                if(oldRecord.getQtyDestroyed() != null && riRecord.getQtyDestroyed() != null && oldRecord.getQtyDestroyed().compareTo(riRecord.getQtyDestroyed()) > 0) {
+                    //If we come here, that means ACC quantity is corrected
+                    ghtPreCorrection.setQtyDestroyed(riRecord.getQtyDestroyed());
+                    needCorrection = true;
+                }
+
+                if(needCorrection) {
+                    inspectionDAO.saveGHostTrans( ghtPreCorrection );
+                }
+            }
+
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
 //      } else {
 //          saveGHostTransPerNcline(gHostTrans, riRecord); // will create only one GHostTrans record for this time
