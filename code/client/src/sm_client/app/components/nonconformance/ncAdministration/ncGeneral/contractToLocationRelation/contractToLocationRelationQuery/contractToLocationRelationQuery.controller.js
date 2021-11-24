@@ -1,4 +1,4 @@
-// LINT_TAG 9810FBF4C5FD00832E7FEFC6E17C542F6D05435DAB18FA855E9AC7C2358593C7
+// LINT_TAG E3FB75E8D9ADD94F86624B14134A2A336A2C6B500BEC8777374E312B16C1A5CC
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -33,17 +33,17 @@ class contractToLocationRelationQueryController extends contractToLocationRelati
 
     queryContract() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            contract: this.queryData.contract ? this.queryData.contract.toUpperCase() : "",
-        }
+            "businessUnit": this.userData.businessUnit,
+            "contract":     this.queryData.contract ? this.queryData.contract.toUpperCase() : "",
+            "queryLbu":     this.domain.usingChildren
+        };
         this.dataService.getContractList(params)
             .then(data => {
                 $log.info('ContractList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalContractWarningModal').modal('show');
-                }
-                else {
+                } else {
                     this.domain.contractList = data.data.contractList;
                     this.domain.selectedContract =  null;
                     this.navigateToListTab();
@@ -51,8 +51,8 @@ class contractToLocationRelationQueryController extends contractToLocationRelati
             });
     }
 
-    navigateToListTab(){
-        this.$state.go('app.contracttolocationrelation.contracttolocationrelationlist'); 
+    navigateToListTab() {
+        this.$state.go('app.contracttolocationrelation.contracttolocationrelationlist');
     }
 
     //Find Form Start
@@ -69,8 +69,9 @@ class contractToLocationRelationQueryController extends contractToLocationRelati
 
     //Find Form End
 
-    clearContract(){
+    clearContract() {
         this.queryData = [];
+        this.domain.usingChildren = false;
     }
 }
 

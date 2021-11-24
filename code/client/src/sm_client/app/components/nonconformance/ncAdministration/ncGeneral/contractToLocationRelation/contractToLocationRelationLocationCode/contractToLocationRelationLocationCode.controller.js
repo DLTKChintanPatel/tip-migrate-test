@@ -1,4 +1,4 @@
-// LINT_TAG 4970C249F08E5B95A8BCDFF48CB869E674F8CA85F4470F0D04F29ACF1CD82ECA
+// LINT_TAG B78C275F47256DC55A7800BD3D1E44264F4BBE052B2FB4CF82669F19871D8682
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -75,8 +75,9 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
 
     loadContractToLocationData() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedContract.businessUnit : this.userData.businessUnit,
             "contract":     this.domain.selectedContract.contract,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getContractLocationData(params)
             .then(data => {
@@ -125,7 +126,9 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
     deleteRelation() {
         let params = {
             "gcontractLocationRelPk": this.selectedRelation.gcontractLocationRelPk,
-            "contract":               this.domain.selectedContract.contract
+            "contract":               this.domain.selectedContract.contract,
+            "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedContract.businessUnit : this.userData.businessUnit,
+            "queryLbu":               this.domain.usingChildren,
         };
         this.dataService.deleteContractToLocationCode(params).then(data => {
             if (data.data.message) {
@@ -192,11 +195,20 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
             let dataGrid = getGridInstance(self.gridListContainer);
             var keys = e.component.getSelectedRowKeys();
             let lastSelectedRow = self.selectedRelation;
-            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+            if (!this.contractToLocationRelationGridData || this.contractToLocationRelationGridData.length == 0) {
+                self.selectedRelation = null;
+            } else if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                 e.component.selectRowsByIndexes(0);
                 self.selectedRelation = dataGrid.getKeyByRowIndex(0);
             } else if (lastSelectedRow) {
                 dataGrid.selectRows(self.selectedRelation, false);
+            }
+            if ((self.selectedRelation && self.selectedRelation.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly || !self.selectedRelation) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("locateCode", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("locateCode", "allowEditing", true);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -210,11 +222,20 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                 }
                 let dataGrid = getGridInstance(self.gridListContainer);
                 dataGrid.selectRows(self.selectedRelation, false);
-                self.disableDeleteButton = false;
+                if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
+                    self.disableDeleteButton = true;
+                    e.component.columnOption("locateCode", "allowEditing", false);
+                } else {
+                    self.disableDeleteButton = false;
+                    e.component.columnOption("locateCode", "allowEditing", true);
+                }
             }
         };
 
         gridConfig.onCellClick = (e) => {
+            if (self.relationDataEdited == false) {
+                self.selectedRelation = e.data;
+            }
             if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("locateCode", "allowEditing", false);
@@ -406,6 +427,8 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
             }
         }
         if (!exists) {
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedContract.businessUnit : this.userData.businessUnit,
+            params.queryLbu = this.domain.usingChildren;
             this.dataService.saveContractToLocationCode(params).then(result => {
                 if (result.data.message) {
                     if (result.data.message == "ENTER_VALID_LOCATION_CODE") {
@@ -415,7 +438,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                             this.loadContractToLocationData();
                         }
                     } else {
-                        this.warningMessage = result.data.message;
+                        this.warningMessage = this.getVariMessage(result.data.message);
                         angular.element('#contractToLocationRelWarningModal').modal('show');
                     }
                     if (!this.multiSelectProgramFindForm) {
