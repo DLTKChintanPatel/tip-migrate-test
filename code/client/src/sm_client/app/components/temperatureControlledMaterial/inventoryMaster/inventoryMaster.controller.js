@@ -1,4 +1,4 @@
-// LINT_TAG 21E1699660BC231BF6B4CB834C7ECF175EC88AD48F9975A74C436CAED9F8C17F
+// LINT_TAG 43A9E6ABEC3C2412789C2F1DF642799DD902D2F7F353355F789CCA83971BB4B8
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -178,17 +178,16 @@ class InventoryMasterController extends ComponentController {
             "moduleType":   'TCM'
         };
 
-            this.dataService.getModuleSetupData(params)
-                .then(data => {
-                    if (data.data.message) {
-                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        self.domain.pwAdmin = data.data.tcmPwadmin;
-                        $('#inventoryMasterMemo').attr('contenteditable', data.data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
-                        $('#changeStatusMemo').attr('contenteditable', data.data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
-                    }
-                });
-        }
+        this.dataService.getModuleSetupData(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.pwAdmin = data.data.tcmPwadmin;
+                    $('#inventoryMasterMemo').attr('contenteditable', data.data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
+                    $('#changeStatusMemo').attr('contenteditable', data.data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
+                }
+            });
     }
 
     setAccess() {

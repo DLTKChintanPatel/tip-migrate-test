@@ -1,4 +1,4 @@
-// LINT_TAG 5B271517AF6C5A42E2B580E1A4B5A728B2A9CC308B8F42C91364ADC539EB5AC
+// LINT_TAG CD647B8325930DB975697C9DBD3DABBFD5D786D1110BA8AF35C71F209134E456
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -2151,7 +2151,6 @@ class GTMasterIdentificationController extends GTMasterController {
             self.domain.gtMaster.storageType = 'N/A';
             //TODO - initialize if needed
             // self.setHeaderInfo( self.domain.gtMaster, self.parentScope );
-            self.scope.$broadcast('NEW_RECORD');
         }
         self.populateCodes();
         self.formatDate(self);
