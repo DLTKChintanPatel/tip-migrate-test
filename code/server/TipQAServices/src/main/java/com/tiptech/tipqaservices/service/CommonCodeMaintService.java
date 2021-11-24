@@ -1,4 +1,4 @@
-// LINT_TAG 99591D09FAEA1B35162DA1876B7FAA3D39E95D340B816C549A7EAE5C0B129C25
+// LINT_TAG 1E0A34A7B8C4687BB6F1AB172715F5F72EA4F0BE3101AF2130AF6C4B2D790C52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2434,7 +2434,7 @@ public class CommonCodeMaintService {
     public ActionCodeUpdateResponseDTO updateSaveActionCode(ActionCodeUpdateRequestDTO request) throws Exception {
         ActionCodeUpdateResponseDTO response = new ActionCodeUpdateResponseDTO();
         if(!isNullorEmpty(request.getActionCode().getActionCode()) && !request.getActionCode().getActionCode().trim().isEmpty()) {
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
             ActionCodeListRequestDTO listRequest = new ActionCodeListRequestDTO();
             listRequest.setBusinessUnit(request.getActionCode().getBusinessUnit());
             listRequest.setActionCode(request.getActionCode().getActionCode());
@@ -7517,7 +7517,7 @@ public class CommonCodeMaintService {
 
     public GCategorySaveUpdateResponseDTO saveUpdateGCategory(GCategorySaveUpdateRequestDTO request) {
         GCategorySaveUpdateResponseDTO response = new GCategorySaveUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         GCategory gCategory = null;
         if (request.getgCategory().getGCategoryPk() == 0) {
             GCategoryListRequestDTO gCategoryListRequestDTO = new GCategoryListRequestDTO();
