@@ -136,6 +136,22 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "CH_EVALUATION002" ON "CH_EVALUATION" ("BUSINESS_UNIT", "CHSN")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "CH_EVALUATION003" ON "CH_EVALUATION" ("BUSINESS_UNIT", "NCSN")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>

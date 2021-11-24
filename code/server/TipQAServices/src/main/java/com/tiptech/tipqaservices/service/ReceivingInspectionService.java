@@ -1857,11 +1857,11 @@ public class ReceivingInspectionService {
             riMaster.setRStatus("A");
             riMaster.setPartNumber(rimastRequest.getPartNumber());
             riMaster.setBusinessUnit(rimastRequest.getBusinessUnit());
-            riMaster.setPartRevision(!isNull(rimastRequest.getPartRevision()) ? rimastRequest.getPartRevision() : "N/A");
+            riMaster.setPartRevision(!isNull(rimastRequest.getPartRevision()) ? rimastRequest.getPartRevision() : riSetup.getSubstPartRev());
             riMaster.setPartFamily(!isNull(rimastRequest.getPartFamily()) ? rimastRequest.getPartFamily() : "N/A");
             riMaster.setManufacturer(!isNull(rimastRequest.getManufacturer()) ? rimastRequest.getManufacturer() : "N/A");
             riMaster.setSupplier(!isNull(rimastRequest.getSupplier()) ? rimastRequest.getSupplier() : "N/A");
-            riMaster.setSiteCode(!isNull(rimastRequest.getSiteCode()) ? rimastRequest.getSiteCode() : "N/A");
+            riMaster.setSiteCode(!isNull(rimastRequest.getSiteCode()) ? rimastRequest.getSiteCode() : userInfo.getDefaultSiteCode());
             riMaster.setUseAsSkipLot("T");
             riMaster.setUseAsFirstRcpt("F");
 
@@ -9446,11 +9446,11 @@ public class ReceivingInspectionService {
                 riMaster.setRStatus("A");
                 riMaster.setPartNumber(riRecord.getPartNumber());
                 riMaster.setBusinessUnit(buForRiMaster);
-                riMaster.setPartRevision(!isNull(riRecord.getPartRevision()) ? riRecord.getPartRevision() : "N/A");
+                riMaster.setPartRevision(!isNull(riRecord.getPartRevision()) ? riRecord.getPartRevision() : riSetup.getSubstPartRev());
                 riMaster.setPartFamily(!isNull(riRecord.getPartFamily()) ? riRecord.getPartFamily() : "N/A");
                 riMaster.setManufacturer(!isNull(riRecord.getManufacturer()) ? riRecord.getManufacturer() : "N/A");
                 riMaster.setSupplier(!isNull(riRecord.getSupplier()) ? riRecord.getSupplier() : "N/A");
-                riMaster.setSiteCode(!isNull(riRecord.getSiteCode()) ? riRecord.getSiteCode() : "N/A");
+                riMaster.setSiteCode(!isNull(riRecord.getSiteCode()) ? riRecord.getSiteCode() : userInfo.getDefaultSiteCode());
                 riMaster.setUseAsSkipLot("T");  //Record Used In Skip Lot Checking
                 riMaster.setUseAsFirstRcpt("F");
                 riMaster.setSkipFrequency(template.getSkipFrequency());

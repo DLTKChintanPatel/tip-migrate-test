@@ -1,4 +1,4 @@
-// LINT_TAG 2FA61DEC345CC2A314E21A3BB43C8684D3669A1B01B4C76037E2348E01CB605F
+// LINT_TAG 18F0AC40BA7A18C04ED1D7321BBECD33ABD750EF1A56805E8AF4F432D9902C5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1606,7 +1606,7 @@ public class TCMInventoryMasterService {
             label.setManufacturer(request.getBusinessUnit());
         }
         else {
-            if(StringHelper.isNullorEmpty(request.getSiteCode()) || request.getSiteCode().equals("N/A")){
+            if(StringHelper.isNullorEmpty(request.getSiteCode()) || request.getSiteCode().equals(userInfo.getDefaultSiteCode())){
                 label.setManufacturer(request.getSupplier());
             }
             else {
@@ -1840,7 +1840,7 @@ public class TCMInventoryMasterService {
             label.setManufacturer(request.getBusinessUnit());
         }
         else {
-            if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals("N/A")){
+            if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals(userInfo.getDefaultSiteCode())){
                 label.setManufacturer(materialLabelInfo.getSupplier());
             }
             else {
@@ -1944,7 +1944,7 @@ public class TCMInventoryMasterService {
                 label.setManufacturer(request.getBusinessUnit());
             }
             else {
-                if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals("N/A")){
+                if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals(userInfo.getDefaultSiteCode())){
                     label.setManufacturer(materialLabelInfo.getSupplier());
                 }
                 else {

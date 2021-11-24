@@ -1,4 +1,4 @@
-// LINT_TAG 2D2C797A4AF20ABC04BBA70307BDDED397BD86398F068E21779834E83A4F1E8E
+// LINT_TAG A980F73733F8CA5F13D1D8FD7A1E91486C45D1160620C4F3879AB82944481C65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ public class NcBaseDTO {
     public EnumTypes.MESSAGE_TYPE messageType;
     private String modLinkFrom;
     private String disposition;
+    private int ncLabelVersion;
 
     public String getLoginId() {
         return loginId;
@@ -84,6 +85,14 @@ public class NcBaseDTO {
 
     public void setDisposition(String disposition) {
         this.disposition = disposition;
+    }
+
+    public int getNcLabelVersion() {
+        return ncLabelVersion;
+    }
+
+    public void setNcLabelVersion(int ncLabelVersion) {
+        this.ncLabelVersion = ncLabelVersion;
     }
 
     public boolean validate() throws Exception {

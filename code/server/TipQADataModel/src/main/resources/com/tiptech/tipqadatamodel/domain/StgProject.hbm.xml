@@ -74,6 +74,15 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "STG_PROJECT001" ON "STG_PROJECT" ("BUSINESS_UNIT", "TRANS_TYPE", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
 
 
   <database-object>

@@ -1,4 +1,4 @@
-// LINT_TAG 97B4008257299EAB9092B9842D5F2E41912AC794EA54B57784E6A8AE603FED76
+// LINT_TAG 28136A2D3F42ECDA6330415DAC8BEA6BCEC98B3C736D16D5D6E338CB2FC58E2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1698,7 +1698,7 @@ public class ShopFloorService {
         if(instructions.isEmpty()) {
             boolean checkChangeEventNumber = (!isNull(gWorkOrders)) && req.isCheckChangeEventNumber() && req.getChangeEventNumber() != null;
             if(checkChangeEventNumber) {
-                req.setWorkOrder("N/A"); // to handle work order's change event separately, will reset again after the block
+                req.setWorkOrder(snSetup.getSubstWorkOrder()); // to handle work order's change event separately, will reset again after the block
             }
             AdditionalParamsToFetchInstruction additionalParams = new AdditionalParamsToFetchInstruction(req);
             instructions = shopFloorDAO.getSpecificInstructionsByWo( req, buList );
@@ -1760,7 +1760,7 @@ public class ShopFloorService {
             if (!isNullorEmpty(req.getWorkOrder())
                     && (!isNullorEmpty(temp.getWorkOrder()))
                     && (!req.getWorkOrder().equals(temp.getWorkOrder()))
-                    && (!"N/A".equals(temp.getWorkOrder()))) {
+                    && (!snSetup.getSubstWorkOrder().equals(temp.getWorkOrder()))) {
                 continue;
             } else if (!isNullorEmpty(req.getRouteCode())
                     && (!isNullorEmpty(temp.getRouteCode()))

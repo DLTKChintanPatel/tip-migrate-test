@@ -1,4 +1,4 @@
-// LINT_TAG BD0722532C7748E1C2A260D9C2B46AEBFC2F089D552CA845F4828D3D2F570CB7
+// LINT_TAG D3DFCF32C3813CC7A5C0628B8E021160CE307EF6C73475276891CE5A31C0EADF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,7 +76,7 @@ public class BidCalculatorService {
         List<BidCalculatorRating> rating = new ArrayList();
 
         if (isActivateSupplierBySiteCode) {
-            response.setSiteList(gVendorSitesDAO.getVendorSiteList(request.getSupplierId(), request.getBusinessUnit(), "A", !isActivateSupplierBySiteCode ? "F" : "T"));
+            response.setSiteList(gVendorSitesDAO.getVendorSiteList(request.getSupplierId(), request.getBusinessUnit(), "A", !isActivateSupplierBySiteCode ? "F" : "T", userInfo.getDefaultSiteCode()));
         }
         response.setSupplierId(request.getSupplierId());
         response.setSupplierName(gVendor.getVName());

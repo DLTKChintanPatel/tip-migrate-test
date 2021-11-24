@@ -1,4 +1,4 @@
-// LINT_TAG 2F596C6434ACD8F5A49A4C26309F5B5983E225650F8B76AD330B065C2908D6E6
+// LINT_TAG C2482A553B7EC9B072705359E2448611D6CE761E92019D6E6D411F559889E7F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -147,7 +147,7 @@ public class SupplierPerformanceCaDAO {
     
     public List<SpSupplierSearch> getCaSuppliersForRating(SupplierPerformanceRequestDTO request, 
             EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
-            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES penaltyType) {
+            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES penaltyType, boolean includeChildSuppliers) {
         
         StringBuilder sql = new StringBuilder(2048);
         StringBuilder sqlCommon = new StringBuilder(2048);
@@ -209,7 +209,7 @@ public class SupplierPerformanceCaDAO {
         }
 
         sqlCommon.append(getCaSuppliersSetupSql(penaltyType));
-        sqlCommon.append(" AND V.PARENT_V_NUMBER is not NULL "); 
+        //sqlCommon.append(" AND V.PARENT_V_NUMBER is not NULL ");
         sql.append(sqlCommon); 
         
         sqlChildSupplier.append(sqlCommon);
@@ -235,8 +235,10 @@ public class SupplierPerformanceCaDAO {
             sqlChildSupplier.append(" (CV.PARENT_V_NUMBER IS NOT NULL) ");
         }
         sqlChildSupplier.append(" AND (CV.BUSINESS_UNIT = C.BUSINESS_UNIT))) ");
-        
-        sql.append(sqlChildSupplier);
+
+        if(includeChildSuppliers) {
+            sql.append(sqlChildSupplier);
+        }
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -285,7 +287,7 @@ public class SupplierPerformanceCaDAO {
     }
 
     public List<SupplierCaTransaction> getSupplierCaRecords(SpSupplierSearch spSupplierSearch, SrSetup srSetup,
-            Date startDateOfMonth, Date endDateOfMonth, List<String> childBusinessUnitList, List<String> businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES penaltyType) {    
+            Date startDateOfMonth, Date endDateOfMonth, List<String> childBusinessUnitList, List<String> businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES penaltyType, boolean includeChildSuppliers) {
         
         StringBuilder sql = new StringBuilder(2048);
         
@@ -309,7 +311,11 @@ public class SupplierPerformanceCaDAO {
          sql.append("  C.CA_STATUS ");
         sql.append("FROM CORRECT C, CA_TYPE_HIST T ");
         sql.append("WHERE (C.CA_SUPPLIER IN (SELECT V_NUMBER FROM G_VENDOR ");
-        sql.append("        WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
+        if(includeChildSuppliers) {
+            sql.append("        WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
+        } else {
+            sql.append("        WHERE (V_NUMBER = :SUPPLIER) ");
+        }
         sql.append("          AND (G_VENDOR.BUSINESS_UNIT in (:BU_MBU_LIST) or G_VENDOR.BUSINESS_UNIT IN (:CHILD_BU_LIST)))) ");
         
         sql.append(getSetupSql(penaltyType, srSetup.getCaStatusRate(), srSetup.getUseCaCcaCode()));

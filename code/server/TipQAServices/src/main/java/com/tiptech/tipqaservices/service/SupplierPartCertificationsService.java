@@ -1,4 +1,4 @@
-// LINT_TAG 71A910F0EAE6C6E13C2BDD0313AEA28B88C2AF258F2F838FA56A9159F4D131BA
+// LINT_TAG 6EF9F64FC31FFB96F8B0BE96485FF05E6FE12B97722B4B7D79844537CF2DF6D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,6 +79,9 @@ public class SupplierPartCertificationsService {
 
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    private UserInfo userInfo;
     
     public List<SupplierPartCertificationsResponseDTO> getPartCertifications(PortalRequestDTO aRequest) {
         List<SrPnCert> results = partCertificationsDAO.getPartCertifications(aRequest.getSupplier(), aRequest.getSiteCode(), aRequest.getBusinessUnit(), aRequest.getActivateSupplierBySiteCode());       
@@ -258,7 +261,7 @@ public class SupplierPartCertificationsService {
     public SrPnCertParamsResponseDTO getPnCertParams(SrCategoryRequestDTO request){
         SrPnCertParamsResponseDTO response = new SrPnCertParamsResponseDTO();
         SrSetup srSetup = srSetupDao.getActiveCategory(request.getSupplierCategory(), request.getBusinessUnit());
-        GVendorSurvey gVendorSurvey = gVendorSurveyDao.getGVendorSurvey(request.getSupplierNumber(), request.getSiteCode(), request.getBusinessUnit(), request.isManageSupplierBySiteCode());
+        GVendorSurvey gVendorSurvey = gVendorSurveyDao.getGVendorSurvey(request.getSupplierNumber(), request.getSiteCode(), request.getBusinessUnit(), request.isManageSupplierBySiteCode(), userInfo.getDefaultSiteCode());
         if(srSetup != null){
             response.setUseInSkipLot(srSetup.getUseInSkipLot());
             response.setQualLotsReq(srSetup.getQualLotsReq());

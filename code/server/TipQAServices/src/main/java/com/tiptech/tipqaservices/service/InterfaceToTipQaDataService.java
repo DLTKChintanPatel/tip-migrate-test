@@ -1,4 +1,4 @@
-// LINT_TAG 2B7F84942AF499573D3D7C8E8379EDCD4F2B6C46B03C5543F0A7A33A3E194441
+// LINT_TAG B17915FDB924797BE060D597AB4EA21B2D2D0C9CBDA0300A6491069E45B619F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4383,7 +4383,8 @@ public class InterfaceToTipQaDataService {
             String inventoryItemNumber = isNull(inventory) ? null : inventory.getInventoryItemNumber();
             String workOrder = isNull(inventory) ? null : inventory.getWorkOrder();
             TcCreateRequestDTO traceableReqDto = getTraceableReqDtoFromStgSn(transTmp, partRev, lotQty, lotCode, inventoryItemNumber, workOrder);
-            traceableConfigurationListDAO.createTraceableConfiguration(traceableReqDto, true);
+            SnSetupDTO snSetup = snSetupDAO.getSnSetup(traceableReqDto.getBusinessUnit());
+            traceableConfigurationListDAO.createTraceableConfiguration(traceableReqDto, true, snSetup.getSubstWorkOrder());
             hasCreatedTraceableConfig = true;
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId,
@@ -4608,18 +4609,18 @@ public class InterfaceToTipQaDataService {
                             if (saveResult && newRecord && "F".equals(ASBSC)) {
 
                                 GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit,
-                                        stgVendor.getVNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(),
+                                        stgVendor.getVNumber(), gBusinessUnit.getDefaultSiteCode(),
                                         false);
                                 if (gVendorSites.getGVendorSitesPk() == 0) {
                                     gVendorSites = getDefaultVendorSite(
-                                            EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue());
+                                            gBusinessUnit.getDefaultSiteCode());
                                     gVendorSites.setBusinessUnit(businessUnit);
                                     gVendorSites.setVNumber(stgVendor.getVNumber());
                                     gVendorSites.setUseForReports("T");
                                     gVendorSitesDAO.saveOrUpdateGVendorSites(gVendorSites);
                                 }
                                 updateChildVendorsSites(businessUnit, gVendor.getVNumber(),
-                                        EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), gVendor.getSrCategory());
+                                        gBusinessUnit.getDefaultSiteCode(), gVendor.getSrCategory());
                             }
 
                             stgVendor.setrStatus(saveResult ? "C" : "E");
@@ -4674,7 +4675,7 @@ public class InterfaceToTipQaDataService {
                             }
                             String siteCode = "T".equals(
                                     ASBSC) ? stgSites.getSiteCode() :
-                                    EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
+                                    gBusinessUnit.getDefaultSiteCode();
                             updateSrStateChange(stgSites, newRecord, siteCode);
                             updateHostVendorStatus(gVendor, siteCode, gBusinessUnit.getParentBu());
                         }
@@ -4716,7 +4717,7 @@ public class InterfaceToTipQaDataService {
                         boolean noSiteCodeAvailable = false;
                         if(isNull(siteCodeExistForSupplier.get(stgSites.getvNumber()))){
                             siteCodeExistForSupplier.put(stgSites.getvNumber(), true);
-                            List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList(stgSites.getvNumber(), stgSites.getBusinessUnit(), "A", null);
+                            List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList(stgSites.getvNumber(), stgSites.getBusinessUnit(), "A", null, gBusinessUnit.getDefaultSiteCode());
                             if (list.isEmpty()) {
                                 noSiteCodeAvailable = true;
                             }
@@ -4743,7 +4744,7 @@ public class InterfaceToTipQaDataService {
                                 if (!Objects.equals(gVendorByParentNumber.getSupplierStatus(), supStatus)) {
                                     String siteCode = "T".equals(
                                             ASBSC) ? stgSites.getSiteCode() :
-                                            EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
+                                            gBusinessUnit.getDefaultSiteCode();
                                     updateSrStateChange(stgSites, newRecord, siteCode);
                                     updateHostVendorStatus(gVendorByParentNumber, siteCode,
                                             gBusinessUnit.getParentBu());
@@ -5516,7 +5517,7 @@ public class InterfaceToTipQaDataService {
                             if (newRecord) {
                                 gRouting.setPlanApprovalStatus("APPROVED");
                                 gRouting.setRouteRev(1L);
-                                gRouting.setWorkOrder("N/A");
+                                gRouting.setWorkOrder(snSetup.getSubstWorkOrder());
                             } else if (currentRouteCodePk != gRouting.getGRouteCodePk()) {
 
                                 prevRouteRevision = gRouting.getRouteRev();
@@ -5532,7 +5533,7 @@ public class InterfaceToTipQaDataService {
                             applyOverwriteSettings(logId, agentInfo, stgRouting, gRouting, newRecord, new HashMap<>(),
                                     propertiesToSkip);
                             if (gRouting.getWorkOrder() == null) {
-                                gRouting.setWorkOrder("N/A");
+                                gRouting.setWorkOrder(snSetup.getSubstWorkOrder());
                             }
                             gRouting.setDateModified(currentDate);
                             gRouting.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());

@@ -1,4 +1,4 @@
-// LINT_TAG 1BA6A3AA76E3318341C9A77698AE46F5457A3F9DCB7A1070DDBB2B54188A5BCC
+// LINT_TAG 7091B2B5BB4E5D939285E091B7FE8AA1E6105057D7532DB158B7AF00C9C6573C
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -656,17 +656,6 @@ public final class EnumTypes {
             return value;
         }
     };
-
-    public static enum AGENT_VENDOR {
-        DEFAULT_SITE_CODE ("N/A");
-        private final String value;
-        private AGENT_VENDOR(String value) {
-            this.value = value;
-        }
-        public String getValue() {
-            return value;
-        }
-    }
 
     public static enum INTERFACE_DB_TYPE {
         MSSQL ("MSSQL"),
