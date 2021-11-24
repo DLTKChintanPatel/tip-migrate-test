@@ -1,4 +1,5 @@
 -- Work Order view (With Inv. Abbrev. Code) Including Completed Order Inactivation --
+GO
 IF OBJECT_ID ('<TIPQAWEBVIEW>.TIPQA_WORK_ORDER_V', 'View') IS NOT NULL 
 DROP VIEW <TIPQAWEBVIEW>.TIPQA_WORK_ORDER_V;
 GO
