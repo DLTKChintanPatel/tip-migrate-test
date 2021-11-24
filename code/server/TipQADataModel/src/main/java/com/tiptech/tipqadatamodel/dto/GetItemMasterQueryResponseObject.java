@@ -1,4 +1,4 @@
-// LINT_TAG 203EBF13DD962C45FE418EDF5D23C71F805223B309113C765B3E07C9DF21677C
+// LINT_TAG A745CB8F0AEF341AB55A0E930C3B0C928E4F9EB76A685A3541BB5E84ABA0A483
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -139,6 +139,8 @@ public class GetItemMasterQueryResponseObject {
     private String treatInventoryAsSingleItem;
     private String intervalControlledItem;
     private String availableForMtbfReporting;
+    private Long matHandlingLifeMinutes;
+    private Long matHandlingLifeWarnMinutes;
     
      // Non db fields
      private boolean itemMakeBoolean;
@@ -300,6 +302,8 @@ public class GetItemMasterQueryResponseObject {
         this.treatInventoryAsSingleItem = (String)queryResult[109];
         this.intervalControlledItem = (String)queryResult[110];
         this.availableForMtbfReporting = (String)queryResult[111];
+        this.matHandlingLifeMinutes = (queryResult[112] != null) ? ((BigDecimal)queryResult[112]).longValue() : null;
+        this.matHandlingLifeWarnMinutes = (queryResult[113] != null) ? ((BigDecimal)queryResult[113]).longValue() : null;
         // non db, fixed value (for now)
         this.modelLoginId = "xxx";
     }
@@ -1219,5 +1223,21 @@ public class GetItemMasterQueryResponseObject {
 
     public void setTreatInventoryAsSingleItem(String treatInventoryAsSingleItem) {
         this.treatInventoryAsSingleItem = treatInventoryAsSingleItem;
+    }
+
+    public Long getMatHandlingLifeMinutes() {
+        return matHandlingLifeMinutes;
+    }
+
+    public void setMatHandlingLifeMinutes(Long matHandlingLifeMinutes) {
+        this.matHandlingLifeMinutes = matHandlingLifeMinutes;
+    }
+
+    public Long getMatHandlingLifeWarnMinutes() {
+        return matHandlingLifeWarnMinutes;
+    }
+
+    public void setMatHandlingLifeWarnMinutes(Long matHandlingLifeWarnMinutes) {
+        this.matHandlingLifeWarnMinutes = matHandlingLifeWarnMinutes;
     }
 }

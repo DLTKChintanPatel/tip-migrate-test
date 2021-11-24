@@ -118,6 +118,7 @@ import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetCustomElementsFromBothOpAndSpecInstResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
@@ -1616,14 +1617,34 @@ public class ShopFloorService {
         SfeInstructinoDataForGroupManagementResponseDTO response = new SfeInstructinoDataForGroupManagementResponseDTO();
         List<SFEInstructionDataResponseDTO> responseDTOS = new ArrayList<>();
         List<SFEInstructionDataRequestDTO> requestDTOS = req.getRequestDTOs();
+
+        if(requestDTOS != null && requestDTOS.size() > 0) {
+
+            gatherAllInstructinDataForGroupManagement(responseDTOS, requestDTOS);
+
+            CustomElementGetResponseDTO customElementsAssociatedToTheGroupOp = gatherCustomElementsFromOperation(requestDTOS.get(0).getgOperationPk(),
+                    requestDTOS.get(0).getOpcodeRevision(), "SN", "shopData", requestDTOS.get(0).getBusinessUnit());
+
+            response.setCustomElementsAssociatedToTheGroupOp(customElementsAssociatedToTheGroupOp);
+        }
+
+
+        response.setResponseDTOList(responseDTOS);
+        return response;
+    }
+
+    public CustomElementGetResponseDTO gatherCustomElementsFromOperation(long operationPk, long opCodeRevision, String moduleName, String screenName, String businessUnit) throws SQLException {
+        CustomElementGetRequestDTO customElementReq = new CustomElementGetRequestDTO(operationPk, opCodeRevision, businessUnit, moduleName, screenName);
+        return customDataCaptureService.getElementsByCustomRecord(customElementReq);
+    }
+
+    public void gatherAllInstructinDataForGroupManagement(List<SFEInstructionDataResponseDTO> instructionData, List<SFEInstructionDataRequestDTO> requestDTOS) throws SQLException {
         if(requestDTOS != null && requestDTOS.size() > 0) {
             for(SFEInstructionDataRequestDTO requestDTO : requestDTOS) {
                 SFEInstructionDataResponseDTO responseDTO = getInstructionData(requestDTO);
-                responseDTOS.add(responseDTO);
+                instructionData.add(responseDTO);
             }
         }
-        response.setResponseDTOList(responseDTOS);
-        return response;
     }
 
     public List<SnSpecInstructions> getWorkInstructionUptoChangeEvent(String workOrder,
@@ -3413,11 +3434,12 @@ public class ShopFloorService {
 
     public WoOperationStepCompletionQtyUpdateResponseDTO updateWoOperationStepBasedOnCompletionQty(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
+        List<SnAssetCustomData> assetCustomDataList = findSnAssetCustomDataRecordsFromCustomElementDataList(request.getCustomElementsData(), request.getBatchNumber());
         if(request.isSerializedWorkOrder()){
-            response= serializedWoCompletionUpdate(request);
+            response= serializedWoCompletionUpdate(request, assetCustomDataList);
         }
         else {//non-serialized WO
-            response = nonSNWoCompletionUpdate(request);
+            response = nonSNWoCompletionUpdate(request, assetCustomDataList);
         }
         return response;
     }
@@ -3458,7 +3480,7 @@ public class ShopFloorService {
         return totalIncompleteSteps > 1 ? false : true ;
     }
 
-    private WoOperationStepCompletionQtyUpdateResponseDTO serializedWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception{
+    private WoOperationStepCompletionQtyUpdateResponseDTO serializedWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request, List<SnAssetCustomData> assetCustomDataList) throws Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
         WorkOrderCompleteResponse wocvResponse = checkValidationForLastOperationStep(request.getWorkOrderOperationStep().getWorkOrder(),
                 request.getRouteRev(),
@@ -3574,10 +3596,23 @@ public class ShopFloorService {
             }
 
             this.updateSnTransToSpecificInstructionRelation(request);
-            this.markMaterialAllocationAsCured(request);
+            updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, true);
             response = performCompletionUpdates(request, response);
         }
         return response;
+    }
+
+    public void updateMaterialAllocationOnOpcompletion(WoOperationStepCompletionQtyUpdateRequestDTO request, List<SnAssetCustomData> assetCustomDataList, boolean performMarkCured) {
+        //TODO: need to discuss
+        List<ImMaterialAllocation> materialAllocationsToBeUpdated = new ArrayList<>();
+        boolean markAsCuredPerformed = initiateMateAllocUpdateBasedOnAssocaitedAssetDataSegments(request.getWorkOrderOperationStep().getWorkOrder(),
+                request.getWorkOrderOperationStep().getBusinessUnit(), assetCustomDataList, materialAllocationsToBeUpdated);
+        if(!markAsCuredPerformed && performMarkCured) {
+            this.markMaterialAllocationAsCured(request, materialAllocationsToBeUpdated);
+        }
+        if(!materialAllocationsToBeUpdated.isEmpty()) {
+            shopFloorDAO.saveOrUpdateObjects(materialAllocationsToBeUpdated);
+        }
     }
 
     public SnTransHistReponseDTO getSnTransHistForWoStep(GetGSerialAssignRecordsRequestDTO request) {
@@ -3587,7 +3622,7 @@ public class ShopFloorService {
         return response;
     }
 
-    private WoOperationStepCompletionQtyUpdateResponseDTO nonSNWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
+    private WoOperationStepCompletionQtyUpdateResponseDTO nonSNWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request, List<SnAssetCustomData> assetCustomDataList) throws SQLException, Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
         WorkOrderCompleteResponse wocvResponse = checkValidationForLastOperationStep(request.getWorkOrderOperationStep().getWorkOrder(),
                 request.getRouteRev(),
@@ -3674,6 +3709,7 @@ public class ShopFloorService {
                 shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(groupsToUpdate, false);
             }
             this.updateSnTransToSpecificInstructionRelation(request);
+            updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, false);
             response = performCompletionUpdates(request, response);
         }
         return response;
@@ -5919,6 +5955,16 @@ public class ShopFloorService {
         return  response;
     }
 
+    public List<SnAssetCustomData> findSnAssetCustomDataRecordsFromCustomElementDataList(List <SnCustomData> customElementsData, String batchNumber) {
+        List<SnAssetCustomData> assetCustomDataList = new ArrayList<>();
+        customElementsData = customElementsData.stream().filter(record -> (batchNumber == null || batchNumber.equals(record.getBatchNumber()))).collect(Collectors.toList());
+        List<Long> customElementPks = customElementsData.stream().map(SnCustomData :: getSnCustomDataPk).collect(Collectors.toList());
+        if(!customElementPks.isEmpty()) {
+            assetCustomDataList.addAll(shopFloorDAO.getSnAssetCustomDataListBySnCustomPkList(customElementPks));
+        }
+        return assetCustomDataList;
+    }
+
     public void updateToolUsageForAssetNumber(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception {
         for (SnCustomData elementData : request.getCustomElementsData()) {
             GUiElements element = customElementDao.getGUiElementOfSpecificRevision(elementData.getElementId(), elementData.getRevision());
@@ -5945,22 +5991,118 @@ public class ShopFloorService {
         }
     }
 
-    public void markMaterialAllocationAsCured(WoOperationStepCompletionQtyUpdateRequestDTO request) {
+
+    public boolean initiateMateAllocUpdateBasedOnAssocaitedAssetDataSegments(String workOrder, String businessUnit, List<SnAssetCustomData> assetCustomDataList, List<ImMaterialAllocation> materialAllocationToUpdate) {
+
+        Map<String, Boolean> matAllocUpdateFuncDecisionMap = decideOnMatAllocUpdateBasedOnAssetDataOnOpCompletion(assetCustomDataList, businessUnit);
+
+        boolean initiateMaterialHandlingLifeFunc = matAllocUpdateFuncDecisionMap.get(EnumTypes.MAT_ALLOC_FUNC_ON_OP_COMPLETION.MAT_HANDLE_LIFE_FUNC.getValue());
+        boolean initiateMarkAsCuredFunc = matAllocUpdateFuncDecisionMap.get(EnumTypes.MAT_ALLOC_FUNC_ON_OP_COMPLETION.MARK_AS_CURED_FUNC.getValue());
+        boolean needToPeformUpdateOnMatAlloc = initiateMaterialHandlingLifeFunc || initiateMarkAsCuredFunc;
+
+        if(needToPeformUpdateOnMatAlloc) {
+            performMatAllocUpdateOnOpCompletion(workOrder, businessUnit, initiateMaterialHandlingLifeFunc, initiateMarkAsCuredFunc, materialAllocationToUpdate);
+        }
+        //if mark as cured function is initiated, that will update all the allocations record as cured
+        //therefore the flag will tell calling methods whether all allocation records get updated or not
+        return initiateMarkAsCuredFunc;
+    }
+
+    public void performMatAllocUpdateOnOpCompletion(String workOrder, String businessUnit, boolean initiateMaterialHandlingLifeFunc, boolean initiateMarkAsCuredFunc, List<ImMaterialAllocation> materialAllocationToUpdate) {
+        List<ImMaterialAllocation> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrder(workOrder, businessUnit);
+        Date now = dateUtils.getCurrentUTCDate();
+        String whoModified = userInfo.getLoginId();
+        for(ImMaterialAllocation matAllocRecord : materialAllocations) {
+            if("T".equals(matAllocRecord.getIsCured())) {
+                //if the material is already cured, then do nothing
+                continue;
+            }
+            boolean needToUpdate = false;
+            if(initiateMaterialHandlingLifeFunc) {
+                needToUpdate = performMatHandlingLifeFunc(matAllocRecord, now);
+            }
+            if(initiateMarkAsCuredFunc) {
+                needToUpdate = performMarkAsCuredFuncBasedOnAssetDataUponOpComp(matAllocRecord, now, whoModified);
+            }
+            if(needToUpdate) {
+                matAllocRecord.setDateModified(now);
+                matAllocRecord.setWhoModified(whoModified);
+                materialAllocationToUpdate.add(matAllocRecord);
+            }
+        }
+    }
+
+    public boolean performMarkAsCuredFuncBasedOnAssetDataUponOpComp(ImMaterialAllocation matAllocRecToUpdate, Date now, String whoModified) {
+        setMaterialAllocCuredFields(matAllocRecToUpdate, now, whoModified);
+        Date matHandlingLifeExpDate = matAllocRecToUpdate.getMatHandlingExpLifeDate();
+        if(matHandlingLifeExpDate != null) {
+            matAllocRecToUpdate.setRemHandlingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, matHandlingLifeExpDate));
+        }
+        return true;
+    }
+
+    public boolean performMatHandlingLifeFunc(ImMaterialAllocation matAllocRecToUpdate, Date now) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(matAllocRecToUpdate.getBusinessUnit());
+        GItemMasterExt itemMasterExtRecord = shopFloorDAO.getItemMasterExtAssociatedWithInventory(matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList);
+        if(itemMasterExtRecord.getMatHandlingLifeMinutes() != null) {
+            matAllocRecToUpdate.setMatHandlingExpLifeDate(dateUtils.addOrSubtractMinutes(now, itemMasterExtRecord.getMatHandlingLifeMinutes().intValue()));
+            return true;
+        }
+        return false;
+    }
+
+    public Map<String, Boolean> decideOnMatAllocUpdateBasedOnAssetDataOnOpCompletion(List<SnAssetCustomData> assetCustomDataList, String businessUnit) {
+        Map<String, Boolean> matAllocUpdateFuncDecisionMap = new HashMap<String, Boolean>();
+        boolean initiateMaterialHandlingLifeFunc = false;
+        boolean initiateMarkAsCuredFunc = false;
+        List<SnAssetCustomData> assetCustomDataWithAssetValue = assetCustomDataList.stream().filter(assetCustomData -> !isNullorEmpty(assetCustomData.getAssetValue()))
+                .collect(Collectors.toList());
+        List<String> assetValues = assetCustomDataWithAssetValue.stream().map(SnAssetCustomData :: getAssetValue).collect(Collectors.toList());
+        if(!assetValues.isEmpty()) {
+            List<GtMaster> gtMasterRecords = gtMasterDAO.getGtMasterByToolNumList(assetValues, businessUnit);
+            if(gtMasterRecords != null && !gtMasterRecords.isEmpty()) {
+                //If any asset record is found with "Recording of this Asset in SFE Initiates Mechanical Handling Life Expiration" parameter checked
+                //then material handling life function needs to be initiated
+                initiateMaterialHandlingLifeFunc = ( gtMasterRecords.stream().filter(assetRecrod -> "T".equals(assetRecrod.getInitMachHandlExpInSfe()))
+                        .findAny().orElse(null) ) != null;
+                //If any asset record is found with "Recording of this Asset in SFE will set all Allocated Material to be Cured upon Completion of the Associated Operation"
+                // parameter checked then mark as cured function needs to be initiated
+                initiateMarkAsCuredFunc = ( gtMasterRecords.stream().filter(assetRecrod -> "T".equals(assetRecrod.getSetAllocMatCureOnOpComp()))
+                        .findAny().orElse(null) ) != null;
+
+            }
+        }
+        matAllocUpdateFuncDecisionMap.put(EnumTypes.MAT_ALLOC_FUNC_ON_OP_COMPLETION.MAT_HANDLE_LIFE_FUNC.getValue(), initiateMaterialHandlingLifeFunc);
+        matAllocUpdateFuncDecisionMap.put(EnumTypes.MAT_ALLOC_FUNC_ON_OP_COMPLETION.MARK_AS_CURED_FUNC.getValue(), initiateMarkAsCuredFunc);
+        return matAllocUpdateFuncDecisionMap;
+    }
+
+    public void markMaterialAllocationAsCured(WoOperationStepCompletionQtyUpdateRequestDTO request, List<ImMaterialAllocation> matAllocsToBeUpdated) {
         List<ImMaterialAllocation> associatedAllocations = shopFloorDAO.findMaterialAllocationWithCompletionsSerials(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getStepOrder(), request.getWorkOrderOperationStep().getStepOrderSub(),
                 request.getWorkOrderOperationStep().getBusinessUnit(), request.getSerialNumbers());
+        Date now = dateUtils.getCurrentUTCDate();
+        String whoModified = userInfo.getLoginId();
         if(request.getAllocationToCure() != null && request.getAllocationToCure().size() > 0) {
             associatedAllocations.addAll(request.getAllocationToCure());
         }
-        List<ImMaterialAllocation> allocationsToUpdate = new ArrayList<>();
         if(associatedAllocations != null && associatedAllocations.size() > 0) {
             for(ImMaterialAllocation material : associatedAllocations) {
-                material.setIsCured("T");
-                material.setDateCured(dateUtils.getCurrentUTCDate());
-                material.setCureLoginId(userInfo.getLoginId());
-                allocationsToUpdate.add(material);
+                ImMaterialAllocation matAllocRecordFromUpdateQueue = matAllocsToBeUpdated.stream().filter(matAlloc -> matAlloc.getImMaterialAllocationPk() == material.getImMaterialAllocationPk())
+                        .findAny().orElse(null);
+                if(matAllocRecordFromUpdateQueue != null) {
+                    setMaterialAllocCuredFields(matAllocRecordFromUpdateQueue, now, whoModified);
+                } else {
+                    setMaterialAllocCuredFields(material, now, whoModified);
+                    matAllocsToBeUpdated.add(material);
+                }
             }
         }
-        shopFloorDAO.saveOrUpdateObjects(allocationsToUpdate);
+    }
+
+    public void setMaterialAllocCuredFields(ImMaterialAllocation materialAllocation, Date now, String whoModified) {
+        materialAllocation.setIsCured("T");
+        materialAllocation.setDateCured(now);
+        materialAllocation.setCureLoginId(whoModified);
     }
 
     public MatAllocCureValidationForWoResponseDTO validateMaterialCureForWorkOrder(WoOperationStepCompletionQtyUpdateRequestDTO request) {
@@ -6049,6 +6191,8 @@ public class ShopFloorService {
                                 batchDto.setAllowProWOpennc(operationData.getAllowProWOpennc());
                                 batchDto.setMinToolsRequired(operationData.getMinToolsRequired());
                                 batchDto.setReqToolUsage(operationData.getReqToolUsage());
+                                batchDto.setReworkStep(operationStep.getReworkStep());
+                                batchDto.setStepOrderAttachmentGrp(operationStep.getStepOrderAttachmentGrp());
                             }
                             List<String> businessUnitList = new ArrayList<>();
                             businessUnitList.add(record.getBusinessUnit());
@@ -6993,6 +7137,37 @@ public class ShopFloorService {
         } else {
             return null;
         }
+    }
+
+    public GetCustomElementsFromBothOpAndSpecInstResponseDTO getCustomElementsFromBothOpAndSpecInst(SFEInstructionDataRequestDTO request) throws SQLException {
+        GetCustomElementsFromBothOpAndSpecInstResponseDTO response = new GetCustomElementsFromBothOpAndSpecInstResponseDTO();
+        List<CustomElementDTO> customElementsFromBothOpAndSpecInst = new ArrayList<>();
+        customElementsFromBothOpAndSpecInst.addAll(getCustomElementsFromOperation(request));
+        customElementsFromBothOpAndSpecInst.addAll(getCustomElementsFromSpecInst(request));
+        response.setCustomElementsFromOpAndSpecInst(customElementsFromBothOpAndSpecInst);
+        return response;
+    }
+
+    public List<CustomElementDTO> getCustomElementsFromOperation(SFEInstructionDataRequestDTO request) throws SQLException {
+        CustomElementGetRequestDTO customElemReq = new CustomElementGetRequestDTO(request.getgOperationPk(), request.getOpcodeRevision(),
+                request.getBusinessUnit() , "SN","shopData");
+        CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElemReq);
+        if(customElementResponse != null && customElementResponse.getElements() != null) {
+            return customElementResponse.getElements();
+        } else {
+            return new ArrayList<CustomElementDTO>(){};
+        }
+    }
+
+    public List<CustomElementDTO> getCustomElementsFromSpecInst(SFEInstructionDataRequestDTO request) throws SQLException {
+        SFEInstructionDataResponseDTO instructionResponse = getInstructionData(request);
+        List<CustomElementDTO> customElementsFromSpecInst = new ArrayList<>();
+        if(instructionResponse != null && instructionResponse.getInstructionData() != null) {
+            for(SFEInstructionDTO instructionDTO : instructionResponse.getInstructionData()) {
+                customElementsFromSpecInst.addAll(instructionDTO.getCustomElementsData());
+            }
+        }
+        return customElementsFromSpecInst;
     }
 }
 

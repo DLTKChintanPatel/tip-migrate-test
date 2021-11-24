@@ -1,10 +1,12 @@
-// LINT_TAG 47587B7C2329CAD46F374C75F06142770D3085A85A1FBFAC5D399000C890A754
+// LINT_TAG 1D855634259B5447DAE0CE5EE7667E01168F289165A36B07CDC9705CEA05A6E8
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -29,6 +31,11 @@ public class ImMaterialAllocation {
     private String suppressMatAllocToHost;
     private Date lifeLimitExpDate;
     private Long snLowerLevelPk;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date matHandlingExpLifeDate;
+    private Long remHandlingLifeMinCure;
+
 
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
@@ -170,5 +177,21 @@ public class ImMaterialAllocation {
 
     public void setSnLowerLevelPk(Long snLowerLevelPk) {
         this.snLowerLevelPk = snLowerLevelPk;
+    }
+
+    public Date getMatHandlingExpLifeDate() {
+        return matHandlingExpLifeDate;
+    }
+
+    public void setMatHandlingExpLifeDate(Date matHandlingExpLifeDate) {
+        this.matHandlingExpLifeDate = matHandlingExpLifeDate;
+    }
+
+    public Long getRemHandlingLifeMinCure() {
+        return remHandlingLifeMinCure;
+    }
+
+    public void setRemHandlingLifeMinCure(Long remHandlingLifeMinCure) {
+        this.remHandlingLifeMinCure = remHandlingLifeMinCure;
     }
 }

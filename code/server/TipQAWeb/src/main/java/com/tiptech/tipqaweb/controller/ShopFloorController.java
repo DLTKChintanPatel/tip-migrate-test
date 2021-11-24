@@ -1,4 +1,4 @@
-// LINT_TAG 85E6BDED3242DD26910E9D26199208B247461207E79EBFADBA0976D2FE3FF025
+// LINT_TAG 8909FE952B1BCFA3C01754C0341F1B9C4FE0F18089A50CB0382B1318B09118C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDT
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetCustomElementsFromBothOpAndSpecInstResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
@@ -1584,6 +1585,21 @@ public class ShopFloorController {
             }
         } catch (Exception e) {
             response = new GetSfeMultipleOperarionClockWarningDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getCustomElementsFromBothOpAndSpecInst", method = RequestMethod.PUT)
+    public GetCustomElementsFromBothOpAndSpecInstResponseDTO getCustomElementsFromBothOpAndSpecInst(@RequestBody SFEInstructionDataRequestDTO request) {
+        GetCustomElementsFromBothOpAndSpecInstResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = shopFloorService.getCustomElementsFromBothOpAndSpecInst(request);
+            }
+        } catch (Exception e) {
+            response = new GetCustomElementsFromBothOpAndSpecInstResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
