@@ -1,4 +1,4 @@
-// LINT_TAG FE2F73D570F4374597098696FB5135152E8C4F17D8A47F86E9DFA30C56F77AA2
+// LINT_TAG 4A754E3F3F908099D4A5D3315B26D30EDB3843C0C4140E07629EA5F509CE7DD7
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1934,6 +1934,7 @@ class ChangeManagementController extends ComponentController {
                         tempCmProcessTypeList = data.cmProcessReportList.sort((a, b) => a.cmRptTypeOrder - b.cmRptTypeOrder);
                     }
                     this.cmProcessReportTypeList = tempCmProcessTypeList;
+                    this.cmProcessReportTypeList.sort((a, b) => (a.cmRptType > b.cmRptType) ? 1 : -1);
                     deferred.resolve();
                 }
             });

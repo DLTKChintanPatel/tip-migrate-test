@@ -1,4 +1,4 @@
-// LINT_TAG 183CD36A438AA09A0C57E757A874F7C7418C6A25D330BEA52775F63CBDC69784
+// LINT_TAG 4194078BE0B0412F74FB630B833FECFD1AA933C46E661E68E1BF57B73517A253
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5446,7 +5446,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmBinLocation953 ? this.userData.menuAccessMap.MDfrmBinLocation953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  true,
+                                        "isVisible":  this.userCanViewPage('MDfrmGCategoryCode953'),
                                         "name":       lang.CATEGORY_CODE,
                                         "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
                                         "parentName": "app.codemaintenance.mdcategorycode",
@@ -5978,7 +5978,7 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isVisible":  true,
+                                        "isVisible":  this.userCanViewPage('MDfrmGCategoryCode953'),
                                         "name":       lang.CATEGORY_CODE,
                                         "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
                                         "parentName": "app.codemaintenance.mdcategorycode",
@@ -6118,7 +6118,7 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isVisible":  true,
+                                        "isVisible":  this.userCanViewPage('MDfrmGCategoryCode953'),
                                         "name":       lang.CATEGORY_CODE,
                                         "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
                                         "parentName": "app.codemaintenance.mdcategorycode",
