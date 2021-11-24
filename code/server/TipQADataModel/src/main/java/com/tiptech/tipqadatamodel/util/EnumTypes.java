@@ -1064,4 +1064,25 @@ public final class EnumTypes {
                     .orElse(null);
         }
     }
+
+   public static enum MAT_ALLOC_FUNC_ON_OP_COMPLETION {
+        MAT_HANDLE_LIFE_FUNC ("materialHandlingLifeFunction"),
+        MARK_AS_CURED_FUNC ("markAsCuredFunction");
+
+        private final String value;
+        private MAT_ALLOC_FUNC_ON_OP_COMPLETION(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        public static MAT_ALLOC_FUNC_ON_OP_COMPLETION from(String value) {
+            return Arrays.stream(MAT_ALLOC_FUNC_ON_OP_COMPLETION.values())
+                    .filter(r -> r.getValue().equals(value))
+                    .findFirst()
+                    .orElse(null);
+        }
+    };
 }

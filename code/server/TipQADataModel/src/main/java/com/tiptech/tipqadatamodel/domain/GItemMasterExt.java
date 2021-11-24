@@ -1,4 +1,4 @@
-// LINT_TAG 2959D6927E1B78032B630026D723058958A0ED2B242E7BE72F1E52EF242A4519
+// LINT_TAG EEF01B435D90A373D655B63E0C7D0358681E71C8DFDAC165E2318B4ABD65E44C
 package com.tiptech.tipqadatamodel.domain;
 
 public class GItemMasterExt extends DomainBase {
@@ -28,6 +28,8 @@ public class GItemMasterExt extends DomainBase {
     private String treatInventoryAsSingleItem;
     private String intervalControlledItem;
     private String availableForMtbfReporting;
+    private Long matHandlingLifeMinutes;
+    private Long matHandlingLifeWarnMinutes;
 
     public String getAvailableForMtbfReporting() {
         return availableForMtbfReporting;
@@ -231,6 +233,22 @@ public class GItemMasterExt extends DomainBase {
 
     public void setTreatInventoryAsSingleItem(String treatInventoryAsSingleItem) {
         this.treatInventoryAsSingleItem = treatInventoryAsSingleItem;
+    }
+
+    public Long getMatHandlingLifeMinutes() {
+        return matHandlingLifeMinutes;
+    }
+
+    public void setMatHandlingLifeMinutes(Long matHandlingLifeMinutes) {
+        this.matHandlingLifeMinutes = matHandlingLifeMinutes;
+    }
+
+    public Long getMatHandlingLifeWarnMinutes() {
+        return matHandlingLifeWarnMinutes;
+    }
+
+    public void setMatHandlingLifeWarnMinutes(Long matHandlingLifeWarnMinutes) {
+        this.matHandlingLifeWarnMinutes = matHandlingLifeWarnMinutes;
     }
 
     @Override

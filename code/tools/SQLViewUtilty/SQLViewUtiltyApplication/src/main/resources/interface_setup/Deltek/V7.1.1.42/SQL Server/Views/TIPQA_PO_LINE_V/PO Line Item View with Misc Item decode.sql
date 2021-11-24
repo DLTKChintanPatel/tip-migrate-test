@@ -1,4 +1,5 @@
 -- Option view set for Miscellaneous items as parts --
+GO
 IF OBJECT_ID ('TIPQAVIEWPROFILE.TIPQA_PO_LINE_ITEM_V', 'View') IS NOT NULL 
 DROP VIEW TIPQAVIEWPROFILE.TIPQA_PO_LINE_ITEM_V;
 GO

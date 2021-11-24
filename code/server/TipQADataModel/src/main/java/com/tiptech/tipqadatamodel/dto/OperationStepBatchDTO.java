@@ -1,4 +1,4 @@
-// LINT_TAG 367DAF765E5B103835371EE3F7F7E3CC91CDD40DED2725DC9E4290ADE59490E1
+// LINT_TAG 1DA408E5FB6BFAC5AD43E5A710D4EC28BDBCFDCFF42CB9A4944A290F09C1E328
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -44,6 +44,8 @@ public class OperationStepBatchDTO {
     private BigDecimal openFailchainNcCount;
     private String manufacturingPlanRequired;
     private String operator;
+    private long stepOrderAttachmentGrp;
+    private String reworkStep;
     private long gworkOrderOperStepsPk;
 
     //Group related fields
@@ -575,5 +577,21 @@ public class OperationStepBatchDTO {
 
     public void setOperator(String operator) {
         this.operator = operator;
+    }
+
+    public long getStepOrderAttachmentGrp() {
+        return stepOrderAttachmentGrp;
+    }
+
+    public void setStepOrderAttachmentGrp(long stepOrderAttachmentGrp) {
+        this.stepOrderAttachmentGrp = stepOrderAttachmentGrp;
+    }
+
+    public String getReworkStep() {
+        return reworkStep;
+    }
+
+    public void setReworkStep(String reworkStep) {
+        this.reworkStep = reworkStep;
     }
 }

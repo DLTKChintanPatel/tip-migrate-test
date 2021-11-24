@@ -1,5 +1,6 @@
 -- Receiver view (With Proj ID) --
 -- With Misc Part option loading as a Part Number --
+GO
 IF OBJECT_ID ('TIPQAVIEWPROFILE.TIPQA_RECEIVER_V', 'View') IS NOT NULL 
 DROP VIEW TIPQAVIEWPROFILE.TIPQA_RECEIVER_V;
 GO

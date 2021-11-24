@@ -1,5 +1,6 @@
 /* ITEM_MASTER_V Option for Importing MISC Items as a PN where the PN is  */
 /* a composition of the PO_ID - PO_RLSE - PO_LN                           */
+GO
 IF OBJECT_ID ('TIPQAVIEWPROFILE.TIPQA_ITEM_MASTER_V', 'View') IS NOT NULL 
 DROP VIEW TIPQAVIEWPROFILE.TIPQA_ITEM_MASTER_V;
 GO

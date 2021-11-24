@@ -1,4 +1,4 @@
-// LINT_TAG 3D4BA6CA5C7FD998A12AD9BF9B6B812829A2BE3491FC12CA95B7D0E785469469
+// LINT_TAG A6FA055ABB386198DAFBEA03DE85A5DF404FF973596B8EB9BFDDA1EB14BB360
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -552,7 +553,10 @@ public class GtMasterDAO extends BaseDAO {
         sql.append("GT_MASTER.WEIGHT, \n");
         sql.append("GT_MASTER.WHO_CONFIRMED, \n");                              // 115
         sql.append("GT_MASTER.WHO_MODIFIED, \n");
-        sql.append("GT_MASTER.STORAGE_TYPE");
+        sql.append("GT_MASTER.STORAGE_TYPE, \n");
+        sql.append("GT_MASTER.SET_ALLOC_MAT_CURE_ON_OP_COMP, \n");
+        sql.append("GT_MASTER.INIT_MACH_HANDL_EXP_IN_SFE \n");
+
     }
     
     public int masterLoad(Object[] item, int startIdx, GtMasterIF obj) {
@@ -800,7 +804,10 @@ public class GtMasterDAO extends BaseDAO {
         obj.setWhoModified((String)item[idx]);
         idx++;
         obj.setStorageType((String)item[idx]);
-        
+        idx++;
+        obj.setSetAllocMatCureOnOpComp(StringHelper.getStringValueFromQueryResult(item[idx]));
+        idx++;
+        obj.setInitMachHandlExpInSfe(StringHelper.getStringValueFromQueryResult(item[idx]));
         return idx;
     }
     

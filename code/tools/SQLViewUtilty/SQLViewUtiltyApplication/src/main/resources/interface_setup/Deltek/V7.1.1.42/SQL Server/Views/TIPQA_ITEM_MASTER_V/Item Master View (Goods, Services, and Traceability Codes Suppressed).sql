@@ -1,4 +1,5 @@
 -- Item Master View (Goods, Services, and Traceability Codes Suppressed) --
+GO
 IF OBJECT_ID ('<TIPQAWEBVIEW>.TIPQA_ITEM_MASTER_V', 'View') IS NOT NULL 
 DROP VIEW <TIPQAWEBVIEW>.TIPQA_ITEM_MASTER_V;
 GO

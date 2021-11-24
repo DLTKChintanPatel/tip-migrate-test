@@ -1,4 +1,4 @@
-// LINT_TAG EEBE9C5EBD6B293CFC7AD0266E531A233CCF21B7B333A9B4254308541ABEDA59
+// LINT_TAG A02DBECC0E3A0537E446DDD1D60CDFB72BC8B026CF1EB30A2E4ACCD3FEDFF9A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1036,7 +1036,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         } else {
                            stgSerialAssign.setCreateConfiguration("F");
                         }
-                        stgSerialAssign.setHostLastImportDate(dateUtils.getDateTime());
+                        stgSerialAssign.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                         stgSerialAssignDAO.saveOrUpdateStgSerialAssign(stgSerialAssign, logId, agentInfo, logs);
                         hostRecordDate = (Date) queryResult[3];
                         if(!isNull(hostRecordDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
@@ -1198,6 +1198,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 autoCreateConfig = "T";
             }
             newSn.setCreateConfiguration(autoCreateConfig);
+            newSn.setHostMrpType(agentInfo.getMrpType());
+            newSn.setHostLastImportDate(dateUtils.getCurrentUTCDate());
             newSnList.add(newSn);
             lastSn = serialSn;
         }
@@ -1315,6 +1317,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgSerialAssign.setFromHost("T");
         stgSerialAssign.setCreateConfiguration("T");
         stgSerialAssign.setAttachmentGrp(0L);
+        stgSerialAssign.setHostLastImportDate(dateUtils.getCurrentUTCDate());
     }
 
     public Boolean processSubAgentWoAsLotCode(SnSetup snSetup, StgWorkOrder workOrder, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
@@ -1336,6 +1339,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
             if (shouldRunLotCodeAgent) {
                 StgSerialAssign stgSerialAssign = new StgSerialAssign();
+                stgSerialAssign.setHostMrpType(agentInfo.getMrpType());
                 populateStgSerialAssignFieldsFromWorkOrder(stgSerialAssign, workOrder, buObject);
                 stgSerialAssign.setBusinessUnit(agentInfo.getBusinessUnit());
                 if (snSetup.getDefaultOpcodeConfig() != null) {

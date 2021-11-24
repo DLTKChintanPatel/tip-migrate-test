@@ -61,6 +61,16 @@
                 <comment>A numerical value used to reference the Sn Lower Level Pk field.</comment>
             </column>
         </property>
+        <property name="matHandlingExpLifeDate" type="timestamp">
+            <column name="MAT_HANDLING_LIFE_EXP_DATE" length="8">
+                <comment>Expiration date for material handling life</comment>
+            </column>
+        </property>
+        <property name="remHandlingLifeMinCure" type="java.lang.Long">
+            <column name="REM_HANDLING_LIFE_MIN_CURE" precision="10" scale="0">
+                <comment>Remaining Handling Life Minutes at Cure</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
