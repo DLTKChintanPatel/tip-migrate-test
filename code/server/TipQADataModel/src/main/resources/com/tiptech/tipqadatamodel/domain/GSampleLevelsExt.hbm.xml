@@ -27,4 +27,10 @@
           </column>
         </property>
     </class>
+    <database-object>
+        <create>
+            CREATE INDEX "G_SAMPLE_LEVELS_EXT001" ON "G_SAMPLE_LEVELS_EXT" ("BUSINESS_UNTI", "G_SAMPLE_LEVELS_PK")
+        </create>
+        <drop></drop>
+    </database-object>
 </hibernate-mapping>

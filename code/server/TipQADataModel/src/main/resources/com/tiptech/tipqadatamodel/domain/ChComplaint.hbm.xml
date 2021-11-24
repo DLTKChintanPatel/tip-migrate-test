@@ -123,6 +123,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "CH_COMPLAINT002" ON "CH_COMPLAINT" ("BUSINESS_UNIT", "CHSN")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>

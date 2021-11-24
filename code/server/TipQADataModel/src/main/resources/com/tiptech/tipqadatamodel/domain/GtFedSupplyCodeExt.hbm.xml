@@ -27,4 +27,12 @@
             </column>
         </property>
     </class>
+
+    <database-object>
+        <create>
+            CREATE INDEX "GT_FED_SUPPLY_CODE_EXT001" ON "GT_FED_SUPPLY_CODE_EXT" ("BUSINESS_UNIT", "FED_SUPPLY_CODE")
+        </create>
+        <drop></drop>
+    </database-object>
+
 </hibernate-mapping>

@@ -1,4 +1,4 @@
-// LINT_TAG E5DDEACB83D6689F7035B2197B1F1220CDEA8EF0A2A87F4E8031D3EF7401BFC8
+// LINT_TAG A30225F9267BD13E850C6BB7D1F86B3F7BDDD92D4A0BCB775A0834F364C30374
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,11 +52,11 @@ public class SupplierPerformanceCaService {
     
     public List<SupplierCaTransaction> getSupplierCaRecords(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth, EnumTypes.CA_PENALTY_TYPES penaltyType) {
+            Date startDateOfMonth, Date endDateOfMonth, EnumTypes.CA_PENALTY_TYPES penaltyType, boolean includeChildSuppliers) {
         
         List<SupplierCaTransaction> resultList = null;
             resultList = supplierPerformanceCaDAO.getSupplierCaRecords(
-                 spSupplierSearch, srSetup, startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList, penaltyType);
+                 spSupplierSearch, srSetup, startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList, penaltyType, includeChildSuppliers);
         
         return resultList;
     }
@@ -137,14 +137,14 @@ public class SupplierPerformanceCaService {
     private CaTransactionsByPenaltyType calculateCaRating(SpSupplierSearch spSupplierSearch,
             SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth) throws Exception {
+            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers) throws Exception {
 
         CaTransactionsByPenaltyType caTransactions = new CaTransactionsByPenaltyType();
         SpCaRate caRating = spSupplierRatingResult.getCaRate();
         SpCaDemerit caDemerit = caRating.getDemerit();
 
         List<SupplierCaTransaction> resultListCaCreated = new ArrayList<>();
-            resultListCaCreated = getSupplierCaRecords(spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, EnumTypes.CA_PENALTY_TYPES.CA_CREATED);
+            resultListCaCreated = getSupplierCaRecords(spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, EnumTypes.CA_PENALTY_TYPES.CA_CREATED, includeChildSuppliers);
 
         List<SupplierCaTransaction> resultListLateResponse = new ArrayList<>();
             resultListLateResponse = resultListCaCreated;
@@ -180,14 +180,14 @@ public class SupplierPerformanceCaService {
     public CaTransactionsByPenaltyType executeCaRating(SpSupplierSearch spSupplierSearch,
             SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth) throws Exception {
+            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers) throws Exception {
         
         CaTransactionsByPenaltyType caTransactions = new CaTransactionsByPenaltyType();
 //        if ((!isNull(srSetup.getCaPoints()) && srSetup.getCaPoints().compareTo(BigDecimal.ZERO) > 0)
 //                || (!isNull(srSetup.getCaPoints())&& srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0
 //                ) || (!isNull(srSetup.getCaPoints()) && srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
             caTransactions = calculateCaRating(spSupplierSearch, srSetup, spSupplierRatingResult, 
-                childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+                childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, includeChildSuppliers);
 //        }
         
         return caTransactions;
