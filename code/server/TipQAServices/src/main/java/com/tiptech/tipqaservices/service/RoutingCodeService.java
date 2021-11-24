@@ -1,4 +1,4 @@
-// LINT_TAG 7698AEC7E73FF9D368DBA180180A30CD077774DA9252421559D1DB292FA08553
+// LINT_TAG 343B16B6A05EC0311BF3CEB015EC93D79B28C3832901037A0D6450F8BD8F7F4A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -184,7 +184,7 @@ public class RoutingCodeService {
        RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
        
        Date now = dateUtils.getCurrentUTCDate();
-       List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+       List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList( req.getBusinessUnit() );
        
        if(req.isIsNew()){
             GRouteCode routeNew = req.getRouteCode();

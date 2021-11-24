@@ -1,4 +1,4 @@
-// LINT_TAG B318AFCC8D06E63DFF73AABC617C363E2E87078A52BA40E272B5867AC77B272F
+// LINT_TAG 90143256B3FEAE4472956BF0C44C5F21AC7EBAEE21ACA27879DA812BA98366E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,7 +60,7 @@ public class DmTaskCodeService {
 
     public SaveOrUpdateDmTaskCodeResponseDTO updateDmTaskCode(SaveOrUpdateDmTaskCodeRequestDTO request) throws Exception {
         SaveOrUpdateDmTaskCodeResponseDTO response = new SaveOrUpdateDmTaskCodeResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(businessUnitList, request.getGTaskCode().getTaskCode(), null, null, null, null,null, null, null, null, null);
 
         if(!dmTaskCodeList.isEmpty() && request.isIsNew()) {

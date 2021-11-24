@@ -1,4 +1,4 @@
-// LINT_TAG 89A4772388A354F7417A8759B6017D82B1E4D437F1CA84628AEA92FCF8094AEB
+// LINT_TAG E6B5554B113E03EB9CF08E44CE4F7C591A8E67327BC524BFCA5A58E552D6F249
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2547,7 +2547,7 @@ public class CustomDataCaptureService {
     }
 
     public String validateInputsForCustomElements(CustomElementCreateRequestDTO request) {
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         if ("recordAsset".equals(request.getElementType())) {
             if (!Strings.isBlank(request.getAssetFamily())) {
                 GtToolFamily toolFamily = gtToolFamilyDAO.getGtToolFamily(request.getAssetFamily(),"A", businessUnitList);

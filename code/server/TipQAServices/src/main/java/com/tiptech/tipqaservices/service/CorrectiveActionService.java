@@ -1,4 +1,4 @@
-// LINT_TAG 87331401348F2151F98E5B6B437D30CA9C716D13E44BD035F28E093145CD6DE9
+// LINT_TAG 773F144F0E0E9384D69090FF796F2F8F33C43F113AC71351A1D7B6B5A0D95F9C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3355,7 +3355,7 @@ public class CorrectiveActionService extends BaseDAO {
 
     public RiskAssessmentLevelSaveUpdateRequestDTO saveUpdateRiskAssessmentLevelData(RiskAssessmentLevelSaveUpdateRequestDTO request) throws Exception {
         RiskAssessmentLevelSaveUpdateRequestDTO response = new RiskAssessmentLevelSaveUpdateRequestDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
         //Save or Update
         if (request.getGRiskAssessmentLevelPk() == 0) {
