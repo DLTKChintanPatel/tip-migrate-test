@@ -1,4 +1,4 @@
-// LINT_TAG F9FA35BD07664DE5447DF42ED9017A642E1E095E24762A610F44B99A5B6D2451
+// LINT_TAG 3F53CB8C11747CF4D007B7095C3C0029E5A6467E224AA3E143F9A1D53203D120
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,7 +94,7 @@ public class FracasIdentifierService {
         GFracasIdentifier ident = null;
         if(req.getgFracasIdentifierPk() == null || req.getgFracasIdentifierPk() == 0) {
             // check if already exists
-            List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            List<String> buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
             GFracasIdentifier existing =  fracasIdentifierDAO.getFracasIdentifier(session, req.getFracasIdentifier(), buList);
             if(existing != null) {
                 response.setMessage("DUPLICATE_FRACAS_IDENTIFIER");
