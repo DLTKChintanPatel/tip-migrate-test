@@ -68,4 +68,18 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "SR_VENDOR_RATE_ACTIVITY002" ON "SR_VENDOR_RATE_ACTIVITY" ("RATING_FK", "RATING_TYPE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SR_VENDOR_RATE_ACTIVITY003" ON "SR_VENDOR_RATE_ACTIVITY" ("BUSINESS_UNIT", "RATING_TYPE", "V_NUMBER", "SITE_CODE", "PART_NUMBER", "COMM_REF")
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>
