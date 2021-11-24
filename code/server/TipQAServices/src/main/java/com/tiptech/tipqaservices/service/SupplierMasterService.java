@@ -1,4 +1,4 @@
-// LINT_TAG ABFDBA39B8E2AA56C365176992E560F73A201BB7780B0FD16D2F02E202A33578
+// LINT_TAG 98911BFC231DD389B251AEA0A39EF1D1D4ED80A2889A3432AEE499FA18B99C0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -738,7 +738,7 @@ public class SupplierMasterService {
             Date currentDate = dateUtils.getCurrentUTCDate();
             if (businessUnit.getActivateSupplierBySiteCode().equals("F")) {
                 GVendorSites site = new GVendorSites();
-                site.setSiteCode("N/A");
+                site.setSiteCode(userInfo.getDefaultSiteCode());
                 siteList = new ArrayList();
                 siteList.add(site);
             } else {
@@ -800,7 +800,7 @@ public class SupplierMasterService {
 
     private void createDefaultSite ( SmCreateOrUpdateResponseDTO response, SmCreateOrUpdateRequestDTO request ) throws Exception {
         SiteDetailsCreateOrUpdateRequestDTO siteCreateReq = new SiteDetailsCreateOrUpdateRequestDTO();
-        String siteCode = StringUtils.isNotEmpty(request.getDefaultSiteCode()) ? request.getDefaultSiteCode() : "N/A";
+        String siteCode = StringUtils.isNotEmpty(request.getDefaultSiteCode()) ? request.getDefaultSiteCode() : userInfo.getDefaultSiteCode();
         siteCreateReq.setVNumber( request.getVNumber() );
         siteCreateReq.setSiteCode( siteCode );
         siteCreateReq.setBusinessUnit( request.getBusinessUnit() );
@@ -838,7 +838,7 @@ public class SupplierMasterService {
     public SiteDetailsResultDTO getSiteDetails ( SiteDetailsRequestDTO req ) {
 
         SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails( req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode() );
-        List<GVendorSites> tempList = gVendorSitesDAO.getVendorSiteList( req.getSupplierNumber(), req.getBusinessUnit(), "A", null );
+        List<GVendorSites> tempList = gVendorSitesDAO.getVendorSiteList( req.getSupplierNumber(), req.getBusinessUnit(), "A", null, userInfo.getDefaultSiteCode());
         if ( tempList.size() == 1 ) {
             temp.setIsOnlySiteCode( true );
         } else {
@@ -873,7 +873,7 @@ public class SupplierMasterService {
             dto.setIsOnlySiteCode(onlySiteCode);
             dto.setListHasAddress(listHasAddress);
             // Supplier Master shouldn't display N/A value
-            if(!"N/A".equals(dto.getSiteCode())){
+            if(!userInfo.getDefaultSiteCode().equals(dto.getSiteCode())){
                 dtoList.add(dto);
             }
         }
@@ -940,7 +940,7 @@ public class SupplierMasterService {
         SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
         GBusinessUnit businessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
         if(businessUnit.getActivateSupplierBySiteCode().equals("F")) {
-            req.setSiteCode("N/A");
+            req.setSiteCode(userInfo.getDefaultSiteCode());
         }
         
         if(!isNullorEmpty(req.getSiteCode())) {
@@ -1098,7 +1098,7 @@ public class SupplierMasterService {
             BeanUtils.copyProperties( request, smRecord, excludedProperties );
             if ( "T".equalsIgnoreCase( request.getIsSmCreating() ) ) {
                 //If user doesn't set report flag to "T" when creating first new site we need to set it to "T"
-                List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList( request.getVNumber(), request.getBusinessUnit(), "A", null );
+                List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList( request.getVNumber(), request.getBusinessUnit(), "A", null, userInfo.getDefaultSiteCode());
                 if ( list.isEmpty() ) {
                     smRecord.setUseForReports( "T" );
                 }
@@ -1132,7 +1132,7 @@ public class SupplierMasterService {
         if ( smRecord != null && "T".equalsIgnoreCase( request.getIsReportsUpdating() ) && //if the reports flag is being set to "T"               
                 "T".equalsIgnoreCase( request.getUseForReports() ) ) {
             //if there are multiple sites and the current one has the reports flag "T".
-            List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList( request.getVNumber(), request.getBusinessUnit(), "A", null );
+            List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList( request.getVNumber(), request.getBusinessUnit(), "A", null, userInfo.getDefaultSiteCode());
             for ( GVendorSites site : list ) {//set all site (useForReports) to F because there can be only one king (T)
                 if ( "T".equalsIgnoreCase( site.getUseForReports() ) && !request.getSiteCode().equals( site.getSiteCode() ) ) {
                     site.setUseForReports( "F" );
@@ -1424,7 +1424,7 @@ public class SupplierMasterService {
     public SupplierSiteCodeListDTO getSupplierSiteCodes ( SupplierSiteCodeRequestDTO request ) {
         SupplierSiteCodeListDTO response = new SupplierSiteCodeListDTO();
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit( request.getBusinessUnit() );
-        List<GVendorSites> supplierSites = gVendorSitesDAO.getVendorSiteList( request.getSupplierNumber(), request.getBusinessUnit(), "A", gBusinessUnit.getActivateSupplierBySiteCode() );
+        List<GVendorSites> supplierSites = gVendorSitesDAO.getVendorSiteList( request.getSupplierNumber(), request.getBusinessUnit(), "A", gBusinessUnit.getActivateSupplierBySiteCode(), userInfo.getDefaultSiteCode());
         List<String> siteCodes = new ArrayList<>();
         for ( GVendorSites site : supplierSites ) {
             boolean hasSite = utilService.hasSupplierSiteCodeAccess( request.getSupplierNumber(), site.getSiteCode() );
@@ -1879,7 +1879,7 @@ public class SupplierMasterService {
         if(!vendor.getSrCategory().equals(req.getSrCategory())){
             response.setNewPreview(Boolean.TRUE);
             //get all vendor sites
-            List<GVendorSites> siteList = supplierMasterDAO.getSiteDetailsList(vendor.getBusinessUnit(), req.getSupplierNumber(), "A", bu.getActivateSupplierBySiteCode());
+            List<GVendorSites> siteList = supplierMasterDAO.getSiteDetailsList(vendor.getBusinessUnit(), req.getSupplierNumber(), "A", bu.getActivateSupplierBySiteCode(), userInfo.getDefaultSiteCode());
             for(GVendorSites site : siteList){
                 //get current list
                 List<SrQicRanks> srQicRanksFromDb = qicRanksDAO.getSrQICRankList( vendor.getSrCategory(), vendor.getBusinessUnit(), site.getSiteCode(), req.getSupplierNumber() );
@@ -2039,7 +2039,7 @@ public class SupplierMasterService {
                     return response;
                 }
                 // lookup the risn
-                String siteCode =  ("F".equals(gBusinessUnit.getActivateSupplierBySiteCode()) && req.getSiteCode().equals("N/A")) ? null : req.getSiteCode();
+                String siteCode =  ("F".equals(gBusinessUnit.getActivateSupplierBySiteCode()) && req.getSiteCode().equals(userInfo.getDefaultSiteCode())) ? null : req.getSiteCode();
                 List<RiRecord> riList = riRecordDAO.getRiRecordsBySupplier( req.getReceiverNum(), buList, req.getSupplier(), siteCode);
                 switch ( riList.size() ) {
                     case 0:

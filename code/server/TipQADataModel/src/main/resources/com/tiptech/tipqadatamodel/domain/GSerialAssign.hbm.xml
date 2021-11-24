@@ -175,6 +175,34 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "GSERIALASSIGN003" ON "G_SERIAL_ASSIGN" ("BUSINESS_UNIT", "WORK_ORDER")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GSERIALASSIGN003" ON "G_SERIAL_ASSIGN" ("BUSINESS_UNIT", "WORK_ORDER", "SERIALNUM")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GSERIALASSIGN004" ON "G_SERIAL_ASSIGN" ("WORK_ORDER", "LAST_OPERATION", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GSERIALASSIGN005" ON "G_SERIAL_ASSIGN" ("CUST_SERIAL_NUMBER")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

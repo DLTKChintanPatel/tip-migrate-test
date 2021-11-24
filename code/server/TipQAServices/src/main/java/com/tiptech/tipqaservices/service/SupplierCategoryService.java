@@ -1,4 +1,4 @@
-// LINT_TAG C8F22476AD7A7FDD61DA2F914CB54BFE68A73559CCA46CFFF96B9FA3B9D7E583
+// LINT_TAG 959650AED0EB189CAADA7A2E7CE099FA15403A319B476CC7D7D3249BC56DB17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -329,7 +329,7 @@ public class SupplierCategoryService {
                     
                     for(GVendor gVendor : gVendorList){
                         if(buObj.getActivateSupplierBySiteCode().equals("T")){
-                            List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSitesList(gVendor.getVNumber(), gVendor.getBusinessUnit());
+                            List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSitesList(gVendor.getVNumber(), gVendor.getBusinessUnit(), userInfo.getDefaultSiteCode());
                             
                             for(GVendorSites gVendorSites: gVendorSitesList){
                                 if(!gVendorSites.getSiteCode().equalsIgnoreCase(buObj.getDefaultSiteCode())){ // Do not insert record with N/A Site Code 

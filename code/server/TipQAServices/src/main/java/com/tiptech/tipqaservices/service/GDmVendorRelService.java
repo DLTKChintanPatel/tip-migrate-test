@@ -1,4 +1,4 @@
-// LINT_TAG 158278693C6A159F23A6820CED70DEF9A66918702F338067AA9637F3553B23EC
+// LINT_TAG 677CCC2281B87D9F44597C51718855D0B1E4B21C8C8B07A2E48D930C9D614952
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,7 +68,7 @@ public class GDmVendorRelService {
                     response.setMessage("SITE_CODE_IS_NOT_VALID");
                     return response;
                 } else {
-                    gDmVendorRelObj.setSiteCode("N/A");
+                    gDmVendorRelObj.setSiteCode(userInfo.getDefaultSiteCode());
                 }
             }
             gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(req.getDmsn(), gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getSiteCode(), gDmVendorRelObj.getBusinessUnit());

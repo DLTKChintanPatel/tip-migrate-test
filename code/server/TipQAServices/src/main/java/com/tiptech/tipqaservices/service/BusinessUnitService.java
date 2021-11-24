@@ -1,4 +1,4 @@
-// LINT_TAG CCA307FD870745C8F61E9C2BE4371628EB8E0FF1FD3A582E508715B35C5CD0F5
+// LINT_TAG 5C0D609AE8B5BBF0A665E17F0D79E9D4F507FCD3BF692FE776BD0CC7CAB67E22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -149,22 +149,15 @@ public class BusinessUnitService {
         List<String> businessUnitList = new ArrayList<>();
         if (gBusinessUnit != null) {
             businessUnitList.add(gBusinessUnit.getBusinessUnit());
-            if (userInfo != null && userInfo.getConsolidatedSecurityGroup() != null) {
-                String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
-                if (gBusinessUnit.getParentBu() != null) {
-                    if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
-                        if ("T".equals(allowQueryLbuCodeMaint)) {
-                            List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
-                            for (GBusinessUnit bu : childBusinessUnits) {
-                                if (!bu.getBusinessUnit().equals(gBusinessUnit.getBusinessUnit())) {
-                                    businessUnitList.add(bu.getBusinessUnit());
-                                }
-                            }
-                        }
-                    } else {
-                        businessUnitList.add(gBusinessUnit.getParentBu());
+            if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
+                List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
+                for (GBusinessUnit bu : childBusinessUnits) {
+                    if (!bu.getBusinessUnit().equals(gBusinessUnit.getBusinessUnit())) {
+                        businessUnitList.add(bu.getBusinessUnit());
                     }
                 }
+            } else {
+                businessUnitList.add(gBusinessUnit.getParentBu());
             }
         }
         return businessUnitList;
@@ -513,7 +506,7 @@ public class BusinessUnitService {
              */
             if ("F".equals(buFromDbOld.getActivateSupplierBySiteCode()) && "T".equals(buFromDb.getActivateSupplierBySiteCode())) {
                 //whole nine yards!
-                supplierSiteMigrationService.migrateSupplierSiteData(session, reqBuObj.getBusinessUnit(), buFromDb.getDefaultSiteCode());
+                supplierSiteMigrationService.migrateSupplierSiteData(session, reqBuObj.getBusinessUnit());
             }
         }
         else if(request.isIsCreating()){

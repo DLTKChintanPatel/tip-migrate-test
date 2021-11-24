@@ -1,4 +1,4 @@
-// LINT_TAG EDA5055330F5064868EF1789BB34C8829E61A64CF5C37426B931A848E017B814
+// LINT_TAG B8E3BF34B34E6F16A1AC3DEAFE08617647EBC6E3424C2D61719A544DBD7577D4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -298,7 +298,7 @@ public class CharManagementService {
                     }
                     JsonNode property = propertiesRows.get(i);
                     JsonNode critCode = critRow.get("critCode");
-                    String partRevision = "T".equals(ipSetup.getIgnorePartRev()) ? "N/A" : record.getPartRevision();
+                    String partRevision = "T".equals(ipSetup.getIgnorePartRev()) ? ipSetup.getDfltKeyValue() : record.getPartRevision();
                     if(!checkDuplicateIpCriteria(record, critCode.asText(), ipSetup, partRevision)){
                         response.setMessage("CRITERIA_RECROD_ALREADY_EXIST_FOR_BUBBLE");
                         response.setFailedBubbleNo(bubble.getBubbleNo());
