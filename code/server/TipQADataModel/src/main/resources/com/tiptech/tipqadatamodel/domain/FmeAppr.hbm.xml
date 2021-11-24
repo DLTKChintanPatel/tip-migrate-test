@@ -77,7 +77,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX FME_APPR002 ON FME_APPR("BUSINESS_UNIT", "FMESN")
+            CREATE INDEX "FME_APPR002" ON "FME_APPR" ("BUSINESS_UNIT", "FMESN")
         </create>
         <drop></drop>
     </database-object>

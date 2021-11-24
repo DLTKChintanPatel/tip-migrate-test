@@ -65,7 +65,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX DM_CUSTOM_DATA001 ON DM_CUSTOM_DATA ("BUSINESS_UNIT", "DMSN", "ELEMENT_ID", "REVISION")
+            CREATE INDEX "DM_CUSTOM_DATA001" ON "DM_CUSTOM_DATA" ("BUSINESS_UNIT", "DMSN", "ELEMENT_ID", "REVISION")
         </create>
         <drop></drop>
     </database-object>

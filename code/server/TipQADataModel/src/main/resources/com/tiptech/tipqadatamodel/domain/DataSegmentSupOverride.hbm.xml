@@ -48,7 +48,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX DATA_SEGMENT_SUP_OVERRIDE001 ON DATA_SEGMENT_SUP_OVERRIDE ("BATCH_PK", "ELEMENT_ID", "BUSINESS_UNIT")
+            CREATE INDEX "DATA_SEGMENT_SUP_OVERRIDE001" ON "DATA_SEGMENT_SUP_OVERRIDE" ("BATCH_PK", "ELEMENT_ID", "BUSINESS_UNIT")
         </create>
         <drop></drop>
     </database-object>

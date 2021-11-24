@@ -76,7 +76,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX CM_APPR002 ON CM_APPR("BUSINESS_UNIT", "CMSN")
+            CREATE INDEX "CM_APPR002" ON "CM_APPR"("BUSINESS_UNIT", "CMSN")
         </create>
         <drop></drop>
     </database-object>
