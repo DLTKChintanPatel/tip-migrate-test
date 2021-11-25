@@ -1,4 +1,4 @@
-// LINT_TAG F6D5529665DE773481ABAA990FA1F3EB7B0A3EC248869403BAFFB37B1478FDC3
+// LINT_TAG 6C4A8E28B5B5CC32782B270227E06050D3B708C4A663C975E1A8E6AA86005393
 'use strict';
 
 import $log from 'hlog';
@@ -36,6 +36,13 @@ class FmeApprovalsController extends FailureModeEffectsController {
         this.scope.$on(this.BROADCAST_MESSAGES.FME_RECORD_CHANGED, () => {
             self.activate();
         });
+
+        this.scope.$on(this.BROADCAST_MESSAGES.VALIDATE_REQUIRED_CUSTOM_FIELDS, (event, args) => {
+            this.scope.$emit(this.BROADCAST_MESSAGES.CUSTOM_FIELDS_VALIDATION_SUCCESS, {
+                "approvalOrLoginId": args.approvalOrLoginId
+            });
+        });
+
         this.domain.currentTab = this.name;
     }
 

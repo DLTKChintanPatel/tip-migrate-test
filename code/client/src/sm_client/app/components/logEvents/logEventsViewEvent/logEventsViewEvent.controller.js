@@ -1,4 +1,4 @@
-// LINT_TAG 3C172476BE8319B9A06856B5092C6FAF75467934AA00D97B0321A5A848DCC92F
+// LINT_TAG 9DF49995EAA82C9CE21A855A6F4C1C97E93CE7F22CE5689EC9B7F6C42C017F36
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -185,17 +185,13 @@ class LogEventsViewEventController extends LogEventsController {
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
 
-        elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
-        //copy original value forcanFlowOver
-        elementToView.orignalCanFlowOver = angular.copy(elementToView.canFlowOver);
-
         if (this.isFromUIConfig) {
+            elementToView.isRequiredIconVisible = true;
+            elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.updateUiConfig(this);
             };
-            elementToView.isFlowOverIconVisible = true;
-            elementToView.isFlowOverIconDisabled = !this.userData.isWebAdmin || this.uiconfigdomain.viewOnly;
         }
 
         //Convert String to JSON object
@@ -958,17 +954,41 @@ class LogEventsViewEventController extends LogEventsController {
         this.lookUpWorkOrder();
     }
 
-    lookUpPartNumber () {
+    lookUpPartNumber (fromElse = 'logEventPartNumber') {
         if (this.record.partNumber) {
             let params = {
                 "partNumber":   this.record.partNumber,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getItemMaster(params).then(data => {
+            return this.dataService.getItemMaster(params).then(data => {
                 if (data.data.itemMaster) {
-                    this.updateFromItemMaster(data.data.itemMaster);
+                    if (data.data.itemMaster.traceBySerialNumber == 'T') {
+                        this.updateFromItemMaster(data.data.itemMaster);
+                        return true;
+                    } else {
+                        this.record.partNumber = null;
+                        this.record.partDesc = null;
+                        return this.messageDialogBoxService.show(this.getVariMessage('PART_NUMBER_IS_NOT_TRACEABLE_BY_SERIAL_NUMBER').replace('%1%', data.data.itemMaster.partNumber), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.timeout(() => {
+                                $(`#${fromElse}`).focus();
+                            }, 100);
+                            return false;
+                        });
+                    }
+                } else {
+                    let savedPartNumber = this.record.partNumber;
+                    this.record.partNumber = null;
+                    this.record.partDesc = null;
+                    return this.messageDialogBoxService.show(this.getVariMessage('PART_NUMBER_DOES_NOT_EXIST').replace('%1%', savedPartNumber), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.timeout(() => {
+                            $(`#${fromElse}`).focus();
+                        }, 100);
+                        return false;
+                    });
                 }
             });
+        } else {
+            return false;
         }
     }
 
@@ -981,6 +1001,15 @@ class LogEventsViewEventController extends LogEventsController {
             this.dataService.getWorkOrder(params).then(data => {
                 if (data.data.workOrder) {
                     this.updateFromWorkOrder(data.data.workOrder);
+                } else {
+                    let savedWorkOrder = this.record.workOrder;
+                    this.record.workOrder = null;
+                    this.messageDialogBoxService.show(this.getVariMessage('WORK_ORDER_DOES_NOT_EXIST').replace('%1%', savedWorkOrder), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.timeout(() => {
+                            $(`#logEventWorkOrder`).focus();
+                        }, 100);
+                        return false;
+                    });
                 }
             });
         }
@@ -992,24 +1021,30 @@ class LogEventsViewEventController extends LogEventsController {
     }
 
     updateFromWorkOrder (workOrder) {
-        this.record.workOrder = workOrder.workOrder;
         this.record.partNumber = workOrder.partNumber;
-        this.lookUpPartNumber();
+        this.lookUpPartNumber('logEventWorkOrder').then(success => {
+            if (success) {
+                this.record.workOrder = workOrder.workOrder;
+            }
+        });
     }
 
     updateFromSerialAssign (serialAssign) {
-        this.record.serialNumber = serialAssign.serialnum;
-        this.record.workOrder = serialAssign.workOrder;
-        this.record.ulPartNumber = serialAssign.partNumber;
-        this.lookUpPartNumber();
+        this.record.partNumber = serialAssign.partNumber;
+        this.lookUpPartNumber('logEventSerialNumber').then(success => {
+            if (success) {
+                this.record.serialNumber = serialAssign.serialnum;
+                this.record.workOrder = serialAssign.workOrder;
+            }
+        });
     }
 
     openPartNumberFindForm() {
         this.findFormLoaded.partNumber = true;
-        let params = {
-            "intervalControlledItem": true
-        };
         this.timeout(() => {
+            let params = {
+                "forceTraceBySerialNumber": 'T'
+            };
             openPartNumberFindForm(this, true, params);
         }, 0);
     }

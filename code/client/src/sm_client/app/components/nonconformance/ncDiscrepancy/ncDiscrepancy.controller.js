@@ -1,4 +1,4 @@
-// LINT_TAG CA0806225BF9E424AFFD356E15F97DF480A5098F396CC0C0741E7F17D909E738
+// LINT_TAG 335D03BA652DF296EF57C2B4CF9CCAB4536023481AB22DC98A4FE819D43A103E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1312,7 +1312,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( this.ncRecord && this.ncRecord.ncSupplier ) {
             let params = {
                 "supplier":     this.ncRecord.ncSupplier,
-                "siteCode":     this.isNullOrEmpty( this.ncRecord.siteCode ) ? 'N/A' : this.ncRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.ncRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{

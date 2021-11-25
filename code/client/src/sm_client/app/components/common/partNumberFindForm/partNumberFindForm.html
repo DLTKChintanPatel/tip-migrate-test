@@ -114,13 +114,19 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
-                            <div id="intervalControlledItem" dx-check-box='{value: undefined}' ng-disabled="vm.disableIntervalControlledItem" ng-model="vm.findForm.intervalControlledItem"></div>
+                            <div id="traceBySerialNumber" dx-check-box="{bindingOptions: {disabled: 'vm.disableTraceBySerialNumber'}, onValueChanged: checkBoxToggled}" ng-model="vm.findForm.traceBySerialNumber"></div>
+                                    <label>{{vm.vari[0].TRACE_BY_SERIAL_NUMBER}}</label>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <div id="intervalControlledItem" dx-check-box="{bindingOptions: {disabled: 'vm.disableIntervalControlledItem'}, onValueChanged: checkBoxToggled}" ng-model="vm.findForm.intervalControlledItem"></div>
                                     <label>{{vm.vari[0].INTERVAL_CONTROLLED_ITEM}}</label>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
-                            <div id="availableForMtbf" dx-check-box='{value: undefined}' ng-disabled="vm.disableAvailableForMtbf" ng-model="vm.findForm.availableForMtbf"></div>
+                            <div id="availableForMtbf" dx-check-box="{bindingOptions: {disabled: 'vm.disableAvailableForMtbf'}, onValueChanged: checkBoxToggled}" ng-model="vm.findForm.availableForMtbf"></div>
                                     <label>{{vm.vari[0].AVAILABLE_FOR_MTBF_REPORTING}}</label>
                         </div>
                     </div>

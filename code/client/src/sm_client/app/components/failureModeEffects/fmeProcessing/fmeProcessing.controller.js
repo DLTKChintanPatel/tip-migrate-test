@@ -1,4 +1,4 @@
-// LINT_TAG F4E81372B15D770042DAC7311C059CEBCA3D93745A3CEB3F8797DCA3632BC141
+// LINT_TAG 5EB71E8ABC4572B79075DEEAE36BD64914DE1F11C011300C99C72C73EAD2AB1
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -69,6 +69,10 @@ class FmeProcessingController extends FailureModeEffectsController {
 
         $scope.$on(this.BROADCAST_MESSAGES.SAVE_FME, () => {
             this.saveData();
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.VALIDATE_REQUIRED_CUSTOM_FIELDS, (event, args) => {
+            this.validateRequiredCustomFields(args.approvalOrLoginId);
         });
 
         $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
@@ -393,11 +397,13 @@ class FmeProcessingController extends FailureModeEffectsController {
         return angular.copy(this.fmeRecord);
     }
 
-    saveData(userAcceptedAllWarnings) {
-        if (!this.validateRequiredCustomFields()) {
-            return;
+    processToNextStatus(approvalOrLoginId, userAcceptedAllWarnings) {
+        if (userAcceptedAllWarnings || this.validateRequiredCustomFields()) {
+            super.processToNextStatus(approvalOrLoginId, userAcceptedAllWarnings);
         }
+    }
 
+    saveData(userAcceptedAllWarnings) {
         let fmeRecordParams = {
             "fmeRecord":               this.getReadOnlyFmeRecordOnThisScreen(),
             "isCreating":              this.domain.isFmeCreating,
@@ -416,7 +422,7 @@ class FmeProcessingController extends FailureModeEffectsController {
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
-                    this.handleValidationErrors(message);
+                    this.handleSaveValidationErrors(message);
                 } else {
                     this.showWarningMessage(message);
                 }
@@ -430,13 +436,16 @@ class FmeProcessingController extends FailureModeEffectsController {
         });
     }
 
-    validateRequiredCustomFields() {
-        // let viewList = [ 'standardView', 'riskAssessmentView' ];
+    validateRequiredCustomFields(approvalOrLoginId) {
         let viewList = [ 'standardView' ];
-        return super.validateRequiredCustomFields(viewList);
+        if (super.validateRequiredCustomFields(viewList)) {
+            this.scope.$emit(this.BROADCAST_MESSAGES.CUSTOM_FIELDS_VALIDATION_SUCCESS, {
+                "approvalOrLoginId": approvalOrLoginId
+            });
+        }
     }
 
-    handleValidationErrors(message) {
+    handleSaveValidationErrors(message) {
         let errorAndWarningMessageObj = super.handleValidationErrors(message);
         let errorMessage = errorAndWarningMessageObj['errorMessage'];
         let warningMessage = errorAndWarningMessageObj['warningMessage'];

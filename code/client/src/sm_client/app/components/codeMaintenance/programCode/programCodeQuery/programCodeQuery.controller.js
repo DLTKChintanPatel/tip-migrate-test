@@ -1,4 +1,4 @@
-// LINT_TAG 15B447100B3D44A625087A7D204DE7010D8564E4ACAE820DA2731C2791AC3FC2
+// LINT_TAG 2A25E04399FE3EF57FE9F846EC82E0AC353D2D24856BF2D3DB8BA0163653FECB
 'use strict';
 import $log from 'hlog';
 import ProgramCodeController from '../programCode.controller';
@@ -24,6 +24,7 @@ class ProgramCodeQueryController extends ProgramCodeController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -35,7 +36,8 @@ class ProgramCodeQueryController extends ProgramCodeController {
             "useAutogenTraceInRi": this.domain.queryData.useAutogenTraceInRi == true ? "T" : this.domain.queryData.useAutogenTraceInRi == false ? "F" : null,
             "useProgramMrbAppr":   this.domain.queryData.useProgramMrbAppr == true ? "T" : this.domain.queryData.useProgramMrbAppr == false ? "F" : null,
             "rStatus":             this.domain.active == true ? "A" : "I",
-            "businessUnit":        this.userData.businessUnit
+            "businessUnit":        this.userData.businessUnit,
+            "queryLbu":            this.domain.queryData.usingChildren
         };
         this.dataService.getProgramCodeList( params )
             .then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 498FB4C47D87B8CBE3C5D1F912F8AF4040F24B08006A136A2C1C7BE712C5815
+// LINT_TAG 9B46BBECFA2FCC68BF8658FDA11F417BA24A2BD68FBF51D7054B63AF9E328E2C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1213,7 +1213,7 @@ class NcApprovalsController extends NonconformanceController {
         if ( this.ncRecord && this.ncRecord.ncSupplier ) {
             let params = {
                 "supplier":     this.ncRecord.ncSupplier,
-                "siteCode":     this.isNullOrEmpty( this.ncRecord.siteCode ) ? 'N/A' : this.ncRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.ncRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{

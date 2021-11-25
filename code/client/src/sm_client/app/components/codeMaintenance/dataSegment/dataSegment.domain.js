@@ -1,4 +1,4 @@
-// LINT_TAG 796B078E0132F2DD4A0EEDC99128EC0FD5D136936F942E2C618EDE49AF643F54
+// LINT_TAG B1EA455191807AF53706829DA9FC2DDA5CCFA5EF49D0CE544B88EF7BD0A3610B
 'use strict';
 import $log from 'hlog';
 
@@ -7,6 +7,7 @@ class DataSegmentDomain {
     constructor () {
         AP.set( this, {} );
         this.active = true;
+        this.usingChildren = false;
         this.mapSource = [];
         this.memoMap = new Map();
         this.viewOnly = true;

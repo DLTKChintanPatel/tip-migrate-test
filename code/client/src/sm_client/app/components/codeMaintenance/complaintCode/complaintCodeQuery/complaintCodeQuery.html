@@ -2,6 +2,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
+                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
                 <div dx-check-box='{value: true}' ng-model="vm.domain.active"
                 ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'f593ad3945356010d0c9ead1a146ea65f2ff031c0b26b71f5dab8504db044557:0')"></div>
                 <label>{{vm.vari[0].ACTIVE}}</label>

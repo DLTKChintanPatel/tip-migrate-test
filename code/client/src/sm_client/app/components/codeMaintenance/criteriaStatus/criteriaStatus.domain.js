@@ -1,4 +1,4 @@
-// LINT_TAG 93BB46DC2219E9CD18910D31C7CC42680CEA94377A7F41E8B582642E2E1B086F
+// LINT_TAG ACB20ECAD048A14D009AF7F21BDBF6801BF1F22BA7052DD25F7FF626894B9BC
 'use strict';
 import $log from 'hlog';
 
@@ -15,23 +15,24 @@ class CriteriaStatusDomain {
         this.currentSelectedRecord = {};
         this.originalGridData = [];
         this.originalGridDataResults = [];
-        this.isScreenReadOnly =false;
+        this.isScreenReadOnly = false;
         this.queryData = {
-            active: true
+            "active":        true,
+            "usingChildren": false
         };
         this.mapSource = {};
     }
 
     createMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.originalGridData.slice(),
-            paginate: false
+            "store":    this.originalGridData.slice(),
+            "paginate": false
         });
     }
 
     dumpToLog () {
         $log.info( 'criteriaStatusDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new CriteriaStatusDomain();

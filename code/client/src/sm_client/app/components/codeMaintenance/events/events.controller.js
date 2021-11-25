@@ -1,4 +1,4 @@
-// LINT_TAG F151FE1229EF8656F5BE68323EA3E1C2F88AF5FDEA9793710B2D6AF31418D8E1
+// LINT_TAG 51FD8AA24BA12BB0F43F5250039FEA36EDF0F04ECBC7999547A76E892F234E57
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
@@ -88,7 +88,7 @@ class EventsController extends MaintenanceController {
                     if ( data.data.message == "DUPLICATE" ) {
                         this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.timeout(() => {
-                                $('#events').focus();
+                                $('#eventType').focus();
                             }, 100);
                         });
                     } else {

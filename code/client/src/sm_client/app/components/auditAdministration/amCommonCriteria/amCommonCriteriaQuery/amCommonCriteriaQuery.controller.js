@@ -1,4 +1,4 @@
-// LINT_TAG 6409FAFDA556A0C549B4818113EAE10E0304A54027AB1F2E43424ACDC5D45813
+// LINT_TAG D98D62A61EED43FAE44EC9F4456A9639D4C0C58779C07DABF726A554B9B69AB3
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -68,11 +68,6 @@ class AmCommonCriteriaQueryController extends AmCommonCriteriaController {
                 this.$state.go( 'app.amcommoncriteria.amcommoncriterialist' );
             }
         } );
-    }
-
-    showChildBUCheckBox() {
-        let a = this.userData.businessUnitObj.buIsMasterBu == 'T' && this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T';
-        return a;
     }
 
     queryClear () {

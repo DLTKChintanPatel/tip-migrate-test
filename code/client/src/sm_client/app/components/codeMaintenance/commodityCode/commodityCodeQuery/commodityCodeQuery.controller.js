@@ -1,4 +1,4 @@
-// LINT_TAG ECC9873544883F545EB55853CCE5604E0B12D169E6CE373C8C67E323EB3BC03D
+// LINT_TAG 716C9C325941D69087581322A8E0B8108A464AD63408CA0E5C6A5A75D821DD1
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -25,6 +25,7 @@ class CommodityCodeQueryController extends CommodityCodeController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -37,6 +38,7 @@ class CommodityCodeQueryController extends CommodityCodeController {
             "opportunityCount": this.domain.queryData.opportunityCount,
             "RStatus":          this.domain.active == true ? "A" : "I",
             "businessUnit":     this.userData.businessUnit,
+            "queryLbu":         this.domain.queryData.usingChildren
         };
         this.listCommodityCodes( params )
             .then( data => {
