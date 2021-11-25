@@ -1,4 +1,4 @@
-// LINT_TAG DD1AD56F2C9B8FEB3B0F89E93B8728596CA0C8017CBC4B646A7FA7C41D453A4F
+// LINT_TAG 80141A2466EBBF8D84722DBFFD2AA26E1A5980B69CC03D22FAC9E6764DF6BFEA
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -73,28 +73,20 @@ class AssetStatusController extends CodeMaintenanceController {
                     this.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                     angular.element('#warningMesslistAssetStatusForm').modal('show');
                 } else {
-                    if ( self.domain.newRecord == true ) {
-                        self.domain.originalGridData.push(params);
-                        self.domain.currentGridResults.push(params);
-                        self.domain.currentRecordIndex = self.domain.currentGridResults.length - 1;
-                        self.domain.currentSelectedRecord = params;
+                    let assetStatus = data;
+                    assetStatus.dateRevised = this.frmtDateToDate(assetStatus.dateRevised);
+                    if (this.domain.newRecord) {
+                        this.domain.originalGridData.push(assetStatus);
+                        this.domain.currentGridResults.push(assetStatus);
+                        this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                     } else {
-                        // self.domain.originalGridData[self.domain.currentRecordIndex].statusDesc = data.statusDesc;
-                        // self.domain.originalGridData[self.domain.currentRecordIndex].revisedBy = data.revisedBy;
-                        // self.domain.originalGridData[self.domain.currentRecordIndex].dateRevised = data.dateRevised;
+                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        if (index != -1) {
+                            this.domain.originalGridData.splice(index, 1, assetStatus);
+                        }
+                        this.domain.currentGridResults[this.domain.currentRecordIndex] = assetStatus;
                     }
-                    self.domain.currentSelectedRecord.gtStatusCode = data.gtStatusCode;
-                    self.domain.currentSelectedRecord.statusDesc = data.statusDesc;
-                    self.domain.currentSelectedRecord.revisedBy = data.revisedBy;
-                    self.domain.currentSelectedRecord.dateRevised = this.frmtDateToDate(data.dateRevised);
-
-                    self.domain.currentSelectedRecord.preventModUsage = data.preventModUsage == "T" ? "T" : "F";
-                    self.domain.currentSelectedRecord.preventTransChkOut = data.preventTransChkOut == "T" ? "T" : "F";
-                    self.domain.currentSelectedRecord.recalcCalDueChkOutEmp = data.recalcCalDueChkOutEmp == "T" ? "T" : "F";
-                    self.domain.currentSelectedRecord.recalcCalDueChkOutSup = data.recalcCalDueChkOutSup == "T" ? "T" : "F";
-                    self.domain.currentSelectedRecord.recalcCalDueTransOut = data.recalcCalDueTransOut == "T" ? "T" : "F";
-                    self.domain.currentSelectedRecord.preventToolsFromReport = data.preventToolsFromReport == "T" ? "T" : "F";
-                    self.domain.currentSelectedRecord.preventCalib = data.preventCalib == "T" ? "T" : "F";
+                    this.domain.currentSelectedRecord = assetStatus;
                     self.domain.saveCancel();
                     self.segmentScope.$broadcast('RECORD_CHANGED');
                 }
@@ -157,23 +149,30 @@ class AssetStatusController extends CodeMaintenanceController {
                     let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    self.domain.originalGridData.splice(self.domain.currentRecordIndex, 1);
-                    if (self.domain.originalGridData.length > 0) {
-                        if (self.domain.currentRecordIndex == 0) {
-                            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.currentRecordIndex];
-                        } else {
-                            self.domain.currentRecordIndex--;
-                            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.currentRecordIndex];
-                        }
-                        self.domain.saveCancel();
-                        self.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        self.domain.currentSelectedRecord = null;
-                        self.domain.saveCancel();
-                        self.navToQueryTab();
-                    }
+                    self.removeFromGrid();
                 }
             } );
+    }
+
+    removeFromGrid() {
+        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
+        }
+        if (this.domain.currentGridResults.length > 0) {
+            this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex > 0) {
+                this.domain.currentRecordIndex--;
+            }
+            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('DELETE_DATA');
+        }
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.saveCancel();
+            this.navToQueryTab();
+        }
     }
 
     prevRecord() {
