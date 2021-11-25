@@ -186,6 +186,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "SPC_COMM_CRIT003" ON "SPC_COMM_CRIT" ("BUSINESS_UNIT", "CRIT_SN")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>
