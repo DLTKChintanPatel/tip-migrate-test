@@ -9,10 +9,10 @@
                     ng-click="vm.openStockRoomLocationFindForm(null, true)">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <button class="btn" title="Beginning" ng-disabled="vm.isGtMasterDisabled() || !vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" ng-disabled="vm.isGtMasterDisabled() || !vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" ng-disabled="vm.isGtMasterDisabled() || !vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" ng-disabled="vm.isGtMasterDisabled() || !vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             <button class="btn" title="New" ng-disabled="vm.isGtMasterDisabled() || !vm.domain.saveDataDisable || vm.relationDataEdited"
                     ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.addStockRoomLocationRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
             <button class="btn" title="Delete" ng-disabled="vm.isGtMasterDisabled() || !vm.domain.saveDataDisable ||  vm.relationDataEdited || vm.useAssetStockLocRel != 'T'"

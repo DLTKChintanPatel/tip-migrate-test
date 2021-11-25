@@ -1,4 +1,4 @@
-// LINT_TAG CD647B8325930DB975697C9DBD3DABBFD5D786D1110BA8AF35C71F209134E456
+// LINT_TAG C16C50096DD584388E489C4772DD2C9F5FA82F6ADDC013954823A4C1E6A75B29
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -527,6 +527,21 @@ class GTMasterIdentificationController extends GTMasterController {
         self.revisionHistoryView.forEach(function (element) {
             self.isElementValid(element);
         });
+
+        if (this.domain.gtMaster.location && this.domain.gtMaster.gtMasterExt &&
+            this.domain.gtMaster.gtMasterExt.useAssetStockLocRel && this.validData) {
+            let isValidStockRoom = false;
+            this.domain.gtMaster.gtLocations.forEach(row => {
+                if (row.location === this.domain.gtMaster.location ) {
+                    isValidStockRoom = true;
+                }
+            });
+            if (!isValidStockRoom) {
+                let warningMsg = this.vari[0].LOCATION_RELATION_INVALID;
+                this.warningMessage = warningMsg.replace('(%1)', this.domain.gtMaster.toolNum);
+            }
+            this.validData = isValidStockRoom;
+        }
 
         if (!this.validData) {
             angular.element('#warningMessGTMasterIdentification').modal('show');
