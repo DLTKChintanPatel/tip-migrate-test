@@ -1,4 +1,4 @@
-// LINT_TAG 7922F83CEA9E0D075428899D0821171898B625C6397AB5CA36C8E862BBBBC8AD
+// LINT_TAG 9C2FA760358884138A2793D1C40B8E568D0247BA1F2143F264A8F8D05844CC0D
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -140,8 +140,10 @@ class ConsumableTransactionController extends ComponentController {
         }
     }
 
-    validateEmployee() {
-        if (this.domain.gtSetup.employeeValidateTrans == 'T') {
+    validateEmployee(skipLoginIdValidation) {
+        if (skipLoginIdValidation) {
+            return Promise.resolve();
+        } else if (this.domain.gtSetup.employeeValidateTrans == 'T') {
             if (this.objectIsEmpty(this.domain.requestingEmployee)) {
                 this.showWarningMessage("ENTER_VALID_LOGINID").then(() => {
                     this.invalidHeader();
@@ -385,6 +387,9 @@ class ConsumableTransactionController extends ComponentController {
         if (this.domain.gridDataResults.length) {
             this.setRecord(this.domain.gridDataResults[0]);
             this.domain.currentRecordIndex = 0;
+        } else {
+            this.setRecord(null);
+            this.domain.currentRecordIndex = -1;
         }
     }
 

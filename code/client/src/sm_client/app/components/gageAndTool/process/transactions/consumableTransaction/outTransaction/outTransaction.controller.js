@@ -1,4 +1,4 @@
-// LINT_TAG 58A9DC7C95AF690980FB5041A9BE2B3615FF056F3C90F556E1C1095C6C2C56C1
+// LINT_TAG 3C2FB653C300B54976BBE28687A649F507375D38A17B1B0CB05A1AB5CA3859FD
 'use strict';
 
 import $log from 'hlog';
@@ -235,8 +235,8 @@ class OutTransactionController extends ConsumableTransactionController {
         }
     }
 
-    checkOutTransactionData(warningAccepted = [], continueDespiteFails = false) {
-        this.validateEmployee().then(() => {
+    checkOutTransactionData(warningAccepted = [], continueDespiteFails = false, skipLoginIdValidation = false) {
+        this.validateEmployee(skipLoginIdValidation).then(() => {
             let params = {
                 ...this.domain.info,
                 "gtType":               this.userData.gtData.gtype,
@@ -290,7 +290,7 @@ class OutTransactionController extends ConsumableTransactionController {
 
     showNextWarningMessage(failList, acceptedWarnings = []) {
         if (failList.length == 0) {
-            this.checkOutTransactionData(acceptedWarnings, true);
+            this.checkOutTransactionData(acceptedWarnings, true, true);
         } else {
             let field = failList[0];
             let message = message = this.getVariMessage('YES_NO_VARIABLE');
