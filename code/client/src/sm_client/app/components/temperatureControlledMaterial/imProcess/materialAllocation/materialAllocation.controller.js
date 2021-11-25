@@ -1,4 +1,4 @@
-// LINT_TAG D6EEF8AE19D9A1B211FB09E54E39A47F8032E61A5350DFA7E37DF253B8D9E6B3
+// LINT_TAG 64AD251298476CF49A52AE71E1860D9A8D428927705DBE1DB617268DAFF3164C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -346,6 +346,9 @@ class MaterialAllocationController extends ComponentController {
 
     keypressOnWorkOrder(keyEvent) {
         if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {
+            if (this.submitData.workOrder.workOrder) {
+                this.dataService.addMRUEntry('workOrderMRU', this.submitData.workOrder.workOrder);
+            }
             this.getUpperGridDataList();
         }
     }

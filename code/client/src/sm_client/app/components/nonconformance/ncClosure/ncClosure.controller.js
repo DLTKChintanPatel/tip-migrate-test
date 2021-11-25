@@ -1,4 +1,4 @@
-// LINT_TAG 914DAC0766EB69D8BD1FFDF5F0F43AF81A9AD94173472C4AD57D3FADE23B7C23
+// LINT_TAG 8B1F798A128CE833315996E845C634314DC549E7CAA2915C3B56F08C821BAE70
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1162,7 +1162,7 @@ class ncClosureController extends NonconformanceController {
         if ( this.ncRecord && this.ncRecord.ncSupplier ) {
             let params = {
                 "supplier":     this.ncRecord.ncSupplier,
-                "siteCode":     this.isNullOrEmpty( this.ncRecord.siteCode ) ? 'N/A' : this.ncRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.ncRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{

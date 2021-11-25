@@ -1,4 +1,4 @@
-// LINT_TAG 78113D7CFCF8E7ADA12FF3467701F548AFC0A9FC1C5C5BE5299BC958D716BFE5
+// LINT_TAG 52B42B07A094A12BB29CB2DBCE478A04A3ADD83CCC9408A9DCD24C50A413DC2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -451,6 +451,51 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         }
     } );
 
+    var isImageFile = function(file) {
+        let filenameSplit = file.name.split(".");
+        let fileExtension = filenameSplit[filenameSplit.length - 1];
+        let imageFileExtension = [ "png", "gif", "jpg", "jpeg", "bmp", "wmf" ];
+        return imageFileExtension.indexOf(fileExtension) > -1;
+    };
+
+    var isEligibleToCheckImageDimension = function() {
+        return thisScope.settings.validateAttachmentDimension && thisScope.settings.maxWidthSizeOfAttachment > 0 && thisScope.settings.maxHeightSizeOfAttachment > 0;
+    };
+
+    var isImageDimensionValid = function(selectedFile) {
+        return new Promise((resolve) => {
+            let img = new Image();
+            img.src = window.URL.createObjectURL(selectedFile);
+            img.onload = () => {
+                if (img.width <= thisScope.settings.maxWidthSizeOfAttachment && img.height <= thisScope.settings.maxHeightSizeOfAttachment) {
+                    resolve(true);
+                } else {
+                    resolve(false);
+                    showMessageForInvalidWidthAndHeight();
+                }
+            };
+        });
+    };
+
+    var showMessageForInvalidWidthAndHeight = function () {
+        let modalSettings = getDefaultModalSettings();
+        modalSettings.size = 'md';
+
+        if (thisScope.settings.invalidWidthAndHeightMessage) {
+            modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
+            modalSettings.modalMessage = thisScope.settings.invalidWidthAndHeightMessage;
+        }
+        showModal(modalSettings);
+    };
+
+    var addOrRemoveMultipleAttribute = function(inputElem) {
+        if (thisScope.settings.maxNumberOfAttachments == 1) {
+            inputElem.removeAttribute("multiple");
+        } else {
+            inputElem.setAttribute( "multiple",  "true");
+        }
+    };
+
     var doInsert = function () {
         thisScope.canDoUpload = false;
         thisScope.closeMaintenanceMenu();
@@ -458,26 +503,38 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         if ( inputElem == null ) {
             inputElem = document.createElement( "INPUT" );
             inputElem.setAttribute( "type", "file" );
-            inputElem.setAttribute( "multiple", "true" );
+            addOrRemoveMultipleAttribute(inputElem);
             inputElem.setAttribute( "ng-model", "file" );
             inputElem.setAttribute( "ng-change", "uploadFileChecks(false)" );
             //inputElem = document.getElementById('fileSelect');
 
             inputElem.addEventListener( 'change', function ( evt ) {
                 var selectedFiles = evt.target.files;
-                //                $scope.$apply(function() {
                 fileRefList = null;
+                let imageDimensionValidPromise = [];
+                imageDimensionValidPromise.push(Promise.resolve(true));
                 if (selectedFiles) { // converting the file list to array list with populating some other attributes
                     fileRefList = [];
                     for (let i = 0;i < selectedFiles.length;i++) {
                         fileRefList.push({ "name": selectedFiles[i].name, "fileRef": selectedFiles[i], "attachmentDTO": null });
-                        // attachmentDTO attribute is the request object
+                        if (isImageFile(selectedFiles[i]) && isEligibleToCheckImageDimension()) {
+                            let promise = isImageDimensionValid(selectedFiles[i]);
+                            imageDimensionValidPromise.push(promise);
+                        }
                     }
                 }
-                thisScope.uploadFileChecks(false);
+                Promise.all(imageDimensionValidPromise).then(res => {
+                    let isValid = true;
+                    res.forEach(val => isValid &= val);
+                    if (isValid) {
+                        thisScope.uploadFileChecks(false);
+                    }
+                });
                 evt.target.value = null; //JPC 3/16/16 Joe found that inserting the same attachment again does nothing.
                 //                });
             }, false );
+        } else {
+            addOrRemoveMultipleAttribute(inputElem);
         }
         inputElem.click();
     };
@@ -560,6 +617,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 thisScope.insertDisable = false;
             }
         }
+    };
+
+    var enableDisableRemoveTab = function() {
+        thisScope.removeOptionDisable = thisScope.settings.enableDisableRemoveAttachOption
+            && (!thisScope.attachments || thisScope.attachments.length == 0);
     };
 
     thisScope.selectFile = function(aFile) {
@@ -906,6 +968,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 }
                 thisScope.saveParent({ "attachmentGrp": thisScope.settings.attachmentGrp });
                 enableDisableInsertTab();
+                enableDisableRemoveTab();
             }, function(response) {});
     };
 
@@ -1308,7 +1371,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                                             attachmentExtra.latestDmStatus = data.data.resultList[0].latestDmStatus;
                                             attachmentExtra.isDmTemplate = data.data.resultList[0].isFillInTemplate == 'T';
                                             attachmentExtra.filenameShort = data.data.resultList[0].filename;
-                                            attachmentExtra.filename = data.data.resultList[0].filename;
+                                            if (data.data.resultList[0].filename || data.data.resultList[0].dmStatus == 'REL') {
+                                                attachmentExtra.filename = data.data.resultList[0].filename;
+                                            }
                                             return [ attachmentExtra ];
                                         } else {
                                             return [];
@@ -1327,6 +1392,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                             Promise.all(promises).then(attachments => {
                                 thisScope.attachments = [].concat.apply([], attachments);
                                 enableDisableInsertTab();
+                                enableDisableRemoveTab();
                                 $timeout(() => {
                                     resolve([]);
                                 }, 0);
@@ -1338,6 +1404,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 } else {
                     thisScope.attachments = [];
                     enableDisableInsertTab();
+                    enableDisableRemoveTab();
                     $timeout(() => {
                         resolve([]);
                     });

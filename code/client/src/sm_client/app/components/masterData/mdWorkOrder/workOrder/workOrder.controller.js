@@ -218,7 +218,7 @@ class WorkOrderController extends MasterDataController {
             if (this.domain.newRecord && this.workOrderData.workOrder) {
                 this.dataService.addMRUEntry('workOrderMRU', this.workOrderData.workOrder);
             }
-            if (this.domain.newRecord && this.workOrderData.partNumber) {
+            if (this.workOrderData.partNumber) {
                 this.dataService.addMRUEntry('partNumberMRU', this.workOrderData.partNumber);
             }
             this.dataService.saveOrUpdateWorkOrderData(params).then(data => {

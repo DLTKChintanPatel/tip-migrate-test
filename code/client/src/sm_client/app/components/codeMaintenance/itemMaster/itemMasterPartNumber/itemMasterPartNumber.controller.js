@@ -1,4 +1,4 @@
-// LINT_TAG 1D2F6CE4AE3B807C5376F95B17B77CF2EFB0AC8CC9C585AD630A4EAD118D6495
+// LINT_TAG 8852B27BB3C1453C378CCCBF5970BB5ED5863F45B37496AC96D175F4ED82EDA7
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -253,6 +253,10 @@ class ItemMasterPartNumber extends ItemMasterController {
         gridConfig.onEditorPreparing = ( e ) => {
             if (e.parentType == 'dataRow') {
                 e.editorOptions.onValueChanged = function ( args ) {
+                    if (e.dataField == 'lifeLimited' && (args.value == 'F' || args.value == false)) {
+                        e.row.data.lifeLimit = null;
+                        e.row.data.lifeLimitWarnAt = null;
+                    }
                     e.row.data[e.dataField] = args.value;
                     self.dataChanged();
                 };
@@ -1192,6 +1196,8 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.setElementState("durationOnlyLabel", "F", "O", "F");
         this.setElementState("traceByLabel", "F", "O", "F");
         this.setElementState("treatInventoryAsSingleItem", this.itemMasterRecord.temperatureControlledItem == "T" ? "F" : "T", "O", "F");
+        this.setElementState("matHandlingLifeMinutes", "F", "O", "F");
+        this.setElementState("matHandlingLifeWarnMinutes", "F", "O", "F");
 
         this.updateIntervalControlEnabled();
         // this.setElementState("intervalControl", "T", "O", "F");
@@ -2081,6 +2087,44 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "COOLER_LIFE_WARNING_MINUTES"
+            },
+            {
+                "id":                      "matHandlingLifeMinutes",
+                "elementType":             "number",
+                "displayLabelID":          "MATERIAL_HANDLING_LIFE_MINUTES",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "matHandlingLifeMinutes",
+                "ngChangeEventName":       "dataChanged",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "MATERIAL_HANDLING_LIFE_MINUTES"
+            },
+            {
+                "id":                      "matHandlingLifeWarnMinutes",
+                "elementType":             "number",
+                "displayLabelID":          "MATERIAL_HANDLING_LIFE_WARNING_MINUTES",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "matHandlingLifeWarnMinutes",
+                "ngChangeEventName":       "dataChanged",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "MATERIAL_HANDLING_LIFE_WARNING_MINUTES"
             },
             {
                 "id":                      "minimumWarmupMinutes",
@@ -3286,6 +3330,32 @@ class ItemMasterPartNumber extends ItemMasterController {
         if (dataGrid) {
             dataGrid.refresh();
         }
+    }
+
+    // This still needs to be wired up properly.
+    validateIntervalControl () {
+        let dataGrid = getGridInstance(this.intervalControlListGridContainer);
+        for (let row of this.intervalControlListGridData) {
+            let index = dataGrid.getRowIndexByKey(row);
+            if (!row.interval && row.interval != 0) {
+                this.messageDialogBoxService.show(this.getVariMessage('PLEASE_FILL_IN_ALL_REQUIRED_FIELDS'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.timeout(() => {
+                        dataGrid.focus(dataGrid.getCellElement(index, 'interval'));
+                        dataGrid.editCell(index, 'interval');
+                    }, 100);
+                });
+                return false;
+            } else if ((row.lifeLimited == 'T' || row.lifeLimited == true) && !row.lifeLimit && row.lifeLimit != 0) {
+                this.messageDialogBoxService.show(this.getVariMessage('PLEASE_FILL_IN_ALL_REQUIRED_FIELDS'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.timeout(() => {
+                        dataGrid.focus(dataGrid.getCellElement(index, 'lifeLimit'));
+                        dataGrid.editCell(index, 'lifeLimit');
+                    }, 100);
+                });
+                return false;
+            }
+        }
+        return true;
     }
 
     saveIntervalControl () {

@@ -1,4 +1,4 @@
-// LINT_TAG 2662A942DBC9A59E6514980163FA5E3CCDEF05C71B7FB3BDD2BE7AD036127130
+// LINT_TAG 33899F47AA5B1C493CB1ADBBBBF867D09CB4EC1C8C1C8C977ACF2BB441AD9224
 
 'use strict';
 import $log from 'hlog';
@@ -138,6 +138,13 @@ class ncReportsAgingController extends ncReportsController {
         let ncStatusLength = this.record.ncStatus != undefined ? this.record.ncStatus.length : 0;
         for (let i = 0; i < ncStatusLength; i++) {
             status.push(this.record.ncStatus[i].value);
+        }
+
+        if (this.record.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+        }
+        if (this.record.ncPn) {
+            this.dataService.addMRUEntry('partNumberMRU', this.record.ncPn);
         }
 
         let params = {

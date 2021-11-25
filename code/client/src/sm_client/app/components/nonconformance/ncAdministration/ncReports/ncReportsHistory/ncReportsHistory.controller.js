@@ -1,4 +1,4 @@
-// LINT_TAG FDF1007C65512BA58734D3FAEEE20B21E52F37051B20B95D83961D7DAF90993A
+// LINT_TAG FF6F9C08A1DE81E75903435242FA3C5B1FCE18D41A125E3A8ECF576FCE8719FE
 
 'use strict';
 import $log from 'hlog';
@@ -114,6 +114,13 @@ class ncReportsHistoryController extends ncReportsController {
             this.warningMessage = this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_OR_NC_TYPE_BEFORE_CONTINUING;
             angular.element("#warningMessNcHistory").modal("show");
             return;
+        }
+
+        if (this.record.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+        }
+        if (this.record.ncPn) {
+            this.dataService.addMRUEntry('partNumberMRU', this.record.ncPn);
         }
 
         let params = {

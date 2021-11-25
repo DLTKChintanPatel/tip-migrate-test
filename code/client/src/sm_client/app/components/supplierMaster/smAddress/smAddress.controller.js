@@ -1,4 +1,4 @@
-// LINT_TAG E9382C8C23DFB1515B421ED7473CA86ACB4617DF73511346B4F1DF707F476EF7
+// LINT_TAG 7EDB037CAE1E06CF7D2780C3903833B3944A53A47B735C3821E885D6639EC957
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -57,7 +57,7 @@ class SmAddressController extends SupplierMasterController {
         let self = this;
         $scope.$on('SITE_CODE_CHANGED', function(event, arg) {
             //self variable is a workaround to access scope variable in events
-            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode && self.domain.currentSiteCode != "N/A") {
+            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode && self.domain.currentSiteCode != self.userData.businessUnitObj.defaultSiteCode) {
                 self.getSiteDetails();
             } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
                 self.getSiteDetailsList();
@@ -82,13 +82,13 @@ class SmAddressController extends SupplierMasterController {
 
         $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
             //self variable is a workaround to access scope variable in events
-            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode && self.domain.currentSiteCode != "N/A") {
+            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode && self.domain.currentSiteCode != self.userData.businessUnitObj.defaultSiteCode) {
                 self.getSiteDetails();
             } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
                 self.getSiteDetailsList();
             }
             //self.getSiteDetailsList();
-            if (self.domain.currentSiteCode == null || self.domain.currentSiteCode == "" || self.domain.currentSiteCode == "N/A") {
+            if (self.domain.currentSiteCode == null || self.domain.currentSiteCode == "" || self.domain.currentSiteCode == self.userData.businessUnitObj.defaultSiteCode) {
                 self.addressList = [];
                 self.smRecord = {};
                 let s = angular.copy(self.smRecord);

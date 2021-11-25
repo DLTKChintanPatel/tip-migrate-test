@@ -1,4 +1,4 @@
-// LINT_TAG E76CC811744DBE9E400E71D1DA0764B8D0587EFAA0D47D33D741044C867F5FD4
+// LINT_TAG C4F58DF3AE314871DA4D4A04F2255E4C31A2AF050494EDE01E50A3C5ADA717D1
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class WorkOrderTypeDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

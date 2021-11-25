@@ -1,4 +1,4 @@
-// LINT_TAG 3F288AE7127C160FE83A11C4C83D9DCB44ECC38D4EBA0861CC347B34CFC3C467
+// LINT_TAG 602F8AF983882F0912B39C2D279E6B1CBAF192804533305BEC5314A929E14E83
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
@@ -61,6 +61,10 @@ class PreventionControlController extends MaintenanceController {
             "preventionControl": record,
             "businessUnit":      this.userData.businessUnit
         };
+
+        if (this.domain.newRecord && record.preventionControl) {
+            this.dataService.addMRUEntry('preventionControlMRU', record.preventionControl);
+        }
 
         this.dataService.saveUpdatePreventionControl( params )
             .then( data => {

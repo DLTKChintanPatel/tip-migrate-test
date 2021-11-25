@@ -1,9 +1,9 @@
-// LINT_TAG DB13BD67275B378DF2B8756A7081CCF57919A280ADFA818A2B3CBBCE8BCA5AB4
+// LINT_TAG 1544A2B676F8BD5D452D8D5557B0253B5314986C9EC21FE38BC6B71DE27A228C
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, activatePivotGrid, updatePivotGridConfig } from './../../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, activatePivotGrid, updatePivotGridConfig, getAllSortOptions } from './../../../../grid/grid.controller';
 
 class TmPersonnelMasterListController extends TmPersonnelMasterController {
     constructor ( tmPersonnelMasterListService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
@@ -60,6 +60,10 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             "pageSize": 8
         });
 
+        this.sortOptions = null;
+        this.filter = null;
+        this.firstLoad = true;
+
         let self = this;
 
         $scope.$on('SEND_QB_PREP', function () {
@@ -77,7 +81,11 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
 
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false ).then(() => {
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 300);
+        });
     }
 
     getListGridConfigs (self) {
@@ -88,9 +96,13 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        // gridConfig.scrolling = {
-        //     "mode": "standard"
-        // };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 10
+        };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -98,44 +110,59 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             superOnContentReady(e);
             $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             $log.info( 'onContentReady', e );
-            var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
-                self.filter = e.component.getCombinedFilter();
-                $log.info('filter', self.filter);
-                self.sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
-                } else if (self.domain.currentSelectedRecord) {
-                    this.updateGridRow();
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                    }
+                    var keys = e.component.getSelectedRowKeys();
+                    if (keys.length == 0 && self.domain.currentSelectedRecord == null) {
+                        self.domain.currentSelectedRecord = self.domain.currentGridResults[0];
+                    }
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    if (self.domain.currentRecordIndex >= 0) {
+                        self.updateGridRow();
+                    }
                 }
 
-                if (self.mapSource) {
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
                     self.mapSource.filter(self.filter ? self.filter : null);
                     self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+
                     self.domain.currentGridResults = self.mapSource.store()._array.slice();
 
                     if (self.filter || self.sortOptions) {
-                        self.mapSource.load()
-                            .done(function (items) {
-                                $log.info('My filtered datasource', items);
-                                self.domain.currentGridResults = items;
-                                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
-                            });
+                        self.mapSource.load().done((items) => {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentGridResults = items;
+                            self.setRecordAfterSortOrFilterChanged();
+                        });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
                     }
                 }
             }
+            self.domain.gridSettings = e.component.state();
             e.component.endUpdate();
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
-        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
-            superOnRowScroll(e);
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
+            if (e.selectedRowsData.length > 0) {
+                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+                self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
+            } else {
+                self.clearGridSelection();
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -213,6 +240,7 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                     "paginate": false,
                     "pageSize": 8
                 });
+                this.domain.currentGridResults = this.domain.mapSource.store()._array.slice();
                 this.timeout(() => {
                     this.loadPivotGrid = true;
                     this.setPivotGridConfig();
@@ -303,7 +331,7 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'supervisor',
+                "dataField": 'supervisorName',
                 "dataType":  'string',
                 "caption":   lang.SUPERVISOR_NAME
             },
@@ -586,6 +614,29 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.domain.originalGridData, columns, []);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(this.domain.currentSelectedRecord);
+        if (this.domain.currentRecordIndex == -1) {
+            if (this.domain.currentGridResults.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = this.domain.currentGridResults[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.updateGridRow();
+    }
+
+    clearGridSelection() {
+        this.domain.currentRecordIndex = -1;
+        this.domain.currentSelectedRecord = null;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 6D8D1BBFE5AC38D05CA7B6BA401146E786079644F0760EA082B0167D251B8C56
+// LINT_TAG 9C2FA760358884138A2793D1C40B8E568D0247BA1F2143F264A8F8D05844CC0D
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -107,9 +107,6 @@ class ConsumableTransactionController extends ComponentController {
         if (this.domain.header.loginId) {
             if (this.domain.stateChanging) {
                 return;
-            } else if (this.isNullOrEmptyString(this.domain.header.loginId)) {
-                this.domain.requestingEmployee = {};
-                this.validateEmployee();
             } else if (this.domain.requestingEmployee.loginId == this.domain.header.loginId) {
                 this.domain.header = {
                     ...this.domain.requestingEmployee
@@ -117,7 +114,7 @@ class ConsumableTransactionController extends ComponentController {
                 if (this.domain.invalidPassword) {
                     this.promptForPassword();
                 }
-            } else if (this.domain.gtSetup.employeeValidateTrans === 'T') {
+            } else {
                 let params = {
                     "loginId":      this.domain.header.loginId,
                     "businessUnit": this.userData.businessUnit
@@ -143,31 +140,43 @@ class ConsumableTransactionController extends ComponentController {
         }
     }
 
-    validateEmployee() {
-        if (this.domain.gtSetup.employeeValidateTrans == 'T') {
+    validateEmployee(skipLoginIdValidation) {
+        if (skipLoginIdValidation) {
+            return Promise.resolve();
+        } else if (this.domain.gtSetup.employeeValidateTrans == 'T') {
             if (this.objectIsEmpty(this.domain.requestingEmployee)) {
                 this.showWarningMessage("ENTER_VALID_LOGINID").then(() => {
                     this.invalidHeader();
                 });
+                return Promise.reject();
+            } else {
+                return Promise.resolve();
             }
         } else if (this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.OFF) {
             this.domain.invalidHeader = false;
+            return Promise.resolve();
         } else if (this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.NULL_ALLOW && this.isNullOrEmptyString(this.domain.header.loginId)) {
             this.domain.invalidHeader = false;
+            return Promise.resolve();
         } else if (this.objectIsEmpty(this.domain.requestingEmployee)) {
             if (this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.VALIDATION) {
                 this.showWarningMessage('ENTER_VALID_LOGINID').then(() => {
                     this.invalidHeader();
                 });
+                return Promise.reject();
             } else {
-                this.messageDialogBoxService.show('THE_REQUESTING_EMPLOYEE_IS_NOT_A_VALID_LOGIN_ID_DO_YOU_WISH_TO_CONTINUE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                return this.messageDialogBoxService.show('THE_REQUESTING_EMPLOYEE_IS_NOT_A_VALID_LOGIN_ID_DO_YOU_WISH_TO_CONTINUE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                     if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.domain.invalidHeader = false;
+                        return Promise.resolve();
                     } else {
                         this.invalidHeader();
+                        return Promise.reject();
                     }
                 });
             }
+        } else {
+            return Promise.resolve();
         }
     }
 
@@ -175,11 +184,13 @@ class ConsumableTransactionController extends ComponentController {
         this.domain.invalidHeader = true;
         this.domain.header = {};
         this.domain.requestingEmployee = {};
-        this.doFocus('requestingEmployee');
+        this.timeout(() => {
+            this.doFocus('requestingEmployee');
+        }, 0);
     }
 
     promptForPassword() {
-        if (this.domain.gtSetup.employeeValidateTrans == 'T' && this.domain.gtSetup.promptPasswd == 'T' && this.userData.loginId != this.domain.requestingEmployee.loginId) {
+        if (this.domain.gtSetup.promptPasswd == 'T' && this.userData.loginId != this.domain.requestingEmployee.loginId) {
             angular.element("#authenticationModal").modal("show");
         }
     }
@@ -202,7 +213,7 @@ class ConsumableTransactionController extends ComponentController {
             if (warningMessage) {
                 this.domain.requestingEmployee.password = null;
                 this.showWarningMessage(warningMessage).then(() => {
-                    this.doFocus('requestingEmployee');
+                    angular.element("#authenticationModal").modal("show");
                 });
             }
         });
@@ -276,6 +287,7 @@ class ConsumableTransactionController extends ComponentController {
         if (obj) {
             this.duplicateFound = true;
         } else {
+            row.transQty = Math.min(row.qtyOnHand, 1);
             this.domain.originalGridData.push(angular.copy(row));
             this.domain.gridDataResults.push(angular.copy(row));
         }
@@ -375,6 +387,9 @@ class ConsumableTransactionController extends ComponentController {
         if (this.domain.gridDataResults.length) {
             this.setRecord(this.domain.gridDataResults[0]);
             this.domain.currentRecordIndex = 0;
+        } else {
+            this.setRecord(null);
+            this.domain.currentRecordIndex = -1;
         }
     }
 
@@ -457,17 +472,9 @@ class ConsumableTransactionController extends ComponentController {
         this.domain.currentSelectedRecord = null;
         this.domain.info.dateTaken = this.domain.transactionDate;
         this.createMapSource();
-    }
-
-    validateForTransaction() {
-        if (this.isNullOrEmptyString(this.domain.header.loginId)) {
-            this.showWarningMessage('ENTER_VALID_LOGINID').then(() => {
-                this.invalidHeader();
-            });
-            return false;
-        } else {
-            return true;
-        }
+        this.timeout(() => {
+            this.doFocus('requestingEmployee');
+        }, 0);
     }
 
     cleanup(eventType, event) {

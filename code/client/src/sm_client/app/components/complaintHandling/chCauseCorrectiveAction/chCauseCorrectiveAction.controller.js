@@ -1,4 +1,4 @@
-// LINT_TAG 72C0DBBFBDB79560504DEF4BB35F9BCE6294EA6A4521C0823C1DB7B72A69847E
+// LINT_TAG 3D670B1342864489EABF0C62F8FF03FA2EAB3DB1823BCD577DEEF44DB7FA7FA
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -1167,7 +1167,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
             let self = this;
             let params = {
                 "supplier":     this.chRecord.chSupplier,
-                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? 'N/A' : this.chRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data => {
@@ -1273,7 +1273,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     }
 
     /**Used when WD status is disabled and while processing from WCA to WA */
-    createCHApprovalGroup ( newWhoResp ) {
+    createCHApprovalGroup ( newWhoResp, approvalGroup ) {
         if ( newWhoResp ) {
             let self = this;
             let params = {
@@ -1284,7 +1284,8 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 "locateCode":                 this.chRecord.chLocation,
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    this.userData.loginId,
-                "groupId":                    newWhoResp,
+                "groupId":                    approvalGroup,
+                "chWhoResp":                  newWhoResp,
                 "isInternalUser":             this.internalUser,
                 "isCreateApprovalGroup":      true,
 

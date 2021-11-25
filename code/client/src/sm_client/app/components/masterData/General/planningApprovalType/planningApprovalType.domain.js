@@ -1,4 +1,4 @@
-// LINT_TAG 50C511F7B8D91AFA2996E2601DC19113631107117877D4177A601A79C40A8F42
+// LINT_TAG 9D5891440444B1427FD0B7858DDED226C1F1EF8A8B4D8BD606F8FCA904242B25
 'use strict';
 import $log from 'hlog';
 
@@ -18,7 +18,8 @@ class PlanningApprovalTypeDomain {
         this.screenIsViewOnly = false;
         this.relationDataEdited = false;
         this.queryModel = {
-            "active": true
+            "active":        true,
+            "usingChildren": false
         };
     }
 
@@ -140,7 +141,8 @@ class PlanningApprovalTypeDomain {
             "planningApprovalType": '',
             "planningApprovalDesc": '',
             "approvalGroup":        '',
-            "requireCompleteCm":    undefined
+            "requireCompleteCm":    undefined,
+            "usingChildren":        false
         };
     }
 

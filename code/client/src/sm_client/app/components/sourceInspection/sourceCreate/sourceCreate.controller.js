@@ -1,4 +1,4 @@
-// LINT_TAG A9784932AA8678C942CC4B3CEBAD3763035E130AC1D1DAFB7C4D3C205C222BE4
+// LINT_TAG 1AB05A92C5CBB1309B3C19A36FD1350906F7BEF8B79247B8FD8E789BC7EA6B16
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -183,7 +183,7 @@ class SourceCreateController extends ComponentController {
         if ( this.supplier ) {
             let params = {
                 "supplier":     this.supplier,
-                "siteCode":     this.isNullOrEmpty(this.siteCode) ? 'N/A' : this.siteCode,
+                "siteCode":     this.isNullOrEmpty(this.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.siteCode,
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.getSupplierDefaultContacts(params).then(data => {
@@ -376,6 +376,9 @@ class SourceCreateController extends ComponentController {
     }
 
     siDbCreate() {
+        if (this.siPoPartNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.siPoPartNumber);
+        }
         let params = {
             "supplier":        this.supplier,
             "siteCode":        this.siteCode,

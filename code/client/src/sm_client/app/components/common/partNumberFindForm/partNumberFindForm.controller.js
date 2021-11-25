@@ -1,4 +1,4 @@
-// LINT_TAG 7ACB40047C57761611A264A917D7C2BD1C89DC48ABA2AB62332AD68F26649F3D
+// LINT_TAG AD0287B6D0FDBCD48EF29477232790A8F0B7CF81976C443CC24ACA982B8DE514
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -76,16 +76,25 @@ class PartNumberFindFormController {
         this.partNumberQueryListGridData = [];
         this.findForm = {};
         this.isOKDisabled = false;
+        if (params && params.forceTraceBySerialNumber != null && params.forceTraceBySerialNumber != undefined) {
+            this.findForm.traceBySerialNumber = params.forceTraceBySerialNumber == 'T';
+            this.disableTraceBySerialNumber = true;
+        } else {
+            this.findForm.traceBySerialNumber = undefined;
+            this.disableTraceBySerialNumber = false;
+        }
         if (params && params.forceIntervalControlledItem != null && params.forceIntervalControlledItem != undefined) {
-            this.findForm.intervalControlledItem = params.forceIntervalControlledItem;
+            this.findForm.intervalControlledItem = params.forceIntervalControlledItem == 'T';
             this.disableIntervalControlledItem = true;
         } else {
+            this.findForm.intervalControlledItem = undefined;
             this.disableIntervalControlledItem = false;
         }
         if (params && params.forceAvailableForMtbf != null && params.forceAvailableForMtbf != undefined) {
-            this.findForm.availableForMtbf = params.forceAvailableForMtbf;
+            this.findForm.availableForMtbf = params.forceAvailableForMtbf == 'T';
             this.disableAvailableForMtbf = true;
         } else {
+            this.findForm.availableForMtbf = undefined;
             this.disableAvailableForMtbf = false;
         }
     }
@@ -115,7 +124,7 @@ class PartNumberFindFormController {
             "inspRequired":           this.findForm.inspRequired == true ? 'T' : ( this.findForm.inspRequired == false ? 'F' : this.findForm.inspRequired ),
             "itemBuy":                this.findForm.itemBuy == true ? 'T' : ( this.findForm.itemBuy == false ? 'F' : this.findForm.itemBuy ),
             "riPlanningRequired":     this.findForm.riPlanningRequired == true ? 'T' : ( this.findForm.riPlanningRequired == false ? 'F' : this.findForm.riPlanningRequired ),
-            "traceBySerialNumber":    this.findForm.intervalControlledItem == true ? 'T' : (this.findForm.intervalControlledItem == false ? 'F' : this.findForm.intervalControlledItem),
+            "traceBySerialNumber":    this.findForm.traceBySerialNumber == true ? 'T' : (this.findForm.traceBySerialNumber == false ? 'F' : this.findForm.traceBySerialNumber),
             "intervalControlledItem": this.findForm.intervalControlledItem == true ? 'T' : (this.findForm.intervalControlledItem == false ? 'F' : this.findForm.intervalControlledItem),
             "availableForMtbf":       this.findForm.availableForMtbf == true ? 'T' : (this.findForm.availableForMtbf == false ? 'F' : this.findForm.availableForMtbf),
             "itemType":               this.findForm.itemType,

@@ -1,4 +1,4 @@
-// LINT_TAG 7D785F32680DDFF5D62F071452F6B3788EC62F5BC948D5434F3D696A2B5B0FFE
+// LINT_TAG E03654F33AF6EDD44F852D302D7C5EE8470CAB8DC58E7C35078687F134C3E726
 'use strict';
 import $log from 'hlog';
 
@@ -213,7 +213,17 @@ class sfeListService {
                 "alignment": 'center',
                 "dataField": 'traceCode',
                 "caption":   lang.TRACE_CODE
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planNumber',
+                "caption":   lang.MFG_PLAN_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planRevision',
+                "caption":   lang.MFG_PLAN_REVISION
+            },
         ];
 
         return columns;
@@ -434,12 +444,12 @@ class sfeListService {
             {
                 "alignment": 'center',
                 "dataField": 'planNumber',
-                "caption":   lang.PLAN_NUMBER
+                "caption":   lang.MFG_PLAN_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'planRevision',
-                "caption":   lang.PLAN_REVESION
+                "caption":   lang.MFG_PLAN_REVISION
             },
             {
                 "alignment": 'center',

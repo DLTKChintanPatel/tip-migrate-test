@@ -313,7 +313,7 @@ class NcIdentificationController extends NonconformanceController {
                     // this.domain.currentGridResults = [];
                     // this.domain.currentNcRecordIndex = 0;
                     // this.domain.setSelectedListRow( row );
-                    this.updateWithNcRecord(self.ncRecord); // TESTING THIS
+                    this.updateWithNcRecord(this.ncRecord);
                     this.setAccess();
                     this.initUISortingOptions();
                     this.loadNcIdentificationData();
@@ -965,6 +965,9 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveNcIdentificationData(ncRecordParams) {
+        if (ncRecordParams.nonconformance.ncPn) {
+            this.dataService.addMRUEntry('partNumberMRU', ncRecordParams.nonconformance.ncPn);
+        }
         this.ncIdentificationService.saveNcIdentification(ncRecordParams)
             .then(data => {
                 $log.info('saveNcDataToDb Received: ', data);
@@ -1073,7 +1076,7 @@ class NcIdentificationController extends NonconformanceController {
         if (this.ncRecord && this.ncRecord.ncSupplier) {
             let params = {
                 "supplier":     this.ncRecord.ncSupplier,
-                "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
 

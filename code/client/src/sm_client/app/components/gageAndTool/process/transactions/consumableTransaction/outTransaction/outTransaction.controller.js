@@ -1,4 +1,4 @@
-// LINT_TAG 65054583A3A1737429675781ADA11EF6257F4C1BCF597067456ECE5171499D0C
+// LINT_TAG 3C2FB653C300B54976BBE28687A649F507375D38A17B1B0CB05A1AB5CA3859FD
 'use strict';
 
 import $log from 'hlog';
@@ -235,8 +235,8 @@ class OutTransactionController extends ConsumableTransactionController {
         }
     }
 
-    checkOutTransactionData(warningAccepted = [], continueDespiteFails = false) {
-        if (this.validateForTransaction()) {
+    checkOutTransactionData(warningAccepted = [], continueDespiteFails = false, skipLoginIdValidation = false) {
+        this.validateEmployee(skipLoginIdValidation).then(() => {
             let params = {
                 ...this.domain.info,
                 "gtType":               this.userData.gtData.gtype,
@@ -256,7 +256,7 @@ class OutTransactionController extends ConsumableTransactionController {
                     this.cancelTransaction();
                 }
             });
-        }
+        });
     }
 
     validateCheckOutServerSide(fails) {
@@ -290,7 +290,7 @@ class OutTransactionController extends ConsumableTransactionController {
 
     showNextWarningMessage(failList, acceptedWarnings = []) {
         if (failList.length == 0) {
-            this.checkOutTransactionData(acceptedWarnings, true);
+            this.checkOutTransactionData(acceptedWarnings, true, true);
         } else {
             let field = failList[0];
             let message = message = this.getVariMessage('YES_NO_VARIABLE');

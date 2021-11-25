@@ -1,4 +1,4 @@
-// LINT_TAG E306C8E89AE7A2F69B8983D1657EE73F7458D187A966F5EBE7BF93F16DA2AC34
+// LINT_TAG 2DA6DF47E1A15D9226659B712DB6EAA11313EC80F8CD03317ECF3AA7F726FB2C
 'use strict';
 import $log from 'hlog';
 import PreventionControlController from '../preventionControl.controller';
@@ -19,6 +19,9 @@ class PreventionControlQueryController extends PreventionControlController {
     }
 
     queryData() {
+        if (this.domain.queryData.preventionControl) {
+            this.dataService.addMRUEntry('preventionControlMRU', this.domain.queryData.preventionControl);
+        }
         let params = {
             "preventionControl": this.domain.queryData.preventionControl,
             "rStatus":           this.domain.active == true ? "A" : "I",

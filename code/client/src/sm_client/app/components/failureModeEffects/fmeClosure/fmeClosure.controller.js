@@ -1,4 +1,4 @@
-// LINT_TAG 967148CFA858EB8A037D90B1D177CA25A50D3E9D025C87BB333118F2F1FDCED1
+// LINT_TAG 267D72BCD4A480C15E9F7AADA9EBA4E21B799BC67F7C4666E3C6E765A44FC597
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -63,8 +63,8 @@ class FmeClosureController extends FailureModeEffectsController {
             this.saveData();
         });
 
-        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
-            this.setLanguageFromUiConfiguration();
+        $scope.$on(this.BROADCAST_MESSAGES.VALIDATE_REQUIRED_CUSTOM_FIELDS, (event, args) => {
+            this.validateRequiredCustomFields(args.approvalOrLoginId);
         });
 
         this.initializeFmeClosureFields();
@@ -296,10 +296,6 @@ class FmeClosureController extends FailureModeEffectsController {
     }
 
     saveData(userAcceptedAllWarnings) {
-        if (!this.validateRequiredCustomFields()) {
-            return;
-        }
-
         let fmeRecordParams = {
             "fmeRecord":               this.getReadOnlyFmeRecordOnThisScreen(),
             "isCreating":              this.domain.isFmeCreating,
@@ -317,7 +313,7 @@ class FmeClosureController extends FailureModeEffectsController {
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
-                    this.handleValidationErrors(message);
+                    this.handleSaveValidationErrors(message);
                 } else {
                     this.showWarningMessage(message);
                 }
@@ -335,12 +331,16 @@ class FmeClosureController extends FailureModeEffectsController {
         return angular.copy(this.fmeRecord);
     }
 
-    validateRequiredCustomFields() {
+    validateRequiredCustomFields(approvalOrLoginId) {
         let viewList = [ 'generalView' ];
-        return super.validateRequiredCustomFields(viewList);
+        if (super.validateRequiredCustomFields(viewList)) {
+            this.scope.$emit(this.BROADCAST_MESSAGES.CUSTOM_FIELDS_VALIDATION_SUCCESS, {
+                "approvalOrLoginId": approvalOrLoginId
+            });
+        }
     }
 
-    handleValidationErrors(message) {
+    handleSaveValidationErrors(message) {
         let errorAndWarningMessageObj = super.handleValidationErrors(message);
         let errorMessage = errorAndWarningMessageObj['errorMessage'];
         let warningMessage = errorAndWarningMessageObj['warningMessage'];

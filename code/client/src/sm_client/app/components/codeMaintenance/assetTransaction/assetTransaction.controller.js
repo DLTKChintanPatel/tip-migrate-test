@@ -1,4 +1,4 @@
-// LINT_TAG AD62A687D7CF985DA3FBB35E1CFCFF810A546B61BBFA38898EDF368C12B1C08F
+// LINT_TAG 3CB859B110AA63C2B87E13B011D5C21634D2DFA1025A375CFEE6E0E7794DF0F3
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -50,6 +50,9 @@ class AssetTransactionController extends CodeMaintenanceController {
     }
 
     saveData(params) {
+        if (params.gtTransRecordDTO.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', params.gtTransRecordDTO.workOrder);
+        }
         this.saveUpdateAssetTransaction(params)
             .then(data => {
                 $log.info('saveUpdateAssetTransaction: ', data);

@@ -1,4 +1,4 @@
-// LINT_TAG 539961426060EE96980822A182A67AF7EC169ED4965BEF52DA18FC5B4056A1D1
+// LINT_TAG 67318556CC938292EE44479BE4A2A680ED77189BC244E44E660EFC765854AF9B
 'use strict';
 import $log from 'hlog';
 import FailureModeController from '../failureMode.controller';
@@ -19,6 +19,9 @@ class FailureModeQueryController extends FailureModeController {
     }
 
     queryData() {
+        if (this.domain.queryData.failureMode) {
+            this.dataService.addMRUEntry('failureModeMRU', this.domain.queryData.failureMode);
+        }
         let params = {
             "failureMode":  this.domain.queryData.failureMode,
             "rStatus":      this.domain.active == true ? "A" : "I",

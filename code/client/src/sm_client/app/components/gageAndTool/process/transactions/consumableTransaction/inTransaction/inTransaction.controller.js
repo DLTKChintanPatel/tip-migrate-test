@@ -1,4 +1,4 @@
-// LINT_TAG 8CF807771B35B8DF18D3883FE09D0CAF9049B4D39470247ECA508CA74B5ED83
+// LINT_TAG 59CF21EC05A23A3D8B3159DBB51A0D326F78D2084254295BD2E2609668F1152
 'use strict';
 
 import $log from 'hlog';
@@ -126,7 +126,7 @@ class InTransactionController extends ConsumableTransactionController {
     }
 
     checkInTransactionData() {
-        if (this.validateForTransaction()) {
+        this.validateEmployee().then(() => {
             let params = {
                 ...this.domain.info,
                 "gtType":               this.userData.gtData.gtype,
@@ -142,7 +142,7 @@ class InTransactionController extends ConsumableTransactionController {
                     this.cancelTransaction();
                 }
             });
-        }
+        });
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG A256B6FCE26B25B9497B24FDB54C0E6A8F32960546097BB2859CC1350E82691E
+// LINT_TAG B4F528567738F48E5A0EE356B20DF5856AA42E38A3C86263FDC03A476767E967
 'use strict';
 import $log from 'hlog';
 import DefectCodeController from '../defectCode.controller';
@@ -26,6 +26,7 @@ class DefectCodeQueryController extends DefectCodeController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -50,7 +51,8 @@ class DefectCodeQueryController extends DefectCodeController {
             "componentDefect":          this.domain.queryData.componentDefect ? this.domain.queryData.componentDefect == true ? "T" : "F" : null,
             "assembly":                 this.domain.queryData.assembly ? this.domain.queryData.assembly == true ? "T" : "F" : null,
             "operErrorDefect":          this.domain.queryData.operErrorDefect ? this.domain.queryData.operErrorDefect == true ? "T" : "F" : null,
-            "appliesToMtbfReporting":   this.domain.queryData.appliesToMtbfReporting ? this.domain.queryData.appliesToMtbfReporting == true ? "T" : "F" : null
+            "appliesToMtbfReporting":   this.domain.queryData.appliesToMtbfReporting ? this.domain.queryData.appliesToMtbfReporting == true ? "T" : "F" : null,
+            "queryLbu":                 this.domain.queryData.usingChildren
         };
         this.dataService.getDefectCodesList( params )
             .then( data => {

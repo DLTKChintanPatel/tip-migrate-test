@@ -711,6 +711,9 @@ class CheckOutTransactionController extends ComponentController {
         // })
         if (this.isScreenDataValid()) {
             // this.updateCommentsWithHtml();
+            if (this.domain.screenName == "OutByEmployee" &&  this.domain.outByEmployeeInfo.workOrder) {
+                this.dataService.addMRUEntry( "workOrderMRU", this.domain.outByEmployeeInfo.workOrder );
+            }
             let params = {
                 "transactionToolList":     this.domain.selectedRows.map(row => row.toolNum),
                 "gtType":                  this.userData.gtData.gtype,

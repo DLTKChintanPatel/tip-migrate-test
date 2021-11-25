@@ -1,4 +1,4 @@
-// LINT_TAG 75AC006FAF9534E7AC9E012E4A2DCCC828CA41C5D335E118932AA53EB4D50DA5
+// LINT_TAG C53BBA0D4154CE018BC6573A8D9AC5DD58BC4EC077D547DFE5AF8A249B3CD325
 'use strict';
 import $log from 'hlog';
 import DetectionControlController from '../detectionControl.controller';
@@ -19,6 +19,9 @@ class DetectionControlQueryController extends DetectionControlController {
     }
 
     queryData() {
+        if (this.domain.queryData.detectionControl) {
+            this.dataService.addMRUEntry('detectionControlMRU', this.domain.queryData.detectionControl);
+        }
         let params = {
             "detectionControl": this.domain.queryData.detectionControl,
             "rStatus":          this.domain.active == true ? "A" : "I",

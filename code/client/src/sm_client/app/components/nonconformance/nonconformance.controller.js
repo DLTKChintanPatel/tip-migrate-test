@@ -1,4 +1,4 @@
-// LINT_TAG 99580B52A9546C2EF17344D785ADB76BBE5E739AA5DD56996337536DA2C17699
+// LINT_TAG E26734E189E7CB05A527D6B34CFB4A26C790297AC7B33FDBE049A43E53D30731
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -534,7 +534,10 @@ class NonconformanceController extends ComponentController {
         if (this.userData.businessUnitObj.printCsvLblFile == 'C') {
             this.createCsv();
         } else if (this.userData.businessUnitObj.printCsvLblFile == 'P') {
-            this.downloadReport('Label');
+            angular.element('#ncLabel').modal('show');
+            if (!this.labelType) {
+                this.labelType = "v1";
+            }
         } else {
             this.saveLabelData();
         }
@@ -606,11 +609,44 @@ class NonconformanceController extends ComponentController {
     downloadReport(reportType) {
         if (this.validateRequestData()) {
             let fields = this.prepParamsForReport();
-            downloadFileFromServer('POST', 'nc/get' + reportType, fields);
+            this.confirmDownload().then( proceed => {
+                if (proceed) {
+                    downloadFileFromServer('POST', 'nc/get' + reportType, fields);
+                }
+            });
         }
         return;
     }
 
+    confirmDownload() {
+        let defer = $.Deferred();
+        let promise = defer.promise();
+
+        let ncsnList = [];
+        if (this.processReport.reportOption == "selectedNc") {
+            let selectedRows = this.domain.allSelectedListRows;
+            ncsnList = selectedRows.map(item => item.ncsn);
+        } else if (this.processReport.reportOption == "allNcInCq") {
+            ncsnList = this.domain.ncResults.map(item => item.ncsn);
+        }
+
+        if (ncsnList.length > 10) {
+            this.messageDialogBoxService.show(this.vari[0].MAX_10_REPORT_ARE_ALLOWDED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            defer.resolve(false);
+        } else if (ncsnList.length >= 2) {
+            this.messageDialogBoxService.show(this.vari[0].GENERATE_REPORT_WARNING, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    defer.resolve(true);
+                } else {
+                    defer.resolve(false);
+                }
+            });
+        } else {
+            defer.resolve(true);
+        }
+
+        return promise;
+    }
     validateRequestData() {
         let isValid = true;
         //Todo
@@ -639,7 +675,11 @@ class NonconformanceController extends ComponentController {
     // }
 
     emailReport() {
-        openEmailReport(this, this.prepParamsForReport(), 'NcReportRequestDTO');
+        this.confirmDownload().then( proceed => {
+            if (proceed) {
+                openEmailReport(this, this.prepParamsForReport(), 'NcReportRequestDTO');
+            }
+        });
     }
 
     // addFieldsToDownloadForm(form) {
@@ -658,6 +698,7 @@ class NonconformanceController extends ComponentController {
     // }
 
     prepParamsForReport() {
+        this.processReport.ncLabelVersion = this.labelType == "v2" ? 2 : 1;
         let params = {
             ...this.processReport,
             'businessUnit': this.userData.businessUnit

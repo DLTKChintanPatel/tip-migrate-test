@@ -1,4 +1,4 @@
-// LINT_TAG F6BF0B895FE655C0CE965A9C51AFC86F583DB4B118578A5FC6664D35F3A9300F
+// LINT_TAG 7E3E897B122128BFE960EF5F76E97B7BBDB49AEF86A7277F093BCAF2427B5126
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -73,7 +73,7 @@ class DataSegmentDetailController extends DataSegmentController {
         $scope.$on('CREATE_SEGMENT', function (event, arg) {
             self.initNew();
         });
-        
+
         if ($stateParams.initNew) {
             self.initNew();
         }
@@ -207,6 +207,9 @@ class DataSegmentDetailController extends DataSegmentController {
                 sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation'
                     && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled' && segmentType.id != "recordAsset");
             }
+            if (this.segmentRecord.appliesToFleetManagement == 'T' || this.segmentRecord.appliesToFleetManagement == true) {
+                sortedSegmentTypeList = sortedSegmentTypeList.filter(segmentType => segmentType.id != 'sectionHeader');
+            }
             if (!this.segmentRecord.appliesToNC && !this.segmentRecord.appliesToRI) {
                 sortedSegmentTypeList = sortedSegmentTypeList.filter(segmentType => segmentType.id !== 'receiverInterface');
             }
@@ -215,7 +218,8 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     isSegmentStyleDisabled () {
-        switch (this.selectedElementType) {
+        switch (this.selectedElementType.id) {
+            case 'checkbox':
             case 'date':
             case 'datetimewithstamp':
             case 'textarea':
@@ -228,6 +232,7 @@ class DataSegmentDetailController extends DataSegmentController {
             case 'customDataCalculation':
             case 'recordAsset':
             case 'receiverInterface':
+            case 'sectionHeader':
                 return true;
             default:
                 return false;
@@ -1900,9 +1905,16 @@ class DataSegmentDetailController extends DataSegmentController {
         this.updatedRecordAssetRowIndex = -1;
     }
 
-    segmentTypeChanged() {
+    formDataOnlyElementTypes () {
+        return [ 'checkbox', 'date', 'datetimewithstamp', 'textarea', 'attachmentbarWithTextarea', 'dropdown', 'radiogroup' ];
+    }
+
+    segmentTypeChanged () {
         if (this.newRecord && this.selectedElementType.id == 'recordAsset') {
             this.setDefaultForRecordAsset();
+        }
+        if (this.formDataOnlyElementTypes().findIndex(id => id == this.selectedElementId.id) == -1) {
+            this.segmentRecord.segmentStyle = 'F';
         }
         if (this.newRecord && this.segmentRecord.appliesToRI && this.selectedElementType.id == 'receiverInterface') {
             this.filterReceiverInterfaceSegmentOptions();

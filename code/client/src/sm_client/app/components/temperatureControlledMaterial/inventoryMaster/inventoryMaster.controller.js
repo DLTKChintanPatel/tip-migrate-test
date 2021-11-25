@@ -1,4 +1,4 @@
-// LINT_TAG CC8F20AC8A9E84983F921B9D5B4EFB73801EB67A9DC46CAF9B65BE978309236
+// LINT_TAG 21E1699660BC231BF6B4CB834C7ECF175EC88AD48F9975A74C436CAED9F8C17F
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -8,7 +8,7 @@ import moment from 'moment';
 import QRCode from 'qrcode';
 class InventoryMasterController extends ComponentController {
     constructor(name, dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, inventoryMasterDomain);
         this.domain = inventoryMasterDomain;
         this.inventoryMasterService = inventoryMasterService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -46,6 +46,7 @@ class InventoryMasterController extends ComponentController {
         });
 
         this.getImSetup();
+        this.getPwAdmin();
         this.activate();
         this.setRequalificationAttachmentConfig();
         this.setChangeStatusAttachmentConfig();
@@ -169,7 +170,7 @@ class InventoryMasterController extends ComponentController {
             });
     }
 
-    getPwAdmin(e) {
+    getPwAdmin() {
         const self = this;
         let params = {
             "businessUnit": this.userData.businessUnit,

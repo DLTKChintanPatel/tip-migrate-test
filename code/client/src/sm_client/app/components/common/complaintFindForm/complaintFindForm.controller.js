@@ -1,4 +1,4 @@
-// LINT_TAG 2AC727D432A33F988E34899E9E8A5D4887F42E3858132C83F9B4BAD08C1967F
+// LINT_TAG 578209D70CD060C89453285F09F702B026BBBCBC717BB7BFD366F4919F8C8755
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -78,6 +78,10 @@ class ComplaintFindFormController {
         chDateCreatTo = chDateCreatTo ? moment(new Date(chDateCreatTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
         dateModifiedTo = dateModifiedTo ? moment(new Date(dateModifiedTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
 
+        if (this.findForm.partNumber) {
+            this.dataService.addMRUEntry("partNumberMRU", this.findForm.partNumber);
+        }
+        
         this.complaintListGridData = [];
         let params = {
             "chnumber":         this.findForm.chnumber,

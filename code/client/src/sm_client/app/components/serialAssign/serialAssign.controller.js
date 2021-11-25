@@ -1,4 +1,4 @@
-// LINT_TAG 656C3D6346D722CF41646F0A8F86990363616D0CE98A6CE3155F94E055BDBE0C
+// LINT_TAG 7B3CA003EF1BC393B67575F35E4A06A2A3385347264DAD6F9193492E55651133
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2070,7 +2070,7 @@ class SerialAssignController extends ComponentController {
     resetCreateConfigData () {
         this.tccData.workOrder = this.workOrderData.workOrder;
         this.tccData.partNumber = this.workOrderData.partNumber;
-        this.tccData.partRevision = this.workOrderData.partRevision ? this.workOrderData.partRevision : 'N/A';
+        this.tccData.partRevision = this.workOrderData.partRevision ? this.workOrderData.partRevision : (this.snSetup ? this.snSetup.substPartRev : 'N/A');
         this.tccData.serialNumber = '';
         this.tccData.serialNumberList = [];
         this.tccData.quantity = 1;
@@ -2304,7 +2304,7 @@ class SerialAssignController extends ComponentController {
             params.partRevision = this.BOMPartRevRowSelectedData.ulPartRev;
             this.bomPartRevExits = false;
         } else {
-            params.partRevision = this.workOrderData.partRevision ? this.workOrderData.partRevision : 'N/A';
+            params.partRevision = this.workOrderData.partRevision ? this.workOrderData.partRevision : (this.snSetup ? this.snSetup.substPartRev : 'N/A');
         }
         params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
         params.skipBomUpperLevelValidation = this.skipBomUpperLevelValidation ? this.skipBomUpperLevelValidation : false;

@@ -1,4 +1,4 @@
-// LINT_TAG E4A52618E569878F0DDBF90CD3D94CBD743A6B3BC8AAD799C5AF0C79A7547C39
+// LINT_TAG 5F52A0CBBACEDF71D1CD16C09B9ACD1E24F3D4382102C3C9880E2FA07752E938
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -228,6 +228,7 @@ class AuditResultController extends AuditProcessController {
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
+        let self = this;
         this.sortableObptions = {
             "connectWith": '#parentId .tipitem',
             'ui-floating': true,
@@ -425,7 +426,7 @@ class AuditResultController extends AuditProcessController {
             }
             /*e.component.editRow(e.rowIndex);
             if(e.isSelected && !this.isRecordViewOnly && this.lookUpUIElementById){
-                this.lookUpUIElementById[2].isReadOnly = false;
+                this.lookUpUIElementById["resultText"].isReadOnly = false;
                 this.resultAttachSettings.isViewOnly = false;
             }*/
         };
@@ -475,11 +476,11 @@ class AuditResultController extends AuditProcessController {
         this.gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
             if (e.isEditing && e.isSelected && this.lookUpUIElementById) {
-                this.lookUpUIElementById[2].isReadOnly = this.domain.isAuditReadOnly;
+                this.lookUpUIElementById["resultText"].isReadOnly = this.domain.isAuditReadOnly;
                 this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
             } else {
                 if (this.lookUpUIElementById) {
-                    this.lookUpUIElementById[2].isReadOnly = this.domain.isAuditReadOnly;
+                    this.lookUpUIElementById["resultText"].isReadOnly = this.domain.isAuditReadOnly;
                     this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
                 }
             }
@@ -592,7 +593,7 @@ class AuditResultController extends AuditProcessController {
 
         this.criteriaSectionElements = [
             {
-                "id":                     1,
+                "id":                     "instructionText",
                 "elementType":            "attachmentbarWithTextarea",
                 "displayLabelID":         "INSTRUCTION",
                 "isVisible":              true,
@@ -603,7 +604,7 @@ class AuditResultController extends AuditProcessController {
                 "zoomMemoEventName":      "openZoomMemoForm",
                 "helpdoc_key":            "INSTRUCTIONS"
             }, {
-                "id":                      2,
+                "id":                      "resultText",
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "RESULT",
                 "isVisible":               true,
@@ -616,7 +617,7 @@ class AuditResultController extends AuditProcessController {
                 "zoomMemoEventName":       "openZoomMemoForm",
                 "helpdoc_key":             "RESULTS"
             }, {
-                "id":             3,
+                "id":             "revision",
                 "elementType":    "input",
                 "displayLabelID": "REVISION",
                 "isVisible":      true,
@@ -625,7 +626,7 @@ class AuditResultController extends AuditProcessController {
                 "bindValue":      "revision",
                 "helpdoc_key":    "REVISION"
             }, {
-                "id":             4,
+                "id":             "revisionDate",
                 "elementType":    "input",
                 "displayLabelID": "DATE_REVISED",
                 "isVisible":      true,
@@ -638,7 +639,7 @@ class AuditResultController extends AuditProcessController {
 
         this.resultSectionElements = [
             {
-                "id":                      5,
+                "id":                      "auditorsRemarks",
                 "elementType":             "attachmentbarWithTextareaAndButton",
                 "displayLabelID":          "AUDITORS_REMARKS",
                 "displayButtonID":         "STANDARD_TEXT",
@@ -652,7 +653,7 @@ class AuditResultController extends AuditProcessController {
                 "zoomMemoEventName":       "openZoomMemoForm",
                 "helpdoc_key":             "COMMENTS_GLOBAL"
             }, {
-                "id":                6,
+                "id":                "passFail",
                 "elementType":       "dropdown",
                 "displayLabelID":    "PASS_OR_FAIL",
                 "isVisible":         true,
@@ -663,7 +664,7 @@ class AuditResultController extends AuditProcessController {
                 "ngChangeEventName": "recChanged",
                 "helpdoc_key":       "PASS_OR_FAIL_CODE"
             }, {
-                "id":                8,
+                "id":                "dateAuditCompleted",
                 "elementType":       "datetime",
                 "displayLabelID":    "DATE_COMPLETED",
                 "isVisible":         true,
@@ -673,7 +674,7 @@ class AuditResultController extends AuditProcessController {
                 "ngChangeEventName": "recChanged",
                 "helpdoc_key":       "DATE_COMPLETED"
             }, {
-                "id":                      9,
+                "id":                      "revisedBy",
                 "elementType":             "mixedcaseinput",
                 "displayLabelID":          "REVISED_BY",
                 "isVisible":               true,
@@ -684,7 +685,7 @@ class AuditResultController extends AuditProcessController {
                 "drilldownClickEventName": 'drilldownStandaloneRevisedBy',
                 "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             }, {
-                "id":                      10,
+                "id":                      "completedByName",
                 "elementType":             "input",
                 "displayLabelID":          "COMPLETED_BY",
                 "isVisible":               true,
@@ -696,7 +697,7 @@ class AuditResultController extends AuditProcessController {
                 "helpdoc_key":             "COMPLETED_BY"
             },
             {
-                "id":                11,
+                "id":                "dateStarted",
                 "elementType":       "datetime",
                 "displayLabelID":    "DATE_STARTED",
                 "isVisible":         true,
@@ -707,7 +708,7 @@ class AuditResultController extends AuditProcessController {
                 "helpdoc_key":       "DATE_STARTED"
             },
             {
-                "id":                      12,
+                "id":                      "auditPerformedBy",
                 "elementType":             "mixedcaseinput",
                 "displayLabelID":          "PERFORMED_BY",
                 "isVisible":               true,
@@ -882,9 +883,10 @@ class AuditResultController extends AuditProcessController {
         this.clearRecordChanged();
 
         let params1 = {
-            "amRecord":        angular.copy(this.domain.amRecord),
-            "isAuditCreating": false,
-            "isAuditUpdating": true
+            "amRecord":                angular.copy(this.domain.amRecord),
+            "isAuditCreating":         false,
+            "isAuditUpdating":         true,
+            "userAcceptedAllWarnings": true
         };
         params1.amRecord.attachmentGrp = this.auditorsRemarksAttachSettings.attachmentGrp || 0;
         params1.amRecord.isAuditRemarkTextRevised = "F";
@@ -977,13 +979,13 @@ class AuditResultController extends AuditProcessController {
                 this.applyMenuItemAccess();
                 this.loadCustomElementsData();
                 if (this.isRecordViewOnly) {
-                    this.lookUpUIElementById[5].isReadOnly = true;
+                    this.lookUpUIElementById["auditorsRemarks"].isReadOnly = true;
                     this.auditorsRemarksAttachSettings.isViewOnly = true;
-                    this.lookUpUIElementById[6].isReadOnly = true;
-                    this.lookUpUIElementById[12].isReadOnly = true;
+                    this.lookUpUIElementById["passFail"].isReadOnly = true;
+                    this.lookUpUIElementById["auditPerformedBy"].isReadOnly = true;
                 }
                 if (this.internalUser) {
-                    this.lookUpUIElementById[2].isReadOnly = this.domain.isAuditReadOnly;
+                    this.lookUpUIElementById["resultText"].isReadOnly = this.domain.isAuditReadOnly;
                     this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
                 }
 
@@ -1530,13 +1532,14 @@ class AuditResultController extends AuditProcessController {
                             self.unlockAudit();
                         } else {
                             let params1 = {
-                                "amRecord":             data.amRecord,
-                                "isAuditUpdating":      true,
-                                "isAuditCreating":      false,
-                                "amAuditToCommList":    data.amAuditToCommCodeTabDTO,
-                                "amAuditToPnList":      data.amAuditToPartNumTabDTO,
-                                "amAuditToPartGrp":     data.amAuditToPgrpTabDTO,
-                                "amAuditToProcessCode": data.amAuditToProcTabDTO
+                                "amRecord":                data.amRecord,
+                                "isAuditUpdating":         true,
+                                "isAuditCreating":         false,
+                                "amAuditToCommList":       data.amAuditToCommCodeTabDTO,
+                                "amAuditToPnList":         data.amAuditToPartNumTabDTO,
+                                "amAuditToPartGrp":        data.amAuditToPgrpTabDTO,
+                                "amAuditToProcessCode":    data.amAuditToProcTabDTO,
+                                "userAcceptedAllWarnings": true
                             };
                             self.updateAmRecordOnSave(params1.amRecord);
                             self.updateAmRecordOnComplete(params1.amRecord);
@@ -1732,13 +1735,14 @@ class AuditResultController extends AuditProcessController {
             row.dateModified = this.dateToFrmtDate(new Date(currentDate));
         }
         let params = {
-            "amRecord":             newAmRecord,
-            "isAuditUpdating":      false,
-            "isAuditCreating":      true,
-            "amAuditToCommList":    amAuditToCommCodeTabDTO,
-            "amAuditToPnList":      amAuditToPartNumTabDTO,
-            "amAuditToPartGrp":     amAuditToPgrpTabDTO,
-            "amAuditToProcessCode": amAuditToProcTabDTO
+            "amRecord":                newAmRecord,
+            "isAuditUpdating":         false,
+            "isAuditCreating":         true,
+            "amAuditToCommList":       amAuditToCommCodeTabDTO,
+            "amAuditToPnList":         amAuditToPartNumTabDTO,
+            "amAuditToPartGrp":        amAuditToPgrpTabDTO,
+            "amAuditToProcessCode":    amAuditToProcTabDTO,
+            "userAcceptedAllWarnings": true
         };
         this.dataService.createOrUpdateAudit(params).then(response => {
             let data = response.data;
@@ -2636,7 +2640,7 @@ class AuditResultController extends AuditProcessController {
         if (selected && selected.supplier) {
             let params = {
                 "supplier":     selected.supplier,
-                "siteCode":     this.isNullOrEmpty(selected.siteCode) ? 'N/A' : selected.siteCode,
+                "siteCode":     this.isNullOrEmpty(selected.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : selected.siteCode,
                 "businessUnit": selected.businessUnit
             };
             this.dataService.getSupplierDefaultContacts(params).then(data =>{

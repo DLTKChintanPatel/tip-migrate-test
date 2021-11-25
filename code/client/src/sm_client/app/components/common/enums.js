@@ -1,4 +1,4 @@
-// LINT_TAG 537F075B6E10A76F3641F737882B4F64575D3A1BB275B53AFF1652CF0AF1B6CD
+// LINT_TAG FC56335A914E994AE802DAD8B8E55BD9A7917C8912CBB4D711E540287EFEB1
 'use strict';
 
 class Enums {
@@ -1942,12 +1942,14 @@ class Enums {
         this.DEFUALT_FROM_EMAIL = "donotreply@tipqa.com";
 
         this.CONDITIONAL_FORMAT_OPERATION_GROUPS = {
-            "text":          'text',
-            "tcmDate":       'tcmDate',
-            "numeric":       'numeric',
-            "fmSegmentType": 'fmSegmentType',
-            "eventType":     'eventType',
-            "controlType":   'controlType'
+            "text":            'text',
+            "tcmDate":         'tcmDate',
+            "numeric":         'numeric',
+            "fmSegmentType":   'fmSegmentType',
+            "eventType":       'eventType',
+            "controlType":     'controlType',
+            "date":            'date',
+            "transactionType": 'transactionType'
         };
 
         this.CONDITIONAL_FORMAT_MODULE_NAMES = {
@@ -1980,7 +1982,27 @@ class Enums {
                 "roomTemperatureExpirationDate": {
                     "operation":   'tcmDate',
                     "columnValue": 'roomTemperatureExpirationDate'
-                }
+                },
+                "shelfLifeWipExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'shelfLifeWipExpirationDate'
+                },
+                "coolerExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'coolerExpirationDate'
+                },
+                "remainingRoomMinutes": {
+                    "operation":   'numeric',
+                    "columnValue": 'remainingRoomMinutes'
+                },
+                "inventoryStatus": {
+                    "operation":   'text',
+                    "columnValue": 'inventoryStatus'
+                },
+                "transactionType": {
+                    "operation":   'transactionType',
+                    "columnValue": 'transactionType'
+                },
             },
             "TCM_VIEW_ALLOCATION": {
                 "partNumber": {
@@ -2002,6 +2024,18 @@ class Enums {
                 "coolerExpirationDate": {
                     "operation":   'tcmDate',
                     "columnValue": 'coolerExpirationDate'
+                },
+                "matHandlingExpLifeDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'matHandlingExpLifeDate'
+                },
+                "shelfLifeWipExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'shelfLifeWipExpirationDate'
+                },
+                "dateCured": {
+                    "operation":   'date',
+                    "columnValue": 'dateCured'
                 }
             },
             "FLEET_MANAGEMENT": {

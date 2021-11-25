@@ -1,4 +1,4 @@
-// LINT_TAG 30C70F172F1F88D08B21D43CABEC16768C4C961B04C5A751C66D6E92AF2E629D
+// LINT_TAG 4B7A3DCEB6D6BEFB07517FEB39D8E5825C0B7AFF1E95587C230FBA9B73AB5E10
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -569,13 +569,14 @@ class SFEClockController extends ComponentController {
         this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus = updatedOperationStatus;
         let selectedStep = this.sfeDomain.currentOperationInfo.woOperationStepRecord;
         //Update operation quick grid if on instructions tab
-        let correspondingQuickGridRecord = this.findCorrespondingGridRecord(this.sfeDomain.sfeOperationQuickGridData, selectedStep);
-        if (correspondingQuickGridRecord) {
-            correspondingQuickGridRecord.operationStatus = selectedStep.operationStatus;
-        }
+        this.showUpdatedOperationStatusInGrid(this.sfeDomain.sfeOperationQuickGridData, selectedStep);
 
         //update operation grid if on operations tab
-        let correspondingOperationGridRecord = this.findCorrespondingGridRecord(this.sfeDomain.originalOperationGridData, selectedStep);
+        this.showUpdatedOperationStatusInGrid(this.sfeDomain.originalOperationGridData, selectedStep);
+    }
+
+    showUpdatedOperationStatusInGrid(gridData, selectedStep) {
+        let correspondingOperationGridRecord = this.findCorrespondingGridRecord(gridData, selectedStep);
         if (correspondingOperationGridRecord) {
             correspondingOperationGridRecord.operationStatus = selectedStep.operationStatus;
         }
@@ -1107,8 +1108,16 @@ class SFEClockController extends ComponentController {
     }
 }
 
-export function runClockOn(userId, domain, pageScope) {
+export function runClockOn(userId, domain, pageScope, fromGroupManagement) {
     $log.info("performClockOn");
+    if (fromGroupManagement) {
+        //there is no requirement for clock on group managemnent
+        return Promise.resolve({
+            "userId":    this.userId,
+            "message":   null,
+            "clockedOn": false
+        });
+    }
     parentScope = pageScope;
     scthis.setSfeDomain(domain);
     scthis.setUserId(userId);
@@ -1122,8 +1131,16 @@ export function runClockOn(userId, domain, pageScope) {
     }
 }
 
-export function runClockOff(userId, domain, pageScope) {
+export function runClockOff(userId, domain, pageScope, fromGroupManagement) {
     $log.info("performClockOff");
+    if (fromGroupManagement) {
+        //there is no requirement for clock on group managemnent
+        return Promise.resolve({
+            "userId":    this.userId,
+            "message":   null,
+            "clockedOn": false
+        });
+    }
     parentScope = pageScope;
     scthis.setSfeDomain(domain);
     scthis.setUserId(userId);

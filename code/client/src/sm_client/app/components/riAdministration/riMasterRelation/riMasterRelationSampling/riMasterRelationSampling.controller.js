@@ -1,4 +1,4 @@
-// LINT_TAG 12FB959A603BBC204014771B0A08A77BA3FE5777D98161C4BD5A8799EC2A83D7
+// LINT_TAG 4CB6D43DD7E7265D080BFDE15FC7E62BE9ECFF2321951A1CA0BAC39454FA8C2B
 'use strict';
 import $log from 'hlog';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
@@ -441,6 +441,9 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
             }
         }
         if (!error) {
+            if (this.domain.selectedListRow.riMasterPk == 0 && this.domain.selectedListRow.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.domain.selectedListRow.partNumber);
+            }
             let editedSamplingLevelList = this.riMasterRelationSamplingList.filter(item => (item.isEdited == "T" || item.riMasterPk == 0) );
             let params = {
                 "riMaster":           this.domain.selectedListRow,
