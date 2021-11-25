@@ -50,7 +50,7 @@
 					<printWhenExpression><![CDATA[$F{serialNumber} != null]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font size="9"/>
+					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Serial Number: " + $F{serialNumber}]]></textFieldExpression>
 			</textField>

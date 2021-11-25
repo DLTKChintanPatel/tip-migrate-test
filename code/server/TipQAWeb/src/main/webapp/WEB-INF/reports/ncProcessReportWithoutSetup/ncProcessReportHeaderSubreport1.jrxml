@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2019-11-26T08:20:07 -->
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncProcessReportHeaderSubreport1" columnCount="4" printOrder="Horizontal" pageWidth="595" pageHeight="842" columnWidth="123" columnSpacing="20" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ad275c86-9364-4439-8ccc-635fbf659135">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<queryString>
@@ -20,7 +19,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fieldLabel}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="60" y="0" width="70" height="20" isPrintWhenDetailOverflows="true" uuid="15e7355f-cdda-4e0d-8cd2-c64af1e0ed0c">
 					<printWhenExpression><![CDATA[new Boolean($F{fieldLabel} != "barcode")]]></printWhenExpression>
 				</reportElement>

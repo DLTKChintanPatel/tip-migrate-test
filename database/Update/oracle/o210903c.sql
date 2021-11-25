@@ -1222,40 +1222,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903c71';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE G_REPAIR_ORDERS 
-			SET DATE_CLOSED = CAST(DATE_CLOSED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DATE_CLOSED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903c72';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE G_REPAIR_ORDERS 
-			SET PROMISE_DATE = CAST(PROMISE_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE PROMISE_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
     currentfilename := 'o210903c73';
 	res := update_begin_step(currentfilename, version);
 	IF res = 0 then
@@ -2820,57 +2786,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903c165';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE GT_CAL_RECORD 
-			SET NEXT_CAL_DATE = CAST(NEXT_CAL_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE NEXT_CAL_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903c166';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE GT_CAL_RECORD 
-			SET CAL_DUE_DATE = CAST(CAL_DUE_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE CAL_DUE_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903c167';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE GT_CAL_RECORD 
-			SET START_DATE = CAST(START_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE START_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
     currentfilename := 'o210903c168';
 	res := update_begin_step(currentfilename, version);
 	IF res = 0 then
@@ -3347,23 +3262,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903c196';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE GT_MASTER 
-			SET LAST_CAL_DATE = CAST(LAST_CAL_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE LAST_CAL_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
     currentfilename := 'o210903c197';
 	res := update_begin_step(currentfilename, version);
 	IF res = 0 then
@@ -3372,40 +3270,6 @@ BEGIN
 			Execute Immediate 'UPDATE GT_LOCATION 
 			SET DATE_REVISED = CAST(DATE_REVISED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
 			WHERE DATE_REVISED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903c198';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE GT_MASTER 
-			SET STATUS_CODE_DATE = CAST(STATUS_CODE_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE STATUS_CODE_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903c199';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE GT_MASTER 
-			SET LAST_ACTIVITY_DATE = CAST(LAST_ACTIVITY_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE LAST_ACTIVITY_DATE IS NOT NULL';
 		EXCEPTION
 		WHEN table_does_not_exist THEN
 		  NULL;
@@ -3466,23 +3330,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903c203';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE GT_MASTER_HIST 
-			SET LAST_ACTIVITY_DATE = CAST(LAST_ACTIVITY_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE LAST_ACTIVITY_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
     currentfilename := 'o210903c204';
 	res := update_begin_step(currentfilename, version);
 	IF res = 0 then
@@ -3491,40 +3338,6 @@ BEGIN
 			Execute Immediate 'UPDATE GT_MASTER 
 			SET HOST_LAST_IMPORT_DATE = CAST(HOST_LAST_IMPORT_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
 			WHERE HOST_LAST_IMPORT_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903c205';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE GT_MASTER_HIST 
-			SET LAST_CAL_DATE = CAST(LAST_CAL_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE LAST_CAL_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903c206';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE GT_MASTER_HIST 
-			SET CAL_DUE_DATE = CAST(CAL_DUE_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE CAL_DUE_DATE IS NOT NULL';
 		EXCEPTION
 		WHEN table_does_not_exist THEN
 		  NULL;
@@ -3551,23 +3364,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903c208';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE GT_MASTER 
-			SET RECALC_CAL_STATUS_DATE = CAST(RECALC_CAL_STATUS_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE RECALC_CAL_STATUS_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
     currentfilename := 'o210903c209';
 	res := update_begin_step(currentfilename, version);
 	IF res = 0 then
@@ -3576,40 +3372,6 @@ BEGIN
 			Execute Immediate 'UPDATE GT_MASTER_HIST 
 			SET DATE_MODIFIED = CAST(DATE_MODIFIED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
 			WHERE DATE_MODIFIED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903c210';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE GT_MASTER_HIST 
-			SET ESC_CALIB_DATE = CAST(ESC_CALIB_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE ESC_CALIB_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903c211';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE GT_MASTER_HIST 
-			SET ESC_TRANS_DATE = CAST(ESC_TRANS_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE ESC_TRANS_DATE IS NOT NULL';
 		EXCEPTION
 		WHEN table_does_not_exist THEN
 		  NULL;
@@ -3636,23 +3398,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903c213';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE GT_MASTER_HIST 
-			SET CONTRACT_POST_DATE = CAST(CONTRACT_POST_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE CONTRACT_POST_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
     currentfilename := 'o210903c214';
 	res := update_begin_step(currentfilename, version);
 	IF res = 0 then
@@ -3670,22 +3415,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903c215';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE GT_MASTER_HIST 
-			SET DUE_DATE = CAST(DUE_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DUE_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
 
     currentfilename := 'o210903c216';
 	res := update_begin_step(currentfilename, version);
@@ -3729,23 +3458,6 @@ BEGIN
 			Execute Immediate 'UPDATE GT_MASTER_HIST 
 			SET HOST_LAST_IMPORT_DATE = CAST(HOST_LAST_IMPORT_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
 			WHERE HOST_LAST_IMPORT_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903c219';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE GT_MASTER_HIST 
-			SET RECALC_CAL_STATUS_DATE = CAST(RECALC_CAL_STATUS_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE RECALC_CAL_STATUS_DATE IS NOT NULL';
 		EXCEPTION
 		WHEN table_does_not_exist THEN
 		  NULL;
@@ -4792,39 +4504,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903c281';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE IP_FIRST_RECEIPT 
-			SET FIRST_DATE = CAST(FIRST_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE FIRST_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903c282';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE IP_FIRST_RECEIPT 
-			SET CONFIG_EFFECTIVE_DATE = CAST(CONFIG_EFFECTIVE_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE CONFIG_EFFECTIVE_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
 
     currentfilename := 'o210903c283';
 	res := update_begin_step(currentfilename, version);
@@ -4843,22 +4522,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903c284';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE IP_FIRST_RECEIPT_AUDIT 
-			SET FIRST_DATE = CAST(FIRST_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE FIRST_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
 
     currentfilename := 'o210903c285';
 	res := update_begin_step(currentfilename, version);
@@ -4911,22 +4574,7 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903c288';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE IP_FIRST_RECEIPT_AUDIT 
-			SET CONFIG_EFFECTIVE_DATE = CAST(CONFIG_EFFECTIVE_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE CONFIG_EFFECTIVE_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
+ 
 
     currentfilename := 'o210903c289';
 	res := update_begin_step(currentfilename, version);
@@ -7299,23 +6947,6 @@ BEGIN
 			Execute Immediate 'UPDATE NC_TASK_PLAN_HIST 
 			SET DATE_COMPLETED = CAST(DATE_COMPLETED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
 			WHERE DATE_COMPLETED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903c429';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE NC_TASK_PLAN 
-			SET NEXT_ESC_DATE = CAST(NEXT_ESC_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE NEXT_ESC_DATE IS NOT NULL';
 		EXCEPTION
 		WHEN table_does_not_exist THEN
 		  NULL;

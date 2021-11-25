@@ -56,6 +56,12 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "TM_PERSONNEL_TYPE002" ON "TM_PERSONNEL_TYPE" ("PERSONNEL_TYPE", "BUSINESS_UNIT", "PERSONNEL_TYPE_DESC", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
 
 
   <database-object>

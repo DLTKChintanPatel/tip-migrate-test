@@ -1,4 +1,4 @@
-// LINT_TAG 8C3EA5A8E7AC6F820B1E5108D28FC18AD97B4A8F618FB961470E35ACCE65F628
+// LINT_TAG 8392A7816927D0E18BCF42E5A778009FE22220242EA9DBE3196935B2706E13FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
@@ -54,6 +55,7 @@ import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.collections.map.HashedMap;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -209,7 +211,10 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY, \n ");
         sb.append(" G_WORK_ORDERS.CHANGE_EVENT_NUM, \n ");
         sb.append(" G_WORK_ORDERS.HOLD_STEP_ORDER, \n ");
-        sb.append(" G_WORK_ORDERS.HOLD_STEP_ORDER_SUB \n ");
+        sb.append(" G_WORK_ORDERS.HOLD_STEP_ORDER_SUB, \n ");
+        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_MTSN, \n");
+        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP, \n");
+        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE \n");
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
@@ -218,6 +223,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "LEFT JOIN G_PROJECT_TASK ON G_PROJECT_TASK.PROJECT_ID = G_WORK_ORDERS.PROJECT_ID AND G_PROJECT_TASK.TASK_ID = G_WORK_ORDERS.TASK_ID AND G_PROJECT_TASK.BUSINESS_UNIT IN (:buList) \n" );
         sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
         sb.append(" LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN (:buList) \n");
+        sb.append( "LEFT JOIN G_MANUFACTURING_PLAN ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
         for ( String join : qOptions.getJoins() ) {
             sb.append( join );
             sb.append( "\n" );
@@ -374,6 +380,9 @@ public class ShopFloorDAO extends BaseDAO {
             if(item[71] != null) {
                 dto.setHoldStepOrderSub(((BigDecimal)item[71]).longValue());
             }
+            dto.setShopFloorHeaderMtsn(item[72] == null ? 0 : ((BigDecimal)item[72]).longValue());
+            dto.setShopFloorHeaderAttachGrp(item[73] == null ? 0 : ((BigDecimal)item[73]).longValue());
+            dto.setShopFloorHeaderEnable(StringHelper.getStringValueFromQueryResult(item[74]));
             response.add( dto );
         }
         return response;
@@ -439,7 +448,9 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.COMM_REF_NUM, \n" );
         sb.append( "G_ITEM_MASTER.PART_CRITICALITY_CODE, \n" );
         sb.append( "G_ITEM_MASTER.MSL_LEVEL, \n" );
-        sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE \n" );
+        sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE, \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_NUMBER, \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_REVISION \n" );
         
         sb.append( "FROM SN_TRANS_CURR \n" );
         sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
@@ -571,6 +582,8 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPartCriticalityCode((String) item[47] );
             dto.setMoistureSensitivityLevel((String) item[48]);
             dto.setUnitOfMeasure((String) item[49]);
+            dto.setPlanNumber(isNull(item[50]) ? 0L : ((BigDecimal) item[50]).longValue());
+            dto.setPlanRevision(isNull(item[51]) ? 0L : ((BigDecimal) item[51]).longValue());
             
             response.add( dto );
         }
@@ -2924,6 +2937,12 @@ public class ShopFloorDAO extends BaseDAO {
         return queryList(SnAssetCustomData.class, conditions);
     }
 
+    public List<SnAssetCustomData> getSnAssetCustomDataListBySnCustomPkList(List<Long> snCustomDataPkList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "snCustomDataPk", snCustomDataPkList));
+        return queryList(SnAssetCustomData.class, conditions);
+    }
+
     public SnAssetCustomData getSnAssetCustomDataBySnCustomDataPkAndGroupNo(long snCustomDataPk, long groupNo) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "snCustomDataPk", snCustomDataPk));
@@ -3226,7 +3245,8 @@ public class ShopFloorDAO extends BaseDAO {
                                                           boolean hasAllocationConditions,
                                                           boolean customElementRequired,
                                                           boolean timeControlledRequired,
-                                                          boolean timeLapseRequired) {
+                                                          boolean timeLapseRequired, 
+                                                          QueryOptionsDTO qOptions) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT DISTINCT G_WORK_ORDERS.G_WORK_ORDERS_PK, \n");
         sql.append("        G_WORK_ORDERS.WORK_ORDER, \n");
@@ -3335,6 +3355,7 @@ public class ShopFloorDAO extends BaseDAO {
         if(hasAllocationConditions && visitedMaterials != null && !visitedMaterials.isEmpty()) {
             query.setParameterList("visitedMaterials", visitedMaterials);
         }
+        qOptions.setQueryParameter(query, sql.toString());
 
         List<Object[]> queryResponse = query.list();
 
@@ -3391,5 +3412,27 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         return results;
+    }
+
+    public GItemMasterExt getItemMasterExtAssociatedWithInventory(String inventoryItemNumber, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT gime.*\n");
+        sql.append(" FROM G_ITEM_MASTER_EXT gime\n");
+        sql.append(" JOIN G_ITEM_MASTER gim ON gim.G_ITEM_MASTER_PK  = gime.G_ITEM_MASTER_PK\n");
+        sql.append(" JOIN TCM_INVENTORY ti ON gim.PART_NUMBER  = ti.PART_NUMBER\n");
+        sql.append(" AND gim.BUSINESS_UNIT  = ti.BUSINESS_UNIT\n");
+        sql.append(" WHERE ti.INVENTORY_ITEM_NUMBER = :invItemNumber\n");
+        sql.append(" AND ti.BUSINESS_UNIT in (:businessUnitList)\n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString(), GItemMasterExt.class);
+
+        query.setParameter("invItemNumber", inventoryItemNumber);
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        List<GItemMasterExt> itemMasterExtList = query.list();
+
+        return !itemMasterExtList.isEmpty() ? itemMasterExtList.get(0) : null;
+
     }
 }

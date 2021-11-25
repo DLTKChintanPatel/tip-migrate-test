@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncCreatePredispSubreport4" pageWidth="555" pageHeight="742" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncCreatePredispSubreport4" pageWidth="555" pageHeight="742" whenNoDataType="NoPages" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -24,7 +25,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncnumber} != null ? "NC Number": null]]></textFieldExpression>
 			</textField>
@@ -34,7 +35,7 @@
 					<bottomPen lineWidth="1.0" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Status"]]></textFieldExpression>
 			</textField>
@@ -44,7 +45,7 @@
 					<bottomPen lineWidth="1.0" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date Created"]]></textFieldExpression>
 			</textField>
@@ -54,44 +55,44 @@
 					<bottomPen lineWidth="1.0" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font isBold="true"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Summary"]]></textFieldExpression>
 			</textField>
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="42" splitType="Immediate">
+		<band height="47" splitType="Immediate">
 			<textField>
-				<reportElement positionType="Float" x="20" y="0" width="100" height="15" uuid="bb50d69a-e780-40b6-9d0a-ae6aa719101a"/>
+				<reportElement positionType="Float" x="20" y="0" width="100" height="20" uuid="bb50d69a-e780-40b6-9d0a-ae6aa719101a"/>
 				<textElement textAlignment="Center">
-					<font size="10"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncnumber}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="120" y="0" width="100" height="15" uuid="b7030af3-5e91-42e1-bbdb-ae8d59aefc8a"/>
+				<reportElement positionType="Float" x="120" y="0" width="100" height="20" uuid="b7030af3-5e91-42e1-bbdb-ae8d59aefc8a"/>
 				<textElement textAlignment="Center">
-					<font size="10"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncStatus}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="220" y="0" width="100" height="15" uuid="5b91a103-c90f-4056-9240-eb19124550e9"/>
+				<reportElement positionType="Float" x="220" y="0" width="100" height="20" uuid="5b91a103-c90f-4056-9240-eb19124550e9"/>
 				<textElement textAlignment="Center">
-					<font size="10"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncDateCreat}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="320" y="0" width="230" height="15" uuid="8835ec2c-a21d-4a3f-a5b3-847d6cf8ba9c"/>
+				<reportElement positionType="Float" x="320" y="0" width="230" height="20" uuid="8835ec2c-a21d-4a3f-a5b3-847d6cf8ba9c"/>
 				<textElement textAlignment="Center">
-					<font size="10"/>
+					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncSummary}]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="30" y="14" width="500" height="26" uuid="9a417bf8-1c42-43f0-a6ca-e073787b2ee2"/>
+				<reportElement positionType="Float" x="30" y="20" width="500" height="26" uuid="9a417bf8-1c42-43f0-a6ca-e073787b2ee2"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncLine})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncParetoNcLineSubreport.jasper"]]></subreportExpression>
 			</subreport>

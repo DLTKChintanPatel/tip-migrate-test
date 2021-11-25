@@ -293,6 +293,13 @@
 
     <database-object>
         <create>
+            CREATE  INDEX "STG_SN_CONFIG001" ON "STG_SN_CONFIG" ("BUSINESS_UNIT", "TRANS_TYPE", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
             CREATE SEQUENCE "STG_SN_CONFIG_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
         </create>
         <drop></drop>

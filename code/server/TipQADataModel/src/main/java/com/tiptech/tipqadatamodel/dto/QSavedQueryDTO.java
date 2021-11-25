@@ -1,4 +1,4 @@
-// LINT_TAG EEEBA203F06DFE01E7966E0AAC30194C703F938475C9FE36313680109ED8FCBE
+// LINT_TAG F0B297BF88FE685AD328A22D1668281F9B4EE76FB1C95EA5FBCEA9BF1A1A77C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,8 @@ public class QSavedQueryDTO {
     private String conditions;
     private String businessUnit;
     private List<QSavedQuerySecGrpRel> securityGroups;
+    private String supervisedLoginId;
+    private List<QSavedQueryAcIdRelDTO> loginIds;
 
     public QSavedQueryDTO () {
     }
@@ -107,5 +109,21 @@ public class QSavedQueryDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public List<QSavedQueryAcIdRelDTO> getLoginIds() {
+        return loginIds;
+    }
+
+    public void setLoginIds(List<QSavedQueryAcIdRelDTO> loginIds) {
+        this.loginIds = loginIds;
+    }
+
+    public String getSupervisedLoginId() {
+        return supervisedLoginId;
+    }
+
+    public void setSupervisedLoginId(String supervisedLoginId) {
+        this.supervisedLoginId = supervisedLoginId;
     }
 }

@@ -135,6 +135,20 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "GT_CAL_RESULT002" ON "GT_CAL_RESULT" ("GTSN", "CRIT_CODE", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GT_CAL_RESULT003" ON "GT_CAL_RESULT" ("GTSN", "CRIT_SN", "CRIT_CODE", "CRIT_TYPE", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

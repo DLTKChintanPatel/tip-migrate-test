@@ -184,6 +184,8 @@ public class GtMasterResponseDTO extends BaseDTO {
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date pmDueDate;
+    private String setAllocMatCureOnOpComp;
+    private String initMachHandlExpInSfe;
 
     private List<CustomDataDTO> additionalFields;
 
@@ -1833,6 +1835,22 @@ public class GtMasterResponseDTO extends BaseDTO {
 
     public void setPmDueDate(Date pmDueDate) {
         this.pmDueDate = pmDueDate;
+    }
+
+    public String getSetAllocMatCureOnOpComp() {
+        return setAllocMatCureOnOpComp;
+    }
+
+    public void setSetAllocMatCureOnOpComp(String setAllocMatCureOnOpComp) {
+        this.setAllocMatCureOnOpComp = setAllocMatCureOnOpComp;
+    }
+
+    public String getInitMachHandlExpInSfe() {
+        return initMachHandlExpInSfe;
+    }
+
+    public void setInitMachHandlExpInSfe(String initMachHandlExpInSfe) {
+        this.initMachHandlExpInSfe = initMachHandlExpInSfe;
     }
 
 }

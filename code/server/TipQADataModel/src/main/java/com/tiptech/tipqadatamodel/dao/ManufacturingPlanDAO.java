@@ -1,4 +1,4 @@
-// LINT_TAG 91C04A79BAE57D25A48D19BB1443EFC81AC4E43ED25149F1CB55440B810686E
+// LINT_TAG B2527EC41F449CD406A6C4EB0CA4E662C0E3D184DEF78D5D32E47B85DD442FA3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -397,7 +397,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("gmp.DATE_MODIFIED,\n");
         sql.append("gmp.ALTERNATE,\n");
         sql.append("gmp.MRP_ROUTE_REV,\n");
-        sql.append("gmp.CM_RECORD_PK\n");
+        sql.append("gmp.CM_RECORD_PK,\n");
+        sql.append("gmp.SHOP_FLOOR_HEADER_MTSN,\n");
+        sql.append("gmp.SHOP_FLOOR_HEADER_ATTACH_GRP,\n");
+        sql.append("gmp.SHOP_FLOOR_HEADER_ENABLE\n");
     }
     
      private void addManufacturingPlanDTOSelectString(StringBuilder sql) {
@@ -435,7 +438,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
          sql.append("       CM_RECORD.CMNUMBER, \n");
          sql.append("       CM_RECORD.CM_DATE_CREAT, \n");
          sql.append("       CM_RECORD.CM_STATUS, \n");
-         sql.append("       CM_RECORD.PROCESS_DATE_CLS \n");
+         sql.append("       CM_RECORD.PROCESS_DATE_CLS, \n");
+         sql.append("       G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_MTSN, \n");
+         sql.append("       G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP, \n");
+         sql.append("       G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE \n");
     }
      
     private void addManufacturingPlanQuerySelectString(StringBuilder sql) {
@@ -475,7 +481,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        CM_RECORD.CMNUMBER, \n");
         sql.append("        CM_RECORD.CM_DATE_CREAT, \n");
         sql.append("        CM_RECORD.CM_STATUS, \n");
-        sql.append("        CM_RECORD.PROCESS_DATE_CLS \n");
+        sql.append("        CM_RECORD.PROCESS_DATE_CLS, \n");
+        sql.append("        G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_MTSN, \n");
+        sql.append("        G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP, \n");
+        sql.append("        G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE \n");
     }
     
     private void addManufacturingPlanDTOAllRevJoinString(StringBuilder sql) {
@@ -1785,7 +1794,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append(" CM_RECORD.CMNUMBER,");
         sql.append(" CM_RECORD.CM_DATE_CREAT,");
         sql.append(" CM_RECORD.CM_STATUS,");
-        sql.append(" CM_RECORD.PROCESS_DATE_CLS");
+        sql.append(" CM_RECORD.PROCESS_DATE_CLS,");
+        sql.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_MTSN,");
+        sql.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP,");
+        sql.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE");
     }
     
    public List<SnSpecInstructions> getSpecificInstructionsByOperationCodeAndPlanNumber(String operationCode, Long planNumber, Long PlanRevision, List<String> businessUnits) {

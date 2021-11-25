@@ -191,6 +191,8 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String catalogText;
     private String toolLimitationComments;
     private String storageType;
+    private String setAllocMatCureOnOpComp;
+    private String initMachHandlExpInSfe;
 
 
     //is call from Interface - Agent variable
@@ -1984,6 +1986,22 @@ public class GtMasterRequestDTO extends BaseDTO {
 
     public void setSourceToolNum(String sourceToolNum) {
         this.sourceToolNum = sourceToolNum;
+    }
+
+    public String getSetAllocMatCureOnOpComp() {
+        return setAllocMatCureOnOpComp;
+    }
+
+    public void setSetAllocMatCureOnOpComp(String setAllocMatCureOnOpComp) {
+        this.setAllocMatCureOnOpComp = setAllocMatCureOnOpComp;
+    }
+
+    public String getInitMachHandlExpInSfe() {
+        return initMachHandlExpInSfe;
+    }
+
+    public void setInitMachHandlExpInSfe(String initMachHandlExpInSfe) {
+        this.initMachHandlExpInSfe = initMachHandlExpInSfe;
     }
 
 }

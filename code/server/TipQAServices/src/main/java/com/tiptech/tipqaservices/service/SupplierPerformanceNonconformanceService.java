@@ -1,4 +1,4 @@
-// LINT_TAG E9A9008A48987482A1139F91CE7B78DFFCF5B559FA066FD20005CBAB748496D0
+// LINT_TAG 913440DCD1E7B332AAD3A0F0E4FC5AE0404A2BBEC8C036AA687765815E20EA7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,12 +67,12 @@ public class SupplierPerformanceNonconformanceService {
     
     public List<SupplierNCLineRecords> getSupplierNonconformanceRecords(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth) {
+            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers) {
         
         List<SupplierNCLineRecords> resultList = new ArrayList<>();
         
         List<SupplierNCRecord> ncRecordList = nonconformanceRatingDAO.getSupplierNonconformanceRecords(
-             spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+             spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, includeChildSuppliers);
         
         if (!isNull(ncRecordList) && !ncRecordList.isEmpty()) {
 
@@ -116,10 +116,10 @@ public class SupplierPerformanceNonconformanceService {
     public List<SupplierNCLineRecords> executeNcRating(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth) throws Exception {
+            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers) throws Exception {
         
         List<SupplierNCLineRecords> nonconformance = calculateNCSupplierRating(spSupplierSearch, srSetup,  
-                spSupplierRatingResult, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+                spSupplierRatingResult, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, includeChildSuppliers);
     
         return nonconformance;
     }
@@ -127,12 +127,12 @@ public class SupplierPerformanceNonconformanceService {
     public List<SupplierNCLineRecords> calculateNCSupplierRating(SpSupplierSearch spSupplierSearch,
             SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth) throws Exception {
+            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers) throws Exception {
         
         SpNcRate ncRate = spSupplierRatingResult.getNcRate();
         
         List<SupplierNCLineRecords> resultList = getSupplierNonconformanceRecords(spSupplierSearch, 
-                srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+                srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, includeChildSuppliers);
         
         if (!isNull(resultList) && !resultList.isEmpty()) {
             ncRate.setActivity(SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.ACTIVITY_NC);

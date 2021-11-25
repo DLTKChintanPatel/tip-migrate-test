@@ -130,6 +130,20 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_CUSTOMER_SITES002" ON "G_CUSTOMER_SITES" ("BUSINESS_UNIT", "R_STATUS", "CUSTOMER_NUMBER")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_CUSTOMER_SITES003" ON "G_CUSTOMER_SITES" ("BUSINESS_UNIT", "USE_FOR_COMPLAINT_REPORT", "CUSTOMER_NUMBER")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

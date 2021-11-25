@@ -1,4 +1,4 @@
-// LINT_TAG B2BB0B302FE391D1CC65322E6379F7E846605C938B7F72B2D03BABCA6F99F741
+// LINT_TAG FEF24FBCF730D2C170429A8D5A99AFC008C0564FCEBC88345BFEE737E684D5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -8,7 +8,9 @@ import com.tiptech.tipqadatamodel.dao.SnEventDAO;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailHistory;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnAllLogEventInfoDTO;
+import com.tiptech.tipqadatamodel.util.Counter;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.commons.lang3.tuple.ImmutablePair;
@@ -48,7 +50,7 @@ public class FleetManagementConditionalProcessingService extends ConditionalForm
     private DateUtils dateUtils;
 
     @Override
-    public String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode) {
+    public String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode, QueryOptionsDTO qOptions, Counter counter) {
         String columnValueString = columnValueNode.asText();
         String operationValueString = operationValueNode.asText();
         JsonNode criteriaValueString = criteriaValueNode.get(0);
@@ -56,40 +58,40 @@ public class FleetManagementConditionalProcessingService extends ConditionalForm
         String result = "";
         switch (columnValueString) {
             case "controlType":
-                result = processMatchControlType(operationValueString, criteriaValueString);
+                result = processMatchControlType(operationValueString, criteriaValueString, qOptions, counter);
                 break;
             case "eventType":
-                result = processMatchEventType(operationValueString, criteriaValueString);
+                result = processMatchEventType(operationValueString, criteriaValueString, qOptions, counter);
                 break;
             case "intervalHours":
-                result = processMatchInterval("HOURS", operationValueString, criteriaValueString.asLong());
+                result = processMatchInterval("HOURS", operationValueString, criteriaValueString.asLong(), qOptions, counter);
                 break;
             case "intervalHoursWarn":
-                result = processMatchIntervalWarn("HOURS", operationValueString, criteriaValueString.asLong());
+                result = processMatchIntervalWarn("HOURS", operationValueString, criteriaValueString.asLong(), qOptions, counter);
                 break;
             case "intervalHoursLifeLimit":
-                result = processMatchLifeLimit("HOURS", operationValueString, criteriaValueString.asLong());
+                result = processMatchLifeLimit("HOURS", operationValueString, criteriaValueString.asLong(), qOptions, counter);
                 break;
             case "intervalHoursLifeLimitWarn":
-                result = processMatchLifeLimitWarn("HOURS", operationValueString, criteriaValueString.asLong());
+                result = processMatchLifeLimitWarn("HOURS", operationValueString, criteriaValueString.asLong(), qOptions, counter);
                 break;
             case "intervalUse":
-                result = processMatchInterval("USE", operationValueString, criteriaValueString.asLong());
+                result = processMatchInterval("USE", operationValueString, criteriaValueString.asLong(), qOptions, counter);
                 break;
             case "intervalUseWarn":
-                result = processMatchIntervalWarn("USE", operationValueString, criteriaValueString.asLong());
+                result = processMatchIntervalWarn("USE", operationValueString, criteriaValueString.asLong(), qOptions, counter);
                 break;
             case "intervalUseLifeLimit":
-                result = processMatchLifeLimit("USE", operationValueString, criteriaValueString.asLong());
+                result = processMatchLifeLimit("USE", operationValueString, criteriaValueString.asLong(), qOptions, counter);
                 break;
             case "intervalUseLifeLimitWarn":
-                result = processMatchLifeLimitWarn("USE", operationValueString, criteriaValueString.asLong());
+                result = processMatchLifeLimitWarn("USE", operationValueString, criteriaValueString.asLong(), qOptions, counter);
                 break;
             case "segmentType":
-                result = processMatchFmSegmentType(operationValueString, criteriaValueString);
+                result = processMatchFmSegmentType(operationValueString, criteriaValueString, qOptions, counter);
                 break;
             case "segmentName":
-                result = processMatchText("G_UI_ELEMENTS.LABEL", operationValueString, criteriaValueString.asText());
+                result = processMatchText("G_UI_ELEMENTS.LABEL", operationValueString, criteriaValueNode, qOptions, counter);
             default:
                 break;
         }
@@ -103,7 +105,9 @@ public class FleetManagementConditionalProcessingService extends ConditionalForm
 
         for (ConditionalFormat conditionalFormat : conditionalFormatList) {
             List<String> businessUnitList = getBusinessUnitList(conditionalFormat.getOwnerId());
-            String sqlCondition = processQuery(conditionalFormat.getConditions());
+            
+            QueryOptionsDTO qOptions = new QueryOptionsDTO();
+            String sqlCondition = processQuery(conditionalFormat.getConditions(), qOptions);
             if (sqlCondition != null && !sqlCondition.trim().isEmpty()) {
                 List<Long> logEventSummaryHistory = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), "SN_LOG_EVENT_SUMMARY")
                         .stream().map(ConditionalFormatEmailHistory::getRefTableNamePk).distinct().collect(Collectors.toList());
@@ -114,7 +118,7 @@ public class FleetManagementConditionalProcessingService extends ConditionalForm
                 List<Long> segmentHistory = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), "SN_CUSTOM_DATA")
                         .stream().map(ConditionalFormatEmailHistory::getRefTableNamePk).distinct().collect(Collectors.toList());
                 allLogEventInfo = snEventDAO.getAllLogEventInfo(sqlCondition, businessUnitList, logEventSummaryHistory, intControlHistory,
-                        relSegmentHistory, segmentHistory);
+                        relSegmentHistory, segmentHistory, qOptions);
                 processEmailNotification(allLogEventInfo, conditionalFormat, logEventSummaryHistory, intControlHistory, relSegmentHistory, segmentHistory);
             }
         }

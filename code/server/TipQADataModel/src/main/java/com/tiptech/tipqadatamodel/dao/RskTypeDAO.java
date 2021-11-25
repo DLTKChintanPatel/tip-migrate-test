@@ -1,4 +1,4 @@
-// LINT_TAG 3461FA3A76566B7BF640DC3A138C82AF66997B52A5773BF397874B1F5E9B3132
+// LINT_TAG 908FF31796BFD8EEFB2DE1FC12C4C3033A4066CD00BB628B3AC8FA667ABB07B2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
@@ -561,5 +561,16 @@ public class RskTypeDAO extends BaseDAO {
         } finally {
             session.close();
         }
+    }
+
+    public RskTypeHist getRskTypeHistByRevision(String type, long revision, List<String> businessUnitList) {
+        return getRskTypeHistByRevision(sessionFactory.getCurrentSession(), type, revision, businessUnitList);
+    }
+    public RskTypeHist getRskTypeHistByRevision(Session session, String type, long revision, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
+        conditions.add(new QueryCondition(ConditionType.EQ, "typeRev", revision));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(session, RskTypeHist.class, conditions);
     }
 }

@@ -54,6 +54,14 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "TM_WORK_SHIFT002" ON "TM_WORK_SHIFT" ("WORK_SHIFT", "BUSINESS_UNIT" ,"WORK_SHIFT_DESC", "R_STATUS");
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
 
   <database-object>

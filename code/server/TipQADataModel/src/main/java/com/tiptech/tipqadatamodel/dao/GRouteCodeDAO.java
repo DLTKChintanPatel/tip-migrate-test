@@ -1,4 +1,4 @@
-// LINT_TAG 62454ADE1A8403F5BFF3C9AB1A95D8D0749AD5D4D0AE98892F84D465A66123D1
+// LINT_TAG 6A0AE94C37DEC53AD2F20372FAC3024502C42798E9E160C4A6CA6C6820B9D98
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1113,40 +1113,6 @@ public class GRouteCodeDAO extends BaseDAO{
         query.setFirstResult(0);
         query.setMaxResults(1);
         return (GRouteCode) query.uniqueResult();
-    }
-
-    //No usage found
-    public List<SnSpecInstructions> getSnSpecInstructionsForOperationCode(String operationCode, String partNumber, String partRevision, List<String> businessUnitList) {
-        return getSnSpecInstructionsForOperationCode(operationCode, partNumber, partRevision, businessUnitList, null, null);
-    }
-    
-    public List<SnSpecInstructions> getSnSpecInstructionsForOperationCode(String operationCode, String partNumber, String partRevision, List<String> businessUnitList, String mrpRouteRev, String alternate) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
-        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", "N/A"));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        if(StringHelper.isNullorEmpty(partNumber)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", "N/A"));
-        } else {
-            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
-        }
-        if(StringHelper.isNullorEmpty(partRevision)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", "N/A"));
-        } else {
-            conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
-        }
-        if(StringHelper.isNullorEmpty(mrpRouteRev)) {
-            conditions.add(new QueryCondition(ConditionType.NULL, "mrpRouteRev", null));
-        } else {
-            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
-        }
-        if(StringHelper.isNullorEmpty(alternate)) {
-            conditions.add(new QueryCondition(ConditionType.NULL, "alternate", null));
-        } else {
-            conditions.add(new QueryCondition(ConditionType.EQ, "alternate", alternate));
-        }
-        return queryList(SnSpecInstructions.class, conditions);
     }
     
     public List<SnSpecInstructions> getSnSpecInstForOperationAndPlan(String operationCode, String partNumber, String partRevision, long planNumber, long planRevision, List<String> businessUnitList) {

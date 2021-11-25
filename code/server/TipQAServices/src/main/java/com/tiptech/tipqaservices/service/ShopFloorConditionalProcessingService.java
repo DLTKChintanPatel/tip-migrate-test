@@ -1,4 +1,4 @@
-// LINT_TAG 373995B32CC1E9BB7BF182BAC491208D3F19DED463CB48E47D5C6E0F660990B6
+// LINT_TAG AEE3FFB8B6CD6EAFD7B481290DE5E7714DF9688279BDD9ABEE605813318FBA2A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -9,7 +9,9 @@ import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailHistory;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
 import com.tiptech.tipqadatamodel.dto.OperationCustomElement;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.util.Counter;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -107,7 +109,7 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
     }
     
     @Override
-    public String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode) {
+    public String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode, QueryOptionsDTO qOptions, Counter counter) {
         String columnValueString = columnValueNode.asText();
         String operationValueString = operationValueNode.asText();
         JsonNode criteriaValueItem = null;
@@ -115,37 +117,45 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
         String result = "";
         switch (columnValueString) {
             case "workCenter":
-                result = processMatchWorkCntr("G_WORK_ORDER_OPERATION_STEPS.WORK_CENTER", operationValueString, criteriaValueNode);
+                result = processMatchWorkCntr("G_WORK_ORDER_OPERATION_STEPS.WORK_CENTER", operationValueString, criteriaValueNode, qOptions, counter);
                 break;
             case "operationCode":
-                result = processMatchOpCode("G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE", operationValueString, criteriaValueNode);
+                result = processMatchOpCode("G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE", operationValueString, criteriaValueNode, qOptions, counter);
                 break;
             case "stepOrder":
                 criteriaValueItem = criteriaValueNode.get(0);
-                result = processMatchNumeric("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER", operationValueString, criteriaValueItem.asInt());
+                result = processMatchNumeric("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER", operationValueString, criteriaValueItem.asInt(), qOptions, counter);
                 break;
             case "operationStatus":
-                result = processMatchOpStatus("G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS", operationValueString, criteriaValueNode);
+                result = processMatchOpStatus("G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS", operationValueString, criteriaValueNode, qOptions, counter);
                 break;
             case "partNumber":
                 criteriaValueItem = criteriaValueNode.get(0);
-                result = processMatchText("G_WORK_ORDERS.PART_NUMBER", operationValueString, criteriaValueItem.asText());
+                result = processMatchText("G_WORK_ORDERS.PART_NUMBER", operationValueString,criteriaValueNode, qOptions, counter);
                 break;
             case "shelfLifeExpirationDate":
                 criteriaValueItem = criteriaValueNode.get(0);
-                result = processMatchTcmDate("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE", operationValueString, criteriaValueItem.asInt());
+                result = processMatchTcmDate("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE", operationValueString, criteriaValueItem.asInt(), qOptions, counter);
                 break;
             case "roomTemperatureExpirationDate":
                 criteriaValueItem = criteriaValueNode.get(0);
-                result = processMatchTcmDate("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION", operationValueString, criteriaValueItem.asInt());
+                result = processMatchTcmDate("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION", operationValueString, criteriaValueItem.asInt(), qOptions, counter);
                 break;
             case "coolerExpirationDate":
                 criteriaValueItem = criteriaValueNode.get(0);
-                result = processMatchTcmDate("IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE", operationValueString, criteriaValueItem.asInt());
+                result = processMatchTcmDate("IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE", operationValueString, criteriaValueItem.asInt(), qOptions, counter);
                 break;
             case "remainingCoolerMinutes":
                 criteriaValueItem = criteriaValueNode.get(0);
-                result = processMatchNumeric("IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES", operationValueString, criteriaValueItem.asInt());
+                result = processMatchNumeric("IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES", operationValueString, criteriaValueItem.asInt(), qOptions, counter);
+                break;
+            case "matHandlingExpLifeDate":
+                criteriaValueItem = criteriaValueNode.get(0);
+                result = processMatchTcmDate("IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE", operationValueString, criteriaValueItem.asInt(), qOptions, counter);
+                break;
+            case "shelfLifeWipExpirationDate":
+                criteriaValueItem = criteriaValueNode.get(0);
+                result = processMatchTcmDate("TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE", operationValueString, criteriaValueItem.asInt(), qOptions, counter);
                 break;
             default:
                 break;
@@ -214,7 +224,9 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
 
         for (ConditionalFormat conditionalFormat : conditionalFormatList) {
             List<String> businessUnitList = getBusinessUnitList(conditionalFormat.getOwnerId());
-            String sqlCondition = processQuery(conditionalFormat.getConditions());
+            
+            QueryOptionsDTO qOptions = new QueryOptionsDTO();
+            String sqlCondition = processQuery(conditionalFormat.getConditions(), qOptions);
 
             List<Long> visitedWorkOrdersPk = null;
             List<Long> visitedWorkOrderStepsPk = null;
@@ -255,7 +267,7 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
             workOrderList = shopFloorDAO.getAllActiveSFEWorkOrder(sqlCondition, businessUnitList, 
                     visitedWorkOrdersPk, visitedWorkOrderStepsPk, visitedMaterialAllocationsPk, 
                     hasOperation, hasAllocation,
-                    customElementRequired, timeControlledRequired, timeLapseRequired);
+                    customElementRequired, timeControlledRequired, timeLapseRequired, qOptions);
             
             Set<Long> uniqueStepKeys = new HashSet<>();
             List<SFEWorkOrderDTO> allSteps = new ArrayList<>();

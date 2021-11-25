@@ -1,17 +1,17 @@
-// LINT_TAG 840C03FB9B74B7B2FD810BB136B24718989508777E1CDCA2167E208105429463
+// LINT_TAG 4B81FB88241C2AE4118AC4FAF8741FDF76AD4A5223A40EC3FC9B058F203B20E4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
-
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.util.ArrayList;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
 import javax.persistence.criteria.CriteriaBuilder;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.ArrayList;
 import java.util.List;
 
 @Repository(value = "TCMAllocationStatusDAO")
@@ -45,6 +45,13 @@ public class TCMAllocationStatusDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "allocStatus", allocStatus));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(TCMAllocationStatus.class, conditions);
+    }
+
+    public List<TCMAllocationStatus> getTCMAllocationStatusList(String allocStatus, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "allocStatus", allocStatus));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(TCMAllocationStatus.class, conditions);
     }
 
     public TCMAllocationStatus getByPk(long id) {

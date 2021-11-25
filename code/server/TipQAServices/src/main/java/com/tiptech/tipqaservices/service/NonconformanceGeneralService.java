@@ -1,4 +1,4 @@
-// LINT_TAG F2A9690A6EE7849DE79704E8DB0CACE231E53FA4C56AAC22457A56B3BF5E865E
+// LINT_TAG FE9F5B2A382161CBF02A5ABD4CD62823DF98FA39055A43B04EA03C5E42CEC10D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -69,7 +69,6 @@ import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractListResponseDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationDataResponseDTO;
@@ -120,15 +119,21 @@ import com.tiptech.tipqaservices.dto.ProjectProgramRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDayOfWeekRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveEscalationDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.context.annotation.Scope;
 
 /**
  *
@@ -164,10 +169,17 @@ public class NonconformanceGeneralService extends BaseDAO {
     @Autowired
     private NonconformanceService nonconformanceService;
 
+    @Autowired
+    private SessionFactory sessionFactory;
+
     public ContractListResponseDTO getContractList(ContractListRequestDTO request) {
         ContractListResponseDTO response = new ContractListResponseDTO();
-
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<NcGeneralContractDataDTO> contractList = nonconformanceGeneralDAO.getContractList(request.getContract(), businessUnits);
         response.setContractList(contractList);
 
@@ -177,8 +189,12 @@ public class NonconformanceGeneralService extends BaseDAO {
     public ContractLocationDataResponseDTO getContractLocationData(ContractListRequestDTO request) {
         ContractLocationDataResponseDTO response = new ContractLocationDataResponseDTO();
         List<ContractLocationRelDTO> res = new ArrayList();
-
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<GContractLocationRel> contractLocationData = nonconformanceGeneralDAO.getContractLocationData(request.getContract(), businessUnits);
 
         for (int i = 0; i < contractLocationData.size(); i++) {
@@ -195,21 +211,48 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public ContractLocationDataResponseDTO saveUpdateContractLocationData(ContractLocationRelSaveRequestDTO request) {
         ContractLocationDataResponseDTO response = new ContractLocationDataResponseDTO();
-
-        for (int i = 0; i < request.getgContractLocationRel().size(); i++) {
-            GLocationCodes locationCodeData = nonconformanceGeneralDAO.getLocationCodeData(request.getgContractLocationRel().get(i).getLocateCode(), request.getgContractLocationRel().get(i).getBusinessUnit());
-            if (!isNull(locationCodeData)) {
-                if (request.getOldRecordKey() != 0) {
-                    nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+        
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            for(GContractLocationRel locRel : request.getgContractLocationRel()) {
+                GLocationCodes locationCodeData = nonconformanceGeneralDAO.getLocationCodeData(session, locRel.getLocateCode(),locRel.getBusinessUnit());
+                if (!isNull(locationCodeData)) {
+                    // need to check for existing relation
+                    List<GContractLocationRel> duplicateCheck =  nonconformanceGeneralDAO.validateContractLocationData(session, locRel.getContract(), locRel.getLocateCode(), locRel.getGContractLocationRelPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, locRel.getBusinessUnit()));
+                    if(duplicateCheck != null && duplicateCheck.size() > 0){
+                        response.setMessage("DUPLICATE_CONTRACT_TO_LOCATION_REL_EXIST");
+                        break;
+                    }
+                    nonconformanceGeneralDAO.saveOrUpdate(session, locRel);
+                } else {
+                    response.setMessage("ENTER_VALID_LOCATION_CODE");
+                    break;
                 }
-                nonconformanceGeneralDAO.saveUpdateContractLocationData(request.getgContractLocationRel().get(i));
-                ContractListRequestDTO contractListRequestDTO = new ContractListRequestDTO();
-                contractListRequestDTO.setContract(request.getContract());
-                response = getContractLocationData(contractListRequestDTO);
+            }
+            if(isNullorEmpty(response.getMessage())) {
+                tx.commit();
             } else {
-                response.setMessage("ENTER_VALID_LOCATION_CODE");
+                tx.rollback();
+            }
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
             }
         }
+        ContractListRequestDTO contractListRequestDTO = new ContractListRequestDTO();
+        contractListRequestDTO.setContract(request.getContract());
+        contractListRequestDTO.setBusinessUnit(request.getBusinessUnit());
+        contractListRequestDTO.setQueryLbu(request.getQueryLbu());
+        response = getContractLocationData(contractListRequestDTO);
         return response;
     }
 
@@ -219,6 +262,8 @@ public class NonconformanceGeneralService extends BaseDAO {
         nonconformanceGeneralDAO.deleteContractLocationData(request.getGContractLocationRelPk());
         ContractListRequestDTO contractListRequestDTO = new ContractListRequestDTO();
         contractListRequestDTO.setContract(request.getContract());
+        contractListRequestDTO.setBusinessUnit(request.getBusinessUnit());
+        contractListRequestDTO.setQueryLbu(request.getQueryLbu());
         response = getContractLocationData(contractListRequestDTO);
 
         return response;
@@ -420,7 +465,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         ZNextId ncTaskPlanTemplateUpperNext = null;
         NcTaskPlanTemplateUpper obj = new NcTaskPlanTemplateUpper();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         
         if(request.getTemplateUlsn() == 0) {
             //If new

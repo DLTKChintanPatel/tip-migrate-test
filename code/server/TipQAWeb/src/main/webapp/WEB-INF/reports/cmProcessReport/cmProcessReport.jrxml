@@ -64,7 +64,9 @@
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{addPageHeader}))]]></printWhenExpression>
 				</reportElement>
 				<box bottomPadding="5"/>
-				<textElement textAlignment="Center" markup="html"/>
+				<textElement textAlignment="Center" markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{headerText}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
@@ -106,14 +108,18 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showIntroMtsn}))]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{introText}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="0" y="0" width="555" height="14" isRemoveLineWhenBlank="true" uuid="6b82ec75-8245-4003-b0db-a45088c97881">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showAttention}))]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{attentionText}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -176,7 +182,9 @@
 				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="554" height="30" isRemoveLineWhenBlank="true" uuid="e1f5a12e-f41b-4f1b-abf6-58f07dad3f28">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCloseMtsn}))]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{closingText}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -185,14 +193,18 @@
 				<reportElement x="0" y="0" width="296" height="17" isRemoveLineWhenBlank="true" uuid="4bde9d72-d90a-4ea6-b41a-0af3462f8f51">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showAuthor}))]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="none"/>
+				<textElement markup="none">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{author}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="0" y="17" width="296" height="17" isRemoveLineWhenBlank="true" uuid="35639135-effe-44b5-8db0-8b9000cec95d">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showAuthTitle}))]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="none"/>
+				<textElement markup="none">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{authTitle}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -200,41 +212,53 @@
 	<columnFooter>
 		<band height="34">
 			<textField>
-				<reportElement x="449" y="1" width="57" height="15" uuid="2f366461-4ef3-470c-a0c7-681585624ed3">
+				<reportElement x="444" y="1" width="57" height="15" uuid="2f366461-4ef3-470c-a0c7-681585624ed3">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Right"/>
+				<textElement textAlignment="Right">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="506" y="1" width="48" height="15" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55">
+				<reportElement x="501" y="1" width="52" height="15" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Left"/>
+				<textElement textAlignment="Left">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="1" y="1" width="130" height="15" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c">
+				<reportElement x="1" y="1" width="156" height="15" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement stretchType="RelativeToBandHeight" x="1" y="16" width="555" height="14" isRemoveLineWhenBlank="true" uuid="76659cad-67e5-4356-b823-9a44fe2a8e4d">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{addPageFooter}))]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{footerText}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="158" y="0" width="103" height="13" uuid="c6d644ab-7083-4677-a888-f971b1fed50d"/>
+				<reportElement x="162" y="0" width="103" height="16" uuid="c6d644ab-7083-4677-a888-f971b1fed50d"/>
 				<textElement textAlignment="Right">
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[CM Number]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="270" y="0" width="100" height="13" uuid="af2525d3-f76e-4914-90a3-dd3cd113fba1"/>
+				<reportElement x="270" y="0" width="100" height="16" uuid="af2525d3-f76e-4914-90a3-dd3cd113fba1"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{cmNumber}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -245,7 +269,9 @@
 				<reportElement x="3" y="0" width="552" height="14" isRemoveLineWhenBlank="true" uuid="06debca4-43c5-48df-a652-b771f4263a09">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{addPageFooter}))]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{bodyLines}]]></textFieldExpression>
 			</textField>
 		</band>

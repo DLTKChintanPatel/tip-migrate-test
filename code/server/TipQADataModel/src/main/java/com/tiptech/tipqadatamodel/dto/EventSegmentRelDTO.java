@@ -1,4 +1,4 @@
-// LINT_TAG F3888744F6ADB8B463C90536698121E416191D76941E582583196E2B32AA771
+// LINT_TAG 7D029758989139C17B07353ED4CA5EFEECAA8BCDEBCD89DCBA701A6E426A4895
 package com.tiptech.tipqadatamodel.dto;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -25,7 +25,7 @@ public class EventSegmentRelDTO extends SnEventSegmentRel {
     private String label;
     private String elementType;
     private String segmentStyle;
-    private String segmentFormData;
+    private String segmentStyleFormData;
     private String segmentStyleHours;
     private String segmentStyleUse;
 
@@ -44,7 +44,7 @@ public class EventSegmentRelDTO extends SnEventSegmentRel {
         setLabel((String) data[i++]);
         setElementType((String) data[i++]);
         setSegmentStyle((String) data[i++]);
-        setSegmentFormData((String) data[i++]);
+        setSegmentStyleFormData((String) data[i++]);
         setSegmentStyleHours((String) data[i++]);
         setSegmentStyleUse((String) data[i++]);
         setRevision(((Number) data[i++]).longValue());
@@ -74,12 +74,12 @@ public class EventSegmentRelDTO extends SnEventSegmentRel {
         this.segmentStyle = segmentStyle;
     }
 
-    public String getSegmentFormData() {
-        return segmentFormData;
+    public String getSegmentStyleFormData() {
+        return segmentStyleFormData;
     }
 
-    public void setSegmentFormData(String segmentFormData) {
-        this.segmentFormData = segmentFormData;
+    public void setSegmentStyleFormData(String segmentStyleFormData) {
+        this.segmentStyleFormData = segmentStyleFormData;
     }
 
     public String getSegmentStyleHours() {

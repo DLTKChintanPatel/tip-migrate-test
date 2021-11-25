@@ -1,4 +1,5 @@
 -- Department View (From General Labor Category) --
+GO
 IF OBJECT_ID ('<TIPQAWEBVIEW>.TIPQA_DEPARTMENT_V', 'View') IS NOT NULL 
 DROP VIEW <TIPQAWEBVIEW>.TIPQA_DEPARTMENT_V;
 GO

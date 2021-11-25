@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="555" pageHeight="752" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="555" pageHeight="752" whenNoDataType="NoPages" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.771561000000001"/>
 	<property name="ireport.x" value="0"/>
@@ -26,7 +27,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Purchase Order Line Notes"]]></textFieldExpression>
 			</textField>
@@ -34,13 +35,15 @@
 				<reportElement x="4" y="3" width="549" height="17" uuid="0bc7f567-523d-4675-b60d-ced4d38cbf03"/>
 			</rectangle>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="179" y="4" width="160" height="16" backcolor="#A1A1A1" uuid="9c0a05bf-0639-4b7f-9ef2-84b887709c73"/>
+				<reportElement positionType="Float" mode="Opaque" x="179" y="4" width="160" height="18" backcolor="#A1A1A1" uuid="9c0a05bf-0639-4b7f-9ef2-84b887709c73">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="12" isBold="true"/>
+					<font size="13" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Purchasing Detail"]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="4" y="41" width="549" height="20" isRemoveLineWhenBlank="true" uuid="ee26ef88-a39e-4fc8-9011-b6ba5457fe9c"/>
 				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1">
 					<pen lineWidth="1.0"/>
@@ -49,7 +52,9 @@
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
 				</box>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{lineNotes}]]></textFieldExpression>
 			</textField>
 			<subreport>
@@ -67,11 +72,11 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement verticalAlignment="Middle">
-					<font size="10" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Purchase Order Header Notes"]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="4" y="118" width="549" height="20" isRemoveLineWhenBlank="true" uuid="dea964da-114d-4ed3-bce1-c8cb6ae6191e"/>
 				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1">
 					<pen lineWidth="1.0"/>
@@ -80,7 +85,9 @@
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
 				</box>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{headerNotes}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -89,11 +96,17 @@
 				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="4" y="4" width="549" height="64" uuid="c2026ca5-dd64-4e67-9e1c-cbe8a934d7dd"/>
 			</rectangle>
 			<staticText>
-				<reportElement x="44" y="7" width="100" height="20" uuid="ffe876e2-2b05-48ca-a94f-ecfe7d48dd39"/>
+				<reportElement x="44" y="6" width="100" height="20" uuid="ffe876e2-2b05-48ca-a94f-ecfe7d48dd39"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<text><![CDATA[Clause ID]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="195" y="7" width="100" height="20" uuid="5eaf86f7-6cc2-482b-9ab0-415d9083e002"/>
+				<reportElement x="195" y="6" width="100" height="20" uuid="5eaf86f7-6cc2-482b-9ab0-415d9083e002"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
 				<text><![CDATA[Description]]></text>
 			</staticText>
 			<line>

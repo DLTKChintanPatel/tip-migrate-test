@@ -172,6 +172,8 @@ public class GtMaster  extends DomainBase {
      private String toolCriticalityCode;
      private Long priority;
      private String storageType = "N/A";
+     private String setAllocMatCureOnOpComp;
+     private String initMachHandlExpInSfe;
 
     //Agent Fields
     @JsonSerialize(using = UTCDateSerializer.class)
@@ -206,7 +208,8 @@ public class GtMaster  extends DomainBase {
         this.recalcCalDue = recalcCalDue;
         this.uidConfirmed = uidConfirmed;
     }
-    public GtMaster(long gtMasterPk, String toolNum, String stockRoom, String gtype, String category, String certificateNum, Date lastActivityDate, String gaugeIdentity, String location, String toolNumDesc, String manufacturer, String manufacturerSn, Long frequency, String frequencyType, String associatedTo, String commRefNum, Date lastCalDate, Date calDueDate, Long totalNumUses, Long calUses, String calIntOrExt, Long gtMasterMtsn, String calStandard, String gtStatusCode, String statusCodeLogin, String cmsNumber, String locationCmnts, String environmentNum, BigDecimal toolNumCost, String lastCalBy, String delinqNoticeSent, Date statusCodeDate, Date delinqNoticeDate, Date purchaseDate, String modelNum, String rangeNum, String accuracy, String subdivided, String wearTolerrance, String partNumber, String partRevision, String fixedAssetNumber, String poNumber, Long lineNumber, Long catalogMtsn, String deptNumber, String calStatus, String useAsTstStation, Date dateModified, String whoModified, Long toolNumRev, String RStatus, Long origFrequency, String useAsFreqAdj, Date freqChangeDate, Date escCalibDate, String escCalibLoginid, Date escTransDate, String escTransLoginid, long attachmentGrp, String businessUnit, String fedSupplyCode, String fedSupplyClass, String owningContract, String contractAuthDoc, Date contractAuthDate, Date contractPostDate, Date invDate, String invRefDoc, Date invRefDocDate, Date invPostDate, String toolClass, String unitOfMeasure, Long toolQuantity, String testStationNum, String isTextRevised, String owningOrganization, String weight, String owningDepartment, String firmwareRevision, String natoStockroomNumber, String loantype, String toolLimitationCode, Long toolLimitationMtsn, long toolLimitationAttachGrp, String lastPmBy, Long calGtsn, Long pmGtsn, String pmStatus, String locationCode, Date dateService, String VNumber, BigDecimal cost, BigDecimal extendedCost, String toolFamily, String industrialSecClass, String custodian, BigDecimal calibrationCost, String invLastAccounted, String technician, String transOutDisplayMessage, Date dueDate, String skillLevel, String recalcCalDue, String siteCode, Date recalcCalStatusDate, String passFail, String nationalStockroomNumber, String otherStockroomNumber, String storedUid, String rawUid, String concatenatedUid, String uidConfirmed, Date dateConfirmed, String whoConfirmed, String toolCriticalityCode, Long priority, String storageType) {
+    public GtMaster(long gtMasterPk, String toolNum, String stockRoom, String gtype, String category, String certificateNum, Date lastActivityDate, String gaugeIdentity, String location, String toolNumDesc, String manufacturer, String manufacturerSn, Long frequency, String frequencyType, String associatedTo, String commRefNum, Date lastCalDate, Date calDueDate, Long totalNumUses, Long calUses, String calIntOrExt, Long gtMasterMtsn, String calStandard, String gtStatusCode, String statusCodeLogin, String cmsNumber, String locationCmnts, String environmentNum, BigDecimal toolNumCost, String lastCalBy, String delinqNoticeSent, Date statusCodeDate, Date delinqNoticeDate, Date purchaseDate, String modelNum, String rangeNum, String accuracy, String subdivided, String wearTolerrance, String partNumber, String partRevision, String fixedAssetNumber, String poNumber, Long lineNumber, Long catalogMtsn, String deptNumber, String calStatus, String useAsTstStation, Date dateModified, String whoModified, Long toolNumRev, String RStatus, Long origFrequency, String useAsFreqAdj, Date freqChangeDate, Date escCalibDate, String escCalibLoginid, Date escTransDate, String escTransLoginid, long attachmentGrp, String businessUnit, String fedSupplyCode, String fedSupplyClass, String owningContract, String contractAuthDoc, Date contractAuthDate, Date contractPostDate, Date invDate, String invRefDoc, Date invRefDocDate, Date invPostDate, String toolClass, String unitOfMeasure, Long toolQuantity, String testStationNum, String isTextRevised, String owningOrganization, String weight, String owningDepartment, String firmwareRevision, String natoStockroomNumber, String loantype, String toolLimitationCode, Long toolLimitationMtsn, long toolLimitationAttachGrp, String lastPmBy, Long calGtsn, Long pmGtsn, String pmStatus, String locationCode, Date dateService, String VNumber, BigDecimal cost, BigDecimal extendedCost, String toolFamily, String industrialSecClass, String custodian, BigDecimal calibrationCost, String invLastAccounted, String technician, String transOutDisplayMessage, Date dueDate, String skillLevel, String recalcCalDue, String siteCode, Date recalcCalStatusDate, String passFail, String nationalStockroomNumber, String otherStockroomNumber, String storedUid, String rawUid, String concatenatedUid, String uidConfirmed, Date dateConfirmed, String whoConfirmed, String toolCriticalityCode, Long priority, String storageType
+        , String setAllocMatCureOnOpComp, String initMachHandlExpInSfe) {
        this.gtMasterPk = gtMasterPk;
        this.toolNum = toolNum;
        this.stockRoom = stockRoom;
@@ -325,6 +328,8 @@ public class GtMaster  extends DomainBase {
        this.toolCriticalityCode = toolCriticalityCode;
        this.priority = priority;
        this.storageType = storageType;
+       this.setAllocMatCureOnOpComp = setAllocMatCureOnOpComp;
+       this.initMachHandlExpInSfe = initMachHandlExpInSfe;
     }
    
     public long getGtMasterPk() {
@@ -1163,6 +1168,22 @@ public class GtMaster  extends DomainBase {
 
     public void setPmList(List<GtPreventMaintenance> pmList) {
         this.pmList = pmList;
+    }
+
+    public String getSetAllocMatCureOnOpComp() {
+        return setAllocMatCureOnOpComp;
+    }
+
+    public void setSetAllocMatCureOnOpComp(String setAllocMatCureOnOpComp) {
+        this.setAllocMatCureOnOpComp = setAllocMatCureOnOpComp;
+    }
+
+    public String getInitMachHandlExpInSfe() {
+        return initMachHandlExpInSfe;
+    }
+
+    public void setInitMachHandlExpInSfe(String initMachHandlExpInSfe) {
+        this.initMachHandlExpInSfe = initMachHandlExpInSfe;
     }
 
     @Override

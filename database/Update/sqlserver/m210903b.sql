@@ -941,29 +941,7 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903b77';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('APQ_RECORD', 'DUE_DATE');
-		if @ex > 0
-		begin
-			UPDATE APQ_RECORD SET DUE_DATE = DATEADD(MI, @timeDifferece, DUE_DATE) WHERE DUE_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903b78';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('APQ_RECORD', 'APQ_EXTENSION');
-		if @ex > 0
-		begin
-			UPDATE APQ_RECORD SET APQ_EXTENSION = DATEADD(MI, @timeDifferece, APQ_EXTENSION) WHERE APQ_EXTENSION IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
+ 
 
     set @currentFileName = 'm210903b79';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
@@ -1037,17 +1015,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903b85';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('APQ_RECORD_HIST', 'DUE_DATE');
-		if @ex > 0
-		begin
-			UPDATE APQ_RECORD_HIST SET DUE_DATE = DATEADD(MI, @timeDifferece, DUE_DATE) WHERE DUE_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
 
     set @currentFileName = 'm210903b86';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
@@ -1057,18 +1024,6 @@ Begin
 		if @ex > 0
 		begin
 			UPDATE APQ_RECORD_HIST SET DATE_MODIFIED = DATEADD(MI, @timeDifferece, DATE_MODIFIED) WHERE DATE_MODIFIED IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903b87';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('APQ_RECORD_HIST', 'APQ_EXTENSION');
-		if @ex > 0
-		begin
-			UPDATE APQ_RECORD_HIST SET APQ_EXTENSION = DATEADD(MI, @timeDifferece, APQ_EXTENSION) WHERE APQ_EXTENSION IS NOT NULL;
 		end;
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
@@ -1193,42 +1148,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903b98';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('APQ_TASK_PLAN', 'DATE_ACTION_DUE');
-		if @ex > 0
-		begin
-			UPDATE APQ_TASK_PLAN SET DATE_ACTION_DUE = DATEADD(MI, @timeDifferece, DATE_ACTION_DUE) WHERE DATE_ACTION_DUE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903b99';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('APQ_TASK_PLAN', 'DATE_EXTENDED');
-		if @ex > 0
-		begin
-			UPDATE APQ_TASK_PLAN SET DATE_EXTENDED = DATEADD(MI, @timeDifferece, DATE_EXTENDED) WHERE DATE_EXTENDED IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903b100';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('APQ_TASK_PLAN', 'SCHEDULED_START_DATE');
-		if @ex > 0
-		begin
-			UPDATE APQ_TASK_PLAN SET SCHEDULED_START_DATE = DATEADD(MI, @timeDifferece, SCHEDULED_START_DATE) WHERE SCHEDULED_START_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
     set @currentFileName = 'm210903b101';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
 	if @res = 0
@@ -1253,42 +1172,7 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903b103';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('APQ_TASK_PLAN_HIST', 'DATE_ACTION_DUE');
-		if @ex > 0
-		begin
-			UPDATE APQ_TASK_PLAN_HIST SET DATE_ACTION_DUE = DATEADD(MI, @timeDifferece, DATE_ACTION_DUE) WHERE DATE_ACTION_DUE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903b104';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('APQ_TASK_PLAN_HIST', 'DATE_EXTENDED');
-		if @ex > 0
-		begin
-			UPDATE APQ_TASK_PLAN_HIST SET DATE_EXTENDED = DATEADD(MI, @timeDifferece, DATE_EXTENDED) WHERE DATE_EXTENDED IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903b105';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('APQ_TASK_PLAN_HIST', 'SCHEDULED_START_DATE');
-		if @ex > 0
-		begin
-			UPDATE APQ_TASK_PLAN_HIST SET SCHEDULED_START_DATE = DATEADD(MI, @timeDifferece, SCHEDULED_START_DATE) WHERE SCHEDULED_START_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
+   
     set @currentFileName = 'm210903b106';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
 	if @res = 0
@@ -2057,29 +1941,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903b170';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('CALINE_CLS', 'DATE_TEAM_RECOGNIZED');
-		if @ex > 0
-		begin
-			UPDATE CALINE_CLS SET DATE_TEAM_RECOGNIZED = DATEADD(MI, @timeDifferece, DATE_TEAM_RECOGNIZED) WHERE DATE_TEAM_RECOGNIZED IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903b171';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('CALINE_CLS_HIST', 'DATE_TEAM_RECOGNIZED');
-		if @ex > 0
-		begin
-			UPDATE CALINE_CLS_HIST SET DATE_TEAM_RECOGNIZED = DATEADD(MI, @timeDifferece, DATE_TEAM_RECOGNIZED) WHERE DATE_TEAM_RECOGNIZED IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
 
     set @currentFileName = 'm210903b172';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
@@ -3893,29 +3754,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903b323';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('DM_DOCUMENT', 'DOC_REVIEW_DATE');
-		if @ex > 0
-		begin
-			UPDATE DM_DOCUMENT SET DOC_REVIEW_DATE = DATEADD(MI, @timeDifferece, DOC_REVIEW_DATE) WHERE DOC_REVIEW_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903b324';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('DM_DOCUMENT', 'NEXT_ESC_DATE');
-		if @ex > 0
-		begin
-			UPDATE DM_DOCUMENT SET NEXT_ESC_DATE = DATEADD(MI, @timeDifferece, NEXT_ESC_DATE) WHERE NEXT_ESC_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
 
     set @currentFileName = 'm210903b325';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
@@ -4037,18 +3875,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903b335';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('DM_DOCUMENT_HIST', 'DOC_REVIEW_DATE');
-		if @ex > 0
-		begin
-			UPDATE DM_DOCUMENT_HIST SET DOC_REVIEW_DATE = DATEADD(MI, @timeDifferece, DOC_REVIEW_DATE) WHERE DOC_REVIEW_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
     set @currentFileName = 'm210903b336';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
 	if @res = 0
@@ -4105,18 +3931,6 @@ Begin
 		if @ex > 0
 		begin
 			UPDATE DM_DOCUMENT_HIST SET DATE_FILE_MODIFIED_PRIMARY = DATEADD(MI, @timeDifferece, DATE_FILE_MODIFIED_PRIMARY) WHERE DATE_FILE_MODIFIED_PRIMARY IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903b341';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('DM_DOCUMENT_HIST', 'NEXT_ESC_DATE');
-		if @ex > 0
-		begin
-			UPDATE DM_DOCUMENT_HIST SET NEXT_ESC_DATE = DATEADD(MI, @timeDifferece, NEXT_ESC_DATE) WHERE NEXT_ESC_DATE IS NOT NULL;
 		end;
     execute update_end_step @p_update_filename = @currentFileName;
 	end;

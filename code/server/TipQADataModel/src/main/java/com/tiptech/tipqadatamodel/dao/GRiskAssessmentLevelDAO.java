@@ -1,4 +1,4 @@
-// LINT_TAG 44B03B8E6528E86DF959D71F2221C843D88EA4BAC0B2EEB72D1323F64994396E
+// LINT_TAG 88814C9BFF68627215D689C91159EAEE766E3CD53D97D646F0A07B57A10D3C3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListRequestDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -21,9 +19,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 @Repository(value = "GRiskAssessmentLevelDAO")
 @Transactional
-public class GRiskAssessmentLevelDAO {
+public class GRiskAssessmentLevelDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -46,6 +49,13 @@ public class GRiskAssessmentLevelDAO {
         cr.add(Restrictions.eq("riskAssessmentLevel", riskAssessmentLevel));
         GRiskAssessmentLevel caRiskAssessmentLevel = (GRiskAssessmentLevel) cr.uniqueResult();
         return caRiskAssessmentLevel;
+    }
+
+    public List<GRiskAssessmentLevel> getRiskAssessmentLevelList(String riskAssessmentLevel, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "riskAssessmentLevel", riskAssessmentLevel));
+        return queryList(GRiskAssessmentLevel.class, conditions);
     }
 
     public List<GRiskAssessmentLevel> getRiskAssessmentLevelsByQuery(RiskAssessmentLevelListRequestDTO req, List<String> businessUnitList) {

@@ -125,6 +125,12 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "GT_MASTER_USAGE003" ON "GT_MASTER_USAGE" ("BUSINESS_UNIT", "TOOL_NUM", "OPERATION", "STEP_ORDER", "STEP_ORDER_SUB")
+    </create>
+    <drop></drop>
+  </database-object>
 
 
   <database-object>

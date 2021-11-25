@@ -1,4 +1,4 @@
-// LINT_TAG F88BF6104CF7A4174AF0030474F60BF3F1DDA5DEC6EF878F4E2CB57EC8A46E1A
+// LINT_TAG 473FA038A5F22B60576D2C29335D5CDC73D6EB890FD16FDA9F14C5E34B8B3DB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,6 +111,10 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private long changeEventNum;
     private Long holdStepOrder;
     private Long holdStepOrderSub;
+    private Long shopFloorHeaderMtsn;
+    private long shopFloorHeaderAttachGrp;
+    private String shopFloorHeaderEnable;
+
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
     }
@@ -747,5 +751,29 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setHoldStepOrderSub(Long holdStepOrderSub) {
         this.holdStepOrderSub = holdStepOrderSub;
+    }
+
+    public Long getShopFloorHeaderMtsn() {
+        return shopFloorHeaderMtsn;
+    }
+
+    public void setShopFloorHeaderMtsn(Long shopFloorHeaderMtsn) {
+        this.shopFloorHeaderMtsn = shopFloorHeaderMtsn;
+    }
+
+    public long getShopFloorHeaderAttachGrp() {
+        return shopFloorHeaderAttachGrp;
+    }
+
+    public void setShopFloorHeaderAttachGrp(long shopFloorHeaderAttachGrp) {
+        this.shopFloorHeaderAttachGrp = shopFloorHeaderAttachGrp;
+    }
+
+    public String getShopFloorHeaderEnable() {
+        return shopFloorHeaderEnable;
+    }
+
+    public void setShopFloorHeaderEnable(String shopFloorHeaderEnable) {
+        this.shopFloorHeaderEnable = shopFloorHeaderEnable;
     }
 }

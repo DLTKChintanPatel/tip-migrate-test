@@ -124,4 +124,18 @@
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_PN_TO_OPERATION2" ON "G_PN_TO_OPERATION" ("BUSINESS_UNIT", "PART_NUMBER", "OPERATION_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_PN_TO_OPERATION3" ON "G_PN_TO_OPERATION" ("BUSINESS_UNIT", "APPLY_TO_DPM")
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>
