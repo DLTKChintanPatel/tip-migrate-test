@@ -40,6 +40,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "CH_TYPE_RPT_TYPE_REL002" ON "CH_TYPE_RPT_TYPE_REL" ("BUSINESS_UNIT", "CH_TYPE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>
