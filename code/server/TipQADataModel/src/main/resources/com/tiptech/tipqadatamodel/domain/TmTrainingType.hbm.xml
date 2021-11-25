@@ -56,6 +56,13 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "TM_TRAINING_TYPE002" ON "TM_TRAINING_TYPE" ("TRAINING_TYPE", "BUSINESS_UNIT", "TRAINING_TYPE_DESC", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
   <database-object>
     <create>

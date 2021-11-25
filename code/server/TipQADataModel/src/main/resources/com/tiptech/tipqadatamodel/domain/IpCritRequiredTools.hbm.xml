@@ -37,6 +37,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "IP_CRIT_REQ_TOOLS001" ON "IP_CRIT_REQ_TOOLS" ("CRIT_CODE", "CRIT_REV", "CRIT_SN", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>

@@ -58,6 +58,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "GT_CAL_STD_USED002" ON "GT_CAL_STD_USED" ("GTSN", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

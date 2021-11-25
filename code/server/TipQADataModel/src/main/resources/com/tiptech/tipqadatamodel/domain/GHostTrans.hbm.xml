@@ -334,6 +334,20 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_HOST_TRANS004" ON "G_HOST_TRANS" ("MODULE_CODE", "TRANSTAT", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_HOST_TRANS005" ON "G_HOST_TRANS" ("HOST_ORDER_NUMBER", "HOST_ORGANIZATION", "BUSINESS_UNIT", "MODULE_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

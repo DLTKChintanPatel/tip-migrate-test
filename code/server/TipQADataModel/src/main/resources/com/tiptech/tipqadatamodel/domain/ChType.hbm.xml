@@ -993,6 +993,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "CH_TYPE002" ON "CH_TYPE" (BUSINESS_UNIT, CH_TYPE, R_STATUS)
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>

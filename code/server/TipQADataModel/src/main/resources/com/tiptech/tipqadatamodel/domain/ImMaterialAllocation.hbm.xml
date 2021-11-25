@@ -81,6 +81,30 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "IM_MATERIAL_ALLOCATION001" ON "IM_MATERIAL_ALLOCATION" ("BUSINESS_UNIT", "WORK_ORDER")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "IM_MATERIAL_ALLOCATION002" ON "IM_MATERIAL_ALLOCATION" ("BUSINESS_UNIT", "INVENTORY_ITEM_NUMBER")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "IM_MATERIAL_ALLOCATION003" ON "IM_MATERIAL_ALLOCATION" ("BUSINESS_UNIT", "ELEMENT_ID")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>

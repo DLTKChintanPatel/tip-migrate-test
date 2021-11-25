@@ -170,6 +170,20 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "G_WORK_ORDERS_PICK_LIST003" ON "G_WORK_ORDERS_PICK_LIST" ("BUSINESS_UNIT", "WORK_ORDER")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "G_WORK_ORDERS_PICK_LIST004" ON "G_WORK_ORDERS_PICK_LIST" ("BUSINESS_UNIT", "COMPONENT")
+        </create>
+        <drop></drop>
+    </database-object>
+
 
 
   <database-object>
