@@ -1,4 +1,4 @@
-// LINT_TAG 284C4294E2DE209D4F7DEDA2DB612C4F7F91128EDE186FC11557D04E0786E403
+// LINT_TAG B12BAC1E285EB86362BF34F8FB0D06E58E7247C10962AC378EACA31CB351F415
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -130,6 +130,10 @@ class DashboardController extends ComponentController {
         // this.getAllChartsForUserType(this.currentUserType);
 
         this.supplierPerformanceChartDataSource = {};
+        this.supplierPerformanceQualityChartDataSource = {};
+        this.supplierPerformanceDeliveryChartDataSource = {};
+        this.showDeliveryChart = true;
+        this.showQualityChart = true;
         this.allSupplierCharts = [];
         if (this.userData.isSupplier) {
             this.loadSupplierPerformanceDashboard();
@@ -273,8 +277,23 @@ class DashboardController extends ComponentController {
         this.dashboardService.getSupplierDashboard(params).then(data => {
             let self = this;
             this.allSupplierCharts = data.ratingSummary;
+            this.showQualityChart = data.showQualityChart == "T" ? true : false;
+            this.showDeliveryChart = data.showDeliveryChart == "T" ? true : false;
+            let months = {
+                "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6, "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12
+            };
             this.allSupplierCharts.forEach(function(item) {
                 self.supplierPerformanceChartDataSource['chart' + item.chartId] = item.qualDelSummary;
+                self.supplierPerformanceQualityChartDataSource['chart' + item.chartId] = item.qualDelSummary.filter(record => {
+                    let label = record.label;
+                    const monthYear = label.split("-");
+                    return (parseInt("20" + monthYear[1]) > data.endYearQualityChart) || (months[monthYear[0]] >= data.endMonthQualityChart && parseInt("20" + monthYear[1]) == data.endYearQualityChart);
+                });
+                self.supplierPerformanceDeliveryChartDataSource['chart' + item.chartId] = item.qualDelSummary.filter(record => {
+                    let label = record.label;
+                    const monthYear = label.split("-");
+                    return (parseInt("20" + monthYear[1]) > data.endYearDeliveryChart) || (months[monthYear[0]] >= data.endMonthDeliveryChart && parseInt("20" + monthYear[1]) == data.endYearDeliveryChart);
+                });
             });
         });
     }
@@ -294,7 +313,8 @@ class DashboardController extends ComponentController {
         let fieldName = (typeOfChart == 'quality') ? 'qualityRating' : 'deliveryRating';
         let barChartOptions = {
             "bindingOptions": {
-                "dataSource": 'vm.supplierPerformanceChartDataSource.chart' + chartId
+                "dataSource": (typeOfChart == 'quality' ? 'vm.supplierPerformanceQualityChartDataSource.chart' + chartId :
+                    'vm.supplierPerformanceDeliveryChartDataSource.chart' + chartId)
             },
             "commonSeriesSettings": {
                 "argumentField": "label",

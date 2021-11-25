@@ -1,4 +1,4 @@
-// LINT_TAG 88402D4E1713C97162A3BF7C00E20AF38D7B72E835E654D0BD25BE796ED77345
+// LINT_TAG C934AEED904AF120858AED4D26AD1F6BB3FC52B26CC9A3A648EF1F24FDC4A4A1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -25,8 +25,9 @@ class ContractToLocationRelationController extends ComponentController {
 
     getContractData(contractData, onClick) {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? contractData.businessUnit : this.userData.businessUnit,
             "contract":     contractData.contract,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getContractLocationData(params)
             .then(data => {

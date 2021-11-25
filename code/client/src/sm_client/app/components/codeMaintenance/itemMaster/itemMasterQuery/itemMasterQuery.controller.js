@@ -328,6 +328,7 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.temperatureControlledItem = undefined;
         this.itemmasterdomain.queryObj.roomLifeMinutes = null;
         this.itemmasterdomain.queryObj.coolerLifeMinutes = null;
+        this.itemmasterdomain.queryObj.matHandlingLifeMinutes = null;
         this.itemmasterdomain.queryObj.requalificationLimit = null;
         this.itemmasterdomain.queryObj.cureType = null;
         this.itemmasterdomain.queryObj.unitOfMeasure = null;
@@ -2063,6 +2064,25 @@ class ItemMasterQueryController extends ItemMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "COOLER_LIFE_MINUTES"
+            },
+            {
+                "id":                      "matHandlingLifeMinutes",
+                "elementType":             "number",
+                "displayLabelID":          "MATERIAL_HANDLING_LIFE_MINUTES",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemmasterdomain.queryObj",
+                "bindValue":               "matHandlingLifeMinutes",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "ngEnterEventName":        "handleEnterKey",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "MATERIAL_HANDLING_LIFE_MINUTES"
             },
             {
                 "id":                      "requalificationLimit",
