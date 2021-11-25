@@ -1,4 +1,4 @@
-// LINT_TAG EFB4FF6522C86E2F44126B64C2B989BC7235CDF1251969EE1F5F7A772F0698E5
+// LINT_TAG 7CC2D4490CD85293B746C6A15102ACFD10F21BE1E6452D5CE11D1B2CCD4869E6
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -966,6 +966,40 @@ class SfeListController extends ShopFloorExecutionController {
                     });
                     data.matchedSfeMaterialAllocationList = matchedItems;
                     return data.matchedSfeMaterialAllocationList.length > 0;
+                }
+                return false;
+            case "matHandlingExpLifeDate":
+                if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        if (crit.operationValue == "DAYREMAIN") {
+                            if (data.matchedSfeMaterialAllocationList == null) {
+                                data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
+                            }
+                            let matchedItems = data.matchedSfeMaterialAllocationList.filter(item => {
+                                return this.dayRemainProcess(item.matHandlingExpLifeDate, val);
+                            });
+                            data.matchedSfeMaterialAllocationList = matchedItems;
+                            return data.matchedSfeMaterialAllocationList.length > 0;
+                        }
+                    }
+                }
+                return false;
+            case "shelfLifeWipExpirationDate":
+                if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        if (crit.operationValue == "DAYREMAIN") {
+                            if (data.matchedSfeMaterialAllocationList == null) {
+                                data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
+                            }
+                            let matchedItems = data.matchedSfeMaterialAllocationList.filter(item => {
+                                return this.dayRemainProcess(item.shelfLifeWipExpirationDate, val);
+                            });
+                            data.matchedSfeMaterialAllocationList = matchedItems;
+                            return data.matchedSfeMaterialAllocationList.length > 0;
+                        }
+                    }
                 }
                 return false;
             default:

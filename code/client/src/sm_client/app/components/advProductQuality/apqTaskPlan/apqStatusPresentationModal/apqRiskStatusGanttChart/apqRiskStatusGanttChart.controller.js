@@ -1,11 +1,11 @@
-// LINT_TAG B3B6BF2C062F528C5A737238E02B80CAF0C8FA005E6CA839F0F5DF2694243BB9
+// LINT_TAG 958DA704F2D0426B6255056796856C6D747B33B1BBBC8353F0B40619882B290E
 'use strict';
 import $log from 'hlog';
 
 import Enums from '../../../../common/enums';
 import lodash, { isNil } from 'lodash';
 import moment from 'moment';
-import { makeGanttTask, GanttController, createHeaderFooterField, makeGanttTaskDependency, makeStripLine, getGanttTasks, exportGanttToPdf } from '../../../../gantt/gantt.controller';
+import { makeGanttTask, GanttController, createHeaderFooterField, makeGanttTaskDependency, makeStripLine, getGanttTasks, exportGanttToPdf, getGanttInstance } from '../../../../gantt/gantt.controller';
 
 let childScope = {};
 
@@ -20,6 +20,37 @@ class ApqRiskStatusGanttChartController {
         this.enums = new Enums();
         this.currentDbDate = null;
         childScope = this;
+        this.parentIdxList = [];
+        this.watcher = null;
+        this.$onInit = () => this.watchTasks();
+        this.$onDestroy = () => {
+            if (this.watcher) {
+                this.watcher();
+            }
+        };
+    }
+
+    watchTasks() {
+        this.watcher = this.$scope.$watch((scope) => {
+            return angular.element('.dx-gantt-task').length + '#' + angular.element('.dx-gantt-parent').length;
+        }, () => {
+            this.addSpikeToHeaderTaskPlans();
+        });
+    }
+
+    addSpikeToHeaderTaskPlans() {
+        let ganttInstance = getGanttInstance(this.ganttContainer);
+        let visibleTasksId = [];
+        if (ganttInstance) {
+            visibleTasksId = ganttInstance.getVisibleTaskKeys();
+        }
+        let taskElementList = $('#' + this.ganttContainer + ' .dx-gantt-task');
+        for (let idx = 0; idx < visibleTasksId.length; idx++) {
+            let matchedParentId = this.parentIdxList.find(parentId => parentId == visibleTasksId[idx]);
+            if (matchedParentId) {
+                $(taskElementList[idx]).addClass('dx-gantt-parent');
+            }
+        }
     }
 
     getCurrentDbDate() {
@@ -216,13 +247,11 @@ class ApqRiskStatusGanttChartController {
         };
 
         let ganttTaskList = this.getTaskListForGantt(this.apqTaskList, this.childTaskListMap);
-        let parentIdxList = [];
-        let taskIdx = 0;
+        this.parentIdxList = [];
         ganttTaskList.forEach(task => {
             if (task.parentId === 0) {
-                parentIdxList.push(taskIdx);
+                this.parentIdxList.push(task.id);
             }
-            taskIdx++;
         });
         ganttChartConfig.tasks.dataSource = ganttTaskList;
         ganttChartConfig.dependencies.dataSource = this.getDependencyListForGantt(this.apqTaskList, this.childTaskListMap, ganttTaskList);
@@ -247,16 +276,9 @@ class ApqRiskStatusGanttChartController {
             }
         ];
 
-        let self = this;
-
         ganttChartConfig.onContentReady = e =>{
-            let taskElementList = document.getElementsByClassName('dx-gantt-task');
-            parentIdxList.forEach(idx => {
-                if (taskElementList[idx]) {
-                    taskElementList[idx].className.replace(' dx-gantt-parent', '');
-                    taskElementList[idx].className += ' dx-gantt-parent';
-                }
-            });
+            $log.info("onContentReady: ", e);
+            this.addSpikeToHeaderTaskPlans();
         };
 
         return ganttChartConfig;

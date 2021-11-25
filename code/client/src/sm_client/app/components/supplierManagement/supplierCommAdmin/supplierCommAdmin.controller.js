@@ -1,4 +1,4 @@
-// LINT_TAG CC1797882CB2EDE2BDC43C63037E960EF9BAF28D5EBEC8C00D746C039E399064
+// LINT_TAG C0F39E9CA5DAA51C6CEB52FD0FD72F0C9A871C36C9621C49B1B7C174112E113F
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -112,7 +112,8 @@ class SupplierCommAdminController extends SupplierManagementController {
             "letterSetupQm": this.supplierCommAdminService.letterSetupQmData,
             "memoText":      this.supplierCommAdminService.commAdminMemoData,
             "loginId":       this.userData.loginId,
-            "databaseType":  this.userData.setupObj.dbType
+            "databaseType":  this.userData.setupObj.dbType,
+            "businessUnit":  this.supplierCommAdminService.commAdminData.businessUnit
         };
         this.supplierCommAdminService.saveLetterSetup(params)
             .then(data => {

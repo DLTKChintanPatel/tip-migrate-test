@@ -1,4 +1,4 @@
-// LINT_TAG F3D994FBBBC20395E4063AD81BE6C8B9080DE9B1B692FB1FAAA6C5A6B63B9786
+// LINT_TAG 74B59E57770ACC2191BD4303A56331CCB86295BFA253C87AC44DDE668716D88F
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -102,6 +102,11 @@ class ViewTransactionsListController extends ViewTransactionsController {
         getterMap[conditionalFormatMap.partNumber.columnValue] = (data) => data.partNumber;
         getterMap[conditionalFormatMap.shelfLifeExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.shelfLifeExpirationDate);
         getterMap[conditionalFormatMap.roomTemperatureExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.roomTemperatureExpirationDate);
+        getterMap[conditionalFormatMap.shelfLifeWipExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.shelfLifeWipExpirationDate);
+        getterMap[conditionalFormatMap.coolerExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.coolerExpirationDate);
+        getterMap[conditionalFormatMap.remainingRoomMinutes.columnValue] = (data) => data.remainingRoomMinutes;
+        getterMap[conditionalFormatMap.inventoryStatus.columnValue] = (data) => data.inventoryStatus;
+        getterMap[conditionalFormatMap.transactionType.columnValue] = (data) => data.statusType;
 
         formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap);
     }
