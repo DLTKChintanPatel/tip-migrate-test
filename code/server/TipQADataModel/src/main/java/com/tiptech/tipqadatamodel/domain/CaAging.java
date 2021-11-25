@@ -1,7 +1,12 @@
-// LINT_TAG A48EA10BDF0588A32068BE43651F42C731B67875590BE07E32DE110263B5296B
+// LINT_TAG 75FC5D70072B32FF10B573913826CB4740807DDDA9D775D041ABE8C7A3C2FD1B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -13,6 +18,8 @@ public class CaAging  extends DomainBase {
 
      private long caAgingPk;
      private Long casn;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date actionDate;
      private String beforeStat;
      private String afterStat;
@@ -20,6 +27,8 @@ public class CaAging  extends DomainBase {
      private String afterDept;
      private String actionBy;
      private String revision;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date prevActionDate;
      private Long delayMin;
      private Long agingMtsn;

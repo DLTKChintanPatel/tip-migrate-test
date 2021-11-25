@@ -1,4 +1,4 @@
-// LINT_TAG F38CBA429A96FF6AF62611D014B6C68FAA777DE2C2B2F7C3F1E688FDAEF9C87B
+// LINT_TAG 3A491E00F58BFF2FB24F9A6B8EE30E57D7F526363C311AEE345B460EE4A09E4A
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -679,6 +679,9 @@ public class DateUtils {
         if(date == null) {
             return null;
         }
+        if(!shouldConvertTimeZone(date)) {
+            return date;
+        }
         ZoneId fromTimeZone = ZoneId.of(sourceTimeZoneId);
         ZoneId toTimeZone = ZoneId.of(targetTimeZoneId);
 
@@ -743,5 +746,11 @@ public class DateUtils {
         cal.set(Calendar.SECOND, second);
         cal.set(Calendar.MILLISECOND, millis);
         return cal.getTime();
+    }
+
+
+    public boolean shouldConvertTimeZone(Date date) {
+        return !truncate(date).equals(date);
+
     }
 }

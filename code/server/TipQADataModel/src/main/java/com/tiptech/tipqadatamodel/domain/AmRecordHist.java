@@ -1,4 +1,4 @@
-// LINT_TAG 99E1C1288125C15343E8774EAEF681B827E12B17A0548CCACCFF8856D70C63DE
+// LINT_TAG 62166B5580C244FDE439F043F7BA8E07D963E5223FC142909B4CF97301B984DD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,7 +6,7 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -22,7 +22,7 @@ public class AmRecordHist  extends DomainBase {
      private long amRecordHistPk;
      private long amsn;
      private String auditType;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonSerialize(using= JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date scheduledDate;
      @JsonSerialize(using = UTCDateSerializer.class)
@@ -55,8 +55,8 @@ public class AmRecordHist  extends DomainBase {
      private String toBeAudited;
      private String assigneeNotified;
      private String auditedNotified;
-     @JsonSerialize(using = UTCDateSerializer.class)
-     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date nextEscDate;
      private String lastEscLoginid;
      private String businessUnit;
@@ -79,8 +79,8 @@ public class AmRecordHist  extends DomainBase {
      private String scheduleComments;
      private String auditApproved;
      private String whoApproved;
-     @JsonSerialize(using = UTCDateSerializer.class)
-     @JsonDeserialize(using = UTCDateDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateApproved;
      private Long amRecordPk;
 

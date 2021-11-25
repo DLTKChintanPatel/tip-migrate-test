@@ -1,10 +1,12 @@
-// LINT_TAG FB015E2926D27B2508E50909750705F9381B11E0DA714156701FA9DE9E1EA8D8
+// LINT_TAG 56CC7AA7E51073BCDFB6C68B8B455975979BF04E0B5A86D9F73A7516B65677FD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -20,8 +22,8 @@ public class IpFirstReceipt  extends DomainBase {
      private String partNumber;
      private String partRevision;
      private String operationCode;
-     @JsonSerialize(using = UTCDateSerializer.class)
-     @JsonDeserialize(using = UTCDateDeserializer.class)
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date firstDate;
      private String forceFiOnNextR;
      private long ipFirstRecptId;
@@ -56,8 +58,8 @@ public class IpFirstReceipt  extends DomainBase {
      private long faiScopeAttachGrp;
      private String isFaiScopeTextRevised;
      private String isFaiAttachmentRevised;
-     @JsonSerialize(using = UTCDateSerializer.class)
-     @JsonDeserialize(using = UTCDateDeserializer.class)
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date configEffectiveDate;
      private String designChange;
      private String mfgSources;

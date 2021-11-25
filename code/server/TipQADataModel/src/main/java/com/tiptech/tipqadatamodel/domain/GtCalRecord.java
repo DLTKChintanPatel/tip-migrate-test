@@ -1,10 +1,12 @@
-// LINT_TAG 10E4F83190E2ADB1EBE53AD183710460626A6407CCDB3542FAFDF7DA5D3A2A46
+// LINT_TAG 2A010A8D5F5D89C54BB490437C99FE317282FCA8DD7BBFBDAC864CBBE921D23B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -20,9 +22,17 @@ public class GtCalRecord  extends DomainBase implements Cloneable {
      private long gtCalRecordPk;
      private long gtsn;
      private String toolNum;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date startDate;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date completeDate;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date calDueDate;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date nextCalDate;
      private String endLoginid;
      private String calComplete;
@@ -49,6 +59,8 @@ public class GtCalRecord  extends DomainBase implements Cloneable {
      private String commRefNum;
 
     //Agent Fields
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date hostLastImportDate;
     private String hostMrpType;
     private String hostOrganization;

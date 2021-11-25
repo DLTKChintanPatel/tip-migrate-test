@@ -1,4 +1,4 @@
-// LINT_TAG D499A41130A8B1A631879BF23AC90B1BF68FCCFB8D421A13BDFC77BEC77DB8CB
+// LINT_TAG 45D3ACBC1E8E92C92FB3072D46F5B1E78BD4C62763C82DCAF93C63D68CB4642A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -178,6 +178,8 @@ public class GtMasterHist  extends DomainBase {
      private String storageType;
 
     //Agent Fields
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date hostLastImportDate;
     private String hostMrpType;
     private String hostOrganization;

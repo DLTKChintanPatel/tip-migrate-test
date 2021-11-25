@@ -1,4 +1,4 @@
-// LINT_TAG 2908E60A5559830A8A609F38FA81EC648D91DED9A63F05D5875B3B9E43DA59E7
+// LINT_TAG 7C2C028CFFAB8EA7E94E6B86845CC21779D08C597F7D87F8121071CAB82462DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,8 +10,9 @@ package com.tiptech.tipqaservices.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -20,8 +21,8 @@ public class RecordLockStatusDTO extends BaseDTO {
     private long lockSn;
     private String moduleCode;
     private String lockedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateLocked;
     private String lockedByName;
     private boolean isLocked;

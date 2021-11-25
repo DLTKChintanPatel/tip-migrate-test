@@ -1,4 +1,4 @@
-// LINT_TAG 61FDB350B0C27337EE260F6EDC3ED469E0B796058E7DCB07FC6FEB0444C2DB33
+// LINT_TAG EC3FA716B09F748313914DCA8D8FE6A6FA31A5452BE8B10C9AB111691A10F455
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,8 +61,8 @@ public class GtMasterResponseDTO extends BaseDTO {
     private BigDecimal toolNumCost;
     private String lastCalBy;
     private String delinqNoticeSent;
-    @JsonSerialize(using = UTCDateSerializer.class)
-    @JsonDeserialize(using = UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date statusCodeDate;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)

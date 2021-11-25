@@ -1,9 +1,13 @@
-// LINT_TAG B6C91CEB5E442FEF236F5B50CDDF08E341F317818D5E74D7700E38AF71505E44
+// LINT_TAG 1E7AAE7AE263F4E61C8A6D81D93BBFA6A93DB757F0547C9638DBC992ACEB6DD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -16,6 +20,8 @@ public class GLockFile  extends DomainBase {
      private long GLockFilePk;
      private Long lockSn;
      private String lockBy;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date lockDate;
      private String moduleCode;
      private String recordLocked;
