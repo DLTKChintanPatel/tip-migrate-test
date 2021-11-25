@@ -1,4 +1,4 @@
-// LINT_TAG 1283EF08C98847D25CB9411D79FC4C09E60CB6B0C3A1AB0E527CD3EE4FFAB10C
+// LINT_TAG D19F6C62061B5C1F9824F7F187C8C3A14EABA0FB4A6EA5E8159257C2F0BA9FF2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -98,7 +98,7 @@ class WorkOrderController extends MasterDataController {
             this.workOrderData.whoModifiedRouting = this.userData.loginId;
             this.workOrderData.planApprovalStatus = "APPROVED";
             let currentDate = new Date();
-            currentDate = this.dateToFrmtDate(currentDate);
+            currentDate = this.frmtDateDetailedToDate(currentDate);
             this.workOrderData.dateModifiedRouting = currentDate;
         }
         this.getWoStepRelationData();
@@ -297,8 +297,8 @@ class WorkOrderController extends MasterDataController {
 
     checkViewOnlyState() {
         this.viewOnlyState = this.domain.screenIsViewOnly || (
-            this.workOrderData && 
-            this.workOrderData.businessUnit && 
+            this.workOrderData &&
+            this.workOrderData.businessUnit &&
             this.workOrderData.businessUnit != this.userData.businessUnit);
 
         if (!this.domain.active && !this.domain.newRecord) {

@@ -1,4 +1,4 @@
-// LINT_TAG E26AD08D269F0308C618E4526B776140D7B9B1EB54DE68636857F186F2480B3D
+// LINT_TAG 9EB144E618BB8B32224706AC8A78FEECEE0A7FA9DC2A8172A813BC36FA31C976
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -838,9 +838,9 @@ class NcIdentificationController extends NonconformanceController {
                     let ncRecordParams = {};
                     ncRecordParams.nonconformance = angular.copy(this.ncRecord);
                     if (ncRecordParams.nonconformance.ncDateCreat) {
-                        ncRecordParams.nonconformance.ncDateCreat = this.dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
+                        ncRecordParams.nonconformance.ncDateCreat = this.frmtDateDetailedToDate(ncRecordParams.nonconformance.ncDateCreat);
                     } else {
-                        ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() : null;
+                        ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? this.frmtDateDetailedToDate($('#ncDateCreat').val(), true) : null;
                     }
                     if (ncRecordParams.nonconformance.dueDate) {
                         ncRecordParams.nonconformance.dueDate = this.dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
