@@ -1,4 +1,4 @@
-// LINT_TAG 95687CD1EC05498F25BFF60B0407730B7AC214CC2A540B20A1DF5A82C027C90
+// LINT_TAG 52DAE5ECA9FE318D9323FA8A4F3E1C87CD7BE121A34B1601377DA9FA850C735A
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller';
@@ -23,23 +23,34 @@ class AssetLimitationListController extends AssetLimitationController {
 
         let self = this;
 
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
+            self.updateGridRow();
+        } );
+        $scope.$on( 'DELETE_DATA', function ( ) {
+            self.createMapSource();
+            self.updateGridRow();
+        } );
+
+        this.activate();
+    }
+
+    activate() {
+        this.firstLoad = true;
+        if (!this.domain.originalGridData) {
+            this.domain.originalGridData = [];
+        }
+        this.createMapSource();
+    }
+
+    createMapSource() {
         this.domain.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.originalGridData.slice(),
             "paginate": false
         });
 
         this.domain.currentGridResults = this.domain.mapSource.store()._array.slice();
-
         this.sortOptions = null;
         this.filter = null;
-        this.firstLoad = true;
-
-        $scope.$on( 'RECORD_CHANGED', function ( ) {
-            self.updateGridRow();
-        } );
-        $scope.$on( 'DELETE_DATA', function ( ) {
-            self.updateGridRow();
-        } );
     }
 
     updateGridRow() {
