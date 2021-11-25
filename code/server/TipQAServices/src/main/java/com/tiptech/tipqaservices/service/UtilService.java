@@ -1,4 +1,4 @@
-// LINT_TAG 6BF2321B2D0B28A444808D1F9F8169B866D1B9BC70E2836CE3CFF64EDE45C68F
+// LINT_TAG 4F9C01A779827241C111608A5955778FA9B68C3127626E31BED63AF7840A8118
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -401,5 +401,17 @@ public class UtilService {
         timeZoneListDTO.setTimeZoneList(timeZoneInfos);
         timeZoneListDTO.setCurrentServerTimeZone(dateUtils.getDatabaseServerTimeZoneId());
         return timeZoneListDTO;
+    }
+
+    public long processReordNumString(String recordNumber) {
+        long resultNum = 0;
+        int length = recordNumber.length();
+        for(int i = 0; i < length; i++) {
+            if (Character.isDigit(recordNumber.charAt(i))) {
+                resultNum = Long.valueOf(recordNumber.substring(i));
+                break;
+            }
+        }
+        return resultNum;
     }
 }
