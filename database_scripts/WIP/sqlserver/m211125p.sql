@@ -1,17 +1,17 @@
 /*
-   Quality Database Modification SQL Script
+   Quality Database Modification Oracle Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 112/24/2021
-   versions: WEB
-      issue: TWJ-6084
-       desc: Add MAT_HANDLING_LIFE_MINUTES and MAT_HANDLING_LIFE_WARN_MINUTES in G_ITEM_MASTER_EXT
+       date: 11/25/2021
+   versions: 10.0.0.16
+      issue: TWJ-2291
+       desc: Increase length of MOD_LINK_NUM for table CA_LINKED_DOCUMENTS
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm211124c'
+select @filename = 'm211125p'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -26,18 +26,11 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	set @ex = dbo.columnExists('G_ITEM_MASTER_EXT', 'MAT_HANDLING_LIFE_MINUTES');
-	if @ex < 1
+	set @ex = dbo.columnExists('CA_LINKED_DOCUMENTS', 'MOD_LINK_NUM');
+	if @ex = 1
 	begin
-		ALTER TABLE G_ITEM_MASTER_EXT ADD MAT_HANDLING_LIFE_MINUTES NUMERIC(10,0) NULL;
+		ALTER TABLE CA_LINKED_DOCUMENTS ALTER COLUMN MOD_LINK_NUM NVARCHAR(12);
 	end;
-	
-	set @ex = dbo.columnExists('G_ITEM_MASTER_EXT', 'MAT_HANDLING_LIFE_WARN_MINUTES');
-	if @ex < 1
-	begin
-		ALTER TABLE G_ITEM_MASTER_EXT ADD MAT_HANDLING_LIFE_WARN_MINUTES NUMERIC(10,0) NULL;
-	end;
-    
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

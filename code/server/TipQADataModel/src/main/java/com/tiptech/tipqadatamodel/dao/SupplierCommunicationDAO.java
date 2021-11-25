@@ -1,10 +1,14 @@
-// LINT_TAG 172EF758F7DCCF08D36ACC99867AF71F4ACFC2CAEEE5073EEF956769D710EF9
+// LINT_TAG 36DC8AFEEAABEFCD122C924498C950CD9C36E14CB231A3FF962D8889C4F4E99
 package com.tiptech.tipqadatamodel.dao;
+
 
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
 import com.tiptech.tipqadatamodel.domain.SrVendorLetterQm;
 import com.tiptech.tipqadatamodel.dto.SupplierCommunicationSaveResponseDTO;
+
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -33,7 +37,7 @@ public class SupplierCommunicationDAO extends BaseDAO{
         return response;
     }
     
-    public SupplierCommunicationSaveResponseDTO saveLetterSetup(SrVendorLetter letterSetup, SrVendorLetterQm letterSetupQm, String databaseType){
+    public SupplierCommunicationSaveResponseDTO saveLetterSetup(SrVendorLetter letterSetup, SrVendorLetterQm letterSetupQm, String databaseType, SrVendorLetter letterSetupPrevDef){
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -43,6 +47,9 @@ public class SupplierCommunicationDAO extends BaseDAO{
             tx.setTimeout(1000); 
             Boolean isNewRecord = (letterSetup.getSrVendorLetterPk() < 1);
             session.saveOrUpdate(letterSetup);
+            if (!Objects.isNull(letterSetupPrevDef) && letterSetup.getSrVendorLetterPk() != letterSetupPrevDef.getSrVendorLetterPk()) {
+                session.saveOrUpdate(letterSetupPrevDef);
+            }
             
             if (isNewRecord){
                 letterSetupQm.setSrVendorLetterPk(letterSetup.getSrVendorLetterPk());
@@ -104,5 +111,13 @@ public class SupplierCommunicationDAO extends BaseDAO{
         cr.add(Restrictions.in("businessUnit", businessUnits));
         boolean response = cr.list().size() > 0;
         return response;
+    }
+
+    public SrVendorLetter getLetterSetupPortalDefaultRecord(List<String> businessUnits){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "useAsPortalDefault", "T"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<SrVendorLetter> results = queryList(SrVendorLetter.class, conditions);
+        return results.size() == 0 ? null : results.get(0);
     }
 }

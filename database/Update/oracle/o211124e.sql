@@ -1,20 +1,21 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2020
+   Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
        date: 11/24/2021
    versions: 10.0.0.16
-      issue: TWJ-5802
-       desc: Added table index for G_AGENT_LOG_HEADER and G_AUDIT tables
+      issue: TWJ-6084
+       desc: Add MAT_HANDLING_LIFE_EXP_DATE and REM_HANDLING_LIFE_MIN_CURE in IM_MATERIAL_ALLOCATION
 */
 
-DECLARE 
+DECLARE
   filename varchar(10);
   res NUMBER;
-  object_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(object_exists, -955);
+  column_exists EXCEPTION;
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o211124q';
+  filename := 'o211124e';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -28,19 +29,19 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-    BEGIN
-      execute immediate 'CREATE INDEX G_AGENT_LOG_HEADER001 ON G_AGENT_LOG_HEADER (SERVICE_TYPE, PROCESS_TYPE, AGENT_TYPE, BUSINESS_UNIT)';
-    EXCEPTION
-      WHEN object_exists THEN
-      NULL;
-    END;
-	
-	BEGIN
-      execute immediate 'CREATE INDEX G_AUDIT002 ON G_AUDIT (LOGINID, SERVER_NAME, BUSINESS_UNIT)';
-    EXCEPTION
-      WHEN object_exists THEN
-      NULL;
-    END;
+	  	BEGIN
+		Execute Immediate 'ALTER TABLE IM_MATERIAL_ALLOCATION ADD MAT_HANDLING_LIFE_EXP_DATE DATE NULL';
+	  EXCEPTION
+		WHEN column_exists THEN
+		  NULL;
+	  END;
+	  
+	  BEGIN
+		Execute Immediate 'ALTER TABLE IM_MATERIAL_ALLOCATION ADD REM_HANDLING_LIFE_MIN_CURE NUMBER(10,0) NULL';
+	  EXCEPTION
+		WHEN column_exists THEN
+		  NULL;
+	  END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

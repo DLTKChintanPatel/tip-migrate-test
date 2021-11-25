@@ -87,12 +87,6 @@ Begin
 	CREATE INDEX G_WORK_ORDER_OPERATION_STEPS5 ON G_WORK_ORDER_OPERATION_STEPS (WORK_ORDER, BUSINESS_UNIT, CHANGE_EVENT_NUM);
   END;
   
-  SET @ex = dbo.indexExists('G_WORK_ORDER_OPERATION_STEPS', 'G_WORK_ORDER_OPERATION_STEPS6');
-  IF @ex < 1
-  BEGIN
-	CREATE INDEX G_WORK_ORDER_OPERATION_STEPS6 ON G_WORK_ORDER_OPERATION_STEPS (STEP_SN, BUSINESS_UNIT);
-  END;
-  
   
   -- ----------------------------------------------------------------------
   -- This EXECUTE MUST be here to prevent this batch from running again

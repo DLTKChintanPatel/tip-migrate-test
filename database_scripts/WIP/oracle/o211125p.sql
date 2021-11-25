@@ -1,21 +1,20 @@
 /*
-   Quality Database Modification SQL Script
+   Quality Database Modification Oracle Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 11/24/2021
-   versions: WEB
-      issue: TWJ-6084
-       desc: Add MAT_HANDLING_LIFE_EXP_DATE and REM_HANDLING_LIFE_MIN_CURE in IM_MATERIAL_ALLOCATION
+       date: 11/25/2021
+   versions: 10.0.0.16
+      issue: TWJ-2291
+       desc: Increase length of MOD_LINK_NUM for table CA_LINKED_DOCUMENTS
 */
 
-DECLARE
+DECLARE 
   filename varchar(10);
   res NUMBER;
-  column_exists EXCEPTION;
   column_not_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o211124e';
+  filename := 'o211125p';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -28,29 +27,23 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-	  	BEGIN
-		Execute Immediate 'ALTER TABLE IM_MATERIAL_ALLOCATION ADD MAT_HANDLING_LIFE_EXP_DATE DATE NULL';
-	  EXCEPTION
-		WHEN column_exists THEN
-		  NULL;
-	  END;
+		
+		BEGIN
+			Execute Immediate 'ALTER TABLE CA_LINKED_DOCUMENTS MODIFY MOD_LINK_NUM VARCHAR2(50 CHAR)';
+			EXCEPTION
+				WHEN column_not_exists THEN
+					NULL;
+	    END;
 	  
-	  BEGIN
-		Execute Immediate 'ALTER TABLE IM_MATERIAL_ALLOCATION ADD REM_HANDLING_LIFE_MIN_CURE NUMBER(10,0) NULL';
-	  EXCEPTION
-		WHEN column_exists THEN
-		  NULL;
-	  END;
-
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
-      commit;
-
+	  commit;
+	  
     end;
-  End If;
+  End If;	 
 END;
 /
+
 Exit;

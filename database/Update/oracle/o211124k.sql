@@ -99,14 +99,6 @@ BEGIN
 		NULL;
 	END;
 	
-	BEGIN
-		execute immediate 'CREATE INDEX G_WORK_ORDER_OPERATION_STEPS6 ON G_WORK_ORDER_OPERATION_STEPS (STEP_SN, BUSINESS_UNIT)';
-	EXCEPTION
-	  WHEN object_exists THEN
-		NULL;
-	END;
-	
-	
 -- ----------------------------------------------------------------------
     -- This EXECUTE MUST be here to prevent this batch from running again
     -- ----------------------------------------------------------------------
