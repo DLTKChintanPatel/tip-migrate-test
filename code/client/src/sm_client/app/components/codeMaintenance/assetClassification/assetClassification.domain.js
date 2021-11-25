@@ -1,4 +1,4 @@
-// LINT_TAG 6D5EC63E9635D8EDF826F73F1E8B9468C034DA1199F6CC042C9AE0AEE38C9CEF
+// LINT_TAG 57412231B531BB5CA28776D0C6231C7D2CFDA42062204A15C1E18AFF4BCC2F43
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +14,9 @@ class AssetClassificationDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentGridResults = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
+        this.gridSettings = {};
     }
 
     createRecord() {

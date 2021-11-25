@@ -1,4 +1,4 @@
-// LINT_TAG F64BB114BDD374277500D23F3769309FEEFDF4D1AF7EFEC4E022ACCEE9C1D971
+// LINT_TAG 1F356401F367BD6EC6428369FC05CC31DB663897FB56C749D0FB9DAD34DDAF06
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -65,20 +65,20 @@ class AssetLimitationController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetLimitationFormView').modal('show');
                 } else {
-                    if ( this.domain.newRecord == true ) {
-                        //this.domain.originalGridData.push(data.assetRecord);
-                        this.domain.originalGridData.push(data);
-                        this.domain.currentGridResults.push(data);
+                    let assetLimitation = data;
+                    assetLimitation.dateRevised = this.frmtDateToDate(assetLimitation.dateRevised);
+                    if (this.domain.newRecord) {
+                        this.domain.originalGridData.push(assetLimitation);
+                        this.domain.currentGridResults.push(assetLimitation);
                         this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-                        this.domain.currentSelectedRecord = data;
                     } else {
-                        this.domain.currentSelectedRecord.toolLimitationDesc   = data.toolLimitationDesc;
+                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        if (index != -1) {
+                            this.domain.originalGridData.splice(index, 1, assetLimitation);
+                        }
+                        this.domain.currentGridResults[this.domain.currentRecordIndex] = assetLimitation;
                     }
-
-                    this.domain.currentSelectedRecord.revisedBy   = data.revisedBy;
-                    this.domain.currentSelectedRecord.dateRevised   = this.frmtDateToDate(data.dateRevised);
-
-                    // this.domain.viewOnly = true;
+                    this.domain.currentSelectedRecord = assetLimitation;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
@@ -127,31 +127,30 @@ class AssetLimitationController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetLimitationFormView').modal('show');
                 } else {
-                    let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                    if (index != -1) {
-                        this.domain.originalGridData.splice(index, 1);
-                    }
-                    if (this.domain.currentGridResults.length > 0) {
-                        this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-                        if (this.domain.currentGridResults.length == 0) {
-                            this.domain.currentSelectedRecord = null;
-                            this.navToQueryTab();
-                        }
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.removeFromGrid();
                 }
             } );
+    }
+
+    removeFromGrid() {
+        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
+        }
+        if (this.domain.currentGridResults.length > 0) {
+            this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex > 0) {
+                this.domain.currentRecordIndex--;
+            }
+            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('DELETE_DATA');
+        }
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.saveCancel();
+            this.navToQueryTab();
+        }
     }
 
     prevRecord() {
