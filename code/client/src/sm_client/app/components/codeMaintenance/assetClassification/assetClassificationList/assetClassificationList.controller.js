@@ -1,4 +1,4 @@
-// LINT_TAG 747FB801CAA7EC04524E3B0BE471A6E2EEE2F0C831F7756EF547E7181EE0CCA5
+// LINT_TAG BA392BECF966CEA9C17769A13D1FFCC8DC5E2D2AE7E8EB93AFE2ADB0AB3893FB
 'use strict';
 import $log from 'hlog';
 import AssetClassificationController from '../AssetClassification.controller';
@@ -23,23 +23,34 @@ class AssetClassificationListController extends AssetClassificationController {
 
         let self = this;
 
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
+            self.updateGridRow();
+        } );
+        $scope.$on( 'DELETE_DATA', function ( ) {
+            self.createMapSource();
+            self.updateGridRow();
+        } );
+
+        this.activate();
+    }
+
+    activate() {
+        this.firstLoad = true;
+        if (!this.domain.originalGridData) {
+            this.domain.originalGridData = [];
+        }
+        this.createMapSource();
+    }
+
+    createMapSource() {
         this.domain.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.originalGridData.slice(),
             "paginate": false
         });
 
         this.domain.currentGridResults = this.domain.mapSource.store()._array.slice();
-
         this.sortOptions = null;
         this.filter = null;
-        this.firstLoad = true;
-
-        $scope.$on( 'RECORD_CHANGED', function ( ) {
-            self.updateGridRow();
-        } );
-        $scope.$on( 'DELETE_DATA', function ( ) {
-            self.updateGridRow();
-        } );
     }
 
     updateGridRow() {
