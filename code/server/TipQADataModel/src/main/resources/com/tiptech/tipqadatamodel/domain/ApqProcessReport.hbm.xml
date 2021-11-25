@@ -166,12 +166,12 @@
     </database-object>
 
 
-    <database-object>
-        <create>
-            CREATE UNIQUE INDEX "APQ_PROCESS_REPORT1" ON "APQ_PROCESS_REPORT" ("APQ_RPT_TYPE", "BUSINESS_UNIT")
-        </create>
-        <drop></drop>
-    </database-object>
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "APQ_PROCESS_REPORT001" ON "APQ_PROCESS_REPORT" ("APQ_RPT_TYPE", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
 
 
 
