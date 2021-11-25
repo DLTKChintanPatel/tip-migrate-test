@@ -1,4 +1,4 @@
-// LINT_TAG CEE766069C56C059BC2BA0A58845599C089B5CDA484AA66B32D2FBD80CA1DBF3
+// LINT_TAG 27344DA56D3A09EDC4EB738A8A9F653C811C86457AC999C9103A1F3C22B0453D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -34,6 +34,8 @@ public class SrValidStatus  extends DomainBase implements Identifiable {
      private String appliesToPart;
      private String appliesToCommodity;
      private String pnAslStatus;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date hostLastImportDate;
      private String hostMrpType;
      private String hostOrganization;

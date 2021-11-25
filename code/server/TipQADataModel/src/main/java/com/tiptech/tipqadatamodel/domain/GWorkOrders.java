@@ -1,4 +1,4 @@
-// LINT_TAG 3DB5FD2556A0F5F5D3E5855AF0CC7B5953415F8C93AFA66AB877369D472B6B36
+// LINT_TAG 1AF51E37556B7F31F4F3F1EC0F0F52B4AD7D2080673FC6A510D5214E57865E3
  // LINT_TAG BB9805E9ED60236DFDCD76A0A7DE13BD06DAB5DEA3ED945BB2290D065BEB86BD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
@@ -74,8 +74,8 @@ public class GWorkOrders  extends DomainBase {
     private String repairNumber;
     private String hostMrpType;
     private String hostOrganization;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date hostLastImportDate;
     private long workOrderNoteMtsn;
     private long attachmentGrp;

@@ -1,4 +1,4 @@
-// LINT_TAG 3A0078441360C3D0C1978F7554F1C5C628852B8AEB1F0EB7089B73736930E78B
+// LINT_TAG 706D077F5716E5F3A1A5B0C99E6D15EBC9F5E617E2BDFF48F73AA03767D48135
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -33,6 +33,8 @@ public class GtToolFamily  extends DomainBase {
      private String RStatus;
      private String activateFreqAdj;
      private String reqCalAdjustment;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date gtCronRunDate;
      private String businessUnit;
 

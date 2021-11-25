@@ -1,4 +1,4 @@
-// LINT_TAG DE0728A995D8AC106146A3163DDB1EE7890841AC46524FE75454A4B4872821CB
+// LINT_TAG 3A491E00F58BFF2FB24F9A6B8EE30E57D7F526363C311AEE345B460EE4A09E4A
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -702,6 +702,9 @@ public class DateUtils {
         if(date == null) {
             return null;
         }
+        if(!shouldConvertTimeZone(date)) {
+            return date;
+        }
         ZoneId fromTimeZone = ZoneId.of(sourceTimeZoneId);
         ZoneId toTimeZone = ZoneId.of(targetTimeZoneId);
 
@@ -771,4 +774,10 @@ public class DateUtils {
     public boolean isDateGreaterOrEqualFirstDateAndLessSecondDate(Date specifiedDate, Date firstDate, Date secondDate) {
         return specifiedDate.compareTo(firstDate) >= 0 && specifiedDate.compareTo(secondDate) < 0;
     }
+
+    public boolean shouldConvertTimeZone(Date date) {
+        return !truncate(date).equals(date);
+
+    }
 }
+
