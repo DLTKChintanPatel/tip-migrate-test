@@ -1,4 +1,4 @@
-// LINT_TAG FEB577DBB9329CD0B1421B95A9D74269E1775D676A1109F9F2182A75B31289FA
+// LINT_TAG 40E0F6240FE2288CFF0D1A31F823E637FB855494278394BFF7EFBD1A46BFECA8
 'use strict';
 import $log from 'hlog';
 import AssetCriticalitycodeController from '../AssetCriticalitycode.controller';
@@ -23,23 +23,34 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
 
         let self = this;
 
+        $scope.$on('RECORD_CHANGED', function () {
+            self.updateGridRow();
+        });
+        $scope.$on('DELETE_DATA', function () {
+            self.createMapSource();
+            self.updateGridRow();
+        });
+
+        this.activate();
+    }
+
+    activate() {
+        this.firstLoad = true;
+        if (!this.domain.originalGridData) {
+            this.domain.originalGridData = [];
+        }
+        this.createMapSource();
+    }
+
+    createMapSource() {
         this.domain.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.originalGridData.slice(),
             "paginate": false
         });
 
         this.domain.currentGridResults = this.domain.mapSource.store()._array.slice();
-
         this.sortOptions = null;
         this.filter = null;
-        this.firstLoad = true;
-
-        $scope.$on('RECORD_CHANGED', function () {
-            self.updateGridRow();
-        });
-        $scope.$on('DELETE_DATA', function () {
-            self.updateGridRow();
-        });
     }
 
     updateGridRow() {
