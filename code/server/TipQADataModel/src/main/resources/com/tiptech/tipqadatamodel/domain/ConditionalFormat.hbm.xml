@@ -84,6 +84,11 @@ Contributor(s):
         <property name="conditionalFormatId" type="long">
             <column name="CONDITIONAL_FORMAT_ID" precision="10" scale="0" not-null="true"/>
         </property>
+        <property name="notificationTemplate" type="string">
+            <column name="NOTIFI_TEMPLT" length="100" default="'Shop Floor Notification'">
+                <comment>Notification template used to send warning message via mail</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

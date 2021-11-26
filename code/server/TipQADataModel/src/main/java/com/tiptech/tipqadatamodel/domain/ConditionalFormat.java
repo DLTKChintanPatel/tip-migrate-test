@@ -1,4 +1,4 @@
-// LINT_TAG 8D20D07F4176A97295473D85AD826A7592F1829FCFF65304D32BFF4D89B5DFE3
+// LINT_TAG 308398F4D7787922D106136BE2B2E32AB629DE71EC440045F4D41ABCB4F55EEF
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -26,6 +26,7 @@ public class ConditionalFormat extends DomainBase {
     private String sendSms;
     private String recipients;
     private long conditionalFormatId;
+    private String notificationTemplate;
 
     @JsonIgnore
     @Lob
@@ -150,5 +151,13 @@ public class ConditionalFormat extends DomainBase {
 
     public long getConditionalFormatId() {
         return conditionalFormatId;
+    }
+
+    public String getNotificationTemplate() {
+        return notificationTemplate;
+    }
+
+    public void setNotificationTemplate(String notificationTemplate) {
+        this.notificationTemplate = notificationTemplate;
     }
 }
