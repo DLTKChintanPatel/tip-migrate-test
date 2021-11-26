@@ -1,4 +1,4 @@
-// LINT_TAG 2D98082C65D093213A1E5D72431AE7A7BB15D526654916C743A5F00678D640C0
+// LINT_TAG C3424E8BCF499CD3638276E2D89BBB15060A86BF67F627A85C6B1E504FC42F0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ public class FracasIdentifierListRequestDTO extends RequestDTO {
     private String description;
     private String rStatus;
     private String businessUnit;
+    private Boolean queryLbu = false;
 
     public FracasIdentifierListRequestDTO() {
     }
@@ -53,6 +54,14 @@ public class FracasIdentifierListRequestDTO extends RequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
     }
 
     @Override

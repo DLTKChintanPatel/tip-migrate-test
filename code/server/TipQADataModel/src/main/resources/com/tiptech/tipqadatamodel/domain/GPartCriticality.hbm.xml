@@ -77,4 +77,11 @@
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_PART_CRITICALITY002" ON "G_PART_CRITICALITY" ("BUSINESS_UNIT", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

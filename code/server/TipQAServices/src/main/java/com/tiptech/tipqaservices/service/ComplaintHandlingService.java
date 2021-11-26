@@ -1,4 +1,4 @@
-// LINT_TAG F1E59C6879C04DFCA3A59E5D447678659A2518EDB6A6416A4E6508A940EAE33E
+// LINT_TAG 9C8185F80A3BE948E4CCC9BF075C10D07CF262D77D926903D2CB0E259096B5C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -635,7 +635,12 @@ public class ComplaintHandlingService {
     
     public ProductGroupListResponseDTO getProductGroupList(ProductGroupListRequestDTO req) {
         ProductGroupListResponseDTO response = new ProductGroupListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(req.getProductGroup(), req.getProductGroupDesc(), req.getRStatus(), businessUnits);
         response.setProductGroupList(productGroupList);
         return response;
@@ -680,7 +685,12 @@ public class ComplaintHandlingService {
 
     public ProductSubgroupListResponseDTO getProductSubgroupList(ProductSubgroupListRequestDTO req) {
         ProductSubgroupListResponseDTO response = new ProductSubgroupListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<ChProductSubgroup> productSubgroupList = productGroupDAO.getProductSubgroupList(req.getProductSubgroup(), req.getProductSubgroupDesc(), req.getRStatus(), businessUnits);
         response.setProductSubgroupList(productSubgroupList);
         return response;
@@ -690,7 +700,7 @@ public class ComplaintHandlingService {
     public ProductSubgroupUpdateResponseDTO saveUpdateProductSubgroup(ProductSubgroupUpdateRequestDTO req) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         ProductSubgroupUpdateResponseDTO response = new ProductSubgroupUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<ChProductSubgroup> productSubgroupList = productGroupDAO.getProductSubgroupList(session, req.getProductSubgroupRecord().getProductSubgroup(), null, null, businessUnits);
 
         if (!isNull(productSubgroupList) && !productSubgroupList.isEmpty() && req.isIsNew()) {

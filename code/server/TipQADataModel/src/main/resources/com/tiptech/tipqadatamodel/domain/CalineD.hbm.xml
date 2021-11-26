@@ -216,6 +216,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "CALINE_D002" ON "CALINE_D" ("BUSINESS_UNIT", "CASN")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

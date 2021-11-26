@@ -173,6 +173,20 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "GT_CAL_RECORD003" ON "GT_CAL_RECORD" ("BUSINESS_UNIT", "NCSN")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GT_CAL_RECORD004" ON "GT_CAL_RECORD" ("BUSINESS_UNIT", "TOOL_NUM", "CAL_TYPE")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

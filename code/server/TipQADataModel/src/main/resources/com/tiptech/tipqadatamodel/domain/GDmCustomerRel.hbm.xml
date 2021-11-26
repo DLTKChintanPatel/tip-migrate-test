@@ -66,5 +66,11 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_DM_CUSTOMER_REL002" ON "G_DM_CUSTOMER_REL" ("SITE_ID", "DM_DOCUMENT_PK")
+    </create>
+    <drop></drop>
+  </database-object>
 
 </hibernate-mapping>

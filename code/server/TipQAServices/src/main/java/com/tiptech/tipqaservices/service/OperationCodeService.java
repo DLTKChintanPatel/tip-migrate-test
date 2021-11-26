@@ -1,4 +1,4 @@
-// LINT_TAG CB998C3E6C33A0C0DF626454A24B1D6D62A3FF904FA7333BE7BECF67FA8BB225
+// LINT_TAG 4ADAEFF098675A7C82FF21F082F959FDAB181894D64B4DDE02BD161906A05A0E
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -128,11 +128,11 @@ public class OperationCodeService {
 
     public OperationCodeQueryResponseDTO getOperationCodeQueryResult(OperationCodeQueryRequestDTO request){
         OperationCodeQueryResponseDTO response = null;
-        List<String> businessUnits = new ArrayList<String>();
-        if(request.getAllowQueryLbuCodeMaint() != null){
+        List<String> businessUnits;
+        if(request.getQueryLbu()){
             businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         }else{
-            businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
         response = operationDAO.getOperationCodeQueryResult(request, businessUnits);
         return response;

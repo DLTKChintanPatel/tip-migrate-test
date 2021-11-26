@@ -151,4 +151,46 @@
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "GPROCESSCODES002" ON "G_PROCESS_CODES" ("BUSINESS_UNIT", "APPLIES_TO_NC_IDENT", "PROCESS_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GPROCESSCODES003" ON "G_PROCESS_CODES" ("BUSINESS_UNIT", "APPLIES_TO_NC_CREATE", "PROCESS_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GPROCESSCODES004" ON "G_PROCESS_CODES" ("BUSINESS_UNIT", "APPLIES_TO_CA", "PROCESS_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GPROCESSCODES005" ON "G_PROCESS_CODES" ("BUSINESS_UNIT", "APPLIES_TO_IP", "PROCESS_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GPROCESSCODES006" ON "G_PROCESS_CODES" ("BUSINESS_UNIT", "APPLIES_TO_SR", "PROCESS_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GPROCESSCODES007" ON "G_PROCESS_CODES" ("BUSINESS_UNIT", "APPLIES_TO_AM", "PROCESS_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

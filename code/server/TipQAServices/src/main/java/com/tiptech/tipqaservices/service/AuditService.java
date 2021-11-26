@@ -1568,7 +1568,7 @@ public class AuditService {
             String supplier = amRecord.getSupplier();
             String siteCode = amRecord.getSiteCode();
             if ( siteCode == null ) {
-                siteCode = "N/A";
+                siteCode = userInfo.getDefaultSiteCode();
             }
             SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails(userInfo.getBusinessUnit(), supplier, siteCode);
             if ( temp != null && temp.getDefaultInternalContact1() != null && temp.getDefaultInternalContact1().length() > 0 ) {

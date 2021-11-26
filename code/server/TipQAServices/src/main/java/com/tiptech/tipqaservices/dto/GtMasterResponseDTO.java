@@ -1,4 +1,4 @@
-// LINT_TAG 61FDB350B0C27337EE260F6EDC3ED469E0B796058E7DCB07FC6FEB0444C2DB33
+// LINT_TAG 360EAE6449784501A8AD2939D834961E5443866FA3214CFB00D92B54892CF51C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -184,6 +184,8 @@ public class GtMasterResponseDTO extends BaseDTO {
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date pmDueDate;
+    private String setAllocMatCureOnOpComp;
+    private String initMachHandlExpInSfe;
 
     private List<CustomDataDTO> additionalFields;
 
@@ -1833,6 +1835,22 @@ public class GtMasterResponseDTO extends BaseDTO {
 
     public void setPmDueDate(Date pmDueDate) {
         this.pmDueDate = pmDueDate;
+    }
+
+    public String getSetAllocMatCureOnOpComp() {
+        return setAllocMatCureOnOpComp;
+    }
+
+    public void setSetAllocMatCureOnOpComp(String setAllocMatCureOnOpComp) {
+        this.setAllocMatCureOnOpComp = setAllocMatCureOnOpComp;
+    }
+
+    public String getInitMachHandlExpInSfe() {
+        return initMachHandlExpInSfe;
+    }
+
+    public void setInitMachHandlExpInSfe(String initMachHandlExpInSfe) {
+        this.initMachHandlExpInSfe = initMachHandlExpInSfe;
     }
 
 }

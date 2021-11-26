@@ -1460,22 +1460,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903b85';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE APQ_RECORD_HIST 
-			SET DUE_DATE = CAST(DUE_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DUE_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
 
     currentfilename := 'o210903b86';
 	res := update_begin_step(currentfilename, version);
@@ -1494,23 +1478,7 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903b87';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE APQ_RECORD_HIST 
-			SET APQ_EXTENSION = CAST(APQ_EXTENSION AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE APQ_EXTENSION IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
+ 
     currentfilename := 'o210903b88';
 	res := update_begin_step(currentfilename, version);
 	IF res = 0 then
@@ -1681,56 +1649,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903b98';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE APQ_TASK_PLAN 
-			SET DATE_ACTION_DUE = CAST(DATE_ACTION_DUE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DATE_ACTION_DUE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903b99';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE APQ_TASK_PLAN 
-			SET DATE_EXTENDED = CAST(DATE_EXTENDED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DATE_EXTENDED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903b100';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE APQ_TASK_PLAN 
-			SET SCHEDULED_START_DATE = CAST(SCHEDULED_START_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE SCHEDULED_START_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
 
     currentfilename := 'o210903b101';
 	res := update_begin_step(currentfilename, version);
@@ -1757,57 +1675,6 @@ BEGIN
 			Execute Immediate 'UPDATE APQ_TASK_PLAN_HIST 
 			SET DATE_MODIFIED = CAST(DATE_MODIFIED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
 			WHERE DATE_MODIFIED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903b103';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE APQ_TASK_PLAN_HIST 
-			SET DATE_ACTION_DUE = CAST(DATE_ACTION_DUE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DATE_ACTION_DUE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903b104';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE APQ_TASK_PLAN_HIST 
-			SET DATE_EXTENDED = CAST(DATE_EXTENDED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DATE_EXTENDED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903b105';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE APQ_TASK_PLAN_HIST 
-			SET SCHEDULED_START_DATE = CAST(SCHEDULED_START_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE SCHEDULED_START_DATE IS NOT NULL';
 		EXCEPTION
 		WHEN table_does_not_exist THEN
 		  NULL;
@@ -2905,39 +2772,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903b170';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE CALINE_CLS 
-			SET DATE_TEAM_RECOGNIZED = CAST(DATE_TEAM_RECOGNIZED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DATE_TEAM_RECOGNIZED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903b171';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE CALINE_CLS_HIST 
-			SET DATE_TEAM_RECOGNIZED = CAST(DATE_TEAM_RECOGNIZED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DATE_TEAM_RECOGNIZED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
 
     currentfilename := 'o210903b172';
 	res := update_begin_step(currentfilename, version);
@@ -5506,40 +5340,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903b323';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE DM_DOCUMENT 
-			SET DOC_REVIEW_DATE = CAST(DOC_REVIEW_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DOC_REVIEW_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903b324';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE DM_DOCUMENT 
-			SET NEXT_ESC_DATE = CAST(NEXT_ESC_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE NEXT_ESC_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
     currentfilename := 'o210903b325';
 	res := update_begin_step(currentfilename, version);
 	IF res = 0 then
@@ -5710,22 +5510,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903b335';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE DM_DOCUMENT_HIST 
-			SET DOC_REVIEW_DATE = CAST(DOC_REVIEW_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DOC_REVIEW_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
 
     currentfilename := 'o210903b336';
 	res := update_begin_step(currentfilename, version);
@@ -5803,23 +5587,6 @@ BEGIN
 			Execute Immediate 'UPDATE DM_DOCUMENT_HIST 
 			SET DATE_FILE_MODIFIED_PRIMARY = CAST(DATE_FILE_MODIFIED_PRIMARY AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
 			WHERE DATE_FILE_MODIFIED_PRIMARY IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903b341';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE DM_DOCUMENT_HIST 
-			SET NEXT_ESC_DATE = CAST(NEXT_ESC_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE NEXT_ESC_DATE IS NOT NULL';
 		EXCEPTION
 		WHEN table_does_not_exist THEN
 		  NULL;

@@ -71,6 +71,13 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "SFE_CLOCK002" ON "SFE_CLOCK" ("BUSINESS_UNIT", "LOGINID")
+        </create>
+        <drop></drop>
+    </database-object>
+
 
 
   <database-object>

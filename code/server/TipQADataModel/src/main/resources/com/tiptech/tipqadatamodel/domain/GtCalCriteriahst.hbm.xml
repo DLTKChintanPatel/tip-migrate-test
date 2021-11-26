@@ -258,6 +258,20 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "GT_CALCRITERIAHST2" ON "GT_CAL_CRITERIAHST" ("BUSINESS_UNIT", "TOOL_NUM")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GT_CALCRITERIAHST3" ON "GT_CAL_CRITERIAHST" ("BUSINESS_UNIT", "CRIT_CODE", "TOOL_NUM")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

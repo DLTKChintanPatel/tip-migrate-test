@@ -1,4 +1,4 @@
-// LINT_TAG A0B4B8AE58B5D24D9BC4C9423E552CA1219C36CC6CE885175593E5FF97DD23F7
+// LINT_TAG 3F53CB8C11747CF4D007B7095C3C0029E5A6467E224AA3E143F9A1D53203D120
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,7 +59,12 @@ public class FracasIdentifierService {
             rstatus = "A";
         }
         FracasIdentifierListResponseDTO response = new FracasIdentifierListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<GFracasIdentifier> fracasList = fracasIdentifierDAO.getFracasIdentifierList(businessUnits, rstatus, req.getFracasIdentifier(), req.getDescription());
         response.setgFracasIdentifierList(fracasList);
         return response;
@@ -89,7 +94,7 @@ public class FracasIdentifierService {
         GFracasIdentifier ident = null;
         if(req.getgFracasIdentifierPk() == null || req.getgFracasIdentifierPk() == 0) {
             // check if already exists
-            List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            List<String> buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
             GFracasIdentifier existing =  fracasIdentifierDAO.getFracasIdentifier(session, req.getFracasIdentifier(), buList);
             if(existing != null) {
                 response.setMessage("DUPLICATE_FRACAS_IDENTIFIER");

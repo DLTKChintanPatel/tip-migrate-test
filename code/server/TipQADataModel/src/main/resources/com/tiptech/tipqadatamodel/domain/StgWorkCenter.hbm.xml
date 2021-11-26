@@ -51,6 +51,13 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE  INDEX "STG_WORK_CENTER001" ON "STG_WORK_CENTER" ("BUSINESS_UNIT", "TRANS_TYPE", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
+
 
   <database-object>
     <create>

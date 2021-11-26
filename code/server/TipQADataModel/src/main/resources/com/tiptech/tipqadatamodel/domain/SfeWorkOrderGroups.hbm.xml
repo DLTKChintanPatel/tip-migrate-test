@@ -99,6 +99,20 @@
 
     <database-object>
         <create>
+            CREATE INDEX "SFE_WORK_ORDER_GROUPS001" ON "SFE_WORK_ORDER_GROUPS" ("SNSN", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "SFE_WORK_ORDER_GROUPS002" ON "SFE_WORK_ORDER_GROUPS" ("GROUP_NUMBER", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
             CREATE SEQUENCE  "SFE_WORK_ORDER_GROUPS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
         </create>
         <drop></drop>

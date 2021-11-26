@@ -1,4 +1,4 @@
-// LINT_TAG 9F873550953665F69E25F39E5A7AE6263832F72CEAA623608F9BEA7BACE17D13
+// LINT_TAG 2E3CCEB6993E807EA8AE794ECC471F2F288686F89D48E318DA93E1F0A3A22F30
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -536,7 +536,7 @@ public class FailureModeEffectsService extends BaseDAO {
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     response.setValidationFailed(true);
                 } else if (canSave) {
-                    if(!isNull(fmeRecordToSave.getDueDate()) && (req.isIsCreating() || shouldUpdateEscalationFields(originalFmeRecordInDB, fmeRecordToSave))) {
+                    if((!isNull(fmeRecordToSave.getDueDate()) || !"WP".equals(fmeRecordToSave.getFmeStatus())) && (req.isIsCreating() || shouldUpdateEscalationFields(originalFmeRecordInDB, fmeRecordToSave))) {
                         setEscalationFields(fmeTypeHist, fmeRecordToSave);
                     }
                     failureModeEffectsDAO.updateFmeRecord(session, fmeRecordToSave);

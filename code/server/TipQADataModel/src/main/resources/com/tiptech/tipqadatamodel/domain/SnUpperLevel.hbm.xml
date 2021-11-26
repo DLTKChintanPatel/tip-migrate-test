@@ -215,6 +215,20 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "SNUPPERLEVEL004" ON "SN_UPPER_LEVEL" ("BUSINESS_UNIT", "R_STATUS", "UL_PART_NUMBER", "UL_SERIAL_NUMBER")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SNUPPERLEVEL005" ON "SN_UPPER_LEVEL" ("BUSINESS_UNIT", "UL_SERIAL_NUMBER")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

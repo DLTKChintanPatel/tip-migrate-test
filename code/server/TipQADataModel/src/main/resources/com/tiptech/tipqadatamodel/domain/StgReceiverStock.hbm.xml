@@ -52,8 +52,16 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE  INDEX "STG_RECEIVER_STOCK001" ON "STG_RECEIVER_STOCK" ("STG_RECEIVER_STOCK_ID", "BUSINESS_UNIT", "TRANS_TYPE", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
 
-  <database-object>
+
+
+    <database-object>
     <create>
       CREATE SEQUENCE  "STG_RECEIVER_STOCK_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
     </create>

@@ -30,5 +30,12 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "G_INTERFACE_PROFILE_BU001" ON "G_INTERFACE_PROFILE_BU" ("BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
 
 </hibernate-mapping>

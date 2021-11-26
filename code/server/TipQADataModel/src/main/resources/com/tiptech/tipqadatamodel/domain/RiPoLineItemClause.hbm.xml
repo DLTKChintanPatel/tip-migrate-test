@@ -70,6 +70,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "RI_PO_LINE_ITEM_CLAUSE003" ON "RI_PO_LINE_ITEM_CLAUSE" ("BUSINESS_UNIT", "PO_NUMBER", "PO_LINE", "RELEASE_NUM")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

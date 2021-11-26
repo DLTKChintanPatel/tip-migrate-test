@@ -1,4 +1,4 @@
-// LINT_TAG A25997ED7907C53BC18859878239EC8C55E29FB5834ACFBDD191236784B1370A
+// LINT_TAG 5B345CEA4C23A54F61FE654084F367553BC070D2B068F997A39EE1519260F4B
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -21,6 +21,7 @@ public class CustomerMasterQueryRequestDTO {
     @JsonProperty("RStatus")
     private String RStatus;
     private String businessUnit;
+    private Boolean queryLbu = false;
 
     public String getCustomerNumber() {
         return customerNumber;
@@ -109,6 +110,12 @@ public class CustomerMasterQueryRequestDTO {
     public void setCountry(String country) {
         this.country = country;
     }
-    
-    
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 }

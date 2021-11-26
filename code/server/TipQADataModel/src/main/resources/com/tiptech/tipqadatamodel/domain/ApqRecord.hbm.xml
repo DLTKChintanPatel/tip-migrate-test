@@ -485,5 +485,46 @@
         <drop></drop>
         <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
     </database-object>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE INDEX "APQ_RECORD002" ON "APQ_RECORD" ("APQ_STATUS", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "APQ_RECORD003" ON "APQ_RECORD" ("APQ_WHO_RESP", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "APQ_RECORD004" ON "APQ_RECORD" ("BUSINESS_UNIT", "APQNUMBER")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "APQ_RECORD005" ON "APQ_RECORD" ("APQ_TYPE", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "APQ_RECORD006" ON "APQ_RECORD" ("BUSINESS_UNIT", "NEXT_ESC_DATE", "APQ_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+</hibernate-mapping>

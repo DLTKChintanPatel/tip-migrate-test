@@ -1,4 +1,4 @@
-// LINT_TAG F305F90FC2F36BAD8BA6BEE90A08E02B721D996EB9BE82022DA63A83E530E812
+// LINT_TAG E6B5554B113E03EB9CF08E44CE4F7C591A8E67327BC524BFCA5A58E552D6F249
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.google.gson.Gson;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
@@ -33,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.DmCustomData;
 import com.tiptech.tipqadatamodel.domain.FmeCustomData;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
@@ -81,6 +83,7 @@ import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutViewDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OperationStepBatchDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
@@ -92,6 +95,7 @@ import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AmCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ApplyCustomElementChangesToAllBatchInAGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataSaveRequestDTO;
@@ -294,6 +298,9 @@ public class CustomDataCaptureService {
 
     @Autowired
     private TraceableConfigurationListService traceableConfigurationListService;
+
+    @Autowired
+    private GSerialAssignDAO gSerialAssignDAO;
     
     public class AttributeClass {
         
@@ -1236,140 +1243,242 @@ public class CustomDataCaptureService {
         response.setSuccess(success);
         return response;
     }
-            
-    public CustomElementSaveResponseDTO saveSnCustomData(CustomElementSaveRequestDto req) throws SQLException, Exception{
-        CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
-        boolean success = true;
-        SfeBatchRecords batchRecord = null;
-        List<SfeBatchToSerialNums> reqSerialNums = null;
-        SfeBatchRecordsDTO batchRecordDTO = req.getBatchRecordDTO();
-        if(batchRecordDTO != null) {
-            boolean isNew = true;
-            batchRecord = batchRecordDTO.getBatchReocord();
-            reqSerialNums = batchRecordDTO.getSerialNumbersAssociatedToBatch();
-            batchRecord.setWhoModified(userInfo.getLoginId());
-            batchRecord.setDateModified(dateUtils.getCurrentUTCDate());
-            if(batchRecord.getSfeBatchRecordsPk() != 0) {
-                isNew = false;
-                batchRecord.setRevision(batchRecord.getRevision()+1);
-                List<SfeBatchToSerialNums> relationsToSave = new ArrayList();
-                if(req.isWorkOrderSerializable()) {
-                    //Finding mismathes in existing associations and updated associations
-                    List<SfeBatchToSerialNums> existingSerialNums = shopFloorDAO.getSerialNumbersListPerBatch(
-                            batchRecord.getSfeBatchRecordsPk());
-                    if(existingSerialNums != null && existingSerialNums.size() > 0) {
-                        if(reqSerialNums != null && reqSerialNums.size() > 0) {
-                            List<SfeBatchToSerialNums> updatedSerialNums = new ArrayList<SfeBatchToSerialNums> 
-                                                            (reqSerialNums);
-                            List<Long> updateSerialPks = updatedSerialNums.stream()
-                                    .map(serial -> serial.getgSerialAssignPk()).collect(Collectors.toList());
-                            List<Long> requestedSerialPks = new ArrayList<Long> (updateSerialPks);
-                            List<Long> existingSerialPks = existingSerialNums.stream()
-                                    .map(serial -> serial.getgSerialAssignPk()).collect(Collectors.toList());
-                            //Finding newly added association and saving them
-                            updateSerialPks.removeAll(existingSerialPks);
-                            
-                            if(updateSerialPks.size() > 0) {
-                                updatedSerialNums = updatedSerialNums.stream()
-                                        .filter(serial -> updateSerialPks.contains(serial.getgSerialAssignPk()))
-                                        .collect(Collectors.toList());
-                                for(SfeBatchToSerialNums serial : updatedSerialNums) {
-                                    serial.setWhoModified(userInfo.getLoginId());
-                                    serial.setDateModified(dateUtils.getCurrentUTCDate());
-                                    relationsToSave.add(serial);
-                                }
-                            }
-                            //Finding deleted associations and deleting them from db
-                            existingSerialPks.removeAll(requestedSerialPks);
-                            if(existingSerialPks.size() > 0){
-                                existingSerialNums = existingSerialNums.stream()
-                                        .filter(serial -> existingSerialPks.contains(serial.getgSerialAssignPk()))
-                                        .collect(Collectors.toList());
-                                for(SfeBatchToSerialNums serial : existingSerialNums) {
-                                    serial.setWhoModified(userInfo.getLoginId());
-                                    serial.setDateModified(dateUtils.getCurrentUTCDate());
-                                    serial.setrStatus("I");
-                                    relationsToSave.add(serial);
-                                }
-                            }
-                        } else {
-                            for(SfeBatchToSerialNums serial : existingSerialNums) {
-                                    serial.setWhoModified(userInfo.getLoginId());
-                                    serial.setDateModified(dateUtils.getCurrentUTCDate());
-                                    serial.setrStatus("I");
-                                    relationsToSave.add(serial);
-                                }
-                        }
-                    } else {
-                        if(reqSerialNums != null && reqSerialNums.size() > 0) {
-                            for(SfeBatchToSerialNums serial : reqSerialNums) {
-                                    serial.setWhoModified(userInfo.getLoginId());
-                                    serial.setDateModified(dateUtils.getCurrentUTCDate());
-                                    relationsToSave.add(serial);
-                                }
-                        }
-                    }
-                }
-                OpTimeLapseBatchRel newTimeLapseBatchRel = null;
-                if (!StringHelper.isNullorEmpty(batchRecordDTO.getOpCollectionBatchNumber())) {
-                    OpTimeLapseBatchRel existingTimeLapseBatchRel = shopFloorDAO.getOpTimeLapseBatchRelByTimeLapseBatch(batchRecordDTO.getOperationTimeLapseDataPk(), batchRecord.getBatchNumber(), batchRecord.getSnsn());
-                    newTimeLapseBatchRel = new OpTimeLapseBatchRel();
-                    if(!isNull(existingTimeLapseBatchRel)) {
-                        newTimeLapseBatchRel.setOpTimeLapseBatchRelPk(existingTimeLapseBatchRel.getOpTimeLapseBatchRelPk());
-                    }
-                    newTimeLapseBatchRel.setOperationTimeLapseDataPk(batchRecordDTO.getOperationTimeLapseDataPk());
-                    newTimeLapseBatchRel.setBatchNumber(batchRecord.getBatchNumber());
-                    newTimeLapseBatchRel.setOpCollectionBatchNumber(batchRecordDTO.getOpCollectionBatchNumber());
-                    newTimeLapseBatchRel.setSnsn(batchRecord.getSnsn());
-                    newTimeLapseBatchRel.setrStatus("A");
-                    newTimeLapseBatchRel.setWhoModified(userInfo.getLoginId());
-                    newTimeLapseBatchRel.setDateModified(dateUtils.getCurrentUTCDate());
-                }
-                shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, relationsToSave, newTimeLapseBatchRel);
-            } else {
-                batchRecord.setRevision(1);
-                if(req.isWorkOrderSerializable() && reqSerialNums != null && reqSerialNums.size() > 0) {
-                    for(SfeBatchToSerialNums serial: reqSerialNums) {
-                        serial.setWhoModified(userInfo.getLoginId());
-                        serial.setDateModified(dateUtils.getCurrentUTCDate());
-                    }
-                }
-                OpTimeLapseBatchRel newTimeLapseBatchRel = null;
-                if (!StringHelper.isNullorEmpty(batchRecordDTO.getOpCollectionBatchNumber())) {
-                    newTimeLapseBatchRel = new OpTimeLapseBatchRel();
-                    newTimeLapseBatchRel.setOperationTimeLapseDataPk(batchRecordDTO.getOperationTimeLapseDataPk());
-                    newTimeLapseBatchRel.setBatchNumber(batchRecord.getBatchNumber());
-                    newTimeLapseBatchRel.setOpCollectionBatchNumber(batchRecordDTO.getOpCollectionBatchNumber());
-                    newTimeLapseBatchRel.setSnsn(batchRecord.getSnsn());
-                    newTimeLapseBatchRel.setrStatus("A");
-                    newTimeLapseBatchRel.setWhoModified(userInfo.getLoginId());
-                    newTimeLapseBatchRel.setDateModified(dateUtils.getCurrentUTCDate());
-                }
-                shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, reqSerialNums, newTimeLapseBatchRel);
-            } 
-        }
 
-        if(req.getGroupRecord() != null) {
-            req.getGroupRecord().setRevision(req.getGroupRecord().getRevision() + 1);
-            req.getGroupRecord().setWhoModified(userInfo.getLoginId());
-            req.getGroupRecord().setDateModified(dateUtils.getCurrentUTCDate());
-            List<SfeWorkOrderGroups> groupRecords = new ArrayList<>();
-            groupRecords.add(req.getGroupRecord());
-            shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(groupRecords, false);
-        }
-        
-//      TODO: If we prevent to update data segment without batch then need to bring it into upper if block
-        if(req.isCustomDataEdited() 
-                && req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty()) {
-            List<SnCustomElementDataDTO> customElementData = req.getCustomElementsData();
-            success = this.saveCustomElementData(customElementData, req.getLoginId(), req.getModuleSn(), req.getWorkOrder(), req.getWorkCenter(), req.getOperationCode(), req.getStepOrder(), req.getOperationStatus(), req.getPartNumber(), req.getModuleType(), 
-                    req.getBusinessUnit(), req.getModuleFk(), req.getModuleRev(), req.getScreenName(), 
-                    batchRecord != null ? batchRecord.getBatchNumber(): null);
+    public CustomElementSaveResponseDTO applyCustomDataChangesFromShopDataToAllBatchesInAGroup(ApplyCustomElementChangesToAllBatchInAGroupRequestDTO request) throws Exception {
+        CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
+        List<OperationStepBatchDTO> groupRecordDtos = request.getGroupRecordDtos();
+        Date now = dateUtils.getCurrentUTCDate();
+        String whoModified = userInfo.getLoginId();
+        boolean success = true;
+        if(groupRecordDtos != null && !groupRecordDtos.isEmpty()) {
+            List<SfeWorkOrderGroups> groupsToBeUpdated = new ArrayList<>();
+            for(OperationStepBatchDTO groupRecordDto : groupRecordDtos) {
+                SfeBatchRecordsDTO batchRecordDto = extractBatchRecodDtoFromGroupRecordDto(groupRecordDto, request.getOpCollectionBatchNumber(), request.getOperationTimeLapseDataPk());
+                SfeBatchRecords batchRecord = updateOrSaveBatchRecordOnCustomDataSave(batchRecordDto, request.isWorkOrderSerializable(), true, now, whoModified);
+                groupsToBeUpdated.add(extractGroupRecordFromGroupDto(groupRecordDto));
+                boolean needToSaveCustomData = request.isCustomDataEdited() && request.getCustomElementsData() != null && !request.getCustomElementsData().isEmpty();
+                success = success && initiateCustomDataSave(needToSaveCustomData, request.getCustomElementsData(), request.getLoginId(), groupRecordDto.getMinStepSn(), groupRecordDto.getWorkOrder(), null, groupRecordDto.getOperationCode(),
+                            groupRecordDto.getStepOrder(), groupRecordDto.getOperationStatus(), groupRecordDto.getPartNumber(), "SN", groupRecordDto.getBusinessUnit(), request.getgOperationPk(),
+                            groupRecordDto.getOpcodeRevision(), "shopData", batchRecord != null ? batchRecord.getBatchNumber() : null);
+            }
+            updateGroupRecordsOnCustomElementUpdate(groupsToBeUpdated, whoModified, now, false);
         }
         response.setSuccess(success);
         return response;
     }
-    
+
+    public SfeWorkOrderGroups extractGroupRecordFromGroupDto(OperationStepBatchDTO groupRecordDto) {
+        SfeWorkOrderGroups groupRecord = new SfeWorkOrderGroups();
+        BeanUtils.copyProperties(groupRecordDto, groupRecord);
+        groupRecord.setSnsn(groupRecordDto.getMinStepSn());
+        return groupRecord;
+    }
+
+    public SfeBatchRecordsDTO extractBatchRecodDtoFromGroupRecordDto(OperationStepBatchDTO groupRecordDto, String opCollectionBatchNumber,
+                                                                       Long operationTimeLapseDataPk) {
+        SfeBatchRecordsDTO batchRecordDto = new SfeBatchRecordsDTO();
+        SfeBatchRecords batchRecord = new SfeBatchRecords();
+        createBatchRecordObjFromGroupRecord(groupRecordDto, batchRecord);
+        batchRecordDto.setBatchReocord(batchRecord);
+        batchRecordDto.setIsNewBatch(groupRecordDto.getSfeBatchRecordsPk() == 0);
+        batchRecordDto.setOpCollectionBatchNumber(opCollectionBatchNumber);
+        batchRecordDto.setOperationTimeLapseDataPk(operationTimeLapseDataPk);
+        batchRecordDto.setSerialNumbersAssociatedToBatch(getBatchToSerialRecordFromGroupDto(groupRecordDto));
+        return batchRecordDto;
+    }
+
+    public void createBatchRecordObjFromGroupRecord(OperationStepBatchDTO groupRecord, SfeBatchRecords batchRecord) {
+        batchRecord.setSfeBatchRecordsPk(groupRecord.getSfeBatchRecordsPk());
+        batchRecord.setBatchNumber(groupRecord.getBatchNumber() != null ? groupRecord.getBatchNumber() : "001");
+        batchRecord.setBusinessUnit(groupRecord.getBusinessUnit());
+        batchRecord.setQuantity(groupRecord.getQuantity());
+        batchRecord.setSnsn(groupRecord.getMinStepSn());
+        batchRecord.setStatus(groupRecord.getStatus());
+        batchRecord.setRevision(groupRecord.getBatchRevision());
+    }
+
+    public List<SfeBatchToSerialNums> getBatchToSerialRecordFromGroupDto(OperationStepBatchDTO groupRecordDto) {
+        List<SfeBatchToSerialNums> batchToSerialRelRecords = new ArrayList<>();
+        if(groupRecordDto.getSerialNumbersAssociatedToBatch() != null && !groupRecordDto.getSerialNumbersAssociatedToBatch().isEmpty()) {
+            batchToSerialRelRecords.addAll(groupRecordDto.getSerialNumbersAssociatedToBatch());
+        } else if(groupRecordDto.getSerialNum() != null) {
+            //No batch record yet been created, need to add the group record's serial num in new batch's serial rel
+            List<GSerialAssign> serialAssignRecordsForWo =  gSerialAssignDAO.getGSerialAssignRecords(groupRecordDto.getWorkOrder(), groupRecordDto.getBusinessUnit());
+            if(serialAssignRecordsForWo != null && !serialAssignRecordsForWo.isEmpty()) {
+                GSerialAssign serialAssignRecord = serialAssignRecordsForWo.stream().filter(serialRecord -> serialRecord.getSerialnum().equals(groupRecordDto.getSerialNum()))
+                        .findFirst().orElse(null);
+                if(serialAssignRecord != null) {
+                    SfeBatchToSerialNums batchToSerialNumRel = new SfeBatchToSerialNums();
+                    batchToSerialNumRel.setgSerialAssignPk(serialAssignRecord.getGSerialAssignPk());
+                    batchToSerialRelRecords.add(batchToSerialNumRel);
+                }
+            }
+        }
+        return batchToSerialRelRecords;
+    }
+
+    public CustomElementSaveResponseDTO saveSnCustomData(CustomElementSaveRequestDto req) throws SQLException, Exception{
+        CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
+        boolean success = true;
+        SfeBatchRecords batchRecord = null;
+        SfeBatchRecordsDTO batchRecordDTO = req.getBatchRecordDTO();
+        Date now = dateUtils.getCurrentUTCDate();
+        String whoModified = userInfo.getLoginId();
+        if(batchRecordDTO != null) {
+            batchRecord = updateOrSaveBatchRecordOnCustomDataSave(batchRecordDTO, req.isWorkOrderSerializable(), false, now, whoModified);
+        }
+
+        if(req.getGroupRecord() != null) {
+            updateGroupRecordsOnCustomElementUpdate(Arrays.asList(req.getGroupRecord()), whoModified, now, false);
+        }
+        
+//      TODO: If we prevent to update data segment without batch then need to bring it into upper if block
+        boolean needToSaveCustomElementData = req.isCustomDataEdited()
+                && req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty();
+        List<SnCustomElementDataDTO> customElementData = req.getCustomElementsData();
+
+        success = initiateCustomDataSave(needToSaveCustomElementData, customElementData, req.getLoginId(), req.getModuleSn(), req.getWorkOrder(), req.getWorkCenter(), req.getOperationCode(), req.getStepOrder(), req.getOperationStatus(), req.getPartNumber(), req.getModuleType(),
+                req.getBusinessUnit(), req.getModuleFk(), req.getModuleRev(), req.getScreenName(),
+                batchRecord != null ? batchRecord.getBatchNumber(): null);
+
+        response.setSuccess(success);
+        return response;
+    }
+
+    public boolean initiateCustomDataSave(boolean needToSave, List<SnCustomElementDataDTO> customElementData, String whoModified, long moduleSn, String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, String moduleType, String businessUnit,
+                                          long operationPk, long operationRev, String screenName, String batchNumber) throws Exception {
+        if(needToSave) {
+            return saveCustomElementData(customElementData, whoModified, moduleSn, workOrder, workCenter, operationCode, stepOrder, operationStatus, partNumber, moduleType,
+                    businessUnit, operationPk, operationRev, screenName, batchNumber);
+        }
+        return true;
+    }
+
+
+    public void updateGroupRecordsOnCustomElementUpdate(List<SfeWorkOrderGroups> groupRecords, String whoModified, Date now, boolean isNew) throws Exception {
+        List<SfeWorkOrderGroups> updatedGroupRecords = new ArrayList<>();
+        for(SfeWorkOrderGroups group : groupRecords) {
+            updateGroupRecord(group, whoModified, now);
+            updatedGroupRecords.add(group);
+        }
+        shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(updatedGroupRecords, isNew);
+    }
+
+    public void updateGroupRecord(SfeWorkOrderGroups groupRecord, String whoModified, Date now) {
+        groupRecord.setRevision(groupRecord.getRevision() + 1);
+        groupRecord.setWhoModified(whoModified);
+        groupRecord.setDateModified(now);
+    }
+
+    public SfeBatchRecords updateOrSaveBatchRecordOnCustomDataSave(SfeBatchRecordsDTO batchRecordDTO, boolean isWorkOrderSerializable, boolean updatingBatchFromGroupManagementShopData,
+                                                                   Date now, String whoModified) throws Exception {
+        boolean isNew = true;
+        SfeBatchRecords batchRecord = batchRecordDTO.getBatchReocord();
+        List<SfeBatchToSerialNums> reqSerialNums = batchRecordDTO.getSerialNumbersAssociatedToBatch();
+        batchRecord.setWhoModified(whoModified);
+        batchRecord.setDateModified(now);
+        List<SfeBatchToSerialNums> relationsToSave = new ArrayList();
+        if(batchRecord.getSfeBatchRecordsPk() != 0) {
+            isNew = false;
+            batchRecord.setRevision(batchRecord.getRevision()+1);
+            //For group management shop data, only custom elements will be saved, serials will be assigned from outside shop data modal
+            if(isWorkOrderSerializable && !updatingBatchFromGroupManagementShopData) {
+                getBatchToSerialRelationsToSave(batchRecord, reqSerialNums, now);
+            }
+        } else {
+            batchRecord.setRevision(1);
+            if(isWorkOrderSerializable && reqSerialNums != null && reqSerialNums.size() > 0) {
+                updateBatchToSerialRelRecordsToHaveUpdatedDateAndWhoModified(reqSerialNums, null, whoModified, now, relationsToSave);
+            }
+        }
+        OpTimeLapseBatchRel newTimeLapseBatchRel = getUpdatedTimeLapseBatchRelOnCustomElementUpdate(batchRecordDTO, batchRecord, now);
+        shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, relationsToSave, newTimeLapseBatchRel);
+        return batchRecord;
+    }
+
+    public OpTimeLapseBatchRel getUpdatedTimeLapseBatchRelOnCustomElementUpdate(SfeBatchRecordsDTO batchRecordDTO, SfeBatchRecords batchRecord, Date now) {
+        OpTimeLapseBatchRel newTimeLapseBatchRel = null;
+        if (!StringHelper.isNullorEmpty(batchRecordDTO.getOpCollectionBatchNumber())) {
+            OpTimeLapseBatchRel existingTimeLapseBatchRel = shopFloorDAO.getOpTimeLapseBatchRelByTimeLapseBatch(batchRecordDTO.getOperationTimeLapseDataPk(), batchRecord.getBatchNumber(), batchRecord.getSnsn());
+            newTimeLapseBatchRel = new OpTimeLapseBatchRel();
+            if(!isNull(existingTimeLapseBatchRel)) {
+                newTimeLapseBatchRel.setOpTimeLapseBatchRelPk(existingTimeLapseBatchRel.getOpTimeLapseBatchRelPk());
+            }
+            newTimeLapseBatchRel.setOperationTimeLapseDataPk(batchRecordDTO.getOperationTimeLapseDataPk());
+            newTimeLapseBatchRel.setBatchNumber(batchRecord.getBatchNumber());
+            newTimeLapseBatchRel.setOpCollectionBatchNumber(batchRecordDTO.getOpCollectionBatchNumber());
+            newTimeLapseBatchRel.setSnsn(batchRecord.getSnsn());
+            newTimeLapseBatchRel.setrStatus("A");
+            newTimeLapseBatchRel.setWhoModified(userInfo.getLoginId());
+            newTimeLapseBatchRel.setDateModified(now);
+        }
+        return newTimeLapseBatchRel;
+    }
+
+
+
+    public List<SfeBatchToSerialNums> getBatchToSerialRelationsToSave(SfeBatchRecords batchRecord, List<SfeBatchToSerialNums> reqSerialNums, Date now) {
+        List<SfeBatchToSerialNums> relationsToSave = new ArrayList();
+        //Finding mismathes in existing associations and updated associations
+        List<SfeBatchToSerialNums> existingSerialNums = shopFloorDAO.getSerialNumbersListPerBatch(
+                batchRecord.getSfeBatchRecordsPk());
+        if(existingSerialNums != null && existingSerialNums.size() > 0) {
+            relationsToSave.addAll(findToBeUpdatedBatchToSerialRel(existingSerialNums, reqSerialNums, now));
+        } else {
+            if(reqSerialNums != null && reqSerialNums.size() > 0) {
+                updateBatchToSerialRelRecordsToHaveUpdatedDateAndWhoModified(reqSerialNums, null, userInfo.getLoginId(), now, relationsToSave);
+            }
+        }
+        return relationsToSave;
+    }
+
+    public List<SfeBatchToSerialNums> findToBeUpdatedBatchToSerialRel(List<SfeBatchToSerialNums> existingSerialNums, List<SfeBatchToSerialNums> reqSerialNums, Date now) {
+        List<SfeBatchToSerialNums> relationsToSave = new ArrayList<>();
+        String whoModified = userInfo.getLoginId();
+        if(reqSerialNums != null && reqSerialNums.size() > 0) {
+            List<SfeBatchToSerialNums> updatedSerialNums = new ArrayList<SfeBatchToSerialNums>
+                    (reqSerialNums);
+            List<Long> updateSerialPks = updatedSerialNums.stream()
+                    .map(serial -> serial.getgSerialAssignPk()).collect(Collectors.toList());
+            List<Long> requestedSerialPks = new ArrayList<Long> (updateSerialPks);
+            List<Long> existingSerialPks = existingSerialNums.stream()
+                    .map(serial -> serial.getgSerialAssignPk()).collect(Collectors.toList());
+            //Finding newly added association and saving them
+            updateSerialPks.removeAll(existingSerialPks);
+
+            if(updateSerialPks.size() > 0) {
+                updatedSerialNums = updatedSerialNums.stream()
+                        .filter(serial -> updateSerialPks.contains(serial.getgSerialAssignPk()))
+                        .collect(Collectors.toList());
+                updateBatchToSerialRelRecordsToHaveUpdatedDateAndWhoModified(updatedSerialNums, null, whoModified, now, relationsToSave);
+            }
+            //Finding deleted associations and deleting them from db
+            existingSerialPks.removeAll(requestedSerialPks);
+            if(existingSerialPks.size() > 0){
+                existingSerialNums = existingSerialNums.stream()
+                        .filter(serial -> existingSerialPks.contains(serial.getgSerialAssignPk()))
+                        .collect(Collectors.toList());
+                updateBatchToSerialRelRecordsToHaveUpdatedDateAndWhoModified(existingSerialNums, "I", whoModified, now, relationsToSave);
+            }
+        } else {
+            updateBatchToSerialRelRecordsToHaveUpdatedDateAndWhoModified(existingSerialNums, "I", whoModified, now, relationsToSave);
+        }
+        return relationsToSave;
+    }
+
+    public void updateBatchToSerialRelRecordsToHaveUpdatedDateAndWhoModified(List<SfeBatchToSerialNums> batchToSerials, String rStatus, String whoModified, Date now,
+                                                                             List<SfeBatchToSerialNums> relationsToSave) {
+        for(SfeBatchToSerialNums serial : batchToSerials) {
+            serial.setWhoModified(whoModified);
+            serial.setDateModified(now);
+            if(rStatus != null) {
+                serial.setrStatus(rStatus);
+            }
+            relationsToSave.add(serial);
+        }
+    }
+
+
     public CustomElementSaveResponseDTO saveNcCustomData(NcCustomDataSaveRequestDTO req) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
@@ -1864,7 +1973,7 @@ public class CustomDataCaptureService {
                             }
                         }
                         cal.add(Calendar.MINUTE, calval);
-                        
+
                         GNotificationCreateUpdateRequestDTO gNotificationCreateUpdateRequestDTOForEmail = new GNotificationCreateUpdateRequestDTO();
                         GNotificationCreateUpdateRequestDTO gNotificationCreateUpdateRequestDTOForText = new GNotificationCreateUpdateRequestDTO();
                         
@@ -2381,8 +2490,14 @@ public class CustomDataCaptureService {
     public FindCustomElementsResponseDTO findCutomElements(FindCustomElementsRequestDTO request) throws SQLException {
         FindCustomElementsResponseDTO response = new FindCustomElementsResponseDTO();
         Session session = sessionFactory.getCurrentSession();
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<GUiElements> customElements = customElementDao.findCustomElements(
-                session, request.getLabel(), request.getElementType(), request.getBusinessUnit(),
+                session, request.getLabel(), request.getElementType(), businessUnits,
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(), 
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
                 request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToCM(), request.getAppliesToSN(),
@@ -2432,7 +2547,7 @@ public class CustomDataCaptureService {
     }
 
     public String validateInputsForCustomElements(CustomElementCreateRequestDTO request) {
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         if ("recordAsset".equals(request.getElementType())) {
             if (!Strings.isBlank(request.getAssetFamily())) {
                 GtToolFamily toolFamily = gtToolFamilyDAO.getGtToolFamily(request.getAssetFamily(),"A", businessUnitList);
