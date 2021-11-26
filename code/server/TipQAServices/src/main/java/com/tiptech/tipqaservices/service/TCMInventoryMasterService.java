@@ -1,4 +1,4 @@
-// LINT_TAG 2FA61DEC345CC2A314E21A3BB43C8684D3669A1B01B4C76037E2348E01CB605F
+// LINT_TAG 318255EF0E1538C43D1BE715F4BA0BA292BC6148DE418041B2EAB528D0D3C399
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1340,8 +1340,7 @@ public class TCMInventoryMasterService {
     }
 
     public ImSetup getImSetup(BaseRequestDTO request) {
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        return temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(request.getBusinessUnit()), businessUnitList);
+        return temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(request.getBusinessUnit()), request.getBusinessUnit());
     }
     
     public boolean validateToolNum(ToolNumLookUpRequestDTO req) {
