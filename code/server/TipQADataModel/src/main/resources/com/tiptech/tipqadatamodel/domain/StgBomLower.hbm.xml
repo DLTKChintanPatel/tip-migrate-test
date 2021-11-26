@@ -145,6 +145,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "STG_BOM_LOWER001" ON "STG_BOM_LOWER" ("BUSINESS_UNIT", "BOM_UPPER_ID", "R_STATUS", "TRANS_TYPE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
 
   <database-object>

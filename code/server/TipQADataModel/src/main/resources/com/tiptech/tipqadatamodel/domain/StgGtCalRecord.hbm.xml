@@ -164,13 +164,12 @@
     <drop></drop>
   </database-object>
 
-
-  
-
-
-  
-
-
+  <database-object>
+    <create>
+      CREATE INDEX "STG_GT_CAL_RECORD001" ON "STG_GT_CAL_RECORD" ("BUSINESS_UNIT", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
 
   <database-object>
     <create>
