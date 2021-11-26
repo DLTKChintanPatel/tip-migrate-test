@@ -1,4 +1,4 @@
-// LINT_TAG D1FC5AD60AE92A4000DE6A633E82DEA8B4B448408B70CF33AB06E306AF0AC952
+// LINT_TAG 67D75D6F1B2EAAC98DA6FCAB50A41A03C23BF0A15720C79AAA681AF327E0ECA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,8 +73,8 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String repairNumber;
     private String hostMrpType;
     private String hostOrganization;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date hostLastImportDate;
     private long workOrderNoteMtsn;
     private long attachmentGrp;

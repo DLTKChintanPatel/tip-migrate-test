@@ -1,7 +1,12 @@
-// LINT_TAG 4E6B4EA1F62F4C5491BE883D8029B9458B68E72C6727FB7178F6868CD85B414C
+// LINT_TAG 3CC06A0FB4229D047E83B29D8FDCCB01B720DFE5AD667050E714FF9CB87D40CC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -21,6 +26,8 @@ public class ChEvaluation  extends DomainBase {
      private Long ncsn;
      private Long evaluationMtsn;
      private String whoModified;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateModified;
      private long attachmentGrp;
      private String popupComplete;

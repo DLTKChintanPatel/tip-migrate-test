@@ -1,8 +1,10 @@
-// LINT_TAG 9D12B0EB00E9A9AEDE7AAAA76D74B3D2BB5E5C3F3C29F05692213F72008E91E9
+// LINT_TAG A923A46E5D88ED63336B8A7F91242B27F6AA0A1481B6782CD63FFAF2F95F0F36
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -16,19 +18,19 @@ public class GWorkOrdersAudit extends DomainBase{
     private String workOrder;
     private String partNumber;
     private String subjobNum;
-    @JsonSerialize(using = UTCDateSerializer.class)
-    @JsonDeserialize(using = UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date adddate;
-    @JsonSerialize(using = UTCDateSerializer.class)
-    @JsonDeserialize(using = UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date jobdate;
     private String project;
     private BigDecimal orderQty;
     private String partRevision;
     private String planner;
     private String RStatus;
-    @JsonSerialize(using = UTCDateSerializer.class)
-    @JsonDeserialize(using = UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date schCompleteDate;
     private String templateRouteCodeUsed;
     private Long templateRouteRevUsed;
@@ -39,8 +41,8 @@ public class GWorkOrdersAudit extends DomainBase{
     private String businessUnit;
     private BigDecimal partStdCost;
     private String workOrderType;
-    @JsonSerialize(using = UTCDateSerializer.class)
-    @JsonDeserialize(using = UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date configEffDate;
     private String bomConfigId;
     private String productGroup;
