@@ -1,8 +1,10 @@
-// LINT_TAG 3A491E00F58BFF2FB24F9A6B8EE30E57D7F526363C311AEE345B460EE4A09E4A
+// LINT_TAG 5D38EBAF249729F4E421DD2EB0FC86A360E3BFFA17325CD2958DC0AD43DDE773
 package com.tiptech.tipqadatamodel.util;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,6 +47,9 @@ public class DateUtils {
 
     @Autowired
     GWorkDaysDAO gWorkDaysDAO;
+
+    @Autowired
+    BusinessUnitDAO businessUnitDAO;
 
     public static final String oracleISOSql = "YYYY-MM-DD HH24:MI:SS";
 
@@ -778,6 +783,11 @@ public class DateUtils {
     public boolean shouldConvertTimeZone(Date date) {
         return !truncate(date).equals(date);
 
+    }
+
+    public Date getCurrentBuTimeZoneDate(String businessUnit) {
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+        return convertToBuTimeZone(getCurrentUTCDate(), gBusinessUnit.getgBusinessUnitExt().getTimeZoneId());
     }
 }
 
