@@ -124,21 +124,21 @@
 
   <database-object>
     <create>
-      CREATE  INDEX "STG_VENDOR_SITES_001" ON "STG_VENDOR_SITES" ("BUSINESS_UNIT", "TRANS_TYPE", "R_STATUS")
+      CREATE INDEX "STG_VENDOR_SITES001" ON "STG_VENDOR_SITES" ("BUSINESS_UNIT", "TRANS_TYPE", "R_STATUS")
     </create>
     <drop></drop>
   </database-object>
 
   <database-object>
     <create>
-      CREATE INDEX "STG_VENDOR_SITES_002" ON "STG_VENDOR_SITES" ("BUSINESS_UNIT", "TRANS_TYPE", "V_NUMBER")
+      CREATE INDEX "STG_VENDOR_SITES002" ON "STG_VENDOR_SITES" ("BUSINESS_UNIT", "TRANS_TYPE", "V_NUMBER")
     </create>
     <drop></drop>
   </database-object>
 
   <database-object>
     <create>
-      CREATE INDEX "STG_VENDOR_SITES_003" ON "STG_VENDOR_SITES" ("BUSINESS_UNIT", "V_NUMBER", "SITE_CODE", "HOST_SITE_ID")
+      CREATE INDEX "STG_VENDOR_SITES003" ON "STG_VENDOR_SITES" ("BUSINESS_UNIT", "V_NUMBER", "SITE_CODE", "HOST_SITE_ID")
     </create>
     <drop></drop>
   </database-object>
