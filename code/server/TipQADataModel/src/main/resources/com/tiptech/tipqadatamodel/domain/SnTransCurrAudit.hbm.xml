@@ -258,6 +258,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "SN_TRANS_CURR_AUDIT003" ON "SN_TRANS_CURR_AUDIT" ("BUSINESS_UNIT", "REVISION", "SERIALNUM", "WORK_ORDER")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

@@ -56,6 +56,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE  INDEX "TM_ROOM_SETUP002" ON "TM_ROOM_SETUP" ("ROOM_SETUP", "BUSINESS_UNIT", "ROOM_SETUP_DESC", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

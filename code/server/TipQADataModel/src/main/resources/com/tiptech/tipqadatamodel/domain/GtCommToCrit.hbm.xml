@@ -48,6 +48,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "GT_COMM_TO_CRIT002" ON "GT_COMM_TO_CRIT" ("COMM_REF_NUM", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

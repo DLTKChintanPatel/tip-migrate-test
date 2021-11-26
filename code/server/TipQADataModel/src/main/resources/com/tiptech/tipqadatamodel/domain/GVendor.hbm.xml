@@ -325,6 +325,27 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_VENDOR005" ON "G_VENDOR" ("BUSINESS_UNIT", "V_NUMBER", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_VENDOR006" ON "G_VENDOR" ("BUSINESS_UNIT", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_VENDOR007" ON "G_VENDOR" ("SR_CATEGORY", "R_STATUS", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

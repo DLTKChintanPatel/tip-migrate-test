@@ -45,6 +45,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "SNTRANSSPECINSTREL002" ON "SN_TRANS_SPEC_INST_REL" ("BUSINESS_UNIT", "SNSN")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

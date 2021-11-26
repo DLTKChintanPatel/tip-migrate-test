@@ -1,4 +1,4 @@
-// LINT_TAG 6EDE2E54F4659F94F7F4C03EA7101F062391D6BFD590512FE0DDF9E484BC50FF
+// LINT_TAG 12A8ABC6BE2B02D2ADBF572F796B835621EA48EAC06B379CA01C44DA414DB69D
 /*
  */
 package com.tiptech.tipqadatamodel.dto;
@@ -140,7 +140,8 @@ public class ItemMasterDTO {
     private String dfltLocationAccept;
     private String intervalControlledItem;
     private String availableForMtbfReporting;
-
+    private Long matHandlingLifeMinutes;
+    private Long matHandlingLifeWarnMinutes;
 
     // non-db fields
     private boolean itemMakeBoolean;
@@ -1088,4 +1089,21 @@ public class ItemMasterDTO {
     public void setDfltLocationAccept(String dfltLocationAccept) {
         this.dfltLocationAccept = dfltLocationAccept;
     }
+
+    public Long getMatHandlingLifeMinutes() {
+        return matHandlingLifeMinutes;
+    }
+
+    public void setMatHandlingLifeMinutes(Long matHandlingLifeMinutes) {
+        this.matHandlingLifeMinutes = matHandlingLifeMinutes;
+    }
+
+    public Long getMatHandlingLifeWarnMinutes() {
+        return matHandlingLifeWarnMinutes;
+    }
+
+    public void setMatHandlingLifeWarnMinutes(Long matHandlingLifeWarnMinutes) {
+        this.matHandlingLifeWarnMinutes = matHandlingLifeWarnMinutes;
+    }
+
 }

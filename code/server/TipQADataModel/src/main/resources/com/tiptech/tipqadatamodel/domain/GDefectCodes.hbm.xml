@@ -134,6 +134,20 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_DEFECT_CODES002" ON "G_DEFECT_CODES" ("DEFECT_CODE", "BUSINESS_UNIT", "APPLIES_TO_NC", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_DEFECT_CODES003" ON "G_DEFECT_CODES" ("BUSINESS_UNIT", "APPLIES_TO_IP", "R_STATUS", "DEFECT_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

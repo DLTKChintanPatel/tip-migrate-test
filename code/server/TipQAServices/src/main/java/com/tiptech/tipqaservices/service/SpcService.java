@@ -1,4 +1,4 @@
-// LINT_TAG 1FC9E9FB454EA6D8E6944F5C9D2B21CB4C263F5A2DEDA481EB16198A639314B8
+// LINT_TAG C516AC664841BC39F9FA77F4BA6149B5827C0C7C3F98D590F15745B29D33AAB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -162,7 +162,7 @@ public class SpcService {
     public SpcMachineUpdateResponseDTO updateSaveSpcMachine(SpcMachineUpdateRequestDTO request) throws Exception {
         SpcMachineUpdateResponseDTO response = new SpcMachineUpdateResponseDTO();
         if (!isNullorEmpty(request.getSpcMachine().getMachine()) && !request.getSpcMachine().getMachine().trim().isEmpty()) {
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
             SpcMachineListRequestDTO listRequest = new SpcMachineListRequestDTO();
             listRequest.setBusinessUnit(request.getSpcMachine().getBusinessUnit());
             listRequest.setMachine(request.getSpcMachine().getMachine());

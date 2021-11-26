@@ -55,6 +55,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_FACTORY_OPERATION_REL02" ON "G_FACTORY_OPERATION_REL" ("FACTORY_CODE", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

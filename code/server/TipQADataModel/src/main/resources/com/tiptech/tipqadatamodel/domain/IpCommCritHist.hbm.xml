@@ -286,7 +286,21 @@
 
   <database-object>
     <create>
-      CREATE INDEX "IPCOMMCRITHIST001" ON "IP_COMM_CRIT_HIST" ("CRIT_CODE", "BUSINESS_UNIT") 
+      CREATE INDEX "IP_COMM_CRIT_HIST001" ON "IP_COMM_CRIT_HIST" ("BUSINESS_UNIT", "CRIT_CODE", "CRIT_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "IP_COMM_CRIT_HIST002" ON "IP_COMM_CRIT_HIST" ("BUSINESS_UNIT", "CRIT_CODE", "CRIT_REV")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "IPCOMMCRITHIST003" ON "IP_COMM_CRIT_HIST" ("CRIT_CODE", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>

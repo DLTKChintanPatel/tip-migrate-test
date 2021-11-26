@@ -1,4 +1,4 @@
-// LINT_TAG 21C5420335467473B68E1ED23C9569BBA6CB8C80204CECE71FCA0AB002D01BD8
+// LINT_TAG BB04A45B15AE5D99ED515EDF609A2A8A9684EA248FDDBB8872E0E46110CF3B74
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
@@ -676,7 +676,7 @@ public class RiCriteriaDAO extends BaseDAO{
 
             Criteria cr = session.createCriteria(RiCriteria.class);
             cr.add(Restrictions.eq("critCode", critCode));
-            cr.add(Restrictions.le("businessUnit", businessUnit));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
             cr.add(Subqueries.propertyEq("critRev", maxRevisionQuery));
             response = (RiCriteria) cr.uniqueResult();
             return response;

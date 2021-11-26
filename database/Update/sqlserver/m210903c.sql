@@ -869,29 +869,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903c71';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('G_REPAIR_ORDERS', 'DATE_CLOSED');
-		if @ex > 0
-		begin
-			UPDATE G_REPAIR_ORDERS SET DATE_CLOSED = DATEADD(MI, @timeDifferece, DATE_CLOSED) WHERE DATE_CLOSED IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903c72';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('G_REPAIR_ORDERS', 'PROMISE_DATE');
-		if @ex > 0
-		begin
-			UPDATE G_REPAIR_ORDERS SET PROMISE_DATE = DATEADD(MI, @timeDifferece, PROMISE_DATE) WHERE PROMISE_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
 
     set @currentFileName = 'm210903c73';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
@@ -1997,42 +1974,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903c165';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('GT_CAL_RECORD', 'NEXT_CAL_DATE');
-		if @ex > 0
-		begin
-			UPDATE GT_CAL_RECORD SET NEXT_CAL_DATE = DATEADD(MI, @timeDifferece, NEXT_CAL_DATE) WHERE NEXT_CAL_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903c166';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('GT_CAL_RECORD', 'CAL_DUE_DATE');
-		if @ex > 0
-		begin
-			UPDATE GT_CAL_RECORD SET CAL_DUE_DATE = DATEADD(MI, @timeDifferece, CAL_DUE_DATE) WHERE CAL_DUE_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903c167';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('GT_CAL_RECORD', 'START_DATE');
-		if @ex > 0
-		begin
-			UPDATE GT_CAL_RECORD SET START_DATE = DATEADD(MI, @timeDifferece, START_DATE) WHERE START_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
     set @currentFileName = 'm210903c168';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
 	if @res = 0
@@ -2369,18 +2310,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903c196';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('GT_MASTER', 'LAST_CAL_DATE');
-		if @ex > 0
-		begin
-			UPDATE GT_MASTER SET LAST_CAL_DATE = DATEADD(MI, @timeDifferece, LAST_CAL_DATE) WHERE LAST_CAL_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
     set @currentFileName = 'm210903c197';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
 	if @res = 0
@@ -2389,30 +2318,6 @@ Begin
 		if @ex > 0
 		begin
 			UPDATE GT_LOCATION SET DATE_REVISED = DATEADD(MI, @timeDifferece, DATE_REVISED) WHERE DATE_REVISED IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903c198';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('GT_MASTER', 'STATUS_CODE_DATE');
-		if @ex > 0
-		begin
-			UPDATE GT_MASTER SET STATUS_CODE_DATE = DATEADD(MI, @timeDifferece, STATUS_CODE_DATE) WHERE STATUS_CODE_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903c199';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('GT_MASTER', 'LAST_ACTIVITY_DATE');
-		if @ex > 0
-		begin
-			UPDATE GT_MASTER SET LAST_ACTIVITY_DATE = DATEADD(MI, @timeDifferece, LAST_ACTIVITY_DATE) WHERE LAST_ACTIVITY_DATE IS NOT NULL;
 		end;
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
@@ -2453,18 +2358,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903c203';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('GT_MASTER_HIST', 'LAST_ACTIVITY_DATE');
-		if @ex > 0
-		begin
-			UPDATE GT_MASTER_HIST SET LAST_ACTIVITY_DATE = DATEADD(MI, @timeDifferece, LAST_ACTIVITY_DATE) WHERE LAST_ACTIVITY_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
     set @currentFileName = 'm210903c204';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
 	if @res = 0
@@ -2473,54 +2366,6 @@ Begin
 		if @ex > 0
 		begin
 			UPDATE GT_MASTER SET HOST_LAST_IMPORT_DATE = DATEADD(MI, @timeDifferece, HOST_LAST_IMPORT_DATE) WHERE HOST_LAST_IMPORT_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903c205';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('GT_MASTER_HIST', 'LAST_CAL_DATE');
-		if @ex > 0
-		begin
-			UPDATE GT_MASTER_HIST SET LAST_CAL_DATE = DATEADD(MI, @timeDifferece, LAST_CAL_DATE) WHERE LAST_CAL_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903c206';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('GT_MASTER_HIST', 'CAL_DUE_DATE');
-		if @ex > 0
-		begin
-			UPDATE GT_MASTER_HIST SET CAL_DUE_DATE = DATEADD(MI, @timeDifferece, CAL_DUE_DATE) WHERE CAL_DUE_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903c207';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('GT_MASTER_HIST', 'STATUS_CODE_DATE');
-		if @ex > 0
-		begin
-			UPDATE GT_MASTER_HIST SET STATUS_CODE_DATE = DATEADD(MI, @timeDifferece, STATUS_CODE_DATE) WHERE STATUS_CODE_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903c208';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('GT_MASTER', 'RECALC_CAL_STATUS_DATE');
-		if @ex > 0
-		begin
-			UPDATE GT_MASTER SET RECALC_CAL_STATUS_DATE = DATEADD(MI, @timeDifferece, RECALC_CAL_STATUS_DATE) WHERE RECALC_CAL_STATUS_DATE IS NOT NULL;
 		end;
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
@@ -2537,29 +2382,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903c210';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('GT_MASTER_HIST', 'ESC_CALIB_DATE');
-		if @ex > 0
-		begin
-			UPDATE GT_MASTER_HIST SET ESC_CALIB_DATE = DATEADD(MI, @timeDifferece, ESC_CALIB_DATE) WHERE ESC_CALIB_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903c211';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('GT_MASTER_HIST', 'ESC_TRANS_DATE');
-		if @ex > 0
-		begin
-			UPDATE GT_MASTER_HIST SET ESC_TRANS_DATE = DATEADD(MI, @timeDifferece, ESC_TRANS_DATE) WHERE ESC_TRANS_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
 
     set @currentFileName = 'm210903c212';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
@@ -2597,17 +2419,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903c215';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('GT_MASTER_HIST', 'DUE_DATE');
-		if @ex > 0
-		begin
-			UPDATE GT_MASTER_HIST SET DUE_DATE = DATEADD(MI, @timeDifferece, DUE_DATE) WHERE DUE_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
 
     set @currentFileName = 'm210903c216';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
@@ -2645,17 +2456,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903c219';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('GT_MASTER_HIST', 'RECALC_CAL_STATUS_DATE');
-		if @ex > 0
-		begin
-			UPDATE GT_MASTER_HIST SET RECALC_CAL_STATUS_DATE = DATEADD(MI, @timeDifferece, RECALC_CAL_STATUS_DATE) WHERE RECALC_CAL_STATUS_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
 
     set @currentFileName = 'm210903c220';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
@@ -3388,31 +3188,7 @@ Begin
 		end;
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
-
-    set @currentFileName = 'm210903c281';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('IP_FIRST_RECEIPT', 'FIRST_DATE');
-		if @ex > 0
-		begin
-			UPDATE IP_FIRST_RECEIPT SET FIRST_DATE = DATEADD(MI, @timeDifferece, FIRST_DATE) WHERE FIRST_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903c282';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('IP_FIRST_RECEIPT', 'CONFIG_EFFECTIVE_DATE');
-		if @ex > 0
-		begin
-			UPDATE IP_FIRST_RECEIPT SET CONFIG_EFFECTIVE_DATE = DATEADD(MI, @timeDifferece, CONFIG_EFFECTIVE_DATE) WHERE CONFIG_EFFECTIVE_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
+	
     set @currentFileName = 'm210903c283';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
 	if @res = 0
@@ -3425,17 +3201,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903c284';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('IP_FIRST_RECEIPT_AUDIT', 'FIRST_DATE');
-		if @ex > 0
-		begin
-			UPDATE IP_FIRST_RECEIPT_AUDIT SET FIRST_DATE = DATEADD(MI, @timeDifferece, FIRST_DATE) WHERE FIRST_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
 
     set @currentFileName = 'm210903c285';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
@@ -3473,17 +3238,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903c288';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('IP_FIRST_RECEIPT_AUDIT', 'CONFIG_EFFECTIVE_DATE');
-		if @ex > 0
-		begin
-			UPDATE IP_FIRST_RECEIPT_AUDIT SET CONFIG_EFFECTIVE_DATE = DATEADD(MI, @timeDifferece, CONFIG_EFFECTIVE_DATE) WHERE CONFIG_EFFECTIVE_DATE IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
 
     set @currentFileName = 'm210903c289';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
@@ -5161,18 +4915,6 @@ Begin
 		if @ex > 0
 		begin
 			UPDATE NC_TASK_PLAN_HIST SET DATE_COMPLETED = DATEADD(MI, @timeDifferece, DATE_COMPLETED) WHERE DATE_COMPLETED IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
-    set @currentFileName = 'm210903c429';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('NC_TASK_PLAN', 'NEXT_ESC_DATE');
-		if @ex > 0
-		begin
-			UPDATE NC_TASK_PLAN SET NEXT_ESC_DATE = DATEADD(MI, @timeDifferece, NEXT_ESC_DATE) WHERE NEXT_ESC_DATE IS NOT NULL;
 		end;
     execute update_end_step @p_update_filename = @currentFileName;
 	end;

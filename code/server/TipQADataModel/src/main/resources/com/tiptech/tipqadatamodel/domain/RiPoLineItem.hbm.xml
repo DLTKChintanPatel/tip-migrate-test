@@ -220,15 +220,6 @@
 
   <database-object>
     <create>
-      CREATE INDEX "RI_PO_LINE_ITEM007" ON "RI_PO_LINE_ITEM" ("PO_NUMBER", "BUSINESS_UNIT", "RELEASE_NUM", "R_STATUS")
-    </create>
-    <drop></drop>
-  </database-object>
-
-
-
-  <database-object>
-    <create>
       CREATE SEQUENCE  "RI_PO_LINE_ITEM_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
     </create>
     <drop></drop>

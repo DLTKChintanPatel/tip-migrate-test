@@ -416,6 +416,41 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "SNTRANSHIST007" ON "SN_TRANS_HIST" ("BUSINESS_UNIT", "OPERATOR", "PART_NUMBER", "STEP_ORDER", "STEP_ORDER_SUB")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SNTRANSHIST008" ON "SN_TRANS_HIST" ("BUSINESS_UNIT", "DATE_CODE_QUANTITY", "PART_NUMBER", "R_STATUS, STEP_ORDER", "STEP_ORDER_SUB", "WORK_ORDER")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SNTRANSHIST009" ON "SN_TRANS_HIST" ("BUSINESS_UNIT", "DEFECTNUM", "DESIGNATE", "PART_NUMBER", "SERIALNUM")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SNTRANSHIST010" ON "SN_TRANS_HIST" ("BUSINESS_UNIT", "OPERATION", "STEP_ORDER", "STEP_ORDER_SUB", "WORK_ORDER")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SNTRANSHIST011" ON "SN_TRANS_HIST" ("ACCEPTED", "BUSINESS_UNIT", "OPERATION", "PART_NUMBER", "SERIALNUM", "STEP_ORDER", "STEP_ORDER_SUB", "WORK_ORDER")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

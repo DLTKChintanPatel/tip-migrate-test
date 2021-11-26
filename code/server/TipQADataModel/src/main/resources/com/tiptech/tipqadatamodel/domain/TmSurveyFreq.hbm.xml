@@ -56,6 +56,16 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "TM_SURVEY_FREQ002" ON "TM_SURVEY_FREQ" ("SURVEY_FREQ", "BUSINESS_UNIT", "SURVEY_FREQ_DESC", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+
 
 
   <database-object>

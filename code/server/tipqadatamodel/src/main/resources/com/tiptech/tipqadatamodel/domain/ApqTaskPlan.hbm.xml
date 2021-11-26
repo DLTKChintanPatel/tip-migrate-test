@@ -250,4 +250,37 @@
         <drop></drop>
         <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
     </database-object>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "APQ_TASK_PLAN001" ON "APQ_TASK_PLAN" ("TPSN", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "APQ_TASK_PLAN002" ON "APQ_TASK_PLAN" ("BUSINESS_UNIT", "APQSN")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "APQ_TASK_PLAN003" ON "APQ_TASK_PLAN" ("ASSIGN_TO", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "APQ_TASK_PLAN004" ON "APQ_TASK_PLAN" ("BUSINESS_UNIT", "NEXT_ESC_DATE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>
