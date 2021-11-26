@@ -186,7 +186,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX "STG_PERSONNEL_BUM001" ON "STG_PERSONNEL_BUM" ("PERSONNEL_ID", "LOGIN_ID", "R_STATUS")
+            CREATE INDEX "STG_PERSONNEL_BUM001" ON "STG_PERSONNEL_BUM" ("PERSONNEL_ID", "LOGINID", "R_STATUS")
         </create>
         <drop></drop>
     </database-object>
