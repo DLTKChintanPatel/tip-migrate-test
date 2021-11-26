@@ -1,4 +1,4 @@
-// LINT_TAG ABF95FEC5B185D62CEA4AAD5E40A2DA842E8EB2D5F122F5829C8DE174DFC0EEA
+// LINT_TAG CCB131C5EDB8BE387B19231647004D6B9A6A19D82901A5EE64242A74B4AA2B78
 'use strict';
 import {
     cloneDeep,
@@ -100,13 +100,15 @@ class NotificationTemplateFindFormController {
     }
 
     createNewTemplate() {
+        // hard coded bu of "???" as conditional-format notification template is not bu specific
+        let businessUnit = currentScope.moduleType == this.enums.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE ? "???" : this.userData.businessUnit;
         this.currentSelectedTemplate = {
             "description":  '',
             "content":      '',
             "subject":      '',
             "fromEmail":    '',
             "moduleType":   this.moduleType,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": businessUnit
         };
         this.$timeout(() => {
             this.repaint();
@@ -294,9 +296,11 @@ class NotificationTemplateFindFormController {
     }
 
     saveTemplateInDb(template) {
+        // hard coded bu of "???" as conditional-format notification template is not bu specific
+        let businessUnit = currentScope.moduleType == this.enums.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE ? "???" : this.userData.businessUnit;
         let params = {
             "template":     cloneDeep(template),
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": businessUnit
         };
         if (this.contentEdited) {
             params.contentEdited = true;
@@ -317,9 +321,11 @@ class NotificationTemplateFindFormController {
     }
 
     getNotificationTemplates() {
+        // hard coded bu of "???" as conditional-format notification template is not bu specific
+        let businessUnit = currentScope.moduleType == this.enums.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE ? "???" : this.userData.businessUnit;
         let params = {
             "moduleType":   this.moduleType,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": businessUnit
         };
         return this.dataService.getNotificationTemplates(params)
             .then(result => result.data)
@@ -669,6 +675,25 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'Segment Total Use', 'displayValue': 'Segment Total Use' },
                 { 'displayKey': 'Sysdate', 'displayValue': 'Sysdate' },
                 { 'displayKey': 'Current User', 'displayValue': 'Current User' }
+            ];
+        }
+
+        if (moduleType == this.enums.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE) {
+            return [
+                { 'displayKey': 'Cooler Expiration Date', 'displayValue': 'Cooler Expiration Date' },
+                { 'displayKey': 'Inventory Item Number', 'displayValue': 'Inventory Item Number' },
+                { 'displayKey': 'Operation Code', 'displayValue': 'Operation Code' },
+                { 'displayKey': 'Operation Status', 'displayValue': 'Operation Status' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'Remaining Cooler Minutes', 'displayValue': 'Remaining Cooler Minutes' },
+                { 'displayKey': 'Room Temperature Expiration Date', 'displayValue': 'Room Temperature Expiration Date' },
+                { 'displayKey': 'Shelf Life Expiration Date', 'displayValue': 'Shelf Life Expiration Date' },
+                { 'displayKey': 'Step Order', 'displayValue': 'Step Order' },
+                { 'displayKey': 'Sub Step Order', 'displayValue': 'Sub Step Order' },
+                { 'displayKey': 'Time Lapse Expiration Date', 'displayValue': 'Time Lapse Expiration Date' },
+                { 'displayKey': 'Time Lapse Warning', 'displayValue': 'Time Lapse Warning' },
+                { 'displayKey': 'Work Center', 'displayValue': 'Work Center' },
+                { 'displayKey': 'Work Order', 'displayValue': 'Work Order' }
             ];
         }
 

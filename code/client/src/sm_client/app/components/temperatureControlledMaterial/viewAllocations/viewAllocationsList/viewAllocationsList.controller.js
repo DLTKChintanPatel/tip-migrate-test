@@ -1,4 +1,4 @@
-// LINT_TAG 133EBF68B25D03A643E8ECDC7FDD80DA86ED8FE8E3F5C0333085A8509FA0E1C1
+// LINT_TAG D5F3848843066C3F44331EC54E85DCD44D24A15054327CA1409A863D2AD339CC
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -28,7 +28,6 @@ class ViewAllocationsListController extends ViewAllocationsController {
         this.materialExpirViewOverrideGridData = [];
         this.currentSelectedViewOverrideRecord = null;
         this.initViewOverrideAttachmentBar();
-        this.conditionalFormatEmailTemplate = "The Condition '%1%' has been met for the following Work Order:\n<Work Order>\n<Operation Code>\n<Step Order>\n<Inventory Item Number>\n<Shelf Life Expiration Date>\n<Shelf Life WIP Expiration Date>\n<Room Temperature Expiration Date>\n";
 
         this.queryArg = {
             "queryType":    'IM_VIEW_ALLOC',
