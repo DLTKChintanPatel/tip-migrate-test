@@ -1,4 +1,4 @@
-// LINT_TAG EF50052C294FAB0FE8B21D68FA3A51E1C0D2037AA3700CB8BCD96705BE66D181
+// LINT_TAG A2F3695F10C7649A4F3CF3C4758FD8D64974D68BC94DA20C1508A1CC2A745B2D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
@@ -172,6 +172,9 @@ public class ConditionalFormatService {
         format.setTextColor(request.getTextColor());
         format.setSendEmail(request.getSendEmail());
         format.setSendSms(request.getSendSms());
+        if (StringUtils.isNotEmpty(request.getNotificationTemplate())) {
+            format.setNotificationTemplate(request.getNotificationTemplate());
+        }
         if (StringUtils.isNotEmpty(request.getRecipients())) {
             format.setRecipients(request.getRecipients());
         } else {
