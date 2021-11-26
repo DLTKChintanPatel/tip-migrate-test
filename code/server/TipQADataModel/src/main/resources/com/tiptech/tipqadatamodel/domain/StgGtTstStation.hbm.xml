@@ -54,6 +54,14 @@
     </database-object>
 
 
+    <database-object>
+        <create>
+            CREATE INDEX "STG_GT_TST_STATION001" ON "STG_GT_TST_STATION" ("BUSINESS_UNIT", "R_STATUS", "TRANS_TYPE")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
 
     <database-object>
         <create>

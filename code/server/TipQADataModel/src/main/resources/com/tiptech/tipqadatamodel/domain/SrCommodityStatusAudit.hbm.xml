@@ -81,6 +81,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "SR_COMMODITY_STATUS_AUDIT02" ON "SR_COMMODITY_STATUS_AUDIT" ("SR_COMMODITY_STATUS_AUDIT_PK", "UPDATE_TYPE")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
   <database-object>
     <create>

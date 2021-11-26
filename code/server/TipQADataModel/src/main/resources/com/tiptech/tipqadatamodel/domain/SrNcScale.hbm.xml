@@ -55,6 +55,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "SR_NC_SCALE002" ON "SR_NC_SCALE" ("BUSINESS_UNIT", "NC_DISPOSITION")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>

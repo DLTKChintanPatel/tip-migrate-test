@@ -65,6 +65,13 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "TCM_WO_RELATION002" ON "TCM_WO_RELATION" ("P_NAME", "BUSINESS_UNIT", "R_STATUS", "C_NAME")
+        </create>
+        <drop></drop>
+    </database-object>
+
 
 
   <database-object>

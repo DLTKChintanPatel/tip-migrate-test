@@ -83,6 +83,14 @@
   </database-object>
 
 
+    <database-object>
+        <create>
+            CREATE INDEX "STG_ASL001" ON "STG_ASL" ("BUSINESS_UNIT", "R_STATUS", "TRANS_TYPE")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
 
   <database-object>
     <create>

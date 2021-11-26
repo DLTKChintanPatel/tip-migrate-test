@@ -83,6 +83,34 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "SR_COMMODITY_STATUS003" ON "SR_COMMODITY_STATUS" ("BUSINESS_UNIT", "COMM_REF_NUM")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SR_COMMODITY_STATUS004" ON "SR_COMMODITY_STATUS" ("BUSINESS_UNIT", "SITE_CODE", "SUPPLIER_NUMBER")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SR_COMMODITY_STATUS005" ON "SR_COMMODITY_STATUS" ("BUSINESS_UNIT", "SUPPLIER_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SR_COMMODITY_STATUS006" ON "SR_COMMODITY_STATUS" ("BUSINESS_UNIT", "SUPPLIER_NUMBER")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>
