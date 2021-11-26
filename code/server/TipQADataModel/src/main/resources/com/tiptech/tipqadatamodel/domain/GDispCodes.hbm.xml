@@ -96,6 +96,20 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_DISP_CODES002" ON "G_DISP_CODES" ("BUSINESS_UNIT", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_DISP_CODES003" ON "G_DISP_CODES" ("BUSINESS_UNIT", "DIS_CODE", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

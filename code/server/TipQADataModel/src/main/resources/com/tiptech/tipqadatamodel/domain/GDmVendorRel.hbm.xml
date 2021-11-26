@@ -59,6 +59,26 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_DM_VENDOR_REL002" ON "G_DM_VENDOR_REL" ("DMSN", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_DM_VENDOR_REL003" ON "G_DM_VENDOR_REL" ("SUPPLIER", "DMSN", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_DM_VENDOR_REL004" ON "G_DM_VENDOR_REL" ("SUPPLIER", "SITE_CODE", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
 
 
   <database-object>
