@@ -120,7 +120,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "SR_RECEIVER004" ON "SR_RECEIVER" ("BUSINESS_UNIT", "SR_RECEIVER_ID", "R_STATUS")
+            CREATE INDEX "SR_RECEIVER004" ON "SR_RECEIVER" ("BUSINESS_UNIT", "SR_RECEIVER_ID", "R_STATUS")
         </create>
         <drop></drop>
     </database-object>
@@ -128,7 +128,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "SR_RECEIVER005" ON "SR_RECEIVER" ("BUSINESS_UNIT", "RECEIVER_NUM", "R_STATUS")
+            CREATE INDEX "SR_RECEIVER005" ON "SR_RECEIVER" ("BUSINESS_UNIT", "RECEIVER_NUM", "R_STATUS")
         </create>
         <drop></drop>
     </database-object>
