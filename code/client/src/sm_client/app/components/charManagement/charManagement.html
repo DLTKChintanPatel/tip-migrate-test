@@ -5,7 +5,8 @@
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a ui-sref="app.receivinginspection.receivinginspectionlist">{{vm.vari[0].RECEIVING_INSPECTION}}</a>
+            <a ng-if="vm.fromModule == 'IP'" ui-sref="app.ipinspect.ipinspectlist">{{vm.vari[0].IN_PROCESS_INSPECTION}}</a>
+            <a ng-if="vm.fromModule == 'RI'"  ui-sref="app.receivinginspection.receivinginspectionlist">{{vm.vari[0].RECEIVING_INSPECTION}}</a>
         </li>
     </ul>
 </div>

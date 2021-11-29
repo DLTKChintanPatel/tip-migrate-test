@@ -1,4 +1,4 @@
-// LINT_TAG 88F274630E0739BA4D6158046A2C8A4E935ED2845816344B7E4C7BDD48D6B03
+// LINT_TAG B13BCCC347370EF654878A527572233C029C393FB72120A73419287D262A4ED9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10560,8 +10560,8 @@ class DataService {
         return this.doPut('queryCharManagement', params);
     }
 
-    getCharManagementDrawingFile(params) {
-        return this.doPut('getCharManagementDrawingFile', params, undefined, { "responseType": "arraybuffer" });
+    getCharManagementDrawingFilePdf(params) {
+        return this.doPut('getCharManagementDrawingFilePdf', params, undefined, { "responseType": "arraybuffer" });
     }
 
     getCharManagementBubbles(params) {
@@ -10962,6 +10962,10 @@ class DataService {
 
     applyCustomDataChangesFromShopDataToAllBatchesInAGroup(params) {
         return this.doPut('sn/dataCapture/applyCustomChangesToAllBatchInGroupFromShopData', params);
+    }
+
+    getCharManagementDrawingFilePng(params) {
+        return this.doPut('getCharManagementDrawingFilePng', params);
     }
 
     static factory($q, $http, restService) {
