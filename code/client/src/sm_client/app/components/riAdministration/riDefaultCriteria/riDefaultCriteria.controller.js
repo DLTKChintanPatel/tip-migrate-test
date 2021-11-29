@@ -1,4 +1,4 @@
-// LINT_TAG D3CDF1885CC5354BD36B78803E2CE0A849E3F81B5EAED24F1F8E4B5E212AC224
+// LINT_TAG C1FF5D7BBD649FE5E9C0CA2DCC35FD0EEF1E35564092D7652E3C11CB4B767A16
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -105,6 +105,29 @@ class RiDefaultCriteriaController extends ComponentController {
                 });
             }
         });
+    }
+
+    calculateToleranceFieldValues() {
+        if (!this.dataLoading) {
+            if (this.critRecord.toleranceType == "B" && this.critRecord.target != null) {
+                this.critRecord.specMin = parseFloat(this.critRecord.target) - parseFloat(this.critRecord.bilateralTolerance);
+                this.critRecord.specMax = parseFloat(this.critRecord.target) + parseFloat(this.critRecord.bilateralTolerance);
+                this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
+                this.critRecord.specMax = this.convertToDecimalPlaces(this.critRecord.specMax);
+                this.critRecord.bilateralTolerance = this.convertToDecimalPlaces(this.critRecord.bilateralTolerance);
+                this.critRecord.bilateralTolerance = this.convertToDecimalPlaces(this.critRecord.bilateralTolerance);
+                this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
+            }
+            if (this.critRecord.toleranceType == "U" && this.critRecord.target != null) {
+                this.critRecord.specMin = parseFloat(this.critRecord.target) - parseFloat(this.critRecord.negativeTolerance);
+                this.critRecord.specMax = parseFloat(this.critRecord.target) + parseFloat(this.critRecord.positiveTolerance);
+                this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
+                this.critRecord.specMax = this.convertToDecimalPlaces(this.critRecord.specMax);
+                this.critRecord.negativeTolerance = this.convertToDecimalPlaces(this.critRecord.negativeTolerance);
+                this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
+            }
+            this.dataChanged();
+        }
     }
 
     menuAccess() {

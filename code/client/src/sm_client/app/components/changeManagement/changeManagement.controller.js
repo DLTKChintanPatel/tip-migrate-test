@@ -1,4 +1,4 @@
-// LINT_TAG FE2F73D570F4374597098696FB5135152E8C4F17D8A47F86E9DFA30C56F77AA2
+// LINT_TAG FCCA5816E32D6F6A603FAE538BA259B2E8E028A7EBE31B39600A7F58049B92A2
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1590,11 +1590,15 @@ class ChangeManagementController extends ComponentController {
     }
 
     prepareCaLines() {
+        let shouldTransferText = lodash.get(this.domain.getCmType(), "transferTextGenCA", "F" ) == "T";
+        let discrepSourceMtsn = shouldTransferText ? lodash.get(this.domain.getCmRecord(), "changeDescMtsn", 0) : 0;
+        let attachmentGrp = shouldTransferText ? lodash.get(this.domain.getCmRecord(), "changeDescAttachGrp", 0) : 0;
+
         let lineItem = {
-            "discrepSourceMtsn":   lodash.get(this.domain.getCmRecord(), "changeDescMtsn", 0),
-            "discrepSourceBU":     lodash.get(this.domain.getCmRecord(), "businessUnit", this.userData.businessUnit),
+            "discrepSourceMtsn":   discrepSourceMtsn,
+            "discrepSourceBU":     this.userData.businessUnit,
             "discrepSourceModule": "CM",
-            "attachmentGrp":       lodash.get(this.domain.getCmRecord(), "changeDescAttachGrp", 0),
+            "attachmentGrp":       attachmentGrp,
             "cmsn":                lodash.get(this.domain.getCmRecord(), "cmsn", 0),
             "businessUnit":        this.domain.getCmRecord().businessUnit
         };

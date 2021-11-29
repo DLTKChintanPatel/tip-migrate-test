@@ -1,4 +1,4 @@
-// LINT_TAG D6F0F846B7C692D5269FB97A9799E99CDDD3DE0E585CED6477AD2D09823D16D7
+// LINT_TAG 504CB22B813F8E6A4CB85F3A8249725ADEFF19456813175798C74FA18208DBF7
 'use strict';
 import $log from 'hlog';
 import cmEscalationController from '../cmEscalation.controller';
@@ -9,7 +9,7 @@ class cmEscalationQueryController extends cmEscalationController {
         this.cmEscalationQueryService = cmEscalationQueryService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.queryData = [];
-        this.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
+        this.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL", "VD" ];
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         var self = this;
@@ -87,7 +87,7 @@ class cmEscalationQueryController extends cmEscalationController {
 
     selectAllOpenStatus() {
         if (!this.allOpenStatusSelected) {
-            this.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
+            this.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
         } else {

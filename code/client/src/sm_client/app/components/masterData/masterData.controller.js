@@ -1,4 +1,4 @@
-// LINT_TAG 1C16BB2A1F06940D0C017E0C10383446E40236120AE057B5A6E6B2E0946A71FC
+// LINT_TAG F5E19E241C06FE95A9017A2134172362B940CD2E0C0FDE212AF05798273E6487
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -41,7 +41,7 @@ class MasterDataController extends ComponentController {
             elem.configEffDate = new Date(elem.configEffDate);
         }
         if ( elem.dateModifiedRouting ) {
-            elem.dateModifiedRouting = new Date(elem.dateModifiedRouting);
+            elem.dateModifiedRouting = this.frmtDateDetailedToDate(new Date(elem.dateModifiedRouting));
         }
         if ( elem.hostLastImportDate ) {
             elem.hostLastImportDate = new Date(elem.hostLastImportDate);
@@ -63,7 +63,7 @@ class MasterDataController extends ComponentController {
             newElem.configEffDate = this.dateToFrmtDate(newElem.configEffDate);
         }
         if ( newElem.dateModifiedRouting ) {
-            newElem.dateModifiedRouting = this.dateToFrmtDate(newElem.dateModifiedRouting);
+            newElem.dateModifiedRouting = this.frmtDateDetailedToDate(newElem.dateModifiedRouting);
         }
         if ( newElem.hostLastImportDate ) {
             newElem.hostLastImportDate = this.dateToFrmtDate(newElem.hostLastImportDate);

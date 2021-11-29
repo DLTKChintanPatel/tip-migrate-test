@@ -1,4 +1,4 @@
-// LINT_TAG 59D6750385BB8B2B66DED886124DDA377FB96E83555126B28CB8F7E834122FFD
+// LINT_TAG AB00B0143B61FDB5BD849E0DBFD688C5BC3998C73BCBF2E6A12D01E173257772
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -326,7 +326,7 @@ class securityGroupListController extends LoginIdController {
         const deletedSecGroup = this.domain.securityGroupGridData.splice(this.currentRecordIndex, 1);
         const group = deletedSecGroup.pop();
         if (group.acIdSecgrpRelPk) {
-            group.dateModified = new Date(group.dateModified);
+            group.dateModified = this.frmtDateDetailedToDate(new Date(), true);
             group.allowMaintainPublicGrids = group.allowMaintainPublicGrids ? 'T' : 'F';
             this.deletedSecurityGroups.push(group);
         }
