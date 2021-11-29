@@ -1,15 +1,15 @@
-// LINT_TAG 9A46F08F33ABC4C9A630B3DD8F12747EE9FB0F2BCB78CBB449B0F1C291D1175E
+// LINT_TAG D719C5245EBBAB400F13B793633002B97D897A92BE9AB4CFAF06CC55B1F0513
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mchange.v1.util.ArrayUtils;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
+import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeClassificationDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeDispositionDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
 import com.tiptech.tipqadatamodel.dao.CmEscalationDAO;
-import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CmTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
@@ -23,7 +23,6 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.domain.CmType;
 import com.tiptech.tipqadatamodel.domain.CmAging;
 import com.tiptech.tipqadatamodel.domain.CmAppr;
 import com.tiptech.tipqadatamodel.domain.CmChangeClassification;
@@ -45,18 +44,17 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
-import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ApqTrackingReportResultDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListForEscResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CmTrackingReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CmTrackingReportResultDTO;
-import com.tiptech.tipqadatamodel.dto.CmTypeListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmTaskPlanDTO;
+import com.tiptech.tipqadatamodel.dto.CmTrackingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmTrackingReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeToRptTypeRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CmVoidDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidRequestDTO;
@@ -1564,7 +1562,32 @@ public class ChangeManagementService {
 
     public CmVoidListResponseDTO getCmVoidList(CmVoidListRequestDTO request) {
         CmVoidListResponseDTO response = new CmVoidListResponseDTO();
-        response.setCmList(changeManagementDAO.getCmVoidList(request));
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> cmTypesToView = allowDenyMap.get("CMTypesView");
+        List<String> cmTypesToEdit = allowDenyMap.get("CMTypesEdit");
+        List<CmVoidDTO> cmVoidRecords = changeManagementDAO.getCmVoidList(request,cmTypesToView);
+
+        HashMap<String, String> cmTypesAvailableToViewOnly = new HashMap<>();
+
+
+        for (String key : cmTypesToView) {
+            cmTypesAvailableToViewOnly.put(key, key);
+        }
+
+
+        for (String key : cmTypesToEdit) {
+            cmTypesAvailableToViewOnly.remove(key);
+        }
+
+
+        for (CmVoidDTO cmRecord : cmVoidRecords) {
+            if (cmTypesAvailableToViewOnly.containsKey(cmRecord.getCmType())) {
+                cmRecord.setCMVoidRecordViewOnly(Boolean.TRUE);
+            } else {
+                cmRecord.setCMVoidRecordViewOnly(Boolean.FALSE);
+            }
+        }
+        response.setCmList(cmVoidRecords);
         return response;
     }
 
