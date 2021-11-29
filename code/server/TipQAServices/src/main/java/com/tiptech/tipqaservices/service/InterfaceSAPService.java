@@ -1,4 +1,4 @@
-// LINT_TAG 4385D3DFAFF5532EB1249C1F41E399771529B1F64A75A5FB37DF14F2D69E405B
+// LINT_TAG A5B6CF64CDB92165BABEC1551B020234CF7A1DEE3FA61437EFFD6493D2E1FE39
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -72,7 +72,7 @@ public class InterfaceSAPService extends InterfaceERPService {
                 agentUrl = sapAgentServiceName.vendor + "?sap-client=%SAP_CLIENT_ID%&$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' %purchasingOrganization% &";
                 break;
             case PO_LINE:
-                agentUrl = sapAgentServiceName.POLine + "?sap-client=%SAP_CLIENT_ID%&$filter= Werks eq '%plantCode%' %purchaseTypeParam% and Eindt eq datetime'%lastRanDate%'&";
+                agentUrl = sapAgentServiceName.POLine + "?sap-client=%SAP_CLIENT_ID%&$filter= Werks eq '%plantCode%' %companyCode% %purchaseTypeParam% and Eindt eq datetime'%lastRanDate%'&";
                 break;
             case PROJECT:
                 agentUrl = sapAgentServiceName.project + "?sap-client=%SAP_CLIENT_ID%&$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";

@@ -1,4 +1,4 @@
-// LINT_TAG 5A06D37AB366B1225D630E1E786624084C78D5BBEF89385979965C5B57D44907
+// LINT_TAG AE8AAEE6CE34CC83C6A30C1D40627A593FB2092B0F51E679FBE8DD5A09581B33
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,6 +62,9 @@ public class SAPOptions {
 
     @JsonProperty("poLineAllowablePlants")
     public String poLineAllowablePlants;
+
+    @JsonProperty("poLineAllowableCompanyCodes")
+    public String poLineAllowableCompanyCodes;
 
     @JsonProperty("vendorPurchasingOrganization")
     public String vendorPurchasingOrganization;
