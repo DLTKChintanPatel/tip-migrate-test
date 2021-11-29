@@ -1,7 +1,12 @@
-// LINT_TAG CF8156A3BDF96855368264B04FEC413DD06B477EBBEB0CE1F981AC08FEAB7535
+// LINT_TAG DCF2BBB4E629F8CAF2328A318F1F26C6D5AFE566C58F365E465E0E89BE9081D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -21,10 +26,14 @@ public class GtVendUse  extends DomainBase {
      private String poNumber;
      private Long lineNumber;
      private String outEmployee;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date outDate;
      private String outLocation;
      private String outStockRoom;
      private String inEmployee;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date inDate;
      private String inLocation;
      private String inStockRoom;
@@ -32,11 +41,14 @@ public class GtVendUse  extends DomainBase {
      private Long vendUseMtsn;
      private String businessUnit;
      private String shipperNumber;
+     
      private Date shipperDate;
      private String supplierAuthDoc;
      private Date supplierAuthDate;
      private long vendUseSn;
      private String parentToolNum;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date inDateCompleted;
      private String siteCode;
      private String gtStatusCode;

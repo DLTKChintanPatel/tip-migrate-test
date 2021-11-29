@@ -1,10 +1,12 @@
-// LINT_TAG 7F88F5F70E345BCB35A0EFC3E3BB41FB5C6FAEA986535EBBE1E9B8975738CC59
+// LINT_TAG AD77D30C9AF5693340E86339E4DF91D1B46536E2586224D9EC150CD67AB38B1D
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -17,10 +19,17 @@ public class SfeMaterialAllocationDTO {
     private Date coolerExpirationDate;
     private Long remainingCoolerMinutes;
 
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date matHandlingExpLifeDate;
+
     //TCM_INVENTORY
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeExpirationDate;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date shelfLifeWipExpirationDate;
 
     //TCM_TRANSACTION
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -36,6 +45,8 @@ public class SfeMaterialAllocationDTO {
         i++;
         this.shelfLifeExpirationDate = (Date)element[i++];
         this.roomTemperatureExpirationDate = (Date)element[i++];
+        this.shelfLifeWipExpirationDate = (Date)element[i++];
+        this.matHandlingExpLifeDate = (Date)element[i++];
     }
 
     public String getWorkOrder() {
@@ -76,5 +87,21 @@ public class SfeMaterialAllocationDTO {
 
     public void setRoomTemperatureExpirationDate(Date roomTemperatureExpirationDate) {
         this.roomTemperatureExpirationDate = roomTemperatureExpirationDate;
+    }
+
+    public Date getMatHandlingExpLifeDate() {
+        return matHandlingExpLifeDate;
+    }
+
+    public void setMatHandlingExpLifeDate(Date matHandlingExpLifeDate) {
+        this.matHandlingExpLifeDate = matHandlingExpLifeDate;
+    }
+
+    public Date getShelfLifeWipExpirationDate() {
+        return shelfLifeWipExpirationDate;
+    }
+
+    public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
+        this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
     }
 }

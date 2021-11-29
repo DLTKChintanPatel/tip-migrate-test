@@ -1,4 +1,4 @@
-// LINT_TAG 14EBBEBC2285703632443AA5DBE080469C1DF10997620EA7F20673D8B24E6730
+// LINT_TAG 43E0DF21DB052C5B8C993D1A778C2EACC52D51E2A3AA27D4F1D208BF98743E47
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -23,6 +26,8 @@ public class GtMaster  extends DomainBase {
      private String gtype;
      private String category;
      private String certificateNum;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date lastActivityDate;
      private String gaugeIdentity;
      private String location;
@@ -33,7 +38,11 @@ public class GtMaster  extends DomainBase {
      private String frequencyType;
      private String associatedTo;
      private String commRefNum;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date lastCalDate;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date calDueDate;
      private Long totalNumUses;
      private Long calUses;
@@ -48,8 +57,14 @@ public class GtMaster  extends DomainBase {
      private BigDecimal toolNumCost;
      private String lastCalBy;
      private String delinqNoticeSent;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date statusCodeDate;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date delinqNoticeDate;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date purchaseDate;
      private String modelNum;
      private String rangeNum;
@@ -65,15 +80,23 @@ public class GtMaster  extends DomainBase {
      private String deptNumber;
      private String calStatus;
      private String useAsTstStation;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private Long toolNumRev;
      private String RStatus;
      private Long origFrequency;
      private String useAsFreqAdj;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date freqChangeDate;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date escCalibDate;
      private String escCalibLoginid;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date escTransDate;
      private String escTransLoginid;
      private long attachmentGrp;
@@ -91,6 +114,8 @@ public class GtMaster  extends DomainBase {
      @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date invRefDocDate;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date invPostDate;
      private String toolClass;
      private String unitOfMeasure;
@@ -111,6 +136,8 @@ public class GtMaster  extends DomainBase {
      private Long pmGtsn;
      private String pmStatus;
      private String locationCode;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date dateService;
      private String VNumber;
      private BigDecimal cost;
@@ -122,10 +149,14 @@ public class GtMaster  extends DomainBase {
      private String invLastAccounted;
      private String technician;
      private String transOutDisplayMessage;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date dueDate;
      private String skillLevel;
      private String recalcCalDue;
      private String siteCode;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date recalcCalStatusDate;
      private String passFail;
      private String nationalStockroomNumber;
@@ -134,13 +165,19 @@ public class GtMaster  extends DomainBase {
      private String rawUid;
      private String concatenatedUid;
      private String uidConfirmed;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date dateConfirmed;
      private String whoConfirmed;
      private String toolCriticalityCode;
      private Long priority;
      private String storageType = "N/A";
+     private String setAllocMatCureOnOpComp;
+     private String initMachHandlExpInSfe;
 
     //Agent Fields
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date hostLastImportDate;
     private String hostMrpType;
     private String hostOrganization;
@@ -171,7 +208,8 @@ public class GtMaster  extends DomainBase {
         this.recalcCalDue = recalcCalDue;
         this.uidConfirmed = uidConfirmed;
     }
-    public GtMaster(long gtMasterPk, String toolNum, String stockRoom, String gtype, String category, String certificateNum, Date lastActivityDate, String gaugeIdentity, String location, String toolNumDesc, String manufacturer, String manufacturerSn, Long frequency, String frequencyType, String associatedTo, String commRefNum, Date lastCalDate, Date calDueDate, Long totalNumUses, Long calUses, String calIntOrExt, Long gtMasterMtsn, String calStandard, String gtStatusCode, String statusCodeLogin, String cmsNumber, String locationCmnts, String environmentNum, BigDecimal toolNumCost, String lastCalBy, String delinqNoticeSent, Date statusCodeDate, Date delinqNoticeDate, Date purchaseDate, String modelNum, String rangeNum, String accuracy, String subdivided, String wearTolerrance, String partNumber, String partRevision, String fixedAssetNumber, String poNumber, Long lineNumber, Long catalogMtsn, String deptNumber, String calStatus, String useAsTstStation, Date dateModified, String whoModified, Long toolNumRev, String RStatus, Long origFrequency, String useAsFreqAdj, Date freqChangeDate, Date escCalibDate, String escCalibLoginid, Date escTransDate, String escTransLoginid, long attachmentGrp, String businessUnit, String fedSupplyCode, String fedSupplyClass, String owningContract, String contractAuthDoc, Date contractAuthDate, Date contractPostDate, Date invDate, String invRefDoc, Date invRefDocDate, Date invPostDate, String toolClass, String unitOfMeasure, Long toolQuantity, String testStationNum, String isTextRevised, String owningOrganization, String weight, String owningDepartment, String firmwareRevision, String natoStockroomNumber, String loantype, String toolLimitationCode, Long toolLimitationMtsn, long toolLimitationAttachGrp, String lastPmBy, Long calGtsn, Long pmGtsn, String pmStatus, String locationCode, Date dateService, String VNumber, BigDecimal cost, BigDecimal extendedCost, String toolFamily, String industrialSecClass, String custodian, BigDecimal calibrationCost, String invLastAccounted, String technician, String transOutDisplayMessage, Date dueDate, String skillLevel, String recalcCalDue, String siteCode, Date recalcCalStatusDate, String passFail, String nationalStockroomNumber, String otherStockroomNumber, String storedUid, String rawUid, String concatenatedUid, String uidConfirmed, Date dateConfirmed, String whoConfirmed, String toolCriticalityCode, Long priority, String storageType) {
+    public GtMaster(long gtMasterPk, String toolNum, String stockRoom, String gtype, String category, String certificateNum, Date lastActivityDate, String gaugeIdentity, String location, String toolNumDesc, String manufacturer, String manufacturerSn, Long frequency, String frequencyType, String associatedTo, String commRefNum, Date lastCalDate, Date calDueDate, Long totalNumUses, Long calUses, String calIntOrExt, Long gtMasterMtsn, String calStandard, String gtStatusCode, String statusCodeLogin, String cmsNumber, String locationCmnts, String environmentNum, BigDecimal toolNumCost, String lastCalBy, String delinqNoticeSent, Date statusCodeDate, Date delinqNoticeDate, Date purchaseDate, String modelNum, String rangeNum, String accuracy, String subdivided, String wearTolerrance, String partNumber, String partRevision, String fixedAssetNumber, String poNumber, Long lineNumber, Long catalogMtsn, String deptNumber, String calStatus, String useAsTstStation, Date dateModified, String whoModified, Long toolNumRev, String RStatus, Long origFrequency, String useAsFreqAdj, Date freqChangeDate, Date escCalibDate, String escCalibLoginid, Date escTransDate, String escTransLoginid, long attachmentGrp, String businessUnit, String fedSupplyCode, String fedSupplyClass, String owningContract, String contractAuthDoc, Date contractAuthDate, Date contractPostDate, Date invDate, String invRefDoc, Date invRefDocDate, Date invPostDate, String toolClass, String unitOfMeasure, Long toolQuantity, String testStationNum, String isTextRevised, String owningOrganization, String weight, String owningDepartment, String firmwareRevision, String natoStockroomNumber, String loantype, String toolLimitationCode, Long toolLimitationMtsn, long toolLimitationAttachGrp, String lastPmBy, Long calGtsn, Long pmGtsn, String pmStatus, String locationCode, Date dateService, String VNumber, BigDecimal cost, BigDecimal extendedCost, String toolFamily, String industrialSecClass, String custodian, BigDecimal calibrationCost, String invLastAccounted, String technician, String transOutDisplayMessage, Date dueDate, String skillLevel, String recalcCalDue, String siteCode, Date recalcCalStatusDate, String passFail, String nationalStockroomNumber, String otherStockroomNumber, String storedUid, String rawUid, String concatenatedUid, String uidConfirmed, Date dateConfirmed, String whoConfirmed, String toolCriticalityCode, Long priority, String storageType
+        , String setAllocMatCureOnOpComp, String initMachHandlExpInSfe) {
        this.gtMasterPk = gtMasterPk;
        this.toolNum = toolNum;
        this.stockRoom = stockRoom;
@@ -290,6 +328,8 @@ public class GtMaster  extends DomainBase {
        this.toolCriticalityCode = toolCriticalityCode;
        this.priority = priority;
        this.storageType = storageType;
+       this.setAllocMatCureOnOpComp = setAllocMatCureOnOpComp;
+       this.initMachHandlExpInSfe = initMachHandlExpInSfe;
     }
    
     public long getGtMasterPk() {
@@ -1128,6 +1168,22 @@ public class GtMaster  extends DomainBase {
 
     public void setPmList(List<GtPreventMaintenance> pmList) {
         this.pmList = pmList;
+    }
+
+    public String getSetAllocMatCureOnOpComp() {
+        return setAllocMatCureOnOpComp;
+    }
+
+    public void setSetAllocMatCureOnOpComp(String setAllocMatCureOnOpComp) {
+        this.setAllocMatCureOnOpComp = setAllocMatCureOnOpComp;
+    }
+
+    public String getInitMachHandlExpInSfe() {
+        return initMachHandlExpInSfe;
+    }
+
+    public void setInitMachHandlExpInSfe(String initMachHandlExpInSfe) {
+        this.initMachHandlExpInSfe = initMachHandlExpInSfe;
     }
 
     @Override

@@ -1,4 +1,4 @@
-// LINT_TAG 326084C8A723FDF6B196DD0A5F094DFA868C47F6E57B5A66140A9C72060E5E75
+// LINT_TAG AEE3FFB8B6CD6EAFD7B481290DE5E7714DF9688279BDD9ABEE605813318FBA2A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -131,7 +131,7 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
                 break;
             case "partNumber":
                 criteriaValueItem = criteriaValueNode.get(0);
-                result = processMatchText("G_WORK_ORDERS.PART_NUMBER", operationValueString, criteriaValueItem.asText(), qOptions, counter);
+                result = processMatchText("G_WORK_ORDERS.PART_NUMBER", operationValueString,criteriaValueNode, qOptions, counter);
                 break;
             case "shelfLifeExpirationDate":
                 criteriaValueItem = criteriaValueNode.get(0);
@@ -148,6 +148,14 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
             case "remainingCoolerMinutes":
                 criteriaValueItem = criteriaValueNode.get(0);
                 result = processMatchNumeric("IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES", operationValueString, criteriaValueItem.asInt(), qOptions, counter);
+                break;
+            case "matHandlingExpLifeDate":
+                criteriaValueItem = criteriaValueNode.get(0);
+                result = processMatchTcmDate("IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE", operationValueString, criteriaValueItem.asInt(), qOptions, counter);
+                break;
+            case "shelfLifeWipExpirationDate":
+                criteriaValueItem = criteriaValueNode.get(0);
+                result = processMatchTcmDate("TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE", operationValueString, criteriaValueItem.asInt(), qOptions, counter);
                 break;
             default:
                 break;

@@ -1,4 +1,4 @@
-// LINT_TAG 4161664E98175AC0A17049DA81932D42F48B60C33E6728F81B6B8DFB713AB3DA
+// LINT_TAG 6C136350D8089740D10315E62B400645B2DE0BB92A64E58B3D883C39DF1131A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,7 @@ public class DesignAuthorityDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<GDesignAuthority> getBinLocationCodes(String designAuthority, String description, String RStatus, List<String> businessUnitList){
+    public List<GDesignAuthority> getDesignAuthorityList(String designAuthority, String description, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDesignAuthority.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));

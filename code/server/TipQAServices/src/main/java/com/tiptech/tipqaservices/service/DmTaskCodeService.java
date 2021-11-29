@@ -1,4 +1,4 @@
-// LINT_TAG 451C9817ACB09A29FB80947F8DA273322D9532A907CD5D798CF9885308B9EF7D
+// LINT_TAG 90143256B3FEAE4472956BF0C44C5F21AC7EBAEE21ACA27879DA812BA98366E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,7 +60,7 @@ public class DmTaskCodeService {
 
     public SaveOrUpdateDmTaskCodeResponseDTO updateDmTaskCode(SaveOrUpdateDmTaskCodeRequestDTO request) throws Exception {
         SaveOrUpdateDmTaskCodeResponseDTO response = new SaveOrUpdateDmTaskCodeResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(businessUnitList, request.getGTaskCode().getTaskCode(), null, null, null, null,null, null, null, null, null);
 
         if(!dmTaskCodeList.isEmpty() && request.isIsNew()) {
@@ -87,8 +87,12 @@ public class DmTaskCodeService {
     public DmTaskCodeResponseDTO getDmTaskCode(GTaskCodeRequestDTO req) {
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
         List<GTaskCode> finalTaskCodeList = new ArrayList<GTaskCode>();
-        
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList;
+        if(req.getQueryLbu()) {
+            buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         String rstat = req.getRStatus();
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";

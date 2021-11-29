@@ -1,10 +1,12 @@
-// LINT_TAG 1A3F32A2BF581E7CAF244BA1478368FFA9C36C00CD8E967E39232A368B0F7E6F
+// LINT_TAG A00E13350230DDB7BED2B031C1FEB353C293D3FEF5896E7ECC20DCA38182C3F9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -30,14 +32,22 @@ public class TmPersonnel  extends DomainBase {
      private String email;
      private String personnelType;
      private String personnelClass;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date dateHired;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date dateAssigned;
      private String validDl;
      private String devPlanCreated;
      private String inspStampId;
      private String workCenter;
      private String assessedBy;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date dateAssessed;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date nextAssessmentDate;
      private long revision;
      private String whoModified;

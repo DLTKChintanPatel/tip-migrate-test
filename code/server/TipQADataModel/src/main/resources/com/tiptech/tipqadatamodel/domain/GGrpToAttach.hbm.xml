@@ -67,6 +67,13 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "G_GRP_TO_ATTACH04" ON "G_GRP_TO_ATTACH" ("ATTACHMENT_GRP", "R_STATUS", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
 
 
   <database-object>

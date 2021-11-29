@@ -44,6 +44,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_HOST_INFO002" ON "G_HOST_INFO" ("MRP_VERSION", "MRP_TYPE")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

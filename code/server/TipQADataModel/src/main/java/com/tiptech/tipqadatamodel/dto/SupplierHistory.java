@@ -1,10 +1,10 @@
-// LINT_TAG 8B977E568E08443090A45D4F1F6CB0DCE1066A4AD6BA84D1080CD11243AAFFD7
+// LINT_TAG F9CBF9BDB640D9F8C4F82F76E330A5F8AC591B26C729B09CF7E15A071475929F
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -13,8 +13,8 @@ public class SupplierHistory implements SupplierHistoryResponseInt {
     private long GVendorHistPk;
     private long supplierRevision;
     private String whoModified;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private long GVendorPk;
     private String VNumber;
@@ -30,11 +30,11 @@ public class SupplierHistory implements SupplierHistoryResponseInt {
     private BigDecimal pymntYrToDateAmt;
     private BigDecimal prevsYrPoTotalAmt;
     private String VStatus;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date VLastRec;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateLastLogin;
     private String businessUnit;
     private Long supplierMtsn;

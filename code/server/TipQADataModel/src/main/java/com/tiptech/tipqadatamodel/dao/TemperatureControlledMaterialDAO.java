@@ -517,7 +517,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return dto;
     }
     
-    public TcmBondingMaterialLabelDTO getBondingMaterialInformation(String transactionSn, List<String> buList, List<String> withParentBuList) throws SQLException {
+    public TcmBondingMaterialLabelDTO getBondingMaterialInformation(String transactionSn, List<String> buList, List<String> withParentBuList, String defaultSiteCode) throws SQLException {
 
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT  ");
@@ -572,7 +572,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
             response.setCurrentDate(dateUtils.getCurrentUTCDate());
             response.setExpirationTime(response.getRoomTemperatureExpirationDate());
             String concatenatedSupplierSiteCode = response.getSupplier();
-            if(!StringHelper.isNullorEmpty(response.getSiteCode()) && !("N/A".equals(response.getSiteCode()))) {
+            if(!StringHelper.isNullorEmpty(response.getSiteCode()) && !(defaultSiteCode.equals(response.getSiteCode()))) {
                 concatenatedSupplierSiteCode = concatenatedSupplierSiteCode.concat(" - ".concat(response.getSiteCode()));
             }
             response.setConcatenatedSupplierSiteCode(concatenatedSupplierSiteCode);

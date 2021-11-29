@@ -1,7 +1,12 @@
-// LINT_TAG 50BB4290176E7CB11289128B70FAB7B0A32AC448B1145FC8C0531F841A09233
+// LINT_TAG AE3F3FCC2C813FA61E5D5CD6521066CBD41855300E730B185A26BAF185F38F93
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -15,6 +20,8 @@ public class AcIdSecgrpRel  extends DomainBase {
      private String loginid;
      private String securityGroup;
      private String businessUnit;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String recordStatus;

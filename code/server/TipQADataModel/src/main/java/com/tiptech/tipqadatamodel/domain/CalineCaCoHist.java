@@ -1,4 +1,4 @@
-// LINT_TAG 7EB3349E50B254813302AD85FC16540143B0BB58B89E7C497D067A7540223C91
+// LINT_TAG 952FEB21DD0006CB2EB4F629439735C2FE9EDEECE7E8FD6F4E0B2917475CED15
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -58,8 +59,8 @@ public class CalineCaCoHist  extends DomainBase {
      private String detailTaskPlanReq;
      private String preventiveAction;
      private String correctiveAction;
-     @JsonSerialize(using=UTCDateSerializer.class)
-     @JsonDeserialize(using=UTCDateDeserializer.class)
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date actionDueDate;
      private String isLetterDeleted;
      private String firstPassYield;

@@ -1,5 +1,10 @@
-// LINT_TAG 9098A75B368C61FB42A4FB5DAC6E5208AE0CDFA8FE600C7CCD0BD8C07F9D4EFA
+// LINT_TAG 26527B084348A4E1BDEB557027D9A4F026607C7C3D49B4A417580A06B0F6DBCD
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -10,9 +15,13 @@ public class GtConsumableUse extends DomainBase {
     private String gtype;
     private String outEmployee;
     private Long outQty;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date outDate;
     private String inEmployee;
     private Long inQty;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date inDate;
     private Long consumeMtsn;
     private String workOrder;

@@ -38,6 +38,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_DASHBOARD_VALUE_WEB001" ON "G_DASHBOARD_VALUE_WEB" ("ITEM_ID", "FIELDNAME")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
   <database-object>
     <create>

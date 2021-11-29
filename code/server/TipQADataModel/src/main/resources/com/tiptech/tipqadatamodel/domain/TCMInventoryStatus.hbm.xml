@@ -61,7 +61,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "TCM_INV_STAT0001" ON "TCM_INV_STAT" ("BUSINESS_UNIT", "INVENTORY_STATUS") 
+      CREATE UNIQUE INDEX "TCM_INV_STAT0001" ON "TCM_INV_STAT" ("BUSINESS_UNIT", "INVENTORY_STATUS")
     </create>
     <drop></drop>
   </database-object>
@@ -74,9 +74,21 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "TCM_INV_STAT002" ON "TCM_INV_STAT" ("BUSINESS_UNIT", "DEFAULT_FOR_TRACE_CONFIG", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "TCM_INV_STAT003" ON "TCM_INV_STAT" ("DEFAULT_FOR_NEW", "STATUS", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
 
-  <database-object>
+    <database-object>
     <create>
       CREATE SEQUENCE  "TCM_INV_STAT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
     </create>

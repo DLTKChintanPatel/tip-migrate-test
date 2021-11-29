@@ -182,4 +182,13 @@
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
   </database-object>
 
+
+  <database-object>
+    <create>
+      CREATE INDEX "CA_TASK_PLAN003" ON "CA_TASK_PLAN" ("ASSIGN_TO", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

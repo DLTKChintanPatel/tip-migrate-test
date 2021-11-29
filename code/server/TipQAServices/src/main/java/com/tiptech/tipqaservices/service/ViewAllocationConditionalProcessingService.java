@@ -1,4 +1,4 @@
-// LINT_TAG FB6F15494AF1F83F92823407ACB04C34CD133B4F2E9F52612E81F6C5C6D074BD
+// LINT_TAG A78067BBA853CB9F47D7A25DBD7975160178342CBD53403AC092D9AF18A523B5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -42,15 +42,16 @@ public class ViewAllocationConditionalProcessingService extends ConditionalForma
     private DateUtils dateUtils;
 
     @Override
-    public String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode, QueryOptionsDTO qOptions, Counter counter) {
+    public String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode, QueryOptionsDTO qOptions, Counter counter) throws Exception  {
         String columnValueString = columnValueNode.asText();
         String operationValueString = operationValueNode.asText();
         JsonNode criteriaValueString = criteriaValueNode.get(0);
+        JsonNode criteriaValueString2 = criteriaValueNode.get(1);
 
         String result = "";
         switch (columnValueString) {
             case "partNumber":
-                result = processMatchText("TCM_INVENTORY.PART_NUMBER", operationValueString, criteriaValueString.asText(), qOptions, counter);
+                result = processMatchText("TCM_INVENTORY.PART_NUMBER", operationValueString, criteriaValueNode, qOptions, counter);
                 break;
             case "shelfLifeExpirationDate":
                 result = processMatchTcmDate("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE", operationValueString, criteriaValueString.asInt(), qOptions, counter);
@@ -64,6 +65,17 @@ public class ViewAllocationConditionalProcessingService extends ConditionalForma
             case "remainingCoolerMinutes":
                 result = processMatchNumeric("IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES", operationValueString, criteriaValueString.asInt(), qOptions, counter);
                 break;    
+            case "matHandlingExpLifeDate":
+                result = processMatchTcmDate("IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE", operationValueString, criteriaValueString.asInt(), qOptions, counter);
+                break;
+            case "shelfLifeWipExpirationDate":
+                result = processMatchTcmDate("TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE", operationValueString, criteriaValueString.asInt(), qOptions, counter);
+                break;
+            case "dateCured":
+                Date firstDateToCompare = criteriaValueString != null ? dateUtils.convertObjectToDate(criteriaValueString, "yyyy-MM-dd HH:mm:ss.SSS") : null;
+                Date secondDateToCompare = criteriaValueString2 != null ? dateUtils.convertObjectToDate(criteriaValueString2, "yyyy-MM-dd HH:mm:ss.SSS") : null;
+                result = processMatchDate("IM_MATERIAL_ALLOCATION.DATE_CURED", operationValueString, firstDateToCompare, secondDateToCompare, qOptions, counter);
+                break;
             default:
                 break;
         }

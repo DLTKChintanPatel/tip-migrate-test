@@ -81,7 +81,19 @@
     <drop></drop>
   </database-object>
 
-
+  <database-object>
+    <create>
+      CREATE INDEX "SN_CUSTOM_DATA001" ON "SN_CUSTOM_DATA" ("BUSINESS_UNIT", "ELEMENT_ID", "R_STATUS", "REVISION", "SCREEN_NAME", "SNSN")
+    </create>
+    <drop></drop>
+  </database-object>
+    
+  <database-object>
+    <create>
+      CREATE INDEX "SN_CUSTOM_DATA002" ON "SN_CUSTOM_DATA" ("BUSINESS_UNIT", "ELEMENT_ID", "R_STATUS", "REVISION", "SCREEN_NAME", "SERIAL_NUM", "SN_TRANS_HIST_SNSN", "SNSN")
+    </create>
+    <drop></drop>
+  </database-object>
 
   <database-object>
     <create>

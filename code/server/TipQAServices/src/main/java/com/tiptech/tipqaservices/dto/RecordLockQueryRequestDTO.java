@@ -1,5 +1,10 @@
-// LINT_TAG EE45E685677652E5E71CC1BF83860CFF4C3D7AC4B831AF912C93412CFC5992F
+// LINT_TAG 7C32A68169AA0535A79B63D2B10EF5F8BFD5C4E510EB3E8C1E15CF107A0A60D1
 package com.tiptech.tipqaservices.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
 
@@ -8,7 +13,11 @@ public class RecordLockQueryRequestDTO {
     private Long lockSn;
     private String lockValue;
     private String lockBy;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date lockDateFrom;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date lockDateTo;
     private String moduleCode;
     private String recordLocked;

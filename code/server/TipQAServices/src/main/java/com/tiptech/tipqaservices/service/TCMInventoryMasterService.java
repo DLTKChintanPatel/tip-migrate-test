@@ -1605,7 +1605,7 @@ public class TCMInventoryMasterService {
             label.setManufacturer(request.getBusinessUnit());
         }
         else {
-            if(StringHelper.isNullorEmpty(request.getSiteCode()) || request.getSiteCode().equals("N/A")){
+            if(StringHelper.isNullorEmpty(request.getSiteCode()) || request.getSiteCode().equals(userInfo.getDefaultSiteCode())){
                 label.setManufacturer(request.getSupplier());
             }
             else {
@@ -1839,7 +1839,7 @@ public class TCMInventoryMasterService {
             label.setManufacturer(request.getBusinessUnit());
         }
         else {
-            if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals("N/A")){
+            if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals(userInfo.getDefaultSiteCode())){
                 label.setManufacturer(materialLabelInfo.getSupplier());
             }
             else {
@@ -1943,7 +1943,7 @@ public class TCMInventoryMasterService {
                 label.setManufacturer(request.getBusinessUnit());
             }
             else {
-                if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals("N/A")){
+                if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals(userInfo.getDefaultSiteCode())){
                     label.setManufacturer(materialLabelInfo.getSupplier());
                 }
                 else {

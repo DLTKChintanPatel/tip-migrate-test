@@ -1,4 +1,4 @@
-// LINT_TAG 64D89D814C9057B9DFA94A6F9B0C8132C961623426162FA0CA4B0EBF448C2B4
+// LINT_TAG AFF25068C82B3CEF9A2411419F5D3EF66ACEA579545DAD4976863CAB28AA4DC7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -168,6 +168,9 @@ public class SupplierPerformanceService {
     @Autowired
     private AgentLog agentLog;
 
+    @Autowired
+    private UserInfo userInfo;
+
     private static <T> List<T> makeUniqueList(List<T> list) {
         List<String> uniqueStrings = new ArrayList<>();
         List<T> uniqueList = new ArrayList<>();
@@ -181,7 +184,7 @@ public class SupplierPerformanceService {
     }
 
     private List<SpSupplierSearch> getSupplierCollection(SupplierPerformanceRequestDTO request,
-            List<String> businessUnitMBUList, Date startDateOfMonth, Date endDateOfMonth) {
+            List<String> businessUnitMBUList, Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers) {
 
         List<SUPPLIER_PERFORMANCE_BY_CALC_TYPE> requestedCalcTypes = new ArrayList();
         if (request.getRatingByPartNumber()) {
@@ -205,25 +208,25 @@ public class SupplierPerformanceService {
 
             logger.debug("Supplier size 1: "+suppliers.size());
             suppliers.addAll(supplierPerformanceReceivingDAO.getReceivingSuppliersForRating(
-                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, includeChildSuppliers));
             logger.debug("Supplier size 2: "+suppliers.size());
             suppliers.addAll(supplierPerformancePoDAO.getPoSuppliersForRating(
-                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, includeChildSuppliers));
             logger.debug("Supplier size 3: "+suppliers.size());
             suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
-                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.CA_CREATED));
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.CA_CREATED, includeChildSuppliers));
             logger.debug("Supplier size 4: "+suppliers.size());
             suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
-                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_RESPONSE));
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_RESPONSE, includeChildSuppliers));
             logger.debug("Supplier size 5: "+suppliers.size());
             suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
-                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION));
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION, includeChildSuppliers));
             logger.debug("Supplier size 6: "+suppliers.size());
             suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
-                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION_IN_TASK));
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION_IN_TASK, includeChildSuppliers));
             logger.debug("Supplier size 7: "+suppliers.size());
             suppliers.addAll(nonconformanceRatingDAO.getSuppliersForNcRating(
-                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, includeChildSuppliers));
             logger.debug("Supplier size 7: "+suppliers.size());
         }
 
@@ -273,7 +276,8 @@ public class SupplierPerformanceService {
         Date startDateOfMonthSupplierSearch = DateUtils.getFirstDateOfMonth(Integer.parseInt(request.getRatingYear()) - 1, Integer.parseInt(request.getRatingMonth())); //12 month before
         Date endDateOfMonth   = DateUtils.getLastDateOfMonth(Integer.parseInt(request.getRatingYear()), Integer.parseInt(request.getRatingMonth()));
         logger.debug("Before creating supplier list");
-        List<SpSupplierSearch> suppliers = getSupplierCollection(request, businessUnitMBUList, startDateOfMonthSupplierSearch, endDateOfMonth);
+        boolean includeChildSuppliers = "T".equals(gBusinessUnit.getIncludeChildSuppliers());
+        List<SpSupplierSearch> suppliers = getSupplierCollection(request, businessUnitMBUList, startDateOfMonthSupplierSearch, endDateOfMonth, includeChildSuppliers);
         logger.debug("After creating supplier list");
         boolean doNotCalculateRating = request.isDoNotCalculateRating();
         List<AgentLogDTO> logs = new ArrayList<>();
@@ -325,21 +329,21 @@ public class SupplierPerformanceService {
                     logger.debug("executeRIQualityRating");
                     riQualities = supplierPerformanceRIQualityService.executeRIQualityRating(
                             spSupplierSearch, srSetup, spSupplierRatingResult, 
-                            childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+                            childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, includeChildSuppliers);
                     if(shouldExecutePoDelivery(srSetup)) {
                     logger.debug("executePoDeliveryRating");
                     poDeliveries = supplierPerformancePoService.executePoDeliveryRating(
                             spSupplierSearch, request, srSetup, spSupplierRatingResult,
-                            childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+                            childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, includeChildSuppliers);
                     }
                     logger.debug("executeCaRating");
                     caTransactions = supplierPerformanceCaService.executeCaRating(
                             spSupplierSearch, srSetup, spSupplierRatingResult, 
-                            childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+                            childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, includeChildSuppliers);
                     logger.debug("executeNcRating");
                     nonconformances = supplierPerformanceNonconformanceService.executeNcRating(
                             spSupplierSearch, srSetup, spSupplierRatingResult, 
-                            childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+                            childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, includeChildSuppliers);
                     logger.debug("executeQicRating");
                     qualitativeRecords = supplierPerformanceQicService.executeQicRating(spSupplierSearch, 
                             request, spSupplierRatingResult);
@@ -373,7 +377,7 @@ public class SupplierPerformanceService {
                     List<GVendorSites> supplierSites = null;
                     if ("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
                         logger.debug("ActivateSupplierBySiteCode");
-                        supplierSites = gVendorSitesDAO.getVendorSites(spSupplierSearch.getSupplier(), request.getBusinessUnit());
+                        supplierSites = gVendorSitesDAO.getVendorSites(spSupplierSearch.getSupplier(), request.getBusinessUnit(), userInfo.getDefaultSiteCode());
                     }
                     logger.debug("supplierSites");
                     if (supplierSites != null && !supplierSites.isEmpty()) {
@@ -954,10 +958,10 @@ public class SupplierPerformanceService {
         if ((request.getSupplier() != null && request.getSupplier().contentEquals("%")) || !isNull(gVendor)) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             if (!isNull(gVendor)) {
-                List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSitesList(gVendor.getVNumber(), gVendor.getBusinessUnit());
+                List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSitesList(gVendor.getVNumber(), gVendor.getBusinessUnit(), userInfo.getDefaultSiteCode());
                 List<String> siteCodes = new ArrayList<>();
                 for(GVendorSites gVendorSite : gVendorSitesList){
-                    if(!"N/A".equals(gVendorSite.getSiteCode())) {
+                    if(!userInfo.getDefaultSiteCode().equals(gVendorSite.getSiteCode())) {
                         siteCodes.add(gVendorSite.getSiteCode());
                     }
                 }

@@ -1,5 +1,12 @@
-// LINT_TAG 4F2D3E9EF402EC023EA35E0ACC896498D85ECD59D1BFD8C094EA3EF0F1FB0227
+// LINT_TAG E93DB09A403CA649967CFBE15ED2D8BBCC622045EA32CF033E21D9D56D66953D
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -32,16 +39,28 @@ public class FmeTaskPlanHist extends DomainBase {
     private Long reEvalDetection;
     private Long reEvalRpn;
     private String taskComplete;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateCompleted;
     private String completedBy;
     private long revision;
     private String whoModified;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private String assignTo;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateActionDue;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateExtended;
     private String extendedBy;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date nextEscDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date lastEscDate;
     private String lastEscLoginid;
 //    private long daysRequired;

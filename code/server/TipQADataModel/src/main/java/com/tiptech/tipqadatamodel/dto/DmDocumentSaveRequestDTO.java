@@ -1,4 +1,4 @@
-// LINT_TAG 5C8E5B5079597EE6718CF58AD8D9AA0805440EF79B1CB20973A1F4A5CD8C38ED
+// LINT_TAG F1BB6292184ED291C3CF68AACE9DF5218614F05A0D077B826B0137708630D213
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -21,8 +22,8 @@ public class DmDocumentSaveRequestDTO {
     private Long dmrsn;
     private Long dmsn;
     private String filename;
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date dateModified;
     private byte[] document;
     private String businessUnit;

@@ -1,4 +1,4 @@
-// LINT_TAG 8C3EA5A8E7AC6F820B1E5108D28FC18AD97B4A8F618FB961470E35ACCE65F628
+// LINT_TAG 8392A7816927D0E18BCF42E5A778009FE22220242EA9DBE3196935B2706E13FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
@@ -2936,6 +2937,12 @@ public class ShopFloorDAO extends BaseDAO {
         return queryList(SnAssetCustomData.class, conditions);
     }
 
+    public List<SnAssetCustomData> getSnAssetCustomDataListBySnCustomPkList(List<Long> snCustomDataPkList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "snCustomDataPk", snCustomDataPkList));
+        return queryList(SnAssetCustomData.class, conditions);
+    }
+
     public SnAssetCustomData getSnAssetCustomDataBySnCustomDataPkAndGroupNo(long snCustomDataPk, long groupNo) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "snCustomDataPk", snCustomDataPk));
@@ -3405,5 +3412,27 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         return results;
+    }
+
+    public GItemMasterExt getItemMasterExtAssociatedWithInventory(String inventoryItemNumber, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT gime.*\n");
+        sql.append(" FROM G_ITEM_MASTER_EXT gime\n");
+        sql.append(" JOIN G_ITEM_MASTER gim ON gim.G_ITEM_MASTER_PK  = gime.G_ITEM_MASTER_PK\n");
+        sql.append(" JOIN TCM_INVENTORY ti ON gim.PART_NUMBER  = ti.PART_NUMBER\n");
+        sql.append(" AND gim.BUSINESS_UNIT  = ti.BUSINESS_UNIT\n");
+        sql.append(" WHERE ti.INVENTORY_ITEM_NUMBER = :invItemNumber\n");
+        sql.append(" AND ti.BUSINESS_UNIT in (:businessUnitList)\n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString(), GItemMasterExt.class);
+
+        query.setParameter("invItemNumber", inventoryItemNumber);
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        List<GItemMasterExt> itemMasterExtList = query.list();
+
+        return !itemMasterExtList.isEmpty() ? itemMasterExtList.get(0) : null;
+
     }
 }

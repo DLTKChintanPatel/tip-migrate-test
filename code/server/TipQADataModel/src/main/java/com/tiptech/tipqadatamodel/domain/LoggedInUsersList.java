@@ -1,5 +1,10 @@
-// LINT_TAG A337935252AB4083E697CAA25B2FE281C8D92B9855CE958F6808B649353B19BF
+// LINT_TAG BFE957E2E0B156B6D96893BCA5F23194BD9BB49E7282098766967B583CB7CD0E
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -7,7 +12,11 @@ public class LoggedInUsersList {
     private String loginId;
     private String businessUnit;
     private String machine;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date connectTime;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date lastActive;
     private String firstName;
     private String lastName;

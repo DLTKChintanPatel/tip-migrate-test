@@ -1,4 +1,4 @@
-// LINT_TAG AFE453BAED36074B94D9762A807A02253E989988FC1D1469027BFCA14D1EFC52
+// LINT_TAG 794C5519AE487695003C7F3C7B856E8DBF6471163A0E1993CAB610F6D0623E37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,15 @@ public class GetContractRequestDTO {
     private String appliesToFracas;
     private String projectDesc;
     private String contractType;
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public String getProject() {
         return project;

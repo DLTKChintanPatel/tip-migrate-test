@@ -1,4 +1,4 @@
-// LINT_TAG 387A970C5237F6F6EA50D6C0E90037C9049F3D7FCA6DDC03A23B86FFF25A7AC6
+// LINT_TAG 1066BF556E34F69EBFE501C69D13FA6C22DB34FB0BFDF1FF7FDD6358AB981C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,7 +43,7 @@ public class SupplierPerformanceRIQualityDAO {
     
     public List<SupplierRIQuality> getSupplierRIQualityRecords(SpSupplierSearch spSupplierSearch,
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList, 
-            Date startDateOfMonth, Date endDateOfMonth) {    
+            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers) {
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT R.BUSINESS_UNIT, ");
@@ -100,7 +100,11 @@ public class SupplierPerformanceRIQualityDAO {
         }
         
         sql.append(" AND (R.SUPPLIER IN (SELECT V_NUMBER FROM G_VENDOR ");
-        sql.append("  WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
+        if(includeChildSuppliers) {
+            sql.append("  WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
+        } else {
+            sql.append("  WHERE (V_NUMBER = :SUPPLIER) ");
+        }
         sql.append("   AND (G_VENDOR.BUSINESS_UNIT in (:BU_MBU_LIST) or G_VENDOR.BUSINESS_UNIT IN (:CHILD_BU_LIST)))) ");
 
         //Replaced Purchase Types w/ Exclude Part Buyers

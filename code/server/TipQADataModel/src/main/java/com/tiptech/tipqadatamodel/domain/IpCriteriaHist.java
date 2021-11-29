@@ -1,11 +1,15 @@
-// LINT_TAG 4DEAA2C416C1B275DFEB5C2AC5B2F3DF54B9F00DC18AD6170FD766E16F287396
+// LINT_TAG DF2360C3D7350E6923CF94A0BF2702D9F26B8EAEDD49D369FA2A6E87A0AD6B99
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import javax.persistence.Basic;
 import javax.persistence.Column;
@@ -30,6 +34,8 @@ public class IpCriteriaHist  extends DomainBase implements IpCriteriaIntfc {
      private String critDesc;
      private BigDecimal aql;
      private String measurementReq;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date critDate;
      private String whoModified;
      private BigDecimal specMin;
@@ -57,12 +63,18 @@ public class IpCriteriaHist  extends DomainBase implements IpCriteriaIntfc {
      private Long frequency;
      private String quantityType;
      private BigDecimal quantity;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateExpires;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateNextLoad;
      private BigDecimal quantityCount;
      private String referenceLocation;
      private String accountability;
      private String approvedBy;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateApproved;
      private String critStatus;
      private long attachmentGrpTemplate;
@@ -84,9 +96,13 @@ public class IpCriteriaHist  extends DomainBase implements IpCriteriaIntfc {
      private Long reviewCommentsMtsn;
      private String isReviewTextRevised;
      private String completedBy;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateCompleted;
      private Long forceCompReplacementCount;
      private String hostMrpType;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date hostLastImportDate;
      private Long stepOrder;
      private String prvntIfPriorCritIncmp;

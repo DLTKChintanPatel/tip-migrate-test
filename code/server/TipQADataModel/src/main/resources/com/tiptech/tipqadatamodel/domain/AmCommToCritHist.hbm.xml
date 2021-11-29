@@ -40,4 +40,12 @@
       <column length="1" name="R_STATUS"/>
     </property>
   </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "AM_COMM_TO_CRIT_HIST001" ON "AM_COMM_TO_CRIT_HIST" ("BUSINESS_UNIT", "COMM_REF_NUM", "CRIT_CODE")
+        </create>
+        <drop></drop>
+    </database-object>
+
 </hibernate-mapping>

@@ -1,4 +1,4 @@
-// LINT_TAG 435ED534E3CEB6E80FC6E329B9E9BAC258B79ED0AA4911CE6FB771A9FA60F3E0
+// LINT_TAG 7966A51CB31B8979F6E649558EDBAF1F60EB6CD3941B46D315260DEDDD365706
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -50,7 +50,7 @@ public class InventoryMasterConditionalProcessingService extends ConditionalForm
         String result = "";
         switch (columnValueString) {
             case "partNumber": 
-                result = processMatchText("PART_NUMBER", operationValueString, criteriaValueString.asText(), qOptions, counter);
+                result = processMatchText("PART_NUMBER", operationValueString, criteriaValueNode, qOptions, counter);
                 break;
             case "shelfLifeExpirationDate":
                 result = processMatchTcmDate("SHELF_LIFE_EXPIRATION_DATE", operationValueString, criteriaValueString.asInt(), qOptions, counter);

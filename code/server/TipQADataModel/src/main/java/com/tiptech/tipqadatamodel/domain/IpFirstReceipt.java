@@ -1,7 +1,14 @@
-// LINT_TAG EC76602C1775C24A4DAC6F6689F982B7EEAC06C8DE6170818337899A23AC341C
+// LINT_TAG 56CC7AA7E51073BCDFB6C68B8B455975979BF04E0B5A86D9F73A7516B65677FD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -15,12 +22,16 @@ public class IpFirstReceipt  extends DomainBase {
      private String partNumber;
      private String partRevision;
      private String operationCode;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date firstDate;
      private String forceFiOnNextR;
      private long ipFirstRecptId;
      private String businessUnit;
      private long revision;
      private String whoModified;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateModified;
      private String partType;
      private String faiType;
@@ -28,11 +39,15 @@ public class IpFirstReceipt  extends DomainBase {
      private Long ipsn;
      private String serialNum;
      private String reviewedBy;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date reviewDate;
      private String faiOrgCode;
      private String poNumber;
      private String faiComplete;
      private String completedBy;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateCompleted;
      private String hardCopy;
      private String reasonForReactivation;
@@ -43,6 +58,8 @@ public class IpFirstReceipt  extends DomainBase {
      private long faiScopeAttachGrp;
      private String isFaiScopeTextRevised;
      private String isFaiAttachmentRevised;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date configEffectiveDate;
      private String designChange;
      private String mfgSources;

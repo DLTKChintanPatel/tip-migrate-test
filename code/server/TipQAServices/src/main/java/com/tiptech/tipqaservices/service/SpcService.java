@@ -1,4 +1,4 @@
-// LINT_TAG 176FB9E99481B725BA669C1B0644EEF1C4B4EA13C1C02F9AB9F28C4143AEE40D
+// LINT_TAG C516AC664841BC39F9FA77F4BA6149B5827C0C7C3F98D590F15745B29D33AAB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -148,7 +148,12 @@ public class SpcService {
 
     public SpcMachineListResponseDTO listSpcMachines(SpcMachineListRequestDTO req) {
         SpcMachineListResponseDTO response = new SpcMachineListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<SpcMachines> spcMachines = spcMachineDAO.listSpcMachines(businessUnits, req);
         response.setSpcMachineList(spcMachines);
         return response;
@@ -157,7 +162,7 @@ public class SpcService {
     public SpcMachineUpdateResponseDTO updateSaveSpcMachine(SpcMachineUpdateRequestDTO request) throws Exception {
         SpcMachineUpdateResponseDTO response = new SpcMachineUpdateResponseDTO();
         if (!isNullorEmpty(request.getSpcMachine().getMachine()) && !request.getSpcMachine().getMachine().trim().isEmpty()) {
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
             SpcMachineListRequestDTO listRequest = new SpcMachineListRequestDTO();
             listRequest.setBusinessUnit(request.getSpcMachine().getBusinessUnit());
             listRequest.setMachine(request.getSpcMachine().getMachine());
