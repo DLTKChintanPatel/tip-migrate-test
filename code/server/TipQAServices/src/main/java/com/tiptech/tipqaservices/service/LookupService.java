@@ -1,4 +1,4 @@
-// LINT_TAG E0FE5DAD1EE54858D36FD96C25E36E12D92B876C7EA8D9642D8D6A32BE09DC1
+// LINT_TAG 65F2A35ABE32E81F1AF06AD71397711B4AF82AD3B69B3A0758CA8CCBB9EB7960
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -697,7 +697,7 @@ public class LookupService {
 
     public ProgramCodeListResponseDTO getProgramCodesPerModule(FindFormProgramListRequestDTO req) {
         ProgramCodeListResponseDTO response = new ProgramCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GProgramCode> programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req);
         response.setProgramCodes(programCodes);
         return response;

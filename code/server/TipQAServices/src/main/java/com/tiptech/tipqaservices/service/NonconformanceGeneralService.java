@@ -1,4 +1,4 @@
-// LINT_TAG FE9F5B2A382161CBF02A5ABD4CD62823DF98FA39055A43B04EA03C5E42CEC10D
+// LINT_TAG 2234BBB135AAC6C0AD0BBAB06289DC3D242D41F99F554B10B23FB76D46FC9752
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -272,8 +272,12 @@ public class NonconformanceGeneralService extends BaseDAO {
     public ContractProgramDataResponseDTO getContractProgramData(ContractListRequestDTO request) {
         ContractProgramDataResponseDTO response = new ContractProgramDataResponseDTO();
         List<ContractProgramRelDTO> res = new ArrayList();
-
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<GContractProgramRel> contractProgramData = nonconformanceGeneralDAO.getContractProgramData(request.getContract(), businessUnits);
 
         for (int i = 0; i < contractProgramData.size(); i++) {
@@ -291,21 +295,49 @@ public class NonconformanceGeneralService extends BaseDAO {
     public ContractProgramDataResponseDTO saveUpdateContractProgramData(ContractProgramRelSaveRequestDTO request) {
         ContractProgramDataResponseDTO response = new ContractProgramDataResponseDTO();
 
-        for (int i = 0; i < request.getgContractProgramRel().size(); i++) {
-            GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(request.getgContractProgramRel().get(i).getProgramCode(), request.getgContractProgramRel().get(i).getBusinessUnit());
-
-            if (!isNull(programCodeData)) {
-                if (request.getOldRecordKey() != 0) {
-                    nonconformanceGeneralDAO.deleteContractToProgramCode(request.getOldRecordKey());
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            for(GContractProgramRel programRel : request.getgContractProgramRel()) {
+                GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(session, programRel.getProgramCode(),programRel.getBusinessUnit());
+                if (!isNull(programCodeData)) {
+                    // need to check for existing relation
+                    List<GContractProgramRel> duplicateCheck =  nonconformanceGeneralDAO.validateContractProgramData(session, programRel.getContract(), programRel.getProgramCode(), programRel.getGContractProgramRelPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, programRel.getBusinessUnit()));
+                    if(duplicateCheck != null && duplicateCheck.size() > 0){
+                        response.setMessage("DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST");
+                        break;
+                    }
+                    nonconformanceGeneralDAO.saveOrUpdate(session, programRel);
+                } else {
+                    response.setMessage("ENTER_VALID_PROGRAM_CODE");
+                    break;
                 }
-                nonconformanceGeneralDAO.saveUpdateContractProgramData(request.getgContractProgramRel().get(i));
-                ContractListRequestDTO contractListRequestDTO = new ContractListRequestDTO();
-                contractListRequestDTO.setContract(request.getContract());
-                response = getContractProgramData(contractListRequestDTO);
+            }
+            if(isNullorEmpty(response.getMessage())) {
+                tx.commit();
             } else {
-                response.setMessage("ENTER_VALID_PROGRAM_CODE");
+                tx.rollback();
+            }
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
             }
         }
+
+        ContractListRequestDTO contractListRequestDTO = new ContractListRequestDTO();
+        contractListRequestDTO.setContract(request.getContract());
+        contractListRequestDTO.setBusinessUnit(request.getBusinessUnit());
+        contractListRequestDTO.setQueryLbu(request.getQueryLbu());
+        response = getContractProgramData(contractListRequestDTO);
+
         return response;
     }
 
@@ -315,6 +347,8 @@ public class NonconformanceGeneralService extends BaseDAO {
         nonconformanceGeneralDAO.deleteContractToProgramCode(request.getGContractProgramRelPk());
         ContractListRequestDTO contractListRequestDTO = new ContractListRequestDTO();
         contractListRequestDTO.setContract(request.getContract());
+        contractListRequestDTO.setQueryLbu(request.getQueryLbu());
+        contractListRequestDTO.setBusinessUnit(request.getBusinessUnit());
         response = getContractProgramData(contractListRequestDTO);
 
         return response;
