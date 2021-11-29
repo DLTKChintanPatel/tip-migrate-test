@@ -1,4 +1,4 @@
-// LINT_TAG 54E5AC3A3ADE58B413BC38EFF1E437BA05B5B13CBB54F2C380B1990CDA47F638
+// LINT_TAG EE8FE8634E38F275AC0BFE9DF21F5433ADE3D4ADE4B38D085AC414FDB4E138F7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -914,11 +914,28 @@ class ConditionFormatController extends ComponentController {
             return;
         }
 
-        let crit = this.captureConditions();
-
-        this.currCF.details = crit;
-
-        this.saveCFData(this.currCF);
+        // hard coded bu of "???" as conditional-format notification template is not bu specific
+        let params = {
+            "description":  this.currCF.notificationTemplate,
+            "moduleType":   this.enums.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE,
+            "businessUnit": '???'
+        };
+        this.dataService.getNotificationTemplates(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let template = data.notificationTemplateList ? data.notificationTemplateList[0] : null;
+                    if (template) {
+                        let crit = this.captureConditions();
+                        this.currCF.details = crit;
+                        this.saveCFData(this.currCF);
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage("INVALID_NOTIFICATION_TEMPLATE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
+            });
     }
 
     enableCF(cf, index) {
