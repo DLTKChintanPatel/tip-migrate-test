@@ -1,4 +1,4 @@
-// LINT_TAG 87B5E9749283631959DA5D38237486EBD72B03DC6412AC9DDE961B42A77CC8D8
+// LINT_TAG 8C467DE583DB401339A740CBD66622B8224C311845A6C4D75E27D6B2E9B3325A
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -574,7 +574,7 @@ class AdvProductQualityController extends ComponentController {
         if (apqRecord) {
             let allDateFields = this.getAllDateFieldsOfApqRecord();
             allDateFields.forEach(dateField => {
-                apqRecord[dateField] = apqRecord[dateField] ? this.dateToFrmtDateDetailedCorrectHours(apqRecord[dateField]) : null;
+                apqRecord[dateField] = apqRecord[dateField] ? this.frmtDateDetailedToDate(apqRecord[dateField]) : null;
             });
         }
     }
@@ -812,7 +812,7 @@ class AdvProductQualityController extends ComponentController {
                                 break;
                             case 'date':
                             case 'datetime':
-                                this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
+                                this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateDetailedToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':
                                 this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;

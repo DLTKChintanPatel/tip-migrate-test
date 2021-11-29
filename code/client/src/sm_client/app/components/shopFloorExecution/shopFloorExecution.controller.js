@@ -1,4 +1,4 @@
-// LINT_TAG 73C972945F77AF522A64BB13F00F238D91A27358C5B89F7D992511615BCEA9A4
+// LINT_TAG DC59A455FAAF5C3B48A1653AB99E96CE9B7142ECEDA45C8CE375C1A24410A949
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17248,7 +17248,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         if (typeof params.inventory.dateRevised === 'object') {
-            params.inventory.dateRevised = self.dateToFrmtDateDetailed(params.inventory.dateRevised);
+            params.inventory.dateRevised = self.frmtDateDetailedToDate(params.inventory.dateRevised);
         }
 
         if (typeof params.inventory.shelfLifeExpirationDate === 'object') {
