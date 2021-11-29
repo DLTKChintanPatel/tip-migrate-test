@@ -1,4 +1,4 @@
-// LINT_TAG DC59A455FAAF5C3B48A1653AB99E96CE9B7142ECEDA45C8CE375C1A24410A949
+// LINT_TAG E91DD435C2359C7AA23C7F3CE522E46789C7B92F9A7085C65424822D8454C8A8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11920,7 +11920,8 @@ class ShopFloorExecutionController extends ComponentController {
             "businessUnit":           this.userData.businessUnit,
             "llComponentBomConfigId": this.currentLowerRecord ? this.currentLowerRecord.llComponentBomConfigId : null,
             "hostOrganization":       upperRecordWorkOrder.hostOrganization,
-            "workOrder":              this.currentLowerRecord ? this.currentLowerRecord.ulWorkOrder : upperRecordWorkOrder.workOrder
+            "workOrder":              this.currentLowerRecord ? this.currentLowerRecord.ulWorkOrder : upperRecordWorkOrder.workOrder,
+            "serialnum":              filter.serialnum
         };
         return this.shopFloorExecutionService.getLowerLevelTransactMaterialGridData(params).then(result => {
             if (result.message) {
@@ -11931,8 +11932,12 @@ class ShopFloorExecutionController extends ComponentController {
                     this.currentLowerRecord = {};
                 }
                 this.currentLowerRecord.availableQuantity = 0;
-                result.snTransactMaterialGridDataList = result.snTransactMaterialGridDataList.filter(material => material.serialnum === filter.serialnum);
-                result.gLotTransactMaterialGridDataList = result.gLotTransactMaterialGridDataList.filter(material => material.lotNumber === filter.lotNumber);
+                if (filter.serialnum) {
+                    result.snTransactMaterialGridDataList = result.snTransactMaterialGridDataList.filter(material => material.serialnum === filter.serialnum);
+                }
+                if (filter.lotNumber) {
+                    result.gLotTransactMaterialGridDataList = result.gLotTransactMaterialGridDataList.filter(material => material.lotNumber === filter.lotNumber);
+                }
                 if (this.currentLowerRecord.traceBySerialNumber == "T" && result.snTransactMaterialGridDataList && result.snTransactMaterialGridDataList.length > 0) {
                     result.snTransactMaterialGridDataList.forEach(element => {
                         element.isLotTransaction = false;
