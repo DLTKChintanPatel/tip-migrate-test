@@ -1,4 +1,4 @@
-// LINT_TAG 27E121465E67C44B041AF5FB821ADE5EA1F8F584B1DE4BC2FA1D4E78B0340A9C
+// LINT_TAG 2924B4F995CE2F62DD267058AEE70635282A2594C34E260F51E71D6BE65CF351
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -189,8 +189,14 @@ public class NotificationTemplateService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         businessUnitList.clear();
         businessUnitList.add(request.getBusinessUnit());
-        response.setNotificationTemplateList(
-                notificationTemplateDAO.getNotificationTemplates(request.getModuleType(), businessUnitList));
+        if (StringUtils.isBlank(request.getDescription())) {
+            response.setNotificationTemplateList(
+                    notificationTemplateDAO.getNotificationTemplates(request.getModuleType(), businessUnitList));
+        } else {
+            List<GNotificationTemplate> notificationTemplateList = new ArrayList();
+            notificationTemplateList.add(notificationTemplateDAO.getNotificationTemplate(request.getDescription(), request.getModuleType(), businessUnitList));
+            response.setNotificationTemplateList(notificationTemplateList);
+        }
         return response;
     }
 
@@ -5046,16 +5052,16 @@ public class NotificationTemplateService {
     public String populateFieldsForTCMInventoryMaster(String text, TCMInventoryRecordDTO inventoryRecordDTO, boolean forSubject) {
         SimpleDateFormat formatter = new SimpleDateFormat("dd MMM yyyy");
         
-        if (!inventoryRecordDTO.getInventoryItemNumber().trim().isEmpty()) {
+        if (!StringUtils.isBlank(inventoryRecordDTO.getInventoryItemNumber())) {
             text = text.replace(generateKeyForFields(forSubject, "Inventory Item Number"), sanitizeString(inventoryRecordDTO.getInventoryItemNumber()));
         }
-        if (!inventoryRecordDTO.getPartNumber().trim().isEmpty()) {
+        if (!StringUtils.isBlank(inventoryRecordDTO.getPartNumber())) {
             text = text.replace(generateKeyForFields(forSubject, "Part Number"), sanitizeString(inventoryRecordDTO.getPartNumber()));
         }
         if (inventoryRecordDTO.getShelfLifeExpirationDate() != null) {
             text = text.replace(generateKeyForFields(forSubject, "Shelf Life Expiration Date"), sanitizeString(formatter.format(inventoryRecordDTO.getShelfLifeExpirationDate())));
         }
-        if (!inventoryRecordDTO.getWorkOrder().trim().isEmpty()) {
+        if (!StringUtils.isBlank(inventoryRecordDTO.getWorkOrder())) {
             text = text.replace(generateKeyForFields(forSubject, "Work Order"), sanitizeString(inventoryRecordDTO.getWorkOrder()));
         }
         
@@ -5065,7 +5071,7 @@ public class NotificationTemplateService {
     public String populateFieldsForTCMViewTransaction(String text, ViewTransactionDTO viewTransactionDTO, boolean forSubject) {
         SimpleDateFormat formatter = new SimpleDateFormat("dd MMM yyyy");
         
-        if (!viewTransactionDTO.getInventoryItemNumber().trim().isEmpty()) {
+        if (!StringUtils.isBlank(viewTransactionDTO.getInventoryItemNumber())) {
             text = text.replace(generateKeyForFields(forSubject, "Inventory Item Number"), sanitizeString(viewTransactionDTO.getInventoryItemNumber()));
         }
         if (viewTransactionDTO.getShelfLifeExpirationDate() != null) {
@@ -5081,10 +5087,10 @@ public class NotificationTemplateService {
     public String populateFieldsForTCMViewAllocation(String text, ViewAllocationDTO viewAllocationDTO, boolean forSubject) {
         SimpleDateFormat formatter = new SimpleDateFormat("dd MMM yyyy");
         
-        if (!viewAllocationDTO.getWorkOrder().trim().isEmpty()) {
+        if (!StringUtils.isBlank(viewAllocationDTO.getWorkOrder())) {
             text = text.replace(generateKeyForFields(forSubject, "Work Order"), sanitizeString(viewAllocationDTO.getWorkOrder()));
         }
-        if (!viewAllocationDTO.getInventoryItemNumber().trim().isEmpty()) {
+        if (!StringUtils.isBlank(viewAllocationDTO.getInventoryItemNumber())) {
             text = text.replace(generateKeyForFields(forSubject, "Inventory Item Number"), sanitizeString(viewAllocationDTO.getInventoryItemNumber()));
         }
         if (viewAllocationDTO.getShelfLifeExpirationDate() != null) {
@@ -5101,19 +5107,19 @@ public class NotificationTemplateService {
                                              boolean excludeOperation, boolean excludeMaterial) {
         SimpleDateFormat formatter = new SimpleDateFormat("dd MMM yyyy");
         
-        if (!sfeWorkOrderDTO.getWorkOrder().trim().isEmpty()) {
+        if (!StringUtils.isBlank(sfeWorkOrderDTO.getWorkOrder())) {
             text = text.replace(generateKeyForFields(forSubject, "Work Order"), sanitizeString(sfeWorkOrderDTO.getWorkOrder()));
         }
-        if (!sfeWorkOrderDTO.getWorkCenter().trim().isEmpty()) {
+        if (!StringUtils.isBlank(sfeWorkOrderDTO.getWorkCenter())) {
             text = text.replace(generateKeyForFields(forSubject, "Work Center"), sanitizeString(sfeWorkOrderDTO.getWorkCenter()));
         }
-        if (!sfeWorkOrderDTO.getOperationCode().trim().isEmpty()) {
+        if (!StringUtils.isBlank(sfeWorkOrderDTO.getOperationCode())) {
             text = text.replace(generateKeyForFields(forSubject, "Operation Code"), excludeOperation ? "" : sanitizeString(sfeWorkOrderDTO.getOperationCode()));
         }
         if (sfeWorkOrderDTO.getStepOrder() != 0) {
             text = text.replace(generateKeyForFields(forSubject, "Step Order"), excludeOperation ? "" : String.valueOf(sfeWorkOrderDTO.getStepOrder()));
         }
-        if (!sfeWorkOrderDTO.getInventoryItemNumber().trim().isEmpty()) {
+        if (!StringUtils.isBlank(sfeWorkOrderDTO.getInventoryItemNumber())) {
             text = text.replace(generateKeyForFields(forSubject, "Inventory Item Number"), excludeMaterial ? "" : sanitizeString(sfeWorkOrderDTO.getInventoryItemNumber()));
         }
         if (sfeWorkOrderDTO.getShelfLifeExpirationDate() != null) {
