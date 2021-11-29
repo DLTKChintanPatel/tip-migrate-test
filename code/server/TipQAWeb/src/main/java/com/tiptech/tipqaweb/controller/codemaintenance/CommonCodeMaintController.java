@@ -1,4 +1,4 @@
-// LINT_TAG 8C5FC7FD2C21FACFCFC51CADE626D50CAA987B63007AFC1D32C6C2AA55E4C889
+// LINT_TAG 1230527471F59DA5BCF7CA284130E31F394EBE1BEBB65FCC4CE1DBAEC39D6D52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3386,7 +3386,9 @@ public class CommonCodeMaintController {
     public GtAssetToStockRoomResponseDTO saveUpdateDeleteAssetToStockRoomRel(@RequestBody GtAssetToStockRoomSaveUpdateDeleteRequestDTO request) {
         GtAssetToStockRoomResponseDTO response = null;
         try {
-            response = commonCodeMaintService.saveUpdateDeleteAssetToStockRoomRel(request);
+            if(request.validate()) {
+                response = commonCodeMaintService.saveUpdateDeleteAssetToStockRoomRel(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtAssetToStockRoomResponseDTO();
@@ -3401,7 +3403,9 @@ public class CommonCodeMaintController {
     public GtAssetToStockRoomSaveUpdateDeleteRequestDTO getGtRoomLocationRelList(@RequestBody GtAssetToStockRoomDTO request) {
         GtAssetToStockRoomSaveUpdateDeleteRequestDTO response = null;
         try {
-            response = commonCodeMaintService.getGtAssetToStockRoomRelationList(request);
+            if(request.validate()) {
+                response = commonCodeMaintService.getGtAssetToStockRoomRelationList(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtAssetToStockRoomSaveUpdateDeleteRequestDTO();
