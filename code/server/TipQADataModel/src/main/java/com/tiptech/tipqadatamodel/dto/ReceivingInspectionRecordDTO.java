@@ -1,4 +1,4 @@
-// LINT_TAG C87864E3DE38F37E9A9D490DA97020780583EE139A82764413CD2EFE41C77BC3
+// LINT_TAG 8A5D3FA3C8257F04298E9DAD9A5C821D992CB22D7C8356F3E9FA5B9147B31E3E
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -43,6 +43,8 @@ public class ReceivingInspectionRecordDTO {
     private Long receiptLine;
     private String inspBy;
     private String inspByName;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateInsp;
     private BigDecimal qtyAccepted;
     private BigDecimal qtyRejected;

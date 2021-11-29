@@ -1,4 +1,4 @@
-// LINT_TAG 316543C0A2635A6949D33E2FB6001934E15179173DE5EEB5D4D4D8BC6287CEA8
+// LINT_TAG D2226923EB4F2EEAFB60C3A362A13298189478A39CFEA3E304454E76C5C648FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -179,21 +179,21 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
 
     // For Fleet Management
     private long snLogEventSummaryPk;
-    private long currentIntervalHours;
-    private long totalIntervalHours;
-    private long currentIntervalUse;
-    private long totalIntervalUse;
+    private BigDecimal currentIntervalHours;
+    private BigDecimal totalIntervalHours;
+    private BigDecimal currentIntervalUse;
+    private BigDecimal totalIntervalUse;
     private String intervalControlledItem;
-    private Long hoursInterval;
-    private Long hoursWarnAt;
+    private BigDecimal hoursInterval;
+    private BigDecimal hoursWarnAt;
     private String hoursLifeLimited;
-    private Long hoursLifeLimit;
-    private Long hoursLifeLimitWarnAt;
-    private Long useInterval;
-    private Long useWarnAt;
+    private BigDecimal hoursLifeLimit;
+    private BigDecimal hoursLifeLimitWarnAt;
+    private BigDecimal useInterval;
+    private BigDecimal useWarnAt;
     private String useLifeLimited;
-    private Long useLifeLimit;
-    private Long useLifeLimitWarnAt;
+    private BigDecimal useLifeLimit;
+    private BigDecimal useLifeLimitWarnAt;
     private List<SnCustomData> customDataSegments;
     private List<GUiElementsDTO> gUiElementsList;
     private List<ItemMasterRelSegmentDTO> relSegmentList;
@@ -1185,35 +1185,35 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
         this.snLogEventSummaryPk = snLogEventSummaryPk;
     }
 
-    public long getCurrentIntervalHours() {
+    public BigDecimal getCurrentIntervalHours() {
         return currentIntervalHours;
     }
 
-    public void setCurrentIntervalHours(long currentIntervalHours) {
+    public void setCurrentIntervalHours(BigDecimal currentIntervalHours) {
         this.currentIntervalHours = currentIntervalHours;
     }
 
-    public long getTotalIntervalHours() {
+    public BigDecimal getTotalIntervalHours() {
         return totalIntervalHours;
     }
 
-    public void setTotalIntervalHours(long totalIntervalHours) {
+    public void setTotalIntervalHours(BigDecimal totalIntervalHours) {
         this.totalIntervalHours = totalIntervalHours;
     }
 
-    public long getCurrentIntervalUse() {
+    public BigDecimal getCurrentIntervalUse() {
         return currentIntervalUse;
     }
 
-    public void setCurrentIntervalUse(long currentIntervalUse) {
+    public void setCurrentIntervalUse(BigDecimal currentIntervalUse) {
         this.currentIntervalUse = currentIntervalUse;
     }
 
-    public long getTotalIntervalUse() {
+    public BigDecimal getTotalIntervalUse() {
         return totalIntervalUse;
     }
 
-    public void setTotalIntervalUse(long totalIntervalUse) {
+    public void setTotalIntervalUse(BigDecimal totalIntervalUse) {
         this.totalIntervalUse = totalIntervalUse;
     }
 
@@ -1225,19 +1225,19 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
         this.intervalControlledItem = intervalControlledItem;
     }
 
-    public Long getHoursInterval() {
+    public BigDecimal getHoursInterval() {
         return hoursInterval;
     }
 
-    public void setHoursInterval(Long hoursInterval) {
+    public void setHoursInterval(BigDecimal hoursInterval) {
         this.hoursInterval = hoursInterval;
     }
 
-    public Long getHoursWarnAt() {
+    public BigDecimal getHoursWarnAt() {
         return hoursWarnAt;
     }
 
-    public void setHoursWarnAt(Long hoursWarnAt) {
+    public void setHoursWarnAt(BigDecimal hoursWarnAt) {
         this.hoursWarnAt = hoursWarnAt;
     }
 
@@ -1249,35 +1249,35 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
         this.hoursLifeLimited = hoursLifeLimited;
     }
 
-    public Long getHoursLifeLimit() {
+    public BigDecimal getHoursLifeLimit() {
         return hoursLifeLimit;
     }
 
-    public void setHoursLifeLimit(Long hoursLifeLimit) {
+    public void setHoursLifeLimit(BigDecimal hoursLifeLimit) {
         this.hoursLifeLimit = hoursLifeLimit;
     }
 
-    public Long getHoursLifeLimitWarnAt() {
+    public BigDecimal getHoursLifeLimitWarnAt() {
         return hoursLifeLimitWarnAt;
     }
 
-    public void setHoursLifeLimitWarnAt(Long hoursLifeLimitWarnAt) {
+    public void setHoursLifeLimitWarnAt(BigDecimal hoursLifeLimitWarnAt) {
         this.hoursLifeLimitWarnAt = hoursLifeLimitWarnAt;
     }
 
-    public Long getUseInterval() {
+    public BigDecimal getUseInterval() {
         return useInterval;
     }
 
-    public void setUseInterval(Long useInterval) {
+    public void setUseInterval(BigDecimal useInterval) {
         this.useInterval = useInterval;
     }
 
-    public Long getUseWarnAt() {
+    public BigDecimal getUseWarnAt() {
         return useWarnAt;
     }
 
-    public void setUseWarnAt(Long useWarnAt) {
+    public void setUseWarnAt(BigDecimal useWarnAt) {
         this.useWarnAt = useWarnAt;
     }
 
@@ -1289,19 +1289,19 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
         this.useLifeLimited = useLifeLimited;
     }
 
-    public Long getUseLifeLimit() {
+    public BigDecimal getUseLifeLimit() {
         return useLifeLimit;
     }
 
-    public void setUseLifeLimit(Long useLifeLimit) {
+    public void setUseLifeLimit(BigDecimal useLifeLimit) {
         this.useLifeLimit = useLifeLimit;
     }
 
-    public Long getUseLifeLimitWarnAt() {
+    public BigDecimal getUseLifeLimitWarnAt() {
         return useLifeLimitWarnAt;
     }
 
-    public void setUseLifeLimitWarnAt(Long useLifeLimitWarnAt) {
+    public void setUseLifeLimitWarnAt(BigDecimal useLifeLimitWarnAt) {
         this.useLifeLimitWarnAt = useLifeLimitWarnAt;
     }
 

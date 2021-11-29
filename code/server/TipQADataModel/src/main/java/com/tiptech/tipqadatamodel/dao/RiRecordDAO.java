@@ -1,4 +1,4 @@
-// LINT_TAG D831FC390BBF3829B2A9E3DD7C69E5FE49C7F9454FE90CB31C77F0386E077F5B
+// LINT_TAG F703CA365A6FEDBFCF9C2193AB5A2BABD40C1911938D43EC50787C266B62FC1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -930,6 +930,20 @@ public class RiRecordDAO extends BaseDAO{
         }
 
         return response;
+    }
+
+    public boolean isReceiverFromHost(List<String> receiverNumber, String businessUnit) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT COUNT(*) FROM RI_RECORD ");
+        sql.append(" WHERE RECEIVER_NUM IN :receiverNumber ");
+        sql.append(" AND BUSINESS_UNIT = :businessUnit  ");
+        sql.append(" AND FROM_HOST = 'T' ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("receiverNumber", receiverNumber);
+        query.setParameter("businessUnit", businessUnit);
+        Number receiverCount = (Number) query.uniqueResult();
+        return receiverCount != null && receiverCount.intValue() > 0;
     }
 
 }

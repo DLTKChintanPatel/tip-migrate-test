@@ -1,4 +1,4 @@
-// LINT_TAG 9A46F08F33ABC4C9A630B3DD8F12747EE9FB0F2BCB78CBB449B0F1C291D1175E
+// LINT_TAG BF70945FDE39438D7BC175AF00456E55AA8474DAF23D859247C4F549FF43445
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1349,7 +1349,7 @@ public class ChangeManagementService {
                 }
             }
             if(updateCmRecord) {
-                changeManagementDAO.saveOrUpdate(prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), now));
+                changeManagementDAO.saveOrUpdateCmRecord(prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), now));
                 response.setCmRecord(cmRecord);
             }
         }
