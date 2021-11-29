@@ -1,11 +1,9 @@
-// LINT_TAG FAC4A0D80C40E935416C6AAA801CFDE90FDE765E5533354D400C506FCBAA36B5
+// LINT_TAG 71F13D882E9D5528C8F4072DC67B5195D73BB2F191AFAB8A1946ED5340C4C16
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
@@ -34,8 +32,8 @@ public class ManufacturingPlanDTO {
     private String planningApprovalType;
     private String planningType;
     private String whoModified;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private String alternate;
     private long latestPlanRevision;

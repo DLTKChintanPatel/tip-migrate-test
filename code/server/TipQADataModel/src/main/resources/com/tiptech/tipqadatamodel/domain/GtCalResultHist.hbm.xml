@@ -138,6 +138,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "GT_CAL_RESULT_HIST002" ON "GT_CAL_RESULT_HIST" ( "BUSINESS_UNIT", "GTSN")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

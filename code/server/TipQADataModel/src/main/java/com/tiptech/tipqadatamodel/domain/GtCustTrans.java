@@ -1,7 +1,14 @@
-// LINT_TAG 3A06AF5F4B93D4840372B1ED99B206AFE4CB240F7B1556309AEB8A6579827951
+// LINT_TAG 5174C907DB2BEC80FC9DDD7BA3EB916A643779F3DA40233D7ABA139B4AC6415A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -19,10 +26,16 @@ public class GtCustTrans  extends DomainBase {
      private String customerNumber;
      private String owningContract;
      private String contractAuthDoc;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date contractAuthDate;
      private String shipperNumber;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date shipperDate;
      private String shipperAuthDoc;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date shipperAuthDate;
      private String shipperDd250;
      private String shipperDd1149;
@@ -31,8 +44,14 @@ public class GtCustTrans  extends DomainBase {
      private String postUid;
      private String outEmployee;
      private String inEmployee;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date outDate;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date inDate;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dueDate;
      private Long custUseInMtsn;
      private Long custUseOutMtsn;
@@ -48,6 +67,8 @@ public class GtCustTrans  extends DomainBase {
      private String businessUnit;
      private String parentToolNum;
      private String programCode;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date contractDate;
      private String sendProgramNotification;
      private String gtStatusCode;

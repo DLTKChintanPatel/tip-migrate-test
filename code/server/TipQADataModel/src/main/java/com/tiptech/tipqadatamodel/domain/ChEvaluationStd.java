@@ -1,7 +1,12 @@
-// LINT_TAG 9EA18A4352D07668504F086BAA5AB9395CC1955563A74AC93D7275AC2AB9F860
+// LINT_TAG DC3A986167093CAD3D92BEF54D040D0EEA0088C944AE1102384311BF3F940D0D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -16,6 +21,8 @@ public class ChEvaluationStd  extends DomainBase {
      private String businessUnit;
      private String costWorkType;
      private String whoModified;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateModified;
      private long revision;
      private String chLetter;

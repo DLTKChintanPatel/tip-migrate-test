@@ -1,8 +1,10 @@
-// LINT_TAG DE0728A995D8AC106146A3163DDB1EE7890841AC46524FE75454A4B4872821CB
+// LINT_TAG 5D38EBAF249729F4E421DD2EB0FC86A360E3BFFA17325CD2958DC0AD43DDE773
 package com.tiptech.tipqadatamodel.util;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,6 +47,9 @@ public class DateUtils {
 
     @Autowired
     GWorkDaysDAO gWorkDaysDAO;
+
+    @Autowired
+    BusinessUnitDAO businessUnitDAO;
 
     public static final String oracleISOSql = "YYYY-MM-DD HH24:MI:SS";
 
@@ -702,6 +707,9 @@ public class DateUtils {
         if(date == null) {
             return null;
         }
+        if(!shouldConvertTimeZone(date)) {
+            return date;
+        }
         ZoneId fromTimeZone = ZoneId.of(sourceTimeZoneId);
         ZoneId toTimeZone = ZoneId.of(targetTimeZoneId);
 
@@ -771,4 +779,15 @@ public class DateUtils {
     public boolean isDateGreaterOrEqualFirstDateAndLessSecondDate(Date specifiedDate, Date firstDate, Date secondDate) {
         return specifiedDate.compareTo(firstDate) >= 0 && specifiedDate.compareTo(secondDate) < 0;
     }
+
+    public boolean shouldConvertTimeZone(Date date) {
+        return !truncate(date).equals(date);
+
+    }
+
+    public Date getCurrentBuTimeZoneDate(String businessUnit) {
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+        return convertToBuTimeZone(getCurrentUTCDate(), gBusinessUnit.getgBusinessUnitExt().getTimeZoneId());
+    }
 }
+

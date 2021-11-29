@@ -57,6 +57,14 @@
   </database-object>
 
 
+    <database-object>
+        <create>
+            CREATE INDEX "STG_CUSTOMER001" ON "STG_CUSTOMER" ("BUSINESS_UNIT", "R_STATUS", "TRANS_TYPE")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
 
 
   <database-object>

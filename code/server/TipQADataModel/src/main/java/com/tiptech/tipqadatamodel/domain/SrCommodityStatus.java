@@ -1,4 +1,4 @@
-// LINT_TAG C5AE151D90AA5DEEE00C5DAB78F7E2EC79C6FFA0C1700C230FD04E99D17C71D8
+// LINT_TAG 2F24970C8B6C995DBB19C0AC19418F2C6CD751AE0899C6F3F631EE193930BBB3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -28,6 +28,8 @@ public class SrCommodityStatus  extends DomainBase {
      private String businessUnit;
      private String hostMrpType;
      private String hostOrganization;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date hostLastImportDate;
 
     public SrCommodityStatus() {

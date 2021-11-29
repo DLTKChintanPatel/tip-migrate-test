@@ -1,4 +1,4 @@
-// LINT_TAG 92536A8879543EE969750470D717C8737C32C3688F4E61CD4CDBBF8A9CFF5FFA
+// LINT_TAG 9757E2A54F7B438AD1A894D6169EF77450767E26CD51A6FBEB09CA169C05C353
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -29,8 +32,8 @@ public class ChComplaintStdAudit  extends DomainBase {
      private String elapsedTimeIndicator;
      private String environment;
      private String whoModified;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateModified;
      private long revision;
      private String programCode;

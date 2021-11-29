@@ -58,4 +58,20 @@
         <drop></drop>
         <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
     </database-object>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "APQ_TYPE_RPT_TYPE_REL001" ON "APQ_TYPE_RPT_TYPE_REL" ("APQ_TYPE", "APQ_RPT_TYPE", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "APQ_TYPE_RPT_TYPE_REL002" ON "APQ_TYPE_RPT_TYPE_REL" ("BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

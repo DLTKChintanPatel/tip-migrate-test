@@ -86,6 +86,27 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX G_CA_CODE002 ON G_CA_CODE (NC_TRACE, R_STATUS, BUSINESS_UNIT)
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX G_CA_CODE003 ON G_CA_CODE (CA_TRACE, R_STATUS, BUSINESS_UNIT)
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX G_CA_CODE004 ON G_CA_CODE (CH_TRACE, R_STATUS, BUSINESS_UNIT)
+    </create>
+    <drop></drop>
+  </database-object>
 
 
   <database-object>

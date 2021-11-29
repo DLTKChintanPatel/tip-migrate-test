@@ -106,4 +106,13 @@
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
   </database-object>
 
+
+  <database-object>
+    <create>
+      CREATE INDEX "CA_APPR002" ON "CA_APPR" ("CASN", "BUSINESS_UNIT", "REVISION")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

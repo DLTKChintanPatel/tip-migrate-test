@@ -138,6 +138,48 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "SN_BOM_UPPER005" ON "SN_BOM_UPPER" ("BOM_REVISION", "BUSINESS_UNIT", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_BOM_UPPER006" ON "SN_BOM_UPPER" ("BUSINESS_UNIT", "ULSN")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_BOM_UPPER007" ON "SN_BOM_UPPER" ("BUSINESS_UNIT", "UL_PART_NUMBER", "R_STATUS", "WORK_ORDER", "UL_PART_REV")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_BOM_UPPER008" ON "SN_BOM_UPPER" ("BUSINESS_UNIT", "UL_PART_NUMBER", "UL_PART_REV")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_BOM_UPPER009" ON "SN_BOM_UPPER" ("BUSINESS_UNIT", "R_STATUS", "UL_PART_NUMBER")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_BOM_UPPER010" ON "SN_BOM_UPPER" ("BUSINESS_UNIT", "WORK_ORDER")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

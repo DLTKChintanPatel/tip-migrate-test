@@ -200,6 +200,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "GT_TRANS_USE004" ON "GT_TRANS_USE" ("BUSINESS_UNIT", "TOOL_NUM", "TOOL_NUM_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>

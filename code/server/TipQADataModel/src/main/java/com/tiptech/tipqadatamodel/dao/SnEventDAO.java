@@ -1,4 +1,4 @@
-// LINT_TAG BE41277D3EDE56AD68742E313C04A38C2009064F63910608813DEFE861A6C190
+// LINT_TAG DBC21EAC629120289CB84DB1B9FFBA50BF47060285838626EBA5D73253894B56
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -224,14 +224,14 @@ public class SnEventDAO extends BaseDAO{
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnEventPartNumberRel.class);
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("eventType", eventType));
-        maxRevisionQuery.add(Restrictions.le("businessUnit", businessUnit));
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
         maxRevisionQuery.setProjection(proj);
 
         Criteria cr = session.createCriteria(SnEventPartNumberRel.class);
         cr.add(Restrictions.eq("eventType", eventType));
-        cr.add(Restrictions.le("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         if (!isNullorEmpty(rStatus)) {
-            cr.add(Restrictions.le("RStatus", rStatus));
+            cr.add(Restrictions.eq("RStatus", rStatus));
         }
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         return cr.list();
@@ -244,15 +244,15 @@ public class SnEventDAO extends BaseDAO{
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnEventPartNumberRel.class);
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("eventType", eventType));
-        maxRevisionQuery.add(Restrictions.le("businessUnit", businessUnit));
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
         maxRevisionQuery.add(Restrictions.le("revision", revision));
         maxRevisionQuery.setProjection(proj);
 
         Criteria cr = session.createCriteria(SnEventPartNumberRel.class);
         cr.add(Restrictions.eq("eventType", eventType));
-        cr.add(Restrictions.le("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         if (!isNullorEmpty(rStatus)) {
-            cr.add(Restrictions.le("RStatus", rStatus));
+            cr.add(Restrictions.eq("RStatus", rStatus));
         }
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         return cr.list();
@@ -347,9 +347,9 @@ public class SnEventDAO extends BaseDAO{
 
         Criteria cr = session.createCriteria(SnEventSegmentRel.class);
         cr.add(Restrictions.eq("eventType", eventType));
-        cr.add(Restrictions.le("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         if (!isNullorEmpty(rStatus)) {
-            cr.add(Restrictions.le("RStatus", rStatus));
+            cr.add(Restrictions.eq("RStatus", rStatus));
         }
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         return cr.list();

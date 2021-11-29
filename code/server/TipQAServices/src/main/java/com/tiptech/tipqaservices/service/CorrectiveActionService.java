@@ -1,4 +1,4 @@
-// LINT_TAG 773F144F0E0E9384D69090FF796F2F8F33C43F113AC71351A1D7B6B5A0D95F9C
+// LINT_TAG 7B951FF9362B0863B800EBA19E9F8E587C859A8B0A081474DBBB07306D587622
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1474,6 +1474,8 @@ public class CorrectiveActionService extends BaseDAO {
                                 if (linkedDocumentFromRequest.getCaLinkedDocumentsPk() == 0 && linkedDocumentFromRequest.getCasn() == 0) {
                                     if("AM".equals(linkedDocumentFromRequest.getModLinkFrom())) {
                                         linkedDocumentFromRequest.setModLinkSn(Long.valueOf(linkedDocumentFromRequest.getModLinkNum()));
+                                    } else if ("CM".equals(linkedDocumentFromRequest.getModLinkFrom())){
+                                        linkedDocumentFromRequest.setModLinkSn(utilService.processReordNumString(linkedDocumentFromRequest.getModLinkNum()));
                                     } else {
                                         if(!isNullorEmpty(linkedDocumentFromRequest.getModLinkNum())) {
                                             long paddedCasn = Long.valueOf(linkedDocumentFromRequest.getModLinkNum().substring(2));

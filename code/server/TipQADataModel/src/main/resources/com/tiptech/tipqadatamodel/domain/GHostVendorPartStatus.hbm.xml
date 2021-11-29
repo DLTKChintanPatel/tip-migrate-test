@@ -102,6 +102,12 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "GHOSTVENDORPARTSTATUS003" ON "G_HOST_VENDOR_PART_STATUS" ("HOST_MRP_TYPE", "BUSINESS_UNIT", "TRANSTAT", "HOST_ORGANIZATION_ASL", "HOST_ORGANIZATION_PART", "HOST_ORGANIZATION_VENDOR")
+        </create>
+        <drop></drop>
+    </database-object>
 
 
   <database-object>

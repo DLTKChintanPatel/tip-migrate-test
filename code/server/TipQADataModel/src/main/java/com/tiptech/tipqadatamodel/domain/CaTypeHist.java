@@ -1,7 +1,12 @@
-// LINT_TAG 37871502E1FBBD9B6A60F2EE1C643BEB6C7550ED664FA1D7C579679DD7643057
+// LINT_TAG F2FE1AFF52C97A77A294FB79B14ADE1945CA3AF6FA8CA9485A0FA9A918CD31BF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -30,6 +35,8 @@ public class CaTypeHist  extends DomainBase {
      private String priorityValidate;
      private String snValidate;
      private String alwRvrsFromCls;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date revDate;
      private String whoModified;
      private String rvrsCmntPrmpt;

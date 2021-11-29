@@ -1,10 +1,10 @@
-// LINT_TAG C36CD50EB71F212E281C6A78A1233043391EBA479E530F8567865B6E6AB8B887
+// LINT_TAG 7415D07ADBF1F6D5A0EB600A8D62FC3AC4D85C04566A4BE9608907E20DFFFFC2
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -15,8 +15,8 @@ public class SmProcessCapabilityHistory implements SupplierHistoryResponseInt {
     private String processCode;
     private String processDescription;
     private String supplierNumber;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date addDate;
     private String status;
     private String statusDescription;

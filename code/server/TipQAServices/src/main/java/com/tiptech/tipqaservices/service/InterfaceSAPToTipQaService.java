@@ -1,4 +1,4 @@
-// LINT_TAG 14B8A46C409224E7301A3817145FA6E1F022F02C6DAE71136D69B1DC2B02441
+// LINT_TAG C584FCAD192ED039F1706DDB22CCD0C57E6176F0F43BC42A0F72547D4DAD77
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -1065,8 +1065,15 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 return false;
             }
 
+            if(isNullorEmpty(sapOptions.poLineAllowableCompanyCodes)) {
+                agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "PO Line agent Error: 'Company Code' is empty");
+                return false;
+            }
+
             String [] plantCodes = sapOptions.poLineAllowablePlants.split(";");
             String [] purchaseType = sapOptions.purchaseType.split(";");
+            String [] companyCodes = sapOptions.poLineAllowableCompanyCodes.split(";");
             agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PURCHASE_ORDER", interfaceTimeZoneId);
@@ -1076,6 +1083,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PO_LINE, sapOptions.sapAgentServiceNames, lastRan, agentInfo);
             originalUrl = originalUrl.replace("%purchaseTypeParam%", getMultiOrConditionalParamForAgentsRequestUrl("Bsart", purchaseType));
+            originalUrl = originalUrl.replace("%companyCode%", getMultiOrConditionalParamForAgentsRequestUrl("Bukrs", companyCodes));
             try{
                 for(String plantCode: plantCodes) {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
