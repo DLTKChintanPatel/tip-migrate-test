@@ -1,4 +1,4 @@
-// LINT_TAG 9D6B932CCA26AE3C43EFB05744D396E9B1F73E5748567C21E1B964F19E0777C7
+// LINT_TAG C7FC982F181807FC4977F3430A0B40AB4A2A67C00DCB6472115896B6AE32837B
 'use strict';
 
 const AP = new WeakMap();
@@ -6,6 +6,9 @@ const AP = new WeakMap();
 class RskTypeDomain {
     constructor () {
         this.clear();
+        this.rskTypeGridData = [];
+        this.gridSettings = {};
+        this.gridDataResults = [];
         this.dataToConvert = [
             "alwVdFromNew",
             "alwVdFromWp",
@@ -207,6 +210,7 @@ class RskTypeDomain {
         this.relationDataEdited = false;
         this.saveDataDisable = true;
         this.isScreenReadOnly = false;
+        this.isFieldReadOnly = false;
         this.savedIsScreenReadOnly = false;
         this.isCommentsUpdated = false;
         this.comments = "";
@@ -238,7 +242,9 @@ class RskTypeDomain {
             "store":    this.rskTypeGridData.slice(),
             "paginate": false
         });
+        this.gridDataResults = this.mapSource.store()._array.slice();
     }
+
     dumpToLog () {
         $log.info( 'rskTypeDomain ', AP.get( this ) );
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 54E4511F8DCB4A75946BFB26039ABE5DBFDB87C10348C58A39576A6E0609BA28
+// LINT_TAG 29A32E03AD68C37850A69BCE1F6757A54BB9E014C2D8AEF38AB5610C80CB77C2
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../../rskType.controller';
@@ -33,7 +33,7 @@ class RskTypeRelPotentialAreasOfImpactController extends RskTypeController {
         this.gridContainer = this.enums.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER;
         this.gridContainerGenericName = this.enums.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME;
         if (this.userData.menuAccessMap.RSKfrmRskType1124 && this.userData.menuAccessMap.RSKfrmRskType1124.accessType == 'E') {
-            this.relationIsScreenReadOnly = false;
+            this.relationIsScreenReadOnly = false || this.domain.isFieldReadOnly;
         } else {
             this.relationIsScreenReadOnly = true;
         }
