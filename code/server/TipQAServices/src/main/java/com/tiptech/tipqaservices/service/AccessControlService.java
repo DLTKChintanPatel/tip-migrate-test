@@ -1,4 +1,4 @@
-// LINT_TAG 37C002EC90A4405F0BA1392ECDB5D96259505637A7BA26C56E0A8E272342BF80
+// LINT_TAG 374A3AED407CEE62B5D825DD8241634F74C948D6EFAD86DD75F7EDF9B54D07A0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -649,13 +649,14 @@ public class AccessControlService {
                                 securityGroup.setWhoModified(userInfo.getLoginId());
                             }
                         } else {
-                            existingAcIds = accessControlDAO.getLoginId(acIdsToSave.getLoginid());
+                            existingAcIds = accessControlDAO.getLoginId(session, acIdsToSave.getLoginid());
                             acIdsToSave.setRevision(existingAcIds.getRevision() + 1);
                             acIdsToSave.setPasswd(existingAcIds.getPasswd());
                             acIdsToSave.setPasswordSalt(existingAcIds.getPasswordSalt());
                             acIdsToSave.setPasswdExpireDate(existingAcIds.getPasswdExpireDate());
                             acIdsToSave.setPasswordChgDate(existingAcIds.getPasswordChgDate());
                             acIdsToSave.setPasswordChged(existingAcIds.getPasswordChged());
+                            session.evict(existingAcIds);
                             createNew = false;
                         }
 
