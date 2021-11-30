@@ -6,7 +6,7 @@
                     <button class="btn btn-primary btn-md" type="button" name="cmTaskPlanButton" ng-click="vm.openTaskPlanning()" ng-disabled="vm.cmRecord.cmStatus != 'WP' && vm.domain.cmTaskPlanGridData.length == 0" ng-hide="vm.isFromUIConfig">{{vm.vari[0].TASK_PLANNING}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" 
                     ng-hide="!vm.isFromUIConfig || !vm.userData.isWebAdmin || !vm.cmTypeDomain || vm.cmTypeDomain.isScreenReadOnly"
-                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                        ng-click="vm.addDataSegment(vm.isStyleEngineering)">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
         </div>
@@ -29,7 +29,6 @@
                 <div style="clear: both;"></div>
             </div>
         </div>
-        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin"></div>
         
         <div ng-if="vm.showCmProcessingGrid()">
             <br>
@@ -67,6 +66,8 @@
                 </div>
             </div>
         </div>
+
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin"></div>
     </div>
 </div>
 
