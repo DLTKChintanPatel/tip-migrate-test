@@ -1,4 +1,4 @@
-// LINT_TAG 29088F6E87B55BF3E3A3C7D05F077CA305CA5FBDC66FBEF2D368AFAE4D86D144
+// LINT_TAG 9D6AD4492A93CA7A509D33C8B0A355882E20498EAA5225E7A7A60AF33C2115F0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -403,6 +403,10 @@ class ReassigneeFindFormController {
         } else if (fromModuleScreen == "FME" && thisScope.parentType.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
                 this.showReassignCommentRequired = true;
+                if (thisScope.parentType.reasCmntPrmpt == 'T') {
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING;
+                    angular.element('#warningMess').modal('show');
+                }
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
             }
