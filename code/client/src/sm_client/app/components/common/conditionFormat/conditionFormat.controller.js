@@ -1,4 +1,4 @@
-// LINT_TAG A0FF53E39D94361A69DF8A9F6CD6BC0E17CAD718BA51171CC1724F62CA3683E1
+// LINT_TAG C03E0FDE758A70AD0C4F8F631883A44535BAE9E67FE440378619D46EFF013BF3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -72,6 +72,11 @@ class ConditionFormatController extends ComponentController {
             this.myScope.$emit("CONDITIONFORMAT_READY", "T");
             this.initialSetup = false;
         }
+    }
+
+    getDefaultNotificationTemplate(moduleType) {
+        let enabledList = [ "SN", "TCM_INVENTORY_MASTER", "TCM_VIEW_TRANSACTION", "TCM_VIEW_ALLOCATION" ];
+        return enabledList.includes(moduleType) ? this.enums.CONDITIONAL_FORMAT_DEFAULT_EMAIL_TEMPLATE_DESC_SFE : "";
     }
 
     notificationTemplateGridClickOK(template) {
@@ -599,7 +604,7 @@ class ConditionFormatController extends ComponentController {
             "sendSms":      "F",
             "recipients":   "",
             "details":      {},
-            "notifiTemplt": this.enums.CONDITIONAL_FORMAT_DEFAULT_EMAIL_TEMPLATE_DESC_SFE
+            "notifiTemplt": this.getDefaultNotificationTemplate(this.moduleType)
         };
         this.isNew = true;
         this.deleteDisable = true;
