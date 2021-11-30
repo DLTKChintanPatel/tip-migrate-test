@@ -1,4 +1,4 @@
-// LINT_TAG F10194E82E9662DC3C92468B3892FF1111CA8F15A9610D61813A78CD1A4FA6FA
+// LINT_TAG F7E4E57B0CF984A51F9F208D60A4D0AC30EE0736C0D75094C62B73BB1E188C69
 'use strict';
 
 class RiAuditTrailService {
@@ -134,7 +134,7 @@ class RiAuditTrailService {
         {
             "alignment": 'center',
             "dataField": 'dateInsp',
-            "dataType":  'date',
+            "dataType":  'datetime',
             "caption":   lang.DATE_INSPECTION_STARTED
         },
         {
@@ -210,7 +210,7 @@ class RiAuditTrailService {
         {
             "alignment": 'center',
             "dataField": 'dateCompleted',
-            "dataType":  'date',
+            "dataType":  'datetime',
             "caption":   lang.DATE_COMPLETED
         },
         {
