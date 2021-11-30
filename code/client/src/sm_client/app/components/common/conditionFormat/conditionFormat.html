@@ -54,11 +54,11 @@
                     
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.currCF.sendEmail" /><label>{{vm.lang.SEND_EMAIL_TO_RECIPIENTS}}</label>
                         <div ng-hide="vm.currCF.sendEmail == 'F'" class="row" style="padding-top: 7px">
-                            <div class="col-xs-12 col-sm-6 col-md-12">
-                                <div class="col-sm-12"><h4>{{vm.lang.EMAIL_TEMPLATE}}</h4></div>
+                            <div class="col-md-12">
+                                <div><h4>{{vm.lang.EMAIL_TEMPLATE}}</h4></div>
                             </div>
-                            <div class="col-xs-12 col-sm-6 col-md-12">
-                                <input type="text" ng-model="vm.currCF.notificationTemplate" width="100%" class="form-control" ng-readonly="false" autocomplete="off" name="none"/>
+                            <div class="col-md-12">
+                                <input type="text" ng-model="vm.currCF.notifiTemplt" class="form-control" ng-readonly="false" autocomplete="off" name="none"/>
                                 <span ng-click="vm.openNotificationTemplateFindForm(vm.moduleType)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>

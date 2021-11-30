@@ -1,4 +1,4 @@
-// LINT_TAG CCB131C5EDB8BE387B19231647004D6B9A6A19D82901A5EE64242A74B4AA2B78
+// LINT_TAG EFF2A02A0223F1509CF453C5A3E2875882608EEEFDA713940CBC8CD7CA3A5123
 'use strict';
 import {
     cloneDeep,
@@ -99,16 +99,19 @@ class NotificationTemplateFindFormController {
         });
     }
 
-    createNewTemplate() {
+    getBUUnspecificBusinessUnit() {
         // hard coded bu of "???" as conditional-format notification template is not bu specific
-        let businessUnit = currentScope.moduleType == this.enums.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE ? "???" : this.userData.businessUnit;
+        return currentScope.moduleType == this.enums.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE ? "???" : this.userData.businessUnit;
+    }
+
+    createNewTemplate() {
         this.currentSelectedTemplate = {
             "description":  '',
             "content":      '',
             "subject":      '',
             "fromEmail":    '',
             "moduleType":   this.moduleType,
-            "businessUnit": businessUnit
+            "businessUnit": this.getBUUnspecificBusinessUnit()
         };
         this.$timeout(() => {
             this.repaint();
@@ -296,11 +299,9 @@ class NotificationTemplateFindFormController {
     }
 
     saveTemplateInDb(template) {
-        // hard coded bu of "???" as conditional-format notification template is not bu specific
-        let businessUnit = currentScope.moduleType == this.enums.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE ? "???" : this.userData.businessUnit;
         let params = {
             "template":     cloneDeep(template),
-            "businessUnit": businessUnit
+            "businessUnit": this.getBUUnspecificBusinessUnit()
         };
         if (this.contentEdited) {
             params.contentEdited = true;
@@ -321,11 +322,9 @@ class NotificationTemplateFindFormController {
     }
 
     getNotificationTemplates() {
-        // hard coded bu of "???" as conditional-format notification template is not bu specific
-        let businessUnit = currentScope.moduleType == this.enums.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE ? "???" : this.userData.businessUnit;
         let params = {
             "moduleType":   this.moduleType,
-            "businessUnit": businessUnit
+            "businessUnit": this.getBUUnspecificBusinessUnit()
         };
         return this.dataService.getNotificationTemplates(params)
             .then(result => result.data)
