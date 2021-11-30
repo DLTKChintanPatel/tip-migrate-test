@@ -1,9 +1,10 @@
-// LINT_TAG 8B768F800B45FD10F197A446DCFE1A2DEA27CA484E906A59C5CAE4411FB7B180
+// LINT_TAG C03E0FDE758A70AD0C4F8F631883A44535BAE9E67FE440378619D46EFF013BF3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openNotificationTemplateFindForm } from '../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 import Enums from "../enums";
 import moment from 'moment';
 let enums = new Enums();
@@ -70,6 +71,23 @@ class ConditionFormatController extends ComponentController {
             });
             this.myScope.$emit("CONDITIONFORMAT_READY", "T");
             this.initialSetup = false;
+        }
+    }
+
+    getDefaultNotificationTemplate(moduleType) {
+        let enabledList = [ "SN", "TCM_INVENTORY_MASTER", "TCM_VIEW_TRANSACTION", "TCM_VIEW_ALLOCATION" ];
+        return enabledList.includes(moduleType) ? this.enums.CONDITIONAL_FORMAT_DEFAULT_EMAIL_TEMPLATE_DESC_SFE : "";
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.currCF.notifiTemplt = template.description;
+        }
+    }
+
+    openNotificationTemplateFindForm(moduleType) {
+        if (moduleType) {
+            openNotificationTemplateFindForm(this, this.enums.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE);
         }
     }
 
@@ -346,7 +364,8 @@ class ConditionFormatController extends ComponentController {
                     "recipients":          item.recipients,
                     "details":             condDetails,
                     "conditionValue":      conditionValue,
-                    "conditionalFormatId": item.conditionalFormatId
+                    "conditionalFormatId": item.conditionalFormatId,
+                    "notifiTemplt":        item.notifiTemplt
                 };
 
                 newq.recipientList = rlist && rlist[key] ? rlist[key] : [];
@@ -577,14 +596,15 @@ class ConditionFormatController extends ComponentController {
     newCF() {
         $log.info("addCondition");
         this.currCF = {
-            "formatName": "",
-            "enabled":    'F',
-            "fillColor":  "",
-            "textColor":  "",
-            "sendEmail":  "F",
-            "sendSms":    "F",
-            "recipients": "",
-            "details":    {}
+            "formatName":   "",
+            "enabled":      'F',
+            "fillColor":    "",
+            "textColor":    "",
+            "sendEmail":    "F",
+            "sendSms":      "F",
+            "recipients":   "",
+            "details":      {},
+            "notifiTemplt": this.getDefaultNotificationTemplate(this.moduleType)
         };
         this.isNew = true;
         this.deleteDisable = true;
@@ -610,7 +630,6 @@ class ConditionFormatController extends ComponentController {
         this.currChanged = false;
         this.fillOn = this.currCF.fillColor ? true : false;
         this.textOn = this.currCF.textColor ? true : false;
-        this.messageToSend = parentScope.conditionalFormatEmailTemplate.replace("%1%", this.currCF.formatName);
         let cw = $("#color-box-fill").dxColorBox("instance");
         if (this.fillOn) {
             cw.option("disabled", false);
@@ -932,7 +951,8 @@ class ConditionFormatController extends ComponentController {
             "recipients":          cf.recipients,
             "conditions":          JSON.stringify(cf.details),
             "recipientList":       this.emailRecipientList,
-            "conditionalFormatId": cf.conditionalFormatId
+            "conditionalFormatId": cf.conditionalFormatId,
+            "notifiTemplt":        cf.notifiTemplt
         };
 
         var self = this;
