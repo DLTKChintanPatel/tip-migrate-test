@@ -1,4 +1,4 @@
-// LINT_TAG 13F35F27C19BE4875E86AA8EC4F2421CBB0603D55A39E4A0376628EE2F2FFD08
+// LINT_TAG F0524CC060B8A85BDF13069D940CD8171996A97805A02558C575B81F3F7A2DCC
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -1626,7 +1626,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "floatLen":                0
             },
         ];
-        if (this.isViewOnlyUIConfig()) {
+        if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);

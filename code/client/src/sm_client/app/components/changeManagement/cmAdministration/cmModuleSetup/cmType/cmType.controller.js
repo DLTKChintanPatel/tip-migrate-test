@@ -1,4 +1,4 @@
-// LINT_TAG 56D8E58939D77DA977DC62F3D1AEDDDAFDD5CF4A76D9672296DC34D3B5687F95
+// LINT_TAG 4197B4BD1CE6F85A5F1AA1B798E383617131B52CE31FD9A1F70C4FE280684522
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -96,6 +96,10 @@ class CmTypeController extends ComponentController {
 
     navigateToActivationTab() {
         this.state.go('app.cmtype.cmtypeactivation');
+    }
+
+    navigateToListTab() {
+        this.state.go('app.cmtype.cmtypelist');
     }
 
     openDeleteConfirmModal() {
@@ -272,6 +276,7 @@ class CmTypeController extends ComponentController {
                         this.domain.currentSelectedRecord = this.domain.cmTypeGridResults[0];
                         this.domain.isScreenReadOnly = true;
                         this.domain.gridSettings = {};
+                        this.navigateToListTab();
                         this.scope.$broadcast('CM_SHOW_HISTORY_CHANGED');
                     }
                 });
@@ -350,7 +355,7 @@ class CmTypeController extends ComponentController {
             "lockSiteCode":              false,
             "lockBuyerFld":              false,
             "ownerValidate":             "O",
-            "reqTaskActionDueDate":      true,
+            "reqTaskActionDueDate":      false,
             "sendTaskEmailAssigned":     true,
             "sendTaskEmailApproved":     true,
             "sendTaskEmailPrior":        true,
