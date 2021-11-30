@@ -1,4 +1,4 @@
-// LINT_TAG 183CD36A438AA09A0C57E757A874F7C7418C6A25D330BEA52775F63CBDC69784
+// LINT_TAG 4237F3329EC29484B7EA39E04F74E893872E3892C3CCA8F21CC4CF1FA560994E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -11,6 +11,7 @@ import lodash from 'lodash';
 import { gridDoubleClick, gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from './components/grid/grid.controller';
 import { getTreeListInstance } from './components/treeList/treeList.controller';
 import { openMultiOpClockWarningModal } from './components/common/sfeMultiOpClock/sfeMultiOpClock.controller';
+import { runMultiClock } from './components/common/sfeClock/sfeClock.controller';
 const REST = new WeakMap(); //TODO: rename this to dataservice, like in the other controllers.
 var context = {};
 
@@ -6706,6 +6707,33 @@ class AppController extends ComponentController {
             helpDocRoot = this.userData.businessUnitObj.webHelpRootDir;
         }
         window.open(helpDocRoot + '/helpDoc/WHP/Default.htm', '_blank');
+    }
+
+    openClockOnOffModal() {
+        this.setInfoForExternalDataSend();
+        this.getPwadmin().then(() => {
+            runMultiClock(this, true);
+        });
+    }
+
+    setInfoForExternalDataSend() {
+        this.domain.selectedWorkOrderData = this.dataService.getSelectedWorkOrderData();
+        this.domain.currentOperationInfo = this.dataService.getCurrentOperationInfo();
+    }
+
+    getPwadmin() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getSFEPwAdmin(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.sfePwadmin = data.data.sfePwAdmin;
+            }
+        });
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 88F274630E0739BA4D6158046A2C8A4E935ED2845816344B7E4C7BDD48D6B03
+// LINT_TAG F4F77B24A28DBD8CA3EBDB2616B4B2B6C5C5B29F571D02FADBF100E63F3B3BC7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10962,6 +10962,28 @@ class DataService {
 
     applyCustomDataChangesFromShopDataToAllBatchesInAGroup(params) {
         return this.doPut('sn/dataCapture/applyCustomChangesToAllBatchInGroupFromShopData', params);
+    }
+
+    getExternalClockedInData(params) {
+        return this.doPut('sf/getExternalClockedInData', params);
+    }
+
+    // Setting data for sending clock on/off data to external API
+
+    setSelectedWorkOrderData(data) {
+        this.selectedWorkOrderData = data;
+    }
+
+    getSelectedWorkOrderData() {
+        return this.selectedWorkOrderData;
+    }
+
+    setCurrentOperationInfo(data) {
+        this.currentOperationInfo = data;
+    }
+
+    getCurrentOperationInfo() {
+        return this.currentOperationInfo;
     }
 
     static factory($q, $http, restService) {
