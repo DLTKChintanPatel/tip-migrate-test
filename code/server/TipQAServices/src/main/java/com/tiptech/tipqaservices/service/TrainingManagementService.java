@@ -1,4 +1,4 @@
-// LINT_TAG F2AF3DDDA9BF9EA0F9094C2FF2E49F2F8C21C992F5F603993F79A4DC76181AEE
+// LINT_TAG 61D75B94CAE43D0BBECE95546B9817DF2D6C7BBDDB6BE3B9C6C38017E61EA62E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1692,9 +1692,9 @@ public class TrainingManagementService {
                         acIds.setWhoModified(userInfo.getLoginId());
                         acIds.setDateModified(dateUtils.getCurrentUTCDate());
                         if (session == null) {
-                            tmPersonnelDAO.saveOrUpdateObject(acIds);
+                            accessControlDAO.saveOrUpdateLoginId(acIds, false);
                         } else {
-                            tmPersonnelDAO.saveOrUpdateObject(acIds, session);
+                            accessControlDAO.saveOrUpdateLoginId(acIds, false, session);
                         }
                     }
                 }
@@ -1707,9 +1707,9 @@ public class TrainingManagementService {
                         acIdsBum.setDateRevised(dateUtils.getCurrentUTCDate());
                         acIdsBum.setRevisedBy(userInfo.getLoginId());
                         if (session == null) {
-                            tmPersonnelDAO.saveOrUpdateObject(acIdsBum);
+                            accessControlDAO.saveOrUpdateAcIdsBum(acIdsBum, false);
                         } else {
-                            tmPersonnelDAO.saveOrUpdateObject(acIdsBum, session);
+                            accessControlDAO.saveOrUpdateAcIdsBum(acIdsBum, false, session);
                         }
                     }
                 }
