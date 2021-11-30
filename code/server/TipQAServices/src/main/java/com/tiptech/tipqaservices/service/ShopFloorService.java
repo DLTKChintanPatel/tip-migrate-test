@@ -1,4 +1,4 @@
-// LINT_TAG F3F15DF9A235C31FF8FADAD311C696556BE3C3403BA120BFB8D5B36E02F696F1
+// LINT_TAG 385233DA5854F61F47DAAC0402BC40B0089F6733B1FB7926F7A7E2B3AD19401D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.DataSegmentSupOverride;
+import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerParts;
@@ -118,6 +119,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
 import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
+import com.tiptech.tipqadatamodel.dto.ExternalClockDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GLotTransactMaterialGridDataDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
@@ -130,6 +132,7 @@ import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataRes
 import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
+import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
@@ -7204,6 +7207,13 @@ public class ShopFloorService {
             }
         }
         return customElementsFromSpecInst;
+    }
+
+    public ExternalClockDataResponseDTO getExternalClockedInData(LoginIdDTO request) {
+        ExternalClockDataResponseDTO response = new ExternalClockDataResponseDTO();
+        List<ExternalClockData> externalClockData = sfeClockDAO.getExternalClockedInDataByLoginId(request.getLoginid(), request.getBusinessUnit());
+        response.setExternalClockData(externalClockData);
+        return response;
     }
 }
 

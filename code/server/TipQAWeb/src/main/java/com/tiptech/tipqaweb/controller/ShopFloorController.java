@@ -1,4 +1,4 @@
-// LINT_TAG 8909FE952B1BCFA3C01754C0341F1B9C4FE0F18089A50CB0382B1318B09118C5
+// LINT_TAG 1E69C035178B277E7637BF28169AC525EAF9C7A0C7989A8D2E00C9FECF55E1A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,12 +11,14 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ExternalClockDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetCustomElementsFromBothOpAndSpecInstResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
@@ -1600,6 +1602,21 @@ public class ShopFloorController {
             }
         } catch (Exception e) {
             response = new GetCustomElementsFromBothOpAndSpecInstResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getExternalClockedInData", method = RequestMethod.PUT)
+    public ExternalClockDataResponseDTO getExternalClockedInData(@RequestBody LoginIdDTO request) {
+        ExternalClockDataResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = shopFloorService.getExternalClockedInData(request);
+            }
+        } catch (Exception e) {
+            response = new ExternalClockDataResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

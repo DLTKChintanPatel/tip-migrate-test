@@ -1,4 +1,4 @@
-// LINT_TAG C9AC7A8ADDCF8C5BE588DE6E7BA08512462EACCBF7C22812DA17B1B1A6D45038
+// LINT_TAG AAE4F00722A7E1A4FD82C490A443C52D61FE35D7F6E5E0936B4C59399C02CF50
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -9,7 +9,7 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.util.Date;
 
 
-public class LoginIdDTO {
+public class LoginIdDTO extends BaseRequestDTO {
     private long acIdsPk;
     private String loginid;
     private String businessUnit;

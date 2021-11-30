@@ -27,6 +27,11 @@
                 <comment>Time zone of current business Unit</comment>
             </column>
         </property>
+        <property name="sendLaborChargingDataExt" type="string">
+            <column name="SEND_LABOR_CHARGING_DATA_EXT" length="1" not-null="true" default="'F'">
+                <comment>Parameter to check whether to send labor charging data externally.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>
