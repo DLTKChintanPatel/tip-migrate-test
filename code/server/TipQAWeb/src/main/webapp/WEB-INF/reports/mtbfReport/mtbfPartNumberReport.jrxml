@@ -101,9 +101,9 @@
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center">
-						<font fontName="Times New Roman" isBold="true"/>
+						<font fontName="Times New Roman" size="11" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Reporting Period From"]]></textFieldExpression>
+					<textFieldExpression><![CDATA["Reporting Period From: "]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight" pattern="MM/dd/YYYY">
 					<reportElement x="120" y="10" width="90" height="13" uuid="22da5530-f36f-4313-9b6d-3414ee384504">
@@ -118,7 +118,7 @@
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Left">
-						<font fontName="Times New Roman" isBold="true"/>
+						<font fontName="Times New Roman" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[($P{dateEvaluateFrom} != null) ? $P{dateEvaluateFrom} : "<none>"]]></textFieldExpression>
 				</textField>
@@ -135,9 +135,9 @@
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center">
-						<font fontName="Times New Roman" isBold="true"/>
+						<font fontName="Times New Roman" size="11" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Reporting Period To"]]></textFieldExpression>
+					<textFieldExpression><![CDATA["Reporting Period To:"]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight" pattern="MM/dd/YYYY">
 					<reportElement x="330" y="10" width="90" height="13" uuid="d2405b67-50e0-42f5-82cf-cbfe15c7bc51">
@@ -152,7 +152,7 @@
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Left">
-						<font fontName="Times New Roman" isBold="true"/>
+						<font fontName="Times New Roman" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[($P{dateEvaluateTo} != null) ? $P{dateEvaluateTo} : "<none>"]]></textFieldExpression>
 				</textField>
@@ -169,7 +169,7 @@
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center">
-						<font fontName="Times New Roman" isBold="true"/>
+						<font fontName="Times New Roman" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$P{reportType}]]></textFieldExpression>
 				</textField>
@@ -186,9 +186,9 @@
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center">
-						<font fontName="Times New Roman" isBold="true"/>
+						<font fontName="Times New Roman" size="11" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Report Type"]]></textFieldExpression>
+					<textFieldExpression><![CDATA["Report Type: "]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight">
 					<reportElement x="670" y="10" width="80" height="13" uuid="1a510413-7581-42cc-8485-19eb3fb5540f">
@@ -203,7 +203,7 @@
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center">
-						<font fontName="Times New Roman" isBold="true"/>
+						<font fontName="Times New Roman" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$P{dataSource}]]></textFieldExpression>
 				</textField>
@@ -220,9 +220,9 @@
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center">
-						<font fontName="Times New Roman" isBold="true"/>
+						<font fontName="Times New Roman" size="11" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Data Source"]]></textFieldExpression>
+					<textFieldExpression><![CDATA["Data Source: "]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight">
 					<reportElement x="289" y="30" width="120" height="25" uuid="2cb8a5f7-1a33-4d7d-aba8-667b2c2de94c">
