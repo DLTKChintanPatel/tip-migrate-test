@@ -1,4 +1,4 @@
-// LINT_TAG E9F9D232AB7B1F8B884977AD71758BD0FA75A08C43AC6E1A48BF4D90013E55DC
+// LINT_TAG 286745B7A91E70D02A617929ADD07A9C83505753FEDBB9667555DF7BFF70E593
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -600,7 +600,7 @@ class FailureModeEffectsController extends ComponentController {
         if (fmeRecord) {
             let allDateFields = this.getAllDateFieldsOfFmeRecord();
             allDateFields.forEach(dateField => {
-                fmeRecord[dateField] = fmeRecord[dateField] ? this.dateToFrmtDateDetailedCorrectHours(fmeRecord[dateField]) : null;
+                fmeRecord[dateField] = fmeRecord[dateField] ? this.frmtDateDetailedToDate(fmeRecord[dateField]) : null;
             });
         }
     }

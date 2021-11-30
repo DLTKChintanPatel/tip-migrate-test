@@ -1,4 +1,4 @@
-// LINT_TAG E362B586B9C1E3AA9D420B01D1594D34030FB71D46BAF9B3EB1AD64589A676BF
+// LINT_TAG 1808DCF0664B4154A67272BA02C34128465C9A730F6D59064E3E2D2161B6BF89
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -24,6 +24,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         this.vari = this.dataService.returnLanguage();
         this.defaultCalibrationListGridContainer = "defaultCalibrationListGridContainer";
         this.defaultCalibrationHistoryListGenericName = "defaultCalibrationHistoryListGenericName";
+        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         if ($stateParams && $stateParams.accessType) {
             this.defaultcalibrationdomain.accessType = $stateParams.accessType;
         }
@@ -298,7 +299,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         this.inspectionLevelList = [];
         let deferred = this.$q.defer();
         let params = {
-            "appliesToModule":     "GT"
+            "appliesToModule": "GT"
         };
         this.defaultCalibrationDetailService.getDescriptionListsData(params).then( data =>{
             if ( data.message ) {

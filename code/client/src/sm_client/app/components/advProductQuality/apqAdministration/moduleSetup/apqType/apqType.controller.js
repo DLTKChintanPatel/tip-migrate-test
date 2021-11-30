@@ -1,4 +1,4 @@
-// LINT_TAG 67A070E4071F28E17DBDD6A922E073345766A744622D4FBB5EEA12E093D1CC8B
+// LINT_TAG 3F9845551193BCB6918C5CDEB09E2D1D2962673FB13442C37754898FB0E481E6
 'use strict';
 
 import $log from 'hlog';
@@ -152,7 +152,7 @@ class ApqTypeController extends ComponentController {
     saveChanges() {
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.convertDataForServer(this.domain.currentSelectedRecord);
-            this.domain.currentSelectedRecord.nextRunDate = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.nextRunDate);
+            this.domain.currentSelectedRecord.nextRunDate = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.nextRunDate, true);
             let params = {
                 "apqType":           this.domain.currentSelectedRecord,
                 "isNew":             this.domain.newRecord,

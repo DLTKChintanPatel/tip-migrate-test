@@ -1,4 +1,4 @@
-// LINT_TAG 73C972945F77AF522A64BB13F00F238D91A27358C5B89F7D992511615BCEA9A4
+// LINT_TAG E91DD435C2359C7AA23C7F3CE522E46789C7B92F9A7085C65424822D8454C8A8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11920,7 +11920,8 @@ class ShopFloorExecutionController extends ComponentController {
             "businessUnit":           this.userData.businessUnit,
             "llComponentBomConfigId": this.currentLowerRecord ? this.currentLowerRecord.llComponentBomConfigId : null,
             "hostOrganization":       upperRecordWorkOrder.hostOrganization,
-            "workOrder":              this.currentLowerRecord ? this.currentLowerRecord.ulWorkOrder : upperRecordWorkOrder.workOrder
+            "workOrder":              this.currentLowerRecord ? this.currentLowerRecord.ulWorkOrder : upperRecordWorkOrder.workOrder,
+            "serialnum":              filter.serialnum
         };
         return this.shopFloorExecutionService.getLowerLevelTransactMaterialGridData(params).then(result => {
             if (result.message) {
@@ -11931,8 +11932,12 @@ class ShopFloorExecutionController extends ComponentController {
                     this.currentLowerRecord = {};
                 }
                 this.currentLowerRecord.availableQuantity = 0;
-                result.snTransactMaterialGridDataList = result.snTransactMaterialGridDataList.filter(material => material.serialnum === filter.serialnum);
-                result.gLotTransactMaterialGridDataList = result.gLotTransactMaterialGridDataList.filter(material => material.lotNumber === filter.lotNumber);
+                if (filter.serialnum) {
+                    result.snTransactMaterialGridDataList = result.snTransactMaterialGridDataList.filter(material => material.serialnum === filter.serialnum);
+                }
+                if (filter.lotNumber) {
+                    result.gLotTransactMaterialGridDataList = result.gLotTransactMaterialGridDataList.filter(material => material.lotNumber === filter.lotNumber);
+                }
                 if (this.currentLowerRecord.traceBySerialNumber == "T" && result.snTransactMaterialGridDataList && result.snTransactMaterialGridDataList.length > 0) {
                     result.snTransactMaterialGridDataList.forEach(element => {
                         element.isLotTransaction = false;
@@ -17248,7 +17253,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         if (typeof params.inventory.dateRevised === 'object') {
-            params.inventory.dateRevised = self.dateToFrmtDateDetailed(params.inventory.dateRevised);
+            params.inventory.dateRevised = self.frmtDateDetailedToDate(params.inventory.dateRevised);
         }
 
         if (typeof params.inventory.shelfLifeExpirationDate === 'object') {

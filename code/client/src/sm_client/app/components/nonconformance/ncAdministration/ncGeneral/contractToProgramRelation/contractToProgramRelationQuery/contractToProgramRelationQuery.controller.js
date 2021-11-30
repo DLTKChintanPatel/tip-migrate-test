@@ -1,4 +1,4 @@
-// LINT_TAG AAACB1F19E49438E0AD31E1689E06E40883AFAA0247B437D3234788A891FFF8A
+// LINT_TAG B6290035C1A749CBA67715B7778FACB4B2B7376595EE13A688D8A227EEE19EDF
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -33,17 +33,17 @@ class contractToProgramRelationQueryController extends contractToProgramRelation
 
     queryContract() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            contract: this.queryData.contract ? this.queryData.contract.toUpperCase() : "",
-        }
+            "businessUnit": this.userData.businessUnit,
+            "contract":     this.queryData.contract ? this.queryData.contract.toUpperCase() : "",
+            "queryLbu":     this.domain.usingChildren
+        };
         this.dataService.getContractList(params)
             .then(data => {
                 $log.info('ContractList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalContractWarningModal').modal('show');
-                }
-                else {
+                } else {
                     this.domain.contractList = data.data.contractList;
                     this.domain.selectedContract = null;
                     this.navigateToListTab();
@@ -51,8 +51,8 @@ class contractToProgramRelationQueryController extends contractToProgramRelation
             });
     }
 
-    navigateToListTab(){
-        this.$state.go('app.contracttoprogramrelation.contracttoprogramrelationlist'); 
+    navigateToListTab() {
+        this.$state.go('app.contracttoprogramrelation.contracttoprogramrelationlist');
     }
 
     //Find Form Start
@@ -69,8 +69,9 @@ class contractToProgramRelationQueryController extends contractToProgramRelation
 
     //Find Form End
 
-    clearContract(){
+    clearContract() {
         this.queryData = [];
+        this.domain.usingChildren = false;
     }
 }
 
