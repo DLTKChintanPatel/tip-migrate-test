@@ -195,13 +195,13 @@
 
             <div ui-sortable="vm.supplierChartSortableOptions" ng-model="vm.allSupplierCharts" ng-show="vm.userData.isSupplier && vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                 <div class="col-md-12" ng-repeat="item in vm.allSupplierCharts">
-                    <div class="col-md-6" ng-if="vm.vari && vm.vari.length">
+                    <div class="col-md-6" ng-if="vm.vari && vm.vari.length && vm.showQualityChart">
                         <div class="widget widget-chart white-bg padding-0 red-border-top">
                             <div id="bar" dx-chart="vm.getSupplierPerformanceChartOptions(item.chartId, 'quality', item);">
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6" ng-if="vm.vari && vm.vari.length">
+                    <div class="col-md-6" ng-if="vm.vari && vm.vari.length && vm.showDeliveryChart">
                         <div class="widget widget-chart white-bg padding-0 red-border-top">
                             <div id="bar" dx-chart="vm.getSupplierPerformanceChartOptions(item.chartId, 'delivery', item);">
                             </div>

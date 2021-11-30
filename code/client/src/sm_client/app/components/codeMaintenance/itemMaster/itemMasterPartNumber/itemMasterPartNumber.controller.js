@@ -1,4 +1,4 @@
-// LINT_TAG D64908BC2919ECABC2A64F1958759DD5AACEB3B6678A02D646C0028907361D04
+// LINT_TAG CE4E6BBE48B2250A1E95BCC9E8710767E208E06C5F544036C3D51AEBFE5D5CA1
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -32,9 +32,9 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.$state = $state;
         this.isFromUIConfig = false;
         this.findFormLoaded = {};
-        this.intervalControlListGridContainer = this.enums.INTERVAL_CONTROL_LIST_GRID_CONTAINER;
-        this.intervalControlListGridGenericName = this.enums.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME;
-        this.intervalControlListGridData = [];
+        this.domain.intervalControlListGridContainer = this.enums.INTERVAL_CONTROL_LIST_GRID_CONTAINER;
+        this.domain.intervalControlListGridGenericName = this.enums.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME;
+        this.domain.intervalControlListGridData = [];
         this.intervalControlListGridResults = [];
         this.intervalControlFilter = null;
         this.intervalControlSortOptions = null;
@@ -191,7 +191,7 @@ class ItemMasterPartNumber extends ItemMasterController {
 
     updateIntervalControlMapSource () {
         this.intervalControlMapSource = new DevExpress.data.DataSource({
-            "store":    this.intervalControlListGridData.slice(),
+            "store":    this.domain.intervalControlListGridData.slice(),
             "paginate": false
         });
     }
@@ -215,7 +215,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
-            if (self.intervalControlListGridData.length > 0) {
+            if (self.domain.intervalControlListGridData.length > 0) {
                 if (self.firstLoad) {
                     self.firstLoad = false;
                     let selectedKeys = e.component.getSelectedRowKeys();
@@ -243,7 +243,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         };
         gridConfig.onEditingStart = (e) => {
             e.component.selectRows(e.data, false);
-            if (e.column.dataField == 'controlType' && self.intervalControlListGridData.length > 1) {
+            if (e.column.dataField == 'controlType' && self.domain.intervalControlListGridData.length > 1) {
                 e.cancel = true;
             }
             if (!e.data.lifeLimited && (e.column.dataField == 'lifeLimit' || e.column.dataField == 'lifeLimitWarnAt')) {
@@ -262,9 +262,9 @@ class ItemMasterPartNumber extends ItemMasterController {
                 };
             }
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.intervalControlListGridContainer, self.intervalControlListGridGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.domain.intervalControlListGridContainer, self.domain.intervalControlListGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.intervalControlListGridContainer, self.intervalControlListGridGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.domain.intervalControlListGridContainer, self.domain.intervalControlListGridGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }
@@ -606,7 +606,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.setSerialNumberUniquess();
         this.updateHeaderInfo(this.itemMasterRecord);
         this.dataChanged();
-        this.intervalControlListGridData.splice(0, this.intervalControlListGridData.length);
+        this.domain.intervalControlListGridData.splice(0, this.domain.intervalControlListGridData.length);
         this.resetIntervalControlListGridData();
         this.updateIntervalControlEnabled();
         this.updateIntervalControlMapSource();
@@ -1196,6 +1196,8 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.setElementState("durationOnlyLabel", "F", "O", "F");
         this.setElementState("traceByLabel", "F", "O", "F");
         this.setElementState("treatInventoryAsSingleItem", this.itemMasterRecord.temperatureControlledItem == "T" ? "F" : "T", "O", "F");
+        this.setElementState("matHandlingLifeMinutes", "F", "O", "F");
+        this.setElementState("matHandlingLifeWarnMinutes", "F", "O", "F");
 
         this.updateIntervalControlEnabled();
         // this.setElementState("intervalControl", "T", "O", "F");
@@ -2087,6 +2089,44 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "helpdoc_key":             "COOLER_LIFE_WARNING_MINUTES"
             },
             {
+                "id":                      "matHandlingLifeMinutes",
+                "elementType":             "number",
+                "displayLabelID":          "MATERIAL_HANDLING_LIFE_MINUTES",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "matHandlingLifeMinutes",
+                "ngChangeEventName":       "dataChanged",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "MATERIAL_HANDLING_LIFE_MINUTES"
+            },
+            {
+                "id":                      "matHandlingLifeWarnMinutes",
+                "elementType":             "number",
+                "displayLabelID":          "MATERIAL_HANDLING_LIFE_WARNING_MINUTES",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "matHandlingLifeWarnMinutes",
+                "ngChangeEventName":       "dataChanged",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "MATERIAL_HANDLING_LIFE_WARNING_MINUTES"
+            },
+            {
                 "id":                      "minimumWarmupMinutes",
                 "elementType":             "number",
                 "displayLabelID":          "MINIMUM_WARMUP_MINUTES",
@@ -2620,10 +2660,10 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isAvailableForMtbfReportingEnabled": false,
             "isAddEnabled":                       false,
             "isDeleteEnabled":                    false,
-            "gridContainer":                      this.intervalControlListGridContainer,
+            "gridContainer":                      this.domain.intervalControlListGridContainer,
             "gridConfig":                         this.intervalControlListGridConfig,
-            "results":                            this.intervalControlListGridData,
-            "genericName":                        this.intervalControlListGridGenericName,
+            "results":                            this.domain.intervalControlListGridData,
+            "genericName":                        this.domain.intervalControlListGridGenericName,
             "isLockIconVisible":                  false,
             "isRequiredIconVisible":              false,
             "isLookupIconVisible":                false,
@@ -3268,14 +3308,14 @@ class ItemMasterPartNumber extends ItemMasterController {
                     data.intervalControlList.forEach(intervalControl => {
                         intervalControl.lifeLimited = intervalControl.lifeLimited == 'T';
                     });
-                    this.intervalControlListGridData.splice(0, this.intervalControlListGridData.length, ...data.intervalControlList);
+                    this.domain.intervalControlListGridData.splice(0, this.domain.intervalControlListGridData.length, ...data.intervalControlList);
                     this.updateIntervalControlMapSource();
                 }
                 this.updateIntervalControlEnabled();
                 this.resetIntervalControlListGridData();
             });
         } else {
-            this.intervalControlListGridData.splice(0, this.intervalControlListGridData.length);
+            this.domain.intervalControlListGridData.splice(0, this.domain.intervalControlListGridData.length);
             this.updateIntervalControlMapSource();
             this.updateIntervalControlEnabled();
             this.resetIntervalControlListGridData();
@@ -3284,37 +3324,16 @@ class ItemMasterPartNumber extends ItemMasterController {
 
     resetIntervalControlListGridData () {
         if (this.lookUpUIElementById && this.lookUpUIElementById.intervalControl) {
-            this.lookUpUIElementById.intervalControl.results = this.intervalControlListGridData;
+            this.lookUpUIElementById.intervalControl.results = this.domain.intervalControlListGridData;
         }
-        let dataGrid = getGridInstance(this.intervalControlListGridContainer);
+        let dataGrid = getGridInstance(this.domain.intervalControlListGridContainer);
         if (dataGrid) {
             dataGrid.refresh();
         }
     }
 
     saveIntervalControl () {
-        let dataGrid = getGridInstance(this.intervalControlListGridContainer);
-        for (let row of this.intervalControlListGridData) {
-            let index = dataGrid.getRowIndexByKey(row);
-            if (!row.interval && row.interval != 0) {
-                this.messageDialogBoxService.show(this.getVariMessage('PLEASE_FILL_IN_ALL_REQUIRED_FIELDS'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.timeout(() => {
-                        dataGrid.focus(dataGrid.getCellElement(index, 'interval'));
-                        dataGrid.editCell(index, 'interval');
-                    }, 100);
-                });
-                return;
-            } else if ((row.lifeLimited == 'T' || row.lifeLimited == true) && !row.lifeLimit && row.lifeLimit != 0) {
-                this.messageDialogBoxService.show(this.getVariMessage('PLEASE_FILL_IN_ALL_REQUIRED_FIELDS'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.timeout(() => {
-                        dataGrid.focus(dataGrid.getCellElement(index, 'lifeLimit'));
-                        dataGrid.editCell(index, 'lifeLimit');
-                    }, 100);
-                });
-                return;
-            }
-        }
-        let intervalControlList = angular.copy(this.intervalControlListGridData);
+        let intervalControlList = angular.copy(this.domain.intervalControlListGridData);
         intervalControlList.forEach(intervalControl => {
             intervalControl.lifeLimited = intervalControl.lifeLimited ? 'T' : 'F';
         });
@@ -3333,12 +3352,12 @@ class ItemMasterPartNumber extends ItemMasterController {
     updateIntervalControlEnabled () {
         this.timeout(() => {
             if (this.lookUpUIElementById && this.lookUpUIElementById.intervalControl) {
-                let dataGrid = getGridInstance(this.intervalControlListGridContainer);
+                let dataGrid = getGridInstance(this.domain.intervalControlListGridContainer);
                 this.lookUpUIElementById.intervalControl.isReadOnly = this.itemMasterRecord.traceBySerialNumber != 'T';
                 this.lookUpUIElementById.intervalControl.isGridDisabled = this.lookUpUIElementById.intervalControl.isReadOnly || this.itemMasterRecord.intervalControlledItem != 'T';
                 this.lookUpUIElementById.intervalControl.isGridCanEdit = !this.lookUpUIElementById.intervalControl.isGridDisabled;
                 this.lookUpUIElementById.intervalControl.isAvailableForMtbfReportingEnabled = this.itemMasterRecord.intervalControlledItem == 'T';
-                this.lookUpUIElementById.intervalControl.isAddEnabled = this.itemMasterRecord.intervalControlledItem == 'T' && this.intervalControlListGridData.length < 2;
+                this.lookUpUIElementById.intervalControl.isAddEnabled = this.itemMasterRecord.intervalControlledItem == 'T' && this.domain.intervalControlListGridData.length < 2;
                 if (dataGrid) {
                     let data = dataGrid.getSelectedRowsData();
                     this.lookUpUIElementById.intervalControl.isDeleteEnabled = this.itemMasterRecord.intervalControlledItem == 'T' && data && data.length > 0;
@@ -3358,7 +3377,7 @@ class ItemMasterPartNumber extends ItemMasterController {
     }
 
     addIntervalControl () {
-        if (this.intervalControlListGridData.length < 2) {
+        if (this.domain.intervalControlListGridData.length < 2) {
             let item = {
                 "controlType":     'Hours',
                 "interval":        null,
@@ -3367,27 +3386,27 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "lifeLimit":       null,
                 "lifeLimitWarnAt": null
             };
-            let index = this.intervalControlListGridData.findIndex(item => {
+            let index = this.domain.intervalControlListGridData.findIndex(item => {
                 return item.controlType == 'Hours';
             });
             if (index != -1) {
                 item.controlType = 'Use';
             }
-            this.intervalControlListGridData.push(item);
+            this.domain.intervalControlListGridData.push(item);
             this.updateIntervalControlEnabled();
             this.timeout(() => {
-                let dataGrid = getGridInstance(this.intervalControlListGridContainer);
+                let dataGrid = getGridInstance(this.domain.intervalControlListGridContainer);
                 dataGrid.selectRows(item, false);
             }, 0);
         }
     }
 
     deleteIntervalControl () {
-        let dataGrid = getGridInstance(this.intervalControlListGridContainer);
+        let dataGrid = getGridInstance(this.domain.intervalControlListGridContainer);
         let data = dataGrid.getSelectedRowsData();
         if (data && data.length > 0) {
-            let index = this.intervalControlListGridData.indexOf(data[0]);
-            this.intervalControlListGridData.splice(index, 1);
+            let index = this.domain.intervalControlListGridData.indexOf(data[0]);
+            this.domain.intervalControlListGridData.splice(index, 1);
             dataGrid.selectRowsByIndexes(0);
             this.dataChanged();
             this.updateIntervalControlEnabled();

@@ -1,4 +1,4 @@
-// LINT_TAG 22EAA8F34E044525DF373DB7C9C11A280705D61134C5A462DE885AA6A0301FE2
+// LINT_TAG 3976AC5307443811514F16357B20751D447B7907BDC8648736ED604C5ED5B0B0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -951,13 +951,15 @@ class AuditProcessController extends ComponentController {
                     this.displayErrorMessage(this.warningMessage);
                 } else {
                     if (data.elements && data.elements.length > 0) {
-                        this.adminDrawerView = [];
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
-                            this.adminDrawerView.push(data.elements[i]);
+                            let index = this.adminDrawerView.findIndex(element => element.id === data.elements[i].id);
+                            if (index === -1) {
+                                this.adminDrawerView.push(data.elements[i]);
+                            }
                         }
                     }
                 }

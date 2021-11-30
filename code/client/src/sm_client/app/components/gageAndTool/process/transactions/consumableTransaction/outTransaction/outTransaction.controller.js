@@ -1,4 +1,4 @@
-// LINT_TAG 3AE92E4ECB277DA83165C54875CF72B3D831C181A06F101E6C18FAD9EAE159A8
+// LINT_TAG 3C2FB653C300B54976BBE28687A649F507375D38A17B1B0CB05A1AB5CA3859FD
 'use strict';
 
 import $log from 'hlog';
@@ -235,25 +235,27 @@ class OutTransactionController extends ConsumableTransactionController {
         }
     }
 
-    checkOutTransactionData(warningAccepted = [], continueDespiteFails = false) {
-        let params = {
-            ...this.domain.info,
-            "gtType":               this.userData.gtData.gtype,
-            "stockRoom":            this.userData.gtData.stockRoom,
-            "loginId":              this.domain.header.loginId,
-            "warningAccepted":      warningAccepted,
-            "businessUnit":         this.userData.businessUnit,
-            "continueCheckOut":     continueDespiteFails,
-            "gtInventoryTransList": this.domain.originalGridData
-        };
-        this.outTransactionService.checkOutConsumableTransaction(params).then(data => {
-            if (data.message) {
-                this.showWarningMessage(data.message);
-            } else if (!this.objectIsEmpty(data.fails)) {
-                this.validateCheckOutServerSide(data.fails);
-            } else {
-                this.cancelTransaction();
-            }
+    checkOutTransactionData(warningAccepted = [], continueDespiteFails = false, skipLoginIdValidation = false) {
+        this.validateEmployee(skipLoginIdValidation).then(() => {
+            let params = {
+                ...this.domain.info,
+                "gtType":               this.userData.gtData.gtype,
+                "stockRoom":            this.userData.gtData.stockRoom,
+                "loginId":              this.domain.header.loginId,
+                "warningAccepted":      warningAccepted,
+                "businessUnit":         this.userData.businessUnit,
+                "continueCheckOut":     continueDespiteFails,
+                "gtInventoryTransList": this.domain.originalGridData
+            };
+            this.outTransactionService.checkOutConsumableTransaction(params).then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else if (!this.objectIsEmpty(data.fails)) {
+                    this.validateCheckOutServerSide(data.fails);
+                } else {
+                    this.cancelTransaction();
+                }
+            });
         });
     }
 
@@ -288,7 +290,7 @@ class OutTransactionController extends ConsumableTransactionController {
 
     showNextWarningMessage(failList, acceptedWarnings = []) {
         if (failList.length == 0) {
-            this.checkOutTransactionData(acceptedWarnings, true);
+            this.checkOutTransactionData(acceptedWarnings, true, true);
         } else {
             let field = failList[0];
             let message = message = this.getVariMessage('YES_NO_VARIABLE');

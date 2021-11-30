@@ -1,4 +1,4 @@
-// LINT_TAG DF6AF47C3D65F64EB3012662EBF01F8A6370FA95DA70C6119584BF051ED7BE85
+// LINT_TAG 2632F2E11BD150992131DBA83602417DFB7418233D4C992D4741720B5D013DE6
 
 'use strict';
 import $log from 'hlog';
@@ -25,6 +25,7 @@ class ItemMasterController extends ComponentController {
         this.itemMasterService = itemMasterService;
         this.domain.allAttachmentBarSettings = [];
         this.vari = this.dataService.returnLanguage();
+        this.timeout = $timeout;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -241,7 +242,7 @@ class ItemMasterController extends ComponentController {
 
     saveDataToDb () {
         $log.info( "saveDataToDb" );
-        if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord) && !this.validateSnScreenFields(this.domain.modifiedItemMasterRecord)) {
+        if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord) && !this.validateSnScreenFields(this.domain.modifiedItemMasterRecord) && this.intervalControlValidation()) {
             saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                 this.domain.modifiedItemMasterRecord.manufacturingPlanRequired = this.domain.headerData.manufacturingPlanRequired === 'T' ? 'T' : 'F';
                 this.domain.modifiedItemMasterRecord.planningApprovalType = this.domain.headerData.planningApprovalType;
@@ -1411,6 +1412,40 @@ class ItemMasterController extends ComponentController {
             });
         }
         return error;
+    }
+
+    intervalControlValidation() {
+        this.domain.intervalControlDataFail = null;
+        for (let item of this.domain.intervalControlListGridData) {
+            if (this.isNullOrEmpty(item.interval)) {
+                this.domain.intervalControlDataFail = {
+                    "column": "interval",
+                    "record": angular.copy(item)
+                };
+                break;
+            } else if ((item.lifeLimited == 'T' || item.lifeLimited == true) && this.isNullOrEmpty(item.lifeLimit)) {
+                this.domain.intervalControlDataFail = {
+                    "column": "lifeLimit",
+                    "record": angular.copy(item)
+                };
+                break;
+            } else {
+                continue;
+            }
+        }
+        if (this.domain.intervalControlDataFail) {
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_FILL_IN_ALL_REQUIRED_FIELDS"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.timeout(() => {
+                    let dataGrid = getGridInstance(this.domain.intervalControlListGridContainer);
+                    let index = dataGrid.getRowIndexByKey(this.domain.intervalControlDataFail.record);
+                    dataGrid.focus(dataGrid.getCellElement(index, this.domain.intervalControlDataFail.column));
+                    dataGrid.editCell(index, this.domain.intervalControlDataFail.column);
+                }, 100);
+            });
+            return false;
+        } else {
+            return true;
+        }
     }
 }
 

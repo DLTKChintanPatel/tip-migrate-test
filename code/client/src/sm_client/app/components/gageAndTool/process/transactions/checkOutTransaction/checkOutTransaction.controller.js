@@ -1,4 +1,4 @@
-// LINT_TAG 1BBEF2DF9793764B157149AF6190BB647723622ABCC9E264B6FAD9F05F06BE7A
+// LINT_TAG 4A5532CDDB43524BF340302EC7CD149306E4BDDC828892C978D818BB2CD0DA8A
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -828,9 +828,9 @@ class CheckOutTransactionController extends ComponentController {
             return false;
         }
         this.domain.outToSupplierInfo.activateSuppBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode;
-        this.domain.outToSupplierInfo.dateOfShipperDocument = this.dateToFrmtDateDetailed(this.domain.outToSupplierInfo.dateOfShipperDocumentForUI);
-        this.domain.outToSupplierInfo.dateSent = this.dateToFrmtDateDetailed(this.domain.outToSupplierInfo.dateSentForUI);
-        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.dateToFrmtDateDetailed(this.domain.outToSupplierInfo.dateOfExpectedReturnForUI);
+        this.domain.outToSupplierInfo.dateOfShipperDocument = this.frmtDateDetailedToDate(this.domain.outToSupplierInfo.dateOfShipperDocumentForUI);
+        this.domain.outToSupplierInfo.dateSent = this.frmtDateDetailedToDate(this.domain.outToSupplierInfo.dateSentForUI);
+        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.frmtDateDetailedToDate(this.domain.outToSupplierInfo.dateOfExpectedReturnForUI);
         return true;
     }
 
@@ -841,9 +841,9 @@ class CheckOutTransactionController extends ComponentController {
             this.showWarningMessage(this.vari[0].WARRING_PLEASE_ENTER_CUSTOMER);
             return false;
         }
-        this.domain.outToCustomerInfo.dateOfShipperDocument = this.dateToFrmtDateDetailed(this.domain.outToCustomerInfo.dateOfShipperDocumentForUI);
-        this.domain.outToCustomerInfo.dateSent = this.dateToFrmtDateDetailed(this.domain.outToCustomerInfo.dateSentForUI);
-        this.domain.outToCustomerInfo.shipperAuthDate = this.dateToFrmtDateDetailed(this.domain.outToCustomerInfo.shipperAuthDateForUI);
+        this.domain.outToCustomerInfo.dateOfShipperDocument = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateOfShipperDocumentForUI, true);
+        this.domain.outToCustomerInfo.dateSent = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateSentForUI, true);
+        this.domain.outToCustomerInfo.shipperAuthDate = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.shipperAuthDateForUI, true);
         return true;
     }
 
@@ -857,7 +857,7 @@ class CheckOutTransactionController extends ComponentController {
             this.showWarningMessage(this.vari[0].PLEASE_SELECT_DIFFERENT_STOCK_ROOM);
             return false;
         }
-        this.domain.outToTransferInfo.dateTransferOut = this.dateToFrmtDateDetailed(this.domain.outToTransferInfo.dateTransferOutForUI);
+        this.domain.outToTransferInfo.dateTransferOut = this.frmtDateDetailedToDate(this.domain.outToTransferInfo.dateTransferOutForUI, true);
         return true;
     }
 
@@ -998,7 +998,7 @@ class CheckOutTransactionController extends ComponentController {
     convertStringToDateForListData(dateFields) {
         this.domain.originalTreeListData.forEach(row => {
             dateFields.forEach(field => {
-                row[field] = row[field] ? new Date(row[field]) : null;
+                row[field] = row[field] ? this.frmtDateDetailedToDate(new Date(row[field]), true) : null;
             });
         });
     }

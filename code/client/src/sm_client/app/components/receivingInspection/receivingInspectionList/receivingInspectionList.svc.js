@@ -1,4 +1,4 @@
-// LINT_TAG 66516E456B34D3330068B1EE082C603CCBB89ED4DEC3520C0C40732BA1811883
+// LINT_TAG 2977F2198D637BFBC30344D61C5C6FD601C48CD08FF77DBF978FFF677A8C3243
 'use strict';
 
 class ReceivingInspectionListService {
@@ -206,7 +206,7 @@ class ReceivingInspectionListService {
         {
             "alignment": 'center',
             "dataField": 'dateInsp',
-            "dataType":  'date',
+            "dataType":  'datetime',
             "caption":   lang.DATE_INSPECTION_STARTED
         },
         {
@@ -296,7 +296,7 @@ class ReceivingInspectionListService {
         {
             "alignment": 'center',
             "dataField": 'dateCompleted',
-            "dataType":  'date',
+            "dataType":  'datetime',
             "caption":   lang.DATE_COMPLETED
         },
         {
