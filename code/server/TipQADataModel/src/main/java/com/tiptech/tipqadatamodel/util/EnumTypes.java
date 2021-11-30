@@ -1,4 +1,4 @@
-// LINT_TAG D3690C324776B3D0EAD5339F1D472428FAD405F0ABA575D7FFA36A1BED5319A
+// LINT_TAG 3110EC7F0850D5250EB9CA411750C19A9F89C2C78DF5863FF32D82F82D009AA9
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -953,6 +953,19 @@ public final class EnumTypes {
         private final String value;
 
         private CM_SCREEN_NAME(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public enum COMMON_BUSINESS_UNITS {
+        UNSPECIFIC_BU ("???");
+        private final String value;
+
+        COMMON_BUSINESS_UNITS(String value) {
             this.value = value;
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 59EADCADA8BC169CF7B74A3E88D1B09954F935698E0FC6293339797C055DBFEB
+// LINT_TAG 9D34D3F937DA792373738A880435719ED62E75317E51563C66051B6349693FDF
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
@@ -23,7 +23,7 @@ public class ConditionalFormatSaveRequestDTO extends RequestDTO {
     private String recipients;
     private String conditions;
     private long conditionalFormatId;
-    private String notificationTemplate;
+    private String notifiTemplt;
     
     private List<ConditionalFormatEmailRecipient> recipientList;
 
@@ -128,12 +128,12 @@ public class ConditionalFormatSaveRequestDTO extends RequestDTO {
         return conditionalFormatId;
     }
 
-    public String getNotificationTemplate() {
-        return notificationTemplate;
+    public String getNotifiTemplt() {
+        return notifiTemplt;
     }
 
-    public void setNotificationTemplate(String notificationTemplate) {
-        this.notificationTemplate = notificationTemplate;
+    public void setNotifiTemplt(String notifiTemplt) {
+        this.notifiTemplt = notifiTemplt;
     }
     
     @Override

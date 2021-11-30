@@ -1,19 +1,22 @@
-// LINT_TAG A2F3695F10C7649A4F3CF3C4758FD8D64974D68BC94DA20C1508A1CC2A745B2D
+// LINT_TAG B3D05301DB8C111A8C7F92B31DA7CDE1F43E7885C763794F36D331CF1CFD40BE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatEmailHistoryDAO;
+import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.ConditionalField;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
 import com.tiptech.tipqadatamodel.domain.ConditionalOpGroup;
 import com.tiptech.tipqadatamodel.domain.ConditionalOperation;
+import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.dto.ConditionalFieldDTO;
 import com.tiptech.tipqadatamodel.dto.ConditionalFormatEmailRecipientDTO;
 import com.tiptech.tipqadatamodel.dto.ConditionalOperationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ConditionalFormatDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ConditionalFormatListRequestDTO;
 import com.tiptech.tipqaservices.dto.ConditionalFormatListResultDTO;
@@ -56,6 +59,9 @@ public class ConditionalFormatService {
 
     @Autowired
     private ConditionalFormatEmailHistoryDAO emailHistoryDAO;
+
+    @Autowired
+    private NotificationTemplateDAO notificationTemplateDAO;
 
     private Map<String, List<ConditionalFormatEmailRecipientDTO>>
             getRecipientMap(String userId, String moduleId, String businessUnit) {
@@ -172,8 +178,21 @@ public class ConditionalFormatService {
         format.setTextColor(request.getTextColor());
         format.setSendEmail(request.getSendEmail());
         format.setSendSms(request.getSendSms());
-        if (StringUtils.isNotEmpty(request.getNotificationTemplate())) {
-            format.setNotificationTemplate(request.getNotificationTemplate());
+        
+        if (EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.TCM_INVENTORY_MASTER.getValue().equals(request.getModuleType()) 
+                || EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.TCM_VIEW_TRANSACTION.getValue().equals(request.getModuleType()) 
+                || EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.TCM_VIEW_ALLOCATION.getValue().equals(request.getModuleType()) 
+                || EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.SFE_SHOP_FLOOR_LIST.getValue().equals(request.getModuleType())) {
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(EnumTypes.COMMON_BUSINESS_UNITS.UNSPECIFIC_BU.getValue()); //hard coded bu of "???" as conditional-format notification template is not bu specific
+            GNotificationTemplate template = notificationTemplateDAO.getNotificationTemplate(request.getNotifiTemplt(), 
+                    EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE.getValue(), businessUnitList);
+            
+            if (template == null) {
+                throw new Exception("INVALID_NOTIFICATION_TEMPLATE");
+            } else {
+                format.setNotifiTemplt(request.getNotifiTemplt());
+            }
         }
         if (StringUtils.isNotEmpty(request.getRecipients())) {
             format.setRecipients(request.getRecipients());

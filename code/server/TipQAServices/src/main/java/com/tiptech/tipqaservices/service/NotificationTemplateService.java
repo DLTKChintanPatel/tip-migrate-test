@@ -1,4 +1,4 @@
-// LINT_TAG 2924B4F995CE2F62DD267058AEE70635282A2594C34E260F51E71D6BE65CF351
+// LINT_TAG E603D5A8BFC414D104A262C3EA421E0394CF43032234FAAAE5545D88DAC0265F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -189,14 +189,8 @@ public class NotificationTemplateService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         businessUnitList.clear();
         businessUnitList.add(request.getBusinessUnit());
-        if (StringUtils.isBlank(request.getDescription())) {
-            response.setNotificationTemplateList(
-                    notificationTemplateDAO.getNotificationTemplates(request.getModuleType(), businessUnitList));
-        } else {
-            List<GNotificationTemplate> notificationTemplateList = new ArrayList();
-            notificationTemplateList.add(notificationTemplateDAO.getNotificationTemplate(request.getDescription(), request.getModuleType(), businessUnitList));
-            response.setNotificationTemplateList(notificationTemplateList);
-        }
+        response.setNotificationTemplateList(
+                notificationTemplateDAO.getNotificationTemplates(request.getModuleType(), businessUnitList));
         return response;
     }
 
@@ -5163,6 +5157,19 @@ public class NotificationTemplateService {
             template.setFromEmail(emailOptions.smtpUserName);
         }
     }
+    
+    private GNotificationTemplate getTemplateNotFound (String businessUnit) {
+        GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+        notificationTemplate.setBusinessUnit(businessUnit);
+        notificationTemplate.setContent("");
+        notificationTemplate.setContentText("");
+        notificationTemplate.setFromEmail("SMTP_USERNAME");
+        notificationTemplate.setModuleType("CONDITIONAL_FORMAT");
+        notificationTemplate.setSubject("Conditional Format Warning Notification");
+        notificationTemplate.setDescription("Template Not Found");
+        
+        return notificationTemplate;
+    }
 
     public Boolean writeEmailRecordForInventoryMasterConditionalFormat(TCMInventoryRecordDTO inventoryRecordDTO, ConditionalFormat conditionalFormat, String toLoginId) throws Exception {
         Boolean response = false;
@@ -5173,20 +5180,13 @@ public class NotificationTemplateService {
             emailOptions = agentInfo.getAgentOptions().tEmailOptions;
         }
         
-        String templateDescription = conditionalFormat.getNotificationTemplate();
+        String templateDescription = conditionalFormat.getNotifiTemplt();
         List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add("???"); //hard coded bu of "???" as conditional-format notification template is not bu specific
+        businessUnitList.add(EnumTypes.COMMON_BUSINESS_UNITS.UNSPECIFIC_BU.getValue()); //hard coded bu of "???" as conditional-format notification template is not bu specific
         GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription, 
                 EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE.getValue(), businessUnitList);
         if (notificationTemplate == null) {
-            notificationTemplate = new GNotificationTemplate();
-            notificationTemplate.setBusinessUnit(inventoryRecordDTO.getBusinessUnit());
-            notificationTemplate.setContent("");
-            notificationTemplate.setContentText("");
-            notificationTemplate.setFromEmail("SMTP_USERNAME");
-            notificationTemplate.setModuleType("CONDITIONAL_FORMAT");
-            notificationTemplate.setSubject("Conditional Format Warning Notification");
-            notificationTemplate.setDescription("Template Not Found");
+            notificationTemplate = getTemplateNotFound(inventoryRecordDTO.getBusinessUnit());
         }
         populateTemplateFieldsForTCMInventoryMaster(notificationTemplate, inventoryRecordDTO, emailOptions);
         
@@ -5214,20 +5214,13 @@ public class NotificationTemplateService {
             emailOptions = agentInfo.getAgentOptions().tEmailOptions;
         }
 
-        String templateDescription = conditionalFormat.getNotificationTemplate();
+        String templateDescription = conditionalFormat.getNotifiTemplt();
         List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add("???"); //hard coded bu of "???" as conditional-format notification template is not bu specific
+        businessUnitList.add(EnumTypes.COMMON_BUSINESS_UNITS.UNSPECIFIC_BU.getValue()); //hard coded bu of "???" as conditional-format notification template is not bu specific
         GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription,
                 EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE.getValue(), businessUnitList);
         if (notificationTemplate == null) {
-            notificationTemplate = new GNotificationTemplate();
-            notificationTemplate.setBusinessUnit(viewTransactionDTO.getBusinessUnit());
-            notificationTemplate.setContent("");
-            notificationTemplate.setContentText("");
-            notificationTemplate.setFromEmail("SMTP_USERNAME");
-            notificationTemplate.setModuleType("CONDITIONAL_FORMAT");
-            notificationTemplate.setSubject("Conditional Format Warning Notification");
-            notificationTemplate.setDescription("Template Not Found");
+            notificationTemplate = getTemplateNotFound(viewTransactionDTO.getBusinessUnit());
         }
         populateTemplateFieldsForTCMViewTransaction(notificationTemplate, viewTransactionDTO, emailOptions);
 
@@ -5255,20 +5248,13 @@ public class NotificationTemplateService {
             emailOptions = agentInfo.getAgentOptions().tEmailOptions;
         }
 
-        String templateDescription = conditionalFormat.getNotificationTemplate();
+        String templateDescription = conditionalFormat.getNotifiTemplt();
         List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add("???"); //hard coded bu of "???" as conditional-format notification template is not bu specific
+        businessUnitList.add(EnumTypes.COMMON_BUSINESS_UNITS.UNSPECIFIC_BU.getValue()); //hard coded bu of "???" as conditional-format notification template is not bu specific
         GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription,
                 EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE.getValue(), businessUnitList);
         if (notificationTemplate == null) {
-            notificationTemplate = new GNotificationTemplate();
-            notificationTemplate.setBusinessUnit(viewAllocationDTO.getBusinessUnit());
-            notificationTemplate.setContent("");
-            notificationTemplate.setContentText("");
-            notificationTemplate.setFromEmail("SMTP_USERNAME");
-            notificationTemplate.setModuleType("CONDITIONAL_FORMAT");
-            notificationTemplate.setSubject("Conditional Format Warning Notification");
-            notificationTemplate.setDescription("Template Not Found");
+            notificationTemplate = getTemplateNotFound(viewAllocationDTO.getBusinessUnit());
         }
         populateTemplateFieldsForTCMViewAllocation(notificationTemplate, viewAllocationDTO, emailOptions);
 
@@ -5454,20 +5440,13 @@ public class NotificationTemplateService {
             emailOptions = agentInfo.getAgentOptions().tEmailOptions;
         }
 
-        String templateDescription = conditionalFormat.getNotificationTemplate();
+        String templateDescription = conditionalFormat.getNotifiTemplt();
         List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add("???"); //hard coded bu of "???" as conditional-format notification template is not bu specific
+        businessUnitList.add(EnumTypes.COMMON_BUSINESS_UNITS.UNSPECIFIC_BU.getValue()); //hard coded bu of "???" as conditional-format notification template is not bu specific
         GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription,
                 EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE.getValue(), businessUnitList);
         if (notificationTemplate == null) {
-            notificationTemplate = new GNotificationTemplate();
-            notificationTemplate.setBusinessUnit(sfeWorkOrderDTO.getBusinessUnit());
-            notificationTemplate.setContent("");
-            notificationTemplate.setContentText("");
-            notificationTemplate.setFromEmail("SMTP_USERNAME");
-            notificationTemplate.setModuleType("CONDITIONAL_FORMAT");
-            notificationTemplate.setSubject("Conditional Format Warning Notification");
-            notificationTemplate.setDescription("Template Not Found");
+            notificationTemplate = getTemplateNotFound(sfeWorkOrderDTO.getBusinessUnit());
         }
         populateTemplateFieldsForShopFloor(notificationTemplate, sfeWorkOrderDTO, excludeOperation, excludeMaterial, emailOptions);
 
