@@ -30,7 +30,7 @@ BEGIN
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
 		BEGIN
-			execute immediate 'ALTER TABLE CONDITIONAL_FORMAT ADD NOTIFI_TEMPLT VARCHAR2(100 CHAR) DEFAULT ''Shop Floor Notification''';
+			execute immediate 'ALTER TABLE CONDITIONAL_FORMAT ADD NOTIFI_TEMPLT VARCHAR2(100 CHAR)';
 		EXCEPTION
 		  WHEN column_exists THEN
 			NULL;
