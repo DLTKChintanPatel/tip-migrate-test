@@ -1,4 +1,4 @@
-// LINT_TAG A4DA8EAE2F0FE0814755D58627CAC048FEB197E0714FA41132D8583B4278FFD9
+// LINT_TAG 13FCB44ECC783D3748113DBDA3866282AC54ECC1FFFCFB750B3F9520479C6CDB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -149,20 +149,37 @@ public class RskTypeService {
                 justThisBU.add(request.getRskType().getBusinessUnit());
                 List<RskTypeHist> oldRecords = rskTypeDAO.getRskTypeHistList(request.getRskType().getType(), justThisBU);
                 if (!oldRecords.isEmpty()) {
-                    if (!oldRecords.get(0).getBusinessUnit().equals(userInfo.getBusinessUnit())) {
+                    RskTypeHist rskTypeHist = oldRecords.get(0);
+                    if (!rskTypeHist.getBusinessUnit().equals(userInfo.getBusinessUnit())) {
                         response.setMessage("RSK_TYPE_ALREADY_EXISTS_IN_ANOTHER_BU");
-                    } else {
+                        return response;
+                    } else if(isNull(request.getUseHistory())){
                         response.setMessage("RSK_TYPE_ALREADY_EXISTS_IN_HISTORY");
+                        return response;
+                    } else {
+                        if(!isNull(rskTypeHist) && isNull(existingRecord)){
+                            String[] excluded = {"rskTypePk"};
+                            existingRecord = new RskType();
+                            BeanUtils.copyProperties(rskTypeHist, existingRecord, excluded);
+                        }
+                        if (!request.getUseHistory()) {
+                            BeanUtils.copyProperties(request.getRskType(), rskType);
+                            rskType.setTypeRev(existingRecord.getTypeRev());
+                        } else {
+                            BeanUtils.copyProperties(existingRecord, rskType);
+                        }
                     }
-                    return response;
+
+                } else {
+                    BeanUtils.copyProperties(request.getRskType(), rskType);
                 }
             }
         } else if (!isNull(existingRecord)) {
             BeanUtils.copyProperties(existingRecord, rskType);
+            BeanUtils.copyProperties(request.getRskType(), rskType);
         } else {
             request.setIsNew(true);
         }
-        BeanUtils.copyProperties(request.getRskType(), rskType);
         Date now = dateUtils.getCurrentUTCDate();
         rskType.setDateModified(now);
         rskType.setWhoModified(userInfo.getLoginId());

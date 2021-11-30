@@ -1,7 +1,6 @@
-// LINT_TAG 17EED60D347F5E197513104A7F9494107DDB4393ABAC06B6ABF514CCC7A3EE8D
+// LINT_TAG 566CE33337E89D57D37D4F41F04CC905EF27AA2F936B0B2B7BF0F9DC6EC08D70
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
@@ -10,6 +9,7 @@ public class RskTypeSaveOrUpdateRequestDTO extends BaseRequestDTO {
     private String comments;
     private boolean isNew;
     private boolean isCommentsUpdated;
+    private Boolean useHistory;
 
     public RskType getRskType() {
         return rskType;
@@ -41,5 +41,13 @@ public class RskTypeSaveOrUpdateRequestDTO extends BaseRequestDTO {
 
     public void setComments(String comments) {
         this.comments = comments;
+    }
+
+    public Boolean getUseHistory() {
+        return useHistory;
+    }
+
+    public void setUseHistory(Boolean useHistory) {
+        this.useHistory = useHistory;
     }
 }
