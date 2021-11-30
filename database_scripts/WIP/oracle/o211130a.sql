@@ -29,7 +29,7 @@ BEGIN
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
 		BEGIN
-			execute immediate 'UPDATE CONDITIONAL_FORMAT SET NOTIFI_TEMPLT = ''Shop Floor Notification'' WHERE MODULE_TYPE IN (''SN'', ''TCM_INVENTORY_MASTER'', ''TCM_VIEW_TRANSACTION'', ''TCM_VIEW_ALLOCATION'')';
+			execute immediate 'UPDATE CONDITIONAL_FORMAT SET NOTIFI_TEMPLT = ''Shop Floor Notification'' WHERE NOTIFI_TEMPLT IS NULL AND MODULE_TYPE IN (''SN'', ''TCM_INVENTORY_MASTER'', ''TCM_VIEW_TRANSACTION'', ''TCM_VIEW_ALLOCATION'')';
 		EXCEPTION
 		  WHEN column_exists THEN
 			NULL;

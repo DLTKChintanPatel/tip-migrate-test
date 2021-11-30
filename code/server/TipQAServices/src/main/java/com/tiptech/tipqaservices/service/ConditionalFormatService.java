@@ -1,4 +1,4 @@
-// LINT_TAG B3D05301DB8C111A8C7F92B31DA7CDE1F43E7885C763794F36D331CF1CFD40BE
+// LINT_TAG B70E7C7E0D6C3A07611ED1DB30245455CFD7DA83A08397B6647DA60586333C87
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
@@ -179,10 +179,10 @@ public class ConditionalFormatService {
         format.setSendEmail(request.getSendEmail());
         format.setSendSms(request.getSendSms());
         
-        if (EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.TCM_INVENTORY_MASTER.getValue().equals(request.getModuleType()) 
+        if (StringUtils.isNotEmpty(request.getNotifiTemplt()) && (EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.TCM_INVENTORY_MASTER.getValue().equals(request.getModuleType()) 
                 || EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.TCM_VIEW_TRANSACTION.getValue().equals(request.getModuleType()) 
                 || EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.TCM_VIEW_ALLOCATION.getValue().equals(request.getModuleType()) 
-                || EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.SFE_SHOP_FLOOR_LIST.getValue().equals(request.getModuleType())) {
+                || EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.SFE_SHOP_FLOOR_LIST.getValue().equals(request.getModuleType()))) {
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(EnumTypes.COMMON_BUSINESS_UNITS.UNSPECIFIC_BU.getValue()); //hard coded bu of "???" as conditional-format notification template is not bu specific
             GNotificationTemplate template = notificationTemplateDAO.getNotificationTemplate(request.getNotifiTemplt(), 
@@ -190,9 +190,9 @@ public class ConditionalFormatService {
             
             if (template == null) {
                 throw new Exception("INVALID_NOTIFICATION_TEMPLATE");
-            } else {
-                format.setNotifiTemplt(request.getNotifiTemplt());
             }
+
+            format.setNotifiTemplt(request.getNotifiTemplt());
         }
         if (StringUtils.isNotEmpty(request.getRecipients())) {
             format.setRecipients(request.getRecipients());

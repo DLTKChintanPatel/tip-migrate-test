@@ -29,7 +29,7 @@ Begin
 	SET @ex = dbo.columnExists('CONDITIONAL_FORMAT', 'NOTIFI_TEMPLT');
 	IF @ex > 0
 	BEGIN
-		UPDATE CONDITIONAL_FORMAT SET NOTIFI_TEMPLT = 'Shop Floor Notification' WHERE MODULE_TYPE IN ('SN', 'TCM_INVENTORY_MASTER', 'TCM_VIEW_TRANSACTION', 'TCM_VIEW_ALLOCATION');
+		UPDATE CONDITIONAL_FORMAT SET NOTIFI_TEMPLT = 'Shop Floor Notification' WHERE NOTIFI_TEMPLT IS NULL AND MODULE_TYPE IN ('SN', 'TCM_INVENTORY_MASTER', 'TCM_VIEW_TRANSACTION', 'TCM_VIEW_ALLOCATION');
 	END;
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
