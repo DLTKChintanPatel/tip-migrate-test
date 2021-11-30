@@ -1,4 +1,4 @@
-// LINT_TAG BF70945FDE39438D7BC175AF00456E55AA8474DAF23D859247C4F549FF43445
+// LINT_TAG 7C00F4B05A122837E193182CF62561E0C32400FC7412C808F5EA46CB2B1DE81F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -127,6 +127,7 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.InputStream;
 import java.math.BigDecimal;
+import java.sql.Array;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -1521,7 +1522,11 @@ public class ChangeManagementService {
 
     public CmListForEscResponseDTO getCmListForEscCm(CmListEscalationRequestDTO request) {
         CmListForEscResponseDTO response = new CmListForEscResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> buList = Arrays.asList(request.getBusinessUnit());
+        String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
+        if (allowQueryLbuCodeMaint == "T") {
+            buList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
+        }
         if(request.getSelectedCMType() == null || request.getSelectedCMType().isEmpty()) {
             List<CmType> types = cmEscalationDAO.getCmTypeListForBU(buList);
             List<String> typeList = new ArrayList<>();
