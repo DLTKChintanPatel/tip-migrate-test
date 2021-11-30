@@ -5,7 +5,8 @@
        date: 11/30/2021
    versions: 10.0.0.16
       issue: TWJ-6072
-       desc: Update CONDITIONAL_FORMAT set default NOTIFI_TEMPLT for 'SN', 'TCM_INVENTORY_MASTER', 'TCM_VIEW_TRANSACTION', 'TCM_VIEW_ALLOCATION' module
+       desc: Add new column NOTIFI_TEMPLT in CONDITIONAL_FORMAT table, 
+			 Insert default notification template for CONDITIONAL_FORMAT module in G_NOTIFICATION_TEMPLATE table
 */
 
 DECLARE 
@@ -29,10 +30,21 @@ BEGIN
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
 		BEGIN
-			execute immediate 'UPDATE CONDITIONAL_FORMAT SET NOTIFI_TEMPLT = ''Shop Floor Notification'' WHERE NOTIFI_TEMPLT IS NULL AND MODULE_TYPE IN (''SN'', ''TCM_INVENTORY_MASTER'', ''TCM_VIEW_TRANSACTION'', ''TCM_VIEW_ALLOCATION'')';
+			execute immediate 'ALTER TABLE CONDITIONAL_FORMAT ADD NOTIFI_TEMPLT VARCHAR2(100 CHAR)';
 		EXCEPTION
 		  WHEN column_exists THEN
 			NULL;
+		END;
+		
+		BEGIN
+			SELECT COUNT(1) INTO record_exists FROM G_NOTIFICATION_TEMPLATE WHERE BUSINESS_UNIT = '???' AND MODULE_TYPE = 'CONDITIONAL_FORMAT' AND DESCRIPTION = 'Shop Floor Notification';
+			
+			IF (record_exists = 0) THEN
+				INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION, BUSINESS_UNIT, MODULE_TYPE, SUBJECT, FROM_EMAIL, REVISED_BY, DATE_REVISED, CONTENT) 
+				VALUES('Shop Floor Notification', '???', 'CONDITIONAL_FORMAT', 'Shop Floor Notification', 
+					'SMTP_USERNAME', 'system', sysdate, 
+					'<p>The Condition has been met for the following Work Order</p><p>Work Order: &lt;Work Order&gt;</p><p>Operation Code: &lt;Operation Code&gt;</p><p>Step Order: &lt;Step Order&gt;</p><p>Inventory Item Number: &lt;Inventory Item Number&gt;</p><p>Shelf Life Expiration Date: &lt;Shelf Life Expiration Date&gt;</p><p>Room Temperature Expiration Date: &lt;Room Temperature Expiration Date&gt;</p>');
+			END IF;
 		END;
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again
