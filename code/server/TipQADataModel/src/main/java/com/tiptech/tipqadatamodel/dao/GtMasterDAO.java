@@ -1,4 +1,4 @@
-// LINT_TAG A6FA055ABB386198DAFBEA03DE85A5DF404FF973596B8EB9BFDDA1EB14BB360
+// LINT_TAG 353F83BA8404D85475207A4AAA40E580789B64FF50B982E4235C9468CAEE4792
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -811,13 +811,13 @@ public class GtMasterDAO extends BaseDAO {
         obj.setSetAllocMatCureOnOpComp(StringHelper.getStringValueFromQueryResult(item[idx]));
         idx++;
         obj.setInitMachHandlExpInSfe(StringHelper.getStringValueFromQueryResult(item[idx]));
- 	obj.setGtMasterExt(new GtMasterExt());
-	idx++;
+ 	    obj.setGtMasterExt(new GtMasterExt());
+	    idx++;
         Number gtMasterPkInExt = (Number) item[idx];
-        idx++;
         obj.getGtMasterExt().setGtMasterPk(gtMasterPkInExt == null ? 0L : gtMasterPkInExt.longValue());
         obj.getGtMasterExt().setBusinessUnit(obj.getBusinessUnit());
-        obj.getGtMasterExt().setUseAssetStockLocRel((String)item[idx])
+        idx++;
+        obj.getGtMasterExt().setUseAssetStockLocRel((String)item[idx]);
         return idx;
     }
     

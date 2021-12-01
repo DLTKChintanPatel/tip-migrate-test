@@ -1991,4 +1991,11 @@ public class GtMasterRequestDTO extends BaseDTO {
         this.sourceToolNum = sourceToolNum;
     }
 
+    public GtMasterExt getGtMasterExt() {
+        return gtMasterExt;
+    }
+
+    public void setGtMasterExt(GtMasterExt gtMasterExt) {
+        this.gtMasterExt = gtMasterExt;
+    }
 }

@@ -165,6 +165,7 @@ import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.lang.Long.max;
 import static java.util.Objects.isNull;
 
@@ -479,6 +480,13 @@ public class TCMInventoryMasterService {
 
         String currentLoggedInUser = utilService.getCurrentLoginId();
         TcmInventory reqInventory = req.getInventory();
+
+        if(req.isFromAPI() && isNullorEmpty(reqInventory.getStockRoomLocation())) {
+            ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(
+                    req.getBusinessUnit()), req.getBusinessUnit());
+            reqInventory.setStockRoomLocation(imSetup.getStockRoomLocation());
+        }
+
         if (req.isIsNew()) {
             inventory = new TcmInventory();
             inventory.setBusinessUnit(req.getBusinessUnit());
