@@ -1,4 +1,4 @@
-// LINT_TAG F0ED7335CA2ABE76CBB6B09FEA8B3EE070EF7DE37DEDC9248BFFC625B1FAF787
+// LINT_TAG C39222F867BB883D4CF2BB37C190BC6C6545389220C0C6432DD42889F3ABFA0D
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -49,9 +49,6 @@ class LogEventsViewEventController extends LogEventsController {
             this.updateUiConfigFromUiConfig();
             this.manageAccess(this.record);
             this.initAttachmentBars();
-            let displayAdminPane = false;
-            this.handleAdminUIPaneOpenClose("LogEventsViewEventParentId", displayAdminPane);
-            this.initUISortingOptions();
         }
 
         this.standalone = this.isFromUIConfig;
@@ -59,6 +56,9 @@ class LogEventsViewEventController extends LogEventsController {
         if (this.isFromUIConfig) {
             this.timeout(() => {
                 this.loadDataOnScreen();
+                let displayAdminPane = false;
+                this.handleAdminUIPaneOpenClose("LogEventsViewEventParentId", displayAdminPane);
+                this.initUISortingOptions();
             }, 0);
         }
 
@@ -264,7 +264,6 @@ class LogEventsViewEventController extends LogEventsController {
         if (!this.dataLoading && this.eventRecord && (this.eventRecord.uiConfigWidth != width || this.eventRecord.uiConfigHeight != height)) {
             this.eventRecord.uiConfigWidth = width;
             this.eventRecord.uiConfigHeight = height;
-            this.scope.$emit('UI_CONFIG_EDITED');
         }
     }
 
