@@ -1,4 +1,4 @@
-// LINT_TAG D805B313910B6F2BD4A77A81495F47E6478E8561402233C6EE985D0B4BF07B54
+// LINT_TAG A735EAE3B8707AB82A4F01045C115F3FAF58B73310C9D9EEF23EE715484E9A2F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -703,10 +703,16 @@ class TransferController extends ComponentController {
                     if ( data.message ) {
                         this.$state.go( 'error', { "data": data.message } );
                     } else {
-                        $log.info('documentprocess return values', data);
-                        this.$timeout(() => {
-                            window.close();
-                        }, 300);
+                        let sParams = {
+                            "dmsn":          params.dmsn,
+                            "goToApprovals": true
+                        };
+                        this.$state.go("app.documentmanagement.dmprocess.dmevaluation.dmparentdocument", sParams, { "inherit": false });
+
+                        //$log.info('documentprocess return values', data);
+                        //this.$timeout(() => {
+                        //    window.close();
+                        //}, 300);
                     }
                 });
         }
@@ -788,6 +794,12 @@ class TransferController extends ComponentController {
                         }
                         if ( count == 0 ) {
                             this.processToWFL(reassignTo);
+                        } else {
+                            let params = {
+                                "casn":          param.casn,
+                                "goToApprovals": true
+                            };
+                            this.$state.go("app.correctiveaction.caidentification", params, { "inherit": false });
                         }
                     }
                 } );
@@ -878,6 +890,12 @@ class TransferController extends ComponentController {
             }
             if ( count == 0 && approvedList.length > 0) { //approvedList should have atleast one item
                 this.processToNextChStatus();
+            } else {
+                let params = {
+                    "chsn":          localStorage.getItem('moduleSn'),
+                    "goToApprovals": true
+                };
+                this.$state.go("app.complainthandling.chidentification", params, { "inherit": false });
             }
         }
     }
