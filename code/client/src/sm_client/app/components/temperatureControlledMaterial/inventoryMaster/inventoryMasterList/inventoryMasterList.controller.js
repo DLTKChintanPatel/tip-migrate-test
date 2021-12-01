@@ -1,4 +1,4 @@
-// LINT_TAG B4F770D6834D96067FC731C08F257802E4224B6769111089F080BD6F66E24ED6
+// LINT_TAG 6DF4C8A33314AAB51D76A8743EFC199CCD7F00DBF00C553373C13F8E8EC5C26E
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -33,7 +33,6 @@ class InventoryMasterListController extends InventoryMasterController {
         this.massAttachmentGrp = 0;
         this.firstLoad = true;
         this.doDeselection = false;
-        this.conditionalFormatEmailTemplate = "The Condition '%1%' has been met for the following Inventory Item Number:\n<Inventory Item Number>\n<Shelf Life Expiration Date>\n<Shelf Life WIP Expiration Date>\n<Room Temperature Expiration Date>\n";
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();

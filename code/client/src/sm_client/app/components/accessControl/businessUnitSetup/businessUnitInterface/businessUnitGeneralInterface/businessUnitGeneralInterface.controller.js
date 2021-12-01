@@ -1,4 +1,4 @@
-// LINT_TAG DAB6FFA7BD2726E40C81F4990D805F3039DA310FA2B8ED909324D3FB73C550F
+// LINT_TAG 36265746A9204CD877115010B51CDD45321BA455ECAE29E70A3E11B74E65A9E4
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
@@ -125,9 +125,6 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                             row.erpProperties = {
                                 "sapNamespace": "/TIP/TIPQADATA_SRV_01"
                             };
-                        } else if (row.mrpType === 'DELTEK'  && row.mrpVersion && !row.mrpVersion.startsWith('V7') && !row.erpProperties) {
-                            row.erpProperties = {
-                            };
                         }
                         return row;
                     });
@@ -233,9 +230,6 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         if (params.mrpType === 'SAP') {
             errorMessage = this.validateSapProfile(params);
         }
-        if (params.mrpType === 'DELTEK' && params.mrpVersion && !params.mrpVersion.startsWith('V7')) {
-            errorMessage = this.validateDeltekProfile(params);
-        }
         if (errorMessage) {
             this.warningMessage = errorMessage;
             angular.element("#interfaceProfileWarningModal").modal("show");
@@ -266,8 +260,6 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 params.interfaceDbType = "N/A";
                 params.mrpVersion = "N/A";
             } else if (params.mrpType === 'SAP') {
-                params.interfaceDbType = "N/A";
-            } else if (params.mrpType === 'DELTEK' && params.mrpVersion && !params.mrpVersion.startsWith('V7')) {
                 params.interfaceDbType = "N/A";
             }
             if (params.timeZoneInfo) {
@@ -329,8 +321,6 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     testConnection() {
         if (this.queryData.mrpType == 'SAP') {
             this.testSAPConnection();
-        } else if (this.queryData.mrpType == 'DELTEK' && this.queryData.mrpVersion && !this.queryData.mrpVersion.startsWith('V7')) {
-            this.testDELTEKConnection();
         } else {
             this.testDbConnection();
         }
@@ -657,10 +647,6 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             this.queryData.erpProperties = {
                 'sapNamespace': "/TIP/TIPQADATA_SRV_01"
             };
-        } else if (mrpType === 'DELTEK' && mrpVersion && !mrpVersion.startsWith('V7')) {
-            this.queryData.erpProperties = {
-                
-            };
         }
     }
 
@@ -669,10 +655,6 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             this.usernameLabel = this.vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME;
             this.passwordLable = this.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD;
             this.connectionLabel = this.vari[0].SAP_WEBSERVICE_URL;
-        } else if (mrpType === 'DELTEK' && mrpVersion && !mrpVersion.startsWith('V7')) {
-            this.usernameLabel = this.vari[0].USERNAME;
-            this.passwordLable = this.vari[0].PASSWORD;
-            this.connectionLabel = this.vari[0].DELTEK_WEBSERVICE_URL;
         } else {
             this.usernameLabel = this.vari[0].SCHEMA_NAME;
             this.passwordLable = this.vari[0].PASSWORD;
@@ -689,28 +671,6 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         };
 
         this.dataService.testRestConnection(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element("#interfaceProfileWarningModal").modal("show");
-            } else {
-                angular.element("#interfaceProfileModal").modal("hide");
-                this.getInterfaceProfile();
-            }
-        });
-    }
-
-    testDELTEKConnection() {
-        let params = {
-            "webServiceUrl": this.queryData.dbConnUrl,
-            "username":      this.queryData.schemaName,
-            "password":      this.queryData.schemaPassword
-        };
-        if (this.queryData.erpProperties && this.queryData.erpProperties.samlProvider == 'other' && this.queryData.erpPropertiesString) {
-            params.erpProperties = this.queryData.erpPropertiesString;
-        } else {
-            params.erpProperties = JSON.stringify(this.queryData.erpProperties); //authorizationType, samlProvider
-        }
-        this.dataService.testDeltekRestConnection(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element("#interfaceProfileWarningModal").modal("show");

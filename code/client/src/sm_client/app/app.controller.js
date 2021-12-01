@@ -1,4 +1,4 @@
-// LINT_TAG 4194078BE0B0412F74FB630B833FECFD1AA933C46E661E68E1BF57B73517A253
+// LINT_TAG 5CB4467F994831926A520CB230AE4B0FA38AEF01F7233BC9CC1B25E544A932AD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2695,7 +2695,8 @@ class AppController extends ComponentController {
                                 "name":       lang.CHARACTERISTIC_MANAGEMENT,
                                 "url":        "app.charmanagement.charmanagementquery",
                                 "parentName": "app.charmanagement",
-                                "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiCharacteristicManagement2 ? this.userData.menuAccessMap.RIfrmRiCharacteristicManagement2.accessType : "N"
+                                "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiCharacteristicManagement2 ? this.userData.menuAccessMap.RIfrmRiCharacteristicManagement2.accessType : "N",
+                                "module":     "RI"
                             }
                         ]
                     },
@@ -3011,7 +3012,8 @@ class AppController extends ComponentController {
                                     "name":       lang.CHARACTERISTIC_MANAGEMENT,
                                     "url":        "app.charmanagement.charmanagementquery",
                                     "parentName": "app.charmanagement",
-                                    "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4 ? this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4.accessType : "N"
+                                    "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4 ? this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4.accessType : "N",
+                                    "module":     "IP"
                                 }
                             ]
                         } ]
