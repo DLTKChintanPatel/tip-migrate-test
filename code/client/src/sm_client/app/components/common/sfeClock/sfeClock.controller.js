@@ -1,4 +1,4 @@
-// LINT_TAG 309A13D41FB237DCC4828570601F52A9229F1782B92A068F150C1F7E79774CE7
+// LINT_TAG C621B544DA85F0A29EDEB9392DF56646457382C6531DE4F3A71E82DB5F3742B9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -850,6 +850,7 @@ class SFEClockController extends ComponentController {
             this.deferred = this.$q.defer();
         }
         this.sfeClockGridConfig = this.listGetGridConfig();
+        this.updateGridColumns();
         this.loginid = "";
         this.password = "";
         this.loginAuthenticated = "";
@@ -884,13 +885,12 @@ class SFEClockController extends ComponentController {
             } else if (this.isForExternalDataSend) {
                 this.populateChargeTypeList();
                 let params = {
-                    "loginid":      this.userData.loginId,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.dataService.getExternalClockedInData(params).then(result => {
+                this.dataService.getExtClockedInDataForCurrentLoggedInUser(params).then(result => {
                     let data = result.data;
                     if (data.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.sfeClockGridData = data.externalClockData ? data.externalClockData : [];
                         this.openMultiClockModal();
@@ -983,7 +983,7 @@ class SFEClockController extends ComponentController {
     listGetGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.isForExternalDataSend ? this.getGridColumnsForExternalDataSend(this.vari[0]) : this.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         //gridConfig.height = 250;
@@ -1129,7 +1129,7 @@ class SFEClockController extends ComponentController {
     }
 
     populateChargeTypeList() {
-        this.chargeType = "M";
+        this.timeChargeType = "M";
         this.chargeTypeList = [
             {
                 "value": "U",
@@ -1145,7 +1145,7 @@ class SFEClockController extends ComponentController {
             }
         ];
         if (this.sfeDomain.selectedWorkOrderData && this.sfeDomain.currentOperationInfo) {
-            this.chargeType = "L";
+            this.timeChargeType = "L";
             this.chargeTypeList.push({
                 "value": "L",
                 "label": "Labor"
@@ -1154,15 +1154,132 @@ class SFEClockController extends ComponentController {
     }
 
     clockInForExternalDataSend() {
-        // TODO:
+        let params = {
+            "isClockIn":         true,
+            "businessUnit":      this.userData.businessUnit,
+            "externalClockData": {
+                "loginid":        this.loginid,
+                "businessUnit":   this.userData.businessUnit,
+                "transactType":   "I",
+                "laborType":      this.laborType,
+                "timeChargeType": this.timeChargeType,
+                "workOrder":      this.sfeDomain.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData.workOrder : null,
+                "stepOrder":      this.sfeDomain.currentOperationInfo ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
+                "workCenter":     this.sfeDomain.currentOperationInfo ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.workCenter : null,
+                "orgId":          this.sfeDomain.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData.hostOrganization : null
+            }
+        };
+        this.dataService.externalClockInOut(params).then(result => {
+            let data = result.data;
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                angular.element("#sfeClockMultiModal").modal("hide");
+            }
+        });
     }
 
     clockOffForExternalDataSend() {
-        // TODO:
+        let rows = gridGetSelectedRowsDataAll(this.sfeClockGridContainer);
+        if (rows && rows.length > 0) {
+            let rowsToDeslect = [];
+            for (let clockIndex in rows) {
+                if (rows[clockIndex].loginid != this.loginid) {
+                    rowsToDeslect.push(rows[clockIndex]);
+                }
+            }
+            if (rowsToDeslect.length > 0) {
+                let gridInstance = getGridInstance(this.sfeClockGridContainer);
+                if (gridInstance) {
+                    gridInstance.deselectRows(rowsToDeslect);
+                    this.messageDialogBoxService.show(this.getVariMessage("ON_OR_MORE_LOGIN_ID_ARE_DIFFERENT"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            } else {
+                let params = {
+                    "isClockIn":             false,
+                    "externalClockDataList": rows,
+                    "businessUnit":          this.userData.businessUnit
+                };
+                this.dataService.externalClockInOut(params).then(result => {
+                    let data = result.data;
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let gridInstance = getGridInstance(this.sfeClockGridContainer);
+                        if (gridInstance) {
+                            gridInstance.deselectAll();
+                            this.messageDialogBoxService.show("CLOCKED_OFF_RECORDS_SUCCESS", this.enums.MESSAGE_DIALOG_BOX.OK);
+                            for (let row in rows) {
+                                rows[row].highlightGray = true;
+                            }
+                            gridInstance.repaint();
+                        }
+                    }
+                });
+            }
+        }
+    }
+
+    updateGridColumns() {
+        this.timeout(() => {
+            let dataGrid = getGridInstance(this.sfeClockGridContainer);
+            let state = dataGrid.state();
+            if (this.isForExternalDataSend) {
+                dataGrid.option("columns", this.getGridColumnsForExternalDataSend(this.vari[0]));
+            } else {
+                dataGrid.option("columns", this.getListGridColumns(this.vari[0]));
+            }
+            dataGrid.state(state);
+            dataGrid.refresh();
+        }, 0);
     }
 
     getGridColumnsForExternalDataSend(lang) {
-        // TODO:
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "dataType":  'string',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'clockInOutTime',
+                "dataType":  'datetime',
+                "caption":   lang.CLOCK_IN_TIME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'laborType',
+                "dataType":  'string',
+                "caption":   lang.LABOR_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'timeChargeType',
+                "dataType":  'string',
+                "caption":   lang.CHARGE_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "dataType":  'string',
+                "caption":   lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "dataType":  'number',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "dataType":  'string',
+                "caption":   lang.WORK_CENTER
+            }
+        ];
+        return columns;
     }
 }
 

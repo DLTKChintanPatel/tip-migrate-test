@@ -1,4 +1,4 @@
-// LINT_TAG F4F77B24A28DBD8CA3EBDB2616B4B2B6C5C5B29F571D02FADBF100E63F3B3BC7
+// LINT_TAG 12F954882B517323E0EDAC45C1F950FF90FA5A7D4AB57E8704C83E194BDEF65A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10964,8 +10964,12 @@ class DataService {
         return this.doPut('sn/dataCapture/applyCustomChangesToAllBatchInGroupFromShopData', params);
     }
 
-    getExternalClockedInData(params) {
+    getExtClockedInDataForCurrentLoggedInUser(params) {
         return this.doPut('sf/getExternalClockedInData', params);
+    }
+
+    externalClockInOut(params) {
+        return this.doPut('sf/externalClockInOut', params);
     }
 
     // Setting data for sending clock on/off data to external API
