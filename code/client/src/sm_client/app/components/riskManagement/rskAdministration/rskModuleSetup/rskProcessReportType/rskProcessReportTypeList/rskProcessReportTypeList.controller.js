@@ -1,4 +1,4 @@
-// LINT_TAG 42D3273D0D3B095461F94090557885AFFA2D6A9B7CE9AB05C1AE7C1650CBA74F
+// LINT_TAG CE97819CA73B0175ECD7C379BBF3CAA4E65D83B5EEAEA7B40E0966DB813FDDDA
 'use strict';
 import $log from 'hlog';
 import { last } from 'lodash';
@@ -140,7 +140,9 @@ class RskProcessReportTypeListController extends RskProcessReportTypeController 
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                    this.domain.currentRecordIndex = this.domain.rskProcessReportTypeGridResults.indexOf(e.data);
+                    this.domain.currentRecordIndex = this.domain.rskProcessReportTypeGridResults.findIndex((data) => {
+                        return data.businessUnit == e.data.businessUnit && data.rskRptType == e.data.rskRptType;
+                    });
                     this.changeSelectedRow();
                 }
             }

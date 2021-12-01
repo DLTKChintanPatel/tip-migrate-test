@@ -1,4 +1,4 @@
-// LINT_TAG 7CC2D4490CD85293B746C6A15102ACFD10F21BE1E6452D5CE11D1B2CCD4869E6
+// LINT_TAG EA309299E0F0738FCDF53A0EF26BB0CE388F0801FEEB3B9F3B2D03A36737813D
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -25,7 +25,6 @@ class SfeListController extends ShopFloorExecutionController {
         angular.element(document).ready(function () {
             hideFirstPane('ShopFloorSplitter');
         });
-        this.conditionalFormatEmailTemplate = "The Condition '%1%' has been met for the following Work Order:\n<Work Order>\n<Operation Code>\n<Step Order>\n<Inventory Item Number>\n<Shelf Life Expiration Date>\n<Shelf Life WIP Expiration Date>\n<Room Temperature Expiration Date>\n";
         this.parentScope = $scope.$parent.$parent.vm;
         super.disableSubMenu(this.parentScope);
 

@@ -1,4 +1,4 @@
-// LINT_TAG EC42A1674D3484706B13D793DE47F1BAD5A382BB0DF13F77E4CA92007987E721
+// LINT_TAG F5B169779962EB00A226E390BB92A6B5AEB663F2432C69243041FC4B025BD239
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6,7 +6,7 @@ import ComponentController from '../../../components.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class SnParamsController extends ComponentController {
-    constructor(name, dataService, snparamsdomain, snparamsservice, $state, $stateParams, $q, $scope) {
+    constructor(name, dataService, snparamsdomain, snparamsservice, $state, $stateParams, $q, $scope, $timeout) {
         super(name, dataService, $state, $q, $scope);
         this.domain = snparamsdomain;
         this.snparamsservice = snparamsservice;
@@ -19,6 +19,7 @@ class SnParamsController extends ComponentController {
         this.validateUnAuthorizedAccess('SNfrmSnSetup482');
         var self = this;
         super.activate();
+        this.timeout = $timeout;
     }
 
     // Navigation
@@ -283,8 +284,10 @@ class SnParamsController extends ComponentController {
     saveWarningPrompt() {
         if (this.domain.selectedListRow ) {
             if (this.domain.selectedListRow.snsetupSn > 0) {
-                this.warningYesNoMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_SNSETUP;
-                angular.element("#snParamsYesNoParentWarningModal").modal("show");
+                this.warningYesNoMessage = this.getVariMessage("DO_YOU_WISH_TO_UPDATE_SNSETUP");
+                this.timeout(() => {
+                    angular.element("#snParamsYesNoParentWarningModal").modal("show");
+                }, 0);
                 this.softWarningMessageClickYes = this.saveDataToDb;
                 this.softWarningMessageClickNo = null;
             } else if (this.domain.selectedListRow.snsetupSn == 0) {

@@ -6,7 +6,7 @@
                 <div class="row">
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].SHOW_HEADER}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        <div dx-check-box="{bindingOptions: {disabled: '!vm.allowEditField()'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.addPageHeaderValue"
                         ng-focus="vm.helpModalListener(vm.vari[0].SHOW_HEADER, 'Show_Header', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:0')" ></div>
                     </div>
@@ -29,7 +29,7 @@
                         <label>{{vm.vari[0].SHOW_REPORT_TITLE_APP}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        <div dx-check-box="{bindingOptions: {disabled: '!vm.allowEditField()'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.showReportTitleValue"
                         ng-focus="vm.helpModalListener(vm.vari[0].SHOW_REPORT_TITLE_APP, 'Show_Report_Title', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:1')" ></div>
                     </div>
@@ -39,7 +39,7 @@
                         <label>{{vm.vari[0].TITLE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <input type="text" maxlength="60" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.reportTitle"
+                        <input type="text" maxlength="60" class="form-control" ng-disabled="!vm.allowEditField()" ng-model="vm.domain.currentSelectedRecord.reportTitle"
                         ng-change="vm.dataModified()" name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Title', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:2')" >
                     </div>
@@ -56,7 +56,7 @@
                         <label>{{vm.vari[0].SHOW_ATTENTION_LINE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        <div dx-check-box="{bindingOptions: {disabled: '!vm.allowEditField()'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.showAttentionValue"
                         ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ATTENTION_LINE, 'Show_Attention', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:3')"></div>
                     </div>
@@ -66,7 +66,7 @@
                         <label>{{vm.vari[0].ATTENTION_LINE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <input type="text" maxlength="30" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.attention"
+                        <input type="text" maxlength="30" class="form-control" ng-disabled="!vm.allowEditField()" ng-model="vm.domain.currentSelectedRecord.attention"
                         ng-change="vm.dataModified()" name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].ATTENTION_LINE, 'Attention_Line', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:4')" >
                     </div>
@@ -81,7 +81,7 @@
                 <div class="row">
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].SHOW_INTRODUCTION_APP}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        <div dx-check-box="{bindingOptions: {disabled: '!vm.allowEditField()'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.showIntroMtsnValue"
                         ng-focus="vm.helpModalListener(vm.vari[0].SHOW_INTRODUCTION_APP, 'Show_Intro', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:5')" ></div>
                     </div>

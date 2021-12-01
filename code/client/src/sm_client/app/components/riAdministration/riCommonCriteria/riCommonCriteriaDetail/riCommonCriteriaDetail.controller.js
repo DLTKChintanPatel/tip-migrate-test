@@ -1,4 +1,4 @@
-// LINT_TAG 9ECDDF03E748E0F879BC867781162BEA55A687C79EE44AA6A10F61FC6738D047
+// LINT_TAG 687DE8439E67ABC434998A31455A94439F0065318F290E09DAC2979E0D1C076A
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -24,7 +24,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.dataService = dataService;
         this.$state = $state;
         this.$compile = $compile;
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
         var self = this;
         this.timeout = $timeout;

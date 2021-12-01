@@ -1,4 +1,4 @@
-// LINT_TAG 461B79A04D8FF4CE8C586556B952BD32B0B1A124B8673AC7FF52660BC05486CE
+// LINT_TAG A9FEA61DF3D1600F8DB58E6E3E68F33430001A4F4B1A0A8824A8622B61ECD454
 'use strict';
 
 import RskTypeController from '../rskType.controller';
@@ -23,7 +23,7 @@ class RskTypeCommentsController extends RskTypeController {
 
     initializeAttachmentBar() {
         this.rskTypeAttachmentSettings = {
-            "isViewOnly":          this.domain.isScreenReadOnly,
+            "isViewOnly":          this.domain.isFieldReadOnly,
             "moduleType":          "RSK",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -84,10 +84,10 @@ class RskTypeCommentsController extends RskTypeController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
+        editorConfig.readOnly = 'vm.domain.isFieldReadOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.comments',
-            "readOnly": 'vm.domain.isScreenReadOnly',
+            "readOnly": 'vm.domain.isFieldReadOnly',
             "disabled": 'false'
         };
         return editorConfig;

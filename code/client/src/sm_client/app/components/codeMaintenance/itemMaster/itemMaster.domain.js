@@ -1,5 +1,5 @@
 
-// LINT_TAG 34A378504901C909BFB0C127B45FC2E5FB844CE4744A88A3E8FBBA6AE4183BA6
+// LINT_TAG EC2731CB697DA971698C4BBB8C1B20AF726C8D7AC17A3ACB38622C1E0182ABB5
 'use strict';
 import $log from 'hlog';
 
@@ -23,6 +23,7 @@ class ItemMasterDomain {
         this.itemMasterList = [];
         this.gridSettings = {};
         this.headerDisable = false;
+        this.intervalControlListGridData = [];
 
         this.modifiedItemMasterRecord = null;
 

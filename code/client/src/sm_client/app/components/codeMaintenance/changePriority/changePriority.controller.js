@@ -1,4 +1,4 @@
-// LINT_TAG D274903E08E396E75C0542F4A506F6A6C5E1FA5D98136441253AEBE39EECF34B
+// LINT_TAG 62FBA064EB9F5EE5CAE48EE7FDB81E396A29C115C1E785E2897F020F2004DD7F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -55,15 +55,20 @@ class ChangePriorityController extends ComponentController {
 
     saveData(record) {
         let params = {
-            "isNew":                      this.domain.newRecord,
+            "isNew":                this.domain.newRecord,
             "changePriorityRecord": record,
-            "businessUnit":               this.userData.businessUnit
+            "businessUnit":         this.userData.businessUnit
         };
 
         this.changePriorityService.saveUpdateChangePriority( params )
             .then( data => {
                 $log.info( 'saveUpdateChangePriority: ', data );
-                if ( data.message ) {
+                if (data.message == "DUPLICATE_CHANGE_PRIORITY") {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(() => {
+                            this.doFocus("Change_Priority");
+                        });
+                } else if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let changePriorityRecord = data.changePriorityRecord;
@@ -129,9 +134,9 @@ class ChangePriorityController extends ComponentController {
 
     deleteReactivateSegment(isReactive) {
         let params = {
-            "isNew":                      false,
+            "isNew":                false,
             "changePriorityRecord": this.domain.currentSelectedRecord,
-            "businessUnit":               this.userData.businessUnit
+            "businessUnit":         this.userData.businessUnit
         };
         if (isReactive) {
             params.changePriorityRecord.RStatus = "A";

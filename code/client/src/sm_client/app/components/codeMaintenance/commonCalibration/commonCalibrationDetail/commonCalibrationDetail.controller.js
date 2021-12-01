@@ -1,4 +1,4 @@
-// LINT_TAG 6F651C122AD093DEFEA0DEE5E049AB6E3CB4EBA3BFB76D93B8DD1D99E8463BC9
+// LINT_TAG 31793953BDF34500F51EF7D603678339CE7478621E0294AD28400C2DB00427A
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -22,7 +22,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.assetClasificationRecords = [];
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         this.numberRowsPerPiece = true;
         this.minimumDecimalDisable = true;
         this.commonCalibrationListGridContainer = this.enums.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER;
@@ -538,7 +538,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.inspectionLevelList = [];
         let deferred = this.$q.defer();
         let params = {
-            "appliesToModule":     "GT"
+            "appliesToModule": "GT"
         };
         this.commonCalibrationDetailService.getDescriptionListsData(params).then(data => {
             if (data.message) {

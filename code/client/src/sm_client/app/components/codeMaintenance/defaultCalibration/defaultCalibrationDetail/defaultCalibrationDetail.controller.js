@@ -1,4 +1,4 @@
-// LINT_TAG 1808DCF0664B4154A67272BA02C34128465C9A730F6D59064E3E2D2161B6BF89
+// LINT_TAG 6A8234F27C01D8E68AD4D161746EF2113A5A7D46CBC24CE8ACF127959E87CE07
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -24,7 +24,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         this.vari = this.dataService.returnLanguage();
         this.defaultCalibrationListGridContainer = "defaultCalibrationListGridContainer";
         this.defaultCalibrationHistoryListGenericName = "defaultCalibrationHistoryListGenericName";
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         if ($stateParams && $stateParams.accessType) {
             this.defaultcalibrationdomain.accessType = $stateParams.accessType;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG B53B55FC57299BAF31A3627776FF211284B623C7A406F2581AA4D5F3B46EAF5D
+// LINT_TAG CAC9C353995C0435AD5F41A06B7C73987C8253F63305581C424C2A236C2AD2D6
 'use strict';
 import $log from 'hlog';
 import PartCriticalityCodeController from '../partCriticalityCode.controller';
@@ -27,7 +27,7 @@ class PartCriticalityCodeQueryController extends PartCriticalityCodeController {
             "partCriticalityDesc": this.domain.query.partCriticalityDesc,
             "RStatus":             this.domain.query.active == true ? "A" : "I",
             "businessUnit":        this.userData.businessUnit,
-            "queryLbu":            this.domain.queryData.usingChildren
+            "queryLbu":            this.domain.query.usingChildren
         };
         this.partCriticalityCodeQueryService.listPartCriticalities( params )
             .then( data => {

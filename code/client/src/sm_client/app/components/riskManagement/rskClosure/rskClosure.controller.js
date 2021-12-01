@@ -1,4 +1,4 @@
-// LINT_TAG 24E72F21F7D266B45DFB4705B2AA557A9F7D75285EBBCCDBBC68BC7D31A187B1
+// LINT_TAG B641969C53C05B3F94FC2D17C993AFAADFBC4B60A830D23560DD8C22167248DA
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -178,7 +178,7 @@ class RskClosureController extends RiskManagementController {
     initUISortingOptions () {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsGeneralView = this.getSortableOptionsProperties('generalView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
             this.disableSortableOptions();
         }
     }
@@ -450,7 +450,7 @@ class RskClosureController extends RiskManagementController {
                 "helpdoc_key":             "CLOSURE_COMMENTS"
             }
         ];
-        if (this.isViewOnlyUIConfig()) {
+        if (this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.generalView);
         }

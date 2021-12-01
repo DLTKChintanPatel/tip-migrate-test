@@ -1,4 +1,4 @@
-// LINT_TAG EA95EB5CD405255E0BAEF3506F8CC1D9AE25C0D3F5E63007355A89D74187C7E9
+// LINT_TAG 4563001D9A1687B6A01626AD334C3AD24447A6D791D8FEBF426B80BC5A70D01E
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -27,9 +27,9 @@ class LetterDistributionListController extends LetterDistributionController {
         this.letterDistributionGenericName = this.enums.SUPPLIER_LETTER_DISTRIBUTION_GENERIC_NAME;
 
         let self = this;
-        $scope.$on( 'LANGUAGE_READY', function () {
+        $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
-        } );
+        });
 
         this.letterDistributionListData = [];
 
@@ -53,9 +53,30 @@ class LetterDistributionListController extends LetterDistributionController {
             this.letterDistributionListData = this.domain.originalGridData;
             this.letterDistributionListData.forEach(letterDistribution => {
                 let supplierTypeObj = this.domain.supplierTypeList.find(supplierTypeItem => {
-                    return letterDistribution.supplierType == supplierTypeItem.vendorType;
+                    if (letterDistribution.supplierType === null) {
+                        return "";
+                    }
+                    return letterDistribution.supplierType == supplierTypeItem.vendorType || letterDistribution.supplierType.vendorType == supplierTypeItem.vendorType;
                 }) || {};
                 letterDistribution.supplierTypeDesc = supplierTypeObj.vendorTypeDesc || "";
+
+                let setupTypeObj = this.domain.letterSetupTypeList.find(setupTypeItem => {
+                    if (letterDistribution.setupType === null) {
+                        return "";
+                    }
+                    return letterDistribution.setupType == setupTypeItem.configName || letterDistribution.setupType.configName == setupTypeItem.configName;
+                }) || {};
+
+                letterDistribution.setupType = setupTypeObj.configName || "";
+
+                let srCategoryObj = this.domain.srCategoryList.find(srCategoryItem => {
+                    if (letterDistribution.srCategory === null) {
+                        return "";
+                    }
+                    return letterDistribution.srCategory == srCategoryItem.srCategory || letterDistribution.srCategory.srCategory == srCategoryItem.srCategory;
+                }) || {};
+
+                letterDistribution.srCategory = srCategoryObj.srCategory || "";
             });
         } else {
             this.letterDistributionListData = [];

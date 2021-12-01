@@ -1,4 +1,4 @@
-// LINT_TAG C0D4D52A50308E1C04BDE710E484C78B82DDA55278B9472A8AF7362599A3B028
+// LINT_TAG BA1DA87B9DCF9D835E741FA36472EDD4126291E303DEA3DA6DF656DBC8038F90
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -207,7 +207,7 @@ class RskProcessingController extends RiskManagementController {
 
     updateRskType(scope) {
         let self = scope;
-        if (self.isWebAdminAndFromUiConfig()) {
+        if (self.isWebAdminAndFromUiConfig() && (self.rskTypeDomain && !self.rskTypeDomain.isFieldReadOnly)) {
             self.removeFieldsFromAdminDrawerView();
             self.updateCustomElementsValidations(self);
             self.rskTypeDomain.recordEdited = true;
@@ -336,7 +336,7 @@ class RskProcessingController extends RiskManagementController {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
         // this.sortableOptionsRiskAssessmentView = this.getSortableOptionsProperties('riskAssessmentView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
             this.disableSortableOptions();
         }
     }
@@ -715,7 +715,7 @@ class RskProcessingController extends RiskManagementController {
             }
         ];
 
-        if (this.isViewOnlyUIConfig()) {
+        if (this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.standardView);
         }

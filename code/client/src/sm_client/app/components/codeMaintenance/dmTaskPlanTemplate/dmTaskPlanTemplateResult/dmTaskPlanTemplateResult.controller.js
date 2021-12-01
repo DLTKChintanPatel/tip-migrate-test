@@ -1,4 +1,4 @@
-// LINT_TAG B3BFA237B46AB04E8B93DD1168882C0D46794DCD8E53CA2DEAF5079FD7CF88D6
+// LINT_TAG B81D4080A9D2501E6D0B8B0868EDDE76206755EE6A2FE11E446268E6E4A83485
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -892,8 +892,10 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                                         gridInstance.editRow(rowIndex);
                                         if (message == 'INVALID_TASK_CODE') {
                                             gridInstance.focus(gridInstance.getCellElement(rowIndex, 'taskCode'));
+                                            gridInstance.editCell(rowIndex, 'taskCode');
                                         } else if (message == 'A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER' && this.domain.currentSelectedRelation.header != 'T') {
-                                            gridInstance.focus(gridInstance.getCellElement(rowIndex, 'assignTo'));
+                                            gridInstance.focus(gridInstance.getCellElement(rowIndex, 'taskCode'));
+                                            gridInstance.editCell(rowIndex, 'taskCode');
                                         }
                                     }
                                 }
