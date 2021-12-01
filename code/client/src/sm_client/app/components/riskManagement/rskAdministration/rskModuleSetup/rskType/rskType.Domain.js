@@ -1,4 +1,4 @@
-// LINT_TAG C7FC982F181807FC4977F3430A0B40AB4A2A67C00DCB6472115896B6AE32837B
+// LINT_TAG 23FE3A17963FB4A5946A656F40C332F0843BBD5E6452E7CBA2A87099446BF30B
 'use strict';
 
 const AP = new WeakMap();
@@ -201,6 +201,7 @@ class RskTypeDomain {
         ];
         this.localizationService = {};
         this.saveDataWarningModalActive = false;
+        this.isFieldReadOnly = false;
     }
 
     clear() {
@@ -210,7 +211,6 @@ class RskTypeDomain {
         this.relationDataEdited = false;
         this.saveDataDisable = true;
         this.isScreenReadOnly = false;
-        this.isFieldReadOnly = false;
         this.savedIsScreenReadOnly = false;
         this.isCommentsUpdated = false;
         this.comments = "";
