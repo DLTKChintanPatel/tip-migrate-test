@@ -451,7 +451,7 @@
       </column>
     </property>
     <property name="asSampMthdDflt" type="string">
-      <column length="4" name="AS_SAMP_MTHD_DFLT">
+      <column length="20" name="AS_SAMP_MTHD_DFLT">
         <comment>Default Sampling Sample Method: This parameter establishes the default Sample Method for Automatic Sampling. Sample Methods are defined in the Sample
                 Setup selection within Administration of RI.</comment>
       </column>

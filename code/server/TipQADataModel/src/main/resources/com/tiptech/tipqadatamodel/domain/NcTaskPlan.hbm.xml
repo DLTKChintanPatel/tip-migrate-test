@@ -191,7 +191,19 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "NC_TASK_PLAN003" ON "NC_TASK_PLAN" ("ASSIGN_TO", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "NC_TASK_PLAN004" ON "NC_TASK_PLAN" ("NCSN", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
 
   <database-object>
     <create>
@@ -215,5 +227,6 @@
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
   </database-object>
+
 
 </hibernate-mapping>

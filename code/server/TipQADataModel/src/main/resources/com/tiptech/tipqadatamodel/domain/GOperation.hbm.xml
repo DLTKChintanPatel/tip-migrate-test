@@ -72,7 +72,7 @@
       <column length="1" name="APPLIES_TO_ROUTING" not-null="true"/>
     </property>
     <property name="appliesToNc" type="string">
-      <column length="1" name="APPLIES_TO_NC" not-null="true">
+      <column length="1" name="APPLIES_TO_NC" not-null="true" default="'T'">
         <comment>Applies To NC : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the NC module. When false it is not used in
                 NC module.</comment>
       </column>

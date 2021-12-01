@@ -60,6 +60,27 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE  INDEX "NCSERIALDISP002" ON "NC_SERIAL_DISP" ("NCSN", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE  INDEX "NCSERIALDISP003" ON "NC_SERIAL_DISP" ("NCSN", "NC_LETTER", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE  INDEX "NCSERIALDISP004" ON "NC_SERIAL_DISP" ("NCSN", "NC_LETTER", "LINE_NUMBER", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
 
 
   <database-object>
