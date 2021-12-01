@@ -1,4 +1,4 @@
-// LINT_TAG 13FCB44ECC783D3748113DBDA3866282AC54ECC1FFFCFB750B3F9520479C6CDB
+// LINT_TAG 7F14C2B2AA34D13D9CCB6A6B4A9E6B6D0FDC1196768660AFD1942408F309DBA3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -175,10 +175,10 @@ public class RskTypeService {
                 }
             }
         } else if (!isNull(existingRecord)) {
-            BeanUtils.copyProperties(existingRecord, rskType);
             BeanUtils.copyProperties(request.getRskType(), rskType);
         } else {
             request.setIsNew(true);
+            BeanUtils.copyProperties(request.getRskType(), rskType);
         }
         Date now = dateUtils.getCurrentUTCDate();
         rskType.setDateModified(now);
