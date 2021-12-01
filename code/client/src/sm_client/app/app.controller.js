@@ -5448,7 +5448,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmBinLocation953 ? this.userData.menuAccessMap.MDfrmBinLocation953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  true,
+                                        "isVisible":  this.userCanViewPage('MDfrmGCategoryCode953'),
                                         "name":       lang.CATEGORY_CODE,
                                         "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
                                         "parentName": "app.codemaintenance.mdcategorycode",
@@ -5980,7 +5980,7 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isVisible":  true,
+                                        "isVisible":  this.userCanViewPage('MDfrmGCategoryCode953'),
                                         "name":       lang.CATEGORY_CODE,
                                         "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
                                         "parentName": "app.codemaintenance.mdcategorycode",
@@ -6120,7 +6120,7 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isVisible":  true,
+                                        "isVisible":  this.userCanViewPage('MDfrmGCategoryCode953'),
                                         "name":       lang.CATEGORY_CODE,
                                         "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
                                         "parentName": "app.codemaintenance.mdcategorycode",

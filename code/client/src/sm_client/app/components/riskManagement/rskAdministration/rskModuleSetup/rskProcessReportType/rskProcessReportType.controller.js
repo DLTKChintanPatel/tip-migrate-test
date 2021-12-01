@@ -1,4 +1,4 @@
-// LINT_TAG 3B1E6B43FD1B2EA291F0364777583E4D66B837414CEA3B7ED53F8739A4A0E292
+// LINT_TAG 194056BC2403E07393708B50715FF6CB53E3CA029433E6A9DF4C9EBE5B063BBC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -44,10 +44,15 @@ class RskProcessReportTypeController extends ComponentController {
         this.setIsReadOnlyValue();
     }
 
+    allowEditField() {
+        return ((this.domain.currentSelectedRecord
+                && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit)
+                && !this.domain.isScreenReadOnly);
+    }
+
     setIsReadOnlyValue() {
         //TODO: add menu access parameters
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit
-                && this.userData.menuAccessMap.RSKfrmRskProcessReportType1124 && this.userData.menuAccessMap.RSKfrmRskProcessReportType1124.accessType == 'E') {
+        if ( this.userData.menuAccessMap.RSKfrmRskProcessReportType1124 && this.userData.menuAccessMap.RSKfrmRskProcessReportType1124.accessType == 'E') {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;

@@ -1938,6 +1938,7 @@ class ChangeManagementController extends ComponentController {
                         tempCmProcessTypeList = data.cmProcessReportList.sort((a, b) => a.cmRptTypeOrder - b.cmRptTypeOrder);
                     }
                     this.cmProcessReportTypeList = tempCmProcessTypeList;
+                    this.cmProcessReportTypeList.sort((a, b) => (a.cmRptType > b.cmRptType) ? 1 : -1);
                     deferred.resolve();
                 }
             });

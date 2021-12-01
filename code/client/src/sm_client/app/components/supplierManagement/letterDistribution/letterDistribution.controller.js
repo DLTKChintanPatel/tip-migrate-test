@@ -1,4 +1,4 @@
-// LINT_TAG 69EA23D62D231BE11B9FD69C92AB86F1D5BF4076BD82EDED75D4BE1040F992C4
+// LINT_TAG 97A2A13616244A960994D4527AFDFF6B10C6842FF0F5D44325B62FC2777DE7FB
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -197,9 +197,15 @@ class LetterDistributionController extends SupplierManagementController {
     }
 
     deleteSelectedRecord() {
+        const deletedRecord = this.domain.currentSelectedRecord;
+
+        deletedRecord.srCategory = typeof (deletedRecord.srCategory) === "object"  ? deletedRecord.srCategory.srCategory : deletedRecord.srCategory;
+        deletedRecord.setupType = typeof (deletedRecord.setupType) === "object" ? deletedRecord.setupType.configName : deletedRecord.setupType;
+        deletedRecord.supplierType = typeof (deletedRecord.supplierType) === "object" ? deletedRecord.supplierType.vendorType : deletedRecord.supplierType;
+
         let params = {
             "srLetterDistributionRecord": {
-                ...this.domain.currentSelectedRecord,
+                ...deletedRecord,
                 "rStatus": "I"
             },
             "isNew": false

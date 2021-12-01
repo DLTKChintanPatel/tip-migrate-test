@@ -9,7 +9,7 @@
                     <div style="clear: both;"></div>
                 </div>
                 <button class="btn btn-sm btn-primary pull-right" type="button" name="button"
-                ng-disabled="vm.domain.readOnly || !vm.domain.currentVoidRecord || !vm.domain.currentVoidRecord.cmnumber"
+                ng-disabled="vm.domain.readOnly || !vm.domain.currentVoidRecord || !vm.domain.currentVoidRecord.cmnumber || vm.domain.currentVoidRecord.cmvoidRecordViewOnly"
                 ng-click="vm.confirmVoid()">
                  {{vm.vari[0].VOID_CM}}</button>
             </div>
