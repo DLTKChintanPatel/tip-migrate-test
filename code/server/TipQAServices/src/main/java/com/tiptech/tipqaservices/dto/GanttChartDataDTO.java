@@ -1,4 +1,4 @@
-// LINT_TAG 755575BB2734A038A90A42AFCECAFA218FB09D340B4B8A62C1324C7D2F5231F2
+// LINT_TAG 55B4CC7AE4DDC69E76DDD63BD73C0F2FDFB0E63B051E136246B336FDFA1A8777
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -100,11 +100,7 @@ public class GanttChartDataDTO {
     public void handleNullValeusInTaskData() {
         Date minDate = null;
         if(this.getStart() != null) {
-            if(minDate == null ) {
-                minDate = this.getStart();
-            } else if(minDate.compareTo(this.getStart()) > 0) {
-                minDate = this.getStart();
-            }
+            minDate = this.getStart();
         }
         if(minDate == null) {
             minDate = new Date();
@@ -112,6 +108,7 @@ public class GanttChartDataDTO {
         if(this.getStart() == null || this.getEnd() == null) {
             this.setStart(minDate);
             this.setEnd(minDate);
+            this.setColor("#ffffff");
         }
         if(this.getPercentage() == null) {
             this.setPercentage(BigDecimal.ZERO);

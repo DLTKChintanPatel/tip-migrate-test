@@ -421,6 +421,27 @@
 
     <database-object>
         <create>
+            CREATE INDEX FME_RECORD002 ON FME_RECORD (FME_STATUS, BUSINESS_UNIT)
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX FME_RECORD003 ON FME_RECORD (FME_TYPE, BUSINESS_UNIT)
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX FME_RECORD004 ON FME_RECORD (FMENUMBER, BUSINESS_UNIT)
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
             CREATE SEQUENCE "FME_RECORD_SEQ" MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH
             1 CACHE 20 NOORDER NOCYCLE NOPARTITION
         </create>

@@ -1,5 +1,10 @@
-// LINT_TAG EEB1CE51BC94804286BC44347933DD52E5A86858C4DF73DE91A2C878BEDDFCB6
+// LINT_TAG E370461EA720BC58840E281BDA72698ECD025C0D1C323C796135A6C14468006F
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -8,7 +13,11 @@ public class GLoggedInUsers extends DomainBase {
     private String loginid;
     private String businessUnit;
     private String machine;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date connectTime;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date lastActive;
     private String sessionId;
 

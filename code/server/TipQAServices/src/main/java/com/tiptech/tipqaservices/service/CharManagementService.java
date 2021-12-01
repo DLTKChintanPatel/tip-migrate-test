@@ -1,4 +1,4 @@
-// LINT_TAG E0999BEC2EA37365535B373D66E036180439CFC3FA291AEEA8108ED05EBDACDB
+// LINT_TAG B8E3BF34B34E6F16A1AC3DEAFE08617647EBC6E3424C2D61719A544DBD7577D4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -246,7 +246,7 @@ public class CharManagementService {
                     }
                     riCriteria = riCriteriaDAO.getRiSpecificCrit(critCode.asText(),record.getPartNumber(), record.getSupplier(),
                             partRevision, record.getCustomerNumber(), record.getSiteCode(), record.getManufacturer(),
-                            record.getPoNumber(), record.getPoLine(), record.getBusinessUnit());
+                            record.getPoNumber(), record.getPoLine(), record.getBusinessUnit(), null);
                     if(!isNull(riCriteria)){
                         response.setMessage("CRITERIA_RECROD_ALREADY_EXIST_FOR_BUBBLE");
                         response.setFailedBubbleNo(bubble.getBubbleNo());
@@ -298,7 +298,7 @@ public class CharManagementService {
                     }
                     JsonNode property = propertiesRows.get(i);
                     JsonNode critCode = critRow.get("critCode");
-                    String partRevision = "T".equals(ipSetup.getIgnorePartRev()) ? "N/A" : record.getPartRevision();
+                    String partRevision = "T".equals(ipSetup.getIgnorePartRev()) ? ipSetup.getDfltKeyValue() : record.getPartRevision();
                     if(!checkDuplicateIpCriteria(record, critCode.asText(), ipSetup, partRevision)){
                         response.setMessage("CRITERIA_RECROD_ALREADY_EXIST_FOR_BUBBLE");
                         response.setFailedBubbleNo(bubble.getBubbleNo());
@@ -442,7 +442,7 @@ public class CharManagementService {
         if(isNullorEmpty(critRequest.getCustomer())){
             critRequest.setCustomer(dfltKeyValue);
         }
-        GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCrit(critRequest, true);
+        GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCrit(critRequest, true, null);
         if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
             return false;
         }

@@ -18,9 +18,11 @@
 	<columnHeader>
 		<band height="19">
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="296" y="3" width="160" height="16" backcolor="#A1A1A1" uuid="e3b48ffc-6a4d-4fc1-8843-9808fb79f0e5"/>
+				<reportElement positionType="Float" mode="Opaque" x="296" y="3" width="160" height="17" backcolor="#A1A1A1" uuid="e3b48ffc-6a4d-4fc1-8843-9808fb79f0e5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" markup="none">
-					<font size="12" isBold="true"/>
+					<font size="13" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Routing List]]></text>
 			</staticText>

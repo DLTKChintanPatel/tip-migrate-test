@@ -92,6 +92,13 @@
 
     <database-object>
         <create>
+            CREATE INDEX "G_SEC_TO_RSK_TYPE002" ON "G_SEC_TO_RSK_TYPE" ("SECURITY_GROUP", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
             CREATE SEQUENCE  "G_SEC_TO_RSK_TYPE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
         </create>
         <drop></drop>

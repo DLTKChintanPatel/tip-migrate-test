@@ -1,4 +1,4 @@
-// LINT_TAG 3E95686CA79946082C7A965F46EA51B97389C570A7B4EB4059C4B3914CCD0BB5
+// LINT_TAG 6A61968E67D232E9160BBD836C80CE3572ECF6F874EF40FE67423F674315E70C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -11,19 +11,20 @@ import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryStatusDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.TCMAllocationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMAllocationStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryStatusResponseDTO;
-import java.util.ArrayList;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
 import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 @Service(value = "TCMCodeMaintenanceService")
 @Scope("singleton")
@@ -51,7 +52,7 @@ public class TCMCodeMaintenanceService {
    
     public TCMInventoryStatusListResponseDTO getInventoryStatusList(TCMInventoryStatusListRequestDTO request) {
         TCMInventoryStatusListResponseDTO response = new TCMInventoryStatusListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<TCMInventoryStatus> tcmInventoryStatusList = TCMInventoryStatusDAO.getInventoryRecords(businessUnitList, request.getrStatus());
         response.setTcmInventoryStatusList(tcmInventoryStatusList);
         return response;
@@ -61,14 +62,14 @@ public class TCMCodeMaintenanceService {
         TCMInventoryStatusResponseDTO response =  new TCMInventoryStatusResponseDTO();
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        TCMInventoryStatus existingRecord = TCMInventoryStatusDAO.getInventoryStatusByStatus(request.getTitle(), businessUnitList);
-        if (existingRecord != null) {
+        List<TCMInventoryStatus> existingRecords = TCMInventoryStatusDAO.getInventoryStatusByStatusList(request.getTitle(), businessUnitList);
+        if (!existingRecords.isEmpty()) {
             if ("T".equals(request.getReactiveWhenDuplicate())) {
-                request.setTcmInvStatPk(existingRecord.getTcmInvStatPk());
+                request.setTcmInvStatPk(existingRecords.get(0).getTcmInvStatPk());
                 return activateOrDeactivateInventoryStatus(request);
             }
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            if ("A".equals(existingRecord.getActive())) {
+            if ("A".equals(existingRecords.get(0).getActive())) {
                 response.setMessage("DUPLICATE_RECORD");
             } else {
                 response.setMessage("REACTIVATE_CONFIRMATION_MESSAGE");
@@ -241,7 +242,7 @@ public class TCMCodeMaintenanceService {
     
     public TCMAllocationStatusListResponseDTO getAllocationStatusList(TCMAllocationStatusListRequestDTO request) {
         TCMAllocationStatusListResponseDTO response = new TCMAllocationStatusListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<TCMAllocationStatus> tcmAllocationStatusList = TCMAllocationStatusDAO.getAllocRecords(businessUnitList, request.getrStatus());
         response.setAllocationStatusList(tcmAllocationStatusList);
         response.setIsDefaultNewAllocInParent("F");
@@ -261,15 +262,23 @@ public class TCMCodeMaintenanceService {
         TCMAllocationStatusResponseDTO response =  new TCMAllocationStatusResponseDTO();
         List<TCMAllocationStatus> changedRecords = new ArrayList<TCMAllocationStatus>();
 
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        TCMAllocationStatus existingAllocationStatus = TCMAllocationStatusDAO.findTCMAllocationStatus(request.getTitle(), businessUnitList);
-        if (existingAllocationStatus != null) {
-            if ("A".equals(existingAllocationStatus.getActive())) {
-                throw new Exception("A_DUPLICATE_RECORD_EXISTS_IN_DATABASE");
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<TCMAllocationStatus> existingAllocationStatusList = TCMAllocationStatusDAO.getTCMAllocationStatusList(request.getTitle(), businessUnitList);
+        if (!existingAllocationStatusList.isEmpty()) {
+            if ("T".equals(request.getReactiveWhenDuplicate())) { 
+                request.setTcmAllocStatPk(existingAllocationStatusList.get(0).getTcmAllocStatPk());
+                request.setDefaultForNewAlloc(existingAllocationStatusList.get(0).getDefaultForNewAllocation());
+                request.setPreventMaterialUsage(existingAllocationStatusList.get(0).getPreventMaterialUsage());
+                return activateOrDeactivateAllocationStatus(request);
             }
-            else {
-                throw new Exception("DUPLICATE_INACTIVE_RECORD_EXIST");
+            
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            if ("A".equals(existingAllocationStatusList.get(0).getActive())) {
+                response.setMessage("DUPLICATE_RECORD"); 
+            } else { 
+                response.setMessage("REACTIVATE_CONFIRMATION_MESSAGE"); 
             }
+            return response;
         }
 
         TCMAllocationStatus tcmAllocationStatus = new TCMAllocationStatus();

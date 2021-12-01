@@ -56,7 +56,12 @@
     <drop></drop>
   </database-object>
 
-
+    <database-object>
+        <create>
+            CREATE INDEX "NC_PRO_LOG002" ON "NC_PRO_LOG" ("NC_PROJECT", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
 
   <database-object>
     <create>

@@ -46,4 +46,11 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "SN_SPEC_INSTRUCTIONS_EXT002" ON "SN_SPEC_INSTRUCTIONS_EXT" ("PLAN_NUMBER", "PLAN_REVISION")
+        </create>
+        <drop></drop>
+    </database-object>
+
 </hibernate-mapping>

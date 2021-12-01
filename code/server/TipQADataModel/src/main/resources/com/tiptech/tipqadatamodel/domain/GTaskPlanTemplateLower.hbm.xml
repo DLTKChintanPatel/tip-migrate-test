@@ -62,5 +62,12 @@ and open the template in the editor.
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_TASK_PLAN_TEMPLATE_LOWER001" ON "G_TASK_PLAN_TEMPLATE_LOWER" ("TEMPLATE_ULSN", "BUSINESS_UNIT", "TASK_CODE", "TASK_SEQUENCE")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 </hibernate-mapping>

@@ -1,4 +1,4 @@
-// LINT_TAG 8A50A6BBF9D9CBD38443BD91EF6DD5FC42175CDAFFD21CF546261BD246431B5B
+// LINT_TAG 675C0BCC8E89F2AC6029EE21D5390DBE16D785CBE160B5249AC05232E1EBBE8B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -441,7 +441,7 @@ public class ChangeManagementDAO extends BaseDAO{
         return cmEngChngReqRelList;
     }
 
-    public List<CmVoidDTO> getCmVoidList(CmVoidListRequestDTO req) {
+    public List<CmVoidDTO> getCmVoidList(CmVoidListRequestDTO req,List<String> cmTypes) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT \n");
         sql.append(" 	cmr.CMSN, \n");
@@ -483,6 +483,10 @@ public class ChangeManagementDAO extends BaseDAO{
             }
         }
 
+        if (!isNull(cmTypes) && !cmTypes.isEmpty()) {
+            sql.append("AND cmr.CM_TYPE IN (:cmTypes) \n");
+        }
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
@@ -497,6 +501,9 @@ public class ChangeManagementDAO extends BaseDAO{
         }
         if (!StringHelper.isNullorEmpty(req.getCmPn())) {
             query.setParameter("cmPn", req.getCmPn());
+        }
+        if (!isNull(cmTypes) && !cmTypes.isEmpty()) {
+            query.setParameter("cmTypes", cmTypes);
         }
 
         List<Object[]> cmDataList = query.list();

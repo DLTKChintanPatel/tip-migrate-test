@@ -17,13 +17,17 @@ set clientHash=%~2
 set teamcityBuildNum=%~3
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DteamcityBuildNum=%teamcityBuildNum% -DexcludedFolders="asset/**, handheldasset/**"
 
-cd TipQAWeb
+Rem cd TipQAWeb
 
-call mvn antrun:run
-cd ..
+Rem call mvn antrun:run
+Rem cd ..
 
 copy /B TipQAWeb\target\TipQAWeb.war ..\product\TipQAWeb.war
-copy /B TipQAWeb\target\TipQAWeb_obf.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
+Rem copy /B TipQAWeb\target\TipQAWeb_obf.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
+
+Rem this is necessary because ant is not invoked.
+copy /B TipQAWeb\target\TipQAWeb.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
+
 MKDIR ..\product\TipQAWeb\WEB-INF\database_scripts
 xcopy /s TipQAWeb\target\TipQAWeb\WEB-INF\database_scripts ..\product\TipQAWeb\WEB-INF\database_scripts
 MKDIR ..\product\TipQAWeb\WEB-INF\lib
@@ -63,14 +67,20 @@ REM xcopy /s .\database_scripts\Done .\product\DBscripts
 REM cd .\product\DBscripts
 REM for /d %%a in (*) do (zip -r -p "%%~na.zip" ".\%%a\*")
 REM RMDIR /S /Q .\oracle .\sqlserver
+zip -r -p tipqa-help.zip tipqa-help
+copy /B tipqa-help.zip .\sqm_installer\sm_installation_root\tipqa-help.zip
+copy /B tipqa-help.zip .\product\tipqa-help.zip
+del .\tipqa-help.zip
+
 cd product
 mkdir domainXmlFiles
 mkdir dbupdater
 icacls domainXmlFiles /grant Everyone:F
 icacls dbupdater /grant Everyone:F 
 icacls TipQAWeb /grant Everyone:F 
-zip -r -p TipQAApplication.zip  TipQAWeb domainXmlFiles dbupdater DB-Updater.jar TipQAWeb.war
+zip -r -p TipQAApplication.zip  TipQAWeb domainXmlFiles dbupdater DB-Updater.jar TipQAWeb.war tipqa-help.zip
 RMDIR /S /Q  .\dbupdater .\domainXmlFiles .\TipQAWeb
+del .\tipqa-help.zip
 cd ..
 cd ..
 goto :EOF

@@ -1,4 +1,4 @@
-// LINT_TAG 65BDF16E85620CF2EE3204CEDBA06E34CC92CAB24ED6EA419EF7F096779FC68
+// LINT_TAG 1865F760C894C03EE6360F6812246386B6E8B9893C21DA0B6417099BCEB378BF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -2543,6 +2543,14 @@ public class WorkOrderDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
         return (GWorkOrderType) cr.uniqueResult();
+    }
+
+    public List<GWorkOrderType> getWorkOrderTypeList(String workOrderType,  List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrderType", workOrderType));
+        List<GWorkOrderType> response =  queryList(GWorkOrderType.class, conditions);
+        return response;
     }
         
     public void updateSaveWorkOrderType(GWorkOrderType workOrderType, Boolean isNewRecord) throws Exception{

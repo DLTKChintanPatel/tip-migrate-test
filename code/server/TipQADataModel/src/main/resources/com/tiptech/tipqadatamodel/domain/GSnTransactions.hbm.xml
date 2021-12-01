@@ -94,7 +94,19 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "G_SN_TRANSACTIONS001" ON "G_SN_TRANSACTIONS" ("BUSINESS_UNIT", "WAREHOUSE", "PART_NUMBER", "PLANNING_GROUP", "PROJECT_ID", "TASK_ID")
+        </create>
+        <drop></drop>
+    </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "G_SN_TRANSACTIONS002" ON "G_SN_TRANSACTIONS" ("BUSINESS_UNIT", "PLANNING_GROUP", "TASK_ID", "PROJECT_ID", "WAREHOUSE")
+        </create>
+        <drop></drop>
+    </database-object>
 
 
   <database-object>

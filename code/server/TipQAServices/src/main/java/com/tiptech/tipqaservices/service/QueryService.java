@@ -1,4 +1,4 @@
-// LINT_TAG 909651ED47259F74AB6ADD4B2A9AFA289C41D96E5A586034167521565445F0A5
+// LINT_TAG 8052E694F23FE9B2C93A7FC842526D3B0D9D93FC8A7A0F39AC398CB88CB745B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -210,6 +210,7 @@ public class QueryService {
         List<QSavedQueryDTO> queries = response.getQueries();
         for (QSavedQueryDTO q : queries) {
             q.setSecurityGroups(queryDAO.getActiveQSavedQuerySecGrpRelList(q.getId()));
+            q.setLoginIds(queryDAO.getActiveQSavedQueryAcIdRelList(q.getId()));
         }
         response.setQueries(queries);
        
@@ -300,6 +301,7 @@ public class QueryService {
         if(userQuery.getOwnerId().equals(userInfo.getLoginId()) && userQuery.getqType().equals(req.getQueryType())) {
             result = queryDAO.deleteUserQuery(userQuery);
             queryDAO.deavtivateAllSecGrp(req.getId());
+            queryDAO.deactivateAllAcIdRel(req.getId());
         }
         response.setSuccess(result);
         return response;
@@ -717,6 +719,8 @@ public class QueryService {
                         String selectQuery = getSelectQueryForCustomData(parts, tName, tName2);
                         jtext = jtext.replaceAll("%4%", selectQuery);
                     }
+                    jtext = jtext.replace(" GER", " GER" + varCnt);
+
                     join.setJoinText(jtext);
                     if(jtext.contains(tName)) {
                         newSelect.setDbField(tName + "." + parts[1]);
@@ -1489,7 +1493,7 @@ public class QueryService {
                 " AND %1%.BUSINESS_UNIT = %5%.BUSINESS_UNIT" +
                 " AND %5%.ELEMENT_ID = %2% ";
         if(!tablesWithoutScreenName.contains(tableName)) {
-            selectQuery += " AND %5%.SCREEN_NAME = '%3%' )";
+            selectQuery += " AND (%5%.SCREEN_NAME = '%3%' or %5%.SCREEN_NAME = 'popup') )";
         } else {
             selectQuery += " )";
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 91F57CBACBBA2FA3F9D101F7563A36D58DF8A5D7C21188CC8C2C0902E529C9CB
+// LINT_TAG 91E83FA25C1FA6643C465AC9CA83F9175DDC379CA738C1C61EFD949247B26A8B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -26,6 +26,8 @@ public class GCommCode  extends DomainBase {
      private String RStatus;
      private String businessUnit;
      private long opportunityCount;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date hostLastImportDate;
      private String hostMrpType;
      private String hostOrganization;

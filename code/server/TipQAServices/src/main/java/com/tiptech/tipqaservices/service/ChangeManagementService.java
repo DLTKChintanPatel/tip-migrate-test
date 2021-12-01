@@ -1,15 +1,15 @@
-// LINT_TAG 82F5453A1189DD417A31652AE0B6EC434DFD9753BD3FFA1AB07E85158DEFB60D
+// LINT_TAG 3FCFEBF5F1C76F12DEC42EDEBEC25A533A8521E10833496DF076995DB5CD2278
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mchange.v1.util.ArrayUtils;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
+import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeClassificationDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeDispositionDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
 import com.tiptech.tipqadatamodel.dao.CmEscalationDAO;
-import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CmTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
@@ -23,7 +23,6 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.domain.CmType;
 import com.tiptech.tipqadatamodel.domain.CmAging;
 import com.tiptech.tipqadatamodel.domain.CmAppr;
 import com.tiptech.tipqadatamodel.domain.CmChangeClassification;
@@ -45,18 +44,17 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
-import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ApqTrackingReportResultDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListForEscResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CmTrackingReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CmTrackingReportResultDTO;
-import com.tiptech.tipqadatamodel.dto.CmTypeListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmTaskPlanDTO;
+import com.tiptech.tipqadatamodel.dto.CmTrackingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmTrackingReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeToRptTypeRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CmVoidDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidRequestDTO;
@@ -517,7 +515,7 @@ public class ChangeManagementService {
         final EnumTypes.CM_RECORD_STATUS status = EnumTypes.CM_RECORD_STATUS.from(cmRecord.getCmStatus());
         return switch (status) {
             case WP -> cmRecord.getDueDate();
-            default -> dateUtils.getCurrentUTCDate();
+            default -> dateUtils.getCurrentBuTimeZoneDate(cmRecord.getBusinessUnit());
         };
     }
 
@@ -1327,11 +1325,13 @@ public class ChangeManagementService {
             existingApprovalsRows.add(cmAppr);
             changeManagementDAO.saveOrUpdateObjects(existingApprovalsRows);
         } else {
+            boolean updateCmRecord = false;
             if ("REJ".equals(cmAppr.getApprovalStatus())) {
                 String[] exclude = {"approvedby", "approvalStatus", "datetimeAppr", "revision", "cmApprPk"};
                 CmAppr cmApprNew = new CmAppr();
                 BeanUtils.copyProperties(cmAppr, cmApprNew, exclude);
                 cmApprNew.setRevision(cmRecord.getCmRev());
+                updateCmRecord = true;
                 changeManagementDAO.saveOrUpdate(cmApprNew);
             }
             Date now = dateUtils.getCurrentUTCDate();
@@ -1343,8 +1343,11 @@ public class ChangeManagementService {
                 if (!isNullorEmpty(request.getReassignTo())) {
                     List<CmAppr> cmApprList = changeManagementDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
                     populateReassignFieldsAndSendEmail(cmRecord, typeHist, request.getReassignTo(), null, null, true, false, cmApprList);
-                    changeManagementDAO.saveOrUpdate(prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), now));
+                    updateCmRecord = true;
                 }
+            }
+            if(updateCmRecord) {
+                changeManagementDAO.saveOrUpdateCmRecord(prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), now));
                 response.setCmRecord(cmRecord);
             }
         }
@@ -1559,7 +1562,22 @@ public class ChangeManagementService {
 
     public CmVoidListResponseDTO getCmVoidList(CmVoidListRequestDTO request) {
         CmVoidListResponseDTO response = new CmVoidListResponseDTO();
-        response.setCmList(changeManagementDAO.getCmVoidList(request));
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> cmTypesToView = allowDenyMap.get("CMTypesView");
+        List<String> cmTypesToEdit = allowDenyMap.get("CMTypesEdit");
+        List<CmVoidDTO> cmVoidRecords = changeManagementDAO.getCmVoidList(request,cmTypesToView);
+        HashSet<String> cmTypesAvailableToViewOnly = new HashSet<>();
+        cmTypesAvailableToViewOnly.addAll(cmTypesToView);
+        cmTypesAvailableToViewOnly.removeAll(cmTypesToEdit);
+
+        for (CmVoidDTO cmRecord : cmVoidRecords) {
+            if (cmTypesAvailableToViewOnly.contains(cmRecord.getCmType())) {
+                cmRecord.setCMVoidRecordViewOnly(Boolean.TRUE);
+            } else {
+                cmRecord.setCMVoidRecordViewOnly(Boolean.FALSE);
+            }
+        }
+        response.setCmList(cmVoidRecords);
         return response;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG ABB16329E2E20AC537611CAA9F1075EB41BC25D5CF20678DA170EB7627784ED0
+// LINT_TAG 64305F52549F4A43D46702E3D78A15FB2097C83E5657D5567B2AF981487AC49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,6 +76,8 @@ public class SFETraceableItemDTO {
     private String moistureSensitivityLevel;
     private String commodityCode;
     private String partFamily;
+    private long planNumber;
+    private long planRevision;
 
     public SFETraceableItemDTO () {
     }
@@ -486,5 +488,21 @@ public class SFETraceableItemDTO {
 
     public void setPartFamily(String partFamily) {
         this.partFamily = partFamily;
+    }
+
+    public long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(long planRevision) {
+        this.planRevision = planRevision;
     }
 }

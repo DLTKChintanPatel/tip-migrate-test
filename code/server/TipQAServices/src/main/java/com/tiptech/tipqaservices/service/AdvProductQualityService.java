@@ -1,4 +1,4 @@
-// LINT_TAG B997BFD3017F3E4EBB7A92225C538CD2AE82CFF9D637BE3014A77855E2F49326
+// LINT_TAG A19B1326878EBE801E14E921F6FC2BE3998E2992C50116ADE73E9097CEE411A2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -779,7 +779,8 @@ public class AdvProductQualityService extends BaseDAO {
 
     private ReportResponseDTO fillApqTrackingReport(String compiledReportFilePath, ApqTrackingReportRequestDTO req) throws Exception {
 
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        //List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList = Arrays.asList(req.getBusinessUnit());
 
         SimpleDateFormat sdfLong = new SimpleDateFormat("MMMM dd, yyyy hh:mm:ss a");
 
@@ -1458,7 +1459,9 @@ public class AdvProductQualityService extends BaseDAO {
             taskPlanFromReq.setTaskComplete("T");
             taskPlanFromReq.setPercentComplete(BigDecimal.valueOf(100));
             taskPlanFromReq.setDateCompleted(dateToday);
-            taskPlanFromReq.setCompletedBy(loginId);
+            if(isNullorEmpty(taskPlanFromReq.getCompletedBy())) {
+                taskPlanFromReq.setCompletedBy(loginId);
+            }
         }
 
         // Clear copleted date and completed by field on reopening
@@ -1537,7 +1540,9 @@ public class AdvProductQualityService extends BaseDAO {
             } else if (!isNull(taskPlanFromReq.getScheduledStartDate())) {
                 long timeRange = DateUtils.differenceInDays(taskPlanFromReq.getScheduledStartDate(), endDate);
                 long timeElapsed = DateUtils.differenceInDays(taskPlanFromReq.getScheduledStartDate(), currentDate);
-                if (timeElapsed > timeRange) {
+                if (timeRange == 0) {
+                    taskPlanFromReq.setScheduleStatus(timeElapsed > timeRange && "F".equals(taskPlanFromReq.getTaskComplete()) ? "Late" : "");
+                } else if (timeElapsed > timeRange) {
                     taskPlanFromReq.setScheduleStatus("Late");
                 } else {
                     long percentTimeRangeElapsed = (timeElapsed * 100) / timeRange;

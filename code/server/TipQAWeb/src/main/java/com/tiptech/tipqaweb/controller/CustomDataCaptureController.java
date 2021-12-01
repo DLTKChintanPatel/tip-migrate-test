@@ -1,4 +1,4 @@
-// LINT_TAG F5A9ADB5818466E1766052B3B30620D59276C3A25C2A0AA8E15C38D8CDDBF5E7
+// LINT_TAG F36803702A67008B7A2F70D9B5E8F660C60E9B61CBB338B47315F04DD2F53825
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.IpCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.AmCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ApplyCustomElementChangesToAllBatchInAGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataSaveRequestDTO;
@@ -953,6 +954,21 @@ public class CustomDataCaptureController {
             }
         } catch (Exception e) {
             response = new TraceableConfigCustomDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sn/dataCapture/applyCustomChangesToAllBatchInGroupFromShopData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO applyCustomDataChangesFromShopDataToAllBatchesInAGroup(@RequestBody ApplyCustomElementChangesToAllBatchInAGroupRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = customDataCaptureService.applyCustomDataChangesFromShopDataToAllBatchesInAGroup(request);
+            }
+        } catch(Exception e) {
+            response = new CustomElementSaveResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

@@ -1,11 +1,9 @@
-// LINT_TAG AEB792865CFF96D8F2CA72E060ADDB6B3753C516FF756CD6FC7546C280DFC104
+// LINT_TAG FCB62E17B51570409463DCC94ABF4D39A056A092E0C19BD9B2842D3F8B9FF04B
 
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -57,11 +55,11 @@ public class FmeRecord extends DomainBase {
     private String customerNumber;
     private String salesOrderNumber;
     private String salesOrderLineNumber;
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dueDate;
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date fmeExtension;
     private String scheduleStatus;
     private String category;

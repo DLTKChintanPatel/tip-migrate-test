@@ -35,7 +35,12 @@
     <drop></drop>
   </database-object>
 
-
+  <database-object>
+    <create>
+        CREATE INDEX "GT_CRIT_REQ_TOOLS001" ON "GT_CRIT_REQ_TOOLS" ("BUSINESS_UNIT", "CRIT_SN", "CRIT_CODE", "CRIT_REV")
+    </create>
+    <drop></drop>
+  </database-object>
 
   <database-object>
     <create>

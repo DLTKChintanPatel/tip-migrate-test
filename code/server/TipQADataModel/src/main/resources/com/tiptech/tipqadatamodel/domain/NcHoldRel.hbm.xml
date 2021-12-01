@@ -45,5 +45,11 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "NC_HOLD_REL001" ON "NC_HOLD_REL" ("NCSN", "BUSINESS_UNIT", "REVISION")
+    </create>
+    <drop></drop>
+  </database-object>
 
 </hibernate-mapping>

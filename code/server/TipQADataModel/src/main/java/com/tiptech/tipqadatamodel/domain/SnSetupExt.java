@@ -1,4 +1,4 @@
-// LINT_TAG 1520736C2F39E329D3CFF6A80D826CBC85FCB81E1F70BF0E6846BB8B24F14C50
+// LINT_TAG 7C566427EFFFB28CFA7245AB79937B2DE98627D130A0258DB8000045DF22C7AC
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -33,6 +33,7 @@ public class SnSetupExt {
     @Lob
     @Basic(fetch = FetchType.EAGER)
     private Clob traceReportConfig;
+    private String intervalWarningTemplate;
     // non db fields
     private String traceReportConfigString;
     // one-to-one
@@ -207,5 +208,13 @@ public class SnSetupExt {
             str = clobObject.getSubString(1, (int) clobObject.length());
         }
         return str;
+    }
+
+    public String getIntervalWarningTemplate() {
+        return intervalWarningTemplate;
+    }
+
+    public void setIntervalWarningTemplate(String intervalWarningTemplate) {
+        this.intervalWarningTemplate = intervalWarningTemplate;
     }
 }

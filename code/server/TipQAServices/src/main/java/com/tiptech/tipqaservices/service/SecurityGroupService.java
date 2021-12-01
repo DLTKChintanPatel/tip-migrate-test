@@ -1,4 +1,4 @@
-// LINT_TAG EA831AE700847CE0657497AE927EDD8397089224CCE82E1CFCFAE87B989B8372
+// LINT_TAG 6FE029AB5F80EA563D7EC0901EACD578D111EE612C99DA3D9A44064E4A5805B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,6 +138,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import static java.util.Objects.isNull;
@@ -204,6 +205,9 @@ public class SecurityGroupService {
     
     @Autowired
     private CmTypeDAO cmTypeDAO;
+
+    @Autowired
+    private UserService userService;
 
     @Transactional
     public GetItemMasterUiConfigResponseDTO getItemMasterUiConfig(GetItemMasterUiConfigRequestDTO req) {
@@ -303,7 +307,7 @@ public class SecurityGroupService {
         caPwadmin.update(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "F", "T", "T", "F", "F", "T", "F", "T", "T", "F", "F", "T", "T", "T", "T", "F", "F", "F", "T", "F", "F", "F", "T", "F", "T", "T", "T");
         //        tcmPwadmin.update(securityGroup, businessUnit, 3, 0, "F", "T", "T", "T");
         apqPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F");
-        fmePwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "T", "T");
+        fmePwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "T");
         rskPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T");
         cmPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T" );
 
@@ -350,6 +354,7 @@ public class SecurityGroupService {
         securityDao.saveOrUpdate(apqPwadmin);
         securityDao.saveOrUpdate(fmePwadmin);
         securityDao.saveOrUpdate(rskPwadmin);
+        securityDao.saveOrUpdate(cmPwadmin);
     }
     
     public ObjectListResponseDTO getAllActiveTypeList(GetActiveTypeListRequestDTO request) throws ClassNotFoundException {
@@ -464,6 +469,9 @@ public class SecurityGroupService {
                 listRequest.setSecurityGroup(request.getSecurityGroup());
                 listRequest.setBusinessUnit(request.getBusinessUnit());
                 response = this.getSecToNcTypeRelList(listRequest);
+                // Update allow/deny map so user does not have to logout for changes to be in effect
+                Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(request.getBusinessUnit(), businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit()), userInfo.getSecurityGroups());
+                userInfo.setAllowDenyMap(allowDenyMap);
             }
         }
         return response;

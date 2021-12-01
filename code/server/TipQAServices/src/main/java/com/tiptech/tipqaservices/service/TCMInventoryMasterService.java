@@ -1,4 +1,4 @@
-// LINT_TAG A327770E7DA6795B6EC97196F5FD26B91B2370B438E143C9B234742CC089368
+// LINT_TAG 318255EF0E1538C43D1BE715F4BA0BA292BC6148DE418041B2EAB528D0D3C399
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1340,8 +1340,7 @@ public class TCMInventoryMasterService {
     }
 
     public ImSetup getImSetup(BaseRequestDTO request) {
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        return temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(request.getBusinessUnit()), businessUnitList);
+        return temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(request.getBusinessUnit()), request.getBusinessUnit());
     }
     
     public boolean validateToolNum(ToolNumLookUpRequestDTO req) {
@@ -1606,7 +1605,7 @@ public class TCMInventoryMasterService {
             label.setManufacturer(request.getBusinessUnit());
         }
         else {
-            if(StringHelper.isNullorEmpty(request.getSiteCode()) || request.getSiteCode().equals("N/A")){
+            if(StringHelper.isNullorEmpty(request.getSiteCode()) || request.getSiteCode().equals(userInfo.getDefaultSiteCode())){
                 label.setManufacturer(request.getSupplier());
             }
             else {
@@ -1840,7 +1839,7 @@ public class TCMInventoryMasterService {
             label.setManufacturer(request.getBusinessUnit());
         }
         else {
-            if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals("N/A")){
+            if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals(userInfo.getDefaultSiteCode())){
                 label.setManufacturer(materialLabelInfo.getSupplier());
             }
             else {
@@ -1944,7 +1943,7 @@ public class TCMInventoryMasterService {
                 label.setManufacturer(request.getBusinessUnit());
             }
             else {
-                if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals("N/A")){
+                if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals(userInfo.getDefaultSiteCode())){
                     label.setManufacturer(materialLabelInfo.getSupplier());
                 }
                 else {
@@ -2015,7 +2014,7 @@ public class TCMInventoryMasterService {
     public TCMInventoryListDTO getTcmInventoryList(TCMInventoryFindFormQueryRequestDTO req) {
         TCMInventoryListDTO tcmInventoryListDTO = new TCMInventoryListDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(buList, req.getInventoryItemNumber(), null);
+        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(buList, req.getInventoryItemNumber(), "A");
 
         if(!isNull(inventory)){
             List<TcmInventory> inventoryList = new ArrayList<>();

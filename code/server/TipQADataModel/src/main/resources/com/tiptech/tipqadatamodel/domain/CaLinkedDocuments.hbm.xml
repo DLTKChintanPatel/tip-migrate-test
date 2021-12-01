@@ -27,7 +27,7 @@
       </column>
     </property>
     <property name="modLinkNum" type="string">
-      <column length="10" name="MOD_LINK_NUM"/>
+      <column length="12" name="MOD_LINK_NUM"/>
     </property>
     <property name="ismaster" type="string">
       <column length="1" name="ISMASTER" not-null="true"/>

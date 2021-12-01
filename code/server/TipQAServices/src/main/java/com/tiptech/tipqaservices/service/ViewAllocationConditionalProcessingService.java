@@ -1,4 +1,4 @@
-// LINT_TAG DF3E48C4DD8214D8E0153E640A5DD34C6D1289C0D523DB3419F85FE2C94FD0FD
+// LINT_TAG A78067BBA853CB9F47D7A25DBD7975160178342CBD53403AC092D9AF18A523B5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -8,7 +8,9 @@ import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailHistory;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
+import com.tiptech.tipqadatamodel.util.Counter;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,28 +42,40 @@ public class ViewAllocationConditionalProcessingService extends ConditionalForma
     private DateUtils dateUtils;
 
     @Override
-    public String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode) {
+    public String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode, QueryOptionsDTO qOptions, Counter counter) throws Exception  {
         String columnValueString = columnValueNode.asText();
         String operationValueString = operationValueNode.asText();
         JsonNode criteriaValueString = criteriaValueNode.get(0);
+        JsonNode criteriaValueString2 = criteriaValueNode.get(1);
 
         String result = "";
         switch (columnValueString) {
             case "partNumber":
-                result = processMatchText("TCM_INVENTORY.PART_NUMBER", operationValueString, criteriaValueString.asText());
+                result = processMatchText("TCM_INVENTORY.PART_NUMBER", operationValueString, criteriaValueNode, qOptions, counter);
                 break;
             case "shelfLifeExpirationDate":
-                result = processMatchTcmDate("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE", operationValueString, criteriaValueString.asInt());
+                result = processMatchTcmDate("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE", operationValueString, criteriaValueString.asInt(), qOptions, counter);
                 break;
             case "roomTemperatureExpirationDate":
-                result = processMatchTcmDate("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION", operationValueString, criteriaValueString.asInt());
+                result = processMatchTcmDate("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION", operationValueString, criteriaValueString.asInt(), qOptions, counter);
                 break;
             case "coolerExpirationDate":
-                result = processMatchTcmDate("IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE", operationValueString, criteriaValueString.asInt());
+                result = processMatchTcmDate("IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE", operationValueString, criteriaValueString.asInt(), qOptions, counter);
                 break;
             case "remainingCoolerMinutes":
-                result = processMatchNumeric("IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES", operationValueString, criteriaValueString.asInt());
+                result = processMatchNumeric("IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES", operationValueString, criteriaValueString.asInt(), qOptions, counter);
                 break;    
+            case "matHandlingExpLifeDate":
+                result = processMatchTcmDate("IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE", operationValueString, criteriaValueString.asInt(), qOptions, counter);
+                break;
+            case "shelfLifeWipExpirationDate":
+                result = processMatchTcmDate("TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE", operationValueString, criteriaValueString.asInt(), qOptions, counter);
+                break;
+            case "dateCured":
+                Date firstDateToCompare = criteriaValueString != null ? dateUtils.convertObjectToDate(criteriaValueString, "yyyy-MM-dd HH:mm:ss.SSS") : null;
+                Date secondDateToCompare = criteriaValueString2 != null ? dateUtils.convertObjectToDate(criteriaValueString2, "yyyy-MM-dd HH:mm:ss.SSS") : null;
+                result = processMatchDate("IM_MATERIAL_ALLOCATION.DATE_CURED", operationValueString, firstDateToCompare, secondDateToCompare, qOptions, counter);
+                break;
             default:
                 break;
         }
@@ -75,11 +89,13 @@ public class ViewAllocationConditionalProcessingService extends ConditionalForma
 
         for (ConditionalFormat conditionalFormat : conditionalFormatList) {
             List<String> businessUnitList = getBusinessUnitList(conditionalFormat.getOwnerId());
-            String sqlCondition = processQuery(conditionalFormat.getConditions());
+            
+            QueryOptionsDTO qOptions = new QueryOptionsDTO();
+            String sqlCondition = processQuery(conditionalFormat.getConditions(), qOptions);
             if (sqlCondition != null && !sqlCondition.trim().isEmpty()) {
                 List<Long> historyList = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), null)
                         .stream().map(ConditionalFormatEmailHistory::getRefTableNamePk).distinct().collect(Collectors.toList());
-                allocationList = tcmInventoryDAO.getAllActiveViewAllocation(sqlCondition, businessUnitList, historyList);
+                allocationList = tcmInventoryDAO.getAllActiveViewAllocation(sqlCondition, businessUnitList, historyList, qOptions);
                 processEmailNotification(allocationList, conditionalFormat);
             }
         }

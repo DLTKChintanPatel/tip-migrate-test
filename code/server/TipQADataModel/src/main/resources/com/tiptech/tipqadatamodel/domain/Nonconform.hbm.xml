@@ -653,6 +653,40 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "NONCONFORM012" ON "NONCONFORM" ("WORK_ORDER", "BUSINESS_UNIT", "OPERATION_CODE", "STEP_ORDER", "STEP_ORDER_SUB", "NC_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "NONCONFORM013" ON "NONCONFORM" ("NC_SUPPLIER", "BUSINESS_UNIT", )
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "NONCONFORM014" ON "NONCONFORM" ("NC_TYPE", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "NONCONFORM015" ON "NONCONFORM" ("NCNUMBER", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "NONCONFORM016" ON "NONCONFORM" ("WORK_ORDER", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
 
 
   <database-object>

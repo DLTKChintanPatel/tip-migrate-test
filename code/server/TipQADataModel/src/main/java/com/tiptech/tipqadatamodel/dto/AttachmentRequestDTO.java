@@ -1,4 +1,4 @@
-// LINT_TAG 17BE4C9D198146ECD6EBDFE8E83B6F358EA27DA8ED3ED6290A95513A8E3784E
+// LINT_TAG 16147DDE4DD61149D934C97B46EA8901121BE463EA07685A4774514D080123FD
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;
@@ -25,6 +25,7 @@ public class AttachmentRequestDTO implements TipQADataModelIF {
     private String docRev;
     private String dmsnBusinessUnit;
     private Long page;
+    private boolean definitionOnly;
 
     public AttachmentRequestDTO(String moduleType, String rStatus, long attachmentGrp, String businessUnit) {
         this.moduleType = moduleType;
@@ -178,6 +179,14 @@ public class AttachmentRequestDTO implements TipQADataModelIF {
         strBuilder.append(this.getClass().getCanonicalName());
         strBuilder.append(" ENDS \n");
         return strBuilder.toString();
+    }
+
+    public boolean isDefinitionOnly() {
+        return definitionOnly;
+    }
+
+    public void setDefinitionOnly(boolean definitionOnly) {
+        this.definitionOnly = definitionOnly;
     }
 //    @Override
 //    public String toString(){

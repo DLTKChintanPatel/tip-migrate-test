@@ -1,4 +1,4 @@
-// LINT_TAG 9A16C3F1ECFE301D038D73D49D20DB9CD87AD79351E48EB122F891F0261496F0
+// LINT_TAG 7B06526AC6A17DF9F19EC827D8358F11EE2F001D8E4925C7FD57D97EF6BE3342
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,23 +23,6 @@ import com.tiptech.tipqadatamodel.domain.SupplierPORecord;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.EnumSet;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
-import java.util.Set;
-import java.util.function.BiConsumer;
-import java.util.function.BinaryOperator;
-import java.util.function.Function;
-import java.util.function.Supplier;
-import java.util.stream.Collector;
-import static java.util.stream.Collector.Characteristics.IDENTITY_FINISH;
-import java.util.stream.Collectors;
-
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -47,6 +30,24 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BinaryOperator;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
+import static java.util.stream.Collector.Characteristics.IDENTITY_FINISH;
 
 /**
  *
@@ -75,21 +76,23 @@ public class SupplierPerformancePoService {
 
     @Autowired
     DateUtils dateUtils;
-    
+
+    @Autowired
+    UserInfo userInfo;
 
     public List<SupplierPORecord> getSupplierPORecords(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth, String whichDueDate) {
+            Date startDateOfMonth, Date endDateOfMonth, String whichDueDate, boolean includeChildSuppliers) {
         
         List<SupplierPORecord> poList = new ArrayList();
         
         /* Current Month PO Records */
         poList.addAll(supplierPerformancePoDAO.getSupplierPORecords(spSupplierSearch, srSetup,
-             startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList, whichDueDate, false));
+             startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList, whichDueDate, false, includeChildSuppliers));
         
         /* Prior perid outstanding PO Records (prior months)*/
         poList.addAll(supplierPerformancePoDAO.getSupplierPORecords(spSupplierSearch, srSetup,
-             startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList, whichDueDate, true));
+             startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList, whichDueDate, true, includeChildSuppliers));
         
         return poList;
     }
@@ -290,7 +293,7 @@ public class SupplierPerformancePoService {
 
             BeanUtils.copyProperties(delivery, poDelivery);
             if (!ratingBySite) {
-                poDelivery.setSiteCode("N/A");
+                poDelivery.setSiteCode(userInfo.getDefaultSiteCode());
             }
 
             poDeliveryDAO.savePoDelivery(poDelivery);
@@ -301,7 +304,7 @@ public class SupplierPerformancePoService {
     private List<SupplierPODelivery> calculatePODelivery(SpSupplierSearch spSupplierSearch,
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList, 
-            Date startDateOfMonth, Date endDateOfMonth) throws Exception {
+            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers) throws Exception {
         
         List<SupplierPODelivery> poDeliveries = new ArrayList<>();
         SpPoDelivery poDeliveryRating = spSupplierRatingResult.getPoDelivery();
@@ -323,7 +326,7 @@ public class SupplierPerformancePoService {
         }
 
         List<SupplierPORecord> poRecords = getSupplierPORecords(spSupplierSearch, srSetup,
-                childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, whichDueDate);
+                childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, whichDueDate, includeChildSuppliers);
         
         if (!StringHelper.isNullorEmpty(srSetup.getPoRateMethod()) && (srSetup.getPoEarlyShipDays() != null || srSetup.getPoLateShipDays() != null)) {
             Date now = dateUtils.getCurrentUTCDate();
@@ -435,11 +438,11 @@ public class SupplierPerformancePoService {
     public List<SupplierPODelivery> executePoDeliveryRating(SpSupplierSearch spSupplierSearch, 
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult, 
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth) throws Exception {
+            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers) throws Exception {
                 
         List<SupplierPODelivery> poDeliveries = calculatePODelivery(spSupplierSearch, request,
                 srSetup, spSupplierRatingResult, childBusinessUnitList, businessUnitMBUList, 
-                startDateOfMonth, endDateOfMonth);
+                startDateOfMonth, endDateOfMonth, includeChildSuppliers);
 
         return poDeliveries;
     }

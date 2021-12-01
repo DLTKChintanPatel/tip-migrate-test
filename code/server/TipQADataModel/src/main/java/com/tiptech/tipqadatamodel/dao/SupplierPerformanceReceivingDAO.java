@@ -1,4 +1,4 @@
-// LINT_TAG 87B9A2AA31D40730FD1580B5FA509C29550AE518D763B9E6E1C9CAFDEC5CEDFC
+// LINT_TAG 752E7F4EF7BBA6144A4FB78C61F9F5EC6893C308A93DE43DF03502DD0DE8E68F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,7 +45,7 @@ public class SupplierPerformanceReceivingDAO {
     
     public List<SpSupplierSearch> getReceivingSuppliersForRating(SupplierPerformanceRequestDTO request, 
             SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
-            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitMBUList) {
+            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitMBUList, boolean includeChildSuppliers) {
         
         StringBuilder sql = new StringBuilder(2048);
         StringBuilder sqlCommon = new StringBuilder(2048);
@@ -141,9 +141,11 @@ public class SupplierPerformanceReceivingDAO {
             sqlChildSupplier.append(" (CV.PARENT_V_NUMBER IS NOT NULL) ");
         }
         sqlChildSupplier.append(" AND (CV.BUSINESS_UNIT = RI.BUSINESS_UNIT))) ");
-        
-        sql.append(sqlChildSupplier);
-        
+
+        if(includeChildSuppliers) {
+            sql.append(sqlChildSupplier);
+        }
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         logger.debug("getReceivingSuppliersForRating query: "+sql.toString());

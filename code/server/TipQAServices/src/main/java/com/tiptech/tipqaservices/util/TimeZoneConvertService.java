@@ -1,4 +1,4 @@
-// LINT_TAG 4CD71D5B9098908F65A83914D724140C77F1656330FF41C2C3E8908CA0C5E142
+// LINT_TAG 341B8CE3A06C63298508A07C5046CB6371188A70F64728E74FFF651701B6A8AE
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -30,6 +30,9 @@ import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.RskAging;
+import com.tiptech.tipqadatamodel.domain.RskAppr;
+import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.dto.AmCompletionReportDTO;
@@ -452,6 +455,25 @@ public class TimeZoneConvertService {
     }
 
     public void convertTimeZoneForCmAging(CmAging record) throws Exception {
+        String targetTimeZone = getBusinessUnitTimeZoneID();
+        String [] fields = {"actionDate", "prevActionDate"};
+        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+    }
+
+    public void convertTimeZoneForRskRecord(RskRecord record) throws Exception {
+        String targetTimeZone = getBusinessUnitTimeZoneID();
+        String [] fields = {"rskDateCreat", "dateModified", "processDateWp", "processDateAppr",
+                "processDateWcl", "processDateCls"};
+        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+    }
+
+    public void convertTimeZoneForRskAppr(RskAppr record) throws Exception {
+        String targetTimeZone = getBusinessUnitTimeZoneID();
+        String [] fields = {"datetimeAppr"};
+        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+    }
+
+    public void convertTimeZoneForRskAging(RskAging record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"actionDate", "prevActionDate"};
         convertToBuTimeZoneForObject(record, fields, targetTimeZone);

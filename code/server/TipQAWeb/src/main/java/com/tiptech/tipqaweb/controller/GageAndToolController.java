@@ -1,4 +1,4 @@
-// LINT_TAG A68F839A729B9F69D593B41AF6EF249B413223DD042F5B72BD5DF80DE75A9B4F
+// LINT_TAG D28D93753E4080DB3FF714C871161942DB9A979A124D7FE8A1DE27501EF8ACCE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,8 +21,13 @@ import com.tiptech.tipqadatamodel.dto.GtAssetHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.GtConsumablesListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtConsumablesSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtConsumablesSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtInventorySaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtInventorySaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDeleteReactiveDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsReportRequestDTO;
@@ -33,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtReorderPointReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtResultToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtResultToolUsageResponseDTO;
@@ -47,6 +53,8 @@ import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ConsumableTransactionRequestDTO;
+import com.tiptech.tipqaservices.dto.ConsumableTransactionResponseDTO;
 import com.tiptech.tipqaservices.dto.CopyGtCalCritsRequestDTO;
 import com.tiptech.tipqaservices.dto.CopyWizardGtmasterRecordsSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
@@ -73,9 +81,14 @@ import com.tiptech.tipqaservices.dto.GtCalCSVGenerateRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.GtConsumablesListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtInventoryListRequestDTO;
+import com.tiptech.tipqaservices.dto.GtInventoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.GtInventoryTransListRequestDTO;
+import com.tiptech.tipqaservices.dto.GtInventoryTransListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
@@ -115,9 +128,9 @@ import com.tiptech.tipqaservices.service.GtReportService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO;
 import com.tiptech.tipqaweb.service.PushNotificationService;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -1515,6 +1528,136 @@ public class GageAndToolController {
 
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/getConsumableItemList", method = RequestMethod.PUT)
+    public GtConsumablesListResponseDTO getConsumableItemList(@RequestBody GtConsumablesListRequestDTO request) {
+        GtConsumablesListResponseDTO response = new GtConsumablesListResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getConsumableItemList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/saveOrUpdateConsumableItem", method = RequestMethod.PUT)
+    public GtConsumablesSaveUpdateResponseDTO saveOrUpdateConsumableItem(@RequestBody GtConsumablesSaveUpdateRequestDTO request) {
+        GtConsumablesSaveUpdateResponseDTO response = new GtConsumablesSaveUpdateResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveOrUpdateConsumableItem(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/getConsumableInventoryList", method = RequestMethod.PUT)
+    public GtInventoryListResponseDTO getConsumableInventoryList(@RequestBody GtInventoryListRequestDTO request) {
+        GtInventoryListResponseDTO response = new GtInventoryListResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getConsumableInventoryList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/saveOrUpdateConsumableInventory", method = RequestMethod.PUT)
+    public GtInventorySaveUpdateResponseDTO saveOrUpdateConsumableInventory(@RequestBody GtInventorySaveUpdateRequestDTO request) {
+        GtInventorySaveUpdateResponseDTO response = new GtInventorySaveUpdateResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveOrUpdateConsumableInventory(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/getViewConsumableTransactionsList", method = RequestMethod.PUT)
+    public GtInventoryTransListResponseDTO getViewConsumableTransactionsList(@RequestBody GtInventoryTransListRequestDTO request) {
+        GtInventoryTransListResponseDTO response = new GtInventoryTransListResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getViewConsumableTransactionsList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/checkOutConsumableTransaction", method = RequestMethod.PUT)
+    public ConsumableTransactionResponseDTO checkOutConsumableTransaction(@RequestBody ConsumableTransactionRequestDTO request) {
+        ConsumableTransactionResponseDTO response = new ConsumableTransactionResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.checkOutConsumableTransaction(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/checkInConsumableTransaction", method = RequestMethod.PUT)
+    public ConsumableTransactionResponseDTO checkInConsumableTransaction(@RequestBody ConsumableTransactionRequestDTO request) {
+        ConsumableTransactionResponseDTO response = new ConsumableTransactionResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.checkInConsumableTransaction(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gt/reorderPointReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> reorderPointReport(@ModelAttribute GtReorderPointReportDTO request) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (request.validate()) {
+                ReportResponseDTO attachment = gtReportService.reorderPointReport(request);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];

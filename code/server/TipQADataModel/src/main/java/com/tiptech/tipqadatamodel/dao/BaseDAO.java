@@ -1,4 +1,4 @@
-// LINT_TAG ABEFCBC1015A2978D33622D256363044F0579B19E197388181BC477B59C2B7AA
+// LINT_TAG 3D9FB785B98DC98A3CB8FA49568A6F6685D6C56FA25B47121A91F9F72B5D1269
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
 import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -25,8 +27,10 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Order;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -44,6 +48,8 @@ public class BaseDAO {
     
     @Autowired
     ConnectionStats connectionStats;
+
+    final static Logger logger = LogManager.getLogger(BaseDAO.class);
 
     private SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
     
@@ -132,6 +138,11 @@ public class BaseDAO {
         }
         return success;
     }
+
+    public boolean deleteObject(Object object, Session session) {
+        session.delete(object);
+        return true;
+    }
     
     public boolean deleteObjects(List<? extends Object> objects) {
         Transaction tx = null;
@@ -153,6 +164,13 @@ public class BaseDAO {
             session.close();
         }
         return success;
+    }
+
+    public boolean deleteObjects(List<? extends Object> objects, Session session) {
+        for(Object object : objects) {
+            session.delete(object);
+        }
+        return true;
     }
 
     public Boolean saveOrUpdateObjects(Session session, List<?> objects){
@@ -456,5 +474,56 @@ public class BaseDAO {
         }
         query.setParameterList(inQueryParameterName, inQueryParameterList);
         return query;
+    }
+
+    public void setComparisonConditionForNumericField(List<QueryCondition> conditions, String fieldName, String value) {
+        try {
+            value = value.replaceAll("\\s+","");
+            if (value.length() <= 2) {
+                conditions.add(new QueryCondition(ConditionType.EQ, fieldName, new BigDecimal(value)));
+            } else {
+                String compSymbol = "";
+                String firstOne = value.substring(0, 1);
+                String firstTwo = value.substring(0, 2);
+                String lastOne = value.substring(value.length() - 1);
+                String lastTwo = value.substring(value.length() - 2);
+                BigDecimal newValue = new BigDecimal(0);
+
+                if (isComparisonSymbol(firstTwo)) {
+                    compSymbol = firstTwo;
+                    newValue =  new BigDecimal(value.substring(2));
+                } else if (isComparisonSymbol(firstOne)) {
+                    compSymbol = firstOne;
+                    newValue =  new BigDecimal(value.substring(1));
+                } else if (isComparisonSymbol(lastTwo)) {
+                    compSymbol = lastTwo;
+                    newValue =  new BigDecimal(value.substring(0, value.length() - 2));
+                } else if (isComparisonSymbol(lastOne)) {
+                    compSymbol = lastOne;
+                    newValue =  new BigDecimal(value.substring(0, value.length() - 1));
+                } else {
+                    compSymbol = null;
+                }
+
+                if (compSymbol != null) {
+                    switch (compSymbol) {
+                        case "=" -> conditions.add(new QueryCondition(ConditionType.EQ, fieldName, newValue));
+                        case ">" -> conditions.add(new QueryCondition(ConditionType.GT, fieldName, newValue));
+                        case "<" -> conditions.add(new QueryCondition(ConditionType.LT, fieldName, newValue));
+                        case ">=", "=>" -> conditions.add(new QueryCondition(ConditionType.GE, fieldName, newValue));
+                        case "<=", "=<" -> conditions.add(new QueryCondition(ConditionType.LE, fieldName, newValue));
+                    }
+                } else {
+                    conditions.add(new QueryCondition(ConditionType.EQ, fieldName, new BigDecimal(value)));
+                }
+            }
+        } catch (NumberFormatException e) {
+            logger.error("Number Format Exception: " + e.getMessage());
+        }
+    }
+
+    private boolean isComparisonSymbol(String symbol) {
+        final List<String> compSymbols = Arrays.asList(">", ">=", "=>", "<", "<=", "=<", "=");
+        return compSymbols.contains(symbol);
     }
 }

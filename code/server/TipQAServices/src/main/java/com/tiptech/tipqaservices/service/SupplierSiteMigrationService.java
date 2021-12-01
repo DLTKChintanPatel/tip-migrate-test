@@ -1,4 +1,4 @@
-// LINT_TAG A4898D60DD49ABD61246E5046DBD0D8ED7D8DC564FA24B24B76A21A6F193120D
+// LINT_TAG FB5B941AB311DACE58546F757DDA3E67164B8845CCAA7DAF687C33AD6F61FA22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,9 +30,6 @@ import com.tiptech.tipqadatamodel.domain.SrPnCert;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDataMigrationDTO;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -40,6 +37,10 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -93,6 +94,9 @@ public class SupplierSiteMigrationService {
     @Autowired
     private SessionFactory sessionFactory;
 
+    @Autowired
+    private UserInfo userInfo;
+
     /**
      *
      * for each vendor (BU, R_STATUS=A) {
@@ -126,10 +130,10 @@ public class SupplierSiteMigrationService {
      * finally remove records with default site code for each child tables
      * 
      */
-    public boolean migrateSupplierSiteData(Session session, String businessUnit, String defaultSiteCode) {
+    public boolean migrateSupplierSiteData(Session session, String businessUnit) {
         
         boolean response = false; 
-
+        String defaultSiteCode = userInfo.getDefaultSiteCode();
         List<GVendor> vendors = supplierMasterDAO.getSuppliers(session, businessUnit);
 
         for (GVendor vendor : vendors) {
@@ -137,14 +141,14 @@ public class SupplierSiteMigrationService {
             String srCategory = vendor.getSrCategory();
             long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(vendor.getVNumber(), vendor.getBusinessUnit());
             //this will give the list of all non-default sites
-            List<GVendorSites> vendorSites = gVendorSitesDAO.getVendorSiteList(vendorNum, businessUnit, "A", "T");
+            List<GVendorSites> vendorSites = gVendorSitesDAO.getVendorSiteList(vendorNum, businessUnit, "A", "T", defaultSiteCode);
             for (GVendorSites vendorSite : vendorSites) {
                 String siteCode = vendorSite.getSiteCode();
 
                 SupplierSiteDataMigrationDTO ssdmDTO = new SupplierSiteDataMigrationDTO();
                 
                 //pnCerts
-                ssdmDTO.setPnCerts(supplierPartCertificationsDAO.getPartCertifications(vendorNum, defaultSiteCode, businessUnit, true));
+                ssdmDTO.setPnCerts(supplierPartCertificationsDAO.getPartCertifications(vendorNum, userInfo.getDefaultSiteCode(), businessUnit, true));
                 List<SrPnCert> pnCertsWithSite = supplierPartCertificationsDAO.getPartCertifications(vendorNum, siteCode, businessUnit, true);
                 List<String> pnListForCerts = new ArrayList<>();
                 pnCertsWithSite.forEach( p -> {
@@ -171,8 +175,8 @@ public class SupplierSiteMigrationService {
                 ssdmDTO.setcDateList(cDateList);
                 
                 //survey
-                ssdmDTO.setSurvey(gVendorSurveyDAO.getGVendorSurvey(vendorNum, defaultSiteCode, businessUnit, true));
-                ssdmDTO.setSurveyWithSite(gVendorSurveyDAO.getGVendorSurvey(vendorNum, siteCode, businessUnit, true));
+                ssdmDTO.setSurvey(gVendorSurveyDAO.getGVendorSurvey(vendorNum, defaultSiteCode, businessUnit, true, defaultSiteCode));
+                ssdmDTO.setSurveyWithSite(gVendorSurveyDAO.getGVendorSurvey(vendorNum, siteCode, businessUnit, true, defaultSiteCode));
                 
                 //reportSetup
                 ssdmDTO.setReportSetup(gVendorReportSetupDAO.getReportSetupRecord(businessUnit, vendorNum, defaultSiteCode, "A", true));
@@ -234,11 +238,11 @@ public class SupplierSiteMigrationService {
         return response;
     }   
     
-   public boolean testMigrateSupplierSiteData(String businessUnit, String defaultSiteCode) {
+   public boolean testMigrateSupplierSiteData(String businessUnit) {
        Session session = sessionFactory.openSession();
        boolean response = false; 
        try {
-            response = migrateSupplierSiteData(session, businessUnit, defaultSiteCode);
+            response = migrateSupplierSiteData(session, businessUnit);
        }
        finally {
            session.close();

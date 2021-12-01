@@ -1,4 +1,4 @@
-// LINT_TAG 5442E06CC698F718D0B248AC49356D6F202BD40E81587FD9FE014883264593F
+// LINT_TAG 45750D6C05088216E15254B35D9BC25CD9B75F65FD9032984269B967C40E19D9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -445,12 +445,12 @@ public class RiskManagementService extends BaseDAO {
 
     private void setEscalationFields(RskTypeHist typeHist, RskRecord rskRecord) {
         Long warnDays = getWarnUserDays(typeHist, rskRecord.getRskStatus());
-        if(isNull(warnDays) || warnDays == 0 || (!"WP".equals(rskRecord.getRskStatus()) && warnDays < 1)) {
+        if(isNull(warnDays) || warnDays == 0) {
             resetRskEscalationFields(rskRecord);
         } else {
             rskRecord.setLastEscLoginid(null);
             Date dateToConsider = getDateToConsiderForEscalationByStatus(rskRecord);
-            rskRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToConsider, warnDays.intValue(), rskRecord.getBusinessUnit()));
+            rskRecord.setNextEscDate(nextDateInRange.calculateNextDateWithTime(dateToConsider, warnDays.intValue(), rskRecord.getBusinessUnit()));
         }
     }
 
@@ -859,8 +859,8 @@ public class RiskManagementService extends BaseDAO {
 
     public RskTypeListResponseDTO getRskTypeListForEscRsk(BaseRequestDTO request) {
         RskTypeListResponseDTO responseDTO = new RskTypeListResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(buList));
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(businessUnitList));
         return responseDTO;
     }
 
@@ -917,10 +917,13 @@ public class RiskManagementService extends BaseDAO {
         return nextStatus;
     }
 
-    public String validateRskRecordProcessToNextStatus(Session session, String nextStatus, RskRecord rskRecord,
-                                                       RskProcessStatusRequestDTO req, boolean noApprovalsExists) {
+    public String validateRskRecordProcessToNextStatus(Session session, String nextStatus, RskRecord rskRecord, RskProcessStatusRequestDTO req,
+                                                       boolean noApprovalsExists, List<RskTaskPlan> rskTaskPlanList) {
         switch (nextStatus) {
             case "WA":
+                if(rskTaskPlanList.isEmpty()) {
+                    return "RISK_RECORD_CANNOT_BE_PROCESSED_WITH_NO_TASK_PLAN_ITEMS_IDENTIFIED";
+                }
                 if(noApprovalsExists && isNullorEmpty(req.getApprovalOrLoginId())) {
                     return "REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS"; // special message that will prompt for reassign form
                 }
@@ -994,7 +997,7 @@ public class RiskManagementService extends BaseDAO {
                     response.setValidationFailed(true);
                 } else {
                     errorMsg = this.validateRskRecordProcessToNextStatus(session, nextStatus, rskRecord, req,
-                            (approvalsList == null || approvalsList.isEmpty()));
+                            (approvalsList == null || approvalsList.isEmpty()), rskTaskPlanList);
                 }
                 if (!isNullorEmpty(errorMsg)) {
                     response.setMessage(errorMsg);
@@ -1463,7 +1466,7 @@ public class RiskManagementService extends BaseDAO {
         if ((!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !taskPlanFromReq.getAssignTo().equals(taskPlanOrig.getAssignTo())) &&
                 (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
             Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
-            taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+            taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDateWithTime(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
         }
 
         // Clear last escalation fields on task completion
@@ -1483,7 +1486,7 @@ public class RiskManagementService extends BaseDAO {
             taskPlanFromReq.setTaskComplete("F");
             if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
                 Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
-                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDateWithTime(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
             }
         }
     }

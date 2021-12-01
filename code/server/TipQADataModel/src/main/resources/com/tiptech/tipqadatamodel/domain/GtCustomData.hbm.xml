@@ -66,7 +66,12 @@
     <drop></drop>
   </database-object>
 
-
+  <database-object>
+    <create>
+        CREATE INDEX "GT_CUSTOM_DATA001" ON "GT_CUSTOM_DATA" ("BUSINESS_UNIT", "TOOL_NUM", "ELEMENT_ID", "SCREEN_NAME", "REVISION")
+    </create>
+    <drop></drop>
+  </database-object>
 
   <database-object>
     <create>

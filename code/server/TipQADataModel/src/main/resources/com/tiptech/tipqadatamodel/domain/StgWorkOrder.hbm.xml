@@ -143,10 +143,23 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE  INDEX "STG_WORK_ORDER001" ON "STG_WORK_ORDER" ("WORK_ORDER", "BUSINESS_UNIT", "HOST_LAST_IMPORT_DATE", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
 
 
+    <database-object>
+        <create>
+            CREATE  INDEX "STG_WORK_ORDER002" ON "STG_WORK_ORDER" ("BUSINESS_UNIT", "TRANS_TYPE", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
 
-  <database-object>
+
+    <database-object>
     <create>
       CREATE SEQUENCE  "STG_WORK_ORDER_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
     </create>

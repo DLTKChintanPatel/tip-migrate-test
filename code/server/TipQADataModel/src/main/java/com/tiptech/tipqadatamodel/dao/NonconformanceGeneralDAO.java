@@ -1,4 +1,4 @@
-// LINT_TAG 34199F3A5A5DF4F9669FB4C0C6AF0C4DE38D41CAD7DBBD00DF2D8AEF552295A7
+// LINT_TAG 86DD3F0422C4775282C9E339BA3D5157ACE9CB8ECA23146B80EF35CD54BA3408
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -109,8 +109,22 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return contractLocationData;
     }
 
+    public List<GContractLocationRel> validateContractLocationData(Session session, String contract, String locateCode, long GContractLocationRelPk, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GContractLocationRel.class);
+        cr.add(Restrictions.eq("contract", contract));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("locateCode", locateCode));
+        cr.add(Restrictions.ne("GContractLocationRelPk", GContractLocationRelPk));
+        List<GContractLocationRel> contractLocationData = cr.list();
+        return contractLocationData;
+    }
+
     public GLocationCodes getLocationCodeData(String locateCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getLocationCodeData(session, locateCode, businessUnit);
+    }
+
+    public GLocationCodes getLocationCodeData(Session session, String locateCode, String businessUnit) {
         Criteria cr = session.createCriteria(GLocationCodes.class);
         cr.add(Restrictions.eq("locateCode", locateCode));
         cr.add(Restrictions.in("businessUnit", businessUnit));
@@ -164,6 +178,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
     public GProgramCode getProgramCodeData(String programCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getProgramCodeData(session, programCode, businessUnit);
+    }
+
+    public GProgramCode getProgramCodeData(Session session, String programCode, String businessUnit) {
         Criteria cr = session.createCriteria(GProgramCode.class);
         cr.add(Restrictions.eq("programCode", programCode));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -181,6 +199,16 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         query.setParameter("G_CONTRACT_PROGRAM_REL_PK", gContractProgramRelPk);
         query.executeUpdate();
         return true;
+    }
+
+    public List<GContractProgramRel> validateContractProgramData(Session session, String contract, String programCode, long gContractProgramRelPk, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GContractProgramRel.class);
+        cr.add(Restrictions.eq("contract", contract));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.ne("GContractProgramRelPk", gContractProgramRelPk));
+        List<GContractProgramRel> contractProgramData = cr.list();
+        return contractProgramData;
     }
 
     public void saveUpdateContractProgramData(GContractProgramRel gContractProgramRel) {

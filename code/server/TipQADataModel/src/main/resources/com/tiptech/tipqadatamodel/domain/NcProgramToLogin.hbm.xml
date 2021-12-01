@@ -56,7 +56,12 @@
     <drop></drop>
   </database-object>
 
-
+    <database-object>
+        <create>
+            CREATE INDEX "NC_PROGRAM_TO_LOGIN002" ON "NC_PROGRAM_TO_LOGIN" ("PROGRAM_CODE", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
 
   <database-object>
     <create>

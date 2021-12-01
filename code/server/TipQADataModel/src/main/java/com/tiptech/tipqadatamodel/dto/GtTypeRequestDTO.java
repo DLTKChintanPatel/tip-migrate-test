@@ -1,4 +1,4 @@
-// LINT_TAG F2EB8DB082F73ECCFFC8D0FD2C72271D1F89F3FF0807DA73F3C479118E38A8FF
+// LINT_TAG DF008D3D7609F0BD15DA7435D864E2CE2C915D69A71AEB2E564DABD9D67F7926
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,6 +142,7 @@ public class GtTypeRequestDTO extends BaseRequestDTO {
      
      private Boolean useHistory;
      private GtTypeExt gtTypeExt;
+     private boolean currentBUOnly;
 
     public String getCcPrimaryLocationContact() {
         return ccPrimaryLocationContact;
@@ -1101,6 +1102,14 @@ public class GtTypeRequestDTO extends BaseRequestDTO {
 
     public void setGtTypeExt(GtTypeExt gtTypeExt) {
         this.gtTypeExt = gtTypeExt;
+    }
+
+    public boolean isCurrentBUOnly() {
+        return currentBUOnly;
+    }
+
+    public void setCurrentBUOnly(boolean currentBUOnly) {
+        this.currentBUOnly = currentBUOnly;
     }
 
     @Override

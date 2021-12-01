@@ -1,4 +1,4 @@
-// LINT_TAG 5B4BC80D0E5583608ECD6C87B195B8F772C14E6A090CD658E749CE1210D06017
+// LINT_TAG F5D3D5802C9CCEA9E803F68483C88A7B0A53C1BB7DB2027077A444536EC6AD41
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
 import com.tiptech.tipqadatamodel.dto.TcmFilteredWorkOrderBomDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.sql.SQLException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -24,6 +23,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -44,9 +44,9 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return response;
     }
 
-    public ImSetup getImSetupByRevision(long revision, List<String> buList) {
+    public ImSetup getImSetupByRevision(long revision, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
         return querySingle(ImSetup.class, conditions);
     }
@@ -517,7 +517,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return dto;
     }
     
-    public TcmBondingMaterialLabelDTO getBondingMaterialInformation(String transactionSn, List<String> buList, List<String> withParentBuList) throws SQLException {
+    public TcmBondingMaterialLabelDTO getBondingMaterialInformation(String transactionSn, List<String> buList, List<String> withParentBuList, String defaultSiteCode) throws SQLException {
 
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT  ");
@@ -572,7 +572,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
             response.setCurrentDate(dateUtils.getCurrentUTCDate());
             response.setExpirationTime(response.getRoomTemperatureExpirationDate());
             String concatenatedSupplierSiteCode = response.getSupplier();
-            if(!StringHelper.isNullorEmpty(response.getSiteCode()) && !("N/A".equals(response.getSiteCode()))) {
+            if(!StringHelper.isNullorEmpty(response.getSiteCode()) && !(defaultSiteCode.equals(response.getSiteCode()))) {
                 concatenatedSupplierSiteCode = concatenatedSupplierSiteCode.concat(" - ".concat(response.getSiteCode()));
             }
             response.setConcatenatedSupplierSiteCode(concatenatedSupplierSiteCode);

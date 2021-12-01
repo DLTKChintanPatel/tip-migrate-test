@@ -1,4 +1,4 @@
-// LINT_TAG 7AA44D408EB45420020D8517C40128D75B2CE94CE32A40CB19D1E5CF84A7AC1E
+// LINT_TAG C516AC664841BC39F9FA77F4BA6149B5827C0C7C3F98D590F15745B29D33AAB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,7 +32,6 @@ import com.tiptech.tipqadatamodel.dto.SpcSubgroupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListResponseDTO;
@@ -149,7 +148,12 @@ public class SpcService {
 
     public SpcMachineListResponseDTO listSpcMachines(SpcMachineListRequestDTO req) {
         SpcMachineListResponseDTO response = new SpcMachineListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<SpcMachines> spcMachines = spcMachineDAO.listSpcMachines(businessUnits, req);
         response.setSpcMachineList(spcMachines);
         return response;

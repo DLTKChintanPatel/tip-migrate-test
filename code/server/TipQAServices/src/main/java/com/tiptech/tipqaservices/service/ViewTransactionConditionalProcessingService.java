@@ -1,4 +1,4 @@
-// LINT_TAG 965D368C6D45D76EEDEE9B2BA6E5DDF29D4FA38FC63AB5E447BC5C9BC1D20D3
+// LINT_TAG 69A776E154664789A16C4C9DBD9A8D2B43FD6879F78AABE671A2470A3FE06228
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -8,7 +8,9 @@ import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailHistory;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
+import com.tiptech.tipqadatamodel.util.Counter;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,7 +42,7 @@ public class ViewTransactionConditionalProcessingService extends ConditionalForm
     private DateUtils dateUtils;
 
     @Override
-    public String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode) {
+    public String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode, QueryOptionsDTO qOptions, Counter counter) {
         String columnValueString = columnValueNode.asText();
         String operationValueString = operationValueNode.asText();
         JsonNode criteriaValueString = criteriaValueNode.get(0);
@@ -48,13 +50,28 @@ public class ViewTransactionConditionalProcessingService extends ConditionalForm
         String result = "";
         switch (columnValueString) {
             case "partNumber":
-                result = processMatchText("TCM_INVENTORY.PART_NUMBER", operationValueString, criteriaValueString.asText());
+                result = processMatchText("TCM_INVENTORY.PART_NUMBER", operationValueString, criteriaValueNode, qOptions, counter);
                 break;
             case "shelfLifeExpirationDate":
-                result = processMatchTcmDate("TCM_TRANSACTION.SHELF_LIFE_EXPIRATION_DATE", operationValueString, criteriaValueString.asInt());
+                result = processMatchTcmDate("TCM_TRANSACTION.SHELF_LIFE_EXPIRATION_DATE", operationValueString, criteriaValueString.asInt(), qOptions, counter);
                 break;
             case "roomTemperatureExpirationDate":
-                result = processMatchTcmDate("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION", operationValueString, criteriaValueString.asInt());
+                result = processMatchTcmDate("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION", operationValueString, criteriaValueString.asInt(), qOptions, counter);
+                break;
+            case "coolerExpirationDate":
+                result = processMatchTcmDate("IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE", operationValueString, criteriaValueString.asInt(), qOptions, counter);
+                break;
+            case "shelfLifeWipExpirationDate":
+                result = processMatchTcmDate("TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE", operationValueString, criteriaValueString.asInt(), qOptions, counter);
+                break;
+            case "remainingRoomMinutes":
+                result = processMatchNumeric("TCM_TRANSACTION.REMAINING_ROOM_MINUTES", operationValueString, criteriaValueString.asInt(), qOptions, counter);
+                break;
+            case "inventoryStatus":
+                result = processMatchText("TCM_TRANSACTION.INVENTORY_STATUS", operationValueString, criteriaValueNode, qOptions, counter);
+                break;
+            case "transactionType":
+                result = processMatchTransactType("TCM_TRANSACTION.STATUS_TYPE", operationValueString, criteriaValueString.asText(), qOptions, counter);
                 break;
             default:
                 break;
@@ -69,11 +86,13 @@ public class ViewTransactionConditionalProcessingService extends ConditionalForm
 
         for (ConditionalFormat conditionalFormat : conditionalFormatList) {
             List<String> businessUnitList = getBusinessUnitList(conditionalFormat.getOwnerId());
-            String sqlCondition = processQuery(conditionalFormat.getConditions());
+            
+            QueryOptionsDTO qOptions = new QueryOptionsDTO();
+            String sqlCondition = processQuery(conditionalFormat.getConditions(), qOptions);
             if (sqlCondition != null && !sqlCondition.trim().isEmpty()) {
                 List<Long> historyList = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), null)
                     .stream().map(ConditionalFormatEmailHistory::getRefTableNamePk).distinct().collect(Collectors.toList());
-                transactionList = tcmInventoryDAO.getAllActiveViewTransaction(sqlCondition, businessUnitList, historyList);
+                transactionList = tcmInventoryDAO.getAllActiveViewTransaction(sqlCondition, businessUnitList, historyList, qOptions);
                 processEmailNotification(transactionList, conditionalFormat);
             }
         }

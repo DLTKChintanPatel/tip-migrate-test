@@ -388,7 +388,12 @@
     <drop></drop>
   </database-object>
 
-
+  <database-object>
+    <create>
+      CREATE INDEX "SNLOWERLEVEL004" ON "SN_LOWER_LEVEL" ("BUSINESS_UNIT", "LL_ULSN", "UL_REV")
+    </create>
+    <drop></drop>
+  </database-object>
 
   <database-object>
     <create>

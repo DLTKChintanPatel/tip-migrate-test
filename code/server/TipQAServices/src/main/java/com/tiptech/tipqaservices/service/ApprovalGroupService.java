@@ -1,4 +1,4 @@
-// LINT_TAG D05FCD124B756A4E9875BAAF313426BA4A2D7047ED5871B445AB583D9ED56CB
+// LINT_TAG B15C51221FEA68A86CDA466647CEE2EC9435FE5E60B16DCAA6C155496B8944A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,7 +71,7 @@ import static java.util.Objects.isNull;
 public class ApprovalGroupService {
 
     final static Logger logger = LogManager.getLogger(ApprovalGroupService.class);
-    
+
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
@@ -80,40 +80,40 @@ public class ApprovalGroupService {
 
     @Autowired
     private DateUtils dateUtils;
-    
+
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
-    
+
     @Autowired
     private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
-    
+
     @Autowired
     private GSetupDAO gSetupDAO;
-    
+
     @Autowired
     private UserDAO userDAO;
-    
+
     @Autowired
     private UserInfo userInfo;
 
     @Autowired
     private UserService userService;
-    
+
     @Autowired
     private AccessControlDAO accessControlDao;
 
     @Autowired
     private SecurityDAO securityDao;
-    
+
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
-    
+
     @Autowired
     private ProgramDAO programDAO;
-    
+
     @Autowired
     private ProjectDAO projectDAO;
-    
+
     public ValidateApprovedGrpResponseDTO validateApprovedGrp ( ValidateApprovedGrpRequestDTO req ) throws Throwable {
         ValidateApprovedGrpResponseDTO response = new ValidateApprovedGrpResponseDTO();
 
@@ -150,7 +150,7 @@ public class ApprovalGroupService {
                 } else {
                     response.setIsValid( Boolean.FALSE );
                 }
-                
+
             }
         }
 
@@ -164,7 +164,7 @@ public class ApprovalGroupService {
 //                    response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
 //                    response.setIsValid(false);
 //                    return response;
-//                } else 
+//                } else
         if ( !"A".equals( acIds.getRStatus() ) || !userService.validate( req.getLoginid(), req.getPasswd(), acIds ) ) {
             response.setMessage( "Please enter a valid Login ID and Password Combination before continuing" );
             response.setIsValid( false );
@@ -230,7 +230,7 @@ public class ApprovalGroupService {
 
         return isValid;
     }
-    
+
     public boolean ncNcrApprovalCheck(String loginId, String businessUnit, long moduleSn) {
         boolean isValid = false;
         Nonconform nonconform = nonconformanceDAO.getNonconformance(moduleSn, businessUnit);
@@ -337,7 +337,7 @@ public class ApprovalGroupService {
         else{
             acidsRec = businessUnitDAO.getAcIds(session,  loginIdToCheckForNotification );
         }
-        
+
         String loginIdToNotify = null;
         if ( acidsRec != null ) {
             switch ( moduleName ) {
@@ -460,11 +460,11 @@ public class ApprovalGroupService {
 
         return response;
     }
-    
+
     public ApprGroupsListResponseDTO getApprovalGroupsList(ApprGroupsRequestDTO req) {
         ApprGroupsListResponseDTO response = new ApprGroupsListResponseDTO();
 
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         String rstat = req.getRStatus();
         if(StringUtils.isEmpty(rstat)) {
             rstat = "A";
@@ -483,7 +483,7 @@ public class ApprovalGroupService {
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
         List<GApprGroupsToLoginRel> result = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
-        
+
         if (result != null) {
             for (GApprGroupsToLoginRel rel : result) {
                 if (rel.getLoginid() != null) {
@@ -504,14 +504,14 @@ public class ApprovalGroupService {
         ResultDTO response = new ResultDTO();
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        boolean isNew = false; 
+        boolean isNew = false;
         GApprGroups group = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup(), null);
         if (group == null) {
             group = new GApprGroups();
             PropertyHelper.copyProperties(req, group);
             isNew = true;
         } else {
-            if(req.getBeingUpdatedFromAgent()) {
+            if(req.getBeingUpdatedFromAgent() || req.isIsCreating()) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage("Duplicate Approval Group Already Exists.");
                 return response;
@@ -536,14 +536,14 @@ public class ApprovalGroupService {
             } else {
                 boolean res = gApprovalGroupsDAO.saveGAppGroups(group, isNew);
                 response.setSuccess(res);
-            }  
+            }
         } else {
             boolean res = gApprovalGroupsDAO.saveGAppGroups(group, isNew);
-            response.setSuccess(res); 
+            response.setSuccess(res);
         }
         return response;
     }
-    
+
     public boolean hasLoginIdInApproval (String approvalGroup, String businessUnit ) {
         boolean hasLoginId = false;
         List<GSecToApprGrp> gSecToApprList = securityDao.getSecGrpAssociatedToApprovalGrp(approvalGroup, businessUnit);
@@ -570,25 +570,25 @@ public class ApprovalGroupService {
             case "AM":
                 result = loginIdObj.getReceiveAmEmail();
                 break;
-            case "CA": 
+            case "CA":
                 result = loginIdObj.getReceiveCaEmail();
                 break;
             case "CH":
                 result = loginIdObj.getReceiveChEmail();
                 break;
-            case "DM": 
+            case "DM":
                 result = loginIdObj.getReceiveDmEmail();
                 break;
             case "NC":
                 result = loginIdObj.getReceiveNcEmail();
                 break;
-            case "RI": 
+            case "RI":
                 result = loginIdObj.getReceiveRiEmail();
                 break;
             case "SPR":
                 result = loginIdObj.getReceiveSprEmail();
                 break;
-            case "TM": 
+            case "TM":
                 result = loginIdObj.getReceiveTmEmail();
                 break;
             case "GT":
@@ -614,7 +614,7 @@ public class ApprovalGroupService {
     }
 
     public ApprGroupsLoginRelationResponseDTO updateGApprGroupsToLoginRel(ApprGroupsRelUpdateRequestDTO req) throws Throwable {
-        
+
         ApprGroupsLoginRelationResponseDTO response = new ApprGroupsLoginRelationResponseDTO();
         List<String> invalidLoginIds = new ArrayList<>();
 
@@ -643,13 +643,13 @@ public class ApprovalGroupService {
                         rec.setUseAsEscalation("T");
                     } else if(isNullorEmpty(rec.getUseAsEscalation())) {
                         rec.setUseAsEscalation("F");
-                    } 
+                    }
                     if(isNullorEmpty(rec.getAppliesToApprovals())) {
                         rec.setAppliesToApprovals("F");
                     }
                     if("T".equals(rec.getUseAsPrimary())) {
                         // clear existing
-                        //removed because you can manually allow multiple primary. 
+                        //removed because you can manually allow multiple primary.
                         //gApprGroupsToLoginRelDAO.clearUseAsPrimary(req.getApprovalGroup(), req.getBusinessUnit(), req.getAppliesToModule(), rec.getLoginid());
                         rec.setUseAsPrimary("T");
                     } else if(isNullorEmpty(rec.getUseAsPrimary())) {
@@ -674,16 +674,16 @@ public class ApprovalGroupService {
         }
         return response;
     }
-    
+
     public ApprGroupsOverviewResponseDTO getApprGroupsOverview(ApprGroupsRequestDTO req) throws Throwable {
         ApprGroupsOverviewResponseDTO response = new ApprGroupsOverviewResponseDTO();
-        
+
         List<ApprGroupsOverviewDTO> res = gApprGroupsToLoginRelDAO.getApprGroupsOverview(req.getApprovalGroup(), req.getBusinessUnit());
         response.setApprovalGroupRelOverview(res);
-        
+
         return response;
     }
-    
+
     public ApprGroupsOverviewResponseDTO getApprGroupsIds(ApprGroupsRequestDTO req) {
         ApprGroupsOverviewResponseDTO response = new ApprGroupsOverviewResponseDTO();
         List<ApprGroupsOverviewDTO> res = new ArrayList<>();
@@ -740,7 +740,7 @@ public class ApprovalGroupService {
                     }
                 }
             }
-        } 
+        }
         response.setApprovalGroupRelOverview(res);
         return response;
     }

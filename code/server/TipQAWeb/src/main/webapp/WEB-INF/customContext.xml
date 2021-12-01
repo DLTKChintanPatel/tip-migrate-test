@@ -36,7 +36,7 @@
         <property name="locations">
             <list>
                 <value>WEB-INF/system.properties</value>
-                <value type="com.tiptech.tipqaweb.config.RelativeResource">./webapps/system.properties</value>
+                <value type="com.tiptech.tipqaweb.config.RelativeResource">../webapps/TipQAWebMisc/system.properties</value>
             </list>
         </property>
         <property name="ignoreResourceNotFound" value="true"/>
@@ -402,6 +402,8 @@
         <security:intercept-url pattern="/AssetManagement/**" access="permitAll"/>
 
         <!-- following urls are used by un authorized dmviewer user-->
+        <security:intercept-url pattern="/getBuildVersionDetails" access="permitAll"/>
+        <security:intercept-url pattern="/views/**" access="permitAll"/>
         <security:intercept-url pattern="/dv/dmDocumentList" access="permitAll"/>
         <security:intercept-url pattern="/dm/getDocumentFamilyView" access="permitAll"/>
         <security:intercept-url pattern="/getAllBusinessUnitObjList" access="permitAll"/>

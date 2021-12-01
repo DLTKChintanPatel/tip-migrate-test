@@ -103,6 +103,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "GT_NUM_RESULT003" ON "GT_NUM_RESULT" ("BUSINESS_UNIT", "GTSN", "CRIT_CODE", "CRIT_TYPE", "CRIT_SN")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>

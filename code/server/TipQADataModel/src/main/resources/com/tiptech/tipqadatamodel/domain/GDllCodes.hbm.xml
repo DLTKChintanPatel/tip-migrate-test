@@ -64,6 +64,20 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "GDLLCODES002" ON "G_DLL_CODES" ("BUSINESS_UNIT", "PARENT_PK")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GDLLCODES003" ON "G_DLL_CODES" ("BUSINESS_UNIT", "R_STATUS", "CODETYPE_SN")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

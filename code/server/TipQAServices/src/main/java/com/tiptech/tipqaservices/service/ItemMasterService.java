@@ -1,4 +1,4 @@
-// LINT_TAG 98F0D8FBDDBE2E753FF07278823C683A793C73C64730DC823B304F13C914205A
+// LINT_TAG B9CD13CE82F1651C1B15454B01770306B0C88F1877A5CE00DDA285222F92BED5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,6 +71,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -217,7 +218,12 @@ public class ItemMasterService {
     
     public GetItemMasterQueryResponseDTO getItemMasterQueryResult(GetItemMasterQueryRequestDTO request){
         GetItemMasterQueryResponseDTO response = new GetItemMasterQueryResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int)setup.getMaxRecordCount();
         int maxplus = 0;
@@ -244,13 +250,13 @@ public class ItemMasterService {
     public SaveItemMasterRequestDTO createOrUpdateItemMaster(SaveItemMasterRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         SaveItemMasterRequestDTO response = new SaveItemMasterRequestDTO();
         ItemMasterDTO request = req.getgItemMaster();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
 //        if(!isNullorEmpty(request.getNcType()) && !isNullorEmpty(request.getNcSupplier())){
         if(!isNullorEmpty(request.getBusinessUnit())){
             GItemMaster itemMasterRecord = null;
             long GItemMasterPkTemp = 0;
             if(req.isIsUpdating()){
-                itemMasterRecord = itemDAO.getItemMaster(request.getPartNumber(),businessUnitList);
+                itemMasterRecord = itemDAO.getItemMaster(request.getPartNumber(), Arrays.asList(request.getBusinessUnit()));
                 if(itemMasterRecord == null){
                     response.setMessage("ITEM_MASTER_RECORD_NOT_FOUND");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -260,10 +266,9 @@ public class ItemMasterService {
 //                    request.setRevision(itemMasterRecord.getR);
                 }
             }else if(req.isIsCreating()){
-                GItemMaster existingItemMasterRecord = itemDAO.getItemMasterActiveInactive(request.getPartNumber()
-                        , businessUnitList);
-                if(existingItemMasterRecord != null) {
-                    String responseMessage = "A_DUPLICATE_PART_NUMBER_RECORD_ALREADY_EXISTS "+  existingItemMasterRecord.getRStatus();
+                List<GItemMaster> itemMasters = itemDAO.getItemMasterListFromAllCBUByPn(businessUnitList, request.getPartNumber());
+                if(!itemMasters.isEmpty()) {
+                    String responseMessage = "A_DUPLICATE_PART_NUMBER_RECORD_ALREADY_EXISTS "+  itemMasters.get(0).getRStatus();
                     response.setMessage(responseMessage);
                 } else {
                     itemMasterRecord = new GItemMaster();

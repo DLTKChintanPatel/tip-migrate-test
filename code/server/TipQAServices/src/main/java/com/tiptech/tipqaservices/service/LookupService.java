@@ -1,4 +1,4 @@
-// LINT_TAG 6FE0B5166467AA9E3D4A7017B7412E2DD90A8BD9CFD06C7859A7CF96BA1A592F
+// LINT_TAG 65F2A35ABE32E81F1AF06AD71397711B4AF82AD3B69B3A0758CA8CCBB9EB7960
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
+import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
@@ -85,6 +86,7 @@ import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GModelNumber;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProject;
@@ -221,6 +223,8 @@ import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
+import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
@@ -457,6 +461,9 @@ public class LookupService {
     @Autowired
     private ChangeManagementDAO changeManagementDAO;
 
+    @Autowired
+    private GPartGroupDAO gPartGroupDAO;
+
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
     public FindFormBinLocationResponseDTO getBinLocationList(BinLocationDTO req) throws Exception {
@@ -528,6 +535,11 @@ public class LookupService {
         if(!isNullorEmpty(request.getIntervalControlledItem())) {
             filteredItemMaster = filteredItemMaster.stream()
                     .filter(item -> !isNullorEmpty(item.getIntervalControlledItem()) && request.getIntervalControlledItem().equals(item.getIntervalControlledItem()))
+                    .collect(Collectors.toList());
+        }
+        if(!isNullorEmpty(request.getAvailableForMtbf())) {
+            filteredItemMaster = filteredItemMaster.stream()
+                    .filter(item -> !isNullorEmpty(item.getAvailableForMtbfReporting()) && request.getAvailableForMtbf().equals(item.getAvailableForMtbfReporting()))
                     .collect(Collectors.toList());
         }
         logger.debug("findPartNumberList count=" + filteredItemMaster.size());
@@ -650,7 +662,12 @@ public class LookupService {
     public GetContractListRequestDTO getContractList(GetContractRequestDTO gContractReq) {
         GetContractListRequestDTO response = new GetContractListRequestDTO();
         List<GProject> contractList = new ArrayList<>();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<String> businessUnitList;
+        if(gContractReq.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(gContractReq.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(gContractReq.getBusinessUnit());
+        }
         if(isNullorEmpty(gContractReq.getLoginId())){
             gContractReq.setLoginId(userInfo.getLoginId());
         }
@@ -680,7 +697,7 @@ public class LookupService {
 
     public ProgramCodeListResponseDTO getProgramCodesPerModule(FindFormProgramListRequestDTO req) {
         ProgramCodeListResponseDTO response = new ProgramCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GProgramCode> programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req);
         response.setProgramCodes(programCodes);
         return response;
@@ -747,7 +764,7 @@ public class LookupService {
     public FindFormRouteCodeResponseDTO getRouteCodeFindFormList(FindFormRouteCodeRequestDTO req) {
         FindFormRouteCodeResponseDTO response = new FindFormRouteCodeResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        if(req.isCurrentBusinessUnitOnly() == true) {
+        if(!req.isCurrentBusinessUnitOnly()) {
             businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         } else {
             businessUnits.add(req.getBusinessUnit());
@@ -759,7 +776,12 @@ public class LookupService {
 
     public FindFormWorkCenterResponseDTO getWorkCenterList(FindFormWorkCenterRequestDTO req) {
         FindFormWorkCenterResponseDTO response = new FindFormWorkCenterResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<GWorkCenter> workCenterList = workCenter.getWorkCenterList(req, businessUnits);
         response.setWorkCenterList(workCenterList);
         return response;
@@ -773,7 +795,7 @@ public class LookupService {
             String partNumber = serialAssignList.get(0).getPartNumber();
             List<String> assignedSerials = serialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
             //Get serials which are dispositioned to scrap or distroyed
-            List<String> serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, businessUnits, assignedSerials );
+            List<String> serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, businessUnits, assignedSerials, false );
             for(String serialNuber : serialWithFailedDisposition) {
                 for(GSerialAssign serialAssignObj : serialAssignList) {
                     if(serialAssignObj.getSerialnum().equals(serialNuber) ) {
@@ -920,7 +942,13 @@ public class LookupService {
 
     public DefectCodeListResponseDTO getDefectCodesList(DefectCodeFindFormRequestDTO req) {
         DefectCodeListResponseDTO response = new DefectCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
+
         List<GDefectCodes> defectCodes = defectCodesDAO.getDefectCodesList(req, businessUnits);
         response.setgDefectCodes(defectCodes);
         return response;
@@ -1172,8 +1200,17 @@ public class LookupService {
 
     public FindFormPartCriticalityListResponseDTO getPartCriticalityList(FindFormPartCriticalityRequestDTO req) {
         FindFormPartCriticalityListResponseDTO response = new FindFormPartCriticalityListResponseDTO();
-        List<FindFormPartCriticalityResponseDTO> partCriticalityList = partCriticalityDAO.getPartCriticalityList(req);
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<FindFormPartCriticalityResponseDTO> partCriticalityList = partCriticalityDAO.getPartCriticalityList(req, businessUnitList);
         response.setPartCriticalityList(partCriticalityList);
+        return response;
+    }
+
+    public GetPartGroupResponseDTO getPartGroupList(GetPartGroupForAMRequestDTO request){
+        GetPartGroupResponseDTO response = new GetPartGroupResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
+        List<GPartGroup> partGroupList = gPartGroupDAO.getPartGroupForPartGroupQuery(businessUnitList, request.getPartGroup(), request.getDescription());
+        response.setPartGroupList(partGroupList);
         return response;
     }
 

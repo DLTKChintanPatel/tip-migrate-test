@@ -1,3 +1,4 @@
+// LINT_TAG B0C9DA0FC02DBC59D8FD8D6C5BFBEC0E2A1F5506A2A110E2A1C0670C6A5E67D8
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.WorkDayCalendarDAO;
@@ -39,6 +40,12 @@ public class NextDateInRange {
             nextDate = DateUtils.addOrSubtractBusinessDays(baseDate, offset);
         }
         return nextDate;
+    }
+
+    //copy the timestamp from base date to the calculated next date
+    public Date calculateNextDateWithTime(Date baseDate, int offset, String businessUnit) {
+        Date nextDate = calculateNextDate(baseDate, offset, businessUnit);
+        return DateUtils.copyTimeStampFromOneDateToAnotherDate(baseDate, nextDate);
     }
     
         /** Calculate next date in range using work days calender **/

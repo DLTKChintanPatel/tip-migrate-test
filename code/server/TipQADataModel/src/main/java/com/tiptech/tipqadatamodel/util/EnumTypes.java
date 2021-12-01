@@ -1,4 +1,4 @@
-// LINT_TAG F8B3428EA032F7C4EF77FDFE61D8B50777AC1615564FEE7D86FF81F98F698985
+// LINT_TAG 3110EC7F0850D5250EB9CA411750C19A9F89C2C78DF5863FF32D82F82D009AA9
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -657,17 +657,6 @@ public final class EnumTypes {
         }
     };
 
-    public static enum AGENT_VENDOR {
-        DEFAULT_SITE_CODE ("N/A");
-        private final String value;
-        private AGENT_VENDOR(String value) {
-            this.value = value;
-        }
-        public String getValue() {
-            return value;
-        }
-    }
-
     public static enum INTERFACE_DB_TYPE {
         MSSQL ("MSSQL"),
         ORACLE ("Oracle");
@@ -972,11 +961,27 @@ public final class EnumTypes {
         }
     }
 
+    public enum COMMON_BUSINESS_UNITS {
+        UNSPECIFIC_BU ("???");
+        private final String value;
+
+        COMMON_BUSINESS_UNITS(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
     public static enum CONDITIONAL_FORMAT_MODULE_NAMES {
+        CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE ("CONDITIONAL_FORMAT"),
+        
         TCM_INVENTORY_MASTER ("TCM_INVENTORY_MASTER"),
         TCM_VIEW_TRANSACTION ("TCM_VIEW_TRANSACTION"),
         TCM_VIEW_ALLOCATION ("TCM_VIEW_ALLOCATION"),
-        SFE_SHOP_FLOOR_LIST ("SN");
+        SFE_SHOP_FLOOR_LIST ("SN"),
+        FLEET_MANAGEMENT ("FM");
         private final String value;
 
         private CONDITIONAL_FORMAT_MODULE_NAMES(String value) {
@@ -993,7 +998,11 @@ public final class EnumTypes {
         TCM_TRANSACTION ("TCM_TRANSACTION"),
         IM_MATERIAL_ALLOCATION ("IM_MATERIAL_ALLOCATION"),
         G_WORK_ORDERS ("G_WORK_ORDERS"),
-        G_WORK_ORDER_OPERATION_STEPS ("G_WORK_ORDER_OPERATION_STEPS");
+        G_WORK_ORDER_OPERATION_STEPS ("G_WORK_ORDER_OPERATION_STEPS"),
+        SN_LOG_EVENT_SUMMARY ("SN_LOG_EVENT_SUMMARY"),
+        G_ITEM_MASTER_INT_CONTROL ("G_ITEM_MASTER_INT_CONTROL"),
+        G_ITEM_MASTER_REL_SEGMENT ("G_ITEM_MASTER_REL_SEGMENT"),
+        SN_CUSTOM_DATA ("SN_CUSTOM_DATA");
         private final String value;
 
         private CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES(String value) {
@@ -1045,6 +1054,47 @@ public final class EnumTypes {
 
         public static FIND_FORM_USE_CASE from(String value) {
             return Arrays.stream(FIND_FORM_USE_CASE.values())
+                    .filter(r -> r.getValue().equals(value))
+                    .findFirst()
+                    .orElse(null);
+        }
+    };
+
+    public static enum PW_ADMIN {
+        AM_PW_ADMIN("AmPwadmin");
+
+        private final String value;
+        public String getValue() {
+            return value;
+        }
+
+        PW_ADMIN(String value) {
+            this.value = value;
+        }
+
+        public static PW_ADMIN from(String value) {
+            return Arrays.stream(PW_ADMIN.values())
+                    .filter(r -> r.getValue().equals(value))
+                    .findFirst()
+                    .orElse(null);
+        }
+    }
+
+   public static enum MAT_ALLOC_FUNC_ON_OP_COMPLETION {
+        MAT_HANDLE_LIFE_FUNC ("materialHandlingLifeFunction"),
+        MARK_AS_CURED_FUNC ("markAsCuredFunction");
+
+        private final String value;
+        private MAT_ALLOC_FUNC_ON_OP_COMPLETION(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        public static MAT_ALLOC_FUNC_ON_OP_COMPLETION from(String value) {
+            return Arrays.stream(MAT_ALLOC_FUNC_ON_OP_COMPLETION.values())
                     .filter(r -> r.getValue().equals(value))
                     .findFirst()
                     .orElse(null);

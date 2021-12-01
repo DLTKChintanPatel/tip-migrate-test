@@ -1,4 +1,4 @@
-// LINT_TAG 345D83A76EAC1CABEA5EDB669891A539F6F4403BF1E1ADE2F9550C76A989BF79
+// LINT_TAG D999B64206A0C9F772CA22FCFDFB1C7D5664D59F16122B2048A86CACE950339C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,10 +107,6 @@ public class GSerialAssignDAO extends BaseDAO {
         sql.append( "   AND (G_SERIAL_ASSIGN.LAST_OPERATION <> ' UNASSIGN')\n" );
         sql.append( "   AND (G_SERIAL_ASSIGN.LAST_OPERATION <> 'UNASSIGN')\n" );
         sql.append( "   AND (G_SERIAL_ASSIGN.BUSINESS_UNIT = :businessUnit)\n" );
-        sql.append( "   AND (G_SERIAL_ASSIGN.SERIALNUM NOT IN\n" );
-        sql.append( "                (SELECT SERIALNUM\n" );
-        sql.append( "                 FROM INT_SN_TRANS_TMP \n" );
-        sql.append( "                 WHERE (OPERATION LIKE '%UNASSIGN') AND (BUSINESS_UNIT = :businessUnit))) \n" );
         sql.append( " ORDER BY SERIALNUM");
 
         logger.debug( sql.toString() );
@@ -129,12 +125,12 @@ public class GSerialAssignDAO extends BaseDAO {
         return response;
     }
 
-    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO(List<String> buList, String bu, String workOrder) {
+    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO(List<String> buList, String bu, String workOrder, boolean isFromInterface) {
         Session session = sessionFactory.getCurrentSession();
-        return getAssignedSerialNumberForWO(buList, bu, workOrder, session);
+        return getAssignedSerialNumberForWO(buList, bu, workOrder, session, isFromInterface);
     }
     
-    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO(List<String> businessUnitList, String businessUnit, String workOrder, Session session) {
+    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO(List<String> businessUnitList, String businessUnit, String workOrder, Session session, boolean isFromInterface) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         StringBuilder sql = new StringBuilder(3800);
         sql.append( " SELECT G_SERIAL_ASSIGN.SERIALNUM,\n" );
@@ -171,48 +167,50 @@ public class GSerialAssignDAO extends BaseDAO {
         sql.append( "   AND (G_SERIAL_ASSIGN.LAST_OPERATION <> ' UNASSIGN')\n" );
         sql.append( "   AND (G_SERIAL_ASSIGN.LAST_OPERATION <> 'UNASSIGN')\n" );
         sql.append( "   AND (G_SERIAL_ASSIGN.BUSINESS_UNIT = :businessUnit)\n" );
-        sql.append( "   AND (G_SERIAL_ASSIGN.SERIALNUM NOT IN\n" );
-        sql.append( "                (SELECT SERIALNUM\n" );
-        sql.append( "                 FROM INT_SN_TRANS_TMP\n" );
-        sql.append( "                 WHERE (OPERATION LIKE '%UNASSIGN') AND (BUSINESS_UNIT = :businessUnit)))\n" );
-        sql.append( " UNION\n" );
-        sql.append( " SELECT INT_SN_TRANS_TMP.SERIALNUM,\n" );
-        sql.append( "       INT_SN_TRANS_TMP.PART_NUMBER,\n" );
-        sql.append( "       INT_SN_TRANS_TMP.BUSINESS_UNIT,\n" );
-        sql.append( "       INT_SN_TRANS_TMP.STORED_UID,\n" );
-        sql.append( "       INT_SN_TRANS_TMP.RAW_UID,\n" );
-        sql.append( "       INT_SN_TRANS_TMP.OPERATOR,\n" );
-        sql.append( "       INT_SN_TRANS_TMP.OPDATETIME,\n" );
-        sql.append( "       INT_SN_TRANS_TMP.WORK_ORDER,\n" );
-        sql.append( "       INT_SN_TRANS_TMP.CONCATENATED_UID,\n" );
-        sql.append( "       INT_SN_TRANS_TMP.LABEL_PRINTED,\n" );
-        sql.append( "       INT_SN_TRANS_TMP.CUST_SERIAL_NUMBER,\n" );
-        sql.append( "       INT_SN_TRANS_TMP.PROJECT,\n" );
-        sql.append( "       INT_SN_TRANS_TMP.CONTRACT,\n" );
-        sql.append( "       INT_SN_TRANS_TMP.CONTRACT_LINE,\n" );
-        sql.append( "       INT_SN_TRANS_TMP.ASSET_ID,\n" );
-        sql.append( "       INT_SN_TRANS_TMP.CUSTOMER_NUMBER,\n" );
-        sql.append( "       INT_SN_TRANS_TMP.LOCATE_CODE,\n " );
-        sql.append( "       (SELECT CASE WHEN COUNT (*) = 0 THEN 'F'\n" );
-        sql.append( "             ELSE 'T'\n" );
-        sql.append( "             END\n" );
-        sql.append( "          FROM SN_UPPER_LEVEL\n" );
-        sql.append( "         WHERE     (UL_PART_NUMBER = INT_SN_TRANS_TMP.PART_NUMBER)\n" );
-        sql.append( "               AND (UL_SERIAL_NUMBER = INT_SN_TRANS_TMP.SERIALNUM)\n" );
-        sql.append( "               AND (BUSINESS_UNIT = INT_SN_TRANS_TMP.BUSINESS_UNIT)\n" );
-        sql.append( "               AND (R_STATUS = 'A')) AS CONFIG_CREATED,\n" );
-        sql.append( "       G_ITEM_MASTER.ITEM_TYPE,\n" );
-        sql.append( "       G_ITEM_MASTER.PART_DESC\n" );
-        sql.append( "FROM INT_SN_TRANS_TMP  INT_SN_TRANS_TMP\n" );
-        sql.append( "LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER \n" );
-        sql.append( "           ON     (INT_SN_TRANS_TMP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n" );
-        sql.append( "              AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))\n" );
-        sql.append( "WHERE (INT_SN_TRANS_TMP.WORK_ORDER = :workOrder )\n" );
-        sql.append( "  AND (INT_SN_TRANS_TMP.OPERATION <> 'UNASSIGN')\n" );
-        sql.append( "  AND (INT_SN_TRANS_TMP.OPERATION <> ' UNASSIGN')\n" );
-        sql.append( "  AND (INT_SN_TRANS_TMP.BUSINESS_UNIT = :businessUnit)\n" );
-        sql.append( "  AND (   (INT_SN_TRANS_TMP.SERIALNUM IS NOT NULL)\n" );
-        sql.append( "       OR (INT_SN_TRANS_TMP.SERIALNUM <> ''))\n" );
+        if (isFromInterface) {
+            sql.append("   AND (G_SERIAL_ASSIGN.SERIALNUM NOT IN\n");
+            sql.append("                (SELECT SERIALNUM\n");
+            sql.append("                 FROM STG_SERIAL_ASSIGN\n");
+            sql.append("                 WHERE (OPERATION LIKE '%UNASSIGN') AND (BUSINESS_UNIT = :businessUnit)))\n");
+            sql.append(" UNION\n");
+            sql.append(" SELECT STG_SERIAL_ASSIGN.SERIALNUM,\n");
+            sql.append("       STG_SERIAL_ASSIGN.PART_NUMBER,\n");
+            sql.append("       STG_SERIAL_ASSIGN.BUSINESS_UNIT,\n");
+            sql.append("       STG_SERIAL_ASSIGN.STORED_UID,\n");
+            sql.append("       STG_SERIAL_ASSIGN.RAW_UID,\n");
+            sql.append("       STG_SERIAL_ASSIGN.OPERATOR,\n");
+            sql.append("       STG_SERIAL_ASSIGN.OPDATETIME,\n");
+            sql.append("       STG_SERIAL_ASSIGN.WORK_ORDER,\n");
+            sql.append("       STG_SERIAL_ASSIGN.CONCATENATED_UID,\n");
+            sql.append("       STG_SERIAL_ASSIGN.LABEL_PRINTED,\n");
+            sql.append("       STG_SERIAL_ASSIGN.CUST_SERIAL_NUMBER,\n");
+            sql.append("       STG_SERIAL_ASSIGN.PROJECT,\n");
+            sql.append("       STG_SERIAL_ASSIGN.CONTRACT,\n");
+            sql.append("       STG_SERIAL_ASSIGN.CONTRACT_LINE,\n");
+            sql.append("       STG_SERIAL_ASSIGN.ASSET_ID,\n");
+            sql.append("       STG_SERIAL_ASSIGN.CUSTOMER_NUMBER,\n");
+            sql.append("       STG_SERIAL_ASSIGN.LOCATE_CODE,\n ");
+            sql.append("       (SELECT CASE WHEN COUNT (*) = 0 THEN 'F'\n");
+            sql.append("             ELSE 'T'\n");
+            sql.append("             END\n");
+            sql.append("          FROM SN_UPPER_LEVEL\n");
+            sql.append("         WHERE     (UL_PART_NUMBER = STG_SERIAL_ASSIGN.PART_NUMBER)\n");
+            sql.append("               AND (UL_SERIAL_NUMBER = STG_SERIAL_ASSIGN.SERIALNUM)\n");
+            sql.append("               AND (BUSINESS_UNIT = STG_SERIAL_ASSIGN.BUSINESS_UNIT)\n");
+            sql.append("               AND (R_STATUS = 'A')) AS CONFIG_CREATED,\n");
+            sql.append("       G_ITEM_MASTER.ITEM_TYPE,\n");
+            sql.append("       G_ITEM_MASTER.PART_DESC\n");
+            sql.append("FROM STG_SERIAL_ASSIGN  STG_SERIAL_ASSIGN\n");
+            sql.append("LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER \n");
+            sql.append("           ON     (STG_SERIAL_ASSIGN.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n");
+            sql.append("              AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))\n");
+            sql.append("WHERE (STG_SERIAL_ASSIGN.WORK_ORDER = :workOrder )\n");
+            sql.append("  AND (STG_SERIAL_ASSIGN.OPERATION <> 'UNASSIGN')\n");
+            sql.append("  AND (STG_SERIAL_ASSIGN.OPERATION <> ' UNASSIGN')\n");
+            sql.append("  AND (STG_SERIAL_ASSIGN.BUSINESS_UNIT = :businessUnit)\n");
+            sql.append("  AND (   (STG_SERIAL_ASSIGN.SERIALNUM IS NOT NULL)\n");
+            sql.append("       OR (STG_SERIAL_ASSIGN.SERIALNUM <> ''))\n");
+        }
         sql.append( " ORDER BY SERIALNUM");
 
         logger.debug( sql.toString() );

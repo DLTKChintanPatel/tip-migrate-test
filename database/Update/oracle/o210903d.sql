@@ -1171,23 +1171,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903d68';
-	res := update_begin_step(currentfilename, version);
-	if res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE RI_FIRST_ARTICLE 
-			SET FIRST_DATE = CAST(FIRST_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE FIRST_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
     currentfilename := 'o210903d69';
 	res := update_begin_step(currentfilename, version);
 	if res = 0 then
@@ -1247,23 +1230,6 @@ BEGIN
 			Execute Immediate 'UPDATE RI_FIRST_ARTICLE_AUDIT 
 			SET DATE_MODIFIED = CAST(DATE_MODIFIED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
 			WHERE DATE_MODIFIED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903d73';
-	res := update_begin_step(currentfilename, version);
-	if res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE RI_FIRST_ARTICLE_AUDIT 
-			SET FIRST_DATE = CAST(FIRST_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE FIRST_DATE IS NOT NULL';
 		EXCEPTION
 		WHEN table_does_not_exist THEN
 		  NULL;
@@ -1366,23 +1332,6 @@ BEGIN
 			Execute Immediate 'UPDATE RI_MASTER 
 			SET LAST_SKIP_DATE = CAST(LAST_SKIP_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
 			WHERE LAST_SKIP_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903d80';
-	res := update_begin_step(currentfilename, version);
-	if res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE RI_MASTER 
-			SET FIRST_DATE = CAST(FIRST_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE FIRST_DATE IS NOT NULL';
 		EXCEPTION
 		WHEN table_does_not_exist THEN
 		  NULL;
@@ -6951,23 +6900,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903d408';
-	res := update_begin_step(currentfilename, version);
-	if res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE TCM_INVENTORY 
-			SET SHELF_LIFE_EXPIRATION_DATE = CAST(SHELF_LIFE_EXPIRATION_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE SHELF_LIFE_EXPIRATION_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
     currentfilename := 'o210903d409';
 	res := update_begin_step(currentfilename, version);
 	if res = 0 then
@@ -7002,22 +6934,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903d411';
-	res := update_begin_step(currentfilename, version);
-	if res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE TCM_INVENTORY 
-			SET SHELF_LIFE_WIP_EXPIRATION_DATE = CAST(SHELF_LIFE_WIP_EXPIRATION_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE SHELF_LIFE_WIP_EXPIRATION_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
 
     currentfilename := 'o210903d412';
 	res := update_begin_step(currentfilename, version);
@@ -7070,23 +6986,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903d415';
-	res := update_begin_step(currentfilename, version);
-	if res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE TCM_INVENTORY_HIST 
-			SET SHELF_LIFE_EXPIRATION_DATE = CAST(SHELF_LIFE_EXPIRATION_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE SHELF_LIFE_EXPIRATION_DATE IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
     currentfilename := 'o210903d416';
 	res := update_begin_step(currentfilename, version);
 	if res = 0 then
@@ -7095,23 +6994,6 @@ BEGIN
 			Execute Immediate 'UPDATE TCM_INVENTORY_HIST 
 			SET DATE_RECEIVER_COMPLETED = CAST(DATE_RECEIVER_COMPLETED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
 			WHERE DATE_RECEIVER_COMPLETED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903d417';
-	res := update_begin_step(currentfilename, version);
-	if res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE TCM_INVENTORY_HIST 
-			SET SHELF_LIFE_WIP_EXPIRATION_DATE = CAST(SHELF_LIFE_WIP_EXPIRATION_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE SHELF_LIFE_WIP_EXPIRATION_DATE IS NOT NULL';
 		EXCEPTION
 		WHEN table_does_not_exist THEN
 		  NULL;
@@ -7172,23 +7054,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903d421';
-	res := update_begin_step(currentfilename, version);
-	if res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE TCM_TRANSACTION 
-			SET DATE_OF_INVENTORY = CAST(DATE_OF_INVENTORY AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DATE_OF_INVENTORY IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
     currentfilename := 'o210903d422';
 	res := update_begin_step(currentfilename, version);
 	if res = 0 then
@@ -7197,23 +7062,6 @@ BEGIN
 			Execute Immediate 'UPDATE TCM_TRANSACTION 
 			SET DATE_REVISED = CAST(DATE_REVISED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
 			WHERE DATE_REVISED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903d423';
-	res := update_begin_step(currentfilename, version);
-	if res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE TCM_TRANSACTION 
-			SET SHELF_LIFE_EXPIRATION_DATE = CAST(SHELF_LIFE_EXPIRATION_DATE AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE SHELF_LIFE_EXPIRATION_DATE IS NOT NULL';
 		EXCEPTION
 		WHEN table_does_not_exist THEN
 		  NULL;
@@ -7478,23 +7326,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903d439';
-	res := update_begin_step(currentfilename, version);
-	if res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE TM_PERSONNEL 
-			SET DATE_ASSIGNED = CAST(DATE_ASSIGNED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DATE_ASSIGNED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
     currentfilename := 'o210903d440';
 	res := update_begin_step(currentfilename, version);
 	if res = 0 then
@@ -7520,23 +7351,6 @@ BEGIN
 			Execute Immediate 'UPDATE TM_JOB_CODE 
 			SET DATE_REVISED = CAST(DATE_REVISED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
 			WHERE DATE_REVISED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
-    currentfilename := 'o210903d442';
-	res := update_begin_step(currentfilename, version);
-	if res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE TM_PERSONNEL 
-			SET DATE_HIRED = CAST(DATE_HIRED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DATE_HIRED IS NOT NULL';
 		EXCEPTION
 		WHEN table_does_not_exist THEN
 		  NULL;
@@ -7852,23 +7666,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903d461';
-	res := update_begin_step(currentfilename, version);
-	if res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE TM_PERSONNEL_AUDIT 
-			SET DATE_ASSIGNED = CAST(DATE_ASSIGNED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DATE_ASSIGNED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
     currentfilename := 'o210903d462';
 	res := update_begin_step(currentfilename, version);
 	if res = 0 then
@@ -7885,24 +7682,6 @@ BEGIN
 		commit;
 	END;
     END IF;
-
-    currentfilename := 'o210903d463';
-	res := update_begin_step(currentfilename, version);
-	if res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE TM_PERSONNEL_AUDIT 
-			SET DATE_HIRED = CAST(DATE_HIRED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DATE_HIRED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
 
 
 	  -- ----------------------------------------------------------------------

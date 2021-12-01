@@ -24,32 +24,32 @@
         <property name="RStatus" type="string">
             <column name="R_STATUS" length="1" not-null="true" default="'A'" />
         </property>
-        <property name="intervalHours" type="long">
-            <column name="INTERVAL_HOURS" precision="10" scale="0" not-null="true"  default="0"/>
+        <property name="intervalHours" type="big_decimal">
+            <column name="INTERVAL_HOURS" precision="14" scale="4" not-null="true"  default="0"/>
         </property>
-        <property name="intervalHoursWarn" type="long">
-            <column name="INTERVAL_HOURS_WARN" precision="10" scale="0" not-null="true"  default="0"/>
+        <property name="intervalHoursWarn" type="big_decimal">
+            <column name="INTERVAL_HOURS_WARN" precision="14" scale="4" not-null="true"  default="0"/>
         </property>
-        <property name="lifeLimitHours" type="long">
-            <column name="LIFE_LIMIT_HOURS" precision="10" scale="0" not-null="true"  default="0"/>
+        <property name="lifeLimitHours" type="big_decimal">
+            <column name="LIFE_LIMIT_HOURS" precision="14" scale="4" not-null="true"  default="0"/>
         </property>
-        <property name="lifeHoursWarn" type="long">
-            <column name="LIFE_HOURS_WARN" precision="10" scale="0" not-null="true"  default="0"/>
+        <property name="lifeHoursWarn" type="big_decimal">
+            <column name="LIFE_HOURS_WARN" precision="14" scale="4" not-null="true"  default="0"/>
         </property>
-        <property name="intervalUse" type="long">
-            <column name="INTERVAL_USE" precision="10" scale="0" not-null="true"  default="0"/>
+        <property name="intervalUse" type="big_decimal">
+            <column name="INTERVAL_USE" precision="14" scale="4" not-null="true"  default="0"/>
         </property>
-        <property name="intervalUseWarn" type="long">
-            <column name="INTERVAL_USE_WARN" precision="10" scale="0" not-null="true"  default="0"/>
+        <property name="intervalUseWarn" type="big_decimal">
+            <column name="INTERVAL_USE_WARN" precision="14" scale="4" not-null="true"  default="0"/>
         </property>
-        <property name="lifeLimitUse" type="long">
-            <column name="LIFE_LIMIT_USE" precision="10" scale="0" not-null="true"  default="0"/>
+        <property name="lifeLimitUse" type="big_decimal">
+            <column name="LIFE_LIMIT_USE" precision="14" scale="4" not-null="true"  default="0"/>
         </property>
-        <property name="lifeUseWarn" type="long">
-            <column name="LIFE_USE_WARN" precision="10" scale="0" not-null="true"  default="0"/>
+        <property name="lifeUseWarn" type="big_decimal">
+            <column name="LIFE_USE_WARN" precision="14" scale="4" not-null="true"  default="0"/>
         </property>
-        <property name="lifeUse" type="long">
-            <column name="LIFE_USE" precision="10" scale="0" not-null="true"  default="0"/>
+        <property name="lifeUse" type="big_decimal">
+            <column name="LIFE_USE" precision="14" scale="4" not-null="true"  default="0"/>
         </property>
         <property name="whoModified" type="string">
             <column name="WHO_MODIFIED" length="8" not-null="true" />
@@ -73,6 +73,13 @@
     </create>
     <drop></drop>
   </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "G_ITEM_MASTER_REL_SEGMENT002" ON "G_ITEM_MASTER_REL_SEGMENT" ("PART_NUMBER", "BUSINESS_UNIT", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
 
 
 

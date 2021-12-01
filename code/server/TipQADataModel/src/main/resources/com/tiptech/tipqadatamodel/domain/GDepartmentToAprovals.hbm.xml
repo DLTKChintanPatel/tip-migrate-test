@@ -54,6 +54,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_DEPARTMENT_TO_APROVALS02" ON "G_DEPARTMENT_TO_APROVALS" ("BUSINESS_UNIT", "DEPT_NUMBER")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

@@ -1,10 +1,12 @@
-// LINT_TAG 1E33FEAD144ACFF3425409E56590B1EB60EB67BA7EE8C4097AAB91C7FEA02B8C
+// LINT_TAG 4432EFCE1EB9F90611AB3460BA609AEC6FC307EF9B2C05779A3C84599D99BBA6
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -23,6 +25,10 @@ public class ViewAllocationDTO {
     private String ovenAutoclave;
     private String suppressMatAllocToHost;
     private String businessUnit;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date matHandlingExpLifeDate;
+    private Long remHandlingLifeMinCure;
     //TCM_INVENTORYTcm
     private String lotCode;
     private String container;
@@ -153,5 +159,7 @@ public class ViewAllocationDTO {
         this.remainingCoolerMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
         this.roomTemperatureExpirationDate = (Date)element[i++];
+        this.matHandlingExpLifeDate = (Date)element[i++];
+        this.remHandlingLifeMinCure = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
     }
 }

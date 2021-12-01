@@ -217,6 +217,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "SPC_CRITERIA005" ON "SPC_CRITERIA" ("BUSINESS_UNIT", "CRIT_SN")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>

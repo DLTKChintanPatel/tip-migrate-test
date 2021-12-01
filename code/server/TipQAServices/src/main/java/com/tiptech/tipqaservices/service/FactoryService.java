@@ -1,4 +1,4 @@
-// LINT_TAG D9F55267507764C01F0A17EBF7D81F6397039967CD5E462A8D252EE8CDD2FF2C
+// LINT_TAG 965031D5E1D5EC3118F9F240B2CAE2D9BD4A5EB5FD46ECCDB65B781DF1F4543E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,13 +12,14 @@ import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -62,7 +63,7 @@ public class FactoryService {
     
     public FactoryCodeListResponseDTO getFactoryCodesPerModule(FindFormFactoryCodeRequestDTO req) {
         FactoryCodeListResponseDTO response = new FactoryCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GFactoryCode> factoryCodes = factoryDAO.getFactoryCodesPerModule(businessUnits, req);
         response.setgFactoryCodesList(factoryCodes);
         return response;
@@ -70,7 +71,12 @@ public class FactoryService {
     
     public FactoryCodeListResponseDTO listFactoryCodes(ListFactoryCodeRequestDTO req) {
         FactoryCodeListResponseDTO response = new FactoryCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<GFactoryCode> factoryCodes = factoryDAO.listFactoryCodes(businessUnits, req);
         response.setgFactoryCodesList(factoryCodes);
         return response;

@@ -67,10 +67,26 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE  INDEX "STG_WORK_ORDER_ROUTE_HEADER001" ON "STG_WORK_ORDER_ROUTE_HEADER" ("BUSINESS_UNIT", "TRANS_TYPE", "R_STATUS", "HOST_ORGANIZATION", "WORK_ORDER")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE  INDEX "STG_WORK_ORDER_ROUTE_HEADER002" ON "STG_WORK_ORDER_ROUTE_HEADER" ("WORK_ORDER", "BUSINESS_UNIT", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
 
 
 
-  <database-object>
+
+
+
+    <database-object>
     <create>
       CREATE SEQUENCE  "STG_WO_ROUTE_HEADER_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
     </create>

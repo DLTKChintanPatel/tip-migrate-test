@@ -322,7 +322,12 @@
     <drop></drop>
   </database-object>
 
-
+    <database-object>
+        <create>
+            CREATE INDEX "NC_PROCESS_REPORT2" ON "NC_PROCESS_REPORT" ("BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
 
   <database-object>
     <create>

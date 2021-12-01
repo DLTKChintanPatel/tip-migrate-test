@@ -119,6 +119,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "GHOSTVENDORPROCESS004" ON "G_HOST_VENDOR_PROCESS" ("V_NUMBER", "PROCESS_CODE", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

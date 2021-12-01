@@ -39,7 +39,7 @@
 					<pen lineWidth="0.75"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="false"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Severity"]]></textFieldExpression>
 			</textField>
@@ -51,12 +51,12 @@
 					<pen lineWidth="0.75"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="false"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Potential Areas of Impact"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="34" height="55" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="1ee95858-c063-4b96-9d7a-8ac7f0372921">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="40" height="55" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="1ee95858-c063-4b96-9d7a-8ac7f0372921">
 					<property name="com.jaspersoft.studio.unit.x" value="inch"/>
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
@@ -64,7 +64,7 @@
 					<pen lineWidth="0.75"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="false"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Line #"]]></textFieldExpression>
 			</textField>
@@ -77,7 +77,7 @@
 					<pen lineWidth="0.75"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="false"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Risk"]]></textFieldExpression>
 			</textField>
@@ -89,7 +89,7 @@
 					<pen lineWidth="0.75"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="false"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Likelihood"]]></textFieldExpression>
 			</textField>
@@ -101,7 +101,7 @@
 					<pen lineWidth="0.75"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="false"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Risk Impact"]]></textFieldExpression>
 			</textField>
@@ -113,7 +113,7 @@
 					<pen lineWidth="0.75"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="false"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Risk Ratio"]]></textFieldExpression>
 			</textField>
@@ -125,7 +125,7 @@
 					<pen lineWidth="0.75"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="false"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Owner"]]></textFieldExpression>
 			</textField>
@@ -133,27 +133,27 @@
 	</pageHeader>
 	<detail>
 		<band height="14">
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Transparent" x="140" y="0" width="115" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="c60adca5-9a71-41c9-bf9e-e0ffc0089b66"/>
 				<box>
 					<pen lineWidth="0.25"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ptAreasOfImp}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Transparent" x="255" y="0" width="60" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="8d3c9bfc-dbcb-4bf2-ba72-a05842c4edae"/>
 				<box>
 					<pen lineWidth="0.25"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{severity}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Transparent" x="34" y="0" width="106" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="b429eccc-662a-4e86-9a07-1b0a78f0c24a">
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 					<property name="com.jaspersoft.studio.unit.width" value="inch"/>
@@ -162,11 +162,11 @@
 					<pen lineWidth="0.25"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{risk}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Transparent" x="0" y="0" width="34" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="34d637a6-adaf-46a0-991d-4c94251ccef2">
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 					<property name="com.jaspersoft.studio.unit.width" value="inch"/>
@@ -175,21 +175,21 @@
 					<pen lineWidth="0.25"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{taskSequence}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Transparent" x="315" y="0" width="60" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="f9b306b6-f471-42a9-a1dc-d02709f57c2a"/>
 				<box>
 					<pen lineWidth="0.25"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{likelihood}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="375" y="0" width="60" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="f41e1f1a-9abd-4a7d-a08d-a0bfc84de9d0">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{riskRatioColor}]]></propertyExpression>
@@ -198,11 +198,11 @@
 					<pen lineWidth="0.25"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{riskImpact}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="435" y="0" width="60" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="d805b070-5cf1-4086-86b8-b31077bb22e7">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{riskRatioColor}]]></propertyExpression>
@@ -211,17 +211,17 @@
 					<pen lineWidth="0.25"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{riskRatio}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Transparent" x="495" y="0" width="60" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="b699229a-2e89-4d1c-9bfe-5bae9c061dd0"/>
 				<box>
 					<pen lineWidth="0.25"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{owner}]]></textFieldExpression>
 			</textField>

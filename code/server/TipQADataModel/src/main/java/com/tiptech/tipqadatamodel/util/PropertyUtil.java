@@ -1,10 +1,11 @@
-// LINT_TAG 366EB9DAE5FC1461B1A2F769580CE48B5FC16B7DBB90389189A0DADBD4AFE83D
+// LINT_TAG D482809A70EAD3856D9E20CF3B3C34879F18FA2B24F9D2137065CF3C8442D49F
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.tiptech.tipqadatamodel.dto.KeyLabelDTO;
 import net.sf.jasperreports.engine.DefaultJasperReportsContext;
 import net.sf.jasperreports.engine.JRPropertiesUtil;
 import net.sf.jasperreports.engine.JasperReportsContext;
@@ -14,9 +15,12 @@ import org.apache.logging.log4j.Logger;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -32,21 +36,18 @@ public final class PropertyUtil {
     private static Properties systemProperties;
     
     private static final String DEFAULT_LANGUAGE_EXTENSION = "en_US"; //language.properties.en_US
+    public static final String TIPQA_WEB_MISC_FOLDER = "TipQAWebMisc";
 
     private static void initApplicationProperties(String contextPath, String extensionOfLanguageToUpload) throws FileNotFoundException, IOException {
         if (languageProperties == null) {
-            String languageFilesDir = contextPath + File.separator + "WEB-INF" + File.separator + "lang" + File.separator;
-            
+            String languageFilesDir = getSystemLanguageDirectory(contextPath);
+            String languageFilesUserDir = getUserLanguageDirectory(contextPath);
+
             if(extensionOfLanguageToUpload == null || extensionOfLanguageToUpload.trim().length()<=0) {
                 extensionOfLanguageToUpload = DEFAULT_LANGUAGE_EXTENSION;
             }
 
-            File systemLanguageFileToLoad = new File(languageFilesDir + "language.properties."+extensionOfLanguageToUpload);
-            if (!systemLanguageFileToLoad.isFile() || !systemLanguageFileToLoad.exists() || !systemLanguageFileToLoad.canRead()) {
-                logger.error("We DO NOT have the permission to read the language property file specified with extension :"+extensionOfLanguageToUpload);
-                extensionOfLanguageToUpload = DEFAULT_LANGUAGE_EXTENSION;
-                systemLanguageFileToLoad = new File(languageFilesDir + "language.properties."+extensionOfLanguageToUpload);
-            }
+            File systemLanguageFileToLoad = getSystemLanguageFile(languageFilesDir, extensionOfLanguageToUpload);
             FileInputStream fileInput = null;
             InputStreamReader inputRead = null;
             if(systemLanguageFileToLoad.isFile() && systemLanguageFileToLoad.exists() && systemLanguageFileToLoad.canRead()) {
@@ -76,7 +77,21 @@ public final class PropertyUtil {
             } else {
                 logger.info("We DO NOT have the permission to read the custom language property file OR it does NOT exist");
             }
-               
+            File userLanguageFileToLoad = new File(languageFilesUserDir + "language.properties." + extensionOfLanguageToUpload);
+            if (userLanguageFileToLoad.isFile() && userLanguageFileToLoad.exists() && userLanguageFileToLoad.canRead()) {
+                fileInput = new FileInputStream(userLanguageFileToLoad);
+                inputRead = new InputStreamReader(fileInput, "UTF8");
+                if (languageProperties == null) {
+                    languageProperties = new Properties();
+                }
+                languageProperties.load(inputRead);
+                inputRead.close();
+                fileInput.close();
+                fileInput = null;
+            } else {
+                logger.info("We DO NOT have the permission to read the user's language property file OR it does NOT exist");
+            }
+
         }
     }
     
@@ -108,10 +123,13 @@ public final class PropertyUtil {
                 logger.error("We DO NOT have the permission to read the system property file OR it does NOT exist");
             }
             String propertyFilesDir2 = contextPath.split("TipQAWeb")[0];
-            File systemPropFileToLoad2 = new File(propertyFilesDir2 + "system.properties");
+            File systemPropFileToLoad2 = new File(propertyFilesDir2 + TIPQA_WEB_MISC_FOLDER + File.separator + "system.properties");
             FileInputStream fileInput2 = null;
             if (systemPropFileToLoad2.isFile() && systemPropFileToLoad2.exists() && systemPropFileToLoad2.canRead()) {
                 fileInput2 = new FileInputStream(systemPropFileToLoad2);
+                if(systemProperties == null) {
+                    systemProperties = new Properties();
+                }
                 systemProperties.load(fileInput2);
                 fileInput2.close();
                 fileInput2 = null;
@@ -132,7 +150,7 @@ public final class PropertyUtil {
      * practice to load and convert property file to JSON. Can we use
      * JavaPropsMapper ???
      */
-    private static ArrayNode buildAndReturnPropertyObjectAsJSON(Properties properties) {
+    public static ArrayNode buildAndReturnPropertyObjectAsJSON(Properties properties) {
         ArrayNode arrayNode = null;
         if (properties != null) {
             ObjectMapper mapper = new ObjectMapper();
@@ -247,5 +265,101 @@ public final class PropertyUtil {
         }
         return result;
     }
+
+    private static void loadPropertiesFromLanguageFile(Properties properties, File file, String languageDetails) throws IOException {
+        FileInputStream fileInput = null;
+        InputStreamReader inputRead = null;
+        if (file.isFile() && file.exists() && file.canRead()) {
+            fileInput = new FileInputStream(file);
+            inputRead = new InputStreamReader(fileInput, "UTF8");
+            properties.load(inputRead);
+            inputRead.close();
+            fileInput.close();
+        } else {
+            logger.error("We DO NOT have the permission to read the " + languageDetails + " language property file OR it does NOT exist");
+        }
+    }
+
+    private static boolean savePropertiesToFile(Properties properties, File file) throws IOException {
+        boolean success = false;
+        FileOutputStream fileOutput;
+        OutputStreamWriter outputStreamWriter;
+        if (file.isFile() && file.exists() && file.canWrite()) {
+            fileOutput = new FileOutputStream(file);
+            outputStreamWriter = new OutputStreamWriter(fileOutput, StandardCharsets.UTF_8);
+            properties.store(outputStreamWriter, null);
+            outputStreamWriter.close();
+            fileOutput.close();
+            success = true;
+        } else {
+            logger.error("We DO NOT have the permission to write the property file OR it does NOT exist");
+        }
+        return success;
+    }
+
+    private static String getSystemLanguageDirectory(String contextPath) {
+        return contextPath + File.separator + "WEB-INF" + File.separator + "lang" + File.separator;
+    }
+
+    private static String getUserLanguageDirectory(String contextPath) {
+        return new File(contextPath).getParent() + File.separator + TIPQA_WEB_MISC_FOLDER + File.separator + "lang" + File.separator;
+    }
+
+    private static File getSystemLanguageFile(String languageFilesDir, String extensionOfLanguageToUpload) {
+        File systemLanguageFileToLoad = new File(languageFilesDir + "language.properties." + extensionOfLanguageToUpload);
+        if (!systemLanguageFileToLoad.isFile() || !systemLanguageFileToLoad.exists() || !systemLanguageFileToLoad.canRead()) {
+            logger.error("We DO NOT have the permission to read the language property file specified with extension :" + extensionOfLanguageToUpload);
+            extensionOfLanguageToUpload = DEFAULT_LANGUAGE_EXTENSION;
+            systemLanguageFileToLoad = new File(languageFilesDir + "language.properties." + extensionOfLanguageToUpload);
+        }
+        return systemLanguageFileToLoad;
+    }
+
+    public static Properties getLanguageProperties(String contextPath, String extensionOfLanguageToUpload) throws IOException {
+        Properties properties = new Properties();
+        String languageFilesDir = getSystemLanguageDirectory(contextPath);
+        String languageFilesUserDir = getUserLanguageDirectory(contextPath);
+
+        if (extensionOfLanguageToUpload == null || extensionOfLanguageToUpload.trim().length() <= 0) {
+            extensionOfLanguageToUpload = DEFAULT_LANGUAGE_EXTENSION;
+        }
+
+        File systemLanguageFileToLoad = getSystemLanguageFile(languageFilesDir, extensionOfLanguageToUpload);
+        loadPropertiesFromLanguageFile(properties, systemLanguageFileToLoad, "default");
+        File customLanguageFileToLoad = new File(languageFilesDir + "custom" + File.separator + "language.properties." + extensionOfLanguageToUpload);
+        loadPropertiesFromLanguageFile(properties, customLanguageFileToLoad, "custom");
+        File userLanguageFileToLoad = new File(languageFilesUserDir + "language.properties." + extensionOfLanguageToUpload);
+        loadPropertiesFromLanguageFile(properties, userLanguageFileToLoad, "user");
+
+        return properties;
+    }
+
+    public static void saveCustomLanguageProperties(String contextPath, String extensionOfLanguageToUpload, List<KeyLabelDTO> changes) throws Exception {
+        Properties properties = new Properties();
+        String languageFilesUserDir = getUserLanguageDirectory(contextPath);
+        if (extensionOfLanguageToUpload == null || extensionOfLanguageToUpload.trim().length() <= 0) {
+            extensionOfLanguageToUpload = DEFAULT_LANGUAGE_EXTENSION;
+        }
+        File langDirectory = new File(languageFilesUserDir);
+        File userLanguageFileToLoad = new File(languageFilesUserDir + "language.properties." + extensionOfLanguageToUpload);
+
+        boolean folderAndFileExists = false;
+        if (langDirectory.exists() || langDirectory.mkdirs()) {
+            folderAndFileExists = (userLanguageFileToLoad.exists() && userLanguageFileToLoad.isFile()) || userLanguageFileToLoad.createNewFile();
+        }
+
+        if (folderAndFileExists) {
+            loadPropertiesFromLanguageFile(properties, userLanguageFileToLoad, "user");
+            for (KeyLabelDTO label : changes) {
+                properties.setProperty(label.getKey(), label.getLabel());
+            }
+            if (!savePropertiesToFile(properties, userLanguageFileToLoad)) {
+                throw new Exception("Unable to write user language file");
+            }
+        } else {
+            throw new Exception("Unable to create user language file");
+        }
+    }
+
 
 }

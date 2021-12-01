@@ -28,8 +28,12 @@
 						<font size="12" isBold="true"/>
 						<titleExpression><![CDATA["Quality Performance"]]></titleExpression>
 					</chartTitle>
-					<chartSubtitle/>
-					<chartLegend/>
+					<chartSubtitle>
+						<font size="11"/>
+					</chartSubtitle>
+					<chartLegend>
+						<font size="11"/>
+					</chartLegend>
 				</chart>
 				<categoryDataset>
 					<dataset resetType="Report"/>

@@ -1,4 +1,4 @@
-// LINT_TAG A1C17355CF07A75BA13AD2FF34F38C614B9553E2C0E8CF6728F0CF15EAA8F160
+// LINT_TAG 8FB86C5DF3F1C6D0965853D53713474C4F040122E34CD558F4BF3891DC7B34E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,7 +34,7 @@ public class NonconformanceController {
         NcCreateAndUpdateRequestDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = nonconformanceService.createOrUpdateNc(req);
+                response = nonconformanceService.createOrUpdateNc(req, false);
             }
         } catch (Exception e) {
             response = new NcCreateAndUpdateRequestDTO();

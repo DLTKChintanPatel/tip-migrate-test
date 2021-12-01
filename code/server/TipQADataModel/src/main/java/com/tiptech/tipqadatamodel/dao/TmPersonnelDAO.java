@@ -1,4 +1,4 @@
-// LINT_TAG C95BEAF20D0626E4ABDE149FF90BB602F7926468497062721474F8A2FEF7AD44
+// LINT_TAG 28DAA7B51A1B314D551B2B2FCF2398701B5697AA8D9990A359189A4BEA9F548E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,40 +9,41 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
-import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdInfoRespObj;
-import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
+import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationObject;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.sql.SQLException;
-
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
 import org.hibernate.Criteria;
-import org.hibernate.Transaction;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -60,7 +61,7 @@ public class TmPersonnelDAO {
     private DateUtils dateUtils;
     
     
-    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(String businessUnit, QueryOptionsDTO qOptions, List<String> addCrit, int limit) {
+    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(List<String> businessUnits, QueryOptionsDTO qOptions, List<String> addCrit, int limit) {
         StringBuilder sql = new StringBuilder( 1024 );
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -101,7 +102,7 @@ public class TmPersonnelDAO {
             sql.append("\n");
         }
         
-        sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT IN (:businessUnit) ");
         String qStr = sql.toString();
         logger.debug(qStr);
         
@@ -109,7 +110,7 @@ public class TmPersonnelDAO {
         NativeQuery query = session.createNativeQuery(qStr);
         
         if(qStr.contains("businessUnit")) {
-            query.setParameter("businessUnit", businessUnit);
+            query.setParameterList("businessUnit", businessUnits);
         }
         if (limit > 0) {
             query.setMaxResults(limit);
@@ -583,8 +584,10 @@ public class TmPersonnelDAO {
         return personnelList;
     }
 
-    public List<TmPersonnelAudit> checkIfRecordsWithLoginidExistInAudit(String loginid) {
-        Session session = sessionFactory.getCurrentSession();
+    public List<TmPersonnelAudit> checkIfRecordsWithLoginidExistInAudit(String loginid, Session session) {
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<TmPersonnelAudit> criteria = builder.createQuery(TmPersonnelAudit.class);
         Root<TmPersonnelAudit> root = criteria.from(TmPersonnelAudit.class);
@@ -624,6 +627,10 @@ public class TmPersonnelDAO {
         } finally {
             session.close();
         }
+    }
+
+    public void saveOrUpdateObject(Object object, Session session) {
+        session.saveOrUpdate(object);
     }
     
     public Long getMaxPisn() {

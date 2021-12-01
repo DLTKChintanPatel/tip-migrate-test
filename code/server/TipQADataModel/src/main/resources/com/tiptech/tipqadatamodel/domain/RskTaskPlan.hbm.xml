@@ -37,7 +37,7 @@
             </column>
         </property>
         <property name="ptAreasOfImp" type="string">
-            <column name="PT_AREAS_OF_IMP" length="25">
+            <column name="PT_AREAS_OF_IMP" length="50">
                 <comment>An alphanumeric field referring to the ptAreasOfImp.</comment>
             </column>
         </property>
@@ -186,6 +186,13 @@
     <database-object>
         <create>
             CREATE UNIQUE INDEX "RSK_TASK_PLAN001" ON "RSK_TASK_PLAN" ("TPSN","BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "RSK_TASK_PLAN002" ON "RSK_TASK_PLAN" ("RSKSN","BUSINESS_UNIT")
         </create>
         <drop></drop>
     </database-object>

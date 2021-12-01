@@ -9,7 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -19,6 +18,8 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  *
@@ -85,12 +86,12 @@ public class GtToolCriticalityDAO extends BaseDAO {
         return response;
     }
     
-    public GtToolCriticality duplicateAssetCriticalityCode(String toolCriticalityCode, List<String> businessUnits) {
+    public List<GtToolCriticality> duplicateAssetCriticalityCode(String toolCriticalityCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtToolCriticality.class);
         cr.add(Restrictions.eq("toolCriticalityCode", toolCriticalityCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        GtToolCriticality response = (GtToolCriticality) cr.uniqueResult();
+        List<GtToolCriticality> response = cr.list();
         return response;
     }
 

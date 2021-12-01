@@ -1,4 +1,4 @@
-// LINT_TAG 8A31A7C4C81C6EF774434C140C84CA94C11169F5DF9DA4FBAB32E1B0E49ECAB1
+// LINT_TAG F0C5F420304378CDCB11E29F2F6D9FDBC4EB85A45E1431CB6A7B9149C806B91A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,6 +67,8 @@ import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessReportToolCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.GtReorderPointReportDTO;
+import com.tiptech.tipqadatamodel.dto.GtReorderPointSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByEmployeeDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
@@ -120,6 +122,7 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -242,7 +245,8 @@ public class GtReportService {
         String dateFrom = df.format(req.getDateCreatedFrom());
         String dateRange = dateFrom + " TO " + dateTo;
         
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        //List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnitList = Arrays.asList(req.getBusinessUnit());
         List<CalibrationScheduleListDTO> reportList = new ArrayList<>();
         List<CalibrationScheduleDTO> scheduleGroups = gtReportsDAO.calibrationScheduleGroup(req, businessUnitList);
         Long totalCount = 0L;
@@ -527,7 +531,8 @@ public class GtReportService {
         String dateFrom = df.format(req.getDateCreatedFrom());
         String dateRange = dateFrom + " TO " + dateTo;
         
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        //List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnitList = Arrays.asList(req.getBusinessUnit());
         List<PmScheduleListDTO> reportList = new ArrayList<>();
         List<PmScheduleDTO> scheduleGroups = gtReportsDAO.pmScheduleGroup(req, businessUnitList);
         Long totalCount = 0L;
@@ -707,7 +712,8 @@ public class GtReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         List<GtOverdueAssetsEmployeeTransactionReportPrintDTO> gtOverdueAssetList = new ArrayList<>();
         Map parameters = new HashMap();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = Arrays.asList(request.getBusinessUnit());
         gtOverdueAssetList.addAll(gtReportsDAO.getOverDueAssetsForEmployeeTransaction(request, parameters, businessUnits));
         JRBeanCollectionDataSource gtOverdueAssetSource = new JRBeanCollectionDataSource(gtOverdueAssetList);
         parameters.put("reportHeader", "Overdue Assets");
@@ -723,7 +729,8 @@ public class GtReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         List<GtOverdueAssetsSupplierTransactionReportPrintDTO> gtOverdueAssetList = new ArrayList<>();
         Map parameters = new HashMap();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = Arrays.asList(request.getBusinessUnit());
         gtOverdueAssetList.addAll(gtReportsDAO.getOverDueAssetsForSupplierTransaction(request, parameters, businessUnits));
         JRBeanCollectionDataSource gtOverdueAssetSource = new JRBeanCollectionDataSource(gtOverdueAssetList);
         parameters.put("reportHeader", "Overdue Assets");
@@ -747,7 +754,7 @@ public class GtReportService {
     public ReportResponseDTO fillCalibrationHistory(String compiledReportFilePath, GtCalibrationHistoryRequestDTO request) throws JRException {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
-        businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        //businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<GtCalibrationHistorySubReportDTO> gtCalHistSubReports = gtReportsDAO.getCalibrationHistoryReportData(request);
         JRBeanCollectionDataSource assetNumberGroupByDataSource = new JRBeanCollectionDataSource(gtCalHistSubReports);
         JRBeanCollectionDataSource groupByDataSource = new JRBeanCollectionDataSource(gtCalHistSubReports);
@@ -1620,5 +1627,35 @@ public class GtReportService {
 
     private String getReportFrequeny(Long frequency, String frequencyType){
         return (frequency != null) ? (frequency.toString()+ " " + frequencyType) : frequencyType;
+    }
+
+    public ReportResponseDTO reorderPointReport(GtReorderPointReportDTO request) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "gtReorderPoint" + File.separator + "gtReorderPoint.jasper";
+        response = fillReorderPointReport(compiledReportFilePath, request);
+        return response;
+    }
+
+    private ReportResponseDTO fillReorderPointReport(String compiledReportFilePath, GtReorderPointReportDTO request) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<GtReorderPointReportDTO> reorderPointList = gtReportsDAO.getReorderPointList(
+                request.getItemNumber(),
+                request.getGtype(),
+                request.getStockRoom(),
+                businessUnitList
+        );
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "Reorder Point");
+        parameters.put("toolType", request.getGtype());
+        parameters.put("stockRoom", request.getStockRoom());
+        JRBeanCollectionDataSource reorderPointListBean = new JRBeanCollectionDataSource(
+                Arrays.asList(new GtReorderPointSubReportDTO(reorderPointList))
+        );
+        parameters.put("reorderPoint", reorderPointListBean);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        reportService.exportToPdf(jasperPrint, response, "Reorder_Point.pdf");
+        return response;
     }
 }

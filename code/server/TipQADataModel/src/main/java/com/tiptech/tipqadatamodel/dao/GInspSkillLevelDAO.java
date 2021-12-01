@@ -92,7 +92,12 @@ public class GInspSkillLevelDAO extends BaseDAO{
             }
         }
         if(!isNullorEmpty(module) && !isNullorEmpty(appliesToValue)){
-            if("IP".equals(module)){
+            if("IR".equals(module)) {
+                cr.add(
+                        Restrictions.or(
+                                Restrictions.eq("appliesToIp", appliesToValue),
+                                Restrictions.eq("appliesToRi", appliesToValue)));
+            } else if("IP".equals(module)){
                 cr.add(Restrictions.eq("appliesToIp", appliesToValue));
             }
             else if("RI".equals(module)){

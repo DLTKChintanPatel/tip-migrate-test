@@ -455,6 +455,9 @@
                         <distributionFile>
                             <origin>sm_installation_root/CleanDB-Tool.bat</origin>
                         </distributionFile>
+                        <distributionFile>
+                            <origin>sm_installation_root/tipqa-help.zip</origin>
+                        </distributionFile>
                     </distributionFileList>
                 </folder>
                 <folder>
@@ -833,6 +836,22 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
+            </ruleList>
+        </unzip>
+        <unzip>
+            <addToUninstaller>0</addToUninstaller>
+            <destinationDirectory>${installdir}\apache-tomcat\webapps</destinationDirectory>
+            <explanation>Unzipping Help Documentation</explanation>
+            <zipFile>${installdir}\tipqa-help.zip</zipFile>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <isTrue>
+                    <value>${installHelpDoc}</value>
+                </isTrue>
             </ruleList>
         </unzip>
         <createDirectory>
@@ -2511,6 +2530,48 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                         </fileExists>
                     </ruleList>
                 </copyFile>
+                <substitute>
+                    <explanation>Setup Tomcat for HSTS</explanation>
+                    <files>${installDir}\config_backup\web.xml</files>
+                    <type>regexp</type>
+                    <onErrorActionList>
+                        <showInfo>
+                            <text>Error setting up HSTS on Tomcat.</text>
+                        </showInfo>
+                    </onErrorActionList>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <isTrue>
+                            <value>${preserveSettings}</value>
+                        </isTrue>
+                        <fileExists>
+                            <path>${installDir}\config_backup\web.xml</path>
+                        </fileExists>
+                    </ruleList>
+                    <substitutionList>
+                        <substitution>
+                            <pattern>&lt;!-- The mapping for the Set Character Encoding Filter --&gt;</pattern>
+                            <value>&lt;!-- TIPTech change for help doc --&gt;
+	&lt;filter&gt;
+		&lt;filter-name&gt;httpHeaderSecurityTomcat&lt;/filter-name&gt;
+		&lt;filter-class&gt;org.apache.catalina.filters.HttpHeaderSecurityFilter&lt;/filter-class&gt;
+		&lt;init-param&gt;
+			&lt;param-name&gt;antiClickJackingOption&lt;/param-name&gt;
+			&lt;param-value&gt;SAMEORIGIN&lt;/param-value&gt;
+		&lt;/init-param&gt;
+		&lt;/filter&gt;
+	&lt;filter-mapping&gt;
+		&lt;filter-name&gt;httpHeaderSecurityTomcat&lt;/filter-name&gt;
+		&lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+	&lt;/filter-mapping&gt;
+  	&lt;!-- The mapping for the Set Character Encoding Filter --&gt;</value>
+                        </substitution>
+                    </substitutionList>
+                </substitute>
                 <copyFile>
                     <destination>${installDir}\apache-tomcat\conf\web.xml</destination>
                     <origin>${installDir}\config_backup\web.xml</origin>
@@ -2952,6 +3013,14 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </deleteFile>
         <deleteFile>
+            <path>${tomcatDir}\webapps\tipqa-help</path>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </deleteFile>
+        <deleteFile>
             <path>${installDir}</path>
             <ruleList>
                 <isFalse>
@@ -3010,7 +3079,9 @@ The installer found Java at = ${javaw_executable}</text>
         </showText>
         <showText>
             <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost/TipQAWeb/views/home.html or http://localhost/TipQAWeb/sfe/home.html</text>
+            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost/TipQAWeb/views/home.html or http://localhost/TipQAWeb/sfe/home.html
+			or http://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery
+			</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
@@ -3028,7 +3099,7 @@ The installer found Java at = ${javaw_executable}</text>
         </showText>
         <showText>
             <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html or http://localhost:${tomcatPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerqueryW</text>
+            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html or http://localhost:${tomcatPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
@@ -4070,6 +4141,22 @@ No will abort this installation process.</text>
                 </passwordParameter>
             </parameterList>
         </booleanParameterGroup>
+        <booleanParameter>
+            <name>installHelpDoc</name>
+            <title>TIPQA Help Documentation</title>
+            <description>Install TIPQA Help Documentation</description>
+            <explanation></explanation>
+            <value>true</value>
+            <default>true</default>
+            <displayStyle>checkbox-left</displayStyle>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+        </booleanParameter>
     </parameterList>
 </project>
 

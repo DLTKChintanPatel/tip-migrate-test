@@ -32,6 +32,13 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "OP_CRIT_REQ_TOOLS001" ON "OP_CRIT_REQ_TOOLS" ("BUSINESS_UNIT", "OPERATION_CODE")
+        </create>
+        <drop></drop>
+    </database-object>
+
 
   <database-object>
     <create>

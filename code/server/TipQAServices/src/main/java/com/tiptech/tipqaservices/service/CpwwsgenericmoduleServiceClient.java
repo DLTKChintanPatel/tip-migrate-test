@@ -1,4 +1,4 @@
-// LINT_TAG 4BEFFC42D1B79D10178073EFE13A19E6550CE0C36C638C6A892C53C9E395CD5B
+// LINT_TAG 1E04CE8D053D65F50600F583CFBAAB3115A4C0AC3F5861BF40CF9346BDE1611E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -62,6 +62,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 request,
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
+                deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
@@ -85,6 +86,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 request,
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
+                deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
@@ -107,6 +109,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 request,
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(wsTokenUserName, systemName),
+                wsTokenUserName,
                 wsTokenPassword);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
@@ -128,6 +131,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 request,
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
+                deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
@@ -217,6 +221,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 request,
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
+                deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
@@ -289,6 +294,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 request,
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
+                deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
         if (soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
@@ -361,6 +367,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 request,
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
+                deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());

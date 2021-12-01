@@ -1,4 +1,4 @@
-// LINT_TAG B88F0798831F5A82995FFC5E347A4632AFE4B5FC24E85B0D1EF55E6DCB2C893B
+// LINT_TAG D2A733A6AEADDCC2B6748E2026720D30149ECD771A5B9631AED071BB6DD98D95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -339,7 +339,7 @@ public class SourceInspectionService {
         String supplierStatus = null;
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         if(!"T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
-            request.setSiteCode("N/A");
+            request.setSiteCode(userInfo.getDefaultSiteCode());
         }
         List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(request.getSupplier(), request.getSiteCode(), request.getBusinessUnit(), businessUnits);
         if(!isNull(status) && !status.isEmpty()){
@@ -2041,7 +2041,7 @@ public class SourceInspectionService {
         } else {
             snProcRequestDTO.setDefectCode("0");
         }
-        response = snProcService.executeSnProc(snProcRequestDTO, false);
+        response = snProcService.executeSnProc(snProcRequestDTO, false, false);
 
         if (response == null) {
             response = new BaseDTO();

@@ -1,11 +1,10 @@
-// LINT_TAG 91941624F9BA982C71925200FDC2E1D05D3AFF5E52C4E5EC8AFE3FE463083FB3
+// LINT_TAG 71F13D882E9D5528C8F4072DC67B5195D73BB2F191AFAB8A1946ED5340C4C16
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -33,13 +32,16 @@ public class ManufacturingPlanDTO {
     private String planningApprovalType;
     private String planningType;
     private String whoModified;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private String alternate;
     private long latestPlanRevision;
     private String mrpRouteRev;
     private Long cmRecordPk;
+    private Long shopFloorHeaderMtsn;
+    private long shopFloorHeaderAttachGrp;
+    private String shopFloorHeaderEnable;
     
     //G_ITEM_MASTER
     private String partDesc;
@@ -117,7 +119,11 @@ public class ManufacturingPlanDTO {
         this.cmDateCreated = (Date)element[i++];
         this.cmStatus = (String) element[i++];
         this.cmDateClosed = (Date)element[i++];
-
+        this.shopFloorHeaderMtsn = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
+        i++;
+        this.shopFloorHeaderAttachGrp = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
+        i++;
+        this.shopFloorHeaderEnable =  StringHelper.getStringValueFromQueryResult(element[i]);
     }
 
     public void setgManufacturingPlanPk(long gManufacturingPlanPk) {
@@ -398,5 +404,29 @@ public class ManufacturingPlanDTO {
 
     public void setCmDateClosed(Date cmDateClosed) {
         this.cmDateClosed = cmDateClosed;
+    }
+
+    public Long getShopFloorHeaderMtsn() {
+        return shopFloorHeaderMtsn;
+    }
+
+    public void setShopFloorHeaderMtsn(Long shopFloorHeaderMtsn) {
+        this.shopFloorHeaderMtsn = shopFloorHeaderMtsn;
+    }
+
+    public long getShopFloorHeaderAttachGrp() {
+        return shopFloorHeaderAttachGrp;
+    }
+
+    public void setShopFloorHeaderAttachGrp(long shopFloorHeaderAttachGrp) {
+        this.shopFloorHeaderAttachGrp = shopFloorHeaderAttachGrp;
+    }
+
+    public String getShopFloorHeaderEnable() {
+        return shopFloorHeaderEnable;
+    }
+
+    public void setShopFloorHeaderEnable(String shopFloorHeaderEnable) {
+        this.shopFloorHeaderEnable = shopFloorHeaderEnable;
     }
 }

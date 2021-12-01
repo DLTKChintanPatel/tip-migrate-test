@@ -1,10 +1,12 @@
-// LINT_TAG 5A30468D916733E5F13C352AF21A7A10A8CD3448B086EA8A06ACD813F0E9F64D
+// LINT_TAG 8B1E0A04B146FB278721FC5EEDC8FF992F512D48A2CC4888225181034E19DB60
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -32,8 +34,8 @@ public class CalineCls  extends DomainBase {
      private String isAttachmentRevised;
      private String teamRecognized;
      private String teamRecognizedBy;
-     @JsonSerialize(using= UTCDateSerializer.class)
-     @JsonDeserialize(using= UTCDateDeserializer.class)
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date dateTeamRecognized;
      private String isLetterDeleted;
      //These is not database fields

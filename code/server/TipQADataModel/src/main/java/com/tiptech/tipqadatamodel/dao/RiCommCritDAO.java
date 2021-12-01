@@ -1,4 +1,4 @@
-// LINT_TAG EE18BDB82B1B48204214677FE274ECE26600FAB1BD68F1BA3038BCE07F4D5B3C
+// LINT_TAG B162B6B6AF0D09F070C926BAC2C85359913E64EBE4825DD5AFB54D8118F304EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
-import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
@@ -20,7 +19,6 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -174,26 +172,26 @@ public class RiCommCritDAO {
         predicates.add(builder.in(root.get("businessUnit")).value(requestData.getBusinessUnit()));
         predicates.add(builder.in(root.get("RStatus")).value("A"));
 
-        if(!StringHelper.isNullorEmpty(requestData.getCritCode())){
+        if(!isNullorEmpty(requestData.getCritCode())){
             predicates.add(builder.equal(root.get("critCode"), requestData.getCritCode()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getDefectLocation())){
+        if(!isNullorEmpty(requestData.getDefectLocation())){
             predicates.add(builder.equal(root.get("defectLocation"), requestData.getDefectLocation()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getReferenceLocation())){
+        if(!isNullorEmpty(requestData.getReferenceLocation())){
             predicates.add(builder.equal(root.get("referenceLocation"), requestData.getReferenceLocation()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getClassification())){
+        if(!isNullorEmpty(requestData.getClassification())){
             predicates.add(builder.equal(root.get("classification"), requestData.getClassification()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getSkillLevel())){
+        if(!isNullorEmpty(requestData.getSkillLevel())){
             predicates.add(builder.equal(root.get("skillLevel"), requestData.getSkillLevel()));
         }
-        if(!StringHelper.isNullorEmpty(requestData.getAccountability())){
+        if(!isNullorEmpty(requestData.getAccountability())){
             predicates.add(builder.equal(root.get("accountability"), requestData.getAccountability()));
         }
 
@@ -269,7 +267,7 @@ public class RiCommCritDAO {
 
             Criteria cr = session.createCriteria(RiCommCritHist.class);
             cr.add(Restrictions.eq("critCode", critCode));
-            cr.add(Restrictions.le("businessUnit", businessUnit));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
             cr.add(Subqueries.propertyEq("critRev", maxRevisionQuery));
             response = (RiCommCritHist) cr.uniqueResult();
             return response;

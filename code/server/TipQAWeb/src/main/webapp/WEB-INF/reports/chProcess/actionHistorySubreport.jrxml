@@ -20,7 +20,9 @@
 		<band height="18" splitType="Stretch">
 			<textField>
 				<reportElement positionType="Float" x="70" y="0" width="60" height="15" uuid="15549b70-7997-4a8f-b1e6-ebf094f02bf6"/>
-				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Status After"]]></textFieldExpression>
 			</textField>
 			<textField>
@@ -28,14 +30,18 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA["After Dept"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement positionType="Float" x="0" y="0" width="70" height="15" uuid="a9d44b3d-07fd-4794-a590-7b2c718661e1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Status Before"]]></textFieldExpression>
 			</textField>
 			<textField>
@@ -43,7 +49,9 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA["After Resp"]]></textFieldExpression>
 			</textField>
 			<textField>
@@ -51,7 +59,9 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Date of Action"]]></textFieldExpression>
 			</textField>
 			<textField>
@@ -59,7 +69,9 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Delay Time"]]></textFieldExpression>
 			</textField>
 			<textField>
@@ -67,7 +79,9 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Action By"]]></textFieldExpression>
 			</textField>
 			<textField>
@@ -76,7 +90,9 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Revision"]]></textFieldExpression>
 			</textField>
 			<line>
@@ -90,42 +106,54 @@
 				<reportElement positionType="Float" x="0" y="0" width="70" height="15" uuid="ed45c457-6f55-40b7-b7db-6a25c1d51c4c">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{beforeStat}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" x="70" y="0" width="60" height="15" uuid="8b97e3e2-778c-4867-a0aa-682674720f05">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{afterStat}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" x="130" y="0" width="60" height="15" uuid="96eadcbc-b6d9-464e-bf71-6c0e27f0d350">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{afterResp}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" x="190" y="0" width="60" height="15" uuid="1045945c-6fd4-4111-9966-bed29256b357">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{afterDept}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" x="250" y="0" width="80" height="15" uuid="e5da2ff2-a341-4d83-b131-6839bb79e675">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{actionDate}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" x="330" y="0" width="80" height="15" uuid="4edf52a4-7966-49e0-a009-024618a07264">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{delayMin}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
@@ -133,14 +161,18 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{actionBy}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" x="488" y="0" width="45" height="16" uuid="741d036e-e775-4216-85f3-52b516d70981">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{revision}]]></textFieldExpression>
 			</textField>
 		</band>

@@ -19,17 +19,17 @@
     <property name="serialNumber" type="string">
       <column length="40" name="SERIAL_NUMBER" not-null="true"/>
     </property>
-    <property name="currentIntervalHours" type="long">
-      <column name="CURRENT_INTERVAL_HOURS" precision="10" scale="0" not-null="true"/>
+    <property name="currentIntervalHours" type="big_decimal">
+      <column name="CURRENT_INTERVAL_HOURS" precision="14" scale="4" not-null="true"/>
     </property>
-    <property name="totalIntervalHours" type="long">
-      <column name="TOTAL_INTERVAL_HOURS" precision="10" scale="0" not-null="true"/>
+    <property name="totalIntervalHours" type="big_decimal">
+      <column name="TOTAL_INTERVAL_HOURS" precision="14" scale="4" not-null="true"/>
     </property>
-    <property name="currentIntervalUse" type="long">
-      <column name="CURRENT_INTERVAL_USE" precision="10" scale="0" not-null="true"/>
+    <property name="currentIntervalUse" type="big_decimal">
+      <column name="CURRENT_INTERVAL_USE" precision="14" scale="4" not-null="true"/>
     </property>
-    <property name="totalIntervalUse" type="long">
-      <column name="TOTAL_INTERVAL_USE" precision="10" scale="0" not-null="true"/>
+    <property name="totalIntervalUse" type="big_decimal">
+      <column name="TOTAL_INTERVAL_USE" precision="14" scale="4" not-null="true"/>
     </property>
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true" default="'A'"/>
