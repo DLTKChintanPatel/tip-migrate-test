@@ -1,4 +1,4 @@
-// LINT_TAG BD997E37DBFD362D25A5E0F7C1B8B3164AD352ABEDF32FA410925E0CEFA195B0
+// LINT_TAG B2D933DED01DE28A376C22AD295019FFD2209E7DC302925B9249A5EFF06D03AC
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -230,7 +230,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.defectPopupSn = 0;
         this.operationRecord.appliesToIp = "F";
         this.operationRecord.appliesToRouting = "F";
-        this.operationRecord.appliesToNc = "F";
+        this.operationRecord.appliesToNc = "T";
         this.operationRecord.appliesToSpc = "F";
         this.operationRecord.appliesToTc = "F";
         this.operationRecord.appliesToMfg = "T";
