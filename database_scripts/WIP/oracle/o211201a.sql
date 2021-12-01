@@ -2,10 +2,10 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 10/21/2021
+       date: 12/01/2021
    versions: 10.0.0.16
       issue: TWJ-5723
-       desc: 
+       desc: Setting default value 'T' to column APPLIES_TO_NC of G_OPERATION and G_OPERATION_HIST table and updating all existing records of G_OPERATION table.
 */
 
 DECLARE 
@@ -16,7 +16,7 @@ DECLARE
   table_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 BEGIN
-  filename := 'o211021a';
+  filename := 'o211201a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
