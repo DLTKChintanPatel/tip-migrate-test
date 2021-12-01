@@ -1,4 +1,4 @@
-// LINT_TAG A31CB893B3E8738DE7F52308F535557DB7D451011C3E7A5BBE0689B974669EF6
+// LINT_TAG 7FFD52218CC86A8616A0E21CF7F50263F5C2E8B6053DA0AC5F989F0BFF6139F0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -146,7 +146,6 @@ public class TemperatureControlledMaterialService {
 
     public SaveImSetupRequestDTO saveImSetup(SaveImSetupRequestDTO req) throws SQLException, InvalidParameterException, IOException {
         SaveImSetupRequestDTO response = new SaveImSetupRequestDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         ImSetup imSetup = req.getImSetup();
         imSetup.setRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(req.getBusinessUnit()) + 1);
         imSetup.setImSetupPk(0L);
@@ -165,7 +164,7 @@ public class TemperatureControlledMaterialService {
         }
 
         temperatureControlledMaterialDAO.saveObject(imSetup);
-        response.setImSetup(temperatureControlledMaterialDAO.getImSetupByRevision(imSetup.getRevision(), buList));
+        response.setImSetup(temperatureControlledMaterialDAO.getImSetupByRevision(imSetup.getRevision(), req.getBusinessUnit()));
 
         return response;
     }
@@ -952,7 +951,7 @@ public class TemperatureControlledMaterialService {
         ValidateResponseDTO response = new ValidateResponseDTO();
         response.setValid(true);
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(request.getBusinessUnit()), businessUnitList);
+        ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(request.getBusinessUnit()), request.getBusinessUnit());
         if(!ValidationType.Off.getText().equals(imSetup.getToolNumValidate())){
             Calendar currentDate = Calendar.getInstance();
             currentDate.setTime(dateUtils.getCurrentUTCDate());
@@ -973,8 +972,7 @@ public class TemperatureControlledMaterialService {
     public ValidateResponseDTO validateAssetNumber(String assetNumber, String businessUnit) {
         ValidateResponseDTO response = new ValidateResponseDTO();
         response.setValid(true);
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
-        ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(businessUnit), businessUnitList);
+        ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(businessUnit), businessUnit);
         if(("T".equals(imSetup.getReqToolNum()) || ValidationType.Validation.getText().equals(imSetup.getToolNumValidate())) && isNullorEmpty(assetNumber)) {
             response.setValid(false);
             response.setMessage("TOOL_NUM_REQUIRED");

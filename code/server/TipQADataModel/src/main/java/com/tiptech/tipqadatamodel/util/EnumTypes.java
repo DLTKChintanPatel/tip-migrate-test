@@ -1,4 +1,4 @@
-// LINT_TAG 7091B2B5BB4E5D939285E091B7FE8AA1E6105057D7532DB158B7AF00C9C6573C
+// LINT_TAG 3110EC7F0850D5250EB9CA411750C19A9F89C2C78DF5863FF32D82F82D009AA9
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -961,7 +961,22 @@ public final class EnumTypes {
         }
     }
 
+    public enum COMMON_BUSINESS_UNITS {
+        UNSPECIFIC_BU ("???");
+        private final String value;
+
+        COMMON_BUSINESS_UNITS(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
     public static enum CONDITIONAL_FORMAT_MODULE_NAMES {
+        CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE ("CONDITIONAL_FORMAT"),
+        
         TCM_INVENTORY_MASTER ("TCM_INVENTORY_MASTER"),
         TCM_VIEW_TRANSACTION ("TCM_VIEW_TRANSACTION"),
         TCM_VIEW_ALLOCATION ("TCM_VIEW_ALLOCATION"),

@@ -1,4 +1,4 @@
-// LINT_TAG 7E1C40473A6A2527FFCDB01D5AFCCDFEC1FAAF578647145CF8BA0C774DB4AFF5
+// LINT_TAG 86DD3F0422C4775282C9E339BA3D5157ACE9CB8ECA23146B80EF35CD54BA3408
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -178,6 +178,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
     public GProgramCode getProgramCodeData(String programCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getProgramCodeData(session, programCode, businessUnit);
+    }
+
+    public GProgramCode getProgramCodeData(Session session, String programCode, String businessUnit) {
         Criteria cr = session.createCriteria(GProgramCode.class);
         cr.add(Restrictions.eq("programCode", programCode));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -195,6 +199,16 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         query.setParameter("G_CONTRACT_PROGRAM_REL_PK", gContractProgramRelPk);
         query.executeUpdate();
         return true;
+    }
+
+    public List<GContractProgramRel> validateContractProgramData(Session session, String contract, String programCode, long gContractProgramRelPk, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GContractProgramRel.class);
+        cr.add(Restrictions.eq("contract", contract));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.ne("GContractProgramRelPk", gContractProgramRelPk));
+        List<GContractProgramRel> contractProgramData = cr.list();
+        return contractProgramData;
     }
 
     public void saveUpdateContractProgramData(GContractProgramRel gContractProgramRel) {
