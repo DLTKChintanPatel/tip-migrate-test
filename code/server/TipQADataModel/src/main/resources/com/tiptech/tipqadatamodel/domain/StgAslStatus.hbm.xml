@@ -76,8 +76,17 @@
   </database-object>
 
 
+    <database-object>
+        <create>
+            CREATE INDEX "STG_ASL_STATUS001" ON "STG_ASL_STATUS" ("BUSINESS_UNIT", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
 
-  <database-object>
+
+
+
+    <database-object>
     <create>
       CREATE SEQUENCE  "STG_ASL_STATUS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
     </create>

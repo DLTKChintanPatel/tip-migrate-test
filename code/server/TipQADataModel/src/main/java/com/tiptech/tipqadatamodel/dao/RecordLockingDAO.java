@@ -1,4 +1,4 @@
-// LINT_TAG BAF7DC4A2F28C80544EAA854BB95D2C9D78F28DCB7F99177C869E688CB7DA9E0
+// LINT_TAG DEDA2F65A0F76D3010090E1C51965467F0BEF5463485DDA7437DE8231CD50F1F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -100,10 +100,11 @@ public class RecordLockingDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(2048);
         logger.info("Record locking start for login "+ loginId + " and lock sn "+ lockSN + " and module "+ moduleCode);
         sql.append("INSERT INTO G_LOCK_FILE (LOCK_SN, LOCK_BY, LOCK_DATE, MODULE_CODE, BUSINESS_UNIT, RECORD_LOCKED, LOCKED_FOR_OFFLINE, SESSION_ID) \n");
-        sql.append("VALUES (").append(lockSN).append(", '").append(loginId).append("', CURRENT_TIMESTAMP, '").append(moduleCode).append("', '").append(businessUnit).append("', 'T', 'T', '").append(sessionID).append("')");
+        sql.append("VALUES (").append(lockSN).append(", '").append(loginId).append("', :CURRENT_TIME_STAMP, '").append(moduleCode).append("', '").append(businessUnit).append("', 'T', 'T', '").append(sessionID).append("')");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("CURRENT_TIME_STAMP", dateUtils.getCurrentUTCDate());
         int updated = query.executeUpdate();
         logger.info("Record locking completed for login "+ loginId + " and lock sn "+ lockSN + " and module "+ moduleCode);
         return updated;
@@ -113,12 +114,13 @@ public class RecordLockingDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(2048);
         logger.info("Record locking with value start for login "+ loginId + " and lock sn "+ lockSN + " and module "+ moduleCode);
         sql.append("INSERT INTO G_LOCK_FILE (LOCK_SN, LOCK_BY, LOCK_DATE, MODULE_CODE, BUSINESS_UNIT, RECORD_LOCKED, LOCKED_FOR_OFFLINE, LOCK_VALUE, SESSION_ID) \n");
-        sql.append("VALUES (").append(lockSN).append(", '").append(loginId).append("', CURRENT_TIMESTAMP, '").append(moduleCode).append("', '").append(businessUnit).append("', 'T', 'T', :LOCK_VALUE, :SESSIONID)");
+        sql.append("VALUES (").append(lockSN).append(", '").append(loginId).append("', :CURRENT_TIME_STAMP, '").append(moduleCode).append("', '").append(businessUnit).append("', 'T', 'T', :LOCK_VALUE, :SESSIONID)");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("LOCK_VALUE", lockValue);
         query.setParameter("SESSIONID", currentSessionID);
+        query.setParameter("CURRENT_TIME_STAMP", dateUtils.getCurrentUTCDate());
         int updated = query.executeUpdate();
         logger.info("Record locking with value completed for login "+ loginId + " and lock sn "+ lockSN + " and module "+ moduleCode);
         return updated;

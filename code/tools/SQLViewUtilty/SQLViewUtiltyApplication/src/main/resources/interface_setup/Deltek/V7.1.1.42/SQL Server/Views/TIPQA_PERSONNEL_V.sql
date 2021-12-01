@@ -1,4 +1,5 @@
 -- Personnel view (Department From Organization) --
+GO
 IF OBJECT_ID ('<TIPQAWEBVIEW>.TIPQA_PERSONNEL_V', 'View') IS NOT NULL 
 DROP VIEW <TIPQAWEBVIEW>.TIPQA_PERSONNEL_V;
 GO

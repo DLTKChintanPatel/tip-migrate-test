@@ -76,4 +76,18 @@
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "G_PLAN_APPR001" ON "G_PLAN_APPR" ("BUSINESS_UNIT", "PLAN_NUMBER", "PLAN_REVISION")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "G_PLAN_APPR002" ON "G_PLAN_APPR" ("BUSINESS_UNIT", "ITEM_VALUE", "PLAN_ITEM")
+        </create>
+        <drop></drop>
+    </database-object>
+
 </hibernate-mapping>

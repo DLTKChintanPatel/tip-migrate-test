@@ -1,7 +1,12 @@
-// LINT_TAG B9C9752E1C0FF82EECCECD748E13D11CE9218AC2B95D83A768AA79A9CAB3B7A
+// LINT_TAG 5F6B0E5AC3ADE95FE466CA352037F0D2CB6F82BF6AE3005AE2E1E00B20B0F046
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -14,6 +19,8 @@ public class SrPCodes  extends DomainBase {
      private long srPCodesPk;
      private String processCode;
      private String supplierNumber;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date addDate;
      private String status;
      private String loginId;

@@ -1,12 +1,13 @@
-// LINT_TAG 419BD89C1FA1EE8429169A82A9F62DEA641E8682B64854883D0622420770D58B
+// LINT_TAG B642E524FFC88C03867355E4E494DF9AADBAFC4D2857A8A60BCCAFD84A6EB0B7
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -23,8 +24,8 @@ public class AmResultHist  extends DomainBase {
      private Long critRev;
      private String whoModified;
      private String critType;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date revisionDate;
      private String skillLevel;
      private Long resultMtsn;

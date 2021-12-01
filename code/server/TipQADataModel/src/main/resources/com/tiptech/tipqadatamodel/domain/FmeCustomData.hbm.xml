@@ -99,6 +99,12 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX FME_CUSTOM_DATA001 ON FME_CUSTOM_DATA (FMESN, SCREEN_NAME, REVISION, ELEMENT_ID, BUSINESS_UNIT)
+    </create>
+    <drop></drop>
+  </database-object>
 
   <database-object>
     <create>

@@ -49,6 +49,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "CH_PRODUCT_GROUP002" ON "CH_PRODUCT_GROUP" ("BUSINESS_UNIT", "PRODUCT_GROUP", "PRODUCT_GROUP_DESC", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>

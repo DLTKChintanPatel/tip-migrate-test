@@ -240,7 +240,12 @@
         <drop></drop>
     </database-object>
 
-
+    <database-object>
+        <create>
+            CREATE INDEX "STG_NC_HEADER001" ON "STG_NC_HEADER" ("BUSINESS_UNIT", "R_STATUS", "TRANS_TYPE")
+        </create>
+        <drop></drop>
+    </database-object>
 
     <database-object>
         <create>

@@ -62,6 +62,12 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_SUBSCRIPTION_IDENT002" ON "G_SUBSCRIPTION_IDENT" ("BUSINESS_UNIT", "SUBSCRIPTION_IDENT", "SUBSCRIPTION_DESC", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
 
 
   <database-object>

@@ -650,6 +650,15 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "CORRECT006" ON "CORRECT" ("BUSINESS_UNIT", "CANUMBER")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
 
 
   <database-object>

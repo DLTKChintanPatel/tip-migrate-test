@@ -419,6 +419,20 @@
 
     <database-object>
         <create>
+            CREATE INDEX RSK_RECORD002 ON RSK_RECORD ( BUSINESS_UNIT, RSK_STATUS )
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX RSK_RECORD003 ON RSK_RECORD ( RSK_TYPE , BUSINESS_UNIT, RSK_STATUS )
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
             CREATE SEQUENCE "RSK_RECORD_SEQ" MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH
             1 CACHE 20 NOORDER NOCYCLE NOPARTITION
         </create>

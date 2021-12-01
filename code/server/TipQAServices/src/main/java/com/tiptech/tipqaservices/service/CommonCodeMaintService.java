@@ -1,4 +1,4 @@
-// LINT_TAG 99591D09FAEA1B35162DA1876B7FAA3D39E95D340B816C549A7EAE5C0B129C25
+// LINT_TAG 1E0A34A7B8C4687BB6F1AB172715F5F72EA4F0BE3101AF2130AF6C4B2D790C52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1803,7 +1803,7 @@ public class CommonCodeMaintService {
         CauseCodeListResponseDTO response = new CauseCodeListResponseDTO();
         List<String> businessUnits;
         if(request.getQueryLbu()) {
-            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         } else {
             businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
@@ -1813,7 +1813,7 @@ public class CommonCodeMaintService {
 
     public CauseCodeUpdateResponseDTO updateSaveCauseCode(CauseCodeUpdateRequestDTO request) throws Exception {
         CauseCodeUpdateResponseDTO response = new CauseCodeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         GCauseCodes causeCode = gCauseCodesDAO.getCauseCode(request.getCauseRecord().getCauseCode(), businessUnits);
         if(causeCode != null && request.getIsNew() == true) {
             response.setMessage("DUPLICATE_CAUSE_CODE");
@@ -2207,7 +2207,7 @@ public class CommonCodeMaintService {
 
     public FactoryCodeUpdateResponseDTO updateSaveFactoryCode(FactoryCodeUpdateRequestDTO request) throws Exception {
         FactoryCodeUpdateResponseDTO response = new FactoryCodeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ListFactoryCodeRequestDTO listFactoryCodeRequestDTO = new ListFactoryCodeRequestDTO();
         listFactoryCodeRequestDTO.setFactoryCode(request.getFactoryRecord().getFactoryCode());
         listFactoryCodeRequestDTO.setRStatus("A");
@@ -2227,7 +2227,7 @@ public class CommonCodeMaintService {
 
     public CommCodeUpdateResponseDTO updateSaveCommodityCode(CommCodeUpdateRequestDTO request) throws Exception {
         CommCodeUpdateResponseDTO response = new CommCodeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<GCommCode> gCommCodes = gCommCodeDAO.getCommodityCodeList(request.getCommRecord().getCommRefNum(), businessUnits);
         if(!gCommCodes.isEmpty() && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_COMM_CODE");
@@ -2242,7 +2242,7 @@ public class CommonCodeMaintService {
 
     public PartGroupUpdateResponseDTO updateSavePartGroup(PartGroupUpdateRequestDTO request) throws Exception {
         PartGroupUpdateResponseDTO response = new PartGroupUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GPartGroup> partGroups = gPartGroupDAO.getPartGroupForPartGroupQuery(businessUnits, request.getPartGroupRecord().getPartGroup(), null);
         if(!partGroups.isEmpty() && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_PART_GROUP");
@@ -2442,7 +2442,7 @@ public class CommonCodeMaintService {
     public ActionCodeUpdateResponseDTO updateSaveActionCode(ActionCodeUpdateRequestDTO request) throws Exception {
         ActionCodeUpdateResponseDTO response = new ActionCodeUpdateResponseDTO();
         if(!isNullorEmpty(request.getActionCode().getActionCode()) && !request.getActionCode().getActionCode().trim().isEmpty()) {
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
             ActionCodeListRequestDTO listRequest = new ActionCodeListRequestDTO();
             listRequest.setBusinessUnit(request.getActionCode().getBusinessUnit());
             listRequest.setActionCode(request.getActionCode().getActionCode());
@@ -2492,7 +2492,7 @@ public class CommonCodeMaintService {
     public FindingCodeUpdateResponseDTO updateSaveFindingCode(FindingCodeUpdateRequestDTO request) throws Exception {
         FindingCodeUpdateResponseDTO response = new FindingCodeUpdateResponseDTO();
         if(!isNullorEmpty(request.getFindingCode().getFindingCode()) && !request.getFindingCode().getFindingCode().trim().isEmpty()) {
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
             FindingCodeListRequestDTO listRequest = new FindingCodeListRequestDTO();
             listRequest.setBusinessUnit(request.getFindingCode().getBusinessUnit());
             listRequest.setFindingCode(request.getFindingCode().getFindingCode());
@@ -2539,7 +2539,7 @@ public class CommonCodeMaintService {
     public PartCriticalityUpdateResponseDTO updateSavePartCriticality(PartCriticalityUpdateRequestDTO request) throws Exception {
         PartCriticalityUpdateResponseDTO response = new PartCriticalityUpdateResponseDTO();
         if(!isNullorEmpty(request.getPartCriticality().getPartCriticalityCode()) && !request.getPartCriticality().getPartCriticalityCode().trim().isEmpty()) {
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
             PartCriticalityListRequestDTO listRequest = new PartCriticalityListRequestDTO();
             listRequest.setBusinessUnit(request.getPartCriticality().getBusinessUnit());
             listRequest.setPartCriticalityCode(request.getPartCriticality().getPartCriticalityCode());
@@ -7455,7 +7455,7 @@ public class CommonCodeMaintService {
 
     public EndUsePartModelUpdateResponseDTO updateSaveEndUsePartModel(EndUsePartModelUpdateRequestDTO request) {
         EndUsePartModelUpdateResponseDTO response = new EndUsePartModelUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         GModelNumber gModelNumber;
         List<GModelNumber> gModelNumbers = gModelNumberDAO.getModelNumberByModelNumberList(businessUnitList,
                 request.getEndUsePartModel().getModelNumber());
@@ -7568,7 +7568,7 @@ public class CommonCodeMaintService {
 
     public GCategorySaveUpdateResponseDTO saveUpdateGCategory(GCategorySaveUpdateRequestDTO request) {
         GCategorySaveUpdateResponseDTO response = new GCategorySaveUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         GCategory gCategory = null;
         if (request.getgCategory().getGCategoryPk() == 0) {
             GCategoryListRequestDTO gCategoryListRequestDTO = new GCategoryListRequestDTO();

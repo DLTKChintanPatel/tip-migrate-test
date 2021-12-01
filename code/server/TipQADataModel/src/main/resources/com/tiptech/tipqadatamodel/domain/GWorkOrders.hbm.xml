@@ -317,6 +317,20 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "G_WORK_ORDERS006" ON "G_WORK_ORDERS" ("WORK_ORDER", "PLAN_NUMBER", "PLAN_REVISION", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "G_WORK_ORDERS007" ON "G_WORK_ORDERS" ("CHANGE_EVENT_PARENT_WORK_ORDER", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
 
 
   <database-object>

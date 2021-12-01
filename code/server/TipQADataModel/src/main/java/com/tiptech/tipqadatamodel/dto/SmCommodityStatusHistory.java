@@ -1,10 +1,10 @@
-// LINT_TAG 5A71D09B07E72D00BA45C187A98A5A4D05AF829458A34BBE5E6183AC270AF63D
+// LINT_TAG 13D2E05C5CE6F9E16B03C5D140F0EA0D85B27BC0414A6701BD538927D2E38881
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -16,8 +16,8 @@ public class SmCommodityStatusHistory implements SupplierHistoryResponseInt {
     private String supplierStatus;
     private String siteCode;
     private String whoModified;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private String businessUnit;
     private String updateType;

@@ -27,4 +27,12 @@
             </column>
         </property>
     </class>
+
+    <database-object>
+        <create>
+            CREATE INDEX "GDEPARTMENTTOAPROVALSEXT001" ON "G_DEPARTMENT_TO_APROVALS_EXT" ("G_DEPARTMENT_TO_APROVALS_PK", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
 </hibernate-mapping>

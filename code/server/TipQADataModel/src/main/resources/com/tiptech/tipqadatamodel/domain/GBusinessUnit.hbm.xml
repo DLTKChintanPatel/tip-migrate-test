@@ -716,7 +716,26 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX G_BUSINESS_UNIT002 ON G_BUSINESS_UNIT (PARENT_BU, R_STATUS)
+        </create>
+        <drop></drop>
+    </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX G_BUSINESS_UNIT003 ON G_BUSINESS_UNIT (BU_IS_MASTER_BU, R_STATUS)
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX G_BUSINESS_UNIT004 ON G_BUSINESS_UNIT (PARENT_BU, BU_IS_MASTER_BU, R_STATUS)
+        </create>
+        <drop></drop>
+    </database-object>
 
   <database-object>
     <create>

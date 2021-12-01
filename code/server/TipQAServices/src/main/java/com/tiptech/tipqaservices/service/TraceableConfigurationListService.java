@@ -1,4 +1,4 @@
-// LINT_TAG F975A17184FB23BF566F7AD06E1207F3AB3DC89BCAB2D3F2D938AD1B7D146624
+// LINT_TAG 647F17EE6D25EE560C8EA81C03D3FF36AFE9372228D86D9EADCC4CEC0FFFD06D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GItemMasterIntControl;
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1673,6 +1674,24 @@ public class TraceableConfigurationListService {
                     view.setCustomDataSegments(logEventSummaryDataResponse.getCustomDataSegments());
                     view.setgUiElementsList(logEventSummaryDataResponse.getgUiElementsList());
                     view.setRelSegmentList(logEventSummaryDataResponse.getRelSegmentList());
+                }
+
+                if (!isNullorEmpty(view.getPartNumber())) {
+                    List<GItemMasterIntControl> intervalData = itemDAO.getIntervalControl(view.getPartNumber(), view.getBusinessUnit());
+                    GItemMasterIntControl controlTypeHours = intervalData.stream().filter(x -> "Hours".equals(x.getControlType())).findAny().orElse(null);
+                    GItemMasterIntControl controlTypeUse = intervalData.stream().filter(x -> "Use".equals(x.getControlType())).findAny().orElse(null);
+                    if (!isNull(controlTypeHours)) {
+                        view.setHoursInterval(controlTypeHours.getInterval());
+                        view.setHoursWarnAt(controlTypeHours.getWarnAt());
+                        view.setHoursLifeLimit(controlTypeHours.getLifeLimit());
+                        view.setHoursLifeLimitWarnAt(controlTypeHours.getLifeLimitWarnAt());
+                    }
+                    if (!isNull(controlTypeUse)) {
+                        view.setUseInterval(controlTypeUse.getInterval());
+                        view.setUseWarnAt(controlTypeUse.getWarnAt());
+                        view.setUseLifeLimit(controlTypeUse.getLifeLimit());
+                        view.setUseLifeLimitWarnAt(controlTypeUse.getLifeLimitWarnAt());
+                    }
                 }
             }
         }

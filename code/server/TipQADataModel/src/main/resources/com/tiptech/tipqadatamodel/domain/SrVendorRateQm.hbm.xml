@@ -180,5 +180,12 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "SR_VENDOR_RATE_QM002" ON "SR_VENDOR_RATE_QM" ("RATING_FK", "RATING_TYPE")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 </hibernate-mapping>

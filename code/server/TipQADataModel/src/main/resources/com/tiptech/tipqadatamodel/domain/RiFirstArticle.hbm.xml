@@ -179,6 +179,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "RI_FIRST_ARTICLE03" ON "RI_FIRST_ARTICLE" ("BUSINESS_UNIT", "RISN")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>

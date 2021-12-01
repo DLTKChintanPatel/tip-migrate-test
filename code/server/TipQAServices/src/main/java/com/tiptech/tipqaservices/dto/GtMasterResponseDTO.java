@@ -1,4 +1,4 @@
-// LINT_TAG A8D2DA66AB2149A15E2E1F975D144FB65633ABEAEAEA42E4F85FA7A36C9E7C77
+// LINT_TAG EC3FA716B09F748313914DCA8D8FE6A6FA31A5452BE8B10C9AB111691A10F455
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,8 +62,8 @@ public class GtMasterResponseDTO extends BaseDTO {
     private BigDecimal toolNumCost;
     private String lastCalBy;
     private String delinqNoticeSent;
-    @JsonSerialize(using = UTCDateSerializer.class)
-    @JsonDeserialize(using = UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date statusCodeDate;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
@@ -185,6 +185,8 @@ public class GtMasterResponseDTO extends BaseDTO {
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date pmDueDate;
+    private String setAllocMatCureOnOpComp;
+    private String initMachHandlExpInSfe;
 
     private List<CustomDataDTO> additionalFields;
 
@@ -1838,11 +1840,4 @@ public class GtMasterResponseDTO extends BaseDTO {
         this.pmDueDate = pmDueDate;
     }
 
-    public GtMasterExt getGtMasterExt() {
-        return gtMasterExt;
-    }
-
-    public void setGtMasterExt(GtMasterExt gtMasterExt) {
-        this.gtMasterExt = gtMasterExt;
-    }
 }

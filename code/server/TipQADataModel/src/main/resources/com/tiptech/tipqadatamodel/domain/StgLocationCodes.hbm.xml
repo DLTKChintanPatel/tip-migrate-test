@@ -58,9 +58,21 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "STG_LOCATION_CODES001" ON "STG_LOCATION_CODES" ("BUSINESS_UNIT", "R_STATUS", "TRANS_TYPE")
+        </create>
+        <drop></drop>
+    </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "STG_LOCATION_CODES002" ON "STG_LOCATION_CODES" ("BUSINESS_UNIT", "LOCATION_ID")
+        </create>
+        <drop></drop>
+    </database-object>
 
-
+    
   <database-object>
     <create>
       CREATE SEQUENCE  "STG_LOCATION_CODES_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 

@@ -447,6 +447,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "IP_RECORD006" ON "IP_RECORD" ("WORK_ORDER", "BUSINESS_UNIT", "OPERATION_CODE", "STEP_ORDER", "STEP_ORDER_SUB", "INSP_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>

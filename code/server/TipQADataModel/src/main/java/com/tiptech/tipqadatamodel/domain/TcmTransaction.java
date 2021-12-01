@@ -1,9 +1,11 @@
-// LINT_TAG D358D8FE4D92CE74F1400EA38F9432D123681AEFA6878183DF1B201F7C0471C9
+// LINT_TAG 719301B9AAC6E4EBD572D6BD03E9E0EE2E4D8605A21B3236BE2B119C79F36F61
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -18,14 +20,18 @@ public class TcmTransaction extends DomainBase {
     private String poNumber;
     private Long poReleaseNum;
     private Long poLine;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateOfInventory;
     private String receivedBy;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date shelfLifeExpirationDate;
     private Long requalificationPerformed;
     private Long remainingRoomMinutes;
     private String receiverNumber;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateReceiverCompleted;
     private String inspectedBy;
     private String receiverDisposition;

@@ -48,7 +48,7 @@ Begin
     SET @ex = dbo.indexExists('CM_APPR', 'CM_APPR001');
     if @ex < 1
     BEGIN
-        CREATE UNIQUE INDEX CM_APPR001 ON CM_APPR (CMSN,PRESP,REVISION,BUSINESS_UNIT);
+        CREATE INDEX CM_APPR001 ON CM_APPR (CMSN,PRESP,REVISION,BUSINESS_UNIT);
     END;
 	
 	-- ----------------------------------------------------------------------

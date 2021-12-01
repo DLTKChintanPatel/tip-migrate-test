@@ -74,6 +74,13 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "G_ITEM_MASTER_REL_SEGMENT002" ON "G_ITEM_MASTER_REL_SEGMENT" ("PART_NUMBER", "BUSINESS_UNIT", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
+
 
 
   <database-object>

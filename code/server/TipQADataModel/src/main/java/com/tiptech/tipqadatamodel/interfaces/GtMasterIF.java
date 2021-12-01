@@ -1,4 +1,4 @@
-// LINT_TAG 3227EEE12AA1AC89928112764B9F173855A69AE0AA180FD5D8E4D5A001A5AE64
+// LINT_TAG E8266091939FE8A37D6D0B59D0FFD8647308FC2D798A21A3DC3013D9BC0FEF6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -253,6 +253,10 @@ public interface GtMasterIF {
     public void setWhoModified(String whoModified);
     public String getStorageType();
     public void setStorageType(String storageType);
+    public String getSetAllocMatCureOnOpComp();
+    public void setSetAllocMatCureOnOpComp(String setAllocMatCureOnOpComp);
+    public String getInitMachHandlExpInSfe();
+    public void setInitMachHandlExpInSfe(String initMachHandlExpInSfe);
     public GtMasterExt getGtMasterExt();
     public void setGtMasterExt(GtMasterExt gtMasterExt);
 }

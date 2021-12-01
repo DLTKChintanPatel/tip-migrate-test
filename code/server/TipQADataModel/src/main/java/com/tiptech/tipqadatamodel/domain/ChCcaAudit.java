@@ -1,12 +1,13 @@
-// LINT_TAG 48C2F10B326439F1E4C9D42F0D8DAD7DEED8BC39291DEA02E844A8D47D601AE7
+// LINT_TAG 8874391C21C6DB238AD899C97F315A9A746C2CA14AB0EC66CFFA595E2922A456
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -24,8 +25,8 @@ public class ChCcaAudit  extends DomainBase {
      private Long causeMtsn;
      private Long preventMtsn;
      private String whoModified;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateModified;
      private long attachGrpCause;
      private long attachGrpCorr;

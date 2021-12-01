@@ -45,6 +45,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "SR_MEMO_TEXT002" ON "SR_MEMO_TEXT" ("BUSINESS_UNIT", "MTSN", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>

@@ -64,7 +64,12 @@
     <drop></drop>
   </database-object>
 
-
+  <database-object>
+    <create>
+      CREATE INDEX "GT_INTERVAL_RESULT002" ON "GT_INTERVAL_RESULT" ("BUSINESS_UNIT", "TOOL_NUM", "INTERVAL_TYPE")
+    </create>
+    <drop></drop>
+  </database-object>
 
   <database-object>
     <create>

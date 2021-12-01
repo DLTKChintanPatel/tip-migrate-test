@@ -1,4 +1,4 @@
-// LINT_TAG 116446D348DA613876EB7720604BC808826982E53E0CE44C7CA2228074752296
+// LINT_TAG 661DF00E9E92BFA96FFE75AE561609A887D43C613727B368E0AFD097673C4EEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -149,22 +149,15 @@ public class BusinessUnitService {
         List<String> businessUnitList = new ArrayList<>();
         if (gBusinessUnit != null) {
             businessUnitList.add(gBusinessUnit.getBusinessUnit());
-            if (userInfo != null && userInfo.getConsolidatedSecurityGroup() != null) {
-                String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
-                if (gBusinessUnit.getParentBu() != null) {
-                    if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
-                        if ("T".equals(allowQueryLbuCodeMaint)) {
-                            List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
-                            for (GBusinessUnit bu : childBusinessUnits) {
-                                if (!bu.getBusinessUnit().equals(gBusinessUnit.getBusinessUnit())) {
-                                    businessUnitList.add(bu.getBusinessUnit());
-                                }
-                            }
-                        }
-                    } else {
-                        businessUnitList.add(gBusinessUnit.getParentBu());
+            if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
+                List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
+                for (GBusinessUnit bu : childBusinessUnits) {
+                    if (!bu.getBusinessUnit().equals(gBusinessUnit.getBusinessUnit())) {
+                        businessUnitList.add(bu.getBusinessUnit());
                     }
                 }
+            } else {
+                businessUnitList.add(gBusinessUnit.getParentBu());
             }
         }
         return businessUnitList;
@@ -226,17 +219,17 @@ public class BusinessUnitService {
         List<String> businessUnitList = new ArrayList<>();
         
         if (gBusinessUnit != null) {
-            String allowQueryLbuCodeMaint = !isNull(userInfo) && !isNull(userInfo.getConsolidatedSecurityGroup()) ? userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint() : "T"; // For API's when user will not login
+            //String allowQueryLbuCodeMaint = !isNull(userInfo) && !isNull(userInfo.getConsolidatedSecurityGroup()) ? userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint() : "T"; // For API's when user will not login
             if (gBusinessUnit.getParentBu() != null) {
                 if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
-                    if ("T".equals(allowQueryLbuCodeMaint)) {
-                        List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
-                        for (GBusinessUnit bu : childBusinessUnits) {
-                            businessUnitList.add(bu.getBusinessUnit());
-                        }
-                    } else {
-                        businessUnitList.add(gBusinessUnit.getParentBu());
+//                    if ("T".equals(allowQueryLbuCodeMaint)) {
+                    List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
+                    for (GBusinessUnit bu : childBusinessUnits) {
+                        businessUnitList.add(bu.getBusinessUnit());
                     }
+//                    } else {
+//                        businessUnitList.add(gBusinessUnit.getParentBu());
+//                    }
 
                 } else {
                     businessUnitList.add(gBusinessUnit.getBusinessUnit());

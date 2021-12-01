@@ -1,4 +1,4 @@
-// LINT_TAG 885377D3E620F18DA7DB373943739AABC87500885B7DF066740BDEA2DCF3C139
+// LINT_TAG 76522CBED62DC2B9EE33512CFDD8FF4DB0292A2AFC630F86E22922AC2E926816
 package com.tiptech.tipqadatamodel.dao;
 
 /**
@@ -211,7 +211,7 @@ public class SerialDAO extends BaseDAO {
         result.setFromHost( (String) item[59] );
         result.setFunctional( (String) item[60] );
         result.setHeatCode( (String) item[61] );
-//        result.setHostLastImportDate( (String) item[62] );
+        result.setHostLastImportDate( (Date) item[62] );
         result.setHostMrpType( (String) item[63] );
         result.setHostOrganization( (String) item[64] );
         result.setLabelPrinted( (String) item[65] );

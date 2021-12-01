@@ -333,6 +333,14 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "CH_IDENTIFICATION003" ON "CH_IDENTIFICATION" ("BUSINESS_UNIT", "CHNUMBER")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 
   <database-object>
     <create>

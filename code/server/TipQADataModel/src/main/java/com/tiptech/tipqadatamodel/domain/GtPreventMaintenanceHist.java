@@ -1,10 +1,12 @@
-// LINT_TAG 21A8A0A9EA5B3501C4F69665FCD0615E32FE579900E85EE8E79887F1D92608FB
+// LINT_TAG 6D6136D192C4CACAF474910AA66781840989177AA91672E93E48DEBC2CB68EB0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -23,20 +25,30 @@ public class GtPreventMaintenanceHist  extends DomainBase {
      private String businessUnit;
      private String commRefNum;
      private String maintainedIntOrExt;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date lastPmDate;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date pmDueDate;
      private String certificateNum;
      private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date escPmDate;
      private String escPmLoginid;
      private String pmStatus;
      private String pmComplete;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date completeDate;
      private Long ncsn;
      private Long gtsn;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date nextPmDate;
      private String VNumber;
      private Long pmFrequency;

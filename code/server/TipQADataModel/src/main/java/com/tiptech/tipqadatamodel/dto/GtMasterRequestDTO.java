@@ -1,4 +1,4 @@
-// LINT_TAG 2BE70C1BD7AA68EFF8A2FAA19D45C6F815227230A318B2A2EE2B2EF5FE338126
+// LINT_TAG C447757979F860AE994F40360C333FF289162590840E6A8A880EECD1FDD3A457
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.domain.GtMasterExt;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
@@ -27,8 +29,8 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String gtype;
     private String category;
     private String certificateNum;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date lastActivityDate;
     private String gaugeIdentity;
     private String location;
@@ -39,11 +41,11 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String frequencyType;
     private String associatedTo;
     private String commRefNum;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date lastCalDate;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date calDueDate;
     private Long totalNumUses;
     private Long calUses;
@@ -58,14 +60,14 @@ public class GtMasterRequestDTO extends BaseDTO {
     private BigDecimal toolNumCost;
     private String lastCalBy;
     private String delinqNoticeSent;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date statusCodeDate;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date delinqNoticeDate;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date purchaseDate;
     private String modelNum;
     private String rangeNum;
@@ -97,8 +99,8 @@ public class GtMasterRequestDTO extends BaseDTO {
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date escCalibDate;
     private String escCalibLoginid;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date escTransDate;
     private String escTransLoginid;
     private long attachmentGrp;
@@ -107,21 +109,21 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String fedSupplyClass;
     private String owningContract;
     private String contractAuthDoc;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date contractAuthDate;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date contractPostDate;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date invDate;
     private String invRefDoc;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date invRefDocDate;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date invPostDate;
     private String toolClass;
     private String unitOfMeasure;
@@ -142,8 +144,8 @@ public class GtMasterRequestDTO extends BaseDTO {
     private Long pmGtsn;
     private String pmStatus;
     private String locationCode;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateService;
     private String VNumber;
     private BigDecimal cost;
@@ -155,14 +157,14 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String invLastAccounted;
     private String technician;
     private String transOutDisplayMessage;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dueDate;
     private String skillLevel;
     private String recalcCalDue;
     private String siteCode;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date recalcCalStatusDate;
     private String passFail;
     private String nationalStockroomNumber;
@@ -171,8 +173,8 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String rawUid;
     private String concatenatedUid;
     private String uidConfirmed;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateConfirmed;
     private String whoConfirmed;
     private String toolCriticalityCode;
@@ -190,6 +192,8 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String catalogText;
     private String toolLimitationComments;
     private String storageType;
+    private String setAllocMatCureOnOpComp;
+    private String initMachHandlExpInSfe;
 
 
     //is call from Interface - Agent variable
@@ -1987,11 +1991,4 @@ public class GtMasterRequestDTO extends BaseDTO {
         this.sourceToolNum = sourceToolNum;
     }
 
-    public GtMasterExt getGtMasterExt() {
-        return gtMasterExt;
-    }
-
-    public void setGtMasterExt(GtMasterExt gtMasterExt) {
-        this.gtMasterExt = gtMasterExt;
-    }
 }

@@ -86,6 +86,12 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_SEC_TO_SPR_TYPE002" ON "G_SEC_TO_SPR_TYPE" ("SECURITY_GROUP", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
 
 
   <database-object>

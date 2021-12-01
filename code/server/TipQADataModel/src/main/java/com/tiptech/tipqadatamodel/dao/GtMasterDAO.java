@@ -1,4 +1,4 @@
-// LINT_TAG 2A7AADC38FAF4BDB1B435A1E7BF9E10861F381EB1A46B4EF00FC326632BC3203
+// LINT_TAG A6FA055ABB386198DAFBEA03DE85A5DF404FF973596B8EB9BFDDA1EB14BB360
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -554,6 +555,9 @@ public class GtMasterDAO extends BaseDAO {
         sql.append("GT_MASTER.WHO_CONFIRMED, \n");                              // 115
         sql.append("GT_MASTER.WHO_MODIFIED, \n");
         sql.append("GT_MASTER.STORAGE_TYPE, \n");
+        sql.append("GT_MASTER.SET_ALLOC_MAT_CURE_ON_OP_COMP, \n");
+        sql.append("GT_MASTER.INIT_MACH_HANDL_EXP_IN_SFE, \n");
+
         sql.append("GT_MASTER_EXT.GT_MASTER_PK GT_MASTER_EXT_PK , \n");
         sql.append("GT_MASTER_EXT.USE_ASSET_STOCK_LOC_REL ");
     }
@@ -804,13 +808,16 @@ public class GtMasterDAO extends BaseDAO {
         idx++;
         obj.setStorageType((String)item[idx]);
         idx++;
-        obj.setGtMasterExt(new GtMasterExt());
+        obj.setSetAllocMatCureOnOpComp(StringHelper.getStringValueFromQueryResult(item[idx]));
+        idx++;
+        obj.setInitMachHandlExpInSfe(StringHelper.getStringValueFromQueryResult(item[idx]));
+ 	obj.setGtMasterExt(new GtMasterExt());
+	idx++;
         Number gtMasterPkInExt = (Number) item[idx];
         idx++;
         obj.getGtMasterExt().setGtMasterPk(gtMasterPkInExt == null ? 0L : gtMasterPkInExt.longValue());
         obj.getGtMasterExt().setBusinessUnit(obj.getBusinessUnit());
-        obj.getGtMasterExt().setUseAssetStockLocRel((String)item[idx]);
-
+        obj.getGtMasterExt().setUseAssetStockLocRel((String)item[idx])
         return idx;
     }
     

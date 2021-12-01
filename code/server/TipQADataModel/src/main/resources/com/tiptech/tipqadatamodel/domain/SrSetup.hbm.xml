@@ -737,6 +737,14 @@
   </database-object>
 
 
+    <database-object>
+        <create>
+            CREATE INDEX "SR_SETUP002" ON "SR_SETUP" ("BUSINESS_UNIT", "SR_SETUP_PK", "SR_CATEGORY", "SR_CATEGORY_REV")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
   <database-object>
     <create>
       CREATE SEQUENCE  "SR_SETUP_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 

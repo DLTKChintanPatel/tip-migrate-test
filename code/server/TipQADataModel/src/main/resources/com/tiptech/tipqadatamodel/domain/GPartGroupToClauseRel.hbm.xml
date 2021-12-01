@@ -71,4 +71,11 @@
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "G_PART_GROUP_TO_CLAUSE_REL002" ON "G_PART_GROUP_TO_CLAUSE_REL" ("BUSINESS_UNIT", "PART_GROUP")
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

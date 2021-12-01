@@ -199,6 +199,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "GT_CUST_TRANS003" ON "GT_CUST_TRANS" ("BUSINESS_UNIT", "TOOL_NUM", "TOOL_NUM_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

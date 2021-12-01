@@ -1,4 +1,4 @@
-// LINT_TAG 8A1BCB919B22B564989D501EC2EC19FF6CAE093C168F9A216D608034178E7A82
+// LINT_TAG BF70945FDE39438D7BC175AF00456E55AA8474DAF23D859247C4F549FF43445
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -517,7 +517,7 @@ public class ChangeManagementService {
         final EnumTypes.CM_RECORD_STATUS status = EnumTypes.CM_RECORD_STATUS.from(cmRecord.getCmStatus());
         return switch (status) {
             case WP -> cmRecord.getDueDate();
-            default -> dateUtils.getCurrentUTCDate();
+            default -> dateUtils.getCurrentBuTimeZoneDate(cmRecord.getBusinessUnit());
         };
     }
 
@@ -1327,11 +1327,13 @@ public class ChangeManagementService {
             existingApprovalsRows.add(cmAppr);
             changeManagementDAO.saveOrUpdateObjects(existingApprovalsRows);
         } else {
+            boolean updateCmRecord = false;
             if ("REJ".equals(cmAppr.getApprovalStatus())) {
                 String[] exclude = {"approvedby", "approvalStatus", "datetimeAppr", "revision", "cmApprPk"};
                 CmAppr cmApprNew = new CmAppr();
                 BeanUtils.copyProperties(cmAppr, cmApprNew, exclude);
                 cmApprNew.setRevision(cmRecord.getCmRev());
+                updateCmRecord = true;
                 changeManagementDAO.saveOrUpdate(cmApprNew);
             }
             Date now = dateUtils.getCurrentUTCDate();
@@ -1343,8 +1345,11 @@ public class ChangeManagementService {
                 if (!isNullorEmpty(request.getReassignTo())) {
                     List<CmAppr> cmApprList = changeManagementDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
                     populateReassignFieldsAndSendEmail(cmRecord, typeHist, request.getReassignTo(), null, null, true, false, cmApprList);
-                    changeManagementDAO.saveOrUpdate(prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), now));
+                    updateCmRecord = true;
                 }
+            }
+            if(updateCmRecord) {
+                changeManagementDAO.saveOrUpdateCmRecord(prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), now));
                 response.setCmRecord(cmRecord);
             }
         }

@@ -235,8 +235,14 @@
     <drop></drop>
   </database-object>
 
-
-
+    <database-object>
+        <create>
+            CREATE INDEX "STG_PERSONNEL001" ON "STG_PERSONNEL" ("DFLT_BUSINESS_UNIT", "R_STATUS", "TRANS_TYPE")
+        </create>
+        <drop></drop>
+    </database-object>
+    
+    
   <database-object>
     <create>
       CREATE SEQUENCE  "STG_PERSONNEL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 

@@ -1,4 +1,4 @@
-// LINT_TAG AF67B1E9BC21F31950489F0210521DC3960023FD6141C6C3AF12F00AA59AF59B
+// LINT_TAG 21D4C52C79FE623392EE2F31F442309268B8D947664934B0B43274D8982C01F3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -42,8 +42,8 @@ public class GtPreventMaintenance  extends DomainBase {
      private String escPmLoginid;
      private String pmStatus;
      private String pmComplete;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date completeDate;
      private Long ncsn;
      private Long gtsn;

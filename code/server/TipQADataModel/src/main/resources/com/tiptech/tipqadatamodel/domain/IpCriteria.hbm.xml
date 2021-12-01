@@ -439,6 +439,21 @@
   </database-object>
 
 
+  <database-object>
+    <create>
+      CREATE INDEX "IPCRITERIA005" ON "IP_CRITERIA" ("BUSINESS_UNIT", "CRIT_SN", "PART_NUMBER", "PART_REVISION")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "IPCRITERIA006" ON "IP_CRITERIA" ("BUSINESS_UNIT", "OPERATION_CODE", "STEP_ORDER", "STEP_ORDER_SUB", "PART_NUMBER", "PART_REVISION", "CRIT_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
   <database-object>
     <create>

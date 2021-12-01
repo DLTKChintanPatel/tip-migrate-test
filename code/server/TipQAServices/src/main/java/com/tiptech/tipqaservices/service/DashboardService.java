@@ -1,4 +1,4 @@
-// LINT_TAG 3D92F3DED310FAE1A230F25D6E22BBFD9439C5207B3A25E199E84A3D2E8B625
+// LINT_TAG 94517574D7EBBBCA4FDC58F89CC8956532F4D5AA59EE4CFCDBB62F8B2102B54B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierCommunicationDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceBlendDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -36,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
+import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
@@ -200,6 +202,9 @@ public class DashboardService {
 
     @Autowired
     BusinessUnitService businessUnitService;
+
+    @Autowired
+    SupplierCommunicationDAO supplierCommunicationDao;
 
     public List<DashboardResponseDTO> getQueries(String loginId, String businessUnit) throws SQLException {
         return gDashboardConfigWebDAO.getQueries()
@@ -692,11 +697,35 @@ public class DashboardService {
         int startMonth = cal.get(Calendar.MONTH);
         int startYear  = cal.get(Calendar.YEAR);
         startMonth = startMonth + 2;  //Calendar.MONTH is 1 less from current so add 1. getSupplierRatesForBlendRating sql query doesn't return current result if startMonth = ratingMonth so add another 1. So add total 2.
-        long targetMonths = 48;
-        Date activityDateLimit = com.tiptech.tipqadatamodel.util.DateUtils.truncate(com.tiptech.tipqadatamodel.util.DateUtils.addOrSubtractMonths(com.tiptech.tipqadatamodel.util.DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonths));
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        SrVendorLetter letterSetupDef = supplierCommunicationDao.getLetterSetupPortalDefaultRecord(businessUnitList);
+        long targetMonthsDeliveryChart = Objects.isNull(letterSetupDef) ? 0 : letterSetupDef.getPeriodsDelvryChart() - 1;
+        long targetMonthsQualityChart = Objects.isNull(letterSetupDef) ? 0 : letterSetupDef.getPeriodsQualityChart() - 1;
+        Date activityDateLimitDeliveryChart = com.tiptech.tipqadatamodel.util.DateUtils.truncate(com.tiptech.tipqadatamodel.util.DateUtils.addOrSubtractMonths(com.tiptech.tipqadatamodel.util.DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsDeliveryChart));
+        Date activityDateLimitQualityChart = com.tiptech.tipqadatamodel.util.DateUtils.truncate(com.tiptech.tipqadatamodel.util.DateUtils.addOrSubtractMonths(com.tiptech.tipqadatamodel.util.DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsQualityChart));
         //endYear and endMonth are in the past
-        int endYear = com.tiptech.tipqadatamodel.util.DateUtils.getYearFromDate(activityDateLimit);
-        int endMonth = com.tiptech.tipqadatamodel.util.DateUtils.getMonthFromDate(activityDateLimit);
+        int endYearDeliveryChart = com.tiptech.tipqadatamodel.util.DateUtils.getYearFromDate(activityDateLimitDeliveryChart);
+        int endMonthDeliveryChart = com.tiptech.tipqadatamodel.util.DateUtils.getMonthFromDate(activityDateLimitDeliveryChart);
+        int endYearQualityChart = com.tiptech.tipqadatamodel.util.DateUtils.getYearFromDate(activityDateLimitQualityChart);
+        int endMonthQualityChart = com.tiptech.tipqadatamodel.util.DateUtils.getMonthFromDate(activityDateLimitQualityChart);
+        int endYear;
+        int endMonth;
+        if (endYearDeliveryChart == endYearQualityChart) {
+            endYear = endYearDeliveryChart;
+            endMonth = Math.min(endMonthDeliveryChart, endMonthQualityChart);
+        } else if (endYearDeliveryChart > endYearQualityChart) {
+            endYear = endYearQualityChart;
+            endMonth = endMonthQualityChart;
+        } else {
+            endYear = endYearDeliveryChart;
+            endMonth = endMonthDeliveryChart;
+        }
+        response.setEndYearDeliveryChart(endYearDeliveryChart);
+        response.setEndMonthDeliveryChart(endMonthDeliveryChart);
+        response.setEndYearQualityChart(endYearQualityChart);
+        response.setEndMonthQualityChart(endMonthQualityChart);
+        response.setShowDeliveryChart(Objects.isNull(letterSetupDef) ? "F" : letterSetupDef.getShowDelvryChart());
+        response.setShowQualityChart(Objects.isNull(letterSetupDef) ? "F" : letterSetupDef.getShowQualityChart());
         boolean bySiteCode = (request.isActivateSupplierBySiteCode());
             
         //Get all supplier sitecode code combination
@@ -760,8 +789,15 @@ public class DashboardService {
             dto.setQualityRating(rate.getRiQuality());
             ratingForEachSupplier.add(dto);
         }
-        //Limit the datapoints upto 12. Remove below line if we need to show all data in charts
-        List<DashBoardSummaryDTO> visibleDatapoints = ratingForEachSupplier.subList(Math.max(ratingForEachSupplier.size() - 12, 0), ratingForEachSupplier.size());
+        //Limit the datapoints upto 12. Remove below lines if we need to show all data in charts
+        List<DashBoardSummaryDTO> visibleDatapoints = new ArrayList<>();
+        HashMap<String, Boolean> map = new HashMap();
+        for(DashBoardSummaryDTO ratingForSupplier: ratingForEachSupplier) {
+            if(!map.containsKey(ratingForSupplier.getLabel())) {
+                map.put(ratingForSupplier.getLabel(), true);
+                visibleDatapoints.add(ratingForSupplier);
+            }
+        }
         return visibleDatapoints;
     }
     

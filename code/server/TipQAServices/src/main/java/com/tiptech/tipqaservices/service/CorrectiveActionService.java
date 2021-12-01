@@ -1,4 +1,4 @@
-// LINT_TAG 87331401348F2151F98E5B6B437D30CA9C716D13E44BD035F28E093145CD6DE9
+// LINT_TAG 7B951FF9362B0863B800EBA19E9F8E587C859A8B0A081474DBBB07306D587622
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1474,6 +1474,8 @@ public class CorrectiveActionService extends BaseDAO {
                                 if (linkedDocumentFromRequest.getCaLinkedDocumentsPk() == 0 && linkedDocumentFromRequest.getCasn() == 0) {
                                     if("AM".equals(linkedDocumentFromRequest.getModLinkFrom())) {
                                         linkedDocumentFromRequest.setModLinkSn(Long.valueOf(linkedDocumentFromRequest.getModLinkNum()));
+                                    } else if ("CM".equals(linkedDocumentFromRequest.getModLinkFrom())){
+                                        linkedDocumentFromRequest.setModLinkSn(utilService.processReordNumString(linkedDocumentFromRequest.getModLinkNum()));
                                     } else {
                                         if(!isNullorEmpty(linkedDocumentFromRequest.getModLinkNum())) {
                                             long paddedCasn = Long.valueOf(linkedDocumentFromRequest.getModLinkNum().substring(2));
@@ -3355,7 +3357,7 @@ public class CorrectiveActionService extends BaseDAO {
 
     public RiskAssessmentLevelSaveUpdateRequestDTO saveUpdateRiskAssessmentLevelData(RiskAssessmentLevelSaveUpdateRequestDTO request) throws Exception {
         RiskAssessmentLevelSaveUpdateRequestDTO response = new RiskAssessmentLevelSaveUpdateRequestDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
         //Save or Update
         if (request.getGRiskAssessmentLevelPk() == 0) {
