@@ -1,12 +1,14 @@
-// LINT_TAG 42803EA8596E43598D231047A5F5B3568A6CC5AB65E74FA7CD2650C3D0153F5D
+// LINT_TAG C6BD30E2218AA8457250E26A616CFAE9139C7175E2F61DD7E9944D6DD7FFB8E
 
 package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 /**
  *
  * @author Anand
  */
-public class DefectFactoryRelDeleteRequestDTO {
+public class DefectFactoryRelDeleteRequestDTO extends BaseRequestDTO {
     private long GFctryDfctRelPk;
     private String defectCode;
     private String factoryCode;
