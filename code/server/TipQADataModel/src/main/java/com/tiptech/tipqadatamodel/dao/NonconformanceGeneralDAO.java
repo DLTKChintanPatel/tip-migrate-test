@@ -1,4 +1,4 @@
-// LINT_TAG 86DD3F0422C4775282C9E339BA3D5157ACE9CB8ECA23146B80EF35CD54BA3408
+// LINT_TAG 8DAC141B03FA9471B0261E52713F9E15447E4A20E9C6B01EBF479B9AC4AE031F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -290,11 +290,25 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
     public GDefectCodes getDefectCodeData(String defectCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getDefectCodeData(session, defectCode, businessUnit);
+    }
+
+    public GDefectCodes getDefectCodeData(Session session, String defectCode, String businessUnit) {
         Criteria cr = session.createCriteria(GDefectCodes.class);
         cr.add(Restrictions.eq("defectCode", defectCode));
         cr.add(Restrictions.in("businessUnit", businessUnit));
         GDefectCodes gDefectCodes = (GDefectCodes) cr.uniqueResult();
         return gDefectCodes;
+    }
+
+    public List<GDefectLocRel> validateDefectLocationData(Session session, String defectCode, String defectLocation, long gDefectLocRelPk, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GDefectLocRel.class);
+        cr.add(Restrictions.eq("defectCode", defectCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("defectLocation", defectLocation));
+        cr.add(Restrictions.ne("GDefectLocRelPk", gDefectLocRelPk));
+        List<GDefectLocRel> result = cr.list();
+        return result;
     }
 
     public Boolean deleteDefectLocationDefectData(Long gContractLocationRelPk) {
@@ -516,6 +530,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
     public GFactoryCode getFactoryCodeData(String factoryCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getFactoryCodeData(session, factoryCode, businessUnit);
+    }
+
+    public GFactoryCode getFactoryCodeData(Session session, String factoryCode, String businessUnit) {
         Criteria cr = session.createCriteria(GFactoryCode.class);
         cr.add(Restrictions.eq("factoryCode", factoryCode));
         cr.add(Restrictions.in("businessUnit", businessUnit));
@@ -533,6 +551,16 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         query.setParameter("G_FCTRY_DFCT_REL_PK", getGFctryDfctRelPk);
         query.executeUpdate();
         return true;
+    }
+
+    public List<GFctryDfctRel> validateDefectFactoryData(Session session, String defectCode, String factoryCode, long gFctryDfctRelPk, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GFctryDfctRel.class);
+        cr.add(Restrictions.eq("defectCode", defectCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("factoryCode", factoryCode));
+        cr.add(Restrictions.ne("GFctryDfctRelPk", gFctryDfctRelPk));
+        List<GFctryDfctRel> result = cr.list();
+        return result;
     }
 
     public void saveUpdateDefectFactoryData(GFctryDfctRel defectFactoryRel) {
@@ -614,6 +642,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
     public GDefectCodes getDefectData(String defectCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getDefectData(session, defectCode, businessUnit);
+    }
+
+    public GDefectCodes getDefectData(Session session, String defectCode, String businessUnit) {
         Criteria cr = session.createCriteria(GDefectCodes.class);
         cr.add(Restrictions.eq("defectCode", defectCode));
         cr.add(Restrictions.in("businessUnit", businessUnit));
@@ -630,10 +662,14 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         List<GFactoryOperationRel> factoryOperationData = cr.list();
         return factoryOperationData;
     }
-    
-    // will return operation code where plan details is null
+
     public GOperation getOperationCodeData(String operationCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getOperationCodeData(session, operationCode, businessUnit);
+    }
+    
+    // will return operation code where plan details is null
+    public GOperation getOperationCodeData(Session session, String operationCode, String businessUnit) {
         Criteria cr = session.createCriteria(GOperation.class);
         cr.add(Restrictions.eq("operationCode", operationCode));
         cr.add(Restrictions.eq("planNumber", 0L));
@@ -641,6 +677,16 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnit));
         GOperation factoryOperationData = (GOperation) cr.uniqueResult();
         return factoryOperationData;
+    }
+
+    public List<GFactoryOperationRel> validateFactoryOperationData(Session session, String factoryCode, String operationCode, long gFactoryOperationRelPk, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GFctryDfctRel.class);
+        cr.add(Restrictions.eq("factoryCode", factoryCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.ne("GFactoryOperationRelPk", gFactoryOperationRelPk));
+        List<GFactoryOperationRel> result = cr.list();
+        return result;
     }
 
     public Boolean deleteFactoryToOperationCode(Long gFactoryOperationRelPk) {
@@ -720,6 +766,16 @@ public class NonconformanceGeneralDAO extends BaseDAO {
             response.add(temp);
         }
         return response;
+    }
+
+    public List<GProcessToDefectRel> validateProcessDefectData(Session session, String processCode, String defectCode, long gProcessToDefectRelPk, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GProcessToDefectRel.class);
+        cr.add(Restrictions.eq("processCode", processCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("defectCode", defectCode));
+        cr.add(Restrictions.ne("GProcessToDefectRelPk", gProcessToDefectRelPk));
+        List<GProcessToDefectRel> result = cr.list();
+        return result;
     }
 
     public List<GProcessToDefectRel> getProcessDefectData(String processCode, List<String> businessUnits) {
@@ -834,11 +890,35 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
     public GProject getProjectCodeData(String project, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getProjectCodeData(session, project, businessUnit);
+    }
+
+    public GProject getProjectCodeData(Session session, String project, String businessUnit) {
         Criteria cr = session.createCriteria(GProject.class);
         cr.add(Restrictions.eq("project", project));
         cr.add(Restrictions.in("businessUnit", businessUnit));
         GProject projectData = (GProject) cr.uniqueResult();
         return projectData;
+    }
+
+    public List<GProgramProjectRel> validateProgramProjData(Session session, String programCode, String project, long gProgramProjectRelPk, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GProgramProjectRel.class);
+        cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("project", project));
+        cr.add(Restrictions.ne("GProgramProjectRelPk", gProgramProjectRelPk));
+        List<GProgramProjectRel> result = cr.list();
+        return result;
+    }
+
+    public List<GProjectProgramRel> validateProjectProgramData(Session session, String programCode, String project, long gProjectProgramRelPk, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GProjectProgramRel.class);
+        cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("project", project));
+        cr.add(Restrictions.ne("GProjectProgramRelPk", gProjectProgramRelPk));
+        List<GProjectProgramRel> result = cr.list();
+        return result;
     }
 
     public Boolean deleteProgramToProjectCode(Long gProgramProjectRelPk) {

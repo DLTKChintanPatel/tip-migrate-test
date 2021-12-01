@@ -1,15 +1,17 @@
-// LINT_TAG 61065A60C13B07F324013EBE371258025B5842516DC7EB08F12A93269A7BA629
+// LINT_TAG B93746C445F15CF0002CF5E1029DF8128DF1CD3F7FC27243A2AB40F07B7730B2
 
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+
 import java.util.List;
 
 /**
  *
  * @author Anand
  */
-public class ProcessDefectRelSaveRequestDTO {
+public class ProcessDefectRelSaveRequestDTO extends BaseRequestDTO {
     private List<GProcessToDefectRel> gProcessToDefectRel;
     private String processCode;
     private long oldRecordKey;

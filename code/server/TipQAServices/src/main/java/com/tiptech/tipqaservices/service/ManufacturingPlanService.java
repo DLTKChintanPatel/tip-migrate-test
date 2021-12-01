@@ -1,4 +1,4 @@
-// LINT_TAG 902E62D1E9D77A70210DFDD8DCDE8D57F670B912872A9D8DFE5206E1C9CC7783
+// LINT_TAG 1010782F8ED8484141ACC0107F3D0F46A824985CA200896368B2046C52945E92
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -309,8 +309,13 @@ public class ManufacturingPlanService {
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setGdProgrmaToLoginList(gdProgramToLoginDAO.getGdProgramToLoginList(request.getProgramCode(), businessUnitList));
+        List<String> businessUnits;
+        if(request.getQueryLbu()){
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        response.setGdProgrmaToLoginList(gdProgramToLoginDAO.getGdProgramToLoginList(request.getProgramCode(), businessUnits));
         return response;
     }
     
@@ -403,15 +408,25 @@ public class ManufacturingPlanService {
     
     public GetContractListRequestDTO getContractList(GetContractRequestDTO request){
         GetContractListRequestDTO response = new GetContractListRequestDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setContractList(projectDAO.getContractList(request.getProject(), request.getContract(), request.getPriorityRating(), request.getRStatus(), businessUnitList, request.getLoginId()));
+        List<String> businessUnits;
+        if(request.getQueryLbu()){
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        response.setContractList(projectDAO.getContractList(request.getProject(), request.getContract(), request.getPriorityRating(), request.getRStatus(), businessUnits, request.getLoginId()));
         return response;
     } 
     
     public GdProjectToLoginListResponseDTO getGdProjectToLoginList(GdProjectToLoginListRequestDTO request){
         GdProjectToLoginListResponseDTO response = new GdProjectToLoginListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setGdProjectToLoginList(gdProjectToLoginDAO.getGdProjectToLoginList(request.getProject(), businessUnitList));
+        List<String> businessUnits;
+        if(request.getQueryLbu()){
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        response.setGdProjectToLoginList(gdProjectToLoginDAO.getGdProjectToLoginList(request.getProject(), businessUnits));
         return response;
     }
     
