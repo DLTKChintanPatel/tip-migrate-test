@@ -22,12 +22,12 @@
       </column>
     </property>
     <property name="modLinkSn" type="long">
-      <column name="MOD_LINK_SN" not-null="true" precision="12" scale="0">
+      <column name="MOD_LINK_SN" not-null="true" precision="10" scale="0">
         <comment>Module Link Sequence Number: Denotes the module sequence number from which the CA or NC was generated.</comment>
       </column>
     </property>
     <property name="modLinkNum" type="string">
-      <column length="10" name="MOD_LINK_NUM"/>
+      <column length="12" name="MOD_LINK_NUM"/>
     </property>
     <property name="ismaster" type="string">
       <column length="1" name="ISMASTER" not-null="true"/>
