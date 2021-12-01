@@ -1,4 +1,4 @@
-// LINT_TAG 378FDE4F35993D95090E08B647306312B108C0190ACC7F219B7029607E8A0D8E
+// LINT_TAG C868B225CD0D4449FFEA2F8E5BBCAD663F9C493BCB548A2CDCD29DE6061540F9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1676,9 +1676,9 @@ class GTMasterController extends CodeMaintenanceController {
                     this.warningMessage = data.data.message;
                     angular.element('#warningMessGTMasterIdentification').modal('show');
                 } else {
-                    data.data.gtLocationList.unshift({});
                     this.domain.gtLocations = data.data.gtLocationList;
                     this.domain.gtMaster.gtLocations = data.data.gtLocationList;
+                    this.domain.gtMaster.gtLocations.unshift({});
                     this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
                     if (this.domain.gtMaster.gtMasterExt && this.domain.gtMaster.gtMasterExt.useAssetStockLocRel === "T") {
                         this.filterStockRoomLocation();
@@ -1688,6 +1688,7 @@ class GTMasterController extends CodeMaintenanceController {
         } else {
             this.domain.gtMaster.gtLocations = this.domain.gtLocations;
             this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
+            this.domain.gtMaster.gtLocations.unshift({});
             if (this.domain.gtMaster.gtMasterExt && this.domain.gtMaster.gtMasterExt.useAssetStockLocRel == "T") {
                 this.filterStockRoomLocation();
             }

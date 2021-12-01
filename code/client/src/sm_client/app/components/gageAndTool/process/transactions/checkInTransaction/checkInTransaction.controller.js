@@ -1,4 +1,4 @@
-// LINT_TAG CB71885473A8DF7488C3975389412D16FEFEFF9107FC3E94BD5C02D82F067B2E
+// LINT_TAG C731A98A12F1952C1659A11D94FE78830B66178B3C781426D15F933E04CEAF3D
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -670,6 +670,10 @@ class CheckInTransactionController extends ComponentController {
                                 this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
                                 this.domain.transactionTreeData.forEach(row => {
                                     row.gtLocationList = result.locations;
+                                    if (result.locations.length === 1) {
+                                        row.location = result.locations[0];
+                                    }
+                                    row.gtLocationList.unshift({});
                                 });
                                 this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
                             });
@@ -912,10 +916,15 @@ class CheckInTransactionController extends ComponentController {
                                 if (result.message) {
                                     this.warningMessage = this.getVariMessage(result.message);
                                     angular.element('#warningMess').modal('show');
+                                    return;
                                 }
                                 this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
                                 this.domain.transactionTreeData.forEach(row => {
                                     row.gtLocationList = result.locations;
+                                    if (result.locations.length === 1) {
+                                        row.location = result.locations[0];
+                                    }
+                                    row.gtLocationList.unshift({});
                                 });
                                 this.$timeout(()=> {
                                     this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
@@ -1052,16 +1061,17 @@ class CheckInTransactionController extends ComponentController {
                     if (data.message) {
                         return  { 'message': data.message };
                     } else {
-                        let locations = data.assetToStockRoomLocationList.map(row => row.location + "#" + row.gtType + "#" + row.stockRoom) ;
+                        let locations = data.assetToStockRoomLocationList.map(row => row.location + "#" + row.gtype + "#" + row.stockRoom) ;
                         let filteredLocations = this.domain.gtLocationList.filter(row => {
-                            return locations.includes(row.location + "#" + row.gtType + "#" + row.stockRoom);
+                            return locations.includes(row.location + "#" + row.gtype + "#" + row.stockRoom);
                         });
                         return { 'locations': filteredLocations };
                     }
                 });
         } else {
             return new Promise((resolve) => {
-                resolve( { 'locations': angular.copy(this.domain.gtLocationList) });
+                let locations = this.domain.gtLocationList.filter(row => row.gtype === gtMaster.gtype && row.stockRoom === gtMaster.stockRoom);
+                resolve( { 'locations': locations });
             });
         }
     }

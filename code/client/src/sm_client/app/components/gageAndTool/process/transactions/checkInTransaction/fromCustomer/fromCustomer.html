@@ -84,7 +84,7 @@
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                                 <span ng-show="vm.gtSetup.locValidate == 'V'" class="required">*</span>
-                                <select id="locationbyEmployee" ng-model="vm.currentSelectedRecord.location"
+                                <select id="locationFromCustomer" ng-model="vm.currentSelectedRecord.location"
                                         class="form-control" ng-disabled="vm.fieldReadOnly()"
                                         ng-class="{'required-field': vm.gtSetup.locValidate == 'V'}"
                                         ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:1')"
