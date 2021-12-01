@@ -1,4 +1,4 @@
-// LINT_TAG 42D3DB8A7EA889EA499803571B8789FD452DEB74E3ABB54B68BEFF95E2A67F5B
+// LINT_TAG CA3B08F6251195C15A8ED4B1D94775EB51EBB92E3EE451242101ABBDFD0A1FDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -650,7 +650,7 @@ public class ComplaintHandlingService {
     public ProductGroupUpdateResponseDTO saveUpdateProductGroup(ProductGroupUpdateRequestDTO req) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         ProductGroupUpdateResponseDTO response = new ProductGroupUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(session, req.getProductGroupRecord().getProductGroup(), null, null, businessUnitList);
 
         if (!isNull(productGroupList) && !productGroupList.isEmpty() && req.isIsNew()) {
