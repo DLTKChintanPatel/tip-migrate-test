@@ -1,4 +1,4 @@
-// LINT_TAG 2E39B1F18641624C917362EA5EC89B0F0B87725D97937DBB6F93BA311DF41701
+// LINT_TAG AF9FF64BA186CECADE4B64D8815AE99C25E5575B728ECFD08B98ECD83728FAE5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -18,6 +18,8 @@ class IpDefaultCriteriaController extends ComponentController {
         this.defaultCriteriaService = ipdefaultcriteriaservice;
         this.vari = this.dataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
+
+        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
         this.critRecord = {};
 
@@ -97,6 +99,29 @@ class IpDefaultCriteriaController extends ComponentController {
                 });
             }
         });
+    }
+
+    calculateToleranceFieldValues() {
+        if (!this.dataLoading) {
+            if (this.critRecord.toleranceType == "B" && this.critRecord.target != null) {
+                this.critRecord.specMin = parseFloat(this.critRecord.target) - parseFloat(this.critRecord.bilateralTolerance);
+                this.critRecord.specMax = parseFloat(this.critRecord.target) + parseFloat(this.critRecord.bilateralTolerance);
+                this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
+                this.critRecord.specMax = this.convertToDecimalPlaces(this.critRecord.specMax);
+                this.critRecord.bilateralTolerance = this.convertToDecimalPlaces(this.critRecord.bilateralTolerance);
+                this.critRecord.bilateralTolerance = this.convertToDecimalPlaces(this.critRecord.bilateralTolerance);
+                this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
+            }
+            if (this.critRecord.toleranceType == "U" && this.critRecord.target != null) {
+                this.critRecord.specMin = parseFloat(this.critRecord.target) - parseFloat(this.critRecord.negativeTolerance);
+                this.critRecord.specMax = parseFloat(this.critRecord.target) + parseFloat(this.critRecord.positiveTolerance);
+                this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
+                this.critRecord.specMax = this.convertToDecimalPlaces(this.critRecord.specMax);
+                this.critRecord.negativeTolerance = this.convertToDecimalPlaces(this.critRecord.negativeTolerance);
+                this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
+            }
+            this.dataChanged();
+        }
     }
 
     menuAccess() {

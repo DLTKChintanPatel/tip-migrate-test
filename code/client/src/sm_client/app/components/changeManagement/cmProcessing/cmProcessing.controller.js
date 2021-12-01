@@ -1,4 +1,4 @@
-// LINT_TAG 7234B6CE824A3DA2D887B3635986CD4CC33B53C0C36C21CBA7E220F6ABFD9E78
+// LINT_TAG FBD765D62E082C479695481FF0C55F42FFC5C10F73EFE190CC6F17571C701FDF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1255,6 +1255,7 @@ class CmProcessingController extends ChangeManagementController {
 
     getCmProcessingGridConfig() {
         let self = this;
+        let upperCaseColumns = [ "oldRev", "newRev" ];
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.cmProcessingService.getCmProcessingGridColumns(this, this.vari[0], this.scope, this.compile);
         gridConfig.editing = {
@@ -1316,6 +1317,9 @@ class CmProcessingController extends ChangeManagementController {
         };
 
         gridConfig.onEditorPreparing = (e) => {
+            if (upperCaseColumns.includes(e.dataField)) {
+                e.editorElement.addClass("uppercase");
+            }
             e.editorOptions.onValueChanged = function(args) {
                 if (self.domain.processingGridDataEdited == false) {
                     if (e.row.data) {
@@ -1323,6 +1327,9 @@ class CmProcessingController extends ChangeManagementController {
                         e.component.selectRows(self.currentProcessingGridRecord);
                     }
                     self.currentProcessingGridOriginalRecord = angular.copy(self.currentProcessingGridRecord);
+                }
+                if (upperCaseColumns.includes(e.dataField)) {
+                    args.value = args.value.toUpperCase();
                 }
                 e.row.data[e.dataField] = args.value;
                 self.processingGridDataModified();

@@ -33,13 +33,12 @@
                     <button type="button" class="btn-sm btn-default" style="margin-left:15%" ng-click="vm.selectAllOpenStatus()">{{vm.toggleBtn}}</button>
                     <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.queryData.selectedStatus"
                     ng-focus="vm.helpModalListener(vm.vari[0].STATUS_SELECTED, 'Status_Selection')">
-                        <option value="NEW">{{vm.vari[0].NC_STATUS_NEW}}</option>
-                        <option value="WCA">{{vm.vari[0].NC_STATUS_WCA}}</option>
-                        <option value="WA">{{vm.vari[0].NC_STATUS_WA}}</option>
-                        <option value="WFL">{{vm.vari[0].WFL_MULTI_SELECT}}</option>
-                        <option value="WCL">{{vm.vari[0].NC_STATUS_WCL}}</option>
-                        <option value="CLS">{{vm.vari[0].NC_STATUS_CLS}}</option>
-                        <option value="VD">{{vm.vari[0].NC_STATUS_VD}}</option>
+                    <option value="NEW">{{vm.vari[0].NEW}}</option>
+                    <option value="WP">{{vm.vari[0].WP}}</option>
+                    <option value="WA">{{vm.vari[0].WA}}</option>
+                    <option value="WCL">{{vm.vari[0].WCL}}</option>
+                    <option value="CLS">{{vm.vari[0].CLS}}</option>
+                    <option value="VD">{{vm.vari[0].VD}}</option>
                     </select><br/>
                 </div>
             </div>

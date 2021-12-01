@@ -1,4 +1,4 @@
-// LINT_TAG 1615AC49955DB07D2394CB35F55163EC8BC49A14A3F72F8C50187125AA5EFAAF
+// LINT_TAG 26D2713FB59D7F94D5BEF5641D880095EF64669AE480928C07AA9281B117114A
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -198,12 +198,14 @@ class CmTaskPlanController extends ChangeManagementController {
                 if ( ( self.selectedCmTaskPlanRowIndex !== currentRow ) && ( currentRow != -1 ) ) {
                     self.selectedCmTaskPlanRowIndex = currentRow;
                     if (self.isModified) {
-                        self.isModified = false;
                         gridSaveEditData(self.cmTaskPlanGridContainer).then( () => {
-                            self.saveTaskPlans().then( () => {
-                                console.log("selecting from selectionChanged", self.selectedCmTaskPlanRowIndex);
-                                e.component.selectRowsByIndexes(currentRow);
-                                self.updateViews();
+                            self.saveTaskPlans().then( (data) => {
+                                if (data) {
+                                    self.isModified = false;
+                                    console.log("selecting from selectionChanged", self.selectedCmTaskPlanRowIndex);
+                                    e.component.selectRowsByIndexes(self.selectedCmTaskPlanRowIndex);
+                                    self.updateViews();
+                                }
                             });
                         } );
                     } else {
@@ -374,15 +376,17 @@ class CmTaskPlanController extends ChangeManagementController {
         });
 
         if (errorMsg.length > 0) {
-            errorMsg = errorMsg.slice(2);
-            let warningMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%", errorMsg);
+            let warningMsg = this.getVariMessage("INVALID_ACTION_DUE_DATE");
             this.messageDialogBoxService.show(warningMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.isModified = false;
                 let dataGrid = getGridInstance(this.cmTaskPlanGridContainer);
                 let index = gridGetRowIndexByKey(this.cmTaskPlanGridContainer, failedRowData);
+                this.selectedCmTaskPlanRowIndex = index;
+                dataGrid.selectRowsByIndexes(this.selectedCmTaskPlanRowIndex);
                 dataGrid.focus(dataGrid.getCellElement(index, 'dateActionDue'));
                 dataGrid.editCell(index, "dateActionDue");
                 deferred.resolve(false);
+                this.updateViews();
             });
         } else {
             saveAttachmentBars(this.allAttachmentBarSettings).then(() => {

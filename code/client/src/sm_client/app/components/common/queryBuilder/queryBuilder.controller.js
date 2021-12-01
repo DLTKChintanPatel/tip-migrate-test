@@ -1,4 +1,4 @@
-// LINT_TAG A69E8F70B773DB77C6490EE0654BD5F22B17C8725CC7AADBFF130E94B1A4F5B1
+// LINT_TAG 61CD451597018EF266EA181B6C6317F3107CBDC70BB2634DC8C95D24BFDDB4C4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1805,21 +1805,6 @@ class QueryBuilderController extends ComponentController {
     setFindValue(res) {
         let element = qbc.lookUpUIElementById[qbc.findElementId];
         element.dataSource[element.bindValue] = res;
-        if (qbc.findElementId >= 0) {
-            angular.element('#queryBuildTab').trigger('click');
-        } else {
-            angular.element('#queryFindTab').trigger('click');
-        }
-    }
-
-    landCancel() {
-        this.$timeout( () => {
-            if (qbc.findElementId >= 0) {
-                angular.element('#queryBuildTab').trigger('click');
-            } else {
-                angular.element('#queryFindTab').trigger('click');
-            }
-        }, 0);
     }
 
     approvalFindForm(elementId, multi) {
@@ -1875,7 +1860,6 @@ class QueryBuilderController extends ComponentController {
     }
     approvalGroupFindFormGridClickCancel() {
         angular.element('#findAssigneeModel').modal('hide');
-        qbc.landCancel();
     }
 
     binLocationFindForm(elementId, multi) {
@@ -1894,9 +1878,6 @@ class QueryBuilderController extends ComponentController {
         }).join();
         qbc.setFindValue(res);
     }
-    binLocFindFormClickCancel() {
-        qbc.landCancel();
-    }
 
     categoryCodeFindFormGridClickOK(row) {
         let res = row.category;
@@ -1912,7 +1893,6 @@ class QueryBuilderController extends ComponentController {
     }
     caCategoryFindFormGridClickCancel() {
         angular.element( '#categoryCodeQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     caCodeFindForm(elementId, multi) {
@@ -1939,7 +1919,6 @@ class QueryBuilderController extends ComponentController {
     }
     caCodeFindFormGridClickCancel() {
         angular.element( '#caCodeQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     caCategoryFindForm(elementId, multi) {
@@ -1968,7 +1947,6 @@ class QueryBuilderController extends ComponentController {
 
     dmCategoryFindFormGridClickCancel() {
         angular.element( '#dmCategoryQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     dmCategoryFindForm(elementId, multi) {
@@ -1997,7 +1975,6 @@ class QueryBuilderController extends ComponentController {
 
     keywordGridClickCancel() {
         angular.element( '#keywordQueryDm' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     keywordFindForm(elementId, multi) {
@@ -2045,7 +2022,6 @@ class QueryBuilderController extends ComponentController {
     }
     causeCodeFindFormGridClickCancel() {
         angular.element( '#causeCodeQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     contractFindForm(elementId, multi) {
@@ -2067,7 +2043,6 @@ class QueryBuilderController extends ComponentController {
     }
     contractFindFormGridClickCancel() {
         angular.element( '#contractQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     defectCodeFindForm(elementId, multi) {
@@ -2107,7 +2082,6 @@ class QueryBuilderController extends ComponentController {
     }
     defectCodeFindFormGridClickCancel() {
         angular.element('#defectCodeFindForm').modal("hide");
-        qbc.landCancel();
     }
 
     defectLocationFindForm(elementId, multi) {
@@ -2150,7 +2124,6 @@ class QueryBuilderController extends ComponentController {
     }
     defectLocationFindFormGridClickCancel() {
         angular.element( '#defectLocationQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     dispositionCodeFindForm(elementId, multi) {
@@ -2177,7 +2150,6 @@ class QueryBuilderController extends ComponentController {
     }
     dispositionCodeFindFormGridClickCancel() {
         angular.element( '#dispositionCodeQuery' ).modal( 'show' );
-        qbc.landCancel();
     }
 
     factoryFindForm(elementId, multi) {
@@ -2212,7 +2184,6 @@ class QueryBuilderController extends ComponentController {
     }
     factoryFindFormClickCancel() {
         angular.element('#factoryQuery').modal("hide");
-        qbc.landCancel();
     }
 
     instructorFindForm(elementId, multi) {
@@ -2287,7 +2258,6 @@ class QueryBuilderController extends ComponentController {
     }
     locationFindFormClickCancel() {
         angular.element( '#locationQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     loginIdFindForm(elementId, multi) {
@@ -2309,7 +2279,6 @@ class QueryBuilderController extends ComponentController {
     }
     loginIdFindFormGridClickCancel() {
         angular.element( '#loginIdQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     partNumberFindForm(elementId, multi) {
@@ -2330,7 +2299,6 @@ class QueryBuilderController extends ComponentController {
     }
     partNumberFindFormClickCancel() {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     partGroupFindForm(elementId, multi) {
@@ -2349,9 +2317,6 @@ class QueryBuilderController extends ComponentController {
             return item.partGroup;
         }).join();
         qbc.setFindValue(res);
-    }
-    partGroupFindFormClickCancel() {
-        qbc.landCancel();
     }
 
     poNumberFindForm(elementId, multi) {
@@ -2373,7 +2338,6 @@ class QueryBuilderController extends ComponentController {
     }
     poNumberGridClickCancel() {
         angular.element( '#poNumberQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     procedureCodeFindForm(elementId, multi) {
@@ -2395,7 +2359,6 @@ class QueryBuilderController extends ComponentController {
     }
     procedureCodeFindFormGridClickCancel() {
         angular.element( '#ProcedureCodeQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     processCodeFindForm(elementId, multi) {
@@ -2417,7 +2380,6 @@ class QueryBuilderController extends ComponentController {
     }
     processCodeFindFormClickCancel() {
         angular.element( '#processCodeQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     productGroupFindForm(elementId, multi) {
@@ -2439,7 +2401,6 @@ class QueryBuilderController extends ComponentController {
     }
     productGroupFindFormClickCancel() {
         angular.element( '#productGroupQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     programFindForm(elementId, multi) {
@@ -2461,7 +2422,6 @@ class QueryBuilderController extends ComponentController {
     }
     programFindFormClickCancel() {
         angular.element( '#programQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     projectFindForm(elementId, multi) {
@@ -2483,7 +2443,6 @@ class QueryBuilderController extends ComponentController {
     }
     projectFindFormClickCancel() {
         angular.element( '#projectQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     siteCodeFindForm(elementId, multi) {
@@ -2505,7 +2464,6 @@ class QueryBuilderController extends ComponentController {
     }
     siteCodeFindFormClickCancel() {
         angular.element( '#supplierQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     skillLevelFindForm(elementId, multi) {
@@ -2551,7 +2509,6 @@ class QueryBuilderController extends ComponentController {
     }
     supplierFindFormClickCancel() {
         angular.element( '#supplierQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     workCenterFindForm(elementId, multi) {
@@ -2569,9 +2526,6 @@ class QueryBuilderController extends ComponentController {
             return item.workCenter;
         }).join();
         qbc.setFindValue(res);
-    }
-    workCenterFindFormClickCancel() {
-        qbc.landCancel();
     }
 
     workOrderFindForm(elementId, multi) {
@@ -2597,7 +2551,6 @@ class QueryBuilderController extends ComponentController {
     }
     workOrderFindFormClickCancel() {
         angular.element( '#WorkOrderFind' ).modal('hide');
-        qbc.landCancel();
     }
 
     moveToQueryTab(event) {
@@ -2624,7 +2577,6 @@ class QueryBuilderController extends ComponentController {
     }
     productSubGroupFindFormClickCancel() {
         angular.element( '#productSubGroupQuery' ).modal( 'hide' );
-        qbc.landCancel();
     }
 
     assetNumberFindForm(elementId, multi) {
@@ -2651,7 +2603,6 @@ class QueryBuilderController extends ComponentController {
 
     assetNumberGridClickCancel() {
         angular.element( '#assetNumberQuery' ).modal('hide');
-        qbc.landCancel();
     }
 
     assetFamilyFindForm(elementId, multi) {

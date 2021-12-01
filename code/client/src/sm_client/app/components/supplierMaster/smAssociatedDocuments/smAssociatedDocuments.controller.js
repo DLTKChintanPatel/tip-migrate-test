@@ -1,4 +1,4 @@
-// LINT_TAG C46306B60F0969BAB2C0B098B82AD734EB4DB1FA3C88C05FDFFB24F0F8B82DDC
+// LINT_TAG A7A9A898BAA724438238807A026B2781D3AFF2749415E4ED2DE0B0C3B75AEE7
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -228,7 +228,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             this.newRow.isSmUpdating = 'F';
             this.newRow.srAssociatedDocumentsStatusPk = null;
 
-            this.newRow.dateModified = this.newRow.dateModified ? this.dateToFrmtDate( this.newRow.dateModified ) : null;
+            this.newRow.dateModified = this.newRow.dateModified ? this.frmtDateDetailedToDate( this.newRow.dateModified ) : null;
             this.gridInstance.saveEditData();
 
             // this.setupAttachBars(this.resultAttachSettings);
@@ -396,7 +396,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             "siteCode":     this.domain.currentSiteCode,
             "supplier":     this.domain.currentSupplierNumber,
             "whoModified":  this.userData.loginId,
-            "dateModified": this.frmtDateDetailedToDate(this.getCurrentDate(), true)
+            "dateModified": this.getCurrentDate()
         };
         this.vendorRel = this.dataService.addGDmVendorRel( associatedDocumentsRequestDTO )
             .then( data => {
@@ -1085,7 +1085,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
     getCurrentDate() {
         let currentDate = new Date();
-        currentDate = this.dateToFrmtDate(currentDate);
+        currentDate = this.frmtDateDetailedToDate(currentDate, true);
         return currentDate;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG F1613BC6D1F809DBDA55B214DF47827E466367F17871719B488AE7CAE6170749
+// LINT_TAG A8B036DB03CA8BACDF51A0F997D4AAA1117FC3E773E63CFFFD5F1E85B98F9090
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -54,7 +54,11 @@ let cmIdentification = angular.module('cmIdentification', [
         $stateProvider
             .state('app.changemanagement.cmidentification', {
                 "url":      '/cmidentification',
-                "template": '<cmidentification></cmidentification>'
+                "template": '<cmidentification></cmidentification>',
+                "params":   {
+                    "cmsn":          null,
+                    "stateToReturn": null,
+                },
             });
     })
     .directive('cmidentification', cmIdentificationComponent)
