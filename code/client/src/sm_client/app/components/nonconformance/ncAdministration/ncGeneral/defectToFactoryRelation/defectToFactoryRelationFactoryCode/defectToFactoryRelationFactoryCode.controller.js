@@ -1,4 +1,4 @@
-// LINT_TAG 79EBBAFC1693799636F17B150D7B3D656B6B14531AB01617536353684614C05F
+// LINT_TAG EF635975655E996BC306AC11D3615E73ACA32C73B722FB017AE4B88F0A4BFF63
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -78,8 +78,9 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
 
     loadDefectToFactoryData() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedDefect.businessUnit : this.userData.businessUnit,
             "defectCode":   this.domain.selectedDefect.defectCode,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getDefectFactoryData(params)
             .then(data => {
@@ -128,7 +129,9 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
     deleteRelation() {
         let params = {
             "gfctryDfctRelPk": this.selectedRelation.gfctryDfctRelPk,
-            "defectCode":      this.domain.selectedDefect.defectCode
+            "defectCode":      this.domain.selectedDefect.defectCode,
+            "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedDefect.businessUnit : this.userData.businessUnit,
+            "queryLbu":        this.domain.usingChildren,
         };
         this.dataService.deleteDefectToFactoryCode(params).then(data => {
             if (data.data.message) {
@@ -204,12 +207,21 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
             $log.info('onContentReady', e);
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && !self.newRec) {
+            if (!this.defectToFactoryRelationGridData || this.defectToFactoryRelationGridData.length == 0) {
+                self.selectedRelation = null;
+            } else if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes(0);
                 self.selectedRelationIndex = 0;
                 self.selectedRelation = self.defectToFactoryRelationGridData[self.selectedRelationIndex];
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
+            }
+            if ((self.selectedRelation && self.selectedRelation.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly || !self.selectedRelation) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("factoryCode", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("factoryCode", "allowEditing", true);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -415,6 +427,8 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
             }
         }
         if (!exists) {
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedDefect.businessUnit : this.userData.businessUnit,
+            params.queryLbu = this.domain.usingChildren;
             this.dataService.saveDefectToFactoryCode(params).then(result => {
                 if (result.data.message) {
                     if (result.data.message == "ENTER_VALID_FACTORY_CODE") {

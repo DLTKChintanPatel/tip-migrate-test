@@ -1,4 +1,4 @@
-// LINT_TAG 3EC069D747CF41FB7F56F49903574B4F3B01A9AD7FDA8B1513802E084D21D5CD
+// LINT_TAG A45A751710ED3D0D1D27AE92B3A8E2F30820B4F8E8D74D51B5084FF13F5D92EA
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -79,8 +79,9 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
 
     loadProgramToProjectData() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedProgram.businessUnit : this.userData.businessUnit,
             "programCode":  this.domain.selectedProgram.programCode,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getProgramProjectData(params)
             .then(data => {
@@ -130,7 +131,9 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
     deleteRelation() {
         let params = {
             "gprogramProjectRelPk": this.selectedRelation.gprogramProjectRelPk,
-            "programCode":          this.domain.selectedProgram.programCode
+            "programCode":          this.domain.selectedProgram.programCode,
+            "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedProgram.businessUnit : this.userData.businessUnit,
+            "queryLbu":             this.domain.usingChildren,
         };
         this.dataService.deleteProgramToProjectCode(params).then(data => {
             if (data.data.message) {
@@ -209,12 +212,21 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && !self.newRec) {
+            if (!this.programToProjectRelationGridData || this.programToProjectRelationGridData.length == 0) {
+                self.selectedRelation = null;
+            } else if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes(0);
                 self.selectedRelationIndex = 0;
                 self.selectedRelation = self.programToProjectRelationGridData[self.selectedRelationIndex];
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
+            }
+            if ((self.selectedRelation && self.selectedRelation.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly || !self.selectedRelation) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("project", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("project", "allowEditing", true);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -236,6 +248,9 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         };
 
         gridConfig.onCellClick = (e) => {
+            if (self.relationDataEdited == false) {
+                self.selectedRelation = e.data;
+            }
             if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("project", "allowEditing", false);
@@ -425,6 +440,8 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
             }
         }
         if (!exists) {
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedProgram.businessUnit : this.userData.businessUnit,
+            params.queryLbu = this.domain.usingChildren;
             this.dataService.saveProgramToProjectCode(params).then(result => {
                 if (result.data.message) {
                     if (result.data.message == "ENTER_VALID_PROJECT_CODE") {

@@ -1,4 +1,4 @@
-// LINT_TAG 550247A1D0BD681BAA7FD899D0322B22AE86C378445B7486021523FD3FCFE6AB
+// LINT_TAG 745DC6DD135E394C9D5705619C8DF97A96C7137F8F3C9C72969F15AE7BFF24E4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,7 +7,7 @@ import GridController from '../../../../grid/grid.controller';
 
 class ProjectToProgramRelationController extends ComponentController {
     constructor(name, dataService, projecttoprogramrelationdomain, projecttoprogramrelationservice, $state, $stateParams, $q, $scope, $timeout) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, projecttoprogramrelationdomain);
         this.domain = projecttoprogramrelationdomain;
         this.projecttoprogramrelationservice = projecttoprogramrelationservice;
         this.dataService = dataService;
@@ -25,8 +25,9 @@ class ProjectToProgramRelationController extends ComponentController {
 
     getProjectData(projectData, onClick) {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? projectData.businessUnit : this.userData.businessUnit,
             "project":      projectData.project,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getProjectProgramData(params)
             .then(data => {

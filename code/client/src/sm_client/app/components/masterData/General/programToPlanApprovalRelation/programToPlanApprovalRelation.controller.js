@@ -1,4 +1,4 @@
-// LINT_TAG 4C9D9C4534CD5466E3C70928307D8364B50BDB84E717E1E4BD78D0605C52F5A0
+// LINT_TAG FAD201E7A521146A28DA1CCA436D07426DB8D15F0F04D5FFE09CA7651016CB7E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6,7 +6,7 @@ import ComponentController from '../../../components.controller';
 
 class ProgramToPlanApprovalRelationController extends ComponentController {
     constructor(name, programToPlanApprovalRelationService, dataService, $state, programToPlanApprovalRelationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, programToPlanApprovalRelationDomain);
         this.domain = programToPlanApprovalRelationDomain;
         this.programToPlanApprovalRelationService = programToPlanApprovalRelationService;
         this.messageDialogBoxService = messageDialogBoxService;
