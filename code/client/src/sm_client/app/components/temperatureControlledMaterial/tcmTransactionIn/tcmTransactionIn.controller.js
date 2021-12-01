@@ -1,4 +1,4 @@
-// LINT_TAG 45D533523CD705B97C6D07E3B61B7E70EC149D7B4E2D42700A91CE5CBA4DE4AE
+// LINT_TAG 9F033041E2F0EABCF7FE4311C31BB840088EFA644A8E94D9F928A8663BD48D7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -855,6 +855,7 @@ class TcmTransactionInController extends ComponentController {
         if (rows.length > 0) {
             this.currentRecord.toolNum = rows[0].toolNum;
             this.currentRecord.storageType = rows[0].storageType;
+            this.currentRecord.stockRoomLocation = null;
             this.filterStockRoomLocationDropDownList(rows[0]);
         }
         angular.element( '#assetNumberQuery' ).modal( 'hide' );
@@ -999,6 +1000,7 @@ class TcmTransactionInController extends ComponentController {
     }
 
     findStorageLocationOnBlur() {
+        this.currentRecord.stockRoomLocation = null;
         if (this.currentRecord && this.currentRecord.toolNum) {
             let params = {
                 "toolNum":      this.currentRecord.toolNum,
@@ -1055,7 +1057,7 @@ class TcmTransactionInController extends ComponentController {
                         this.gtLocationList = this.domain.gtLocationList.filter(row =>
                             stockRoomLocationRelationList.includes(row.location + "#" + row.gtype + "#" + row.stockRoom));
                         if (this.gtLocationList.length === 1) {
-                            this.record.stockRoomLocation = this.gtLocationList[0].location;
+                            this.currentRecord.stockRoomLocation = this.gtLocationList[0].location;
                         }
                         this.gtLocationList.unshift({});
                     }

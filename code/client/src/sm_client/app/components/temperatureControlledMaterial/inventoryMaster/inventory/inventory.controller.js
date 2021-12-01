@@ -1,4 +1,4 @@
-// LINT_TAG 763991D644D6C72808783FFC9F8D60F6D9ED60D9A1303B685D29589A2D688491
+// LINT_TAG 7A50E9E24CEAAEB4D571AD06ABE858E717284D68B4CD768E88A0DECB97ECEABF
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -56,6 +56,8 @@ class inventoryController extends InventoryMasterController {
             // mslLevel default value is 1(From Database)
             self.record.mslLevel = '1';
             self.record.dateOfInventory = new Date();
+            self.record.stockRoomLocation = self.domain.imSetup.stockRoomLocation;
+            self.gtLocationList = angular.copy(self.domain.gtLocationList);
         } else if (self.domain.newRecord && self.domain.copyRecordWIP) {
             self.generateCopyRecord();
         } else {
@@ -1147,18 +1149,20 @@ class inventoryController extends InventoryMasterController {
                 if (data.data.message) {
                     this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element('#warningMess').modal('show');
+                    this.gtLocationList = [];
                     return;
                 }
                 let valid = (data.data.gtMasterList && data.data.gtMasterList.length > 0);
                 if (!valid && this.domain.imSetup.toolNumValidate !== 'O') {
                     this.warningMessage = this.vari[0].INVALID_TOOL_NUMBER;
                     this.record.toolNum = "";
+                    this.gtLocationList = [];
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.filterStockRoomLocationDropDownList(data.data.gtMasterList[0]);
                 }
             });
-        } else {
+        } else if (clearStockRoomLocation) {
             this.gtLocationList = [];
         }
     }

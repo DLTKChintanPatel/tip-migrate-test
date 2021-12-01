@@ -1,4 +1,4 @@
-// LINT_TAG C731A98A12F1952C1659A11D94FE78830B66178B3C781426D15F933E04CEAF3D
+// LINT_TAG 81AC7A91533D0C0FF9CE13851E1FD1A3802A871381D3F40895757AC9E4039B6C
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -671,7 +671,7 @@ class CheckInTransactionController extends ComponentController {
                                 this.domain.transactionTreeData.forEach(row => {
                                     row.gtLocationList = result.locations;
                                     if (result.locations.length === 1) {
-                                        row.location = result.locations[0];
+                                        row.location = result.locations[0].location;
                                     }
                                     row.gtLocationList.unshift({});
                                 });
@@ -922,7 +922,7 @@ class CheckInTransactionController extends ComponentController {
                                 this.domain.transactionTreeData.forEach(row => {
                                     row.gtLocationList = result.locations;
                                     if (result.locations.length === 1) {
-                                        row.location = result.locations[0];
+                                        row.location = result.locations[0].location;
                                     }
                                     row.gtLocationList.unshift({});
                                 });
