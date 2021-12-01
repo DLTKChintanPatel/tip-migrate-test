@@ -1,4 +1,4 @@
-// LINT_TAG 691B18C0298CA5620A4CE1D2D61A0C92F4993D58EBA69D546B82AE20D315C106
+// LINT_TAG F0ED7335CA2ABE76CBB6B09FEA8B3EE070EF7DE37DEDC9248BFFC625B1FAF787
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -354,8 +354,11 @@ class LogEventsViewEventController extends LogEventsController {
 
     validateCustomElements() {
         let self = this;
-        self.validCustomaData = true;
-        self.generalView.forEach(function (element) {
+        this.validCustomaData = true;
+        this.generalView.forEach(function (element) {
+            if (!self.validCustomaData) {
+                return false;
+            }
             if (element.isCustomElement) {
                 if (element.isRequired && (self.isNullOrEmpty(self.customElementData[element.elementId]))) {
                     self.validCustomaData = false;
