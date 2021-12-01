@@ -88,6 +88,12 @@
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "NC_APPR003" ON "NC_APPR" ("NCSN", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
 
 
   <database-object>
