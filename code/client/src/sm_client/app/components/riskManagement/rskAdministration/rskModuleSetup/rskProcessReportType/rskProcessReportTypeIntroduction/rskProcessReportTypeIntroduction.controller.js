@@ -1,4 +1,4 @@
-// LINT_TAG 2BC4C702B03F9D2E301A73B278A6221C3185AFB9D1CA40A196A2E189D59DC6C6
+// LINT_TAG BF116D64E56F9F3B5F102161FDB87208690D50ADF22E976765B3693A61143E84
 'use strict';
 import $log from 'hlog';
 import RskProcessReportTypeController from '../rskProcessReportType.controller';
@@ -40,10 +40,10 @@ class RskProcessReportTypeIntroductionController extends RskProcessReportTypeCon
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
+        editorConfig.readOnly = '!vm.allowEditField()';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.currentSelectedRecord.introText ',
-            "readOnly": 'vm.domain.isScreenReadOnly',
+            "readOnly": '!vm.allowEditField()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -63,10 +63,10 @@ class RskProcessReportTypeIntroductionController extends RskProcessReportTypeCon
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
+        editorConfig.readOnly = '!vm.allowEditField()';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.currentSelectedRecord.pageHeaderText ',
-            "readOnly": 'vm.domain.isScreenReadOnly',
+            "readOnly": '!vm.allowEditField()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -75,7 +75,7 @@ class RskProcessReportTypeIntroductionController extends RskProcessReportTypeCon
     openZoomMemoPageHeader( ) {
         this.pageHeaderElement = {
             "id":            "pageHeader",
-            "isReadOnly":    this.domain.isScreenReadOnly,
+            "isReadOnly":    !this.allowEditField(),
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'pageHeaderText',
             "ngChangeEvent": this.pageHeaderTextEdit(),
@@ -88,7 +88,7 @@ class RskProcessReportTypeIntroductionController extends RskProcessReportTypeCon
     openZoomMemoIntroduction( ) {
         this.pageIntroElement = {
             "id":            "pageIntro",
-            "isReadOnly":    this.domain.isScreenReadOnly,
+            "isReadOnly":    !this.allowEditField(),
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'introText',
             "ngChangeEvent": this.introTextEdit(),

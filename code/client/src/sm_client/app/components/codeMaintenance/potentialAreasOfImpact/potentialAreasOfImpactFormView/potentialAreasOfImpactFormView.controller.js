@@ -1,4 +1,4 @@
-// LINT_TAG C23B7F84918D9843058BF258D0F56E29E4FDF3FE1B44DC9FD3A01613BB277202
+// LINT_TAG BA2DD5463C886E38A59963E2DE515079688D10ACEC972116AB11E63461095227
 'use strict';
 
 import $log from 'hlog';
@@ -85,6 +85,8 @@ class PotentialAreasOfImpactFormViewController extends PotentialAreasOfImpactCon
     }
 
     initNew() {
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
         this.segmentRecord = {};
         this.segmentRecord.businessUnit = this.userData.businessUnit;
         this.segmentRecord.RStatus = "A";
@@ -92,7 +94,6 @@ class PotentialAreasOfImpactFormViewController extends PotentialAreasOfImpactCon
         this.segmentRecord.potAreaOfImpactName = "";
         this.domain.isNew = true;
         this.domain.saveDataDisable = false;
-        this.setUserAccess();
     }
 
     saveFormData() {
@@ -116,9 +117,10 @@ class PotentialAreasOfImpactFormViewController extends PotentialAreasOfImpactCon
             this.domain.isNew = false;
         }
         this.loadData();
-        this.setUserAccess();
         this.dataChanged = false;
         this.domain.saveDataDisable = true;
+        this.domain.createNewDisable = false;
+        this.domain.deleteDisable = false;
     }
 
     cleanup(eventType, event) {
