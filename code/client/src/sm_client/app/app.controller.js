@@ -1,4 +1,4 @@
-// LINT_TAG 183CD36A438AA09A0C57E757A874F7C7418C6A25D330BEA52775F63CBDC69784
+// LINT_TAG 5CB4467F994831926A520CB230AE4B0FA38AEF01F7233BC9CC1B25E544A932AD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2695,7 +2695,8 @@ class AppController extends ComponentController {
                                 "name":       lang.CHARACTERISTIC_MANAGEMENT,
                                 "url":        "app.charmanagement.charmanagementquery",
                                 "parentName": "app.charmanagement",
-                                "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiCharacteristicManagement2 ? this.userData.menuAccessMap.RIfrmRiCharacteristicManagement2.accessType : "N"
+                                "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiCharacteristicManagement2 ? this.userData.menuAccessMap.RIfrmRiCharacteristicManagement2.accessType : "N",
+                                "module":     "RI"
                             }
                         ]
                     },
@@ -3011,7 +3012,8 @@ class AppController extends ComponentController {
                                     "name":       lang.CHARACTERISTIC_MANAGEMENT,
                                     "url":        "app.charmanagement.charmanagementquery",
                                     "parentName": "app.charmanagement",
-                                    "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4 ? this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4.accessType : "N"
+                                    "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4 ? this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4.accessType : "N",
+                                    "module":     "IP"
                                 }
                             ]
                         } ]
@@ -5446,7 +5448,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmBinLocation953 ? this.userData.menuAccessMap.MDfrmBinLocation953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  true,
+                                        "isVisible":  this.userCanViewPage('MDfrmGCategoryCode953'),
                                         "name":       lang.CATEGORY_CODE,
                                         "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
                                         "parentName": "app.codemaintenance.mdcategorycode",
@@ -5978,7 +5980,7 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isVisible":  true,
+                                        "isVisible":  this.userCanViewPage('MDfrmGCategoryCode953'),
                                         "name":       lang.CATEGORY_CODE,
                                         "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
                                         "parentName": "app.codemaintenance.mdcategorycode",
@@ -6118,7 +6120,7 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isVisible":  true,
+                                        "isVisible":  this.userCanViewPage('MDfrmGCategoryCode953'),
                                         "name":       lang.CATEGORY_CODE,
                                         "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
                                         "parentName": "app.codemaintenance.mdcategorycode",

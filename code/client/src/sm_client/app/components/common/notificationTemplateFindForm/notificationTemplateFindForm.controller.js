@@ -1,4 +1,4 @@
-// LINT_TAG ABF95FEC5B185D62CEA4AAD5E40A2DA842E8EB2D5F122F5829C8DE174DFC0EEA
+// LINT_TAG EFF2A02A0223F1509CF453C5A3E2875882608EEEFDA713940CBC8CD7CA3A5123
 'use strict';
 import {
     cloneDeep,
@@ -99,6 +99,11 @@ class NotificationTemplateFindFormController {
         });
     }
 
+    getBUUnspecificBusinessUnit() {
+        // hard coded bu of "???" as conditional-format notification template is not bu specific
+        return currentScope.moduleType == this.enums.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE ? "???" : this.userData.businessUnit;
+    }
+
     createNewTemplate() {
         this.currentSelectedTemplate = {
             "description":  '',
@@ -106,7 +111,7 @@ class NotificationTemplateFindFormController {
             "subject":      '',
             "fromEmail":    '',
             "moduleType":   this.moduleType,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.getBUUnspecificBusinessUnit()
         };
         this.$timeout(() => {
             this.repaint();
@@ -296,7 +301,7 @@ class NotificationTemplateFindFormController {
     saveTemplateInDb(template) {
         let params = {
             "template":     cloneDeep(template),
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.getBUUnspecificBusinessUnit()
         };
         if (this.contentEdited) {
             params.contentEdited = true;
@@ -319,7 +324,7 @@ class NotificationTemplateFindFormController {
     getNotificationTemplates() {
         let params = {
             "moduleType":   this.moduleType,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.getBUUnspecificBusinessUnit()
         };
         return this.dataService.getNotificationTemplates(params)
             .then(result => result.data)
@@ -669,6 +674,25 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'Segment Total Use', 'displayValue': 'Segment Total Use' },
                 { 'displayKey': 'Sysdate', 'displayValue': 'Sysdate' },
                 { 'displayKey': 'Current User', 'displayValue': 'Current User' }
+            ];
+        }
+
+        if (moduleType == this.enums.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE) {
+            return [
+                { 'displayKey': 'Cooler Expiration Date', 'displayValue': 'Cooler Expiration Date' },
+                { 'displayKey': 'Inventory Item Number', 'displayValue': 'Inventory Item Number' },
+                { 'displayKey': 'Operation Code', 'displayValue': 'Operation Code' },
+                { 'displayKey': 'Operation Status', 'displayValue': 'Operation Status' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'Remaining Cooler Minutes', 'displayValue': 'Remaining Cooler Minutes' },
+                { 'displayKey': 'Room Temperature Expiration Date', 'displayValue': 'Room Temperature Expiration Date' },
+                { 'displayKey': 'Shelf Life Expiration Date', 'displayValue': 'Shelf Life Expiration Date' },
+                { 'displayKey': 'Step Order', 'displayValue': 'Step Order' },
+                { 'displayKey': 'Sub Step Order', 'displayValue': 'Sub Step Order' },
+                { 'displayKey': 'Time Lapse Expiration Date', 'displayValue': 'Time Lapse Expiration Date' },
+                { 'displayKey': 'Time Lapse Warning', 'displayValue': 'Time Lapse Warning' },
+                { 'displayKey': 'Work Center', 'displayValue': 'Work Center' },
+                { 'displayKey': 'Work Order', 'displayValue': 'Work Order' }
             ];
         }
 

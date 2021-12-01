@@ -1,4 +1,4 @@
-// LINT_TAG 7111CD9C4940EDDAF366DFC8B27DDEDD8A4F43DBD8AA041D977F6F5AD4063C0C
+// LINT_TAG 24112488ABDC256F734AE296E9170B64FBDB9A11AD7196777D15CC14965511A1
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -22,14 +22,18 @@ class CharManagementController extends ComponentController {
             this.initLanguage(this.timeout);
         }
 
-        if ( $stateParams && $stateParams.accessType == 'E') {
-            this.domain.userHasEditAccess = $stateParams && $stateParams.accessType == 'E';
+        if ( $stateParams) {
+            this.domain.userHasEditAccess = $stateParams.accessType == 'E';
+            this.fromModule = $stateParams.module ? $stateParams.module : "IP";
         } else {
             this.domain.userHasEditAccess = this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4.accessType == 'E';
             this.validateUnAuthorizedAccess("IPfrmIpCharacteristicManagement4");
+            this.fromModule = "IP";
         }
 
-        this.getRiSetup();
+        if ($stateParams)
+
+            this.getRiSetup();
 
         let self = this;
         this.scope.$on('UPDATE_LANG', function (event, arg) {
@@ -95,10 +99,10 @@ class CharManagementController extends ComponentController {
         self.charManagementRecord = {
             "drawingNo":        "",
             "drawingRev":       "",
-            "firstarticle":     this.domain.riSetup.inspTypeDflt == "F" ? "T" : "F",
-            "lotByLot":         this.domain.riSetup.inspTypeDflt == "F" ? "T" : "F",
-            "engineering":      this.domain.riSetup.inspTypeDflt == "E" ? "T" : "F",
-            "periodicInsp":     this.domain.riSetup.inspTypeDflt == "P" ? "T" : "F",
+            "firstarticle":     "F",
+            "lotByLot":         "T",
+            "engineering":      "F",
+            "periodicInsp":     "F",
             "appliesToCertify": "F",
             "sourceInsp":       "F",
             "planCode":         this.domain.riSetup.sampMthdDflt ? this.domain.riSetup.sampMthdDflt : "",
@@ -330,8 +334,9 @@ class CharManagementController extends ComponentController {
 
     deleteOrRectivateRecord(deleting) {
         let self = this;
-        let message = deleting ? "DELETE_RECORD_CONFIRM" : "REACTIVATE_CONFIRMATION_MESSAGE";
-        this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+        let message = deleting ? this.getVariMessage("DELETE_RECORD_CONFIRM")
+            : this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE").replace("%1%", this.getVariMessage("DRAWING_NO"));
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == self.enums.MESSAGE_DIALOG_BOX.YES) {
                 self.domain.isDeletingOrReactivating = true;
                 self.domain.currentSelectedRecord.rStatus = deleting ? "I" : "A";

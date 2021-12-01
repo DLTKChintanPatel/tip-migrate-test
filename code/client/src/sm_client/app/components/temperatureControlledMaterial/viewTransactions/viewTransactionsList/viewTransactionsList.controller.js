@@ -1,4 +1,4 @@
-// LINT_TAG 74B59E57770ACC2191BD4303A56331CCB86295BFA253C87AC44DDE668716D88F
+// LINT_TAG E1DBDB65D6EAC4BF71D25D3B1867BE0495E351EBA947334DCD0908DACF0665B4
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -41,7 +41,6 @@ class ViewTransactionsListController extends ViewTransactionsController {
         this.materialExpirViewOverrideGridData = [];
         this.currentSelectedViewOverrideRecord = null;
         this.initViewOverrideAttachmentBar();
-        this.conditionalFormatEmailTemplate = "The Condition '%1%' has been met for the following Inventory Item Number:\n<Inventory Item Number>\n<Shelf Life Expiration Date>\n<Shelf Life WIP Expiration Date>\n<Room Temperature Expiration Date>\n";
 
         $scope.$on('SEND_QB_PREP', function () {
             $log.info("Broadcast for prep_querybuilder");

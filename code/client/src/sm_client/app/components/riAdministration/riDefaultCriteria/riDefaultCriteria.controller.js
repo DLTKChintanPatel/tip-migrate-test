@@ -1,4 +1,4 @@
-// LINT_TAG C1FF5D7BBD649FE5E9C0CA2DCC35FD0EEF1E35564092D7652E3C11CB4B767A16
+// LINT_TAG 633D9E3F246C0629E9DF4305ED60431D31768C41F6CF834009FEE8E135B0B0A7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -21,7 +21,7 @@ class RiDefaultCriteriaController extends ComponentController {
         this.riDefaultCriteriaHistoryListGridContainer = this.enums.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
         this.riDefaultCriteriaHistoryListGenericName = this.enums.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME;
         this.riDefaultCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
         this.critRecord = {};
         this.domain.allAttachmentBarSettings = [];
@@ -569,7 +569,7 @@ class RiDefaultCriteriaController extends ComponentController {
 
     enableDisableMeasurmentReq() {
         this.measurementReqDisable = this.critRecord.measurementType == 'A';
-        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementType;
+        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementReq;
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }
