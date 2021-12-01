@@ -1,4 +1,4 @@
-// LINT_TAG A7FA3DB1B1B0C4D7F87C7BA26A78563F38F86819A64815A17ADC69505CBFCDE6
+// LINT_TAG 52716035E64BE8D9DE413E051E78F209713ED35C6F9221C992EBF143E7F38F0B
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -79,8 +79,9 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
 
     loadProjectToProgramData() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedProject.businessUnit : this.userData.businessUnit,
             "project":      this.domain.selectedProject.project,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getProjectProgramData(params)
             .then(data => {
@@ -129,7 +130,9 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
     deleteRelation() {
         let params = {
             "gprojectProgramRelPk": this.selectedRelation.gprojectProgramRelPk,
-            "project":              this.domain.selectedProject.project
+            "project":              this.domain.selectedProject.project,
+            "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedProject.businessUnit : this.userData.businessUnit,
+            "queryLbu":             this.domain.usingChildren,
         };
         this.dataService.deleteProjectToProgramCode(params).then(data => {
             if (data.data.message) {
@@ -197,11 +200,20 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
             let dataGrid = e.component;
             var keys = dataGrid.getSelectedRowKeys();
             let lastSelectedRow = self.selectedRelation;
-            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+            if (!this.projectToProgramRelationGridData || this.projectToProgramRelationGridData.length == 0) {
+                self.selectedRelation = null;
+            } else if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                 e.component.selectRowsByIndexes(0);
                 self.selectedRelation = dataGrid.getKeyByRowIndex(0);
             } else if (lastSelectedRow) {
                 dataGrid.selectRows(self.selectedRelation, false);
+            }
+            if ((self.selectedRelation && self.selectedRelation.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly || !self.selectedRelation) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("operationCode", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("operationCode", "allowEditing", true);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -224,6 +236,9 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
         };
 
         gridConfig.onCellClick = (e) => {
+            if (self.relationDataEdited == false) {
+                self.selectedRelation = e.data;
+            }
             if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("programCode", "allowEditing", false);
@@ -489,6 +504,8 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
             }
         }
         if (!exists) {
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedProject.businessUnit : this.userData.businessUnit,
+            params.queryLbu = this.domain.usingChildren;
             this.dataService.saveProjectToProgramCode(params).then(result => {
                 if (result.data.message) {
                     if (result.data.message == "ENTER_VALID_PROGRAM_CODE") {

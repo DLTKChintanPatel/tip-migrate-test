@@ -1,4 +1,4 @@
-// LINT_TAG B4DD501BD034E2832F75C43872A9EC608AFB6E9F781D5F0A79CE77C4F700C2B7
+// LINT_TAG 8EEEB014602499A8ABA3A0DF852CBEC8B081C4581148985554EE7E4C5673BC73
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -79,8 +79,9 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
 
     loadProcessToDefectData() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedProcess.businessUnit : this.userData.businessUnit,
             "processCode":  this.domain.selectedProcess.processCode,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getProcessDefectData(params)
             .then(data => {
@@ -131,7 +132,9 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
     deleteRelation() {
         let params = {
             "gprocessToDefectRelPk": this.selectedRelation.gprocessToDefectRelPk,
-            "processCode":           this.domain.selectedProcess.processCode
+            "processCode":           this.domain.selectedProcess.processCode,
+            "businessUnit":          this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedProcess.businessUnit : this.userData.businessUnit,
+            "queryLbu":              this.domain.usingChildren,
         };
         this.dataService.deleteProcessToDefectCode(params).then(data => {
             if (data.data.message) {
@@ -208,12 +211,21 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
             $log.info('onContentReady', e);
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && !self.newRec) {
+            if (!this.processToDefectRelationGridData || this.processToDefectRelationGridData.length == 0) {
+                self.selectedRelation = null;
+            } else if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes(0);
                 self.selectedRelationIndex = 0;
                 self.selectedRelation = self.processToDefectRelationGridData[self.selectedRelationIndex];
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
+            }
+            if ((self.selectedRelation && self.selectedRelation.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly || !self.selectedRelation) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("defectCode", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("defectCode", "allowEditing", true);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -235,6 +247,9 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         };
 
         gridConfig.onCellClick = (e) => {
+            if (self.relationDataEdited == false) {
+                self.selectedRelation = e.data;
+            }
             if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("defectCode", "allowEditing", false);
@@ -425,6 +440,8 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
             }
         }
         if (!exists) {
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedProcess.businessUnit : this.userData.businessUnit,
+            params.queryLbu = this.domain.usingChildren;
             this.dataService.saveProcessToDefectCode(params).then(result => {
                 if (result.data.message) {
                     if (result.data.message == "ENTER_VALID_DEFECT_CODE") {
