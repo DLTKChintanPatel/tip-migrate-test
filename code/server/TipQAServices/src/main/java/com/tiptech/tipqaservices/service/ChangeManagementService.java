@@ -1,4 +1,4 @@
-// LINT_TAG BF70945FDE39438D7BC175AF00456E55AA8474DAF23D859247C4F549FF43445
+// LINT_TAG 3FCFEBF5F1C76F12DEC42EDEBEC25A533A8521E10833496DF076995DB5CD2278
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1566,22 +1566,12 @@ public class ChangeManagementService {
         List<String> cmTypesToView = allowDenyMap.get("CMTypesView");
         List<String> cmTypesToEdit = allowDenyMap.get("CMTypesEdit");
         List<CmVoidDTO> cmVoidRecords = changeManagementDAO.getCmVoidList(request,cmTypesToView);
-
-        HashMap<String, String> cmTypesAvailableToViewOnly = new HashMap<>();
-
-
-        for (String key : cmTypesToView) {
-            cmTypesAvailableToViewOnly.put(key, key);
-        }
-
-
-        for (String key : cmTypesToEdit) {
-            cmTypesAvailableToViewOnly.remove(key);
-        }
-
+        HashSet<String> cmTypesAvailableToViewOnly = new HashSet<>();
+        cmTypesAvailableToViewOnly.addAll(cmTypesToView);
+        cmTypesAvailableToViewOnly.removeAll(cmTypesToEdit);
 
         for (CmVoidDTO cmRecord : cmVoidRecords) {
-            if (cmTypesAvailableToViewOnly.containsKey(cmRecord.getCmType())) {
+            if (cmTypesAvailableToViewOnly.contains(cmRecord.getCmType())) {
                 cmRecord.setCMVoidRecordViewOnly(Boolean.TRUE);
             } else {
                 cmRecord.setCMVoidRecordViewOnly(Boolean.FALSE);
