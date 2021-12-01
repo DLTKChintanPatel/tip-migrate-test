@@ -1,4 +1,4 @@
-// LINT_TAG DBC21EAC629120289CB84DB1B9FFBA50BF47060285838626EBA5D73253894B56
+// LINT_TAG CA49859B74B067E264B3231E77ABD786A9E2489173F6F9B830D1900AB3556F27
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -947,7 +947,7 @@ public class SnEventDAO extends BaseDAO{
         }
 
         if(!isNullorEmpty(rStatus)) {
-            sql.append("AND L.R_STATUS = :rStatus \n");
+            sql.append("AND S.R_STATUS = :rStatus \n");
         }
 
         Session session = sessionFactory.getCurrentSession();
