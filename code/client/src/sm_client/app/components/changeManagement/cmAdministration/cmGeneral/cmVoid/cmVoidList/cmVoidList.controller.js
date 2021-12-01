@@ -1,4 +1,4 @@
-// LINT_TAG BFCC0594D35A38FEAF61F5AFA2277787A48916AF5291E7C145582138B2BFA88
+// LINT_TAG C893A36639707CAC780EC8338277B12F043BC9B542976E261FE6C5FBE59AE03
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
@@ -41,9 +41,6 @@ class CmVoidListController extends CmVoidController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'row'
-        };
-        gridConfig.export = {
-            "enabled": false
         };
         gridConfig.paging = {
             "enabled":  false,
