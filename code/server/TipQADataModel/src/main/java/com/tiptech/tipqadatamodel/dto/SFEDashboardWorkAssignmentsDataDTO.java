@@ -1,10 +1,8 @@
-// LINT_TAG FEB4ECB65767E0B263D67478A56DFC7B401A7965C83A8D1B91EB192782A3964B
+// LINT_TAG 89C102F86AD302D2D2E8842E670A8B97C2F700AA0F35EB2EAD6CFF1F1D4520A
 package com.tiptech.tipqadatamodel.dto;
-import java.io.IOException;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
-import java.sql.SQLException;
 
 public class SFEDashboardWorkAssignmentsDataDTO  extends BaseDTO implements Serializable {
     private Long workOrderOperationStepsPk;
@@ -15,7 +13,7 @@ public class SFEDashboardWorkAssignmentsDataDTO  extends BaseDTO implements Seri
     private String skillsRequired;
     private String workCenter;
     private Date dateCompletionSchedule;
-    private Double sfePriority;
+    private String sfePriority;
     private BigDecimal orderQty;
     private String stepOrderDesc;
     private Long stepOrder;
@@ -34,7 +32,7 @@ public class SFEDashboardWorkAssignmentsDataDTO  extends BaseDTO implements Seri
         this.skillsRequired = (String) element[5];
         this.workCenter = (String) element[6];
         this.dateCompletionSchedule = (Date) element[7];
-        this.sfePriority = (Double) element[8];
+        this.sfePriority = (String) element[8];
         this.orderQty = (BigDecimal) element[9];
         this.stepOrderDesc = (String) element[10];
         this.stepOrder= (Long) element[11];
@@ -138,11 +136,11 @@ public class SFEDashboardWorkAssignmentsDataDTO  extends BaseDTO implements Seri
         this.dateCompletionSchedule = dateCompletionSchedule;
     }
 
-    public Double getSfePriority() {
+    public String getSfePriority() {
         return sfePriority;
     }
 
-    public void setSfePriority(Double sfePriority) {
+    public void setSfePriority(String sfePriority) {
         this.sfePriority = sfePriority;
     }
 
