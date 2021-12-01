@@ -1,4 +1,4 @@
-// LINT_TAG 4197B4BD1CE6F85A5F1AA1B798E383617131B52CE31FD9A1F70C4FE280684522
+// LINT_TAG 50474AA1F9A0B1A22AA46AAB4B5C3F92B201A02518B1A2F8E2649AB288AFC951
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -14,6 +14,7 @@ class CmTypeController extends ComponentController {
         this.dataService = dataService;
         this.cmTypeService = cmTypeService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.domain.isStyleEngineering = false;
 
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
@@ -51,6 +52,7 @@ class CmTypeController extends ComponentController {
             this.domain.currentSelectedRecordOriginalData = angular.copy(record);
             this.setScreenReadOnly();
             this.scope.$broadcast('CM_TYPE_RECORD_CHANGED', afterRecordSaved);
+            this.domain.isStyleEngineering = this.domain.currentSelectedRecord.cmStyle == 'engineeringChangeRequest';
         }
     }
 

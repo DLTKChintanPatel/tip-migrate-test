@@ -1,4 +1,4 @@
-// LINT_TAG 328BBAC30C926EE8DE55EDD8AEBF29693B6F5917A94D0DE030787A9E9DBB739A
+// LINT_TAG A33AB99C593C80C194921A778915A6F71AA33F9242B7148F6F62C3B32C68D459
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -567,7 +567,7 @@ class ChangeManagementController extends ComponentController {
     addDataSegment(fromEngr) {
         let findFormParams = {
             "appliesTo": this.domain.CHANAGE_MANAGEMENT_ENUMS.CustomDataSegmentModule,
-            "fromEngr":  this.fromEngr
+            "fromEngr":  fromEngr
         };
         openDataSegmentFindForm(this, false, findFormParams);
     }

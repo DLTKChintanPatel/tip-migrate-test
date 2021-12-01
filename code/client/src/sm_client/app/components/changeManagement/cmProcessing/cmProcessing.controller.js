@@ -1,4 +1,4 @@
-// LINT_TAG EB3BC11090B29E845D4995643F542D4814A3D09389C729F78EC22F511AE6E652
+// LINT_TAG EBE978C3138EB2BEECF2FA0C6C79079D9695E611A0ECD67FA2860189A8FADF88
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -28,7 +28,6 @@ class CmProcessingController extends ChangeManagementController {
         this.findFormLoaded = {};
         this.stateName = $state.current.name;
         this.isFromUIConfig = false;
-        this.isStyleEngineering = false;
 
         // CM Process Grid
         this.cmProcessingGridData = [];
@@ -43,7 +42,6 @@ class CmProcessingController extends ChangeManagementController {
         let self = this;
         if (this.stateName.includes('cmtypeuiconfig')) {
             this.isFromUIConfig = true;
-            this.isStyleEngineering = this.domain.getCmType() && this.domain.getCmType().cmStyle == 'engineeringChangeRequest';
             this.domain.clear();
             this.cmRecord = {};
             this.cmTypeDomain = cmTypeDomain;
