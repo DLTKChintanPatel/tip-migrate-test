@@ -1,14 +1,15 @@
-// LINT_TAG 95C92A008E4CC4BE635AF6A211860CD56EC3E8DF4AF2ACC9C0E2FF733FC82B15
+// LINT_TAG 61FFA816398D5369A9E3A3A9B9EBEC4DEA9F43CF973C1CE1ACC92C3BE3C62F73
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, updateGridColumns } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
 import { openDefectCodeFindForm } from '../../common/defectCodeFindForm/defectCodeFindForm.controller';
 import { openCorrectiveActionFindForm } from "../../common/correctiveActionFindForm/correctiveActionFindForm.controller";
+import lodash from 'lodash';
 
 class ChEvaluationController extends ComplaintHandlingController {
     constructor ( chEvaluationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain, messageDialogBoxService, notificationService ) {
@@ -61,6 +62,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
+            this.setLanguageFromUiConfiguration();
         }
         this.creatingCH = false;
         this.caChanged = new Set();
@@ -170,6 +172,19 @@ class ChEvaluationController extends ComplaintHandlingController {
                 angular.element( '#warningMessChDiscrep' ).modal( 'show' );
             }
         });
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+
+        updateGridColumns(this.serialAssignGridContainer, this.chEvaluationService.getSerialAssignGridColumns(this.vari[0]), this.timeout);
     }
 
     loadData ( self ) {
@@ -622,6 +637,19 @@ class ChEvaluationController extends ComplaintHandlingController {
             this.disableValidationIcons(this.standardView);
             this.disableValidationIcons(this.commentView);
         }
+
+        if (this.isFromChUIConfig && this.chTypeDomain) {
+            [ ...this.generalView,
+                ...this.standardView,
+                ...this.commentView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "chTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadCHEvaluationData () {
@@ -775,7 +803,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         if ( this.chRecord && this.chRecord.chSupplier) {
             let params = {
                 "supplier":     this.chRecord.chSupplier,
-                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? 'N/A' : this.chRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{
@@ -1974,7 +2002,7 @@ class ChEvaluationController extends ComplaintHandlingController {
     }
 
     /**Used when WD status is disabled and while processing from WPD to WA */
-    createCHApprovalGroup ( newWhoResp ) {
+    createCHApprovalGroup ( newWhoResp, approvalGroup ) {
         if ( newWhoResp ) {
             let params = {
 
@@ -1984,7 +2012,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "locateCode":                 this.chRecord.chLocation,
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    this.userData.loginId,
-                "groupId":                    newWhoResp,
+                "groupId":                    approvalGroup,
+                "chWhoResp":                  newWhoResp,
                 "isInternalUser":             this.internalUser,
                 "isCreateApprovalGroup":      true,
 

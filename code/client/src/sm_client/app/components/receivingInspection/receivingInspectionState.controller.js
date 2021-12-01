@@ -1,4 +1,4 @@
-// LINT_TAG 1BFA9FE8A3268DB29BC85C97124E5B6947A723F9318167D4835F5A6F77CC91B4
+// LINT_TAG EE1D0676805BD82642C42596E8DA40F321F48E26EAB7977AF50EB53E60E48884
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -147,36 +147,39 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     saveChanges() {
-        let promise = this.$q.resolve([]);
-        if (!this.$state.current.name.includes('receivinginspectioncriteria')) {
-            promise = saveAttachmentBars(this.domain.allAttachmentBarSettings);
+        let self = this;
+        let promise = self.$q.resolve([]);
+        if (!self.$state.current.name.includes('receivinginspectioncriteria')) {
+            promise = saveAttachmentBars(self.domain.allAttachmentBarSettings);
         }
         promise.then(() => {
             let Promises = [];
             let preventCancelChanges = false;
-            if (this.domain.isIdentificationTabEdited || this.domain.isResultsTabEdited) {
-                let params = angular.copy(this.domain.modifiedRiIdentRec);
-                this.domain.suffixFocusId = '';
-                this.saveFunction = this.saveChanges;
-                params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
-                params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
-                params.calculatedShelfLifeExpirationDate = this.dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
-                let promise = this.$q((resolve, reject) => {
-                    this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
+            if (self.domain.isIdentificationTabEdited || self.domain.isResultsTabEdited) {
+                let params = angular.copy(self.domain.modifiedRiIdentRec);
+                self.domain.suffixFocusId = '';
+                self.saveFunction = self.saveChanges;
+                params.riRecord.dateInsp = self.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
+                params.riRecord.dateCreated = self.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
+                params.calculatedShelfLifeExpirationDate = self.dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
+                let promise = self.$q((resolve, reject) => {
+                    self.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
                         if (data.message) {
-                            this.performNextStep = this.saveChanges;
-                            this.handleValidationErrors(data.message, true);
+                            self.performNextStep = self.saveChanges;
+                            self.handleValidationErrors(data.message, true);
                             preventCancelChanges = true;
                             resolve([]);
                         } else {
-                            this.saveCustomElementsData().then(() => {
-                                this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
-                                this.domain.recordIsEdited = false;
-                                if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-                                    this.unlockRecord(this.domain.currentSelectedRI.risn);
+                            self.saveCustomElementsData().then(() => {
+                                let oldMemo = self.domain.riIdentRec.riRecord.resultText;
+                                self.domain.riIdentRec = angular.copy(self.domain.modifiedRiIdentRec);
+                                self.domain.recordIsEdited = false;
+                                if (self.domain.currentSelectedRI && self.domain.currentSelectedRI.risn > 0) {
+                                    self.unlockRecord(self.domain.currentSelectedRI.risn);
                                 }
-                                this.domain.clearIdentificationTab();
-                                this.domain.clearResultsTab();
+                                self.domain.clearIdentificationTab();
+                                self.domain.clearResultsTab();
+                                self.domain.riIdentRec.riRecord.resultText = oldMemo;
                                 resolve([]);
                             });
                         }
@@ -185,12 +188,14 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 Promises.push(promise);
             }
             Promise.all(Promises).then(results => {
-                if (this.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
-                    this.timeout(()=>{
-                        this.domain.cancelChanges();
+                if (self.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
+                    self.timeout(()=>{
+                        self.domain.cancelChanges();
                     }, 0);
                 }
-                this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
+                if (!preventCancelChanges) {
+                    self.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
+                }
             });
         });
     }
@@ -925,7 +930,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
         if (index > -1) {
             this.domain.savedDataConfirmMsgs.splice(index, 1);
-            this.domain.modifiedRiIdentRec.userAcceptedWarnings.push(this.domain.focusId);
+            if (this.domain.modifiedRiIdentRec.userAcceptedWarnings) {
+                this.domain.modifiedRiIdentRec.userAcceptedWarnings.push(this.domain.focusId);
+            }
         }
         this.showNextWarningMessage();
     }
@@ -952,6 +959,10 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     previewCriteria() {
+        if (this.previewCriteriaFields.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.previewCriteriaFields.partNumber);
+        }
+
         let params = angular.copy(this.previewCriteriaFields);
 
         params.risn = this.domain.currentSelectedRI.risn;

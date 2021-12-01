@@ -1,4 +1,4 @@
-// LINT_TAG B8E5544855371EE30675D2D04E30E0CA362DE4F9591AB23657DC5106498A2CC
+// LINT_TAG BA1867AB38516C0FC8A36655C35D99E1BFB04EF314965B0FD20A94E061344C1E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -109,7 +109,7 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
 
     openAssetTypeFindForm() {
         angular.element( '#toolTypeFindFormQuery' ).modal( 'show' );
-        openToolTypeFindForm(this);
+        openToolTypeFindForm(this, false, true);
     }
 
     toolTypeFindFormGridClickOK(row) {
@@ -121,7 +121,7 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
 
     openStockRoomForm() {
         angular.element( '#stockRoomFindFormQuery' ).modal( 'show' );
-        openStockRoomFindForm(this);
+        openStockRoomFindForm(this, false, true);
     }
 
     stockRoomFindFormGridClickOK(row) {

@@ -1,4 +1,4 @@
-// LINT_TAG 6F0C2C30436FDE9677A82B9A3C907C064954023CC9312B53CC6D0F61DE83E4FA
+// LINT_TAG C21F2EAB0EA49C75174F22DC4070E6A7EBC3D3052FFF07F547A57FDE00448ACA
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
@@ -81,8 +81,9 @@ class AmPassFailCodeFormController extends AmPassFailCodeController {
                         self.domain.amPfListGridData.push(self.domain.origAmPfRecord);
                         self.domain.currentRecordIndex = self.domain.amPfMapList.push(self.domain.origAmPfRecord) - 1;
                     } else {
-                        self.domain.amPfListGridData[self.domain.amPfListGridData.indexOf(oldAmPfRecord)] = self.domain.origAmPfRecord;
-                        self.domain.amPfMapList[self.domain.amPfMapList.indexOf(oldAmPfRecord)] = self.domain.origAmPfRecord;
+                        let index = this.domain.amPfListGridData.findIndex(item => item.amPfCodesPk == data.amPfCodesRec.amPfCodesPk);
+                        self.domain.amPfListGridData[index] = self.domain.origAmPfRecord;
+                        self.domain.amPfMapList[index] = self.domain.origAmPfRecord;
                     }
                 }
             });

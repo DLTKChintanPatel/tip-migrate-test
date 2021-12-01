@@ -1,4 +1,4 @@
-// LINT_TAG EC63321A4ED447FC4B9AA0065A939803C7BFC1124D1AA41EEB65805CA9DCCCB4
+// LINT_TAG E070081A7D58C0FDD0893BC86FFAFE1430EA1EAF85DEAE900B5A2DEA690E4680
 'use strict';
 import $log from 'hlog';
 
@@ -14,7 +14,9 @@ class AssetLimitationDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentGridResults = [];
-        this.currentSelectedRecord = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
+        this.gridSettings = {};
     }
 
     createRecord() {

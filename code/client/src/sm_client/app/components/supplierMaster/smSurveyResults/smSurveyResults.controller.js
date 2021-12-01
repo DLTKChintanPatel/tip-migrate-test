@@ -1,4 +1,4 @@
-// LINT_TAG 5BA5BBC7050C195BF8D2BEAF3A02E4D0FFE634E18E7BA40C181153AFC80F674E
+// LINT_TAG 6D75B5A7EE8D6A005F4039D402C3203DF5CA8B61C4F4A523A2174CF16F17F6E0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -26,6 +26,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             this.domain.setSupplierReadOnly(true);
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.setLanguageFromUiConfiguration();
         }
         this.initUISortingOptions();
         if (!this.domain.accessMap.tsSurveyResults7) {
@@ -94,6 +95,10 @@ class SmSurveyResultsController extends SupplierMasterController {
             this.loadUILayout();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("SMSurveyResultsParentId", displayAdminPane);
 
@@ -110,6 +115,13 @@ class SmSurveyResultsController extends SupplierMasterController {
                 this.springlogout();
             }
         });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate() {
@@ -166,6 +178,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                     this.smRecord.isCommentsRevised = "F";
                     this.smRecord.isAttachmentRevised = "F";
                     this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
+                    this.commentsAttachSettings.businessUnit = this.smRecord.businessUnit;
                     this.loadMemoText();
                     this.formatDateForScreen();
                     if (data.data.supplier == null) {
@@ -512,6 +525,17 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "helpdoc_key":       "PERCENT_QUANTITY_PASSED"
             },
         ];
+        if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
+            [ ...this.criticalView,
+                ...this.auditResultsView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "supplierCategoryDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     dataModified() {
@@ -777,12 +801,11 @@ class SmSurveyResultsController extends SupplierMasterController {
     }
 
     loadMemoText() {
-        let userData = this.dataService.getUser().getUserData();
         let memoRequestDto = {
             "moduleType":   "G",
             "rStatus":      "A",
             "mtsn":         this.smRecord.surveyMtsn,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.smRecord.businessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
             this.dataService.getMemo(memoRequestDto)

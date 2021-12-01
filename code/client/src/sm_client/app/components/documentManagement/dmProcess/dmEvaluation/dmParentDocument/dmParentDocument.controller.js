@@ -1,10 +1,11 @@
-// LINT_TAG 2E5F4DBC6DBABE1F5836DC0E71FDC9FDFD34DE08A58CE38055B68B071926CE8B
+// LINT_TAG B37D0BC571E9CAF95F4CE6BD15FBF7DCD46114F2BF109A8A162E92881BCFA355
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig,
+    updateGridColumns } from '../../../../grid/grid.controller';
 // import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 // import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 // import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
@@ -71,6 +72,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.domain.dmData.dmType = dmtypedomain.dmType;
                 this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
             }
+            this.setLanguageFromUiConfiguration();
         } else {
             this.isFromUIConfiguration = false;
             if (this.domain.dmData && this.domain.dmData.dmRecord) {
@@ -144,6 +146,10 @@ class DmParentDocumentController extends dmEvaluationController {
             self.cancelChanges();
         });
 
+        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         if (self.vari) {
             self.keywordDmGridConfig = self.getKeywordDmGridConfig();
         }
@@ -152,6 +158,14 @@ class DmParentDocumentController extends dmEvaluationController {
         this.handleAdminUIPaneOpenClose("parentDocumentId", displayAdminPane);
 
         this.activate();
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "dmtypedomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+        updateGridColumns(this.keywordDmGridContainer, this.getSerialAssignGridColumns(this.vari[0]), this.timeout);
     }
 
     activate() {
@@ -1089,8 +1103,13 @@ class DmParentDocumentController extends dmEvaluationController {
                     if (success) {
                         return this.accessDirectoryAndVerifyFile().then(fileData => {
                             if (fileData) {
-                                this.dataService.registerCheckedInFile(fileData.directoryHandle, this.domain.dmData.dmRecord.filename);
-                                return this.registerUndoCheckOut();
+                                return this.registerUndoCheckOut().then(success => {
+                                    if (success) {
+                                        fileData.directoryHandle.removeEntry(this.domain.dmData.dmRecord.filename).then(() => {
+                                        }, () => {
+                                        });
+                                    }
+                                });
                             }
                         });
                     }
@@ -1276,8 +1295,14 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     checkIn (directoryHandle, fileHandle, comment) {
-        return this.registerCheckIn(fileHandle, comment).then(() => {
-            return this.dataService.registerCheckedInFile(directoryHandle, this.domain.dmData.dmRecord.filename);
+        return this.registerCheckIn(fileHandle, comment).then(success => {
+            if (success) {
+                return directoryHandle.removeEntry(this.domain.dmData.dmRecord.filename).then(() => {
+                }, () => {
+                });
+            } else {
+                return this.$q.resolve([]);
+            }
         });
     }
 
@@ -1316,10 +1341,13 @@ class DmParentDocumentController extends dmEvaluationController {
         return this.dataService.checkInCheckOutDmDocument(params).then(data => {
             if (data.data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
             } else if (data.data.dmDocument) {
                 this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord, data.data.dmDocument);
                 this.domain.makeDmCopy();
-                return this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
+                return this.loadUILayout(this.domain.dmData.dmType.dmTypeCode).then(() => {
+                    return true;
+                });
             }
         });
     }
@@ -1339,22 +1367,22 @@ class DmParentDocumentController extends dmEvaluationController {
                         "agingComments":    comment,
                         "loginId":          this.userData.loginId
                     };
-                    return this.dataService.checkInCheckOutDmDocument(params).then(data => {
+                    this.dataService.checkInCheckOutDmDocument(params).then(data => {
                         if (data.data.message) {
                             this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                            resolve([]);
+                            resolve(false);
                         } else if (data.data.dmDocument) {
                             this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord, data.data.dmDocument);
                             this.domain.makeDmCopy();
                             this.loadUILayout(this.domain.dmData.dmType.dmTypeCode).then(() => {
-                                resolve([]);
+                                resolve(true);
                             });
                         }
                     });
                 });
             }, () => {
                 this.messageDialogBoxService.show(this.getVariMessage('FILE_NOT_FOUND'), this.enums.MESSAGE_DIALOG_BOX.OK);
-                resolve([]);
+                resolve(false);
             });
         });
     }
@@ -3402,6 +3430,22 @@ class DmParentDocumentController extends dmEvaluationController {
                 "helpdoc_key":             "DATE_CLOSED"
             },
         ];
+
+        if (this.isFromUIConfiguration && this.dmtypedomain) {
+            [ ...this.criticalView,
+                ...this.projectView,
+                ...this.classificationView,
+                ...this.linkView,
+                ...this.nonconfomView,
+                ...this.confManagementView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "dmtypedomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     relinkClick() {

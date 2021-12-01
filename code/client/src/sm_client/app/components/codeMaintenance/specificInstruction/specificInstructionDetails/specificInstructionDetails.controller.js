@@ -1,4 +1,4 @@
-// LINT_TAG 82BA334EACB8610B502A244AE253412B5345311C26FAB5151F9A090FBEDB7C1C
+// LINT_TAG 5464C39BC3E74910D5A42FCAF1D48E04CADF54D4329BB3FB45F38FED55A0F22D
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -236,8 +236,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.specificInstructionRecord.RStatus = "A";
         this.specificInstructionRecord.businessUnit = this.userData.businessUnit;
         this.specificInstructionRecord.routeCode = null;
-        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : ((initialValues && initialValues.workOrder) ? initialValues.workOrder : this.isFromMfgPlan ? "N/A" : "");
-        this.specificInstructionRecord.partRevision = isForCopyHeader ? this.originalSpecificInstruction.partRevision : ((initialValues && initialValues.partRevision) ? initialValues.partRevision : "");
+        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : ((initialValues && initialValues.workOrder) ? initialValues.workOrder : this.isFromMfgPlan ? this.domain.snSetupObj.substWorkOrder : "");
+        this.specificInstructionRecord.partRevision = isForCopyHeader ? this.originalSpecificInstruction.partRevision : ((initialValues && initialValues.partRevision) ? initialValues.partRevision : this.domain.snSetupObj.substPartRevSpecInst);
         this.specificInstructionRecord.specInstRev = 1;
         this.specificInstructionRecord.whoModified = this.userData.loginId;
         this.specificInstructionRecord.routeCode = null;
@@ -252,7 +252,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.loadSpecificInstrucion();
                 this.specificInstructionRecord.planApprovalStatus = "NEW";
                 this.specificInstructionRecord.planningApprovalType = this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType;
-                this.specificInstructionRecord.workOrder = 'N/A';
+                this.specificInstructionRecord.workOrder = this.domain.snSetupObj.substWorkOrder;
                 this.specificInstructionRecord.snSpecInstructionsPk = 0;
                 this.specificInstructionRecord.specInstRev = 1;
             }
@@ -300,6 +300,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
             this.domain.isDataModified = true;
             this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
+            this.visibleAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit;
             if (!this.isInMfgPlanSpecificInstruction()) {
                 // if adding to plan save instruction right away
                 this.saveData();
@@ -366,7 +367,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.originalSpecificInstruction = angular.copy( this.specificInstructionRecord );
         this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
         this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
+        this.visibleAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit;
         this.specificInstructionAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrp;
+        this.specificInstructionAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit;
         this.originalRStatus = !this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) ? this.domain.currentSelectedSpecificInstructionRecord.RStatus : 'A';
         this.checkForEditable();
         this.loadSpecificInstrucion();
@@ -529,7 +532,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.specificInstructionAuditTrailSelectedRecord = e.data;
                 this.currentRecordIndex = this.currentSpecificInstructionAuditTrailGridResults.indexOf( e.data );
                 this.auditTrailVisibleAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrpViewable;
+                this.auditTrailVisibleAttachmentSettings.businessUnit = this.specificInstructionAuditTrailSelectedRecord.businessUnit;
                 this.specificInstructionAuditTrailAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrp;
+                this.specificInstructionAuditTrailAttachmentSettings.businessUnit = this.specificInstructionAuditTrailSelectedRecord.businessUnit;
                 this.loadSpecificInstrucionForAuditTrail();
             }
         };
@@ -626,7 +631,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 "moduleType":   "SN",
                 "rStatus":      "A",
                 "mtsn":         this.specificInstructionAuditTrailSelectedRecord.specInstMtsn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.specificInstructionAuditTrailSelectedRecord.businessUnit
             };
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
                 this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )
@@ -730,7 +735,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 "moduleType":   "SN",
                 "rStatus":      "A",
                 "mtsn":         this.specificInstructionRecord.specInstMtsn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.specificInstructionRecord.businessUnit
             };
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
                 this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )
@@ -791,6 +796,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         "specificInstructionCommentText":      this.updateHtml5ToSave(),
                         "snSpecificInstruction":               this.specificInstructionRecord
                     };
+                }
+                if (this.specificInstructionRecord.workOrder && this.specificInstructionRecord.workOrder != 'N/A' && this.specificInstructionRecord.snSpecInstructionsPk == 0) {
+                    this.dataService.addMRUEntry('workOrderMRU', this.specificInstructionRecord.workOrder);
+                }
+                if (this.specificInstructionRecord.partNumber && this.specificInstructionRecord.snSpecInstructionsPk == 0) {
+                    this.dataService.addMRUEntry('partNumberMRU', this.specificInstructionRecord.partNumber);
                 }
                 this.specificInstructionDetailsService.saveOrUpdateSpecificInstructionData( params ).then( data =>{
                     if ( data.message == "DUPLICATE_ACTIVE_SPECIFIC_INSTRUCTION" ) {

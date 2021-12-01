@@ -1,9 +1,10 @@
-// LINT_TAG AE3063E03A45F981C5CF1C8787248407B3EF5C6E2CE202FBFF23FF2171F62CD4
+// LINT_TAG 5EB71E8ABC4572B79075DEEAE36BD64914DE1F11C011300C99C72C73EAD2AB1
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import lodash from 'lodash';
 
 class FmeProcessingController extends FailureModeEffectsController {
     constructor(fmeProcessingService, dataService, $state, failureModeEffectsDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, fmeTypeDomain, failureModeEffectsService, notificationService) {
@@ -26,6 +27,7 @@ class FmeProcessingController extends FailureModeEffectsController {
             this.fmeRecord = {};
             this.fmeTypeDomain = fmeTypeDomain;
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -69,6 +71,14 @@ class FmeProcessingController extends FailureModeEffectsController {
             this.saveData();
         });
 
+        $scope.$on(this.BROADCAST_MESSAGES.VALIDATE_REQUIRED_CUSTOM_FIELDS, (event, args) => {
+            this.validateRequiredCustomFields(args.approvalOrLoginId);
+        });
+
+        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeFmeProcessingFields();
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("FMEProcessingParentId", displayAdminPane);
@@ -77,6 +87,13 @@ class FmeProcessingController extends FailureModeEffectsController {
         if (this.domain.editAfterNavigation) {
             this.domain.editAfterNavigation = false;
             this.dataModified();
+        }
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "fmeTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
         }
     }
 
@@ -380,11 +397,13 @@ class FmeProcessingController extends FailureModeEffectsController {
         return angular.copy(this.fmeRecord);
     }
 
-    saveData(userAcceptedAllWarnings) {
-        if (!this.validateRequiredCustomFields()) {
-            return;
+    processToNextStatus(approvalOrLoginId, userAcceptedAllWarnings) {
+        if (userAcceptedAllWarnings || this.validateRequiredCustomFields()) {
+            super.processToNextStatus(approvalOrLoginId, userAcceptedAllWarnings);
         }
+    }
 
+    saveData(userAcceptedAllWarnings) {
         let fmeRecordParams = {
             "fmeRecord":               this.getReadOnlyFmeRecordOnThisScreen(),
             "isCreating":              this.domain.isFmeCreating,
@@ -403,7 +422,7 @@ class FmeProcessingController extends FailureModeEffectsController {
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
-                    this.handleValidationErrors(message);
+                    this.handleSaveValidationErrors(message);
                 } else {
                     this.showWarningMessage(message);
                 }
@@ -417,13 +436,16 @@ class FmeProcessingController extends FailureModeEffectsController {
         });
     }
 
-    validateRequiredCustomFields() {
-        // let viewList = [ 'standardView', 'riskAssessmentView' ];
+    validateRequiredCustomFields(approvalOrLoginId) {
         let viewList = [ 'standardView' ];
-        return super.validateRequiredCustomFields(viewList);
+        if (super.validateRequiredCustomFields(viewList)) {
+            this.scope.$emit(this.BROADCAST_MESSAGES.CUSTOM_FIELDS_VALIDATION_SUCCESS, {
+                "approvalOrLoginId": approvalOrLoginId
+            });
+        }
     }
 
-    handleValidationErrors(message) {
+    handleSaveValidationErrors(message) {
         let errorAndWarningMessageObj = super.handleValidationErrors(message);
         let errorMessage = errorAndWarningMessageObj['errorMessage'];
         let warningMessage = errorAndWarningMessageObj['warningMessage'];
@@ -753,6 +775,16 @@ class FmeProcessingController extends FailureModeEffectsController {
         if (this.isViewOnlyUIConfig()) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.fmeTypeDomain) {
+            [ ...this.standardView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "fmeTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 

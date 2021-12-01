@@ -1,4 +1,4 @@
-// LINT_TAG FC1A6E09E752A9840B9EBE74C029BF27B5BAAA3ACD9646B987A0FA37044A6F7D
+// LINT_TAG A0CE7D7BA12FB2227504F9C2298349B84F0B8192819E3A3AC90E80083D5AF275
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -49,6 +49,7 @@ class ApqIdentificationController extends AdvProductQualityController {
             this.apqRecord = {};
             this.apqTypeDomain = apqTypeDomain;
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -96,11 +97,22 @@ class ApqIdentificationController extends AdvProductQualityController {
             this.initializeApqIdentificationFields();
         });
 
+        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeApqIdentificationFields();
 
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("APQIdentificationParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "apqTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -1538,6 +1550,18 @@ class ApqIdentificationController extends AdvProductQualityController {
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.apqTypeDomain) {
+            [ ...this.criticalView,
+                ...this.partView,
+                ...this.standardView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "apqTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG D3319717C2D00A11D49DAE740BBA25F915107547C4E525A42549E0E05DD3ACB2
+// LINT_TAG 8E73E41CC94EA3C5C7D42C836F65A92AB7D0A4788448B1776055C0E1F7802511
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -26,6 +26,7 @@ class SmReportSetupController extends SupplierMasterController {
             this.domain.setSupplierReadOnly(true);
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.setLanguageFromUiConfiguration();
         }
         this.userData = this.dataService.getUser().getUserData();
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
@@ -183,8 +184,19 @@ class SmReportSetupController extends SupplierMasterController {
             this.loadUILayout();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("SMReportSetupParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate() {
@@ -650,6 +662,20 @@ class SmReportSetupController extends SupplierMasterController {
             }
         ];
         this.standardView = [];
+        if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
+            [ ...this.criticalView,
+                ...this.targetView,
+                ...this.printView,
+                ...this.destinationView,
+                ...this.ratingAlertView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "supplierCategoryDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     destinationPrinterModified() {
@@ -705,7 +731,7 @@ class SmReportSetupController extends SupplierMasterController {
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.domain.getSupplierBusinessUnit();
             let smRecordParams = angular.copy(this.smRecord);
             smRecordParams.supplier = this.domain.getCurrentSupplierNumber();
-            smRecordParams.siteCode = this.activateBySiteCode == true ? this.domain.getCurrentSiteCode() : "N/A";
+            smRecordParams.siteCode = this.activateBySiteCode == true ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
             smRecordParams.rstatus = 'A';
             this.dataService.saveReportSetupRecord(smRecordParams)
                 .then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 2E39B1F18641624C917362EA5EC89B0F0B87725D97937DBB6F93BA311DF41701
+// LINT_TAG E584A8ED1D06BF79C865F034DEB8C6422A3F51B82FA0412892E86BC3864A93D3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -18,6 +18,8 @@ class IpDefaultCriteriaController extends ComponentController {
         this.defaultCriteriaService = ipdefaultcriteriaservice;
         this.vari = this.dataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
+
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
         this.critRecord = {};
 
@@ -97,6 +99,29 @@ class IpDefaultCriteriaController extends ComponentController {
                 });
             }
         });
+    }
+
+    calculateToleranceFieldValues() {
+        if (!this.dataLoading) {
+            if (this.critRecord.toleranceType == "B" && this.critRecord.target != null) {
+                this.critRecord.specMin = parseFloat(this.critRecord.target) - parseFloat(this.critRecord.bilateralTolerance);
+                this.critRecord.specMax = parseFloat(this.critRecord.target) + parseFloat(this.critRecord.bilateralTolerance);
+                this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
+                this.critRecord.specMax = this.convertToDecimalPlaces(this.critRecord.specMax);
+                this.critRecord.bilateralTolerance = this.convertToDecimalPlaces(this.critRecord.bilateralTolerance);
+                this.critRecord.bilateralTolerance = this.convertToDecimalPlaces(this.critRecord.bilateralTolerance);
+                this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
+            }
+            if (this.critRecord.toleranceType == "U" && this.critRecord.target != null) {
+                this.critRecord.specMin = parseFloat(this.critRecord.target) - parseFloat(this.critRecord.negativeTolerance);
+                this.critRecord.specMax = parseFloat(this.critRecord.target) + parseFloat(this.critRecord.positiveTolerance);
+                this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
+                this.critRecord.specMax = this.convertToDecimalPlaces(this.critRecord.specMax);
+                this.critRecord.negativeTolerance = this.convertToDecimalPlaces(this.critRecord.negativeTolerance);
+                this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
+            }
+            this.dataChanged();
+        }
     }
 
     menuAccess() {
@@ -299,6 +324,7 @@ class IpDefaultCriteriaController extends ComponentController {
             };
             this.dataService.updateIpDefaultCriteriaRecord(params).then(data => {
                 $log.info("saveDataToDb result: ", data);
+                console.log(data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element("#ipCommCriteriaParentWarningModal").modal("show");
@@ -530,7 +556,7 @@ class IpDefaultCriteriaController extends ComponentController {
 
     enableDisableMeasurmentReq() {
         this.measurementReqDisable = this.critRecord.measurementType == 'A';
-        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementType;
+        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementReq;
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }

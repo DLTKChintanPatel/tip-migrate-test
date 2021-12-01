@@ -4,7 +4,7 @@
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].POTENTIAL_AREAS_OF_IMPACT}}">{{vm.vari[0].POTENTIAL_AREAS_OF_IMPACT}}</label>
                 <input type="text" class="form-control"
-                    ng-readonly="vm.domain.screenIsViewOnly || !vm.domain.currentSelectedRecord || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || vm.domain.currentSelectedRecord.RStatus == 'I'"
+                    ng-readonly="vm.domain.screenIsViewOnly || (vm.domain.currentSelectedRecord && !vm.domain.isNew && (vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || vm.domain.currentSelectedRecord.RStatus == 'I'))"
                     ng-model="vm.segmentRecord.potAreaOfImpactName"
                     maxlength="50" ng-change="vm.dataModified();" name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].POTENTIAL_AREAS_OF_IMPACT, 'Category_Code', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:0')" >

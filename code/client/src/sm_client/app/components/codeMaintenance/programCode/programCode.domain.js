@@ -1,4 +1,4 @@
-// LINT_TAG 23BD9310556A0C4B3A3DC85277582557A1D9B9A06AC1B8C04D24E76A79755D5B
+// LINT_TAG 4F3AED89A96C93EC597A69553D9F9652FBA7A4D5D4B27AFF188B562A08CED7AC
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class ProgramCodeDomain {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
+        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

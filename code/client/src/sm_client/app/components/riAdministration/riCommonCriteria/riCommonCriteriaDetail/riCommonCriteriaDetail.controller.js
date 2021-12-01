@@ -1,4 +1,4 @@
-// LINT_TAG DA736D3E3FC234D8C3B61CFED12FF4DFA9702989FBE2C1E168B68DDE45CE30B3
+// LINT_TAG 687DE8439E67ABC434998A31455A94439F0065318F290E09DAC2979E0D1C076A
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -24,7 +24,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.dataService = dataService;
         this.$state = $state;
         this.$compile = $compile;
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
         var self = this;
         this.timeout = $timeout;
@@ -226,8 +226,11 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             // this.domain.selectedListRow.bilateralTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.bilateralTolerance);
             // this.domain.selectedListRow.target = this.convertToDecimalPlaces(this.domain.selectedListRow.target);
             this.dmTemplateAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrpTemplate;
+            this.dmTemplateAttachmentSettings.businessUnit = this.domain.selectedListRow.businessUnit;
             this.instructionAttachSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
+            this.instructionAttachSettings.businessUnit = this.domain.selectedListRow.businessUnit;
             this.visibleAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrpViewable;
+            this.visibleAttachmentSettings.businessUnit = this.domain.selectedListRow.businessUnit;
             this.classCodeChanged();
             this.skillLevelChanged();
             // this.enableDisableFrequencyFields();
@@ -786,8 +789,11 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.domain.selectedListRow.critDate = null;
         this.critDate = null;
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
+        this.dmTemplateAttachmentSettings.businessUnit = this.userData.businessUnit;
         this.instructionAttachSettings.attachmentGrp = 0;
+        this.instructionAttachSettings.businessUnit = this.userData.businessUnit;
         this.visibleAttachmentSettings.attachmentGrp = 0;
+        this.visibleAttachmentSettings.businessUnit = this.userData.businessUnit;
         this.domain.selectedListRow.attachmentGrpTemplate = 0;
         this.domain.selectedListRow.attachmentGrp = 0;
         this.domain.selectedListRow.attachmentGrpViewable = 0;
@@ -1030,6 +1036,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             "businessUnit": rowData.businessUnit
         };
         this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
+        this.auditTextAttachSettings.businessUnit = rowData.businessUnit;
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
             return this.dataService.getMemoHistText( memoTextReqDto )
                 .then( data => {

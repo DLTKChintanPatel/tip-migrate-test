@@ -1,4 +1,4 @@
-// LINT_TAG 2D6F81FE311109511728C813FFB13D3BF1865CC65E8F480D2A0C6A1276F51201
+// LINT_TAG 48F05CE1B87581C3D5FA7C47795AD6E8F90B3929936AECE3209EA125E707FCED
 'use strict';
 
 class FmeTaskPlanService {
@@ -389,10 +389,8 @@ class FmeTaskPlanService {
                 "caption":      lang.RPN,
                 "allowEditing": false,
                 "cellTemplate": (container, options) => {
-                    if (options.data.rpn) {
-                        container.css('background-color', self.getRpnColor(options.data.rpn));
-                        container.append(options.data.rpn);
-                    }
+                    container.css('background-color', self.getRpnColor(options.data.rpn));
+                    container.append(options.data.rpn);
                 }
             },
             {
@@ -427,7 +425,7 @@ class FmeTaskPlanService {
                                     "maxLength":      8,
                                     "onValueChanged": (e) => {
                                         if (self.validateAssignTo(e.value, options.data, options.rowIndex, cellElement, self)) {
-                                            if (!e.value && options.data.assignTo) {
+                                            if (options.data.assignTo && (e.value != options.data.assignTo))  {
                                                 self.clearEscalation(options.data);
                                             }
                                             options.setValue(e.value);
@@ -504,10 +502,8 @@ class FmeTaskPlanService {
                         "caption":      lang.RPN,
                         "allowEditing": false,
                         "cellTemplate": (container, options) => {
-                            if (options.data.reEvalRpn) {
-                                container.css('background-color', self.getRpnColor(options.data.reEvalRpn));
-                                container.append(options.data.reEvalRpn);
-                            }
+                            container.css('background-color', self.getRpnColor(options.data.reEvalRpn));
+                            container.append(options.data.reEvalRpn);
                         },
                     },
                 ]

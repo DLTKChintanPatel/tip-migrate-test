@@ -1,4 +1,4 @@
-// LINT_TAG 4A4A03C3CA1351F5C4CB18BD52882E1EA13F49DC716C702E9FB389DBF1752885
+// LINT_TAG D19F6C62061B5C1F9824F7F187C8C3A14EABA0FB4A6EA5E8159257C2F0BA9FF2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -98,7 +98,7 @@ class WorkOrderController extends MasterDataController {
             this.workOrderData.whoModifiedRouting = this.userData.loginId;
             this.workOrderData.planApprovalStatus = "APPROVED";
             let currentDate = new Date();
-            currentDate = this.dateToFrmtDate(currentDate);
+            currentDate = this.frmtDateDetailedToDate(currentDate);
             this.workOrderData.dateModifiedRouting = currentDate;
         }
         this.getWoStepRelationData();
@@ -218,6 +218,9 @@ class WorkOrderController extends MasterDataController {
             if (this.domain.newRecord && this.workOrderData.workOrder) {
                 this.dataService.addMRUEntry('workOrderMRU', this.workOrderData.workOrder);
             }
+            if (this.workOrderData.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.workOrderData.partNumber);
+            }
             this.dataService.saveOrUpdateWorkOrderData(params).then(data => {
                 $log.info('woList: ', data);
                 if (data.data.message) {
@@ -294,8 +297,8 @@ class WorkOrderController extends MasterDataController {
 
     checkViewOnlyState() {
         this.viewOnlyState = this.domain.screenIsViewOnly || (
-            this.workOrderData && 
-            this.workOrderData.businessUnit && 
+            this.workOrderData &&
+            this.workOrderData.businessUnit &&
             this.workOrderData.businessUnit != this.userData.businessUnit);
 
         if (!this.domain.active && !this.domain.newRecord) {

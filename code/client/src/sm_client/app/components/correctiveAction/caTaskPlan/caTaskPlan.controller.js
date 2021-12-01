@@ -1,4 +1,4 @@
-// LINT_TAG 529F7C59AE9FD3EDAC2BDAF343396A193719DE27512957451CBCBC3DE8E97F69
+// LINT_TAG C5AA71B6C577965AA2675B82258F8C7FA26906F0CAB1BDB4DDB3B2F5E2FB1601
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -10,8 +10,8 @@ import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindFor
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class CaTaskPlanController extends CorrectiveActionController {
-    constructor ( caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, $filter, messageDialogBoxService) {
-        super( 'caTaskPlan', dataService, correctiveactiondomain, caTaskPlanService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile);
+    constructor ( caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, $filter, messageDialogBoxService, notificationService) {
+        super( 'caTaskPlan', dataService, correctiveactiondomain, caTaskPlanService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService);
         this.fromState = $stateParams.fromState;
         this.state = $state;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -88,6 +88,27 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.loadTaskPlanGrid();
         if (!this.screenReadOnly) {
             this.applyEditCapabilities();
+        }
+        
+        if (this.caRecord && this.caRecord.casn > 0) {
+            //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+            this.checkRecordLockStatus(this.caRecord.casn).then( data => {
+                if (!this.objectIsEmpty(data)) {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMessCaTask').modal('show');
+                    } else if ( data.isLocked && this.domain.lockedByOther) {
+                        if (data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessCaTask').modal('show');
+                        }
+                    } else {
+                        if (this.notificationService) {
+                            this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                        }
+                    }
+                }
+            });
         }
     }
 
@@ -330,6 +351,16 @@ class CaTaskPlanController extends CorrectiveActionController {
                     }
                 }
             } );
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly(canEditThisStatus) {
+        setTimeout(() => {
+            this.screenReadOnly = true;
+            this.gridCanEdit = false;
+            this.capaAttachSettings.isViewOnly = true;
+            this.followUpAttachSettings.isViewOnly = true;
+        });
     }
 
     updateViews () {
@@ -924,6 +955,9 @@ class CaTaskPlanController extends CorrectiveActionController {
                 if (this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
                 }
+                if (this.caRecord) {
+                    this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                }
                 // this.domain.setCaReturnState(null);
                 this.domain.clearPreviousStateData();
                 doLogout = false;
@@ -944,9 +978,15 @@ class CaTaskPlanController extends CorrectiveActionController {
                     if ( this.isModified ) {
                         this.saveTaskPlans( true, true ).then( () => {
                             super.unlockCa( this.caRecord.casn );
+                            if (this.caRecord) {
+                                this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                            }
                         } );
                     } else {
                         super.unlockCa( this.caRecord.casn );
+                        if (this.caRecord) {
+                            this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                        }
                     }
                 }
                 doLogout = false;

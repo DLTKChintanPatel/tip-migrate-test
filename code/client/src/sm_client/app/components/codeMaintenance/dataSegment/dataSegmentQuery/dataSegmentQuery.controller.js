@@ -1,4 +1,4 @@
-// LINT_TAG 1678A8B10E7FFCD9BDC0E8C2B71AACCC8E9BB5924701C871942C37689C1241A9
+// LINT_TAG F8B769580826EFA55C3C0F29626ED33426B56B47F5AA5CE87B152A728D9FDED2
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -29,7 +29,8 @@ class DataSegmentQueryController extends DataSegmentController {
         let self1 = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
-            self1.segmentTypeList = this.dataSegmentService.getSegmentTypeList(self1.vari[0]);
+            self1.pieceSegmentTypeList = self1.dataSegmentService.getPieceSegmentTypeList(self1.vari[0]);
+            self1.segmentTypeList = self1.dataSegmentService.getSegmentTypeList(self1.vari[0]);
         });
         $scope.$on('CREATE_SEGMENT', function (event, arg) {
             self1.$state.go("app.datasegment.datasegmentdetail", { 'initNew': true });
@@ -50,6 +51,7 @@ class DataSegmentQueryController extends DataSegmentController {
         this.domain.saveDataDisable = true;
     }
     initializeVariables() {
+        this.pieceSegmentTypeList = this.dataSegmentService.getPieceSegmentTypeList(this.vari[0]);
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.segmentName = "";
         this.segmentType = "";
@@ -74,6 +76,40 @@ class DataSegmentQueryController extends DataSegmentController {
         this.domain.createNewDisable = false;
         this.domain.saveDataDisable = true;
         this.domain.active = this.domain.active == false ? false : true;
+        this.domain.usingChildren = this.domain.usingChildren == true ? true : false;
+    }
+
+    filterSegmentTypeList() {
+        let sortedSegmentTypeList = [];
+        if (this.dataCaptureLevel == 'P') {
+            sortedSegmentTypeList = this.pieceSegmentTypeList.slice();
+        } else {
+            if ((this.appliesToOperation == 'T' || this.appliesToOperation == true) &&
+                    (this.appliesToAM != 'T' || this.appliesToAM == false) &&
+                    (this.appliesToDM != 'T' || this.appliesToDM == false) &&
+                    (this.appliesToGT != 'T' || this.appliesToGT == false) &&
+                    (this.appliesToSN != 'T' || this.appliesToSN == false) &&
+                    (this.appliesToCA != 'T' || this.appliesToCA == false) &&
+                    (this.appliesToNC != 'T' || this.appliesToNC == false) &&
+                    (this.appliesToRI != 'T' || this.appliesToRI == false) &&
+                    (this.appliesToIP != 'T' || this.appliesToIP == false) &&
+                    (this.appliesToCH != 'T' || this.appliesToCH == false) &&
+                    (this.appliesToSR != 'T' || this.appliesToSR == false) &&
+                    (this.appliesToAPQ != 'T' || this.appliesToAPQ == false) &&
+                    (this.appliesToRSK != 'T' || this.appliesToRSK == false) &&
+                    (this.appliesToFME != 'T' || this.appliesToFME == false) &&
+                    (this.appliesToCM != 'T' || this.appliesToCM == false) &&
+                    (this.appliesToFleetManagement != 'T' || this.appliesToFleetManagement == false)) {
+                sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id !== 'receiverInterface');
+            } else {
+                sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation'
+                    && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled' && segmentType.id != "recordAsset");
+            }
+            if (!this.appliesToNC && !this.appliesToRI) {
+                sortedSegmentTypeList = sortedSegmentTypeList.filter(segmentType => segmentType.id !== 'receiverInterface');
+            }
+        }
+        return sortedSegmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
     }
 
     performQuery() {
@@ -105,7 +141,8 @@ class DataSegmentQueryController extends DataSegmentController {
             "appliesToFleetManagement": this.appliesToFleetManagement == true ? "T" : (this.appliesToFleetManagement == false ? 'F' : this.appliesToFleetManagement),
             "dataCaptureLevel":         this.dataCaptureLevel,
             "isFromDataSegmentQuery":   true,
-            "RStatus":                  this.domain.active == true ? "A" : "I"
+            "RStatus":                  this.domain.active == true ? "A" : "I",
+            "queryLbu":                 this.domain.usingChildren
         };
         this.dataSegmentQueryService.findCustomElement(params).then(data =>{
             if (data.message) {

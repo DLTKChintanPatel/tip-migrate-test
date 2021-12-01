@@ -1,4 +1,4 @@
-// LINT_TAG B35F8C711676A5A3FC194AD6C72BB88C995D0AE142E4909677C8E79E964B4D64
+// LINT_TAG 9EEAAC1D946A8387E347F4117177AA16A4D029FBEC53AA02CDF63553B06D9A64
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -35,7 +35,7 @@ class CaTypeCommentsController extends CaTypeController {
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        "",
+            "businessUnit":        this.domain.currentSelectedRecord.businessUnit,
             "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
             "viewingDoc":          false
         };

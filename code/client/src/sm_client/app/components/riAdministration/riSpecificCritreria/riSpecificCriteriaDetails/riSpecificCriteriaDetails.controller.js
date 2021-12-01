@@ -1,4 +1,4 @@
-// LINT_TAG 86F851972F977594D03D697450A9E526FC4F6F076EF0E575C866C502E47E8961
+// LINT_TAG 6F473F4F8DEB9A1C5D5965A1F1D474E3FA05AA3F847F0A8DE9AC5446FCFF12CB
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -29,7 +29,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dataService = dataService;
         this.$state = $state;
         this.$compile = $compile;
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
         var self = this;
         this.timeout = $timeout;
@@ -428,7 +428,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.levelElementArrayList = [];
         this.levelElementArrayList = [];
         let deferred = this.$q.defer();
-        this.riSpecificCriteriaDetailService.getDescriptionListsData().then( data =>{
+        let params = {
+            "appliesToModule": "RI"
+        };
+        this.riSpecificCriteriaDetailService.getDescriptionListsData(params).then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );
@@ -918,9 +921,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
-        this.dmTemplateAttachmentSettings.businessUnit = this.critRecord.businessUnit;
-        this.instructionAttachSettings.businessUnit = this.critRecord.businessUnit;
-        this.visibleAttachmentSettings.businessUnit = this.critRecord.businessUnit;
+        this.dmTemplateAttachmentSettings.businessUnit = this.userData.businessUnit;
+        this.instructionAttachSettings.businessUnit = this.userData.businessUnit;
+        this.visibleAttachmentSettings.businessUnit = this.userData.businessUnit;
         this.isToolNumberDisable = true;
         this.oldMethod = this.rispecificcriteriadomain.riSetup.sampMthdDflt ? this.rispecificcriteriadomain.riSetup.sampMthdDflt : "";
         this.oldClassification = null;

@@ -1,4 +1,4 @@
-// LINT_TAG 20FFF8FB1AD229116206EC595F09FD25D120C87C8CB2597AB80E26F2DE5E46D6
+// LINT_TAG 813130736953AA2EEB54DCE796485F0E23F7D3DBECCC06FEEED9E928F371B5C4
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -9,6 +9,7 @@ import CorrectiveActionController from '../correctiveAction.controller';
 import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
 import { openCaSupplierRecoveryPopUp } from '../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class caCauseCorrectiveActionController extends CorrectiveActionController {
     constructor ( caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -66,6 +67,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
+
+            this.setLanguageFromUiConfiguration();
         }
 
         let self = this;
@@ -112,6 +115,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             }
         } );
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.activate();
 
         this.stdTextElement = {
@@ -126,6 +133,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
         if ($stateParams.caTaskPlanSaved) {
             this.saveData();
+        }
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "caTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
         }
     }
 
@@ -951,6 +965,25 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             },
 
         ];
+
+        if (this.isFromCaUIConfig && this.caTypeDomain) {
+            [ ...this.generalView,
+                ...this.subTierSupplierView,
+                ...this.firstPassYieldView,
+                ...this.causeDescriptionView,
+                ...this.correctiveActionDescView,
+                ...this.preventiveActionDescView,
+                ...this.rootCauseView,
+                ...this.humanFactorView,
+                ...this.permanentView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "caTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     drilldownRevisedBy () {
@@ -2046,7 +2079,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         let params = {
             "currentLetter":  this.caLineItem.caLetter,
             "fromState":      this.$state.current.name,
-            "screenReadOnly": !this.domain.userHasEditAccess || !this.domain.relatedCaTypeAllowsEdit
+            "screenReadOnly": !this.domain.userHasEditAccess || !this.domain.relatedCaTypeAllowsEdit || this.domain.lockedByOther
         };
 
         if (this.isEditingRecord()) {
@@ -2062,7 +2095,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.caRecord && this.caRecord.caSupplier ) {
             let params = {
                 "supplier":     this.caRecord.caSupplier,
-                "siteCode":     this.isNullOrEmpty( this.caRecord.siteCode ) ? 'N/A' : this.caRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.caRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.caRecord.siteCode,
                 "businessUnit": this.caRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{

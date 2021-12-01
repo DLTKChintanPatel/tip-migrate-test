@@ -1,4 +1,4 @@
-// LINT_TAG 541370B12300A064E9097FF57010D435C7D4930CD02EDAF6540076CEA42058FF
+// LINT_TAG 817FD0640D6FE5A6E1A5CD59C2DAAC367876E5D623780183C8226D6CDA28E577
 'use strict';
 import $log from 'hlog';
 
@@ -652,7 +652,7 @@ class ShopFloorExecutionService {
             },
             {
                 "alignment":    'center',
-                "dataType":     'datetime',
+                "dataType":     'date',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang.SHELF_LIFE_WIP_EXPIRATION,
@@ -1403,6 +1403,10 @@ class ShopFloorExecutionService {
 
     getDataSegmentOverrideList(params) {
         return this.dataService.getDataSegmentOverrideList(params).then(result => result.data);
+    }
+
+    getAttachment(request) {
+        return this.dataService.getAttachment(request).then(result => result.data);
     }
 }
 

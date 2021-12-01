@@ -1,9 +1,9 @@
-// LINT_TAG 3CEFD4274C644DCD106F9C821652468961F06EB29B18749DD76AFDEA3B52276A
+// LINT_TAG F9008526898E847479445E9DD2143523BB259405D6B56716E40C8EBE7F07D1EA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import NonconformanceController from '../nonconformance.controller';
-import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, gridGetSelectedRowsDataAll, updateGridColumns } from '../../grid/grid.controller';
 import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransferObject/NonconformanceGetRequestDto';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto';
 import NcDispositionManagerSaveRequestDto from '../../../common/dataservice/dataTransferObject/ncDispositionManagerSaveRequestDto';
@@ -51,6 +51,7 @@ class ncDispositionController extends NonconformanceController {
             this.nctypesetupdomain = nctypesetupdomain;
             this.domain.setNcType( this.nctypesetupdomain.ncType );
             this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
+            this.setLanguageFromUiConfiguration();
         }
         this.defaultContacts = [];
         this.traceGridData = [];
@@ -189,6 +190,10 @@ class ncDispositionController extends NonconformanceController {
             }
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         if ($stateParams.reverse) {
             this.handleReverse();
         }
@@ -196,6 +201,15 @@ class ncDispositionController extends NonconformanceController {
         this.saveParentDispositionData();
         this.forceNavigate = false;
         this.finishedLoadingDefDispDesc = true;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "nctypesetupdomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+
+        updateGridColumns(this.serialAssignGridContainer, this.ncDispositionService.getSerialAssignGridColumns(this.vari[0]), this.timeout);
     }
 
     updateProcessEnabled () {
@@ -519,6 +533,9 @@ class ncDispositionController extends NonconformanceController {
                 "disabled": true
             };
             this.sortableOptionsPopupView = {
+                "disabled": true
+            };
+            this.sortableOptionsChildView = {
                 "disabled": true
             };
         }
@@ -1052,6 +1069,20 @@ class ncDispositionController extends NonconformanceController {
 
             },
         ];
+
+        if (this.isFromNcUIConfig && this.nctypesetupdomain) {
+            [ ...this.generalView,
+                ...this.subAssyView,
+                ...this.standardView,
+                ...this.childView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "nctypesetupdomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadNCDispositionData () {
@@ -1252,7 +1283,7 @@ class ncDispositionController extends NonconformanceController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
         super.activateTypeCodeSetup( combinedArrayOfAllSection );
     }
 
@@ -1284,7 +1315,7 @@ class ncDispositionController extends NonconformanceController {
         let params = {
             "currentLetter":    this.ncLineItem.ncLetter,
             "fromState":        this.$state.current.name,
-            "recordIsViewOnly": !(this.domain.userHasEditAccess && this.screenPerm && this.domain.relatedNcTypeAllowsEdit),
+            "recordIsViewOnly": !(this.domain.userHasEditAccess && this.screenPerm && this.domain.relatedNcTypeAllowsEdit) || this.domain.lockedByOther,
             "lineNumber":       this.ncLineItem.lineNumber,
             "currentNumber":    this.scope.currentNumber,
             "currentDisp":      this.ncLineItem.disposition
@@ -1627,7 +1658,7 @@ class ncDispositionController extends NonconformanceController {
             let self = this;
             let params = {
                 "supplier":     this.ncRecord.ncSupplier,
-                "siteCode":     this.isNullOrEmpty( this.ncRecord.siteCode ) ? 'N/A' : this.ncRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.ncRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data => {

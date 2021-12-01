@@ -1,4 +1,4 @@
-// LINT_TAG 221FB5F16D4F501DC585FAD5A0F36FD2E103377154178231B0DA219BCFA8A37E
+// LINT_TAG 6AC2F4277C27C44B91A2E2B4BA1CB40B7B8655335FE757E6915CE7D4A2C9E2A7
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -23,7 +23,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         //this.critRecord.preloadQtyType=true;
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         var self = this;
         this.getValue = function() {
             if (this.critRecord.preloadQtyType == "S")
@@ -521,7 +521,10 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.levelList = [];
         this.inspectionLevelList = [];
         let deferred = this.$q.defer();
-        this.specificCalibrationDetailService.getDescriptionListsData().then( data =>{
+        let params = {
+            "appliesToModule": "GT"
+        };
+        this.specificCalibrationDetailService.getDescriptionListsData(params).then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 angular.element( "#specificCalibrationDetailWarningModal" ).modal( "show" );

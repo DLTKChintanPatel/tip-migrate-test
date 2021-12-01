@@ -1,4 +1,4 @@
-// LINT_TAG 833F6C11CCFC78B87D386D6E0055C455D51564F3317E851021D0DE684112F8E7
+// LINT_TAG DE7D1CF5F502F528E9BA6C2E84146219BA823FECE50EEAA825EF3D0B3B1B5BF6
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -38,6 +38,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
             this.fmeRecord = {};
             this.fmeTypeDomain = fmeTypeDomain;
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -85,11 +86,22 @@ class FmeIdentificationController extends FailureModeEffectsController {
             this.initializeFmeIdentificationFields();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeFmeIdentificationFields();
 
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("FMEIdentificationParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "fmeTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -214,7 +226,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
     }
 
     setValidationTypeBasedOnPoNumber (self) {
-        self.lookUpUIElementById['rskLn'].validationType = self.lookUpUIElementById['rskPo'].validationType;
+        self.lookUpUIElementById['fmeLn'].validationType = self.lookUpUIElementById['fmePo'].validationType;
     }
 
     setIsRequiredBasedOnPoNumber(self) {
@@ -1519,6 +1531,18 @@ class FmeIdentificationController extends FailureModeEffectsController {
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.fmeTypeDomain) {
+            [ ...this.criticalView,
+                ...this.partView,
+                ...this.standardView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "fmeTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 

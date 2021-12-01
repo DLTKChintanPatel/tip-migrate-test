@@ -1,4 +1,4 @@
-// LINT_TAG 7D1FBB307B46629718935EAFA606EDB5140B03490FDB27CEE327A38E920F9835
+// LINT_TAG 3F9845551193BCB6918C5CDEB09E2D1D2962673FB13442C37754898FB0E481E6
 'use strict';
 
 import $log from 'hlog';
@@ -139,10 +139,20 @@ class ApqTypeController extends ComponentController {
         }
     }
 
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveChanges());
+        }
+    }
+
     saveChanges() {
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.convertDataForServer(this.domain.currentSelectedRecord);
-            this.domain.currentSelectedRecord.nextRunDate = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.nextRunDate);
+            this.domain.currentSelectedRecord.nextRunDate = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.nextRunDate, true);
             let params = {
                 "apqType":           this.domain.currentSelectedRecord,
                 "isNew":             this.domain.newRecord,
@@ -221,6 +231,7 @@ class ApqTypeController extends ComponentController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
             this.domain.clearFlags();
+            this.domain.localizationService.cancelChanges();
             this.scope.$broadcast("CANCEL_APQ_TYPE_CHANGES");
         });
     }
@@ -386,11 +397,13 @@ class ApqTypeController extends ComponentController {
         let goingToState = super.getGoingToState();
         let relationTabList = [ 'apqTypeRelApprovalGroup', 'apqTypeRelProcessReport', 'apqTypeRelTaskPlanTemplate' ];
         let apqTypeTabListWithoutListAndUiConfigTab = [ 'apqTypeActivation', 'apqTypeComments', 'apqEscalation', 'apqTypeVoidRevisionReassignment', 'apqTypeNotifications' ];
+        let allowedState = [ 'app.apqtype.apqtypeactivation', 'app.apqtype.apqtypenotifications.apqtypeescalation', 'app.apqtype.apqtypevoidrevisionreassignment', 'app.apqtype.apqtypecomments', 'app.apqtype.apqtypenotifications.apqtypeescalation', 'app.apqtype.apqtypenotifications.apqnotification' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (apqTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.apqtype.apqtypeactivation', 'app.apqtype.apqtypenotifications.apqtypeescalation', 'app.apqtype.apqtypevoidrevisionreassignment', 'app.apqtype.apqtypecomments', 'app.apqtype.apqtypenotifications.apqtypeescalation', 'app.apqtype.apqtypenotifications.apqnotification' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.apqtype.apqtypeuiconfig') && !allowedState.includes(goingToState))) {
+            shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
     }
@@ -405,7 +418,11 @@ class ApqTypeController extends ComponentController {
                 let shouldPreventStateChange = this.checkShouldPreventStateChange();
                 if (shouldPreventStateChange) {
                     event.preventDefault();
-                    this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (!this.domain.saveDataWarningModalActive) {
+                        this.domain.saveDataWarningModalActive = true;
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => this.domain.saveDataWarningModalActive = false);
+                    }
                 } else if (this.$state.current.name.includes('apqtypecomments')) {
                     if (!this.hasSavedAttachmentBars) {
                         event.preventDefault();
@@ -455,6 +472,14 @@ class ApqTypeController extends ComponentController {
         record.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
         this.convertDataForUi(record);
         record.nextRunDate = this.frmtDateToDate(record.nextRunDate);
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

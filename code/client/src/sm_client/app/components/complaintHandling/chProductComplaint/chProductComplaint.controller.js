@@ -1,9 +1,9 @@
-// LINT_TAG 25B58BD6CE35958093CE958D8355547082A0BEFF5EC0F8C385545304421DBA5E
+// LINT_TAG 293D42CA1669E3165DBEB95D382C197479263A07CA5AB8E8FE82D870A55504AB
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, updateGridColumns } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
@@ -17,6 +17,7 @@ import { openProgramFindForm } from '../../common/programFindForm/programFindFor
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import lodash from 'lodash';
 
 class ChProductComplaintController extends ComplaintHandlingController {
     constructor ( chProductComplaintService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain, messageDialogBoxService, notificationService) {
@@ -75,6 +76,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
+            this.setLanguageFromUiConfiguration();
         }
         this.creatingCH = false;
         this.caChanged = new Set();
@@ -174,9 +176,21 @@ class ChProductComplaintController extends ComplaintHandlingController {
             self.vari = self.dataService.returnLanguage();
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         });
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
         if ( self.vari ) {
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         }
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+
+        updateGridColumns(this.serialAssignGridContainer, this.chProductComplaintService.getSerialAssignGridColumns(this.vari[0]), this.timeout);
     }
 
     loadData ( self ) {
@@ -1260,7 +1274,22 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.disableValidationIcons(this.productCommentView);
             this.disableValidationIcons(this.problemDescriptionView);
             this.disableValidationIcons(this.complaintView);
-        } 
+        }
+
+        if (this.isFromChUIConfig && this.chTypeDomain) {
+            [ ...this.generalView,
+                ...this.productInfoView,
+                ...this.productCommentView,
+                ...this.problemDescriptionView,
+                ...this.complaintView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "chTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     handleChProductComplaintPartNumberBarcode () {
@@ -1534,7 +1563,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         if (this.chRecord && this.chRecord.chSupplier) {
             let params = {
                 "supplier":     this.chRecord.chSupplier,
-                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? 'N/A' : this.chRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{
@@ -3345,7 +3374,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     /**Used when WD status is disabled and while processing from WPD to WA */
-    createCHApprovalGroup ( newWhoResp ) {
+    createCHApprovalGroup ( newWhoResp, approvalGroup ) {
         if ( newWhoResp ) {
             let params = {
 
@@ -3355,7 +3384,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "locateCode":                 this.chRecord.chLocation,
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    this.userData.loginId,
-                "groupId":                    newWhoResp,
+                "groupId":                    approvalGroup,
+                "chWhoResp":                  newWhoResp,
                 "isInternalUser":             this.internalUser,
                 "isCreateApprovalGroup":      true,
 

@@ -1,4 +1,4 @@
-// LINT_TAG 6AC19722A4848ED72F42FD23F56F82BC721C07BC66F423F8C950C16815398B59
+// LINT_TAG 4A5532CDDB43524BF340302EC7CD149306E4BDDC828892C978D818BB2CD0DA8A
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -711,6 +711,9 @@ class CheckOutTransactionController extends ComponentController {
         // })
         if (this.isScreenDataValid()) {
             // this.updateCommentsWithHtml();
+            if (this.domain.screenName == "OutByEmployee" &&  this.domain.outByEmployeeInfo.workOrder) {
+                this.dataService.addMRUEntry( "workOrderMRU", this.domain.outByEmployeeInfo.workOrder );
+            }
             let params = {
                 "transactionToolList":     this.domain.selectedRows.map(row => row.toolNum),
                 "gtType":                  this.userData.gtData.gtype,
@@ -825,9 +828,9 @@ class CheckOutTransactionController extends ComponentController {
             return false;
         }
         this.domain.outToSupplierInfo.activateSuppBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode;
-        this.domain.outToSupplierInfo.dateOfShipperDocument = this.dateToFrmtDateDetailed(this.domain.outToSupplierInfo.dateOfShipperDocumentForUI);
-        this.domain.outToSupplierInfo.dateSent = this.dateToFrmtDateDetailed(this.domain.outToSupplierInfo.dateSentForUI);
-        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.dateToFrmtDateDetailed(this.domain.outToSupplierInfo.dateOfExpectedReturnForUI);
+        this.domain.outToSupplierInfo.dateOfShipperDocument = this.frmtDateDetailedToDate(this.domain.outToSupplierInfo.dateOfShipperDocumentForUI);
+        this.domain.outToSupplierInfo.dateSent = this.frmtDateDetailedToDate(this.domain.outToSupplierInfo.dateSentForUI);
+        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.frmtDateDetailedToDate(this.domain.outToSupplierInfo.dateOfExpectedReturnForUI);
         return true;
     }
 
@@ -838,9 +841,9 @@ class CheckOutTransactionController extends ComponentController {
             this.showWarningMessage(this.vari[0].WARRING_PLEASE_ENTER_CUSTOMER);
             return false;
         }
-        this.domain.outToCustomerInfo.dateOfShipperDocument = this.dateToFrmtDateDetailed(this.domain.outToCustomerInfo.dateOfShipperDocumentForUI);
-        this.domain.outToCustomerInfo.dateSent = this.dateToFrmtDateDetailed(this.domain.outToCustomerInfo.dateSentForUI);
-        this.domain.outToCustomerInfo.shipperAuthDate = this.dateToFrmtDateDetailed(this.domain.outToCustomerInfo.shipperAuthDateForUI);
+        this.domain.outToCustomerInfo.dateOfShipperDocument = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateOfShipperDocumentForUI, true);
+        this.domain.outToCustomerInfo.dateSent = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateSentForUI, true);
+        this.domain.outToCustomerInfo.shipperAuthDate = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.shipperAuthDateForUI, true);
         return true;
     }
 
@@ -854,7 +857,7 @@ class CheckOutTransactionController extends ComponentController {
             this.showWarningMessage(this.vari[0].PLEASE_SELECT_DIFFERENT_STOCK_ROOM);
             return false;
         }
-        this.domain.outToTransferInfo.dateTransferOut = this.dateToFrmtDateDetailed(this.domain.outToTransferInfo.dateTransferOutForUI);
+        this.domain.outToTransferInfo.dateTransferOut = this.frmtDateDetailedToDate(this.domain.outToTransferInfo.dateTransferOutForUI, true);
         return true;
     }
 
@@ -877,6 +880,8 @@ class CheckOutTransactionController extends ComponentController {
     validateCheckOutServerSide(fails) {
         let mapFieldToTools = [];
         let preventList = [];
+        let recalcDate;
+        this.newcalDueDate = null;
         this.recalcList = "";
         let preventToolList = [];
         this.fieldLabels = {
@@ -892,6 +897,7 @@ class CheckOutTransactionController extends ComponentController {
             "customer":            this.vari[0].CUSTOMER,
             "owningContract":      this.vari[0].OWNING_CONTRACT,
             "recalculate":         this.vari[0].GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED,
+            "recalculateDate":     this.vari[0].GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED_TO_DATE
         };
         // for (let tool in failsList) {
         //     let fails = failsList[tool];
@@ -910,7 +916,13 @@ class CheckOutTransactionController extends ComponentController {
             // }
             mapFieldToTools.push(field);
             if (field == "recalculate") {
-                this.recalcList = fails[field];
+                if (fails[field].includes("%2")) {
+                    recalcDate = fails[field].split('%2%');
+                    this.recalcList = recalcDate[0];
+                    this.newcalDueDate = recalcDate[1];
+                } else {
+                    this.recalcList = fails[field];
+                }
             }
         }
         // }
@@ -941,8 +953,14 @@ class CheckOutTransactionController extends ComponentController {
         let field = failList[index];
         let message = "";
         if (field == "recalculate") {
-            message = this.fieldLabels[field];
-            message = message.replace('%1%', this.recalcList);
+            if (this.newcalDueDate != null) {
+                message = this.fieldLabels["recalculateDate"];
+                message = message.replace('%1%', this.recalcList);
+                message = message.replace('%2%', this.newcalDueDate);
+            } else {
+                message = this.fieldLabels[field];
+                message = message.replace('%1%', this.recalcList);
+            }
         } else {
             message = this.getVariMessage('YES_NO_VARIABLE');
             message = message.replace('%1%', this.fieldLabels[field]);
@@ -980,7 +998,7 @@ class CheckOutTransactionController extends ComponentController {
     convertStringToDateForListData(dateFields) {
         this.domain.originalTreeListData.forEach(row => {
             dateFields.forEach(field => {
-                row[field] = row[field] ? new Date(row[field]) : null;
+                row[field] = row[field] ? this.frmtDateDetailedToDate(new Date(row[field]), true) : null;
             });
         });
     }

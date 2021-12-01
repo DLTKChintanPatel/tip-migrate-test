@@ -1,4 +1,4 @@
-// LINT_TAG D3CDF1885CC5354BD36B78803E2CE0A849E3F81B5EAED24F1F8E4B5E212AC224
+// LINT_TAG 633D9E3F246C0629E9DF4305ED60431D31768C41F6CF834009FEE8E135B0B0A7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -21,7 +21,7 @@ class RiDefaultCriteriaController extends ComponentController {
         this.riDefaultCriteriaHistoryListGridContainer = this.enums.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
         this.riDefaultCriteriaHistoryListGenericName = this.enums.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME;
         this.riDefaultCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
         this.critRecord = {};
         this.domain.allAttachmentBarSettings = [];
@@ -105,6 +105,29 @@ class RiDefaultCriteriaController extends ComponentController {
                 });
             }
         });
+    }
+
+    calculateToleranceFieldValues() {
+        if (!this.dataLoading) {
+            if (this.critRecord.toleranceType == "B" && this.critRecord.target != null) {
+                this.critRecord.specMin = parseFloat(this.critRecord.target) - parseFloat(this.critRecord.bilateralTolerance);
+                this.critRecord.specMax = parseFloat(this.critRecord.target) + parseFloat(this.critRecord.bilateralTolerance);
+                this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
+                this.critRecord.specMax = this.convertToDecimalPlaces(this.critRecord.specMax);
+                this.critRecord.bilateralTolerance = this.convertToDecimalPlaces(this.critRecord.bilateralTolerance);
+                this.critRecord.bilateralTolerance = this.convertToDecimalPlaces(this.critRecord.bilateralTolerance);
+                this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
+            }
+            if (this.critRecord.toleranceType == "U" && this.critRecord.target != null) {
+                this.critRecord.specMin = parseFloat(this.critRecord.target) - parseFloat(this.critRecord.negativeTolerance);
+                this.critRecord.specMax = parseFloat(this.critRecord.target) + parseFloat(this.critRecord.positiveTolerance);
+                this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
+                this.critRecord.specMax = this.convertToDecimalPlaces(this.critRecord.specMax);
+                this.critRecord.negativeTolerance = this.convertToDecimalPlaces(this.critRecord.negativeTolerance);
+                this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
+            }
+            this.dataChanged();
+        }
     }
 
     menuAccess() {
@@ -546,7 +569,7 @@ class RiDefaultCriteriaController extends ComponentController {
 
     enableDisableMeasurmentReq() {
         this.measurementReqDisable = this.critRecord.measurementType == 'A';
-        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementType;
+        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementReq;
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }

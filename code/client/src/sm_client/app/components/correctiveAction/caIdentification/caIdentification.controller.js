@@ -1,4 +1,4 @@
-// LINT_TAG E9D93DF5512BAFE2F1EB4C7A38204BED4B953CEE0C84D2E5F08AFEDE73AA4307
+// LINT_TAG E8344EA745A75056A3BD04361AFA4508A6246DB3252948E5C6ABD4BA094CAA38
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -115,6 +115,8 @@ class CaIdentificationController extends CorrectiveActionController {
             $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
+
+            this.setLanguageFromUiConfiguration();
         }
 
         if (this.stateParams.isCreateFromOtherMod) {
@@ -172,11 +174,22 @@ class CaIdentificationController extends CorrectiveActionController {
 
         }, 0);
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CAIdentificationParentId", displayAdminPane);
 
         this.activate();
         this.$compile = $compile;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "caTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate() {
@@ -1285,14 +1298,15 @@ class CaIdentificationController extends CorrectiveActionController {
             },
             {
                 "id":                      "customerDueDate",
-                "elementType":             "date",
+                "elementType":             "tipDate",
                 "displayLabelID":          "CUSTOMER_DUE_DATE",
                 "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
                 "drawRedBorder":           false,
+                "isReadOnly":              true,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "customerDueDate",
+                "max":                     "9999-12-31",
+                "min":                     "1900-01-01",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1434,6 +1448,20 @@ class CaIdentificationController extends CorrectiveActionController {
                 "helpdoc_key":             "OWNER"
             }
         ];
+
+        if (this.isFromCaUIConfig && this.caTypeDomain) {
+            [ ...this.criticalView,
+                ...this.quantityView,
+                ...this.partView,
+                ...this.standardView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "caTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     drilldownCaInspector() {
@@ -2644,7 +2672,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if ( this.caRecord && this.caRecord.caSupplier ) {
             let params = {
                 "supplier":     this.caRecord.caSupplier,
-                "siteCode":     this.isNullOrEmpty( this.caRecord.siteCode ) ? 'N/A' : this.caRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.caRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.caRecord.siteCode,
                 "businessUnit": this.caRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts(params).then(data => {
@@ -4873,7 +4901,7 @@ class CaIdentificationController extends CorrectiveActionController {
                         if ((self.caRecord.caStatus == 'NEW' || ((self.caRecord.caStatus == 'WA' || self.caRecord.caStatus == 'WCL' || self.caRecord.caStatus == 'CLS')
                                 && self.caType && self.caType.editAssocPartsWoReverse == 'T')) && self.domain.userHasEditAccess && self.domain.relatedCaTypeAllowsEdit) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPartNumberFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.identScope));

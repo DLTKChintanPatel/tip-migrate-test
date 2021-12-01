@@ -17,7 +17,7 @@
                         ng-disabled="!vm.allowNc()" ng-click="vm.generateNc()">{{vm.vari[0].GENERATE_NC}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].TASK_PLANNING}}"
                         ng-disabled="!vm.allowTaskPlanning()" ng-click="vm.showTaskPlanning()">{{vm.vari[0].TASK_PLANNING}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromUIConfiguration || vm.userData.menuAccessMap.DMfrmDmType651.accessType != 'E' || (vm.domain.dmData && vm.domain.dmData.dmType && (vm.domain.dmData.dmType.businessUnit != vm.userData.businessUnit))"
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromUIConfiguration || vm.userData.menuAccessMap.DMfrmDmType651.accessType != 'E' || (vm.domain.dmData && vm.domain.dmData.dmType && (vm.domain.dmData.dmType.businessUnit != vm.userData.businessUnit)) || !vm.userData.isWebAdmin"
                     ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" 
                         ng-disabled="!vm.allowPrintReportHeader() || vm.isFromUIConfiguration" ng-click="vm.clickDownload(true)">{{vm.vari[0].PRINT}}</button>
@@ -154,7 +154,7 @@
                 <div class="row"><input type="text" class="form-control" ng-model="vm.domain.dmData.dmType.defaultDocPath" ng-disabled="true"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.agingCommentModel = ''">{{vm.vari[0].RESTORE}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.agingCommentModel = ''" ng-show="vm.domain.dmData.dmType.promptForCommentsStatus == 'T'">{{vm.vari[0].RESTORE}}</button>
                 <button type="button" class="btn btn-default" ng-click="vm.checkOutModalOk()">{{vm.vari[0].OK}}</button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.checkOutModalCancel()">{{vm.vari[0].CANCEL}}</button>
             </div>
@@ -182,7 +182,7 @@
                 <div class="row"><input type="text" class="form-control" ng-model="vm.domain.dmData.dmRecord.checkedoutDocPath" ng-disabled="true"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.agingCommentModel = ''">{{vm.vari[0].RESTORE}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.agingCommentModel = ''" ng-show="vm.domain.dmData.dmType.promptForCommentsStatus == 'T'">{{vm.vari[0].RESTORE}}</button>
                 <button type="button" class="btn btn-default" ng-click="vm.checkInModalOk()">{{vm.vari[0].OK}}</button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.checkInModalCancel()">{{vm.vari[0].CANCEL}}</button>
             </div>

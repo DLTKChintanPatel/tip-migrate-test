@@ -1,4 +1,4 @@
-// LINT_TAG 68AE646B7E7CED30FC4B5F4651A52957D7FAA3D58764D1B7B1EC0C05444891CE
+// LINT_TAG 504CB22B813F8E6A4CB85F3A8249725ADEFF19456813175798C74FA18208DBF7
 'use strict';
 import $log from 'hlog';
 import cmEscalationController from '../cmEscalation.controller';
@@ -9,7 +9,7 @@ class cmEscalationQueryController extends cmEscalationController {
         this.cmEscalationQueryService = cmEscalationQueryService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.queryData = [];
-        this.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
+        this.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL", "VD" ];
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         var self = this;
@@ -46,7 +46,11 @@ class cmEscalationQueryController extends cmEscalationController {
                 } else {
                     this.cmTypeList = data.cmTypeList ? data.cmTypeList : [];
                     this.cmTypeList.forEach(cmType => {
-                        cmType.fullDesc = cmType.type + TYPE_DESCRIPTION_SEPARATOR + cmType.typeDesc;
+                        if (!this.isNullOrEmptyZeroAsNotNull(cmType.typeDesc)) {
+                            cmType.fullDesc = cmType.type + TYPE_DESCRIPTION_SEPARATOR + cmType.typeDesc;
+                        } else {
+                            cmType.fullDesc = cmType.type;
+                        }
                     });
                 }
             });
@@ -83,7 +87,7 @@ class cmEscalationQueryController extends cmEscalationController {
 
     selectAllOpenStatus() {
         if (!this.allOpenStatusSelected) {
-            this.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
+            this.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
         } else {

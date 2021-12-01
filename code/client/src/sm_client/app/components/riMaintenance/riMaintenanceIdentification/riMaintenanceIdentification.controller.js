@@ -1,4 +1,4 @@
-// LINT_TAG 842D898B458383C2C2823F8058BF45784A0FDCBCAE9DE67291908494A20D0E28
+// LINT_TAG FE6C53113E73DE23942B3396825F5C13A0287C5A65F2C51DA209AC086BD08287
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -31,8 +31,6 @@ import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/al
 import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import { openRiMaintenanceSerialNumberModal } from '../riMaintenanceSerialNumber/riMaintenanceSerialNumber.controller';
-import { openRITraceabilityModal } from '../../receivingInspection/receivingInspectionModals/RITraceability/RITraceability.controller';
 import { openRiAuditTrailModal } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 
 class RiMaintenanceIdentificationController extends RiMaintenanceController {
@@ -2489,12 +2487,6 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         }
     }
 
-    // Other modals
-
-    openAddOrRemoveSerialModal() {
-        openRiMaintenanceSerialNumberModal();
-    }
-
     openZoomMemoForm(element) {
         this.zoomElement = element;
         angular.element("#zoomMemo").modal("show");
@@ -2528,10 +2520,6 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         this.assignUILayoutDataSources(this.criticalView);
     }
 
-    openRITraceabilityModal() {
-        openRITraceabilityModal(false, { "parentscope": this, "saveevent": 'updateTransactList' }, this.domain);
-    }
-
     updateTransactList(data) {
         this.transactList = angular.copy(data);
         this.saveRITransactList(false).then(res => {
@@ -2545,11 +2533,6 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 angular.element('#riTraceabilityModal').modal('hide');
             }
         });
-    }
-
-    canAddOrRemoveTraceability() {
-        return (this.isSerialized() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length)
-            || (!this.isTraceable() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length);
     }
 
     // Change size based on Admin UI Pan open/close

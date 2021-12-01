@@ -19,13 +19,6 @@
                     </div>
                 </fieldset>
             </div>
-            <div class="tipitem margin-betn-divs">
-                <div class=" col-md-12">
-                <button type="button" class="btn btn-primary" ng-disabled="vm.domain.modifiedRiIdentRec.riRecord.isSerialized != 'T' || vm.domain.isRecordInactive()"
-                    ng-click="vm.openAddOrRemoveSerialModal()">{{vm.vari[0].ADDREMOVE_SN}}</button>
-                <button type="button" class="btn btn-primary" ng-disabled="!vm.canAddOrRemoveTraceability() || vm.domain.isRecordInactive()" ng-click="vm.openRITraceabilityModal()">{{vm.vari[0].ADDREMOVE_TRACEABILITY}}</button>
-                </div>
-            </div>
         </div>
         <tipadminuidrawer ng-show="vm.isFromRiUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsRIDrawer"
             elements-array="vm.RIDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>

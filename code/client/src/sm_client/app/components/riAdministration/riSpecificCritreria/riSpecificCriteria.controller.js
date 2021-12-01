@@ -1,4 +1,4 @@
-// LINT_TAG 7BBBA2792AA5A1570B05FFBBA5D2867B2513A4A70D32E0622AFC64B3A62EFA52
+// LINT_TAG 9D540FEE384E9057BDE4B9041E0487BF5849EDAD67CB9B63D32F85302629BCA1
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -28,7 +28,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.clickedHeaderValuesYes = false;
         this.attachmentBarsToSave = [];
 
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         // this.rispecificcriteriadomain = rispecificcriteriadomain
 
         if (!this.vari) {
@@ -526,6 +526,9 @@ class RiSpecificCriteriaController extends ComponentController {
                 this.prepareCharDimPropertiesForDB();
             }
             this.domain.modifiedCritRecord.whoModified = this.userData.loginId;
+            if ((!this.domain.modifiedCritRecord.riCriteriaPk || this.domain.modifiedCritRecord.riCriteriaPk == 0) && this.domain.headerData.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.domain.headerData.partNumber);
+            }
             let params = {
                 "critRecord":           this.domain.modifiedCritRecord,
                 "requiredToolsList":    this.domain.requiredToolsList,
@@ -829,6 +832,9 @@ class RiSpecificCriteriaController extends ComponentController {
     }
 
     queryCriteria() {
+        if (this.copyWizQuery.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.copyWizQuery.partNumber);
+        }
         let params = {
             "critCode":     this.copyWizQuery.critCode ? this.copyWizQuery.critCode.toUpperCase() : "",
             "partNumber":   this.copyWizQuery.partNumber ? this.copyWizQuery.partNumber.toUpperCase() : "",
@@ -963,6 +969,9 @@ class RiSpecificCriteriaController extends ComponentController {
             setTimeout(() => {
                 angular.element("#fndContCopyCriteria").trigger('click');
             }, 100);
+            if (this.newHeaderObj.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.newHeaderObj.partNumber);
+            }
             this.validateNewCritEntries();
         }
     }

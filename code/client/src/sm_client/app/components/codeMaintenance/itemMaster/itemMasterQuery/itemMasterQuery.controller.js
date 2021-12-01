@@ -1,4 +1,4 @@
-// LINT_TAG 23C4805E5E3C2F18E2C8669DDAD2D41085A02CF280EB0C12D6642A9386E1889B
+// LINT_TAG CEC656AE44F2590AF5E8135510CBA0240F8A3392B095B279ECFF55F388A958B6
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -11,11 +11,13 @@ import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGro
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
 import { openCommodityFindForm } from '../../../common/commodityFindForm/commodityFindForm.controller';
 import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
+import { openDataSegmentFindForm } from '../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import lodash from 'lodash';
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterQueryController extends ItemMasterController {
-    constructor(itemMasterQueryService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, itemmasteruiconfigdomain, messageDialogBoxService) {
+    constructor(itemMasterQueryService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, itemmasteruiconfigdomain, acsecuritygroupdomain, messageDialogBoxService) {
         super('itemMasterQuery', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
@@ -33,7 +35,9 @@ class ItemMasterQueryController extends ItemMasterController {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
+            this.acsecuritygroupdomain = acsecuritygroupdomain;
             this.updateUiConfigFromUiConfig();
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.checkBoxToggled = function (e) {
@@ -71,6 +75,10 @@ class ItemMasterQueryController extends ItemMasterController {
 
         $scope.$on('SAVE_CONFIGURATION', function () {
             self.saveConfiguration();
+        });
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
         });
 
         $scope.$on( 'tip:logout', () => {
@@ -123,6 +131,13 @@ class ItemMasterQueryController extends ItemMasterController {
         this.initUISortingOptions();
         if (!this.isFromUIConfig) {
             this.getUiConfig();
+        }
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "acsecuritygroupdomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
         }
     }
 
@@ -313,6 +328,7 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.temperatureControlledItem = undefined;
         this.itemmasterdomain.queryObj.roomLifeMinutes = null;
         this.itemmasterdomain.queryObj.coolerLifeMinutes = null;
+        this.itemmasterdomain.queryObj.matHandlingLifeMinutes = null;
         this.itemmasterdomain.queryObj.requalificationLimit = null;
         this.itemmasterdomain.queryObj.cureType = null;
         this.itemmasterdomain.queryObj.unitOfMeasure = null;
@@ -320,6 +336,7 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.routeNumber = null;
         this.itemmasterdomain.queryObj.intervalControlledItem = undefined;
         this.itemmasterdomain.queryObj.availableForMtbfReporting = undefined;
+        this.itemmasterdomain.queryObj.usingChildren = false;
     }
 
     handleEnterKey () {
@@ -433,6 +450,7 @@ class ItemMasterQueryController extends ItemMasterController {
         queryParam.emailReceipt = (this.itemmasterdomain.queryObj.emailReceipt == true || this.itemmasterdomain.queryObj.emailReceipt == false) ? ((this.itemmasterdomain.queryObj.emailReceipt == true) ? "T" : "F") : undefined;
         queryParam.intervalControlledItem = (this.itemmasterdomain.queryObj.intervalControlledItem == true || this.itemmasterdomain.queryObj.intervalControlledItem == false) ? ((this.itemmasterdomain.queryObj.intervalControlledItem == true) ? "T" : "F") : undefined;
         queryParam.availableForMtbfReporting = (this.itemmasterdomain.queryObj.availableForMtbfReporting == true || this.itemmasterdomain.queryObj.availableForMtbfReporting == false) ? ((this.itemmasterdomain.queryObj.availableForMtbfReporting == true) ? "T" : "F") : undefined;
+        queryParam.queryLbu = this.itemmasterdomain.queryObj.usingChildren;
     }
 
     clear() {
@@ -1750,6 +1768,24 @@ class ItemMasterQueryController extends ItemMasterController {
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
         },
+        {
+            "id":                      "segmentName",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "SEGMENT_NAME",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "itemmasterdomain.queryObj",
+            "bindValue":               "segmentName",
+            "ngChangeEventName":       "dataChanged",
+            "ngClickEventName":        "openDataSegmentFindForm",
+            "maxlength":               40,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
+        },
         ];
         this.durationView = [ {
             "id":                      "durationOnlyLabel",
@@ -2028,6 +2064,25 @@ class ItemMasterQueryController extends ItemMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "COOLER_LIFE_MINUTES"
+            },
+            {
+                "id":                      "matHandlingLifeMinutes",
+                "elementType":             "number",
+                "displayLabelID":          "MATERIAL_HANDLING_LIFE_MINUTES",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemmasterdomain.queryObj",
+                "bindValue":               "matHandlingLifeMinutes",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "ngEnterEventName":        "handleEnterKey",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "MATERIAL_HANDLING_LIFE_MINUTES"
             },
             {
                 "id":                      "requalificationLimit",
@@ -3379,6 +3434,28 @@ class ItemMasterQueryController extends ItemMasterController {
         },
         ];
         // this.setDefaultWidths();
+
+        if (this.isFromUIConfig && this.acsecuritygroupdomain) {
+            [ ...this.generalView,
+                ...this.durationView,
+                ...this.temperatureControlView,
+                ...this.revisionView,
+                ...this.traceView,
+                ...this.extraView,
+                ...this.softwareTypeView,
+                ...this.riPlanningView,
+                ...this.prvntWoCloseView,
+                ...this.itemTypeView,
+                ...this.exportView,
+                ...this.snControlView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "acsecuritygroupdomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     // setDefaultWidths () {
@@ -3554,6 +3631,24 @@ class ItemMasterQueryController extends ItemMasterController {
         }
     }
 
+    openDataSegmentFindForm () {
+        this.findFormLoaded.dataSegment = true;
+        this.timeout(() => {
+            let params = {
+                "appliesTo": 'fleetManagement'
+            };
+            openDataSegmentFindForm(this, true, params);
+        }, 0);
+    }
+
+    dataSegmentFindFormGridClickOK (rows) {
+        if (rows && rows.length > 0) {
+            rows.forEach(row => {
+                this.itemmasterdomain.queryObj.segmentName = row.label;
+            });
+        }
+    }
+
     filterSavedUiViews(savedUiLayoutObj) {
         if (savedUiLayoutObj) {
             for (const [ view, elements ] of Object.entries(savedUiLayoutObj)) {
@@ -3582,7 +3677,7 @@ class ItemMasterQueryController extends ItemMasterController {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (this.isFromUIConfig && this.itemmasteruiconfigdomain.uiConfigEdited) {
+                if (this.isFromUIConfig && (this.itemmasteruiconfigdomain.uiConfigEdited || this.acsecuritygroupdomain.isLanguageEdited())) {
                     event.preventDefault();
                     this.messageDialogBoxService.show(this.vari[0].SAVE_DATA_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }

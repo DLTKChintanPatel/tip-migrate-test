@@ -1,4 +1,4 @@
-// LINT_TAG A9A133FDE4466D59D016E459B95DB05C0A421174EEEDF8A8405CBC60893002B1
+// LINT_TAG EA75868389FA80B24B22E703418A99F7DA48BAEBEBFB60232D19835CD5DF1659
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -187,13 +187,13 @@ class LogEventsLogEventController extends LogEventsController {
     }
 
     getMemoTextByMtsn( mtsn ) {
-        let caParams = {
+        let params = {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'SN',
             "rStatus":      'A',
             "mtsn":         mtsn
         };
-        return this.dataService.getMemoText(caParams).then(data => {
+        return this.dataService.getMemoText(params).then(data => {
             if (data.data) {
                 return data.data;
             }
@@ -263,7 +263,7 @@ class LogEventsLogEventController extends LogEventsController {
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    self.navToFormViewTab(e);
+                    self.viewEvent(e.rowIndex);
                 } else {
                     self.domain.currentLogEventIndex = self.domain.currentLogEventGridResults.indexOf(e.data);
                     self.domain.currentSelectedLogEvent = self.domain.currentLogEventGridResults[self.domain.currentLogEventIndex];

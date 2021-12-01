@@ -1,4 +1,4 @@
-// LINT_TAG 4842D6E415B88532991A483A8F3F4982596BB24C5477BED51626247D6616F1DE
+// LINT_TAG 9EB144E618BB8B32224706AC8A78FEECEE0A7FA9DC2A8172A813BC36FA31C976
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -114,6 +114,7 @@ class NcIdentificationController extends NonconformanceController {
             this.nctypesetupdomain = nctypesetupdomain;
             this.domain.setNcType(this.nctypesetupdomain.ncType);
             this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
+            this.setLanguageFromUiConfiguration();
         }
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
@@ -199,6 +200,10 @@ class NcIdentificationController extends NonconformanceController {
             self.vari = self.dataService.returnLanguage();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         $('#workflowModal').on('shown.bs.modal', function () {
             $('#' + self.focusId).focus();
         });
@@ -220,6 +225,13 @@ class NcIdentificationController extends NonconformanceController {
         //         // $('html').css('cursor', 'auto');
         //     }
         // });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "nctypesetupdomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     // updateScrollPos(e) {
@@ -301,7 +313,7 @@ class NcIdentificationController extends NonconformanceController {
                     // this.domain.currentGridResults = [];
                     // this.domain.currentNcRecordIndex = 0;
                     // this.domain.setSelectedListRow( row );
-                    this.updateWithNcRecord(self.ncRecord); // TESTING THIS
+                    this.updateWithNcRecord(this.ncRecord);
                     this.setAccess();
                     this.initUISortingOptions();
                     this.loadNcIdentificationData();
@@ -826,9 +838,9 @@ class NcIdentificationController extends NonconformanceController {
                     let ncRecordParams = {};
                     ncRecordParams.nonconformance = angular.copy(this.ncRecord);
                     if (ncRecordParams.nonconformance.ncDateCreat) {
-                        ncRecordParams.nonconformance.ncDateCreat = this.dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
+                        ncRecordParams.nonconformance.ncDateCreat = this.frmtDateDetailedToDate(ncRecordParams.nonconformance.ncDateCreat);
                     } else {
-                        ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() : null;
+                        ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? this.frmtDateDetailedToDate($('#ncDateCreat').val(), true) : null;
                     }
                     if (ncRecordParams.nonconformance.dueDate) {
                         ncRecordParams.nonconformance.dueDate = this.dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
@@ -953,6 +965,9 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveNcIdentificationData(ncRecordParams) {
+        if (ncRecordParams.nonconformance.ncPn) {
+            this.dataService.addMRUEntry('partNumberMRU', ncRecordParams.nonconformance.ncPn);
+        }
         this.ncIdentificationService.saveNcIdentification(ncRecordParams)
             .then(data => {
                 $log.info('saveNcDataToDb Received: ', data);
@@ -1061,7 +1076,7 @@ class NcIdentificationController extends NonconformanceController {
         if (this.ncRecord && this.ncRecord.ncSupplier) {
             let params = {
                 "supplier":     this.ncRecord.ncSupplier,
-                "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
 
@@ -4179,6 +4194,20 @@ class NcIdentificationController extends NonconformanceController {
             "helpdoc_key":             "OWNER"
         }
         ];
+
+        if (this.isFromNcUIConfig && this.nctypesetupdomain) {
+            [ ...this.criticalView,
+                ...this.quantityView,
+                ...this.partView,
+                ...this.standardView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "nctypesetupdomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadNcIdentificationData() {
@@ -5609,20 +5638,15 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    operationCodeBlurred () { //V or N - throws Error. L - OK to continue.
-        //this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
-        if (this.ncRecord.operationCode && this.ncType.operValidate == 'V') {
+    operationCodeBlurred () {
+        if (this.ncRecord.operationCode && this.ncType.operValidate && this.ncType.operValidate != 'O') {
             let params = {
                 "operation":    this.ncRecord.operationCode,
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.getOperation(params).then(result => result.data).then(data => {
-                if (data && data.appliesToNc != 'T') {
+                if (data && data.operationCode && data.appliesToNc != 'T') {
                     this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_NC'), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                        $('#operationCode').focus();
-                    });
-                } else if (data && data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         $('#operationCode').focus();
                     });
                 }

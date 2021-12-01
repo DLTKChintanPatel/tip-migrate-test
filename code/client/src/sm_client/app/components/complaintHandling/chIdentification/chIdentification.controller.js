@@ -1,4 +1,4 @@
-// LINT_TAG 9DB15AFF535B4E4B2DF854E0A87CF34989BE96CB2A0FD3952CEFA84B276C82F4
+// LINT_TAG B50479CA040749E0B813EFDC2CD2758EB8DDC658286590181FAA8F918CCF9A97
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -74,6 +74,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
+            this.setLanguageFromUiConfiguration();
         }
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
@@ -154,8 +155,19 @@ class ChIdentificationController extends ComplaintHandlingController {
             $('#' + self.focusId).focus();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CHIdentificationParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate() {
@@ -655,7 +667,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         if (this.chRecord && this.chRecord.chSupplier) {
             let params = {
                 "supplier":     this.chRecord.chSupplier,
-                "siteCode":     this.isNullOrEmpty(this.chRecord.siteCode) ? 'N/A' : this.chRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty(this.chRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
 
@@ -762,17 +774,6 @@ class ChIdentificationController extends ComplaintHandlingController {
         if (!this.validData) {
             angular.element('#warningMessChIdent').modal('show');
             return false;
-        }
-
-        if (this.chRecord.chQtyCh > this.chRecord.chLotQty) {
-            this.lookUpUIElementById.chQtyCh.drawRedBorder = true;
-            this.lookUpUIElementById.chLotQty.drawRedBorder = true;
-            this.warningMessage = this.vari[0].CH_QTY_GREATER_THAN_LOT_QTY;
-            this.focusId = 'chQtyCh';
-            angular.element('#warningMessChIdent').modal('show');
-            return false;
-        } else {
-            this.lookUpUIElementById.chQtyCh.drawRedBorder = false;
         }
 
         return true;
@@ -1360,7 +1361,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             self.chType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
             self.chType.institutionValidate = self.lookUpUIElementById.institution.validationType;
             self.chType.reqInstitution = self.lookUpUIElementById.institution.forceRequired ? "T" : "F";
-    
+
             self.chTypeDomain.recordEdited = true;
         }
     }
@@ -2138,6 +2139,20 @@ class ChIdentificationController extends ComplaintHandlingController {
             this.disableValidationIcons(this.reportedByView);
             this.disableValidationIcons(this.customerIdentificationView);
         }
+
+        if (this.isFromChUIConfig && this.chTypeDomain) {
+            [ ...this.criticalView,
+                ...this.quantityView,
+                ...this.reportedByView,
+                ...this.customerIdentificationView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "chTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadChIdentificationData() {
@@ -2162,6 +2177,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             this.chRecord.customerType = this.chType.dfltCustomerType;
             this.chRecord.sourceCode = this.chType.dfltSourceCode;
             this.chRecord.chQtyCh = this.chType.dfltChQtyCh;
+            //this.chRecord.chLotQty = this.chType.dfltChLotQty;
             this.chRecord.chnumber = this.chType.chType + '-NEW';
             this.chRecord.systemic = "T";
             this.chRecord.chStatus = 'NEW';

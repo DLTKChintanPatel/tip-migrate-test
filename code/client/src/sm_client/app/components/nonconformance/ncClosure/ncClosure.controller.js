@@ -1,9 +1,9 @@
-// LINT_TAG 762996A98630DA780D0FE2E102936A3FA649ABBA2BFB44451C859961C891976F
+// LINT_TAG 8B1F798A128CE833315996E845C634314DC549E7CAA2915C3B56F08C821BAE70
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import NonconformanceController from '../nonconformance.controller';
-import GridController from '../../grid/grid.controller';
+import GridController, { updateGridColumns } from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
@@ -42,6 +42,7 @@ class ncClosureController extends NonconformanceController {
             this.nctypesetupdomain = nctypesetupdomain;
             this.domain.setNcType( this.nctypesetupdomain.ncType );
             this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
+            this.setLanguageFromUiConfiguration();
         }
         this.defaultContacts = [];
         this.traceGridData = [];
@@ -122,9 +123,22 @@ class ncClosureController extends NonconformanceController {
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         }
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         if ($stateParams.reverse) {
             this.handleReverse();
         }
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "nctypesetupdomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+
+        updateGridColumns(this.serialAssignGridContainer, this.ncClosureService.getSerialAssignGridColumns(this.vari[0]), this.timeout);
     }
 
     loadData ( self ) {
@@ -403,6 +417,18 @@ class ncClosureController extends NonconformanceController {
                 "helpdoc_key":             "CLOSURE_COMMENTS"
             },
         ];
+
+        if (this.isFromNcUIConfig && this.nctypesetupdomain) {
+            [ ...this.generalView,
+                ...this.standardView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "nctypesetupdomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadNCClosureData () {
@@ -1136,7 +1162,7 @@ class ncClosureController extends NonconformanceController {
         if ( this.ncRecord && this.ncRecord.ncSupplier ) {
             let params = {
                 "supplier":     this.ncRecord.ncSupplier,
-                "siteCode":     this.isNullOrEmpty( this.ncRecord.siteCode ) ? 'N/A' : this.ncRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.ncRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{

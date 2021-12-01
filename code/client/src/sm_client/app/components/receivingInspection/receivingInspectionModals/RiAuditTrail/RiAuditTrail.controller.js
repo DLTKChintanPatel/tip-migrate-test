@@ -1,4 +1,4 @@
-// LINT_TAG 2302DAB84487A70146B8600BA9EBF964C43C42E89B341D8EB5934591F824A255
+// LINT_TAG F1A608C854B182A295F974E561C8073C385559DF8C3764258785368C5AA71FF0
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -45,6 +45,12 @@ class RiAuditTrailController extends ReceivingInspectionController {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.riIdentAuditGridData = data.auditList;
+                angular.element('#riAuditTrailModal').modal('show');
+                let riAuditGridInstance = getGridInstance(this.riIdentAuditGridContainer);
+                setTimeout( () => {
+                    riAuditGridInstance.refresh();
+                    riAuditGridInstance.repaint();
+                }, 100);
                 for (let item of this.riIdentAuditGridData) {
                     item.dateModified = item.dateModified ? this.frmtDateDetailedToDate(item.dateModified) : null;
                 }
@@ -57,11 +63,6 @@ class RiAuditTrailController extends ReceivingInspectionController {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.riTransactAuditGridData = data1.histList;
-                        // getGridInstance(this.riIdentAuditGridContainer).refresh();
-                        // getGridInstance(this.riTransactAuditGridContainer).refresh();
-                        // getGridInstance(this.riIdentAuditGridContainer).repaint();
-                        // getGridInstance(this.riTransactAuditGridContainer).repaint();
-                        angular.element('#riAuditTrailModal').modal('show');
                     }
                 });
             }
@@ -89,6 +90,7 @@ class RiAuditTrailController extends ReceivingInspectionController {
         };
         gridConfig.height = 250;
         gridConfig.width = "100%";
+        //gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };

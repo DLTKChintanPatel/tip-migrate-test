@@ -1,4 +1,4 @@
-// LINT_TAG D39A1E018ED22053DFEE491CF20014ECCB14417C2BF86A634F1E28E5CFD4F9A1
+// LINT_TAG 3D670B1342864489EABF0C62F8FF03FA2EAB3DB1823BCD577DEEF44DB7FA7FA
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -8,6 +8,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
+import lodash from 'lodash';
 
 class chCauseCorrectiveActionController extends ComplaintHandlingController {
     constructor ( chCauseCorrectiveActionService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain, messageDialogBoxService, notificationService ) {
@@ -43,6 +44,8 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
+
+            this.setLanguageFromUiConfiguration();
         }
         this.defaultContacts = [];
         this.hasDependency = true;
@@ -108,8 +111,19 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
             self.createNc(self.scope.currentNumber);
         } );
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CHCauseParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     loadData ( self ) {
@@ -365,6 +379,17 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 "helpdoc_key":             "PREVENTATIVE_ACTION_DESCRIPTION"
             }
         ];
+
+        if (this.isFromChUIConfig && this.chTypeDomain) {
+            [ ...this.generalView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "chTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadChDomainData () {
@@ -1142,7 +1167,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
             let self = this;
             let params = {
                 "supplier":     this.chRecord.chSupplier,
-                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? 'N/A' : this.chRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data => {
@@ -1248,7 +1273,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     }
 
     /**Used when WD status is disabled and while processing from WCA to WA */
-    createCHApprovalGroup ( newWhoResp ) {
+    createCHApprovalGroup ( newWhoResp, approvalGroup ) {
         if ( newWhoResp ) {
             let self = this;
             let params = {
@@ -1259,7 +1284,8 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 "locateCode":                 this.chRecord.chLocation,
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    this.userData.loginId,
-                "groupId":                    newWhoResp,
+                "groupId":                    approvalGroup,
+                "chWhoResp":                  newWhoResp,
                 "isInternalUser":             this.internalUser,
                 "isCreateApprovalGroup":      true,
 

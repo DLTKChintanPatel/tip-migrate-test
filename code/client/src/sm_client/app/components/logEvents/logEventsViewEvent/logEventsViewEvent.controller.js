@@ -1,4 +1,4 @@
-// LINT_TAG FE316B18DC6D96795834F3EC9D7A03AB59103C3250D975438D9D3298048E641D
+// LINT_TAG F0ED7335CA2ABE76CBB6B09FEA8B3EE070EF7DE37DEDC9248BFFC625B1FAF787
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -21,6 +21,7 @@ class LogEventsViewEventController extends LogEventsController {
         this.domain = logeventsdomain;
         this.allAttachmentBarSettings = [];
         this.findFormLoaded = {};
+        this.dataLoading = true;
         controller = this;
 
         $scope.$on('RECORD_CHANGED', (event, arg) => {
@@ -184,17 +185,13 @@ class LogEventsViewEventController extends LogEventsController {
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
 
-        elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
-        //copy original value forcanFlowOver
-        elementToView.orignalCanFlowOver = angular.copy(elementToView.canFlowOver);
-
         if (this.isFromUIConfig) {
+            elementToView.isRequiredIconVisible = true;
+            elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.updateUiConfig(this);
             };
-            elementToView.isFlowOverIconVisible = true;
-            elementToView.isFlowOverIconDisabled = !this.userData.isWebAdmin || this.uiconfigdomain.viewOnly;
         }
 
         //Convert String to JSON object
@@ -236,7 +233,7 @@ class LogEventsViewEventController extends LogEventsController {
 
     getAttachmentSettings() {
         let attachmentSetting = {
-            "isViewOnly":          this.isScreenReadOnly,
+            "isViewOnly":          this.recordViewOnly,
             "moduleType":          "SN",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -314,40 +311,64 @@ class LogEventsViewEventController extends LogEventsController {
                     "customElementsData": this.createCustomElementDataDto(),
                     "businessUnit":       this.record.businessUnit
                 };
-                return this.dataService.createLogEvent(params).then(result => result.data).then(data => {
-                    if (data.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.timeout(() => {
-                                switch (data.message) {
-                                    case "PLEASE_FILL_IN_ALL_REQUIRED_FIELDS": {
-                                        if (!this.record.partNumber) {
-                                            angular.element('#logEventPartNumber').focus();
-                                        } else if (!this.record.serialNumber) {
-                                            angular.element('#logEventSerialNumber').focus();
+                this.validateCustomElements();
+                if (this.validCustomaData) {
+                    return this.dataService.createLogEvent(params).then(result => result.data).then(data => {
+                        if (data.message) {
+                            this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                this.timeout(() => {
+                                    switch (data.message) {
+                                        case "PLEASE_FILL_IN_ALL_REQUIRED_FIELDS": {
+                                            if (!this.record.partNumber) {
+                                                angular.element('#logEventPartNumber').focus();
+                                            } else if (!this.record.serialNumber) {
+                                                angular.element('#logEventSerialNumber').focus();
+                                            }
+                                            break;
                                         }
-                                        break;
+                                        case "INVALID_TC_PN": {
+                                            angular.element('#logEventPartNumber').focus();
+                                            break;
+                                        }
+                                        case "INVALID_WO_VALUE": {
+                                            angular.element('#logEventWorkOrder').focus();
+                                            break;
+                                        }
                                     }
-                                    case "INVALID_TC_PN": {
-                                        angular.element('#logEventPartNumber').focus();
-                                        break;
-                                    }
-                                    case "INVALID_WO_VALUE": {
-                                        angular.element('#logEventWorkOrder').focus();
-                                        break;
-                                    }
-                                }
-                                return false;
-                            }, 100);
-                        });
-                    } else {
-                        angular.element('#eventDetails').modal('hide');
-                        this.scope.$emit('REQUEST_RELOAD_EVENT_HISTORY');
-                        return true;
-                    }
-                });
+                                    return false;
+                                }, 100);
+                            });
+                        } else {
+                            angular.element('#eventDetails').modal('hide');
+                            this.scope.$emit('REQUEST_RELOAD_EVENT_HISTORY');
+                            return true;
+                        }
+                    });
+                }
             } else {
                 angular.element('#eventDetails').modal('hide');
                 return this.$q.resolve(true);
+            }
+        });
+    }
+
+    validateCustomElements() {
+        let self = this;
+        this.validCustomaData = true;
+        this.generalView.forEach(function (element) {
+            if (!self.validCustomaData) {
+                return false;
+            }
+            if (element.isCustomElement) {
+                if (element.isRequired && (self.isNullOrEmpty(self.customElementData[element.elementId]))) {
+                    self.validCustomaData = false;
+                    self.messageDialogBoxService.show(self.vari[0].PLEASE_FILL_IN_ALL_REQUIRED_FIELDS, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        self.timeout(() => {
+                            angular.element("#" + element.elementId).focus();
+                            return false;
+                        }, 100);
+                    });
+                }
             }
         });
     }
@@ -957,17 +978,41 @@ class LogEventsViewEventController extends LogEventsController {
         this.lookUpWorkOrder();
     }
 
-    lookUpPartNumber () {
+    lookUpPartNumber (fromElse = 'logEventPartNumber') {
         if (this.record.partNumber) {
             let params = {
                 "partNumber":   this.record.partNumber,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getItemMaster(params).then(data => {
+            return this.dataService.getItemMaster(params).then(data => {
                 if (data.data.itemMaster) {
-                    this.updateFromItemMaster(data.data.itemMaster);
+                    if (data.data.itemMaster.traceBySerialNumber == 'T') {
+                        this.updateFromItemMaster(data.data.itemMaster);
+                        return true;
+                    } else {
+                        this.record.partNumber = null;
+                        this.record.partDesc = null;
+                        return this.messageDialogBoxService.show(this.getVariMessage('PART_NUMBER_IS_NOT_TRACEABLE_BY_SERIAL_NUMBER').replace('%1%', data.data.itemMaster.partNumber), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.timeout(() => {
+                                $(`#${fromElse}`).focus();
+                            }, 100);
+                            return false;
+                        });
+                    }
+                } else {
+                    let savedPartNumber = this.record.partNumber;
+                    this.record.partNumber = null;
+                    this.record.partDesc = null;
+                    return this.messageDialogBoxService.show(this.getVariMessage('PART_NUMBER_DOES_NOT_EXIST').replace('%1%', savedPartNumber), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.timeout(() => {
+                            $(`#${fromElse}`).focus();
+                        }, 100);
+                        return false;
+                    });
                 }
             });
+        } else {
+            return false;
         }
     }
 
@@ -980,6 +1025,15 @@ class LogEventsViewEventController extends LogEventsController {
             this.dataService.getWorkOrder(params).then(data => {
                 if (data.data.workOrder) {
                     this.updateFromWorkOrder(data.data.workOrder);
+                } else {
+                    let savedWorkOrder = this.record.workOrder;
+                    this.record.workOrder = null;
+                    this.messageDialogBoxService.show(this.getVariMessage('WORK_ORDER_DOES_NOT_EXIST').replace('%1%', savedWorkOrder), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.timeout(() => {
+                            $(`#logEventWorkOrder`).focus();
+                        }, 100);
+                        return false;
+                    });
                 }
             });
         }
@@ -991,24 +1045,30 @@ class LogEventsViewEventController extends LogEventsController {
     }
 
     updateFromWorkOrder (workOrder) {
-        this.record.workOrder = workOrder.workOrder;
         this.record.partNumber = workOrder.partNumber;
-        this.lookUpPartNumber();
+        this.lookUpPartNumber('logEventWorkOrder').then(success => {
+            if (success) {
+                this.record.workOrder = workOrder.workOrder;
+            }
+        });
     }
 
     updateFromSerialAssign (serialAssign) {
-        this.record.serialNumber = serialAssign.serialnum;
-        this.record.workOrder = serialAssign.workOrder;
-        this.record.ulPartNumber = serialAssign.partNumber;
-        this.lookUpPartNumber();
+        this.record.partNumber = serialAssign.partNumber;
+        this.lookUpPartNumber('logEventSerialNumber').then(success => {
+            if (success) {
+                this.record.serialNumber = serialAssign.serialnum;
+                this.record.workOrder = serialAssign.workOrder;
+            }
+        });
     }
 
     openPartNumberFindForm() {
         this.findFormLoaded.partNumber = true;
-        let params = {
-            "intervalControlledItem": true
-        };
         this.timeout(() => {
+            let params = {
+                "forceTraceBySerialNumber": 'T'
+            };
             openPartNumberFindForm(this, true, params);
         }, 0);
     }
@@ -1128,6 +1188,34 @@ class LogEventsViewEventController extends LogEventsController {
 
     showEventInfo () {
         angular.element("#infoModal").modal('show');
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.isFromUIConfig && this.uiconfigdomain.recordEdited) {
+                    event.preventDefault();
+                    this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

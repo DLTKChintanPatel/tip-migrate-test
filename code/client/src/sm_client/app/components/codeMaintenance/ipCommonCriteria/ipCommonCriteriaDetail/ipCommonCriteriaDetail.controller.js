@@ -1,4 +1,4 @@
-// LINT_TAG 88BF88B92D8D58BEDB13F35C587D7170037D35DD5865FF1595331D8EC408F70E
+// LINT_TAG 883CF8EF5756B16D434D23F8699D1CEBD9154C342EDBEED213B7029EF3E6C225
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -23,7 +23,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         var self = this;
         this.messageDialogBoxService =  messageDialogBoxService;
 
@@ -229,8 +229,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
             this.critRecord.target = this.convertToDecimalPlaces( this.critRecord.target );
             this.dmTemplateAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
+            this.dmTemplateAttachmentSettings.businessUnit = this.critRecord.businessUnit;
             this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
+            this.instructionAttachSettings.businessUnit = this.critRecord.businessUnit;
             this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
+            this.visibleAttachmentSettings.businessUnit = this.critRecord.businessUnit;
             this.classCodeChanged();
             this.skillLevelChanged();
             //this.enableDisableFrequencyFields();
@@ -563,7 +566,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.levelList = [];
         this.levelElementArrayList = [];
         let deferred = this.$q.defer();
-        this.ipCommonCriteriaDetailService.getDescriptionListsData().then( data =>{
+        let params = {
+            "appliesToModule": "IP"
+        };
+        this.ipCommonCriteriaDetailService.getDescriptionListsData(params).then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 angular.element( "#ipCommonCriteriaDetailWarningModal" ).modal( "show" );
@@ -953,6 +959,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.ipcommoncriteriadomain.saveDataDisable = false;
         this.ipcommoncriteriadomain.deleteDisable = true;
         this.ipcommoncriteriadomain.createNewDisable = true;
+        this.isScreenReadOnly = false;
         this.critRecord = {};
         this.critRecord.measurementType = "A";
         this.critRecord.planCode = this.ipcommoncriteriadomain.ipSetup.sampMthdDflt ? this.ipcommoncriteriadomain.ipSetup.sampMthdDflt : "";
@@ -993,8 +1000,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.critRecord.machineCapable = "F";
         this.critRecord.machineDataRetrievalMethod = "S";
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
+        this.dmTemplateAttachmentSettings.businessUnit = this.userData.businessUnit;
         this.instructionAttachSettings.attachmentGrp = 0;
+        this.instructionAttachSettings.businessUnit = this.userData.businessUnit;
         this.visibleAttachmentSettings.attachmentGrp = 0;
+        this.visibleAttachmentSettings.businessUnit = this.userData.businessUnit;
         this.isToolNumberDisable = true;
         this.domain.requiredToolsList = [];
         //$( "#instructionsMemo" ).html( "" );
@@ -1819,12 +1829,13 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     getMemoTextHistForCommCrit() {
         if (this.currentCommCritHistRecord) {
             this.auditTrailAttachmentSettings.attachmentGrp = this.currentCommCritHistRecord.attachmentGrp;
+            this.auditTrailAttachmentSettings.businessUnit = this.currentCommCritHistRecord.businessUnit;
             if (this.currentCommCritHistRecord.instMtsn !== null && this.currentCommCritHistRecord.instMtsn > 0) {
                 let params = {
                     "moduleType":   "IP",
                     "rStatus":      "A",
                     "mtsn":         this.currentCommCritHistRecord.instMtsn,
-                    "businessUnit": this.userData.businessUnit
+                    "businessUnit": this.currentCommCritHistRecord.businessUnit
                 };
                 this.dataService.getMemoHistText(params).then(data => {
                     if (data.data.message) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3DF941D9201FBD11790C299D6857C7F361F92D0FABC9AE6B54C0DEAB789DE9D5
+// LINT_TAG 737480C934EDC89F474E5B9F76D6CADA28CB726737320AB13BE6F14C3E295767
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -49,6 +49,15 @@ class AuditFindFormController {
 
     findAudits() {
         angular.element('#findAudResult').trigger('click');
+        if (this.findForm.partNumber) {
+            this.dataService.addMRUEntry("partNumberMRU", this.findForm.partNumber);
+        }
+        if (this.findForm.commodityCode) {
+            this.dataService.addMRUEntry("commodityCodeMRU", this.findForm.commodityCode);
+        }
+        if (this.findForm.supplier) {
+            this.dataService.addMRUEntry("supplierMRU", this.findForm.supplier);
+        }
         this.auditListGridData = [];
 
         let dateStartedFrom = angular.copy(this.findForm.dateStartedFrom);

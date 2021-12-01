@@ -1,4 +1,4 @@
-// LINT_TAG 22C3F41F309C2AF841FB93343CE555E73103E99DD1668E2A6E5CD5A31BC9139B
+// LINT_TAG 1C8075631A4166C0E7408426FF7AEC03727C3E186400B3ED0DFE3352AF84590B
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -24,7 +24,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dataService = dataService;
         this.$state = $state;
         this.$compile = $compile;
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         var self = this;
         this.searchOnAssetType = "assetNumber";
         this.riRecordToolsDuplicateWarning = "";
@@ -326,8 +326,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.critRecord.bilateralTolerance = this.convertToDecimalPlaces(this.critRecord.bilateralTolerance);
             this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
             this.dmTemplateAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
+            this.dmTemplateAttachmentSettings.businessUnit = this.critRecord.businessUnit;
             this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
+            this.instructionAttachSettings.businessUnit = this.critRecord.businessUnit;
             this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
+            this.visibleAttachmentSettings.businessUnit = this.critRecord.businessUnit;
             this.classCodeChanged();
             this.skillLevelChanged();
             this.enableDisableFrequencyFields();
@@ -488,7 +491,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.levelList = [];
         this.levelElementArrayList = [];
         let deferred = this.$q.defer();
-        this.specificCriteriaDetailService.getDescriptionListsData().then( data =>{
+        let params = {
+            "appliesToModule": "IP"
+        };
+        this.specificCriteriaDetailService.getDescriptionListsData(params).then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );
@@ -931,8 +937,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dateExpires = null;
         this.critRecord.critDate = null;
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
+        this.dmTemplateAttachmentSettings.businessUnit = this.userData.businessUnit;
         this.instructionAttachSettings.attachmentGrp = 0;
+        this.instructionAttachSettings.businessUnit = this.userData.businessUnit;
         this.visibleAttachmentSettings.attachmentGrp = 0;
+        this.visibleAttachmentSettings.businessUnit = this.userData.businessUnit;
         this.isToolNumberDisable = true;
         this.domain.requiredToolsList = [];
         if (isFromCopyHeader) {
@@ -1201,6 +1210,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "businessUnit": rowData.businessUnit
         };
         this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
+        this.auditTextAttachSettings.businessUnit = rowData.businessUnit;
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
             return this.dataService.getMemoHistText( memoTextReqDto )
                 .then( data => {

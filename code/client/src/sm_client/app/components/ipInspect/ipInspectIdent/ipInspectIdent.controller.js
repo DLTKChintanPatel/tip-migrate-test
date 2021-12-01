@@ -1,4 +1,4 @@
-// LINT_TAG 20A92EF64334D97E259B7C1722F9E3AB3265D448106E31403A0AD57C15D5E7D9
+// LINT_TAG D12BA0457038008B98476E2A78ADF3CB0714FFDAE862C2BFE60160D37B0C3AF4
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -23,6 +23,7 @@ import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindFor
 import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 import GridController from '../../grid/grid.controller';
 
@@ -52,6 +53,7 @@ class IpInspectIdentController extends IpInspectController {
         if (this.$state.previousState.name.includes("app.iptypeparams")) {
             this.isFromIpUiConfig = true;
             this.domain.setIsStateFromIpUIConfig( true );
+            this.setLanguageFromUiConfiguration();
         }
         this.activate();
 
@@ -104,8 +106,19 @@ class IpInspectIdentController extends IpInspectController {
             self.dataModified();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("ipInspectIdentParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "iptypeparamsdomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     activate () {
@@ -1079,6 +1092,31 @@ class IpInspectIdentController extends IpInspectController {
         ];
 
         this.viewlooker = this.criticalView;
+
+        if (this.isFromIpUiConfig && this.iptypeparamsdomain) {
+            [ ...this.criticalView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "iptypeparamsdomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
+        this.dateRevisedLabelElement = this.createTipUiElementForNonUiConfigLabel("DATE_REVISED");
+        this.revisedByLabelElement = this.createTipUiElementForNonUiConfigLabel("REVISED_BY");
+        this.revisionLabelElement = this.createTipUiElementForNonUiConfigLabel("REVISION");
+    }
+
+    createTipUiElementForNonUiConfigLabel(displayLabelID) {
+        let element =  {
+            displayLabelID
+        };
+        if (this.isFromIpUiConfig && this.iptypeparamsdomain) {
+            element.localizationService = this.iptypeparamsdomain.localizationService;
+            element.labelEditEnabled = this.userData.isWebAdmin;
+        }
+        return element;
     }
 
     drilldownStartedBy () {

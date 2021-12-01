@@ -1,4 +1,4 @@
-// LINT_TAG D1A63D8DCD5CADF74E97309D80826B7915B95FA14D85122E1BDAA236B5BC486
+// LINT_TAG CFEEED82A6EBB0E69743F9318F945B85333A5A3126AEB0C00013FD6667ADAF77
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -37,7 +37,8 @@ let charManagement = angular.module('app.charmanagement', [
                 "url":      '/charmanagement',
                 "template": '<charmanagement></charmanagement>',
                 "params":   {
-                    "accessType": null
+                    "accessType": null,
+                    "module":     null
                 }
             });
     })

@@ -1,9 +1,10 @@
-// LINT_TAG 91C2BDE04D33F957C1159B45CC91B227B3DC36F5209F32A61C22B7F724E89159
+// LINT_TAG A32CA764D8BC3E99997E1C9FDAFB9587FE1D6AD939EF2B41AE405528130C3BBC
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import lodash from 'lodash';
 
 class ApqProcessingController extends AdvProductQualityController {
     constructor(apqProcessingService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, apqTypeDomain, advProductQualityService, notificationService) {
@@ -26,6 +27,7 @@ class ApqProcessingController extends AdvProductQualityController {
             this.apqRecord = {};
             this.apqTypeDomain = apqTypeDomain;
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -69,10 +71,21 @@ class ApqProcessingController extends AdvProductQualityController {
             this.saveData();
         });
 
+        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeApqProcessingFields();
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("APQProcessingParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "apqTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -863,6 +876,17 @@ class ApqProcessingController extends AdvProductQualityController {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.riskAssessmentView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.apqTypeDomain) {
+            [ ...this.standardView,
+                ...this.riskAssessmentView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "apqTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 

@@ -1,11 +1,13 @@
-// LINT_TAG 1F396481C01B886F7C96B558EAFBB67816CF97BA86F4B4F7998BFB891585F3B1
+// LINT_TAG E336E17F174233F78347A5D7252112F0A3F348A2CD822BF25A1BFB516F1FD731
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import TreeListController from '../../treeList/treeList.controller';
 import NodeViewController from '../../nodeView/nodeView.controller';
 import { treeListDoubleClick, initTreeStateStoring, getTreeToolBarConfig, getTreeListInstance } from '../../treeList/treeList.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import { setupConditionFormat, openConditionFormat, formatGridRows } from "../../common/conditionFormat/conditionFormat.controller";
 
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
@@ -29,6 +31,8 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.pageWidth = "hide";
         this.showChartView = "true";
         this.nodeMap = {};
+        this.conditionalFormatEmailTemplate = "";
+        this.getSnSetup();
 
         this.domain.allAttachmentBarSettings = [];
 
@@ -77,6 +81,49 @@ class TcManageIndentureController extends TraceableConfigurationController {
                 self.$state.go('app.shopfloorexecution.sfetraceableconfiguration.sfetclist');
             }
         });
+
+        $scope.$on('REQUEST_RELOAD_EVENT_HISTORY', (event, arg) => {
+            this.getIndenturedList();
+        });
+
+        $scope.$on('CONDITIONFORMAT_READY', (event, val) => {
+            setupConditionFormat(this, this.enums.CONDITIONAL_FORMAT_MODULE_NAMES.FLEET_MANAGEMENT).then(() => {
+                this.refreshGrid();
+            });
+        });
+    }
+
+    getIndenturedList () {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "ulsn":         this.traceableconfigurationdomain.tcSelectedRow.ulsn,
+        };
+        this.dataService.getTcManageIndentureList(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#warningMessageTcDetail').modal('show');
+            } else {
+                this.traceableconfigurationdomain.manageIndenturedList = data;
+                this.tcIndenturedGridList = this.traceableconfigurationdomain.manageIndenturedList.traceableIndenturedTreeView;
+                this.tcIndenturedNodeList = this.traceableconfigurationdomain.manageIndenturedList.traceableIndenturedChartView;
+                this.generateMap(this.tcIndenturedNodeList);
+                this.populateGridWithCustomDataSegments();
+            }
+        });
+    }
+
+    //get SnSetup Data
+    getSnSetup() {
+        return this.dataService.getSnSetup()
+            .then(data => {
+                $log.info('get snSetup: ', data.data);
+                if (data.data.message) {
+                    this.warningMessage = this.getVariMessage(data.data.message);
+                    angular.element("#warningMessageTcDetail").modal("show");
+                } else {
+                    this.snSetup = data.data.snSetup;
+                }
+            });
     }
 
     showEventIntervalSegmentsChanged () {
@@ -152,6 +199,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
     }
 
     getTreeListGridConfig() {
+        let self = this;
         let gridConfig = new TreeListController().getGridDefaultConfig();
         gridConfig['columns'] = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], this.traceableconfigurationdomain.showEventIntervalSegments);
         gridConfig['height'] = 550;
@@ -204,17 +252,61 @@ class TcManageIndentureController extends TraceableConfigurationController {
                         e.rowElement.css('background', '#ff3333');
                         e.rowElement.removeClass("dx-row-alt");
                     }
+                } else if (e.data.ulsn || e.data.llsn || e.data.segmentName) {
+                    self.formatRows(e);
                 }
             }
         };
         gridConfig.stateStoring = initTreeStateStoring( this, this.tcManageIndentureContainer, this.tcManageIndentureGenericName );
-        gridConfig.onToolbarPreparing = (e) => getTreeToolBarConfig(e,
-            this,
-            this.tcManageIndentureContainer,
-            this.tcManageIndentureGenericName,
-            this.gridConfigList,
-            this.vari[0]);
+        gridConfig.onToolbarPreparing = (e) => {
+            getTreeToolBarConfig(e,
+                this,
+                this.tcManageIndentureContainer,
+                this.tcManageIndentureGenericName,
+                this.gridConfigList,
+                this.vari[0]);
+            if (this.userData.licenseInfo.fleetManagement) {
+                let settings = {
+                    "location": "after",
+                    "widget":   "dxButton",
+                    "options":  {
+                        "hint":     this.vari[0].CONDITIONAL_FORMATTING,
+                        "disabled": false,
+                        "icon":     "fa fa-dashboard",
+                        "onClick":  function() {
+                            openConditionFormat();
+                        },
+                        "onInitialized": function(e) {
+                        }
+                    }
+                };
+                e.toolbarOptions.items.unshift(settings);
+            }
+        };
         return gridConfig;
+    }
+
+    formatRows(e) {
+        let conditionalFormatMap = this.enums.CONDITIONAL_FORMAT.FLEET_MANAGEMENT;
+        let getterMap = {};
+
+        getterMap[conditionalFormatMap.segmentName.columnValue] = (data) => data.segmentName;
+        getterMap[conditionalFormatMap.segmentType.columnValue] = (data) => data.segmentType;
+        getterMap[conditionalFormatMap.intervalHours.columnValue] = (data) => data.hoursInterval;
+        getterMap[conditionalFormatMap.intervalHoursWarn.columnValue] = (data) => data.hoursWarnAt;
+        getterMap[conditionalFormatMap.intervalHoursLifeLimit.columnValue] = (data) => data.hoursLifeLimit;
+        getterMap[conditionalFormatMap.intervalHoursLifeLimitWarn.columnValue] = (data) => data.hourslifeLimitWarnAt;
+        getterMap[conditionalFormatMap.intervalUse.columnValue] = (data) => data.useInterval;
+        getterMap[conditionalFormatMap.intervalUseWarn.columnValue] = (data) => data.useWarnAt;
+        getterMap[conditionalFormatMap.intervalUseLifeLimit.columnValue] = (data) => data.useLifeLimit;
+        getterMap[conditionalFormatMap.intervalUseLifeLimitWarn.columnValue] = (data) => data.uselifeLimitWarnAt;
+
+        formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap);
+    }
+
+    refreshGrid () {
+        let treeList = getTreeListInstance(this.tcManageIndentureContainer);
+        treeList.refresh();
     }
 
     traceableIndenturedListsData(data) {
@@ -324,7 +416,8 @@ class TcManageIndentureController extends TraceableConfigurationController {
         let newRow = {
             "keyId":       `customDataSegment:${customDataSegment.snCustomDataPk}`,
             "parentId":    row.keyId,
-            "segmentName": gUiElement.label
+            "segmentName": gUiElement.label,
+            "segmentType": gUiElement.elementType
         };
         if (gUiElement.elementType == 'number') {
             if (relSegment.segmentStyleHours == true || relSegment.segmentStyleHours == 'T') {
@@ -433,6 +526,20 @@ class TcManageIndentureController extends TraceableConfigurationController {
         return field;
     }
 
+    getMemoTextByMtsn( mtsn ) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'SN',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return this.dataService.getMemoText(params).then(data => {
+            if (data.data) {
+                return data.data;
+            }
+        });
+    }
+
     //toggle widths
     toggleCharts() {
         if (this.pageWidth == "hide") {
@@ -451,7 +558,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
     }
 
     printTraceableConfigReport(optionSelected) {
-        if (!optionSelected) {
+        if (!optionSelected && this.doesUserHaveSfeLicense()) {
             angular.element('#travelerReportOptionModal').modal('show');
             return;
         }
@@ -472,7 +579,8 @@ class TcManageIndentureController extends TraceableConfigurationController {
             "includeInstructions":         this.includeInstructions,
             "includeTimeCharges":          this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false,
             "lowerLevelCustomElementIds":  this.domain.lowerLevelCustomElementIds,
-            "upperLevelCustomElementIds":  this.domain.upperLevelCustomElementIds
+            "upperLevelCustomElementIds":  this.domain.upperLevelCustomElementIds,
+            "includeWoTravelerReport":     this.doesUserHaveSfeLicense()
         };
         downloadFileFromServer('PUT', 'tc/traceableConfigurationPrintFunction', params, null, true);
     }
@@ -669,6 +777,10 @@ class TcManageIndentureController extends TraceableConfigurationController {
         if (traceableItemsOnlyFilter) {
             treeList.filter(traceableItemsOnlyFilter);
         }
+    }
+
+    doesUserHaveSfeLicense() {
+        return lodash.get(this, "userData.licenseInfo.sfe", false);
     }
 }
 

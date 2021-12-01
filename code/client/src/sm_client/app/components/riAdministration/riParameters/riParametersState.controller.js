@@ -1,7 +1,8 @@
-// LINT_TAG E815652469937045AC4329CD5937D6979F0FD7685597823DD1371322544CFF24
+// LINT_TAG D3CDE3AF9CB33E6790B3959EB39DCE521A2C6D0A49443701E267F5DF18A12EB0
 'use strict';
 import RiParametersController from './riParameters.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import LocalizationService from "../../../common/localizationService/localizationService";
 
 class RiParametersStateController extends RiParametersController {
     constructor(dataService, riParametersDomain, riParametersService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -14,6 +15,10 @@ class RiParametersStateController extends RiParametersController {
     }
 
     activate() {
+        if (!this.$state || !this.$state.current.name.includes('app.riparameters.uiconfiguration')) {
+            this.domain.localizationService = this.createLocalizationService(this.dataService, this.timeout);
+            this.domain.localizationService.initialize(true);
+        }
         super.activate();
     }
 
@@ -73,42 +78,53 @@ class RiParametersStateController extends RiParametersController {
     }
 
     allowFirst() {
-        return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
+        return !this.domain.recordIsEdited && !this.isLanguageEdited() && this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
     }
 
     allowPrev() {
-        return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
+        return !this.domain.recordIsEdited && !this.isLanguageEdited() && this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
     }
 
     allowNext() {
-        return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length - 1 && this.domain.currentRevisionHistoryGridResults.length;
+        return !this.domain.recordIsEdited && !this.isLanguageEdited() && this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length - 1 && this.domain.currentRevisionHistoryGridResults.length;
     }
 
     allowLast() {
-        return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length - 1 && this.domain.currentRevisionHistoryGridResults.length;
+        return !this.domain.recordIsEdited && !this.isLanguageEdited() && this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length - 1 && this.domain.currentRevisionHistoryGridResults.length;
     }
 
     canCreate() {
-        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited;
+        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited && !this.isLanguageEdited();
     }
 
     canSave() {
-        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
+        return !this.domain.isScreenReadOnly && (this.domain.recordIsEdited || this.isLanguageEdited());
     }
 
     canCancel() {
-        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
+        return !this.domain.isScreenReadOnly && (this.domain.recordIsEdited || this.isLanguageEdited());
     }
 
     cancelChanges() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.cancelChanges();
+            this.domain.localizationService.cancelChanges();
             this.domain.revisionHistoryData.splice(0, 1);
             this.domain.currentRevisionHistoryIndex = 0;
             this.domain.currentSelectedRevision = angular.copy(this.domain.riSetup);
             this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
             this.segmentScope.$broadcast('CANCEL_RI_PARAMETERS_CHANGES');
         });
+    }
+
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(this.domain.recordIsEdited);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (this.domain.recordIsEdited) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveChanges());
+        }
     }
 
     saveChanges(suppressEvent = false) {
@@ -150,6 +166,32 @@ class RiParametersStateController extends RiParametersController {
                 }
             });
         });
+    }
+
+    createLocalizationService(dataService, timeout) {
+        this.domain.localizationService = new LocalizationService(dataService, timeout, {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
+            }
+        });
+        return this.domain.localizationService;
+    }
+
+    isSelectingNewLanguageAllowed() {
+        if (this.domain.recordIsEdited || this.isLanguageEdited()) {
+            this.showWarningMessage("SAVE_DATA_WARNING");
+            return false;
+        }
+        return true;
+    }
+
+    isUiLabelEditEnabled() {
+        return this.userData.isWebAdmin;
     }
 
     warningClickOk() {

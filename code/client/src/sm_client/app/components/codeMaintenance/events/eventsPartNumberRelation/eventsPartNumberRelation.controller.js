@@ -1,4 +1,4 @@
-// LINT_TAG 484A417CD9BCC8F99A99D51D3141D0C8C8F432F0202997DFAC3B939DC7C0F8E2
+// LINT_TAG A7BF450EDD487B8972A2B907F27A1E818B4959F88B91F2E55F7230D832681F70
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -105,6 +105,7 @@ class EventsPartNumbers extends EventsController {
         this.findFormLoaded.partNumber = true;
         this.timeout(() => {
             let params = {
+                "forceTraceBySerialNumber":    'T',
                 "forceIntervalControlledItem": 'T'
             };
             openPartNumberFindForm(this, false, params);
@@ -281,28 +282,22 @@ class EventsPartNumbers extends EventsController {
                 "caption": lang.CONTROL_TYPE_HOURS
             },
             {
-                "alignment":    'center',
-                "dataField":    'lifeLimitUse',
-                "dataType":     'number',
-                "caption":      lang.LIFE_LIMIT_USE,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeLimitUse}`);
-                }
+                "alignment":          'center',
+                "dataField":          'lifeLimitUse',
+                "caption":            lang.LIFE_LIMIT_USE,
+                "dataType":           'boolean',
+                "calculateCellValue": (data) => {
+                    return (data.controlTypeUse == 'T' || data.controlTypeUse == true) && (data.lifeLimitUse == 'T' || data.lifeLimitUse == true) ? true : false;
+                },
             },
             {
-                "alignment":    'center',
-                "dataField":    'lifeLimitHours',
-                "dataType":     'number',
-                "caption":      lang.LIFE_LIMIT_HOURS,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeLimitHours}`);
-                }
+                "alignment":          'center',
+                "dataField":          'lifeLimitHours',
+                "caption":            lang.LIFE_LIMIT_HOURS,
+                "dataType":           'boolean',
+                "calculateCellValue": (data) => {
+                    return (data.controlTypeHours == 'T' || data.controlTypeHours == true) && (data.lifeLimitHours == 'T' || data.lifeLimitHours == true) ? true : false;
+                },
             },
             {
                 "alignment": 'center',
@@ -345,6 +340,7 @@ class EventsPartNumbers extends EventsController {
     saveEventPartNumberRel () {
         this.saveData(this.domain.currentSelectedRecord).then(success => {
             if (success) {
+                this.eventRecord = this.domain.currentSelectedRecord;
                 let params = {
                     "eventType":              this.eventRecord.eventType,
                     "businessUnit":           this.eventRecord.businessUnit,

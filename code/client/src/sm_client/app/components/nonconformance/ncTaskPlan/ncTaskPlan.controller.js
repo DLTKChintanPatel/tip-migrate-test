@@ -1,4 +1,4 @@
-// LINT_TAG 67845D2385B1765CCF91A716524B282A6508200EEE8553B98124D75BF25E0E70
+// LINT_TAG E3AF90292EFAB02EA03D5D76F4CE028D59E6665BC856240FD4F22632A5850543
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -127,6 +127,26 @@ class NcTaskPlanController extends NonconformanceController {
         //         super.lockNc(this.ncRecord.ncsn);
         //     }
         // }
+        if (this.ncRecord && this.ncRecord.ncsn > 0) {
+            //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+            this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
+                if (!this.objectIsEmpty(data)) {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMessNcTask').modal('show');
+                    } else if ( data.isLocked && this.domain.lockedByOther) {
+                        if (data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessNcTask').modal('show');
+                        }
+                    } else {
+                        if (this.notificationService) {
+                            this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        }
+                    }
+                }
+            });
+        }
     }
 
     initAttachmentBars () {
@@ -186,8 +206,8 @@ class NcTaskPlanController extends NonconformanceController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns( this.vari[0], self);
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": self.gridCanEdit,
+            "mode": 'cell',
+            // "allowUpdating": self.gridCanEdit,
         };
         gridConfig.selection = {
             "mode": "multiple"
@@ -195,9 +215,9 @@ class NcTaskPlanController extends NonconformanceController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {
-            "dataSource":          'vm.results',
-            //'editing.allowUpdating': 'vm.gridCanEdit',
-            'editing.allowAdding': false,
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',
+            'editing.allowAdding':   false,
         };
         // if(this.caPwadmin.allowTaskPlanSequence === "T"){
         //     gridConfig.bindingOptions['editing.allowDeleting'] = 'vm.gridcanedit';
@@ -247,7 +267,7 @@ class NcTaskPlanController extends NonconformanceController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.isEditable == true && self.ncPwadmin.allowEditAssignedTo == "T") {
+                        if (options.data.isEditable == true && self.ncPwadmin.allowEditAssignedTo == "T" && this.gridCanEdit) {
                             container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" style="padding-top: 8px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self1.ncscope));
                         }
                         if (options.data.assignTo) {
@@ -691,6 +711,19 @@ class NcTaskPlanController extends NonconformanceController {
         cancelAttachmentBars(this.taskPlanAttachmentBarSettings).then(() => {
             angular.element( '#warningMessNcTask' ).modal( 'hide' );
             this.$state.go( this.fromState );
+        });
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly(canEditThisStatus) {
+        setTimeout(() => {
+            this.recordIsViewOnly = true;
+            this.addDeleteDisable = true; 
+            this.gridCanEdit = false;
+            this.instructionReadOnly = true;
+            this.resultReadOnly = true;
+            this.dispoTaskInsAttachSettings.isViewOnly = true;
+            this.resultsAttachSettings.isViewOnly = true;
         });
     }
 

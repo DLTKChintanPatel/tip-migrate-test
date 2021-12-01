@@ -1,4 +1,4 @@
-// LINT_TAG A8E6310101638C3E8F8515ACCE1657D992214A1204659784E5A4342FE902B6B5
+// LINT_TAG 7F1225E183985D7F4C1F534AE5ABA6848D3CD509D53FBEC8DB1A8A1BDBABE372
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -441,18 +441,18 @@ class ItemMasterRelatedSegments extends ItemMasterController {
                     container.append(`${options.data.lifeUseWarn}`);
                 }
             },
-            {
-                "alignment":    'center',
-                "dataField":    'lifeUse',
-                "dataType":     'number',
-                "caption":      lang.LIFE_USE,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeUse}`);
-                }
-            },
+            // {
+            //     "alignment":    'center',
+            //     "dataField":    'lifeUse',
+            //     "dataType":     'number',
+            //     "caption":      lang.LIFE_USE,
+            //     "cellTemplate": (container, options) => {
+            //         if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
+            //             container.addClass('readonly');
+            //         }
+            //         container.append(`${options.data.lifeUse}`);
+            //     }
+            // },
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
@@ -490,7 +490,7 @@ class ItemMasterRelatedSegments extends ItemMasterController {
 
     manageScreenAccess () {
         this.isScreenReadOnly = false;
-        this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
+        this.itemmasterdomain.saveDataDisable = !this.isDataModified && this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
         if ( this.itemmasterdomain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
             this.itemmasterdomain.deleteDisable = true;

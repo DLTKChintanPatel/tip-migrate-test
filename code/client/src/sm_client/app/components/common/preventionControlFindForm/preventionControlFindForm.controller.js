@@ -1,4 +1,4 @@
-// LINT_TAG 57BE96DEB4F1B7D202A0D9D38BA6B27BFDE04CFE3D20A91906F09A3AA82535FA
+// LINT_TAG 6C08B6CA768DA2E87A59D66AAD176A98618B6E1644A0B75E20749F64A1383895
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -61,6 +61,9 @@ class PreventionControlFindFormController {
 
     findPreventionControls () {
         this.preventionControlListGridData = [];
+        if ( this.findForm.preventionControl ) {
+            this.dataService.addMRUEntry( "preventionControlMRU", this.findForm.preventionControl );
+        }
         let params = {
             "preventionControl": this.findForm.preventionControl,
             "rStatus":           'A',

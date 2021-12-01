@@ -11,7 +11,8 @@
                     </div>
                     <div class="row" ng-if="vm.domain.currentSelectedRecord && vm.domain.currentSelectedRecord.partDesc">
                         <div class="col-md-12 col-sm-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.domain.currentSelectedRecord.partDesc}}">{{vm.domain.currentSelectedRecord.partDesc}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.partDesc" readonly name="none">
                         </div>
                     </div>
                     <div class="row">
@@ -75,7 +76,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <div class="pull-right">
-                        <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.allowAddLogEvent()" ng-click="vm.addLogEvent()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.allowAddLogEvent()" ng-click="vm.addLogEvent()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                         <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                         <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                         <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>

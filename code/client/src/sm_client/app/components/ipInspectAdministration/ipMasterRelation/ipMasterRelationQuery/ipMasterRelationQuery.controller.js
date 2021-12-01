@@ -1,4 +1,4 @@
-// LINT_TAG 145BD08C047A9011C63306DFBA6DB5DBF13FD2BFDA0721F0E8644E391FE435FE
+// LINT_TAG 4CA0FD5B959E7535EE945D44AD7E41DF79CFA00F9429C5EE1589C1AA67A825D5
 'use strict';
 import $log from 'hlog';
 import IpMasterRelationController from '../ipMasterRelation.controller';
@@ -74,6 +74,9 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
     }
 
     performQuery() {
+        if (this.domain.queryObject.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+        }
         let params = {
             "businessUnit":         this.userData.businessUnit,
             "partNumber":           this.domain.queryObject.partNumber,

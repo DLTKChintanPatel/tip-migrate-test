@@ -1,4 +1,4 @@
-// LINT_TAG 1E7C5D8BF352A824FB3F908F9DF1CA0483F4960F34C038757F79C47842F9CD76
+// LINT_TAG EFF2A02A0223F1509CF453C5A3E2875882608EEEFDA713940CBC8CD7CA3A5123
 'use strict';
 import {
     cloneDeep,
@@ -99,6 +99,11 @@ class NotificationTemplateFindFormController {
         });
     }
 
+    getBUUnspecificBusinessUnit() {
+        // hard coded bu of "???" as conditional-format notification template is not bu specific
+        return currentScope.moduleType == this.enums.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE ? "???" : this.userData.businessUnit;
+    }
+
     createNewTemplate() {
         this.currentSelectedTemplate = {
             "description":  '',
@@ -106,7 +111,7 @@ class NotificationTemplateFindFormController {
             "subject":      '',
             "fromEmail":    '',
             "moduleType":   this.moduleType,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.getBUUnspecificBusinessUnit()
         };
         this.$timeout(() => {
             this.repaint();
@@ -296,7 +301,7 @@ class NotificationTemplateFindFormController {
     saveTemplateInDb(template) {
         let params = {
             "template":     cloneDeep(template),
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.getBUUnspecificBusinessUnit()
         };
         if (this.contentEdited) {
             params.contentEdited = true;
@@ -319,7 +324,7 @@ class NotificationTemplateFindFormController {
     getNotificationTemplates() {
         let params = {
             "moduleType":   this.moduleType,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.getBUUnspecificBusinessUnit()
         };
         return this.dataService.getNotificationTemplates(params)
             .then(result => result.data)
@@ -637,6 +642,57 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'RECORD_STATUS', 'displayValue': 'Record Status' },
                 { 'displayKey': 'ERROR_MSG', 'displayValue': 'Error Message' },
                 { 'displayKey': 'TRANS_TYPE', 'displayValue': 'Transaction Type' }
+            ];
+        }
+
+        if (moduleType == 'FM') {
+            return [
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'Serial Number', 'displayValue': 'Serial Number' },
+                { 'displayKey': 'Interval Hours Warn', 'displayValue': 'Interval Hours Warn' },
+                { 'displayKey': 'Interval Current Hours', 'displayValue': 'Interval Current Hours' },
+                { 'displayKey': 'Life Limit Hours Warn', 'displayValue': 'Life Limit Hours Warn' },
+                { 'displayKey': 'Life Limit Hours', 'displayValue': 'Life Limit Hours' },
+                { 'displayKey': 'Total Hours', 'displayValue': 'Total Hours' },
+                { 'displayKey': 'Interval Use Warn', 'displayValue': 'Interval Use Warn' },
+                { 'displayKey': 'Interval Current Use', 'displayValue': 'Interval Current Use' },
+                { 'displayKey': 'Life Limit Use Warn', 'displayValue': 'Life Limit Use Warn' },
+                { 'displayKey': 'Life Limit Use', 'displayValue': 'Life Limit Use' },
+                { 'displayKey': 'Total Use', 'displayValue': 'Total Use' },
+                { 'displayKey': 'Segment Name', 'displayValue': 'Segment Name' },
+                { 'displayKey': 'Segment Type', 'displayValue': 'Segment Type' },
+                { 'displayKey': 'Segment Style', 'displayValue': 'Segment Style' },
+                { 'displayKey': 'Segment Interval Hours Warn', 'displayValue': 'Segment Interval Hours Warn' },
+                { 'displayKey': 'Segment Interval Current Hours', 'displayValue': 'Segment Interval Current Hours' },
+                { 'displayKey': 'Segment Life Limit Hours Warn', 'displayValue': 'Segment Life Limit Hours Warn' },
+                { 'displayKey': 'Segment Life Limit Hours', 'displayValue': 'Segment Life Limit Hours' },
+                { 'displayKey': 'Segment Total Hours', 'displayValue': 'Segment Total Hours' },
+                { 'displayKey': 'Segment Interval Use Warn', 'displayValue': 'Segment Interval Use Warn' },
+                { 'displayKey': 'Segment Interval Current Use', 'displayValue': 'Segment Interval Current Use' },
+                { 'displayKey': 'Segment Life Limit Use Warn', 'displayValue': 'Segment Life Limit Use Warn' },
+                { 'displayKey': 'Segment Life Limit Use', 'displayValue': 'Segment Life Limit Use' },
+                { 'displayKey': 'Segment Total Use', 'displayValue': 'Segment Total Use' },
+                { 'displayKey': 'Sysdate', 'displayValue': 'Sysdate' },
+                { 'displayKey': 'Current User', 'displayValue': 'Current User' }
+            ];
+        }
+
+        if (moduleType == this.enums.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE) {
+            return [
+                { 'displayKey': 'Cooler Expiration Date', 'displayValue': 'Cooler Expiration Date' },
+                { 'displayKey': 'Inventory Item Number', 'displayValue': 'Inventory Item Number' },
+                { 'displayKey': 'Operation Code', 'displayValue': 'Operation Code' },
+                { 'displayKey': 'Operation Status', 'displayValue': 'Operation Status' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'Remaining Cooler Minutes', 'displayValue': 'Remaining Cooler Minutes' },
+                { 'displayKey': 'Room Temperature Expiration Date', 'displayValue': 'Room Temperature Expiration Date' },
+                { 'displayKey': 'Shelf Life Expiration Date', 'displayValue': 'Shelf Life Expiration Date' },
+                { 'displayKey': 'Step Order', 'displayValue': 'Step Order' },
+                { 'displayKey': 'Sub Step Order', 'displayValue': 'Sub Step Order' },
+                { 'displayKey': 'Time Lapse Expiration Date', 'displayValue': 'Time Lapse Expiration Date' },
+                { 'displayKey': 'Time Lapse Warning', 'displayValue': 'Time Lapse Warning' },
+                { 'displayKey': 'Work Center', 'displayValue': 'Work Center' },
+                { 'displayKey': 'Work Order', 'displayValue': 'Work Order' }
             ];
         }
 

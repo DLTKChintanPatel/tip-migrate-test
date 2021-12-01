@@ -1,4 +1,4 @@
-// LINT_TAG 4A5AA036C3F1501B95F29D753E70FC8EFFCA79CBE2AF80C0C8E5D36FC05D37A6
+// LINT_TAG 4F42F11E3D1C60DD138A3BBDD0424D7D7A070CF9A0952038780D915884B1376B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -947,11 +947,13 @@ class IpInspectResultController extends IpInspectController {
             this.getAvailableNcCriteria();
             if (this.failedCriteria.length > 0) {
                 this.messageDialogBoxService.show(this.getVariMessage("A_LINKED_NC_IS_REQUIRED_FOR_THIS_INSPECTION_AS_ONE_OR_MORE_CRITERIA_HAVE_A_FAIL_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.resetToOrig();
                 return;
             }
         }
         if (this.quantities.openQuantity < 1) {
             if (!this.performMilStd1916Validation()) {
+                this.resetToOrig();
                 return;
             }
             if (ignoreRequiredToolValidation || this.domain.ipSetup.toolNumbersEntered === 'N'
@@ -962,16 +964,19 @@ class IpInspectResultController extends IpInspectController {
                             //check Open nc's then save
                             this.checkOpenNc();
                         } else {
+                            this.resetToOrig();
                             angular.element('#ipWarningMessageResult').modal('show');
                         }
                     }, reason => {
                         if (reason) {
+                            this.resetToOrig();
                             this.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     }));
                 }
             }
         } else {
+            this.resetToOrig();
             this.warningMessage = this.vari[0].INSPECTION_OPEN_QTY_GREATER_THEN_ZERO;
             angular.element( '#ipWarningMessageResult' ).modal( 'show' );
         }
@@ -995,6 +1000,8 @@ class IpInspectResultController extends IpInspectController {
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.completionsClick(true, true);
+                        } else {
+                            this.resetToOrig();
                         }
                     });
             }
@@ -3151,7 +3158,7 @@ class IpInspectResultController extends IpInspectController {
             params.partRevision = this.BOMPartRevRowSelectedData.ulPartRev;
             this.bomPartRevExits = false;
         } else {
-            params.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
+            params.partRevision = this.configurationPartRev ? this.configurationPartRev : (this.snSetup ? this.snSetup.substPartRev : 'N/A');
         }
         params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
         params.skipBomUpperLevelValidation = this.skipBomUpperLevelValidation ? this.skipBomUpperLevelValidation : false;

@@ -1,4 +1,4 @@
-// LINT_TAG CA92CE97ED1C9FEF1024DB838DADBD3978C1226923D120D267F345E977F15E11
+// LINT_TAG 73D51D0659E2B62B70A78BF33E9E9E99D4BEC882B6BB3ECB927AA33F37349374
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -59,6 +59,13 @@ class CaTypeController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
+        this.setScreenStatus();
+        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+        this.Scope.$broadcast('CA_TYPE_RECORD_CHANGED');
+        this.Scope.$broadcast('CA_TYPE_RECORD_CHANGED_CHILD');
+    }
+
+    setScreenStatus() {
         if (this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             if (!this.domain.showHistory) {
                 this.domain.isScreenReadOnly = false;
@@ -70,9 +77,6 @@ class CaTypeController extends ComponentController {
             this.domain.isScreenReadOnly = true;
             this.domain.savedIsScreenReadOnly = true;
         }
-        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-        this.Scope.$broadcast('CA_TYPE_RECORD_CHANGED');
-        this.Scope.$broadcast('CA_TYPE_RECORD_CHANGED_CHILD');
     }
 
     dataModified() {
@@ -177,6 +181,16 @@ class CaTypeController extends ComponentController {
         }
     }
 
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveChanges());
+        }
+    }
+
     saveChanges() {
         this.domain.convertDataForServer(this.domain.currentSelectedRecord);
         let params = {
@@ -223,6 +237,7 @@ class CaTypeController extends ComponentController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.currentSelectedRecord = angular.merge(this.domain.currentSelectedRecord, this.domain.currentSelectedRecordOriginalData);
             this.domain.clearFlags();
+            this.domain.localizationService.cancelChanges();
             this.Scope.$broadcast('CANCEL_CA_TYPE_CHANGES');
         });
     }
@@ -548,11 +563,13 @@ class CaTypeController extends ComponentController {
         let goingToState = super.getGoingToState();
         let relationTabList = [ 'caTypeRelApprovalGroup', 'caTypeRelCategoryCode', 'caTypeRelCauseCode', 'caTypeRelCorrectiveAction', 'caTypeRelDefectLocation', 'caTypeRelFactoryCode', 'caTypeRelProcessCode', 'caTypeRelTaskPlanTemplate', 'caTypeRelStandardText' ];
         let caTypeTabListWithoutListAndUiConfigTab = [ 'activation', 'caTypeComments', 'codeUsage', 'caPopup', 'escalation', 'integration', 'validation', 'voidRevisionReassignment' ];
+        let allowedState = [ 'app.catype.activation', 'app.catype.integration', 'app.catype.codeusage', 'app.catype.capopup', 'app.catype.escalation', 'app.catype.validation', 'app.catype.voidrevisionreassignment', 'app.catype.catypecomments' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (caTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.catype.activation', 'app.catype.integration', 'app.catype.codeusage', 'app.catype.capopup', 'app.catype.escalation', 'app.catype.validation', 'app.catype.voidrevisionreassignment', 'app.catype.catypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.catype.catypeuiconfig') && !allowedState.includes(goingToState))) {
+            shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
     }
@@ -567,8 +584,11 @@ class CaTypeController extends ComponentController {
                 let shouldPreventStateChange = this.checkShouldPreventStateChange();
                 if (shouldPreventStateChange) {
                     event.preventDefault();
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (!this.domain.saveDataWarningModalActive) {
+                        this.domain.saveDataWarningModalActive = true;
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => this.domain.saveDataWarningModalActive = false);
+                }
                 }
                 doLogout = false; }
                 break;
@@ -613,6 +633,14 @@ class CaTypeController extends ComponentController {
                     $(`#${field}`).focus();
                 }, 0);
             });
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+}
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 94F004C99A64A7C1CC68177115E37B4CAE73D265B57790EDDC9D6F29C68AB948
+// LINT_TAG DFC926C3423A7C1808BCCFEA897694A5622FAFE246917903A2F28DF7D1CC2EBA
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -155,6 +155,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.isFromUIConfig = true;
             this.snParamsDomain = snparamsdomain;
             this.domain.clear();
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -178,6 +179,10 @@ class TcDetailController extends TraceableConfigurationController {
                 let warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
+        });
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
         });
 
         if ( this.domain.isShopFloorTc ) {
@@ -296,6 +301,13 @@ class TcDetailController extends TraceableConfigurationController {
                 self.initializeUILayout();
             }
         });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "snParamsDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     allowComplete () {
@@ -3498,6 +3510,12 @@ class TcDetailController extends TraceableConfigurationController {
                 this.domain.listRefreshForDetail = true;
             }
             let updateOperation = this.modifyTcRecord.ulOperation != this.snUpperLevel.ulOperation;
+            if (this.modifyTcRecord.workOrder) {
+                this.dataService.addMRUEntry('workOrderMRU', this.modifyTcRecord.workOrder);
+            }
+            if (this.modifyTcRecord.ulPartNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.modifyTcRecord.ulPartNumber);
+            }
             this.clickSave(this.modifyTcRecord).then(() => {
                 if (updateOperation) {
                     let params = {
@@ -4003,6 +4021,12 @@ class TcDetailController extends TraceableConfigurationController {
     createIndependentTc() {
         if (!this.validateCreateTcData()) {
             return;
+        }
+        if (this.newTcRecord.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.newTcRecord.workOrder);
+        }
+        if (this.newTcRecord.ulPartNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.newTcRecord.ulPartNumber);
         }
         let params = this.newTcRecord;
         params.configEffDate = params.configEffDate ? this.dateToFrmtDate(params.configEffDate) : null,
@@ -5211,7 +5235,7 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             }
         }
-        if (this.snUpperLevel) {
+        if (this.snUpperLevel && this.snUpperLevel.ulsn) {
             let params = {
                 "upperLevelElementIdList": upperLevelElementIdList,
                 "lowerLevelElementIdList": lowerLevelElementIdList,
@@ -5420,6 +5444,16 @@ class TcDetailController extends TraceableConfigurationController {
             "zoomMemoEventName":       "openZoomMemoForm",
             "helpdoc_key":             "COMMENTS_GLOBAL"
         });
+
+        if (this.isFromUIConfig && this.snParamsDomain) {
+            [ ...this.upperLevelView, ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "snParamsDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     getUpperLevelFieldMap() {
@@ -5599,7 +5633,7 @@ class TcDetailController extends TraceableConfigurationController {
     /** Save custom element data in DB **/
     saveCustomElementsData() {
         let dataToSave = this.createCustomElementDataDtoForUpperLevel();
-        if (this.snUpperLevel) {
+        if (this.snUpperLevel && this.snUpperLevel.ulsn) {
             let params = {
                 "customElementsData": dataToSave,
                 "loginId":            this.userData.loginId,

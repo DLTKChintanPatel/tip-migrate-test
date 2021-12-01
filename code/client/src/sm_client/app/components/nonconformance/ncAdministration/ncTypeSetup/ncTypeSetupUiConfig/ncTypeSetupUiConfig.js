@@ -1,4 +1,4 @@
-// LINT_TAG E9D9F0E4140BF3F0C8292965143560000080CCE3B27BA82B475D343246E3E6FB
+// LINT_TAG F5BAEBECED2B1CDD3F7ADD9FF4252B517DA141AEB968AB63CDA29F6B8B75FEBB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,20 +9,21 @@ import ncTypeSetupUiConfigDiscrepancy from './ncTypeSetupUiConfigDiscrepancy/ncT
 import ncTypeSetupUiConfigCauseCorrectiveAction from './ncTypeSetupUiConfigCauseCorrectiveAction/ncTypeSetupUiConfigCauseCorrectiveAction';
 import ncTypeSetupUiConfigDisposition from './ncTypeSetupUiConfigDisposition/ncTypeSetupUiConfigDisposition';
 import ncTypeSetupUiConfigClosure from './ncTypeSetupUiConfigClosure/ncTypeSetupUiConfigClosure';
+import languageOptions from "../../../../common/languageOptions/languageOptions";
 
 import template from './ncTypeSetupUiConfig.html!text';
 import controller from '../ncTypeSetupState.controller';
 
-let ncTypeSetupUiConfigComponent = function(){
+let ncTypeSetupUiConfigComponent = function() {
     return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-        scope: {},
-        bindToController: true
-	};
-}
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
+};
 
 let nctypesetupuiconfig = angular.module( 'nctypesetupuiconfig', [
     'ui.router',
@@ -31,7 +32,8 @@ let nctypesetupuiconfig = angular.module( 'nctypesetupuiconfig', [
     ncTypeSetupUiConfigDiscrepancy.name,
     ncTypeSetupUiConfigCauseCorrectiveAction.name,
     ncTypeSetupUiConfigDisposition.name,
-    ncTypeSetupUiConfigClosure.name
+    ncTypeSetupUiConfigClosure.name,
+    languageOptions.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
@@ -43,5 +45,5 @@ let nctypesetupuiconfig = angular.module( 'nctypesetupuiconfig', [
                 "template": '<nctypesetupuiconfig></nctypesetupuiconfig>'
             } );
     } )
-    .directive( 'nctypesetupuiconfig', ncTypeSetupUiConfigComponent )
+    .directive( 'nctypesetupuiconfig', ncTypeSetupUiConfigComponent );
 export default nctypesetupuiconfig;

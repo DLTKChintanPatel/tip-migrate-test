@@ -1,4 +1,4 @@
-// LINT_TAG F6F3091B90F29E4AEB02B308E26F8CB5C46A785764418CD57931260E87750239
+// LINT_TAG FF30A702203A008AC9DEBF7D6065F75777BA80AB99E312C6DFB841A5722691C9
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -495,6 +495,7 @@ class SmListController extends SupplierMasterController {
         if (row) {
             this.updateMemoText(row);
             this.commentAttachSettings.attachmentGrp =   row.pnCertAttachmentGrp;
+            this.commentAttachSettings.businessUnit = row.businessUnit;
             // this.selectedRowIndex = gridGetRowIndexByKey(this.smProcessCapabilityGridContainer, row);
         }
     }
@@ -504,7 +505,7 @@ class SmListController extends SupplierMasterController {
             "moduleType":   "G",
             "rStatus":      "A",
             "mtsn":         rowData.pnCertMtsn,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": rowData.businessUnit
         };
         if (commentTextReqDto.mtsn != null && commentTextReqDto.mtsn != 0) {
             this.smPartCertificationService.getMemoText(commentTextReqDto)
@@ -743,6 +744,9 @@ class SmListController extends SupplierMasterController {
 
     findPartNumber () {
         angular.element('#fprtResult').trigger('click');
+        if (this.partNumberToFind) {
+            this.dataService.addMRUEntry('partNumberMRU', this.partNumberToFind);
+        }
         let request = {
             "partNumber":    this.partNumberToFind ? angular.uppercase(this.partNumberToFind) : null,
             "partGroup":     this.partGroupToFind ? angular.uppercase(this.partGroupToFind) : null,

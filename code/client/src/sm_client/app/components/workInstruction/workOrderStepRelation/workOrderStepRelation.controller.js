@@ -1,4 +1,4 @@
-// LINT_TAG 7538ADD3390188887DAE7D29F9FE98944C7D9A554333911B44E4A2B84A5BB956
+// LINT_TAG 813ED074364E4AA23F87F32C74C77BA964F64F063460C3FFBA3AB0D3B3901F24
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -609,6 +609,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 "initWoOperationStepsList": this.initOpStepListGridData,
                 //skip adding a template
                 "skipSpecificRouting":      true,
+                "cloneInstructions":        true
             };
             params.workOrderRecord.workOrderRevision = -1;
             this.dataService.saveOrUpdateWorkOrderData(params)
@@ -1414,7 +1415,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 this.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : null;
                 if (this.copyStepsOption === 'routing') {
                     angular.element("#routeCodeQuery").modal('show');
-                    openRouteCodeFindForm(this, false, false);
+                    openRouteCodeFindForm(this, false, true);
                 } else {
                     angular.element('#WorkOrderFind').modal('show');
                     openWorkOrderFindForm(this, null, null, null, null, null, null, 'WoCopySteps');
@@ -1506,9 +1507,12 @@ class WOOpStepRelController extends WorkInstructionController {
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superContentReady(e);
+            var keys = e.component.getSelectedRowKeys();
             if (this.defaultSelectAll) {
                 this.defaultSelectAll = false;
                 e.component.selectAll();
+            } else if (keys && keys.length > 0) {
+                e.component.selectRows(keys);
             } else if (this.currentSelectedIndex != null) {
                 e.component.selectRowsByIndexes(this.currentSelectedIndex, false);
             }

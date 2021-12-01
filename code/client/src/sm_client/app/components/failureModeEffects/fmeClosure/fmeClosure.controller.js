@@ -1,8 +1,9 @@
-// LINT_TAG 4226E37069D56F46BF7D6980CC8474B6928D060DFC6AED8F45CBF2573A5D33B6
+// LINT_TAG 267D72BCD4A480C15E9F7AADA9EBA4E21B799BC67F7C4666E3C6E765A44FC597
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import lodash from 'lodash';
 
 class FmeClosureController extends FailureModeEffectsController {
     constructor (fmeClosureService, dataService, $state, failureModeEffectsDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, fmeTypeDomain, failureModeEffectsService, notificationService) {
@@ -18,6 +19,7 @@ class FmeClosureController extends FailureModeEffectsController {
             this.fmeRecord = {};
             this.fmeTypeDomain = fmeTypeDomain;
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -61,10 +63,21 @@ class FmeClosureController extends FailureModeEffectsController {
             this.saveData();
         });
 
+        $scope.$on(this.BROADCAST_MESSAGES.VALIDATE_REQUIRED_CUSTOM_FIELDS, (event, args) => {
+            this.validateRequiredCustomFields(args.approvalOrLoginId);
+        });
+
         this.initializeFmeClosureFields();
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("FMEClosureParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "fmeTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -283,10 +296,6 @@ class FmeClosureController extends FailureModeEffectsController {
     }
 
     saveData(userAcceptedAllWarnings) {
-        if (!this.validateRequiredCustomFields()) {
-            return;
-        }
-
         let fmeRecordParams = {
             "fmeRecord":               this.getReadOnlyFmeRecordOnThisScreen(),
             "isCreating":              this.domain.isFmeCreating,
@@ -304,7 +313,7 @@ class FmeClosureController extends FailureModeEffectsController {
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
-                    this.handleValidationErrors(message);
+                    this.handleSaveValidationErrors(message);
                 } else {
                     this.showWarningMessage(message);
                 }
@@ -322,12 +331,16 @@ class FmeClosureController extends FailureModeEffectsController {
         return angular.copy(this.fmeRecord);
     }
 
-    validateRequiredCustomFields() {
+    validateRequiredCustomFields(approvalOrLoginId) {
         let viewList = [ 'generalView' ];
-        return super.validateRequiredCustomFields(viewList);
+        if (super.validateRequiredCustomFields(viewList)) {
+            this.scope.$emit(this.BROADCAST_MESSAGES.CUSTOM_FIELDS_VALIDATION_SUCCESS, {
+                "approvalOrLoginId": approvalOrLoginId
+            });
+        }
     }
 
-    handleValidationErrors(message) {
+    handleSaveValidationErrors(message) {
         let errorAndWarningMessageObj = super.handleValidationErrors(message);
         let errorMessage = errorAndWarningMessageObj['errorMessage'];
         let warningMessage = errorAndWarningMessageObj['warningMessage'];
@@ -440,6 +453,16 @@ class FmeClosureController extends FailureModeEffectsController {
         if (this.isViewOnlyUIConfig()) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.generalView);
+        }
+        if (this.isFromUIConfig && this.fmeTypeDomain) {
+            [ ...this.generalView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "fmeTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 }

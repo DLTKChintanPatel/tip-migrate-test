@@ -464,7 +464,7 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border">{{vm.vari[0].WORK_ORDER_RELATED}}</legend>
                     <div class="row margin-btn-rows">
-                        <div class="col-md-12">
+                        <div class="col-md-3">
                             <label
                                 ng-attr-title="{{vm.vari[0].ACTIVATE_WORK_ORDER_PICK_LIST}}">
                                 {{vm.vari[0].ACTIVATE_WORK_ORDER_PICK_LIST}}
@@ -477,6 +477,59 @@
                                 />
                             </label>
                         </div>
+                        <div class="col-md-3">
+                            <label
+                                ng-attr-title="{{vm.vari[0].WO_BOM}}">
+                                {{vm.vari[0].WO_BOM}}
+                                <input
+                                    type="checkbox"
+                                    ng-attr-title="{{vm.vari[0].WO_BOM}}"
+                                    ng-model="vm.interfaceAgentOptionsData.ActivateWOBOM"
+                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-change="vm.valueChanged()"
+                                />
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label
+                                ng-attr-title="{{vm.vari[0].WO_ROUTING}}">
+                                {{vm.vari[0].WO_ROUTING}}
+                                <input
+                                    type="checkbox"
+                                    ng-attr-title="{{vm.vari[0].WO_ROUTING}}"
+                                    ng-model="vm.interfaceAgentOptionsData.ActivateWORouting"
+                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-change="vm.valueChanged()"
+                                />
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label
+                                ng-attr-title="{{vm.vari[0].WO_CUSTOMER}}">
+                                {{vm.vari[0].WO_CUSTOMER}}
+                                <input
+                                    type="checkbox"
+                                    ng-attr-title="{{vm.vari[0].WO_CUSTOMER}}"
+                                    ng-model="vm.interfaceAgentOptionsData.ActivateWOCustomer"
+                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-change="vm.valueChanged()"
+                                />
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label
+                                ng-attr-title="{{vm.vari[0].WORK_ORDER_SN_ASSIGN}}">
+                                {{vm.vari[0].WORK_ORDER_SN_ASSIGN}}
+                                <input
+                                    type="checkbox"
+                                    ng-attr-title="{{vm.vari[0].WORK_ORDER_SN_ASSIGN}}"
+                                    ng-model="vm.interfaceAgentOptionsData.ActivateWorkOrderSNAssign"
+                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-change="vm.valueChanged()"
+                                />
+                            </label>
+                        </div>
+                    </fieldset>
                     </div>
                 </fieldset>
             </div>
@@ -891,6 +944,15 @@
                                 <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PURCHASE_TYPE}}">{{vm.vari[0].PURCHASE_TYPE}}</label>
                                     <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.purchaseType" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_COMPANY_CODES}}">{{vm.vari[0].SAP_ALLOWABLE_COMPANY_CODES}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.poLineAllowableCompanyCodes" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>

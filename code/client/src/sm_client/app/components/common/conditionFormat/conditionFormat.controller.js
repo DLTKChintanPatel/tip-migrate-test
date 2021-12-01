@@ -1,9 +1,10 @@
-// LINT_TAG 90D10ADAE2775E729BEB91FC1FFA67800C321A0637A2C8BEA91614A17C658796
+// LINT_TAG C03E0FDE758A70AD0C4F8F631883A44535BAE9E67FE440378619D46EFF013BF3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openNotificationTemplateFindForm } from '../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 import Enums from "../enums";
 import moment from 'moment';
 let enums = new Enums();
@@ -70,6 +71,23 @@ class ConditionFormatController extends ComponentController {
             });
             this.myScope.$emit("CONDITIONFORMAT_READY", "T");
             this.initialSetup = false;
+        }
+    }
+
+    getDefaultNotificationTemplate(moduleType) {
+        let enabledList = [ "SN", "TCM_INVENTORY_MASTER", "TCM_VIEW_TRANSACTION", "TCM_VIEW_ALLOCATION" ];
+        return enabledList.includes(moduleType) ? this.enums.CONDITIONAL_FORMAT_DEFAULT_EMAIL_TEMPLATE_DESC_SFE : "";
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.currCF.notifiTemplt = template.description;
+        }
+    }
+
+    openNotificationTemplateFindForm(moduleType) {
+        if (moduleType) {
+            openNotificationTemplateFindForm(this, this.enums.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE);
         }
     }
 
@@ -216,7 +234,7 @@ class ConditionFormatController extends ComponentController {
         let params = {
             "moduleType": this.moduleType
         };
-        self.dataService.getConditionalFormatSetup(params).then(data => {
+        return self.dataService.getConditionalFormatSetup(params).then(data => {
             $log.info("getSetup: ", data);
             if (data.data.message) {
                 self.warningMessage = self.getVariMessage(data.data.message);
@@ -295,7 +313,7 @@ class ConditionFormatController extends ComponentController {
                     self.opsrc[name] = val;
                 });
                 //
-                self.getSavedCF(self);
+                return self.getSavedCF(self);
             }
         });
     }
@@ -304,7 +322,7 @@ class ConditionFormatController extends ComponentController {
         let params = {
             "moduleType": self.moduleType
         };
-        self.dataService.getConditionalFormatList(params).then(data => {
+        return self.dataService.getConditionalFormatList(params).then(data => {
             $log.info("getConditionalFormatList: ", data);
             if (data.data.message) {
                 self.warningMessage = self.getVariMessage(data.data.message);
@@ -346,7 +364,8 @@ class ConditionFormatController extends ComponentController {
                     "recipients":          item.recipients,
                     "details":             condDetails,
                     "conditionValue":      conditionValue,
-                    "conditionalFormatId": item.conditionalFormatId
+                    "conditionalFormatId": item.conditionalFormatId,
+                    "notifiTemplt":        item.notifiTemplt
                 };
 
                 newq.recipientList = rlist && rlist[key] ? rlist[key] : [];
@@ -577,14 +596,15 @@ class ConditionFormatController extends ComponentController {
     newCF() {
         $log.info("addCondition");
         this.currCF = {
-            "formatName": "",
-            "enabled":    'F',
-            "fillColor":  "",
-            "textColor":  "",
-            "sendEmail":  "F",
-            "sendSms":    "F",
-            "recipients": "",
-            "details":    {}
+            "formatName":   "",
+            "enabled":      'F',
+            "fillColor":    "",
+            "textColor":    "",
+            "sendEmail":    "F",
+            "sendSms":      "F",
+            "recipients":   "",
+            "details":      {},
+            "notifiTemplt": this.getDefaultNotificationTemplate(this.moduleType)
         };
         this.isNew = true;
         this.deleteDisable = true;
@@ -610,7 +630,6 @@ class ConditionFormatController extends ComponentController {
         this.currChanged = false;
         this.fillOn = this.currCF.fillColor ? true : false;
         this.textOn = this.currCF.textColor ? true : false;
-        this.messageToSend = parentScope.conditionalFormatEmailTemplate.replace("%1%", this.currCF.formatName);
         let cw = $("#color-box-fill").dxColorBox("instance");
         if (this.fillOn) {
             cw.option("disabled", false);
@@ -682,6 +701,9 @@ class ConditionFormatController extends ComponentController {
                 let op = { "valType": "" };
                 if (item.operationValue) {
                     op = self.getOpById(item.operationValue);
+                }
+                if (!op) {
+                    op = { "valType": "" };
                 }
                 $log.info("prepareUIFields op: " + op);
 
@@ -929,7 +951,8 @@ class ConditionFormatController extends ComponentController {
             "recipients":          cf.recipients,
             "conditions":          JSON.stringify(cf.details),
             "recipientList":       this.emailRecipientList,
-            "conditionalFormatId": cf.conditionalFormatId
+            "conditionalFormatId": cf.conditionalFormatId,
+            "notifiTemplt":        cf.notifiTemplt
         };
 
         var self = this;
@@ -1327,7 +1350,7 @@ export function setupConditionFormat(pageScope, moduleType) {
     $log.info("setupConditionFormat");
     parentScope = pageScope;
     cfc.moduleType = moduleType;
-    cfc.getSetup(cfc);
+    return cfc.getSetup(cfc);
 }
 
 export function openConditionFormat() {
@@ -1352,6 +1375,7 @@ function doesTextCriteriaMatch(crit, value) {
                     }
                     break;
                 case "CONTAIN":
+                case "INLIST11":
                     if (value.indexOf(val) > -1) {
                         return true;
                     }
@@ -1384,6 +1408,105 @@ function doesTcmDateCriteriaMatch(crit, value) {
                 } else {
                     return dayRemain <= val;
                 }
+            }
+        }
+    }
+    return false;
+}
+
+function doesFmSegmentTypeMatch(crit, value) {
+    let arr = crit.criteriaValue;
+    if (value && arr) {
+        let contained = arr.findIndex(val => value == val) >= 0;
+        switch (crit.operationValue) {
+            case "INLIST8":
+                return contained;
+            case "NOTINLIST8":
+                return !contained;
+            default:
+                break;
+        }
+    }
+    return false;
+}
+
+function doesEventTypeMatch(crit, value) {
+    let arr = crit.criteriaValue;
+    if (value && arr) {
+        let contained = arr.findIndex(val => value == val) >= 0;
+        switch (crit.operationValue) {
+            case "INLIST9":
+                return contained;
+            case "NOTINLIST9":
+                return !contained;
+            default:
+                break;
+        }
+    }
+    return false;
+}
+
+function doesControlTypeMatch(crit, value) {
+    let arr = crit.criteriaValue;
+    if (value && arr) {
+        let contained = arr.findIndex(val => value == val) >= 0;
+        switch (crit.operationValue) {
+            case "INLIST10":
+                return contained;
+            case "NOTINLIST10":
+                return !contained;
+            default:
+                break;
+        }
+    }
+    return false;
+}
+
+function doesDateTypeMatch(crit, value) {
+    let criteriaValues = crit.criteriaValue;
+    let operation = crit.operationValue;
+    if (value && criteriaValues && criteriaValues.length > 0) {
+        let numberOfCriteriaValues = criteriaValues.length;
+        let origDateToCompare = moment(value);
+        //Date can at most be compared with a range, therefore there can be two different criterent values
+        let firstDateToCompare = moment(criteriaValues[0]);
+        let secondDateToCompare = numberOfCriteriaValues >= 2 ? moment(criteriaValues[1]) : null;
+        let nextDate = firstDateToCompare != null ? firstDateToCompare.add(1, 'days') : null;
+        switch (operation) {
+            case "DATEON":
+                return origDateToCompare.isSameOrAfter(firstDateToCompare) && origDateToCompare.isBefore(nextDate);
+            case "DATEBEFORE":
+                return origDateToCompare.isBefore(firstDateToCompare);
+            case "DATEAFTER":
+                return origDateToCompare.isAfter(firstDateToCompare);
+            case "DATEBETWEEN":
+            case "DATEINLAST":
+            case "DATEINNEXT":
+            case "DATEBEFORERANGE":
+            case "DATEAFTERRANGE":
+            case "DATEAROUNDRANGE":
+                return secondDateToCompare != null && origDateToCompare.isSameOrAfter(firstDateToCompare) && origDateToCompare.isBefore(secondDateToCompare);
+        }
+    } else {
+        //WHICH_IS_BLANK AND WHICH_IS_NOT_BLANK case
+        if (operation == 'ISBLANK2') {
+            return !value;
+        } else if (operation == 'ISNOTBLANK') {
+            return value;
+        }
+    }
+    return false;
+}
+
+function doesTransactionTypeMatch(crit, value) {
+    let criticalValues = crit.criteriaValue;
+    if (value && criticalValues && criticalValues.length > 0) {
+        if (crit.operationValue == 'EQUALS2') {
+            let critValue = criticalValues[0];
+            if (critValue == 'BOTH') {
+                return value == "IN" || value == "OUT";
+            } else {
+                return value == critValue;
             }
         }
     }
@@ -1441,6 +1564,16 @@ export function doesCriteriaMatch(crit, value, operationGroup) {
                 return doesTcmDateCriteriaMatch(crit, value);
             case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.numeric:
                 return doesNumericCriteriaMatch(crit, value);
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.fmSegmentType:
+                return doesFmSegmentTypeMatch(crit, value);
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.eventType:
+                return doesEventTypeMatch(crit, value);
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.controlType:
+                return doesControlTypeMatch(crit, value);
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.date:
+                return doesDateTypeMatch(crit, value);
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.transactionType:
+                return doesTransactionTypeMatch(crit, value);
             default:
                 break;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG D9B70241323DD9B8B5A86B0D34D98602DCB019FF1F2A16191B04A57C9796A544
+// LINT_TAG 22CEC216F7158DE908DDA8628BFCD5ED0E7749FE8B532CA9D654F9CE9BA382A7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -131,6 +131,12 @@ class TraceElementStatusController extends ComponentController {
         $log.info( "saveDataToDb" );
         if (this.domain.selectedListRow) {
             this.domain.selectedListRow.opdatetime = this.dateToFrmtDate(this.domain.selectedListRow.opdatetime);
+            if (this.domain.selectedListRow.workOrder && (!isDeleting || this.domain.selectedListRow.snTransCurrPk == 0)) {
+                this.dataService.addMRUEntry('workOrderMRU', this.domain.selectedListRow.workOrder);
+            }
+            if (this.domain.selectedListRow.partNumber && (!isDeleting || this.domain.selectedListRow.snTransCurrPk == 0)) {
+                this.dataService.addMRUEntry('partNumberMRU', this.domain.selectedListRow.partNumber);
+            }
             let params = {
                 "snTransCurr":  this.domain.selectedListRow,
                 "businessUnit": this.domain.selectedListRow.businessUnit,

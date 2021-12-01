@@ -1,4 +1,4 @@
-// LINT_TAG FCBFCE9E651BC7D4B1062D286BBAD29A17640B8E0EFDC4096BE55F9C33816B81
+// LINT_TAG 286745B7A91E70D02A617929ADD07A9C83505753FEDBB9667555DF7BFF70E593
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -29,10 +29,14 @@ class FailureModeEffectsController extends ComponentController {
         this.fmeTypeListGridConfig = this.getFmeTypeListGrid();
         this.domain.allAttachmentBarSettings = [];
         this.BROADCAST_MESSAGES = {
-            "CREATE_FME":            'FME_RECORD_CREATE',
-            "SAVE_FME":              'FME_RECORD_SAVE',
-            "FME_RECORD_CHANGED":    'FME_RECORD_CHANGED',
-            "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY"
+            "CREATE_FME":                       'FME_RECORD_CREATE',
+            "SAVE_FME":                         'FME_RECORD_SAVE',
+            "FME_RECORD_CHANGED":               'FME_RECORD_CHANGED',
+            "MAKE_SCREEN_VIEW_ONLY":            'MAKE_SCREEN_VIEW_ONLY',
+            "HANDLE_PROCESS_VALIDATION_ERRORS": 'HANDLE_PROCESS_VALIDATION_ERRORS',
+            "PROCESS_TO_NEXT_STATUS":           'PROCESS_TO_NEXT_STATUS',
+            "VALIDATE_REQUIRED_CUSTOM_FIELDS":  'VALIDATE_REQUIRED_CUSTOM_FIELDS',
+            "CUSTOM_FIELDS_VALIDATION_SUCCESS": 'CUSTOM_FIELDS_VALIDATION_SUCCESS'
         };
         let menuAccess = this.getMenuAccess('FMEfrmFmeProcess');
         if (menuAccess != 'N') {
@@ -47,6 +51,24 @@ class FailureModeEffectsController extends ComponentController {
         this.getFmeAuxiliaryData();
         this.subscribeForRecordLockNotification();
         this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createFmeApprovalGroup method called in this class
+
+        $scope.$on(this.BROADCAST_MESSAGES.HANDLE_PROCESS_VALIDATION_ERRORS, (event, args) => {
+            if (this.name != 'failuremodeeffects') {
+                this.handleProcessValidationErrors(args.approvalOrLoginId, args.message);
+            }
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.PROCESS_TO_NEXT_STATUS, (event, args) => {
+            if (this.name == 'failuremodeeffects') {
+                this.actuallyProcessToNextStatus(args.approvalOrLoginId, args.userAcceptedAllWarnings);
+            }
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.CUSTOM_FIELDS_VALIDATION_SUCCESS, (event, args) => {
+            if (this.name == 'failuremodeeffects') {
+                this.actuallyProcessToNextStatus(args.approvalOrLoginId, false);
+            }
+        });
     }
 
     doesUserHasEditMenuAccessOnScreen() {
@@ -559,9 +581,12 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     doFocus() {
-        if (this.focusId) {
-            $('#' + this.focusId).focus();
-            this.focusId = "";
+        let focusId = this.focusId;
+        this.focusId = "";
+        if (focusId) {
+            this.timeout(() => {
+                $('#' + focusId).focus();
+            }, 0);
         }
     }
 
@@ -575,7 +600,7 @@ class FailureModeEffectsController extends ComponentController {
         if (fmeRecord) {
             let allDateFields = this.getAllDateFieldsOfFmeRecord();
             allDateFields.forEach(dateField => {
-                fmeRecord[dateField] = fmeRecord[dateField] ? this.dateToFrmtDateDetailedCorrectHours(fmeRecord[dateField]) : null;
+                fmeRecord[dateField] = fmeRecord[dateField] ? this.frmtDateDetailedToDate(fmeRecord[dateField]) : null;
             });
         }
     }
@@ -1319,20 +1344,34 @@ class FailureModeEffectsController extends ComponentController {
         return doLogout;
     }
 
-    processToNextStatus(approvalOrLoginId) {
+    processToNextStatus(approvalOrLoginId, userAcceptedAllWarnings) {
+        if (userAcceptedAllWarnings) {
+            this.actuallyProcessToNextStatus(approvalOrLoginId, userAcceptedAllWarnings);
+        } else {
+            this.scope.$broadcast(this.BROADCAST_MESSAGES.VALIDATE_REQUIRED_CUSTOM_FIELDS, {
+                "approvalOrLoginId": approvalOrLoginId
+            });
+        }
+    }
+
+    actuallyProcessToNextStatus(approvalOrLoginId, userAcceptedAllWarnings) {
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.requireGroupForProcess = false;
             let fmesn = this.domain.getFmeRecord().fmesn;
             this.lockFme(fmesn);
             let params = {
-                "fmesn":             fmesn,
-                "businessUnit":      this.userData.businessUnit,
-                "conditions":        this.getListQueryConditions(),
-                "approvalOrLoginId": approvalOrLoginId
+                "fmesn":                   fmesn,
+                "businessUnit":            this.userData.businessUnit,
+                "conditions":              this.getListQueryConditions(),
+                "approvalOrLoginId":       approvalOrLoginId,
+                "userAcceptedAllWarnings": userAcceptedAllWarnings
             };
             this.failureModeEffectsService.processToNextStatus(params).then(data => {
                 if (data.validationFailed) {
-                    this.handleProcessValidationErrors(data.message);
+                    this.scope.$broadcast(this.BROADCAST_MESSAGES.HANDLE_PROCESS_VALIDATION_ERRORS, {
+                        "approvalOrLoginId": approvalOrLoginId,
+                        "message":           data.message
+                    });
                 } else if (data.approvalOrLoginIdRequired) {
                     this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
                     openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
@@ -1363,11 +1402,19 @@ class FailureModeEffectsController extends ComponentController {
         }
     }
 
-    handleProcessValidationErrors(message) {
-        let errorAndWarningMessageObj = this.handleValidationErrors(message, true);
+    handleProcessValidationErrors(approvalOrLoginId, message) {
+        let errorAndWarningMessageObj = this.handleValidationErrors(message, false);
         let errorMessage = errorAndWarningMessageObj['errorMessage'];
+        let warningMessage = errorAndWarningMessageObj['warningMessage'];
 
-        this.isUserAcceptedWarning(errorMessage, null); // only show prevent messages
+        this.isUserAcceptedWarning(errorMessage, warningMessage).then(accept => {
+            if (accept) {
+                this.scope.$emit(this.BROADCAST_MESSAGES.PROCESS_TO_NEXT_STATUS, {
+                    "approvalOrLoginId":       approvalOrLoginId,
+                    "userAcceptedAllWarnings": accept
+                });
+            }
+        });
     }
 
     isViewOnlyUIConfig() {

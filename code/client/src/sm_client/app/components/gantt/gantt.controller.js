@@ -1,4 +1,4 @@
-// LINT_TAG 277370A38967BB5C3270C5D1EF03A3158A2782E7FAAB7A42D5346A902A16B8DA
+// LINT_TAG 93536727F3C578EAF04C17DE9867E4AF8D2763EAB518697CFB914F15743C0FFF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -30,7 +30,7 @@ export function getRequestParamsForExport(taskList, headerFields, footerFields) 
             "end":        task.end ? moment(task.end).format('MM/DD/YYYY HH:mm:ss') : undefined,
             "task":       task.title,
             "percentage": task.progress / 100.0,
-            "color":      task.color
+            "color":      task.color //This color is being used to populate color in the gantt chart report.
         };
     });
     return  {
@@ -172,9 +172,21 @@ export class GanttController {
 export function makeGanttTask(id, parentId, title, startTime, endTime, progress, color, milestoneTime, schedule,
     scheduleStatus, dateCompleted, dateExtended, daysRequired) {
     if (!startTime && !endTime) {
-        return;
-    }
-    if (startTime && (!endTime || new Date(startTime) < new Date(endTime))) {
+        return {
+            id,
+            parentId,
+            title,
+            'start':         undefined,
+            'end':           undefined,
+            progress,
+            'color':         undefined,
+            schedule,
+            scheduleStatus,
+            dateExtended,
+            'dateActionDue': milestoneTime,
+            daysRequired
+        };
+    } else if (startTime && (!endTime || new Date(startTime) < new Date(endTime))) {
         return {
             id,
             parentId,
@@ -189,13 +201,13 @@ export function makeGanttTask(id, parentId, title, startTime, endTime, progress,
             'dateActionDue': milestoneTime,
             daysRequired
         };
-    } else if (milestoneTime) {
+    } else if (milestoneTime || (startTime && endTime && moment(startTime).isSame(endTime))) {
         return {
             id,
             parentId,
             title,
-            'start':         new Date(milestoneTime),
-            'end':           new Date(milestoneTime),
+            'start':         milestoneTime ? new Date(milestoneTime) : new Date(startTime),
+            'end':           milestoneTime ? new Date(milestoneTime) : new Date(endTime),
             'color':         dateCompleted ? '#000000' : '#3693F8',
             schedule,
             scheduleStatus,

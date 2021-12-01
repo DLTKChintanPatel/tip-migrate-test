@@ -1,4 +1,4 @@
-// LINT_TAG 204FB47FDE7AE2295686AADB0183DCEFE31C72B83B2F33250C9CE319E251889C
+// LINT_TAG C7A992432EAA600E0EEBDB9310FD99B361BBF530E70DEED2202DF5429E967E6B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -214,7 +214,7 @@ class RiParametersController extends ComponentController {
             case "stateChange":
                 super.cleanup();
                 if (((super.getGoingToState() == 'app.riparameters.revisionhistory' || !super.getGoingToState().includes('app.riparameters')) && this.checkNavigationValidity())
-                        || this.domain.identificationUILayoutChanged || this.domain.traceableResultUILayoutChanged || this.domain.nontraceableResultUILayoutChanged) {
+                        || this.domain.identificationUILayoutChanged || this.domain.traceableResultUILayoutChanged || this.domain.nontraceableResultUILayoutChanged || this.isLanguageEdited()) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
@@ -462,6 +462,14 @@ class RiParametersController extends ComponentController {
                 this.domain.riPwadmin = data.riPwadmin;
             }
         });
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

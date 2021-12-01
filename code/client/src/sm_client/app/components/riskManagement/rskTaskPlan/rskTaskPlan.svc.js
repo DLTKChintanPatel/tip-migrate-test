@@ -1,4 +1,4 @@
-// LINT_TAG F92012DD0D9E79451022D149947F3F0E350ADDC053BAEE7DD968347A7E8B2EBF
+// LINT_TAG 5AD3D374396F2698898DEF935810E3FD63FC7A0492CC054A8AC87DEF266FC2F2
 'use strict';
 
 class RskTaskPlanService {
@@ -169,7 +169,7 @@ class RskTaskPlanService {
                             "value":          options.data.owner,
                             "maxLength":      8,
                             "onValueChanged": (e) => {
-                                options.setValue(e.value);
+                                self.validateAndSetLoginIdData(e.value, options.rowIndex, cellElement, 'owner', self);
                             }
                         });
                     if (!self.isScreenReadOnly()) {
@@ -240,7 +240,7 @@ class RskTaskPlanService {
                                     "value":          options.data.assignTo,
                                     "maxLength":      8,
                                     "onValueChanged": (e) => {
-                                        options.setValue(e.value);
+                                        self.validateAndSetLoginIdData(e.value, options.rowIndex, cellElement, 'assignTo', self);
                                     }
                                 });
                             if (!self.isScreenReadOnly()) {
@@ -271,24 +271,32 @@ class RskTaskPlanService {
                 "caption":   lang.REEVALUATION,
                 "columns":   [
                     {
-                        "alignment":    'center',
-                        "dataField":    'reEvalSeverity',
-                        "dataType":     'number',
-                        "caption":      lang.SEVERITY,
-                        "allowEditing": true,
-                        "lookup":       {
+                        "alignment":          'center',
+                        "dataField":          'reEvalSeverity',
+                        "dataType":           'number',
+                        "caption":            lang.SEVERITY,
+                        "allowEditing":       true,
+                        "headerCellTemplate": (columnHeader, headerInfo) => {
+                            columnHeader.addClass("red-color");
+                            columnHeader.append(`${lang.SEVERITY} *`);
+                        },
+                        "lookup": {
                             "dataSource":  this.severityList,
                             "valueExpr":   "value",
                             "displayExpr": "label"
                         }
                     },
                     {
-                        "alignment":    'center',
-                        "dataField":    'reEvalLikelihood',
-                        "dataType":     'number',
-                        "caption":      lang.LIKELIHOOD,
-                        "allowEditing": true,
-                        "lookup":       {
+                        "alignment":          'center',
+                        "dataField":          'reEvalLikelihood',
+                        "dataType":           'number',
+                        "caption":            lang.LIKELIHOOD,
+                        "allowEditing":       true,
+                        "headerCellTemplate": (columnHeader, headerInfo) => {
+                            columnHeader.addClass("red-color");
+                            columnHeader.append(`${lang.LIKELIHOOD} *`);
+                        },
+                        "lookup": {
                             "dataSource":  this.likelihoodList,
                             "valueExpr":   "value",
                             "displayExpr": "label"

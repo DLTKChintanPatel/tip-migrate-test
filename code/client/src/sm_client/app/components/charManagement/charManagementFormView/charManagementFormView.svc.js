@@ -14,8 +14,8 @@ class CharManagementFormViewService {
         return this.dataService.getAqlSampleList(request).then(result => result.data);
     }
 
-    getDescriptionListsData() {
-        return this.dataService.getDescriptionListsData().then(result => result.data);
+    getDescriptionListsData(request) {
+        return this.dataService.getDescriptionListsData(request).then(result => result.data);
     }
 
     getCharManagementBubbles(params) {

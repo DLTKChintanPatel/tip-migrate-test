@@ -1,4 +1,4 @@
-// LINT_TAG E7D529F92D2BCC17BCC7FCC587B8185E205EDF7EFAE3EBF16F1DBF4549A71F1A
+// LINT_TAG E4966742846DF5A2A1B4B11660355CC9FA45A0656F1ED46B67886E737301BA1A
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -8,6 +8,7 @@ import { openDepartmentFindForm } from '../../../common/departmentFindForm/depar
 import { openAssetLimitaionFindForm } from '../../../common/assetLimitaionFindForm/assetLimitaionFindForm.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
+import lodash from 'lodash';
 
 /* grid column*/
 import GridController from './../../../grid/grid.controller';
@@ -32,6 +33,7 @@ class GTMasterToolStatusController extends GTMasterController {
             this.isFromGtMasterUIConfig = true;
             this.gttypedomain = gttypedomain;
             this.gtType = gttypedomain.gtType;
+            this.setLanguageFromUiConfiguration();
         } else {
             this.isFromGtMasterUIConfig = false;
         }
@@ -61,6 +63,10 @@ class GTMasterToolStatusController extends GTMasterController {
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         });
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 self.goingToStateWithoutSaving = self.getGoingToState();
@@ -79,6 +85,13 @@ class GTMasterToolStatusController extends GTMasterController {
         this.activate();
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("GTMasterIdentificationParentId", displayAdminPane);
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "gttypedomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     warningMessOkClick() {
@@ -187,6 +200,30 @@ class GTMasterToolStatusController extends GTMasterController {
             }
         };
 
+        this.sortableOptionsSfeMaterialView = {
+            "connectWith": '#GTMasterIdentificationParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "stop":        () => {
+                self.updateGtType(self);
+            },
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.sfeMaterialView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateGtType(self);
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+            }
+        };
+
         if (this.userData.isWebAdmin == false || !this.isFromGtMasterUIConfig || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
             this.sortableOptionsGTDrawer = {
                 "disabled": true,
@@ -195,6 +232,9 @@ class GTMasterToolStatusController extends GTMasterController {
                 "disabled": true,
             };
             this.sortableOptionsCalibrationDueView = {
+                "disabled": true,
+            };
+            this.sortableOptionsSfeMaterialView = {
                 "disabled": true,
             };
             this.sortableOptionsCommentView = {
@@ -231,7 +271,7 @@ class GTMasterToolStatusController extends GTMasterController {
         // this.populateCodes(this.lookUpUIElementById); //TODO
         this.domain.gtMasterOrig = angular.copy(this.domain.gtMaster);
         this.commentAttachSettings.attachmentGrp = this.domain.gtMaster.toolLimitationAttachGrp;
-        this.assignViewDataSources(this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView);
+        this.assignViewDataSources(this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView);
     }
 
     cancelData() {
@@ -246,7 +286,7 @@ class GTMasterToolStatusController extends GTMasterController {
     /**Set screen in view only mode */
     setScreenViewOnly() {
         this.setIsStatusViewOnly(true);
-        let combinedArrayOfAllSection = [ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         this.commentAttachSettings.isViewOnly = true;
         if (this.domain.gtMaster.message) {
@@ -321,6 +361,10 @@ class GTMasterToolStatusController extends GTMasterController {
             self.isElementValid(element);
         });
 
+        self.sfeMaterialView.forEach(function (element) {
+            self.isElementValid(element);
+        });
+
         if (!this.validData) {
             angular.element('#warningMessGTMasterIdentification').modal('show');
             return false;
@@ -379,8 +423,8 @@ class GTMasterToolStatusController extends GTMasterController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.calibrationDueView, uiLayoutObj.commentView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView ]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.calibrationDueView, uiLayoutObj.commentView, uiLayoutObj.adminDrawerView, uiLayoutObj.sfeMaterialView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView ]);
                         if (uiLayoutObj.criticalView) {
                             this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
@@ -393,6 +437,9 @@ class GTMasterToolStatusController extends GTMasterController {
                         if (uiLayoutObj.adminDrawerView) {
                             this.GTDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.GTDrawerView, allSavedElements, allDefaultElements);
                         }
+                        if (uiLayoutObj.sfeMaterialView) {
+                            this.sfeMaterialView = this.mergeUiLayout(uiLayoutObj.sfeMaterialView, this.sfeMaterialView, allSavedElements, allDefaultElements);
+                        }
                     }
                 } else {
                     $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.gtType.gtype);
@@ -400,8 +447,8 @@ class GTMasterToolStatusController extends GTMasterController {
                         $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-                this.assignViewDataSources(this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView);
-                let combinedArrayOfAllSection = [ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView ];
+                this.assignViewDataSources(this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView);
+                let combinedArrayOfAllSection = [ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.setAccess();
                 if (!this.getIsStatusViewOnly()) {
@@ -441,6 +488,7 @@ class GTMasterToolStatusController extends GTMasterController {
                         this.disableValidationIcons(this.calibrationDueView);
                         this.disableValidationIcons(this.commentView);
                         this.disableValidationIcons(this.GTDrawerView);
+                        this.disableValidationIcons(this.sfeMaterialView);
                     }
                 }
                 this.loadCustomElementsData();
@@ -455,6 +503,7 @@ class GTMasterToolStatusController extends GTMasterController {
         this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.calibrationDueView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.commentView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.sfeMaterialView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -508,6 +557,9 @@ class GTMasterToolStatusController extends GTMasterController {
                 this.commentView = this.commentView.filter(function (el) {
                     return el.id != element;
                 });
+                this.sfeMaterialView = this.sfeMaterialView.filter(function (el) {
+                    return el.id != element;
+                });
                 this.GTDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
@@ -544,21 +596,22 @@ class GTMasterToolStatusController extends GTMasterController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the gtType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateGtType);
     }
 
-    assignViewDataSources(criticalView, calibrationDueView, commentView, GTDrawerView) {
+    assignViewDataSources(criticalView, calibrationDueView, commentView, GTDrawerView, sfeMaterialView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(calibrationDueView);
         this.assignUILayoutDataSources(commentView);
         this.assignUILayoutDataSources(GTDrawerView);
+        this.assignUILayoutDataSources(sfeMaterialView);
     }
 
     dataModified() {
@@ -807,6 +860,53 @@ class GTMasterToolStatusController extends GTMasterController {
                 "helpdoc_key":             "COMMENTS_GLOBAL"
             },
         ];
+        this.sfeMaterialView = [
+            {
+                "id":                      "setAllocMatCureOnOpComp",
+                "elementType":             "checkbox",
+                "displayLabelID":          "RECORDING_OF_THIS_ASSET_IN_SFE_WILL_SET_ALLOCATED_MATERIAL_TO_BE_CURED_UPON_OP_COMPLETION",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "setAllocMatCureOnOpComp",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "initMachHandlExpInSfe",
+                "elementType":             "checkbox",
+                "displayLabelID":          "RECORDING_OF_THIS_ASSET_IN_SFE_INITS_MECHANICAL_HANDLING_LIFE_EXPIRATION",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "initMachHandlExpInSfe",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+        ];
+        if (this.isFromGtMasterUIConfig && this.gttypedomain) {
+            [ ...this.criticalView,
+                ...this.calibrationDueView,
+                ...this.commentView,
+                ...this.sfeMaterialView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "gttypedomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     loadGtMasterIdentificationData() {
@@ -865,8 +965,9 @@ class GTMasterToolStatusController extends GTMasterController {
         let calibrationDueView = this.getViewWithoutDataSources(this.calibrationDueView);
         let commentView = this.getViewWithoutDataSources(this.commentView);
         let GTDrawerView = this.getViewWithoutDataSources(this.GTDrawerView);
+        let sfeMaterialView = this.getViewWithoutDataSources(this.sfeMaterialView);
 
-        let uiLayout = { "criticalView": criticalView, "calibrationDueView": calibrationDueView, "commentView": commentView, "adminDrawerView": GTDrawerView };
+        let uiLayout = { "criticalView": criticalView, "calibrationDueView": calibrationDueView, "commentView": commentView, "adminDrawerView": GTDrawerView, "sfeMaterialView": sfeMaterialView };
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params = {

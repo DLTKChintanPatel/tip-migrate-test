@@ -1,4 +1,4 @@
-// LINT_TAG 382FBB9BF26AF7E4DC5F474C7FC7BE3264692AE32FCFDAD55BDF01A338392F68
+// LINT_TAG 99A80E541EE0D75593C7CB45139D469AC83BC35488156B6C123F926D423BC807
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -42,7 +42,7 @@ class ModelNumberFindFormController {
         angular.element('#modelNumberListTab').trigger('click');
 
         if (this.findForm.modelNumber) {
-            this.dataService.addMRUEntry("moduleNumberMRU", this.findForm.modelNumber);
+            this.dataService.addMRUEntry("modelNumberMRU", this.findForm.modelNumber);
         }
 
         this.modelNumberListGridData = [];

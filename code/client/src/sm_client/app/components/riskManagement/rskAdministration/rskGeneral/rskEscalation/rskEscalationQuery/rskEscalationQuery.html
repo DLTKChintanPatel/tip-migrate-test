@@ -3,7 +3,7 @@
         <div class="col-md-8 col-sm-12">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RSK_TYPE}}">{{vm.vari[0].RSK_TYPE_CODE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RSK_TYPE_CODE}}">{{vm.vari[0].RSK_TYPE_CODE}}</label>
                 </div>
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 margin-btn-rows" style="margin-bottom: 10px;">
                     <select multiple class="form-control" ng-model="vm.queryData.rskType" ng-options="option.type as option.fullDesc for option in vm.rskTypeList"
@@ -19,9 +19,14 @@
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESC_DUE}}">{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.queryData.nextEscDate"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Escalation', '3a35af4ac55bf80e569cce94a63f824e58dc0c4e54e83e124cfd9df9e7d57989:2')" >
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESC_DUE}}">{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label> 
+                    <tip-date-field type="date" class-name="form-control" 
+                        ng-model="vm.queryData.nextEscDate"
+                        min="1900-01-01"
+                        max="9999-12-31"
+                        show-message-in-modal="true"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Escalation', '3a35af4ac55bf80e569cce94a63f824e58dc0c4e54e83e124cfd9df9e7d57989:2')"
+                    ></tip-date-field>
                 </div><br />
             </div><br/>
             <div class="row">

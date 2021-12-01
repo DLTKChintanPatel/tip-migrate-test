@@ -1,4 +1,4 @@
-// LINT_TAG DE50D5C4488A8A5B4C153AA9C09194DEE397EE2B37214F173AFD58A3FCDA0C81
+// LINT_TAG E593B7BCFF3106234A1AB0EF2AA690EBA6AC19D52A202DCAE2DF9F5E48C1BB84
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
@@ -151,6 +151,7 @@ class AmTypeListController extends AmTypeController {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                     this.domain.currentRecordIndex = this.domain.amTypeGridResults.indexOf(e.data);
+                    this.setScreenAccess();
                     this.changeSelectedRow();
                 }
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 19C926853D55F3FF2D99478ED4E269D0DE3A715004F44C2292F905CB9668A1C9
+// LINT_TAG 6C4A8E28B5B5CC32782B270227E06050D3B708C4A663C975E1A8E6AA86005393
 'use strict';
 
 import $log from 'hlog';
@@ -36,6 +36,13 @@ class FmeApprovalsController extends FailureModeEffectsController {
         this.scope.$on(this.BROADCAST_MESSAGES.FME_RECORD_CHANGED, () => {
             self.activate();
         });
+
+        this.scope.$on(this.BROADCAST_MESSAGES.VALIDATE_REQUIRED_CUSTOM_FIELDS, (event, args) => {
+            this.scope.$emit(this.BROADCAST_MESSAGES.CUSTOM_FIELDS_VALIDATION_SUCCESS, {
+                "approvalOrLoginId": args.approvalOrLoginId
+            });
+        });
+
         this.domain.currentTab = this.name;
     }
 
@@ -436,7 +443,7 @@ class FmeApprovalsController extends FailureModeEffectsController {
         gridConfig.columns = this.fmeApprovalsService.getApprovalsGridColumns(this.vari[0], this.scope, this.$compile);
         gridConfig.columnAutoWidth = true;
         gridConfig.sorting = {
-            "mode": 'multiple'
+            "mode": this.fmePwadmin.alwApprGroupAdd == 'T' ? 'multiple' : 'none'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

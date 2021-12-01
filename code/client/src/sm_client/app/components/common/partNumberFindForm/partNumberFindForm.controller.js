@@ -1,4 +1,4 @@
-// LINT_TAG AFDD7B86EDB312933F011D279B0791E8821A4ABD6150EBCB69FE33E1274776AA
+// LINT_TAG AD0287B6D0FDBCD48EF29477232790A8F0B7CF81976C443CC24ACA982B8DE514
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -76,11 +76,26 @@ class PartNumberFindFormController {
         this.partNumberQueryListGridData = [];
         this.findForm = {};
         this.isOKDisabled = false;
+        if (params && params.forceTraceBySerialNumber != null && params.forceTraceBySerialNumber != undefined) {
+            this.findForm.traceBySerialNumber = params.forceTraceBySerialNumber == 'T';
+            this.disableTraceBySerialNumber = true;
+        } else {
+            this.findForm.traceBySerialNumber = undefined;
+            this.disableTraceBySerialNumber = false;
+        }
         if (params && params.forceIntervalControlledItem != null && params.forceIntervalControlledItem != undefined) {
-            this.findForm.intervalControlledItem = params.forceIntervalControlledItem;
+            this.findForm.intervalControlledItem = params.forceIntervalControlledItem == 'T';
             this.disableIntervalControlledItem = true;
         } else {
+            this.findForm.intervalControlledItem = undefined;
             this.disableIntervalControlledItem = false;
+        }
+        if (params && params.forceAvailableForMtbf != null && params.forceAvailableForMtbf != undefined) {
+            this.findForm.availableForMtbf = params.forceAvailableForMtbf == 'T';
+            this.disableAvailableForMtbf = true;
+        } else {
+            this.findForm.availableForMtbf = undefined;
+            this.disableAvailableForMtbf = false;
         }
     }
 
@@ -94,6 +109,9 @@ class PartNumberFindFormController {
     findPartNumbers () {
         angular.element( '#fpnumResult' ).trigger( 'click' );
         this.partNumberQueryListGridData = [];
+        if ( this.findForm.partNumber ) {
+            this.dataService.addMRUEntry( "partNumberMRU", this.findForm.partNumber );
+        }
         let params = {
             "partNumber":             this.findForm.partNumber ? ( this.findForm.partNumber ).toUpperCase() : this.findForm.partNumber,
             "partGroup":              this.findForm.partGroup ? ( this.findForm.partGroup ).toUpperCase() : this.findForm.partGroup,
@@ -106,8 +124,9 @@ class PartNumberFindFormController {
             "inspRequired":           this.findForm.inspRequired == true ? 'T' : ( this.findForm.inspRequired == false ? 'F' : this.findForm.inspRequired ),
             "itemBuy":                this.findForm.itemBuy == true ? 'T' : ( this.findForm.itemBuy == false ? 'F' : this.findForm.itemBuy ),
             "riPlanningRequired":     this.findForm.riPlanningRequired == true ? 'T' : ( this.findForm.riPlanningRequired == false ? 'F' : this.findForm.riPlanningRequired ),
-            "traceBySerialNumber":    this.findForm.intervalControlledItem == true ? 'T' : (this.findForm.intervalControlledItem == false ? 'F' : this.findForm.intervalControlledItem),
+            "traceBySerialNumber":    this.findForm.traceBySerialNumber == true ? 'T' : (this.findForm.traceBySerialNumber == false ? 'F' : this.findForm.traceBySerialNumber),
             "intervalControlledItem": this.findForm.intervalControlledItem == true ? 'T' : (this.findForm.intervalControlledItem == false ? 'F' : this.findForm.intervalControlledItem),
+            "availableForMtbf":       this.findForm.availableForMtbf == true ? 'T' : (this.findForm.availableForMtbf == false ? 'F' : this.findForm.availableForMtbf),
             "itemType":               this.findForm.itemType,
             "businessUnit":           this.userData.businessUnit
         };

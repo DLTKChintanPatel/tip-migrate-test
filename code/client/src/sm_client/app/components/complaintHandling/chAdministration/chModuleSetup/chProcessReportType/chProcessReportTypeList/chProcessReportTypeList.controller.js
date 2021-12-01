@@ -1,4 +1,4 @@
-// LINT_TAG 2139ACC08245076D0B2A42646146113D003D62B5AEE122782B99CEEBF314D80A
+// LINT_TAG C150D97BF39E9E5A338571E30C5391F6B576DA8A38ABB5C34166D9C82E010577
 'use strict';
 import $log from 'hlog';
 import ChProcessReportTypeController from '../chProcessReportType.controller';
@@ -71,6 +71,10 @@ class ChProcessReportTypeListController extends ChProcessReportTypeController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.pageSize = 12;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -135,6 +139,10 @@ class ChProcessReportTypeListController extends ChProcessReportTypeController {
                     this.setIsReadOnlyValue();
                 }
             }
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
         };
 
         return gridConfig;

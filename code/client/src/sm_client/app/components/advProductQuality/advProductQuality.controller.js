@@ -1,4 +1,4 @@
-// LINT_TAG AFB0F096F0BAF53D377A8B3636C199017296C7B2CEFBDBDF8EDEA7BDA61778C6
+// LINT_TAG 8C467DE583DB401339A740CBD66622B8224C311845A6C4D75E27D6B2E9B3325A
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,6 +23,7 @@ class AdvProductQualityController extends ComponentController {
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.advProductQualityService = advProductQualityService;
+        this.notificationService = notificationService;
         this.userData = this.dataService.getUser().getUserData();
         this.timeout = $timeout;
         this.BROADCAST_MESSAGES = {
@@ -573,7 +574,7 @@ class AdvProductQualityController extends ComponentController {
         if (apqRecord) {
             let allDateFields = this.getAllDateFieldsOfApqRecord();
             allDateFields.forEach(dateField => {
-                apqRecord[dateField] = apqRecord[dateField] ? this.dateToFrmtDateDetailedCorrectHours(apqRecord[dateField]) : null;
+                apqRecord[dateField] = apqRecord[dateField] ? this.frmtDateDetailedToDate(apqRecord[dateField]) : null;
             });
         }
     }
@@ -811,7 +812,7 @@ class AdvProductQualityController extends ComponentController {
                                 break;
                             case 'date':
                             case 'datetime':
-                                this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
+                                this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateDetailedToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':
                                 this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
@@ -1265,7 +1266,7 @@ class AdvProductQualityController extends ComponentController {
         if (this.notificationService) {
             this.unsubscribeApqRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
-            this.subscribedRecords.push(this.getCurrentRecordSn());
+            this.domain.subscribedRecords.push(this.getCurrentRecordSn());
         }
     }
 

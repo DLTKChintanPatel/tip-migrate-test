@@ -1,4 +1,4 @@
-// LINT_TAG 9E169123E7F432C6976E4C6BC0DB7A44F3AF75607FC76C27CA2F26F88526DA87
+// LINT_TAG 29D250A1D42B218201E777C06D95BB57DC7C714832767461DB2FC9A50D876296
 'use strict';
 import $log from 'hlog';
 
@@ -16,6 +16,7 @@ class tmPersonnelMasterDomain {
         this.lastQuery = null;
         this.currentGridResults = [];
         this.addCol = { "showLine": { 'val': true, 'display': 'ACTIVE' } };
+        this.gridSettings = {};
     }
 
     createRecord() {

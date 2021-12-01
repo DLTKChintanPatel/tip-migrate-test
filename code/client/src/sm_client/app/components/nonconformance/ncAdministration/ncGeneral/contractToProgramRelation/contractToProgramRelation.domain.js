@@ -1,19 +1,20 @@
-// LINT_TAG 92DFE35F97631DCBAB12B98F8784BFBD8F537B89C9BC698EFA5BA687DD5BC9E1
+// LINT_TAG 86E28725D8FDABC75E12A688CDF9BB01EB125C9A5E58E20A1C7AE7983FAA25F0
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
 
 const AP = new WeakMap();
-class contractToProgramRelationDomain{
-    constructor(){
+class contractToProgramRelationDomain {
+    constructor() {
         AP.set( this, {} );
-        this.contractList = {};
+        this.contractList = [];
+        this.usingChildren = false;
+        this.contractProgramData = {};
+        this.selectedContract = {};
     }
-    
-    
+
     clear () {
         AP.set( this, {} );
-        
     }
 
     dumpToLog () {

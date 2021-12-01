@@ -1,4 +1,4 @@
-// LINT_TAG B608A14D48A7FB3020FACAC224929C11271C0DF1E82F59E34C89C3AADEB4FD98
+// LINT_TAG F2EC1E797990977C90BDEBFC29D8ADCBD1D76D0DB58DC68A25B660CD12E0BAE6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -447,6 +447,7 @@ class RskSubscriptionController extends ComponentController {
                     this.rskSubscriptionModified = false;
                     this.rskSubscriptionModifiedRow = null;
                     this.rskSubscriptionSavedRow = null;
+                    this.loadRskSubscriptionList();
                 }
                 return true;
             }

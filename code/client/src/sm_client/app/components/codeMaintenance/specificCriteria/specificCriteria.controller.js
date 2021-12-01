@@ -1,4 +1,4 @@
-// LINT_TAG CB4C8F33C87A0EE3188E71B9D0967FEA54DE7016779B51EDB61C77C691D95582
+// LINT_TAG 530C51652AB4CD6CC7A95A88B325E12F9874DD3EB2F9EF693DAADCF847ABC54D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -517,6 +517,9 @@ class SpecificCriteriaController extends ComponentController {
                 this.prepareCharDimPropertiesForDB();
             }
             $log.info( "saveDataToDb" );
+            if (this.domain.modifiedCritRecord.ipCriteriaPk == 0 && this.domain.headerData.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.domain.headerData.partNumber);
+            }
             let params = {
                 "critRecord":           angular.copy(this.domain.modifiedCritRecord),
                 "businessUnit":         this.userData.businessUnit,
@@ -807,6 +810,9 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     queryCriteria() {
+        if (this.copyWizQuery.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.copyWizQuery.partNumber);
+        }
         let params = {
             "operationCode": this.copyWizQuery.operationCode ? this.copyWizQuery.operationCode.toUpperCase() : "",
             "stepOrderSub":  this.copyWizQuery.stepOrderSub,
@@ -937,6 +943,9 @@ class SpecificCriteriaController extends ComponentController {
             angular.element("#specCriteriaParentWarningModal").modal("show");
         } else {
             $("#copyCriteriaResultTab").show();
+            if (this.newHeaderObj.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.newHeaderObj.partNumber);
+            }
             this.validateNewCritEntries();
         }
     }

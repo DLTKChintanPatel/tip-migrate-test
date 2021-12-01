@@ -1,4 +1,4 @@
-// LINT_TAG 8305F6B4E49BB593E47C665467C6478022B65677570D84F555BED6113FEFD849
+// LINT_TAG 1C4BFF72039CF165C9DDC506BA76945296B22ADF487353E97763D840D6C47BE6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -328,7 +328,7 @@ class BidCalculatorController extends ComponentController {
                     let foundSite = false;
                     let self =  this;
                     angular.forEach(data.siteRating, function (value, key) {
-                        if ((isActivateSupplierBySiteCode && isSiteCodeFindFormActivate && value.siteCode === row.siteCode) || (value.siteCode == '' && row.siteCode == 'N/A') || !isActivateSupplierBySiteCode) {
+                        if ((isActivateSupplierBySiteCode && isSiteCodeFindFormActivate && value.siteCode === row.siteCode) || (value.siteCode == '' && row.siteCode == self.userData.businessUnitObj.defaultSiteCode) || !isActivateSupplierBySiteCode) {
                             self.currentSelectedKeyData.costFactor = value.costFactor;
                             self.currentSelectedKeyData.rating = value.rating;
                             self.currentSelectedKeyData.certified = value.certified;

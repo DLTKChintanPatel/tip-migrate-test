@@ -1,4 +1,4 @@
-// LINT_TAG 1857EA8621F99A533CF56E1EB989450FA730CDC6DE98B1C3292FAF234FD8DB2D
+// LINT_TAG A45467CF76AD798350F8543DFE3CE513386D33907B159119CBAE343B2351742F
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -89,6 +89,7 @@ class ShopFloorExecutionDomain {
         this.woNotificationSet = {};
         this.reloadExistingGridData = false;
         this.eligibleForPerformingReverse = false;
+        this.singleModalDialogInstance = null;
     }
 
     clear () {

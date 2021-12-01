@@ -1,4 +1,4 @@
-// LINT_TAG A22A17CE4278C7DA52D001FD7E5BF00B0B8FF4DDF2E3287BD56EF2777A862B07
+// LINT_TAG FE40184F2581D2B7A1ABD1D5CB2D2C1F5F6E614447DE38BFBEF47CCD1C552953
 'use strict';
 
 import $log from 'hlog';
@@ -16,6 +16,7 @@ class RskTypeController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.timeout = $timeout;
+        this.useHistory = null;
         this.setScreenReadOnly();
 
         $scope.$on('tip:logout', (event) => {
@@ -43,8 +44,14 @@ class RskTypeController extends ComponentController {
         this.scope.$broadcast('RSK_TYPE_RECORD_CHANGED');
     }
 
+    isFieldReadOnly() {
+        this.domain.isFieldReadOnly = this.domain.isScreenReadOnly
+        || !this.domain.currentSelectedRecord
+        || (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
+    }
+
     setAccess() {
-        if (this.userData.menuAccessMap.RSKfrmRskType1124 && this.userData.menuAccessMap.RSKfrmRskType1124.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.RSKfrmRskType1124 && this.userData.menuAccessMap.RSKfrmRskType1124.accessType == 'E') {
             if (!this.domain.showHistory) {
                 this.domain.isScreenReadOnly = false;
             } else {
@@ -55,6 +62,7 @@ class RskTypeController extends ComponentController {
             this.domain.isScreenReadOnly = true;
             this.domain.savedIsScreenReadOnly = true;
         }
+        this.isFieldReadOnly();
     }
 
     dataModified() {
@@ -63,31 +71,31 @@ class RskTypeController extends ComponentController {
     }
 
     enablePrevRecord() {
-        return this.domain.currentRecordIndex == 0 || this.domain.rskTypeGridResults.length == 0;
+        return this.domain.currentRecordIndex == 0 || this.domain.gridDataResults.length == 0;
     }
 
     prevRecord() {
         this.domain.currentRecordIndex--;
-        this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
     enableNextRecord() {
-        return this.domain.currentRecordIndex == this.domain.rskTypeGridResults.length - 1 || this.domain.rskTypeGridResults.length == 0;
+        return this.domain.currentRecordIndex == this.domain.gridDataResults.length - 1 || this.domain.gridDataResults.length == 0;
     }
 
     nextRecord() {
         this.domain.currentRecordIndex++;
-        this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
     firstRecord() {
         this.domain.currentRecordIndex = 0;
-        this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
     lastRecord() {
-        this.domain.currentRecordIndex = this.domain.rskTypeGridResults.length - 1;
-        this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
+        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
     createNewRskType() {
@@ -106,13 +114,20 @@ class RskTypeController extends ComponentController {
         });
     }
 
-    deleteSelectedRecord() {
+    deleteSelectedRecord(override = false) {
         let params = {
             "type":         this.domain.currentSelectedRecord.type,
-            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "override":     override
         };
         this.rskTypeService.deleteRskType(params).then(data => {
-            if (data.message) {
+            if (data.message == 'NON_CLS_NON_VD_RSK_RECORDS_BELONG_TO_RSK_TYPE') {
+                this.messageDialogBoxService.show(this.getVariMessage('NON_CLS_NON_VD_RSK_RECORDS_BELONG_TO_RSK_TYPE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.deleteSelectedRecord(true);
+                    }
+                });
+            } else if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
@@ -127,20 +142,30 @@ class RskTypeController extends ComponentController {
                 this.domain.rskTypeGridData.splice(index, 1);
                 index = this.domain.rskTypeGridOriginalData.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
                 this.domain.rskTypeGridOriginalData.splice(index, 1);
-                index = this.domain.rskTypeGridResults.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
-                this.domain.rskTypeGridResults.splice(index, 1);
-                this.domain.createMapSource();
-                if (this.domain.rskTypeGridResults.length > 0) {
-                    if (this.domain.rskTypeGridResults.length == index) {
+                index = this.domain.gridDataResults.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
+                this.domain.gridDataResults.splice(index, 1);
+                if (this.domain.gridDataResults.length > 0) {
+                    if (this.domain.gridDataResults.length == index) {
                         index--;
                     }
                     this.domain.currentRecordIndex = index;
-                    this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
+                    this.domain.currentSelectedRecord = this.domain.gridDataResults[this.domain.currentRecordIndex];
+                    this.scope.$broadcast('RSK_TYPE_RECORD_DELETED');
                 } else {
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                 }
             }
+        }
+    }
+
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveChanges());
         }
     }
 
@@ -151,14 +176,28 @@ class RskTypeController extends ComponentController {
             "rskType":           this.domain.currentSelectedRecord,
             "isNew":             this.domain.newRecord,
             "isCommentsUpdated": this.domain.isCommentsUpdated,
-            "comments":          this.domain.comments
+            "comments":          this.domain.comments,
+            "useHistory":        this.useHistory
         };
         if (this.validateRskType(params)) {
             this.rskTypeService.saveOrUpdateRskType(params).then(data => {
-                if (data.message) {
+                if (data.message == 'RSK_TYPE_ALREADY_EXISTS_IN_HISTORY') {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then( response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.useHistory = true;
+                            } else {
+                                this.useHistory = false;
+                            }
+                            this.saveChanges();
+                        });
+                } else if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.useHistory = null;
                 } else {
+                    this.useHistory = null;
                     this.domain.currentSelectedRecordOriginalData = data.rskType;
                     this.prepareDataForUi(this.domain.currentSelectedRecordOriginalData);
                     this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
@@ -171,7 +210,7 @@ class RskTypeController extends ComponentController {
     }
 
     updateRskTypeGridData() {
-        if (this.domain.currentSelectedRecordOriginalData.typeRev > 1) {
+        if (!this.domain.newRecord) {
             if (this.domain.rskTypeGridOriginalData && this.domain.rskTypeGridOriginalData.length > 0) {
                 let rowIndex = this.domain.rskTypeGridOriginalData.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
                 if (rowIndex != -1) {
@@ -185,17 +224,23 @@ class RskTypeController extends ComponentController {
                     this.domain.createMapSource();
                 }
             }
-            if (this.domain.rskTypeGridResults && this.domain.rskTypeGridResults.length > 0) {
-                let rowIndex = this.domain.rskTypeGridResults.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
+            if (this.domain.gridDataResults && this.domain.gridDataResults.length > 0) {
+                let rowIndex = this.domain.gridDataResults.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
                 if (rowIndex != -1) {
-                    this.domain.rskTypeGridResults[rowIndex] = this.domain.currentSelectedRecordOriginalData;
+                    this.domain.gridDataResults[rowIndex] = this.domain.currentSelectedRecordOriginalData;
                 }
             }
         } else {
             this.domain.rskTypeGridOriginalData.push(this.domain.currentSelectedRecordOriginalData);
             this.domain.rskTypeGridData.push(this.domain.currentSelectedRecordOriginalData);
-            this.domain.rskTypeGridResults.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.gridDataResults.push(this.domain.currentSelectedRecordOriginalData);
             this.domain.createMapSource();
+        }
+        if (this.domain.gridDataResults.length > 0 && this.domain.currentSelectedRecord) {
+            this.domain.currentRecordIndex = this.domain.gridDataResults.findIndex((rskType) => {
+                return rskType.businessUnit == this.domain.currentSelectedRecord.businessUnit
+                        && rskType.type == this.domain.currentSelectedRecord.type;
+            });
         }
     }
 
@@ -210,6 +255,7 @@ class RskTypeController extends ComponentController {
     cancelChanges() {
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
         this.domain.clearFlags();
+        this.domain.localizationService.cancelChanges();
         this.scope.$broadcast("CANCEL_RSK_TYPE_CHANGES");
     }
 
@@ -229,7 +275,7 @@ class RskTypeController extends ComponentController {
                         this.domain.savedCurrentSelectedRecord = this.domain.currentSelectedRecord;
                         this.domain.savedRskTypeGridOriginalData = this.domain.rskTypeGridOriginalData;
                         this.domain.savedRskTypeGridData = this.domain.rskTypeGridData;
-                        this.domain.savedRskTypeGridResults = this.domain.rskTypeGridResults;
+                        this.domain.savedgridDataResults = this.domain.gridDataResults;
                         this.domain.savedIsScreenReadOnly = this.domain.isScreenReadOnly;
                         let dateModifiedData = data.rskTypeHistList.map(row => {
                             this.prepareDataForUi(row);
@@ -239,7 +285,7 @@ class RskTypeController extends ComponentController {
                         this.domain.rskTypeGridData = angular.copy(dateModifiedData);
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = this.domain.rskTypeGridData[0];
-                        this.domain.rskTypeGridResults = angular.copy(this.domain.rskTypeGridData);
+                        this.domain.gridDataResults = angular.copy(this.domain.rskTypeGridData);
                         this.domain.isScreenReadOnly = true;
                         this.scope.$broadcast('RSK_SHOW_HISTORY_CHANGED');
                     }
@@ -251,7 +297,7 @@ class RskTypeController extends ComponentController {
             this.domain.currentSelectedRecord = this.domain.savedCurrentSelectedRecord;
             this.domain.rskTypeGridOriginalData = this.domain.savedRskTypeGridOriginalData;
             this.domain.rskTypeGridData = this.domain.savedRskTypeGridData;
-            this.domain.rskTypeGridResults = this.domain.savedRskTypeGridResults;
+            this.domain.gridDataResults = this.domain.savedgridDataResults;
             this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
             this.scope.$broadcast('RSK_SHOW_HISTORY_CHANGED');
         }
@@ -553,11 +599,13 @@ class RskTypeController extends ComponentController {
         let goingToState = super.getGoingToState();
         let relationTabList = [ 'rskTypeRelApprovalGroup', 'rskTypeRelProcessReport', 'rskTypeRelPotentialAreasOfImpact', 'rskTypeRelCaType' ];
         let rskTypeTabListWithoutListAndUiConfigTab = [ 'rskTypeActivation', 'rskTypeComments', 'rskEscalation', 'rskTypeVoidRevisionReassignment' ];
+        let allowedState = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypenotifications.rsktypeescalation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (rskTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypenotifications.rsktypeescalation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.rsktype.rsktypeuiconfig') && !allowedState.includes(goingToState))) {
+            shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
     }
@@ -572,7 +620,11 @@ class RskTypeController extends ComponentController {
                 let shouldPreventStateChange = this.checkShouldPreventStateChange();
                 if (shouldPreventStateChange) {
                     event.preventDefault();
-                    this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (!this.domain.saveDataWarningModalActive) {
+                        this.domain.saveDataWarningModalActive = true;
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => this.domain.saveDataWarningModalActive = false);
+                    }
                 }
                 doLogout = false; }
                 break;
@@ -617,7 +669,34 @@ class RskTypeController extends ComponentController {
             });
             return false;
         }
+        return this.validateEvaluationIndicators();
+    }
 
+    validateEvaluationIndicators() {
+        let evaluationIndicatorFields =
+        [
+            "riskEvalAcceptable",
+            "riskEvalRare",
+            "riskEvalTolerable",
+            "riskEvalImprobable",
+            "riskEvalUndesirable",
+            "riskEvalPossible",
+            "riskEvalIntolerable",
+            "riskEvalProbable"
+        ];
+
+        for (let index in evaluationIndicatorFields) {
+            let indicator = evaluationIndicatorFields[index];
+            if (this.domain.currentSelectedRecord &&
+                this.isNullOrEmpty(this.domain.currentSelectedRecord[indicator])) {
+                this.messageDialogBoxService
+                    .show(this.getVariMessage("RISK_EVALUATION_INDICATOR_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                    .then( (res) => {
+                        this.doFocus(indicator);
+                    });
+                return false;
+            }
+        }
         return true;
     }
 
@@ -625,6 +704,14 @@ class RskTypeController extends ComponentController {
         // record.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
         this.convertDataForUi(record);
         record.nextRunDate = this.frmtDateToDate(record.nextRunDate);
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

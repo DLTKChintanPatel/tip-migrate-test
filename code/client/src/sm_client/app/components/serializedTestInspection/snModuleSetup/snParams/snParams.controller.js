@@ -1,4 +1,4 @@
-// LINT_TAG AB5B040EB8A3521B05F51937922844DCFD298678BBB9E8127A547596E32641E8
+// LINT_TAG F5B169779962EB00A226E390BB92A6B5AEB663F2432C69243041FC4B025BD239
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6,7 +6,7 @@ import ComponentController from '../../../components.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class SnParamsController extends ComponentController {
-    constructor(name, dataService, snparamsdomain, snparamsservice, $state, $stateParams, $q, $scope) {
+    constructor(name, dataService, snparamsdomain, snparamsservice, $state, $stateParams, $q, $scope, $timeout) {
         super(name, dataService, $state, $q, $scope);
         this.domain = snparamsdomain;
         this.snparamsservice = snparamsservice;
@@ -19,6 +19,7 @@ class SnParamsController extends ComponentController {
         this.validateUnAuthorizedAccess('SNfrmSnSetup482');
         var self = this;
         super.activate();
+        this.timeout = $timeout;
     }
 
     // Navigation
@@ -82,6 +83,7 @@ class SnParamsController extends ComponentController {
     cancelEdit() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.resetFlags();
+            this.domain.localizationService.cancelChanges();
             this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
             this.snParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
         });
@@ -94,15 +96,15 @@ class SnParamsController extends ComponentController {
     }
 
     checkSaveDataFlag () {
-        return this.domain.saveDataDisable;
+        return this.domain.saveDataDisable && !this.isLanguageEdited();
     }
 
     allowPrev() {
-        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSnParamsRecordIndex > 0;
+        return this.domain.currentGridResults && this.domain.saveDataDisable && !this.isLanguageEdited() && this.domain.currentSnParamsRecordIndex > 0;
     }
 
     allowNext() {
-        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSnParamsRecordIndex < (this.domain.currentGridResults.length - 1);
+        return this.domain.currentGridResults && this.domain.saveDataDisable && !this.isLanguageEdited() && this.domain.currentSnParamsRecordIndex < (this.domain.currentGridResults.length - 1);
     }
 
     createNewRevision() {
@@ -269,11 +271,23 @@ class SnParamsController extends ComponentController {
         }
     }
 
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveWarningPrompt());
+        }
+    }
+
     saveWarningPrompt() {
         if (this.domain.selectedListRow ) {
             if (this.domain.selectedListRow.snsetupSn > 0) {
-                this.warningYesNoMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_SNSETUP;
-                angular.element("#snParamsYesNoParentWarningModal").modal("show");
+                this.warningYesNoMessage = this.getVariMessage("DO_YOU_WISH_TO_UPDATE_SNSETUP");
+                this.timeout(() => {
+                    angular.element("#snParamsYesNoParentWarningModal").modal("show");
+                }, 0);
                 this.softWarningMessageClickYes = this.saveDataToDb;
                 this.softWarningMessageClickNo = null;
             } else if (this.domain.selectedListRow.snsetupSn == 0) {
@@ -330,6 +344,10 @@ class SnParamsController extends ComponentController {
                 });
             }
         });
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
     }
 }
 export default SnParamsController;

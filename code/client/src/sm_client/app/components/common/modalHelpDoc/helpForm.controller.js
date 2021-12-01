@@ -1,4 +1,4 @@
-// LINT_TAG 2B1A220A2AF18F344A8098848EDF98884A154E785B998508E745085B6994A8A7
+// LINT_TAG 18D3A180FF083E871D1B3403CA7F3578F33137E85A62C931263C8E5CE72FEEB3
 
 'use strict';
 import $log from 'hlog';
@@ -49,9 +49,18 @@ class HelpFormController {
         this.currentVari = this.vari;
     }
 
+    getHelpDocRoot() {
+        let helpDocRoot = "../../tipqa-help";
+        if (this.userData.businessUnitObj.webHelpRootDir && this.userData.businessUnitObj.webHelpRootDir.includes("tipqa-help")) {
+            helpDocRoot = this.userData.businessUnitObj.webHelpRootDir;
+        }
+        return helpDocRoot;
+    }
+
     //This method reads the alais.xml file to find the path to the (default) .htm file that holds the content for the modal.
     getFile() {
-        var alaisFilePath = "../mchelp/helpDoc/WHP/Data/Alias.xml";
+        let helpDocRoot = this.getHelpDocRoot();
+        var alaisFilePath = helpDocRoot + "/helpDoc/WHP/Data/Alias.xml";
 
         $.get(alaisFilePath, function (data) {
             var dataInString = new XMLSerializer().serializeToString(data);     //Converts .xml file object to a string.
@@ -69,7 +78,7 @@ class HelpFormController {
                 dataPath = dataPath.substring(1);
             }
 
-            var filePath = "../mchelp/helpDoc/WHP/Content/" + dataPath;       //The path of the file to read in loadContents method.
+            var filePath = helpDocRoot + "/helpDoc/WHP/Content/" + dataPath;       //The path of the file to read in loadContents method.
             childScope.loadContents(filePath);
         });
     }
@@ -205,7 +214,8 @@ class HelpFormController {
 
     //Open the Madcap web help page in a new tab. This method is called from a button press in the html.
     openHelp() {
-        window.open('../mchelp/mchelp.html?docId=' + fileHelpPage, '_blank');
+        let helpDocRoot = this.getHelpDocRoot();
+        window.open(helpDocRoot + '/mchelp.html?docId=' + fileHelpPage, '_blank');
         // FMCOpenHelp(fileHelpPage, null, null, null, null);
     }
 

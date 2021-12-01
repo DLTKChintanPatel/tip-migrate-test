@@ -1,4 +1,4 @@
-// LINT_TAG 32474B269B603AC6B33E635E11510300F4D0498E773D921705058C15A8D2DD98
+// LINT_TAG BB1D40548DA37EE2DE42F9FB0C64A37290854B17C8573211B15B7685A3408D43
 'use strict';
 import $log from 'hlog';
 import fmeEscalationController from '../fmeEscalation.controller';
@@ -10,7 +10,6 @@ class fmeEscalationQueryController extends fmeEscalationController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.queryData = [];
         this.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
-        this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         var self = this;
         $scope.$on('tip:logout', () => {
@@ -46,7 +45,11 @@ class fmeEscalationQueryController extends fmeEscalationController {
                 } else {
                     this.fmeTypeList = data.fmeTypeList ? data.fmeTypeList : [];
                     this.fmeTypeList.forEach(fmeType => {
-                        fmeType.fullDesc = fmeType.type + TYPE_DESCRIPTION_SEPARATOR + fmeType.typeDesc;
+                        if (!this.isNullOrEmptyZeroAsNotNull(fmeType.typeDesc)) {
+                            fmeType.fullDesc = fmeType.type + TYPE_DESCRIPTION_SEPARATOR + fmeType.typeDesc;
+                        } else {
+                            fmeType.fullDesc = fmeType.type;
+                        }
                     });
                 }
             });
@@ -81,22 +84,16 @@ class fmeEscalationQueryController extends fmeEscalationController {
         }
     }
 
-    selectAllOpenStatus() {
-        if (!this.allOpenStatusSelected) {
-            this.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
-            this.allOpenStatusSelected = true;
-            this.toggleBtn = this.vari[0].CLEAR;
-        } else {
-            this.queryData.selectedStatus = "";
-            this.toggleBtn = this.vari[0].ALL_OPEN;
-            this.allOpenStatusSelected = false;
-        }
+    selectAllOpenStatus () {
+        this.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
+    }
+
+    selectNoStatus () {
+        this.queryData.selectedStatus = [];
     }
 
     clearQueryData() {
-        this.queryData = [];
-        this.toggleBtn = this.vari[0].ALL_OPEN;
-        this.allOpenStatusSelected = false;
+        this.queryData = {};
     }
 }
 

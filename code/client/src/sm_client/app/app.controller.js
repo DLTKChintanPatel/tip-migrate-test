@@ -1,4 +1,4 @@
-// LINT_TAG F4F550F153BE8975297B2B20B270E4F57B2605BD901D3FB27AB4984AA0E85B8F
+// LINT_TAG 5CB4467F994831926A520CB230AE4B0FA38AEF01F7233BC9CC1B25E544A932AD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1170,12 +1170,11 @@ class AppController extends ComponentController {
         };
 
         this.actuallyLogout = (deleteFiles) => {
+            dataService.deleteOnUnload = deleteFiles;
             if (deleteFiles) {
                 dataService.deleteFilesFromDirectory().then(() => {
-                    dataService.deleteCheckedInFiles().then(() => {
-                        this.$scope.$parent.$broadcast("tip:logout", "logout");
-                        console.log("app.controller logout invoked");
-                    });
+                    this.$scope.$parent.$broadcast("tip:logout", "logout");
+                    console.log("app.controller logout invoked");
                 });
             } else {
                 this.$scope.$parent.$broadcast("tip:logout", "logout");
@@ -1542,8 +1541,12 @@ class AppController extends ComponentController {
                         this.buHomeScreenComment = data.data.text;
                     }
                 });
+            angular.element('#businessUnitInfo').modal('show');
+            $('#businessUnitInfo .modal-content').resizable({
+                "handles": 'e, w, n, s'
+            });
+            $('#businessUnitInfo .modal-dialog').draggable();
         }
-        angular.element('#businessUnitInfo').modal('show');
     }
 
     updateSelectedFavoriteMenu() {
@@ -2525,9 +2528,22 @@ class AppController extends ComponentController {
                             }
                         ]
                     },
-                    /*{
-                        "menuName": lang.REPORTS
-                    },*/
+                    {
+                        "menuName": lang.REPORTS,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('SNfrmMTBFReporting1147') && this.userData.licenseInfo.fleetManagement,
+                                        "name":       lang.MTBF_REPORTING,
+                                        "url":        "app.snreports.mtbfreporting",
+                                        "parentName": "app.snreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmMTBFReporting1147 ? this.userData.menuAccessMap.SNfrmMTBFReporting1147.accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
                     {
                         "menuName": lang.ADMINISTRATION,
                         "ul":       [
@@ -2592,7 +2608,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnSetup482 ? this.userData.menuAccessMap.SNfrmSnSetup482.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnDeviceHistRptSetup482'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnDeviceHistRptSetup482') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.SN_PROCESS_REPORT_TYPE,
                                         "url":        "app.snprocreporttype.snprocreporttypelist",
                                         "parentName": "app.snprocreporttype",
@@ -2679,7 +2695,8 @@ class AppController extends ComponentController {
                                 "name":       lang.CHARACTERISTIC_MANAGEMENT,
                                 "url":        "app.charmanagement.charmanagementquery",
                                 "parentName": "app.charmanagement",
-                                "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiCharacteristicManagement2 ? this.userData.menuAccessMap.RIfrmRiCharacteristicManagement2.accessType : "N"
+                                "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiCharacteristicManagement2 ? this.userData.menuAccessMap.RIfrmRiCharacteristicManagement2.accessType : "N",
+                                "module":     "RI"
                             }
                         ]
                     },
@@ -2995,7 +3012,8 @@ class AppController extends ComponentController {
                                     "name":       lang.CHARACTERISTIC_MANAGEMENT,
                                     "url":        "app.charmanagement.charmanagementquery",
                                     "parentName": "app.charmanagement",
-                                    "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4 ? this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4.accessType : "N"
+                                    "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4 ? this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4.accessType : "N",
+                                    "module":     "IP"
                                 }
                             ]
                         } ]
@@ -4308,6 +4326,15 @@ class AppController extends ComponentController {
                                 "moduleAccess": 'GTfrmViewToolGTTransactions233'
                             },
                             {
+                                "isVisible":    this.userCanViewPageForGt('GTfrmConsumableTransaction231') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                "name":         lang.CONSUMABLE_TRANSACTION,
+                                "url":          "app.consumabletransaction.outtransaction",
+                                "parentName":   "app.consumabletransaction",
+                                "accessType":   this.userData && this.userData.menuAccessMap.GTfrmConsumableTransaction231 ? this.userData.menuAccessMap.GTfrmConsumableTransaction231.accessType : "N",
+                                "moduleName":   "GT",
+                                "moduleAccess": 'GTfrmConsumableTransaction231'
+                            },
+                            {
                                 "isVisible":    this.userCanViewPageForGt('GTfrmGageRRAnalysis231'),
                                 "name":         lang.GAGE_R_R_ANALYSIS,
                                 "url":          "app.gagerr.gagerrquery",
@@ -4484,6 +4511,20 @@ class AppController extends ComponentController {
                                 "moduleAccess": 'GTfrmReprintRpt245'
                             }
                         ]
+                    },
+                    {
+                        "name": lang.CONSUMABLE_INVENTORY,
+                        "li":   [
+                            {
+                                "isVisible":    this.userCanViewPageForGt('GTfrmReorderPoint1156'),
+                                "name":         lang.REORDER_POINT,
+                                "url":          "app.codemaintenance.reorderpoint",
+                                "parentName":   "app.codemaintenance.reorderpoint",
+                                "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmReorderPoint1156 ? this.userData.gtData.gtAccessMap.GTfrmReorderPoint1156.accessType : "N",
+                                "moduleName":   "GT",
+                                "moduleAccess": 'GTfrmReorderPoint1156'
+                            }
+                        ]
                     }
                 ]
             });
@@ -4590,6 +4631,42 @@ class AppController extends ComponentController {
                 ]
             });
         }
+
+        if (this.userData.gtData) {
+            gtAdmin.push({
+                "name": lang.CONSUMABLE_INVENTORY,
+                "li":   [
+                    {
+                        "isVisible":    this.userCanViewPageForGt('GTfrmConsumableItem1150') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                        "name":         lang.CONSUMABLE_ITEM,
+                        "url":          "app.consumableitem.consumableitemquery",
+                        "parentName":   "app.consumableitem",
+                        "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmConsumableItem1150 ? this.userData.gtData.gtAccessMap.GTfrmConsumableItem1150.accessType : "N",
+                        "moduleName":   "GT",
+                        "moduleAccess": 'GTfrmConsumableItem1150'
+                    },
+                    {
+                        "isVisible":    this.userCanViewPageForGt('GTfrmConsumableInventory1150') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                        "name":         lang.CONSUMABLE_INVENTORY,
+                        "url":          "app.consumableinventory.consumableinventoryquery",
+                        "parentName":   "app.consumableinventory",
+                        "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmConsumableInventory1150 ? this.userData.gtData.gtAccessMap.GTfrmConsumableInventory1150.accessType : "N",
+                        "moduleName":   "GT",
+                        "moduleAccess": 'GTfrmConsumableInventory1150'
+                    },
+                    {
+                        "isVisible":    this.userCanViewPageForGt('GTfrmViewConsumableTransactions1150') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                        "name":         lang.VIEW_CONSUMABLE_TRANSACTIONS,
+                        "url":          "app.viewconsumabletransactions.viewconsumabletransactionsquery",
+                        "parentName":   "app.viewconsumabletransactions",
+                        "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmViewConsumableTransactions1150 ? this.userData.gtData.gtAccessMap.GTfrmViewConsumableTransactions1150.accessType : "N",
+                        "moduleName":   "GT",
+                        "moduleAccess": 'GTfrmViewConsumableTransactions1150'
+                    }
+                ]
+            });
+        }
+
         menuItemArr.push({
             "menuName": lang.ADMINISTRATION,
             "ul":       gtAdmin
@@ -4638,7 +4715,7 @@ class AppController extends ComponentController {
                             },
                             {
                                 "isVisible":    this.userCanViewPageForGt('GTfrmGtStatusCodes262'),
-                                "name":         lang.ASSET_STATUS,
+                                "name":         lang.TOOLCONSUMABLE_STATUS,
                                 "url":          "app.codemaintenance.assetstatus.assetstatusquery",
                                 "parentName":   "app.codemaintenance.assetstatus",
                                 "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtStatusCodes262 ? this.userData.gtData.gtAccessMap.GTfrmGtStatusCodes262.accessType : "N",
@@ -5371,7 +5448,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmBinLocation953 ? this.userData.menuAccessMap.MDfrmBinLocation953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  true,
+                                        "isVisible":  this.userCanViewPage('MDfrmGCategoryCode953'),
                                         "name":       lang.CATEGORY_CODE,
                                         "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
                                         "parentName": "app.codemaintenance.mdcategorycode",
@@ -5903,7 +5980,7 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isVisible":  true,
+                                        "isVisible":  this.userCanViewPage('MDfrmGCategoryCode953'),
                                         "name":       lang.CATEGORY_CODE,
                                         "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
                                         "parentName": "app.codemaintenance.mdcategorycode",
@@ -6043,7 +6120,7 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isVisible":  true,
+                                        "isVisible":  this.userCanViewPage('MDfrmGCategoryCode953'),
                                         "name":       lang.CATEGORY_CODE,
                                         "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
                                         "parentName": "app.codemaintenance.mdcategorycode",
@@ -6527,12 +6604,35 @@ class AppController extends ComponentController {
     getEditorConfigBuConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 400;
+        editorConfig.height = '100%';
         editorConfig.readOnly = 'true'; // Readonly parms or function
         editorConfig.bindingOptions = {
             "value":    'vm.buHomeScreenComment',
             "readOnly": 'true',  // Readonly parms or function
             "disabled": 'false'
+        };
+        editorConfig.onInitialized = function(e) {
+            var htmlEditor = e.component;
+            // const Link = htmlEditor.get("formats/link");
+            // class PrefixLink extends Link {
+            //     static sanitize(url) {
+            //         let newUrl = super.sanitize(url, this.PROTOCOL_WHITELIST) ? (url.includes('https://') ? url : `https://${url}`) : this.SANITIZED_URL;
+            //         return newUrl;
+            //     }
+            // }
+            // htmlEditor.register({ "formats/link": PrefixLink });
+            var Link = htmlEditor.get("formats/link");
+            var builtInFunc = Link.sanitize;
+            Link.sanitize = function customSanitizeLinkInput(linkValueInput) {
+                var val = linkValueInput;
+
+                // do nothing, since this implies user's already using a custom protocol
+                if (/^\w+:/.test(val));
+                else if (!/^https?:/.test(val))
+                    val = "http://" + val;
+
+                return builtInFunc.call(this, val); // retain the built-in logic
+            };
         };
         return editorConfig;
     }
@@ -6603,7 +6703,11 @@ class AppController extends ComponentController {
     }
 
     openApplicationHelp() {
-        window.open('../mchelp/helpDoc/WHP/Default.htm', '_blank');
+        let helpDocRoot = "../../tipqa-help";
+        if (this.userData.businessUnitObj.webHelpRootDir && this.userData.businessUnitObj.webHelpRootDir.includes("tipqa-help")) {
+            helpDocRoot = this.userData.businessUnitObj.webHelpRootDir;
+        }
+        window.open(helpDocRoot + '/helpDoc/WHP/Default.htm', '_blank');
     }
 }
 

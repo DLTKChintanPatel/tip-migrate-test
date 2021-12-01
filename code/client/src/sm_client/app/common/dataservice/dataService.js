@@ -1,4 +1,4 @@
-// LINT_TAG 82EB445CFCC52902A12133D5542614589D6BE7F5E0C97A5CB2E413DF8478D8DD
+// LINT_TAG 9AF5B8244CD22D7CB629F6050F0857D5D793D95C4D8D7EC9F5DE4B3BE6302CBD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -46,6 +46,7 @@ class DataService {
         this.savedFiles = [];
         this.editedFiles = [];
         this.checkedInFiles = [];
+        this.deleteOnUnload = true;
     }
 
     deleteFilesFromDirectory () {
@@ -54,23 +55,6 @@ class DataService {
         this.editedFiles = [];
         return Promise.all(savedFiles.map(item => {
             return this.directoryHandle.removeEntry(item.filename).then(() => {
-            }, () => {
-            });
-        }));
-    }
-
-    registerCheckedInFile(directoryHandle, filename) {
-        this.checkedInFiles.push({
-            "directoryHandle": directoryHandle,
-            "filename":        filename
-        });
-    }
-
-    deleteCheckedInFiles () {
-        let checkedInFiles = this.checkedInFiles;
-        this.checkedInFiles = [];
-        return Promise.all(checkedInFiles.map(item => {
-            return item.directoryHandle.removeEntry(item.filename).then(() => {
             }, () => {
             });
         }));
@@ -299,6 +283,17 @@ class DataService {
 
     returnLanguage() {
         return this.languageObject;
+    }
+
+    updateLanguage(changes) {
+        let langProperties = this.languageObject[0];
+        if (changes && langProperties) {
+            changes.forEach(({ key, label }) => {
+                if (key && label) {
+                    langProperties[key] = label;
+                }
+            });
+        }
     }
 
     testConversion(params) {
@@ -1891,8 +1886,8 @@ class DataService {
         return this.doPut('ipMaintenance/saveIpCommonCriteria', params);
     }
 
-    getDescriptionListsData() {
-        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo');
+    getDescriptionListsData(params) {
+        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo', params);
     }
 
     createMultipleIpCriteriaFromCopyWiz(params) {
@@ -2162,7 +2157,7 @@ class DataService {
     }
 
     findPartGroupList(params) {
-        return this.doPut('audit/getPartGroupListForPartGroupToCommonCritRel', params);
+        return this.doPut('find/partGroup', params);
     }
 
     savePartGroupList(params) {
@@ -10897,6 +10892,14 @@ class DataService {
         return this.doPut('cm/reverseCmRecord', params);
     }
 
+    getLanguagePropertiesOnly(params) {
+        return this.doPut('getLanguagePropertiesOnly', params);
+    }
+
+    saveCustomLanguageProperties(params) {
+        return this.doPut('saveCustomLanguageProperties', params);
+    }
+
     getCmTypeToRptTypeRelList(params) {
         return this.doPut('cm/getCmTypeToRptTypeRelList', params);
     }
@@ -10923,6 +10926,42 @@ class DataService {
 
     saveRskEscalationData(params) {
         return this.doPut('rsk/saveRskEscalationData', params);
+    }
+
+    getConsumableItemList(params) {
+        return this.doPut('gt/getConsumableItemList', params);
+    }
+
+    saveOrUpdateConsumableItem(params) {
+        return this.doPut('gt/saveOrUpdateConsumableItem', params);
+    }
+
+    getConsumableInventoryList(params) {
+        return this.doPut('gt/getConsumableInventoryList', params);
+    }
+
+    saveOrUpdateConsumableInventory(params) {
+        return this.doPut('gt/saveOrUpdateConsumableInventory', params);
+    }
+
+    getViewConsumableTransactionsList(params) {
+        return this.doPut('gt/getViewConsumableTransactionsList', params);
+    }
+
+    checkOutConsumableTransaction(params) {
+        return this.doPut('gt/checkOutConsumableTransaction', params);
+    }
+
+    checkInConsumableTransaction(params) {
+        return this.doPut('gt/checkInConsumableTransaction', params);
+    }
+
+    getCustomElementsFromBothOpAndSpecInst(params) {
+        return this.doPut('sf/getCustomElementsFromBothOpAndSpecInst', params);
+    }
+
+    applyCustomDataChangesFromShopDataToAllBatchesInAGroup(params) {
+        return this.doPut('sn/dataCapture/applyCustomChangesToAllBatchInGroupFromShopData', params);
     }
 
     static factory($q, $http, restService) {

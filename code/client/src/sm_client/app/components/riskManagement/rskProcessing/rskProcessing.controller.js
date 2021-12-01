@@ -1,9 +1,10 @@
-// LINT_TAG E65A565297ABFFACFCC36505B8C86C114F9B22F43220433FA81DE653AD75BDEA
+// LINT_TAG BA1DA87B9DCF9D835E741FA36472EDD4126291E303DEA3DA6DF656DBC8038F90
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import lodash from 'lodash';
 
 class RskProcessingController extends RiskManagementController {
     constructor(rskProcessingService, dataService, $state, riskManagementDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, rskTypeDomain, riskManagementService, notificationService) {
@@ -26,6 +27,7 @@ class RskProcessingController extends RiskManagementController {
             this.rskRecord = {};
             this.rskTypeDomain = rskTypeDomain;
             this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -69,6 +71,10 @@ class RskProcessingController extends RiskManagementController {
             this.saveData();
         });
 
+        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeRskProcessingFields();
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("RSKProcessingParentId", displayAdminPane);
@@ -77,6 +83,13 @@ class RskProcessingController extends RiskManagementController {
         if (this.domain.editAfterNavigation) {
             this.domain.editAfterNavigation = false;
             this.dataModified();
+        }
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "rskTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
         }
     }
 
@@ -194,7 +207,7 @@ class RskProcessingController extends RiskManagementController {
 
     updateRskType(scope) {
         let self = scope;
-        if (self.isWebAdminAndFromUiConfig()) {
+        if (self.isWebAdminAndFromUiConfig() && (self.rskTypeDomain && !self.rskTypeDomain.isFieldReadOnly)) {
             self.removeFieldsFromAdminDrawerView();
             self.updateCustomElementsValidations(self);
             self.rskTypeDomain.recordEdited = true;
@@ -323,7 +336,7 @@ class RskProcessingController extends RiskManagementController {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
         // this.sortableOptionsRiskAssessmentView = this.getSortableOptionsProperties('riskAssessmentView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
             this.disableSortableOptions();
         }
     }
@@ -702,9 +715,19 @@ class RskProcessingController extends RiskManagementController {
             }
         ];
 
-        if (this.isViewOnlyUIConfig()) {
+        if (this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.rskTypeDomain) {
+            [ ...this.standardView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "rskTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 

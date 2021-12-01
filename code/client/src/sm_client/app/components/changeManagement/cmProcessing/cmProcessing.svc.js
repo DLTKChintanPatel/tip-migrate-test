@@ -1,4 +1,4 @@
-// LINT_TAG 7A9EA4DE9543EAE07E785E7AD6BAE9A4F36BCE2F5929C31DDD339CCAE449F865
+// LINT_TAG B03CB0BDED428B8C6EDD9E3DDE6A8508A8CDB6D6260D8B3852E976BFAFA4E680
 'use strict';
 
 class CmProcessingService {
@@ -39,16 +39,16 @@ class CmProcessingService {
                 "alignment":    'center',
                 "minWidth":     120,
                 "dataType":     'string',
-                "dataField":    'newRev',
-                "caption":      lang.NEW_REVISION,
+                "dataField":    'oldRev',
+                "caption":      lang.OLD_REVISION,
                 "allowEditing": self.canEditCmProcessingGrid(),
             },
             {
                 "alignment":    'center',
                 "minWidth":     120,
                 "dataType":     'string',
-                "dataField":    'oldRev',
-                "caption":      lang.OLD_REVISION,
+                "dataField":    'newRev',
+                "caption":      lang.NEW_REVISION,
                 "allowEditing": self.canEditCmProcessingGrid(),
             },
             {

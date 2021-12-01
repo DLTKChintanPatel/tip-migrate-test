@@ -3,23 +3,25 @@
         <div class="col-sm-12 pull-right">
             <div class="row margin-btn-rows">
                 <div class="col-sm-3" style="margin-left: 0px;margin-right: 0px">
-                        <i id="autoScanCircle" class="fa fa-circle" style="font-size:24px;color:red;margin-top: 10px;"></i>
-                       <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.isScreenReadOnly || vm.manualMode" type="button" name="button" ng-click="vm.autoScan()">
+                        <div id="autoScanCircle" class="bordered-circle" style="height:24px;width: 24px;background-color: red;"></div>
+                        <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.isScreenReadOnly || vm.manualMode" type="button" name="button" ng-click="vm.autoScan()">
                             {{vm.autoScanLabel}}</button>
                         <button id="manualScan" class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.autoScanOngoing" type="button" name="button" ng-click="vm.manualScanToggle()">
                             {{vm.manualScanLabel}}</button>
+                        <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly" type="button" name="button" ng-click="vm.resetBubbles()">
+                            {{vm.vari[0].RESET}}</button>
                 </div>
                 <div class="col-sm-2">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INSPECTION_TYPE}}">
                             {{vm.vari[0].INSPECTION_TYPE}}</legend>
                         <div class="row">
-                            <div class="col-md-12">
+                            <div class="col-md-6">
                                 <div dx-check-box="{text: vm.vari[0].RECEIVING, bindingOptions: {disabled: 'vm.isScreenReadOnly'}}"
                                     ng-change="vm.inspectionTypeChanged('RI')" ng-model="vm.inspectionTypeRi">
                                 </div>
                             </div>
-                            <div class="col-md-12">
+                            <div class="col-md-6">
                                 <div dx-check-box="{text: vm.vari[0].IN_PROCESS, bindingOptions: {disabled: 'vm.isScreenReadOnly'}}"
                                     ng-change="vm.inspectionTypeChanged('IP')" ng-model="vm.inspectionTypeIp">
                                 </div>
@@ -28,15 +30,13 @@
                     </fieldset>
                 </div>
                 <div class="col-sm-7" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly" type="button" name="button" ng-click="vm.resetBubbles()">
-                        {{vm.vari[0].RESET}}</button>
                     <button class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" ng-click="vm.globalTolerances()">
                         {{vm.vari[0].GLOBAL_TOLERANCES}}</button>
                     <button class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" ng-click="vm.default()">
-                        {{vm.vari[0].DEFAULT}}</button>
+                        {{vm.vari[0].SESSION_DEFAULTS}}</button>
                     <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.completeDisabled()" type="button" name="button" ng-click="vm.complete()">
                         {{vm.vari[0].COMPLETE}}</button>
-                    <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.domain.recordEdited" type="button" name="button" ng-click="vm.toggleOverlay()">
+                    <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.toggleDisabled()" type="button" name="button" ng-click="vm.toggleOverlay()">
                         {{vm.vari[0].TOGGLE_OVERLAY}}</button>
                     <button class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" ng-click="vm.openDrawingSegments()">
                         {{vm.vari[0].DRAWING_SEGMENTS}}</button>
@@ -44,14 +44,11 @@
             </div>
         </div>   
     </div>
-    <div class="row" style="margin-top: 20px;">
-        <div class="row text-center">
+    <div class="row">
+        <div class="row text-center" style="margin-top: 10px;">
             <label">{{vm.pageLabel}}</label>
         </div>
-        <div id="tab_identification" class="col-md-12"> 
-            <div class="fixed-footer-button" ng-show="!vm.charDimensionPaneVisible">
-                <canvas id="cornerPan"></canvas>
-            </div>
+        <div id="tab_identification" class="col-md-12" style="margin-top: 10px;"> 
             
             <div style="overflow: hidden;">
                 <ul id="rightClickMenu" class="bubbleRightClickOptions">
@@ -61,7 +58,14 @@
                     <li ng-click="vm.resetCanvasSize()">{{vm.vari[0].RESET_CANVAS_SIZE}}</li>
                 </ul>
             </div>
-            <div class="row" style="overflow: hidden;">
+            <div id="canvasDiv" class="row" style="overflow: hidden; border: 2px solid black; margin-right: 5px; height: 900px;">
+                
+                <div style="position: absolute;">
+                    <div id="miniMap" class="fixed-footer-button" ng-show="!vm.charDimensionPaneVisible">
+                        <canvas id="cornerPan"></canvas>
+                    </div>
+                </div>
+
                 <div style="position: absolute; z-index:100; top:200px; right: 5px" ng-show="!vm.charDimensionPaneVisible">
                     <button class="btn btn-default" ng-if="vm.allowNextPage()" ng-click="vm.nextPage()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
                 </div>
@@ -81,23 +85,24 @@
             <div>
                 <canvas id="namePlate" style="visibility: hidden;display:none;"></canvas>
             </div>
-            <tipadminuidrawer ng-show="!vm.charDimensionPaneVisible" elements-array="vm.charManageDrawerView" 
+            <tipadminuidrawer ng-show="!vm.charDimensionPaneVisible" elements-array="vm.charManageDrawerView" on-handle-clicked="vm.headerPanelClicked(showPanel)"
                 sortable-obptions="vm.sortableOptionsHeaderDrawer" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         </div>
         <div id="charDimensionPane" class="char-dimension-pane">
             <div class="row">
-                <label> {{ vm.vari[0].CHARACTERISTIC_DIMENSION_VIEWER }}</label>
+                <label> {{ vm.vari[0].CHARACTERISTIC_VIEWER }}</label>
             </div>
             <div class="row margin-btn-rows">
-                <div id="charBody" style="border-color:black; border-width: 1px;">
-                    <canvas id="charDim" style="height: 200px;width: 350px; margin-left: 25px; margin-right: 25px;background-color: white; "></canvas>
+                <div class="col-sm-12">
+                    <div id="charBody" style="background-color: white; border:1px solid black; overflow-y: auto;height: 200px;">
+                    </div>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-5">
                     <label class="pull-right"> {{ vm.vari[0].CRITERIA_CODE}}</label>
                 </div>
-                <div class="col-sm-6">
+                <div class="col-sm-7">
                     <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.critCode" 
                     ng-class="{'required-field': true}" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                 </div>
@@ -111,14 +116,14 @@
                     ng-options="temp.fontSymbol as temp.name for temp in vm.charDropDownList" ng-disabled="!vm.charDimEnabled"></select>
                 </div>
                 <div class="col-sm-2">
-                    <label class="gdtSymbolSpan" style="background-color: white; font-size:20px;margin-top:2.5px"> {{vm.currentBubbleRow.characteristic}}</label>
+                    <label class="gdtSymbolSpan" ng-show="vm.currentBubbleRow.characteristic != 'Other'" style="background-color: white; font-size:20px;margin-top:2.5px; border:1px solid black;"> {{vm.currentBubbleRow.characteristic}}</label>
                 </div>
             </div>
             <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.characteristic == ''">
                 <div class="col-sm-5">
                     
                 </div>
-                <div class="col-sm-6">
+                <div class="col-sm-7">
                     <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.charOthers" 
                     ng-disabled="!vm.charDimEnabled" class="form-control"/>
                 </div>
@@ -127,7 +132,7 @@
                 <div class="col-sm-5">
                     <label class="pull-right"> {{ vm.vari[0].TOLERANCE_CONTROL}}</label>
                 </div>
-                <div class="col-sm-6">
+                <div class="col-sm-7">
                     <select ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.toleranceType" class="form-control" 
                     ng-options="temp.id as temp.name for temp in vm.toleranceTypeList" ng-disabled="!vm.charDimEnabled"></select>
                 </div>
@@ -136,23 +141,24 @@
                 <div class="col-sm-5">
                     <label class="pull-right"> {{ vm.vari[0].MULTI}}</label>
                 </div>
-                <div class="col-sm-6">
-                    <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.multi" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                <div class="col-sm-7">
+                    <input type="text" validate-number max="9999999999" min="1" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.multi" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-5">
-                    <label ng-attr-title="{{vm.vari[0].ATTRIBUTE }}">
-                    <input type="radio" ng-change="vm.charDimModified()" ng-disabled="!vm.charDimEnabled" ng-model="vm.currentBubbleRow.valueType" value="A">
-                        {{ vm.vari[0].ATTRIBUTE }}
-                    </label> 
                 </div>
-                <div class="col-sm-5">   
-                    <label ng-attr-title="{{vm.vari[0].VARIABLE }}">
-                    <input type="radio" ng-change="vm.charDimModified()"  ng-disabled="!vm.charDimEnabled" ng-model="vm.currentBubbleRow.valueType" value="V">
-                        {{ vm.vari[0].VARIABLE }}
-                    </label>  
+                <div class="col-sm-7">
+                        <label ng-attr-title="{{vm.vari[0].ATTRIBUTE }}">
+                        <input type="radio" ng-change="vm.charDimModified()" ng-disabled="!vm.charDimEnabled" ng-model="vm.currentBubbleRow.valueType" value="A">
+                            {{ vm.vari[0].ATTRIBUTE }}
+                        </label> 
+                        <label ng-attr-title="{{vm.vari[0].VARIABLE }}">
+                        <input type="radio" ng-change="vm.charDimModified()"  ng-disabled="!vm.charDimEnabled" ng-model="vm.currentBubbleRow.valueType" value="V">
+                            {{ vm.vari[0].VARIABLE }}
+                        </label>  
                 </div>
+                
             </div>
             <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.valueType == 'V' && vm.currentBubbleRow.toleranceType != ''">
                 <div class="tipitem margin-betn-divs">
@@ -161,96 +167,96 @@
                         <div class="col-sm-5">
                             <label class="pull-right"> {{ vm.vari[0].TARGET}}</label>
                         </div>
-                        <div class="col-sm-6">
-                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.target" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                        <div class="col-sm-7">
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.target" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'B' || vm.currentBubbleRow.toleranceType == 'U' || vm.currentBubbleRow.toleranceType == 'T'">
                         <div class="col-sm-5">
                             <label class="pull-right"> {{ vm.vari[0].BILETERAL_TOLERANCE}}</label>
                         </div>
-                        <div class="col-sm-6">
-                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.bilateralTolerance" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                        <div class="col-sm-7">
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.bilateralTolerance" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'M' || vm.currentBubbleRow.toleranceType == 'N'">
                         <div class="col-sm-5">
                             <label class="pull-right"> {{ vm.vari[0].MINIMUM}}</label>
                         </div>
-                        <div class="col-sm-6">
-                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.minimum" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                        <div class="col-sm-7">
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.minimum" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'M' || vm.currentBubbleRow.toleranceType == 'N'">
                         <div class="col-sm-5">
                             <label class="pull-right"> {{ vm.vari[0].NEGATIVE_TOLERANCE}}</label>
                         </div>
-                        <div class="col-sm-6">
-                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.negativeTolerance" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                        <div class="col-sm-7">
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.negativeTolerance" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'M' || vm.currentBubbleRow.toleranceType == 'X'">
                         <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].MAXIMUM}}</label>
                         </div>
-                        <div class="col-sm-6">
-                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.maximum" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                        <div class="col-sm-7">
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.maximum" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'M' || vm.currentBubbleRow.toleranceType == 'X'">
                         <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].POSITIVE_TOLERANCE}}</label>
                         </div>
-                        <div class="col-sm-6">
-                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.positiveTolerance" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                        <div class="col-sm-7">
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.positiveTolerance" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
                         <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].HOLE_DIA_MAX}}</label>
                         </div>
-                        <div class="col-sm-6">
-                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.holeDiaMax" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                        <div class="col-sm-7">
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.holeDiaMax" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
                         <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].HOLE_DIA_MIN}}</label>
                         </div>
-                        <div class="col-sm-6">
-                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.holeDiaMin" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                        <div class="col-sm-7">
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.holeDiaMin" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
                         <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].DIM_Y_MAX}}</label>
                         </div>
-                        <div class="col-sm-6">
-                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.dimYMax" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                        <div class="col-sm-7">
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.dimYMax" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
                         <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].DIM_Y_MIN}}</label>
                         </div>
-                        <div class="col-sm-6">
-                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.dimYMin" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                        <div class="col-sm-7">
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.dimYMin" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
                         <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].DIM_X_MAX}}</label>
                         </div>
-                        <div class="col-sm-6">
-                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.dimXMax" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                        <div class="col-sm-7">
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.dimXMax" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
                         <div class="col-sm-5">
                             <label class="pull-right">{{vm.vari[0].DIM_X_MIN}}</label>
                         </div>
-                        <div class="col-sm-6">
-                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.dimXMin" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                        <div class="col-sm-7">
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.dimXMin" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                         </div>
                     </div>
                 </div>
@@ -264,31 +270,31 @@
                 <div class="col-sm-5">
                     <label class="pull-right">{{vm.vari[0].PRIMARY}}</label>
                 </div>
-                <div class="col-sm-6">
-                    <input type="text" maxlength="1" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.primary" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                <div class="col-sm-7">
+                    <input type="text" maxlength="1" capitalize="true" ng-change="vm.datumModified('primary')" ng-model="vm.currentBubbleRow.primary" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                 </div>
             </div>
             <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
                 <div class="col-sm-5">
                     <label class="pull-right">{{vm.vari[0].SECONDARY}}</label>
                 </div>
-                <div class="col-sm-6">
-                    <input type="text" maxlength="1" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.secondary" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                <div class="col-sm-7">
+                    <input type="text" maxlength="1" capitalize="true" ng-change="vm.datumModified('secondary')" ng-model="vm.currentBubbleRow.secondary" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                 </div>
             </div>
             <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
                 <div class="col-sm-5">
                     <label class="pull-right">{{vm.vari[0].TERTIARY}}</label>
                 </div>
-                <div class="col-sm-6">
-                    <input type="text" maxlength="1" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.tertiary" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                <div class="col-sm-7">
+                    <input type="text" maxlength="1" capitalize="true" ng-change="vm.datumModified('tertiary')" ng-model="vm.currentBubbleRow.tertiary" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-5">
                     <label class="pull-right">{{vm.vari[0].ACCOUNTABILITY_TYPE}}</label>
                 </div>
-                <div class="col-sm-6">
+                <div class="col-sm-7">
                     <select class="form-control" ng-model="vm.currentBubbleRow.accountability" ng-disabled="!vm.charDimEnabled" ng-change="vm.charDimModified()"
                     ng-options="temp.value as temp.label for temp in vm.accountabilityValues"></select> 
                 </div>
@@ -297,31 +303,33 @@
                 <div class="col-sm-5">
                     <label class="pull-right">{{vm.vari[0].REFERENCE_LOCATION}}</label>
                 </div>
-                <div class="col-sm-6">
+                <div class="col-sm-7">
                     <input type="text" maxlength="1" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.referenceLocation" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-sm-12">
+                <div class="tipitem margin-betn-divs">
+                    <label class="section-font-size-header">{{vm.vari[0].CRITERIA_INSTRUCTION}}</label>
                     <div ng-attr-title="{{vm.vari[0].CRITERIA_INSTRUCTION}}">
-                        <span>
-                        <label class="wrap-lablel" style="width:95px">{{vm.vari[0].CRITERIA_INSTRUCTION}}</label>
-                        <label ng-click="vm.openZoomMemoForm(vm.critInstructionElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
-                        </span>
-                        <textarea class="form-control form-control-static" ng-disabled="!vm.charDimEnabled" style="background-color: white;" ng-change="vm.charDimModified()" resize="none" rows="4" ng-model="vm.currentBubbleRow.critInstruction"></textarea>
+                        <div class="col-sm-12">
+                            <span>
+                            <label ng-click="vm.openZoomMemoForm(vm.critInstructionElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                            </span>
+                            <textarea class="form-control form-control-static" ng-disabled="!vm.charDimEnabled" style="background-color: white;" ng-change="vm.charDimModified()" resize="none" rows="4" ng-model="vm.currentBubbleRow.critInstruction"></textarea>
+                        </div>
                     </div>
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-sm-6">
+                <div class="col-sm-8">
                     <button class="btn btn-sm btn-primary" ng-disabled="" type="button" name="button" ng-click="vm.openCriteria()">
                         {{vm.vari[0].OPEN_CRITERIA}}</button>
                 </div>
-                <div class="col-sm-3">
+                <div class="col-sm-2">
                     <button class="btn btn-sm btn-primary pull-right" ng-disabled="" type="button" name="button" ng-click="vm.deleteBubble()">
                         {{vm.vari[0].DELETE}}</button>
                 </div>
-                <div class="col-sm-3">
+                <div class="col-sm-2">
                     <button class="btn btn-sm btn-primary pull-right" ng-disabled="" type="button" name="button" ng-click="vm.bubbleAcceptEdit()">
                         {{vm.acceptEditLabel}}</button>
                 </div>
@@ -451,7 +459,7 @@
                 <div class='row'>
                     <div class="col-md-12 col-sm-12 col-xs-12"> 
                         <div class="tipitem margin-betn-divs">
-                            <label class="section-font-size-header">{{ vm.vari[0].INSPECTION_FREQUENCY }}</label>
+                            <label class="section-font-size-header">{{ vm.vari[0].SCHEDULING }}</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <div class="tipitem margin-betn-divs">
@@ -496,7 +504,7 @@
                                         <div class="col-sm-6">
                                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].FREQUENCY}}">{{vm.vari[0].FREQUENCY }}</label>
                                             <input type="text" validate-number id="frequency" ng-model="vm.charManagementRecord.frequency" min="0" max="9999"
-                                            ng-disabled="vm.isScreenReadOnly || vm.frequencyDisable" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
+                                            ng-disabled="vm.isScreenReadOnly || vm.charManagementRecord.periodType != 'S'" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
                                         </div>
                                         <div class="col-sm-6">
                                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].PEICES_AND_LOTS}}">{{vm.vari[0].PEICES_AND_LOTS }}</label>
@@ -601,7 +609,7 @@
                             <label class="text-center">{{vm.vari[0].DECIMAL_TOL}}</label>
                         </div>
                         <div class="col-sm-5">
-                            <input type="text" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.decimalTol" 
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.decimalTol" 
                                 ng-disabled="vm.isScreenReadOnly" class="form-control"/>
                         </div>
                     </div>
@@ -610,7 +618,7 @@
                             <label class="text-center">{{vm.vari[0].DECIMAL_TOL_X}}</label>
                         </div>
                         <div class="col-sm-5">
-                            <input type="text" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.decimalTolX" 
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.decimalTolX" 
                                 ng-disabled="vm.isScreenReadOnly" class="form-control"/>
                         </div>
                     </div>
@@ -619,7 +627,7 @@
                             <label class="text-center">{{vm.vari[0].DECIMAL_TOL_XX}}</label>
                         </div>
                         <div class="col-sm-5">
-                            <input type="text" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.decimalTolXX" 
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.decimalTolXX" 
                                 ng-disabled="vm.isScreenReadOnly" class="form-control"/>
                         </div>
                     </div>
@@ -628,7 +636,7 @@
                             <label class="text-center">{{vm.vari[0].DECIMAL_TOL_XXX}}</label>
                         </div>
                         <div class="col-sm-5">
-                            <input type="text" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.decimalTolXXX" 
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.decimalTolXXX" 
                                 ng-disabled="vm.isScreenReadOnly" class="form-control"/>
                         </div>
                     </div>
@@ -639,7 +647,7 @@
                             <label class="text-center">{{vm.vari[0].ANGLE_TOL}}</label>
                         </div>
                         <div class="col-sm-5">
-                            <input type="text" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.angleTol" 
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.angleTol" 
                                 ng-disabled="vm.isScreenReadOnly" class="form-control"/>
                         </div>
                     </div>
@@ -648,7 +656,7 @@
                             <label class="text-center">{{vm.vari[0].ANGLE_TOL_X}}</label>
                         </div>
                         <div class="col-sm-5">
-                            <input type="text" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.angleTolX" 
+                            <input type="text" validate-number max="9999999.999999" min="0" ng-change="vm.dataModified()" ng-model="vm.charManagementRecord.angleTolX" 
                                 ng-disabled="vm.isScreenReadOnly" class="form-control"/>
                         </div>
                     </div>

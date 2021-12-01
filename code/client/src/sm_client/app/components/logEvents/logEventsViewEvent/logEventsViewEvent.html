@@ -64,7 +64,7 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].EVENT_SEGMENT_CAPTURE}}">{{vm.vari[0].EVENT_SEGMENT_CAPTURE}}</legend>
                     <div class="row">
-                        <div id="eventSegmentCapture" class="col-md-12" style="resize: both; overflow: auto" on-resize="vm.handleUiResize(width, height)">
+                        <div id="eventSegmentCapture" class="col-md-12" style="resize: both; overflow: auto; max-width: 100%;" on-resize="vm.handleUiResize(width, height)">
                             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView" ng-if="vm.isFromUIConfig || (vm.generalView && vm.generalView.length > 0)">
                                 <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.generalView">
                                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
@@ -83,7 +83,7 @@
                             <div class="row">
                                 <div class="col-md-10">
                                     <label ng-attr-title="{{vm.vari[0].INTERVAL_ITEM_HOURS}}">{{vm.vari[0].INTERVAL_ITEM_HOURS}}</label>
-                                    <input type="text" validate-number class="form-control" max="999999999" min="0" ng-disabled="vm.recordViewOnly || !vm.eventRecord.incrIntervalItems || !vm.eventRecord.incrIntItemHours" ng-model="vm.record.intervalItemHours" ng-blur="vm.dataChanged()" name="none" autocomplete="off"/>
+                                    <input type="text" validate-number class="form-control" max="999999999" min="-999999999" ng-disabled="vm.recordViewOnly || !vm.eventRecord.incrIntervalItems || !vm.eventRecord.incrIntItemHours" ng-model="vm.record.intervalItemHours" ng-blur="vm.dataChanged()" name="none" autocomplete="off"/>
                                 </div>
                                 <div class="col-md-2">
                                     <span ng-click="vm.showEventInfo()" ng-disabled="vm.uiconfigdomain" style="pointer-events: auto;cursor:pointer">
@@ -232,7 +232,7 @@
                                 <fieldset class="scheduler-border">
                                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].EVENT_SEGMENT_CAPTURE}}">{{vm.vari[0].EVENT_SEGMENT_CAPTURE}}</legend>
                                     <div class="row">
-                                        <div id="eventSegmentCapture" class="col-md-12" style="resize: both; overflow: auto" on-resize="vm.handleUiResize(width, height)">
+                                        <div id="eventSegmentCapture" class="col-md-12" style="resize: both; overflow: auto; max-width: 100%;" on-resize="vm.handleUiResize(width, height)">
                                             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView" ng-if="vm.isFromUIConfig || (vm.generalView && vm.generalView.length > 0)">
                                                 <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.generalView">
                                                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
@@ -251,7 +251,7 @@
                                             <div class="row">
                                                 <div class="col-md-10">
                                                     <label ng-attr-title="{{vm.vari[0].INTERVAL_ITEM_HOURS}}">{{vm.vari[0].INTERVAL_ITEM_HOURS}}</label>
-                                                    <input type="text" validate-number class="form-control" max="999999999" min="0" ng-disabled="vm.recordViewOnly || !vm.eventRecord.incrIntervalItems || !vm.eventRecord.incrIntItemHours" ng-model="vm.record.intervalItemHours" ng-blur="vm.dataChanged()" name="none" autocomplete="off"/>
+                                                    <input type="text" validate-number class="form-control" max="999999999" min="0" ng-disabled="vm.recordViewOnly || vm.eventRecord.incrIntervalItems != 'T' || vm.eventRecord.incrIntItemHours != 'T'" ng-model="vm.record.intervalItemHours" ng-blur="vm.dataChanged()" name="none" autocomplete="off"/>
                                                 </div>
                                                 <div class="col-md-2">
                                                     <span ng-click="vm.showEventInfo()" ng-disabled="vm.uiconfigdomain" style="pointer-events: auto;cursor:pointer">
@@ -262,7 +262,7 @@
                                             <div class="row">
                                                 <div class="col-md-11">
                                                     <label ng-attr-title="{{vm.vari[0].INCREMENT_INTERVAL_ITEM_USE}}">{{vm.vari[0].INCREMENT_INTERVAL_ITEM_USE}}</label>
-                                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.recordViewOnly || !vm.eventRecord.incrIntervalItems || !vm.eventRecord.incrIntItemUse" ng-model="vm.record.incrIntervalItemUse" ng-blur="vm.dataChanged()" name="none" autocomplete="off"/>
+                                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.recordViewOnly || vm.eventRecord.incrIntervalItems != 'T' || vm.eventRecord.incrIntItemUse != 'T'" ng-model="vm.record.incrIntervalItemUse" ng-blur="vm.dataChanged()" name="none" autocomplete="off"/>
                                                 </div>
                                             </div>
                                         </fieldset>

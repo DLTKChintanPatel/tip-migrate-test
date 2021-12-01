@@ -1,4 +1,4 @@
-// LINT_TAG F888AC087823A447EF08503C27D260910B46F26F2CA0AD05E578676DFE76C754
+// LINT_TAG B0F58D64EEA9002A0738607821A55F85AAAD36959AD01234D968168D5ABE8477
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -75,8 +75,9 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
 
     loadContractToProgramData() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedContract.businessUnit : this.userData.businessUnit,
             "contract":     this.domain.selectedContract.contract,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getContractProgramData(params)
             .then(data => {
@@ -126,7 +127,9 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
     deleteRelation() {
         let params = {
             "gcontractProgramRelPk": this.selectedRelation.gcontractProgramRelPk,
-            "contract":              this.domain.selectedContract.contract
+            "contract":              this.domain.selectedContract.contract,
+            "businessUnit":          this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedContract.businessUnit : this.userData.businessUnit,
+            "queryLbu":              this.domain.usingChildren,
         };
         this.dataService.deleteContractToProgramCode(params).then(data => {
             if (data.data.message) {
@@ -199,6 +202,14 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                 self.selectedRelation = dataGrid.getKeyByRowIndex(0);
             } else if (lastSelectedRow) {
                 dataGrid.selectRows(self.selectedRelation, false);
+            }
+
+            if ((self.selectedRelation && self.selectedRelation.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly || !self.selectedRelation) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("locateCode", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("locateCode", "allowEditing", true);
             }
         };
 
@@ -409,6 +420,8 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         if (exists) {
             angular.element('#contractToProgramRelWarningModal').modal('show');
         } else {
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedContract.businessUnit : this.userData.businessUnit,
+            params.queryLbu = this.domain.usingChildren;
             this.dataService.saveContractToProgramCode(params).then(result => {
                 if (result.data.message) {
                     if (result.data.message == "ENTER_VALID_PROGRAM_CODE") {
@@ -418,7 +431,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                             this.loadContractToProgramData();
                         }
                     } else {
-                        this.warningMessage = result.data.message;
+                        this.warningMessage = this.getVariMessage(result.data.message);
                         angular.element('#contractToProgramRelWarningModal').modal('show');
                     }
                     if (!this.multiSelectProgramFindForm) {

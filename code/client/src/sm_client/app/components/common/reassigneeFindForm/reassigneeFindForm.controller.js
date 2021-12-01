@@ -1,4 +1,4 @@
-// LINT_TAG ECC9D0C6A9A8A8437885D26A6EDC534FFC9E528C374D922C64F7EE1B0F193DCC
+// LINT_TAG 9D6AD4492A93CA7A509D33C8B0A355882E20498EAA5225E7A7A60AF33C2115F0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -393,12 +393,20 @@ class ReassigneeFindFormController {
         } else if (fromModuleScreen == "RSK" && thisScope.parentType.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
                 this.showReassignCommentRequired = true;
+                if (thisScope.parentType.reasCmntPrmpt == 'T') {
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING;
+                    angular.element('#warningMess').modal('show');
+                }
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
             }
         } else if (fromModuleScreen == "FME" && thisScope.parentType.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
                 this.showReassignCommentRequired = true;
+                if (thisScope.parentType.reasCmntPrmpt == 'T') {
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING;
+                    angular.element('#warningMess').modal('show');
+                }
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
             }
@@ -550,7 +558,7 @@ class ReassigneeFindFormController {
                     break;
                 case "CH_APPROVALS":
                     if (parentScope.addApprovalGrp || parentScope.isCreateApprovalGroup) {
-                        parentScope.createCHApprovalGroup(this.newWhoResp);
+                        parentScope.createCHApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
                     }
                     break;
                 case "CA_APPROVALS":
@@ -689,7 +697,11 @@ class ReassigneeFindFormController {
                             parentScope.createNCApprovalGroup(this.newWhoResp);
                         }
                     } else if (fromModuleScreen == "CH_APPROVALS") {
-                        parentScope.createCHApprovalGroup(this.newWhoResp);
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                            this.getAppIds();
+                        } else {
+                            parentScope.createCHApprovalGroup(this.newWhoResp, this.newWhoResp);
+                        }
                     }
                 } else if (parentScope.addApprovalGrp) {
                     if (fromModuleScreen == "CA_APPROVALS" || fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") {
@@ -701,7 +713,11 @@ class ReassigneeFindFormController {
                             parentScope.createNCApprovalGroup(this.newWhoResp);
                         }
                     } else if (fromModuleScreen == "CH_APPROVALS") {
-                        parentScope.createCHApprovalGroup(this.newWhoResp);
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                            this.getAppIds();
+                        } else {
+                            parentScope.createCHApprovalGroup(this.newWhoResp, this.newWhoResp);
+                        }
                     } else if (fromModuleScreen == "DM_APPROVALS") {
                         parentScope.approvalGroupClickOk(this.newWhoResp);
                     } else if (fromModuleScreen == "APQ_APPROVAL") {

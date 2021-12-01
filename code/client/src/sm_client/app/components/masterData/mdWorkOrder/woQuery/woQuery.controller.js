@@ -1,4 +1,4 @@
-// LINT_TAG 4AEB0B688A0EB196452F1710BE49C553ECE6FB823F72D1DE47A195FF6808F116
+// LINT_TAG 66A0FC31FB3A3619B0AAF8AF5C607902B9C66783968EC8B116F7FC89B03F897E
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -157,6 +157,12 @@ class WOQueryController extends MasterDataController {
     }
 
     queryApply() {
+        if (this.dataObject.mdWorkOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.dataObject.mdWorkOrder);
+        }
+        if (this.dataObject.mdPartNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.dataObject.mdPartNumber);
+        }
         this.domain.queryData = this.dataObject;
         this.domain.active = this.dataObject.mdActive;
         this.domain.currentWoRecordIndex = 0;
