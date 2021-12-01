@@ -37,7 +37,7 @@
             </column>
         </property>
         <property name="ptAreasOfImp" type="string">
-            <column name="PT_AREAS_OF_IMP" length="25">
+            <column name="PT_AREAS_OF_IMP" length="50">
                 <comment>An alphanumeric field referring to the ptAreasOfImp.</comment>
             </column>
         </property>

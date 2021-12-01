@@ -1,4 +1,4 @@
-// LINT_TAG 313AA5FDBE0CA21C15B98CEC0E8C6AB9D1EA72DB387C73A0687113D0FE4BE518
+// LINT_TAG 45750D6C05088216E15254B35D9BC25CD9B75F65FD9032984269B967C40E19D9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -445,7 +445,7 @@ public class RiskManagementService extends BaseDAO {
 
     private void setEscalationFields(RskTypeHist typeHist, RskRecord rskRecord) {
         Long warnDays = getWarnUserDays(typeHist, rskRecord.getRskStatus());
-        if(isNull(warnDays) || warnDays == 0 || (!"WP".equals(rskRecord.getRskStatus()) && warnDays < 1)) {
+        if(isNull(warnDays) || warnDays == 0) {
             resetRskEscalationFields(rskRecord);
         } else {
             rskRecord.setLastEscLoginid(null);
