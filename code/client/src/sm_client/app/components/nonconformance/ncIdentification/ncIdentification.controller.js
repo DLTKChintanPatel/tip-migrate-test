@@ -1,4 +1,4 @@
-// LINT_TAG 9EB144E618BB8B32224706AC8A78FEECEE0A7FA9DC2A8172A813BC36FA31C976
+// LINT_TAG 9E1558D8B61A73D87F6AA7BD8DD69C715B53129A60BFACB4E67913EDAAD37442
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -75,6 +75,7 @@ class NcIdentificationController extends NonconformanceController {
             }
         } else {
             this.ncsn = $stateParams.ncsn;
+            this.goToApprovals = $stateParams.goToApprovals;
         }
 
         this.userData = this.dataService.getUser().getUserData();
@@ -320,6 +321,9 @@ class NcIdentificationController extends NonconformanceController {
                     this.getWorkOrder();
                     this.getAssociatedWo();
                     this.serialMasterList = this.ncData.serialMaster;
+                    if (this.goToApprovals) {
+                        this.$state.go("app.nonconformance.ncapprovals", {});
+                    }
                 }
             });
         } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 2BD3A0543FD6544899DF319E278DEBE5F1A655440E46F137CA6D930B027A591
+// LINT_TAG 90DB9671FA30C9A0AE19567D92D4DD977CBDD9474E5E3C1405D03A224FCA3F9E
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -31,7 +31,8 @@ let ncIdentification = angular.module('ncIdentification', [
                     "isCreateFromOtherMod": false,
                     "ncDataInfo":           null,
                     "fromModule":           null,
-                    "parentncsn":           null
+                    "parentncsn":           null,
+                    "goToApprovals":        false
                 },
             });
     })

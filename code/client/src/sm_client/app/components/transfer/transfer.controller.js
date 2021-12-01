@@ -1,4 +1,4 @@
-// LINT_TAG 2E1A9A7248D2B4D3376628779E0792C1BEA423078610EDFA65DAA80AA651ED2A
+// LINT_TAG D805B313910B6F2BD4A77A81495F47E6478E8561402233C6EE985D0B4BF07B54
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -563,6 +563,12 @@ class TransferController extends ComponentController {
                         }
                         if ( count == 0 ) {
                             this.processToNextNcStatus();
+                        } else {
+                            let params = {
+                                "ncsn":          localStorage.getItem('moduleSn'),
+                                "goToApprovals": true
+                            };
+                            this.$state.go("app.nonconformance.ncidentification", params, { "inherit": false });
                         }
                     }
                 } );
