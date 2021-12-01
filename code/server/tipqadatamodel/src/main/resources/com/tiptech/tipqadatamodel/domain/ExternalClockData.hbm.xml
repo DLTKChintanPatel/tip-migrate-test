@@ -9,7 +9,7 @@
                 <param name="sequence">EXTERNAL_CLOCK_DATA_SEQ</param>
             </generator>
         </id>
-        <property name="loginId" type="string">
+        <property name="loginid" type="string">
             <column length="8" name="LOGINID" not-null="true"/>
         </property>
         <property name="businessUnit" type="string">
@@ -39,8 +39,14 @@
         <property name="workOrder" type="string">
             <column length="50" name="WORK_ORDER"/>
         </property>
+        <property name="workCenter" type="string">
+            <column length="30" name="WORK_CENTER"/>
+        </property>
         <property name="stepOrder" type="java.lang.Long">
             <column name="STEP_ORDER" precision="10" scale="0"/>
+        </property>
+        <property name="clockedOut" type="string">
+            <column name="CLOCKED_OUT" default="'F'" not-null="true" />
         </property>
     </class>
 

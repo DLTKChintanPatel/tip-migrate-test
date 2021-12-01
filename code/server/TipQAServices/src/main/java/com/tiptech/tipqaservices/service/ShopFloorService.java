@@ -1,4 +1,4 @@
-// LINT_TAG 385233DA5854F61F47DAAC0402BC40B0089F6733B1FB7926F7A7E2B3AD19401D
+// LINT_TAG 3237E704F02D71A29B8CDD269F10FE050C30C8EA81D16D0DD50DE85B462AD971
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,6 +119,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
 import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
+import com.tiptech.tipqadatamodel.dto.ExternalClockDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExternalClockDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GLotTransactMaterialGridDataDTO;
@@ -132,7 +133,6 @@ import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataRes
 import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
-import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
@@ -339,6 +339,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
 import javax.servlet.ServletContext;
 import java.io.File;
@@ -7209,10 +7210,54 @@ public class ShopFloorService {
         return customElementsFromSpecInst;
     }
 
-    public ExternalClockDataResponseDTO getExternalClockedInData(LoginIdDTO request) {
+    public ExternalClockDataResponseDTO getExtClockedInDataForCurrentLoggedInUser(BaseRequestDTO request) {
         ExternalClockDataResponseDTO response = new ExternalClockDataResponseDTO();
-        List<ExternalClockData> externalClockData = sfeClockDAO.getExternalClockedInDataByLoginId(request.getLoginid(), request.getBusinessUnit());
+        List<ExternalClockData> externalClockData = sfeClockDAO.getExternalClockedInDataByLoginId(userInfo.getLoginId(), userInfo.getBusinessUnit());
         response.setExternalClockData(externalClockData);
+        return response;
+    }
+
+    public BaseDTO externalClockInOut(ExternalClockDataRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        if (request.getIsClockIn()) {
+            List<ExternalClockData> externalClockDataList = sfeClockDAO.getExternalClockedInDataByLoginId(
+                    request.getExternalClockData().getLoginid(),
+                    request.getBusinessUnit()
+            );
+
+            ExternalClockData clockIn = request.getExternalClockData();
+            ExternalClockData alreadyClockedIn = externalClockDataList.stream()
+                    .filter(data -> clockIn.getTimeChargeType().equals(data.getTimeChargeType())
+                            && clockIn.getStepOrder() == data.getStepOrder()
+                            && (!isNull(clockIn.getWorkOrder()) && !isNull(data.getWorkOrder()) && clockIn.getWorkOrder().equals(data.getWorkOrder())))
+                    .findAny()
+                    .orElse(null);
+
+            if (isNull(alreadyClockedIn)) {
+                clockIn.setClockedOut("F");
+                clockIn.setEventOffline("F");
+                clockIn.setBuTimeZone(businessUnitObj.getgBusinessUnitExt().getTimeZoneId());
+                clockIn.setClockInOutTime(dateUtils.getCurrentUTCDate());
+                sfeClockDAO.saveOrUpdate(clockIn);
+            }
+        } else {
+            for (ExternalClockData data : request.getExternalClockDataList()) {
+                ExternalClockData clockOut = new ExternalClockData();
+                PropertyHelper.copyProperties(data, clockOut);
+                clockOut.setExternalClockDataPk(0);
+                clockOut.setEventOffline("F");
+                clockOut.setTransactType("O");
+                clockOut.setClockInOutTime(dateUtils.getCurrentUTCDate());
+                sfeClockDAO.saveOrUpdate(clockOut);
+                // Update clocked out
+                data.setClockedOut("T");
+                sfeClockDAO.saveOrUpdate(data);
+            }
+        }
+
+        // TODO: SEND DATA TO API
+        
         return response;
     }
 }

@@ -18,7 +18,6 @@ import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestD
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataResponseDTO;
-import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
@@ -1609,14 +1608,29 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "sf/getExternalClockedInData", method = RequestMethod.PUT)
-    public ExternalClockDataResponseDTO getExternalClockedInData(@RequestBody LoginIdDTO request) {
+    public ExternalClockDataResponseDTO getExternalClockedInData(@RequestBody BaseRequestDTO request) {
         ExternalClockDataResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = shopFloorService.getExternalClockedInData(request);
+                response = shopFloorService.getExtClockedInDataForCurrentLoggedInUser(request);
             }
         } catch (Exception e) {
             response = new ExternalClockDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/externalClockInOut", method = RequestMethod.PUT)
+    public BaseDTO externalClockInOut(@RequestBody ExternalClockDataRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = shopFloorService.externalClockInOut(request);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
