@@ -1,4 +1,4 @@
-// LINT_TAG 51CF5BAF88BA3E6D57613747995068D64FFC4553793B8806CC16AA625A9E82A7
+// LINT_TAG 1C8075631A4166C0E7408426FF7AEC03727C3E186400B3ED0DFE3352AF84590B
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -24,7 +24,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dataService = dataService;
         this.$state = $state;
         this.$compile = $compile;
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         var self = this;
         this.searchOnAssetType = "assetNumber";
         this.riRecordToolsDuplicateWarning = "";
