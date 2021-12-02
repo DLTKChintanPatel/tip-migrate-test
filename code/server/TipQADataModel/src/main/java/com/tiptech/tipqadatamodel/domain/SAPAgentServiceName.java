@@ -1,4 +1,4 @@
-// LINT_TAG AF6D1CC0941CB50EF9990B5578C4973223BD5B5B3EBBCBD0EF645898856534AF
+// LINT_TAG 1EFE8247C4F1AFFCCB8EC36F9590F0B563A0AADF3A8652BECA7B51A405A46219
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -44,7 +44,7 @@ public class SAPAgentServiceName {
     public String workOrder = "etwoheaderSet";
 
     @JsonProperty("personnel")
-    public String personnel = "ethrSet";
+    public String personnel = "eHRSet";
 
     @JsonProperty("receiverOut")
     public String receiverOut = "etreceivercreateSet";
