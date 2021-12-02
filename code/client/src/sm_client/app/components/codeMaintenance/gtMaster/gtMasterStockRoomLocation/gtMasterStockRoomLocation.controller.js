@@ -1,4 +1,4 @@
-// LINT_TAG 30E78A68658747C5F155F2B741BCEBB0AD7BDC57086B4CB2ED292A0FDA81C720
+// LINT_TAG 6A7B9A274286228DB48383CF6508163FC59BC8F6F638AB2A263E4215A7CC2225
 'use strict';
 
 import GTMasterController from "../gtMaster.controller";
@@ -200,7 +200,7 @@ class GTMasterStockRoomLocationController extends GTMasterController {
                     } else {
                         container.append(`${""} `);
                     }
-                    if (options.data.businessUnit === self.userData.businessUnit && self.gridCanEdit) {
+                    if (options.data.businessUnit === self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly && self.gridCanEdit) {
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openStockRoomLocationFindForm(${options.rowIndex}, false)"></i>`)(self.scope));
                     }
                 },
@@ -220,7 +220,7 @@ class GTMasterStockRoomLocationController extends GTMasterController {
                                 }
                             }
                         });
-                    if (options.data.businessUnit === self.userData.businessUnit && self.gridCanEdit) {
+                    if (options.data.businessUnit === self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly && self.gridCanEdit) {
                         let template = "";
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openStockRoomLocationFindForm(${options.rowIndex}, false)">`;
@@ -280,7 +280,7 @@ class GTMasterStockRoomLocationController extends GTMasterController {
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': 'vm.gridCanEdit'
+            'editing.allowUpdating': 'vm.gridcanedit'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -352,7 +352,6 @@ class GTMasterStockRoomLocationController extends GTMasterController {
             if (!self.relationDataEdited) {
                 self.originalGridIndex = self.originalGridData.findIndex(row => row === e.data);
                 self.stockRoomLocationRecordCopy = angular.copy(e.data);
-                self.origi;
             } else {
                 e.cancel = true;
             }
@@ -379,7 +378,7 @@ class GTMasterStockRoomLocationController extends GTMasterController {
                     col.validationRules = [
                         {
                             "type":    "required",
-                            "message": self.vari[0].ENTER_VALID_SUB_TOOL_NUMBER
+                            "message": self.vari[0].PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION
                         },
                     ];
                 }
