@@ -1,4 +1,4 @@
-// LINT_TAG 4138F59153CB2EFD4D3816414B512790C603ECC1193073B628F7B6971496CFC1
+// LINT_TAG 62199836CD6C0044DCED1084EE167586FB3B8D146A9290AB50159ADF43E6A430
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2390,7 +2390,7 @@ public class CommonCodeMaintService {
     public ClauseCodeUpdateResponseDTO updateSaveClauseCode(ClauseCodeUpdateRequestDTO request) throws Exception {
         ClauseCodeUpdateResponseDTO response = new ClauseCodeUpdateResponseDTO();
         if(!isNullorEmpty(request.getClauseCode().getClauseCode()) && !request.getClauseCode().getClauseCode().trim().isEmpty()) {
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
             ClauseCodeListRequestDTO listRequest = new ClauseCodeListRequestDTO();
             listRequest.setBusinessUnit(request.getClauseCode().getBusinessUnit());
             listRequest.setClauseCode(request.getClauseCode().getClauseCode());
@@ -3006,7 +3006,7 @@ public class CommonCodeMaintService {
 
     public AssetStatusResponseDTO saveOrUpdateAssetStatusQueryScreen(AssetStatusRequestDTO req) throws Exception {
         AssetStatusResponseDTO response = new AssetStatusResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<GtStatus> gtStatusList = gtStatusDAO.duplicateAssetStatus(req.getGtStatusCode(), businessUnits);
         if(!gtStatusList.isEmpty() && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -3101,7 +3101,7 @@ public class CommonCodeMaintService {
 
     public AssetLimitationResponseDTO saveOrUpdateAssetLimitation(AssetLimitationRequestDTO req) throws Exception {
         AssetLimitationResponseDTO response = new AssetLimitationResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<GtToolLimitations> gtToolLimitationsList = gtToolLimitationsDAO.duplicateAssetLimitation(req.getToolLimitationCode(), businessUnits);
         if(!gtToolLimitationsList.isEmpty() && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -3180,7 +3180,7 @@ public class CommonCodeMaintService {
 
     public GtToolCriticalityResponseDTO saveOrUpdateAssetCriticalityCode(GtToolCriticalityRequestDTO req) throws Exception {
         GtToolCriticalityResponseDTO response = new GtToolCriticalityResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<GtToolCriticality> gtToolCriticalityList = gtToolCriticalityDAO.duplicateAssetCriticalityCode(req.getToolCriticalityCode(), businessUnits);
         if(!gtToolCriticalityList.isEmpty() && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -3355,7 +3355,7 @@ public class CommonCodeMaintService {
 
     public GtStockRoomResponseDTO saveOrUpdateStockRoom(GtStockRoomRequestDTO req) throws Exception {
         GtStockRoomResponseDTO response = new GtStockRoomResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<GtStockRoom> gtStockRoomList = gtStockRoomDAO.duplicateStockRoomList(req.getStockRoom(), businessUnits);
         if(!gtStockRoomList.isEmpty() && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -3428,7 +3428,7 @@ public class CommonCodeMaintService {
 
     public GtLocationResponseDTO saveOrUpdateStockRoomLocation(GtLocationRequestDTO req) throws Exception {
         GtLocationResponseDTO response = new GtLocationResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<GtLocation> gtLocationList = gtLocationDAO.duplicateStockRoomLocation(req.getLocation(), businessUnits, req.getGtype(), req.getStockRoom());
         if(!gtLocationList.isEmpty() && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -3505,7 +3505,7 @@ public class CommonCodeMaintService {
 
     public GtToolClassResponseDTO saveOrUpdateAssetClassification(GtToolClassRequestDTO req) throws Exception {
         GtToolClassResponseDTO response = new GtToolClassResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<GtToolClass> gtToolClassList = gtToolClassDAO.duplicateAssetClassification(req.getToolClass(), businessUnits);
 
         if(!gtToolClassList.isEmpty() && req.isIsNew()) {
@@ -3581,7 +3581,7 @@ public class CommonCodeMaintService {
 
     public GtRepairCdResponseDTO saveOrUpdateRepair(GtRepairCdRequestDTO req) throws Exception {
         GtRepairCdResponseDTO response = new GtRepairCdResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<GtRepairCd> gtRepairCdList = gtRepairCdDAO.duplicateRepair(req.getRepairCode(), businessUnits);
         if(!gtRepairCdList.isEmpty() && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -3653,7 +3653,7 @@ public class CommonCodeMaintService {
 
     public GtCommCodeReponseDTO saveOrUpdateProcedureCode(GtCommCodeRequestDTO req) throws Exception {
         GtCommCodeReponseDTO response = new GtCommCodeReponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<GtCommCode> gtCommCodeList = gtCommCodeDAO.duplicateProcedureCode(req.getCommRefNum(), businessUnits);
         if(!gtCommCodeList.isEmpty() && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -3728,7 +3728,7 @@ public class CommonCodeMaintService {
 
     public GtIntervalResponseDTO saveOrUpdateIntervalType(GtIntervalRequestDTO req) throws Exception {
         GtIntervalResponseDTO response = new GtIntervalResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<GtInterval> gtIntervalList = gtIntervalDAO.duplicateIntervalType(req.getIntervalType(), businessUnits);
         if(!gtIntervalList.isEmpty() && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -3808,7 +3808,7 @@ public class CommonCodeMaintService {
 
     public GtFedSupplyClassResponseDTO saveOrUpdateFederalSupplyClassification(GtFedSupplyClassRequestDTO req) throws Exception {
         GtFedSupplyClassResponseDTO response = new GtFedSupplyClassResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<GtFedSupplyClass> gtFedSupplyClassList = gtFedSupplyClassDAO.duplicateFederalSupplyClassification(req.getFedSupplyClass(), businessUnits);
         if(!gtFedSupplyClassList.isEmpty() && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -3881,7 +3881,7 @@ public class CommonCodeMaintService {
 
     public GtFedSupplyCodeResponseDTO saveOrUpdateFederalSupplyCode(GtFedSupplyCodeRequestDTO req) throws Exception {
         GtFedSupplyCodeResponseDTO response = new GtFedSupplyCodeResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<GtFedSupplyCode> gtFedSupplyCodeList = gtFedSupplyCodeDAO.duplicateFederalSupplyCode(req.getFedSupplyCode(), businessUnits);
         if(!gtFedSupplyCodeList.isEmpty() && req.isIsNew()) {
 
@@ -3954,7 +3954,7 @@ public class CommonCodeMaintService {
 
     public GtIndustrialSecClassResponseDTO saveOrUpdateIndustrialSecurityClassification(GtIndustrialSecClassRequestDTO req) throws Exception {
         GtIndustrialSecClassResponseDTO response = new GtIndustrialSecClassResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<GtIndustrialSecClass> gtIndustrialSecClassList = gtIndustrialSecClassDAO.duplicateIndustrialSecurityClassification(req.getIndustrialSecClass(), businessUnits);
         if(!gtIndustrialSecClassList.isEmpty() && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
