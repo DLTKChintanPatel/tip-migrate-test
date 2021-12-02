@@ -1,5 +1,5 @@
 
-// LINT_TAG 3A4B24BE23D6060C5A10D61E5CD180EF50680A0483F79771B68A8B7D98ACAA26
+// LINT_TAG 646F1858501F07CB8A4D01B6A984A123EF2090B38B48874D5F60BC46781DE18F
 'use strict';
 import ComponentController from '../../components.controller';
 import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
@@ -265,6 +265,7 @@ class ImSetupController extends ComponentController {
                                 "gtLocations":                   this.domain.currentSelectedRecord.gtLocations
                             };
                             this.domain.revisionHistoryData.unshift(data.imSetup);
+                            this.domain.currentSelectedRecord = data.imSetup;
                             this.domain.recordEdited = false;
                             this.domain.commentsTextUpdated = false;
                             this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
