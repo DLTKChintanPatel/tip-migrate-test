@@ -1,4 +1,4 @@
-// LINT_TAG 32E144531E07B8C1B7BF88F1FEC29713544A8886D2A1702794BB9D5998E14B69
+// LINT_TAG FB374B8610BF9531A514DD4DA10F17E21EBC6CFB2E705D84A94990EEA432C59F
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -140,7 +140,7 @@ class LogEventsListController extends LogEventsController {
         this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
-        }, 0);
+        }, 100);
     }
 
     getListGridColumns(lang) {
