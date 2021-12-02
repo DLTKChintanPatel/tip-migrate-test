@@ -1,4 +1,4 @@
-// LINT_TAG A735EAE3B8707AB82A4F01045C115F3FAF58B73310C9D9EEF23EE715484E9A2F
+// LINT_TAG 5E38C7795A7F7AA482E489E99B5F50B3933145229E68EB7611DDD9A7EC48BA77
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -569,6 +569,7 @@ class TransferController extends ComponentController {
                                 "goToApprovals": true
                             };
                             this.$state.go("app.nonconformance.ncidentification", params, { "inherit": false });
+                            angular.element( '#approvalSuccessfulModal' ).modal( 'hide' );
                         }
                     }
                 } );
