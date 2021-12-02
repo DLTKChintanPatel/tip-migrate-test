@@ -1,4 +1,4 @@
-// LINT_TAG FBD765D62E082C479695481FF0C55F42FFC5C10F73EFE190CC6F17571C701FDF
+// LINT_TAG 1EB1150C77E14E913EFFF3E948DDAEEC1D3B0AD34E38CB68F38E687F65FE2216
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -105,8 +105,14 @@ class CmProcessingController extends ChangeManagementController {
                 this.assignUILayoutDataSources(this.adminDrawerView);
                 this.assignUILayoutDataSources(this.engineeringSectionView);
                 this.assignUILayoutDataSources(this.standardView);
+                if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+                    this.disableValidationIcons(this.adminDrawerView);
+                    this.disableValidationIcons(this.engineeringSectionView);
+                    this.disableValidationIcons(this.standardView);
+                }
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
                 this.enableDisableField();
+                this.initCmProcessingGrid();
                 if (this.isFromUIConfig) {
                     this.cmRecord = {};
                     this.uiConfigSetup();
@@ -114,7 +120,6 @@ class CmProcessingController extends ChangeManagementController {
                     this.loadCustomElementsData(this.cmRecord);
                     this.loadMemoTextOfProcessingTab();
                     this.getAllAttachments();
-                    this.initCmProcessingGrid();
                 }
                 if (this.isProcessingViewOnly()) {
                     this.setScreenViewOnly();
@@ -615,7 +620,7 @@ class CmProcessingController extends ChangeManagementController {
     }
 
     showNonEngineeringRequestFields() {
-        return this.isFromUIConfig || (this.domain.getCmType() && this.domain.getCmType().cmStyle != 'engineeringChangeRequest');
+        return this.domain.getCmType() && this.domain.getCmType().cmStyle != 'engineeringChangeRequest';
     }
 
     defaultUiFields() {
@@ -961,7 +966,7 @@ class CmProcessingController extends ChangeManagementController {
             }
         ];
 
-        if (this.isViewOnlyUIConfig()) {
+        if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.engineeringSectionView);
             this.disableValidationIcons(this.standardView);
@@ -1231,7 +1236,7 @@ class CmProcessingController extends ChangeManagementController {
     }
 
     showCmProcessingGrid() {
-        return !this.isFromUIConfig && this.domain.getCmType() && this.domain.getCmType().cmStyle == 'engineeringChangeRequest';
+        return this.domain.getCmType() && this.domain.getCmType().cmStyle == 'engineeringChangeRequest';
     }
 
     canEditCmProcessingGrid() {
