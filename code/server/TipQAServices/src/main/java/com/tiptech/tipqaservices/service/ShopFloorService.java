@@ -1,4 +1,4 @@
-// LINT_TAG 3237E704F02D71A29B8CDD269F10FE050C30C8EA81D16D0DD50DE85B462AD971
+// LINT_TAG B37F8E169AD1656E1DE69009BF26CC799E5902AC41E0316A72E980FD6D813CFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,10 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -210,6 +214,7 @@ import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.JsonHelper;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -339,14 +344,19 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.client.RestTemplate;
 
+import javax.json.Json;
+import javax.json.JsonArray;
 import javax.servlet.ServletContext;
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.math.BigDecimal;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.nio.file.Files;
 import java.security.InvalidParameterException;
 import java.sql.Clob;
@@ -7221,18 +7231,9 @@ public class ShopFloorService {
         BaseDTO response = new BaseDTO();
         GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         if (request.getIsClockIn()) {
-            List<ExternalClockData> externalClockDataList = sfeClockDAO.getExternalClockedInDataByLoginId(
-                    request.getExternalClockData().getLoginid(),
-                    request.getBusinessUnit()
-            );
-
             ExternalClockData clockIn = request.getExternalClockData();
-            ExternalClockData alreadyClockedIn = externalClockDataList.stream()
-                    .filter(data -> clockIn.getTimeChargeType().equals(data.getTimeChargeType())
-                            && clockIn.getStepOrder() == data.getStepOrder()
-                            && (!isNull(clockIn.getWorkOrder()) && !isNull(data.getWorkOrder()) && clockIn.getWorkOrder().equals(data.getWorkOrder())))
-                    .findAny()
-                    .orElse(null);
+            ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(clockIn.getLoginid(), clockIn.getBusinessUnit(),
+                    clockIn.getWorkOrder(), clockIn.getStepOrder(), clockIn.getTimeChargeType());
 
             if (isNull(alreadyClockedIn)) {
                 clockIn.setClockedOut("F");
@@ -7255,10 +7256,88 @@ public class ShopFloorService {
                 sfeClockDAO.saveOrUpdate(data);
             }
         }
-
-        // TODO: SEND DATA TO API
-        
+        if ("T".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
+            String msg = sendDataToExternalAPI();
+            response.setMessage(msg);
+        }
         return response;
+    }
+
+    private String sendDataToExternalAPI() {
+        String errorMsg = null;
+        List<ExternalClockData> clockDataList = sfeClockDAO.getExternalClockDataOffline(userInfo.getBusinessUnit());
+        try {
+            URL url = new URL(PropertyUtil.getSystemPropertiesValue("EXTERNAL_API_FOR_SENDING_CLOCK_DATA"));
+            HttpURLConnection con = (HttpURLConnection)url.openConnection();
+            con.setRequestMethod("POST");
+            con.setRequestProperty("Content-Type", "application/json; utf-8");
+            con.setRequestProperty("Accept", "application/json");
+            con.setDoOutput(true);
+
+            String payloadJsonString = preparePayloadJsonString(clockDataList);
+            try (OutputStream os = con.getOutputStream()) {
+                byte[] input = payloadJsonString.getBytes("utf-8");
+                os.write(input, 0, input.length);
+            }
+
+            int code = con.getResponseCode();
+            System.out.println(code);
+            if (code == 200) {
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(con.getInputStream(), "utf-8"));
+                String responseLine = null;
+                StringBuilder response = new StringBuilder();
+                while ((responseLine = bufferedReader.readLine()) != null) {
+                    response.append(responseLine.trim());
+                }
+                JsonNode responseJson = JsonHelper.stringToJSON(response.toString());
+                ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
+                for (JsonNode error : errorDetail) {
+                    errorMsg += error.get("message") + "\n";
+                }
+                updateExternalClockDataAfterAPICall(clockDataList);
+            } else {
+                errorMsg = "External Clock API Call Error: " + String.valueOf(code);
+            }
+
+        } catch (Exception e) {
+            errorMsg = e.getMessage();
+            logger.error("External Clock API Call Error: " + errorMsg);
+        }
+        return errorMsg;
+    }
+
+    private String preparePayloadJsonString(List<ExternalClockData> clockDataList) {
+        ObjectMapper mapper = new ObjectMapper();
+        ObjectNode payloadJson = mapper.createObjectNode();
+        ArrayNode actionArray = mapper.createArrayNode();
+        for (ExternalClockData data : clockDataList) {
+            ObjectNode action = mapper.createObjectNode();
+            action.put("personNum", data.getLoginid());
+            action.put("stage", data.getTransactType());
+            action.put("eventName", data.getTimeChargeType());
+            action.put("timestamp", data.getClockInOutTime().toString());
+            action.put("timezone", data.getBuTimeZone());
+            action.put("laborType", data.getLaborType());
+            if (!isNull(data.getWorkCenter())) {
+                action.put("workCenter", data.getWorkCenter());
+            }
+            if (!isNull(data.getWorkOrder())) {
+                action.put("orderNum", data.getWorkOrder());
+            }
+            if (!isNull(data.getStepOrder())) {
+                action.put("operationNum", data.getStepOrder());
+            }
+            actionArray.add(action);
+        }
+        payloadJson.set("action", actionArray);
+        return payloadJson.toString();
+    }
+
+    private void updateExternalClockDataAfterAPICall(List<ExternalClockData> clockDataList) {
+        for (ExternalClockData data : clockDataList) {
+            data.setEventOffline("T");
+        }
+        sfeClockDAO.saveOrUpdateObjects(clockDataList);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 78C8E9BF1F25B51AEB5A6243BED15F720F398A709567019C07D6EF8F3755C8F4
+// LINT_TAG 586371A83928BC350A4E3D59DD0A66A2F2C72908CB87173F05701E5F548FB8AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -487,6 +487,31 @@ public class SfeClockDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "transactType", "I"));
         conditions.add(new QueryCondition(ConditionType.EQ, "clockedOut", "F"));
+        return queryList(ExternalClockData.class, conditions);
+    }
+
+    public ExternalClockData getExternalClockedInData(String loginId, String businessUnit, String workOrder, Long stepOrder, String timeChargeType) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "transactType", "I"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "clockedOut", "F"));
+        if (!StringHelper.isNullorEmpty(workOrder)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        }
+        if (!isNull(stepOrder)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        }
+        if (!StringHelper.isNullorEmpty(timeChargeType)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "timeChargeType", timeChargeType));
+        }
+        return querySingle(ExternalClockData.class, conditions);
+    }
+
+    public List<ExternalClockData> getExternalClockDataOffline(String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "eventOffline", "F"));
         return queryList(ExternalClockData.class, conditions);
     }
 }
