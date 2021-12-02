@@ -1,4 +1,4 @@
-// LINT_TAG 12E9D08C9286E19040A43405C272538AC575FF639D4FB2775F0F6000F25EFB47
+// LINT_TAG FB374B8610BF9531A514DD4DA10F17E21EBC6CFB2E705D84A94990EEA432C59F
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -136,14 +136,11 @@ class LogEventsListController extends LogEventsController {
         }
     }
 
-    drilldownPlanner(index) {
-        let datagrid = getGridInstance(this.gridListContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
-            });
-        }
+    drilldownPlanner(partPlanner) {
+        this.domain.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        }, 100);
     }
 
     getListGridColumns(lang) {
@@ -183,7 +180,7 @@ class LogEventsListController extends LogEventsController {
                 "cellTemplate": (container, options) => {
                     if (options.data.partPlanner) {
                         container.append(`${options.data.partPlanner} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPlanner(${options.rowIndex})"></i>`)(this.scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPlanner('${options.data.partPlanner}')"></i>`)(this.scope));
                     }
                 }
             },
