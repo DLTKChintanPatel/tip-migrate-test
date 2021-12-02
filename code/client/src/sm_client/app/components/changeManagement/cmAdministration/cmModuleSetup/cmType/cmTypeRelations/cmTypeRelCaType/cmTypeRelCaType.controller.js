@@ -1,4 +1,4 @@
-// LINT_TAG 16881488E8F172155784045FAD409219A4E90A37584273579AB4F4D177DCEDCA
+// LINT_TAG CB0892EB8CEE72B541D75BFBF0A93A1B2C38E9CC16F83C6B65BAAD0364E83FB5
 'use strict';
 import $log from 'hlog';
 import CmTypeController from '../../cmType.controller';
@@ -6,7 +6,8 @@ import GridController from '../../../../../../grid/grid.controller';
 import {
     getGridInstance,
     getToolBarConfig,
-    initGridStateStoring
+    initGridStateStoring,
+    gridGetRowIndexByKey
 } from '../../../../../../grid/grid.controller';
 import { isNull } from 'lodash';
 
@@ -204,25 +205,38 @@ class CmTypeRelCaTypeController extends CmTypeController {
         };
 
         if (params.cmTypeCaTypeRelRecord.caType) {
+            let self = this;
             this.cmTypeRelCaTypeService.saveUpdateCmTypeToCaType(params).then(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        if (data.message == "DUPLICATE_CM_TYPE_TO_CA_TYPE_REL" || data.message == "PLEASE_ENTER_VALID_CA_TYPE") {
+                            let dataGrid = getGridInstance(self.gridContainer);
+                            let index = gridGetRowIndexByKey(self.gridContainer, self.selectedRelation);
+                            dataGrid.focus(dataGrid.getCellElement(index, 'caType'));
+                            dataGrid.editCell(index, "caType");
+                        }
+                    });
                 } else {
-                    let index = this.gridData.indexOf(this.selectedRelation);
-                    this.selectedRelation = data.cmTypeCaTypeRelRecord;
+                    let index = self.gridData.indexOf(self.selectedRelation);
+                    self.selectedRelation = data.cmTypeCaTypeRelRecord;
                     if (index != -1) {
-                        this.gridData[index] = this.selectedRelation;
+                        self.gridData[index] = self.selectedRelation;
                     } else {
-                        this.gridData.push(this.selectedRelation);
+                        self.gridData.push(self.selectedRelation);
                     }
-                    this.isCreatingNewRelation = false;
-                    this.domain.relationDataEdited = false;
+                    self.isCreatingNewRelation = false;
+                    self.domain.relationDataEdited = false;
                 }
             });
         } else {
             let warningMessage = this.vari[0].PLEASE_ENTER_VALID_CA_TYPE;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                let dataGrid = getGridInstance(this.gridContainer);
+                let index = gridGetRowIndexByKey(this.gridContainer, this.selectedRelation);
+                dataGrid.focus(dataGrid.getCellElement(index, 'caType'));
+                dataGrid.editCell(index, "caType");
+            });
         }
     }
 
