@@ -1,4 +1,4 @@
-// LINT_TAG 563A2985D181698178271F4A6987B306841C04F82522C4DAB1168A85A73D5000
+// LINT_TAG 1D5A1B673CE53DDF65B6E2E9B2963A520AB766D726B88556421D67DB420B5F69
 'use strict';
 
 class CmTypeDomain {
@@ -86,6 +86,7 @@ class CmTypeDomain {
         this.savedGridSettings = {};
         this.isCommentsUpdated = false;
         this.comments = "";
+        this.isStyleEngineering = false;
     }
 
     clearFlags() {

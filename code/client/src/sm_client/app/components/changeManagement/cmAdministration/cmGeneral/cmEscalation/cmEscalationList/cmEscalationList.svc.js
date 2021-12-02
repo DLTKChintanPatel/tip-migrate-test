@@ -1,4 +1,4 @@
-// LINT_TAG 6D71EF12CFE632591B872A046733BA8A21E2BF475D90D1495886256434A322FD
+// LINT_TAG 3C0006F75BBBC91EB15588B66F515A9BD2F52D683418506032F32CFFC571DB6B
 'use strict';
 import $log from 'hlog';
 
@@ -38,7 +38,7 @@ class cmEscalationListService {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.DATE_REVISED,
             },
             {

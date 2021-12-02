@@ -1,4 +1,4 @@
-// LINT_TAG 6DE7CEB180F062DEFC746411D6A5A2D835818708F0ED45C08D1D815C7B4C19C1
+// LINT_TAG 19A2C61C11B5530F5342C2BB142C08AEC50225AD850AFAA307806AB3B83BCE9C
 'use strict';
 
 import $log from 'hlog';
@@ -9,7 +9,8 @@ import {
     getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
-    gridDoubleClick
+    gridDoubleClick,
+    gridGetRowIndexByKey
 } from './../../../../../../grid/grid.controller';
 
 class CmTypeRelProcessReportController extends CmTypeController {
@@ -209,23 +210,37 @@ class CmTypeRelProcessReportController extends CmTypeController {
             "businessUnit":              this.userData.businessUnit
         };
         if (params.cmTypeReportTypeRelRecord.cmRptType) {
+            let self = this;
             this.cmTypeRelProcessReportService.updateSaveCmReportTypeRelRecord(params).then(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        if (data.message == "DUPLICATE_CM_TYPE_TO_PROCESS_REPORT_REL" || data.message == "PLEASE_ENTER_VALID_PROCESS_REPORT"
+                            || data.message == "PLEASE_ENTER_A_REPORT_SETUP_TYPE_BEFORE_CONTINUING") {
+                            let dataGrid = getGridInstance(self.gridContainer);
+                            let index = gridGetRowIndexByKey(self.gridContainer, self.selectedRelation);
+                            dataGrid.focus(dataGrid.getCellElement(index, 'cmRptType'));
+                            dataGrid.editCell(index, "cmRptType");
+                        }
+                    });
                 } else {
-                    let index = this.gridData.indexOf(this.selectedRelation);
+                    let index = self.gridData.indexOf(self.selectedRelation);
                     if (index != -1) {
-                        this.gridData[index] = data.cmTypeReportTypeRelRecord;
+                        self.gridData[index] = data.cmTypeReportTypeRelRecord;
                     } else {
-                        this.gridData.push(data.cmTypeReportTypeRelRecord);
+                        self.gridData.push(data.cmTypeReportTypeRelRecord);
                     }
-                    this.isCreatingNewRelation = false;
-                    this.domain.relationDataEdited = false;
+                    self.isCreatingNewRelation = false;
+                    self.domain.relationDataEdited = false;
                 }
             });
         } else {
-            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_REPORT_SETUP_TYPE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_REPORT_SETUP_TYPE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                let dataGrid = getGridInstance(this.gridContainer);
+                let index = gridGetRowIndexByKey(this.gridContainer, this.selectedRelation);
+                dataGrid.focus(dataGrid.getCellElement(index, 'cmRptType'));
+                dataGrid.editCell(index, "cmRptType");
+            });
         }
     }
 

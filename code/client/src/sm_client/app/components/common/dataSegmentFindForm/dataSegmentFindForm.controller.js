@@ -1,4 +1,4 @@
-// LINT_TAG 745B44444FF1BE53523A69D261371770AC851AF42217145F3181895A39C77FB
+// LINT_TAG 4B9816110E47D291C0A3DFC1EA2D11D8F3A031D2FC41A26F330CF15C3CFB505D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -53,7 +53,7 @@ class DataSegmentFindFormController {
         }
     }
 
-    setup() {
+    setup(fromEngr) {
         $('#dataSegmentQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#dataSegmentQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#dataSegmentQuery').on('show.bs.modal', function () {
@@ -62,7 +62,7 @@ class DataSegmentFindFormController {
             });
         });
         this.dataSegmentListGridData = [];
-        this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+        this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0], fromEngr);
         this.dataCaptureLevel = "";
         this.findForm = {};
         this.appliesToOperation = true;
@@ -452,7 +452,7 @@ export function openDataSegmentFindForm( pageScope, selectionModeSingle, params,
         self.disableAppliesToOperation = params && params.disableAppliesToOperation;
         self.forEventType = params && params.forEventType ? params.forEventType : null;
         self.forEventBusinessUnit = params && params.forEventBusinessUnit ? params.forEventBusinessUnit : null;
-        self.setup();
+        self.setup(params.fromEngr);
     }
     parentScope = pageScope;
     lookupParams = params;
