@@ -204,7 +204,7 @@ public class TablesNameDAO {
             Double newParentFieldValue = 0.0;
             
             //Reading csv file
-            CSVReader reader = new CSVReader(new FileReader(file), ',');
+            CSVReader reader = new CSVReader(new FileReader(file)); // default separator is comma
             // read line by line
             String[] record = null;
             //Read table name from CSV file
