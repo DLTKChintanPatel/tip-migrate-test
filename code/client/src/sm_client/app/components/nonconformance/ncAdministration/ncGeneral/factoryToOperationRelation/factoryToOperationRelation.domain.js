@@ -1,4 +1,4 @@
-// LINT_TAG A8D88AD649573A068462B9A47AFB80DC3EA5E75A6727A6A1546DF54BE96CDCDB
+// LINT_TAG 6CD8CBF574D52BD245FD02E021FE36DCDC9AECCDF418F0DAF0F8B1EC84E00DD4
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -14,6 +14,7 @@ class factoryToOperationRelationDomain {
         this.selectedFactoryIndex = -1;
         this.selectedFactory = null;
         this.recordEdited = false;
+        this.usingChildren = false;
     }
 
     clear () {

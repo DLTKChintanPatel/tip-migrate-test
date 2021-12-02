@@ -1,4 +1,4 @@
-// LINT_TAG C137EFE595C879807358143C2C04015D744EE8F0634409D38D4B818A8310FE56
+// LINT_TAG D400A24A3EF68688E3EB28D4E3009EF61159E0F40167D1B410843CBA50958B48
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,7 +7,7 @@ import GridController from '../../../../grid/grid.controller';
 
 class ProcessToDefectRelationController extends ComponentController {
     constructor(name, dataService, peocesstodefectrelationdomain, processtodefectrelationservice, $state, $stateParams, $q, $scope, $timeout) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, peocesstodefectrelationdomain);
         this.domain = peocesstodefectrelationdomain;
         this.processtodefectrelationservice = processtodefectrelationservice;
         this.dataService = dataService;
@@ -25,8 +25,9 @@ class ProcessToDefectRelationController extends ComponentController {
 
     getProcessData(processData, onClick) {
         let params = {
-            "businessUnit": this.userData.businessUnit,
-            "processCode":  processData.processCode
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? processData.businessUnit : this.userData.businessUnit,
+            "processCode":  processData.processCode,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getProcessDefectData(params)
             .then(data => {

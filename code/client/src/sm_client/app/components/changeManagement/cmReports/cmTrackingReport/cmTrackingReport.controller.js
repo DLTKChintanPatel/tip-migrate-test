@@ -1,4 +1,4 @@
-// LINT_TAG E00D373BE6E2E01D1350F0C78596DDBBE1CFF99C3C9360A30AA0AD0E100D3726
+// LINT_TAG 6F0DD04C80F6C1CF60573BFA7AD03900E755AC470A3B80EBD4F393F7B26460B
 'use strict';
 import $log from 'hlog';
 
@@ -334,7 +334,7 @@ class CmTrackingReportController extends CmReportsController {
     loginIdFindFormGridClickOK(selectedRowsData) {
         angular.element("#loginIdQuery").modal("hide");
         if (selectedRowsData && selectedRowsData.length > 0) {
-            this.record.whoModified = selectedRowsData[0].loginId;
+            this.record.owner = selectedRowsData[0].loginId;
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG DFC926C3423A7C1808BCCFEA897694A5622FAFE246917903A2F28DF7D1CC2EBA
+// LINT_TAG 48175A96A0E7781D99E05946A53FCB74DDED1D07EA4AEF6F1D300A15BEFF3E71
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -4982,6 +4982,7 @@ class TcDetailController extends TraceableConfigurationController {
     assetNumberFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows[0].toolNum) {
             this.shelfLifeUpdateModalData.toolNum = selectedRows[0].toolNum;
+            this.filterStockRoomLocationDropDownList(selectedRows[0]);
         }
         angular.element('#assetNumberQuery').modal('hide');
     }
@@ -5957,6 +5958,55 @@ class TcDetailController extends TraceableConfigurationController {
                     return Promise.resolve(false);
                 }
             });
+        }
+    }
+
+    findStorageLocationOnBlur() {
+        if (this.shelfLifeUpdateModalData && this.shelfLifeUpdateModalData.toolNum) {
+            let params = {
+                "toolNum":      this.shelfLifeUpdateModalData.toolNum,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.findAssetNumberList(params).then(data => {
+                if (data.data.message) {
+                    this.showWarningMessage(data.data.message);
+                    return;
+                }
+                let valid = (data.data.gtMasterList && data.data.gtMasterList.length > 0);
+                this.filterStockRoomLocationDropDownList(valid ? data.data.gtMasterList[0] : null);
+            });
+        } else {
+            this.gtLocationList = [];
+        }
+    }
+
+    filterStockRoomLocationDropDownList(gtMaster) {
+        if (gtMaster && gtMaster.gtMasterExt && gtMaster.gtMasterExt.useAssetStockLocRel === "T") {
+            let params = {
+                "businessUnit": gtMaster.businessUnit,
+                "toolNum":      gtMaster.toolNum
+            };
+            this.dataService.getAssetToStockRoomLocationRelList(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        let stockRoomLocationRelationList = data.assetToStockRoomLocationList.map(row =>
+                            row.location + "#" + row.gtype + "#" + row.stockRoom);
+                        this.gtLocationList = this.domain.gtLocationList.filter(row =>
+                            stockRoomLocationRelationList.includes(row.location + "#" + row.gtype + "#" + row.stockRoom));
+                        if (this.gtLocationList.length === 1) {
+                            this.shelfLifeUpdateModalData.stockRoomLocation = this.gtLocationList[0].location;
+                        }
+                        this.gtLocationList.unshift({});
+                    }
+                });
+        } else if (gtMaster) {
+            this.gtLocationList = this.domain.gtLocationList.filter(row => row.gtype == gtMaster.gtype && row.stockRoom == gtMaster.stockRoom);
+            this.gtLocationList.unshift({});
+        } else {
+            this.gtLocationList = [];
         }
     }
 }

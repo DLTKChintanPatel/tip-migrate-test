@@ -1,4 +1,4 @@
-// LINT_TAG F7EA20E35541590196B85A3C21288C9D2CB89043C5D3816376E1380C257EB819
+// LINT_TAG 1A61C281AA518E764151E370ECFDDA1FBD761FB600943164A3252A5A68F4F87D
 'use strict';
 import $log from 'hlog';
 import RskProcessReportTypeController from '../rskProcessReportType.controller';
@@ -44,7 +44,7 @@ class RskProcessReportTypeBodyAndClosingController extends RskProcessReportTypeC
         editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.currentSelectedRecord.closeText ',
-            "readOnly": 'vm.domain.isScreenReadOnly',
+            "readOnly": '!vm.allowEditField()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -64,10 +64,10 @@ class RskProcessReportTypeBodyAndClosingController extends RskProcessReportTypeC
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
+        editorConfig.readOnly = '!vm.allowEditField()';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.currentSelectedRecord.pageFooterText ',
-            "readOnly": 'vm.domain.isScreenReadOnly',
+            "readOnly": '!vm.allowEditField()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -76,7 +76,7 @@ class RskProcessReportTypeBodyAndClosingController extends RskProcessReportTypeC
     openZoomMemoClosing( ) {
         this.closeTextElement = {
             "id":            "pageHeader",
-            "isReadOnly":    this.domain.isScreenReadOnly,
+            "isReadOnly":    !this.allowEditField(),
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'closeText',
             "ngChangeEvent": this.closeTextEdit(),
@@ -90,7 +90,7 @@ class RskProcessReportTypeBodyAndClosingController extends RskProcessReportTypeC
     openZoomMemoFooter( ) {
         this.pageFooterElement = {
             "id":            "pageIntro",
-            "isReadOnly":    this.domain.isScreenReadOnly,
+            "isReadOnly":    !this.allowEditField(),
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'pageFooterText',
             "ngChangeEvent": this.pageFooterTextEdit(),

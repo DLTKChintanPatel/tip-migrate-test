@@ -1,4 +1,4 @@
-// LINT_TAG B37D0BC571E9CAF95F4CE6BD15FBF7DCD46114F2BF109A8A162E92881BCFA355
+// LINT_TAG 91860A840B908D0211F1D3FBA3A9469BA126FA5EF74DF605A11F1237583EEDD3
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -97,6 +97,9 @@ class DmParentDocumentController extends dmEvaluationController {
                 //need to clear the ncsn from URL
                 this.domain.ignoreUrl = true;
             }
+        } else if ($stateParams.dmsn) {
+            this.dmsn = $stateParams.dmsn;
+            this.goToApprovals = $stateParams.goToApprovals;
         }
 
         $scope.$on('tip:logout', () => {

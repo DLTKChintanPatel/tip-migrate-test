@@ -1,4 +1,4 @@
-// LINT_TAG 48927406D1E6EDEE91B0A78B3F8BAF8042C49A390A9E09B42BAA8FD6AFD1245E
+// LINT_TAG 9C5D2DD664A2B002F7014FDD1BFAAD3275D6403A97E6BA447B239AF992CDB177
 'use strict';
 import $log from 'hlog';
 import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller';
@@ -17,6 +17,7 @@ class ProgramToPlanApprovalRelationQueryController extends ProgramToPlanApproval
         this.domain.queryData = {
             "active": true
         };
+        this.domain.usingChildren = false;
     }
 
     getQueryData() {
@@ -26,7 +27,8 @@ class ProgramToPlanApprovalRelationQueryController extends ProgramToPlanApproval
             "programDesc":  this.domain.queryData.programDesc,
             "rStatus":      this.domain.queryData.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.domain.queryData.loginId
+            "loginId":      this.domain.queryData.loginId,
+            "queryLbu":     this.domain.usingChildren
         };
         this.programToPlanApprovalRelationQueryService.getProgramCodeList(params)
             .then( data => {

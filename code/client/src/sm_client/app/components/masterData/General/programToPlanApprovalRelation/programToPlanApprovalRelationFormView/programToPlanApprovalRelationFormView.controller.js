@@ -1,4 +1,4 @@
-// LINT_TAG 5016C7E3683F4E1A269246DF85221FA904F1C42483A40A766EB311CD189959BF
+// LINT_TAG BAD3D5DC0F8FB10293EE57A73A4C562045B2C5F9F79EAB9E3E2B2F86FA6207E8
 'use strict';
 import $log from 'hlog';
 import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller';
@@ -41,7 +41,8 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
         if (!notLoad) {
             let params = {
                 "programCode":  this.domain.currentSelectedProgramCodeRecord.programCode,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedProgramCodeRecord.businessUnit : this.userData.businessUnit,
+                "queryLbu":     this.domain.usingChildren
             };
             this.programToPlanApprovalRelationFormViewService.getGdProgramToLoginList(params).then(result => {
                 if (result.message) {
@@ -92,6 +93,14 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
                 }
             } else {
                 self.disableDeleteButton = true;
+                self.selectedRelation = null;
+            }
+            if ((self.selectedRelation && self.selectedRelation.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly || !self.selectedRelation) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("loginid", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("loginid", "allowEditing", true);
             }
         };
 
@@ -239,7 +248,8 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
                     });
                     let params = {
                         "gdProgramToLoginList": relationList,
-                        "businessUnit":         this.userData.businessUnit
+                        "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedProgramCodeRecord.businessUnit : this.userData.businessUnit,
+                        "queryLbu":             this.domain.usingChildren
                     };
                     this.saveRelations(params);
                 }
@@ -282,7 +292,8 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
             }).lastIndexOf(this.selectedRelation.loginid)) {
                 let params = {
                     "gdProgramToLoginList": [ this.selectedRelation ],
-                    "businessUnit":         this.userData.businessUnit
+                    "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedProgramCodeRecord.businessUnit : this.userData.businessUnit,
+                    "queryLbu":             this.domain.usingChildren
                 };
                 this.saveRelations(params);
             } else {
@@ -344,7 +355,8 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
     deleteRelation() {
         let params = {
             "gdProgramToLogin": this.selectedRelation,
-            "businessUnit":     this.selectedRelation.businessUnit
+            "businessUnit":     this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedProgramCodeRecord.businessUnit : this.userData.businessUnit,
+            "queryLbu":         this.domain.usingChildren
         };
 
         this.programToPlanApprovalRelationFormViewService.deleteGdProgramToLogin(params).then(data => {

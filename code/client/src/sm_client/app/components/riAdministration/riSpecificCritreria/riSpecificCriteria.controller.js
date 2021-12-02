@@ -1,4 +1,4 @@
-// LINT_TAG A4C8473FDDE2B376FC7B1FCFA15B3774C4FAFDC0CFF0CB963D185D253EC3989F
+// LINT_TAG 9D540FEE384E9057BDE4B9041E0487BF5849EDAD67CB9B63D32F85302629BCA1
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -28,7 +28,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.clickedHeaderValuesYes = false;
         this.attachmentBarsToSave = [];
 
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         // this.rispecificcriteriadomain = rispecificcriteriadomain
 
         if (!this.vari) {

@@ -1,4 +1,4 @@
-// LINT_TAG 811D023E4FB6D19DAA0BE9BF9202E5983CD10008C3F3B3255EA1A1545C176026
+// LINT_TAG 2A9A1245D8814E3154B33858D7EB44C24BEBCAD3E89DE1195942D20625ABB483
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -51,7 +51,8 @@ let chIdentification = angular.module('chIdentification', [
                 "params":   {
                     "chType":        null,   //Used on create of new CH
                     "chsn":          null,
-                    "stateToReturn": null
+                    "stateToReturn": null,
+                    "goToApprovals": false
                 },
             });
     })

@@ -1,4 +1,4 @@
-// LINT_TAG C773040DACC69ECAC0B1ADF1961473EB2D4799A28C291887B5F51AB92D677CFA
+// LINT_TAG 6F473F4F8DEB9A1C5D5965A1F1D474E3FA05AA3F847F0A8DE9AC5446FCFF12CB
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -29,7 +29,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dataService = dataService;
         this.$state = $state;
         this.$compile = $compile;
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
         var self = this;
         this.timeout = $timeout;

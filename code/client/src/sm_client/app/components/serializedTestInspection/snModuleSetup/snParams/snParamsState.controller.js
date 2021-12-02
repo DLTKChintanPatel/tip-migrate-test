@@ -1,4 +1,4 @@
-// LINT_TAG 5EAAE80C319AF2AD3833701EB63CAF07DF07231F9D3644B1D1DB6E7505DAF927
+// LINT_TAG 2F5B4D829D030805FDD5F7FB48EA0929727681205E26BD9E3152372943AEB083
 'use strict';
 import $log from 'hlog';
 import SnParamsController from './snParams.controller';
@@ -6,7 +6,7 @@ import LocalizationService from "../../../../common/localizationService/localiza
 
 class SnParamsStateController extends SnParamsController {
     constructor(dataService, snparamsdomain, snparamsservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('viewDpmResults', dataService, snparamsdomain, snparamsservice, $state, $stateParams, $q, $scope);
+        super('viewDpmResults', dataService, snparamsdomain, snparamsservice, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;

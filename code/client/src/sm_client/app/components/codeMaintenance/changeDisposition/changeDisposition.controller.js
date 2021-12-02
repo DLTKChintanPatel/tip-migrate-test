@@ -1,4 +1,4 @@
-// LINT_TAG 7722A705E994570F5A2BE6311C7EE0D74183DE6D66627510CEF435A6B0227FEF
+// LINT_TAG A298181C1D391DF1BE6ACAFD573F5C15FF431EA48ECAFA08B26EA294054EDD0A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -63,7 +63,12 @@ class ChangeDispositionController extends ComponentController {
         this.changeDispositionService.saveUpdateChangeDisposition( params )
             .then( data => {
                 $log.info( 'saveUpdateChangeDisposition: ', data );
-                if ( data.message ) {
+                if (data.message == "DUPLICATE_CHANGE_DISPOSITION") {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(() => {
+                            this.doFocus("Change_Disposition");
+                        });
+                } else if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let changeDispositionRecord = data.changeDispositionRecord;
