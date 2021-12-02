@@ -678,8 +678,8 @@ class TransferController extends ComponentController {
             } else {
                 if (window.localStorage.getItem("approvalStatus") == "ACC") {
                     this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
-                    this.dmProcess(true);
                     angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
+                    this.dmProcess(true);
                 } else {
                     this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
                     angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
@@ -708,6 +708,7 @@ class TransferController extends ComponentController {
                             "dmsn":          params.dmsn,
                             "goToApprovals": true
                         };
+                        angular.element( '#approvalSuccessfulModal' ).modal( 'hide' );
                         this.$state.go("app.documentmanagement.dmprocess.dmevaluation.dmparentdocument", sParams, { "inherit": false });
 
                         //$log.info('documentprocess return values', data);
@@ -749,9 +750,9 @@ class TransferController extends ComponentController {
                 } else {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
+                        angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                         //Process to Next state of CA Approval
                         this.caProcess(null, true);
-                        angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                     } else {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
@@ -800,6 +801,7 @@ class TransferController extends ComponentController {
                                 "casn":          param.casn,
                                 "goToApprovals": true
                             };
+                            angular.element( '#approvalSuccessfulModal' ).modal( 'hide' );
                             this.$state.go("app.correctiveaction.caidentification", params, { "inherit": false });
                         }
                     }
@@ -861,8 +863,8 @@ class TransferController extends ComponentController {
                 } else {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
-                        this.chProcess(true);
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
+                        this.chProcess(true);
                     } else {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
@@ -896,6 +898,7 @@ class TransferController extends ComponentController {
                     "chsn":          localStorage.getItem('moduleSn'),
                     "goToApprovals": true
                 };
+                angular.element( '#approvalSuccessfulModal' ).modal( 'hide' );
                 this.$state.go("app.complainthandling.chidentification", params, { "inherit": false });
             }
         }
