@@ -1,4 +1,4 @@
-// LINT_TAG FBD765D62E082C479695481FF0C55F42FFC5C10F73EFE190CC6F17571C701FDF
+// LINT_TAG 5557840C8A5AB5D3791CD479DDC05D07F458724B69846269CDA13E5FA4F364FF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -872,6 +872,7 @@ class CmProcessingController extends ChangeManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "clearEventName":          "clearSearchableInputWithStatusField",
                 "helpdoc_key":             "DM_NUMBER"
             },
             {
@@ -893,6 +894,7 @@ class CmProcessingController extends ChangeManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "clearEventName":          "clearSearchableInputWithStatusField",
                 "helpdoc_key":             "NC_NUMBER"
             },
             {
@@ -915,6 +917,7 @@ class CmProcessingController extends ChangeManagementController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "externalLinkEventName":   "navigateToCorrectiveAction",
+                "clearEventName":          "clearSearchableInputWithStatusField",
                 "helpdoc_key":             "CA_NUMBER"
             },
             {
@@ -936,6 +939,7 @@ class CmProcessingController extends ChangeManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "clearEventName":          "clearSearchableInputWithStatusField",
                 "helpdoc_key":             "CH_NUMBER"
             },
             {
@@ -957,6 +961,7 @@ class CmProcessingController extends ChangeManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "clearEventName":          "clearSearchableInputWithStatusField",
                 "helpdoc_key":             "CM_NUMBER"
             }
         ];
@@ -1733,6 +1738,14 @@ class CmProcessingController extends ChangeManagementController {
         }
 
         return true;
+    }
+    clearSearchableInputWithStatusField(element) {
+        if ((element.dataSource[element.bindValue] || element.dataSource[element.bindValue2])
+                && this.isFindFormValidlyOpenedFromInputField()) {
+            element.dataSource[element.bindValue] = "";
+            element.dataSource[element.bindValue2] = "";
+            this.dataModified();
+        }
     }
 }
 

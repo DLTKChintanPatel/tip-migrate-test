@@ -615,7 +615,10 @@
 				<i class="fa fa-external-link"></i>
 			</span>
 			<span style="width:0px;"></span>
-			<input type="text" readonly class="form-control form-control-feedback" style="padding: 0px; width:23%; left: calc(73%); margin-top: 1px;" value="{{vm.element.dataSource[vm.element.bindValue2]}}" />
+			<input type="text" readonly class="form-control form-control-feedback" style="padding: 0px; width:15%; left: calc(73%); margin-top: 1px;" value="{{vm.element.dataSource[vm.element.bindValue2]}}" />
+			<span ng-hide="!vm.element.clearEventName" ng-click="vm.element.clearEvent(vm.element)" style="pointer-events: auto;cursor:pointer;left: calc(86%); border-radius: 4px;margin-top: 1px;" class="form-control-feedback">
+				<i class="fa fa-eraser"></i>
+			</span>
 		</div>
 	</div>
 </div>
