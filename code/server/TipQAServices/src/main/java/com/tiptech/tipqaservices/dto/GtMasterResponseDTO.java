@@ -1,4 +1,4 @@
-// LINT_TAG EC3FA716B09F748313914DCA8D8FE6A6FA31A5452BE8B10C9AB111691A10F455
+// LINT_TAG 9A9B56832631BC80BDBF84AF48ECCB29236B16444E02F06CBE97AF88C04269FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1840,4 +1840,27 @@ public class GtMasterResponseDTO extends BaseDTO {
         this.pmDueDate = pmDueDate;
     }
 
+    public String getSetAllocMatCureOnOpComp() {
+        return setAllocMatCureOnOpComp;
+    }
+
+    public void setSetAllocMatCureOnOpComp(String setAllocMatCureOnOpComp) {
+        this.setAllocMatCureOnOpComp = setAllocMatCureOnOpComp;
+    }
+
+    public String getInitMachHandlExpInSfe() {
+        return initMachHandlExpInSfe;
+    }
+
+    public void setInitMachHandlExpInSfe(String initMachHandlExpInSfe) {
+        this.initMachHandlExpInSfe = initMachHandlExpInSfe;
+    }
+
+    public GtMasterExt getGtMasterExt() {
+        return gtMasterExt;
+    }
+
+    public void setGtMasterExt(GtMasterExt gtMasterExt) {
+        this.gtMasterExt = gtMasterExt;
+    }
 }
