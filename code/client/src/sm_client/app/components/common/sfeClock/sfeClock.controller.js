@@ -1,4 +1,4 @@
-// LINT_TAG C621B544DA85F0A29EDEB9392DF56646457382C6531DE4F3A71E82DB5F3742B9
+// LINT_TAG 849E2709E03D0F6D7F7F101665861520D4B6ED2FEDE5DB0DB621CFFD253A73AB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1164,17 +1164,16 @@ class SFEClockController extends ComponentController {
                 "laborType":      this.laborType,
                 "timeChargeType": this.timeChargeType,
                 "workOrder":      this.sfeDomain.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData.workOrder : null,
-                "stepOrder":      this.sfeDomain.currentOperationInfo ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
+                "stepOrder":      this.sfeDomain.currentOperationInfo ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : null,
                 "workCenter":     this.sfeDomain.currentOperationInfo ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.workCenter : null,
                 "orgId":          this.sfeDomain.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData.hostOrganization : null
             }
         };
         this.dataService.externalClockInOut(params).then(result => {
+            angular.element("#sfeClockMultiModal").modal("hide");
             let data = result.data;
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                angular.element("#sfeClockMultiModal").modal("hide");
             }
         });
     }
