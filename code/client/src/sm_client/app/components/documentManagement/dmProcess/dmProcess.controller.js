@@ -1,4 +1,4 @@
-// LINT_TAG 701200F95CB36916DDF78063909FCADBF30B399C67EF8DE7F0C6EDC6ED6A45DF
+// LINT_TAG 8DF15FB92F30FB6EEE231368CAD857DF9464F23E91956D827A965BA90E936E84
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1367,7 +1367,11 @@ class dmProcessController extends ComponentController {
                             //     this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
                             // }
                         }
-                        this.Scope.$broadcast("SELECTED_ROW_CHANGED");
+                        if (this.goToApprovals) {
+                            this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
+                        } else {
+                            this.Scope.$broadcast("SELECTED_ROW_CHANGED");
+                        }
                     }
                 });
         } else if (rowData && nav && this.domain.dmData.dmRecord) {

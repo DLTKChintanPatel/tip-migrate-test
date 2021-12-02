@@ -1,26 +1,25 @@
-// LINT_TAG BDF8B7D9FE3F0F58C4F1C0CF70AB2905F37418D61C0672C70F8913BEBEDB4F90
+// LINT_TAG 5B456B2406C027C104213924CD7A46107D71F0AAA732899E3CF2F342A1AD1595
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
-class ProgramToPlanApprovalRelationDomain{
-    constructor(){
+class ProgramToPlanApprovalRelationDomain {
+    constructor() {
         AP.set( this, {} );
         this.programCodeList = {};
         this.originalProgramCodeGridData = [];
         this.currentProgramCodeRecordIndex = 0;
-        this.currentSelectedProgramCodeRecord = {}; 
+        this.currentSelectedProgramCodeRecord = {};
         this.screenIsViewOnly = false;
         this.relationDataEdited = false;
         this.queryData = {
-            active: true
+            "active": true
         };
+        this.usingChildren = false;
     }
-    
-    
+
     clear () {
         AP.set( this, {} );
-        
     }
 
     dumpToLog () {

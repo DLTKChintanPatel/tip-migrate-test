@@ -1,4 +1,4 @@
-// LINT_TAG 2D3735621D8756552F5C36DB539FDA87CAA72F8F5634B63F7945352AA5B2E921
+// LINT_TAG A7E50F60FF344EDA88984F7543FCE8665ED4042CDD6C1598E35713D368C38275
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -234,7 +234,7 @@ class RskIdentificationController extends RiskManagementController {
 
     updateRskType(scope) {
         let self = scope;
-        if (self.isWebAdminAndFromUiConfig()) {
+        if (self.isWebAdminAndFromUiConfig() && (self.rskTypeDomain && !self.rskTypeDomain.isFieldReadOnly)) {
             self.updateCustomElementsValidations(self);
             self.rskTypeDomain.recordEdited = true;
             self.rskTypeDomain.saveDataDisable = false;
@@ -386,7 +386,7 @@ class RskIdentificationController extends RiskManagementController {
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties('criticalView');
         this.sortableOptionsPartView = this.getSortableOptionsProperties('partView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
             this.disableSortableOptions();
         }
     }
@@ -1551,7 +1551,7 @@ class RskIdentificationController extends RiskManagementController {
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
-        if (this.isViewOnlyUIConfig()) {
+        if (this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);

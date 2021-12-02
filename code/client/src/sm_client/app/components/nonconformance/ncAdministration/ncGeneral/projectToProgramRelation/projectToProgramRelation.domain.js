@@ -1,4 +1,4 @@
-// LINT_TAG 3038FC988B017C90613A3385DD94E61425EDBD92F63B6D99949D5B443CEE7126
+// LINT_TAG D0C1C32B8033875D44C61222296621B2B09A6C2EB3ABA1E48DC33F2EF6A51ABD
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -12,6 +12,7 @@ class projectToProgramRelationDomain {
         this.selectedProject = null;
         this.selectedProjectIndex = -1;
         this.gridSettings = {};
+        this.usingChildren = false;
     }
 
     clear () {

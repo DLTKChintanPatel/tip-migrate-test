@@ -1,4 +1,4 @@
-// LINT_TAG 10346CD9DD3E4B9AC4C4095A5C586D26E05441E95D0B8DE5540699C5F2376524
+// LINT_TAG C4DB70A42B6005291787C47D19D10B3CB06AFAA67B7DF99CA6DE14C4BDF6179B
 'use strict';
 
 class RskTypeListService {
@@ -38,8 +38,7 @@ class RskTypeListService {
         },
         {
             "alignment": 'center',
-            "dataField": 'revDateText',
-            "dataType":  'string',
+            "dataField": 'dateModified',
             "caption":   lang.DATE_REVISED
         },
         {

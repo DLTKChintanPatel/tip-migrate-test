@@ -1,4 +1,4 @@
-// LINT_TAG 9E358F4D7ACB77C420BC95DFA816556E2321DB28EB8422D38433BABDCA55B215
+// LINT_TAG 580BA86E68D9C33B8982156B4C64C33B3B21026A95A12A3705B35E090193181F
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -35,7 +35,8 @@ class processToDefectRelationQueryController extends processToDefectRelationCont
         let params = {
             "businessUnit": this.userData.businessUnit,
             "processCode":  this.queryData.processCode ? this.queryData.processCode.toUpperCase() : "",
-            "processDesc":  this.queryData.processDesc ? this.queryData.processDesc : ""
+            "processDesc":  this.queryData.processDesc ? this.queryData.processDesc : "",
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getProcessList(params)
             .then(data => {
@@ -71,8 +72,9 @@ class processToDefectRelationQueryController extends processToDefectRelationCont
 
     //Find Form End
 
-    clearProcess(){
+    clearProcess() {
         this.queryData = [];
+        this.domain.usingChildren = false;
     }
 }
 

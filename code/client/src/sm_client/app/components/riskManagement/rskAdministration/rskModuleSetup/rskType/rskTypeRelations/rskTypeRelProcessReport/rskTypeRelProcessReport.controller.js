@@ -1,4 +1,4 @@
-// LINT_TAG 3892ADA1F55FDCB6C72F5ED1F621953BBADC521F4A583906751006CC37E1FCEA
+// LINT_TAG BFA3D2A4CCD7B284AC3D84DFB86E7324E1F7DDDBE9A849F8AB7382B0A88A33C9
 'use strict';
 
 import $log from 'hlog';
@@ -248,7 +248,7 @@ class RskTypeRelProcessReportController extends RskTypeController {
     addRelation() {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
-        let initReportSetupType = this.processReportList && this.processReportList.length > 0 ? this.processReportList[0] : '';
+        let initReportSetupType = '';
         let newRelation = {
             "rskType":         this.domain.currentSelectedRecord.type,
             "reportSetupType": initReportSetupType,
