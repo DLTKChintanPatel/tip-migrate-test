@@ -1,4 +1,4 @@
-// LINT_TAG 50474AA1F9A0B1A22AA46AAB4B5C3F92B201A02518B1A2F8E2649AB288AFC951
+// LINT_TAG 1C1F9189C9499328C6BAA594C16F31DDB2CDD506D744B178385DFA1A2862335D
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -291,6 +291,7 @@ class CmTypeController extends ComponentController {
             this.domain.cmTypeGridResults = this.domain.savedCmTypeGridResults;
             this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
             this.domain.gridSettings = this.domain.savedGridSettings;
+            this.navigateToListTab();
             this.scope.$broadcast('CM_SHOW_HISTORY_CHANGED');
         }
     }
