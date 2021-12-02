@@ -1,4 +1,4 @@
-// LINT_TAG E60244C9C256755E3B7B975B341FD09C69A5E0C844D88505DDBBA763914E9F9C
+// LINT_TAG F81FC0FB68392CBCD13416BB6F636E79D1A47EDADAE7D8F534C3A960204BB674
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2611,7 +2611,7 @@ public class AuditService {
         
         Session session = sessionFactory.getCurrentSession();
         
-        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildParentBusinessUnitList(session, req.getBusinessUnit());
         
         AmPfCodes rec = null;
         boolean isNew = false;

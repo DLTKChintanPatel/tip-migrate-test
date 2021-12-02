@@ -1,4 +1,4 @@
-// LINT_TAG 4F6FBFF225AC643D7B5166234CB43E63A949EBE8421EFF79B753947A02AAA7D0
+// LINT_TAG A44D12A97E8FACB30DFF2F717961F728A249D67FAE7C8440B0B6D1B640E66F57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -121,7 +121,7 @@ public class TmCodeMaintService {
 
     public PersonnelClassUpdateResponseDTO updateSavePersonnelClass(PersonnelClassUpdateRequestDTO request) throws Exception {
         PersonnelClassUpdateResponseDTO response = new PersonnelClassUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<TmPersonnelClass> personnelClassList = tmCodeMaintDAO.getDuplicatePersonnelClass(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits);
         if (!personnelClassList.isEmpty() && request.getIsNew() == true) {
             if ("I".equals(personnelClassList.get(0).getRStatus())) {

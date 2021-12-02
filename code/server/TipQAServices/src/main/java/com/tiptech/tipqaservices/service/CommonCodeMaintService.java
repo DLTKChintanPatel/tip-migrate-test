@@ -1,4 +1,4 @@
-// LINT_TAG 1E0A34A7B8C4687BB6F1AB172715F5F72EA4F0BE3101AF2130AF6C4B2D790C52
+// LINT_TAG 4138F59153CB2EFD4D3816414B512790C603ECC1193073B628F7B6971496CFC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2805,7 +2805,7 @@ public class CommonCodeMaintService {
         String personnelTitle = request.getPersonnelTitle();
         String personnelTitleDesc = request.getPersonnelTitleDesc();
         String rStatus = request.getrStatus();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
         String businessUnit = userInfo.getBusinessUnit();
         if((!("I").equals(rStatus)) && !request.getReactivate() && acPersonnelTitlePk == 0) {
             List<AcPersonnelTitle> personalTitleRecordListFromDb = accessControlDAO.getPersonnelTitleRecord(businessUnits, personnelTitle);
@@ -3280,7 +3280,7 @@ public class CommonCodeMaintService {
 
     public GtCategoryResponseDTO saveOrUpdateAssetCategory(GtCategoryRequestDTO req) throws Exception {
         GtCategoryResponseDTO response = new GtCategoryResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<GtCategory> gtCategoryList = gtCategoryDAO.duplicateAssetCategory(req.getCategory(), businessUnits);
 
         if(!gtCategoryList.isEmpty() && req.isIsNew()) {
