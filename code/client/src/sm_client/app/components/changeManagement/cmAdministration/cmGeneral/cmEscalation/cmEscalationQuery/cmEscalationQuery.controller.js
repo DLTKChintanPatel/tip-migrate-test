@@ -1,4 +1,4 @@
-// LINT_TAG 504CB22B813F8E6A4CB85F3A8249725ADEFF19456813175798C74FA18208DBF7
+// LINT_TAG 445D14920E32F46159AF5A6ACE91BF26178D25474C5645F3C10F3B843CF133C
 'use strict';
 import $log from 'hlog';
 import cmEscalationController from '../cmEscalation.controller';
@@ -62,8 +62,8 @@ class cmEscalationQueryController extends cmEscalationController {
             let params = {
                 "selectedCMType":   this.queryData.cmType ? this.queryData.cmType : null,
                 "cmNumber":         this.queryData.cmNumber ? this.queryData.cmNumber : null,
-                "nextEscDate":       this.queryData.nextEscDate ? this.dateToFrmtDate(this.queryData.nextEscDate) : null,
-                "businessUnit":      this.userData.businessUnit,
+                "nextEscDate":      this.queryData.nextEscDate ? this.dateToFrmtDate(this.queryData.nextEscDate) : null,
+                "businessUnit":     this.userData.businessUnit,
                 "selectedCMStatus": this.queryData.selectedStatus
             };
             this.cmEscalationQueryService.getCmListForEscCm(params)
@@ -74,7 +74,10 @@ class cmEscalationQueryController extends cmEscalationController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.originalGridData = angular.copy(data.cmList);
-                        this.domain.EscalationList = data.cmList;
+                        for (let i = 0; i < this.domain.originalGridData.length; i++) {
+                            this.domain.originalGridData[i].dateModified = this.dateToFrmtDateDetailedCorrectHours( this.domain.originalGridData[i].dateModified );
+                        }
+                        this.domain.EscalationList = angular.copy(this.domain.originalGridData);
                         this.domain.selectedEscalation = null;
                         this.navigateToListTab();
                     }

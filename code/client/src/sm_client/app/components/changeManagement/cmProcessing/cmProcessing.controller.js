@@ -1,4 +1,4 @@
-// LINT_TAG EBE978C3138EB2BEECF2FA0C6C79079D9695E611A0ECD67FA2860189A8FADF88
+// LINT_TAG 1EB1150C77E14E913EFFF3E948DDAEEC1D3B0AD34E38CB68F38E687F65FE2216
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -105,6 +105,11 @@ class CmProcessingController extends ChangeManagementController {
                 this.assignUILayoutDataSources(this.adminDrawerView);
                 this.assignUILayoutDataSources(this.engineeringSectionView);
                 this.assignUILayoutDataSources(this.standardView);
+                if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+                    this.disableValidationIcons(this.adminDrawerView);
+                    this.disableValidationIcons(this.engineeringSectionView);
+                    this.disableValidationIcons(this.standardView);
+                }
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
                 this.enableDisableField();
                 this.initCmProcessingGrid();
@@ -961,7 +966,7 @@ class CmProcessingController extends ChangeManagementController {
             }
         ];
 
-        if (this.isViewOnlyUIConfig()) {
+        if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.engineeringSectionView);
             this.disableValidationIcons(this.standardView);
