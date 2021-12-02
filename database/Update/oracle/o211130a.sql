@@ -9,6 +9,7 @@
 			 Insert default notification template for CONDITIONAL_FORMAT module in G_NOTIFICATION_TEMPLATE table
 */
 
+set define off;
 DECLARE 
 	filename VARCHAR(10);
 	res NUMBER;

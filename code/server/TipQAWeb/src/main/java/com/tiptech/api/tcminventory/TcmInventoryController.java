@@ -6,11 +6,15 @@
  */
 package com.tiptech.api.tcminventory;
 
-import com.tiptech.tipqadatamodel.domain.TcmInventory;
-import com.tiptech.tipqadatamodel.dto.*;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.*;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveTcmTransactionInRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
+import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
+import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
+import com.tiptech.tipqaservices.dto.TransactOrReturnMaterialRequestDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
 import com.tiptech.tipqaservices.service.TemperatureControlledMaterialService;
@@ -19,11 +23,11 @@ import com.tiptech.tipqaservices.service.utils.TIPException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-import java.time.format.DateTimeFormatter;
-import java.time.LocalDateTime;
-
-import java.util.Date;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
@@ -52,6 +56,7 @@ public class TcmInventoryController {
         TCMInventorySaveOrUpdateResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
+                req.setFromAPI(true);
                 response = tcmInventoryMasterService.saveOrUpdateInventory(req, false);
             }
         } catch (Exception e) {
@@ -69,6 +74,7 @@ public class TcmInventoryController {
         TcmTransactionSnListResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
+                req.setFromAPI(true);
                 response = temperatureControlledMaterialService.saveTcmTransactionInRecord(req, true);
             }
         } catch (Exception e) {

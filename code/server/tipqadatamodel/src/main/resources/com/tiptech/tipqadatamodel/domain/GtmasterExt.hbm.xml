@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GtMasterExt"  optimistic-lock="version" table="GT_MASTER_EXT" >
+        <comment></comment>
+        <id name="gtMasterPk" type="long">
+            <column name="GT_MASTER_PK" precision="10" scale="0"/>
+            <generator class="foreign">
+                <param name="property">gtMaster</param>
+            </generator>
+        </id>
+        <one-to-one name="gtMaster" constrained="true"/>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="useAssetStockLocRel" type="string">
+            <column name="USE_ASSET_STOCK_LOC_REL" length="1" not-null="true" default="'F'"/>
+        </property>
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "GT_MASTER_EXT_PK" ON "GT_MASTER_EXT" ("GT_MASTER_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+</hibernate-mapping>

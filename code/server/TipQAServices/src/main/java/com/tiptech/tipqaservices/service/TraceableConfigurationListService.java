@@ -4583,6 +4583,7 @@ public class TraceableConfigurationListService {
             response.setRemainingRoomMinutes(latestInventory.getRemainingRoomMinutes());
             response.setShelfLifeExpirationDate(latestInventory.getShelfLifeExpirationDate());
             response.setToolNum(latestInventory.getToolNum());
+            response.setStockRoomLocation(latestInventory.getStockRoomLocation());
         } else {
             response.setLatestFound(false);
         }
@@ -4604,6 +4605,7 @@ public class TraceableConfigurationListService {
                 inventory.setDateRevised(dateUtils.getCurrentUTCDate());
                 inventory.setRevisedBy(userInfo.getLoginId());
                 inventory.setRevision(inventory.getRevision() + 1);
+                inventory.setStockRoomLocation(request.getStockRoomLocation());
                 tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
                 //transactionOut
                 processTransactionOut(inventory);

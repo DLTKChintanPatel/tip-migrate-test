@@ -61,6 +61,7 @@ import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.dao.GTransactLogDAO;
+import com.tiptech.tipqadatamodel.dao.GtAssetToStockRoomRelDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
@@ -209,6 +210,7 @@ import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GtAssetToStockRoomRel;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
@@ -379,6 +381,9 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
 import com.tiptech.tipqadatamodel.dto.GtAssetInventoryUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomSaveUpdateDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtAssetinventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriahstRequestDTO;
@@ -1170,6 +1175,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private FleetManagementConditionalProcessingService fleetManagementConditionalProcessingService;
+
+    @Autowired
+    private GtAssetToStockRoomRelDAO gtAssetToStockRoomRelDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -5873,6 +5881,49 @@ public class CommonCodeMaintService {
             return false;
         }
         return true;
+    }
+
+    public GtAssetToStockRoomResponseDTO saveUpdateDeleteAssetToStockRoomRel(GtAssetToStockRoomSaveUpdateDeleteRequestDTO request) {
+        GtAssetToStockRoomResponseDTO response = new GtAssetToStockRoomResponseDTO();
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+        List<GtAssetToStockRoomDTO> assetToStockRoomLocationList = request.getAssetToStockRoomLocationList();
+        for(GtAssetToStockRoomDTO gtAssetToStockRoom : assetToStockRoomLocationList) {
+            GtAssetToStockRoomRel gtAssetToStockRoomRel = gtAssetToStockRoomRelDAO.getGtAssetToStockRoomRel(
+                    request.getToolNum(),
+                    gtAssetToStockRoom.getStockRoom(),
+                    gtAssetToStockRoom.getGtype(),
+                    gtAssetToStockRoom.getLocation(),
+                    businessUnitList
+            );
+            if(!request.isDeleting() && gtAssetToStockRoomRel != null) {
+                response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
+                return response;
+            } else if(request.isDeleting() &&  gtAssetToStockRoomRel == null) {
+                response.setMessage("RECORD_NOT_FOUND");
+                return response;
+            }
+            gtAssetToStockRoomRel = new GtAssetToStockRoomRel();
+            copyProperties(gtAssetToStockRoom, gtAssetToStockRoomRel);
+            if(request.isDeleting()) {
+                gtAssetToStockRoomRelDAO.deleteObject(gtAssetToStockRoomRel);
+            } else {
+                gtAssetToStockRoomRel.setToolNum(request.getToolNum());
+                gtAssetToStockRoomRelDAO.saveUpdateGtAssetToStockRoomRel(gtAssetToStockRoomRel);
+            }
+        }
+        return response;
+    }
+
+    public GtAssetToStockRoomSaveUpdateDeleteRequestDTO getGtAssetToStockRoomRelationList(GtAssetToStockRoomDTO request) {
+        GtAssetToStockRoomSaveUpdateDeleteRequestDTO response = new GtAssetToStockRoomSaveUpdateDeleteRequestDTO();
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+        response.setAssetToStockRoomLocationList(gtAssetToStockRoomRelDAO.getGtAssetToStockRoomRelationList(
+                request.getToolNum(),
+                request.getStockRoom(),
+                request.getGtype(),
+                businessUnitList
+        ));
+        return response;
     }
 
     public GtStdUsedResponeListDTO saveAndUpdareGtStdUsed(GtStdUsedRequestListDTO request) throws SQLException {

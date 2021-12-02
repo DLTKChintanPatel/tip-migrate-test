@@ -62,6 +62,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 request,
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
+                deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
@@ -85,6 +86,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 request,
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
+                deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
@@ -107,6 +109,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 request,
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(wsTokenUserName, systemName),
+                wsTokenUserName,
                 wsTokenPassword);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
@@ -128,6 +131,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 request,
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
+                deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
@@ -217,6 +221,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 request,
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
+                deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
@@ -289,6 +294,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 request,
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
+                deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
         if (soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
@@ -361,6 +367,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 request,
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
+                deltekOptions.wSTokenUsername,
                 deltekOptions.wSTokenPassword);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());

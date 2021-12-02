@@ -185,6 +185,9 @@ public class GtMaster  extends DomainBase {
     //nonDB
     private List<GtPreventMaintenance> pmList;
 
+    //one to one field
+    private GtMasterExt gtMasterExt;
+
     public GtMaster() {
     }
 
@@ -1214,6 +1217,14 @@ public class GtMaster  extends DomainBase {
 
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
+    }
+
+    public GtMasterExt getGtMasterExt() {
+        return gtMasterExt;
+    }
+
+    public void setGtMasterExt(GtMasterExt gtMasterExt) {
+        this.gtMasterExt = gtMasterExt;
     }
 }
 

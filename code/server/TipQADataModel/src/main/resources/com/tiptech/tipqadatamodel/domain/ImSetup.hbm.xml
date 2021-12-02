@@ -62,6 +62,16 @@
                 <comment>Gage and Tool Type: Field contains a user-defined code denoting the Tool Type established</comment>
             </column>
         </property>
+        <property name="stockRoomLocation" type="string">
+            <column name="STOCK_ROOM_LOCATION" length="25">
+                <comment> Stock Room Location of Inventory</comment>
+            </column>
+        </property>
+        <property name="stockRoomLocationValidate" type="string">
+            <column name="STOCK_ROOM_LOCATION_VALIDATE" length="1">
+                <comment> Stock Room Location Validation Type</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

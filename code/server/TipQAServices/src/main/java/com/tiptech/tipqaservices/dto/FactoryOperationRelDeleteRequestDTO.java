@@ -1,12 +1,14 @@
-// LINT_TAG 953E03AB062858C33E6090D13AE3752A84E79160002EC7E436D600849E906F9A
+// LINT_TAG 74E36E397E85ABF9ED6720E1A4395CFD7A10AD4339750215254A2B21F52E4136
 
 package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 /**
  *
  * @author Anand
  */
-public class FactoryOperationRelDeleteRequestDTO {
+public class FactoryOperationRelDeleteRequestDTO extends BaseRequestDTO {
     private long GFactoryOperationRelPk;
     private String factoryCode;
     private String operationCode;

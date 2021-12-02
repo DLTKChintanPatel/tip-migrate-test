@@ -55,6 +55,7 @@ public class TcmTransaction extends DomainBase {
     private long transactionSn;
     private String storageType;
     private Date lifeLimitExpDate;
+    private String stockRoomLocation;
 
     public TcmTransaction() {
     }
@@ -321,5 +322,13 @@ public class TcmTransaction extends DomainBase {
 
     public void setLifeLimitExpDate(Date lifeLimitExpDate) {
         this.lifeLimitExpDate = lifeLimitExpDate;
+    }
+
+    public String getStockRoomLocation() {
+        return stockRoomLocation;
+    }
+
+    public void setStockRoomLocation(String stockRoomLocation) {
+        this.stockRoomLocation = stockRoomLocation;
     }
 }

@@ -136,7 +136,7 @@ public class GtProcessDAO extends BaseDAO {
         }
         sql.append(" \n");
         
-        sql.append( "FROM GT_MASTER \n" );
+        sql.append( "FROM GT_MASTER LEFT JOIN GT_MASTER_EXT ON  (GT_MASTER.GT_MASTER_PK = GT_MASTER_EXT.GT_MASTER_PK) \n" );
         sql.append( "LEFT JOIN GT_CAL_RECORD ON (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) ");
         sql.append( "AND (GT_MASTER.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT) \n");
         if( "W".equals(inspStatus) ) {

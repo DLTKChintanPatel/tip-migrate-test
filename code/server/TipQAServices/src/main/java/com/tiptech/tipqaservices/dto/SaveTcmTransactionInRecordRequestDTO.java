@@ -1,4 +1,4 @@
-// LINT_TAG CC61C2FC114CF92674EB294BD65C5B6E06F3D1B0CA9A087A62A9131C5B9CC099
+// LINT_TAG 97C016460CF3E130AC0498B46589100A7BC243D1DE4FD6971ED312B3891C6C43
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
@@ -23,6 +23,8 @@ public class SaveTcmTransactionInRecordRequestDTO extends BaseRequestDTO {
     private List<MaterialExpirSupOverride> materialExpirSupOverrides;
     private String loginId;
     private boolean validateAssetNumber;
+    private String stockRoomLocation;
+    private boolean fromAPI;
     
     public SaveTcmTransactionInRecordRequestDTO() {
     }
@@ -145,5 +147,21 @@ public class SaveTcmTransactionInRecordRequestDTO extends BaseRequestDTO {
 
     public void setValidateAssetNumber(boolean validateAssetNumber) {
         this.validateAssetNumber = validateAssetNumber;
+    }
+
+    public String getStockRoomLocation() {
+        return stockRoomLocation;
+    }
+
+    public void setStockRoomLocation(String stockRoomLocation) {
+        this.stockRoomLocation = stockRoomLocation;
+    }
+
+    public boolean isFromAPI() {
+        return fromAPI;
+    }
+
+    public void setFromAPI(boolean fromAPI) {
+        this.fromAPI = fromAPI;
     }
 }

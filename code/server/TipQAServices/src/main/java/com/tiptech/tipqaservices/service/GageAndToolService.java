@@ -67,6 +67,7 @@ import com.tiptech.tipqadatamodel.domain.GtInventory;
 import com.tiptech.tipqadatamodel.domain.GtInventoryTrans;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtMasterExt;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtNumResult;
@@ -1244,6 +1245,8 @@ public class GageAndToolService {
                 newGtMaster.setGtStatusCode(isNullorEmpty(newGtMaster.getGtStatusCode())? "NEW" : newGtMaster.getGtStatusCode());
                 newGtMaster.setStatusCodeLogin(loginid);
                 newGtMaster.setStatusCodeDate(now);
+                updateGtMasterExtension(req, newGtMaster);
+
                 boolean updateGtType = this.generateToolNumberAndPopulateGtTypeField(newGtMaster, gtType);
                 if(isNullorEmpty(newGtMaster.getToolNum())) {
                     response.setMessage("ENTER_ASSET_NUMBER_VALUE");
@@ -1324,6 +1327,11 @@ public class GageAndToolService {
                     if (!isNull(gtMaster.getCalDueDate()) && !isNull(gtType.getEscOverdueCalib())) {
                         gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscOverdueCalib(), gtMaster.getBusinessUnit()));
                     }
+                    if(req.getGtMasterExt() == null) {
+                        updateGtMasterExtension(req, gtMaster);
+                    } else {
+                        gtMaster.getGtMasterExt().setGtMaster(gtMaster);
+                    }
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
                     gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), gtMaster.getToolNum());
                 }
@@ -1333,6 +1341,21 @@ public class GageAndToolService {
         return response;
     }
 
+    public void updateGtMasterExtension(GtMasterRequestDTO gtMaster, GtMaster gtMasterToUpdate) {
+        GtMasterExt gtMasterExt = gtMasterToUpdate.getGtMasterExt();
+        if(gtMasterExt == null) {
+            gtMasterExt = new GtMasterExt();
+        }
+        copyProperties(gtMasterToUpdate, gtMasterExt);
+        if(gtMaster.getGtMasterExt() != null) {
+            copyProperties(gtMaster.getGtMasterExt(), gtMasterExt);
+        } else {
+            gtMasterExt.setGtMasterPk(0);
+        }
+        gtMasterToUpdate.setGtMasterExt(gtMasterExt);
+        gtMasterExt.setGtMaster(gtMasterToUpdate);
+    }
+    
     private void updateMemoText(GtMasterRequestDTO req, GtMaster gtMaster) {
         if(req.isIsCommentUpdated()) {
             long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCommentText(), Long.valueOf(0));

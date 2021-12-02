@@ -13,6 +13,7 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_pk_exists number := 0;
 BEGIN
   filename := 'o190814a';
   res := update_begin_step(filename, '7.10.11');
@@ -27,9 +28,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE CA_6M_POPUP_CODES_REL ADD CONSTRAINT CA_6M_POPUP_CODES_REL_PK PRIMARY KEY (CA_6M_POPUP_PK, G_DLL_CODES_PK)';
-	
+	  
+	  
+	 SELECT count(*) into v_pk_exists FROM all_constraints  
+			WHERE upper(table_name) = 'CA_6M_POPUP_CODES_REL' 
+			AND CONSTRAINT_TYPE = 'P';
+	IF (v_pk_exists = 0) THEN
+	   Execute Immediate  'ALTER TABLE CA_6M_POPUP_CODES_REL ADD CONSTRAINT CA_6M_POPUP_CODES_REL_PK PRIMARY KEY (CA_6M_POPUP_PK, G_DLL_CODES_PK)';
+	END IF;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

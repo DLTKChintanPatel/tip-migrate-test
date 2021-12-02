@@ -1,4 +1,4 @@
-// LINT_TAG C447757979F860AE994F40360C333FF289162590840E6A8A880EECD1FDD3A457
+// LINT_TAG 91A5745F873F5786F22F1B2ABF7582BE964A676481F91E68CAFEC7FDF2A8452E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.domain.GtMasterExt;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -204,6 +205,8 @@ public class GtMasterRequestDTO extends BaseDTO {
     //For copy wizard
     private String fromCopyWizard;
     private String sourceToolNum;
+
+    private GtMasterExt gtMasterExt;
 
     /**
      * @return the toolNum
@@ -1988,6 +1991,14 @@ public class GtMasterRequestDTO extends BaseDTO {
         this.sourceToolNum = sourceToolNum;
     }
 
+    public GtMasterExt getGtMasterExt() {
+        return gtMasterExt;
+    }
+
+    public void setGtMasterExt(GtMasterExt gtMasterExt) {
+        this.gtMasterExt = gtMasterExt;
+    }
+
     public String getSetAllocMatCureOnOpComp() {
         return setAllocMatCureOnOpComp;
     }
@@ -2003,5 +2014,4 @@ public class GtMasterRequestDTO extends BaseDTO {
     public void setInitMachHandlExpInSfe(String initMachHandlExpInSfe) {
         this.initMachHandlExpInSfe = initMachHandlExpInSfe;
     }
-
 }
