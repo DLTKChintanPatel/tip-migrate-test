@@ -36,7 +36,7 @@
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                             <select id="stockRoomLocation" ng-model="vm.domain.currentSelectedRecord.stockRoomLocation"  class="form-control" ng-disabled="vm.isFieldReadOnly()"
-                                    ng-options="temp.location as (temp.location  + ' - '  + (temp.locationDesc ? temp.locationDesc : '')) for temp in vm.domain.currentSelectedRecord.gtLocations"></select>
+                                    ng-options="temp.location as (temp.location  + (temp.locationDesc ? ' - ' + temp.locationDesc : '')) for temp in vm.domain.currentSelectedRecord.gtLocations"></select>
                         </div>
                     </div>
                 </div>

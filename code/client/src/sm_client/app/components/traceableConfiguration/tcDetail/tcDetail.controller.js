@@ -1,4 +1,4 @@
-// LINT_TAG DFC926C3423A7C1808BCCFEA897694A5622FAFE246917903A2F28DF7D1CC2EBA
+// LINT_TAG 48175A96A0E7781D99E05946A53FCB74DDED1D07EA4AEF6F1D300A15BEFF3E71
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -5997,7 +5997,7 @@ class TcDetailController extends TraceableConfigurationController {
                         this.gtLocationList = this.domain.gtLocationList.filter(row =>
                             stockRoomLocationRelationList.includes(row.location + "#" + row.gtype + "#" + row.stockRoom));
                         if (this.gtLocationList.length === 1) {
-                            this.record.stockRoomLocation = this.gtLocationList[0].location;
+                            this.shelfLifeUpdateModalData.stockRoomLocation = this.gtLocationList[0].location;
                         }
                         this.gtLocationList.unshift({});
                     }
