@@ -64,7 +64,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX "MATERIAL_EXPIR_SUP_OVERRIDE_001" ON "MATERIAL_EXPIR_SUP_OVERRIDE" ("MOD_LINK_FROM", "MOD_LINK_PK", "BUSINESS_UNIT")
+            CREATE INDEX "MATERIAL_EXPIR_SUP_OVERRIDE_01" ON "MATERIAL_EXPIR_SUP_OVERRIDE" ("MOD_LINK_FROM", "MOD_LINK_PK", "BUSINESS_UNIT")
         </create>
         <drop></drop>
     </database-object>
