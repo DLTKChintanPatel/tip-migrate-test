@@ -1,4 +1,4 @@
-// LINT_TAG FE6D9FDF8DBF6EDA6E34450B1C6F4C0E027441003DF52D2E2543978F8300BE03
+// LINT_TAG 6EC25D300BC3B3931ACDE4C1D0B0916063930FBA8D2C5888C6307005CE0561B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -870,7 +870,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.add(operationViewName + ".STEP_ORDER, ");
         sql.add(operationViewName + ".OPERATION_CODE, ");
         sql.add(operationViewName + ".STEP_ORDER_SUB, " );
-        sql.add(operationViewName + ".WORK_CENTER " );
+        sql.add(operationViewName + ".WORK_CENTER, " );
+        sql.add(operationViewName + ".STEP_ORDER_DESC " );
         sql.add(" FROM ");
         sql.add(routeViewName);
         sql.add(" JOIN ");

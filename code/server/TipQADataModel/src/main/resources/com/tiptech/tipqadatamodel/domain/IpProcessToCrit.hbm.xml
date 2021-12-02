@@ -51,7 +51,12 @@
     <drop></drop>
   </database-object>
 
-
+  <database-object>
+    <create>
+      CREATE INDEX "IPPROCESSTOCRIT002" ON "IP_PROCESS_TO_CRIT" ("PROCESS_CODE", "CRIT_CODE", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
 
   <database-object>
     <create>

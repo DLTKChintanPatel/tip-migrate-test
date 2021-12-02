@@ -1,4 +1,4 @@
-// LINT_TAG 37D7F5AB52BA52CDD0B1DF80700EC4C40E7CF5BB82A0E337C10F7DBE109C27CB
+// LINT_TAG EBA9BF449674B5CF1D09C0D3E4D71C7DEE3F417F25B108940C28CB3330701A85
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -59,10 +59,10 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("INNER JOIN ( \n");
         sql.append("SELECT LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            sql.append("CAST(SUM(DATEDIFF(MINUTE, X.CLOCKIN,ISNULL(X.CLOCKOUT, GETDATE())))AS DECIMAL(10,2)) AS DURATION,\n");
+            sql.append("CAST(SUM(DATEDIFF(MINUTE, X.CLOCKIN,ISNULL(X.CLOCKOUT, GETUTCDATE())))AS DECIMAL(10,2)) AS DURATION,\n");
             sql.append("MAX(CLOCKIN) AS MAX_CLOCKIN, MAX(ISNULL(CLOCKOUT, '2999-12-31')) AS MAX_CLOCKOUT \n");
         }  else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sql.append("CAST(SUM((((COALESCE(X.CLOCKOUT, SYSDATE))- X.CLOCKIN) *1440))AS DECIMAL(10,2)) AS DURATION,\n");
+            sql.append("CAST(SUM((((COALESCE(X.CLOCKOUT, CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE)))- X.CLOCKIN) *1440))AS DECIMAL(10,2)) AS DURATION,\n");
             sql.append("MAX(CLOCKIN) AS MAX_CLOCKIN, MAX(NVL(CLOCKOUT, TO_DATE('2999-12-31', 'YYYY-MM-DD'))) AS MAX_CLOCKOUT \n");
         }
         sql.append("FROM ( \n");
@@ -72,27 +72,27 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("WHERE BUSINESS_UNIT=:businessUnit \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             if ("3M".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETUTCDATE()) \n");
             } else if ("7D".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETDATE()) \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETUTCDATE()) \n");
             } else if ("24H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETDATE()) \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETUTCDATE()) \n");
             } else if ("8H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETDATE()) \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETUTCDATE()) \n");
             } else {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETUTCDATE()) \n");
             }
         }  else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             if ("3M".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE), -3)  \n");
             } else if ("7D".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE - 7)  \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) - 7)  \n");
             } else if ("24H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE - 1)  \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) - 1)  \n");
             } else if ("8H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE -8/24)  \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) -8/24)  \n");
             } else {
-                sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE), -3)  \n");
             }
         }
         sql.append(") X \n");
@@ -100,7 +100,7 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("GROUP BY LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB) Z \n");
         sql.append("ON W.WORK_ORDER = Z.WORK_ORDER and W.OPERATION_CODE = Z.OPERATION_CODE and W.STEP_ORDER=Z.STEP_ORDER AND W.STEP_ORDER_SUB = Z.STEP_ORDER_SUB \n");
         sql.append("INNER join AC_IDS AI on AI.LOGINID = Z.LOGINID \n");
-        sql.append("INNER JOIN G_WORK_ORDERS GWO ON GWO.WORK_ORDER = Z.WORK_ORDER \n");
+        sql.append("INNER JOIN G_WORK_ORDERS GWO ON GWO.WORK_ORDER = Z.WORK_ORDER AND GWO.ROUTE_REV = W.ROUTE_REV \n");
         sql.append("INNER join AC_IDS_BUM AIB on AIB.LOGINID = Z.LOGINID \n");
         sql.append("WHERE AIB.SUPERVISOR=:loginId ) P \n");
         sql.append("WHERE RN=1 \n");
@@ -303,7 +303,7 @@ public class SFEDashboardDAO extends BaseDAO {
             record.setSkillsRequired((String) element[5]);
             record.setWorkCenter((String) element[6]);
             record.setDateCompletionSchedule((Timestamp) element[7]);
-            record.setSfePriority((element[8] != null) ? Double.valueOf((String)element[8]) : null);
+            record.setSfePriority((element[8] != null) ? (String)element[8] : null);
             record.setOrderQty((element[9] != null) ? new BigDecimal(((Number) element[9] ).toString() ) : BigDecimal.ZERO);
           //  this.orderQty = ( queryResult[3] != null ) ? new BigDecimal( ( (Number) queryResult[3] ).toString() ) : BigDecimal.ZERO;
             record.setStepOrderDesc((String) element[10]);

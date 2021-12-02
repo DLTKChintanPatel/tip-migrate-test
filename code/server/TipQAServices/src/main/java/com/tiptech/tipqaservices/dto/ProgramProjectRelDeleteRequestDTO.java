@@ -1,12 +1,14 @@
-// LINT_TAG 138D29EC4EF1D6C04B0C11DC28A5EB9BFF30C03B7493A56FB56D4801C0BAF620
+// LINT_TAG 9C5572E6710F7609A9B4F7453EDE494366946A1B7FB409C6B2D31BC9F240BCB0
 
 package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 /**
  *
  * @author Anand
  */
-public class ProgramProjectRelDeleteRequestDTO {
+public class ProgramProjectRelDeleteRequestDTO extends BaseRequestDTO {
     private long GProgramProjectRelPk;
     private String programCode;
 

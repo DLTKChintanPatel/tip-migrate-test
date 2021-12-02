@@ -1,4 +1,4 @@
-// LINT_TAG 9C8185F80A3BE948E4CCC9BF075C10D07CF262D77D926903D2CB0E259096B5C9
+// LINT_TAG CA3B08F6251195C15A8ED4B1D94775EB51EBB92E3EE451242101ABBDFD0A1FDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -650,7 +650,7 @@ public class ComplaintHandlingService {
     public ProductGroupUpdateResponseDTO saveUpdateProductGroup(ProductGroupUpdateRequestDTO req) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         ProductGroupUpdateResponseDTO response = new ProductGroupUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(session, req.getProductGroupRecord().getProductGroup(), null, null, businessUnitList);
 
         if (!isNull(productGroupList) && !productGroupList.isEmpty() && req.isIsNew()) {
@@ -3107,7 +3107,7 @@ public class ComplaintHandlingService {
                     for (int i = 0; i < approvalGroups.size(); i++) {
                         //Reassign to fist approval group in list
                         if (!found) {
-                            reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, approvalGroups.get(i).getGroupId(), "");
+                            reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj,isNullorEmpty(req.getChWhoResp()) ? approvalGroups.get(i).getGroupId() : req.getChWhoResp(), "");
                             found = true;
                         }
                         ChAppr chAppr = new ChAppr();

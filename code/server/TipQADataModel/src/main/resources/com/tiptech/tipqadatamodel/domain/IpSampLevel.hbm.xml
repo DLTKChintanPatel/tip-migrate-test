@@ -113,6 +113,12 @@ Contributor(s):
     <drop></drop>
   </database-object>
 
+    <database-object>
+        <create>
+            CREATE INDEX "IP_SAMP_LEVEL003" ON "IP_SAMP_LEVEL" ("PLAN_CODE", "IP_MASTER_PK", "BUSINESS_UNIT", "CURR_LVL_REV")
+        </create>
+        <drop></drop>
+    </database-object>
 
   <database-object>
     <create>

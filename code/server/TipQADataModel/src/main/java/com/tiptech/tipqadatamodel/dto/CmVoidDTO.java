@@ -1,4 +1,4 @@
-// LINT_TAG 3D2906DDBD9D38E538DA11AA7520D840E6CF3E0472FF5E7C986BAB29DA7EDC70
+// LINT_TAG 99497A6A1A4C94D620D8FF6635E5B3363B94DDB892A7E4C5D1318EBEBB86D65E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ public class CmVoidDTO {
     private String cmWhoResp;
     private String whoModified;
     private String businessUnit;
+    private Boolean isCMVoidRecordViewOnly;
 
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
@@ -147,5 +148,13 @@ public class CmVoidDTO {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public Boolean getCMVoidRecordViewOnly() {
+        return isCMVoidRecordViewOnly;
+    }
+
+    public void setCMVoidRecordViewOnly(Boolean CMVoidRecordViewOnly) {
+        isCMVoidRecordViewOnly = CMVoidRecordViewOnly;
     }
 }
