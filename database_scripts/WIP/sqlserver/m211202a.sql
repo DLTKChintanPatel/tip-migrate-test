@@ -1,9 +1,9 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2019
+   Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
        date: 12/02/2021
-   versions: WEB
+   versions: 10.0.0.11
       issue: TWJ-6091
        desc: Create new table GT_MASTER_EXT, GT_ASSET_TO_STOCK_ROOM_REL and added stock room location in TCM_SETUP, TCM_IVENTORY AND TCM_TRANSACTION table.
 */
