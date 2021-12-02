@@ -1,4 +1,4 @@
-// LINT_TAG 5557840C8A5AB5D3791CD479DDC05D07F458724B69846269CDA13E5FA4F364FF
+// LINT_TAG BD70E62816BEFF5D84DA9AAC56B8BED5E4258A0A76C2BA4DEEFE9B9DC40C0E34
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1000,9 +1000,9 @@ class CmProcessingController extends ChangeManagementController {
         if (this.isFindFormValidlyOpenedFromInputField(processingGridRowIndex)) {
             openDmNumberFindForm(this);
         } else if (this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
+            this.currentProcessingGridRecordIndex = processingGridRowIndex;
             openDmNumberFindForm(this, { 'dmStatus': 'REL' });
         }
-        this.currentProcessingGridRecordIndex = processingGridRowIndex;
     }
 
     dmNumberFindFormGridClickOK(data) {
@@ -1739,6 +1739,56 @@ class CmProcessingController extends ChangeManagementController {
 
         return true;
     }
+
+    clearProcessingGridFieldsValues(processingGridRowIndex, columnFieldName) {
+        if (this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
+            if (!this.domain.processingGridDataEdited) {
+                this.changeRowSelectionByIndex(processingGridRowIndex);
+                this.setCurrentProcessingGridOriginalRecord();
+            }
+            let copyFromFields = [];
+            let copyToFields = [];
+            switch (columnFieldName) {
+                case 'dmNum':
+                    copyFromFields = [ 'dmsn', 'dmTypeCode', 'docRev', 'dmCategory' ];
+                    copyToFields = [ 'dmNum', 'dmTypeCode', 'docRev', 'dmCategoryCode' ];
+                    break;
+                case 'ncNum':
+                    copyFromFields = [ 'ncnumber', 'ncStatus' ];
+                    copyToFields = [ 'ncNum', 'ncStatus' ];
+                    break;
+                case 'caNum':
+                    copyFromFields = [ 'canumber', 'caStatus' ];
+                    copyToFields = [ 'caNum', 'caStatus' ];
+                    break;
+                case 'chNum':
+                    copyFromFields = [ 'chnumber', 'chStatus' ];
+                    copyToFields = [ 'chNum', 'chStatus' ];
+                    break;
+                case 'cmNum':
+                    copyFromFields = [ 'cmnumber', 'cmStatus' ];
+                    copyToFields = [ 'cmNum', 'cmStatus' ];
+                    break;
+                default:
+                    break;
+            }
+            this.setProcessingGridRowValuesFromFindForm({}, copyFromFields, copyToFields);
+        }
+    }
+
+    setCurrentProcessingGridOriginalRecord() {
+        this.currentProcessingGridOriginalRecord = angular.copy(this.currentProcessingGridRecord);
+    }
+
+    changeRowSelectionByIndex(processingGridRowIndex) {
+        let dataGrid = getGridInstance(this.cmProcessingGridContainer);
+        if (dataGrid) {
+            dataGrid.selectRowsByIndexes(processingGridRowIndex);
+            this.currentProcessingGridRecord = this.cmProcessingGridData[processingGridRowIndex];
+            this.currentProcessingGridRecordIndex = processingGridRowIndex;
+        }
+    }
+
     clearSearchableInputWithStatusField(element) {
         if ((element.dataSource[element.bindValue] || element.dataSource[element.bindValue2])
                 && this.isFindFormValidlyOpenedFromInputField()) {
