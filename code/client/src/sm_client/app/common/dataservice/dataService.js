@@ -6893,8 +6893,8 @@ class DataService {
         return this.doPut("cm/deleteStockRoom", params);
     }
 
-    listStockRoomLocation(params) {
-        return this.doPut("cm/getStockRoomLocation", params);
+    listStockRoomLocation(params, hideLoadPanel) {
+        return this.doPut("cm/getStockRoomLocation", params, hideLoadPanel);
     }
     saveUpdateStockRoomLocation(params) {
         return this.doPut("cm/saveOrUpdateStockRoomLocation", params);
@@ -7181,6 +7181,14 @@ class DataService {
 
     saveAndUpdareGtStdUsed(params) {
         return this.doPut('gt/saveAndUpdareGtStdUsed', params);
+    }
+
+    getAssetToStockRoomLocationRelList(params) {
+        return this.doPut('gt/getGtRoomLocationRelList', params);
+    }
+
+    saveUpdateDeleteGtRoomLocationRel(params) {
+        return this.doPut('gt/saveUpdateDeleteGtRoomLocationRel', params);
     }
 
     saveUpdateGtProcess(params) {
@@ -10962,6 +10970,10 @@ class DataService {
 
     applyCustomDataChangesFromShopDataToAllBatchesInAGroup(params) {
         return this.doPut('sn/dataCapture/applyCustomChangesToAllBatchInGroupFromShopData', params);
+    }
+
+    validateStockRoomLocation(params) {
+        return this.doPut('tcm/validateStockRoomLocation', params);
     }
 
     static factory($q, $http, restService) {
