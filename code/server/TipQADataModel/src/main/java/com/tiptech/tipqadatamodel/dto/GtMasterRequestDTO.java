@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.domain.GtMasterExt;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -204,6 +205,8 @@ public class GtMasterRequestDTO extends BaseDTO {
     //For copy wizard
     private String fromCopyWizard;
     private String sourceToolNum;
+
+    private GtMasterExt gtMasterExt;
 
     /**
      * @return the toolNum
@@ -1988,20 +1991,11 @@ public class GtMasterRequestDTO extends BaseDTO {
         this.sourceToolNum = sourceToolNum;
     }
 
-    public String getSetAllocMatCureOnOpComp() {
-        return setAllocMatCureOnOpComp;
+    public GtMasterExt getGtMasterExt() {
+        return gtMasterExt;
     }
 
-    public void setSetAllocMatCureOnOpComp(String setAllocMatCureOnOpComp) {
-        this.setAllocMatCureOnOpComp = setAllocMatCureOnOpComp;
+    public void setGtMasterExt(GtMasterExt gtMasterExt) {
+        this.gtMasterExt = gtMasterExt;
     }
-
-    public String getInitMachHandlExpInSfe() {
-        return initMachHandlExpInSfe;
-    }
-
-    public void setInitMachHandlExpInSfe(String initMachHandlExpInSfe) {
-        this.initMachHandlExpInSfe = initMachHandlExpInSfe;
-    }
-
 }

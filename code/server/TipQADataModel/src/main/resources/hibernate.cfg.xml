@@ -992,5 +992,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtConsumableUse.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgSerialAssign.hbm.xml"/>
 	<mapping resource="com/tiptech/tipqadatamodel/domain/QSavedQueryAcIdRel.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtmasterExt.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtAssetToStockRoomRel.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>

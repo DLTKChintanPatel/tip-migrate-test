@@ -566,6 +566,7 @@
         <comment>If checked, initiate material handling life function on operation completion</comment>
       </column>
     </property>
+    <one-to-one name="gtMasterExt" cascade="all"/>
   </class>
 
   <database-object>

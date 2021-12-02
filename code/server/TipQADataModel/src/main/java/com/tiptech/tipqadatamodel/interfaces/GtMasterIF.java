@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.interfaces;
 
+import com.tiptech.tipqadatamodel.domain.GtMasterExt;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -255,4 +257,6 @@ public interface GtMasterIF {
     public void setSetAllocMatCureOnOpComp(String setAllocMatCureOnOpComp);
     public String getInitMachHandlExpInSfe();
     public void setInitMachHandlExpInSfe(String initMachHandlExpInSfe);
+    public GtMasterExt getGtMasterExt();
+    public void setGtMasterExt(GtMasterExt gtMasterExt);
 }

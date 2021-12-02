@@ -1,4 +1,4 @@
-// LINT_TAG 7FFD52218CC86A8616A0E21CF7F50263F5C2E8B6053DA0AC5F989F0BFF6139F0
+// LINT_TAG F7593CB0FE6083A2053D9884CCD54DC3FE61D89E57A480BD92B4889BA0D0E98
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -588,9 +588,13 @@ public class TemperatureControlledMaterialService {
         String storageTypeToUpdateMaterialAllocation = "COOLER";
         List<MaterialExpirSupOverride> materialExpirSupOverrides = req.getMaterialExpirSupOverrides();
         List<String> invalidIntentoryItems = new ArrayList<>();
+        if(req.isFromAPI() && isNullorEmpty(req.getStockRoomLocation())) {
+            ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(req.getBusinessUnit()), req.getBusinessUnit());
+            req.setStockRoomLocation(imSetup.getStockRoomLocation());
+        }
         for (IMInventoryTransactionRecordDTO record : records) {
 
-            //Cooler Expiration Date Update 
+            //Cooler Expiration Date Update
             if (!isNullorEmpty(req.getTransactionType()) && !isNullorEmpty(req.getStorageType())
                     && req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)
                     && req.getStorageType().equals(storageTypeToUpdateMaterialAllocation)) {
@@ -652,6 +656,7 @@ public class TemperatureControlledMaterialService {
                     transactionRecord.setToolNum(req.getToolNum());
                     transactionRecord.setRStatus("A");
                     transactionRecord.setStorageType(req.getStorageType());
+                    transactionRecord.setStockRoomLocation(req.getStockRoomLocation());
 
                     ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
                     transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
