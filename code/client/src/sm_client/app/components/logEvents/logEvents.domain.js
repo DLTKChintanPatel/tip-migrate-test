@@ -1,4 +1,4 @@
-// LINT_TAG E46CA64DD8C176D2827F0F58C6E43106B39B9720749F955C588F73695508D92A
+// LINT_TAG 4F42587DBC0CBCA18767D0EB0769091011AA2F664B9C740EFF2C41525A1F3474
 'use strict';
 import $log from 'hlog';
 
@@ -25,6 +25,7 @@ class LogEventsDomain {
         this.logEventMapSource = null;
 
         this.allAttachmentBarSettings = [];
+        this.findFormLoaded = {};
     }
 
     createRecord() {
