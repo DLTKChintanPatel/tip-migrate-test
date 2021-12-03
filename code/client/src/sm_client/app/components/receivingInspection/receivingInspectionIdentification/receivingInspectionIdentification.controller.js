@@ -1,4 +1,4 @@
-// LINT_TAG 279555DDEEE80434AE497470E484C3DA14C09FBDA385CD4167694A7DDB891F19
+// LINT_TAG D7A100282CE62B8B0E7CD6192DB64A8366ABFAF1FB8F7FB21EF0B7AF5529BDAD
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -2216,11 +2216,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     canAddOrRemoveTraceability() {
         //nontraceable button should always be avaliable
-        return (!this.domain.lockedByOther && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W" && ((this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true));
+        return (!this.domain.lockedByOther && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W" && ((this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') && this.domain.currentSelectedRI.inspStatus != "C" ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true));
     }
 
     canAddOrRemoveSerial() {
-        return !this.domain.lockedByOther && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W";
+        return !this.domain.lockedByOther && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W" && this.domain.currentSelectedRI.inspStatus != "C" ;
     }
 
     // Change size based on Admin UI Pan open/close
