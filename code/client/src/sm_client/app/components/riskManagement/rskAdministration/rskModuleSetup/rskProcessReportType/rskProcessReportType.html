@@ -22,7 +22,7 @@
                 <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.domain.isScreenReadOnly"
                     ng-click="vm.createNewRskProcessReportType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.isScreenReadOnly"
+                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || !vm.allowEditField()"
                     ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
 
                 <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.isScreenReadOnly" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>

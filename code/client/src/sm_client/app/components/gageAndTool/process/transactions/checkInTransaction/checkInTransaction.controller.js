@@ -1,4 +1,4 @@
-// LINT_TAG CDA5B38959D64EE8C95AAE3A30CCE3715E8A114DF010C5C9E06C43C239874F32
+// LINT_TAG B749F3BF3F5935691A761A6BE32935F11516BDDB1BDAD7530800A1AE0E2BDAF0
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1050,7 +1050,7 @@ class CheckInTransactionController extends ComponentController {
     }
 
     filterStockRoomLocationDropDownList(gtMaster) {
-        if (gtMaster.gtMasterExt && gtMaster.gtMasterExt.useAssetStockLocRel === "T") {
+        if (gtMaster && gtMaster.useAssetStockLocRel === "T") {
             let params = {
                 "toolNum":      gtMaster.toolNum,
                 "businessUnit": this.userData.businessUnit,

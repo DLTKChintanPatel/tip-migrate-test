@@ -1,4 +1,4 @@
-// LINT_TAG 16BFFB0150EEFE7CDEB661F3BA66B403B610469C0F79B88A1884D109778EBC7E
+// LINT_TAG 17DDE44B2EFCEEFA9679652CDD53AF1649AE35D4558C717ACFE28CF5F9C95913
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -5988,7 +5988,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     filterStockRoomLocationDropDownList(gtMaster) {
-        if (gtMaster && gtMaster.gtMasterExt && gtMaster.gtMasterExt.useAssetStockLocRel === "T") {
+        if (gtMaster && gtMaster.useAssetStockLocRel === "T") {
             let params = {
                 "businessUnit": gtMaster.businessUnit,
                 "toolNum":      gtMaster.toolNum

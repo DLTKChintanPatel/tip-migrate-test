@@ -1,4 +1,4 @@
-// LINT_TAG 12BA58CB0D9464C6F7E67EA309B9D78173E83BAE4D6BAFE458FB9F1D3859196B
+// LINT_TAG 6B303B9F32BF7D426378021BD73FB3A65EE4A26D344F66BE2FC926BE1F3AE977
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -1041,7 +1041,7 @@ class TcmTransactionInController extends ComponentController {
     }
 
     filterStockRoomLocationDropDownList(gtMaster) {
-        if (gtMaster && gtMaster.gtMasterExt && gtMaster.gtMasterExt.useAssetStockLocRel === "T") {
+        if (gtMaster && gtMaster.useAssetStockLocRel === "T") {
             let params = {
                 "businessUnit": gtMaster.businessUnit,
                 "toolNum":      gtMaster.toolNum
