@@ -1,4 +1,4 @@
-// LINT_TAG 253BF6343513B313579D62DF69871CA02EE92CCD2BC12B2C8A2B6563A956C45A
+// LINT_TAG 8EDB073DD9012700BA551507BC14492F37D26163643889896BDFCB2D8715E750
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -857,7 +857,8 @@ public class ChangeManagementService {
                         (approvalsList == null || approvalsList.isEmpty()), typeHist);
             }
 
-            if (!isNullorEmpty(validationFailMessage) && !("WA".equals(nextStatus) && "T".equals(typeHist.getAutoAssignAuthorWa()))) {
+            boolean isProcessingToWaAndAutoAssignToAuthor = "WA".equals(nextStatus) && "T".equals(typeHist.getAutoAssignAuthorWa());
+            if (!isNullorEmpty(validationFailMessage) && !isProcessingToWaAndAutoAssignToAuthor) {
                 response.setMessage(validationFailMessage);
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setApprovalOrLoginIdRequired("REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS".equals(validationFailMessage));
