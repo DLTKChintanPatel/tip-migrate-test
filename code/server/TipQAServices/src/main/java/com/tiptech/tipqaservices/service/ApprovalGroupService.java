@@ -1,4 +1,4 @@
-// LINT_TAG B15C51221FEA68A86CDA466647CEE2EC9435FE5E60B16DCAA6C155496B8944A9
+// LINT_TAG DB5DBA380CB886C2742A032832CD8519E46C5B59440A99FF97D75E92F7EE2B91
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -463,8 +463,12 @@ public class ApprovalGroupService {
 
     public ApprGroupsListResponseDTO getApprovalGroupsList(ApprGroupsRequestDTO req) {
         ApprGroupsListResponseDTO response = new ApprGroupsListResponseDTO();
-
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList;
+        if(req.getQueryLbu()){
+            buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         String rstat = req.getRStatus();
         if(StringUtils.isEmpty(rstat)) {
             rstat = "A";
@@ -480,7 +484,12 @@ public class ApprovalGroupService {
     public ApprGroupsLoginRelationResponseDTO getApprovalGroupsToLoginRelList(ApprGroupsRequestDTO req) {
         ApprGroupsLoginRelationResponseDTO response = new ApprGroupsLoginRelationResponseDTO();
 
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList;
+        if(req.getQueryLbu()){
+            buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
 
         List<GApprGroupsToLoginRel> result = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
 
@@ -503,7 +512,7 @@ public class ApprovalGroupService {
     public ResultDTO updateApprovalGroup(ApprGroupsRequestDTO req) throws Exception {
         ResultDTO response = new ResultDTO();
 
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         boolean isNew = false;
         GApprGroups group = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup(), null);
         if (group == null) {
