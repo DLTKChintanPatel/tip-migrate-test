@@ -106,6 +106,24 @@
         <property name="hostMrpType" type="string">
             <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>
         </property>
+        <property name="invAbbr" type="string">
+            <column name="INV_ABREV" length="20"/>
+        </property>
+        <property name="rawInv" type="string">
+            <column name="RAW_INV" length="20"/>
+        </property>
+        <property name="subInv" type="string">
+            <column name="SUB_INV" length="20"/>
+        </property>
+        <property name="comStockInv" type="string">
+            <column name="COM_STOCK_INV" length="20"/>
+        </property>
+        <property name="commonStockFl" type="string">
+            <column name="COMMON_STOCK_FL" length="1"/>
+        </property>
+        <property name="mrpOp" type="string">
+            <column name="MRP_OP" length="1"/>
+        </property>
      </class>
 
   <database-object>

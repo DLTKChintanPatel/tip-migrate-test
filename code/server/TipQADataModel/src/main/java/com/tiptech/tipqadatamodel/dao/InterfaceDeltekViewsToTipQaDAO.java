@@ -1,4 +1,4 @@
-// LINT_TAG A883277536C64C4B3433879862501A16F5930DB4C005B2E303E8F8C4E28E20FC
+// LINT_TAG 93907FA377F18BB609C206B08C93D81FF9AC1F0E9C58118A0059B39B8D6CA06A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1737,6 +1737,68 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             }
         }
         return  hostAltItems;
+    }
+
+    public List<Object[]> getInventoryData(String viewName, Date lastRan, DeltekToQAOptions agentOptions,
+                                           SessionFactory sessionFactoryDeltek, AgentInfoDTO agentInfo) throws SQLException {
+        Session session = null;
+        List<Object[]> result;
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT " +
+                "HOST_LAST_MODIFIED_DATE, " +   // 0
+                "ORGANIZATION_ID, " +           // 1
+                "WAREHOUSE, " +                 // 2
+                "PART_NUMBER, " +               // 3
+                "UNIT_OF_MEASURE, " +           // 4
+                "INVENTORY_ITEM_ID, " +         // 5
+                "PART_DESCRIPTION, " +          // 6
+                "PART_REVISION, " +             // 7
+                "SUBINVENTORY_CODE, " +         // 8
+                "LOCATOR_ID, " +                // 9
+                "LOCATION_DESCRIPTION, " +      // 10
+                "ROW_OR_SHELF, " +              // 11
+                "RACK, " +                      // 12
+                "BIN, " +                       // 13
+                "PROJECT_ID, " +                // 14
+                "TASK_ID, " +                   // 15
+                "SERIAL_NUMBER, " +             // 16
+                "SN_LOT_NUMBER, " +             // 17
+                "SERIAL_NUMBER_STATUS, " +      // 18
+                "LOT_NUMBER, " +                // 19
+                "LOT_EXPIRATION_DATE, " +       // 20
+                "PLANNING_GROUP, " +            // 21
+                "TRANSACTION_QUANTITY, " +      // 22
+                "INV_ABREV, " +                 // 23
+                "RAW_INV, " +                   // 24
+                "SUB_INV, " +                   // 25
+                "COM_STOCK_INV, " +             // 26
+                "COMMON_STOCK_FL, " +           // 27
+                "MRP_OP " +                     // 28
+                "FROM ");
+        sql.append(viewName);
+        sql.append(" WHERE ");
+        if (!agentOptions.companyID.isEmpty()) {
+            sql.append(" AND ORGANIZATION_ID IN :hostOrganizationFilter ");
+        }
+        if (!agentOptions.warehouses.isEmpty()) {
+            sql.append(" AND WAREHOUSE IN :warehouseFilter ");
+        }
+        sql.append(" and HOST_LAST_MODIFIED_DATE > :lastRan");
+
+        try {
+            session = sessionFactoryDeltek.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            setOrganizationIdFilterParameter(agentOptions, query);
+            setWareHouseFilterParameter(agentOptions, query);
+            result = getQueryResultFromERP(query, lastRan, agentInfo);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+
+        return result;
     }
 
 }

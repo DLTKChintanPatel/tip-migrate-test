@@ -1,4 +1,4 @@
-// LINT_TAG D1E4C372B679DB7562151791EDB3360F431AF0EBEABC6917C7292FD7B0304645
+// LINT_TAG 55A0A6B50AE0C9A94DBDF67CCE6B53235BB9D692B690707F9305DFA153EC1E2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dao.StgBomDAO;
 import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.StgCustomerDAO;
 import com.tiptech.tipqadatamodel.dao.StgDepartmentDAO;
+import com.tiptech.tipqadatamodel.dao.StgInventoryTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
 import com.tiptech.tipqadatamodel.dao.StgOperationDAO;
 import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
@@ -26,8 +27,8 @@ import com.tiptech.tipqadatamodel.dao.StgPoLineDAO;
 import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
 import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
-import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
 import com.tiptech.tipqadatamodel.dao.StgSerialAssignDAO;
+import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
 import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
@@ -43,7 +44,7 @@ import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
+import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.StgAltItem;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
@@ -63,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
@@ -208,6 +210,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     @Autowired
     private StgSerialAssignDAO stgSerialAssignDAO;
+
+    @Autowired
+    private StgInventoryTransactionsDAO stgInventoryTransactionsDAO;
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceDeltekToTipQaDAO.getEBSConnection();
@@ -3327,5 +3332,123 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             }
         }
         return serialList;
+    }
+
+    @Override
+    public Boolean processAgentInventory(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
+
+            DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+            if(agentOptions.companyID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Inventory filter 'companyID' is empty");
+                return false;
+            }
+
+            Date lastRan = null;
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "INVENTORY", interfaceTimeZoneId);
+            lastRan = hostDateObj.getDateModified();
+
+            Date hostRecordDate = null;
+            Date currentDate = null;
+            SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            if (!isNull(sessionFactoryDeltek)) {
+
+                try {
+                    String viewName = "TIPQA_INVENTORY_TRANSACTIONS_V";
+                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewName, agentInfo);
+
+                    if (!isMainViewPresent) {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Inventory View: " + viewName + " is missing", logs);
+                        return false;
+                    }
+
+                    List<Object[]> inventoryTransactions = interfaceDeltekToTipQaDAO.getInventoryData(viewName, lastRan, agentOptions,
+                            sessionFactoryDeltek, agentInfo);
+
+                    currentDate = lastRan;
+
+                    for (Object[] queryResult : inventoryTransactions) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
+
+                        int index = 0;
+                        hostRecordDate = (Date) queryResult[index++];
+                        String organizationId = (String) queryResult[index++];
+                        String warehouse = Objects.toString(queryResult[index++], null);
+                        String partNumber = Objects.toString(queryResult[index++], null);
+
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Inventory record: " + partNumber + "; Organization Id : " + organizationId, logs);
+
+                        STGInventoryTransaction stgInventoryTransaction = new STGInventoryTransaction();
+
+                        stgInventoryTransaction.setOrganizationId(organizationId);
+                        stgInventoryTransaction.setWarehouse(warehouse);
+                        stgInventoryTransaction.setPartNumber(partNumber);
+                        stgInventoryTransaction.setUnitOfMeasure(Objects.toString(queryResult[index++], null));
+                        stgInventoryTransaction.setInventoryItemId(Objects.toString(queryResult[index++], null));
+                        stgInventoryTransaction.setPartDescription(Objects.toString(queryResult[index++], null));
+                        stgInventoryTransaction.setPartRevision(Objects.toString(queryResult[index++], null));
+                        stgInventoryTransaction.setSubinventoryCode(Objects.toString(queryResult[index++], null));
+                        Number queryColumnValue = (Number) queryResult[index++];
+                        stgInventoryTransaction.setLocatorId(isNull(queryColumnValue) ? null : queryColumnValue.longValue());
+                        stgInventoryTransaction.setLocationDescription(Objects.toString(queryResult[index++], null));
+                        stgInventoryTransaction.setRowOrShelf(Objects.toString(queryResult[index++], null));
+                        queryColumnValue = (Number) queryResult[index++];
+                        stgInventoryTransaction.setRack(queryColumnValue.toString());
+                        queryColumnValue = (Number) queryResult[index++];
+                        stgInventoryTransaction.setBin(queryColumnValue.toString());
+                        String  queryColumnValueStr = (String) queryResult[index++];
+                        stgInventoryTransaction.setProjectId(queryColumnValueStr != null ? Long.valueOf(queryColumnValueStr) : null);
+                        queryColumnValue = (Number) queryResult[index++];
+                        stgInventoryTransaction.setTaskId(queryColumnValue.longValue());
+                        stgInventoryTransaction.setSerialNumber(Objects.toString(queryResult[index++], null));
+                        queryColumnValue = (Number) queryResult[index++];
+                        stgInventoryTransaction.setSnProvidedLotNumber(queryColumnValue.toString());
+                        stgInventoryTransaction.setSnCurrentStatusDescription(Objects.toString(queryResult[index++], null));
+                        stgInventoryTransaction.setLotNumber(Objects.toString(queryResult[index++], null));
+                        stgInventoryTransaction.setLotExpirationDate((Date) queryResult[index++]);
+                        stgInventoryTransaction.setPlanningGroup(Objects.toString(queryResult[index++], null));
+                        queryColumnValue = (Number) queryResult[index++];
+                        stgInventoryTransaction.setTransactionQuantity(new BigDecimal(queryColumnValue.toString()));
+                        stgInventoryTransaction.setInvAbbr(Objects.toString(queryResult[index++], null));
+                        stgInventoryTransaction.setRawInv(Objects.toString(queryResult[index++], null));
+                        stgInventoryTransaction.setSubInv(Objects.toString(queryResult[index++], null));
+                        stgInventoryTransaction.setComStockInv(Objects.toString(queryResult[index++], null));
+                        stgInventoryTransaction.setCommonStockFl(Objects.toString(queryResult[index++], null));
+                        stgInventoryTransaction.setMrpOp(Objects.toString(queryResult[index++], null));
+
+                        stgInventoryTransaction.setBusinessUnit(agentInfo.getBusinessUnit());
+                        stgInventoryTransaction.setHostLastImportDate(dateUtils.getDateTime());
+                        stgInventoryTransaction.setHostMrpType(agentInfo.getMrpType());
+                        stgInventoryTransaction.setHostLastModifiedDate(hostRecordDate);
+                        stgInventoryTransaction.setTransType("A");
+                        stgInventoryTransaction.setrStatus("A");
+
+                        response = stgInventoryTransactionsDAO.saveInventoryTransaction(stgInventoryTransaction, true, logId, agentInfo, logs);
+
+                        if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+                }
+            }
+
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processAgentInventory", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("Inventory", interfaceAgentLogDTO);
+        }
+        return response;
     }
 }
