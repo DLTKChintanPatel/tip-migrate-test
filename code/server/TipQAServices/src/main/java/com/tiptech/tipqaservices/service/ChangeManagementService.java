@@ -1,4 +1,4 @@
-// LINT_TAG 3FCFEBF5F1C76F12DEC42EDEBEC25A533A8521E10833496DF076995DB5CD2278
+// LINT_TAG C9B6C58D60333C3A6AA08C8027BB96DC6A1E1449C6FECFA2B086EA96CC15CDE4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -857,7 +857,7 @@ public class ChangeManagementService {
                         (approvalsList == null || approvalsList.isEmpty()), typeHist);
             }
 
-            if (!isNullorEmpty(validationFailMessage)) {
+            if (!isNullorEmpty(validationFailMessage) && !("WA".equals(nextStatus) && "T".equals(typeHist.getAutoAssignAuthorWa()))) {
                 response.setMessage(validationFailMessage);
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setApprovalOrLoginIdRequired("REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS".equals(validationFailMessage));
@@ -1030,9 +1030,13 @@ public class ChangeManagementService {
         if (approvalsList == null) {
             approvalsList = new ArrayList<>();
         }
-        if (approvalsList.isEmpty() && !isNullorEmpty(req.getApprovalOrLoginId())) {
+        if (approvalsList.isEmpty() && (!isNullorEmpty(req.getApprovalOrLoginId()) || "T".equals(typeHist.getAutoAssignAuthorWa()))) {
             CmTypeApprGroupRelDTO relation = new CmTypeApprGroupRelDTO();
-            relation.setGroupId(req.getApprovalOrLoginId());
+            if (isNullorEmpty(req.getApprovalOrLoginId()) && "T".equals(typeHist.getAutoAssignAuthorWa())) {
+                relation.setGroupId(cmRecord.getCmInspector());
+            } else {
+                relation.setGroupId(req.getApprovalOrLoginId());
+            }
             approvalsList.add(relation);
         }
         long order = 1;
