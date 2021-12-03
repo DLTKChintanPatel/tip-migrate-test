@@ -1,4 +1,4 @@
-// LINT_TAG C9B6C58D60333C3A6AA08C8027BB96DC6A1E1449C6FECFA2B086EA96CC15CDE4
+// LINT_TAG 6E46E428D4591E93E6020E41FFFD194BF6D8FC08258BD02C26592E4584FECA88
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1429,7 +1429,7 @@ public class ChangeManagementService {
     }
 
     @Transactional
-    public CmEngChngReqRelSaveDeleteResponseDTO saveDeleteEngChngReqRelRecord(CmEngChngReqRelSaveDeleteRequestDTO req) {
+    public CmEngChngReqRelSaveDeleteResponseDTO saveDeleteEngChngReqRelRecord(CmEngChngReqRelSaveDeleteRequestDTO req) throws Exception {
         CmEngChngReqRelSaveDeleteResponseDTO response = new CmEngChngReqRelSaveDeleteResponseDTO();
 
         Session session = sessionFactory.getCurrentSession();
@@ -1439,6 +1439,24 @@ public class ChangeManagementService {
         CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(cmEngChngReqRelFromRequest.getCmsn(), req.getBusinessUnit());
         CmEngChngReqRel cmEngChngReqRel = new CmEngChngReqRel();
         BeanUtils.copyProperties(cmEngChngReqRelFromRequest, cmEngChngReqRel);
+        CmEngChngReqRel previousCmEngChngReqRel = null;
+        if (cmEngChngReqRel.getCmEngChngReqRelPk() != 0) {
+            previousCmEngChngReqRel = changeManagementDAO.getCmEngChngReqRelByPk(cmEngChngReqRel.getCmEngChngReqRelPk());
+            //Eviction is necessary because going forward the application tries to save the same CmEngChngReqRel with same session
+            // and the session throws an exception as the object has already been in the session
+            session.evict(previousCmEngChngReqRel);
+        }
+        DmDocument deassociatedCmLinkFromDmDocument = null;
+        boolean removeCmRefFromDmDoc = false;
+        if (isDmNumChnagedFromPreviousDmNum(previousCmEngChngReqRel, cmEngChngReqRel, "T".equals(req.getIsDeleting()))) {
+            deassociatedCmLinkFromDmDocument = dmDocumentDAO.getDmDocument(previousCmEngChngReqRel.getBusinessUnit(), previousCmEngChngReqRel.getDmNum());
+            removeCmRefFromDmDoc = isValidToRemoveCmRecordRefFromDmDoc(cmRecord, deassociatedCmLinkFromDmDocument);
+        }
+        DmDocument dmDocument = null;
+        if (cmEngChngReqRel.getDmNum() != null) {
+            dmDocument = dmDocumentDAO.getDmDocument(cmEngChngReqRel.getBusinessUnit(),
+                    cmEngChngReqRel.getDmNum() == null ? 0 : cmEngChngReqRel.getDmNum());
+        }
 
         if ("T".equals(req.getIsDeleting())) {
             changeManagementDAO.deleteObject(session, cmEngChngReqRel);
@@ -1480,6 +1498,14 @@ public class ChangeManagementService {
         cmRecord.setRevision(cmRecord.getRevision() + 1);
 
         changeManagementDAO.saveOrUpdate(session, cmRecord);
+        // Remove Cm Record link from deassociatedCmLinkFromDmDocument, becaue this dm document is removed from cmEngChngReqRel.
+        if (removeCmRefFromDmDoc) {
+            associateCmRecordWithDmDocument(session, cmRecord, deassociatedCmLinkFromDmDocument, true);
+        }
+        if (isEligibleToAssociateDmDocWithCmRecord(dmDocument) && !"T".equals(req.getIsDeleting())) {
+            associateCmRecordWithDmDocument(session, cmRecord, dmDocument, false);
+        }
+
         response.setCmRecord(cmRecord);
 
         return response;
@@ -1824,4 +1850,27 @@ public class ChangeManagementService {
         return response;
     }
 
+    public boolean isDmNumChnagedFromPreviousDmNum(CmEngChngReqRel previousCmEngChngReqRel, CmEngChngReqRel cmEngChngReqRel, boolean isDeleting) {
+        return  previousCmEngChngReqRel != null && previousCmEngChngReqRel.getDmNum() != null
+                && (cmEngChngReqRel.getDmNum() == null || !previousCmEngChngReqRel.getDmNum().equals(cmEngChngReqRel.getDmNum()) || isDeleting);
+    }
+
+    public boolean isEligibleToAssociateDmDocWithCmRecord(DmDocument dmDocument) {
+        return dmDocument != null && (dmDocument.getCmRecordPk() == null || dmDocument.getCmRecordPk() == 0);
+    }
+
+    public boolean isValidToRemoveCmRecordRefFromDmDoc(CmRecord cmRecord, DmDocument dmDocument) {
+        return dmDocument != null && dmDocument.getCmRecordPk() != null && dmDocument.getCmRecordPk() != 0
+                && dmDocument.getCmRecordPk().equals(cmRecord.getCmRecordPk());
+    }
+
+    public void associateCmRecordWithDmDocument(Session session, CmRecord cmRecord, DmDocument dmDocument, boolean removeCmRefFromDmDoc) throws Exception {
+        if (dmDocument != null) {
+            dmDocument.setCmRecordPk(removeCmRefFromDmDoc ? null : cmRecord.getCmRecordPk());
+            dmDocument.setRevision(dmDocument.getRevision() + 1);
+            dmDocument.setWhoModified(userInfo.getLoginId());
+            dmDocument.setDateModified(dateUtils.getCurrentUTCDate());
+            dmDocumentDAO.saveDmDocument(dmDocument, session);
+        }
+    }
 }

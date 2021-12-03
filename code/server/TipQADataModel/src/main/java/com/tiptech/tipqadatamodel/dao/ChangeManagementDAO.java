@@ -1,8 +1,9 @@
-// LINT_TAG 675C0BCC8E89F2AC6029EE21D5390DBE16D785CBE160B5249AC05232E1EBBE8B
+// LINT_TAG C50A7D3C0C1864DC5FCB51905B3DD88687A1C2CB901350C55F343B6695B0B048
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
 import com.tiptech.tipqadatamodel.domain.CmAppr;
+import com.tiptech.tipqadatamodel.domain.CmEngChngReqRel;
 import com.tiptech.tipqadatamodel.domain.CmEngChngReqRelDTO;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmRecordHist;
@@ -965,5 +966,11 @@ public class ChangeManagementDAO extends BaseDAO{
             query.setParameter("changePriority", req.getChangePriority());
         }
 
+    }
+
+    public CmEngChngReqRel getCmEngChngReqRelByPk(long cmEngChngReqRelPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmEngChngReqRelPk", cmEngChngReqRelPk));
+        return querySingle(CmEngChngReqRel.class, conditions);
     }
 }
