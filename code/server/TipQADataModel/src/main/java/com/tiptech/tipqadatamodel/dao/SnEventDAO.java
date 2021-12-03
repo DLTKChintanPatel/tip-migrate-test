@@ -1,4 +1,4 @@
-// LINT_TAG CA49859B74B067E264B3231E77ABD786A9E2489173F6F9B830D1900AB3556F27
+// LINT_TAG 5B8D5E0B4C4563289C64779DB0F8CA4699F66752C9D5833FC195E199C7A263D4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -1252,27 +1252,25 @@ public class SnEventDAO extends BaseDAO{
         }
 
         if ("dataSegment".equals(req.getDataSource())) {
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                sql.append("(SELECT ISNULL(MAX(SN_CUSTOM_DATA_B.NUMBER_VALUE), 0) \n");
-            } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("(SELECT COALESCE(MAX(SN_CUSTOM_DATA_B.NUMBER_VALUE), 0) \n");
-            }
-            sql.append("FROM SN_CUSTOM_DATA SN_CUSTOM_DATA_B \n");
-            sql.append("WHERE SN_CUSTOM_DATA_A.ELEMENT_ID = SN_CUSTOM_DATA_B.ELEMENT_ID \n");
-            sql.append("AND SN_CUSTOM_DATA_A.BUSINESS_UNIT = SN_CUSTOM_DATA_B.BUSINESS_UNIT \n");
-            sql.append("AND SN_CUSTOM_DATA_B.SN_CUSTOM_DATA_PK = \n");
-            sql.append("(SELECT MAX(SN_CUSTOM_DATA_D.SN_CUSTOM_DATA_PK) \n");
-            sql.append("FROM SN_CUSTOM_DATA SN_CUSTOM_DATA_D \n");
-            sql.append("WHERE SN_CUSTOM_DATA_A.ELEMENT_ID = SN_CUSTOM_DATA_D.ELEMENT_ID \n");
-            sql.append("AND SN_CUSTOM_DATA_A.BUSINESS_UNIT = SN_CUSTOM_DATA_D.BUSINESS_UNIT \n");
-
-            if (req.getDateEvaluateFrom() != null) {
+            if(req.getDateEvaluateFrom() != null) {
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                    sql.append("(SELECT ISNULL(MAX(SN_CUSTOM_DATA_B.NUMBER_VALUE), 0) \n");
+                } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    sql.append("(SELECT COALESCE(MAX(SN_CUSTOM_DATA_B.NUMBER_VALUE), 0) \n");
+                }
+                sql.append("FROM SN_CUSTOM_DATA SN_CUSTOM_DATA_B \n");
+                sql.append("WHERE SN_CUSTOM_DATA_A.ELEMENT_ID = SN_CUSTOM_DATA_B.ELEMENT_ID \n");
+                sql.append("AND SN_CUSTOM_DATA_A.BUSINESS_UNIT = SN_CUSTOM_DATA_B.BUSINESS_UNIT \n");
+                sql.append("AND SN_CUSTOM_DATA_B.SN_CUSTOM_DATA_PK = \n");
+                sql.append("(SELECT MAX(SN_CUSTOM_DATA_D.SN_CUSTOM_DATA_PK) \n");
+                sql.append("FROM SN_CUSTOM_DATA SN_CUSTOM_DATA_D \n");
+                sql.append("WHERE SN_CUSTOM_DATA_A.ELEMENT_ID = SN_CUSTOM_DATA_D.ELEMENT_ID \n");
+                sql.append("AND SN_CUSTOM_DATA_A.BUSINESS_UNIT = SN_CUSTOM_DATA_D.BUSINESS_UNIT \n");
                 sql.append("AND SN_CUSTOM_DATA_D.DATE_MODIFIED < " + dateEvaluateFrom + " \n");
+                sql.append(")) AS DATA_BEFORE, \n");
             } else {
-                sql.append("AND 1 = 0 \n");
+                sql.append(" 0 AS DATA_BEFORE,");
             }
-
-            sql.append(")) AS DATA_BEFORE, \n");
 
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
                 sql.append("(SELECT ISNULL(MAX(SN_CUSTOM_DATA_C.NUMBER_VALUE), 0) \n");

@@ -65,9 +65,6 @@
         <property name="docRev" type="string">
             <column name="DOC_REV" length="5"/>
         </property>
-        <property name="dmTypeCode" type="string">
-            <column name="DM_TYPE_CODE" length="30"/>
-        </property>
         <property name="dmCategoryCode" type="string">
             <column name="DM_CATEGORY_CODE" length="30"/>
         </property>
@@ -102,6 +99,11 @@
         <property name="revision" type="long">
             <column name="REVISION" precision="10" scale="0" not-null="true">
                 <comment>Revision: Numerical revision of the document.</comment>
+            </column>
+        </property>
+        <property name="dmStatus" type="string">
+            <column name="DM_STATUS" length="3">
+                <comment>Status of associated DM Document</comment>
             </column>
         </property>
 

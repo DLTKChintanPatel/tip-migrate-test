@@ -1,4 +1,4 @@
-// LINT_TAG 5AD8405E51BC610406B1D53CA1E802A853A3073FB827875FEED051069B839BD2
+// LINT_TAG 50AF439AC9E300432AC648BC8B955A48499173AB3143CF5087BD0201FDAEAC80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -563,7 +563,7 @@ public class ExportLicenseService {
     public ExportLicenseUpdateResponseDTO updateExportLicense(ExportLicenseUpdateRequestDTO request ) throws SQLException {
         ExportLicenseUpdateResponseDTO response = new ExportLicenseUpdateResponseDTO();
         Date now = dateUtils.getCurrentUTCDate();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getExportLicenseRecord().getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getExportLicenseRecord().getBusinessUnit());
 
         AcExportLicense exportLicense = null;
         if(request.isIsNew()) {

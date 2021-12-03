@@ -1,4 +1,4 @@
-// LINT_TAG 6A61968E67D232E9160BBD836C80CE3572ECF6F874EF40FE67423F674315E70C
+// LINT_TAG A64A4AF032AB42AF81A68A7F9D8BCD24031EB2D2FC6C2B2422B60F4EBB60C6F5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -61,7 +61,7 @@ public class TCMCodeMaintenanceService {
     public TCMInventoryStatusResponseDTO createInventoryStatus(TCMInventoryStatusDTO request) throws Exception {
         TCMInventoryStatusResponseDTO response =  new TCMInventoryStatusResponseDTO();
 
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<TCMInventoryStatus> existingRecords = TCMInventoryStatusDAO.getInventoryStatusByStatusList(request.getTitle(), businessUnitList);
         if (!existingRecords.isEmpty()) {
             if ("T".equals(request.getReactiveWhenDuplicate())) {
@@ -262,7 +262,7 @@ public class TCMCodeMaintenanceService {
         TCMAllocationStatusResponseDTO response =  new TCMAllocationStatusResponseDTO();
         List<TCMAllocationStatus> changedRecords = new ArrayList<TCMAllocationStatus>();
 
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<TCMAllocationStatus> existingAllocationStatusList = TCMAllocationStatusDAO.getTCMAllocationStatusList(request.getTitle(), businessUnitList);
         if (!existingAllocationStatusList.isEmpty()) {
             if ("T".equals(request.getReactiveWhenDuplicate())) { 

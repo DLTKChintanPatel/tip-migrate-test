@@ -134,8 +134,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    G_ITEM_MASTER_EXT.REQUIRE_MANUFACTURE_DATE, \n");
         sql.append("    G_ITEM_MASTER_EXT.WARN_DAYS_PAST_MANUFACTURE, \n");
         sql.append("    TCM_INVENTORY.LIFE_LIMIT_EXP_DATE, \n");
-        sql.append("    TCM_INVENTORY.LIFE_LIMIT_DAYS \n");
-        
+        sql.append("    TCM_INVENTORY.LIFE_LIMIT_DAYS, \n");
+        sql.append("    TCM_INVENTORY.STOCK_ROOM_LOCATION \n");
+
         for(SelectDTO s : selects) {
             sql.append(", \n");
             sql.append(s.getDbField());
@@ -282,6 +283,7 @@ public class TcmInventoryDAO extends BaseDAO{
             if(item[54] != null) {
                 inventory.setLifeLimitDays(((BigDecimal) item[54]).longValue());
             }
+            inventory.setStockRoomLocation((String)item[55]);
             results.add(inventory);
         }
         

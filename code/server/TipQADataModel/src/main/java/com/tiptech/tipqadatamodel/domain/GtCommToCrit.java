@@ -99,7 +99,7 @@ public class GtCommToCrit extends DomainBase {
         List<GtCommToCrit> gtCommToCritList = new ArrayList<GtCommToCrit>();
         try{
             File file = new File(fileName);
-        CSVReader reader = new CSVReader(new FileReader(file), ',');
+        CSVReader reader = new CSVReader(new FileReader(file)); // default separator is comma
 
 		
 

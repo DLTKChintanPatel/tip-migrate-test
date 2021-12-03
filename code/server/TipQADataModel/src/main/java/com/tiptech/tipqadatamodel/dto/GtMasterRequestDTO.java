@@ -1,4 +1,4 @@
-// LINT_TAG C447757979F860AE994F40360C333FF289162590840E6A8A880EECD1FDD3A457
+// LINT_TAG 9E7F3E525EE442B588B3CFB7EC6C8312FA867127A28FD58FAA5AAFECAB5058D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -204,6 +204,7 @@ public class GtMasterRequestDTO extends BaseDTO {
     //For copy wizard
     private String fromCopyWizard;
     private String sourceToolNum;
+    private String useAssetStockLocRel;
 
     /**
      * @return the toolNum
@@ -2004,4 +2005,11 @@ public class GtMasterRequestDTO extends BaseDTO {
         this.initMachHandlExpInSfe = initMachHandlExpInSfe;
     }
 
+    public String getUseAssetStockLocRel() {
+        return useAssetStockLocRel;
+    }
+
+    public void setUseAssetStockLocRel(String useAssetStockLocRel) {
+        this.useAssetStockLocRel = useAssetStockLocRel;
+    }
 }

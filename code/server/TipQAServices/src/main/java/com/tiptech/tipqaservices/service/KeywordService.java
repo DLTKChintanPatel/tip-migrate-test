@@ -1,4 +1,4 @@
-// LINT_TAG 398157C00F461EE486FBA990E789CEC0F6BC642FE281E9D039C0BCFB72726E2D
+// LINT_TAG 834731BACB30B23F05659FDB0320F8A1CCCE406C225E11E052BA5D1B76326E34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,7 +70,7 @@ public class KeywordService {
         GKeyword keyword = request.getGKeyword();
 
         List<String> businessUnits = new ArrayList<>();
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         String rstat = keyword.getRStatus();
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";

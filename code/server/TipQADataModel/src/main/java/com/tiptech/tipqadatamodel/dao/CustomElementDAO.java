@@ -1,4 +1,4 @@
-// LINT_TAG A920D0FBE0EDBB1001193374AABD6232D52749585E6492EB841B9B2A3C519A84
+// LINT_TAG A01A0A66C282982CC8655741FCAC656DD8881B4B69E6C91C2072B907F1C08FB4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1067,6 +1067,7 @@ public class CustomElementDAO extends BaseDAO {
             sql.append("INNER JOIN SN_EVENT_SEGMENT_REL C \n");
             sql.append("ON A.ELEMENT_ID = C.ELEMENT_ID \n");
             sql.append("AND A.BUSINESS_UNIT = C.ORIG_BUSINESS_UNIT \n");
+            sql.append("AND A.SEGMENT_STYLE = 'F' \n");
             sql.append("AND C.EVENT_TYPE = :eventType \n");
             sql.append("AND C.BUSINESS_UNIT = :eventBusinessUnit \n");
             sql.append("AND C.APPLIES_TO_EVENT = 'T' \n");

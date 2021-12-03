@@ -78,4 +78,12 @@
   </database-object>
 
 
+    <database-object>
+        <create>
+            CREATE INDEX "IP_SAMPLEVELHIST002" ON "IP_SAMP_LEVEL_HIST" ("PLAN_CODE", "IP_MASTER_PK", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
 </hibernate-mapping>

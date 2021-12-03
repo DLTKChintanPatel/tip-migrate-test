@@ -1,4 +1,4 @@
-// LINT_TAG 1D74A748EDC4093680D1A0211D0BBDEC26EA6A2AD3A553C732DBC92FE79DCDC4
+// LINT_TAG 235C054428C0DCEC62E8A422C563495D8330880793C6FCC71383B6C0106DF9D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1244,6 +1244,8 @@ public class GageAndToolService {
                 newGtMaster.setGtStatusCode(isNullorEmpty(newGtMaster.getGtStatusCode())? "NEW" : newGtMaster.getGtStatusCode());
                 newGtMaster.setStatusCodeLogin(loginid);
                 newGtMaster.setStatusCodeDate(now);
+                newGtMaster.setUseAssetStockLocRel("F");
+
                 boolean updateGtType = this.generateToolNumberAndPopulateGtTypeField(newGtMaster, gtType);
                 if(isNullorEmpty(newGtMaster.getToolNum())) {
                     response.setMessage("ENTER_ASSET_NUMBER_VALUE");
@@ -1333,6 +1335,7 @@ public class GageAndToolService {
         return response;
     }
 
+    
     private void updateMemoText(GtMasterRequestDTO req, GtMaster gtMaster) {
         if(req.isIsCommentUpdated()) {
             long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCommentText(), Long.valueOf(0));

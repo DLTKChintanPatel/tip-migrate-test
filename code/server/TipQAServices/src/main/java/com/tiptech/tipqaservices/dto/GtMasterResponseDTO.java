@@ -1,4 +1,4 @@
-// LINT_TAG EC3FA716B09F748313914DCA8D8FE6A6FA31A5452BE8B10C9AB111691A10F455
+// LINT_TAG ADA2C1F632AAC617F6385C43974822F5F85A12A5795B7B01F1A45EBACA1AAD71
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -188,6 +188,8 @@ public class GtMasterResponseDTO extends BaseDTO {
     private String initMachHandlExpInSfe;
 
     private List<CustomDataDTO> additionalFields;
+
+    private String useAssetStockLocRel;
 
     /**
      * @return the toolNum
@@ -1853,4 +1855,11 @@ public class GtMasterResponseDTO extends BaseDTO {
         this.initMachHandlExpInSfe = initMachHandlExpInSfe;
     }
 
+    public String getUseAssetStockLocRel() {
+        return useAssetStockLocRel;
+    }
+
+    public void setUseAssetStockLocRel(String useAssetStockLocRel) {
+        this.useAssetStockLocRel = useAssetStockLocRel;
+    }
 }

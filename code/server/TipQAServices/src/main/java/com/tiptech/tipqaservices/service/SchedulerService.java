@@ -1,4 +1,4 @@
-// LINT_TAG 57466ABBB66F21BF661F5964C06333BAB7D7AE4FAE8404A7B0A298C378C10B30
+// LINT_TAG B2D8BBC118583698A0D944D9F3E2AEF8CAAB286819CF83E6C9EA0B12A59FEBB3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -318,6 +318,9 @@ public class SchedulerService {
                         break;
                     case "FME":
                         tableName = "FME_RECORD";
+                        break;
+                    case "CM":
+                        tableName = "CM_RECORD";
                         break;
                     default:
                         throw new IllegalArgumentException("No tableName found");

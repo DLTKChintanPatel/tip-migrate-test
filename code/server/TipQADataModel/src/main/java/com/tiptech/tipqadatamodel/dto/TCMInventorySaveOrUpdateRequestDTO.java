@@ -1,4 +1,4 @@
-// LINT_TAG 91A8CF8AF21FE48AF58D179288A2263CB6A1FF7A1D93FD18EA193027EA32A40B
+// LINT_TAG ED2759364EA7274F91E5CA85AA62135BCBE76E346E7DD62AF8EF9BCD0406B526
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
     private boolean acceptedWarn;
     private Long numberOfCopies;
     private boolean manufactureDateValidationIgnored;
+    private boolean fromAPI;
 
 
     public TCMInventorySaveOrUpdateRequestDTO() {
@@ -98,7 +99,19 @@ public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
         this.manufactureDateValidationIgnored = manufactureDateValidationIgnored;
     }
 
+    public boolean isNew() {
+        return isNew;
+    }
 
-    
-    
+    public void setNew(boolean aNew) {
+        isNew = aNew;
+    }
+
+    public boolean isFromAPI() {
+        return fromAPI;
+    }
+
+    public void setFromAPI(boolean fromAPI) {
+        this.fromAPI = fromAPI;
+    }
 }

@@ -120,7 +120,26 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "IP_NUM_RESULT003" ON "IP_NUM_RESULT" ("IPSN", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "IP_NUM_RESULT004" ON "IP_NUM_RESULT" ("BUSINESS_UNIT", "CRIT_CODE", "IPSN", "CRIT_SN", "SERIAL_NUM", "PIECE", "MEASUREMENT_TYPE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "IP_NUM_RESULT005" ON "IP_NUM_RESULT" ("IPSN", "BUSINESS_UNIT", "R_STATUS", "CRIT_CODE", "CRIT_SN", "CRIT_TYPE")
+    </create>
+    <drop></drop>
+  </database-object>
 
   <database-object>
     <create>

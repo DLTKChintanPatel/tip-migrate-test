@@ -306,7 +306,7 @@ public class ConfigurationService {
         SrVendorType srVendorTypeObj = supplierTypeDAO.getSupplierType(request.getCode(), request.getBusinessUnit());
         
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
-        List<String> childBusinessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> childBusinessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
         if (request.isDoDeleteCode()) {
             if (!gVendorDAO.isSupplierTypeUsed(request.getCode(), childBusinessUnits)) {
@@ -370,7 +370,7 @@ public class ConfigurationService {
     public CodeUpdateResponseDTO createSurveyApprovalClass(CodeCreateRequestDTO request) throws SQLException {
         GAppClass gAppClass = new GAppClass();
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
         List<GAppClass> surveyApprovalList = new ArrayList<>();
         surveyApprovalList = gApprovalClassDAO.isSurveyApprovalClassExists(businessUnitList, request.getCode());
@@ -454,7 +454,7 @@ public class ConfigurationService {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         GAppClass gAppClass = gApprovalClassDAO.getSurveyApprovalClass(request.getCode(), request.getBusinessUnit());
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
-        List<String> childBusinessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> childBusinessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
         if (request.isDoDeleteCode()) {
             if (!gVendorSurveyDAO.isSurveyApprovalClassUsed(request.getCode(), childBusinessUnits)) {
@@ -496,7 +496,7 @@ public class ConfigurationService {
     public CodeUpdateResponseDTO createSrQICCode(CodeCreateRequestDTO request) throws SQLException {
         SrQICCodes srQICCodes = new SrQICCodes();
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<SrQICCodes> qIndicatorList = srQICCodesDAO.isSrQICCodeExists(businessUnitList, request.getCode());
 
         if (qIndicatorList.isEmpty()) {//if there is no srQICCodes, simply add it.
@@ -582,7 +582,7 @@ public class ConfigurationService {
             return response;
         }
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
-        List<String> childBusinessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> childBusinessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
         if (request.isDoDeleteCode()) {
             if (!srQICCodesDAO.isQICCodeUsedBySupplier(request.getCode(), childBusinessUnits)) {
@@ -631,7 +631,7 @@ public class ConfigurationService {
 
         /*If current BU is MBU then check code usage in MBU as well as all CBU. 
           If current BU is CBU then check code usage in CBU and its MBU*/
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
         List<SrValidStatus> SupplierStatusCodes = supplierStatusCodesDAO.isSupplierStatusCodeExists(request.getSupplierStatus(), businessUnitList);
         SrValidStatus supplierStatusCode = new SrValidStatus();
@@ -727,7 +727,7 @@ public class ConfigurationService {
 
         /*If current BU is MBU then check code usage in MBU as well as all CBU. 
           If current BU is CBU then check code usage in CBU and its MBU*/
-        List<String> childBusinessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> childBusinessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
         if (request.isIsCodeDeleting()) {
             if (supplierPartDAO.getSupplierPartNumberStatus(request.getSupplierStatus(), childBusinessUnits).isEmpty()

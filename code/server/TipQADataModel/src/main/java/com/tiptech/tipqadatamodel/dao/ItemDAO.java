@@ -1,4 +1,4 @@
-// LINT_TAG 41C977101670079848F8FBBD95D2AC6EF07FC2BD69FA96C920BC555DF1CB5CE4
+// LINT_TAG 1644A609DA118A022DF3924B212B99F21F3FDCA85201C7FA3D565D190550829E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2352,12 +2352,13 @@ public class ItemDAO extends BaseDAO {
         if (!isNullorEmpty(request.getSegmentName())) {
             sql.append("LEFT JOIN G_ITEM_MASTER_REL_SEGMENT ON G_ITEM_MASTER_REL_SEGMENT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
             sql.append("AND G_ITEM_MASTER_REL_SEGMENT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+            sql.append("AND G_ITEM_MASTER_REL_SEGMENT.R_STATUS = 'A' \n");
             sql.append("LEFT JOIN G_UI_ELEMENTS ON G_UI_ELEMENTS.ELEMENT_ID = G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID \n");
             sql.append("AND G_UI_ELEMENTS.BUSINESS_UNIT = G_ITEM_MASTER_REL_SEGMENT.ORIG_BUSINESS_UNIT \n");
         }
 
         sql.append("WHERE (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))");
-        sql.append("  AND (R_STATUS = :RStatus) ");
+        sql.append("  AND (G_ITEM_MASTER.R_STATUS = :RStatus) ");
         if(!isNullorEmpty(request.getPartNumber())){
             if(request.getPartNumber().contains("%")){
                 sql.append(" AND (G_ITEM_MASTER.PART_NUMBER like :partNumber) ");

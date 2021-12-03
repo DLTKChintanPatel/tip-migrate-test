@@ -1,4 +1,4 @@
-// LINT_TAG A6FA055ABB386198DAFBEA03DE85A5DF404FF973596B8EB9BFDDA1EB14BB360
+// LINT_TAG 287C905B1F853E49C5CA67FD83E91F970E716EAB547591CD9541182BAC1A40F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -555,10 +555,10 @@ public class GtMasterDAO extends BaseDAO {
         sql.append("GT_MASTER.WHO_MODIFIED, \n");
         sql.append("GT_MASTER.STORAGE_TYPE, \n");
         sql.append("GT_MASTER.SET_ALLOC_MAT_CURE_ON_OP_COMP, \n");
-        sql.append("GT_MASTER.INIT_MACH_HANDL_EXP_IN_SFE \n");
-
+        sql.append("GT_MASTER.INIT_MACH_HANDL_EXP_IN_SFE, \n");
+        sql.append("GT_MASTER.USE_ASSET_STOCK_LOC_REL \n");
     }
-    
+
     public int masterLoad(Object[] item, int startIdx, GtMasterIF obj) {
         int idx = startIdx;
         
@@ -808,6 +808,8 @@ public class GtMasterDAO extends BaseDAO {
         obj.setSetAllocMatCureOnOpComp(StringHelper.getStringValueFromQueryResult(item[idx]));
         idx++;
         obj.setInitMachHandlExpInSfe(StringHelper.getStringValueFromQueryResult(item[idx]));
+ 	    idx++;
+ 	    obj.setUseAssetStockLocRel(StringHelper.getStringValueFromQueryResult(item[idx]));
         return idx;
     }
     

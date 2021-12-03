@@ -12,6 +12,9 @@ import com.tiptech.tipqadatamodel.dao.GHostTransDispDAO;
 import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GtAssetToStockRoomRelDAO;
+import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
@@ -40,6 +43,8 @@ import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GtLocation;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
@@ -61,6 +66,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
+import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialInfoRequestDTO;
@@ -72,6 +78,7 @@ import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
+import com.tiptech.tipqadatamodel.dto.StockRoomValidationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListDTO;
@@ -123,7 +130,6 @@ import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberRequ
 import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
-
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.TIPException;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -149,7 +155,6 @@ import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.stream.Collectors;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -158,7 +163,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
+import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.lang.Long.max;
 import static java.util.Objects.isNull;
 
@@ -272,6 +279,15 @@ public class TCMInventoryMasterService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
+
+    @Autowired
+    private GtMasterDAO gtMasterDAO;
+
+    @Autowired
+    private GtLocationDAO gtLocationDAO;
+
+    @Autowired
+    private GtAssetToStockRoomRelDAO gtAssetToStockRoomRelDAO;
 
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
@@ -390,6 +406,7 @@ public class TCMInventoryMasterService {
         }
         return response;
     }
+
     
     @Transactional
     public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventory(TCMInventorySaveOrUpdateRequestDTO req, boolean shouldPerformRiRelatedUpdates) throws Throwable {
@@ -463,6 +480,13 @@ public class TCMInventoryMasterService {
 
         String currentLoggedInUser = utilService.getCurrentLoginId();
         TcmInventory reqInventory = req.getInventory();
+
+        if(req.isFromAPI() && isNullorEmpty(reqInventory.getStockRoomLocation())) {
+            ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(
+                    req.getBusinessUnit()), req.getBusinessUnit());
+            reqInventory.setStockRoomLocation(imSetup.getStockRoomLocation());
+        }
+
         if (req.isIsNew()) {
             inventory = new TcmInventory();
             inventory.setBusinessUnit(req.getBusinessUnit());
@@ -1200,7 +1224,7 @@ public class TCMInventoryMasterService {
                             .orElse(null);
                     if(expirSupOverride != null) {
                         if(!StringHelper.isNullorEmpty(expirSupOverride.getComments())) {
-                            long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), new Long(0));
+                            long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), 0L);
                             expirSupOverride.setOverrideMtsn(mtsn);
                         }
                         expirSupOverride.setModLinkPk(record.getImMaterialAllocationPk());
@@ -1436,7 +1460,7 @@ public class TCMInventoryMasterService {
                         .orElse(null);
                 if(expirSupOverride != null) {
                     if(!StringHelper.isNullorEmpty(expirSupOverride.getComments())) {
-                        long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), new Long(0));
+                        long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), 0L);
                         expirSupOverride.setOverrideMtsn(mtsn);
                     }
                     expirSupOverride.setModLinkPk(record.getImMaterialAllocationPk());
@@ -1502,7 +1526,7 @@ public class TCMInventoryMasterService {
                             .orElse(null);
                     if(expirSupOverride != null) {
                         if(!StringHelper.isNullorEmpty(expirSupOverride.getComments())) {
-                            long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), new Long(0));
+                            long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), 0L);
                             expirSupOverride.setOverrideMtsn(mtsn);
                         }
                         expirSupOverride.setModLinkPk(record.getImMaterialAllocationPk());
@@ -2062,6 +2086,41 @@ public class TCMInventoryMasterService {
         }
 
         response.setInventoryList(inventoryList);
+        return response;
+    }
+
+    public BaseDTO validateStockRoomLocation(StockRoomValidationRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        ImSetup imSetup = getImSetup(request);
+        ValidationType validation = ValidationType.fromString( imSetup.getStockRoomLocationValidate());
+        if(validation == ValidationType.Off || ( validation == ValidationType.NullAllow && StringHelper.isNullorEmpty(request.getToolNum()))) {
+            return response;
+        }
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+        GtLocation gtLocation = null;
+        if(gtMaster != null) {
+            gtLocation = gtLocationDAO.getStockRoomLocation(request.getStockRoomLocation(), gtMaster.getGtype(),
+                    gtMaster.getStockRoom(), "A", businessUnitList);
+        }
+        if((validation == ValidationType.Validation || validation == ValidationType.NullAllow) && gtLocation == null ) {
+            response.setMessage("PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION");
+            return response;
+        }
+        if (validation == ValidationType.Lookup && gtLocation == null ) {
+            response.setMessage("STOCK_ROOM_LOCATION_LOOKUP_WARN");
+            return response;
+        }
+
+        if (gtMaster != null  && "T".equals(gtMaster.getUseAssetStockLocRel())) {
+            List<GtAssetToStockRoomDTO> gtAssetToStockRoomRelList = gtAssetToStockRoomRelDAO.getGtAssetToStockRoomRelationList(
+                    request.getToolNum(), null, null, businessUnitList);
+            boolean relationExist = gtAssetToStockRoomRelList.stream()
+                    .anyMatch(item -> item.getLocation().equals(request.getStockRoomLocation()));
+            if(!relationExist) {
+                response.setMessage("LOCATION_RELATION_INVALID");
+            }
+        }
         return response;
     }
 }
