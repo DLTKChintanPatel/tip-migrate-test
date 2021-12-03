@@ -1,4 +1,4 @@
-// LINT_TAG 4BFF5B0DBFE6355C98394068D8D487583DD75A52756163D5CE3F5E59D86896B4
+// LINT_TAG 61365006E9057D14F048AF2BC8020AD227F95E21737F2172C88E19DC3F298973
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -76,7 +76,7 @@ class NonTraceableResultController extends RIResultController {
         });
 
         if (this.$stateParams && this.$stateParams.ncsn > 0 && this.$state.previousState.name.includes("app.nonconformance")) {
-            this.initializeRiIdentificationFields().then(() =>{
+            this.initializeRiIdentificationFields().then(() => {
                 this.loadGridData(this);
                 this.loadData();
             });
@@ -104,7 +104,7 @@ class NonTraceableResultController extends RIResultController {
         dataGrid.selectRows(this.domain.currentRINonTraceableResultRecord, false);
     }
 
-    updateGrid () {
+    updateGrid() {
         // Do nothing here
     }
 
@@ -237,9 +237,9 @@ class NonTraceableResultController extends RIResultController {
         }
     }
 
-    getFilteredCaLinkedDocumentData () {
+    getFilteredCaLinkedDocumentData() {
         let dataGrid = getGridInstance(this.RINonTraceableResultGridContainer);
-        if ( dataGrid ) {
+        if (dataGrid) {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
@@ -257,7 +257,7 @@ class NonTraceableResultController extends RIResultController {
         return [ this.RIDrawerView, this.inspectedQuantityView, this.quantityView, this.criticalView ];
     }
 
-    getAllAttachmentBarSettings () {
+    getAllAttachmentBarSettings() {
         let attachmentSettingsArray = [ this.inspectorsRemarksSettings, this.faiScopeSettings ];
         if (this.inspectedQuantityView) {
             this.inspectedQuantityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
@@ -362,7 +362,7 @@ class NonTraceableResultController extends RIResultController {
             "elementType":     "number",
             "displayLabelID":  "ACCEPTED_QUANTITY_CHANGED",
             "isVisible":       true,
-            "isReadOnly":      this.fieldReadOnly || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T'),
+            "isReadOnly":      this.fieldReadOnly || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T') || this.quantityDisabled(),
             "dataSourceName":  "quantities",
             "bindValue":       "qtyAcceptedChanged",
             "ngBlurEventName": "updateNewAcceptedQuantity",
@@ -395,7 +395,7 @@ class NonTraceableResultController extends RIResultController {
             "elementType":     "number",
             "displayLabelID":  "RTV_QUANTITY_CHANGED",
             "isVisible":       true,
-            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowRtv != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T'),
+            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowRtv != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T') || this.quantityDisabled(),
             "dataSourceName":  "quantities",
             "bindValue":       "qtyRejectedChanged",
             "ngBlurEventName": "updateNewRejectedQuantity",
@@ -428,7 +428,7 @@ class NonTraceableResultController extends RIResultController {
             "elementType":     "number",
             "displayLabelID":  "NCR_QUANTITY_CHANGED",
             "isVisible":       true,
-            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowNcr != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T'),
+            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowNcr != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T') || this.quantityDisabled(),
             "dataSourceName":  "quantities",
             "bindValue":       "qtyMrbChanged",
             "ngBlurEventName": "updateNewMrbQuantity",
@@ -461,7 +461,7 @@ class NonTraceableResultController extends RIResultController {
             "elementType":     "number",
             "displayLabelID":  "SCRAPPED_QUANTITY_CHANGED",
             "isVisible":       true,
-            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowScrap != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T'),
+            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowScrap != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T') || this.quantityDisabled(),
             "dataSourceName":  "quantities",
             "bindValue":       "qtyScrapChanged",
             "ngBlurEventName": "updateNewScrapQuantity",
@@ -494,7 +494,7 @@ class NonTraceableResultController extends RIResultController {
             "elementType":     "number",
             "displayLabelID":  "DESTROYED_IN_TEST_QUANTITY_CHANGED",
             "isVisible":       true,
-            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowDestroy != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T'),
+            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowDestroy != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T') || this.quantityDisabled(),
             "dataSourceName":  "quantities",
             "bindValue":       "qtyDestroyedChanged",
             "ngBlurEventName": "updateNewDestroyedQuantity",
@@ -616,7 +616,7 @@ class NonTraceableResultController extends RIResultController {
     }
 
     createTipUiElementForNonUiConfigLabel(displayLabelID) {
-        let element =  {
+        let element = {
             displayLabelID
         };
         if (this.isFromRiUIConfig && this.riParametersDomain) {
@@ -667,7 +667,7 @@ class NonTraceableResultController extends RIResultController {
         }
     }
 
-    getMrbSerials () {
+    getMrbSerials() {
         return [];
     }
 
@@ -681,13 +681,13 @@ class NonTraceableResultController extends RIResultController {
         }
         if ((this.domain.modifiedRiIdentRec.riRecord[current] + this.quantities[change]) < 0) {
             this.warningModalOpened = true;
-            this.showWarningMessages("NEW_LESS_THEN_ZERO").then(()=>{
+            this.showWarningMessages("NEW_LESS_THEN_ZERO").then(() => {
                 this.warningModalOpened = false;
             });
             this.quantities[change] = this.previousQuantity[change];
         } else if (current === 'qtyAccepted' && (parseFloat(this.domain.modifiedRiIdentRec.riRecord[current]) + parseFloat(this.quantities[change])) < this.domain.modifiedRiIdentRec.riRecord.qtyStocked) {
             this.warningModalOpened = true;
-            this.showWarningMessages("QUNATITY_ACCEPTED_MUST_BE_GREATER_THEN_OR_EQUAL_TO_STOCKED_QUANTITIES").then(()=>{
+            this.showWarningMessages("QUNATITY_ACCEPTED_MUST_BE_GREATER_THEN_OR_EQUAL_TO_STOCKED_QUANTITIES").then(() => {
                 this.warningModalOpened = false;
             });
             this.quantities[change] = this.previousQuantity[change];
@@ -696,7 +696,7 @@ class NonTraceableResultController extends RIResultController {
             this.previousQuantity[change] = parseFloat(this.quantities[change]);
         } else {
             this.warningModalOpened = true;
-            this.showWarningMessages("NEW_GREATER_THAN_OPEN").then(()=>{
+            this.showWarningMessages("NEW_GREATER_THAN_OPEN").then(() => {
                 this.warningModalOpened = false;
             });
             this.quantities[change] = this.previousQuantity[change];
@@ -789,7 +789,7 @@ class NonTraceableResultController extends RIResultController {
     RIAssocaitedSubTierSuppliersCLickOk() {
         this.validateAssociatedSubTierSuppliers().then(response => {
             if (response) {
-                let riSubTierAssociations =  [];
+                let riSubTierAssociations = [];
                 var i = 0;
                 for (; i < this.domain.currentSelectedAssociatedSubTierSuppliers.length; i++) {
                     let associatedSubTier = {};
@@ -831,6 +831,10 @@ class NonTraceableResultController extends RIResultController {
             && this.getInspStatus() == 'S';
     }
 
+    quantityDisabled() {
+        return (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedQty == 'F');
+    }
+
     getEditorConfigForLotRes() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
@@ -840,7 +844,7 @@ class NonTraceableResultController extends RIResultController {
             $log.info('onContentReady');
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            quillInstane.on('text-change', function (delta, oldDelta, source) {
                 if (source == 'user') {
                     self.valueChanged();
                 }
@@ -880,7 +884,7 @@ class NonTraceableResultController extends RIResultController {
         this.faiScopeSettings.isViewOnly = true;
     }
 
-    printLabel () {
+    printLabel() {
         this.findFormLoaded.rilabelmodal = true;
         this.timeout(() => {
             openRiLabelModal();

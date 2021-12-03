@@ -1,4 +1,4 @@
-// LINT_TAG 816CBD62AED07E6D37B44212135E6A66F23F5576A76194A754A669B81EC3DB9A
+// LINT_TAG C813035D91BF57D48FDC74D9E4610518A854BC9D66B43FDB26EB6398BFDE4F2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -117,7 +117,7 @@ class RIResultController extends ReceivingInspectionController {
     setAccess() {
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
         this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup
-                                || this.isFromRiUIConfig || this.domain.readOnlyRiRecord;
+                                || this.isFromRiUIConfig || this.domain.readOnlyRiRecord || (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
     }
 
     loadData() {

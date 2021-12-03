@@ -1,4 +1,4 @@
-// LINT_TAG 7A50E9E24CEAAEB4D571AD06ABE858E717284D68B4CD768E88A0DECB97ECEABF
+// LINT_TAG 90F8529E05726452C209689D38C8A5A56C3A801B3A2A9E121E854E6A08C766B0
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -853,7 +853,7 @@ class inventoryController extends InventoryMasterController {
     }
 
     filterStockRoomLocationDropDownList(gtMaster) {
-        if (gtMaster.gtMasterExt && gtMaster.gtMasterExt.useAssetStockLocRel === "T") {
+        if (gtMaster.useAssetStockLocRel === "T") {
             let params = {
                 "businessUnit": gtMaster.businessUnit,
                 "toolNum":      gtMaster.toolNum
