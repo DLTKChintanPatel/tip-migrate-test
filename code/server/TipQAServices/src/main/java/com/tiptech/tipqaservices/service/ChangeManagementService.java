@@ -1,4 +1,4 @@
-// LINT_TAG 6E46E428D4591E93E6020E41FFFD194BF6D8FC08258BD02C26592E4584FECA88
+// LINT_TAG 657DFC348BD2A342C4F0453843915A129C0E6B55C2274ABB661D0961C5A72A39
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1497,7 +1497,7 @@ public class ChangeManagementService {
         cmRecord.setDateModified(currentDate);
         cmRecord.setRevision(cmRecord.getRevision() + 1);
 
-        changeManagementDAO.saveOrUpdate(session, cmRecord);
+        changeManagementDAO.saveOrUpdateCmRecord(session, cmRecord);
         // Remove Cm Record link from deassociatedCmLinkFromDmDocument, becaue this dm document is removed from cmEngChngReqRel.
         if (removeCmRefFromDmDoc) {
             associateCmRecordWithDmDocument(session, cmRecord, deassociatedCmLinkFromDmDocument, true);
