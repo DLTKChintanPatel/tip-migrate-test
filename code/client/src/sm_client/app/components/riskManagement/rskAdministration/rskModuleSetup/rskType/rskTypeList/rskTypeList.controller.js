@@ -1,4 +1,4 @@
-// LINT_TAG C956AC11B556DE25D4477365D675DD7F8ED19AE132937E41674735A3A2DF21C5
+// LINT_TAG ED3308B705412BB187464BC5F8BF345CF077DE47DFA57200451B16853C4F2908
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../rskType.controller';
@@ -102,10 +102,7 @@ class RskTypeListController extends RskTypeController {
             "enabled": true
         };
         gridConfig.editing = {
-            "mode": 'row'
-        };
-        gridConfig.paging = {
-            "pageSize": 8
+            "mode": 'infinite'
         };
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -196,9 +193,7 @@ class RskTypeListController extends RskTypeController {
 
     updateGridRow() {
         let dataGrid = getGridInstance( this.rskTypeListGridContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
-        });
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
     changeSelectedRow() {
