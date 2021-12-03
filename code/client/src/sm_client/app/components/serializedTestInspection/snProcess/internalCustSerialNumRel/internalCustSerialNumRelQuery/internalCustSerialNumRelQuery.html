@@ -145,7 +145,10 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CUSTOMER}}" >{{vm.vari[0].CUSTOMER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback">
-                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.customer" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '0a46760c16e46ee54e15f2465dc126103bb81c0b0d720bedc9912721d625bf6c:15')"><span ng-click="vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control"  list="customerNumberMRUList" ng-model="vm.domain.queryObject.customer" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '0a46760c16e46ee54e15f2465dc126103bb81c0b0d720bedc9912721d625bf6c:15')"><span ng-click="vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <datalist id="customerNumberMRUList">
+                                    <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                                </datalist>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">

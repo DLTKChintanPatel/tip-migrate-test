@@ -125,8 +125,11 @@
                 <div class="col-md-5 col-sm-12">
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                        <input type="text" ng-class="{'required-field': vm.domain.tmSetup.workCenterValidate == 'V'}" class="form-control" maxlength="30" ng-model="vm.domain.currentRecord.workCenter" ng-disabled="vm.isScreenReadOnly() || vm.domain.tmSetup.workCenterValidate == 'D'" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
+                        <input type="text" ng-class="{'required-field': vm.domain.tmSetup.workCenterValidate == 'V'}" list="workCenterMRUList" class="form-control" maxlength="30" ng-model="vm.domain.currentRecord.workCenter" ng-disabled="vm.isScreenReadOnly() || vm.domain.tmSetup.workCenterValidate == 'D'" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:14')" >
+                        <datalist id="workCenterMRUList">
+                            <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                        </datalist>
                         <span ng-click="!vm.isScreenReadOnly() && vm.domain.tmSetup.workCenterValidate != 'D' && vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>

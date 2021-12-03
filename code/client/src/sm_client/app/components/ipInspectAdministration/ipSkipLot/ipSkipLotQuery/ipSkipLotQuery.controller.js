@@ -1,4 +1,4 @@
-// LINT_TAG 101DE809EABF00837A6885A88A88C9AA20CD50DC813E281B7A1BE0297CA96E22
+// LINT_TAG 3F07414ECDC136C4E23F475C937DFF1D262AD64DA18A030AF855A94D9B48E8B
 'use strict';
 import $log from 'hlog';
 import IpSkipLotController from '../IpSkipLot.controller';
@@ -11,6 +11,7 @@ class IpSkipLotQueryController extends IpSkipLotController {
         super("ipSkipLotQuery", ipSkipLotService, dataService, $state, ipSkipLotDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.ipSkipLotQueryService = ipSkipLotQueryService;
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
 
         this.scope.$on('tip:logout', (event) => {
             this.removeOrAddListeners(false);
@@ -52,6 +53,10 @@ class IpSkipLotQueryController extends IpSkipLotController {
         upperCaseFields.forEach(fieldName => {
             params[fieldName] = this.isNullOrEmpty(this.domain.queryData[fieldName]) ? null : this.domain.queryData[fieldName].toUpperCase();
         });
+
+        if (params.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', params.partNumber);
+        }
 
         this.ipSkipLotQueryService.getIpSkipLotList(params).then(data => {
             if (data.message) {

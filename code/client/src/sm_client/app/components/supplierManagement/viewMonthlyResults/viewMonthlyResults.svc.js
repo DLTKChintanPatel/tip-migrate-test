@@ -1,4 +1,4 @@
-// LINT_TAG 5E8745AE2CA50A743B8AFC48CEEB938949EE7BDD6AD811BA0788DD71CE6E2BDA
+// LINT_TAG 7FD3CB7DE1D155949B7B4A7BDC9948C912CC71A16B7EB632BE90D5722CE56E8C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -93,6 +93,9 @@ class ViewMonthlyResultsService {
 
     getResultsData(params) {
         if (params) {
+            if (this.supplier) {
+                this.dataService.addMRUEntry('supplierMRU', this.supplier);
+            }
             this.dataService.getMonthlyResultsLists(params).then(data => {
                 let message = data.data.message;
                 if (message && data.data.messageType != "INFO") {

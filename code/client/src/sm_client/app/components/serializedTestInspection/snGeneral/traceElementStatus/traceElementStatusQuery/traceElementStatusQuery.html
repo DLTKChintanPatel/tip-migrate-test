@@ -175,7 +175,10 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_CENTER}}" >{{vm.vari[0].WORK_CENTER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.workCenter" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:20')"><span ng-click="vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control" list="workCenterMRUList" ng-model="vm.domain.queryObject.workCenter" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:20')"><span ng-click="vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <datalist id="workCenterMRUList">
+                        <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                    </datalist>
                 </div>
             </div>
             <div class="row margin-btn-rows">

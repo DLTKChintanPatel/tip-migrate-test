@@ -1,4 +1,4 @@
-// LINT_TAG 38ACB9A6AE20EBAEC11EA06AACE045883E3F667B818AD59689F9C8C0B652834E
+// LINT_TAG 6AD179951C571C31FDA50F4851F80C424D5734D222A32C829A21EA0B46F5B921
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRelController from '../internalCustSerialNumRel.controller';
@@ -28,6 +28,7 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         this.findFormLoaded = {};
         var self = this;
 
@@ -83,6 +84,9 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
         }
         if (this.domain.queryObject.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+        }
+        if (this.domain.queryObject.customer) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.domain.queryObject.customer);
         }
         let params = {
             "businessUnit":          this.userData.businessUnit,

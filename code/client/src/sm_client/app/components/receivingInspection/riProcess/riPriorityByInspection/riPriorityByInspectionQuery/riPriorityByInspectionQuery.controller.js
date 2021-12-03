@@ -1,4 +1,4 @@
-// LINT_TAG 30D0BF69B1AF94124359484F7B10F16E8E791E3FC10557D78D5699144E3499DB
+// LINT_TAG DEE360359473209CCF76CEB11D2766283DDBC7DC1F8B0122646F42F9BA535BED
 'use strict';
 import $log from 'hlog';
 import RiPriorityByInspectionController from './../riPriorityByInspection.controller';
@@ -29,6 +29,7 @@ class RiPriorityByInspectionQueryController extends RiPriorityByInspectionContro
         this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
         this.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
         this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
+        this.receiverNumberMRUValues = this.dataService.getMRUList('receiverNumberMRU');
         $scope.$on('LANGUAGE_READY', (event, arg) => {
             this.vari = this.dataService.returnLanguage();
         });
@@ -77,6 +78,9 @@ class RiPriorityByInspectionQueryController extends RiPriorityByInspectionContro
         }
         if (this.domain.query.poNumber) {
             this.dataService.addMRUEntry('poNumberMRU', this.domain.query.poNumber);
+        }
+        if (this.domain.query.receiverNum) {
+            this.dataService.addMRUEntry('receiverNumberMRU', this.domain.query.receiverNum);
         }
     }
 

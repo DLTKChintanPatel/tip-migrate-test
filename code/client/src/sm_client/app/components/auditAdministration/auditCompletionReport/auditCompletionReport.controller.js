@@ -1,4 +1,4 @@
-// LINT_TAG 6832F29278EEB9A58B16FE9993232403AC3FD19598335C7B53438F3B78E3B526
+// LINT_TAG A3BA94133A740FFCE9BAA96AC0279295539C82DA0EA2933CAF19D8D42D320349
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -31,6 +31,7 @@ class auditCompletionReportController extends auditAdministrationController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.activate();
 
         $scope.$on( 'tip:logout', () => {
@@ -92,6 +93,9 @@ class auditCompletionReportController extends auditAdministrationController {
         }
         if (this.record.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+        }
+        if (this.record.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.record.supplier);
         }
         this.downloadReport();
     }

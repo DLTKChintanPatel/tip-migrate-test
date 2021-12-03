@@ -712,7 +712,10 @@
                                     <label >{{ vm.vari[0].RECEIVER_NUMBER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulReceiverNumber" ng-disabled="vm.isScreenViewOnly || vm.domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:42')"><span ng-click="vm.openReceiverFindFormModal(true)" ng-if="!vm.isScreenViewOnly && vm.domain.snPwadmin.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input class="form-control uppercase" list="receiverNumberMRUList" ng-model="vm.modifyTcRecord.ulReceiverNumber" ng-disabled="vm.isScreenViewOnly || vm.domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:42')"><span ng-click="vm.openReceiverFindFormModal(true)" ng-if="!vm.isScreenViewOnly && vm.domain.snPwadmin.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <datalist id="receiverNumberMRUList" ng-disabled="vm.isScreenViewOnly">
+                                        <option ng-repeat="receiverNumberMRUData in vm.receiverNumberMRUValues" value="{{receiverNumberMRUData}}"></option>
+                                    </datalist>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -880,7 +883,10 @@
                                     <label >{{ vm.vari[0].RECEIVER_NUMBER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input class="form-control uppercase" ng-model="vm.newTcRecord.ulReceiverNumber" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:55')"><span ng-click="vm.openReceiverFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input class="form-control uppercase" list="receiverNumberMRUListNC" ng-model="vm.newTcRecord.ulReceiverNumber" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:55')"><span ng-click="vm.openReceiverFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <datalist id="receiverNumberMRUListNC">
+                                        <option ng-repeat="receiverNumberMRUData in vm.receiverNumberMRUValues" value="{{receiverNumberMRUData}}"></option>
+                                    </datalist>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">

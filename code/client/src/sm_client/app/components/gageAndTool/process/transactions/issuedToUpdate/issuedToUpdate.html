@@ -93,9 +93,12 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
                                     <!-- 42094 - Removed validation for work center field. -->
                                     <!-- <span class="required">*</span> -->
-                                    <input id="workCenterIssuedToUpdateId" type="text" class="form-control" capitalize="true"
+                                    <input id="workCenterIssuedToUpdateId" type="text" list="workCenterMRUList" class="form-control" capitalize="true"
                                            ng-model="vm.domain.queryData.workCenter" ng-disabled="vm.viewOnly" name="workCenterIssuedToUpdateId" autocomplete="off"
                                            ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:4')" >
+                                    <datalist id="workCenterMRUList">
+                                        <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                                    </datalist>
                                     <span ng-click="vm.openWorkCenterFindForm()" ng-if="!vm.viewOnly"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>

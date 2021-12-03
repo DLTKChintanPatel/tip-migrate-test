@@ -1,4 +1,4 @@
-// LINT_TAG ECB74AED1AD92484A1FDB21B95C26D81760108979FE8A5BB3FE854C81E4FCA25
+// LINT_TAG 6EEFE45B848D39051F5C699509E8BED7B9411B87EF3590660F4B29370364262C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -40,6 +40,7 @@ class DmDocumentFindFormController extends ComponentController {
         this.findDmDocumentQuery = true;
         this.findDmDocumentQueryResult = false;
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.dmNumberMRUValues = this.dataService.getMRUList("dmNumberMRU");
         dmTemp = this;
         $('#dmDocumentFindFormModal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#dmDocumentFindFormModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
@@ -124,6 +125,9 @@ class DmDocumentFindFormController extends ComponentController {
 
         if (this.findForm.partNumber) {
             this.dataService.addMRUEntry("partNumberMRU", this.findForm.partNumber);
+        }
+        if (this.findForm.dmsn) {
+            this.dataService.addMRUEntry('dmNumberMRU', this.findForm.dmsn);
         }
 
         if (this.findForm.dateCreatedFrom && !this.findForm.dateCreatedTo) {

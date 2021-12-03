@@ -1,4 +1,4 @@
-// LINT_TAG F83E16F85EFA1F1CFB767BE1919AF903AFF2B78F01C02BECC9A4623504D62145
+// LINT_TAG 69CACEE815B565E09688405B71D6361249F6C11D6E6B13131304327D07A3CDF2
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -17,6 +17,7 @@ class dmEscalationQueryController extends dmEscalationController {
         this.dmEscalationQueryService = dmEscalationQueryService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.dmNumberMRUValues = this.dataService.getMRUList("dmNumberMRU");
     }
 
     queryData() {
@@ -32,14 +33,17 @@ class dmEscalationQueryController extends dmEscalationController {
 
             nextEscDateTo = nextEscDateTo ? moment(new Date(nextEscDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
 
-            let params = {
-                dmTypeCode: this.domain.queryData.dmTypeCode ? this.domain.queryData.dmTypeCode : null,
-                dmsn: this.domain.queryData.dmsn ? this.domain.queryData.dmsn : null,
-                nextEscDateFrom: nextEscDateFrom,
-                nextEscDateTo: nextEscDateTo,
-                businessUnit: this.userData.businessUnit,
-                dmStatusList: this.domain.queryData.selectedStatus,
+            if (this.domain.queryData.dmsn) {
+                this.dataService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmsn);
             }
+            let params = {
+                "dmTypeCode":      this.domain.queryData.dmTypeCode ? this.domain.queryData.dmTypeCode : null,
+                "dmsn":            this.domain.queryData.dmsn ? this.domain.queryData.dmsn : null,
+                "nextEscDateFrom": nextEscDateFrom,
+                "nextEscDateTo":   nextEscDateTo,
+                "businessUnit":    this.userData.businessUnit,
+                "dmStatusList":    this.domain.queryData.selectedStatus,
+            };
             this.dataService.getDmEscalationList(params)
                 .then(data => {
                     if (data.data.message) {
@@ -63,7 +67,7 @@ class dmEscalationQueryController extends dmEscalationController {
 
     selectAllOpenStatus() {
         if (this.domain.toggleBtn == 1) {
-            this.domain.queryData.selectedStatus = ["WE", "WA", "WR", "REL"];
+            this.domain.queryData.selectedStatus = [ "WE", "WA", "WR", "REL" ];
             this.domain.toggleBtn = 0;
         } else {
             this.domain.queryData.selectedStatus = [];

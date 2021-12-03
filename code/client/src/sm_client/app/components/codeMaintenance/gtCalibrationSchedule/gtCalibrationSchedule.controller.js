@@ -1,4 +1,4 @@
-// LINT_TAG 74CE157C19C36502F7EFC5B9BDFD46F7C3BE0E95F30C3DD185A9B4E92BF5FE13
+// LINT_TAG 82CA0A42C76E6E58400E35990373A44FEEBC1F6288289E9ECACE988730FD7B03
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -47,6 +47,8 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
             toDate.setDate(toDate.getDate() + 30);
             this.record.dateCreatedTo = toDate;
             this.siteCodeList = [];
+            this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+            this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         }
     }
 
@@ -65,6 +67,12 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
     }
 
     prepParamsForReport () {
+        if (this.record.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);
+        }
+        if (this.record.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.record.supplier);
+        }
         let params = {
             "dateCreatedFrom": this.record.dateCreatedFrom,
             "dateCreatedTo":   this.record.dateCreatedTo,

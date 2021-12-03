@@ -1,4 +1,4 @@
-// LINT_TAG A44C2F5DC8DFE9F72662B00397E4C1EE51E0F9B0CCD3F381470882DC4C099039
+// LINT_TAG 51EB9C662D253D8FB95DE474CE42A566328AC76CC649181C85549BFBCC5909AB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,6 +18,10 @@ class ReceiverFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.receiverNumberMRUValues = this.dataService.getMRUList("receiverNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.$scope = $scope;
         this.$compile = $compile;
         this.enums = new Enums();
@@ -51,6 +55,18 @@ class ReceiverFindFormController {
 
         if (this.findForm.partNumber) {
             this.dataService.addMRUEntry("partNumberMRU", this.findForm.partNumber);
+        }
+        if (this.findForm.receiverNumber) {
+            this.dataService.addMRUEntry("receiverNumberMRU", this.findForm.receiverNumber);
+        }
+        if (this.findForm.supplier) {
+            this.dataService.addMRUEntry("supplierMRU", this.findForm.supplier);
+        }
+        if (this.findForm.commodityCode) {
+            this.dataService.addMRUEntry("commodityCodeMRU", this.findForm.commodityCode);
+        }
+        if (this.findForm.customer) {
+            this.dataService.addMRUEntry("customerNumberMRU", this.findForm.customer);
         }
 
         this.receiverListGridData = [];

@@ -1,4 +1,4 @@
-// LINT_TAG 48175A96A0E7781D99E05946A53FCB74DDED1D07EA4AEF6F1D300A15BEFF3E71
+// LINT_TAG B221BFD8474F29DDF3163723D542F85CEA95F98C62D6C1DBCD708243AB74A109
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -119,6 +119,8 @@ class TcDetailController extends TraceableConfigurationController {
         this.tiMissing = false;
         this.partNumFilter = '';
         this.partNumberMRUValues = this.dataService.getMRUList( "partNumberMRU" );
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.receiverNumberMRUValues = this.dataService.getMRUList( "receiverNumberMRU" );
         this.warningMessage = "";
         this.warningMessageYesNo = "";
 
@@ -145,7 +147,6 @@ class TcDetailController extends TraceableConfigurationController {
         this.uidLowerEnabled = false;
         this.uidUpperEnabled = false;
         this.targetRow = null;
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
 
         // TWJ-2345
         this.isFromUIConfig = false;
@@ -3516,6 +3517,9 @@ class TcDetailController extends TraceableConfigurationController {
             if (this.modifyTcRecord.ulPartNumber) {
                 this.dataService.addMRUEntry('partNumberMRU', this.modifyTcRecord.ulPartNumber);
             }
+            if (this.modifyTcRecord.ulReceiverNumber) {
+                this.dataService.addMRUEntry('receiverNumberMRU', this.modifyTcRecord.ulReceiverNumber);
+            }
             this.clickSave(this.modifyTcRecord).then(() => {
                 if (updateOperation) {
                     let params = {
@@ -4027,6 +4031,9 @@ class TcDetailController extends TraceableConfigurationController {
         }
         if (this.newTcRecord.ulPartNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.newTcRecord.ulPartNumber);
+        }
+        if (this.newTcRecord.ulReceiverNumber) {
+            this.dataService.addMRUEntry('receiverNumberMRU', this.newTcRecord.ulReceiverNumber);
         }
         let params = this.newTcRecord;
         params.configEffDate = params.configEffDate ? this.dateToFrmtDate(params.configEffDate) : null,

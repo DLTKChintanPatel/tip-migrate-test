@@ -1,4 +1,4 @@
-// LINT_TAG AF630D89CADD03FCDB301780E3AE9A11ACB5B5493B2D547C65D353FC29722E08
+// LINT_TAG B5E575F35F38F59C37BE8386E34CBD3BA614D5142FD6CD65013FD46598ED8FAA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -30,6 +30,12 @@ class NonconformanceFindFormController {
         this.vari = this.dataService.returnLanguage();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
+        this.receiverNumberMRUValues = this.dataService.getMRUList("receiverNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
         this.findFormLoaded = {};
         this.initialize();
     }
@@ -77,13 +83,31 @@ class NonconformanceFindFormController {
         if ( this.findForm.partNumber ) {
             this.dataService.addMRUEntry( "partNumberMRU", this.findForm.partNumber );
         }
-        
+        if ( this.findForm.ncNumber ) {
+            this.dataService.addMRUEntry( "ncNumberMRU", this.findForm.ncNumber );
+        }
+        if ( this.findForm.receiverNumber ) {
+            this.dataService.addMRUEntry( "receiverNumberMRU", this.findForm.receiverNumber );
+        }
+        if ( this.findForm.supplierNumber ) {
+            this.dataService.addMRUEntry( "supplierMRU", this.findForm.supplierNumber );
+        }
+        if ( this.findForm.commodityCode ) {
+            this.dataService.addMRUEntry( "commodityCodeMRU", this.findForm.commodityCode );
+        }
+        if ( this.findForm.customer ) {
+            this.dataService.addMRUEntry( "customerNumberMRU", this.findForm.customer );
+        }
+        if ( this.findForm.workCenter ) {
+            this.dataService.addMRUEntry( "workCenterMRU", this.findForm.workCenter );
+        }
+
         let params = {
             "ncNumber":            this.findForm.ncNumber,
             "partNumber":          this.findForm.partNumber,
             "receiverNumber":      this.findForm.receiverNumber,
             "workOrder":           this.findForm.workOrder,
-            "supplier":            this.findForm.supplier,
+            "supplier":            this.findForm.supplierNumber,
             "summary":             this.findForm.summary,
             "commodityCode":       this.findForm.commodityCode,
             "factoryCode":         this.findForm.factoryCode,

@@ -100,7 +100,10 @@
                             <label >{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.supplier"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " list="supplierMRUList" ng-model="vm.findForm.supplier"  name="none" autocomplete="off"/>
+                            <datalist id="supplierMRUList">
+                                <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>   
                 </div>

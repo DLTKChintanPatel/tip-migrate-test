@@ -99,8 +99,11 @@
                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE}}">{{vm.vari[0].RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE}}</label>
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                    <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.loginIdQuery.supplier" capitalize="true" name="none" autocomplete="off"
+                    <input type="text" maxlength="30" class="form-control" list="supplierMRUList" ng-model="vm.domain.loginIdQuery.supplier" capitalize="true" name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:16')" >
+                    <datalist id="supplierMRUList">
+                        <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                    </datalist>
                     <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="equal-margin">
@@ -111,8 +114,11 @@
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}">{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}</label>
-                <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.loginIdQuery.restrictAccessToCustomer" capitalize="true" name="none" autocomplete="off"
+                <input type="text" maxlength="30" class="form-control" list="customerNumberMRUList" ng-model="vm.domain.loginIdQuery.restrictAccessToCustomer" capitalize="true" name="none" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER, 'Restrict_Access_to_Supplier_Customer', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:18')" >
+                <datalist id="customerNumberMRUList">
+                    <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                </datalist>
                 <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin has-feedback">

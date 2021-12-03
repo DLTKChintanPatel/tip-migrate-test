@@ -1,4 +1,4 @@
-// LINT_TAG 9C6318A69A1E74D678B319E502B1814025F7C29E515E7A206E89C85AE667BDF2
+// LINT_TAG 2C5D8CC9E73271FED8E227AB752BBC75E4E3D5F3F8B3D814B35BA83EE646AE69
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -21,6 +21,7 @@ class CommodityToCommonQueryController extends IpCommodityToCommonRelationContro
         //this.initializeVariables();
         this.vari = this.dataService.returnLanguage();
         let self1 = this;
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificCriteriaDetail tip:logout" );
             self1.removeOrAddListeners( false );
@@ -44,6 +45,9 @@ class CommodityToCommonQueryController extends IpCommodityToCommonRelationContro
 
     // }
     performQuery() {
+        if (this.domain.queryObj.commodityCode) {
+            this.dataService.addMRUEntry('commodityCodeMRU', this.domain.queryObj.commodityCode);
+        }
         let params = {
             "commodityCode":          this.domain.queryObj.commodityCode ? this.domain.queryObj.commodityCode.toUpperCase() : "",
             "description":            this.domain.queryObj.description,

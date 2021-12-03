@@ -3,8 +3,11 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="workOrder">{{vm.vari[0].WORK_ORDER}}</label>
-                <input id="workOrder" class="form-control   input-sm" maxlength="50" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || !vm.domain.newRecord"
+                <input id="workOrder" class="form-control   input-sm" maxlength="50" list="workOrderMRUList" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || !vm.domain.newRecord"
                 ng-model="vm.workOrderData.workOrder" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:0')" >
+                <datalist id="workOrderMRUList">
+                    <option ng-repeat="workOrderMRUData in vm.workOrderMRUValues" value="{{workOrderMRUData}}"></option>
+                </datalist>
             </div> 
             <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="workOrderStatus">{{vm.vari[0].WO_STATUS}}</label>
@@ -266,8 +269,11 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="customerId">{{vm.vari[0].CUSTOMER_NUM}}</label>
-                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.customerId" capitalize="true"
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" list="customerNumberMRUList" ng-model="vm.workOrderData.customerId" capitalize="true"
                 ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_NUM, 'Customer_Serial_Number', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:8')" >
+                <datalist id="customerNumberMRUList">
+                    <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                </datalist>
                 <span ng-click="vm.openCustomerFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>

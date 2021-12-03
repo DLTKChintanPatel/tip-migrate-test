@@ -1,4 +1,4 @@
-// LINT_TAG 2FE4BE7EC79CF055983D711463D21182839607E8C8629AC74CBB19A3D6C224DE
+// LINT_TAG 971C1D3B4770C8FF5E16D0F08746CEBECEBEB74156E435FBAF5755056B4A4DF9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -21,6 +21,7 @@ class AmSpecificCriteriaController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
 
         this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.domain.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
 
         this.domain.allAttachmentBarSettings = [];
 
@@ -276,6 +277,9 @@ class AmSpecificCriteriaController extends ComponentController {
 
             if (this.domain && this.domain.headerData && this.domain.headerData.partNumber) {
                 this.dataService.addMRUEntry('partNumberMRU', this.domain.headerData.partNumber);
+            }
+            if (this.domain && this.domain.headerData && this.domain.headerData.supplier) {
+                this.dataService.addMRUEntry('supplierMRU', this.domain.headerData.supplier);
             }
             this.saveDataToDb();
         }

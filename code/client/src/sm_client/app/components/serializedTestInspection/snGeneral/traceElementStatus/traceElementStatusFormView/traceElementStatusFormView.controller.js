@@ -1,4 +1,4 @@
-// LINT_TAG 20B7D1E1C7823D070AA3D40D29F9FD866098B2698C9E027CA4A89B8DDB34766E
+// LINT_TAG 556440D33CBE7889415C5DC2781923C354449106DA96A15A4BEB1CEEA4D01CB6
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -30,6 +30,7 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
         this.historyList = [];
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
         this.findFormLoaded = {};
         var self = this;
 

@@ -1,4 +1,4 @@
-// LINT_TAG B9C524D3068276144FC8529B2585F5EC70034CE18719F617C5044889DC99BF03
+// LINT_TAG A7E0835F6AF94A554598C027E3FAD7256C7CFB1A2571AE87F33C5FB48ED64B2B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -22,6 +22,7 @@ class workOrderTravellerController extends ComponentController {
         this.record.printOneReportForEachSerial = false;
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
 
         this.includeBatchData = window.localStorage.getItem('includeBatchData') == "false" ? false : true;
         this.includeInstructions = window.localStorage.getItem('includeInstructions') == "false" ? false : true;
@@ -148,6 +149,9 @@ class workOrderTravellerController extends ComponentController {
         }
         if (this.record.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+        }
+        if (this.record.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);
         }
         let params = {};
         params.workOrder = this.record.workOrder ? this.record.workOrder : "";

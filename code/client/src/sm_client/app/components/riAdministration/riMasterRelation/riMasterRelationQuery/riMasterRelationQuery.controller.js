@@ -1,4 +1,4 @@
-// LINT_TAG FB400F9550A1F14CB1BF1340DD22E6EF4C56BC480FE670BE13C023872153FB9F
+// LINT_TAG 16C659EB0EBDB281A2220CAA0FACC0A48FCFCCBAA819983A755DBB94066B291
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -24,6 +24,7 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
         }
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -98,6 +99,9 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
     performQuery() {
         if (this.domain.queryObject.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+        }
+        if (this.domain.queryObject.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.domain.queryObject.supplier);
         }
         let params = {
             "businessUnit":             this.userData.businessUnit,

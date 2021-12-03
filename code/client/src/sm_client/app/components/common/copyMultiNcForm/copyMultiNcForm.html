@@ -186,7 +186,10 @@
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="customerNumber" type="text" class="form-control input-sm " ng-model="vm.newNc.customerNumber" ng-class="[{'required-field': vm.redBorder['customerNumber']}]" ng-change="vm.setChanged()" name="customerNumber" autocomplete="off"/>
+                                        <input id="customerNumber" type="text" class="form-control input-sm " list="customerNumberMRUList" ng-model="vm.newNc.customerNumber" ng-class="[{'required-field': vm.redBorder['customerNumber']}]" ng-change="vm.setChanged()" name="customerNumber" autocomplete="off"/>
+                                        <datalist id="customerNumberMRUList">
+                                            <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                                        </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
                                         <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_CUSTOMER}}" ng-click="vm.lookupCustomer()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
@@ -209,7 +212,10 @@
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="ncRecNum" type="text" class="form-control input-sm " ng-model="vm.newNc.ncRecNum" ng-class="[{'required-field': vm.redBorder['ncRecNum']}]" ng-change="vm.setChanged()" name="ncRecNum" autocomplete="off"/>
+                                        <input id="ncRecNum" type="text" class="form-control input-sm " list="receiverNumberMRUList" ng-model="vm.newNc.ncRecNum" ng-class="[{'required-field': vm.redBorder['ncRecNum']}]" ng-change="vm.setChanged()" name="ncRecNum" autocomplete="off"/>
+                                        <datalist id="receiverNumberMRUList">
+                                            <option ng-repeat="receiverNumberMRUData in vm.receiverNumberMRUValues" value="{{receiverNumberMRUData}}"></option>
+                                        </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
                                         <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_RCVR_NUM}}" ng-click="vm.lookupReceiver()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
@@ -271,7 +277,10 @@
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="workCenter" type="text" class="form-control input-sm " ng-model="vm.newNc.workCenter" ng-class="[{'required-field': vm.redBorder['workCenter']}]" ng-change="vm.changeWorkOrder()" name="workCenter" autocomplete="off"/>
+                                        <input id="workCenter" type="text" class="form-control input-sm " list="workCenterMRUList" ng-model="vm.newNc.workCenter" ng-class="[{'required-field': vm.redBorder['workCenter']}]" ng-change="vm.changeWorkOrder()" name="workCenter" autocomplete="off"/>
+                                        <datalist id="workCenterMRUList">
+                                            <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                                        </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
                                         <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_WORK_CNTR}}" ng-click="vm.lookupWorkCenter()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
@@ -347,7 +356,10 @@
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="ncSupplier" type="text" class="form-control input-sm " ng-model="vm.newNc.ncSupplier" ng-class="[{'required-field': vm.redBorder['ncSupplier']}]" ng-change="vm.setChanged()" name="ncSupplier" autocomplete="off"/>
+                                        <input id="ncSupplier" type="text" class="form-control input-sm " list="supplierMRUList" ng-model="vm.newNc.ncSupplier" ng-class="[{'required-field': vm.redBorder['ncSupplier']}]" ng-change="vm.setChanged()" name="ncSupplier" autocomplete="off"/>
+                                        <datalist id="supplierMRUList">
+                                            <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                                        </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
                                         <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_SUPPLIER}}" ng-click="vm.lookupSupplier()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
