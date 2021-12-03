@@ -1,4 +1,4 @@
-// LINT_TAG 1AF51E37556B7F31F4F3F1EC0F0F52B4AD7D2080673FC6A510D5214E57865E3
+// LINT_TAG 1656940CDE17A83766BE00A153EEF06C8A57583CD738FD6F44166C8BA6954A5E
  // LINT_TAG BB9805E9ED60236DFDCD76A0A7DE13BD06DAB5DEA3ED945BB2290D065BEB86BD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
@@ -111,6 +111,11 @@ public class GWorkOrders  extends DomainBase {
     private String lotCode;
     private Long holdStepOrder;
     private Long holdStepOrderSub;
+    private String bldInvtAbbrv;
+    private String bldProjAbbvr;
+    private String sasyInvtAbbrv;
+    private String rmInvtAbbrv;
+    private String csInvtAbbrv;
 
     public GWorkOrders() {
         super();
@@ -669,6 +674,46 @@ public class GWorkOrders  extends DomainBase {
 
     public void setHoldStepOrderSub(Long holdStepOrderSub) {
         this.holdStepOrderSub = holdStepOrderSub;
+    }
+
+    public String getBldInvtAbbrv() {
+        return bldInvtAbbrv;
+    }
+
+    public void setBldInvtAbbrv(String bldInvtAbbrv) {
+        this.bldInvtAbbrv = bldInvtAbbrv;
+    }
+
+    public String getBldProjAbbvr() {
+        return bldProjAbbvr;
+    }
+
+    public void setBldProjAbbvr(String bldProjAbbvr) {
+        this.bldProjAbbvr = bldProjAbbvr;
+    }
+
+    public String getSasyInvtAbbrv() {
+        return sasyInvtAbbrv;
+    }
+
+    public void setSasyInvtAbbrv(String sasyInvtAbbrv) {
+        this.sasyInvtAbbrv = sasyInvtAbbrv;
+    }
+
+    public String getRmInvtAbbrv() {
+        return rmInvtAbbrv;
+    }
+
+    public void setRmInvtAbbrv(String rmInvtAbbrv) {
+        this.rmInvtAbbrv = rmInvtAbbrv;
+    }
+
+    public String getCsInvtAbbrv() {
+        return csInvtAbbrv;
+    }
+
+    public void setCsInvtAbbrv(String csInvtAbbrv) {
+        this.csInvtAbbrv = csInvtAbbrv;
     }
 
     @Override

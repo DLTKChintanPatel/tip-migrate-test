@@ -1,4 +1,4 @@
-// LINT_TAG D2B4639E4748846AD9B55879CB3AA381BBF6D661664F3E79028D6304D7522FB6
+// LINT_TAG 8F12AA224B72D0DAA3EC9C8E84D6DDFB771F0C66FD25B4BF673D6368C6081744
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
@@ -39,6 +39,11 @@ public class StgWorkOrder extends StgMasterBase {
     private String lotCode;
     private Long hostWorkOrderPriority;
     private long workOrderNoteMtsn;
+    private String bldInvtAbbrv;
+    private String bldProjAbbvr;
+    private String sasyInvtAbbrv;
+    private String rmInvtAbbrv;
+    private String csInvtAbbrv;
 
     public StgWorkOrder() {
         super();
@@ -311,6 +316,46 @@ public class StgWorkOrder extends StgMasterBase {
 
     public void setWorkOrderNoteMtsn(long workOrderNoteMtsn) {
         this.workOrderNoteMtsn = workOrderNoteMtsn;
+    }
+
+    public String getBldInvtAbbrv() {
+        return bldInvtAbbrv;
+    }
+
+    public void setBldInvtAbbrv(String bldInvtAbbrv) {
+        this.bldInvtAbbrv = bldInvtAbbrv;
+    }
+
+    public String getBldProjAbbvr() {
+        return bldProjAbbvr;
+    }
+
+    public void setBldProjAbbvr(String bldProjAbbvr) {
+        this.bldProjAbbvr = bldProjAbbvr;
+    }
+
+    public String getSasyInvtAbbrv() {
+        return sasyInvtAbbrv;
+    }
+
+    public void setSasyInvtAbbrv(String sasyInvtAbbrv) {
+        this.sasyInvtAbbrv = sasyInvtAbbrv;
+    }
+
+    public String getRmInvtAbbrv() {
+        return rmInvtAbbrv;
+    }
+
+    public void setRmInvtAbbrv(String rmInvtAbbrv) {
+        this.rmInvtAbbrv = rmInvtAbbrv;
+    }
+
+    public String getCsInvtAbbrv() {
+        return csInvtAbbrv;
+    }
+
+    public void setCsInvtAbbrv(String csInvtAbbrv) {
+        this.csInvtAbbrv = csInvtAbbrv;
     }
 
     @Override
