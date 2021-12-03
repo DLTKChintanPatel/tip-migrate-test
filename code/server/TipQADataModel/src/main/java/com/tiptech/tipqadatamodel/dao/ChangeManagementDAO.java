@@ -1,4 +1,4 @@
-// LINT_TAG C50A7D3C0C1864DC5FCB51905B3DD88687A1C2CB901350C55F343B6695B0B048
+// LINT_TAG D328C36B9D4591DE0B68D4291DCD3958340586529748C047D7B540B2A776D7B0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -396,7 +396,6 @@ public class ChangeManagementDAO extends BaseDAO{
         sql.append("    CHNG_REL.NEW_REV, \n");
         sql.append("    CHNG_REL.DM_NUM, \n");
         sql.append("    CHNG_REL.DOC_REV, \n");
-        sql.append("    CHNG_REL.DM_TYPE_CODE, \n");
         sql.append("    CHNG_REL.DM_CATEGORY_CODE, \n");
         sql.append("    CHNG_REL.CATEGORY, \n");
         sql.append("    CHNG_REL.CHANGE_CLASSIFICATION, \n");
@@ -415,7 +414,8 @@ public class ChangeManagementDAO extends BaseDAO{
         sql.append("    CH_IDENTIFICATION.CH_STATUS, \n");
         sql.append("    CM_RECORD.CM_STATUS, \n");
         sql.append("    NONCONFORM.NC_STATUS, \n");
-        sql.append("    G_ITEM_MASTER.PART_DESC \n");
+        sql.append("    G_ITEM_MASTER.PART_DESC, \n");
+        sql.append("    CHNG_REL.DM_STATUS \n");
 
         sql.append("    FROM CM_ENG_CHNG_REQ_REL CHNG_REL \n");
 
