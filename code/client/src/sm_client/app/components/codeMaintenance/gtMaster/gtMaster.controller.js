@@ -1,4 +1,4 @@
-// LINT_TAG C52A2B5DCECDE28029A894624FBAA91146DE9E73091521FDAE6C82B107049D9D
+// LINT_TAG A2AC3C88C6F6B7D94783F162052946D75AAEBC88DAA8ABB0372CC94D43A4A331
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -786,16 +786,6 @@ class GTMasterController extends CodeMaintenanceController {
                 return;
             }
         }
-
-        // if (this.domain.gtMaster && this.domain.gtMaster.location && this.domain.gtMaster.gtMasterExt.useAssetStockLocRel == "T") {
-        //     let location = this.domain.gtLocations.filter(row => row.location == this.domain.gtMaster.location);
-        //     if (!location || location.length == 0) {
-        //         this.warningMessage = (this.vari[0].LOCATION_RELATION_INVALID).replace("(%1)", this.domain.gtMaster.toolNum);
-        //         this.focusId = 'location';
-        //         angular.element('#warningMessGTMasterIdentification').modal('show');
-        //         return;
-        //     }
-        // }
 
         if (this.domain.newRecord || this.domain.recordEdited || cleanup) {
             let gtMasterParams = {};
@@ -1680,7 +1670,7 @@ class GTMasterController extends CodeMaintenanceController {
                     this.domain.gtMaster.gtLocations = data.data.gtLocationList;
                     this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
                     this.domain.gtMaster.gtLocations.unshift({});
-                    if (this.domain.gtMaster.gtMasterExt && this.domain.gtMaster.gtMasterExt.useAssetStockLocRel === "T") {
+                    if (this.domain.gtMaster.useAssetStockLocRel === "T") {
                         this.filterStockRoomLocation();
                     }
                 }
@@ -1689,7 +1679,7 @@ class GTMasterController extends CodeMaintenanceController {
             this.domain.gtMaster.gtLocations = this.domain.gtLocations;
             this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
             this.domain.gtMaster.gtLocations.unshift({});
-            if (this.domain.gtMaster.gtMasterExt && this.domain.gtMaster.gtMasterExt.useAssetStockLocRel == "T") {
+            if (this.domain.gtMaster.useAssetStockLocRel === "T") {
                 this.filterStockRoomLocation();
             }
         }
