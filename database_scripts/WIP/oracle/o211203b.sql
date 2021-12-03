@@ -2,9 +2,9 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 12/02/2021
+       date: 12/03/2021
    versions: WEB
-      issue: TWJ-5850
+      issue: TWJ-2291
        desc: Drop DM_TYPE_CODE from CM_ENG_CHNG_REQ_REL table
  New Fields: DM_STATUS
 */
@@ -17,7 +17,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
   PRAGMA EXCEPTION_INIT(column_not_exists, -904)
 BEGIN
-  filename := 'o211203h-2';
+  filename := 'o211203b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

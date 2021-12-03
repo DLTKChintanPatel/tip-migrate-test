@@ -2,9 +2,9 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 12/02/2021
+       date: 12/03/2021
    versions: WEB
-      issue: TWJ-5850
+      issue: TWJ-2291
        desc: Drop DM_TYPE_CODE from CM_ENG_CHNG_REQ_REL table
  New Fields: DM_STATUS
 */
@@ -12,7 +12,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm211203h-2'
+select @filename = 'o211203b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
