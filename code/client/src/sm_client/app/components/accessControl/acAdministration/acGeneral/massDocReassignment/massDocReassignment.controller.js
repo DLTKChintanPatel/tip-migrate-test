@@ -1,15 +1,14 @@
-// LINT_TAG B3F9E9CED17EAE2AEBEE933656E6F95929D0EF305B0DA6489587241AD43625AB
+// LINT_TAG 8E3FFA7CFDC750F43262FDFDDFBFD6C589B6107E33A860B845F0B2F00AAF7C7F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
 import GridController from '../../../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
-import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller'
-
+import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class MassDocReassignmentController extends ComponentController {
     constructor ( name, dataService, massdocreassignmentdomain, massdocreassignmentservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, massdocreassignmentdomain );
         this.domain = massdocreassignmentdomain;
         this.Scope = $scope.vm;
         this.parentScope = $scope;
@@ -22,7 +21,6 @@ class MassDocReassignmentController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-
 
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
@@ -43,7 +41,6 @@ class MassDocReassignmentController extends ComponentController {
         });
 
         // this.loadTmPwAdmin();
-
     }
 
     // loadTmPwAdmin(){
@@ -63,13 +60,11 @@ class MassDocReassignmentController extends ComponentController {
     //     }
     // }
 
-
     checkSaveDataFlag () {
         return this.domain.saveDataDisable;
     }
 
     setRecord ( record, scope ) {
-
         this.domain.selectedListRow = record;
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
         this.domain.recordCreationInProcess = false;
@@ -129,49 +124,48 @@ class MassDocReassignmentController extends ComponentController {
         return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentMassDocReassignmentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
-    isMassDocViewOnly(){
+    isMassDocViewOnly() {
         let isViewOnly = false;
-        if(this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit || this.$state.current.name.includes("massdocreassignmentquery")){
+        if (this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectionValidationFail || this.$state.current.name.includes("massdocreassignmentquery")) {
             isViewOnly = true;
         }
         return isViewOnly;
     }
 
-    checkIfUnsavedDataAvailable(){
-        if(this.domain.dataChanged){
-            this.warningMessage = this.vari[0].SAVE_DATA_WARNING
+    checkIfUnsavedDataAvailable() {
+        if (this.domain.dataChanged) {
+            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element( "#massDocReassignmentParentWarningModal" ).modal( "show" );
-            return true
+            return true;
         }
         return false;
     }
 
-    reassignSelectedPrompt(){
+    reassignSelectedPrompt() {
         this.parentScope.$broadcast( 'UPDATE_CALL' );
     }
 
-    openLoginIdFindFormModal(){
+    openLoginIdFindFormModal() {
         angular.element("#loginIdQuery").modal("show");
         openLoginIdFindForm(this, false);
     }
 
-    loginIdFindFormGridClickOK(selectedRowData){
+    loginIdFindFormGridClickOK(selectedRowData) {
         angular.element("#loginIdQuery").modal("hide");
-        if(selectedRowData && selectedRowData[0].loginId){
+        if (selectedRowData && selectedRowData[0].loginId) {
             this.domain.newAuthor = selectedRowData[0].loginId;
         }
     }
 
-    openAssignedToFindForm(){
+    openAssignedToFindForm() {
         openPersonApprovalGroupModal(this, "MASS_DOC_REASSIGNMENT", false, false);
     }
 
-    approvalGroupFindFormGridClickOK(assignedToValue){
-        if(assignedToValue){
+    approvalGroupFindFormGridClickOK(assignedToValue) {
+        if (assignedToValue) {
             this.domain.newAssignedTo = assignedToValue;
         }
     }
-
 }
 
 export default MassDocReassignmentController;

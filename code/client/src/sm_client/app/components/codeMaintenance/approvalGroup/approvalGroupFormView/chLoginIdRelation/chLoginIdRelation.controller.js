@@ -1,4 +1,4 @@
-// LINT_TAG 20C0C21BC3DA4E8BCF07C653C871CD66FA84AB42861B9F91394BA5A788C618C3
+// LINT_TAG E021A441A5ED52FB8D2B351575D696B223CADC3FF3F36A4BB1DA55D6C9559520
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -71,8 +71,9 @@ class ChLoginIdRelationController extends ApprovalGroupController {
 
     loadChLoginIdRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
+            "businessUnit":  this.domain.currentSelectedRecord.businessUnit,
             "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
+            "queryLbu":      this.domain.usingChildren
         };
         this.dataService.getApprovalLoginIdRelation(params)
             .then(data => {

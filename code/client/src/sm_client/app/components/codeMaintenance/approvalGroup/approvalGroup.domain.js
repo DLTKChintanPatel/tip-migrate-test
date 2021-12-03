@@ -1,4 +1,4 @@
-// LINT_TAG E1AE6F166DCE5FCE80687AE6A8492AF2864752C2809AB3C7F4FDC7495D8524CC
+// LINT_TAG F0FE074931982CAEFF1CA277CCB96445C84AB24F78298817A5516654C59C8271
 'use strict';
 import $log from 'hlog';
 
@@ -12,6 +12,7 @@ class ApprovalGroupDomain {
         this.active = true;
         this.isNew = false;
         this.approvalGroupGridData = [];
+        this.usingChildren = false;
     }
 
     clearQueryData() {
@@ -24,7 +25,7 @@ class ApprovalGroupDomain {
 
     dumpToLog () {
         $log.info( 'approvalGroupDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new ApprovalGroupDomain();

@@ -1,4 +1,4 @@
-// LINT_TAG 5BAA00F33036344CDCC999F84633ED892FF66F234FBB7C46D73A81A244B7EAF0
+// LINT_TAG 6AC9FD50FAFE3D5E73E1BC353C8E33DF731D37AD3CE0F63D4247562F77EA5E87
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -70,8 +70,9 @@ class FmeLoginIdRelationController extends ApprovalGroupController {
 
     loadFmeLoginIdRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
+            "businessUnit":  this.domain.currentSelectedRecord.businessUnit,
             "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
+            "queryLbu":      this.domain.usingChildren
         };
         this.dataService.getApprovalLoginIdRelation(params)
             .then(data => {
