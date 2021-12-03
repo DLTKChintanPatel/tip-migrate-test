@@ -1,4 +1,4 @@
-// LINT_TAG 2616C6F947331D42EDB0DDBCFCB319AB97E55A4405BDFDDABA8A44A640CC1045
+// LINT_TAG 1FA22C2CA76E8DE2CC1D4D7F141439352BF62842FEA0B79617281B599C32C212
 'use strict';
 
 class CmProcessingService {
@@ -74,8 +74,8 @@ class CmProcessingService {
             {
                 "alignment":    'center',
                 "minWidth":     120,
-                "dataField":    'dmTypeCode',
-                "caption":      lang.DM_TYPE,
+                "dataField":    'dmStatus',
+                "caption":      lang.DM_STATUS,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },

@@ -1,4 +1,4 @@
-// LINT_TAG BCC1D68BC66ED3E6AB93892FFEC3D5672A90484E31E0F602BAB8C69B785641AE
+// LINT_TAG 3B3CCA2900A93428C7C8024899356D1E6B183686BCCD2E1604DEE5AA3DD10162
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1013,7 +1013,7 @@ class CmProcessingController extends ChangeManagementController {
     dmNumberFindFormGridClickOK(data) {
         if (data) {
             if (this.currentProcessingGridRecordIndex >= 0) {
-                this.setProcessingGridRowValuesFromFindForm(data, [ 'dmsn', 'dmTypeCode', 'docRev', 'dmCategory' ], [ 'dmNum', 'dmTypeCode', 'docRev', 'dmCategoryCode' ]);
+                this.setProcessingGridRowValuesFromFindForm(data, [ 'dmsn', 'dmStatus', 'docRev', 'dmCategory' ], [ 'dmNum', 'dmStatus', 'docRev', 'dmCategoryCode' ]);
             } else {
                 this.cmRecord.dmNum = data.dmsn;
                 this.cmRecord.dmStatus = data.dmStatus;
@@ -1490,7 +1490,7 @@ class CmProcessingController extends ChangeManagementController {
         this.processingGridDataModified();
 
         let nullFields = [
-            "partNumber", "newRevision", "oldRevision", "dmNum", "dmTypeCode", "docRev", "ncNum", "caNum", "chNum", "cmNum",
+            "partNumber", "newRevision", "oldRevision", "dmNum", "dmStatus", "docRev", "ncNum", "caNum", "chNum", "cmNum",
             "whoModified", "dateModified"
         ];
 
@@ -1755,8 +1755,8 @@ class CmProcessingController extends ChangeManagementController {
             let copyToFields = [];
             switch (columnFieldName) {
                 case 'dmNum':
-                    copyFromFields = [ 'dmsn', 'dmTypeCode', 'docRev', 'dmCategory' ];
-                    copyToFields = [ 'dmNum', 'dmTypeCode', 'docRev', 'dmCategoryCode' ];
+                    copyFromFields = [ 'dmsn', 'dmStatus', 'docRev', 'dmCategory' ];
+                    copyToFields = [ 'dmNum', 'dmStatus', 'docRev', 'dmCategoryCode' ];
                     break;
                 case 'ncNum':
                     copyFromFields = [ 'ncnumber', 'ncStatus' ];
