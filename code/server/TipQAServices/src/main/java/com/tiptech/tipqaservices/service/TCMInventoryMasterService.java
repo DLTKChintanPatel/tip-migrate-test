@@ -2112,7 +2112,7 @@ public class TCMInventoryMasterService {
             return response;
         }
 
-        if (gtMaster != null && gtMaster.getGtMasterExt() != null && "T".equals(gtMaster.getGtMasterExt().getUseAssetStockLocRel())) {
+        if (gtMaster != null  && "T".equals(gtMaster.getUseAssetStockLocRel())) {
             List<GtAssetToStockRoomDTO> gtAssetToStockRoomRelList = gtAssetToStockRoomRelDAO.getGtAssetToStockRoomRelationList(
                     request.getToolNum(), null, null, businessUnitList);
             boolean relationExist = gtAssetToStockRoomRelList.stream()

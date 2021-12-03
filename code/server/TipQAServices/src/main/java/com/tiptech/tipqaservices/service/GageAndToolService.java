@@ -1,4 +1,4 @@
-// LINT_TAG 1D74A748EDC4093680D1A0211D0BBDEC26EA6A2AD3A553C732DBC92FE79DCDC4
+// LINT_TAG 235C054428C0DCEC62E8A422C563495D8330880793C6FCC71383B6C0106DF9D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,7 +67,6 @@ import com.tiptech.tipqadatamodel.domain.GtInventory;
 import com.tiptech.tipqadatamodel.domain.GtInventoryTrans;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
-import com.tiptech.tipqadatamodel.domain.GtMasterExt;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtNumResult;
@@ -1245,7 +1244,7 @@ public class GageAndToolService {
                 newGtMaster.setGtStatusCode(isNullorEmpty(newGtMaster.getGtStatusCode())? "NEW" : newGtMaster.getGtStatusCode());
                 newGtMaster.setStatusCodeLogin(loginid);
                 newGtMaster.setStatusCodeDate(now);
-                updateGtMasterExtension(req, newGtMaster);
+                newGtMaster.setUseAssetStockLocRel("F");
 
                 boolean updateGtType = this.generateToolNumberAndPopulateGtTypeField(newGtMaster, gtType);
                 if(isNullorEmpty(newGtMaster.getToolNum())) {
@@ -1327,11 +1326,6 @@ public class GageAndToolService {
                     if (!isNull(gtMaster.getCalDueDate()) && !isNull(gtType.getEscOverdueCalib())) {
                         gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscOverdueCalib(), gtMaster.getBusinessUnit()));
                     }
-                    if(req.getGtMasterExt() == null) {
-                        updateGtMasterExtension(req, gtMaster);
-                    } else {
-                        gtMaster.getGtMasterExt().setGtMaster(gtMaster);
-                    }
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
                     gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), gtMaster.getToolNum());
                 }
@@ -1341,20 +1335,6 @@ public class GageAndToolService {
         return response;
     }
 
-    public void updateGtMasterExtension(GtMasterRequestDTO gtMaster, GtMaster gtMasterToUpdate) {
-        GtMasterExt gtMasterExt = gtMasterToUpdate.getGtMasterExt();
-        if(gtMasterExt == null) {
-            gtMasterExt = new GtMasterExt();
-        }
-        copyProperties(gtMasterToUpdate, gtMasterExt);
-        if(gtMaster.getGtMasterExt() != null) {
-            copyProperties(gtMaster.getGtMasterExt(), gtMasterExt);
-        } else {
-            gtMasterExt.setGtMasterPk(0);
-        }
-        gtMasterToUpdate.setGtMasterExt(gtMasterExt);
-        gtMasterExt.setGtMaster(gtMasterToUpdate);
-    }
     
     private void updateMemoText(GtMasterRequestDTO req, GtMaster gtMaster) {
         if(req.isIsCommentUpdated()) {
