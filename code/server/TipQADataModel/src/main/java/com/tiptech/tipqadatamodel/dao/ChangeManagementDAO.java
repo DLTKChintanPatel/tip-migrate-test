@@ -1,4 +1,4 @@
-// LINT_TAG D328C36B9D4591DE0B68D4291DCD3958340586529748C047D7B540B2A776D7B0
+// LINT_TAG DB4F2F83874B5BD3C14310B2ED5B4CFA517C2F635DA575C15230E7564E736AE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -969,8 +969,13 @@ public class ChangeManagementDAO extends BaseDAO{
     }
 
     public CmEngChngReqRel getCmEngChngReqRelByPk(long cmEngChngReqRelPk) {
+        Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "cmEngChngReqRelPk", cmEngChngReqRelPk));
-        return querySingle(CmEngChngReqRel.class, conditions);
+        CmEngChngReqRel response = querySingle(session, CmEngChngReqRel.class, conditions);
+        if (response != null) {
+            session.detach(response);
+        }
+        return  response;
     }
 }

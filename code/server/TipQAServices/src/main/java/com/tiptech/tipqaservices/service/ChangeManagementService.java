@@ -1,4 +1,4 @@
-// LINT_TAG 657DFC348BD2A342C4F0453843915A129C0E6B55C2274ABB661D0961C5A72A39
+// LINT_TAG 253BF6343513B313579D62DF69871CA02EE92CCD2BC12B2C8A2B6563A956C45A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1442,9 +1442,6 @@ public class ChangeManagementService {
         CmEngChngReqRel previousCmEngChngReqRel = null;
         if (cmEngChngReqRel.getCmEngChngReqRelPk() != 0) {
             previousCmEngChngReqRel = changeManagementDAO.getCmEngChngReqRelByPk(cmEngChngReqRel.getCmEngChngReqRelPk());
-            //Eviction is necessary because going forward the application tries to save the same CmEngChngReqRel with same session
-            // and the session throws an exception as the object has already been in the session
-            session.evict(previousCmEngChngReqRel);
         }
         DmDocument deassociatedCmLinkFromDmDocument = null;
         boolean removeCmRefFromDmDoc = false;
