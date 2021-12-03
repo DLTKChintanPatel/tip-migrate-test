@@ -1,4 +1,4 @@
-// LINT_TAG F39F1319E6115D8DE75A1483AFCAF8A618B89ECDB6012D350B34C5115B348B44
+// LINT_TAG 8CAD4AA0D89E338E76E351A8A58DA448B93501B452E552E34C51BC0B90ACD803
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -52,6 +52,14 @@ class OperationCodeController extends ComponentController {
         if (mdMenuAccess == "N" && sfeMenuAccess == "N") {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
             this.$state.go( 'error', { "data": this.warningMessage } );
+        }
+
+        if (this.isNullOrEmpty(this.domain.accessType)) {
+            if (this.userData.moduleId == "SFE") {
+                this.domain.accessType = sfeMenuAccess;
+            } else if (this.userData.moduleId == "TIPQA") {
+                this.domain.accessType = mdMenuAccess;
+            }
         }
 
         $scope.$on('UPDATE_LANG', function (event, arg) {
