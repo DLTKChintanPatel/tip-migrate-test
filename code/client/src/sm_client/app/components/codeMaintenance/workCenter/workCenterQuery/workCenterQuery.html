@@ -15,8 +15,11 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                <input type="text" maxlength="30" class="form-control uppercase" ng-model="vm.domain.queryData.workCenter" name="none" autocomplete="off"
+                <input type="text" maxlength="30" class="form-control uppercase" list="workCenterMRUList" ng-model="vm.domain.queryData.workCenter" name="none" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:1')" >
+                <datalist id="workCenterMRUList">
+                    <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                </datalist>
             </div>
         </div>
     </div>

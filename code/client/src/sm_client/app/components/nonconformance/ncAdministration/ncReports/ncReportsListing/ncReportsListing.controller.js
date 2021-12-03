@@ -1,4 +1,4 @@
-// LINT_TAG 5153BE33FDFC1BCA7FE4AA1D3A9638853F624055AD5240D4D521908BD3DEC6F3
+// LINT_TAG 1C71A68E281542293E0D664910BC3627540CCF9918E541036CA6CF3FF3A9B11F
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -33,6 +33,12 @@ class ncReportsListingController extends ncReportsController {
         this.activate();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
+        this.receiverNumberMRUValues = this.dataService.getMRUList("receiverNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
     }
 
     activate() {
@@ -107,6 +113,24 @@ class ncReportsListingController extends ncReportsController {
         }
         if (this.record.ncPn) {
             this.dataService.addMRUEntry('partNumberMRU', this.record.ncPn);
+        }
+        if (this.record.ncCommodity) {
+            this.dataService.addMRUEntry('commodityCodeMRU', this.record.ncCommodity);
+        }
+        if (this.record.ncReceivernumber) {
+            this.dataService.addMRUEntry('receiverNumberMRU', this.record.ncReceivernumber);
+        }
+        if (this.record.ncSupplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.record.ncSupplier);
+        }
+        if (this.record.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);
+        }
+        if (this.record.customerNumber) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.record.customerNumber);
+        }
+        if (this.record.ncNumber) {
+            this.dataService.addMRUEntry('ncNumberMRU', this.record.ncNumber);
         }
 
         let params = {

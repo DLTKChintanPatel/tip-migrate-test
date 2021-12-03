@@ -972,8 +972,11 @@
                 <div class="row">
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACEMENT_PART_NUMBER}}">{{vm.vari[0].REPLACEMENT_PART_NUMBER}}</label>
-                        <input type="text" class="form-control" id="replacePartId" ng-model="vm.domain.updateTcModalRecord.replacePartNumber" 
+                        <input type="text" class="form-control" id="replacePartId" list="partNumberMRUList" ng-model="vm.domain.updateTcModalRecord.replacePartNumber" 
                             ng-disabled="!vm.isReplacePartNumEnabled()" capitalize="true" name="none" autocomplete="off">
+                        <datalist id="partNumberMRUList">
+                            <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                        </datalist>
                         <span ng-click="vm.openPartNumberFindFromUpdateTC()" ng-hide="!vm.isReplacePartNumEnabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>

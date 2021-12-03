@@ -83,8 +83,11 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="mdCustomerNumber">{{vm.vari[0].CUSTOMER_NUM}}</label>
-                <input class="form-control   input-sm" ng-model="vm.dataObject.mdCustomerNumber" capitalize="true"
+                <input class="form-control   input-sm" list="customerNumberMRUList" ng-model="vm.dataObject.mdCustomerNumber" capitalize="true"
                 ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_NUM, 'Customer_Serial_Number', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:9')" >
+                <datalist id="customerNumberMRUList">
+                    <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                </datalist>
                 <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 <!-- <span ng-click="vm.queryCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>

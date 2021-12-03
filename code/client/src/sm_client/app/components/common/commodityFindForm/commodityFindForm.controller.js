@@ -1,4 +1,4 @@
-// LINT_TAG 97ACC9818F9B02F39CA5A69AB3CCC88BE5C5B4CD4574E4A854A4887408CFF0FA
+// LINT_TAG 6743F7763D607E56CF8FED7A990AF9E556501A2D5186929F4BF98D63CBD1AFC0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -33,6 +33,7 @@ class CommodityFindFormController {
         this.commodityListGridData = [];
         this.findForm = {};
         this.isOKDisabled = false;
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
     }
 
     isNullOrEmpty ( field ) {
@@ -44,6 +45,9 @@ class CommodityFindFormController {
 
     findCommodities () {
         angular.element( '#findCmdtyResult' ).trigger( 'click' );
+        if (this.findForm.commodity) {
+            this.dataService.addMRUEntry('commodityCodeMRU', this.findForm.commodity);
+        }
         this.commodityListGridData = [];
         let params = {
             "description":   this.findForm.description,

@@ -1,4 +1,4 @@
-// LINT_TAG D5813924BEC3695E5FA060E23F8D3984212CDC5104DFDC2268D6848786806955
+// LINT_TAG A6F01D46DB7E764FA73728E458E8BE51CA28DCB6ED1871142DE28DB7E7B369D6
 'use strict';
 import $log from 'hlog';
 import RepairOrderController from '../repairOrder.controller';
@@ -23,6 +23,7 @@ class RepairOrderQueryController extends RepairOrderController {
             this.domain.viewOnly = true;
         }
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
@@ -48,6 +49,9 @@ class RepairOrderQueryController extends RepairOrderController {
         $log.info( 'queryData' );
         if ( this.domain.queryData.partNumber ) {
             this.dataService.addMRUEntry( "partNumberMRU", this.domain.queryData.partNumber );
+        }
+        if ( this.domain.queryData.customerNumber ) {
+            this.dataService.addMRUEntry( "customerNumberMRU", this.domain.queryData.customerNumber );
         }
         let params = {
             "repairOrder": {

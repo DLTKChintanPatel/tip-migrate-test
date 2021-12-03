@@ -99,8 +99,11 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                                        <input type="text" class="form-control" ng-model="vm.record.workCenter" name="none" autocomplete="off"
+                                        <input type="text" class="form-control" list="workCenterMRUList" ng-model="vm.record.workCenter" name="none" autocomplete="off"
                                         ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:8')">
+                                        <datalist id="workCenterMRUList">
+                                            <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                                        </datalist>
                                         <span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>

@@ -1,7 +1,7 @@
-// LINT_TAG 426FD15E2A7B583EDE5FBB816BC6636F71F2380DF716E0BD56395AD45EE8401C
+// LINT_TAG D1B0AB451BC1C977760751DFD33877A7B422F875512A9BABDDDB98887AE58482
 'use strict';
 
-import angular from "github:angular/bower-angular@1.6.4";
+import angular from "github:angular/bower-angular@1.8.2";
 import gtMasterStockRoomLocationService from './gtMasterStockRoomLocation.svc';
 import gtMasterStockRoomLocationComponent from './gtMasterStockRoomLocation.component';
 

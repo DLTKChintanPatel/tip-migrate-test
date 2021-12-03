@@ -1,4 +1,4 @@
-// LINT_TAG 3A29A06240324481397273BFC38525D3E802043A496257CBC4DACB0C014A2F4C
+// LINT_TAG 100F34AC0E9C81CFD00B485A1F4F06709A415441B8F6582F7002C8992C2FD713
 'use strict';
 import $log from 'hlog';
 import WorkCenterController from '../workCenter.controller';
@@ -14,6 +14,7 @@ class WorkCenterQueryController extends WorkCenterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.workCenterService = workcenterservice;
         this.domain = workcenterdomain;
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
 
         let self = this;
 
@@ -31,6 +32,9 @@ class WorkCenterQueryController extends WorkCenterController {
 
     queryData() {
         $log.info( 'queryData' );
+        if (this.domain.queryData.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
+        }
         let params = {
             "workCenter":   this.domain.queryData.workCenter,
             "description":  this.domain.queryData.wcDesc,

@@ -15,7 +15,10 @@
                                 <label for="supplierSearch" >{{vm.vari[0].SUPPLIER}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="supplierSearch" size="30" ng-model="vm.vmrQueryBuildService.supplier" name="supplierSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:0')">
+                                <input type="text" list="supplierMRUList" class="form-control input-sm" id="supplierSearch" size="30" ng-model="vm.vmrQueryBuildService.supplier" name="supplierSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:0')">
+                                <datalist id="supplierMRUList">
+                                    <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                                </datalist>
                                 <span ng-click="vm.openVMRSupplierFindForm(false)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                             </div>
                         </div>

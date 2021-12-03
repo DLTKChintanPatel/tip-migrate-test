@@ -1,4 +1,4 @@
-// LINT_TAG 1C4BFF72039CF165C9DDC506BA76945296B22ADF487353E97763D840D6C47BE6
+// LINT_TAG 1A9DA80FF89288EBE0B7C1931A5B787826649E549E4C96F9C31D03444789959B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -48,6 +48,7 @@ class BidCalculatorController extends ComponentController {
         });
 
         this.query = '';
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
     }
 
     activate() {
@@ -235,6 +236,7 @@ class BidCalculatorController extends ComponentController {
                 .then(data => {
                     $log.info('Received: ', data);
                     if (!data.message) {
+                        this.dataService.addMRUEntry('partNumberMRU', this.partNumber);
                         this.partNumberDescription = data.partNumberDescription;
                         this.commodityCode = data.commodityCode;
                     }

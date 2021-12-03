@@ -1,4 +1,4 @@
-// LINT_TAG D19F6C62061B5C1F9824F7F187C8C3A14EABA0FB4A6EA5E8159257C2F0BA9FF2
+// LINT_TAG AAB6BA6AA4FAABA33D6C01238E21069F9A751665026E57DBACFB9D2E104E987E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -30,6 +30,8 @@ class WorkOrderController extends MasterDataController {
         this.findFormLoaded = {};
         let self = this;
         self.partNumberMRUValues = self.dataService.getMRUList('partNumberMRU');
+        self.customerNumberMRUValues = self.dataService.getMRUList('customerNumberMRU');
+        self.workOrderMRUValues = self.dataService.getMRUList('workOrderMRU');
         $scope.$on('tip:logout', () => {
             $log.info("workOrder tip:logout");
             self.removeOrAddListeners(false);
@@ -220,6 +222,9 @@ class WorkOrderController extends MasterDataController {
             }
             if (this.workOrderData.partNumber) {
                 this.dataService.addMRUEntry('partNumberMRU', this.workOrderData.partNumber);
+            }
+            if (this.workOrderData.customerId) {
+                this.dataService.addMRUEntry('customerNumberMRU', this.workOrderData.customerId);
             }
             this.dataService.saveOrUpdateWorkOrderData(params).then(data => {
                 $log.info('woList: ', data);

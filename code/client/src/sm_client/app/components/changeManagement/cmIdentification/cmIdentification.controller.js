@@ -1,4 +1,4 @@
-// LINT_TAG 98EE300FE2A1F694EC404B7AA104FDC21F5CE116EB64188259D78FC3E3F4C6C8
+// LINT_TAG 6013A51E2AE2CF581542319EBEACACC9260436403A2A7B58141EC7DF8B9FCF4D
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -204,6 +204,13 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(isRequired) || this.isTrueValue(forceRequired));
         uiElement.isLocked = this.isTrueValue(readOnlyValue);
         uiElement.forceRequired = this.isTrueValue(forceRequired);
+        this.setElementReadOnlyBasedOnOtherFactors(uiElement);
+    }
+
+    setElementReadOnlyBasedOnOtherFactors(uiElement) {
+        if (uiElement.id == "cmSupplier" || uiElement.id == "siteCode") {
+            uiElement.isReadOnly = this.userData.restrictSupplier ? true : uiElement.isReadOnly;
+        }
     }
 
     uiConfigSetup() {

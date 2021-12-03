@@ -32,7 +32,10 @@
                             <label for="workCenter">{{vm.vari[0].WORK_CENTER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.workCenter"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " list="workCenterMRUList" ng-model="vm.findForm.workCenter"  name="none" autocomplete="off"/>
+                            <datalist id="workCenterMRUList">
+                                <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div> 
                     <div class="row">

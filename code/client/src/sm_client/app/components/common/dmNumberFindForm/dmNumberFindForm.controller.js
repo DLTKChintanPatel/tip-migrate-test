@@ -1,4 +1,4 @@
-// LINT_TAG 1EF89710425458E9FB331C91FAD878754A8C30BB2A9CC138CEB678C53B9A320C
+// LINT_TAG FEC9B9A2E2340EBDD635CE860CD82892693419696F1F8B0A17CFB857EF4A52C5
 'use strict';
 import $log from 'hlog';
 import GridController, { gridDoubleClick, getGridInstance } from '../../grid/grid.controller';
@@ -28,6 +28,7 @@ class openDmNumberFindFormController {
         this.dmNumberListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
+        this.dmNumberMRUValues = this.dataService.getMRUList("dmNumberMRU");
     }
 
     isNullOrEmpty(field) {
@@ -38,6 +39,9 @@ class openDmNumberFindFormController {
     }
 
     findDmNumber() {
+        if (this.findForm.dmsn) {
+            this.dataService.addMRUEntry('dmNumberMRU', this.findForm.dmsn);
+        }
         this.dmNumberListGridData = [];
         let params = {
             "dmsn":           this.findForm.dmsn ? this.findForm.dmsn : null,

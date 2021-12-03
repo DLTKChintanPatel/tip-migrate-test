@@ -1,4 +1,4 @@
-// LINT_TAG C1C8BB89A3E17B6EC87317426A7C49737626D1512BB6D7CC231F748755109BB
+// LINT_TAG FD74F81F3995005031E6E5FAAE531A4433696397E22CC8061F081FEFCDAFE748
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -39,6 +39,10 @@ class CopyMultiNcFormController {
         this.vari = this.dataService.returnLanguage();
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.receiverNumberMRUValues = this.dataService.getMRUList("receiverNumberMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.enums =  new Enums();
         this.copyMultiNcListGridContainer = 'copyMultiNcListGridContainer';
         this.copyMultiNcListLineGridContainer = 'copyMultiNcListLineGridContainer';
@@ -597,6 +601,19 @@ class CopyMultiNcFormController {
         if ( request.ncPn ) {
             this.dataService.addMRUEntry( "partNumberMRU", request.ncPn );
         }
+        if ( request.customerNumber ) {
+            this.dataService.addMRUEntry( "customerNumberMRU", request.customerNumber );
+        }
+        if ( request.ncRecNum ) {
+            this.dataService.addMRUEntry( "receiverNumberMRU", request.ncRecNum );
+        }
+        if ( request.workCenter ) {
+            this.dataService.addMRUEntry( "workCenterMRU", request.workCenter );
+        }
+        if ( request.ncSupplier ) {
+            this.dataService.addMRUEntry( "supplierMRU", request.ncSupplier );
+        }
+
         this.dataService.nonconformanceCreate(request).then(data => {
             $log.info("nonconformanceCreate", data);
             if (data.data.message) {

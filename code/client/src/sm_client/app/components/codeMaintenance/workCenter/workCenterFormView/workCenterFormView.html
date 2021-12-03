@@ -4,8 +4,11 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
                 <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true"
-                class="form-control uppercase" ng-model="vm.record.workCenter" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
+                class="form-control uppercase" list="workCenterMRUList" ng-model="vm.record.workCenter" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '80148a3b387c606aa07dff14d078aa89664f66e8c0c860c865239eb86ce47e18:0')" >
+                <datalist id="workCenterMRUList">
+                    <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                </datalist>
             </div>
         </div>
     </div>

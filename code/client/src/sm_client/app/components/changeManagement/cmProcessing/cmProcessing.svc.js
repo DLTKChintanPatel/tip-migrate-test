@@ -1,4 +1,4 @@
-// LINT_TAG B03CB0BDED428B8C6EDD9E3DDE6A8508A8CDB6D6260D8B3852E976BFAFA4E680
+// LINT_TAG 1FA22C2CA76E8DE2CC1D4D7F141439352BF62842FEA0B79617281B599C32C212
 'use strict';
 
 class CmProcessingService {
@@ -61,6 +61,7 @@ class CmProcessingService {
                     if (options.data.dmNum) {
                         container.append(`${options.data.dmNum} `);
                     }
+                    container.append($compile(`<i class="fa fa-eraser pull-right cell-findform" ng-click="vm.clearProcessingGridFieldsValues(${options.rowIndex}, 'dmNum')"></i>`)($scope));
                     container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDmNumberFindForm(${options.rowIndex})"></i>`)($scope));
 
                     if (self.isNullOrEmpty(options.data.dmNum) && cmType && cmType.reqDmNumber == 'T') {
@@ -73,8 +74,8 @@ class CmProcessingService {
             {
                 "alignment":    'center',
                 "minWidth":     120,
-                "dataField":    'dmTypeCode',
-                "caption":      lang.DM_TYPE,
+                "dataField":    'dmStatus',
+                "caption":      lang.DM_STATUS,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
@@ -192,6 +193,7 @@ class CmProcessingService {
                     if (options.data.ncNum) {
                         container.append(`${options.data.ncNum} `);
                     }
+                    container.append($compile(`<i class="fa fa-eraser pull-right cell-findform" ng-click="vm.clearProcessingGridFieldsValues(${options.rowIndex}, 'ncNum')"></i>`)($scope));
                     container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openNcNumberFindForm(${options.rowIndex})"></i>`)($scope));
                 }
             },
@@ -213,6 +215,7 @@ class CmProcessingService {
                     if (options.data.caNum) {
                         container.append(`${options.data.caNum} `);
                     }
+                    container.append($compile(`<i class="fa fa-eraser pull-right cell-findform" ng-click="vm.clearProcessingGridFieldsValues(${options.rowIndex}, 'caNum')"></i>`)($scope));
                     container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCaNumberFindForm(${options.rowIndex})"></i>`)($scope));
                 }
             },
@@ -234,6 +237,7 @@ class CmProcessingService {
                     if (options.data.chNum) {
                         container.append(`${options.data.chNum} `);
                     }
+                    container.append($compile(`<i class="fa fa-eraser pull-right cell-findform" ng-click="vm.clearProcessingGridFieldsValues(${options.rowIndex}, 'chNum')"></i>`)($scope));
                     container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openChNumberFindForm(${options.rowIndex})"></i>`)($scope));
                 }
             },
@@ -255,6 +259,7 @@ class CmProcessingService {
                     if (options.data.cmNum) {
                         container.append(`${options.data.cmNum} `);
                     }
+                    container.append($compile(`<i class="fa fa-eraser pull-right cell-findform" ng-click="vm.clearProcessingGridFieldsValues(${options.rowIndex}, 'cmNum')"></i>`)($scope));
                     container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openChangeManagementFindForm(${options.rowIndex})"></i>`)($scope));
                 }
             },

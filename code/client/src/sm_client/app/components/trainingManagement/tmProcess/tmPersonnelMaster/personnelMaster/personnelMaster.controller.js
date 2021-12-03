@@ -1,4 +1,4 @@
-// LINT_TAG 65BFB0A69F0BEE27FEBF25F869329C994893C0F9185FBAB81BDE41C2777DF4AB
+// LINT_TAG 38D28280486028296D0B842C264C944A4FFE9D719442FD1D92977F295F3FA90B
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -45,6 +45,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         }
 
         let self = this;
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.domain.currentRecord = angular.copy(self.domain.currentSelectedRecord);
@@ -53,6 +54,9 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
             if ( self.domain.currentRecord.personnelId && self.domain.currentRecord.personnelId.length > 0) {
+                if (self.domain.currentRecord.workCenter) {
+                    self.dataService.addMRUEntry('workCenterMRU', self.domain.currentRecord.workCenter);
+                }
                 self.saveData(self.domain.currentRecord);
                 self.domain.recordEdited = false;
             } else {

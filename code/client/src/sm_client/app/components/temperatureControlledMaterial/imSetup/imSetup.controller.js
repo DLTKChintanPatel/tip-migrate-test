@@ -1,5 +1,5 @@
 
-// LINT_TAG 646F1858501F07CB8A4D01B6A984A123EF2090B38B48874D5F60BC46781DE18F
+// LINT_TAG 85A5FE8B6B88865D2CBF0078375606BD752C7D03D18AF761BD132B000E8D3A5E
 'use strict';
 import ComponentController from '../../components.controller';
 import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';

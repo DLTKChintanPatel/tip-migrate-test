@@ -1,4 +1,4 @@
-// LINT_TAG 943886218CB287E9CCE45522D425CC2A47F9F3444D4ADA63DD5EAE9F2FC146DE
+// LINT_TAG B10D8ED22D6152A167445665326DCE2D53CBC8B298BBE5F3BD851078AC034F60
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,6 +19,7 @@ class RouteCodeFindFormController {
         currentScope = this;
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
         this.initialize();
     }
 
@@ -50,6 +51,9 @@ class RouteCodeFindFormController {
 
         if (this.findForm.partNumber) {
             this.dataService.addMRUEntry("partNumberMRU", this.findForm.partNumber);
+        }
+        if (this.findForm.ncNumber) {
+            this.dataService.addMRUEntry("ncNumberMRU", this.findForm.ncNumber);
         }
 
         this.routeCodeListGridData = [];

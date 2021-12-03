@@ -1,4 +1,4 @@
-// LINT_TAG A4720F922A5D6FFDE923F4BC1AAF66D05923233348DD583C69314243E94FFDB8
+// LINT_TAG F625B07D936D68E945BEE33314D6E51BC5B14602157E6F8D19FF4160A09A0DDC
 'use strict';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
@@ -28,6 +28,7 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
             this.record.gtype = this.userData.gtData.gtype;
             this.record.stockRoom = this.userData.gtData.stockRoom;
             this.record.transactionBy = "E";
+            this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
             // this.record.dateCreatedTo = new Date();
             // let toDate = new Date();
             // toDate.setDate(toDate.getDate() - 30);
@@ -68,6 +69,9 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
     }
 
     prepParamsForReport() {
+        if (this.record.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.record.supplier);
+        }
         let params = {
             "dateCreatedFrom":   this.record.dateCreatedFrom,
             "dateCreatedTo":     this.record.dateCreatedTo,

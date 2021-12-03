@@ -14,13 +14,16 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="has-feedback">
                             <label>{{vm.vari[0].CH_NUMBER}}</label>
-                            <input type="text" capitalize="true" class="form-control" ng-model="vm.domain.queryData.chnumber"
+                            <input type="text" capitalize="true" list="chNumberMRUListChVoidComplaint" class="form-control" ng-model="vm.domain.queryData.chnumber"
                                 maxlength='10'  name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CH_NUMBER, 'CH_Number', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:0')" />
                             <span ng-click="vm.openComplaintFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                 class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
+                            <datalist id="chNumberMRUListChVoidComplaint">
+                                <option ng-repeat="mruData in vm.domain.chNumberMRUValues" value="{{mruData}}"></option>
+                            </datalist>
                         </div>
                     </div>
                 </div>

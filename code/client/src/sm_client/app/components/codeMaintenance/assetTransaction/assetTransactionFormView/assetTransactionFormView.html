@@ -123,9 +123,12 @@
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                                <input type="text" maxlength="" class="form-control" ng-model="vm.record.workCenter" ng-change="vm.domain.recordIsEdited()"
+                                <input type="text" maxlength="" class="form-control" list="workCenterMRUList" ng-model="vm.record.workCenter" ng-change="vm.domain.recordIsEdited()"
                                     capitalize="true" id="workCenter" name="workCenter" autocomplete="off" ng-disabled="vm.isScreenReadOnly || vm.record.gtStatusCode != 'OE'"
                                     ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:12')" >
+                                <datalist id="workCenterMRUList">
+                                    <option ng-repeat="mruData in vm.workCenterMRUValues" value="{{mruData}}"></option>
+                                </datalist> 
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -248,9 +251,12 @@
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                            <input type="text" class="form-control  has-feedback" ng-model="vm.record.customerName" ng-change="vm.domain.recordIsEdited()"
+                            <input type="text" class="form-control  has-feedback" list="customerNumberMRUList" ng-model="vm.record.customerName" ng-change="vm.domain.recordIsEdited()"
                             ng-disabled="vm.userData.restrictCustomer || vm.isScreenReadOnly || (vm.record.gtStatusCode != 'IC' && vm.record.gtStatusCode != 'OC')" name="none" autocomplete="off"
                             ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:23')" >
+                            <datalist id="customerNumberMRUList">
+                                <option ng-repeat="mruData in vm.customerNumberMRUValues" value="{{mruData}}"></option>
+                            </datalist> 
                         </div>
                     </div>
                     <div class="col-md-6">

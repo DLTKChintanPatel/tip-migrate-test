@@ -5,8 +5,11 @@
                 <label>{{vm.vari[0].COMMODITY_CODE}}</label>    
             </div> 
             <div class="col-md-4 co-md-6">
-                <input type="text" class="form-control" ng-model="vm.commodityCode" capitalize="true" name="none" autocomplete="off"
+                <input type="text" class="form-control" list="commodityCodeMRUList" ng-model="vm.commodityCode" capitalize="true" name="none" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', '199db7b821d8283e6ad0d2fb62cb9e4bc9aebbd35c28040e8616068d22f5162a:0')" > <!-- This is an example of capitalize="true" being used to specify a user-editable non-description, non-login Id field as being capitalized -->
+                <datalist id="commodityCodeMRUList">
+                    <option ng-repeat="commodityCodeMRUData in vm.commodityCodeMRUValues" value="{{commodityCodeMRUData}}"></option>
+                </datalist>
             </div> 
             <div class="col-md-offset-3 col-md-3 co-md-4">
                 <span ng-if="vm.showChildBUCheckBox()"><input type="checkbox" ng-model="vm.usingChildren"><label>{{vm.vari[0].INCLUDE_CHILD_BU}}</label></span>

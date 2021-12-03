@@ -1,4 +1,4 @@
-// LINT_TAG 578209D70CD060C89453285F09F702B026BBBCBC717BB7BFD366F4919F8C8755
+// LINT_TAG FDF26600C779755E2B9DDDBBD8AE78F87DCE232ED1AC5F458915EE2E9D16689D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -54,6 +54,7 @@ class ComplaintFindFormController {
         this.complaintListGridConfig = this.getComplaintListGridConfig();
         this.complaintListGridData = [];
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.chNumberMRUValues = this.dataService.getMRUList("chNumberMRU");
         this.findForm = {};
     }
 
@@ -81,7 +82,10 @@ class ComplaintFindFormController {
         if (this.findForm.partNumber) {
             this.dataService.addMRUEntry("partNumberMRU", this.findForm.partNumber);
         }
-        
+        if (this.findForm.chnumber) {
+            this.dataService.addMRUEntry("chNumberMRU", this.findForm.chnumber);
+        }
+
         this.complaintListGridData = [];
         let params = {
             "chnumber":         this.findForm.chnumber,

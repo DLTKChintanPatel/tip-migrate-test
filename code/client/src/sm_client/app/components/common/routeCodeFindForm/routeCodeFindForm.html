@@ -107,7 +107,10 @@
                             <label for="routeCode">{{vm.vari[0].NC_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.ncNumber"  name="none" autocomplete="off"/>
+                            <input type="text" list="ncNumberMRUList" class="form-control input-sm " ng-model="vm.findForm.ncNumber"  name="none" autocomplete="off"/>
+                            <datalist id="ncNumberMRUList">
+                                <option ng-repeat="ncNumberMRUData in vm.ncNumberMRUValues" value="{{ncNumberMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>  
                     <div class="row margin-btn-rows">

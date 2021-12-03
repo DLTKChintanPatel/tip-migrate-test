@@ -1,4 +1,4 @@
-// LINT_TAG 1EB1150C77E14E913EFFF3E948DDAEEC1D3B0AD34E38CB68F38E687F65FE2216
+// LINT_TAG E8695F29AA1C6807BFC1208627046B5F7341DC73F9E2F0E474AA9A5B8DA079E6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -877,6 +877,7 @@ class CmProcessingController extends ChangeManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "clearEventName":          "clearSearchableInputWithStatusField",
                 "helpdoc_key":             "DM_NUMBER"
             },
             {
@@ -898,6 +899,7 @@ class CmProcessingController extends ChangeManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "clearEventName":          "clearSearchableInputWithStatusField",
                 "helpdoc_key":             "NC_NUMBER"
             },
             {
@@ -920,6 +922,7 @@ class CmProcessingController extends ChangeManagementController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "externalLinkEventName":   "navigateToCorrectiveAction",
+                "clearEventName":          "clearSearchableInputWithStatusField",
                 "helpdoc_key":             "CA_NUMBER"
             },
             {
@@ -941,6 +944,7 @@ class CmProcessingController extends ChangeManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "clearEventName":          "clearSearchableInputWithStatusField",
                 "helpdoc_key":             "CH_NUMBER"
             },
             {
@@ -962,6 +966,7 @@ class CmProcessingController extends ChangeManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "clearEventName":          "clearSearchableInputWithStatusField",
                 "helpdoc_key":             "CM_NUMBER"
             }
         ];
@@ -1000,15 +1005,15 @@ class CmProcessingController extends ChangeManagementController {
         if (this.isFindFormValidlyOpenedFromInputField(processingGridRowIndex)) {
             openDmNumberFindForm(this);
         } else if (this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
-            openDmNumberFindForm(this, { 'dmStatus': 'REL' });
+            this.currentProcessingGridRecordIndex = processingGridRowIndex;
+            openDmNumberFindForm(this, { 'dmStatus': 'REL', 'filterNullCmRecordPk': true });
         }
-        this.currentProcessingGridRecordIndex = processingGridRowIndex;
     }
 
     dmNumberFindFormGridClickOK(data) {
         if (data) {
             if (this.currentProcessingGridRecordIndex >= 0) {
-                this.setProcessingGridRowValuesFromFindForm(data, [ 'dmsn', 'dmTypeCode', 'docRev', 'dmCategory' ], [ 'dmNum', 'dmTypeCode', 'docRev', 'dmCategoryCode' ]);
+                this.setProcessingGridRowValuesFromFindForm(data, [ 'dmsn', 'dmStatus', 'docRev', 'dmCategory' ], [ 'dmNum', 'dmStatus', 'docRev', 'dmCategoryCode' ]);
             } else {
                 this.cmRecord.dmNum = data.dmsn;
                 this.cmRecord.dmStatus = data.dmStatus;
@@ -1485,7 +1490,7 @@ class CmProcessingController extends ChangeManagementController {
         this.processingGridDataModified();
 
         let nullFields = [
-            "partNumber", "newRevision", "oldRevision", "dmNum", "dmTypeCode", "docRev", "ncNum", "caNum", "chNum", "cmNum",
+            "partNumber", "newRevision", "oldRevision", "dmNum", "dmStatus", "docRev", "ncNum", "caNum", "chNum", "cmNum",
             "whoModified", "dateModified"
         ];
 
@@ -1738,6 +1743,64 @@ class CmProcessingController extends ChangeManagementController {
         }
 
         return true;
+    }
+
+    clearProcessingGridFieldsValues(processingGridRowIndex, columnFieldName) {
+        if (this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
+            if (!this.domain.processingGridDataEdited) {
+                this.changeRowSelectionByIndex(processingGridRowIndex);
+                this.setCurrentProcessingGridOriginalRecord();
+            }
+            let copyFromFields = [];
+            let copyToFields = [];
+            switch (columnFieldName) {
+                case 'dmNum':
+                    copyFromFields = [ 'dmsn', 'dmStatus', 'docRev', 'dmCategory' ];
+                    copyToFields = [ 'dmNum', 'dmStatus', 'docRev', 'dmCategoryCode' ];
+                    break;
+                case 'ncNum':
+                    copyFromFields = [ 'ncnumber', 'ncStatus' ];
+                    copyToFields = [ 'ncNum', 'ncStatus' ];
+                    break;
+                case 'caNum':
+                    copyFromFields = [ 'canumber', 'caStatus' ];
+                    copyToFields = [ 'caNum', 'caStatus' ];
+                    break;
+                case 'chNum':
+                    copyFromFields = [ 'chnumber', 'chStatus' ];
+                    copyToFields = [ 'chNum', 'chStatus' ];
+                    break;
+                case 'cmNum':
+                    copyFromFields = [ 'cmnumber', 'cmStatus' ];
+                    copyToFields = [ 'cmNum', 'cmStatus' ];
+                    break;
+                default:
+                    break;
+            }
+            this.setProcessingGridRowValuesFromFindForm({}, copyFromFields, copyToFields);
+        }
+    }
+
+    setCurrentProcessingGridOriginalRecord() {
+        this.currentProcessingGridOriginalRecord = angular.copy(this.currentProcessingGridRecord);
+    }
+
+    changeRowSelectionByIndex(processingGridRowIndex) {
+        let dataGrid = getGridInstance(this.cmProcessingGridContainer);
+        if (dataGrid) {
+            dataGrid.selectRowsByIndexes(processingGridRowIndex);
+            this.currentProcessingGridRecord = this.cmProcessingGridData[processingGridRowIndex];
+            this.currentProcessingGridRecordIndex = processingGridRowIndex;
+        }
+    }
+
+    clearSearchableInputWithStatusField(element) {
+        if ((element.dataSource[element.bindValue] || element.dataSource[element.bindValue2])
+                && this.isFindFormValidlyOpenedFromInputField()) {
+            element.dataSource[element.bindValue] = "";
+            element.dataSource[element.bindValue2] = "";
+            this.dataModified();
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG DC1A1D10CE173F51DEE8A89AED2010711560A31C66D509D1782E41A2B2194149
+// LINT_TAG 18C0D762EB142FC924A81C9A95430C6D2DE66B58A51300DFB2C5E4AF5E19DA8D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -163,6 +163,9 @@ class SerialNumAssignmentsController extends ComponentController {
                 }
                 if (this.domain.selectedListRow.partNumber && this.domain.selectedListRow.gserialAssignPk == 0) {
                     this.dataService.addMRUEntry('partNumberMRU', this.domain.selectedListRow.partNumber);
+                }
+                if (this.domain.selectedListRow.customerNumber) {
+                    this.dataService.addMRUEntry('customerNumberMRU', this.domain.selectedListRow.customerNumber);
                 }
                 let params = {
                     "gSerialAssignRecord": angular.copy(this.domain.selectedListRow),

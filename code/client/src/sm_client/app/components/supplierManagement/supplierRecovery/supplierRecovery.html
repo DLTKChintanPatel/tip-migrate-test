@@ -47,7 +47,10 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="text" size="25" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier" name="supplier" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:0')">
+                                    <input type="text" size="25" class="form-control input-sm" id="supplier" placeholder="" list="supplierMRUList" ng-model="vm.supplier" name="supplier" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:0')">
+                                    <datalist id="supplierMRUList">
+                                        <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                                    </datalist>
                                     <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>    
@@ -60,7 +63,10 @@
                             </div>    
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="text" size="25" class="form-control input-sm" id="canum" placeholder="" ng-model="vm.canumber" name="canum" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CA_NUMBER, 'CA_Number', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:1')">
+                                    <input type="text" size="25" class="form-control input-sm" id="canum" placeholder="" list="caNumberMRUList" ng-model="vm.canumber" name="canum" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CA_NUMBER, 'CA_Number', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:1')">
+                                    <datalist id="caNumberMRUList">
+                                        <option ng-repeat="caNumberMRUData in vm.caNumberMRUValues" value="{{caNumberMRUData}}"></option>
+                                    </datalist>
                                     <span ng-click="vm.openCaNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>   

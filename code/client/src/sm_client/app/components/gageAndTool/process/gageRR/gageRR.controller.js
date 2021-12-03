@@ -1,4 +1,4 @@
-// LINT_TAG 67D606624883C1FABE54F13F03E8A891D07094763E4043ABD41C1C8DFBC159D0
+// LINT_TAG 9928E1A2E1E3EBFAF1ADEDEEF6B0C0087175A47852F779A11BECCB8A5CA6AC58
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -26,6 +26,7 @@ class GageRRController extends ComponentController {
             this.initLanguage( $timeout );
         }
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         this.domain.viewOnly = this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType == 'E' ? false : true;
 
         // this.gageRRListGridContainer = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER;
@@ -171,6 +172,9 @@ class GageRRController extends ComponentController {
         $log.info( "saveDataToDb" );
         if (this.domain.selectedListRow.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.selectedListRow.partNumber);
+        }
+        if (this.domain.selectedListRow.customerName) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.domain.selectedListRow.customerName);
         }
         let params = {};
         params.header = this.domain.selectedListRow;
