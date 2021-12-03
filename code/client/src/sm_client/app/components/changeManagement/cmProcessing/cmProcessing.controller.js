@@ -1,4 +1,4 @@
-// LINT_TAG 3B3CCA2900A93428C7C8024899356D1E6B183686BCCD2E1604DEE5AA3DD10162
+// LINT_TAG E8695F29AA1C6807BFC1208627046B5F7341DC73F9E2F0E474AA9A5B8DA079E6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1006,7 +1006,7 @@ class CmProcessingController extends ChangeManagementController {
             openDmNumberFindForm(this);
         } else if (this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
             this.currentProcessingGridRecordIndex = processingGridRowIndex;
-            openDmNumberFindForm(this, { 'dmStatus': 'REL' });
+            openDmNumberFindForm(this, { 'dmStatus': 'REL', 'filterNullCmRecordPk': true });
         }
     }
 
