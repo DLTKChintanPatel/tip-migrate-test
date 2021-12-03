@@ -1,4 +1,4 @@
-// LINT_TAG 7AE36DE46CD61845579D101AD7BBF99329ECC452EB3BFBA25BFEEBE6434F6212
+// LINT_TAG 823EDF454BE04AEE411497E204DD3FE09B88C451DC1BFE2FED90EF19D44FF679
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,7 +7,7 @@ import GridController from '../../../../grid/grid.controller';
 
 class DefectLocationToDefectRelationController extends ComponentController {
     constructor(name, dataService, defectlocationtodefectrelationdomain, defectlocationtodefectrelationservice, $state, $stateParams, $q, $scope, $timeout) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, defectlocationtodefectrelationdomain);
         this.domain = defectlocationtodefectrelationdomain;
         this.defectlocationtodefectrelationservice = defectlocationtodefectrelationservice;
         this.dataService = dataService;
@@ -25,8 +25,9 @@ class DefectLocationToDefectRelationController extends ComponentController {
 
     getDefectLocationData(defectLocationData, onClick) {
         let params = {
-            "businessUnit":   this.userData.businessUnit,
-            "defectLocation": defectLocationData.defectLocation
+            "businessUnit":   this.userData.businessUnit == this.userData.masterBusinessUnit ? defectLocationData.businessUnit : this.userData.businessUnit,
+            "defectLocation": defectLocationData.defectLocation,
+            "queryLbu":       this.domain.usingChildren
         };
         this.dataService.getDefectLocationDefectData(params)
             .then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 48E51080C5D32D06315F79E93566CD2A6FEC699237488D51904F94FF5F856EE4
+// LINT_TAG F553FA576363ED28C9B88AE376B65D631C047D39E2B3124C4BA7B5B0253DA3D
 'use strict';
 import $log from 'hlog';
 import ComponentsController from '../components.controller';
@@ -409,10 +409,11 @@ class LogEventsController extends ComponentsController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 200;
-        let superOnContentReady = gridConfig.onContentReady;
+        if (gridConfig.columnChooser) {
+            gridConfig.columnChooser.enabled = false;
+        }
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e);
             if (self.intervalControlListGridData.length > 0) {
                 if (self.intervalControlFirstLoad) {
                     self.intervalControlFirstLoad = false;

@@ -33,7 +33,10 @@
                             <label for="nonconformance">{{vm.vari[0].NC_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.ncNumber"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " list="ncNumberMRUList" ng-model="vm.findForm.ncNumber"  name="none" autocomplete="off"/>
+                            <datalist id="ncNumberMRUList">
+                                <option ng-repeat="ncNumberMRUData in vm.ncNumberMRUValues" value="{{ncNumberMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>   
                     <div class="row">
@@ -53,7 +56,11 @@
                             <label for="nonconformance">{{vm.vari[0].RECEIVER_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.receiverNumber"  name="none" autocomplete="off"/> <span ng-click="vm.queryReveiverNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <input type="text" class="form-control input-sm " list="receiverNumberMRUList" ng-model="vm.findForm.receiverNumber"  name="none" autocomplete="off"/>
+                            <datalist id="receiverNumberMRUList">
+                                <option ng-repeat="receiverNumberMRUData in vm.receiverNumberMRUValues" value="{{receiverNumberMRUData}}"></option>
+                            </datalist>
+                            <span ng-click="vm.queryReveiverNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>                        
                         </div>
                     </div> 
                     <div class="row">
@@ -73,7 +80,11 @@
                             <label for="nonconformance">{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.supplierNumber"  name="none" autocomplete="off"/> <span ng-click="vm.querySupplier()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <input type="text" class="form-control input-sm " list="supplierMRUList" ng-model="vm.findForm.supplierNumber"  name="none" autocomplete="off"/> 
+                            <datalist id="supplierMRUList">
+                                <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                            </datalist>
+                            <span ng-click="vm.querySupplier()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div> 
                     <div class="row">
@@ -89,7 +100,11 @@
                             <label for="nonconformance">{{vm.vari[0].COMMODITY_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.commodityCode"  name="none" autocomplete="off"/> <span ng-click="vm.queryCommodityCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <input type="text" class="form-control input-sm " list="commodityCodeMRUList" ng-model="vm.findForm.commodityCode"  name="none" autocomplete="off"/> 
+                            <datalist id="commodityCodeMRUList">
+                                <option ng-repeat="commodityCodeMRUData in vm.commodityCodeMRUValues" value="{{commodityCodeMRUData}}"></option>
+                            </datalist>
+                            <span ng-click="vm.queryCommodityCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
                     <div class="row">
@@ -97,7 +112,8 @@
                             <label for="nonconformance">{{vm.vari[0].FACTORY_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.factoryCode"  name="none" autocomplete="off"/> <span ng-click="vm.queryFactoryCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.factoryCode"  name="none" autocomplete="off"/> 
+                            <span ng-click="vm.queryFactoryCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div> 
                     <div class="row">
@@ -105,7 +121,8 @@
                             <label for="nonconformance">{{vm.vari[0].LOCATION_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.locationCode"  name="none" autocomplete="off"/> <span ng-click="vm.queryLocationCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.locationCode"  name="none" autocomplete="off"/> 
+                            <span ng-click="vm.queryLocationCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div> 
                     <div class="row">
@@ -113,7 +130,11 @@
                             <label for="nonconformance">{{vm.vari[0].CUSTOMER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.customer"  name="none" autocomplete="off"/> <span ng-click="vm.queryCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <input type="text" class="form-control input-sm " list="customerNumberMRUList" ng-model="vm.findForm.customer"  name="none" autocomplete="off"/> 
+                            <datalist id="customerNumberMRUList">
+                                <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                            </datalist>
+                            <span ng-click="vm.queryCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>  
                     <div class="row">
@@ -121,7 +142,8 @@
                             <label for="nonconformance">{{vm.vari[0].PROCESS_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.processCode"  name="none" autocomplete="off"/> <span ng-click="vm.queryProcessCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.processCode"  name="none" autocomplete="off"/> 
+                            <span ng-click="vm.queryProcessCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
                     <div class="row">
@@ -129,7 +151,11 @@
                             <label for="nonconformance">{{vm.vari[0].WORK_CENTER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.workCenter"  name="none" autocomplete="off"/> <span ng-click="vm.queryWorkCenter()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <input type="text" class="form-control input-sm " list="workCenterMRUList" ng-model="vm.findForm.workCenter"  name="none" autocomplete="off"/> 
+                            <datalist id="workCenterMRUList">
+                                <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                            </datalist>
+                            <span ng-click="vm.queryWorkCenter()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
                     <div class="row">
@@ -187,7 +213,8 @@
                             <label for="nonconformance">{{vm.vari[0].PROJECT}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.project"  name="none" autocomplete="off"/> <span ng-click="vm.queryProject()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.project"  name="none" autocomplete="off"/> 
+                            <span ng-click="vm.queryProject()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
                     <div class="row">
@@ -195,7 +222,8 @@
                             <label for="nonconformance">{{vm.vari[0].PROGRAM_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.programCode"  name="none" autocomplete="off"/> <span ng-click="vm.queryProgramCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.programCode"  name="none" autocomplete="off"/> 
+                            <span ng-click="vm.queryProgramCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
                     <div class="row">
@@ -203,7 +231,8 @@
                             <label for="nonconformance">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partCriticalityCode"  name="none" autocomplete="off"/> <span ng-click="vm.queryPartCriticalityCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partCriticalityCode"  name="none" autocomplete="off"/> 
+                            <span ng-click="vm.queryPartCriticalityCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
                     <div class="row">
@@ -211,7 +240,8 @@
                             <label for="nonconformance">{{vm.vari[0].PRODUCT_GROUP}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" maxlength="16" class="form-control input-sm " ng-model="vm.findForm.productGroup"  name="none" autocomplete="off"/> <span ng-click="vm.queryProductGroup()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <input type="text" maxlength="16" class="form-control input-sm " ng-model="vm.findForm.productGroup"  name="none" autocomplete="off"/> 
+                            <span ng-click="vm.queryProductGroup()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
                 </div>

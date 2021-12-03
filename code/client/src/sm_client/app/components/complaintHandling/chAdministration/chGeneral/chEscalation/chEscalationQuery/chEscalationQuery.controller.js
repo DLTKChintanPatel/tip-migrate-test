@@ -1,4 +1,4 @@
-// LINT_TAG 4EBE9F2830B96F57B0702C90D7B15BAAFB14F095402B51896D61A3D1BD8E12CF
+// LINT_TAG 9ECC8AD4DD744C9AA20A33F697C28C600B5569944255144E4D0A7E3011005CD3
 'use strict';
 import $log from 'hlog';
 import ChEscalationController from '../chEscalation.controller';
@@ -11,6 +11,7 @@ class ChEscalationQueryController extends ChEscalationController {
         this.location = $location;
         this.chEscalationQueryService = chEscalationQueryService;
         this.parentScope = $scope.$parent.$parent;
+        this.chNumberMRUValues = this.dataService.getMRUList("chNumberMRU");
         this.loadChType();
     }
 
@@ -75,6 +76,9 @@ class ChEscalationQueryController extends ChEscalationController {
             let warningMessage = this.vari[0].YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING ? this.vari[0].YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING : 'YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
+            if (this.domain.queryData.chnumber) {
+                this.dataService.addMRUEntry('chNumberMRU', this.domain.queryData.chnumber);
+            }
             let params = {
                 "chType":           this.domain.queryData.chType,
                 "chnumber":         this.domain.queryData.chnumber,

@@ -1,4 +1,4 @@
-// LINT_TAG 5EE5612AFC7D8A1C881B0129086C2E0CB43756477F3E8830A1863C90B3099A6D
+// LINT_TAG DD04D8EF8664AFD1E812856C3D4C6F31A4C8B58DAB1708149EB2735B00AA5B5E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -306,6 +306,18 @@ class TraceableElementTransactionsController extends ComponentController {
                 }
                 if (this.domain.selectedGridRow.partNumber && (!isDeleting || this.domain.selectedGridRow.snTransHistPk == 0)) {
                     this.dataService.addMRUEntry('partNumberMRU', this.domain.selectedGridRow.partNumber);
+                }
+                if (this.domain.selectedGridRow.prevWorkOrder && (!isDeleting || this.domain.selectedGridRow.snTransHistPk == 0)) {
+                    this.dataService.addMRUEntry('workOrderMRU', this.domain.selectedGridRow.prevWorkOrder);
+                }
+                if (this.domain.selectedGridRow.workCenter && (!isDeleting || this.domain.selectedGridRow.snTransHistPk == 0)) {
+                    this.dataService.addMRUEntry('workCenterMRU', this.domain.selectedGridRow.workCenter);
+                }
+                if (this.domain.selectedGridRow.component && (!isDeleting || this.domain.selectedGridRow.snTransHistPk == 0)) {
+                    this.dataService.addMRUEntry('partNumberMRU', this.domain.selectedGridRow.component);
+                }
+                if (this.domain.selectedGridRow.compvend && (!isDeleting || this.domain.selectedGridRow.snTransHistPk == 0)) {
+                    this.dataService.addMRUEntry('supplierMRU', this.domain.selectedGridRow.compvend);
                 }
                 let params = {
                     "snTransHistRecord": this.domain.selectedGridRow,

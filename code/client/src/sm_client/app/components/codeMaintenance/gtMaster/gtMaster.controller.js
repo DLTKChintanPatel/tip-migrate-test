@@ -1,4 +1,4 @@
-// LINT_TAG D99B6155234711E0B5570EC9996EB1C4F05945F24FAC504FCD869262A6DBACE6
+// LINT_TAG D11A41E3FE94321A9F4433F6B73FB8429A596A74300237AFF0003A7B71D1152B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -47,6 +47,7 @@ class GTMasterController extends CodeMaintenanceController {
         this.getAssetStatusList();
 
         this.watchGtData();
+        this.getStockRoomLocationsList();
 
         // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
         //     this.domain.userData = angular.copy(this.userData);
@@ -785,6 +786,7 @@ class GTMasterController extends CodeMaintenanceController {
                 return;
             }
         }
+
         if (this.domain.newRecord || this.domain.recordEdited || cleanup) {
             let gtMasterParams = {};
             gtMasterParams = angular.copy(this.domain.gtMaster);
@@ -1667,11 +1669,47 @@ class GTMasterController extends CodeMaintenanceController {
                     this.domain.gtLocations = data.data.gtLocationList;
                     this.domain.gtMaster.gtLocations = data.data.gtLocationList;
                     this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
+                    this.domain.gtMaster.gtLocations.unshift({});
+                    if (this.domain.gtMaster.useAssetStockLocRel === "T") {
+                        this.filterStockRoomLocation();
+                    }
                 }
             });
         } else {
             this.domain.gtMaster.gtLocations = this.domain.gtLocations;
             this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
+            this.domain.gtMaster.gtLocations.unshift({});
+            if (this.domain.gtMaster.useAssetStockLocRel === "T") {
+                this.filterStockRoomLocation();
+            }
+        }
+    }
+
+    filterStockRoomLocation() {
+        if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
+            let params = {
+                "toolNum":      this.domain.gtMaster.toolNum,
+                "gtype":        this.userData.gtData.gtype,
+                "stockRoom":    this.userData.gtData.stockRoom,
+                "businessUnit": this.userData.businessUnit,
+            };
+            this.dataService.getAssetToStockRoomLocationRelList(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element( '#warningMessGTMasterIdentification' ).modal( 'show' );
+                    } else {
+                        let locations = data.assetToStockRoomLocationList.map(row => row.location);
+                        if (!locations.includes(this.domain.gtMaster.location)) {
+                            this.domain.gtMaster.location = null;
+                        }
+                        this.domain.gtMaster.gtLocations = this.domain.gtLocations.filter(row => {
+                            return locations.includes(row.location);
+                        });
+                        this.domain.gtMaster.gtLocations.unshift({});
+                    }
+                });
         }
     }
 }

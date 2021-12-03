@@ -1,4 +1,4 @@
-// LINT_TAG 51C4B04DA9394B160A96AAE6082248087BAB714154189F60A01EC44EC09E4110
+// LINT_TAG 5934FC11D8C71EDE345AF589662C4227F79052E3925FA72504177C75B0EB50EA
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -28,6 +28,8 @@ class gtAssetHistoryController extends CodeMaintenanceController {
         // this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245.accessType || this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245.accessType != 'E';
         this.initialization();
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.activate();
     }
 
@@ -132,6 +134,12 @@ class gtAssetHistoryController extends CodeMaintenanceController {
             if (days >= 0 && shipperDays >= 0) {
                 if (this.record.workOrder) {
                     this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+                }
+                if (this.record.workCenter) {
+                    this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);
+                }
+                if (this.record.supplier) {
+                    this.dataService.addMRUEntry('supplierMRU', this.record.supplier);
                 }
                 this.downloadReport();
             } else {

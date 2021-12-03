@@ -1,4 +1,4 @@
-// LINT_TAG 42F32F24BF2061431134F37AA043F7E8467D544AC88154019E354E4C643683B4
+// LINT_TAG 96E5190860FC0FE408D9D30BB88271429981BFFE1F1AD04E6646BAB6DCC2FF54
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -29,6 +29,8 @@ class SupplierRecoveryController extends SupplierManagementController {
         this.gridListGenericName = this.enums.SUPPLIER_RECOVERY_GRID_GENERIC_NAME;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.caNumberMRUValues = this.dataService.getMRUList("caNumberMRU");
         this.initializeGridData();
         this.activate();
 
@@ -258,9 +260,11 @@ class SupplierRecoveryController extends SupplierManagementController {
         let params = this.getParamBase();
         if (this.supplier.length > 0) {
             params.supplierList = [ this.supplier ];
+            this.dataService.addMRUEntry('supplierMRU', this.supplier);
         }
         if (this.canumber.length > 0) {
             params.caNumberList = [ this.canumber ];
+            this.dataService.addMRUEntry('caNumberMRU', this.canumber);
         }
         if (this.refNumber.length > 0) {
             params.referenceDocumentList = [ this.refNumber ];

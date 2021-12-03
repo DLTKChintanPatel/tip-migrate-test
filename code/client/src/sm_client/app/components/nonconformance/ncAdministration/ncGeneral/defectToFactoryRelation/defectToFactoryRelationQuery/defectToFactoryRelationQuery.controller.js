@@ -1,4 +1,4 @@
-// LINT_TAG 7E1EDB73162813A385501F8B5BCCD27B003E0C3F0C87558A0EC1E5B4ACDD780
+// LINT_TAG 32484869A4D1F119E294952AA7EA3B3BFBEE7C3AF22E7F690D4BBB5C7FD14AC7
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -36,6 +36,7 @@ class defectToFactoryRelationQueryController extends defectToFactoryRelationCont
             "businessUnit": this.userData.businessUnit,
             "defectCode":   this.queryData.defectCode ? this.queryData.defectCode.toUpperCase() : "",
             "defLongDesc":  this.queryData.defLongDesc ? this.queryData.defLongDesc : "",
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getDefectList(params)
             .then(data => {
@@ -74,6 +75,7 @@ class defectToFactoryRelationQueryController extends defectToFactoryRelationCont
 
     clearDefect() {
         this.queryData = [];
+        this.domain.usingChildren = false;
     }
 }
 

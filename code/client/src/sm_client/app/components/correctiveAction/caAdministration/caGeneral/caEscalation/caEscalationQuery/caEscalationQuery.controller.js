@@ -1,4 +1,4 @@
-// LINT_TAG CB9C74445A21059D2C1A952BD5085CAE0481674217AFC252250E0EFF18279162
+// LINT_TAG AEA14453770C920C22292888AC7CED53F8BC70AC8DB91D607B0A38F219CE5E61
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -22,6 +22,7 @@ class caEscalationQueryController extends caEscalationController {
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         var self = this;
+        this.caNumberMRUValues = this.dataService.getMRUList("caNumberMRU");
         $scope.$on('tip:logout', () => {
             $log.info("caEscalationQuery tip:logout");
             self.removeOrAddListeners(false);
@@ -66,6 +67,9 @@ class caEscalationQueryController extends caEscalationController {
 
     queryCa() {
         if (this.queryData.selectedStatus) {
+            if (this.queryData.canumber) {
+                this.dataService.addMRUEntry('caNumberMRU', this.queryData.canumber);
+            }
             this.domain.queriedData = this.queryData;
             let params = {
                 "selectedCaType":   this.queryData.caType ? this.queryData.caType : null,

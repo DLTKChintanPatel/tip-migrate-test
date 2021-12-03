@@ -1,4 +1,4 @@
-// LINT_TAG 128E0DABF4C82A7F4BA8B25F967790BF2ECD32CEB163107A1726077FEEE4E2D7
+// LINT_TAG E1619E563CFE5E0157074B0AFCE716798835AC9020CA9CF67C5618703667AA2D
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -75,8 +75,9 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
 
     loadFactoryToDefectData() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedFactory.businessUnit : this.userData.businessUnit,
             "factoryCode":  this.domain.selectedFactory.factoryCode,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getFactoryDefectData(params)
             .then(data => {
@@ -124,7 +125,9 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
     deleteRelation() {
         let params = {
             "gfctryDfctRelPk": this.selectedRelation.gfctryDfctRelPk,
-            "factoryCode":     this.domain.selectedFactory.factoryCode
+            "factoryCode":     this.domain.selectedFactory.factoryCode,
+            "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedFactory.businessUnit : this.userData.businessUnit,
+            "queryLbu":        this.domain.usingChildren,
         };
         this.dataService.deleteFactoryToDefectCode(params).then(data => {
             if (data.data.message) {
@@ -189,11 +192,20 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
             let dataGrid = getGridInstance(self.gridListContainer);
             var keys = e.component.getSelectedRowKeys();
             let lastSelectedRow = self.selectedRelation;
-            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+            if (!this.factoryToDefectRelationGridData || this.factoryToDefectRelationGridData.length == 0) {
+                self.selectedRelation = null;
+            } else if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                 e.component.selectRowsByIndexes(0);
                 self.selectedRelation = dataGrid.getKeyByRowIndex(0);
             } else if (lastSelectedRow) {
                 dataGrid.selectRows(self.selectedRelation, false);
+            }
+            if ((self.selectedRelation && self.selectedRelation.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly || !self.selectedRelation) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("defectCode", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("defectCode", "allowEditing", true);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -217,6 +229,9 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
         };
 
         gridConfig.onCellClick = (e) => {
+            if (self.relationDataEdited == false) {
+                self.selectedRelation = e.data;
+            }
             if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("defectCode", "allowEditing", false);
@@ -407,6 +422,8 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
             }
         }
         if (!exists) {
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedFactory.businessUnit : this.userData.businessUnit,
+            params.queryLbu = this.domain.usingChildren;
             this.dataService.saveFactoryToDefectCode(params).then(result => {
                 if (result.data.message) {
                     if (result.data.message == "ENTER_VALID_DEFECT_CODE") {

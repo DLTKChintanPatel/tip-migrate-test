@@ -1,12 +1,11 @@
-// LINT_TAG E7D1B05D666465E18F73474DEEE2F50EB018BA67576B2AA746F37678DC04C0D5
+// LINT_TAG B749F3BF3F5935691A761A6BE32935F11516BDDB1BDAD7530800A1AE0E2BDAF0
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import ComponentController from '../../../../components.controller';
 import TreeListController, { getTreeListInstance } from "../../../../treeList/treeList.controller";
 import { openAssetNumberFindForm } from '../../../../common/assetNumberFindForm/assetNumberFindForm.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../../grid/grid.controller';
-import GridController from './../../../../grid/grid.controller';
+import GridController, { getGridInstance } from './../../../../grid/grid.controller';
 import { openMaintenanceDetails } from './../../../common/maintenanceDetails/maintenanceDetails.controller';
 
 class CheckInTransactionController extends ComponentController {
@@ -66,6 +65,7 @@ class CheckInTransactionController extends ComponentController {
         } else {
             this.transferTabIsDisabled = true;
         }
+        this.loadGtLocationList();
 
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -378,7 +378,7 @@ class CheckInTransactionController extends ComponentController {
                 this.loadCheckOutComment(event.selectedRowsData[0]);
             }
         };
-        treeListConfig.onRowClick = (row) => {
+        treeListConfig.onRowClick = (e, row) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.domain.recordEdited) {
                 this.currentSelectedKey = row.data.toolNum;
                 this.currentSelectedRecord = angular.copy(row.data);
@@ -661,8 +661,22 @@ class CheckInTransactionController extends ComponentController {
                         message = message.replace('%1%', this.domain.header.toolNum);
                         this.showWarningMessage(message);
                     } else {
-                        this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
-                        this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+                        this.getGtMaster(this.domain.header.toolNum)
+                            .then(result => {
+                                if (result.message) {
+                                    let message = this.getVariMessage(result.message);
+                                    this.showWarningMessage(message);
+                                }
+                                this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
+                                this.domain.transactionTreeData.forEach(row => {
+                                    row.gtLocationList = result.locations;
+                                    if (result.locations.length === 1) {
+                                        row.location = result.locations[0].location;
+                                    }
+                                    row.gtLocationList.unshift({});
+                                });
+                                this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+                            });
                     }
                 });
             }
@@ -892,14 +906,30 @@ class CheckInTransactionController extends ComponentController {
                 "businessUnit": this.userData.businessUnit
             };
             let transactionPromise = this.fetchTransactionData(params);
-
             if (transactionPromise) {
                 transactionPromise.then(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
-                        this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
-                        this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+                        this.filterStockRoomLocationDropDownList(dataList[0])
+                            .then(result => {
+                                if (result.message) {
+                                    this.warningMessage = this.getVariMessage(result.message);
+                                    angular.element('#warningMess').modal('show');
+                                    return;
+                                }
+                                this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
+                                this.domain.transactionTreeData.forEach(row => {
+                                    row.gtLocationList = result.locations;
+                                    if (result.locations.length === 1) {
+                                        row.location = result.locations[0].location;
+                                    }
+                                    row.gtLocationList.unshift({});
+                                });
+                                this.$timeout(()=> {
+                                    this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+                                }, 1000);
+                            });
                     }
                 });
             }
@@ -997,6 +1027,66 @@ class CheckInTransactionController extends ComponentController {
             this.domain.header.toolNum = "";
             this.focusId('gtTransactionInAssetNumber');
         }
+    }
+
+    loadGtLocationList() {
+        if (!this.domain.gtLocationList || this.domain.gtLocationList.length === 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "status":       "A",
+            };
+            this.dataService.listStockRoomLocation(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.domain.gtLocationList = data.gtLocationList;
+                        this.domain.gtLocationList.unshift({});
+                    }
+                });
+        }
+    }
+
+    filterStockRoomLocationDropDownList(gtMaster) {
+        if (gtMaster && gtMaster.useAssetStockLocRel === "T") {
+            let params = {
+                "toolNum":      gtMaster.toolNum,
+                "businessUnit": this.userData.businessUnit,
+            };
+            return this.dataService.getAssetToStockRoomLocationRelList(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        return  { 'message': data.message };
+                    } else {
+                        let locations = data.assetToStockRoomLocationList.map(row => row.location + "#" + row.gtype + "#" + row.stockRoom) ;
+                        let filteredLocations = this.domain.gtLocationList.filter(row => {
+                            return locations.includes(row.location + "#" + row.gtype + "#" + row.stockRoom);
+                        });
+                        return { 'locations': filteredLocations };
+                    }
+                });
+        } else {
+            return new Promise((resolve) => {
+                let locations = this.domain.gtLocationList.filter(row => row.gtype === gtMaster.gtype && row.stockRoom === gtMaster.stockRoom);
+                resolve( { 'locations': locations });
+            });
+        }
+    }
+
+    getGtMaster(toolNumber) {
+        let params = {
+            "toolNum":      toolNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.findAssetNumberList(params).then(data => {
+            if (data.data.message) {
+                return { 'message': data.data.message };
+            }
+            return this.filterStockRoomLocationDropDownList(data.data.gtMasterList[0]);
+        });
     }
 }
 

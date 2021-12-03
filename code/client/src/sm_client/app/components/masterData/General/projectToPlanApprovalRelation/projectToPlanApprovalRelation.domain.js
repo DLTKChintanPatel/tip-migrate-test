@@ -1,4 +1,4 @@
-// LINT_TAG 89CC215A3392E38F9122F637A026000F434EC75EF6EBC6C47EA354CE6BDC6829
+// LINT_TAG 48B194BEA4A432A537710A0CD812B76227051C3BE324711D30CC36F190A5CD00
 'use strict';
 
 const AP = new WeakMap();
@@ -18,6 +18,7 @@ class ProjectToPlanApprovalRelationDomain {
         this.mapSource = [];
         this.gridSettings = {};
         this.projectGridResult = [];
+        this.usingChildren = false;
     }
 
     clear() {

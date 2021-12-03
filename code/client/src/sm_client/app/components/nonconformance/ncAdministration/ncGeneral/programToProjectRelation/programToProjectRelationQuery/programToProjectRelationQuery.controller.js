@@ -1,4 +1,4 @@
-// LINT_TAG 41E64F17300490C2304F261CF918DA1FB03ADF4CF1513DA1D3C1DE51FA19AB6F
+// LINT_TAG 25BC18E4D27FC40F4AF4EE9A124F9E3F69080691170424DFA72E52CB244DFF46
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -37,6 +37,7 @@ class programToProjectRelationQueryController extends programToProjectRelationCo
             "programCode":       this.queryData.programCode ? this.queryData.programCode.toUpperCase() : "",
             "programDesc":       "",
             "useProgramMrbAppr": null,
+            "queryLbu":          this.domain.usingChildren
         };
         this.dataService.getNCProgramList(params)
             .then(data => {
@@ -72,8 +73,9 @@ class programToProjectRelationQueryController extends programToProjectRelationCo
 
     //Find Form End
 
-    clearProgram(){
+    clearProgram() {
         this.queryData = [];
+        this.domain.usingChildren = false;
     }
 }
 

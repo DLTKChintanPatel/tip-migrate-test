@@ -1,4 +1,4 @@
-// LINT_TAG B50479CA040749E0B813EFDC2CD2758EB8DDC658286590181FAA8F918CCF9A97
+// LINT_TAG 3D12C27B544D24D0C2BE0B3DE46688EA019FFD85A7380BABAF6277DB09DACF7E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -29,6 +29,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             }
         } else {
             this.chsn = $stateParams.chsn;
+            this.goToApprovals = $stateParams.goToApprovals;
         }
 
         this.userData = this.dataService.getUser().getUserData();
@@ -230,9 +231,13 @@ class ChIdentificationController extends ComplaintHandlingController {
                         // this.domain.currentChRecordIndex = 0;
                         // this.domain.setSelectedListRow( row );
                         this.updateWithChRecord(self.chRecord); // TESTING THIS
-                        this.setAccess();
-                        this.initUISortingOptions();
-                        this.loadChIdentificationData();
+                        if (this.goToApprovals) {
+                            this.$state.go("app.complainthandling.chapprovals", {});
+                        } else {
+                            this.setAccess();
+                            this.initUISortingOptions();
+                            this.loadChIdentificationData();
+                        }
                     }
                 });
         } else {

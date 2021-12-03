@@ -1,4 +1,4 @@
-// LINT_TAG 650DCCF413A9CF7112CAEC951DACE1FE7F932A7C2AD155A4069882A70D22559D
+// LINT_TAG 6A2EF0A6ED80565C79006C1D90411FEADA1691C34B0832A69C44F44FDD8FE313
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -28,6 +28,7 @@ class CurrentBusinessUnitController extends LoginIdController {
         } else {
             this.isScreenReadOnly = true;
         }
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
 
         $scope.$on('CANCEL_EDIT_MODE', function(event, arg) {
             if (!self.domain.currentSelectedLoginIdDetail.loginid || self.domain.currentSelectedLoginIdRecord.loginid != self.domain.currentSelectedLoginIdDetail.loginid) {

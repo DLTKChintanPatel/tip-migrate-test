@@ -1,4 +1,4 @@
-// LINT_TAG EF4780CB4C337E9882F65F378FD279F54E4829F3F3DB4F55E822E0C61BF93E81
+// LINT_TAG 91ECC902C80D3F19CCCE3AA5FFA50196A0900C63272564874D5505F2FDD13B72
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -33,6 +33,7 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.activate();
 
         $scope.$on( 'tip:logout', () => {
@@ -94,6 +95,9 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (this.record.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+        }
+        if (this.record.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.record.supplier);
         }
         let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
         console.log(month);

@@ -1,4 +1,4 @@
-// LINT_TAG 24BD52A8D807B62A36FA92E5B1E955D8CB64D607140FBB801DCC54D19136E0C1
+// LINT_TAG F44796B624E14FC5DDF13E50E94E7F10F1FE724236E59B5D8BD109C137D594B5
 'use strict';
 
 class DataSegmentService {
@@ -22,8 +22,14 @@ class DataSegmentService {
         return this.dataService.reactivateCustomElement(params).then(result => result.data);
     }
 
-    getSegmentTypeList(lang) {
-        let elementTypes = [
+    getSegmentTypeList(lang, fromEngr) {
+        let elementTypes = fromEngr === true ? [
+            { "id": 'checkbox', "name": lang.CHECK_BOX },
+            { "id": 'date', "name": lang.DATE },
+            { "id": 'input', "name": lang.TEXT_FIELD },
+            { "id": 'number', "name": lang.NUMERIC_FIELD },
+            { "id": 'dropdown', "name": lang.DROPDOWN_SELECT }
+        ] : [
             { "id": 'checkbox', "name": lang.CHECK_BOX },
             { "id": 'date', "name": lang.DATE },
             { "id": 'datetimewithstamp', "name": lang.DATE_AND_TIME },

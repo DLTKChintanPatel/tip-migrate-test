@@ -1,4 +1,4 @@
-// LINT_TAG 52B42B07A094A12BB29CB2DBCE478A04A3ADD83CCC9408A9DCD24C50A413DC2
+// LINT_TAG A2FFC6881D322547909C26BCD3ADEB5699B300F29C9BDD19AAFAF5E8541BE678
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -124,6 +124,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     var fileRefList = [];
 
     var getDefaultModalSettings = function () {
+        if (!thisScope.vari) {
+            thisScope.vari = thisScope.dataService.returnLanguage();
+        }
         return {
             "modalHeader":     thisScope.vari[0].WARNING + ":",
             "modalMessage":    "",

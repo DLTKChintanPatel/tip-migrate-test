@@ -34,7 +34,10 @@
                             <label>{{vm.vari[0].CH_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" capitalize="true" class="form-control input-sm" max-length="6" capitalize="true" ng-model="vm.findForm.chnumber"  name="none" autocomplete="off"/>
+                            <input type="text" capitalize="true" class="form-control input-sm" list="chNumberMRUListFindForm" max-length="6" capitalize="true" ng-model="vm.findForm.chnumber"  name="none" autocomplete="off"/>
+                            <datalist id="chNumberMRUListFindForm">
+                                <option ng-repeat="mruData in vm.chNumberMRUValues" value="{{mruData}}"></option>
+                            </datalist>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

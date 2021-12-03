@@ -1,4 +1,4 @@
-// LINT_TAG 32EDCBFF6F1FC7121D5D8C3D357797B66A80186234055E8F0F6FB048C4513D27
+// LINT_TAG 514C70FBFAD451539571871BC44A6EA11A1409D1BA2C3CB56841573C52FC8F3B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -621,7 +621,7 @@ class DataManagerController extends ComponentController {
                 this.aggregateFunctionDisabled = false;
                 break;
             case "CM":
-                uniqueId = 1253;
+                uniqueId = 1263;
                 this.aggregateFunctionDisabled = false;
                 break;
             default:

@@ -1,4 +1,4 @@
-// LINT_TAG 137097C1AF6292C6C73A4C3D87353F6DC4010B99BE7BAB5C555EBE9B5EF7B300
+// LINT_TAG F2F6F2E0014C8D8F9C3B0D0F9914D03DC5B57403507E306E625F3B9D401003E9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -424,6 +424,7 @@ class TraceableConfigurationController extends ComponentController {
     }
 
     triggerShelfLifeUpdateFromTcDetail(snUpperLevel) {
+        this.loadGtLocationList();
         this.clearFieldsForShelfLifeUpdateModal();
         this.workOrderListForShelfLifeUpdateModal.push(snUpperLevel.workOrder);
         this.triggerShelfLifeUpdate(snUpperLevel);
@@ -501,7 +502,8 @@ class TraceableConfigurationController extends ComponentController {
                     "manufactureDate":         this.dateToFrmtDate(this.shelfLifeUpdateModalData.manufactureDate),
                     "shelfLifeExpirationDate": this.dateToFrmtDate(this.shelfLifeUpdateModalData.shelfLifeExpirationDate),
                     "remainingRoomMinutes":    this.shelfLifeUpdateModalData.remainingRoomMinutes,
-                    "toolNum":                 this.shelfLifeUpdateModalData.toolNum
+                    "toolNum":                 this.shelfLifeUpdateModalData.toolNum,
+                    "stockRoomLocation":       this.shelfLifeUpdateModalData.stockRoomLocation
                 };
                 this.traceableConfigurationService.updateInventoryFromTC(params).then(data => {
                     if (data.message) {
@@ -520,6 +522,41 @@ class TraceableConfigurationController extends ComponentController {
         this.shelfLifeUpdateModalData.shelfLifeExpirationDate = angular.copy(this.shelfLifeUpdateModalData.manufactureDate);
         this.shelfLifeUpdateModalData.shelfLifeExpirationDate.setDate(this.shelfLifeUpdateModalData.manufactureDate.getDate()
                                                 + this.shelfLifeUpdateModalData.shelfLife);
+    }
+
+    validateStockRoomLocation() {
+        if (this.shelfLifeUpdateModalData && !this.shelfLifeUpdateModalData.toolNum) {
+            return new Promise((resolve) => {
+                resolve(true);
+            });
+        }
+        let params = {
+            "toolNum":           this.shelfLifeUpdateModalData.toolNum,
+            "businessUnit":      this.userData.businessUnit,
+            'stockRoomLocation': this.shelfLifeUpdateModalData.stockRoomLocation
+        };
+        return this.dataService.validateStockRoomLocation(params)
+            .then(data => {
+                if (data.data.message === "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION" || data.data.message === "LOCATION_RELATION_INVALID") {
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("(%1%)", this.shelfLifeUpdateModalData.toolNum);
+                    return  this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                        angular.element('#stockRoomLocation').focus();
+                        return false;
+                    });
+                } else if (data.data.message === "STOCK_ROOM_LOCATION_LOOKUP_WARN") {
+                    let warningMessage = this.vari[0][data.data.message];
+                    return this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
+                        if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            return true;
+                        } else {
+                            angular.element('#stockRoomLocation').focus();
+                            return false;
+                        }
+                    });
+                }
+                return true;
+            });
     }
 
     validateInventoryUpdate() {
@@ -555,7 +592,14 @@ class TraceableConfigurationController extends ComponentController {
                             });
                     }
                 } else {
-                    deferred.resolve();
+                    return self.validateStockRoomLocation()
+                        .then(response => {
+                            if (response) {
+                                deferred.resolve();
+                            } else {
+                                deferred.reject();
+                            }
+                        });
                 }
             });
         }
@@ -699,6 +743,27 @@ class TraceableConfigurationController extends ComponentController {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if (row && row[0].partNumber) {
             this.processReport.partNumber = row[0].partNumber;
+        }
+    }
+
+    loadGtLocationList() {
+        if (!this.domain.gtLocationList || this.domain.gtLocationList.length == 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "status":       "A",
+            };
+            this.dataService.listStockRoomLocation(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.domain.gtLocationList = data.gtLocationList;
+                        this.domain.gtLocationList.unshift({});
+                        this.gtLocationList = angular.copy(data.gtLocationList);
+                    }
+                });
         }
     }
 }

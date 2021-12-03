@@ -1,4 +1,4 @@
-// LINT_TAG 56D8E58939D77DA977DC62F3D1AEDDDAFDD5CF4A76D9672296DC34D3B5687F95
+// LINT_TAG B15B596330BFC5C70DB49099316F8A0DBFC6BB326CEA43B7DD7117860393A182
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -14,6 +14,7 @@ class CmTypeController extends ComponentController {
         this.dataService = dataService;
         this.cmTypeService = cmTypeService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.domain.isStyleEngineering = false;
 
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
@@ -51,6 +52,7 @@ class CmTypeController extends ComponentController {
             this.domain.currentSelectedRecordOriginalData = angular.copy(record);
             this.setScreenReadOnly();
             this.scope.$broadcast('CM_TYPE_RECORD_CHANGED', afterRecordSaved);
+            this.domain.isStyleEngineering = this.domain.currentSelectedRecord.cmStyle == 'engineeringChangeRequest';
         }
     }
 
@@ -96,6 +98,10 @@ class CmTypeController extends ComponentController {
 
     navigateToActivationTab() {
         this.state.go('app.cmtype.cmtypeactivation');
+    }
+
+    navigateToListTab() {
+        this.state.go('app.cmtype.cmtypelist');
     }
 
     openDeleteConfirmModal() {
@@ -272,6 +278,7 @@ class CmTypeController extends ComponentController {
                         this.domain.currentSelectedRecord = this.domain.cmTypeGridResults[0];
                         this.domain.isScreenReadOnly = true;
                         this.domain.gridSettings = {};
+                        this.navigateToListTab();
                         this.scope.$broadcast('CM_SHOW_HISTORY_CHANGED');
                     }
                 });
@@ -284,6 +291,7 @@ class CmTypeController extends ComponentController {
             this.domain.cmTypeGridResults = this.domain.savedCmTypeGridResults;
             this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
             this.domain.gridSettings = this.domain.savedGridSettings;
+            this.navigateToListTab();
             this.scope.$broadcast('CM_SHOW_HISTORY_CHANGED');
         }
     }
@@ -350,7 +358,7 @@ class CmTypeController extends ComponentController {
             "lockSiteCode":              false,
             "lockBuyerFld":              false,
             "ownerValidate":             "O",
-            "reqTaskActionDueDate":      true,
+            "reqTaskActionDueDate":      false,
             "sendTaskEmailAssigned":     true,
             "sendTaskEmailApproved":     true,
             "sendTaskEmailPrior":        true,

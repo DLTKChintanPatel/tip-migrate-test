@@ -1,4 +1,4 @@
-// LINT_TAG FCBCE8A79AD711ED7D9575876E8C430C416F699C390805C7F05995167FCF4F1A
+// LINT_TAG B03849D419DD5DA6B40C00AF28E4D0A9B4C049A03A9A26FB6F5EEF4D3CDC4102
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
@@ -26,6 +26,7 @@ class mdRoutingQueryController extends mdRoutingController {
         this.usingChildren = false;
         this.timeout = $timeout;
         this.findFormLoaded = {};
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -77,6 +78,9 @@ class mdRoutingQueryController extends mdRoutingController {
 
     queryRouting() {
         this.domain.selectedRouting = null;
+        if (this.queryData.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', this.queryData.workCenter);
+        }
         let params = {
             "businessUnit":     this.userData.businessUnit,
             "routeCode":        this.queryData.routeCode ? this.queryData.routeCode.toUpperCase() : "",

@@ -1,4 +1,4 @@
-// LINT_TAG E70FCAAC456FA66342E80469C0B8EFB2FFA00FC08C2102E156B512B102AA1ED1
+// LINT_TAG 15841AFA9512A0CFA3204E2C1D698B818BDEF6887154A7135CACFA6FD26753F5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -23,6 +23,7 @@ class RiMasterRelationController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -161,6 +162,12 @@ class RiMasterRelationController extends ComponentController {
             this.riMasterRelationScope.$broadcast( 'SAVE_SAMPLING_DATA' );
         } else {
             if (this.domain.selectedListRow && this.domain.selectedListRow.riMasterPk >= 0) {
+                if (this.domain.selectedListRow.riMasterPk == 0 && this.domain.selectedListRow.partNumber) {
+                    this.dataService.addMRUEntry('partNumberMRU', this.domain.selectedListRow.partNumber);
+                }
+                if (this.domain.selectedListRow.riMasterPk == 0 && this.domain.selectedListRow.supplier) {
+                    this.dataService.addMRUEntry('supplierMRU', this.domain.selectedListRow.supplier);
+                }
                 let params = {
                     "riMaster":                 this.domain.selectedListRow,
                     "businessUnit":             this.userData.businessUnit,

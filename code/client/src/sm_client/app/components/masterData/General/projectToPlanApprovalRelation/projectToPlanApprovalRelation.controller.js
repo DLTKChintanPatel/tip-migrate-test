@@ -1,11 +1,11 @@
-// LINT_TAG AC16EE9492D815A7402DD045B9B9B973DB4FBF0C8A45071BF58F0E40B1EF5D3C
+// LINT_TAG 76CB659F8A8367C23DD1266BBC7EAAE60E9867BFA9B3EF51B9F2A76514268559
 'use strict';
 
 import ComponentController from '../../../components.controller';
 
 class ProjectToPlanApprovalRelationController extends ComponentController {
     constructor(name, projectToPlanApprovalRelationService, dataService, $state, projectToPlanApprovalRelationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, projectToPlanApprovalRelationDomain);
         this.domain = projectToPlanApprovalRelationDomain;
         this.service = projectToPlanApprovalRelationService;
         this.messageDialogBoxService = messageDialogBoxService;

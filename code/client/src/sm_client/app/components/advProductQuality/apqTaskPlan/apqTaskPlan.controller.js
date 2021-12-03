@@ -31,6 +31,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.apqTypeTaskPlanTempRelList = [];
         this.currentSelectedRecordApqType = null;
         this.allAttachmentBarSettings = [];
+        this.isHeaderTask = false;
         this.timeout = $timeout;
         this.activate(false);
 
@@ -198,7 +199,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
             }
 
             if ( e.data ) {
-                if ((e.column.dataField == 'daysRequired' && e.data.dateActionDue)
+                if (e.column.dataField != 'percentComplete' && self.currentSelectedTask.isHeader == 'T') {
+                    e.cancel = true;
+                } else if ((e.column.dataField == 'daysRequired' && e.data.dateActionDue)
                     || (e.column.dataField == 'dateActionDue' && e.data.daysRequired && e.data.daysRequired > 0)
                     || (e.column.dataField == 'dateExtended' && !e.data.dateActionDue)) {
                     console.log("cancel edit ", e.data);
@@ -1198,6 +1201,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
 
     updateViews() {
         let row = this.getSelectedRow();
+        this.isHeaderTask = (row.isHeader == 'T');
         this.currentSelectedTask = row;
         if (row) {
             let index = this.apqTaskPlanGridData.findIndex(element => element.taskCode === row.taskCode);
@@ -1380,7 +1384,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
     }
 
     completeDisabled() {
-        if (this.isScreenViewOnly || this.isTaskPlanRestrictToClose) {
+        if (this.isScreenViewOnly || this.isHeaderTask) {
             return true;
         }
         let dataGrid = getGridInstance(this.apqTaskPlanGridContainer);

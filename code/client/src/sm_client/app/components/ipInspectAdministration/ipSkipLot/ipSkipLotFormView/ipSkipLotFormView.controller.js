@@ -1,4 +1,4 @@
-// LINT_TAG 8E8781AF6EDA97720776EA4D8548007149021E330C8CC9AE56F8D5AFA4A094ED
+// LINT_TAG 9EBE25327241F26A836A59092B3A7BA3A29838E99FE37D811934267559A1AD37
 'use strict';
 import $log from 'hlog';
 import IpSkipLotController from '../IpSkipLot.controller';
@@ -28,6 +28,7 @@ class IpSkipLotFormViewController extends IpSkipLotController {
         });
 
         let self = this;
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
 
         this.ipSkipLotAuditTrailListGridContainer = this.enums.IP_SKIP_LOT_AUDIT_TRAIL_LIST_GRID_CONTAINER;
         this.ipSkipLotAuditTrailListGenericName = this.enums.IP_SKIP_LOT_AUDIT_TRAIL_LIST_GENERIC_NAME;
@@ -109,6 +110,10 @@ class IpSkipLotFormViewController extends IpSkipLotController {
     }
 
     saveUpdateIpSkipLotRecord(record) {
+        if (this.domain.newRecord && record.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', record.partNumber);
+        }
+
         let params = {
             "newRecord":       this.domain.newRecord,
             "ipSkipLotRecord": record ? record : {},

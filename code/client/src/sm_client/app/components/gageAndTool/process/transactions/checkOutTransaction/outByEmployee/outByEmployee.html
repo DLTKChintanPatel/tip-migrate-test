@@ -78,8 +78,11 @@
                         <label>{{vm.vari[0].WORK_CENTER}}</label>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="text" id="workCenter" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workCenter" ng-change="" name="none" autocomplete="off"
+                        <input type="text" id="workCenter" class="form-control" capitalize="true" list="workCenterMRUList" ng-model="vm.domain.outByEmployeeInfo.workCenter" ng-change="" name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Order', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:3')" >
+                        <datalist id="workCenterMRUList">
+                            <option ng-repeat="mruData in vm.workCenterMRUValues" value="{{mruData}}"></option>
+                        </datalist>
                         <span ng-click="vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -120,7 +123,7 @@
                         <span class="required" ng-if="vm.domain.gtSetup.woValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="workOrder" id="workOrderMRUList" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workOrder" ng-change="" 
+                        <input type="text" id="workOrder" list="workOrderMRUList" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workOrder" ng-change="" 
                             ng-blur="vm.setProjectAndContractFromWorkOrder()" name="none" autocomplete="off"
                             ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:6')" >
                         <datalist id="workOrderMRUList">

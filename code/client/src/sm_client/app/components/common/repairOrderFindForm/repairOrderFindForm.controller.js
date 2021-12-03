@@ -1,4 +1,4 @@
-// LINT_TAG 97BFA7702B0B8998CB5C500A07CADEFA866FFDA34E6A99244B96CC103DE0D7EE
+// LINT_TAG 60F6ACEF2BFF16173A2218108C5997C28AE6FAD81FCAE5A4A44D7D044C8093AE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -28,6 +28,8 @@ class RepairOrderFindFormController {
         this.repairOrderListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
     }
 
     isNullOrEmpty(field) {
@@ -39,6 +41,12 @@ class RepairOrderFindFormController {
 
     findRepairOrder() {
         angular.element('#repairOrderListTab').trigger('click');
+        if (this.findForm.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.findForm.partNumber);
+        }
+        if (this.findForm.customerNumber) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.findForm.customerNumber);
+        }
 
         this.repairOrderListGridData = [];
         let params = {
@@ -141,7 +149,7 @@ class RepairOrderFindFormController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'custSerialNumber',
+                "dataField": 'customerNumber',
                 "caption":   lang.CUSTOMER_NUM,
             },
             {

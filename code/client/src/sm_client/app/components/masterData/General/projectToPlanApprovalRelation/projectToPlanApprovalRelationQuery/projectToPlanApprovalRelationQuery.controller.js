@@ -1,4 +1,4 @@
-// LINT_TAG 5FA34FE62A4BF798A644C6D07525F237DAF14092EE5495023043146000C8D61D
+// LINT_TAG 156F801F6F35E22AA0BBC3ED57C1FA6D24D21B1DDF193866F41856BFF15948CF
 'use strict';
 
 import ProjectToPlanApprovalRelationController from '../projectToPlanApprovalRelation.controller';
@@ -22,6 +22,7 @@ class ProjectToPlanApprovalRelationQueryController extends ProjectToPlanApproval
         this.domain.queryData = {
             "active": true
         };
+        this.domain.usingChildren = false;
     }
 
     getQueryData() {
@@ -31,7 +32,8 @@ class ProjectToPlanApprovalRelationQueryController extends ProjectToPlanApproval
             "priorityRating": this.domain.queryData.priorityRating,
             "loginId":        this.domain.queryData.loginId,
             "RStatus":        this.domain.queryData.active == true ? "A" : "I",
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit":   this.userData.businessUnit,
+            "queryLbu":       this.domain.usingChildren
         };
         this.service.getContractProjectList(params).then(data => {
             if (data.message) {

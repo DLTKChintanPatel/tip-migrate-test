@@ -1,4 +1,4 @@
-// LINT_TAG BF2D6341F2F3DFFDA999E0323897087FF7255450FEB100D6D454C6764E8DBDEE
+// LINT_TAG 5111566C2A9BF41A40DFF376874959C0A0CCF1E2317DB55C7A3D7538D141250E
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -36,6 +36,7 @@ class factoryToOperationRelationQueryController extends factoryToOperationRelati
             "businessUnit": this.userData.businessUnit,
             "factoryCode":  this.queryData.factoryCode ? this.queryData.factoryCode.toUpperCase() : "",
             "factoryDesc":  this.queryData.factoryDesc ? this.queryData.factoryDesc : "",
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getNcFactoryList(params)
             .then(data => {
@@ -73,6 +74,7 @@ class factoryToOperationRelationQueryController extends factoryToOperationRelati
 
     clearFactory() {
         this.queryData = [];
+        this.domain.usingChildren = false;
     }
 }
 

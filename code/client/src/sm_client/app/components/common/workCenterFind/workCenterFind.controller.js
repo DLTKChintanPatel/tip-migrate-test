@@ -1,4 +1,4 @@
-// LINT_TAG 2F774DC5D31E59F3477A636049E62A6ACFFAF4E10008F163C5C9133CE9F8098
+// LINT_TAG 79B52DCB45150995F64F28E24193C3391C9C1B8B482E74B28501082C67FCF55C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -31,6 +31,7 @@ class WorkCenterFindController {
         this.findForm = {};
         this.findForm.certified = 'F';
         this.findForm.mfgOnly = 'F';
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
     }
 
     isNullOrEmpty(field) {
@@ -41,6 +42,9 @@ class WorkCenterFindController {
     }
 
     findWorkCenter() {
+        if (this.findForm.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', this.findForm.workCenter);
+        }
         angular.element('#workCenterListTab').trigger('click');
 
         this.workCenterListGridData = [];
