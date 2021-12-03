@@ -1,4 +1,4 @@
-// LINT_TAG 983DF63B5DEB41DDA7CF71F332EFAF9AA9B2860C287AABF81FA160817D94CB31
+// LINT_TAG 93CA48193E1A11112426B11263207B925B4C79262619195E196F1621C8435122
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -27,6 +27,8 @@ class TetsInspectionCreateController extends TestInspectController {
         this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.dataObject.defectCodeList = [];
         this.isMultiple = false;
         this.restService = restService;
@@ -438,6 +440,9 @@ class TetsInspectionCreateController extends TestInspectController {
             if (this.componentDetails.partNumber) {
                 this.dataService.addMRUEntry('partNumberMRU', this.componentDetails.partNumber);
             }
+            if (this.componentDetails.supplier) {
+                this.dataService.addMRUEntry('supplierMRU', this.componentDetails.supplier);
+            }
         }
         componentArr.forEach(row => {
             row.partNumber = row.partNumber ? row.partNumber.toUpperCase() : row.partNumber;
@@ -458,6 +463,9 @@ class TetsInspectionCreateController extends TestInspectController {
 
         if (this.dataObject.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.dataObject.partNumber);
+        }
+        if (this.dataObject.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.dataObject.workOrder);
         }
 
         this.dataObject.inspPartRevision = this.dataObject.inspPartRevision ? this.dataObject.inspPartRevision.toUpperCase() : "";

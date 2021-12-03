@@ -1,4 +1,4 @@
-// LINT_TAG 11D38CB0E51236E9815E15242A9671B6A0EC59D294A6A64AA0AEE8916D2E85CB
+// LINT_TAG 4945A94872934207533D78359BDEAC381D9596B44C3610A97AF5C25623267E1B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -44,6 +44,8 @@ class ProcessMonthlyResultsController extends ComponentController {
         this.toDateFormat = "";
         this.vari = this.dataService.returnLanguage();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
         let self = this;
 
         if (!this.vari) {
@@ -121,6 +123,12 @@ class ProcessMonthlyResultsController extends ComponentController {
             } else {
                 if (this.partNumber) {
                     this.dataService.addMRUEntry('partNumberMRU', this.partNumber);
+                }
+                if (this.supplier) {
+                    this.dataService.addMRUEntry('supplierMRU', this.supplier);
+                }
+                if (this.commodityCode) {
+                    this.dataService.addMRUEntry('commodityCodeMRU', this.commodityCode);
                 }
                 params = {
                     "businessUnit":          userData.businessUnit,

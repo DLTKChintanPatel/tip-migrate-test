@@ -1,4 +1,4 @@
-// LINT_TAG 9462602A3433FC5070D44B41F126BCAE3EF220A4705412D44916C5E3822B090D
+// LINT_TAG 8599A0A41E4021E93F0448286746587A7F7E4A367F469EF6798868E2D9F8E843
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -18,6 +18,7 @@ class ncNcToChRelationController extends ncReportsController {
         this.activate();
         this.resetFields();
         let self = this;
+        this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
         $scope.$on('tip:logout', () => {
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
@@ -77,6 +78,9 @@ class ncNcToChRelationController extends ncReportsController {
     // }
 
     prepParamsForReport () {
+        if (this.record.ncNumber) {
+            this.dataService.addMRUEntry('ncNumberMRU', this.record.ncNumber);
+        }
         let params = {};
         params.businessUnit = this.userData.businessUnit;
         params.ncNumber = this.record.ncNumber ? this.record.ncNumber : "";

@@ -63,8 +63,11 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                                        <input type="text" maxlength="30" class="form-control uppercase" ng-model="vm.record.supplier" name="none" autocomplete="off" ng-blur="vm.updateSiteCode()"
+                                        <input type="text" maxlength="30" list="supplierMRUList" class="form-control uppercase" ng-model="vm.record.supplier" name="none" autocomplete="off" ng-blur="vm.updateSiteCode()"
                                         ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:4')" >
+                                        <datalist id="supplierMRUList">
+                                            <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                                        </datalist>
                                         <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>

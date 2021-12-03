@@ -1,4 +1,4 @@
-// LINT_TAG 98D72F0C41A87ADB6085F694775B183B28F055AF89FC1E271E00B468D92CEA2F
+// LINT_TAG 91A59D392368DBBDC5905547FEB65E1BDC371B68EDA1777D5AA6936965908F4F
 'use strict';
 import $log from 'hlog';
 import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
@@ -19,6 +19,7 @@ class VmrQueryBuildController extends ViewMonthlyResultsController {
 
         this.supplierCategoryList = [];
         this.supplierTypeList = [];
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
 
         $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();

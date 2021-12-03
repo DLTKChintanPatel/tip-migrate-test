@@ -1,4 +1,4 @@
-// LINT_TAG B9CE4772D94E964D2095B155B26E74D1F8143BD778386D5D7B3D5348599BCD5C
+// LINT_TAG F13B7B8B08456E9D5BF75E74A34855D3A554AD674348474A2D866BE13CA1CA29
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -35,6 +35,7 @@ class PersonnelIdFindFormController {
         if (!this.$state && this.$state.current.name.includes("app.accesscontrol.loginid")) {
             this.ignoreFld = "LOGINID";
         }
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
     }
 
     isNullOrEmpty(field) {
@@ -46,6 +47,9 @@ class PersonnelIdFindFormController {
 
     findPersonnelId() {
         angular.element('#personnelIdListTab').trigger('click');
+        if (this.findForm.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.findForm.supplier);
+        }
 
         this.personnelIdListGridData = [];
         let params = {

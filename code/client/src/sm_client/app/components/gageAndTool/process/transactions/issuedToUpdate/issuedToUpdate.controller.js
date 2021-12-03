@@ -1,4 +1,4 @@
-// LINT_TAG 5CA1FABAA0ABC3BC1C467077DFE8494960DA3C9D65A8B2C7DD9EE4BCB2ECB45
+// LINT_TAG B8BEE11A58C4E77336F19A533D4541A9A73A6D3A8EB1672F8C3C5358AB35920F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../../components/components.controller';
@@ -58,6 +58,7 @@ class issuedToUpdateController extends ComponentController {
             this.viewOnly = true;
         }
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
         this.init();
         this.domain.requestingEmployee = {
             ...this.domain.header
@@ -154,6 +155,9 @@ class issuedToUpdateController extends ComponentController {
     saveData(warningAccepted = []) {
         if (this.domain.queryData.workOrder) {
             this.dataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
+        }
+        if (this.domain.queryData.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
         }
         let params = {
             "transactionList": [ this.domain.queryData ],

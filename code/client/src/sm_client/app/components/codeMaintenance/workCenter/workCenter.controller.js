@@ -1,4 +1,4 @@
-// LINT_TAG 332EE054498F5F7EF7E596BE49EEE241C970CE401AA8F777DCBAEE8F3A624B69
+// LINT_TAG 228FAB7CC6E8CC41BC1823838B0FB12A2383DFF820F0D82B64F67467E9771520
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -55,6 +55,10 @@ class WorkCenterController extends CodeMaintenanceController {
             "workRecord":   record,
             "businessUnit": this.userData.businessUnit
         };
+
+        if (this.domain.newRecord && record.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', record.workCenter);
+        }
 
         this.dataService.saveUpdateWorkCenter( params )
             .then( data => {

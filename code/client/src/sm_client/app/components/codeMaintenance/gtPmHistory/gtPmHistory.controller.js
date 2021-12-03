@@ -1,4 +1,4 @@
-// LINT_TAG FAA29E0E8088F24F73D91F70EF5BFF9C00FC80DD88F0A0835A8DF69AE943E4EA
+// LINT_TAG FC0D53DC77B04868856CEC00A6B0EA11CBC10DBFA2477A4E8D5232D909311055
 'use strict';
 import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -42,6 +42,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
             this.record.addAnnual = true;
             this.record.addUses = true;
             this.record.addInterval = true;
+            this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
         }
     }
 
@@ -103,6 +104,9 @@ class gtPmHistoryController extends CodeMaintenanceController {
         }
         if (this.record.addInterval) {
             pmTypes.push('Interval');
+        }
+        if (this.record.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);
         }
         let params = {
             "maintenanceDateFrom": this.record.maintenanceDateFrom,

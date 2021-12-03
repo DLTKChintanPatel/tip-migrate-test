@@ -1,4 +1,4 @@
-// LINT_TAG 342932D2943749570BFDD1FC4B281CD1C20BA6A35FEBE996565227BD34C93DD5
+// LINT_TAG 8D3894FB2671F35EEC3E39798C8F58E5D938214FAA034E9EC4C160E57DF441E9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -31,6 +31,7 @@ class SupplierFindFormController extends ComponentController {
         this.supplierListGridConfig = this.getSupplierListGridConfig();
         this.supplierListGridData = [];
         this.findForm = {};
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
     }
 
     isNullOrEmpty(field) {
@@ -44,6 +45,9 @@ class SupplierFindFormController extends ComponentController {
         angular.element('#supplierListTab').trigger('click');
         if (this.findForm.dateLastSurvayedFrom && !this.findForm.dateLastSurvayedTo) {
             this.findForm.dateLastSurvayedTo = this.findForm.dateLastSurvayedFrom;
+        }
+        if (this.findForm.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.findForm.supplier);
         }
         this.supplierListGridData = [];
         let params = {

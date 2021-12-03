@@ -1,4 +1,4 @@
-// LINT_TAG 13F35F27C19BE4875E86AA8EC4F2421CBB0603D55A39E4A0376628EE2F2FFD08
+// LINT_TAG 98EE300FE2A1F694EC404B7AA104FDC21F5CE116EB64188259D78FC3E3F4C6C8
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -112,6 +112,13 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             this.assignUILayoutDataSources(this.partView);
             this.assignUILayoutDataSources(this.standardView);
             this.assignUILayoutDataSources(this.referenceDocView);
+            if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+                this.disableValidationIcons(this.adminDrawerView);
+                this.disableValidationIcons(this.criticalView);
+                this.disableValidationIcons(this.partView);
+                this.disableValidationIcons(this.standardView);
+                this.disableValidationIcons(this.referenceDocView);
+            }
             this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             this.enableDisableField();
             if (this.isFromUIConfig) {
@@ -1626,7 +1633,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "floatLen":                0
             },
         ];
-        if (this.isViewOnlyUIConfig()) {
+        if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);

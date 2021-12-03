@@ -1,4 +1,4 @@
-// LINT_TAG AD0287B6D0FDBCD48EF29477232790A8F0B7CF81976C443CC24ACA982B8DE514
+// LINT_TAG 114DF9FB6EE9331C0A5E20327D3820C6CD18EB7EBCB5B5D615DC31CA04A73135
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,6 +18,8 @@ class PartNumberFindFormController {
         this.vari = this.dataService.returnLanguage();
         this.partNumberListGridConfig = [];
         pnff = this;
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
         this.initialize();
         let self = this;
         if ( this.vari ) {
@@ -111,6 +113,9 @@ class PartNumberFindFormController {
         this.partNumberQueryListGridData = [];
         if ( this.findForm.partNumber ) {
             this.dataService.addMRUEntry( "partNumberMRU", this.findForm.partNumber );
+        }
+        if ( this.findForm.commodityCode ) {
+            this.dataService.addMRUEntry( "commodityCodeMRU", this.findForm.commodityCode );
         }
         let params = {
             "partNumber":             this.findForm.partNumber ? ( this.findForm.partNumber ).toUpperCase() : this.findForm.partNumber,

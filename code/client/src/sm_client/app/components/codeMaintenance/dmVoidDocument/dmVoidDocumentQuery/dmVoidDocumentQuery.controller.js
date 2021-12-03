@@ -1,4 +1,4 @@
-// LINT_TAG 331CD18904821EB2019AEB17AD256D88A2B8B22FFE743622DC9EA4EB1016BA1D
+// LINT_TAG BBEEE56EBC4871F33CBC9F3C0A244A885E5F2F22F0F8D3B9687408AB5550DA40
 'use strict';
 import $log from 'hlog';
 import dmVoidDocumentController from '../dmVoidDocument.controller';
@@ -48,6 +48,7 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
             this.getDmTypeList();
         }
         this.domain.queryData.selectedStatus = [ "WE", "WA", "WR" ];
+        this.dmNumberMRUValues = this.dataService.getMRUList("dmNumberMRU");
     }
 
     getDmTypeList() {
@@ -67,6 +68,9 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
 
     queryNonconform() {
         if (this.domain.queryData.selectedStatus && this.domain.queryData.selectedStatus.length) {
+            if (this.domain.queryData.dmsn) {
+                this.dataService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmsn);
+            }
             let params = {
                 "dmsn":               this.domain.queryData.dmsn ? this.domain.queryData.dmsn : null,
                 "docTitle":           this.domain.queryData.docTitle ? this.domain.queryData.docTitle : null,

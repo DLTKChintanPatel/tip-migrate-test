@@ -1,4 +1,4 @@
-// LINT_TAG AE68445A541BDD2504741E9A031DA054FA07913A35965EE021ECD6F65A4ADDF5
+// LINT_TAG D39104778586E8A0307B8DB9DA0B3DF6725A3363237859C1EA70AABBB75A06DC
 'use strict';
 import $log from 'hlog';
 import GageRRController from '../gageRR.controller';
@@ -20,6 +20,7 @@ class GageRRQueryController extends GageRRController {
         }
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -65,6 +66,9 @@ class GageRRQueryController extends GageRRController {
         if (this.domain.queryObject.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
         } 
+        if (this.domain.queryObject.customer) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.domain.queryObject.customer);
+        }
         let params = {
             "businessUnit":    this.userData.businessUnit,
             "session":         this.domain.queryObject.session,

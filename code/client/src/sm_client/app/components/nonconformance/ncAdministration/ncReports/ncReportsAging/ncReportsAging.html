@@ -46,8 +46,11 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
-                                <input type="text" maxlength="10" class="form-control" capitalize="true" ng-model="vm.record.ncNumber" name="none" autocomplete="off"
+                                <input type="text" list="ncNumberMRUList" maxlength="10" class="form-control" capitalize="true" ng-model="vm.record.ncNumber" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].NC_NUMBER, 'NC_Number', '0b1824512fbd01f55434d4410fae0ed13293284104641dd52cff9da24061546f:3')" >
+                                <datalist id="ncNumberMRUList">
+                                    <option ng-repeat="ncNumberMRUData in vm.ncNumberMRUValues" value="{{ncNumberMRUData}}"></option>
+                                </datalist>
                             </div>
                         </div>
                         <div class="row">
@@ -64,8 +67,11 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
-                                <input type="text" maxlength="81" class="form-control" ng-model="vm.record.ncCommodity" name="none" autocomplete="off"
+                                <input type="text" list="commodityCodeMRUList" maxlength="81" class="form-control" ng-model="vm.record.ncCommodity" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', '0b1824512fbd01f55434d4410fae0ed13293284104641dd52cff9da24061546f:5')" >
+                                <datalist id="commodityCodeMRUList">
+                                    <option ng-repeat="commodityCodeMRUData in vm.commodityCodeMRUValues" value="{{commodityCodeMRUData}}"></option>
+                                </datalist>
                                 <span ng-click="vm.openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
@@ -96,8 +102,11 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}">{{vm.vari[0].RECEIVER_NUMBER}}</label>
-                                <input type="text" maxlength="50" class="form-control" ng-model="vm.record.ncRecNum" name="none" autocomplete="off"
+                                <input type="text" list="receiverNumberMRUList" maxlength="50" class="form-control" ng-model="vm.record.ncRecNum" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', '0b1824512fbd01f55434d4410fae0ed13293284104641dd52cff9da24061546f:9')" >
+                                <datalist id="receiverNumberMRUList">
+                                    <option ng-repeat="receiverNumberMRUData in vm.receiverNumberMRUValues" value="{{receiverNumberMRUData}}"></option>
+                                </datalist>
                                 <span ng-click="vm.openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
@@ -119,8 +128,11 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                                <input type="text" maxlength="30" class="form-control" ng-model="vm.record.ncSupplier" name="none" autocomplete="off"
+                                <input type="text" list="supplierMRUList" maxlength="30" class="form-control" ng-model="vm.record.ncSupplier" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '0b1824512fbd01f55434d4410fae0ed13293284104641dd52cff9da24061546f:12')" >
+                                <datalist id="supplierMRUList">
+                                    <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                                </datalist>
                                 <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
@@ -135,8 +147,11 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                                <input type="text" maxlength="30" class="form-control" ng-model="vm.record.customerNumber" ng-disabled="vm.userData.restrictCustomer" name="none" autocomplete="off"
+                                <input type="text" list="customerNumberMRUList" maxlength="30" class="form-control" ng-model="vm.record.customerNumber" ng-disabled="vm.userData.restrictCustomer" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '0b1824512fbd01f55434d4410fae0ed13293284104641dd52cff9da24061546f:14')" >
+                                <datalist id="customerNumberMRUList">
+                                    <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                                </datalist>
                                 <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
@@ -287,8 +302,11 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                                <input type="text" maxlength="30" class="form-control" ng-model="vm.record.workCenter" name="none" autocomplete="off"
+                                <input type="text" list="workCenterMRUList" maxlength="30" class="form-control" ng-model="vm.record.workCenter" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '0b1824512fbd01f55434d4410fae0ed13293284104641dd52cff9da24061546f:29')" >
+                                <datalist id="workCenterMRUList">
+                                    <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                                </datalist>
                                 <span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>

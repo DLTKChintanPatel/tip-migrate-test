@@ -1,4 +1,4 @@
-// LINT_TAG 21E1699660BC231BF6B4CB834C7ECF175EC88AD48F9975A74C436CAED9F8C17F
+// LINT_TAG F826E70E73487F8D61549EB6897199D4858E190D07A4554CAF2AB9F10A8B46D8
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -52,6 +52,7 @@ class InventoryMasterController extends ComponentController {
         this.setChangeStatusAttachmentConfig();
         this.setAccess();
         this.getActiveStatuses();
+        this.getPwAdmin();
 
         this.qrOpts = {
             "margin": 1,
@@ -170,28 +171,46 @@ class InventoryMasterController extends ComponentController {
             });
     }
 
-    getPwAdmin() {
-        const self = this;
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "moduleType":   'TCM'
-        };
+    loadGtLocationList() {
+        if (!this.domain.gtLocationList || this.domain.gtLocationList.length == 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "status":       "A",
+            };
+            this.dataService.listStockRoomLocation(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.gtLocationList = data.gtLocationList;
+                        this.domain.gtLocationList = data.gtLocationList;
+                        this.domain.gtLocationList.unshift({});
+                    }
+                });
+        }
+    }
 
-        this.dataService.getModuleSetupData(params)
-            .then(data => {
-                if (data.data.message) {
-                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    self.domain.pwAdmin = data.data.tcmPwadmin;
-                    $('#inventoryMasterMemo').attr('contenteditable', data.data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
-                    $('#changeStatusMemo').attr('contenteditable', data.data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
-                    self.timeout(() => {
-                        e.component.option({
-                            "disabled": !self.domain.pwAdmin.conditionalFormattingAllowance
-                        });
-                    }, 0);
-                }
-            });
+    getPwAdmin(e) {
+        if (!this.domain.pwAdmin || Object.keys(this.domain.pwAdmin).length == 0) {
+            const self = this;
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "moduleType":   'TCM'
+            };
+
+            this.dataService.getModuleSetupData(params)
+                .then(data => {
+                    if (data.data.message) {
+                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        self.domain.pwAdmin = data.data.tcmPwadmin;
+                        $('#inventoryMasterMemo').attr('contenteditable', data.data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
+                        $('#changeStatusMemo').attr('contenteditable', data.data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
+                    }
+                });
+        }
     }
 
     setAccess() {

@@ -16,8 +16,11 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CA_NUMBER}}">{{vm.vari[0].CA_NUMBER}}</label>
-                    <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.canumber"  name="none" autocomplete="off"
+                    <input type="text" class="form-control  has-feedback" list="caNumberMRUList" ng-model="vm.queryData.canumber"  name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].CA_NUMBER, 'CA_Number', '3a35af4ac55bf80e569cce94a63f824e58dc0c4e54e83e124cfd9df9e7d57989:1')" >
+                    <datalist id="caNumberMRUList">
+                        <option ng-repeat="caNumberMRUData in vm.caNumberMRUValues" value="{{caNumberMRUData}}"></option>
+                    </datalist>
                     <span ng-click="vm.handleCaSearch()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>

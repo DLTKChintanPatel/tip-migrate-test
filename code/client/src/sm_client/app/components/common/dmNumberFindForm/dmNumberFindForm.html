@@ -32,7 +32,10 @@
                             <label>{{vm.vari[0].DM_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input maxlength="" type="text" validate-number class="form-control input-sm " ng-model="vm.findForm.dmsn" />
+                            <input maxlength="" type="text" validate-number class="form-control input-sm " list="dmNumberMRUList" ng-model="vm.findForm.dmsn" />
+                            <datalist id="dmNumberMRUList">
+                                <option ng-repeat="dmNumberMRUData in vm.dmNumberMRUValues" value="{{dmNumberMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>   
                     <div class="row">

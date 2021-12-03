@@ -1,4 +1,4 @@
-// LINT_TAG 33899F47AA5B1C493CB1ADBBBBF867D09CB4EC1C8C1C8C977ACF2BB441AD9224
+// LINT_TAG FEBD05577F107CC37924FC64FB474E2697721BC1A530A667809DFAFD8A544920
 
 'use strict';
 import $log from 'hlog';
@@ -33,6 +33,13 @@ class ncReportsAgingController extends ncReportsController {
         this.activate();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
+        this.receiverNumberMRUValues = this.dataService.getMRUList("receiverNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU"); 
+        this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
+        
         let self = this;
         $scope.$on('tip:logout', () => {
             self.removeOrAddListeners(false);
@@ -145,6 +152,24 @@ class ncReportsAgingController extends ncReportsController {
         }
         if (this.record.ncPn) {
             this.dataService.addMRUEntry('partNumberMRU', this.record.ncPn);
+        }
+        if (this.record.ncCommodity) {
+            this.dataService.addMRUEntry('commodityCodeMRU', this.record.ncCommodity);
+        }
+        if (this.record.ncRecNum) {
+            this.dataService.addMRUEntry('receiverNumberMRU', this.record.ncRecNum);
+        }
+        if (this.record.ncSupplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.record.ncSupplier);
+        }
+        if (this.record.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);
+        }
+        if (this.record.customerNumber) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.record.customerNumber);
+        }
+        if (this.record.ncNumber) {
+            this.dataService.addMRUEntry('ncNumberMRU', this.record.ncNumber);
         }
 
         let params = {

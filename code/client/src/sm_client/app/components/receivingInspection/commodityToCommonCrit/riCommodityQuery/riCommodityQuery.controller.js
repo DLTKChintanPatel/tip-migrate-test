@@ -1,4 +1,4 @@
-// LINT_TAG F618D91BBBE1CE2C5B7E4BB24D0DC8FF9E9314C2BD73ACA92620F80464C29B6E
+// LINT_TAG BFAE0BEFE39E77734E31A232EB6CAF8C4274E79A0C2ABD416AB7E2B6E0DF7D5
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -15,6 +15,7 @@ class RiCommodityQueryController extends CommodityToCommonRelation {
         this.riCommodityQueryService = riCommodityQueryService;
         this.domain = ricommoditytocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
         this.scope.$broadcast('STATE_LOADED', this);
         $("#processCode").val("");
         $("#procCodeDesc").val("");
@@ -24,6 +25,9 @@ class RiCommodityQueryController extends CommodityToCommonRelation {
     }
 
     query() {
+        if (this.commodityCode) {
+            this.dataService.addMRUEntry('commodityCodeMRU', this.commodityCode);
+        }
         let params = {
             "commDesc":     this.description,
             "commRefNum":   this.commodityCode ? this.commodityCode.toUpperCase() : this.commodityCode,
