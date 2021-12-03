@@ -301,6 +301,9 @@
     <property name="paymentDispDit" type="string">
       <column length="1" name="PAYMENT_DISP_DIT"/>
     </property>
+    <property name="invAbbrev" type="string">
+      <column length="30" name="INV_ABBREV"/>
+    </property>
   </class>
 
   <database-object>

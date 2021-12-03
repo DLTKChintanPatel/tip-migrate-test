@@ -1,4 +1,4 @@
-// LINT_TAG 3A2F54B0E3F1897FE3279F15A0285263ADFC08D8EFBFA92F629F26ED150F6EF8
+// LINT_TAG 57566C4C075F427667DEE7A751AA35B99AE6B726D15222B5882E652B3F9D6C15
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -1453,5 +1453,92 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     private Boolean shouldSendSnAssignmentRecords(int index, List<GHostSerialAssignments> hostSerialAssignmentsList){
         return index+1 == hostSerialAssignmentsList.size()
                 || !hostSerialAssignmentsList.get(index).getWorkOrder().equals(hostSerialAssignmentsList.get(index+1).getWorkOrder());
+    }
+
+
+    @Override
+    Boolean processAgentMaterialTransactions(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = true;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        try {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Material Transaction.", logs);
+            QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
+
+            if (deltekOptions.companyID == null || deltekOptions.companyID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Material Transaction filter 'companyID' is empty");
+                return false;
+            }
+
+            List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecordsForDeltekOutbound(Arrays.asList("TCM"),
+                    "R", agentInfo.getBusinessUnit(), deltekOptions.companyID);
+            for(GHostTrans materialTransactionRecord : gHostTransList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
+                GHostTransDisp gHostTransDisp = gHostTransDispDAO.getGHostTransDisp (materialTransactionRecord.getGHostTransPk(), agentInfo);
+                if(gHostTransDisp == null){
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "TCM Material Allocation Record Failed: No G Host Trans Disp record is associated with G HOST TRANS record. G Host Trans Pk :"+ materialTransactionRecord.getGHostTransPk() +
+                                    " Transaction Type Id :"+ materialTransactionRecord.getHostOrderNumber() + "  for Work Order " + materialTransactionRecord.getQaOrderNumber() + ", Component Part Number " + materialTransactionRecord.getPartNumber() + " Quantity:  "
+                                    + materialTransactionRecord.getQtyAccepted(),logs);
+                    continue;
+                }
+                processMaterialTransaction(materialTransactionRecord, gHostTransDisp, interfaceAgentLogDTO);
+                gHostTransDAO.saveOrUpdateGHostTrans(materialTransactionRecord, false);
+                gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
+            }
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceTipQaToDeltekService.processAgentMaterialTransactions", interfaceAgentLogDTO);
+            response = false;
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+        }
+        return response;
+    }
+
+    private void processMaterialTransaction(GHostTrans materialTransactionRecord, GHostTransDisp gHostTransDisp, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        String uniqueIdentifier = "TCM Material Allocation - G Host Trans Pk :" + materialTransactionRecord.getGHostTransPk() + ", Transaction Type Id :" + materialTransactionRecord.getHostOrderNumber()
+                + " Work Order " + materialTransactionRecord.getQaOrderNumber() + ", Component Part Number " + materialTransactionRecord.getPartNumber() + ", Quantity:  " + materialTransactionRecord.getQtyAccepted();
+        boolean deltekRequestComplete = false;
+        try {
+            String interfaceTimezoneId = getInterfaceTimeZoneId(agentInfo);
+            Date currentDate = dateUtils.convertToBuTimeZone(dateUtils.getCurrentUTCDate(), interfaceTimezoneId);
+            CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = cpwwsgenericmoduleServiceClient.createMaterialTransaction(materialTransactionRecord, gHostTransDisp, agentInfo, currentDate);
+            switch(soapResponse.getSeverity()) {
+                case WARNING:
+                    materialTransactionRecord.setErrorMsg(soapResponse.getMessage());
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Info/Warning message: " + soapResponse.getMessage(), logs);
+                case SUCCESS:
+                    materialTransactionRecord.setTranstat("C");
+                    gHostTransDisp.setTranstat("C");
+                    break;
+                case ERROR:
+                    materialTransactionRecord.setTranstat("E");
+                    gHostTransDisp.setTranstat("E");
+                    materialTransactionRecord.setErrorMsg(soapResponse.getMessage());
+                    interfaceAgentNotificationService.handleAgentNotifications(materialTransactionRecord.getErrorMsg(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Error message: " + soapResponse.getMessage(), logs);
+                    break;
+                default:
+                    break;
+            }
+        } catch (Exception ex) {
+            String errorMessage = "";
+            if(deltekRequestComplete == false) {
+                errorMessage = "InterfaceTipQaToDeltekService.processMaterialTransaction Exception(while making soap request): " + ex.getMessage();
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs, AgentUtil.getStackTraceMessage(ex));
+            } else {
+                errorMessage = "InterfaceTipQaToDeltekService.processMaterialTransaction Exception(while saving data in TIPQA): " + ex.getMessage();
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage , logs, AgentUtil.getStackTraceMessage(ex));
+            }
+            logger.error("InterfaceTipQaToDeltekService.processMaterialTransaction Exception "
+                    + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
+            interfaceAgentNotificationService.handleAgentNotifications(errorMessage, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+        }
     }
 }
