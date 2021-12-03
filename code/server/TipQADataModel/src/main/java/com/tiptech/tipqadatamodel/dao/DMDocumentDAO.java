@@ -1,4 +1,4 @@
-// LINT_TAG B6E4DF392D3B6C32383B96ABA2E866491A7939C7D877F5CA43CD59676876BFA4
+// LINT_TAG AA8A9A47CBA864C2FA447987430FE34558F89FCE171D80C08D71E86313B99DC5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2028,6 +2028,10 @@ public class DMDocumentDAO extends BaseDAO {
             } else {
                 sql.append("AND (DM_DOCUMENT.DM_STATUS = :dmStatus)");
             }
+        }
+
+        if (request.isFilterNullCmRecordPk()) {
+            sql.append(" AND (DM_DOCUMENT.CM_RECORD_PK IS NULL)");
         }
 
         sql.append(" AND DM_DOCUMENT.DM_TYPE_CODE IN (SELECT DISTINCT DM_TYPE_CODE FROM DM_TYPE_HIST WHERE BUSINESS_UNIT in (:businessUnitListWithMBU)) ");

@@ -1,4 +1,4 @@
-// LINT_TAG 8052E694F23FE9B2C93A7FC842526D3B0D9D93FC8A7A0F39AC398CB88CB745B7
+// LINT_TAG 69A010B9A05A8D9E8F441020B129E0E0A20949806218307EA1C23643FBE57875
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1541,6 +1541,9 @@ public class QueryService {
                 break;
             case "APQ_CUSTOM_DATA":
                 columnName = "APQSN";
+                break;
+            case "CM_CUSTOM_DATA":
+                columnName = "CMSN";
                 break;
             default:
                 break;

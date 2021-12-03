@@ -1,4 +1,4 @@
-// LINT_TAG E6B5554B113E03EB9CF08E44CE4F7C591A8E67327BC524BFCA5A58E552D6F249
+// LINT_TAG DE996B1BA1A063BD7A431BDA131B628E41DCFBD0C5D3C80A46783B38BD3F226C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -417,6 +417,9 @@ public class CustomDataCaptureService {
             case "RSK":
                 table = "RSK_CUSTOM_DATA";
                 break;
+            case "CM":
+                table = "CM_CUSTOM_DATA";
+                break;
             default:
                 table = "SN_CUSTOM_DATA";
                 break;
@@ -665,6 +668,11 @@ public class CustomDataCaptureService {
             qType = "GT_PR";
             getTypeField(session, qType, field, opGroup);
             qType = "GT_AT";
+            getTypeField(session, qType, field, opGroup);
+        }
+
+        if("T".equals(elem.getAppliesToCM()) && "CM".equals(module)) {
+            qType = "CM";
             getTypeField(session, qType, field, opGroup);
         }
     }
