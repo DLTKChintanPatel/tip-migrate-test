@@ -1,4 +1,4 @@
-// LINT_TAG B8C5AEFE3E395F0B4D24071F15711C800258EB02F1779F0CE9D5906E4A88FD89
+// LINT_TAG 411EDE66AE096C75C1799425AE69715786F677A815560F6738EF5A3906378DC5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -25,8 +25,9 @@ class FactoryToOperationRelationController extends ComponentController {
 
     getFactoryData(factoryData, onClick) {
         let params = {
-            "businessUnit": this.userData.businessUnit,
-            "factoryCode":  factoryData.factoryCode
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? factoryData.businessUnit : this.userData.businessUnit,
+            "factoryCode":  factoryData.factoryCode,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getFactoryOperationData(params)
             .then(data => {

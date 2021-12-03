@@ -1,4 +1,4 @@
-// LINT_TAG DBB156528C0ED6ACDA1AC97745B70303521EEC22595BEFC60E7828671FAF638D
+// LINT_TAG 3AF3813B8D0EEA7649D7D2F273D5C3F665DED1912DAF0CE84080723EC547B8C7
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -14,6 +14,7 @@ class defectToFactoryRelationDomain {
         this.gridSettings = {};
         this.gridDataResults = [];
         this.recordEdited = false;
+        this.usingChildren = false;
     }
 
     clear () {

@@ -1,4 +1,4 @@
-// LINT_TAG 33551D56A6A69DE145E8462883F894D4BF06203D5C3292537438BBF0306BB78
+// LINT_TAG C74E60C2ED0E1261ED7A172D5D43DD62871FAF8C010DDBDB786D2451F794C955
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -42,6 +42,7 @@ class projectToProgramRelationQueryController extends projectToProgramRelationCo
             "businessUnit": this.userData.businessUnit,
             "project":      this.queryData.project ? this.queryData.project.toUpperCase() : "",
             "projectDesc":  this.queryData.projectDesc ? this.queryData.projectDesc : "",
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getNCProjectList(params)
             .then(data => {
@@ -81,6 +82,7 @@ class projectToProgramRelationQueryController extends projectToProgramRelationCo
 
     clearProject() {
         this.queryData = [];
+        this.domain.usingChildren = false;
     }
 }
 

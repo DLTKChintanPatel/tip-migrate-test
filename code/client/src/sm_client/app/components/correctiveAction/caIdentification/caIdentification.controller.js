@@ -1,4 +1,4 @@
-// LINT_TAG E8344EA745A75056A3BD04361AFA4508A6246DB3252948E5C6ABD4BA094CAA38
+// LINT_TAG B3ED23B70B60998A764ED559A979306CD1045B1D01B0907BBBCFC68CAC310856
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -57,6 +57,7 @@ class CaIdentificationController extends CorrectiveActionController {
             }
         } else {
             this.casn = $stateParams.casn;
+            this.goToApprovals = $stateParams.goToApprovals;
             if ($stateParams && $stateParams.caReturnStateCasn) {
                 this.domain.caReturnStateCasn = $stateParams.caReturnStateCasn;
             }
@@ -221,12 +222,15 @@ class CaIdentificationController extends CorrectiveActionController {
                             this.domain.currentCaRecordIndex = 0;
                             this.domain.setCaRecord(this.caRecord);
                             // this.domain.currentGridResults = [];
-
-                            this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
-                            this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
-                            this.initUISortingOptions();
-                            this.loadCAIdentificationData();
-                            this.showCaLinkedDocuments();
+                            if (this.goToApprovals) {
+                                this.$state.go("app.correctiveaction.caapprovals", {});
+                            } else {
+                                this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
+                                this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+                                this.initUISortingOptions();
+                                this.loadCAIdentificationData();
+                                this.showCaLinkedDocuments();
+                            }
                         }
                     }
                 });

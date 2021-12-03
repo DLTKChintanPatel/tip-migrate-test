@@ -32,7 +32,10 @@
                             <label for="routeCode">{{vm.vari[0].SM_SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control uppercase " ng-model="vm.findForm.supplier" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier')" name="none" autocomplete="off"/>
+                            <input type="text" class="form-control uppercase " list="supplierMRUList" ng-model="vm.findForm.supplier" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier')" name="none" autocomplete="off"/>
+                            <datalist id="supplierMRUList">
+                                <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

@@ -86,7 +86,10 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PREVIOUS_WORK_ORDER}}" >{{vm.vari[0].PREVIOUS_WORK_ORDER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.prevWorkOrder" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PREVIOUS_WORK_ORDER, 'Work_Order', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:9')"><span ng-click="vm.openWorkOrderFindFormModal('PWO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" list="previousWorkOrderMRUList" class="form-control"  ng-model="vm.domain.queryObject.prevWorkOrder" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PREVIOUS_WORK_ORDER, 'Work_Order', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:9')"><span ng-click="vm.openWorkOrderFindFormModal('PWO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <datalist id="previousWorkOrderMRUList">
+                        <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                    </datalist>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -94,7 +97,10 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_CENTER}}" >{{vm.vari[0].WORK_CENTER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.workCenter" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:10')"><span ng-click="vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control"  list="workCenterMRUList" ng-model="vm.domain.queryObject.workCenter" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:10')"><span ng-click="vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <datalist id="workCenterMRUList">
+                        <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                    </datalist>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -284,7 +290,10 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].BUYOFF_NC_NUMBER}}" >{{vm.vari[0].BUYOFF_NC_NUMBER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 has-feedback">
-                        <input type="text" class="form-control"  ng-model="vm.domain.queryObject.ncNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUYOFF_NC_NUMBER, 'Buyoff_NC_Number', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:34')"><span ng-click="vm.openNonconformanceFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" list="ncNumberMRUList" class="form-control"  ng-model="vm.domain.queryObject.ncNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUYOFF_NC_NUMBER, 'Buyoff_NC_Number', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:34')"><span ng-click="vm.openNonconformanceFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <datalist id="ncNumberMRUList">
+                            <option ng-repeat="ncNumberMRUData in vm.ncNumberMRUValues" value="{{ncNumberMRUData}}"></option>
+                        </datalist>
                     </div>
                 </div>
                 <div class="row margin-btn-rows"> 
@@ -340,7 +349,10 @@
                                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SUPPLIER}}" >{{vm.vari[0].SUPPLIER}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6 has-feedback">
-                                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.supplier" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:40')"><span ng-click="vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input type="text" list="supplierMRUListComp" class="form-control"  ng-model="vm.domain.queryObject.supplier" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:40')"><span ng-click="vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <datalist id="supplierMRUListComp">
+                                        <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                                    </datalist>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows"> 

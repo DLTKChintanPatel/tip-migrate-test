@@ -1,4 +1,4 @@
-// LINT_TAG 66A0FC31FB3A3619B0AAF8AF5C607902B9C66783968EC8B116F7FC89B03F897E
+// LINT_TAG C07431751187B748552E414FF55FA8E08B04835FB282B413FA1E1FC456667FE3
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -35,6 +35,7 @@ class WOQueryController extends MasterDataController {
         this.userData = this.dataService.getUser().getUserData();
         self.partNumberMRUValues = self.dataService.getMRUList('partNumberMRU');
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList('customerNumberMRU');
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         this.findFormLoaded = {};
@@ -162,6 +163,9 @@ class WOQueryController extends MasterDataController {
         }
         if (this.dataObject.mdPartNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.dataObject.mdPartNumber);
+        }
+        if (this.dataObject.mdCustomerNumber) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.dataObject.mdCustomerNumber);
         }
         this.domain.queryData = this.dataObject;
         this.domain.active = this.dataObject.mdActive;

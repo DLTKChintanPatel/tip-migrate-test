@@ -1,4 +1,4 @@
-// LINT_TAG D842264111A7D6B9065738A52639927D0747FFAFD57E1220EE671456A2ABB4B6
+// LINT_TAG B7CF0F6D41A048CA7BBCE8F3907145CE2287305290EAFBEB8077DC60682D01F3
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRel from '../internalCustSerialNumRel.controller';
@@ -29,6 +29,7 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         this.historyList = [];
 
         var self = this;
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
 
         this.stdTextElement = {
             "id":            "tastdtext",

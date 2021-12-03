@@ -1,4 +1,4 @@
-// LINT_TAG 1B1265DE90619C84E51C4BE99C87F290C06A1D835918B032ACC819E43C912AF0
+// LINT_TAG 34C11B64AF78A489B0E6BA89C3B751BE02654A3A90316BF0191C7DC24760AF25
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -45,6 +45,7 @@ class LogEventsQueryController extends LogEventsController {
 
     clearQuery() {
         this.domain.queryData = {};
+        this.domain.active = true;
     }
 
     queryData() {

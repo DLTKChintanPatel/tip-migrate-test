@@ -1,4 +1,4 @@
-// LINT_TAG FAAC4F8966FBC7D6078E12B6D241094448D6EC4C48F9D6A3C5AD9B08D831E5D1
+// LINT_TAG 882B7EB2A8EB36C9D819945391A6266CACB237FF31A1A29DBE4C90C12032A749
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -264,6 +264,9 @@ class RiFaiInspectController extends RiFaiController {
 
             if (self.domain.isNewRecord && self.domain.currentRecord.partNumber) {
                 this.dataService.addMRUEntry('partNumberMRU', self.domain.currentRecord.partNumber);
+            }
+            if (self.domain.isNewRecord && self.domain.currentRecord.vnumber) {
+                this.dataService.addMRUEntry('supplierMRU', self.domain.currentRecord.vnumber);
             }
 
             let param = angular.copy(self.domain.currentRecord);

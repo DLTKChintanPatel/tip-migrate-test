@@ -1,4 +1,4 @@
-// LINT_TAG DFC926C3423A7C1808BCCFEA897694A5622FAFE246917903A2F28DF7D1CC2EBA
+// LINT_TAG 16BFFB0150EEFE7CDEB661F3BA66B403B610469C0F79B88A1884D109778EBC7E
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -119,6 +119,8 @@ class TcDetailController extends TraceableConfigurationController {
         this.tiMissing = false;
         this.partNumFilter = '';
         this.partNumberMRUValues = this.dataService.getMRUList( "partNumberMRU" );
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.receiverNumberMRUValues = this.dataService.getMRUList( "receiverNumberMRU" );
         this.warningMessage = "";
         this.warningMessageYesNo = "";
 
@@ -145,7 +147,6 @@ class TcDetailController extends TraceableConfigurationController {
         this.uidLowerEnabled = false;
         this.uidUpperEnabled = false;
         this.targetRow = null;
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
 
         // TWJ-2345
         this.isFromUIConfig = false;
@@ -3516,6 +3517,9 @@ class TcDetailController extends TraceableConfigurationController {
             if (this.modifyTcRecord.ulPartNumber) {
                 this.dataService.addMRUEntry('partNumberMRU', this.modifyTcRecord.ulPartNumber);
             }
+            if (this.modifyTcRecord.ulReceiverNumber) {
+                this.dataService.addMRUEntry('receiverNumberMRU', this.modifyTcRecord.ulReceiverNumber);
+            }
             this.clickSave(this.modifyTcRecord).then(() => {
                 if (updateOperation) {
                     let params = {
@@ -4027,6 +4031,9 @@ class TcDetailController extends TraceableConfigurationController {
         }
         if (this.newTcRecord.ulPartNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.newTcRecord.ulPartNumber);
+        }
+        if (this.newTcRecord.ulReceiverNumber) {
+            this.dataService.addMRUEntry('receiverNumberMRU', this.newTcRecord.ulReceiverNumber);
         }
         let params = this.newTcRecord;
         params.configEffDate = params.configEffDate ? this.dateToFrmtDate(params.configEffDate) : null,
@@ -4982,6 +4989,7 @@ class TcDetailController extends TraceableConfigurationController {
     assetNumberFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows[0].toolNum) {
             this.shelfLifeUpdateModalData.toolNum = selectedRows[0].toolNum;
+            this.filterStockRoomLocationDropDownList(selectedRows[0]);
         }
         angular.element('#assetNumberQuery').modal('hide');
     }
@@ -5957,6 +5965,55 @@ class TcDetailController extends TraceableConfigurationController {
                     return Promise.resolve(false);
                 }
             });
+        }
+    }
+
+    findStorageLocationOnBlur() {
+        if (this.shelfLifeUpdateModalData && this.shelfLifeUpdateModalData.toolNum) {
+            let params = {
+                "toolNum":      this.shelfLifeUpdateModalData.toolNum,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.findAssetNumberList(params).then(data => {
+                if (data.data.message) {
+                    this.showWarningMessage(data.data.message);
+                    return;
+                }
+                let valid = (data.data.gtMasterList && data.data.gtMasterList.length > 0);
+                this.filterStockRoomLocationDropDownList(valid ? data.data.gtMasterList[0] : null);
+            });
+        } else {
+            this.gtLocationList = [];
+        }
+    }
+
+    filterStockRoomLocationDropDownList(gtMaster) {
+        if (gtMaster && gtMaster.gtMasterExt && gtMaster.gtMasterExt.useAssetStockLocRel === "T") {
+            let params = {
+                "businessUnit": gtMaster.businessUnit,
+                "toolNum":      gtMaster.toolNum
+            };
+            this.dataService.getAssetToStockRoomLocationRelList(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        let stockRoomLocationRelationList = data.assetToStockRoomLocationList.map(row =>
+                            row.location + "#" + row.gtype + "#" + row.stockRoom);
+                        this.gtLocationList = this.domain.gtLocationList.filter(row =>
+                            stockRoomLocationRelationList.includes(row.location + "#" + row.gtype + "#" + row.stockRoom));
+                        if (this.gtLocationList.length === 1) {
+                            this.shelfLifeUpdateModalData.stockRoomLocation = this.gtLocationList[0].location;
+                        }
+                        this.gtLocationList.unshift({});
+                    }
+                });
+        } else if (gtMaster) {
+            this.gtLocationList = this.domain.gtLocationList.filter(row => row.gtype == gtMaster.gtype && row.stockRoom == gtMaster.stockRoom);
+            this.gtLocationList.unshift({});
+        } else {
+            this.gtLocationList = [];
         }
     }
 }

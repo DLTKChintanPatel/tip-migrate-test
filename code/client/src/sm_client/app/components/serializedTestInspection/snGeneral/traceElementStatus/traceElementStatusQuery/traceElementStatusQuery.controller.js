@@ -1,4 +1,4 @@
-// LINT_TAG 9BCD89BA595B8B11E59AF02AEB3CFEC9D08250557F6B6AB34771A538660AC173
+// LINT_TAG F479130F56B4617A125725A95E061E3B69D10FEA9747CA5268D34E5200E0EF8E
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -28,6 +28,7 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
         this.findFormLoaded = {};
         var self = this;
 
@@ -132,6 +133,9 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
         }
         if (this.domain.queryObject.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+        }
+        if (this.domain.queryObject.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', this.domain.queryObject.workCenter);
         }
         let params = {
             "businessUnit":        this.userData.businessUnit,

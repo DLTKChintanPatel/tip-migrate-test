@@ -1,4 +1,4 @@
-// LINT_TAG 863EFCE25DB38BF9F4675C5AF013D09FA66BB60725136F903160750C8A2A3A6D
+// LINT_TAG 195A8D462E2F064DD9306F1DB6E8124D6F94CE929DD0030D1A027E3B9C36B137
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -33,6 +33,9 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.findFormLoaded = {};
         var self = this;
 
@@ -155,6 +158,21 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         }
         if (this.domain.queryObject.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+        }
+        if (this.domain.queryObject.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', this.domain.queryObject.workCenter);
+        }
+        if (this.domain.queryObject.ncNumber) {
+            this.dataService.addMRUEntry('ncNumberMRU', this.domain.queryObject.ncNumber);
+        }
+        if (this.domain.queryObject.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.domain.queryObject.supplier);
+        }
+        if (this.domain.queryObject.prevWorkOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.domain.queryObject.prevWorkOrder);
+        }
+        if (this.domain.queryObject.component) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.component);
         }
         let params = {
             "businessUnit":                this.userData.businessUnit,

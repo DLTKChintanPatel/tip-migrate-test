@@ -1,4 +1,4 @@
-// LINT_TAG 5FE7F8C23026311465D87C8180D64B45379E7C0013A48C1FAA60D4A56B95B0C4
+// LINT_TAG A7BAEC20317D4360E3B9AE11EE71175CEBE83C8F35041C0D2D89D8D5C6614A57
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -78,8 +78,9 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
 
     loadFactoryToOperationData() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedFactory.businessUnit : this.userData.businessUnit,
             "factoryCode":  this.domain.selectedFactory.factoryCode,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getFactoryOperationData(params)
             .then(data => {
@@ -128,7 +129,9 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
     deleteRelation() {
         let params = {
             "gfactoryOperationRelPk": this.selectedRelation.gfactoryOperationRelPk,
-            "factoryCode":            this.domain.selectedFactory.factoryCode
+            "factoryCode":            this.domain.selectedFactory.factoryCode,
+            "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedFactory.businessUnit : this.userData.businessUnit,
+            "queryLbu":               this.domain.usingChildren,
         };
         this.dataService.deleteFactoryToOperationCode(params).then(data => {
             if (data.data.message) {
@@ -202,12 +205,21 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && !self.newRec) {
+            if (!this.factoryToOperationRelationGridData || this.factoryToOperationRelationGridData.length == 0) {
+                self.selectedRelation = null;
+            } else if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes(0);
                 self.selectedRelationIndex = 0;
                 self.selectedRelation = self.factoryToOperationRelationGridData[self.selectedRelationIndex];
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
+            }
+            if ((self.selectedRelation && self.selectedRelation.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly || !self.selectedRelation) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("operationCode", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("operationCode", "allowEditing", true);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -229,6 +241,9 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
         };
 
         gridConfig.onCellClick = (e) => {
+            if (self.relationDataEdited == false) {
+                self.selectedRelation = e.data;
+            }
             if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("operationCode", "allowEditing", false);
@@ -418,6 +433,8 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
             }
         }
         if (!exists) {
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedFactory.businessUnit : this.userData.businessUnit,
+            params.queryLbu = this.domain.usingChildren;
             this.dataService.saveFactoryToOperationCode(params).then(result => {
                 if (result.data.message) {
                     if (result.data.message == "ENTER_VALID_OPERATION_CODE") {

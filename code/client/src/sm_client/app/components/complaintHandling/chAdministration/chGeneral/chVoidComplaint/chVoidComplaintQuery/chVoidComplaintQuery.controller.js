@@ -1,4 +1,4 @@
-// LINT_TAG 3F80860116E6653205A6EED182FD571FD58B46C5A43F50451E6AD8C0062A6068
+// LINT_TAG 1878B34B64A18B318B3E7FAF04F0587323E76307B32CA9A378B94F9B4AD0F8C3
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -23,6 +23,7 @@ class ChVoidComplaintQueryController extends ChVoidComplaintController {
         }
         this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.domain.customerMRUValues = this.dataService.getMRUList("customerMRU");
+        this.domain.chNumberMRUValues = this.dataService.getMRUList("chNumberMRU");
         if (this.domain.loadStatus) {
             this.domain.loadStatus = false;
             this.selectAllOpenStatus();
@@ -68,6 +69,9 @@ class ChVoidComplaintQueryController extends ChVoidComplaintController {
         }
         if (this.domain.queryData.customerNumber) {
             this.dataService.addMRUEntry("customerMRU", this.domain.queryData.customerNumber);
+        }
+        if (this.domain.queryData.chnumber) {
+            this.dataService.addMRUEntry("chNumberMRU", this.domain.queryData.chnumber);
         }
 
         let params = {

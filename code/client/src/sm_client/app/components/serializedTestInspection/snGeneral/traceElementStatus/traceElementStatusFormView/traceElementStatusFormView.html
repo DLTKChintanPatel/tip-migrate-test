@@ -186,7 +186,10 @@
                     <label style="float:right" >{{ vm.vari[0].WORK_CENTER}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
-                    <input type="text" maxlength="30" ng-model="vm.domain.selectedListRow.workCenter" class="form-control" capitalize="true" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', 'e74b411ffe028da5ef8887af569b88e813ecea0321b161ab1a92c62bea109918:22')"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="30" list="workCenterMRUList" ng-model="vm.domain.selectedListRow.workCenter" class="form-control" capitalize="true" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', 'e74b411ffe028da5ef8887af569b88e813ecea0321b161ab1a92c62bea109918:22')"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <datalist id="workCenterMRUList" ng-disabled="vm.isTraceElementStatusViewOnly() || vm.domain.selectedListRow.snTransCurrPk > 0">
+                        <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                    </datalist>
                 </div>
             </div>
             <div class="row margin-btn-rows">   

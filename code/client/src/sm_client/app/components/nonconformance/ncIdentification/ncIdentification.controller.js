@@ -1,4 +1,4 @@
-// LINT_TAG 9EB144E618BB8B32224706AC8A78FEECEE0A7FA9DC2A8172A813BC36FA31C976
+// LINT_TAG BDA94260515B3411CF0581F69510A2F8B879ED68697F4E0D35009689495000AB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -75,6 +75,7 @@ class NcIdentificationController extends NonconformanceController {
             }
         } else {
             this.ncsn = $stateParams.ncsn;
+            this.goToApprovals = $stateParams.goToApprovals;
         }
 
         this.userData = this.dataService.getUser().getUserData();
@@ -293,33 +294,37 @@ class NcIdentificationController extends NonconformanceController {
                     this.ncRecord = this.ncData.ncRecord;
                     this.setHoldRelData();
                     super.setHeaderInfo( this.ncRecord, this.parentScope );
-                    // let row = {
-                    //     "ncSupplier":    this.ncRecord.ncSupplier,
-                    //     "siteCode":      this.ncRecord.siteCode,
-                    //     "ncNumber":      this.ncRecord.ncnumber,
-                    //     "ncType":        this.ncRecord.ncType,
-                    //     "ncStatus":      this.ncRecord.ncStatus,
-                    //     "ncPartNumber":  this.ncRecord.ncPn,
-                    //     "ncDateCreated": this.ncRecord.ncDateCreat,
-                    //     "ncDateClosed":  this.ncRecord.ncDateCls,
-                    //     "ncSummary":     this.ncRecord.ncSummary,
-                    //     "ncPo":          this.ncRecord.ncPo,
-                    //     "ncLn":          this.ncRecord.ncLn,
-                    //     "releaseNum":    this.ncRecord.releaseNum,
-                    //     "isNcViewOnly":  true
-                    // };
-
-                    // this.domain.setNcList( [] );
-                    // this.domain.currentGridResults = [];
-                    // this.domain.currentNcRecordIndex = 0;
-                    // this.domain.setSelectedListRow( row );
                     this.updateWithNcRecord(this.ncRecord);
-                    this.setAccess();
-                    this.initUISortingOptions();
-                    this.loadNcIdentificationData();
-                    this.getWorkOrder();
-                    this.getAssociatedWo();
-                    this.serialMasterList = this.ncData.serialMaster;
+                    if (this.goToApprovals) {
+                        this.$state.go("app.nonconformance.ncapprovals", {});
+                    } else {
+                        // let row = {
+                        //     "ncSupplier":    this.ncRecord.ncSupplier,
+                        //     "siteCode":      this.ncRecord.siteCode,
+                        //     "ncNumber":      this.ncRecord.ncnumber,
+                        //     "ncType":        this.ncRecord.ncType,
+                        //     "ncStatus":      this.ncRecord.ncStatus,
+                        //     "ncPartNumber":  this.ncRecord.ncPn,
+                        //     "ncDateCreated": this.ncRecord.ncDateCreat,
+                        //     "ncDateClosed":  this.ncRecord.ncDateCls,
+                        //     "ncSummary":     this.ncRecord.ncSummary,
+                        //     "ncPo":          this.ncRecord.ncPo,
+                        //     "ncLn":          this.ncRecord.ncLn,
+                        //     "releaseNum":    this.ncRecord.releaseNum,
+                        //     "isNcViewOnly":  true
+                        // };
+
+                        // this.domain.setNcList( [] );
+                        // this.domain.currentGridResults = [];
+                        // this.domain.currentNcRecordIndex = 0;
+                        // this.domain.setSelectedListRow( row );
+                        this.setAccess();
+                        this.initUISortingOptions();
+                        this.loadNcIdentificationData();
+                        this.getWorkOrder();
+                        this.getAssociatedWo();
+                        this.serialMasterList = this.ncData.serialMaster;
+                    }
                 }
             });
         } else {

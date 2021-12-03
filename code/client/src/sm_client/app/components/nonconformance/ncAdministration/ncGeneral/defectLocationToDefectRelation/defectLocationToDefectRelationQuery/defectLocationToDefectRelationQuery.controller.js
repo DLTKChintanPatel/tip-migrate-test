@@ -1,4 +1,4 @@
-// LINT_TAG 2921FB11DB5ED53CB71938A47B3BD5A4E88B4768920DB9A2ACF67A1750085979
+// LINT_TAG ABDD7AC7D1AF984AF88DCE8032261C65B533512DEB48B3E0EAE3BE758977BDEE
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -33,18 +33,18 @@ class defectLocationToDefectRelationQueryController extends defectLocationToDefe
 
     queryDefectLocation() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            defectLocation: this.queryData.defectLocation ? this.queryData.defectLocation.toUpperCase() : "",
-            defectLocDesc: this.queryData.defectLocDesc ? this.queryData.defectLocDesc : ""
-        }
+            "businessUnit":   this.userData.businessUnit,
+            "defectLocation": this.queryData.defectLocation ? this.queryData.defectLocation.toUpperCase() : "",
+            "defectLocDesc":  this.queryData.defectLocDesc ? this.queryData.defectLocDesc : "",
+            "queryLbu":       this.domain.usingChildren
+        };
         this.dataService.getNcdefectLocationList(params)
             .then(data => {
                 $log.info('DefectLocationList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalDefectLocationWarningModal').modal('show');
-                }
-                else {
+                } else {
                     this.domain.defectLocationList = data.data.defectLocationList;
                     this.domain.selectedDefectLocation = null;
                     this.navigateToListTab();
@@ -52,16 +52,16 @@ class defectLocationToDefectRelationQueryController extends defectLocationToDefe
             });
     }
 
-    navigateToListTab(){
-        this.$state.go('app.defectlocationtodefectrelation.defectlocationtodefectrelationlist'); 
+    navigateToListTab() {
+        this.$state.go('app.defectlocationtodefectrelation.defectlocationtodefectrelationlist');
     }
 
     //Find Form Start
 
     openDefectLocationFindForm () {
         angular.element( '#defectLocationQuery' ).modal( 'show' );
-		let moduleType = "NC";
-        openDefectLocationFindForm( this , moduleType, false );
+        let moduleType = "NC";
+        openDefectLocationFindForm( this, moduleType, false );
     }
 
     defectLocationFindFormGridClickOK ( selectedRow ) {
@@ -72,8 +72,9 @@ class defectLocationToDefectRelationQueryController extends defectLocationToDefe
 
     //Find Form End
 
-    clearDefectLocation(){
+    clearDefectLocation() {
         this.queryData = [];
+        this.domain.usingChildren = false;
     }
 }
 

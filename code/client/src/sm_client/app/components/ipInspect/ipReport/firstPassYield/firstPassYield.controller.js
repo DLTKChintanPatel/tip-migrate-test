@@ -1,4 +1,4 @@
-// LINT_TAG C05756A24DE08A41DD8EC36717B3555C8782004CBAF60BD7546B39623FB81484
+// LINT_TAG 44452D32B7CBFB1DCEA3D310EB6EC514B7959217E513494D7AAFBC712A87C977
 'use strict';
 import $log from 'hlog';
 
@@ -32,6 +32,10 @@ class FirstPassYieldController extends ComponentController {
         this.clearFields();
 
         let self = this;
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
 
         $scope.$on('tip:logout', () => {
             $log.info("FirstPassYieldController tip:logout");
@@ -67,6 +71,19 @@ class FirstPassYieldController extends ComponentController {
             if (this.params.toDate) {
                 this.params.dateTo = this.dateToFrmtDate(this.params.toDate);
             }
+            if (this.params.workOrder) {
+                this.dataService.addMRUEntry('workOrderMRU', this.params.workOrder);
+            }
+            if (this.params.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.params.partNumber);
+            }
+            if (this.params.workCenter) {
+                this.dataService.addMRUEntry('workCenterMRU', this.params.workCenter);
+            }
+            if (this.params.commodityCode) {
+                this.dataService.addMRUEntry('commodityCodeMRU', this.params.commodityCode);
+            }
+
             this.getReport();
         } else {
             this.messageDialogBoxService.show("RPT_GEN_DATE_REQ", this.enums.MESSAGE_DIALOG_BOX.OK);

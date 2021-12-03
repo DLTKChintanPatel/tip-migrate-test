@@ -1,4 +1,4 @@
-// LINT_TAG FD96CC4C415961CF88784FDD7D3EF72BCD40966FBBB474DBF9D27FF42264F70D
+// LINT_TAG B03ED75DCE28581CD38851900BE169302264E956B202FCDB9D034E60F426D850
 'use strict';
 
 import $log from 'hlog';
@@ -44,7 +44,8 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
         if (!notLoad) {
             let params = {
                 "project":      this.domain.currentSelectedRecord.project,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+                "queryLbu":     this.domain.usingChildren
             };
             this.service.getGdProjectToLoginList(params).then(result => {
                 if (result.message) {
@@ -95,6 +96,14 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
                 }
             } else {
                 self.disableDeleteButton = true;
+                self.selectedRelation = null;
+            }
+            if ((self.selectedRelation && self.selectedRelation.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly || !self.selectedRelation) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("loginid", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("loginid", "allowEditing", true);
             }
         };
 
@@ -242,7 +251,8 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
                     });
                     let params = {
                         "gdProjectToLoginList": relationList,
-                        "businessUnit":         this.userData.businessUnit
+                        "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+                        "queryLbu":             this.domain.usingChildren
                     };
                     this.saveRelations(params);
                 }
@@ -253,7 +263,7 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
                 this.selectedRelation.firstname = selectedRows[0].firstName;
                 this.selectedRelation.lastname = selectedRows[0].lastName;
                 this.selectedRelation.origBusinessUnit = selectedRows[0].businessUnit;
-                this.selectedRelation.businessUnit = this.userData.businessUnit; 
+                this.selectedRelation.businessUnit = this.userData.businessUnit;
                 this.domain.relationDataEdited = true;
             }
         }
@@ -280,7 +290,8 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
             }).lastIndexOf(this.selectedRelation.loginid)) {
                 let params = {
                     "gdProjectToLoginList": [ this.selectedRelation ],
-                    "businessUnit":         this.userData.businessUnit
+                    "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+                    "queryLbu":             this.domain.usingChildren
                 };
                 this.saveRelations(params);
             } else {
@@ -337,7 +348,8 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
     deleteRelation() {
         let params = {
             "gdProjectToLogin": this.selectedRelation,
-            "businessUnit":     this.selectedRelation.businessUnit
+            "businessUnit":     this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            "queryLbu":         this.domain.usingChildren
         };
 
         this.service.deleteGdProjectToLogin(params).then(data => {

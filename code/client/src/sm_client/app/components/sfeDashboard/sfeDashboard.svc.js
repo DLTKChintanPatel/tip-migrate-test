@@ -1,4 +1,4 @@
-// LINT_TAG 53A80ACAE2126F58A89A42D4B8FDD172A295FB4CA2554DDE676285694C34858A
+// LINT_TAG 843F2FC5008388357D2BAC3A2EEFF72AE5D03AABC7CB73626914F8E38FF9B74D
 'use strict';
 import $log from 'hlog';
 
@@ -321,7 +321,7 @@ class SfeDashboardService  {
             },
             {
                 "alignment": 'center',
-                "dataField": 'sfePriroity',
+                "dataField": 'sfePriority',
                 "caption":   lang.SFE_PRIORITY
             },
             {

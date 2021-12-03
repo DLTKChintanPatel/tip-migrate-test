@@ -111,7 +111,10 @@
             <div class="row">
                 <div class="col-md-4 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREV_WO}}" >{{vm.vari[0].PREV_WO}}</label>
-                    <input type="text" maxlength="50" class="form-control" ng-model="vm.record.prevWorkOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PREV_WO, 'Work_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:18')"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkOrderFindFormModal('PWO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" list="prevWorkOrderMRUList" maxlength="50" class="form-control" ng-model="vm.record.prevWorkOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PREV_WO, 'Work_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:18')"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkOrderFindFormModal('PWO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <datalist id="prevWorkOrderMRUList" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()">
+                        <option ng-repeat="workOrderMRUData in vm.workOrderMRUValues" value="{{workOrderMRUData}}"></option>
+                    </datalist>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_OPERATION}}" >{{vm.vari[0].DATE_OF_OPERATION}}</label>
@@ -153,7 +156,10 @@
             <div class="row">
                 <div class="col-md-4 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}" >{{vm.vari[0].WORK_CENTER}}</label>
-                    <input type="text" maxlength="30" class="form-control" ng-model="vm.record.workCenter" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:26')"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" list="workCenterMRUList" maxlength="30" class="form-control" ng-model="vm.record.workCenter" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:26')"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <datalist id="workCenterMRUList" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()">
+                        <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                    </datalist>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <fieldset class="scheduler-border">
@@ -315,8 +321,11 @@
                             <div class="row">
                                 <div class="col-md-12 col-sm-12 has-feedback">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}" >{{vm.vari[0].SUPPLIER}}</label>
-                                    <input type="text" maxlength="30" class="form-control" ng-model="vm.record.compvend" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
+                                    <input type="text" list="supplierMRUListComp" maxlength="30" class="form-control" ng-model="vm.record.compvend" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
                                         ng-change="vm.updateSiteCode();vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:43')"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <datalist id="supplierMRUListComp" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()">
+                                        <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                                    </datalist>
                                 </div>
                             </div>
                             <div class="row">

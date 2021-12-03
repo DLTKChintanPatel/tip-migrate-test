@@ -1,4 +1,4 @@
-// LINT_TAG A7BD05AAEFFE0F37F729F550C75E21A6569FEA52A804374D1B0DB30978524443
+// LINT_TAG 9B78A6D3346F80F8F25625393FB1F1B6E931D012A9020D87F2BFC24212157183
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -26,6 +26,7 @@ class RiFaiQueryController extends RiFaiController {
             this.initQueryData();
         }
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.activate();
 
         var self = this;
@@ -99,6 +100,9 @@ class RiFaiQueryController extends RiFaiController {
     runFaiQuery () {
         if (this.domain.queryData.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+        }
+        if (this.domain.queryData.vnumber) {
+            this.dataService.addMRUEntry('supplierMRU', this.domain.queryData.vnumber);
         }
         // build params
         let params = {};

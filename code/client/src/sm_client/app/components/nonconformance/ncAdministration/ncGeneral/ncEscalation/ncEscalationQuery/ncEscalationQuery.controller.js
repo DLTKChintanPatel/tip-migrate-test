@@ -1,4 +1,4 @@
-// LINT_TAG 93EF4A27827F390FBCA25BF6635A78DAEBA1B62A1CE69BE28BBD6CBBAE22C4B0
+// LINT_TAG C64AD001FF42113EC38C5AE2999DD7394B56C73121B5EFBAD9705E0251738EDC
 'use strict';
 import $log from 'hlog';
 import ncEscalationController from '../ncEscalation.controller';
@@ -21,6 +21,7 @@ class ncEscalationQueryController extends ncEscalationController {
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         var self = this;
+        this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
         $scope.$on('tip:logout', () => {
             $log.info("ncEscalationQuery tip:logout");
             self.removeOrAddListeners(false);
@@ -63,6 +64,9 @@ class ncEscalationQueryController extends ncEscalationController {
 
     queryNonconform() {
         if (this.queryData.selectedStatus) {
+            if (this.queryData.ncnumber) {
+                this.dataService.addMRUEntry('ncNumberMRU', this.queryData.ncnumber);
+            }
             this.domain.queriedData = this.queryData;
             let params = {
                 "ncType":           this.queryData.ncType ? this.queryData.ncType : null,

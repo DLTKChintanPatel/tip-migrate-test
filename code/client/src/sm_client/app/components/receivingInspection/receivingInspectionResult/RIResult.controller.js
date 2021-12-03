@@ -1,4 +1,4 @@
-// LINT_TAG 22DDDC37F716F887DC5039E35CE1A4925C3615DE3977F44648B4F22407AAEF43
+// LINT_TAG AFC7F2926C98466CE08F2F792746249A2957576D3E0A96BF301252C794061477
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1105,6 +1105,11 @@ class RIResultController extends ReceivingInspectionController {
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataConfirmMsgs = [];
                 this.warningMessage = errorMsg;
+                //Cancel transaction list update
+                this.domain.modifiedRiIdentRec.transactList = angular.copy(this.domain.riIdentRec.transactList);
+                this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = angular.copy(this.domain.riIdentRec.riRecord.qtyAccepted);
+                this.domain.modifiedRiIdentRec.riRecord.qtyOpen = angular.copy(this.domain.riIdentRec.riRecord.qtyOpen);
+                this.loadGridData();
                 angular.element('#riresultwarningmodal').modal('show');
             } else {
                 // If there are Warnings, user must accept them to continue

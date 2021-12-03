@@ -27,10 +27,13 @@
                     <label>{{ vm.vari[0].SUPPLIER}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
-                    <input type="text" ng-model="vm.domain.selectedListRow.supplier" class="form-control" capitalize="true"
+                    <input type="text" list="supplierMRUList" ng-model="vm.domain.selectedListRow.supplier" class="form-control" capitalize="true"
                      ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.supplierSiteCodeDisabled" 
                      ng-blur="(vm.domain.selectedListRow && vm.domain.selectedListRow.riMasterPk == 0) && vm.validateSupplierAndGetSiteCodes(true)" name="none" autocomplete="off"
                      ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:1')">
+                    <datalist id="supplierMRUList" ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.supplierSiteCodeDisabled">
+                        <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                    </datalist>
                     <span ng-click="vm.domain.selectedListRow.supplier && vm.supplierDrillDownOpen()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
                     <span ng-click="!vm.isRiMasterViewOnly() && vm.domain.selectedListRow && !vm.domain.selectedListRow.riMasterPk > 0 && !vm.domain.supplierSiteCodeDisabled && vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
                 </div>

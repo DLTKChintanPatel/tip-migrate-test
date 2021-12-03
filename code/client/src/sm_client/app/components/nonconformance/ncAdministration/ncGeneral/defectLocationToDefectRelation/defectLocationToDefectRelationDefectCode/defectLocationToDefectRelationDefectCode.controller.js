@@ -1,4 +1,4 @@
-// LINT_TAG AD52FEA73B4C7C42104AB49295DC03078291DDFAA5ECB553755A0056F0D112C
+// LINT_TAG 32E0B20919CAD603203906E4784BA9B19F35D1477AE690AD8BC327188B2E313A
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -75,8 +75,9 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
 
     loadDefectLocationToDefectData() {
         let params = {
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit":   this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedDefectLocation.businessUnit : this.userData.businessUnit,
             "defectLocation": this.domain.selectedDefectLocation.defectLocation,
+            "queryLbu":       this.domain.usingChildren
         };
         this.dataService.getDefectLocationDefectData(params)
             .then(data => {
@@ -124,7 +125,9 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
     deleteRelation() {
         let params = {
             "gdefectLocRelPk": this.selectedRelation.gdefectLocRelPk,
-            "defectLocation":  this.domain.selectedDefectLocation.defectLocation
+            "defectLocation":  this.domain.selectedDefectLocation.defectLocation,
+            "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedDefectLocation.businessUnit : this.userData.businessUnit,
+            "queryLbu":        this.domain.usingChildren,
         };
         this.dataService.deleteDefectLocationToDefectCode(params).then(data => {
             if (data.data.message) {
@@ -191,11 +194,21 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
             let dataGrid = getGridInstance(self.gridListContainer);
             var keys = e.component.getSelectedRowKeys();
             let lastSelectedRow = self.selectedRelation;
-            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+            if (!this.defectLocationToDefectRelationGridData || this.defectLocationToDefectRelationGridData.length == 0) {
+                self.selectedRelation = null;
+            } else if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                 e.component.selectRowsByIndexes(0);
                 self.selectedRelation = dataGrid.getKeyByRowIndex(0);
             } else if (lastSelectedRow) {
                 dataGrid.selectRows(self.selectedRelation, false);
+            }
+
+            if ((self.selectedRelation && self.selectedRelation.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly || !self.selectedRelation) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("defectCode", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("defectCode", "allowEditing", true);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -219,6 +232,9 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
         };
 
         gridConfig.onCellClick = (e) => {
+            if (self.relationDataEdited == false) {
+                self.selectedRelation = e.data;
+            }
             if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("defectCode", "allowEditing", false);
@@ -405,6 +421,8 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
             }
         }
         if (!exists) {
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedDefectLocation.businessUnit : this.userData.businessUnit,
+            params.queryLbu = this.domain.usingChildren;
             this.dataService.saveDefectLocationToDefectCode(params).then(data_ => {
                 if (data_.data.message) {
                     if (data_.data.message == "ENTER_VALID_DEFECT_CODE") {
@@ -414,7 +432,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                             this.loadDefectLocationToDefectData();
                         }
                     } else {
-                        this.warningMessage = data_.data.message;
+                        this.warningMessage = this.getVariMessage(result.data.message);
                         angular.element('#defectLocationToDefectRelWarningModal').modal('show');
                     }
                     if (!this.multiSelectProgramFindForm) {

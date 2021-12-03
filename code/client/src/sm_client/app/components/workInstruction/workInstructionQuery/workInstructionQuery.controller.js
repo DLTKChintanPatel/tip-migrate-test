@@ -1,4 +1,4 @@
-// LINT_TAG A6436E761B82D8298FC06D1125E9BA508D02DD202942E4BF7280C4929C4AC8AB
+// LINT_TAG 7B55B1FACC27B165DE9477A1417D8DE15A4982C2E78DE63DC0C86734CEF9DCFA
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -51,6 +51,8 @@ class WorkInstructionQueryController extends WorkInstructionController {
         this.domain.workInstructions.disallowApprove = true;
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         let self = this;
         this.findFormLoaded = {};
 
@@ -85,6 +87,9 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     queryRouting() {
+        if (this.domain.queryData.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
+        }
         this.domain.workInstructions = {};
         this.domain.workInstructions.header = {};
         this.domain.workInstructions.queryType = "routing";
@@ -253,6 +258,9 @@ class WorkInstructionQueryController extends WorkInstructionController {
         }
         if (this.domain.dataObject.mdPartNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.dataObject.mdPartNumber);
+        }
+        if (this.domain.dataObject.mdCustomerNumber) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.domain.dataObject.mdCustomerNumber);
         }
 
         this.dataService.getWOQueryResult( params ).then( data => {

@@ -77,8 +77,11 @@
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].SUPPLIER}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.supplier" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"
+                        <input type="text" class="form-control input" list="supplierMRUList" ng-model="vm.domain.headerData.supplier" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"
                         ng-onblur="vm.validateSupplier();" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:2')" />
+                        <datalist id="supplierMRUList">
+                            <option ng-repeat="mruData in vm.domain.supplierMRUValues" value="{{mruData}}"></option>
+                        </datalist>
                         <span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -99,13 +102,13 @@
                 <div class="row">
                     <div class="col-sm-12 form-group has-feedback">
                         <label>{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.partNumber" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"
+                        <input type="text" class="form-control input" list="partNumberMRUList" ng-model="vm.domain.headerData.partNumber" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"
                         name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:6')" />
-                        <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
+                        <datalist id="partNumberMRUList">
+                            <option ng-repeat="mruData in vm.domain.partNumberMRUValues" value="{{mruData}}"></option>
+                        </datalist>
+                        <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                             <i class="fa fa-ellipsis-v"></i>
-                            <datalist id="partNumberMRUList">
-                                <option ng-repeat="mruData in vm.domain.partNumberMRUValues" value="{{mruData}}"></option>
-                            </datalist>
                         </span>
                         <span 
                             ng-click="vm.showInfoDrilldownFrom(vm.domain.headerData.partNumber, vm.vari[0].PART_NUMBER, vm.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER)" 

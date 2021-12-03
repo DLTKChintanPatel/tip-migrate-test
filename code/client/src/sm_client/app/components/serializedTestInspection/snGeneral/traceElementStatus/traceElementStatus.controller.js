@@ -1,4 +1,4 @@
-// LINT_TAG 22CEC216F7158DE908DDA8628BFCD5ED0E7749FE8B532CA9D654F9CE9BA382A7
+// LINT_TAG 583F02AAD64A6A3C1E0E5AD3B3197B3B12F7599BAADAD8DEBE904B8B7A6E024C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -136,6 +136,9 @@ class TraceElementStatusController extends ComponentController {
             }
             if (this.domain.selectedListRow.partNumber && (!isDeleting || this.domain.selectedListRow.snTransCurrPk == 0)) {
                 this.dataService.addMRUEntry('partNumberMRU', this.domain.selectedListRow.partNumber);
+            }
+            if (this.domain.selectedListRow.workCenter && (!isDeleting || this.domain.selectedListRow.snTransCurrPk == 0)) {
+                this.dataService.addMRUEntry('workCenterMRU', this.domain.selectedListRow.workCenter);
             }
             let params = {
                 "snTransCurr":  this.domain.selectedListRow,

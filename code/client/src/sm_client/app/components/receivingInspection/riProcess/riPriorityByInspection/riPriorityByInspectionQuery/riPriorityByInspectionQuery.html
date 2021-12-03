@@ -5,11 +5,14 @@
                 <div class="col-md-6">
                     <label>{{vm.vari[0].RECEIVER_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" ng-model="vm.domain.query.receiverNum" capitalize="true" name="none" autocomplete="off"
+                        <input type="text" class="form-control" list="receiverNumberMRUList" ng-model="vm.domain.query.receiverNum" capitalize="true" name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:0')">
                         <span ng-click="vm.openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
+                        <datalist id="receiverNumberMRUList">
+                            <option ng-repeat="mruData in vm.receiverNumberMRUValues" value="{{mruData}}"></option>
+                        </datalist>
                     </div>
                 </div>
             </div>

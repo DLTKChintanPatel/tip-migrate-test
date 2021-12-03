@@ -1,4 +1,4 @@
-// LINT_TAG 9064560C2B978B537B2663383900413B75B8159B2DFAA84DCF67485189F22304
+// LINT_TAG C5E7992D1C2137B14FC7C98C3297717873B307C9DFE19BAE6AB6F816FFA44B66
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -13,6 +13,7 @@ class factoryToDefectRelationDomain {
         this.selectedFactoryIndex = -1;
         this.selectedFactory = null;
         this.recordEdited = false;
+        this.usingChildren = false;
     }
 
     clear () {
