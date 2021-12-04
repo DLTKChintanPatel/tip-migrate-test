@@ -1,4 +1,4 @@
-// LINT_TAG C5CD1949B5E7DB43A379E7B9A35124F246E0649520C3D66900E42555E3E41679
+// LINT_TAG 4449AB8A2AA33FCA4D56D17010C1C0F76D506B9BA765CD4FEB45715B2027BAD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentsInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.D365RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeltekRestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailMsgRequestDTO;
@@ -239,6 +240,19 @@ public class InterfaceController {
         BaseDTO response = null;
         try {
             response = interfaceService.testRestConnection(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.toString());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/testD365RestConnection", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO testD365RestConnection(@RequestBody D365RestConnectionRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            response = interfaceService.testD365RestConnection(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

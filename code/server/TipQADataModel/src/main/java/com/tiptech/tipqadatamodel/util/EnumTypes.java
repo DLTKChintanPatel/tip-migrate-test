@@ -1,4 +1,4 @@
-// LINT_TAG 3110EC7F0850D5250EB9CA411750C19A9F89C2C78DF5863FF32D82F82D009AA9
+// LINT_TAG 85A8239C0720CFECAAEBDB675F75CB774AF5D3D4EDA9D587A1C0FC5CAEE84C85
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -274,6 +274,7 @@ public final class EnumTypes {
         MANUGISTICS ("MANU", "IManu"),
         ORACLE ("ORACLE", "IOracle"),
         SAP ("SAP", "ISAP"),
+        D365 ("D365", "ID365"),
         CRONS ("CRONS", "Crons"),
         REPORTS("REPORTS", "Reports"),
         TIPQA ("TIPQA", "IGeneric");
@@ -379,6 +380,7 @@ public final class EnumTypes {
         ERPLN104(MRP_TYPE.INFOR, "ERPLN 10.4"),
         ERPLN104DIR(MRP_TYPE.INFOR, "ERPLN 10.4 DIR"),
         S4HANA1909CLOUD(MRP_TYPE.SAP, "S/4 HANA - 1909 Cloud"),
+        D365FAO(MRP_TYPE.D365, "Finance & Operations"),
         ECC60EHP7(MRP_TYPE.SAP, "ECC6.0-EhP7"),
         V11 (MRP_TYPE.ORACLE, "V11.5.10"),
         R12 (MRP_TYPE.ORACLE, "R12"),

@@ -1,4 +1,4 @@
-// LINT_TAG 7218C93225A069A64E1FD00F1E7C9680020ADBB58A27499ED405124100834E68
+// LINT_TAG 36162C23CCD7CF13706CBAD8F3F4D7E6999C67DA409E8D94DDFA76AFF83EC33
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -104,6 +104,7 @@ import com.tiptech.tipqadatamodel.dto.AgentTEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentTRIRoutingsOptions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.D365RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeltekRestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailMsgResponseDTO;
@@ -402,6 +403,31 @@ public class InterfaceService {
                 response.setMessage(statusCode.value()  +": " + statusCode.getReasonPhrase());
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             }
+        }
+
+        return response;
+    }
+
+    public BaseDTO testD365RestConnection(D365RestConnectionRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        D365RestService restService = new D365RestService();
+        boolean authenticationSuccess = false;
+        try {
+            authenticationSuccess = restService.addAuthentication(request.getErpProperties(), request.getWebServiceUrl());
+        } catch (HttpStatusCodeException ex) {
+            response.setMessage(ex.getMessage());
+        } catch (IOException ex) {
+            response.setMessage(ex.getMessage());
+        } catch (RestClientException ex) {
+            response.setMessage(ex.getMessage());
+        }
+
+        if(authenticationSuccess) {
+            response.setMessage("Connection Success!");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        } else if (restService.getError() != null){
+            response.setMessage(restService.getError());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
 
         return response;
