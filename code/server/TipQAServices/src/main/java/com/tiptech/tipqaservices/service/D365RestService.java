@@ -1,4 +1,4 @@
-// LINT_TAG 6E329A3E980B368DD0D9CF40847CB3F6F29F19CCAE428D37BDAFFA384306381B
+// LINT_TAG E292E7C8903D53DE0F713ED1B831377AA6ADB97C793BFB33A0E0186E3A0ECCE4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -71,7 +71,7 @@ public class D365RestService {
         //get token
         MultiValueMap<String, Object> req_payload = new LinkedMultiValueMap<>();
         req_payload.add("tenant_id", d365Properties.getTenantId());
-        //sreq_payload.add("client_id", d365Properties.getClientId());
+        req_payload.add("client_id", d365Properties.getClientId());
         req_payload.add("client_secret", d365Properties.getClientSecret());
         req_payload.add("grant_type", "client_credentials");
         req_payload.add("resource", url);
