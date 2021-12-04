@@ -1,4 +1,4 @@
-// LINT_TAG 94C94D41A5EEF5E0E71483AAE7F01B8216E73B7ECCD78C69D9D4ACF3EA811EA3
+// LINT_TAG 40EFDD9DCE788EBCB55373FE3D25EE2EC166C8C47131470F1CB0B058F64AAC7B
 'use strict';
 
 import $log from 'hlog';
@@ -47,8 +47,9 @@ class CmLoginIdRelationController extends ApprovalGroupController {
     loadCmLoginIdRelationGridData() {
         if (!this.gridDataCopyBeforeInserting) {
             let params = {
-                "businessUnit":  this.userData.businessUnit,
+                "businessUnit":  this.domain.currentSelectedRecord.businessUnit,
                 "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
+                "queryLbu":      this.domain.usingChildren
             };
             this.cmLoginIdRelationService.getApprovalLoginIdRelation(params).then(data => {
                 if (data.message) {

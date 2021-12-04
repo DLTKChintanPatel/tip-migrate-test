@@ -1,4 +1,4 @@
-// LINT_TAG 3FE2A161DD9EE4D14DCE9641735818C00023CFA9A47003439A30AD710C08AC42
+// LINT_TAG 16106CA8277C13CE9E23A2784FE1D7D13A7CD01E72133E3F50B07331F77E877
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -111,6 +111,28 @@ class ApqTaskPlanController extends AdvProductQualityController {
             this.apqTaskPlanGridData = this.domain.apqTaskPlanGridData;
             this.apqTaskPlanGridData = this.filter('orderBy')(this.domain.apqTaskPlanGridData, 'taskSequence');
             this.prepareApqTaskPlanGridData();
+        }
+
+        if (this.apqRecord && this.apqRecord.apqsn > 0) {
+            //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+            this.checkRecordLockStatus(this.apqRecord.apqsn).then( data => {
+                if (!this.objectIsEmpty(data)) {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMessApqTask').modal('show');
+                    } else if ( data.isLocked && this.domain.lockedByOther) {
+                        //  this.setScreenViewOnly(true);
+                        if (data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessApqTask').modal('show');
+                        }
+                    } else {
+                        if (this.notificationService) {
+                            this.notificationService.subscribe("APQ" + this.apqRecord.apqsn + this.userData.businessUnit, this);
+                        }
+                    }
+                }
+            });
         }
     }
 
@@ -552,6 +574,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
             if (this.bindValue && this.bindValue == "taskDescText") {
                 row.taskPlanText = angular.copy(this.textValue);
             }
+            if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+                this.lockApq(this.apqRecord.apqsn);
+            }
         }
     }
 
@@ -581,6 +606,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
     updateTaskResultsText(self) {
         if (!self) {
             self = this;
+        }
+        if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+            this.lockApq(this.apqRecord.apqsn);
         }
         let row = self.getSelectedRow();
         if (row != null) {
@@ -790,6 +818,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
     }
 
     insertTaskByApqTaskCode() {
+        if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+            this.lockApq(this.apqRecord.apqsn);
+        }
         let dataGrid = getGridInstance(this.apqTaskCodeGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData(0);
         angular.element('#ApqTaskCodeModal').modal('hide');
@@ -968,6 +999,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
 
     insertTaskUsingTemplate() {
         angular.element('#ApqTaskPlanTemplateModal').modal('hide');
+        if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+            this.lockApq(this.apqRecord.apqsn);
+        }
         let lastSequence = this.findLastSequenceNumber();
         let row = this.getSelectedRow();
         if (row) {
@@ -1120,6 +1154,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 } else if (rows[0].loginId) {
                     this.apqTaskPlanGridData[index].assignTo = rows[0].loginId;
                 }
+                if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+                    this.lockApq(this.apqRecord.apqsn);
+                }  
             }
         }
     }
@@ -1219,6 +1256,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
         angular.element("#dmTaskCodeQuery").modal('hide');
         if (data && data.length > 0) {
             this.setTaskCodeData(data[0], this.rowIndexForTaskCodeFindForm);
+            if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+                this.lockApq(this.apqRecord.apqsn);
+            }
         }
     }
 

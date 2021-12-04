@@ -1,4 +1,4 @@
-// LINT_TAG CB68905083C15DA8D3A477FD9DFBFAF48954E6FA4BA5FED37467F5979E9DF44D
+// LINT_TAG 52592757506D7165BBB6C6FE2B9A12A41517E3792FF80535A3198B3B3ADECB99
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +14,7 @@ class TmJobTypeDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentGridResults = [];
+        this.usingChildren = false;
     }
 
     createRecord() {

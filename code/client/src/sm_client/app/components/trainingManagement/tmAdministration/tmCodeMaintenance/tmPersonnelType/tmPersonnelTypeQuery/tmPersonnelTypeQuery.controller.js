@@ -1,4 +1,4 @@
-// LINT_TAG B8BAAD889D85400FC4B02765C4C2B57E26D56A4770D8B05F158D010A04851DD4
+// LINT_TAG B6156555CEF9797D7F16E9125A2BD9B208C5DF60A538EE9BFCC541E3252EC5F1
 'use strict';
 import $log from 'hlog';
 import TmPersonnelTypeController from '../tmPersonnelType.controller';
@@ -26,6 +26,7 @@ class TmPersonnelTypeQueryController extends TmPersonnelTypeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class TmPersonnelTypeQueryController extends TmPersonnelTypeController {
             "personnelType":     this.domain.queryData.personnelType,
             "personnelTypeDesc": this.domain.queryData.personnelTypeDesc,
             "rStatus":           this.domain.active == true ? "A" : "I",
-            "businessUnit":      this.userData.businessUnit
+            "businessUnit":      this.userData.businessUnit,
+            "queryLbu":          this.domain.usingChildren
         };
         this.dataService.getTmPersonnelTypeList( params )
             .then( data => {

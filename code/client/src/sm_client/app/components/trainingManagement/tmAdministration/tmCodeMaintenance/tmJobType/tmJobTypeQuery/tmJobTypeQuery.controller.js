@@ -1,4 +1,4 @@
-// LINT_TAG 686C2E8E3C457CDBA2E038DADA4015506E2EBF316AE56B19711E37F4CB1EB8E5
+// LINT_TAG 99C446E56153FC02B24F05D5BEAFD5628AFF5AA39CC8EAA54D0A1FA4CAE709A
 'use strict';
 import $log from 'hlog';
 import TmJobTypeController from '../tmJobType.controller';
@@ -26,6 +26,7 @@ class TmJobTypeQueryController extends TmJobTypeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class TmJobTypeQueryController extends TmJobTypeController {
             "jobCode":      this.domain.queryData.jobCode,
             "jobCodeDesc":  this.domain.queryData.jobCodeDesc,
             "rStatus":      this.domain.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getTmJobTypeList( params )
             .then( data => {
