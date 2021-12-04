@@ -282,7 +282,7 @@
                                 class="form-control" ng-options="timezone.label for timezone in vm.domain.allTimeZoneList"></select>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA' || vm.queryData.mrpType == 'SAP'">
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA' || vm.queryData.mrpType == 'SAP' || vm.queryData.mrpType == 'D365'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label style="float:right" ng-attr-title="{{vm.vari[0].DATABASE_TYPE}}">{{vm.vari[0].DATABASE_TYPE}}</label>
                     </div>
@@ -318,7 +318,36 @@
                         <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.erpProperties.sapNamespace"/>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
+                <div class="row margin-btn-rows" ng-if="vm.queryData.mrpType == 'D365'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].TENANT_ID}}">{{vm.vari[0].TENANT_ID}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.erpProperties.tenantId"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" ng-if="vm.queryData.mrpType == 'D365'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].APPLICATION_ID}}">{{vm.vari[0].APPLICATION_ID}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.erpProperties.clientId"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" ng-if="vm.queryData.mrpType == 'D365'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].CLIENT_SECRET}}">{{vm.vari[0].CLIENT_SECRET}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.erpProperties.clientSecret"/>
+                    </div>
+                    <div class="col-md-3" style="padding-left: 0">
+                        <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsViewOnly" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                            {{vm.vari[0].TEST_CONNECTION}}
+                        </button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA' || vm.queryData.mrpType == 'D365'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label style="float:right" ng-attr-title="{{vm.usernameLabel}}">{{vm.usernameLabel}}</label>
                     </div>
@@ -327,7 +356,7 @@
                         ng-focus="vm.helpModalListener(vm.vari[0].SCHEMA_NAME, 'SCHEMA_NAME', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:20')">
                     </div>
                 </div>
-                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA' || vm.queryData.mrpType == 'D365'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly" ng-attr-title="{{vm.passwordLable}}">{{vm.passwordLable}}</label>
                     </div>
