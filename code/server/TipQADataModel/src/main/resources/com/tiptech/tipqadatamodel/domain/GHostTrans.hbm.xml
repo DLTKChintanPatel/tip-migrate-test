@@ -301,6 +301,11 @@
     <property name="paymentDispDit" type="string">
       <column length="1" name="PAYMENT_DISP_DIT"/>
     </property>
+    <property name="invAbbrev" type="string">
+      <column length="20" name="INV_ABBREV">
+        <comment>Inventory abbreviations for Inventory</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

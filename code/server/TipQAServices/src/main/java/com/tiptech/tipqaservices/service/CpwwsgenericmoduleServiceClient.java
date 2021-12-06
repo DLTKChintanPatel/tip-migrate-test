@@ -1,7 +1,8 @@
-// LINT_TAG 1E04CE8D053D65F50600F583CFBAAB3115A4C0AC3F5861BF40CF9346BDE1611E
+// LINT_TAG A37492D337B920ACA2C9D3E789CF044AF8212D16DC8176684176A4CA1F2C9181
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.QAToDeltekOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -127,6 +128,26 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
 
         request.setDocument(processXMLStringForDocumentOfRcvinspdispupdate(inspections));
         log.debug("Making soap request: " + deltekOptions.webServiceURL + suffixWebserviceUrl);
+        CpwwsgenericimportResponse soapResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
+                request,
+                marshaller,
+                generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
+                deltekOptions.wSTokenUsername,
+                deltekOptions.wSTokenPassword);
+        if(soapResponse != null) {
+            response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
+        }
+        response.setSoapMethodRequest(request.getDocument());
+        return response;
+    }
+
+    public CpwwsgenericmoduleServiceClientBaseResponseDTO createMaterialTransaction(GHostTrans materialTransactionRecord, GHostTransDisp gHostTransDisp, AgentInfoDTO agentInfo, Date currentDate) {
+        QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
+        CpwwsgenericmoduleServiceClientBaseResponseDTO response = new CpwwsgenericmoduleServiceClientBaseResponseDTO();
+        Cpwwsgenericimport request = new Cpwwsgenericimport();
+        request.setSystemName(deltekOptions.deltekSystem);
+        request.setCompanyId(materialTransactionRecord.getHostOrganization());
+        request.setDocument(processXMLStringForDocumentOfMaterialTransactionInsert(materialTransactionRecord, gHostTransDisp, currentDate));
         CpwwsgenericimportResponse soapResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
                 request,
                 marshaller,
@@ -408,6 +429,37 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 + "<rcvinspdispupdate xmlns=\"http://www.deltek.com/enterprise/integration/rcvinspdispupdate\">\n"
                 + inspections.getXmlString()
                 + "</rcvinspdispupdate>";
+        return xml;
+    }
+
+    private String processXMLStringForDocumentOfMaterialTransactionInsert(GHostTrans materialTransactionRecord, GHostTransDisp gHostTransDisp, Date currentDate) {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.S");
+        String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
+                "<dgc_imp_inmmoiss xmlns=\"http://www.deltek.com/enterprise/integration/dgc_imp_inmmoiss\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">" +
+                "        <PCMMOISS_INVTTRN_HDR tranType=\"INSERT\">" +
+                "              <AUTOLOAD_SORT_CD>W</AUTOLOAD_SORT_CD> " +
+                "              <MATL_HNDLR_EMPL_ID>%personneld%</MATL_HNDLR_EMPL_ID>" +
+                "              <ORD_ID>%workOrder%</ORD_ID>" +
+                "              <TRN_DT>%currentDate%</TRN_DT>" +
+                "              <WHSE_ID_FR>%warehouse%</WHSE_ID_FR>" +
+                "              <PCMMOISS_INVTTRNLN_CTW tranType=\"INSERT\">" +
+                "                    <INVT_ABBRV_CD_FR>%invAbbrev%</INVT_ABBRV_CD_FR>" +
+                "                    <INVT_LOC_ID_FR>%locatorId%</INVT_LOC_ID_FR>" +
+                "                    <ITEM_ID>%partNumber%</ITEM_ID>" +
+                "                    <ITEM_RVSN_ID>%partRev%</ITEM_RVSN_ID>" +
+                "                    <TRN_QTY>%qty%</TRN_QTY>" +
+                "              </PCMMOISS_INVTTRNLN_CTW>" +
+                "        </PCMMOISS_INVTTRN_HDR>" +
+                "</dgc_imp_inmmoiss>";
+        xml = xml.replace("%personneld%", materialTransactionRecord.getPersonnelId());
+        xml = xml.replace("%workOrder%", materialTransactionRecord.getQaOrderNumber());
+        xml = xml.replace("%currentDate%", simpleDateFormat.format(currentDate));
+        xml = xml.replace("%warehouse%", materialTransactionRecord.getWarehouse());
+        xml = xml.replace("%invAbbrev%", materialTransactionRecord.getInvAbbrev());
+        xml = xml.replace("%locatorId%", String.valueOf(materialTransactionRecord.getLocatorId()));
+        xml = xml.replace("%partNumber%", materialTransactionRecord.getPartNumber());
+        xml = xml.replace("%partRev%", materialTransactionRecord.getPartRevision() == null ? "N/A" : materialTransactionRecord.getPartRevision());
+        xml = xml.replace("%qty%", String.valueOf(gHostTransDisp.getQuantity().negate()));
         return xml;
     }
 }

@@ -134,6 +134,21 @@
         <property name="workOrderNoteMtsn" type="long">
             <column name="WORK_ORDER_NOTE_MTSN" not-null="true" precision="10" scale="0" default="0"/>
         </property>
+        <property name="bldInvtAbbrv" type="string">
+            <column name="BLD_INVT_ABBRV" length="20"/>
+        </property>
+        <property name="bldProjAbbvr" type="string">
+            <column name="BLD_PROJ_ABBRV" length="6"/>
+        </property>
+        <property name="sasyInvtAbbrv" type="string">
+            <column name="SASY_INVT_ABBRV" length="20"/>
+        </property>
+        <property name="rmInvtAbbrv" type="string">
+            <column name="RM_INVT_ABBRV" length="20"/>
+        </property>
+        <property name="csInvtAbbrv" type="string">
+            <column name="CS_INVT_ABBRV" length="20"/>
+        </property>
     </class>
 
   <database-object>

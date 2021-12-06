@@ -1,4 +1,4 @@
-// LINT_TAG 6EC25D300BC3B3931ACDE4C1D0B0916063930FBA8D2C5888C6307005CE0561B7
+// LINT_TAG 1A6FD0B4558303EFD49D3720986F7DC5B7DCAA16D4827B71303B6FD8314CF900
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -542,7 +542,12 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 "WAREHOUSE, " +
                 "WHSE_ID, " +
                 "WORK_ORDER_TYPE, " +
-                "BOM_MEMO_TEXT FROM ");
+                "BOM_MEMO_TEXT, " +
+                "BLD_INVT_ABBRV, " +
+                "BLD_PROJ_ABBRV, " +
+                "SASY_INVT_ABBRV, " +
+                "RM_INVT_ABBRV, " +
+                "CS_INVT_ABBRV FROM ");
         sql.append(viewName);
         sql.append(" WHERE 1=1 ");
         if (!isNull(workOrder)) {
@@ -773,7 +778,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 "HOST_ORGANIZATION, " +
                 "ORG_ID, " +
                 "ORG_ABBRV_CD, " +
-                "WHSE_ID FROM ( ");
+                "WHSE_ID, " +
+                "INVT_ABBRV_CD FROM ( ");
         woBomLowerSql.append(" SELECT * FROM  ");
         woBomLowerSql.append(viewName);
         woBomLowerSql.append(" WHERE HOST_ORGANIZATION IN (:orgIds) ");
@@ -1732,6 +1738,68 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             }
         }
         return  hostAltItems;
+    }
+
+    public List<Object[]> getInventoryData(String viewName, Date lastRan, DeltekToQAOptions agentOptions,
+                                           SessionFactory sessionFactoryDeltek, AgentInfoDTO agentInfo) throws SQLException {
+        Session session = null;
+        List<Object[]> result;
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT " +
+                "HOST_LAST_MODIFIED_DATE, " +   // 0
+                "ORGANIZATION_ID, " +           // 1
+                "WAREHOUSE, " +                 // 2
+                "PART_NUMBER, " +               // 3
+                "UNIT_OF_MEASURE, " +           // 4
+                "INVENTORY_ITEM_ID, " +         // 5
+                "PART_DESCRIPTION, " +          // 6
+                "PART_REVISION, " +             // 7
+                "SUBINVENTORY_CODE, " +         // 8
+                "LOCATOR_ID, " +                // 9
+                "LOCATION_DESCRIPTION, " +      // 10
+                "ROW_OR_SHELF, " +              // 11
+                "RACK, " +                      // 12
+                "BIN, " +                       // 13
+                "PROJECT_ID, " +                // 14
+                "TASK_ID, " +                   // 15
+                "SERIAL_NUMBER, " +             // 16
+                "SN_LOT_NUMBER, " +             // 17
+                "SERIAL_NUMBER_STATUS, " +      // 18
+                "LOT_NUMBER, " +                // 19
+                "LOT_EXPIRATION_DATE, " +       // 20
+                "PLANNING_GROUP, " +            // 21
+                "TRANSACTION_QUANTITY, " +      // 22
+                "INV_ABREV, " +                 // 23
+                "RAW_INV, " +                   // 24
+                "SUB_INV, " +                   // 25
+                "COM_STOCK_INV, " +             // 26
+                "COMMON_STOCK_FL, " +           // 27
+                "MRP_OP " +                     // 28
+                "FROM ");
+        sql.append(viewName);
+        sql.append(" WHERE ");
+        if (!agentOptions.companyID.isEmpty()) {
+            sql.append(" AND ORGANIZATION_ID IN :hostOrganizationFilter ");
+        }
+        if (!agentOptions.warehouses.isEmpty()) {
+            sql.append(" AND WAREHOUSE IN :warehouseFilter ");
+        }
+        sql.append(" and HOST_LAST_MODIFIED_DATE > :lastRan");
+
+        try {
+            session = sessionFactoryDeltek.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            setOrganizationIdFilterParameter(agentOptions, query);
+            setWareHouseFilterParameter(agentOptions, query);
+            result = getQueryResultFromERP(query, lastRan, agentInfo);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+
+        return result;
     }
 
 }
