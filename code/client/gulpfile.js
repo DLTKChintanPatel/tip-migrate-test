@@ -7,7 +7,7 @@ var gracefulFs = require('graceful-fs');
 gracefulFs.gracefulify(realFs);
 var concat = require('gulp-concat');
 var ngAnnotate = require('gulp-ng-annotate');
-var uglify = require('gulp-uglify');
+var uglify = require('gulp-uglify-es').default;
 var gulp = require('gulp');
 
 // To watch individually changed files
