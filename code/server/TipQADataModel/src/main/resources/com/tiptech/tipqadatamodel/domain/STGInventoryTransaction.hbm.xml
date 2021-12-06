@@ -107,22 +107,34 @@
             <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>
         </property>
         <property name="invAbbr" type="string">
-            <column name="INV_ABREV" length="20"/>
+            <column name="INV_ABREV" length="20">
+                <comment>Default Build-To Inventory Abbreviations value.</comment>
+            </column>
         </property>
         <property name="rawInv" type="string">
-            <column name="RAW_INV" length="20"/>
+            <column name="RAW_INV" length="20">
+                <comment>Raw Inventory Abbreviations value.</comment>
+            </column>
         </property>
         <property name="subInv" type="string">
-            <column name="SUB_INV" length="20"/>
+            <column name="SUB_INV" length="20">
+                <comment>Sub Assembly Inventory Abbreviations value.</comment>
+            </column>
         </property>
         <property name="comStockInv" type="string">
-            <column name="COM_STOCK_INV" length="20"/>
+            <column name="COM_STOCK_INV" length="20">
+                <comment>Common Stock Inventory Abbreviations value.</comment>
+            </column>
         </property>
         <property name="commonStockFl" type="string">
-            <column name="COMMON_STOCK_FL" length="1"/>
+            <column name="COMMON_STOCK_FL" length="1">
+                <comment>Common Stock flag.</comment>
+            </column>
         </property>
         <property name="mrpOp" type="string">
-            <column name="MRP_OP" length="1"/>
+            <column name="MRP_OP" length="1">
+                <comment>MRP Operation flag.</comment>
+            </column>
         </property>
      </class>
 

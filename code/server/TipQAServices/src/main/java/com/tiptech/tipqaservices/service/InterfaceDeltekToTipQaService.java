@@ -1,4 +1,4 @@
-// LINT_TAG 55A0A6B50AE0C9A94DBDF67CCE6B53235BB9D692B690707F9305DFA153EC1E2A
+// LINT_TAG DE88704B8D2799AE714474FA4CD924A8BC6DBDA5811D39D0C6AAEABB7588A11C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3426,12 +3426,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgInventoryTransaction.setCommonStockFl(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setMrpOp(Objects.toString(queryResult[index++], null));
 
-                        stgInventoryTransaction.setBusinessUnit(agentInfo.getBusinessUnit());
+                        stgInventoryTransaction.generateDefaultValues(agentInfo);
                         stgInventoryTransaction.setHostLastImportDate(dateUtils.getDateTime());
-                        stgInventoryTransaction.setHostMrpType(agentInfo.getMrpType());
                         stgInventoryTransaction.setHostLastModifiedDate(hostRecordDate);
-                        stgInventoryTransaction.setTransType("A");
-                        stgInventoryTransaction.setrStatus("A");
 
                         response = stgInventoryTransactionsDAO.saveInventoryTransaction(stgInventoryTransaction, true, logId, agentInfo, logs);
 
@@ -3444,8 +3441,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 }
             }
 
-        } catch (Exception e) {
-            logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processAgentInventory", interfaceAgentLogDTO);
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceDeltekToTipQAService.processAgentInventory", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("Inventory", interfaceAgentLogDTO);
         }
