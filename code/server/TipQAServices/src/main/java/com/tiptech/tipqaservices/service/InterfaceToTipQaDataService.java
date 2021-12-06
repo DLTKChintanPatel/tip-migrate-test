@@ -1,4 +1,4 @@
-// LINT_TAG 411405D5C314882926107E30D76750523A304290F12F216807FF2EA0D6567EEC
+// LINT_TAG 212718EE9ACB5AA5147F8AB5A802E7345D02E1386FB29E945622458E5FF81D62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7974,6 +7974,12 @@ public class InterfaceToTipQaDataService {
                     gInventoryTransaction.setTransactionQuantity(stgInvTransaction.getTransactionQuantity());
                     gInventoryTransaction.setLotNumber(stgInvTransaction.getLotNumber());
                     gInventoryTransaction.setExpirationDate(stgInvTransaction.getLotExpirationDate());
+                    gInventoryTransaction.setInvAbbr(stgInvTransaction.getInvAbbr());
+                    gInventoryTransaction.setRawInv(stgInvTransaction.getRawInv());
+                    gInventoryTransaction.setSubInv(stgInvTransaction.getSubInv());
+                    gInventoryTransaction.setComStockInv(stgInvTransaction.getComStockInv());
+                    gInventoryTransaction.setCommonStockFl(stgInvTransaction.getCommonStockFl());
+                    gInventoryTransaction.setMrpOp(stgInvTransaction.getMrpOp());
                     try {
                         saveResult = gLotTransactionsDAO.saveGLotTransaction(gInventoryTransaction, newRecord);
                     } catch (Exception ex) {
@@ -8013,7 +8019,12 @@ public class InterfaceToTipQaDataService {
                     gSnTransactions.setTransactionQuantity(stgInvTransaction.getTransactionQuantity());
                     gSnTransactions.setLotNumber(stgInvTransaction.getSnProvidedLotNumber());
                     gSnTransactions.setSerialnum(stgInvTransaction.getSerialNumber());
-
+                    gSnTransactions.setInvAbbr(stgInvTransaction.getInvAbbr());
+                    gSnTransactions.setRawInv(stgInvTransaction.getRawInv());
+                    gSnTransactions.setSubInv(stgInvTransaction.getSubInv());
+                    gSnTransactions.setComStockInv(stgInvTransaction.getComStockInv());
+                    gSnTransactions.setCommonStockFl(stgInvTransaction.getCommonStockFl());
+                    gSnTransactions.setMrpOp(stgInvTransaction.getMrpOp());
 
                     try {
                         saveResult = gSnTransactionsDAO.saveGSnTransaction(gSnTransactions, newRecord);
