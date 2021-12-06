@@ -133,16 +133,7 @@
 
     <database-object>
         <create>
-            CREATE SEQUENCE  "G_DASHBOARD_USER_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
-        </create>
-        <drop></drop>
-        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
-    </database-object>
-
-
-    <database-object>
-        <create>
-            CREATE OR REPLACE TRIGGER "G_DASHBOARD_USER_TRG" BEFORE INSERT ON G_DASHBOARD_CONFIG FOR EACH ROW  WHEN ((NEW.G_DASHBOARD_CONFIG_PK IS NULL) OR (NEW.G_DASHBOARD_CONFIG_PK = 0)) BEGIN :NEW.G_DASHBOARD_CONFIG_PK := G_DASHBOARD_USER_SEQ.NEXTVAL; END;
+            CREATE OR REPLACE TRIGGER "G_DASHBOARD_CONFIG_TRG" BEFORE INSERT ON G_DASHBOARD_CONFIG FOR EACH ROW  WHEN ((NEW.G_DASHBOARD_CONFIG_PK IS NULL) OR (NEW.G_DASHBOARD_CONFIG_PK = 0)) BEGIN :NEW.G_DASHBOARD_CONFIG_PK := G_DASHBOARD_USER_SEQ.NEXTVAL; END;
         </create>
         <drop></drop>
         <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

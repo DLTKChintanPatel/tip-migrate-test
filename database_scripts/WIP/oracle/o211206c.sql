@@ -1,21 +1,20 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2020
+   Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 11/23/2021
-   versions: 10.0.0.16
+       date: 12/06/2021
+   versions: WEB
       issue: TWJ-5802
-       desc: Add Index to table GT_FED_SUPPLY_CODE_EXT
+       desc: Drop RSK_TYPE.SPECIFIED_RPN, RSK_TYPE_HIST.SPECIFIED_RPN and AC_IDS_BUM_AUDIT_EXT.RSK_ACCESS
 */
 
-
-DECLARE 
+DECLARE
   filename varchar(10);
   res NUMBER;
-  object_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(object_exists, -955);
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o211123y';
+  filename := 'o211206c';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -29,12 +28,27 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-    BEGIN
-      execute immediate 'CREATE INDEX GT_FED_SUPPLY_CODE_EXT001 ON GT_FED_SUPPLY_CODE_EXT (BUSINESS_UNIT, FED_SUPPLY_CODE)';
-    EXCEPTION
-      WHEN object_exists THEN
-      NULL;
-    END;
+	  BEGIN
+		Execute Immediate 'ALTER TABLE RSK_TYPE DROP COLUMN SPECIFIED_RPN';
+	  EXCEPTION
+	    WHEN column_not_exists THEN
+		  NULL;
+	  END;
+	  
+	   BEGIN
+		Execute Immediate 'ALTER TABLE RSK_TYPE_HIST DROP COLUMN SPECIFIED_RPN';
+	  EXCEPTION
+	    WHEN column_not_exists THEN
+		  NULL;
+	  END;
+	  
+	   BEGIN
+		Execute Immediate 'ALTER TABLE AC_IDS_BUM_AUDIT_EXT DROP COLUMN RSK_ACCESS';
+	  EXCEPTION
+	    WHEN column_not_exists THEN
+		  NULL;
+	  END;
+	  
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

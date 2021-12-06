@@ -12,6 +12,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm190712a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
@@ -26,12 +27,16 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-  IF COL_LENGTH('INT_SN_TRANS_TMP','SN_TRANS_TMP_ID') IS NULL
+  set @ex = dbo.tableExists('INT_SN_TRANS_TMP');
+	if @ex > 0
+	begin
+	  IF COL_LENGTH('INT_SN_TRANS_TMP','SN_TRANS_TMP_ID') IS NULL
     alter table INT_SN_TRANS_TMP add SN_TRANS_TMP_ID numeric(10,0) identity(1,1) not null;
 	
-  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'INT_SN_TRANS_TMP')
+    if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'INT_SN_TRANS_TMP')
     alter table INT_SN_TRANS_TMP add constraint INT_SN_TRANS_TMP_PK Primary Key(SN_TRANS_TMP_ID);
-	
+	end;
+  
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
