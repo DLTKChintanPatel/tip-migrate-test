@@ -1,4 +1,4 @@
-// LINT_TAG 9A9B56832631BC80BDBF84AF48ECCB29236B16444E02F06CBE97AF88C04269FC
+// LINT_TAG ADA2C1F632AAC617F6385C43974822F5F85A12A5795B7B01F1A45EBACA1AAD71
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.domain.GtMasterExt;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -190,7 +189,7 @@ public class GtMasterResponseDTO extends BaseDTO {
 
     private List<CustomDataDTO> additionalFields;
 
-    private GtMasterExt gtMasterExt;
+    private String useAssetStockLocRel;
 
     /**
      * @return the toolNum
@@ -1856,11 +1855,11 @@ public class GtMasterResponseDTO extends BaseDTO {
         this.initMachHandlExpInSfe = initMachHandlExpInSfe;
     }
 
-    public GtMasterExt getGtMasterExt() {
-        return gtMasterExt;
+    public String getUseAssetStockLocRel() {
+        return useAssetStockLocRel;
     }
 
-    public void setGtMasterExt(GtMasterExt gtMasterExt) {
-        this.gtMasterExt = gtMasterExt;
+    public void setUseAssetStockLocRel(String useAssetStockLocRel) {
+        this.useAssetStockLocRel = useAssetStockLocRel;
     }
 }

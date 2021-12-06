@@ -1,4 +1,4 @@
-// LINT_TAG 3FCFEBF5F1C76F12DEC42EDEBEC25A533A8521E10833496DF076995DB5CD2278
+// LINT_TAG 8EDB073DD9012700BA551507BC14492F37D26163643889896BDFCB2D8715E750
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -857,7 +857,8 @@ public class ChangeManagementService {
                         (approvalsList == null || approvalsList.isEmpty()), typeHist);
             }
 
-            if (!isNullorEmpty(validationFailMessage)) {
+            boolean isProcessingToWaAndAutoAssignToAuthor = "WA".equals(nextStatus) && "T".equals(typeHist.getAutoAssignAuthorWa());
+            if (!isNullorEmpty(validationFailMessage) && !isProcessingToWaAndAutoAssignToAuthor) {
                 response.setMessage(validationFailMessage);
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setApprovalOrLoginIdRequired("REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS".equals(validationFailMessage));
@@ -1030,9 +1031,13 @@ public class ChangeManagementService {
         if (approvalsList == null) {
             approvalsList = new ArrayList<>();
         }
-        if (approvalsList.isEmpty() && !isNullorEmpty(req.getApprovalOrLoginId())) {
+        if (approvalsList.isEmpty() && (!isNullorEmpty(req.getApprovalOrLoginId()) || "T".equals(typeHist.getAutoAssignAuthorWa()))) {
             CmTypeApprGroupRelDTO relation = new CmTypeApprGroupRelDTO();
-            relation.setGroupId(req.getApprovalOrLoginId());
+            if (isNullorEmpty(req.getApprovalOrLoginId()) && "T".equals(typeHist.getAutoAssignAuthorWa())) {
+                relation.setGroupId(cmRecord.getCmInspector());
+            } else {
+                relation.setGroupId(req.getApprovalOrLoginId());
+            }
             approvalsList.add(relation);
         }
         long order = 1;
@@ -1425,7 +1430,7 @@ public class ChangeManagementService {
     }
 
     @Transactional
-    public CmEngChngReqRelSaveDeleteResponseDTO saveDeleteEngChngReqRelRecord(CmEngChngReqRelSaveDeleteRequestDTO req) {
+    public CmEngChngReqRelSaveDeleteResponseDTO saveDeleteEngChngReqRelRecord(CmEngChngReqRelSaveDeleteRequestDTO req) throws Exception {
         CmEngChngReqRelSaveDeleteResponseDTO response = new CmEngChngReqRelSaveDeleteResponseDTO();
 
         Session session = sessionFactory.getCurrentSession();
@@ -1435,6 +1440,21 @@ public class ChangeManagementService {
         CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(cmEngChngReqRelFromRequest.getCmsn(), req.getBusinessUnit());
         CmEngChngReqRel cmEngChngReqRel = new CmEngChngReqRel();
         BeanUtils.copyProperties(cmEngChngReqRelFromRequest, cmEngChngReqRel);
+        CmEngChngReqRel previousCmEngChngReqRel = null;
+        if (cmEngChngReqRel.getCmEngChngReqRelPk() != 0) {
+            previousCmEngChngReqRel = changeManagementDAO.getCmEngChngReqRelByPk(cmEngChngReqRel.getCmEngChngReqRelPk());
+        }
+        DmDocument deassociatedCmLinkFromDmDocument = null;
+        boolean removeCmRefFromDmDoc = false;
+        if (isDmNumChnagedFromPreviousDmNum(previousCmEngChngReqRel, cmEngChngReqRel, "T".equals(req.getIsDeleting()))) {
+            deassociatedCmLinkFromDmDocument = dmDocumentDAO.getDmDocument(previousCmEngChngReqRel.getBusinessUnit(), previousCmEngChngReqRel.getDmNum());
+            removeCmRefFromDmDoc = isValidToRemoveCmRecordRefFromDmDoc(cmRecord, deassociatedCmLinkFromDmDocument);
+        }
+        DmDocument dmDocument = null;
+        if (cmEngChngReqRel.getDmNum() != null) {
+            dmDocument = dmDocumentDAO.getDmDocument(cmEngChngReqRel.getBusinessUnit(),
+                    cmEngChngReqRel.getDmNum() == null ? 0 : cmEngChngReqRel.getDmNum());
+        }
 
         if ("T".equals(req.getIsDeleting())) {
             changeManagementDAO.deleteObject(session, cmEngChngReqRel);
@@ -1475,7 +1495,15 @@ public class ChangeManagementService {
         cmRecord.setDateModified(currentDate);
         cmRecord.setRevision(cmRecord.getRevision() + 1);
 
-        changeManagementDAO.saveOrUpdate(session, cmRecord);
+        changeManagementDAO.saveOrUpdateCmRecord(session, cmRecord);
+        // Remove Cm Record link from deassociatedCmLinkFromDmDocument, becaue this dm document is removed from cmEngChngReqRel.
+        if (removeCmRefFromDmDoc) {
+            associateCmRecordWithDmDocument(session, cmRecord, deassociatedCmLinkFromDmDocument, true);
+        }
+        if (isEligibleToAssociateDmDocWithCmRecord(dmDocument) && !"T".equals(req.getIsDeleting())) {
+            associateCmRecordWithDmDocument(session, cmRecord, dmDocument, false);
+        }
+
         response.setCmRecord(cmRecord);
 
         return response;
@@ -1820,4 +1848,27 @@ public class ChangeManagementService {
         return response;
     }
 
+    public boolean isDmNumChnagedFromPreviousDmNum(CmEngChngReqRel previousCmEngChngReqRel, CmEngChngReqRel cmEngChngReqRel, boolean isDeleting) {
+        return  previousCmEngChngReqRel != null && previousCmEngChngReqRel.getDmNum() != null
+                && (cmEngChngReqRel.getDmNum() == null || !previousCmEngChngReqRel.getDmNum().equals(cmEngChngReqRel.getDmNum()) || isDeleting);
+    }
+
+    public boolean isEligibleToAssociateDmDocWithCmRecord(DmDocument dmDocument) {
+        return dmDocument != null && (dmDocument.getCmRecordPk() == null || dmDocument.getCmRecordPk() == 0);
+    }
+
+    public boolean isValidToRemoveCmRecordRefFromDmDoc(CmRecord cmRecord, DmDocument dmDocument) {
+        return dmDocument != null && dmDocument.getCmRecordPk() != null && dmDocument.getCmRecordPk() != 0
+                && dmDocument.getCmRecordPk().equals(cmRecord.getCmRecordPk());
+    }
+
+    public void associateCmRecordWithDmDocument(Session session, CmRecord cmRecord, DmDocument dmDocument, boolean removeCmRefFromDmDoc) throws Exception {
+        if (dmDocument != null) {
+            dmDocument.setCmRecordPk(removeCmRefFromDmDoc ? null : cmRecord.getCmRecordPk());
+            dmDocument.setRevision(dmDocument.getRevision() + 1);
+            dmDocument.setWhoModified(userInfo.getLoginId());
+            dmDocument.setDateModified(dateUtils.getCurrentUTCDate());
+            dmDocumentDAO.saveDmDocument(dmDocument, session);
+        }
+    }
 }

@@ -1,8 +1,9 @@
-// LINT_TAG 675C0BCC8E89F2AC6029EE21D5390DBE16D785CBE160B5249AC05232E1EBBE8B
+// LINT_TAG DB4F2F83874B5BD3C14310B2ED5B4CFA517C2F635DA575C15230E7564E736AE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
 import com.tiptech.tipqadatamodel.domain.CmAppr;
+import com.tiptech.tipqadatamodel.domain.CmEngChngReqRel;
 import com.tiptech.tipqadatamodel.domain.CmEngChngReqRelDTO;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmRecordHist;
@@ -395,7 +396,6 @@ public class ChangeManagementDAO extends BaseDAO{
         sql.append("    CHNG_REL.NEW_REV, \n");
         sql.append("    CHNG_REL.DM_NUM, \n");
         sql.append("    CHNG_REL.DOC_REV, \n");
-        sql.append("    CHNG_REL.DM_TYPE_CODE, \n");
         sql.append("    CHNG_REL.DM_CATEGORY_CODE, \n");
         sql.append("    CHNG_REL.CATEGORY, \n");
         sql.append("    CHNG_REL.CHANGE_CLASSIFICATION, \n");
@@ -414,7 +414,8 @@ public class ChangeManagementDAO extends BaseDAO{
         sql.append("    CH_IDENTIFICATION.CH_STATUS, \n");
         sql.append("    CM_RECORD.CM_STATUS, \n");
         sql.append("    NONCONFORM.NC_STATUS, \n");
-        sql.append("    G_ITEM_MASTER.PART_DESC \n");
+        sql.append("    G_ITEM_MASTER.PART_DESC, \n");
+        sql.append("    CHNG_REL.DM_STATUS \n");
 
         sql.append("    FROM CM_ENG_CHNG_REQ_REL CHNG_REL \n");
 
@@ -965,5 +966,16 @@ public class ChangeManagementDAO extends BaseDAO{
             query.setParameter("changePriority", req.getChangePriority());
         }
 
+    }
+
+    public CmEngChngReqRel getCmEngChngReqRelByPk(long cmEngChngReqRelPk) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmEngChngReqRelPk", cmEngChngReqRelPk));
+        CmEngChngReqRel response = querySingle(session, CmEngChngReqRel.class, conditions);
+        if (response != null) {
+            session.detach(response);
+        }
+        return  response;
     }
 }

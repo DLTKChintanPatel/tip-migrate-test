@@ -88,7 +88,12 @@ public class TmCodeMaintService {
     
     public JobTypeListResponseDTO getJobTypeList(JobTypeListRequestDTO request) throws Exception {
         JobTypeListResponseDTO response = new JobTypeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()){
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setJobCodeList(tmCodeMaintDAO.getJobTypeCodes(request.getJobCode(), request.getJobCodeDesc(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -114,14 +119,19 @@ public class TmCodeMaintService {
 
     public PersonnelClassListResponseDTO getPersonnelClassList(PersonnelClassListRequestDTO request) throws Exception {
         PersonnelClassListResponseDTO response = new PersonnelClassListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()){
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setPersonnelClassList(tmCodeMaintDAO.getPersonnelClassList(request.getPersonnelClass(), request.getPersonnelClassDesc(), request.getrStatus(), businessUnits));
         return response;
     }
 
     public PersonnelClassUpdateResponseDTO updateSavePersonnelClass(PersonnelClassUpdateRequestDTO request) throws Exception {
         PersonnelClassUpdateResponseDTO response = new PersonnelClassUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<TmPersonnelClass> personnelClassList = tmCodeMaintDAO.getDuplicatePersonnelClass(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits);
         if (!personnelClassList.isEmpty() && request.getIsNew() == true) {
             if ("I".equals(personnelClassList.get(0).getRStatus())) {
@@ -144,7 +154,12 @@ public class TmCodeMaintService {
     
     public PersonnelTypeListResponseDTO getPersonnelTypeList(PersonnelTypeListRequestDTO request) throws Exception {
         PersonnelTypeListResponseDTO response = new PersonnelTypeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()){
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setPersonnelTypeList(tmCodeMaintDAO.getPersonnelTypeList(request.getPersonnelType(), request.getPersonnelTypeDesc(), request.getrStatus(), businessUnits));
         return response;
     }

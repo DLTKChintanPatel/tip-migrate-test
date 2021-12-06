@@ -1,4 +1,4 @@
-// LINT_TAG 374A3AED407CEE62B5D825DD8241634F74C948D6EFAD86DD75F7EDF9B54D07A0
+// LINT_TAG A4C7975E0AC10D86C5EF9DF7799E72FC4E250467827638019E6D39D65D7788B4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -965,7 +965,12 @@ public class AccessControlService {
     
     public MassDocReassignQueryResponseDTO getMassDocsReassignmentQueryResult(MassDocumentReassignRequestDTO request) throws Exception {
         MassDocReassignQueryResponseDTO response = null;
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()){
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response = accessControlDAO.getMassDocReassignQueryResult(request.getSeqNumber(), request.getAssignedTo(), request.getAuthor(), request.getModuleList(), businessUnitList);
         return response;
     }

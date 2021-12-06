@@ -1,4 +1,4 @@
-// LINT_TAG 43E0DF21DB052C5B8C993D1A778C2EACC52D51E2A3AA27D4F1D208BF98743E47
+// LINT_TAG E9E31C99AA6C73BF280788455F8142510840974D5C1D41A320637B74209F4E50
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -174,6 +174,7 @@ public class GtMaster  extends DomainBase {
      private String storageType = "N/A";
      private String setAllocMatCureOnOpComp;
      private String initMachHandlExpInSfe;
+     private String useAssetStockLocRel;
 
     //Agent Fields
     @JsonSerialize(using = UTCDateSerializer.class)
@@ -185,10 +186,8 @@ public class GtMaster  extends DomainBase {
     //nonDB
     private List<GtPreventMaintenance> pmList;
 
-    //one to one field
-    private GtMasterExt gtMasterExt;
-
     public GtMaster() {
+        this.useAssetStockLocRel = "F";
     }
 
 	
@@ -1219,12 +1218,12 @@ public class GtMaster  extends DomainBase {
         this.hostOrganization = hostOrganization;
     }
 
-    public GtMasterExt getGtMasterExt() {
-        return gtMasterExt;
+    public String getUseAssetStockLocRel() {
+        return useAssetStockLocRel;
     }
 
-    public void setGtMasterExt(GtMasterExt gtMasterExt) {
-        this.gtMasterExt = gtMasterExt;
+    public void setUseAssetStockLocRel(String useAssetStockLocRel) {
+        this.useAssetStockLocRel = useAssetStockLocRel;
     }
 }
 

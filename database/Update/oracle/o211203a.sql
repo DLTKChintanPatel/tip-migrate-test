@@ -2,10 +2,11 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 12/02/2021
+       date: 12/03/2021
    versions: 10.0.0.16
       issue: TWJ-6091
-       desc: Create new table GT_MASTER_EXT, GT_ASSET_TO_STOCK_ROOM_REL and added stock room location in TCM_SETUP, TCM_IVENTORY AND TCM_TRANSACTION table.
+       desc: Create new table GT_ASSET_TO_STOCK_ROOM_REL. Added stock room location in TCM_SETUP, TCM_IVENTORY, TCM_IVENTORY_HIST
+			AND TCM_TRANSACTION table.
 */
 
 
@@ -17,7 +18,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o211202a';
+  filename := 'o211203a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -30,19 +31,6 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-	BEGIN
-	  Execute Immediate
-		'CREATE TABLE GT_MASTER_EXT (
-			GT_MASTER_PK NUMBER(10,0) NOT NULL,
-			BUSINESS_UNIT VARCHAR2(3 CHAR)  NOT NULL,
-			USE_ASSET_STOCK_LOC_REL VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL ,
-			CONSTRAINT GT_MASTER_EXT_PK PRIMARY KEY (GT_MASTER_PK)
-		)';
-	EXCEPTION
-	  WHEN object_exists THEN
-		NULL;
-	END;
 
 	BEGIN
 	  Execute Immediate
@@ -72,7 +60,15 @@ BEGIN
 	  Execute Immediate 'CREATE OR REPLACE TRIGGER GT_ASSET_TO_STOCK_ROOM_REL_TRG BEFORE INSERT ON GT_ASSET_TO_STOCK_ROOM_REL FOR EACH ROW 
 		WHEN ((NEW.GT_ASSET_TO_STOCK_ROOM_REL_PK IS NULL) OR (NEW.GT_ASSET_TO_STOCK_ROOM_REL_PK < 1)) BEGIN :NEW.GT_ASSET_TO_STOCK_ROOM_REL_PK := GT_ASSET_TO_STOCK_ROOM_REL_SEQ.NEXTVAL; END;';
 
-
+	
+	
+	BEGIN
+	  Execute Immediate 'ALTER TABLE GT_MASTER  ADD USE_ASSET_STOCK_LOC_REL VARCHAR2(1 CHAR) DEFAULT ''F''';
+	EXCEPTION
+	  WHEN column_exists THEN
+		NULL;
+	END;
+	
 	BEGIN
 	  Execute Immediate 'ALTER TABLE TCM_SETUP ADD STOCK_ROOM_LOCATION VARCHAR2(25 CHAR)';
 	EXCEPTION
@@ -89,6 +85,13 @@ BEGIN
 
 	BEGIN
 	  Execute Immediate 'ALTER TABLE TCM_INVENTORY ADD STOCK_ROOM_LOCATION VARCHAR2(25 CHAR)';
+	EXCEPTION
+	  WHEN column_exists THEN
+		NULL;
+	END;
+	
+	BEGIN
+	  Execute Immediate 'ALTER TABLE TCM_INVENTORY_HIST ADD STOCK_ROOM_LOCATION VARCHAR2(25 CHAR)';
 	EXCEPTION
 	  WHEN column_exists THEN
 		NULL;

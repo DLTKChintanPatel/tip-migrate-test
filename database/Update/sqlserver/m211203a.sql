@@ -2,16 +2,17 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 12/02/2021
-   versions: 10.0.0.11
+       date: 12/03/2021
+   versions: 10.0.0.16
       issue: TWJ-6091
-       desc: Create new table GT_MASTER_EXT, GT_ASSET_TO_STOCK_ROOM_REL and added stock room location in TCM_SETUP, TCM_IVENTORY AND TCM_TRANSACTION table.
+       desc: Create new table GT_ASSET_TO_STOCK_ROOM_REL. Added stock room location in TCM_SETUP, TCM_IVENTORY, TCM_IVENTORY_HIST
+			AND TCM_TRANSACTION table.
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm211202a'
+select @filename = 'm211203a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -26,16 +27,6 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	set @ex = dbo.tableExists('GT_MASTER_EXT');
-	if @ex < 1
-	begin
-		CREATE TABLE GT_MASTER_EXT (
-			GT_MASTER_PK NUMERIC(10,0) NOT NULL,
-			BUSINESS_UNIT NVARCHAR(3)  NOT NULL,
-			USE_ASSET_STOCK_LOC_REL NVARCHAR(1) DEFAULT 'F' NOT NULL ,
-			CONSTRAINT GT_MASTER_EXT_PK PRIMARY KEY (GT_MASTER_PK)
-		);
-	end;
 
 	set @ex = dbo.tableExists('GT_ASSET_TO_STOCK_ROOM_REL');
 	if @ex < 1
@@ -54,6 +45,12 @@ Begin
 	end;
 
 
+	set @ex = dbo.columnExists('GT_MASTER', 'USE_ASSET_STOCK_LOC_REL');
+	if @ex < 1
+	begin
+		ALTER TABLE GT_MASTER  ADD USE_ASSET_STOCK_LOC_REL NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	end;
+
 	set @ex = dbo.columnExists('TCM_SETUP', 'STOCK_ROOM_LOCATION');
 	if @ex < 1
 	begin
@@ -70,6 +67,12 @@ Begin
 	if @ex < 1
 	begin
 		ALTER TABLE TCM_INVENTORY ADD STOCK_ROOM_LOCATION NVARCHAR(25);
+	end;
+	
+	set @ex = dbo.columnExists('TCM_INVENTORY_HIST', 'STOCK_ROOM_LOCATION');
+	if @ex < 1
+	begin
+		ALTER TABLE TCM_INVENTORY_HIST ADD STOCK_ROOM_LOCATION NVARCHAR(25);
 	end;
 
 	set @ex = dbo.columnExists('TCM_TRANSACTION', 'STOCK_ROOM_LOCATION');
