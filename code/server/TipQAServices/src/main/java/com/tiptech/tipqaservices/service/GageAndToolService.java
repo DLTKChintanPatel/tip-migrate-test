@@ -1,4 +1,4 @@
-// LINT_TAG 235C054428C0DCEC62E8A422C563495D8330880793C6FCC71383B6C0106DF9D6
+// LINT_TAG BD07C7FDB2A2F04F00C6B4D3AB85CA8D8A01D0B78305B3A797EBE5E5971F30FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6080,6 +6080,7 @@ public class GageAndToolService {
                     inventoryTrans.setTransStatus("O");
                     inventoryTrans.setTransBy(request.getLoginId());
                     inventoryTrans.setTransDate(dateUtils.getCurrentUTCDate());
+                    inventoryTrans.setCommentsMtsn(consumableUse.getConsumeMtsn());
                     session.saveOrUpdate(inventoryTrans);
 
                     GtInventory consumableInventory = consumableInventoryList.stream().
@@ -6168,6 +6169,7 @@ public class GageAndToolService {
                 inventoryTrans.setTransStatus("I");
                 inventoryTrans.setTransBy(request.getLoginId());
                 inventoryTrans.setTransDate(dateUtils.getCurrentUTCDate());
+                inventoryTrans.setCommentsMtsn(consumableUse.getConsumeMtsn());
                 session.saveOrUpdate(inventoryTrans);
 
                 GtInventory consumableInventory = consumableInventoryList.stream().
