@@ -1,4 +1,4 @@
-// LINT_TAG 16E8A141DE242D3645203579705039968244C252F883B143832A1C3DD1DD24B0
+// LINT_TAG C97EE5F544DB625C31F1EBCF42585AF32FC3C688B91CE61838064A1D9D5307C1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -1296,7 +1296,7 @@ class SFEQueryPopupController extends ComponentController {
         let name = this.currentQuery.name;
         let existing = this.getSavedQueryByName(name);
         if (!existing) {
-            this.currentQuery.isDefault = false;
+            this.currentQuery.isDefault = "F";
         } else {
             this.currentQuery = existing;
         }
