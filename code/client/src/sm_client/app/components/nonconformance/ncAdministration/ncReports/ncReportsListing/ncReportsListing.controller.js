@@ -1,4 +1,4 @@
-// LINT_TAG 25EF1D4FDCE8C91115EC2F5563652A712F20EED9D312DF786755D5AF3774AB31
+// LINT_TAG 1C71A68E281542293E0D664910BC3627540CCF9918E541036CA6CF3FF3A9B11F
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -37,7 +37,7 @@ class ncReportsListingController extends ncReportsController {
         this.receiverNumberMRUValues = this.dataService.getMRUList("receiverNumberMRU");
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU"); 
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
     }
 

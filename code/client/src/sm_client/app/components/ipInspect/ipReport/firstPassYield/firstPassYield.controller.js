@@ -1,4 +1,4 @@
-// LINT_TAG E46C190B4FE80984084A06DE8C9BD047E7D256C3979615C9512C0D476FFD4638
+// LINT_TAG 44452D32B7CBFB1DCEA3D310EB6EC514B7959217E513494D7AAFBC712A87C977
 'use strict';
 import $log from 'hlog';
 
@@ -83,7 +83,7 @@ class FirstPassYieldController extends ComponentController {
             if (this.params.commodityCode) {
                 this.dataService.addMRUEntry('commodityCodeMRU', this.params.commodityCode);
             }
-            
+
             this.getReport();
         } else {
             this.messageDialogBoxService.show("RPT_GEN_DATE_REQ", this.enums.MESSAGE_DIALOG_BOX.OK);

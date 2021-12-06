@@ -1,4 +1,4 @@
-// LINT_TAG CBB7FD6B22C2625B198BDC9567A8123304EAC82EFD786FBC660CD8DBB2252CEA
+// LINT_TAG BDA94260515B3411CF0581F69510A2F8B879ED68697F4E0D35009689495000AB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -313,7 +313,7 @@ class NcIdentificationController extends NonconformanceController {
                         //     "releaseNum":    this.ncRecord.releaseNum,
                         //     "isNcViewOnly":  true
                         // };
-    
+
                         // this.domain.setNcList( [] );
                         // this.domain.currentGridResults = [];
                         // this.domain.currentNcRecordIndex = 0;

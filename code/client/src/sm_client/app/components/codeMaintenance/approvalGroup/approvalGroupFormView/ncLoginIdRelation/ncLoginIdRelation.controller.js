@@ -1,4 +1,4 @@
-// LINT_TAG 82208FE3EF953024E90CC3E241095D4B2CFE3EA4F3A454C02152AF7FDCAAD1F5
+// LINT_TAG FDDE949C0027866747EFCA5AA2D366CFF8CDDDD32636D09A1FBC621E3B311502
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -70,8 +70,9 @@ class NcLoginIdRelationController extends ApprovalGroupController {
 
     loadNcLoginIdRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
+            "businessUnit":  this.domain.currentSelectedRecord.businessUnit,
             "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
+            "queryLbu":      this.domain.usingChildren
         };
         this.dataService.getApprovalLoginIdRelation(params)
             .then(data => {

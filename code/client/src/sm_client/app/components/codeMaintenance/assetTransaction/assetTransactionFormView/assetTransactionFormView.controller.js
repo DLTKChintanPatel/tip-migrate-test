@@ -1,4 +1,4 @@
-// LINT_TAG 97CA70AFAA3D405AC7F1FF1557D981DA928C265AAFAFCEBED847A5FAAC6A3276
+// LINT_TAG 11935ED7D5A23A74AE56602660EBB6E8D5A0D2B75529F6D12660535CEE9BA6E5
 'use strict';
 import AssetTransactionController from '../assetTransaction.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';

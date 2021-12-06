@@ -1,4 +1,4 @@
-// LINT_TAG 9AF5B8244CD22D7CB629F6050F0857D5D793D95C4D8D7EC9F5DE4B3BE6302CBD
+// LINT_TAG 47D7CD0B948F68AF06C521A361832DF2170AAA7BC814F0D5274E1ECC4C408DB3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8075,6 +8075,10 @@ class DataService {
 
     testRestConnection(params) {
         return this.doPut('interface/testRestConnection', params);
+    }
+
+    testD365RestConnection(params) {
+        return this.doPut('interface/testD365RestConnection', params);
     }
 
     testDeltekRestConnection(params) {

@@ -1,4 +1,4 @@
-// LINT_TAG D78F7650D8EC908754D3B6C3167E12FD33BC5E835928D73A60E4793A8196D6B6
+// LINT_TAG 894A1F0268167B74BCDDFF5D1FB28B79A4DBDA0AE76D2C6AD22FB83665FB97A9
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -71,7 +71,7 @@ class LoginIdQueryController extends LoginIdController {
         if (this.domain.loginIdQuery.supplier) {
             this.dataService.addMRUEntry('supplierMRU', this.domain.loginIdQuery.supplier);
         }
-        
+
         let params = {
             "loginid":                  this.domain.loginIdQuery.loginid,
             "personnelId":              this.domain.loginIdQuery.personnelId,

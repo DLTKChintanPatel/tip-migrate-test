@@ -1,4 +1,4 @@
-// LINT_TAG CAD76EABC5871A301F81C75B86B163B433333B4A50F88667E2FB48EBFD2206F0
+// LINT_TAG 44C7765DB32E732C81D23300566ECC9EB8E40B139358F6166740109C4C9D167F
 'use strict';
 import $log from 'hlog';
 import WorkCenterController from '../workCenter.controller';
@@ -44,13 +44,13 @@ class WorkCenterFormViewController extends WorkCenterController {
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
+                "businessUnit": self.userData.businessUnit,
             };
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
@@ -60,7 +60,7 @@ class WorkCenterFormViewController extends WorkCenterController {
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
-    }   
+    }
 }
 
 export default WorkCenterFormViewController;

@@ -1,10 +1,10 @@
-// LINT_TAG 97A2A13616244A960994D4527AFDFF6B10C6842FF0F5D44325B62FC2777DE7FB
+// LINT_TAG A115B87E2FE1B6C8945C12202E2B718AF5E912C43E33BB1C3EB0E609C8EB10C1
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 
 class LetterDistributionController extends SupplierManagementController {
-    constructor(name, letterDistributionService, dataService, $state, letterDistributionDomain, $stateParams, $q, $scope, $timeout,  messageDialogBoxService, suppliermanagementdomain) {
+    constructor(name, letterDistributionService, dataService, $state, letterDistributionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, suppliermanagementdomain) {
         super(name, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
         this.domain = letterDistributionDomain;
         this.Scope = $scope;
@@ -45,7 +45,7 @@ class LetterDistributionController extends SupplierManagementController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if ( !this.userData.menuAccessMap.SRfrmSRMonthlyLetter35) {
+        if (!this.userData.menuAccessMap.SRfrmSRMonthlyLetter35) {
             this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
             this.$state.go('error', { "data": this.warningMessage });
         } else if (this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSRMonthlyLetter35.accessType != 'E') {
@@ -197,11 +197,8 @@ class LetterDistributionController extends SupplierManagementController {
     }
 
     deleteSelectedRecord() {
-        const deletedRecord = this.domain.currentSelectedRecord;
-
-        deletedRecord.srCategory = typeof (deletedRecord.srCategory) === "object"  ? deletedRecord.srCategory.srCategory : deletedRecord.srCategory;
-        deletedRecord.setupType = typeof (deletedRecord.setupType) === "object" ? deletedRecord.setupType.configName : deletedRecord.setupType;
-        deletedRecord.supplierType = typeof (deletedRecord.supplierType) === "object" ? deletedRecord.supplierType.vendorType : deletedRecord.supplierType;
+        let deletedRecord = this.domain.currentSelectedRecord;
+        deletedRecord = this.checkRecordDropdowns(deletedRecord);
 
         let params = {
             "srLetterDistributionRecord": {
@@ -264,7 +261,7 @@ class LetterDistributionController extends SupplierManagementController {
     }
 
     checkNavigationValidity() {
-        if ( this.domain.recordEdited ) {
+        if (this.domain.recordEdited) {
             this.openSaveCancelWarningModal();
             return true;
         }
@@ -274,6 +271,28 @@ class LetterDistributionController extends SupplierManagementController {
     openSaveCancelWarningModal() {
         let warningMessage = this.vari[0].SAVE_DATA_WARNING;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    checkRecordDropdowns(deletedRecord) {
+        if (deletedRecord.srCategory === null) {
+            deletedRecord.srCategory = "";
+        } else {
+            deletedRecord.srCategory = typeof (deletedRecord.srCategory) === "object" ? deletedRecord.srCategory.srCategory : deletedRecord.srCategory;
+        }
+
+        if (deletedRecord.setupType === null) {
+            deletedRecord.setupType = "";
+        } else {
+            deletedRecord.setupType = typeof (deletedRecord.setupType) === "object" ? deletedRecord.setupType.configName : deletedRecord.setupType;
+        }
+
+        if (deletedRecord.supplierType === null) {
+            deletedRecord.supplierType = "";
+        } else {
+            deletedRecord.supplierType = typeof (deletedRecord.supplierType) === "object" ? deletedRecord.supplierType.vendorType : deletedRecord.supplierType;
+        }
+
+        return deletedRecord;
     }
 }
 

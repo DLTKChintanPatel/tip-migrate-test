@@ -1,4 +1,4 @@
-// LINT_TAG DED72C28534F1235997FE331C6B24B10EB3DE859097477E835A39E0C73F361FA
+// LINT_TAG FDF26600C779755E2B9DDDBBD8AE78F87DCE232ED1AC5F458915EE2E9D16689D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -85,7 +85,7 @@ class ComplaintFindFormController {
         if (this.findForm.chnumber) {
             this.dataService.addMRUEntry("chNumberMRU", this.findForm.chnumber);
         }
-        
+
         this.complaintListGridData = [];
         let params = {
             "chnumber":         this.findForm.chnumber,

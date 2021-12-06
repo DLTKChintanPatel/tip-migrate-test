@@ -1,4 +1,4 @@
-// LINT_TAG D39104778586E8A0307B8DB9DA0B3DF6725A3363237859C1EA70AABBB75A06DC
+// LINT_TAG C6659617DC4D4192B135E7743E280EFA3900A2AF196F9045C1010036D2E1BAE
 'use strict';
 import $log from 'hlog';
 import GageRRController from '../gageRR.controller';
@@ -65,7 +65,7 @@ class GageRRQueryController extends GageRRController {
     performQuery() {
         if (this.domain.queryObject.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
-        } 
+        }
         if (this.domain.queryObject.customer) {
             this.dataService.addMRUEntry('customerNumberMRU', this.domain.queryObject.customer);
         }

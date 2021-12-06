@@ -1,4 +1,4 @@
-// LINT_TAG C16C50096DD584388E489C4772DD2C9F5FA82F6ADDC013954823A4C1E6A75B29
+// LINT_TAG 46D41574E72DED4FC626C9D874F666A61DB20BE85A4737E0755E175FDC905459
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -528,8 +528,7 @@ class GTMasterIdentificationController extends GTMasterController {
             self.isElementValid(element);
         });
 
-        if (this.domain.gtMaster.location && this.domain.gtMaster.gtMasterExt &&
-            this.domain.gtMaster.gtMasterExt.useAssetStockLocRel && this.validData) {
+        if (this.domain.gtMaster.location && this.domain.gtMaster.useAssetStockLocRel && this.validData) {
             let isValidStockRoom = false;
             this.domain.gtMaster.gtLocations.forEach(row => {
                 if (row.location === this.domain.gtMaster.location ) {
