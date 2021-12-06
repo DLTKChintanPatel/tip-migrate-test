@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 12/03/2020
+       date: 12/06/2020
    versions: 10.0.0.16
       issue: TWJ-6386
        desc: Add Inventory inbound agent for DELTEK ERP
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm211203c'
+select @filename = 'm211206h'
 
 
 DECLARE @ServiceType NVARCHAR(25) = 'DELTEK';

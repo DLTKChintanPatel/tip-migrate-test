@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 12/03/2021
+       date: 12/06/2021
    versions: 10.0.0.16
       issue: TWJ-6387
        desc: Added DELTEK MaterialTransactions outbound  agent for all existing business unit
@@ -13,7 +13,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm211203a'
+select @filename = 'm211206f'
 
 
 DECLARE @ServiceType NVARCHAR(25) = 'DELTEK';

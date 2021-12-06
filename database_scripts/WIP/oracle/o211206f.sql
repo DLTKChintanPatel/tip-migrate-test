@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 12/03/2021
+       date: 12/06/2021
    versions: 10.0.0.16
       issue: TWJ-6387
        desc: Added DELTEK MaterialTransactions outbound  agent for all existing business unit
@@ -29,7 +29,7 @@ DECLARE
   type AgentNameArray IS VARRAY(3) of VARCHAR2(25 char);
   ARRAY AgentNameArray := AgentNameArray('MaterialTransactions');
 BEGIN
-filename := 'o211203a';
+filename := 'o211206f';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

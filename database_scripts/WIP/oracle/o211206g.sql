@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 12/03/2021
+       date: 12/06/2021
    versions: 10.0.0.16
       issue: TWJ-6284
        desc: Added 5 new columns(BLD_INVT_ABBRV, BLD_PROJ_ABBRV, SASY_INVT_ABBRV, RM_INVT_ABBRV, CS_INVT_ABBRV) to STG_WORK_ORDER and G_WORK_ORDERS.
@@ -15,7 +15,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o211203b';
+  filename := 'o211206g';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

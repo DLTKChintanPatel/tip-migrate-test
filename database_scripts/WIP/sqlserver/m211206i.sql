@@ -2,14 +2,14 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 12/03/2021
+       date: 12/06/2021
    versions: 10.0.0.16
       issue: TWJ-6386
        desc: Add new columns in STG_INV_TRANSACTIONS, G_LOT_TRANSACTIONS, G_SN_TRANSACTIONS, G_HOST_TRANS table for Deltek Inventory agent
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm211203d'
+select @filename = 'm211206i'
 DECLARE @res int
 
 DECLARE @ex int
