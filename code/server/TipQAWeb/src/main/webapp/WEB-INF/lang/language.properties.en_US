@@ -11398,4 +11398,5 @@ PLEASE_ENABLE_ASSET_TO_STOCK_ROOM_LOCATION_BEFORE_CONTINUING = Please Enable Ass
 PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION = Please Enter a Valid Stock Room Location
 LOCATION_RELATION_INVALID = The Stock Room Location selected has not been related to the Asset Number (%1) as a valid entry
 STOCK_ROOM_LOCATION_LOOKUP_WARN = No Stock Room Location has been selected. Do you wish to continue?
+SEND_WORK_ORDER_MATERIAL_TRANSACTIONS_TO_HOST=Send Work Order Material Transactions to Host
 

@@ -35,11 +35,37 @@
                 <comment>A numerical value used to reference the Cure Sub Step Order field.</comment>
             </column>
         </property>
+
+        <property name="bldInvtAbbrv" type="string">
+            <column length="20" name="BLD_INVT_ABBRV"/>
+        </property>
+
+        <property name="bldProjAbbrv" type="string">
+            <column length="6" name="BLD_PROJ_ABBRV"/>
+        </property>
+
+        <property name="sasyInvtAbbrv" type="string">
+            <column length="20" name="SASY_INVT_ABBRV"/>
+        </property>
+
+        <property name="rmInvtAbbrv" type="string">
+            <column length="20" name="RM_INVT_ABBRV"/>
+        </property>
+
+
+        <property name="csInvtAbbrv" type="string">
+            <column length="20" name="CS_INVT_ABBRV"/>
+        </property>
+
+
+
+
+
     </class>
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "SN_LOWER_LEVEL_EXT_PK" ON "SN_LOWER_LEVEL_EXT" ("SN_LOWER_LEVEL_PK") 
+      CREATE UNIQUE INDEX "SN_LOWER_LEVEL_EXT_PK" ON "SN_LOWER_LEVEL_EXT" ("SN_LOWER_LEVEL_PK")
     </create>
     <drop></drop>
   </database-object>
