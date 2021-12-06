@@ -32,12 +32,19 @@ Begin
 	begin
 		DROP INDEX G_HOST_INFO001 ON G_HOST_INFO;
 	end;
+	
+	set @ex = dbo.indexExists('G_HOST_INFO', 'G_HOST_INFO002');
+	if @ex > 0
+	begin
+		DROP INDEX G_HOST_INFO002 ON G_HOST_INFO;
+	end;
 
 	set @ex = dbo.columnExists('G_HOST_INFO', 'MRP_VERSION');
 	if @ex > 0
 	begin
 		ALTER TABLE G_HOST_INFO ALTER COLUMN MRP_VERSION nvarchar(50) NOT NULL;
 		CREATE UNIQUE INDEX G_HOST_INFO001 ON G_HOST_INFO (MRP_TYPE, MRP_VERSION, BUSINESS_UNIT);
+		CREATE INDEX G_HOST_INFO002 ON G_HOST_INFO (MRP_VERSION, MRP_TYPE);
 	end;
 		
 	-- ----------------------------------------------------------------------

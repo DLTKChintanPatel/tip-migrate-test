@@ -15,6 +15,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   object_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o211015a';
   res := update_begin_step(filename, '10.0.0.16');
@@ -34,7 +36,7 @@ BEGIN
       BEGIN
         Execute Immediate 'ALTER TABLE SN_EVENT_PART_NUMBER_REL ADD REVISION NUMBER(10,0) DEFAULT (0) NOT NULL';
       EXCEPTION
-	    WHEN object_not_exists THEN
+	    WHEN column_exists THEN
 	      NULL;
       END;
 
@@ -55,7 +57,7 @@ BEGIN
       BEGIN
         Execute Immediate 'ALTER TABLE SN_EVENT_SEGMENT_REL ADD REVISION NUMBER(10,0) DEFAULT (0) NOT NULL';
       EXCEPTION
-	    WHEN object_not_exists THEN
+	    WHEN column_exists THEN
 	      NULL;
       END;
 

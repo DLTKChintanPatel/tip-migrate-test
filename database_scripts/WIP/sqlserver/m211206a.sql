@@ -1,17 +1,17 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2020
+   Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 11/23/2021
-   versions: 10.0.0.16
-      issue: TWJ-5802
-       desc: Add Index to table GT_FED_SUPPLY_CODE_EXT
+       date: 12/06/2021
+   versions: WEB
+      issue: TWJ-637
+       desc: Add COMMENTS_MTSN column to GT_INVENTORY_TRANS table.
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm211123y'
+select @filename = 'm211206a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -25,15 +25,13 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-
-
-	
-  SET @ex = dbo.indexExists('GT_FED_SUPPLY_CODE_EXT', 'GT_FED_SUPPLY_CODE_EXT001');
-  IF @ex < 1
-  BEGIN
-	CREATE INDEX GT_FED_SUPPLY_CODE_EXT001 ON GT_FED_SUPPLY_CODE_EXT (BUSINESS_UNIT, FED_SUPPLY_CODE);
-  END;
     
+    set @ex = dbo.columnExists('GT_INVENTORY_TRANS', 'COMMENTS_MTSN');
+	if @ex < 1
+	begin
+		ALTER TABLE GT_INVENTORY_TRANS ADD COMMENTS_MTSN NUMERIC(10, 0) NULL;
+	end;
+	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

@@ -29,7 +29,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 		
 		BEGIN
-			Execute Immediate 'ALTER TABLE CA_LINKED_DOCUMENTS MODIFY MOD_LINK_NUM VARCHAR2(50 CHAR)';
+			Execute Immediate 'ALTER TABLE CA_LINKED_DOCUMENTS MODIFY MOD_LINK_NUM VARCHAR2(12 CHAR)';
 			EXCEPTION
 				WHEN column_not_exists THEN
 					NULL;

@@ -188,6 +188,18 @@ Else
             DROP INDEX SN_BOM_UPPER.SN_BOM_UPPER003;
         end;
 
+        set @ex = dbo.indexExists('SN_BOM_UPPER', 'SN_BOM_UPPER007');
+        if @ex > 0
+        begin
+            DROP INDEX SN_BOM_UPPER.SN_BOM_UPPER007;
+        end;
+
+        set @ex = dbo.indexExists('SN_BOM_UPPER', 'SN_BOM_UPPER008');
+        if @ex > 0
+        begin
+            DROP INDEX SN_BOM_UPPER.SN_BOM_UPPER008;
+        end;
+
         set @ex = dbo.columnExists('SN_BOM_UPPER', 'UL_PART_REV');
         if @ex > 0
         begin
@@ -212,6 +224,18 @@ Else
             CREATE INDEX SN_BOM_UPPER003 ON SN_BOM_UPPER (UL_PART_NUMBER, UL_PART_REV, WORK_ORDER, BOM_CONFIG_ID, BUSINESS_UNIT);
         end;
         
+        set @ex = dbo.indexExists('SN_BOM_UPPER', 'SN_BOM_UPPER003');
+        if @ex < 1
+        begin
+            CREATE INDEX SN_BOM_UPPER007 ON SN_BOM_UPPER (BUSINESS_UNIT, UL_PART_NUMBER, R_STATUS, WORK_ORDER, UL_PART_REV);
+        end;
+
+        set @ex = dbo.indexExists('SN_BOM_UPPER', 'SN_BOM_UPPER003');
+        if @ex < 1
+        begin
+            CREATE INDEX SN_BOM_UPPER008 ON SN_BOM_UPPER (BUSINESS_UNIT, UL_PART_NUMBER, UL_PART_REV);
+        end;
+        
         --
 
         set @ex = dbo.columnExists('SN_SETUP', 'SUBST_PART_REV');
@@ -234,6 +258,12 @@ Else
             DROP INDEX SN_SPEC_INSTRUCTIONS.SN_SPEC_INSTRUCTIONS003;
         end;
         
+        set @ex = dbo.indexExists('SN_SPEC_INSTRUCTIONS', 'SN_SPEC_INSTRUCTIONS012');
+        if @ex > 0
+        begin
+            DROP INDEX SN_SPEC_INSTRUCTIONS.SN_SPEC_INSTRUCTIONS012;
+        end;
+        
         set @ex = dbo.columnExists('SN_SPEC_INSTRUCTIONS', 'PART_REVISION');
         if @ex > 0
         begin
@@ -244,6 +274,12 @@ Else
         if @ex < 1
         begin
             CREATE INDEX SN_SPEC_INSTRUCTIONS003 ON SN_SPEC_INSTRUCTIONS (PART_NUMBER, PART_REVISION, OPERATION_CODE, WORK_ORDER, BUSINESS_UNIT);
+        end;
+        
+       	set @ex = dbo.indexExists('SN_BOM_UPPER', 'SN_SPEC_INSTRUCTIONS012');
+        if @ex < 1
+        begin
+            CREATE INDEX SN_SPEC_INSTRUCTIONS012 ON SN_SPEC_INSTRUCTIONS (BUSINESS_UNIT, OPERATION_CODE, PART_NUMBER, PART_REVISION, R_STATUS, WORK_ORDER);
         end;
         
         --
