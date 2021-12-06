@@ -1,9 +1,13 @@
-// LINT_TAG 8DB2F4C1C7D0800FB7FCFD5BEDF2EC12B580CA1D7D2DCCE1466C67B31509F8F0
+// LINT_TAG CAC5765AD7E339F2497AFAF9D16BFC4ED41636D6E599261DC8D437464A22FADE
 'use strict';
 
 class ViewConsumableTransactionsFormViewService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    getMemoText(params) {
+        return this.dataService.getMemo(params).then(result => result.data);
     }
 
     static factory(dataService) {
