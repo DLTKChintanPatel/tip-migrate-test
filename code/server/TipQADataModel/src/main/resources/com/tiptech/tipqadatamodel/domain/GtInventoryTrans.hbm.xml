@@ -72,6 +72,11 @@
                 <comment>Cost times Quantity gives Extended Cost</comment>
             </column>
         </property>
+        <property name="commentsMtsn" type="java.lang.Long">
+            <column name="COMMENTS_MTSN" precision="10" scale="0">
+                <comment>Numerical field which is used to point to the Comments memo text.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

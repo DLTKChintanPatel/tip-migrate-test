@@ -35,7 +35,7 @@
       <column name="LL_QUANTITY" precision="14" scale="4"/>
     </property>
     <property name="llCustCode" type="string">
-      <column name="LL_CUST_CODE" length="10"/>
+      <column name="LL_CUST_CODE" length="20"/>
     </property>
     <property name="llRefDesignator" type="string">
       <column name="LL_REF_DESIGNATOR" length="255"/>

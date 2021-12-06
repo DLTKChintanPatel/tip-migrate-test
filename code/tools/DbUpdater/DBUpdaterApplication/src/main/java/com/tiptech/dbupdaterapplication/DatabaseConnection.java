@@ -1,4 +1,4 @@
-// LINT_TAG 8E3D9CCDC9E75C2E64027D1EF1C7365CFDBED37BDF89A0A3824B4F43B5653918
+// LINT_TAG C975B3CEB378075D7B73D69990E4D07D1BBEB770F2E80DDE02F1B7DA6D12F7CC
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
@@ -135,16 +135,16 @@ public class DatabaseConnection {
 
         Log.appendLog("Running SQL  Scripts from "+ folderPath+" \n");
 
-        String updateSqlPrepFilePath  = folderPath + File.separator +"update_prep.sql";
+        if (!"OtherScripts".equals(directoryName)) {
+            String updateSqlPrepFilePath  = folderPath + File.separator +"update_prep.sql";
 
-
-        File updatePrepSqlFile = new File(updateSqlPrepFilePath);
-        if(updatePrepSqlFile.exists()) {
-            runSQLFile(connectionSettings, serverName, updatePrepSqlFile);
-        } else {
-            Log.appendLog("Unable to execute the update prep SQL file : "+ updatePrepSqlFile.getAbsolutePath()+" \n");
+            File updatePrepSqlFile = new File(updateSqlPrepFilePath);
+            if(updatePrepSqlFile.exists()) {
+                runSQLFile(connectionSettings, serverName, updatePrepSqlFile);
+            } else {
+                Log.appendLog("Unable to execute the update prep SQL file : "+ updatePrepSqlFile.getAbsolutePath()+" \n");
+            }
         }
-
 
         long startTime = System.nanoTime();
 
@@ -388,15 +388,13 @@ public class DatabaseConnection {
 
         System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
 
+        Configuration config = new Configuration().configure("hibernate.cfg.xml")
+                .addPackage("com.tiptech.dbupdaterapplication")
+                .addProperties(prop);
+        config.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_READ_COMMITTED));
 
-        Configuration config = new Configuration();
-        config.addResource("hibernate.cfg.xml");
-        config.addProperties(prop);
-        config = config.configure();
-        config.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_REPEATABLE_READ));
-        config.addPackage("com.tiptech.dbupdaterapplication");
         SessionFactory sessionFactoryHost = config.buildSessionFactory();
-        
+
         return sessionFactoryHost;
     }
 

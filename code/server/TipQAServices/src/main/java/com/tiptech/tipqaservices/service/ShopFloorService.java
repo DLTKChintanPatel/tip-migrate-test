@@ -1,4 +1,4 @@
-// LINT_TAG F3F15DF9A235C31FF8FADAD311C696556BE3C3403BA120BFB8D5B36E02F696F1
+// LINT_TAG D441AC9F67900D40484A72D152E26A8D135473B23881C3873C8F8F7FEB7D16DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5405,6 +5405,8 @@ public class ShopFloorService {
                 hostTrans.setTaskId(material.getTaskId());
                 hostTrans.setLocatorId(material.getLocatorId());
                 hostTrans.setDateModified(today);
+                hostTrans.setInvAbbrev(material.getInvAbbr());
+                hostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
                 long GHostTransPk = inspectionDAO.saveGHostTrans(hostTrans);
                 GHostTransDisp hostTransDisp = new GHostTransDisp();
                 hostTransDisp.setgHostTransPk(GHostTransPk);

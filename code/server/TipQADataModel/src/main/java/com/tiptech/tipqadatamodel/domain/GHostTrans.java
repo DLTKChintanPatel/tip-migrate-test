@@ -1,4 +1,4 @@
-// LINT_TAG 1239ED18831DA1B2D388F8828548DDFE43A492BC814FA8C8E51B8F6A567F55AF
+// LINT_TAG 4FEA6DCAA67C6FC4B84E3C809604E3E5070BEE5020A1188CB3DF6CEAB30817EA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -79,6 +79,7 @@ public class GHostTrans extends DomainBase {
     private Long projectId; 
     private Long locatorId;
     private String paymentDispDit;
+    private String invAbbrev;
     
     public GHostTrans() {
         super();
@@ -649,5 +650,13 @@ public class GHostTrans extends DomainBase {
 
     public void setPaymentDispDit(String paymentDispDit) {
         this.paymentDispDit = paymentDispDit;
+    }
+
+    public String getInvAbbrev() {
+        return invAbbrev;
+    }
+
+    public void setInvAbbrev(String invAbbrev) {
+        this.invAbbrev = invAbbrev;
     }
 }

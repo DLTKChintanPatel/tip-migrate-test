@@ -1,4 +1,4 @@
-// LINT_TAG F6B0DE9A9E930B71C027842ED9E65748D06BC1AC53B8EA62C23F6C8BB03B5805
+// LINT_TAG AF044B9581A8276699A057E55EAF9F0EE6C2CE9541A6D245F35838B4678C487D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1678,7 +1678,7 @@ public class BusinessUnitHelperDAO {
         
         String[] agentType= 
         {"Contract", "ItemMaster", "Commodity", "Department", "WorkCenter", "Vendor", "WorkOrder", "SNAssign", "POLine",
-            "Receiver", "BOM", "Operation", "Routing", "Customer", "Personnel", "ASL", "POClause"};
+            "Receiver", "BOM", "Operation", "Routing", "Customer", "Personnel", "ASL", "POClause", "Inventory"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
@@ -1719,7 +1719,7 @@ public class BusinessUnitHelperDAO {
         long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.QATODELTEK.getValue(), conn, creationDate);
         
         String[] agentType= 
-        {"Operation", "VendorApproval", "ReceiverOut", "ASLOut", "Manufacturing", "SNAssignOut"};
+        {"Operation", "VendorApproval", "ReceiverOut", "ASLOut", "Manufacturing", "SNAssignOut", "MaterialTransactions"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");

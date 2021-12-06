@@ -300,7 +300,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "IPCOMMCRITHIST003" ON "IP_COMM_CRIT_HIST" ("CRIT_CODE", "BUSINESS_UNIT")
+      CREATE INDEX "IP_COMM_CRIT_HIST003" ON "IP_COMM_CRIT_HIST" ("CRIT_CODE", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>

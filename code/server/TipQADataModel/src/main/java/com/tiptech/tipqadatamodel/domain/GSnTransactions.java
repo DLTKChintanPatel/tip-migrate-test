@@ -1,4 +1,4 @@
-// LINT_TAG 2131684C9B4DA1D653A2FD528F92CE79D89736BB5CA88A1BF66CBC2B4B600E26
+// LINT_TAG 655E5037A2010A13A413539490D9F130C8F00945677E72E28D155472A3E66CD7
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -32,6 +32,12 @@ public class GSnTransactions{
     private String rStatus;
     private Date hostLastImportDate;
     private String hostMrpType;
+    private String invAbbr;
+    private String rawInv;
+    private String subInv;
+    private String comStockInv;
+    private String commonStockFl;
+    private String mrpOp;
 
     public long getgSnTransactionsPk() {
         return gSnTransactionsPk;
@@ -239,5 +245,53 @@ public class GSnTransactions{
 
     public void setHostMrpType(String hostMrpType) {
         this.hostMrpType = hostMrpType;
+    }
+
+    public String getInvAbbr() {
+        return invAbbr;
+    }
+
+    public void setInvAbbr(String invAbbr) {
+        this.invAbbr = invAbbr;
+    }
+
+    public String getRawInv() {
+        return rawInv;
+    }
+
+    public void setRawInv(String rawInv) {
+        this.rawInv = rawInv;
+    }
+
+    public String getSubInv() {
+        return subInv;
+    }
+
+    public void setSubInv(String subInv) {
+        this.subInv = subInv;
+    }
+
+    public String getComStockInv() {
+        return comStockInv;
+    }
+
+    public void setComStockInv(String comStockInv) {
+        this.comStockInv = comStockInv;
+    }
+
+    public String getCommonStockFl() {
+        return commonStockFl;
+    }
+
+    public void setCommonStockFl(String commonStockFl) {
+        this.commonStockFl = commonStockFl;
+    }
+
+    public String getMrpOp() {
+        return mrpOp;
+    }
+
+    public void setMrpOp(String mrpOp) {
+        this.mrpOp = mrpOp;
     }
 }
