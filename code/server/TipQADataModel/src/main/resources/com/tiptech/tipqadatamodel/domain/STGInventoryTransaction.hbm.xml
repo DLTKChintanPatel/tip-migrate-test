@@ -113,7 +113,7 @@
         </property>
         <property name="rawInv" type="string">
             <column name="RAW_INV" length="20">
-                <comment>Raw Inventory Abbreviations value.</comment>
+                <comment>Raw Material Inventory Abbreviations value.</comment>
             </column>
         </property>
         <property name="subInv" type="string">
