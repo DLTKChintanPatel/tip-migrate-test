@@ -1,4 +1,4 @@
-// LINT_TAG 5AA48397DEC8C3FC305D812BAD4C9EFEF1E74078177D537C2F9AA45633CCC7F8
+// LINT_TAG E1EBBCD701B4C98AB4EE2E5101F9CA7F169CAC4BEB231D9CA232300F0413751
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -208,11 +208,8 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         gridConfig.onEditingStart = ( e ) => {
             if ( e.data ) {
                 // e.component.selectRows(e.key, false);
-                if (e.column.dataField == 'dateExtended' && !e.data.dateActionDue) {
-                    e.cancel = true;
-                }
                 let fmeType = this.domain.getFmeType();
-                if (e.column.dataField == 'dateCompleted' && fmeType && fmeType.editTaskPlanDateComplete != 'T') {
+                if (this.isTaskPlanningGridCellViewOnly(e.column.dataField, e.data, fmeType)) {
                     e.cancel = true;
                 }
             }
@@ -321,6 +318,13 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         };
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
+    }
+
+    isTaskPlanningGridCellViewOnly(dataField, data, fmeType) {
+        let dateExtendedViewOnly = dataField == 'dateExtended' && !data.dateActionDue;
+        let dateCompletedViewOnly = dataField == 'dateCompleted' && fmeType && fmeType.editTaskPlanDateComplete != 'T';
+        let assignToViewOnly = dataField == 'assignTo' && !data.dateActionDue && fmeType && fmeType.reqTaskActionDueDate == 'T';
+        return dateExtendedViewOnly || dateCompletedViewOnly || assignToViewOnly;
     }
 
     getFmeTaskPlanRecordsForCaGridConfig ( self ) {
