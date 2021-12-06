@@ -1,4 +1,4 @@
-// LINT_TAG 298A5599122AFCD9AB275CECECCBD52A5A8BE631A83C9BD7250C824EB652DCEE
+// LINT_TAG 34D05B0653ABEC2CCD54B14C06D2499657C5A12D5CD9A676491CF1467B36308D
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -15,6 +15,12 @@ public class SnLowerLevelExt extends DomainBase {
     private Date shelfLifeWipExpiration;
     private Long cureStepOrder;
     private Long cureSubStepOrder;
+    private String bldInvtAbbrv;
+    private String bldProjAbbrv;
+    private String sasyInvtAbbrv;
+    private String rmInvtAbbrv;
+    private String csInvtAbbrv;
+
     @JsonIgnore
     private SnLowerLevel snLowerLevel;
 
@@ -89,4 +95,44 @@ public class SnLowerLevelExt extends DomainBase {
     public void setCureSubStepOrder(Long cureSubStepOrder) {
         this.cureSubStepOrder = cureSubStepOrder;
     }
+
+    public String getBldInvtAbbrv() {
+        return bldInvtAbbrv;
+    }
+
+    public String getBldProjAbbrv() {
+        return bldProjAbbrv;
+    }
+
+    public String getSasyInvtAbbrv() {
+        return sasyInvtAbbrv;
+    }
+
+    public String getRmInvtAbbrv() {
+        return rmInvtAbbrv;
+    }
+
+    public String getCsInvtAbbrv() {
+        return csInvtAbbrv;
+    }
+    public void setBldInvtAbbrv(String bldInvtAbbrv) {
+        this.bldInvtAbbrv = bldInvtAbbrv;
+    }
+
+    public void setBldProjAbbrv(String bldProjAbbrv) {
+        this.bldProjAbbrv = bldProjAbbrv;
+    }
+
+    public void setSasyInvtAbbrv(String sasyInvtAbbrv) {
+        this.sasyInvtAbbrv = sasyInvtAbbrv;
+    }
+
+    public void setRmInvtAbbrv(String rmInvtAbbrv) {
+        this.rmInvtAbbrv = rmInvtAbbrv;
+    }
+
+    public void setCsInvtAbbrv(String csInvtAbbrv) {
+        this.csInvtAbbrv = csInvtAbbrv;
+    }
+
 }
