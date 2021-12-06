@@ -19,7 +19,7 @@ select @filename = 'm211203a'
 DECLARE @ServiceType NVARCHAR(25) = 'DELTEK';
 DECLARE @InterfaceType NVARCHAR(25) = 'QATODELTEK';
 DECLARE @AgentOption NVARCHAR(MAX) = 	'{"TInterfaceAgentOptions.Data":{"OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}';
-DECLARE @InterfaceOption NVARCHAR(MAX) = '{"TDeltekToQAOptions.Data":{"AllowOrgIdFilteringWorkCenter":true,"StartDate":"","RevisionControl":false,"UnitOfMeasureControl":false,"SiteCodeUFR":"","SubstitutePartNumber":"","POLineTypes":"","ActivateWorkOrderSNAssign":false,"ActivateWOCustomer":false,"ActivateWORouting":false,"ActivateWOBOM":false,"ActivateWorkOrderPickList":false,"Organizations":[],"NLCharsForOrgFilter":0,"Warehouses":[],"ActivateLoginCP":false,"ActivateCPADMIN":false,"ActivateSecurityGroup":false,"LoginIDLength":0,"HostProfileName":"","CompanyID":"","OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}';
+DECLARE @InterfaceOption NVARCHAR(MAX) = '{"TQAToDeltekOptions.Data":{"WebServiceURL":"","WSTokenUsername":"","WSTokenPassword":"","DeltekSystem":"","OrderPmtDispCode":"","DefaultPIDForAutoRI":"","HostProfileName":"","CompanyID":"","OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}';
 DECLARE @AgentNameTable TABLE(AGENT_NAME NVARCHAR(25));
 DECLARE @AgentNameCursor CURSOR;
 DECLARE @AgentType NVARCHAR(25);

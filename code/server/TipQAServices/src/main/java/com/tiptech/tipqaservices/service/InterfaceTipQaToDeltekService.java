@@ -1,4 +1,4 @@
-// LINT_TAG 57566C4C075F427667DEE7A751AA35B99AE6B726D15222B5882E652B3F9D6C15
+// LINT_TAG EDFFD94C8FCAB8714B87AA8EB7C861FF90A3AC8C79E9043C9B8E6C00C09AB11C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -1489,8 +1489,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 gHostTransDAO.saveOrUpdateGHostTrans(materialTransactionRecord, false);
                 gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
             }
-        } catch (Exception e) {
-            logExceptionForAgent(e, "InterfaceTipQaToDeltekService.processAgentMaterialTransactions", interfaceAgentLogDTO);
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceTipQaToDeltekService.processAgentMaterialTransactions", interfaceAgentLogDTO);
             response = false;
         } finally {
             agentLog.pushAgentLog(logs, true);

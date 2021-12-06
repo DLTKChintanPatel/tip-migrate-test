@@ -20,7 +20,8 @@ DECLARE
   InterfaceOptionsPk NUMBER(10,0);
   ServiceTye VARCHAR2(25 CHAR) := 'DELTEK';
   InterfaceType VARCHAR2(25 CHAR) := 'QATODELTEK';
-  AgentOption CLOB := '{"TDeltekToQAOptions.Data":{"AllowOrgIdFilteringWorkCenter":true,"StartDate":"","RevisionControl":false,"UnitOfMeasureControl":false,"SiteCodeUFR":"","SubstitutePartNumber":"","POLineTypes":"","ActivateWorkOrderSNAssign":false,"ActivateWOCustomer":false,"ActivateWORouting":false,"ActivateWOBOM":false,"ActivateWorkOrderPickList":false,"Organizations":[],"NLCharsForOrgFilter":0,"Warehouses":[],"ActivateLoginCP":false,"ActivateCPADMIN":false,"ActivateSecurityGroup":false,"LoginIDLength":0,"HostProfileName":"","CompanyID":"","OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}';
+  AgentOption CLOB := '{"TInterfaceAgentOptions.Data":{"OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}';
+  InterfaceOption CLOB := '{"TQAToDeltekOptions.Data":{"WebServiceURL":"","WSTokenUsername":"","WSTokenPassword":"","DeltekSystem":"","OrderPmtDispCode":"","DefaultPIDForAutoRI":"","HostProfileName":"","CompanyID":"","OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}';
   AgentType VARCHAR2(25 CHAR);
   CURSOR business_unit_cursor is 
     SELECT DISTINCT BUSINESS_UNIT FROM G_BUSINESS_UNIT;
