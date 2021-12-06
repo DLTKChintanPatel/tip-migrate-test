@@ -1,4 +1,4 @@
-// LINT_TAG DE88704B8D2799AE714474FA4CD924A8BC6DBDA5811D39D0C6AAEABB7588A11C
+// LINT_TAG D01FBE5EB8E42604BAF4050C77AB8F9A238B33BFCA4845F047369287AF901027
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -891,7 +891,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             stgBomLower.setAttachmentGrp((lowerQueryResult[32] != null) ? Long.valueOf(String.valueOf(lowerQueryResult[32])) : 0L);
             stgBomLower.setLlPartRev(StringHelper.getStringValueFromQueryResult(lowerQueryResult[2]));
             stgBomLower.setLlQuantity(lowerQueryResult[3] == null ? BigDecimal.ZERO: (BigDecimal) lowerQueryResult[3]);
-            stgBomLower.setLlCustCode((lowerQueryResult[4] != null) ? String.valueOf(lowerQueryResult[4]) : null);
+            stgBomLower.setLlCustCode((lowerQueryResult[41] != null) ? String.valueOf(lowerQueryResult[41]) : null);
             stgBomLower.setLlRefDesignator(StringHelper.getStringValueFromQueryResult(lowerQueryResult[5]));
             stgBomLower.setLlQtyType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[10]));
             stgBomLower.setLlComponentFindNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[11]));

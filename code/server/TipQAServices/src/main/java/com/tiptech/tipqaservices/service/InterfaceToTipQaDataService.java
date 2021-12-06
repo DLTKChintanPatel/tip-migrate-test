@@ -1,4 +1,4 @@
-// LINT_TAG 212718EE9ACB5AA5147F8AB5A802E7345D02E1386FB29E945622458E5FF81D62
+// LINT_TAG 1BFB2A6943666354C37865A2B8014DEE1380FE48F948A25FA8D66A981DFDB941
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1337,6 +1337,7 @@ public class InterfaceToTipQaDataService {
                 snBomLower.setUlRev(snBomUpper.getUlRev());
                 snBomLower.setWorkOrder(snBomUpper.getWorkOrder());
                 snBomLower.setLlPnRev(stgBomlower.getLlPartRev());
+                snBomLower.setLlCustCode(stgBomlower.getLlCustCode());
 
                 if (newLowerRecord) {
                     if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agentInfo.getMrpType())) {

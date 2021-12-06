@@ -1,4 +1,4 @@
-// LINT_TAG 93907FA377F18BB609C206B08C93D81FF9AC1F0E9C58118A0059B39B8D6CA06A
+// LINT_TAG 1A6FD0B4558303EFD49D3720986F7DC5B7DCAA16D4827B71303B6FD8314CF900
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -778,7 +778,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 "HOST_ORGANIZATION, " +
                 "ORG_ID, " +
                 "ORG_ABBRV_CD, " +
-                "WHSE_ID FROM ( ");
+                "WHSE_ID, " +
+                "INVT_ABBRV_CD FROM ( ");
         woBomLowerSql.append(" SELECT * FROM  ");
         woBomLowerSql.append(viewName);
         woBomLowerSql.append(" WHERE HOST_ORGANIZATION IN (:orgIds) ");
