@@ -1,4 +1,4 @@
-// LINT_TAG A8F6D2BCE1DF476C1D4E1709BEE6FE236F78CEF916863009F19086DB72C2BD7A
+// LINT_TAG 433C3838420D9EB9A771746D869E5FBE2FFB7A2CB875C0EB3F5503D76AD6D91C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -11,7 +11,7 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/at
 
 class AmSpecificCriteriaController extends ComponentController {
     constructor ( name, dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, amspecificcriteriadomain);
         this.domain = amspecificcriteriadomain;
         this.amSpecificCriteriaService = amSpecificCriteriaService;
         this.dataService = dataService;

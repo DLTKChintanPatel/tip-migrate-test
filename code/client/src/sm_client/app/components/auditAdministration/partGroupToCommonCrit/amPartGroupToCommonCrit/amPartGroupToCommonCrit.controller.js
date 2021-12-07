@@ -1,4 +1,4 @@
-// LINT_TAG 779AC44DE2EC1011F724D6BE0A186B30A397DBCEDE85CFCA254685D9F42084A6
+// LINT_TAG 400F4B1629C26180806F672EEC757A29B428F4C7C1772B90142A8EFBE278FAFA
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -70,7 +70,9 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                 "partGroup":          currentPartGroupCode.partGroup,
                 "rStatus":            "A",
                 "activatedCriterias": !this.queryInactiveCriterias,
-                "getAllRecords":      false
+                "getAllRecords":      false,
+                "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentPartGroupCode.businessUnit : this.userData.businessUnit,
+                "queryLbu":           this.domain.usingChildren,
             };
             this.amPartGroupToCommonCritService.getAMPartGroupToCommonCriteriaList(params).then(data =>{
                 if (data.message) {

@@ -12,7 +12,7 @@
                 </datalist>
             </div> 
             <div class="col-md-offset-3 col-md-3 co-md-4">
-                <span ng-if="vm.showChildBUCheckBox()"><input type="checkbox" ng-model="vm.usingChildren"><label>{{vm.vari[0].INCLUDE_CHILD_BU}}</label></span>
+                <span ng-if="vm.showChildBUCheckBox()"><input type="checkbox" ng-model="vm.domain.usingChildren"><label>{{vm.vari[0].INCLUDE_CHILD_BU}}</label></span>
                 <button class="btn btn-default" ng-click="vm.clearFields()">{{ vm.vari[0].CLEAR }}</button>   
                 <button class="btn btn-primary" ng-click="vm.query()">{{ vm.vari[0].OK }}</button>  
             </div>   

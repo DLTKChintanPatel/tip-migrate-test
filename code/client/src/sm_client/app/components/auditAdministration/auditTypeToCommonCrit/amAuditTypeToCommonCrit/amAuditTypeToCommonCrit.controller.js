@@ -1,4 +1,4 @@
-// LINT_TAG 61085E0EF4A0B8FFA8CD50D1607154098C245C4D9B8990081E31468DC10D4AEA
+// LINT_TAG 4A8CBE717A1FA891F773C57C7B106DCAF615C247B423F963871F7B968370FA9F
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
@@ -70,7 +70,9 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
                 "auditTypeCode":      currentAuditTypeCode.auditTypeCode,
                 "rStatus":            "A",
                 "activatedCriterias": !this.queryInactiveCriterias,
-                "getAllRecords":      false
+                "getAllRecords":      false,
+                "queryLbu":           this.domain.usingChildren,
+                "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentAuditTypeCode.businessUnit : this.userData.businessUnit,
             };
             this.amAuditTypeToCommonCritService.getAuditTypeToCommonCriteriaList(params).then(data =>{
                 if (data.message) {

@@ -1,4 +1,4 @@
-// LINT_TAG 71B6BD5D9C35DE6609FF4D46FA3B2DAF8C8ECC26BBF2C9018ACBEDF7D8905131
+// LINT_TAG FD434EAFBADA80F58C3B39A60822535E7B2698465211C73961939498C977468A
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -72,7 +72,8 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                 "parentBusinessUnit":     this.userData.masterBusinessUnit,
                 "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
                 "activatedCriterias":     !this.queryInactiveCriterias,
-                "getAllRecords":          false
+                "getAllRecords":          false,
+                "queryLbu":               this.domain.usingChildren,
             };
             this.amCommodityToCommonCritService.getCommodityToCommonCriteriaList(params).then(data =>{
                 if (data.message) {

@@ -1,4 +1,4 @@
-// LINT_TAG 68EFAF6B8C3559FA3262C0A24B6FAA10683C4E7B6D0D3553B9CC4CECE89983CE
+// LINT_TAG 4552D832CA00B2A5AE04095958C0D8C775628B6E809C40B88E2F80648FA5ECFA
 'use strict';
 import $log from 'hlog';
 
@@ -8,6 +8,9 @@ class ProcessToCommonRelationDomain {
         AP.set( this, {} );
         this.mapSource = [];
         this.memoMap = new Map();
+        this.usingChildren = false;
+        this.processList = [];
+        this.currentProcessCodeData = {};
     }
 
     clear () {

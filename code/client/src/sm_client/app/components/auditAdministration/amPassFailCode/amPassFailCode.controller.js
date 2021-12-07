@@ -1,4 +1,4 @@
-// LINT_TAG D719377498A861D0DE77249E1131C5DE910B5BA87AFD884F5BBD46AE5F6EEC73
+// LINT_TAG 271137D8ACA03C880AF3703936444EDA03518E28F3690B5CE6FAE9BDDC705AF7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -6,7 +6,7 @@ import ComponentController from '../../components.controller';
 //insert code here
 class AmPassFailCodeController extends ComponentController {
     constructor(name, dataService, ampassfailcodedomain, ampassfailcodeservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope, $timeout);
+        super(name, dataService, $state, $q, $scope, ampassfailcodedomain);
         this.domain = ampassfailcodedomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.relationScope = $scope;
