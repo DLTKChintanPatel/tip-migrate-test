@@ -1,4 +1,4 @@
-// LINT_TAG D3193FA1B06E217621A3135D912990504A53754ADB7278BF320A9C4506EEE7C
+// LINT_TAG 6D503C5950578140A7F35C89D3343D1030A34991AB6D965BA9018A0F71F58966
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
@@ -8,13 +8,13 @@ class AmPassFailCodeQueryController extends AmPassFailCodeController {
         super('amPassFailCodeQuery', dataService, ampassfailcodedomain, amPassFailCodeQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.amPassFailCodeQueryService = amPassFailCodeQueryService;
-        
+
         this.statusOptions = [ {
             "id":   '',
             "name": ''
-        },{
+        }, {
             "id":   'P',
-            "name": 'Pass' 
+            "name": 'Pass'
         }, {
             "id":   'F',
             "name": 'Fail'
@@ -45,6 +45,7 @@ class AmPassFailCodeQueryController extends AmPassFailCodeController {
         params.rStatus = this.domain.activeQuery ? 'A' : 'I';
         params.pfCodeDesc = this.domain.pfCodeDescQuery;
         params.pfCodeStatus = this.domain.pfCodeStatQuery;
+        params.queryLbu = this.domain.usingChildren;
 
         var self = this;
         this.amPassFailCodeQueryService.getAmPassFailCodes(params).then(data => {
@@ -75,6 +76,7 @@ class AmPassFailCodeQueryController extends AmPassFailCodeController {
         this.domain.pfCodeDescQuery = '';
         this.domain.pfCodeStatQuery = '';
         this.domain.activeQuery = true;
+        this.domain.usingChildren = false;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG FB6FB68596EDE9CE81C801658A2CE668B3004C7BB34E020868C9B804ED151D69
+// LINT_TAG 87822D23236B88293019E6F37465A477C2CB8A9E6E6788FB13C82C00E788F1AE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -226,6 +226,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.setCommodityCodeListGridAndData(self.vari);
         this.setPartGroupListGridAndData(self.vari);
         this.setPartNumberListGridAndData(self.vari);
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
     }
 
     cleanup(eventType, event) {
@@ -2534,6 +2535,9 @@ class AuditIdentificationController extends AuditProcessController {
         }
 
         const self = this;
+        if (this.setParams.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.setParams.supplier);
+        }
         let params = {
             "amsn":         this.auditIdentificationData.amRecord.amsn,
             "supplier":     this.setParams.supplier,

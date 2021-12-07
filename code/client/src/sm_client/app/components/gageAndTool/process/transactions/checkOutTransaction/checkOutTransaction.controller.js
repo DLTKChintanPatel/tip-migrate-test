@@ -1,4 +1,4 @@
-// LINT_TAG 41AFEEFBFDD12B214B0B5F99BD92DFAEE12142289FC06C7603CA61CA42CEC4F4
+// LINT_TAG 3CF76CFE63060FE7CBD0724922DD35FF52FA9FB1BD9B6E76DD72E83402353FCD
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -716,6 +716,12 @@ class CheckOutTransactionController extends ComponentController {
             }
             if (this.domain.screenName == "OutByEmployee" &&  this.domain.outByEmployeeInfo.workCenter) {
                 this.dataService.addMRUEntry( "workCenterMRU", this.domain.outByEmployeeInfo.workCenter);
+            }
+            if (this.domain.screenName == "OutToSupplier" &&  this.domain.outToSupplierInfo.supplier) {
+                this.dataService.addMRUEntry( "supplierMRU", this.domain.outToSupplierInfo.supplier);
+            }
+            if (this.domain.screenName == "OutToCustomer" &&  this.domain.outToCustomerInfo.customer) {
+                this.dataService.addMRUEntry( "customerNumberMRU", this.domain.outToCustomerInfo.customer);
             }
             let params = {
                 "transactionToolList":     this.domain.selectedRows.map(row => row.toolNum),

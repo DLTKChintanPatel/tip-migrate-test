@@ -1,4 +1,4 @@
-// LINT_TAG 115D4D232AB3D4449EF8A17F21EC646AE4FB8727AF5A286607856751D0E07FC7
+// LINT_TAG 11044996EF07BDADB3E008142488F6D482C77DD70CD07E2E222860E4464C528D
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -18,6 +18,7 @@ class CustomerMasterQueryController extends CustomerMasterController {
         this.loadInit();
 
         let self = this;
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
 
         /*         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             $log.info( 'recordChanged' );
@@ -52,6 +53,9 @@ class CustomerMasterQueryController extends CustomerMasterController {
 
     queryData() {
         $log.info( 'queryData' );
+        if (this.domain.queryData.customerNumber) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customerNumber);
+        }
         let params = {
             "customerNumber":       this.domain.queryData.customerNumber,
             "customerName":         this.domain.queryData.customerName,

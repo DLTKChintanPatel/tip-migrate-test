@@ -1,4 +1,4 @@
-// LINT_TAG 41FECB80EA4DA9B6B38349DD3C1F8BA9D8C3A997D263B09531210A5C49F80B8C
+// LINT_TAG 28D70A33036923BA2BB842E850271D34D79B0E367B983A13F50A24DE281C3FE2
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -38,6 +38,7 @@ class dmTaskPlanTemplateQueryController extends dmTaskPlanTemplateController {
             "templateName": this.domain.queryData.templateName,
             "templateDesc": this.domain.queryData.templateDesc,
             ...this.prepareBooleanFieldsForQuery(this.domain.queryData),
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getGTaskPlanTemplateUpperList(params)
             .then(data => {
@@ -83,6 +84,7 @@ class dmTaskPlanTemplateQueryController extends dmTaskPlanTemplateController {
     clearTemplateName() {
         this.domain.queryData = {};
         this.domain.active = true;
+        this.domain.usingChildren = false;
         this.setDefaultFieldValues();
     }
 }

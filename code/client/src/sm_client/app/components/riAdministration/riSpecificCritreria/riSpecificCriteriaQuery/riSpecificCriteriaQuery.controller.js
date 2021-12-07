@@ -1,4 +1,4 @@
-// LINT_TAG B3B20600A22E4CCCEDB1C6B22BA0F3AD652ECBCF25A7219F6CE183999126987E
+// LINT_TAG DFE9768F9F0268CA9261BD196598423BF294EFE28EBC62EBA03DF5BFD8D2032C
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -26,6 +26,8 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         }
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         var self = this;
         // this.critStatusArray =['','A','W','N'];
         this.accountabilityArray = [ "", "C", "P", "F", "A" ];
@@ -93,6 +95,12 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
     performQuery() {
         if (this.domain.queryObject.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+        }
+        if (this.domain.queryObject.customer) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.domain.queryObject.customer);
+        }
+        if (this.domain.queryObject.supplierNumber) {
+            this.dataService.addMRUEntry('supplierMRU', this.domain.queryObject.supplierNumber);
         }
         let params = {
             "rStatus":             this.domain.queryObject.active ? 'A' : 'I',

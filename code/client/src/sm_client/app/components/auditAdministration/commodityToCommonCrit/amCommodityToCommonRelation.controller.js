@@ -1,4 +1,4 @@
-// LINT_TAG 725E2C8B0A42920C51EFDF6D5D2A5332E712212F22C862D97BC32427ADF388C7
+// LINT_TAG 4EBCDAC7E1D0FD0A72A78ACFB2B06C7F992DEF092AB1FCF258AAE7C48FF3BAFA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -8,7 +8,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 //insert code here
 class CommodityToCommonRelation extends ComponentController {
     constructor ( name, dataService, amcommoditytocommonrelationdomain, amCommodityToCommonRelationService, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope, $timeout );
+        super( name, dataService, $state, $q, $scope, amcommoditytocommonrelationdomain );
         this.domain = amcommoditytocommonrelationdomain;
         this.relationScope = $scope;
         this.Scope = $scope.vm;

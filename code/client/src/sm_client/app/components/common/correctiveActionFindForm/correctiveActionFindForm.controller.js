@@ -1,4 +1,4 @@
-// LINT_TAG 53A3A3A92832579FB3A0B5BF07D820D1AE6FC8713D50A678BFA8FFE1AF2C94EB
+// LINT_TAG 276CD9605A451137BF7DBD40597397039FBCFCF1046B9010A91DE239F0C372C5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -49,7 +49,7 @@ class CorrectiveActionFindFormController {
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
-        this.customerMRUValues = this.dataService.getMRUList("customerMRU");
+        this.customerMRUValues = this.dataService.getMRUList("customerNumberMRU");
     }
 
     isNullOrEmpty(field) {
@@ -87,7 +87,7 @@ class CorrectiveActionFindFormController {
             this.dataService.addMRUEntry("commodityCodeMRU", this.findForm.commodityCode);
         }
         if (this.findForm.customer) {
-            this.dataService.addMRUEntry("customerMRU", this.findForm.customer);
+            this.dataService.addMRUEntry("customerNumberMRU", this.findForm.customer);
         }
 
         this.correctiveActionListGridData = [];

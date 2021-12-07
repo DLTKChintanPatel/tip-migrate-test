@@ -1,4 +1,4 @@
-// LINT_TAG 3EFFB5BB22D5E9C2CC5F723380DAAC267B0EFB5229ABCF90B0270992A08EA304
+// LINT_TAG CEF53889464D44A7F7166A41C1A407919F0E20E597F0805E410B59B21FF951AF
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
@@ -24,7 +24,7 @@ class AmProcessQueryController extends ProcessToCommonRelation {
             "businessUnit":           this.userData.businessUnit,
             "parentBusinessUnit":     this.userData.masterBusinessUnit,
             "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-            "usingChildren":          this.usingChildren
+            "usingChildren":          this.domain.usingChildren
         };
         this.amProcessQueryService.getProcessListForCommToCommonRel(params).then(data =>{
             if (data.message) {
@@ -47,7 +47,7 @@ class AmProcessQueryController extends ProcessToCommonRelation {
     clearFields() {
         this.description = "";
         this.processCode = "";
-        this.usingChildren = false;
+        this.domain.usingChildren = false;
     }
 }
 
