@@ -1,4 +1,4 @@
-// LINT_TAG EDFFD94C8FCAB8714B87AA8EB7C861FF90A3AC8C79E9043C9B8E6C00C09AB11C
+// LINT_TAG 6ECC89920894D5C9126CE6585CAA84900888D7F7C566C445DA3F67EC44387E2A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -109,6 +109,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
     @Autowired
     private InterfaceAgentNotificationService interfaceAgentNotificationService;
+
+    @Autowired
+    private UtilService utilService;
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         return super.processAgentOnce(request);
@@ -1506,9 +1509,21 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 + " Work Order " + materialTransactionRecord.getQaOrderNumber() + ", Component Part Number " + materialTransactionRecord.getPartNumber() + ", Quantity:  " + materialTransactionRecord.getQtyAccepted();
         boolean deltekRequestComplete = false;
         try {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    uniqueIdentifier  ,logs);
+            String[] validationFields = {"personnelId", "qaOrderNumber", "wareHouse", "invAbbrev", "partNumber"};
+            String validationMessage = utilService.validateNotNullValidation(materialTransactionRecord, validationFields);
+            if(!StringHelper.isNullorEmpty(validationMessage)) {
+                validationMessage = "Material Transaction Record Validation failed: " + validationMessage;
+                materialTransactionRecord.setErrorMsg(validationMessage);
+                materialTransactionRecord.setTranstat("E");
+                gHostTransDisp.setTranstat("E");
+                throw new Exception(validationMessage);
+            }
+
             String interfaceTimezoneId = getInterfaceTimeZoneId(agentInfo);
             Date currentDate = dateUtils.convertToBuTimeZone(dateUtils.getCurrentUTCDate(), interfaceTimezoneId);
-            CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = cpwwsgenericmoduleServiceClient.createMaterialTransaction(materialTransactionRecord, gHostTransDisp, agentInfo, currentDate);
+            CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = cpwwsgenericmoduleServiceClient.createMaterialTransaction(materialTransactionRecord, gHostTransDisp, interfaceAgentLogDTO, currentDate);
             switch(soapResponse.getSeverity()) {
                 case WARNING:
                     materialTransactionRecord.setErrorMsg(soapResponse.getMessage());

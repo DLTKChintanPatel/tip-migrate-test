@@ -142,7 +142,7 @@ Begin
 		ALTER TABLE RSK_TYPE_HIST DROP COLUMN SPECIFIED_RPN;
 	end;
 
-	set @ex = dbo.columnExists('AC_IDS_BUM_AUDIT_EXT', 'CM_STATUS');
+	set @ex = dbo.columnExists('AC_IDS_BUM_AUDIT_EXT', 'RSK_ACCESS');
 	if @ex > 0
 	begin
 		-- DELETE THE CONSTRAINT FIRST  -BEGINS
