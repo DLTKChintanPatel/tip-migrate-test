@@ -1,4 +1,4 @@
-// LINT_TAG EBA9BF449674B5CF1D09C0D3E4D71C7DEE3F417F25B108940C28CB3330701A85
+// LINT_TAG C986E8F4FDD0A30F09DB03C032AA053511C202D65A9A34AA3249A8A93E145AED
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -15,10 +15,13 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 //import com.tiptech.tipqaservices.dto.SFEDashboardSaveOperatorRequestDTO;
 
@@ -111,16 +114,46 @@ public class SFEDashboardDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> queryResult = query.list();
         operatorList = new ArrayList<>();
+        Map<String, BigDecimal> durationSumForSpecificStep = new HashMap<>();
 
         for (Object[] element : queryResult) {
             SFEDashboardOperatorDataDTO record = new SFEDashboardOperatorDataDTO(element);
+            addDurationForWorkOrderStep(record, durationSumForSpecificStep);
             operatorList.add(record);
+        }
+
+        for(SFEDashboardOperatorDataDTO operation : operatorList) {
+            operation.setDuration(durationSumForSpecificStep.get(getKeyForUniqueStep(operation)));
+            setPercentageConsumed(operation);
         }
 //        } catch (Exception ex) {
 //            logger.error("Unable to load all fields from the database.", ex);
 //            throw ex;
 //        }
         return operatorList;
+    }
+
+    void addDurationForWorkOrderStep(SFEDashboardOperatorDataDTO record, Map<String, BigDecimal> durationSumForSpecificStep) {
+        String key = getKeyForUniqueStep(record);
+        if(!durationSumForSpecificStep.containsKey(key)) {
+            durationSumForSpecificStep.put(key, BigDecimal.ZERO);
+        }
+        BigDecimal summationOfDuration = durationSumForSpecificStep.get(key).add(record.getDuration());
+        durationSumForSpecificStep.put(key, summationOfDuration);
+    }
+
+    void setPercentageConsumed(SFEDashboardOperatorDataDTO record) {
+        if(BigDecimal.ZERO.compareTo(record.getStandard()) == 0 || BigDecimal.ZERO.compareTo(record.getDuration()) == 0) {
+            record.setTimeSpentPercentage(BigDecimal.ZERO);
+            return;
+        }
+        BigDecimal percentageTimeSpent = (record.getDuration().divide(record.getStandard(), 4, RoundingMode.HALF_EVEN)).multiply(new BigDecimal(100));
+        record.setTimeSpentPercentage(percentageTimeSpent);
+
+    }
+
+    String getKeyForUniqueStep(SFEDashboardOperatorDataDTO record) {
+        return record.getWorkOrder() + record.getStepOrder() + record.getStepOrderSub();
     }
 
     public List<SFEDashboardRecentActivityDataDTO> getSFEDashboardRecentActivityList(String loginId, String businessUnit) {
@@ -273,7 +306,7 @@ public class SFEDashboardDAO extends BaseDAO {
         String Interval = interval;
 
         sql.append("SELECT DISTINCT WOS.G_WORK_ORDER_OPER_STEPS_PK, WOS.OPERATOR,WOS.OPERATION_CODE, WO.PART_NUMBER,WO.WORK_ORDER,GOS.SKILL_LEVEL,WOS.WORK_CENTER, \n");
-        sql.append("WO.SCH_COMPLETE_DATE,SP.PRIORITY,WO.ORDER_QTY,WOS.STEP_ORDER_DESC,WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,SWOP.PRIORITY_SEQUENCE \n");
+        sql.append("WO.SCH_COMPLETE_DATE,SP.PRIORITY,WO.ORDER_QTY,WOS.STEP_ORDER_DESC,WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,SWOP.PRIORITY_SEQUENCE,WOS.LAUNCH_EXTERNAL_TYPE \n");
         sql.append("FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
         sql.append("LEFT JOIN G_WORK_ORDERS WO ON  WOS.WORK_ORDER =WO.WORK_ORDER AND WOS.BUSINESS_UNIT = WO.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN SFE_PRIORITY SP ON WO.WORK_ORDER = SP.WORK_ORDER AND WOS.BUSINESS_UNIT = SP.BUSINESS_UNIT \n");
@@ -310,6 +343,7 @@ public class SFEDashboardDAO extends BaseDAO {
             record.setStepOrder((element[11] != null) ? ((BigDecimal) element[11]).longValue() : 0L);
             record.setStepOrderSub((element[12] != null) ? ((BigDecimal) element[12]).longValue() : 0L);
             record.setPrioritySequence((element[13] != null) ? ((BigDecimal) element[13]).longValue() : 0L);
+            record.setOperationType((String) element[14]);
             workAssignmentsList.add(record);
         }
         return workAssignmentsList;

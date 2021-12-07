@@ -1,4 +1,4 @@
-// LINT_TAG 89C102F86AD302D2D2E8842E670A8B97C2F700AA0F35EB2EAD6CFF1F1D4520A
+// LINT_TAG 6CE73C172A56A224D56DB02AA226DE3C613209E4D7A86FAED67F6FAF80C0A489
 package com.tiptech.tipqadatamodel.dto;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -19,6 +19,7 @@ public class SFEDashboardWorkAssignmentsDataDTO  extends BaseDTO implements Seri
     private Long stepOrder;
     private Long stepOrderSub;
     private Long prioritySequence;
+    private String operationType;
 
     public SFEDashboardWorkAssignmentsDataDTO() {
     }
@@ -150,5 +151,13 @@ public class SFEDashboardWorkAssignmentsDataDTO  extends BaseDTO implements Seri
 
     public void setOrderQty(BigDecimal orderQty) {
         this.orderQty = orderQty;
+    }
+
+    public String getOperationType() {
+        return operationType;
+    }
+
+    public void setOperationType(String operationType) {
+        this.operationType = operationType;
     }
 }
