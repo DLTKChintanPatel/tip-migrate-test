@@ -1,4 +1,4 @@
-// LINT_TAG 32485D1F066E4B0AF399FEF47665A486C1995B3490FB46DC239E793C01B7AC0E
+// LINT_TAG 822B39066B6B425BE90FC2A16F2FDAAD6E451FFE640B0EBFB474ED6B5D5C8809
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -390,10 +390,10 @@ class LoginIdController extends ComponentController {
             this.domain.currentBusinessUnitDetail.dmViewerOnly = this.domain.currentBusinessUnitDetail.dmViewerOnlyValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.cmAccess = this.domain.currentBusinessUnitDetail.cmAccessValue == true ? 'T' : 'F';
             currentBusinessUnitToSave = angular.copy(this.domain.currentBusinessUnitDetail);
-        }
 
-        if (currentBusinessUnitToSave.restrictCustomer) {
-            this.dataService.addMRUEntry('customerNumberMRU', currentBusinessUnitToSave.restrictCustomer);
+            if (currentBusinessUnitToSave.restrictCustomer) {
+                this.dataService.addMRUEntry('customerNumberMRU', currentBusinessUnitToSave.restrictCustomer);
+            }
         }
 
         let param = {

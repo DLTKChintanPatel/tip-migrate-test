@@ -1,4 +1,4 @@
-// LINT_TAG 2556C0798BDCD37417B472362F70C20300F6C86EB7EBFF77EC9F4757D983DA19
+// LINT_TAG D0CC2C5788AC84E93852B912135324D4B8AACDDE4EB8290B699656CF4B3DA2CC
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../assetInventory.controller';
@@ -25,6 +25,7 @@ class AssetInventoryQueryController extends AssetInventoryController {
         }
         $scope.$emit('AssetStateChange', $state.current.name);
         this.domain = assetinventorydomain;
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
@@ -38,6 +39,9 @@ class AssetInventoryQueryController extends AssetInventoryController {
 
     queryData() {
         $log.info( 'queryData' );
+        if (this.domain.queryData.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
+        }
         let dateOfInventory = this.dateToFrmtDate(this.domain.queryData.dateOfInventory);
         let dateOfInventoryTo = this.dateToFrmtDate(this.domain.queryData.dateOfInventoryTo);
         let params = {

@@ -1,4 +1,4 @@
-// LINT_TAG 716C9C325941D69087581322A8E0B8108A464AD63408CA0E5C6A5A75D821DD1
+// LINT_TAG 329EB050DB43F406EA28BEF6E91C7CB5CD86E850F48F740B78FC57F70F78F558
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -15,6 +15,7 @@ class CommodityCodeQueryController extends CommodityCodeController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.commodityCodeService = commoditycodeservice;
         this.domain = commoditycodedomain;
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
@@ -30,6 +31,9 @@ class CommodityCodeQueryController extends CommodityCodeController {
 
     queryData() {
         $log.info( 'queryData' );
+        if (this.domain.queryData.commRefNum) {
+            this.dataService.addMRUEntry('commodityCodeMRU', this.domain.queryData.commRefNum);
+        }
         let params = {
             "commRefNum":       this.domain.queryData.commRefNum ? this.domain.queryData.commRefNum : null,
             "commDesc":         this.domain.queryData.commDesc ? this.domain.queryData.commDesc : null,

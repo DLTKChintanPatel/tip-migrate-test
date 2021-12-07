@@ -1,4 +1,4 @@
-// LINT_TAG BDA94260515B3411CF0581F69510A2F8B879ED68697F4E0D35009689495000AB
+// LINT_TAG B24D4F3DFD1295484CED724A9E5A14F01FEC210837A8EF6B42B2FBF754A8779F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5621,7 +5621,8 @@ class NcIdentificationController extends NonconformanceController {
         this.domain.findFormLoaded.operation = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let findFormParams = {};
-            findFormParams.appliesTo = [ "APPLIES_TO_NC" ];
+            findFormParams.appliesTo = [];
+            findFormParams.unsetAll = true;
             findFormParams.useFactoryToOperation = this.ncType.useFactoryToOperation;
             findFormParams.factory = this.ncRecord.ncFactoryCode;
             findFormParams.workOrder = this.ncRecord.workOrder;

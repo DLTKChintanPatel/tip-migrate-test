@@ -17,8 +17,11 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                        <input type="text" maxlength="30" class="form-control uppercase" ng-model="vm.domain.queryData.customerNumber" name="none" autocomplete="off"
+                        <input type="text" maxlength="30" class="form-control uppercase" list="customerNumberMRUList" ng-model="vm.domain.queryData.customerNumber" name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:1')" >
+                        <datalist id="customerNumberMRUList">
+                            <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                        </datalist>
                     </div>
                 </div>
             </div>

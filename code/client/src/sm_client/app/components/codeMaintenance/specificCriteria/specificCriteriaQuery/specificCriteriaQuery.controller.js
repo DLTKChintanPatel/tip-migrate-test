@@ -1,4 +1,4 @@
-// LINT_TAG 4938E162AF6EB8B07BE004BA4B203C4EBA680DFB335DA2615FB7830D3A0BC09B
+// LINT_TAG E8289049B802BC532CC037BDA07C1B8BBEAD9DFC0E7BB7C22E752728A9259BA8
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -27,6 +27,7 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         }
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         var self = this;
         this.critStatusArray = [ '', 'A', 'W', 'N' ];
         this.accountabilityArray = [ "", "C", "P", "F", "A" ];
@@ -103,6 +104,9 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
     performQuery() {
         if (this.specificcriteriadomain.queryObject.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.specificcriteriadomain.queryObject.partNumber);
+        }
+        if (this.specificcriteriadomain.queryObject.customer) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.specificcriteriadomain.queryObject.customer);
         }
         let params = {
             "critCode":              this.specificcriteriadomain.queryObject.critCode,

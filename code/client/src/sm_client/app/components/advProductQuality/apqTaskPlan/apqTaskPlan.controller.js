@@ -1,4 +1,4 @@
-// LINT_TAG 16106CA8277C13CE9E23A2784FE1D7D13A7CD01E72133E3F50B07331F77E877
+// LINT_TAG 96228DB3A5D893F65A75EA4FF9D4F182B37864F44D593152FC768C14757A34C2
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -199,7 +199,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
             }
 
             if ( e.data ) {
-                if (e.column.dataField != 'percentComplete' && self.currentSelectedTask.isHeader == 'T') {
+                if (e.column.dataField != 'percentComplete' && e.data.isHeader == 'T') {
                     e.cancel = true;
                 } else if ((e.column.dataField == 'daysRequired' && e.data.dateActionDue)
                     || (e.column.dataField == 'dateActionDue' && e.data.daysRequired && e.data.daysRequired > 0)
@@ -1156,7 +1156,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 }
                 if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
                     this.lockApq(this.apqRecord.apqsn);
-                }  
+                }
             }
         }
     }
