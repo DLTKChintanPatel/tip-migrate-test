@@ -1193,6 +1193,7 @@ public class TCMInventoryMasterService {
                     gHostTrans.setLocatorId(gLotTransResponse.gLotTransactions.getLocatorId());
                     gHostTrans.setHostOrganization(gLotTransResponse.gLotTransactions.getHostOrganization());
                     gHostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
+                    gHostTrans.setInvAbbrev(gLotTransResponse.gLotTransactions.getInvAbbr());
                     gHostTransDAO.saveOrUpdateGHostTrans(gHostTrans, true);
 
                     GHostTransDisp gHostTransDisp = new GHostTransDisp();
