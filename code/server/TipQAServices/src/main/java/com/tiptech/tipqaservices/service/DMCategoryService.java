@@ -1,4 +1,4 @@
-// LINT_TAG B2F8E2773678ECC6549B460D47A3B12D809E4C19850D6227DD0B379C54F3B5F6
+// LINT_TAG 116EF84735ABDD45D510D52B395D84B1DA5577E32DBF209B2AF9ACEB765E591B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -75,7 +75,12 @@ public class DMCategoryService {
     public DMCategoryListResponseDTO getDmCategory(DMCategoryRequestDTO req) {
         DMCategoryListResponseDTO response = new DMCategoryListResponseDTO();
 
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> buList;
+        if(req.getQueryLbu()) {
+            buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         String rstat = req.getRstatus();
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";

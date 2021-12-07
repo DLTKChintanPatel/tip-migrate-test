@@ -1,4 +1,4 @@
-// LINT_TAG 8BAB15F1D75A7B6700187931C44B0A8FFD375127A644224A2544201A04BEEC07
+// LINT_TAG C12986A3F6FEB63C58ACE03A6233D521C2F6901EF1B3208B887C05F3F182BFEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -226,7 +226,12 @@ public class GDepartmentsService {
     public GDepartmentsListResponseDTO getGDepartmentQueryResults(GDepartmentsRequestDTO req) {
         GDepartmentsListResponseDTO response = new GDepartmentsListResponseDTO();
 
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> buList;
+        if(req.getQueryLbu()) {
+            buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         req.setRstatus("A");
         List<GDepartments> result = gDepartmentsDAO.getGDepartmentsQueryList(req.getDeptNumber(), buList);
         response.setGDepartmentsList(result);
@@ -236,7 +241,12 @@ public class GDepartmentsService {
     
     public GetDerpartmentToApprovalRelationResponseDTO getGDepartmentToApprovalList(GDepartmentsRequestDTO req){
         GetDerpartmentToApprovalRelationResponseDTO response = new GetDerpartmentToApprovalRelationResponseDTO();
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> buList;
+        if(req.getQueryLbu()) {
+            buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         response.setRelationList(gDepartmentToAprovalsDAO.getGDepartmentToApprovalList(req.getDeptNumber(), buList));
         return response;
     }

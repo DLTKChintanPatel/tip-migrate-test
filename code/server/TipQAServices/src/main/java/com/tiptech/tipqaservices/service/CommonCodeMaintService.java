@@ -1,4 +1,4 @@
-// LINT_TAG 62199836CD6C0044DCED1084EE167586FB3B8D146A9290AB50159ADF43E6A430
+// LINT_TAG F52D39731AA17CC073E8D5EDB3E5DCEE674A4B00372454647D5E0751FF172389
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1219,7 +1219,12 @@ public class CommonCodeMaintService {
 
     public DetectionControlListResponseDTO getDetectionControlList(DetectionControlListRequestDTO request) throws Exception {
         DetectionControlListResponseDTO response = new DetectionControlListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setDetectionControlList(fmeDetectionControlDAO.getDetectionControl(request.getDetectionControl(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -1243,7 +1248,12 @@ public class CommonCodeMaintService {
 
     public PreventionControlListResponseDTO getPreventionControlList(PreventionControlListRequestDTO request) throws Exception {
         PreventionControlListResponseDTO response = new PreventionControlListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setPreventionControlList(fmePreventionControlDAO.getPreventionControl(request.getPreventionControl(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -1267,7 +1277,12 @@ public class CommonCodeMaintService {
 
     public FailureModeListResponseDTO getFailureModeList(FailureModeListRequestDTO request) throws Exception {
         FailureModeListResponseDTO response = new FailureModeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setFailureModeList(fmeFailureModeDAO.getFailureMode(request.getFailureMode(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -2093,7 +2108,12 @@ public class CommonCodeMaintService {
 
     public ChangeDispositionListResponseDTO getChangeDispositionList(ChangeDispositionListRequestDTO request) {
         ChangeDispositionListResponseDTO response = new ChangeDispositionListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setChangeDispositionRecordList(cmChangeDispositionDAO.getChangeDispositions(request.getChangeDisposition(), request.getChangeDispositionDesc(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -2119,7 +2139,12 @@ public class CommonCodeMaintService {
 
     public ChangeClassificationListResponseDTO getChangeClassificationList(ChangeClassificationListRequestDTO request) {
         ChangeClassificationListResponseDTO response = new ChangeClassificationListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setChangeClassificationRecordList(cmChangeClassificationDAO.getChangeClassifications(request.getChangeClassification(), request.getChangeClassificationDesc(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -2144,7 +2169,12 @@ public class CommonCodeMaintService {
 
     public ChangePriorityListResponseDTO getChangePriorityList(ChangePriorityListRequestDTO request) {
         ChangePriorityListResponseDTO response = new ChangePriorityListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setChangePriorityRecordList(cmChangePriorityDAO.getChangePrioritys(request.getChangePriority(), request.getChangePriorityDesc(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -6347,7 +6377,12 @@ public class CommonCodeMaintService {
 
     public CostWorkTypeListResponseDTO getCostWorkTypeList(CostWorkTypeListRequestDTO request) {
         CostWorkTypeListResponseDTO response = new CostWorkTypeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setCostWorkTypeList(chCostWorkTypeDAO.getCostWorkTypeList(request.getCostWorkType(), businessUnits, request.getrStatus()));
         return response;
     }
@@ -6701,7 +6736,12 @@ public class CommonCodeMaintService {
 
     public CustomerTypeListResponseDTO getCustomerTypeList(CustomerTypeListRequestDTO request) {
         CustomerTypeListResponseDTO response = new CustomerTypeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setCustomerTypeList(customerTypeDAO.getCustomerTypeList(request.getCustomerType(), request.getCustomerTypeDesc(), request.getrStatus(), businessUnitList));
         return response;
     }
@@ -6723,7 +6763,12 @@ public class CommonCodeMaintService {
 
     public EnvironmentListResponseDTO getEnvironmentList(EnvironmentListRequestDTO request) {
         EnvironmentListResponseDTO response = new EnvironmentListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setEnvironmentList(chEnvironmentDAO.getEnvironmentList(request.getEnvironment(), request.getEnvironmentDesc(), request.getrStatus(), businessUnitList));
         return response;
     }
@@ -6745,7 +6790,12 @@ public class CommonCodeMaintService {
 
     public EventLocationListResponseDTO getEventLocationList(EventLocationListRequestDTO request) {
         EventLocationListResponseDTO response = new EventLocationListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setEventLocationList(chEventLocationDAO.getEventLocationList(request.getEventLocation(), request.getEventLocDesc(), request.getrStatus(), businessUnitList));
         return response;
     }
@@ -6767,7 +6817,12 @@ public class CommonCodeMaintService {
 
     public SourceCodeListResponseDTO getSourceCodeList(SourceCodeListRequestDTO request) {
         SourceCodeListResponseDTO response = new SourceCodeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setSourceList(chSourceDAO.getSourceCodeList(request.getSourceCode(), request.getSourceDesc(), request.getrStatus(), businessUnitList));
         return response;
     }
@@ -6789,7 +6844,12 @@ public class CommonCodeMaintService {
 
     public ManufacturerSiteListResponseDTO getManufacturerSiteList(ManufacturerSiteListRequestDTO request) {
         ManufacturerSiteListResponseDTO response = new ManufacturerSiteListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setManufacturerSiteList(chManufacturerSiteDAO.getManufacturerSiteList(request.getManufactureSite(), request.getManufactureSiteDesc(), request.getrStatus(), businessUnitList));
         return response;
     }
