@@ -1,4 +1,4 @@
-// LINT_TAG 8F3ECFD6873688CE3CC76847C3040EF64E02E11E05BDCB86245C453DD30F4FA5
+// LINT_TAG CEAF24FC6EF98527AEB6C171539433686CCC224675AA90142A6DE21EA0D4E784
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -25,6 +25,7 @@ public class GtInventoryTrans extends DomainBase {
     private String businessUnit;
     private BigDecimal cost;
     private BigDecimal extendedCost;
+    private Long commentsMtsn;
 
     public long getGtInventoryTransPk() {
         return gtInventoryTransPk;
@@ -128,5 +129,13 @@ public class GtInventoryTrans extends DomainBase {
 
     public void setExtendedCost(BigDecimal extendedCost) {
         this.extendedCost = extendedCost;
+    }
+
+    public Long getCommentsMtsn() {
+        return commentsMtsn;
+    }
+
+    public void setCommentsMtsn(Long commentsMtsn) {
+        this.commentsMtsn = commentsMtsn;
     }
 }

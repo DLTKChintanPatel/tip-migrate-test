@@ -1,4 +1,4 @@
-// LINT_TAG 14BD26BE25312A9BD4F1F2B29BBC5E2755752CCE3A8CCC3710E217476A8D052D
+// LINT_TAG 49595485E6BFC7532B2A14BB0D67C8B6F810AEAEDFAE58F24136DF30C4FEAC8C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -176,7 +176,7 @@ public class CaTypeService {
 
     public CaTypeUpdateSaveResponseDTO updateSaveCaTypeRecord(CaTypeUpdateSaveRequestDTO request) {
         CaTypeUpdateSaveResponseDTO response = new CaTypeUpdateSaveResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getCaTypeRecord().getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getCaTypeRecord().getBusinessUnit());
         CaType caTypeRecord = caTypeDAO.getCaType(businessUnits, request.getCaTypeRecord().getType());
         if(!isNull(caTypeRecord) && request.isIsNew()) {
             response.setMessage("DUPLICATE_CA_TYPE");

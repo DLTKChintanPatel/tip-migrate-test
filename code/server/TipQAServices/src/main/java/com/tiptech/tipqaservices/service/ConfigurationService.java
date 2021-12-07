@@ -247,7 +247,7 @@ public class ConfigurationService {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         /*If current BU is MBU then check code usage in MBU as well as all CBU. 
           If current BU is CBU then check code usage in CBU and its MBU*/
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
         List<SrVendorType> supplierTypes = supplierTypeDAO.isSupplierTypeExists(businessUnitList, request.getCode());
 

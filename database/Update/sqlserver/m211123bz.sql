@@ -26,7 +26,7 @@ Begin
   --      Put all SQL statements here
   -- ----------------------------------------------------------------------
   
-  SET @ex = dbo.indexExists('G_TASK_PLAN_TEMPLATE_LOWER', 'G_TASK_PLAN_TEMPLATE_LOWER002');
+  SET @ex = dbo.indexExists('G_TASK_PLAN_TEMPLATE_LOWER', 'G_TASK_PLAN_TEMPLATE_LOWER001');
   IF @ex < 1
   BEGIN
 	CREATE INDEX G_TASK_PLAN_TEMPLATE_LOWER001 ON G_TASK_PLAN_TEMPLATE_LOWER (TEMPLATE_ULSN, BUSINESS_UNIT, TASK_CODE, TASK_SEQUENCE);

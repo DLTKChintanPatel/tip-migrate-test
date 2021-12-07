@@ -15,7 +15,7 @@ DECLARE
   column_exists EXCEPTION;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
-  PRAGMA EXCEPTION_INIT(column_not_exists, -904)
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o211203b';
   res := update_begin_step(filename, '10.0.0.16');

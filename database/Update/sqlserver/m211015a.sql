@@ -30,7 +30,11 @@ Begin
 	set @ex = dbo.tableExists('SN_EVENT_PART_NUMBER_REL');
 	if @ex > 0
 	begin
-	    ALTER TABLE SN_EVENT_PART_NUMBER_REL ADD REVISION NUMERIC(10,0) NOT NULL DEFAULT (0) WITH VALUES;
+		set @ex = dbo.columnExists('SN_EVENT_PART_NUMBER_REL', 'REVISION');
+		if @ex < 1
+		begin
+	    	ALTER TABLE SN_EVENT_PART_NUMBER_REL ADD REVISION NUMERIC(10,0) NOT NULL DEFAULT (0) WITH VALUES;
+		end
 	end;
 
 	set @ex = dbo.indexExists('SN_EVENT_PART_NUMBER_REL', 'SN_EVENT_PART_NUMBER_REL001');
@@ -48,7 +52,11 @@ Begin
 	set @ex = dbo.tableExists('SN_EVENT_SEGMENT_REL');
 	if @ex > 0
 	begin
-	    ALTER TABLE SN_EVENT_SEGMENT_REL ADD REVISION NUMERIC(10,0) NOT NULL DEFAULT (0) WITH VALUES;
+		set @ex = dbo.columnExists('SN_EVENT_SEGMENT_REL', 'REVISION');
+		if @ex < 1
+		begin
+			ALTER TABLE SN_EVENT_SEGMENT_REL ADD REVISION NUMERIC(10,0) NOT NULL DEFAULT (0) WITH VALUES;
+		end;
 	end;
 
 	set @ex = dbo.indexExists('SN_EVENT_SEGMENT_REL', 'SN_EVENT_SEGMENT_REL001');

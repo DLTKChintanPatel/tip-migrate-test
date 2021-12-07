@@ -157,7 +157,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setLong("lastUpdateLogin", transactionOwner);
             query.setTimestamp("transactionDate",
                     (java.sql.Timestamp) dateUtils.convertTimeZone(gHostTrans.getDateCompleted(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId));
-            query.setLong("organizationId",Long.parseLong(gHostTrans.getWarehouse()));
+            query.setLong("organizationId",Long.parseLong(gHostTrans.getHostOrganization()));
             query.setBigDecimal("transactionQuantity", gHostTrans.getQtyAccepted());
             query.setString("transactionUom",gHostTrans.getInventoryUom());
             query.setLong("transactionTypeId", Long.parseLong(gHostTrans.getHostOrderNumber()));

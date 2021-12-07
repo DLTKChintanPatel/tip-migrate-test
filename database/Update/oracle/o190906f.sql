@@ -14,6 +14,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  table_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 BEGIN
   filename := 'o190906f';
   res := update_begin_step(filename, '7.10.11');
@@ -28,14 +30,19 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		Execute Immediate
-		'CREATE OR REPLACE TRIGGER INT_SN_TRANS_TMP_TRG
-		BEFORE INSERT ON INT_SN_TRANS_TMP
-		FOR EACH ROW 
-		WHEN ((NEW.SN_TRANS_TMP_ID IS NULL) OR (NEW.SN_TRANS_TMP_ID < 1))
 		BEGIN
-		 :NEW.SN_TRANS_TMP_ID := INT_SN_TRANS_TMP_SEQ.NEXTVAL; 
-		END;';
+			Execute Immediate
+			'CREATE OR REPLACE TRIGGER INT_SN_TRANS_TMP_TRG
+			BEFORE INSERT ON INT_SN_TRANS_TMP
+			FOR EACH ROW 
+			WHEN ((NEW.SN_TRANS_TMP_ID IS NULL) OR (NEW.SN_TRANS_TMP_ID < 1))
+			BEGIN
+			:NEW.SN_TRANS_TMP_ID := INT_SN_TRANS_TMP_SEQ.NEXTVAL; 
+			END;';
+		EXCEPTION
+		WHEN table_not_exists THEN
+			NULL;
+		END;
 
 		Execute Immediate
 		'CREATE OR REPLACE TRIGGER IP_ATTACHMENTS_TRG
@@ -1368,6 +1375,7 @@ BEGIN
 		BEGIN
 		  :NEW.NONCONFORM_HIST_PK := NONCONFORM_HIST_SEQ.NEXTVAL; 
 		END;'; 
+		
 		
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

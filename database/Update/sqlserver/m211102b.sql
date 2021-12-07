@@ -26,7 +26,7 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	set @ex = dbo.columnExists('INTERVAL_WARNING_TEMPLATE', 'SN_SETUP_EXT');
+	set @ex = dbo.columnExists('SN_SETUP_EXT', 'INTERVAL_WARNING_TEMPLATE');
 	if @ex < 1
 	begin
 		ALTER TABLE SN_SETUP_EXT ADD INTERVAL_WARNING_TEMPLATE NVARCHAR(100);

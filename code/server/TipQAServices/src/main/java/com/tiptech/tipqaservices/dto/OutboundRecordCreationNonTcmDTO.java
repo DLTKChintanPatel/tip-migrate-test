@@ -1,4 +1,4 @@
-// LINT_TAG D59DC11AF3E7BD9D796CD04869AB0D339813C9DD76F2E0F95A8732A5924C748B
+// LINT_TAG 68C0433AC2B14CD9891B26FAF5120CA8B8332C4E5988C56C22EDC174FC281A41
 package com.tiptech.tipqaservices.dto;
 
 import java.math.BigDecimal;
@@ -21,6 +21,7 @@ public class OutboundRecordCreationNonTcmDTO {
     private Date expirationDate;
     private String hostOrganization; // it may be of numeric type; but G_HOST_TRANS has the field as alpha and the current G_SN_TRANSACTION has the field as alpha too
     // but as the requirement has G_SN_TRANSACTION.HOST_ORGANIZATION as of type numeric, for safety we should send host organization as string from client side
+    private String invAbbr;
 
     public String getSubinventory() {
         return subinventory;
@@ -132,6 +133,14 @@ public class OutboundRecordCreationNonTcmDTO {
 
     public void setExpirationDate(Date expirationDate) {
         this.expirationDate = expirationDate;
+    }
+
+    public String getInvAbbr() {
+        return invAbbr;
+    }
+
+    public void setInvAbbr(String invAbbr) {
+        this.invAbbr = invAbbr;
     }
 
     @Override

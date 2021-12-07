@@ -1,11 +1,12 @@
-// LINT_TAG 7A71508AD8009342C08AB7C92A2958B3DBBCC9DA4E79C25EDED9998A829BDF67
+// LINT_TAG 8BF2A0662AC192083267558CDC85D01FE48EC8E064DFAF130BD8ECE0B4A5F929
 
 package com.tiptech.tipqadatamodel.domain;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Objects;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 
 public class STGInventoryTransaction extends StgMasterBase {
     private long stgInvTransactionId;
@@ -34,6 +35,12 @@ public class STGInventoryTransaction extends StgMasterBase {
     private BigDecimal transactionQuantity; //Number
     private Long createTransactionId;   //Number
     private Long lastUpdateTransactionId;   //Number
+    private String invAbbr;                    //VARCHAR2	(20)
+    private String rawInv;                     //VARCHAR2	(20)
+    private String subInv;                     //VARCHAR2	(20)
+    private String comStockInv;                //VARCHAR2	(20)
+    private String commonStockFl;              //VARCHAR2	(20)
+    private String mrpOp;                      //VARCHAR2	(20)
 
     public STGInventoryTransaction() {
         super();
@@ -237,6 +244,54 @@ public class STGInventoryTransaction extends StgMasterBase {
 
     public void setSnCurrentStatusDescription(String snCurrentStatusDescription) {
         this.snCurrentStatusDescription = snCurrentStatusDescription;
+    }
+
+    public String getInvAbbr() {
+        return invAbbr;
+    }
+
+    public void setInvAbbr(String invAbbr) {
+        this.invAbbr = invAbbr;
+    }
+
+    public String getRawInv() {
+        return rawInv;
+    }
+
+    public void setRawInv(String rawInv) {
+        this.rawInv = rawInv;
+    }
+
+    public String getSubInv() {
+        return subInv;
+    }
+
+    public void setSubInv(String subInv) {
+        this.subInv = subInv;
+    }
+
+    public String getComStockInv() {
+        return comStockInv;
+    }
+
+    public void setComStockInv(String comStockInv) {
+        this.comStockInv = comStockInv;
+    }
+
+    public String getCommonStockFl() {
+        return commonStockFl;
+    }
+
+    public void setCommonStockFl(String commonStockFl) {
+        this.commonStockFl = commonStockFl;
+    }
+
+    public String getMrpOp() {
+        return mrpOp;
+    }
+
+    public void setMrpOp(String mrpOp) {
+        this.mrpOp = mrpOp;
     }
 
     @Override

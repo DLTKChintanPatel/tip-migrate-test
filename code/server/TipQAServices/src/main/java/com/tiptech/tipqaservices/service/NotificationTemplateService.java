@@ -1,4 +1,4 @@
-// LINT_TAG E603D5A8BFC414D104A262C3EA421E0394CF43032234FAAAE5545D88DAC0265F
+// LINT_TAG 2FB95A043A55A58097C70291E0515A0E87F3D6AFF88FF465FF0A4F9F8AE77833
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4968,16 +4968,15 @@ public class NotificationTemplateService {
                                        TEmailOptions emailOptions, String formattedWhoResp, RskTaskPlanDTO taskPlanRecord) {
 
         if (text.contains(generateKeyForFields("Record Link"))) {
-//            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
-//                String recordLink = " <baseUrl>?state=app.failuremodeeffects" +
-//                        ".rskidentification&rsksn=<rsksn>&businessUnit=<businessUnit> ";
-//                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
-//                recordLink = recordLink.replace("<rsksn>", String.valueOf(rskRecord.getRsksn()));
-//                recordLink = recordLink.replace("<businessUnit>", rskRecord.getBusinessUnit());
-//                text = text.replace(generateKeyForFields("Record Link"), recordLink);
-//            } else {
-            text = text.replaceAll(generateKeyForFields(forSubject, "Record Link"), "");
-//            }
+            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
+                String recordLink = " <baseUrl>?state=app.riskmanagement.rskidentification&rsksn=<rsksn>&businessUnit=<businessUnit> ";
+                recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
+                recordLink = recordLink.replace("<rsksn>", String.valueOf(rskRecord.getRsksn()));
+                recordLink = recordLink.replace("<businessUnit>", rskRecord.getBusinessUnit());
+                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+            } else {
+                text = text.replaceAll(generateKeyForFields(forSubject, "Record Link"), "");
+            }
         }
         text = text.replace(generateKeyForFields(forSubject, "RSK Number"), rskRecord.getRsknumber());
         text = text.replace(generateKeyForFields(forSubject, "RSK Type"), rskRecord.getRskType());
@@ -5026,7 +5025,7 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields(forSubject, "Task Last Escalation ID"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getLastEscLoginid() : null));
         text = text.replace(generateKeyForFields(forSubject, "Task Date Completed"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateCompleted() : null));
         text = text.replace(generateKeyForFields(forSubject, "Task Completed By"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getCompletedBy() : null));
-
+        text = text.replace(generateKeyForFields(forSubject, "Task Item"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskSequence().toString() : null));
         text = text.replace(generateKeyForFields(forSubject, "Business Unit"), sanitizeString(rskRecord.getBusinessUnit()));
         text = text.replace(generateKeyForFields(forSubject, "RSK Summary"), sanitizeString(rskRecord.getRskSummary()));
 

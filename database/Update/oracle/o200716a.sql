@@ -15,6 +15,8 @@ DECLARE
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  table_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 BEGIN
   filename := 'o200716a';
   res := update_begin_step(filename, '10.0.0.14');
@@ -181,9 +183,14 @@ BEGIN
 
 		Execute Immediate
 		'ALTER TABLE G_ALT_ITEM MODIFY SUPPLIER_PART_REV VARCHAR2(20 CHAR)';
-
-		Execute Immediate
-		'ALTER TABLE INT_SN_TRANS_TMP MODIFY PART_REV VARCHAR2(20 CHAR)';
+		
+		BEGIN
+			Execute Immediate
+			'ALTER TABLE INT_SN_TRANS_TMP MODIFY PART_REV VARCHAR2(20 CHAR)';
+		EXCEPTION
+		WHEN table_not_exists THEN
+		  NULL;
+		END;
 
 		Execute Immediate
 		'ALTER TABLE RI_SETUP MODIFY SUBST_PART_REV VARCHAR2(20 CHAR)';
