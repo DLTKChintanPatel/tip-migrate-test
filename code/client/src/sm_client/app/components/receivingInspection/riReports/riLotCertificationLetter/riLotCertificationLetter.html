@@ -12,9 +12,12 @@
                 <label class="pull-right">{{vm.vari[0].RECEIVER_NUMBER}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input id="receiverNum" type="text" class="form-control" capitalize="true" ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}" 
+                <input id="receiverNum" list="receiverNumberMRUList" type="text" class="form-control" capitalize="true" ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}" 
                     ng-model="vm.lotCertLetterReportParam.receiverNumber" 
                     ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number')">
+                <datalist id="receiverNumberMRUList">
+                    <option ng-repeat="receiverNumberMRUData in vm.receiverNumberMRUValues" value="{{receiverNumberMRUData}}"></option>
+                </datalist>
                 <span ng-click="vm.openReceiverFindForm()" style="pointer-events: auto;cursor:pointer; left: calc(100% - 46px);" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>

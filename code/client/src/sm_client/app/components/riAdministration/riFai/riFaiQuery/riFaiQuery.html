@@ -53,8 +53,11 @@
                         <label class="pull-right" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
                     </div>
                     <div class="col-md-5 has-feedback">
-                        <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.vnumber" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes()"
+                        <input type="text" maxlength="30" list="supplierMRUList" class="form-control" ng-model="vm.domain.queryData.vnumber" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes()"
                         name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '245433ef5a8d2890653bd4c3106ada7c2be84e9636e8619a46fa43a99ceff351:3')" >
+                        <datalist id="supplierMRUList">
+                            <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                        </datalist>
                         <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>

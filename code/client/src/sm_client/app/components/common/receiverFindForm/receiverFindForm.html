@@ -32,7 +32,10 @@
                             <label for="Receiver">{{vm.vari[0].RECEIVER_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.receiverNumber"  name="none" autocomplete="off" capitalize="true"/>
+                            <input type="text" class="form-control input-sm " list="receiverNumberMRUList" ng-model="vm.findForm.receiverNumber"  name="none" autocomplete="off" capitalize="true"/>
+                            <datalist id="receiverNumberMRUList">
+                                <option ng-repeat="receiverNumberMRUData in vm.receiverNumberMRUValues" value="{{receiverNumberMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div> 
                     <div class="row margin-btn-rows">
@@ -67,7 +70,10 @@
                             <label for="Receiver">{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-readonly="vm.isSupplierReadOnly" ng-model="vm.findForm.supplier"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-readonly="vm.isSupplierReadOnly" list="supplierMRUList" ng-model="vm.findForm.supplier"  name="none" autocomplete="off"/>
+                            <datalist id="supplierMRUList">
+                                <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -143,7 +149,10 @@
                             <label for="Receiver">{{vm.vari[0].COMMODITY_CODE}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.commodityCode"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " list="commodityCodeMRUList" ng-model="vm.findForm.commodityCode"  name="none" autocomplete="off"/>
+                            <datalist id="commodityCodeMRUList">
+                                <option ng-repeat="commodityCodeMRUData in vm.commodityCodeMRUValues" value="{{commodityCodeMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -167,7 +176,10 @@
                             <label for="Receiver">{{vm.vari[0].CUSTOMER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.customer"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " list="customerNumberMRUList" ng-model="vm.findForm.customer"  name="none" autocomplete="off"/>
+                            <datalist id="customerNumberMRUList">
+                                <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>         
                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 372C496C24BA0F9CB1FF9E623F657812C3B30C4C8D898F5305BAD6BB5DB18C39
+// LINT_TAG 7A8603AD46311EFBC9A39242A047C20A90BBB4E942B062850B4FF56E8726AB80
 'use strict';
 import $log from 'hlog';
 
@@ -26,6 +26,8 @@ class RiFaiReportController extends ComponentController {
         this.clearFields();
 
         let self = this;
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
 
         $scope.$on('tip:logout', () => {
             $log.info("RiFaiController tip:logout");
@@ -66,6 +68,12 @@ class RiFaiReportController extends ComponentController {
             this.params.firstDateFrom = this.dateToFrmtDate(this.params.firstDateFrom);
             this.params.firstDateTo = this.dateToFrmtDate(this.params.firstDateTo);
             if (this.validateFaiDateRange()) {
+                if (this.params.partNumber) {
+                    this.dataService.addMRUEntry('partNumberMRU', this.params.partNumber);
+                }
+                if (this.params.vNumber) {
+                    this.dataService.addMRUEntry('supplierMRU', this.params.vNumber);
+                }
                 this.getFaiReport();
             }
         } else {

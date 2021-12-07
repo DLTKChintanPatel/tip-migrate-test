@@ -1,4 +1,4 @@
-// LINT_TAG 4A5532CDDB43524BF340302EC7CD149306E4BDDC828892C978D818BB2CD0DA8A
+// LINT_TAG 3CF76CFE63060FE7CBD0724922DD35FF52FA9FB1BD9B6E76DD72E83402353FCD
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -712,7 +712,16 @@ class CheckOutTransactionController extends ComponentController {
         if (this.isScreenDataValid()) {
             // this.updateCommentsWithHtml();
             if (this.domain.screenName == "OutByEmployee" &&  this.domain.outByEmployeeInfo.workOrder) {
-                this.dataService.addMRUEntry( "workOrderMRU", this.domain.outByEmployeeInfo.workOrder );
+                this.dataService.addMRUEntry( "workOrderMRU", this.domain.outByEmployeeInfo.workOrder);
+            }
+            if (this.domain.screenName == "OutByEmployee" &&  this.domain.outByEmployeeInfo.workCenter) {
+                this.dataService.addMRUEntry( "workCenterMRU", this.domain.outByEmployeeInfo.workCenter);
+            }
+            if (this.domain.screenName == "OutToSupplier" &&  this.domain.outToSupplierInfo.supplier) {
+                this.dataService.addMRUEntry( "supplierMRU", this.domain.outToSupplierInfo.supplier);
+            }
+            if (this.domain.screenName == "OutToCustomer" &&  this.domain.outToCustomerInfo.customer) {
+                this.dataService.addMRUEntry( "customerNumberMRU", this.domain.outToCustomerInfo.customer);
             }
             let params = {
                 "transactionToolList":     this.domain.selectedRows.map(row => row.toolNum),

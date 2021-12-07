@@ -1,4 +1,4 @@
-// LINT_TAG EEF1E564CE8E78C98345EAC67464F2899D2D3556739579E9B373BAED8F8F6903
+// LINT_TAG B24D4F3DFD1295484CED724A9E5A14F01FEC210837A8EF6B42B2FBF754A8779F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -286,17 +286,18 @@ class NcIdentificationController extends NonconformanceController {
             };
             this.ncIdentificationService.getNcRecord(request).then(data => {
                 if (!data.message || data.messageType === 'INFO') {
+                    this.domain.setNcData(data);
+                    this.ncData = this.domain.getNcData();
+                    this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                    this.domain.setNcType(this.ncType);
+                    this.domain.ncTypeObject = this.ncType;
+                    this.ncRecord = this.ncData.ncRecord;
+                    this.setHoldRelData();
+                    super.setHeaderInfo( this.ncRecord, this.parentScope );
+                    this.updateWithNcRecord(this.ncRecord);
                     if (this.goToApprovals) {
                         this.$state.go("app.nonconformance.ncapprovals", {});
                     } else {
-                        this.domain.setNcData(data);
-                        this.ncData = this.domain.getNcData();
-                        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-                        this.domain.setNcType(this.ncType);
-                        this.domain.ncTypeObject = this.ncType;
-                        this.ncRecord = this.ncData.ncRecord;
-                        this.setHoldRelData();
-                        super.setHeaderInfo( this.ncRecord, this.parentScope );
                         // let row = {
                         //     "ncSupplier":    this.ncRecord.ncSupplier,
                         //     "siteCode":      this.ncRecord.siteCode,
@@ -312,12 +313,11 @@ class NcIdentificationController extends NonconformanceController {
                         //     "releaseNum":    this.ncRecord.releaseNum,
                         //     "isNcViewOnly":  true
                         // };
-    
+
                         // this.domain.setNcList( [] );
                         // this.domain.currentGridResults = [];
                         // this.domain.currentNcRecordIndex = 0;
                         // this.domain.setSelectedListRow( row );
-                        this.updateWithNcRecord(this.ncRecord);
                         this.setAccess();
                         this.initUISortingOptions();
                         this.loadNcIdentificationData();
@@ -5621,7 +5621,8 @@ class NcIdentificationController extends NonconformanceController {
         this.domain.findFormLoaded.operation = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let findFormParams = {};
-            findFormParams.appliesTo = [ "APPLIES_TO_NC" ];
+            findFormParams.appliesTo = [];
+            findFormParams.unsetAll = true;
             findFormParams.useFactoryToOperation = this.ncType.useFactoryToOperation;
             findFormParams.factory = this.ncRecord.ncFactoryCode;
             findFormParams.workOrder = this.ncRecord.workOrder;

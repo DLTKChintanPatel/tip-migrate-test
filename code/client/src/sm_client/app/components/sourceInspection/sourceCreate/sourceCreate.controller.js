@@ -1,4 +1,4 @@
-// LINT_TAG 1AB05A92C5CBB1309B3C19A36FD1350906F7BEF8B79247B8FD8E789BC7EA6B16
+// LINT_TAG 77611309507E1A3CB83464360768E8C0E0983372BE731AB092B611F340A34035
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -27,6 +27,7 @@ class SourceCreateController extends ComponentController {
         }
         this.clear();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         let self = this;
         $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -211,7 +212,7 @@ class SourceCreateController extends ComponentController {
     populateData() {
         this.poLineReq = this.siConfigData.reqPoLineNumSi;
         let requestData = {
-            "poNumber":       angular.uppercase(this.poNumber),
+            "poNumber":       this.poNumber.toUpperCase(),
             "poLineNumber":   this.poLineNumber,
             "releaseNum":     this.releaseNum,
             "reqPoLineNumSi": ( this.poLineReq == 'T' && this.siPoLineLock ) ? "F" : this.poLineReq
@@ -379,10 +380,13 @@ class SourceCreateController extends ComponentController {
         if (this.siPoPartNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.siPoPartNumber);
         }
+        if (this.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.supplier);
+        }
         let params = {
             "supplier":        this.supplier,
             "siteCode":        this.siteCode,
-            "poNumber":        angular.uppercase(this.poNumber),
+            "poNumber":        this.poNumber.toUpperCase(),
             "lineNumber":      this.poLineNumber,
             "partNumber":      this.siPoPartNumber,
             "dueDate":         this.siScheduleDate,

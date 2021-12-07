@@ -1,4 +1,4 @@
-// LINT_TAG 382814999439241DDDED2C4B53323170F8A4BFA32E39CB6188D085945D13925E
+// LINT_TAG 3D12C27B544D24D0C2BE0B3DE46688EA019FFD85A7380BABAF6277DB09DACF7E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -206,34 +206,34 @@ class ChIdentificationController extends ComplaintHandlingController {
                 .then(data => {
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.setChData(data);
+                        this.chData = this.domain.getChData();
+                        this.chType = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChType();
+                        this.chRecord = this.chData.chRecord;
+                        this.setHeaderInfo( this.chRecord, this.parentScope );
+                        // let row = {
+                        //     "chSupplier":    this.chRecord.chSupplier,
+                        //     "siteCode":      this.chRecord.siteCode,
+                        //     "chNumber":      this.chRecord.chnumber,
+                        //     "chType":        this.chRecord.chType,
+                        //     "chStatus":      this.chRecord.chStatus,
+                        //     "chPartNumber":  this.chRecord.chPn,
+                        //     "chDateCreated": this.chRecord.chDateCreat,
+                        //     "chDateClosed":  this.chRecord.chDateCls,
+                        //     "chSummary":     this.chRecord.chSummary,
+                        //     "chPo":          this.chRecord.chPo,
+                        //     "chLn":          this.chRecord.chLn,
+                        //     "releaseNum":    this.chRecord.releaseNum,
+                        //     "isChViewOnly":  true
+                        // };
+
+                        // this.domain.setChList( [] );
+                        // this.domain.currentGridResults = [];
+                        // this.domain.currentChRecordIndex = 0;
+                        // this.domain.setSelectedListRow( row );
+                        this.updateWithChRecord(self.chRecord); // TESTING THIS
                         if (this.goToApprovals) {
                             this.$state.go("app.complainthandling.chapprovals", {});
                         } else {
-                            this.chData = this.domain.getChData();
-                            this.chType = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChType();
-                            this.chRecord = this.chData.chRecord;
-                            this.setHeaderInfo( this.chRecord, this.parentScope );
-                            // let row = {
-                            //     "chSupplier":    this.chRecord.chSupplier,
-                            //     "siteCode":      this.chRecord.siteCode,
-                            //     "chNumber":      this.chRecord.chnumber,
-                            //     "chType":        this.chRecord.chType,
-                            //     "chStatus":      this.chRecord.chStatus,
-                            //     "chPartNumber":  this.chRecord.chPn,
-                            //     "chDateCreated": this.chRecord.chDateCreat,
-                            //     "chDateClosed":  this.chRecord.chDateCls,
-                            //     "chSummary":     this.chRecord.chSummary,
-                            //     "chPo":          this.chRecord.chPo,
-                            //     "chLn":          this.chRecord.chLn,
-                            //     "releaseNum":    this.chRecord.releaseNum,
-                            //     "isChViewOnly":  true
-                            // };
-    
-                            // this.domain.setChList( [] );
-                            // this.domain.currentGridResults = [];
-                            // this.domain.currentChRecordIndex = 0;
-                            // this.domain.setSelectedListRow( row );
-                            this.updateWithChRecord(self.chRecord); // TESTING THIS
                             this.setAccess();
                             this.initUISortingOptions();
                             this.loadChIdentificationData();

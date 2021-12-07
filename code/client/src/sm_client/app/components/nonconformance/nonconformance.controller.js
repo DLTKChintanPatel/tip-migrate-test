@@ -1,4 +1,4 @@
-// LINT_TAG E26734E189E7CB05A527D6B34CFB4A26C790297AC7B33FDBE049A43E53D30731
+// LINT_TAG CC0467B8F2CF93F6EC6D94AC38289858935126CB24BE8FE86D720F3C932C23C7
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -99,6 +99,7 @@ class NonconformanceController extends ComponentController {
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess(this);
         this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
 
         // this.setReassignButton();
         this.splitGridContainer = 'splitGridContainer';
@@ -4953,6 +4954,9 @@ class NonconformanceController extends ComponentController {
 
     async okClickedOnUpdateTcModal() {
         if (this.isFieldsArePopulatedForAssociatedUpdateOptions()) {
+            if (this.domain.updateTcModalRecord.replacePartNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.domain.updateTcModalRecord.replacePartNumber);
+            }
             let isSuccess = true;
             if (this.domain.updateTcModalRecord.updateOption != "doNotUpdate") {
                 isSuccess = await this.updateTraceableConfiguration(this.domain.currentUpperLevelForTcUpdate);

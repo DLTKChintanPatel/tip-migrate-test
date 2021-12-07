@@ -1,4 +1,4 @@
-// LINT_TAG 13DE06DAE98A32045A78FA48197AF6FD25B6673F4F962B293C097992EB9BFB9D
+// LINT_TAG EA5E1A7D15CC1159B7865AEC004F0707AD77BFD86FC2FBE2B5B0347D66533B46
 'use strict';
 
 import $log from 'hlog';
@@ -47,8 +47,9 @@ class ApqLoginIdRelationController extends ApprovalGroupController {
     loadApqLoginIdRelationGridData() {
         if (!this.gridDataCopyBeforeInserting) {
             let params = {
-                "businessUnit":  this.userData.businessUnit,
+                "businessUnit":  this.domain.currentSelectedRecord.businessUnit,
                 "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
+                "queryLbu":      this.domain.usingChildren
             };
             this.apqLoginIdRelationService.getApprovalLoginIdRelation(params).then(data => {
                 if (data.message) {

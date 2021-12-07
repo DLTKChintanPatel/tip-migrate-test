@@ -1,4 +1,4 @@
-// LINT_TAG 6A7B9A274286228DB48383CF6508163FC59BC8F6F638AB2A263E4215A7CC2225
+// LINT_TAG A42E7BDF6F94FDD9D1634DD17898700188AEE690ABDBD6B4F0106348E9D5E6FD
 'use strict';
 
 import GTMasterController from "../gtMaster.controller";
@@ -45,7 +45,6 @@ class GTMasterStockRoomLocationController extends GTMasterController {
 
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
-            self.updateStockRoomLocationRelationValue();
         });
         this.firstLoad = true;
         this.loadData();
@@ -58,17 +57,8 @@ class GTMasterStockRoomLocationController extends GTMasterController {
         }
     }
 
-    updateStockRoomLocationRelationValue() {
-        if (!this.domain.newRecord && this.domain.gtMaster && this.domain.gtMaster.gtMasterExt)  {
-            this.useAssetStockLocRel = this.domain.gtMaster.gtMasterExt.useAssetStockLocRel;
-        } else {
-            this.useAssetStockLocRel = 'F';
-        }
-    }
-
     loadData() {
         this.domain.gtMaster = angular.copy(this.domain.currentSelectedRecord);
-        this.updateStockRoomLocationRelationValue();
         this.getAssetToStockRoomLocationRelList();
     }
 
@@ -147,10 +137,6 @@ class GTMasterStockRoomLocationController extends GTMasterController {
     }
 
     saveGtMaster() {
-        if (!this.domain.gtMaster.gtMasterExt)  {
-            this.domain.gtMaster.gtMasterExt = {};
-        }
-        this.domain.gtMaster.gtMasterExt.useAssetStockLocRel = this.useAssetStockLocRel;
         this.saveGtMasterDataToDb();
     }
 
@@ -396,7 +382,7 @@ class GTMasterStockRoomLocationController extends GTMasterController {
         if (this.domain.recordEdited) {
             this.warningMessage = this.getVariMessage('PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING');
             angular.element("#gtMasterStockRoomLocationWarningModal").modal("show");
-        } else if (this.useAssetStockLocRel !== "T") {
+        } else if (this.domain.gtMaster.useAssetStockLocRel !== "T") {
             this.warningMessage = this.getVariMessage('PLEASE_ENABLE_ASSET_TO_STOCK_ROOM_LOCATION_BEFORE_CONTINUING');
             angular.element("#gtMasterStockRoomLocationWarningModal").modal("show");
         } else {

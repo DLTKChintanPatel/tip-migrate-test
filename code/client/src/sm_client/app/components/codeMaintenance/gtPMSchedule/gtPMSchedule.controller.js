@@ -1,4 +1,4 @@
-// LINT_TAG 4AE65B58C1B050EA48DF8ACC958FD605D9AFAA9F304A905B85C127DDFD1345E7
+// LINT_TAG F355050155E258AFA1CFD49C8BAF06250071F5AE1E76ACB0922A18D60C6708EA
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -49,6 +49,7 @@ class gtPMScheduleController extends CodeMaintenanceController {
             let toDate = new Date();
             toDate.setDate(toDate.getDate() + 30);
             this.record.dateCreatedTo = toDate;
+            this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
         }
     }
 
@@ -73,6 +74,9 @@ class gtPMScheduleController extends CodeMaintenanceController {
     }
 
     prepParamsForReport () {
+        if (this.record.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);
+        }
         let params = {
             "dateCreatedFrom":  this.record.dateCreatedFrom,
             "dateCreatedTo":    this.record.dateCreatedTo,

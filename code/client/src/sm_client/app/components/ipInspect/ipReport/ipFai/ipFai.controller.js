@@ -1,4 +1,4 @@
-// LINT_TAG 291158F35E576E6718F2CA116E7683A5A21FE1851E2E0BD567C8D1CE7C6D7FA1
+// LINT_TAG 2A6A2F32986C0CD6E4EDE90943346BB1DEA9ACD72C3AB1EC4119C772AADC5C14
 'use strict';
 import $log from 'hlog';
 
@@ -26,6 +26,8 @@ class IpFaiController extends ComponentController {
         this.clearFields();
 
         let self = this;
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
 
         $scope.$on('tip:logout', () => {
             $log.info("IpFaiController tip:logout");
@@ -63,6 +65,12 @@ class IpFaiController extends ComponentController {
                 this.params.serialNum || this.params.reviewedBy || this.params.mfgProcessRef || this.params.workOrder ) {
             this.params.firstDateFrom = this.dateToFrmtDate(this.params.firstDateFrom);
             this.params.firstDateTo = this.dateToFrmtDate(this.params.firstDateTo);
+            if (this.params.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.params.partNumber);
+            }
+            if (this.params.workOrder) {
+                this.dataService.addMRUEntry('workOrderMRU', this.params.workOrder);
+            }
             this.getFaiReport();
         } else {
             this.messageDialogBoxService.show("RPT_GEN_AT_LEAST_ONE", this.enums.MESSAGE_DIALOG_BOX.OK);

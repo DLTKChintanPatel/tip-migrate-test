@@ -1,4 +1,4 @@
-// LINT_TAG DF6AF69B3CA0B9C5B1963AFD6DF436CC8A7E3139F5C493F30D0C8CD0402475C6
+// LINT_TAG AF7A86B696A5F5445A1BE1E8142C1DBC9B2052B42DF89D59851559A6D24CB951
 'use strict';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
@@ -28,6 +28,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
 
     activate() {
         this.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
         this.siteCodeList = [];
         if (this.userData.gtData) {
             this.record.gtype = this.userData.gtData.gtype;
@@ -76,6 +77,9 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
         if (dateTakenDiff >= 0 && dateDueDiff >= 0 && shipperDocDiff >= 0) {
             if (this.record.supplier) {
                 this.dataService.addMRUEntry('supplierMRU', this.record.supplier);
+            }
+            if (this.record.workCenter) {
+                this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);
             }
             this.downloadReport();
         } else {

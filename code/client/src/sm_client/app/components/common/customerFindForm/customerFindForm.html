@@ -32,7 +32,10 @@
                             <label >{{vm.vari[0].CUSTOMER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.customer"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" list="customerNumberMRUList" ng-model="vm.findForm.customer"  name="none" autocomplete="off"/>
+                            <datalist id="customerNumberMRUList">
+                                <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
