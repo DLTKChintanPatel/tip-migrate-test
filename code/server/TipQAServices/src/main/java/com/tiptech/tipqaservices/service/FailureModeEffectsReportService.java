@@ -1,4 +1,4 @@
-// LINT_TAG 76F5800D5B41D8712F8F9823857CABCA6C15EC89DD9989C0F3FD74506B136209
+// LINT_TAG B579A522446C8E5439AAA50F5460ABD79E491DF5D0D2CA6B36DA4CD0E2C8145F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -555,11 +555,13 @@ public class FailureModeEffectsReportService extends BaseDAO {
 
     private String getRpnColor(Long rpn, FmeType fmeType) {
         if (!isNull(rpn)) {
-            if (rpn >= fmeType.getRiskPriorityExtrThres()) {
+            if (!isNull(fmeType.getRiskPriorityExtrThres()) && rpn >= fmeType.getRiskPriorityExtrThres()) {
                 return fmeType.getRiskPriorityExtrColor();
-            } else if (rpn >= fmeType.getRiskPriorityHighThres() && rpn < fmeType.getRiskPriorityExtrThres()) {
+            } else if (!isNull(fmeType.getRiskPriorityHighThres()) && !isNull(fmeType.getRiskPriorityExtrThres()) 
+                    && rpn >= fmeType.getRiskPriorityHighThres() && rpn < fmeType.getRiskPriorityExtrThres()) {
                 return fmeType.getRiskPriorityHighColor();
-            } else if (rpn >= fmeType.getRiskPriorityMedThres() && rpn < fmeType.getRiskPriorityHighThres()) {
+            } else if (!isNull(fmeType.getRiskPriorityMedThres()) && !isNull(fmeType.getRiskPriorityHighThres()) 
+                    && rpn >= fmeType.getRiskPriorityMedThres() && rpn < fmeType.getRiskPriorityHighThres()) {
                 return fmeType.getRiskPriorityMedColor();
             } else {
                 return fmeType.getRiskPriorityLowColor();
