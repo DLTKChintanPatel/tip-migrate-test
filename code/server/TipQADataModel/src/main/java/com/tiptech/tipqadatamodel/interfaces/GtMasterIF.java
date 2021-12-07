@@ -1,4 +1,4 @@
-// LINT_TAG E8266091939FE8A37D6D0B59D0FFD8647308FC2D798A21A3DC3013D9BC0FEF6D
+// LINT_TAG 594C734DA0765823A4A69A9242C2AC8EAE0350C81237F649686A3D56F0A2825E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.interfaces;
 
-import com.tiptech.tipqadatamodel.domain.GtMasterExt;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -257,6 +256,6 @@ public interface GtMasterIF {
     public void setSetAllocMatCureOnOpComp(String setAllocMatCureOnOpComp);
     public String getInitMachHandlExpInSfe();
     public void setInitMachHandlExpInSfe(String initMachHandlExpInSfe);
-    public GtMasterExt getGtMasterExt();
-    public void setGtMasterExt(GtMasterExt gtMasterExt);
+    public String getUseAssetStockLocRel();
+    public void setUseAssetStockLocRel(String useAssetStockLocRel);
 }

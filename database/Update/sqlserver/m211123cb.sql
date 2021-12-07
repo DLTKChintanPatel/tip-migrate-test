@@ -26,7 +26,7 @@ Begin
   --      Put all SQL statements here
   -- ----------------------------------------------------------------------
   
-  SET @ex = dbo.indexExists('G_TRANSACT_LOG', 'G_TRANSACT_LOG002');
+  SET @ex = dbo.indexExists('G_TRANSACT_LOG', 'G_TRANSACT_LOG001');
   IF @ex < 1
   BEGIN
 	CREATE INDEX G_TRANSACT_LOG001 ON G_TRANSACT_LOG (BUSINESS_UNIT, LOGINID, USER_TYPE, TRANSACT_DATE);

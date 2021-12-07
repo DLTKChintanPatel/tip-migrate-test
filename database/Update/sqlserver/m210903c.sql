@@ -2929,10 +2929,14 @@ Begin
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
 	if @res = 0
 	begin
-		set @ex = dbo.columnExists('INT_SN_TRANS_TMP', 'OPDATETIME');
+		set @ex = dbo.tableExists('INT_SN_TRANS_TMP');
 		if @ex > 0
 		begin
-			UPDATE INT_SN_TRANS_TMP SET OPDATETIME = DATEADD(MI, @timeDifferece, OPDATETIME) WHERE OPDATETIME IS NOT NULL;
+			set @ex = dbo.columnExists('INT_SN_TRANS_TMP', 'OPDATETIME');
+			if @ex > 0
+			begin
+				UPDATE INT_SN_TRANS_TMP SET OPDATETIME = DATEADD(MI, @timeDifferece, OPDATETIME) WHERE OPDATETIME IS NOT NULL;
+			end;
 		end;
     execute update_end_step @p_update_filename = @currentFileName;
 	end;

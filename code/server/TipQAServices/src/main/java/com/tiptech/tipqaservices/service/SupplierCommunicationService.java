@@ -1,4 +1,4 @@
-// LINT_TAG 12882C13E25D1B14F35A8BB5E9BA43EE02F4C367464E733AB51CB01816D503F3
+// LINT_TAG 72DE5C7DFABB2E5998C80C141A6898C6C3F6C8667D0BF64A53AFF57F74D664E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -131,7 +131,7 @@ public class SupplierCommunicationService {
     public SupplierCommunicationSaveResponseDTO saveLetterSetup(SupplierCommunicationSaveRequestDTO request)throws SQLException {
         SupplierCommunicationSaveResponseDTO response = new SupplierCommunicationSaveResponseDTO();
         SrVendorLetter letterSetup = request.getLetterSetup();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         SrVendorLetter letterSetupPrevDef = supplierCommunicationDao.getLetterSetupPortalDefaultRecord(businessUnitList);
         if (letterSetup.getUseAsPortalDefault().equals("T") && !Objects.isNull(letterSetupPrevDef) && letterSetupPrevDef.getSrVendorLetterPk() != letterSetup.getSrVendorLetterPk()) {
             letterSetupPrevDef.setUseAsPortalDefault("F");

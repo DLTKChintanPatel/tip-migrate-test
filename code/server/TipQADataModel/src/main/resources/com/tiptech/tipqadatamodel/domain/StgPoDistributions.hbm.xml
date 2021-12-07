@@ -65,7 +65,7 @@
 
     <database-object>
         <create>
-            CREATE  INDEX "STG_PO_DISTRIBUTIONS_001" ON "STG_PO_DISTRIBUTIONS" ("BUSINESS_UNIT", "TRANS_TYPE", "RECEIVER_NUM", "R_STATUS");
+            CREATE  INDEX "STG_PO_DISTRIBUTIONS001" ON "STG_PO_DISTRIBUTIONS" ("BUSINESS_UNIT", "TRANS_TYPE", "RECEIVER_NUM", "R_STATUS");
         </create>
         <drop></drop>
     </database-object>

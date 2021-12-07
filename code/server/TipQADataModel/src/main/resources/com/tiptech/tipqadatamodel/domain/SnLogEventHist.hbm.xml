@@ -37,7 +37,7 @@
       </column>
     </property>
     <property name="intervalItemHours" type="big_decimal">
-      <column name="INTERVAL_ITEM_HOURS" precision="14" scale="4"/>
+      <column name="INTERVAL_ITEM_HOURS" precision="14" scale="4" not-null="true"/>
     </property>
     <property name="incrIntervalItemUse" type="string">
       <column length="1" name="INCR_INTERVAL_ITEM_USE" not-null="true" default="'F'"/>

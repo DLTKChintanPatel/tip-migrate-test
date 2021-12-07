@@ -1,5 +1,5 @@
 -- Option view set for Miscellaneous items as parts --
-create view <TIPQAWEBVIEW>.TIPQA_PO_LINE_ITEM_V
+CREATE OR REPLACE VIEW <TIPQAWEBVIEW>.TIPQA_PO_LINE_ITEM_V
 as
 select 
   PL.TIME_STAMP as PO_LN_TIME_STAMP,

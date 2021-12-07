@@ -1,4 +1,4 @@
-// LINT_TAG D45AE40224F85BA9B2876D61366138CB2AC7B85D13720995B39A7C9F97C8682C
+// LINT_TAG 58A46D11803213EE623D0D6E6C2F8918B5FE024F5FDC34AF04E9E0A07C7FE968
 package com.tiptech.tipqadatamodel.dto;
 
 public class FindFormDmNumberRequestDTO extends BaseRequestDTO{
@@ -12,6 +12,7 @@ public class FindFormDmNumberRequestDTO extends BaseRequestDTO{
     private String location;
     private String keyword;
     private String dmStatus;
+    private boolean filterNullCmRecordPk;
 
     public Long getDmsn() {
         return dmsn;
@@ -83,5 +84,13 @@ public class FindFormDmNumberRequestDTO extends BaseRequestDTO{
 
     public void setDmStatus(String dmStatus) {
         this.dmStatus = dmStatus;
+    }
+
+    public boolean isFilterNullCmRecordPk() {
+        return filterNullCmRecordPk;
+    }
+
+    public void setFilterNullCmRecordPk(boolean filterNullCmRecordPk) {
+        this.filterNullCmRecordPk = filterNullCmRecordPk;
     }
 }

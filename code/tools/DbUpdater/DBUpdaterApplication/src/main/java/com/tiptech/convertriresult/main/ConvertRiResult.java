@@ -1,4 +1,4 @@
-// LINT_TAG B7F4FE84555CD0FD30526AF1E07772EC490A2A830EA3848014245C2D70CB6D63
+// LINT_TAG E897C4585835E4C54F3B9722D0CB52799D8CD8488483D347210603F2889D44E5
 package com.tiptech.convertriresult.main;
 
 import com.tiptech.convertriresult.util.RiResultIdent;
@@ -194,11 +194,12 @@ public class ConvertRiResult {
 
         System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
 
-        Configuration config = new Configuration();
-        config.addResource("hibernate.cfg.xml");
-        config.addProperties(prop);
-        config = config.configure();
-        config.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_REPEATABLE_READ));
+        Configuration config = new Configuration()
+                .addResource("hibernate.cfg.xml")
+                .addProperties(prop)
+                .configure();
+        config.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_READ_COMMITTED));
+
         SessionFactory sessionFactoryHost = config.buildSessionFactory();
         return sessionFactoryHost;
     }

@@ -166,6 +166,11 @@
         <property name="lifeLimitExpDate" type="timestamp">
             <column name="LIFE_LIMIT_EXP_DATE" length="8"/>
         </property>
+        <property name="stockRoomLocation" type="string">
+            <column name="STOCK_ROOM_LOCATION" length="25">
+                <comment> Stock Room Location of the Inventory</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

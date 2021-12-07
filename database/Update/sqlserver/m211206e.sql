@@ -1,17 +1,17 @@
 /*
-   Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2020
+   Quality Database Modification Oracle Script
+   Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 11/23/2021
+       date: 12/06/2021
    versions: 10.0.0.16
-      issue: TWJ-5802
-       desc: Add Index to table GT_FED_SUPPLY_CODE_EXT
+      issue: TWJ-6284
+       desc: Increase length of LL_CUST_CODE for table STG_BOM_LOWER, SN_BOM_LOWER
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm211123y'
+select @filename = 'm211206e'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -25,15 +25,19 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-
-
 	
-  SET @ex = dbo.indexExists('GT_FED_SUPPLY_CODE_EXT', 'GT_FED_SUPPLY_CODE_EXT001');
-  IF @ex < 1
-  BEGIN
-	CREATE INDEX GT_FED_SUPPLY_CODE_EXT001 ON GT_FED_SUPPLY_CODE_EXT (BUSINESS_UNIT, FED_SUPPLY_CODE);
-  END;
-    
+	set @ex = dbo.columnExists('STG_BOM_LOWER', 'LL_CUST_CODE');
+	if @ex = 1
+	begin
+		ALTER TABLE STG_BOM_LOWER ALTER COLUMN LL_CUST_CODE NVARCHAR(20);
+	end;
+	
+	set @ex = dbo.columnExists('SN_BOM_LOWER', 'LL_CUST_CODE');
+	if @ex = 1
+	begin
+		ALTER TABLE SN_BOM_LOWER ALTER COLUMN LL_CUST_CODE NVARCHAR(20);
+	end;
+	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

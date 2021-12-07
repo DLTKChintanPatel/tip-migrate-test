@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm200716a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.14';
@@ -128,7 +129,12 @@ Begin
 	
 	ALTER TABLE G_ALT_ITEM ALTER COLUMN SUPPLIER_PART_REV NVARCHAR(20);
 
-    ALTER TABLE INT_SN_TRANS_TMP ALTER COLUMN PART_REV NVARCHAR(20);
+    set @ex = dbo.tableExists('INT_SN_TRANS_TMP');
+	if @ex > 0
+	begin
+	  ALTER TABLE INT_SN_TRANS_TMP ALTER COLUMN PART_REV NVARCHAR(20);
+	end;
+    
 	
 	ALTER TABLE RI_SETUP ALTER COLUMN SUBST_PART_REV NVARCHAR(20);
 	

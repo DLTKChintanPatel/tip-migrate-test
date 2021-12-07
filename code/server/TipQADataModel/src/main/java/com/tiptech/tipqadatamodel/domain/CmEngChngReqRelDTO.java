@@ -1,4 +1,4 @@
-// LINT_TAG A227CC653BDF4F6F7EA2ACB43C56F78E505D6AD0CC1BE5E32CB3C150A1E57899
+// LINT_TAG 354D9482F4827FE2715681136CB7BC15CD8B5E2C1F4DE037731E87539342BBB3
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -29,7 +29,6 @@ public class CmEngChngReqRelDTO extends CmEngChngReqRel {
         this.setDmNum((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
         index++;
         this.setDocRev((String) item[index++]);
-        this.setDmTypeCode((String) item[index++]);
         this.setDmCategoryCode((String) item[index++]);
         this.setCategory((String) item[index++]);
         this.setChangeClassification((String) item[index++]);
@@ -49,6 +48,7 @@ public class CmEngChngReqRelDTO extends CmEngChngReqRel {
         this.setCmStatus((String) item[index++]);
         this.setNcStatus((String) item[index++]);
         this.setPartDesc((String) item[index++]);
+        this.setDmStatus((String) item[index]);
     }
 
     public String getCaStatus() {

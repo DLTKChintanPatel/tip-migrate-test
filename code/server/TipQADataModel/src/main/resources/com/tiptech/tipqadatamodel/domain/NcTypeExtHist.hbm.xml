@@ -137,7 +137,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "NC_TYPE_EXT_HIST001" ON "NC_TYPE_EXT_HIST" ("BUSINESS_UNIT", "TYPE_CODE")
+            CREATE INDEX "NC_TYPE_EXT_HIST001" ON "NC_TYPE_EXT_HIST" ("BUSINESS_UNIT", "TYPE_CODE")
         </create>
         <drop></drop>
     </database-object>

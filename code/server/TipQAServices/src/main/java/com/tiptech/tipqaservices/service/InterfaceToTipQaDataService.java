@@ -1,4 +1,4 @@
-// LINT_TAG B17915FDB924797BE060D597AB4EA21B2D2D0C9CBDA0300A6491069E45B619F2
+// LINT_TAG 1BFB2A6943666354C37865A2B8014DEE1380FE48F948A25FA8D66A981DFDB941
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1337,6 +1337,7 @@ public class InterfaceToTipQaDataService {
                 snBomLower.setUlRev(snBomUpper.getUlRev());
                 snBomLower.setWorkOrder(snBomUpper.getWorkOrder());
                 snBomLower.setLlPnRev(stgBomlower.getLlPartRev());
+                snBomLower.setLlCustCode(stgBomlower.getLlCustCode());
 
                 if (newLowerRecord) {
                     if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agentInfo.getMrpType())) {
@@ -7974,6 +7975,12 @@ public class InterfaceToTipQaDataService {
                     gInventoryTransaction.setTransactionQuantity(stgInvTransaction.getTransactionQuantity());
                     gInventoryTransaction.setLotNumber(stgInvTransaction.getLotNumber());
                     gInventoryTransaction.setExpirationDate(stgInvTransaction.getLotExpirationDate());
+                    gInventoryTransaction.setInvAbbr(stgInvTransaction.getInvAbbr());
+                    gInventoryTransaction.setRawInv(stgInvTransaction.getRawInv());
+                    gInventoryTransaction.setSubInv(stgInvTransaction.getSubInv());
+                    gInventoryTransaction.setComStockInv(stgInvTransaction.getComStockInv());
+                    gInventoryTransaction.setCommonStockFl(stgInvTransaction.getCommonStockFl());
+                    gInventoryTransaction.setMrpOp(stgInvTransaction.getMrpOp());
                     try {
                         saveResult = gLotTransactionsDAO.saveGLotTransaction(gInventoryTransaction, newRecord);
                     } catch (Exception ex) {
@@ -8013,7 +8020,12 @@ public class InterfaceToTipQaDataService {
                     gSnTransactions.setTransactionQuantity(stgInvTransaction.getTransactionQuantity());
                     gSnTransactions.setLotNumber(stgInvTransaction.getSnProvidedLotNumber());
                     gSnTransactions.setSerialnum(stgInvTransaction.getSerialNumber());
-
+                    gSnTransactions.setInvAbbr(stgInvTransaction.getInvAbbr());
+                    gSnTransactions.setRawInv(stgInvTransaction.getRawInv());
+                    gSnTransactions.setSubInv(stgInvTransaction.getSubInv());
+                    gSnTransactions.setComStockInv(stgInvTransaction.getComStockInv());
+                    gSnTransactions.setCommonStockFl(stgInvTransaction.getCommonStockFl());
+                    gSnTransactions.setMrpOp(stgInvTransaction.getMrpOp());
 
                     try {
                         saveResult = gSnTransactionsDAO.saveGSnTransaction(gSnTransactions, newRecord);

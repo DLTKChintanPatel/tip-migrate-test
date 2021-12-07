@@ -1,4 +1,4 @@
-// LINT_TAG AB2DF17A39857B4CB9709D31E1CBB49E5616263EA255FBEF88D3845896E0446F
+// LINT_TAG 55F2048C1061A489876D33367C3C7894F233C844979893F6059998B9369444B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,7 +24,16 @@ public class ApprGroupsRequestDTO extends RequestDTO {
     private boolean approval;
     private boolean beingUpdatedFromAgent;
     private boolean isCreating;
-    
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
+
     public ApprGroupsRequestDTO() {}
 
     public String getModule() {

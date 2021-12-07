@@ -1,4 +1,4 @@
-// LINT_TAG 2B196A0E75F0FFD6CF5CD7D86B4792048B3A75121D17C68B9A715A8D6EC26889
+// LINT_TAG 2502FEBF749E95F2A2E7A127FED16B993617E30643675BF763E0E3DDA23FF453
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -194,6 +194,29 @@ public class GHostTransDAO extends BaseDAO{
         predicates.add(builder.equal(root.get("businessUnit"),businessUnit));
         predicates.add(builder.in(root.get("moduleCode")).value(moduleCodeList));
         predicates.add(builder.equal(root.get("transtat"), transStat));
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.desc(root.get("dateModified")));
+        gHostTrans = session.createQuery(criteria).list();
+        return gHostTrans;
+    }
+
+    @Transactional
+    public List<GHostTrans> getGHostTransRecordsForDeltekOutbound(List<String> moduleCodeList, String transStat,
+                                                                  String businessUnit, String hostOrganization)  {
+        List<GHostTrans> gHostTrans = new ArrayList<>();
+        if(moduleCodeList.isEmpty()) {
+            return gHostTrans;
+        }
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GHostTrans> criteria = builder.createQuery(GHostTrans.class);
+        Root<GHostTrans> root = criteria.from(GHostTrans.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"),businessUnit));
+        predicates.add(builder.in(root.get("moduleCode")).value(moduleCodeList));
+        predicates.add(builder.equal(root.get("transtat"), transStat));
+        predicates.add(builder.equal(root.get("hostOrganization"), hostOrganization));
         criteria.select(root)
                 .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
                 .orderBy(builder.desc(root.get("dateModified")));
