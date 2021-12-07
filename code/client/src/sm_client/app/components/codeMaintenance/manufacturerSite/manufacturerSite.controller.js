@@ -1,11 +1,11 @@
-// LINT_TAG BD3EC57E91A0771569FA606355C32FFDFDDDE7D4D97788F274E05BDCD6154A97
+// LINT_TAG 2E0ADDB4889F545B246B050AB280959F06174B4C513D82E31BAE8BC651EEE344
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class ManufacturerSiteController extends ComponentController {
     constructor(name, manufacturerSiteService, dataService, $state, manufacturerSiteDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, manufacturerSiteDomain);
         this.domain = manufacturerSiteDomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;

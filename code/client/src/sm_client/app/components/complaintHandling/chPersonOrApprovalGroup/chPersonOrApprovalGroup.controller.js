@@ -1,4 +1,4 @@
-// LINT_TAG 1B6A99006CB60AF4936CAD7C65160A4C411F36E637A904E42E01D4583C78252C
+// LINT_TAG B63B61A2BB8C3DDEA33678E4E14B95E1FAF95676999C11ADFDFB436D28467BEA
 
 'use strict';
 import $log from 'hlog';
@@ -6,7 +6,7 @@ import ComponentController from './../../components.controller';
 
 class ChPersonOrApprovalGroupController extends ComponentController {
     constructor ( name, dataService, chPersonOrApprovalGroupDomain, chPersonOrApprovalGroupService, $state, $stateParams, $q, $scope, messageDialogBoxService) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, chPersonOrApprovalGroupDomain);
         this.messageDialogBoxService = messageDialogBoxService;
         this.domain = chPersonOrApprovalGroupDomain;
         this.Scope = $scope;

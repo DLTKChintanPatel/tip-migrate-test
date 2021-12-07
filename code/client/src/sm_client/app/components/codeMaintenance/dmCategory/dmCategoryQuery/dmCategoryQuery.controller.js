@@ -1,4 +1,4 @@
-// LINT_TAG B3D6953AE972F78B5B1DA00F97738050CB46D7DA20E941E0489D969E28D90130
+// LINT_TAG 6B7BD6E0BE5242E89D9AC1A596C37030F12F3957ED717331C94B8691948010EB
 'use strict';
 import DMCategoryController from './../dmCategory.controller';
 
@@ -34,6 +34,7 @@ class DMCategoryQueryController extends DMCategoryController {
             "dmCategoryDesc": this.domain.queryModel.dmCategoryDesc,
             "rstatus":        this.domain.queryModel.active == true ? "A" : "I",
             "businessUnit":   this.userData.businessUnit,
+            "queryLbu":       this.domain.queryModel.usingChildren
         };
 
         this.domain.isActiveQuery = this.domain.queryModel.active;

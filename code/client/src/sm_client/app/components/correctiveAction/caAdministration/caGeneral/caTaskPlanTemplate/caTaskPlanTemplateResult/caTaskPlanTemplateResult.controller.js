@@ -1,5 +1,5 @@
 
-// LINT_TAG 364729292D85A6632195E080C033803CB5D617BA637E491220BCD33F0E1AF9B2
+// LINT_TAG 76AAD988E70DA5C4932D55512A6199E5B0B20AD8CF2A379793C7CB0BEACA869D
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -251,7 +251,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         let params = {
             "caTaskPlanTemplateUppPk": this.domain.selectedTemplateName.caTaskPlanTemplateUppPk,
             "templateUlsn":            this.domain.selectedTemplateName.templateUlsn,
-            "businessUnit":            this.userData.businessUnit
+            "businessUnit":            this.userData.businessUnit,
+            "queryLbu":                this.domain.usingChildren
         };
         this.dataService.deleteCaTaskPlanUpperData(params).then(data => {
             for (let i = 0; i < this.domain.templateNameList.length; i++) {
@@ -287,7 +288,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         if (this.domain.selectedTemplateName) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "templateUlsn": this.domain.selectedTemplateName.templateUlsn
+                "templateUlsn": this.domain.selectedTemplateName.templateUlsn,
+                "queryLbu":     this.domain.usingChildren
             };
             this.dataService.getCaTaskPlanTemplateNameData(params)
                 .then(data => {
@@ -804,6 +806,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         }
         params.templateUlsn = this.domain.selectedTemplateName.templateUlsn;
         params.businessUnit = this.domain.selectedTemplateName.businessUnit;
+        params.queryLbu = this.domain.usingChildren;
         // if (!exists) {
         this.dataService.saveCaTaskPlanCaCodeTemplate(params).then(result => {
             if (result.data.message) {

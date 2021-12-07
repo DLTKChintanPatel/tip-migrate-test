@@ -1,4 +1,4 @@
-// LINT_TAG 2DA6DF47E1A15D9226659B712DB6EAA11313EC80F8CD03317ECF3AA7F726FB2C
+// LINT_TAG 8CB5C7CA771E7E1F60EA462F84BE45E34A7A5F2E9464CF2FE2918D06327ED8FD
 'use strict';
 import $log from 'hlog';
 import PreventionControlController from '../preventionControl.controller';
@@ -16,6 +16,7 @@ class PreventionControlQueryController extends PreventionControlController {
 
     clearQuery() {
         this.domain.queryData = [];
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -25,7 +26,8 @@ class PreventionControlQueryController extends PreventionControlController {
         let params = {
             "preventionControl": this.domain.queryData.preventionControl,
             "rStatus":           this.domain.active == true ? "A" : "I",
-            "businessUnit":      this.userData.businessUnit
+            "businessUnit":      this.userData.businessUnit,
+            "queryLbu":          this.domain.queryData.usingChildren
         };
         this.dataService.getPreventionControlList( params )
             .then( data => {

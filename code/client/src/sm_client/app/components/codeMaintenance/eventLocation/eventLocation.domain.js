@@ -1,4 +1,4 @@
-// LINT_TAG EA40B3C21D9DF26F435342AB1B8C90A1A1981907388C0834039D92F690F65F51
+// LINT_TAG 15AE19DE77630F51F5A824F613F4E57E8EE7918FC56C2419578E65054D5590D0
 'use strict';
 import $log from 'hlog';
 
@@ -19,6 +19,7 @@ class EventLocationDomain {
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = 0;
         this.currentEventLocationGridResults = [];
+        this.queryData.usingChildren = false;
     }
 
     dumpToLog() {

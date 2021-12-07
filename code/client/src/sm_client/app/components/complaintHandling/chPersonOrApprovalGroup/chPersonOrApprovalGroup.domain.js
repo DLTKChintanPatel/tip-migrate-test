@@ -1,10 +1,9 @@
-// LINT_TAG A5B98AAE297FB087446CCCDCE222B09F1C426E99EB4670AA40632308AA0D443F
+// LINT_TAG 7383727D83EC223D2E9F930EB066D0A8BAB7175CB1969BB9242A8E5D002C365E
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class ChPersonOrApprovalGroupDomain {
-
     constructor () {
         this.clear();
     }
@@ -20,10 +19,11 @@ class ChPersonOrApprovalGroupDomain {
         this.currentSelectedRecord = {};
         this.chPersonOrApprovalGroupListGridData = [];
         this.query = {
-            person: {
-                orderBy: "department"
+            "person": {
+                "orderBy": "department"
             },
-            approvalGroup: {}
+            "approvalGroup": {},
+            "usingChildren": false
         };
         this.queryScreen = 'P';
     }

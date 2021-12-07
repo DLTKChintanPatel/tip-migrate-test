@@ -1,4 +1,4 @@
-// LINT_TAG A963B317A1A0DFE77F00A45E3286E143EEA2719EE58DD8A45DCB956FE35EBCB7
+// LINT_TAG F18D139B09B5689ABF596311485D5E8EB8B2053999193B47F03BDBEBFCE02EED
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,7 @@ class PreventionControlDomain {
         this.currentGridResults = [];
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = null;
+        this.queryData.usingChildren = false;
     }
 
     createRecord() {

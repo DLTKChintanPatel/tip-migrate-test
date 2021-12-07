@@ -1,31 +1,33 @@
-// LINT_TAG FF4FE5BCF576DFEBEEC9C49A4078D6EF47E5D9FD12850E63884C94205AA32E04
+// LINT_TAG 77D14BD0758906D2A7B2A63EE73669F1D255465772C0ADEA0C796F96DD1985BE
 'use strict';
 import $log from 'hlog';
-import SourceCodeController from '../sourceCode.controller'
+import SourceCodeController from '../sourceCode.controller';
 
 class SourceCodeQueryController extends SourceCodeController {
     constructor(sourceCodeQueryService, dataService, $state, sourceCodeDomain, $stateParams, $q, $scope, $location, $timeout, sourceCodeService, messageDialogBoxService) {
-        super("sourceCodeQuery", sourceCodeService, dataService, $state, sourceCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("sourceCodeQuery", sourceCodeService, dataService, $state, sourceCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.sourceCodeQueryService = sourceCodeQueryService;
         this.parentScope = $scope.$parent.$parent;
-    } 
+    }
 
-    clearQuery(){
+    clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = {
-            active: true
+            "active":        true,
+            "usingChildren": false
         };
     }
 
-    queryData(){
+    queryData() {
         $log.info('queryData');
         let params = {
-            sourceCode: this.domain.queryData.sourceCode,
-            sourceDesc: this.domain.queryData.sourceDesc,
-            rStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "sourceCode":   this.domain.queryData.sourceCode,
+            "sourceDesc":   this.domain.queryData.sourceDesc,
+            "rStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.sourceCodeQueryService.getSourceCodeList(params)
             .then( data => {
