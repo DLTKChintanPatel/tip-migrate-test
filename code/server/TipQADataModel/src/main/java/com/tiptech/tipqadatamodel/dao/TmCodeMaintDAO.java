@@ -1,4 +1,4 @@
-// LINT_TAG 5C729416A95619330CFDAFED984BDDB84596FF2410866709B8B49A236D2E56BF
+// LINT_TAG 5A1189B46ACCF6AB51EDA2ABF3A2C24CD0265A05750A3D6A29D1A6061D98F162
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -248,7 +248,7 @@ public class TmCodeMaintDAO extends BaseDAO{
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("skillLevel", request.getSkillLevel());
-        query.setParameter("businessUnit", request.getBusinessUnit()); // !: getConsolidatedSecurityGroup
+        query.setParameter("businessUnit", request.getBusinessUnit());
 
         //Execute query and get response:
         List<Object[]> queryResult = query.list();
@@ -272,7 +272,7 @@ public class TmCodeMaintDAO extends BaseDAO{
                 ("I".equals(request.getOperationType()) || "S".equals(request.getOperationType()) || "N".equals(request.getOperationType()));
     }
 
-    List<SkillPersonnelDataDTO> getLoginIdListBasedOnSecGrp(FindFormSkillPersonnelRequestDTO request, String securityGroup, Session session) {
+    private List<SkillPersonnelDataDTO> getLoginIdListBasedOnSecGrp(FindFormSkillPersonnelRequestDTO request, String securityGroup, Session session) {
         List<SkillPersonnelDataDTO> skillPersonnelList = new ArrayList<>();
         String sql = getSQLForLogInSearchBasedOnSfeSettingAndSecGrp(request);
         NativeQuery query = session.createNativeQuery(sql);
@@ -294,7 +294,7 @@ public class TmCodeMaintDAO extends BaseDAO{
         return skillPersonnelList;
     }
 
-    String getSQLForLogInSearchBasedOnSfeSettingAndSecGrp(FindFormSkillPersonnelRequestDTO requestDTO) {
+    private String getSQLForLogInSearchBasedOnSfeSettingAndSecGrp(FindFormSkillPersonnelRequestDTO requestDTO) {
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT DISTINCT AID.LOGINID,SKILL.SKILL_LEVEL,AID.BUSINESS_UNIT, ");
         sql.append(" SKILL.R_STATUS,SKILL.DATE_SKILL_OBTAINED,SKILL.DATE_SKILL_EXPIRES ");

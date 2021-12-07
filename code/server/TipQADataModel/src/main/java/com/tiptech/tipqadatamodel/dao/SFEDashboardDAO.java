@@ -1,4 +1,4 @@
-// LINT_TAG C986E8F4FDD0A30F09DB03C032AA053511C202D65A9A34AA3249A8A93E145AED
+// LINT_TAG EF2BFB3D3FB6BB6E27C7E960A7CF79FC5066D096A84934B97A04D0F7984BEC4B
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -30,6 +30,7 @@ import java.util.Map;
 public class SFEDashboardDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(SFEDashboardDAO.class);
+    final static String KEY_SEPARATOR = "#";
     String Interval = "3M";
     public List<SFEDashboardOperatorDataDTO> getSFEDashboardOperatorList(String loginId, String businessUnit, String interval) {
         List<SFEDashboardOperatorDataDTO> operatorList = null;
@@ -133,7 +134,7 @@ public class SFEDashboardDAO extends BaseDAO {
         return operatorList;
     }
 
-    void addDurationForWorkOrderStep(SFEDashboardOperatorDataDTO record, Map<String, BigDecimal> durationSumForSpecificStep) {
+    private void addDurationForWorkOrderStep(SFEDashboardOperatorDataDTO record, Map<String, BigDecimal> durationSumForSpecificStep) {
         String key = getKeyForUniqueStep(record);
         if(!durationSumForSpecificStep.containsKey(key)) {
             durationSumForSpecificStep.put(key, BigDecimal.ZERO);
@@ -142,7 +143,7 @@ public class SFEDashboardDAO extends BaseDAO {
         durationSumForSpecificStep.put(key, summationOfDuration);
     }
 
-    void setPercentageConsumed(SFEDashboardOperatorDataDTO record) {
+    private void setPercentageConsumed(SFEDashboardOperatorDataDTO record) {
         if(BigDecimal.ZERO.compareTo(record.getStandard()) == 0 || BigDecimal.ZERO.compareTo(record.getDuration()) == 0) {
             record.setTimeSpentPercentage(BigDecimal.ZERO);
             return;
@@ -152,8 +153,8 @@ public class SFEDashboardDAO extends BaseDAO {
 
     }
 
-    String getKeyForUniqueStep(SFEDashboardOperatorDataDTO record) {
-        return record.getWorkOrder() + record.getStepOrder() + record.getStepOrderSub();
+    private String getKeyForUniqueStep(SFEDashboardOperatorDataDTO record) {
+        return record.getWorkOrder() + KEY_SEPARATOR + record.getOperatorCode() + KEY_SEPARATOR + record.getStepOrder() + KEY_SEPARATOR + record.getStepOrderSub();
     }
 
     public List<SFEDashboardRecentActivityDataDTO> getSFEDashboardRecentActivityList(String loginId, String businessUnit) {
@@ -303,7 +304,6 @@ public class SFEDashboardDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<SFEDashboardWorkAssignmentsDataDTO> workAssignmentsList = null;
         StringBuilder sql = new StringBuilder(2048);
-        String Interval = interval;
 
         sql.append("SELECT DISTINCT WOS.G_WORK_ORDER_OPER_STEPS_PK, WOS.OPERATOR,WOS.OPERATION_CODE, WO.PART_NUMBER,WO.WORK_ORDER,GOS.SKILL_LEVEL,WOS.WORK_CENTER, \n");
         sql.append("WO.SCH_COMPLETE_DATE,SP.PRIORITY,WO.ORDER_QTY,WOS.STEP_ORDER_DESC,WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,SWOP.PRIORITY_SEQUENCE,WOS.LAUNCH_EXTERNAL_TYPE \n");
