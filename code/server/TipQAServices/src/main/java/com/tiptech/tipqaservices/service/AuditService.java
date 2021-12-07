@@ -1,4 +1,4 @@
-// LINT_TAG F81FC0FB68392CBCD13416BB6F636E79D1A47EDADAE7D8F534C3A960204BB674
+// LINT_TAG 5E9BA670B1D90BB1D5A4B17DEDEA3D735E945FAFC073F0F7B331E4DBF0320B79
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1026,9 +1026,15 @@ public class AuditService {
             List<AmType> amTypesResp = new ArrayList<>();
             List<AmType> auditTypes = new ArrayList<>();
             //List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
-            List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
-            List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-            List<String> amTypesToView = securityDAO.getUserAMTypesView(userInfo.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+
+            List<String> buList;
+            if(req.getQueryLbu()){
+                buList = businessUnitService.getChildParentBusinessUnitList(isNullorEmpty(req.getBusinessUnit()) ? userInfo.getBusinessUnit() : req.getBusinessUnit());
+            } else {
+                buList = businessUnitService.getBusinessUnitList(isNullorEmpty(req.getBusinessUnit()) ? userInfo.getBusinessUnit() : req.getBusinessUnit());
+            }
+            //List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+            List<String> amTypesToView = securityDAO.getUserAMTypesView(userInfo.getBusinessUnit(), buList, userInfo.getSecurityGroups());
             //Update the allow deny map in userInfo
             Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
             allowDenyMap.put("AMTypesView", amTypesToView);  
@@ -1760,7 +1766,13 @@ public class AuditService {
     
     public GetAmCommodityCodeToCommonCritListResponseDTO getActivatedAndOrDeactivatedCommodityToCommonCritRelList(GetAmCommodityCodeToCommonCritListRequestDTO request){
         GetAmCommodityCodeToCommonCritListResponseDTO response = new GetAmCommodityCodeToCommonCritListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+
+        List<String> businessUnitList;
+        if(request.getQueryLbu()){
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        }
         List<AmCommToCrit> commodityToCommonCritList;
         if(!request.isGetAllRecords()){
             commodityToCommonCritList = criteriaDAO.getActiveOrDeactiveAmCommToCritList(request.getCommRef(), businessUnitList, request.isActivatedCriterias());
@@ -2128,7 +2140,14 @@ public class AuditService {
     
     public GetAmProcessCodesToCommonCritListResponseDTO getActivatedAndOrDeactivatedProcessToCommonCritRelList(GetAmProcessCodesToCommonCritListRequestDTO request){
         GetAmProcessCodesToCommonCritListResponseDTO response = new GetAmProcessCodesToCommonCritListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+
+        List<String> businessUnitList;
+        if(request.getQueryLbu()){
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        }
+
         List<AmProcessToCrit> processToCommonCritList = new ArrayList<>();
         if(!request.isGetAllRecords()){
             processToCommonCritList = criteriaDAO.getActiveOrDeactiveAmProcessToCritList(request.getProcessCode(), businessUnitList, request.isActivatedCriterias());
@@ -2209,7 +2228,12 @@ public class AuditService {
     
     public AuditTypeCommonCritResponseDTO getActivatedAndOrDeactivatedAuditTypeToCommonCritRelList(AuditTypeCommonCritRequestDTO request) throws Exception {
         AuditTypeCommonCritResponseDTO response = new AuditTypeCommonCritResponseDTO();
-         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<String> businessUnitList;
+        if(request.getQueryLbu()){
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        }
         List<AmAuditToCrit> auditToCommonCritList = new ArrayList<>();
         if(!request.isGetAllRecords()){
             auditToCommonCritList = criteriaDAO.getActiveOrDeactiveAmAuditTypeToCritList(request.getAuditTypeCode(), businessUnitList, request.isActivatedCriterias());
@@ -2316,7 +2340,12 @@ public class AuditService {
 
     public GetAmPartGroupToCommonCritListResponseDTO getActivatedAndOrDeactivatedPartGroupToCommonCritRelList(GetAmPartGroupToCommonCritListRequestDTO request){
         GetAmPartGroupToCommonCritListResponseDTO response = new GetAmPartGroupToCommonCritListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<String> businessUnitList;
+        if(request.getQueryLbu()){
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        }
         List<AmPgrpToCrit> partGroupToCommonCritList = new ArrayList<>();
         if(!request.isGetAllRecords()){
             partGroupToCommonCritList = criteriaDAO.getActiveOrDeactiveAmPartGroupToCritList(request.getPartGroup(), businessUnitList, request.isActivatedCriterias());
@@ -2556,8 +2585,13 @@ public class AuditService {
     
     public AmPassFailCodesResponseDTO getAmPassFailCodes(AmPassFailCodesRequestDTO req) {
         AmPassFailCodesResponseDTO response = new AmPassFailCodesResponseDTO();
-        
-        List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
+
+        List<String> buList;
+        if(req.getQueryLbu()){
+            buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
 
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
 
@@ -2583,7 +2617,12 @@ public class AuditService {
     public AmObjectiveCommentsResponseDTO getObjectiveComments(AmObjectiveCommentsRequestDTO req) {
         AmObjectiveCommentsResponseDTO response = new AmObjectiveCommentsResponseDTO();
 
-        List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
+        List<String> buList;
+        if(req.getQueryLbu()){
+            buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
 
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
 
@@ -3536,7 +3575,12 @@ public class AuditService {
     
     public GetAmSpecificCriteriaListResponseDTO getAmSpecificCriteriaList(GetAmSpecificCriteriaListRequestDTO req){
         GetAmSpecificCriteriaListResponseDTO response = new GetAmSpecificCriteriaListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<String> businessUnitList;
+        if(req.getQueryLbu()){
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(isNullorEmpty(req.getBusinessUnit()) ? userInfo.getBusinessUnit() : req.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(isNullorEmpty(req.getBusinessUnit()) ? userInfo.getBusinessUnit() : req.getBusinessUnit());
+        }
         response.setAmCriteriaList(auditDAO.getAmSpecificCriteriaList(req.getCritCode(), req.getPartNumber(), req.getSupplier(), req.getSiteCode(),
                 req.getLocation(), req.getAuditType(), req.getOrderBy(), req.getrStatus(), businessUnitList));
         return response;
@@ -3544,7 +3588,12 @@ public class AuditService {
     
     public GetAuditSpecificCriteriaListResponseDTO getAmSpecificCriteriaHist(AmSpecificCriteriaHistRequestDTO req){
         GetAuditSpecificCriteriaListResponseDTO response = new GetAuditSpecificCriteriaListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<String> businessUnitList = new ArrayList<>();
+        if(!isNullorEmpty(req.getBusinessUnit())) {
+            businessUnitList.add(req.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        }
         response.setAmCriteriaList(auditDAO.getAmSpecificCriteriaHist(req.getCritSn(), businessUnitList));
         return response;
     }

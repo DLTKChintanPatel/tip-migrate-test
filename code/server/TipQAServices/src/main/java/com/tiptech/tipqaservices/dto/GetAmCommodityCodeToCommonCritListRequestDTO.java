@@ -1,3 +1,4 @@
+// LINT_TAG 28346205ED54906831590183CD8D21439CB6D096E3EC2BB944E4EED20AA7B632
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +17,16 @@ public class GetAmCommodityCodeToCommonCritListRequestDTO {
     private String allowQueryLbuCodeMaint;
     private boolean activatedCriterias;
     private boolean getAllRecords;
-    
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
+
     public String getCommRef() {
         return commRef;
     }

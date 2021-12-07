@@ -1,4 +1,4 @@
-// LINT_TAG ED2B6B61B1BE62053FAC558DBEF4F1B6353B74F58A0977D65A10C7A19372535
+// LINT_TAG 793D3FBA34FA3EFB9A1FF719A60A1EC8A9E2E8F5CCA578925FF716563BB1FCF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,8 +20,17 @@ public class AmPassFailCodesRequestDTO extends RequestDTO {
     private String pfCodeStatus;
     private String businessUnit;
     private String rStatus;
+    private Boolean queryLbu = false;
 
     public AmPassFailCodesRequestDTO() {
+    }
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
     }
 
     public String getPfCode() {

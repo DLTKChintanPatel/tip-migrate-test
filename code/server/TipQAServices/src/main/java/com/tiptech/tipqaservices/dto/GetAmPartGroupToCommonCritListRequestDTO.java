@@ -1,3 +1,4 @@
+// LINT_TAG BEA59D974DDEE34BED84895F13259474B202DC4508ABC2709AA3FB7DE7D0B571
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +14,24 @@ public class GetAmPartGroupToCommonCritListRequestDTO {
     private String partGroup;
     private boolean activatedCriterias;
     private boolean getAllRecords;
+    private String businessUnit;
+    private Boolean queryLbu = false;
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public String getPartGroup() {
         return partGroup;
