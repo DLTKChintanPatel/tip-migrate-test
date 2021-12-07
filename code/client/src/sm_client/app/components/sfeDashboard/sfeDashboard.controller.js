@@ -1,4 +1,4 @@
-// LINT_TAG 594D979C950C7976C6C78E8C883BC663DAF31027D8EAF8B687B348F7CE26858D
+// LINT_TAG A2079ABE95ADFAC79329FD8EA4EE1E483CC0B6E89D9A0FD061A2DC65E0D92A17
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -532,8 +532,9 @@ class SfeDashboardController extends ComponentController {
         this.rowIndex = rowIndex;
         this.skillsRequired = this.workAssignmentsGridData[rowIndex].skillsRequired;
         this.businessUnit = this.userData.businessUnit;
+        this.operationType = this.workAssignmentsGridData[rowIndex].operationType;
         this.timeout(() => {
-            openSkillPersonnelFindForm(this, this.skillsRequired, this.businessUnit);
+            openSkillPersonnelFindForm(this, this.skillsRequired, this.businessUnit, this.operationType);
         }, 0);
     }
 
