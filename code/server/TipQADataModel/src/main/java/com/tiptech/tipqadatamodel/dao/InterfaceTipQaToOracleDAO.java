@@ -222,7 +222,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
             sql.append(" )");
             sql.append(" VALUES (");
-            sql.append(" :transactionInterfaceId, SYSDATE, :lastUpdatedBy, SYSDATE, :createdBy, :transactionQuantity, :transactionDate, :lastUpdateLogin ");
+            sql.append(" :transactionInterfaceId, SYSDATE, :lastUpdatedBy, SYSDATE, :createdBy, :transactionQuantity, SYSDATE, :lastUpdateLogin ");
             if (insertLotExpirationDate) {
                 sql.append(" , :lotExpirationDate");
             }
@@ -242,7 +242,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 query.setParameter("lotNumber", lotCode);
             }
             query.setParameter("transactionQuantity",gHostTransDisp.getQuantity());
-            query.setParameter("transactionDate", dateUtils.convertTimeZone(gHostTrans.getDateModified(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId));
+//            query.setParameter("transactionDate", dateUtils.convertTimeZone(gHostTrans.getDateModified(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId));
             if (insertLotExpirationDate) {
                 query.setParameter("lotExpirationDate", gHostTransDisp.getShelfLifeExpire(), StandardBasicTypes.DATE);
             }
@@ -314,7 +314,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             //sql.append(" , REQUEST_ID , PROGRAM_APPLICATION_ID, PROGRAM_ID, PROGRAM_UPDATE_DATE, TO_SERIAL_NUM, VENDOR_SERIAL_NUM, VENDOR_LOT_NUM, ITEM_ID, ORGANIZATION_ID ");
             sql.append(" )");
             sql.append(" VALUES( ");
-            sql.append(" :transactionInterfaceId, SYSDATE, :lastUpdatedBy, SYSDATE, :createdBy, :lastUpdateLogin, :transactionDate, :fmSerialNumber, :lotNumber ");
+            sql.append(" :transactionInterfaceId, SYSDATE, :lastUpdatedBy, SYSDATE, :createdBy, :lastUpdateLogin, SYSDATE, :fmSerialNumber, :lotNumber ");
             sql.append(" ");
             sql.append(" )");
             sql.append(" ");
@@ -328,7 +328,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 //            query.setParameter("creationDate",creationDate);
             query.setParameter("createdBy", transactionOwner);
             query.setParameter("lastUpdateLogin", transactionOwner);
-            query.setParameter("transactionDate", creationDate);
+//            query.setParameter("transactionDate", creationDate);
             query.setParameter("fmSerialNumber",gHostTransDisp.getSerialNum());
             query.setParameter("lotNumber",gHostTransDisp.getLotCode());
             query.executeUpdate();
