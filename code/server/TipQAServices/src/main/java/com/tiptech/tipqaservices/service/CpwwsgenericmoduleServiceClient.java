@@ -1,17 +1,19 @@
-// LINT_TAG A37492D337B920ACA2C9D3E789CF044AF8212D16DC8176684176A4CA1F2C9181
+// LINT_TAG 7CF41AD27255BD5AD79AD3D8F7B5C949034B534B2760E7B05F3397E9E9214DFB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.QAToDeltekOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.Cpwwsgenericimport;
 import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.CpwwsgenericimportResponse;
-import com.tiptech.tipqaservices.dto.RcminspInsphdrQcinspections;
 import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
+import com.tiptech.tipqaservices.dto.RcminspInsphdrQcinspections;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,6 +43,9 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
 
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private AgentLog agentLog;
 
     public static String generateUserNameWithSysNameAndTokenUserName(String tokenUserName, String systemName) {
         if(StringHelper.isNullorEmpty(systemName)) {
@@ -141,13 +146,16 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         return response;
     }
 
-    public CpwwsgenericmoduleServiceClientBaseResponseDTO createMaterialTransaction(GHostTrans materialTransactionRecord, GHostTransDisp gHostTransDisp, AgentInfoDTO agentInfo, Date currentDate) {
+    public CpwwsgenericmoduleServiceClientBaseResponseDTO createMaterialTransaction(GHostTrans materialTransactionRecord, GHostTransDisp gHostTransDisp, InterfaceAgentLogDTO interfaceAgentLogDTO, Date currentDate) {
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
         CpwwsgenericmoduleServiceClientBaseResponseDTO response = new CpwwsgenericmoduleServiceClientBaseResponseDTO();
         Cpwwsgenericimport request = new Cpwwsgenericimport();
         request.setSystemName(deltekOptions.deltekSystem);
         request.setCompanyId(materialTransactionRecord.getHostOrganization());
         request.setDocument(processXMLStringForDocumentOfMaterialTransactionInsert(materialTransactionRecord, gHostTransDisp, currentDate));
+        agentLog.addAgentLogDetailsSplittingLogTrace(agentInfo, interfaceAgentLogDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Material Transaction Out Record \n" +
+                request.getDocument() , interfaceAgentLogDTO.getLogs());
         CpwwsgenericimportResponse soapResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
                 request,
                 marshaller,
@@ -435,7 +443,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
     private String processXMLStringForDocumentOfMaterialTransactionInsert(GHostTrans materialTransactionRecord, GHostTransDisp gHostTransDisp, Date currentDate) {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.S");
         String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
-                "<dgc_imp_inmmoiss xmlns=\"http://www.deltek.com/enterprise/integration/dgc_imp_inmmoiss\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">" +
+                "<pcmmoissinvttrn  xmlns=\"http://www.deltek.com/enterprise/integration/pcmmoissinvttrn\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">" +
                 "        <PCMMOISS_INVTTRN_HDR tranType=\"INSERT\">" +
                 "              <AUTOLOAD_SORT_CD>W</AUTOLOAD_SORT_CD> " +
                 "              <MATL_HNDLR_EMPL_ID>%personneld%</MATL_HNDLR_EMPL_ID>" +
@@ -450,15 +458,15 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 "                    <TRN_QTY>%qty%</TRN_QTY>" +
                 "              </PCMMOISS_INVTTRNLN_CTW>" +
                 "        </PCMMOISS_INVTTRN_HDR>" +
-                "</dgc_imp_inmmoiss>";
+                "</pcmmoissinvttrn>";
         xml = xml.replace("%personneld%", materialTransactionRecord.getPersonnelId());
         xml = xml.replace("%workOrder%", materialTransactionRecord.getQaOrderNumber());
         xml = xml.replace("%currentDate%", simpleDateFormat.format(currentDate));
         xml = xml.replace("%warehouse%", materialTransactionRecord.getWarehouse());
         xml = xml.replace("%invAbbrev%", materialTransactionRecord.getInvAbbrev());
-        xml = xml.replace("%locatorId%", String.valueOf(materialTransactionRecord.getLocatorId()));
+        xml = xml.replace("%locatorId%",materialTransactionRecord.getLocatorId() == null ? "" : String.valueOf(materialTransactionRecord.getLocatorId()));
         xml = xml.replace("%partNumber%", materialTransactionRecord.getPartNumber());
-        xml = xml.replace("%partRev%", materialTransactionRecord.getPartRevision() == null ? "N/A" : materialTransactionRecord.getPartRevision());
+        xml = xml.replace("%partRev%", materialTransactionRecord.getPartRevision() == null ? "" : materialTransactionRecord.getPartRevision());
         xml = xml.replace("%qty%", String.valueOf(gHostTransDisp.getQuantity().negate()));
         return xml;
     }

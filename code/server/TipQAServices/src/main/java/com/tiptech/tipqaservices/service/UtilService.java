@@ -1,4 +1,4 @@
-// LINT_TAG 4F9C01A779827241C111608A5955778FA9B68C3127626E31BED63AF7840A8118
+// LINT_TAG 6C596729980A899A114DD8734EBDD9CC14A5F3F3950B6165FD28B96F59E569CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import com.tiptech.tipqadatamodel.dto.TimeZoneListDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -29,6 +30,7 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.Method;
 import java.net.URL;
 import java.sql.SQLException;
 import java.text.ParseException;
@@ -413,5 +415,19 @@ public class UtilService {
             }
         }
         return resultNum;
+    }
+
+    public String validateNotNullValidation(Object source, String[] fieldNames) throws Exception {
+        StringBuilder errorMessage = new StringBuilder(1024);
+        List<Method> methods = Arrays.stream(source.getClass().getMethods()).toList();
+        Map<String, Method> mapSourcePropToGetterMethod = PropertyUtil.getPropertyToMethodMap(fieldNames, methods,
+                "get");
+        for(String fieldName : fieldNames) {
+            Object fieldValue = mapSourcePropToGetterMethod.get(fieldName).invoke(source);
+            if(fieldValue == null || (fieldValue instanceof String && "".equals(fieldValue))) {
+                errorMessage.append(fieldName + " is Null Or Empty \n");
+            }
+        }
+        return errorMessage.toString();
     }
 }
