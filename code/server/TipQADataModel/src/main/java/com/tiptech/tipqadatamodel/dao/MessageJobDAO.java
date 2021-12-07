@@ -72,12 +72,8 @@ public class MessageJobDAO {
     }
 
     public void completeJob(String id) {
-        Session session;
-        MessageJob job;
-
-        job = new MessageJob(id);
-        session = sessionFactory.getCurrentSession();
-
+        Session session = sessionFactory.getCurrentSession();
+        MessageJob job = session.load(MessageJob.class, id);
         session.delete(job);
     }
 }
