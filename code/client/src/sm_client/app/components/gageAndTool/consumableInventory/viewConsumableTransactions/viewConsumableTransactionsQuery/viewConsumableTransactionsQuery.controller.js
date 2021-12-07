@@ -1,4 +1,4 @@
-// LINT_TAG 3264E83719DA2C50558F57FE16925F00312D310AE155A43E472A975AB7FCA5B9
+// LINT_TAG 2B8F44AE96C149BDF79A986A4D46BBFB9D88463D60B81DB66D595D9028E0B7DB
 'use strict';
 
 import ViewConsumableTransactionsController from '../viewConsumableTransactions.controller';
@@ -9,6 +9,7 @@ class ViewConsumableTransactionsQueryController extends ViewConsumableTransactio
     constructor(dataService, viewConsumableTransactionsDomain, viewConsumableTransactionsQueryService, $state, $q, $scope, $timeout, messageDialogBoxService) {
         super("viewconsumabletransactionsquery", dataService, viewConsumableTransactionsDomain, viewConsumableTransactionsQueryService, $state, $q, $scope, $timeout, messageDialogBoxService);
         this.viewConsumableTransactionsQueryService = viewConsumableTransactionsQueryService;
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
     }
 
     clearQuery() {
@@ -36,6 +37,9 @@ class ViewConsumableTransactionsQueryController extends ViewConsumableTransactio
     }
 
     queryData() {
+        if (this.domain.queryData.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
+        }
         let params = {
             ...this.domain.queryData,
             "businessUnit": this.userData.businessUnit,

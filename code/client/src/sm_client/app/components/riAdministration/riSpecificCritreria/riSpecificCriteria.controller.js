@@ -1,4 +1,4 @@
-// LINT_TAG 9D540FEE384E9057BDE4B9041E0487BF5849EDAD67CB9B63D32F85302629BCA1
+// LINT_TAG 697D8BA02D4C0FA57F70134A92EA8B1D8D48F7D9957ACE6E6C8AC3100524C6B9
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -25,6 +25,8 @@ class RiSpecificCriteriaController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.clickedHeaderValuesYes = false;
         this.attachmentBarsToSave = [];
 
@@ -529,6 +531,12 @@ class RiSpecificCriteriaController extends ComponentController {
             if ((!this.domain.modifiedCritRecord.riCriteriaPk || this.domain.modifiedCritRecord.riCriteriaPk == 0) && this.domain.headerData.partNumber) {
                 this.dataService.addMRUEntry('partNumberMRU', this.domain.headerData.partNumber);
             }
+            if ((!this.domain.modifiedCritRecord.riCriteriaPk || this.domain.modifiedCritRecord.riCriteriaPk == 0) && this.domain.headerData.customerNumber) {
+                this.dataService.addMRUEntry('customerNumberMRU', this.domain.headerData.customerNumber);
+            }
+            if ((!this.domain.modifiedCritRecord.riCriteriaPk || this.domain.modifiedCritRecord.riCriteriaPk == 0) && this.domain.headerData.supplier) {
+                this.dataService.addMRUEntry('supplierMRU', this.domain.headerData.supplier);
+            }
             let params = {
                 "critRecord":           this.domain.modifiedCritRecord,
                 "requiredToolsList":    this.domain.requiredToolsList,
@@ -835,6 +843,9 @@ class RiSpecificCriteriaController extends ComponentController {
         if (this.copyWizQuery.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.copyWizQuery.partNumber);
         }
+        if (this.copyWizQuery.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.copyWizQuery.supplier);
+        }
         let params = {
             "critCode":     this.copyWizQuery.critCode ? this.copyWizQuery.critCode.toUpperCase() : "",
             "partNumber":   this.copyWizQuery.partNumber ? this.copyWizQuery.partNumber.toUpperCase() : "",
@@ -971,6 +982,9 @@ class RiSpecificCriteriaController extends ComponentController {
             }, 100);
             if (this.newHeaderObj.partNumber) {
                 this.dataService.addMRUEntry('partNumberMRU', this.newHeaderObj.partNumber);
+            }
+            if (this.newHeaderObj.supplier) {
+                this.dataService.addMRUEntry('supplierMRU', this.newHeaderObj.supplier);
             }
             this.validateNewCritEntries();
         }

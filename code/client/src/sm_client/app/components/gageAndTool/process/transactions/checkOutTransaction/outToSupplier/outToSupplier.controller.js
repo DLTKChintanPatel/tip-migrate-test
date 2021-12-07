@@ -1,4 +1,4 @@
-// LINT_TAG FB42CAB47A887A8611658C8EC5067C7F7A9FE28C4CB74D7FA4F40D33BD03F07B
+// LINT_TAG 86CCFBAAFF8C20B80F937748DF03BC4E52E9A3C72660FCECF559A58ACC28069B
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -34,6 +34,7 @@ class OutToSupplierController extends CheckOutTransactionController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.setDefaultOutToSupplierInfo();
         this.loadTreeList();
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
 
         let self = this;
 

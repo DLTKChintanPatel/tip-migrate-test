@@ -1,4 +1,4 @@
-// LINT_TAG 530C51652AB4CD6CC7A95A88B325E12F9874DD3EB2F9EF693DAADCF847ABC54D
+// LINT_TAG D2B37D45AA8ED41F7B67A0D673F7269F85BB162ED269BE5452F9BFDD0CF2EE0B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -33,6 +33,7 @@ class SpecificCriteriaController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         // this.specificcriteriadomain = specificcriteriadomain
         this.$timeout = $timeout;
         if ( !this.vari ) {
@@ -519,6 +520,9 @@ class SpecificCriteriaController extends ComponentController {
             $log.info( "saveDataToDb" );
             if (this.domain.modifiedCritRecord.ipCriteriaPk == 0 && this.domain.headerData.partNumber) {
                 this.dataService.addMRUEntry('partNumberMRU', this.domain.headerData.partNumber);
+            }
+            if (this.domain.modifiedCritRecord.ipCriteriaPk == 0 && this.domain.headerData.customerNumber) {
+                this.dataService.addMRUEntry('customerNumberMRU', this.domain.headerData.customerNumber);
             }
             let params = {
                 "critRecord":           angular.copy(this.domain.modifiedCritRecord),

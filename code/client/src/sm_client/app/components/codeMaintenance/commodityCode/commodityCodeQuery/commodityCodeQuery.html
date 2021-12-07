@@ -14,8 +14,11 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
-                <input type="text" maxlength="81" class="form-control" ng-model="vm.domain.queryData.commRefNum" capitalize="true" name="none" autocomplete="off"
+                <input type="text" maxlength="81" class="form-control" list="commodityCodeNumberMRUList" ng-model="vm.domain.queryData.commRefNum" capitalize="true" name="none" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', '2ef956faf105de15a8e66b1ef7f8d081f9b8dbda5337f648ec202335686058dc:1')" >
+                <datalist id="commodityCodeNumberMRUList">
+                    <option ng-repeat="commodityCodeMRUData in vm.commodityCodeMRUValues" value="{{commodityCodeMRUData}}"></option>
+                </datalist>
             </div>
         </div>
     </div>
