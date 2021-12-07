@@ -1,4 +1,4 @@
-// LINT_TAG CA3B08F6251195C15A8ED4B1D94775EB51EBB92E3EE451242101ABBDFD0A1FDD
+// LINT_TAG 8F7DF8CB3DDE6060A390069D7AA611318673D8C750740E6EDBA3C692E7DEFA3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3888,7 +3888,12 @@ public class ComplaintHandlingService {
 
 
     public ChPersonListResp getChPersonList(ChPersonListRequestDTO request) {
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         ChPersonListResp response = new ChPersonListResp();
         List<ChPersonListResponseDTO> personList = complaintHandlingDAO.getChPersonList(
                 request.getLoginid(), request.getFirstname(), request.getLastname(),
@@ -3899,7 +3904,12 @@ public class ComplaintHandlingService {
     }
 
     public ChApprovalGroupListResp getChApprovalGroupList(ChApprovalGroupListRequestDTO request) {
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         ChApprovalGroupListResp response = new ChApprovalGroupListResp();
 
         List<ChApprovalGroupListResponseDTO> approvalGroupList = complaintHandlingDAO.getChApprovalGroupList(

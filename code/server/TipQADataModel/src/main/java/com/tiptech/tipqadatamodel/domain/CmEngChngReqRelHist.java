@@ -1,4 +1,4 @@
-// LINT_TAG 67EA8E7FF3660DE299E297A3E0758FFB33B9AC67018C94FEDCA77B6329CA2A8A
+// LINT_TAG 67D87AAF03F59F204296EB0400F642A7905FDDDF95D639EFA38F1EE454E9084D
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -18,7 +18,6 @@ public class CmEngChngReqRelHist extends DomainBase {
     private String partNumber;
     private Long dmNum;
     private String docRev;
-    private String dmTypeCode;
     private String dmCategoryCode;
     private String ncNum;
     private String chNum;
@@ -34,6 +33,7 @@ public class CmEngChngReqRelHist extends DomainBase {
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date dateModified;
     private long revision;
+    private String dmStatus;
 
     public CmEngChngReqRelHist() {
     }
@@ -100,14 +100,6 @@ public class CmEngChngReqRelHist extends DomainBase {
 
     public void setDocRev(String docRev) {
         this.docRev = docRev;
-    }
-
-    public String getDmTypeCode() {
-        return dmTypeCode;
-    }
-
-    public void setDmTypeCode(String dmTypeCode) {
-        this.dmTypeCode = dmTypeCode;
     }
 
     public String getDmCategoryCode() {
@@ -212,5 +204,13 @@ public class CmEngChngReqRelHist extends DomainBase {
 
     public void setRevision(long revision) {
         this.revision = revision;
+    }
+
+    public String getDmStatus() {
+        return dmStatus;
+    }
+
+    public void setDmStatus(String dmStatus) {
+        this.dmStatus = dmStatus;
     }
 }

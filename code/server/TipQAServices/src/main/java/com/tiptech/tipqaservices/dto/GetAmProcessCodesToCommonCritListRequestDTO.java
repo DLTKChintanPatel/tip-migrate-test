@@ -1,3 +1,4 @@
+// LINT_TAG E4DE805FC5F80FD4475AF6406EB8BF9CB2E10F004F8391DFB20101E159C1EC03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +17,15 @@ public class GetAmProcessCodesToCommonCritListRequestDTO {
     private String allowQueryLbuCodeMaint;
     private boolean activatedCriterias;
     private boolean getAllRecords;
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public String getProcessCode() {
         return processCode;

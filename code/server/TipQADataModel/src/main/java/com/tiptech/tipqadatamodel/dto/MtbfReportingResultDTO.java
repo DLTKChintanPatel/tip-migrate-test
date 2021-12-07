@@ -1,7 +1,6 @@
-// LINT_TAG 90179B2FD5B57EF70ABD62CE1D4EE7087C418A72F8BEF1E70A39A16397CC30F9
+// LINT_TAG C86980DDEA42FF81186D3FE413D1C21DE2AED9BF95FEFF7CDFD08F2D28973E9C
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -19,18 +18,16 @@ public class MtbfReportingResultDTO {
     private BigDecimal defectCount;
     private BigDecimal mtbf;
 
-    public MtbfReportingResultDTO(Object[] data) {
-        int index = 0;
-        setPartNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
-        setSerialNumber(StringHelper.getStringValueFromQueryResult(data[index++]));
-        setEventType(StringHelper.getStringValueFromQueryResult(data[index++]));
-        setSegmentName(StringHelper.getStringValueFromQueryResult(data[index++]));
-        index++;
-        setBeforeInterval(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
-        index++;
-        setAfterInterval(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : null);
-        index++;
-        setDefectCount(!isNull(data[index]) ? new BigDecimal(((Number) data[index]).toString()) : BigDecimal.ZERO);
+    public MtbfReportingResultDTO() {}
+
+    public MtbfReportingResultDTO(MtbfSegmentDataResultDTO dto) {
+        setPartNumber(dto.getPartNumber());
+        setSerialNumber(dto.getSerialNumber());
+        setEventType(dto.getEventType());
+        setSegmentName(dto.getSegmentName());
+        setBeforeInterval(dto.getBeforeInterval());
+        setAfterInterval(dto.getAfterInterval());
+        setDefectCount(dto.getDefectCount() == null ? BigDecimal.ZERO: dto.getDefectCount());
         if (!isNull(getAfterInterval()) && !isNull(getBeforeInterval())) {
             setTotalInterval(getAfterInterval().subtract(getBeforeInterval()));
         } else {

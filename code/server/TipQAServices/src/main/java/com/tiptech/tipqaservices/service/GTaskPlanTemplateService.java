@@ -1,4 +1,4 @@
-// LINT_TAG DB307256768E3FA1E875C9B2BB794C4B3337EABDB91DCA2D089BA9C941B3CBE4
+// LINT_TAG A9ABAEC76A9BDE6FAFB4F515924A4C98EC9973C40853D21AABE344C1573CC2DC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -154,7 +154,13 @@ public class GTaskPlanTemplateService {
 
     public GTaskPlanTemplateListResponseDTO getGTaskPlanTemplateUpperList(GTaskPlanTemplateUpperRequestDTO req) {
         GTaskPlanTemplateListResponseDTO response = new GTaskPlanTemplateListResponseDTO();
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+
+        List<String> buList;
+        if(req.getQueryLbu()){
+            buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         String rstat = req.getRstatus();
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";
@@ -193,7 +199,12 @@ public class GTaskPlanTemplateService {
     
     public GTaskPlanTemplateLowerListResponseDTO getGTaskPlanTemplateLowerList(GTaskPlanTemplateUpperRequestDTO req) {
         GTaskPlanTemplateLowerListResponseDTO response = new GTaskPlanTemplateLowerListResponseDTO();
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> buList;
+        if(req.getQueryLbu()){
+            buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<GTaskPlanTemplateLowerDetailsDTO> result = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerList(req.getTemplateULSN(), buList);
         response.setLowerTemplateList(result);
         return response;
