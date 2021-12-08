@@ -1,4 +1,4 @@
-// LINT_TAG D6BAAE362AA94153AA4380A938AE109114DC25C2B9732752E5A9EB60561A5C55
+// LINT_TAG 753667296C63AD159BC8B61A02A428C38B68473F6F62C89178641964DDA32E5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,24 +87,31 @@ public class GManufacturerDAO extends BaseDAO{
     public List<GManufacturer> getManufacturerListWeb(List<String> businessUnits, FindFormManufacturerRequestDTO request) {
         StringBuilder sb = new StringBuilder();
         Session session = sessionFactory.getCurrentSession();
-        sb.append("SELECT G_MANUFACTURER.* , \n");
-//        sb.append(" SELECT G_MANUFACTURER.MANUFACTURER, \n");
-//        sb.append(" G_MANUFACTURER.MANUFACTURER_DESC , \n");
-//        sb.append(" G_MANUFACTURER.ADD1 , \n");
-//        sb.append(" G_MANUFACTURER.ADD2 , \n");
-//        sb.append(" G_MANUFACTURER.ADD3 , \n");
-//        sb.append(" G_MANUFACTURER.ADD4 , \n");
-//        sb.append(" G_MANUFACTURER.ADD5 , \n");
-//        sb.append(" G_MANUFACTURER.ADD6 , \n");
-//        sb.append(" G_MANUFACTURER.CITY , \n");
-//        sb.append(" G_MANUFACTURER.PROVINCE , \n");
-//        sb.append(" G_MANUFACTURER.COUNTRY , \n");
-//        sb.append(" G_MANUFACTURER.STATE , \n");
-//        sb.append(" G_MANUFACTURER.ZIP , \n");
-//        sb.append(" G_MANUFACTURER.COUNTRY , \n");
-//        sb.append(" G_MANUFACTURER.BUSINESS_UNIT , \n");
-//        sb.append(" G_MANUFACTURER.PHONE , \n");
-//        sb.append(" G_MANUFACTURER.FAX , \n");
+//        sb.append("SELECT G_MANUFACTURER.* , \n");
+        sb.append(" SELECT G_MANUFACTURER.MANUFACTURER, \n");
+        sb.append(" G_MANUFACTURER.MANUFACTURER_DESC , \n");
+        sb.append(" G_MANUFACTURER.BUSINESS_UNIT , \n");
+        sb.append(" G_MANUFACTURER.ADD1 , \n");
+        sb.append(" G_MANUFACTURER.ADD2 , \n");
+        sb.append(" G_MANUFACTURER.ADD3 , \n");
+        sb.append(" G_MANUFACTURER.ADD4 , \n");
+        sb.append(" G_MANUFACTURER.ADD5 , \n");
+        sb.append(" G_MANUFACTURER.ADD6 , \n");
+        sb.append(" G_MANUFACTURER.CITY , \n");
+        sb.append(" G_MANUFACTURER.STATE , \n");
+        sb.append(" G_MANUFACTURER.ZIP , \n");
+        sb.append(" G_MANUFACTURER.PROVINCE , \n");
+        sb.append(" G_MANUFACTURER.COUNTY , \n");
+        sb.append(" G_MANUFACTURER.COUNTRY , \n");
+        sb.append(" G_MANUFACTURER.PHONE , \n");
+        sb.append(" G_MANUFACTURER.FAX , \n");
+        sb.append(" G_MANUFACTURER.WWW , \n");
+        sb.append(" G_MANUFACTURER.DO_DAAC , \n");
+        sb.append(" G_MANUFACTURER.CAGE_CODE , \n");
+        sb.append(" G_MANUFACTURER.DUNS , \n");
+        sb.append(" G_MANUFACTURER.CAO_ADP , \n");
+        sb.append(" G_MANUFACTURER.R_STATUS , \n");
+        sb.append(" G_MANUFACTURER.G_MANUFACTURER_PK , \n");
         sb.append(" G_MANUFACTURER_EXT.ISSUING_AGENCY_CODE , \n");
         sb.append(" G_MANUFACTURER_EXT.ENTERPRISE_IDENTIFIER  \n");
         sb.append(" FROM G_MANUFACTURER \n");
