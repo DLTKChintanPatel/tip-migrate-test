@@ -1,4 +1,4 @@
-// LINT_TAG B99E6921DC1B68FCAE18CBE4A125146E11300C3DC34318DE1D5C1775E3E5F9C9
+// LINT_TAG 2E29CA87BC00241F5A9394F7207044947DEC5E9472C296B4EEE2FEBE08377E81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -39,7 +40,7 @@ import java.util.List;
  */
 @Repository(value = "GProjectTaskDAO")
 @Transactional
-public class GProjectTaskDAO {
+public class GProjectTaskDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(GProjectTaskDAO.class);
     
@@ -49,21 +50,15 @@ public class GProjectTaskDAO {
     @Autowired
     private AgentLog agentLog;
     
-    public GProject getProject(String businessUnit, String projectName){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProject.class);
-        cr.add(Restrictions.eq("project", projectName));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GProject project = (GProject) cr.uniqueResult();   
-        if (Objects.isNull(project)) {
-            project = new GProject();
-            project.setProject(projectName);
-            project.setBusinessUnit(businessUnit);
-            
-            //defaults for new record
-            project.setrStatus("A");
+    public GProject getProject(String businessUnit, String projectName, String rStatus){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "project", projectName));
+        if (!isNull(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
         }
-        return project;
+
+        return querySingle(GProject.class, conditions);
     }
     
     public List<GProjectTask> getProjects(String businessUnit){
@@ -141,8 +136,16 @@ public class GProjectTaskDAO {
 
         List<Predicate> predicates = new ArrayList<>(3);
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+
+        // For Deltek ERP, gProjectPK is used instead of hostProjectId to fetch Project records.
+        Predicate nonDeltekErpCondition = builder.and(builder.in(root.get("hostProjectId")).value(projectIdList),
+                builder.notEqual(root.get("hostMrpType"), EnumTypes.MRP_TYPE.DELTEK.getValue()));
+        Predicate deltekErpCondition = builder.and(builder.in(root.get("gProjectPK")).value(projectIdList),
+                builder.equal(root.get("hostMrpType"), EnumTypes.MRP_TYPE.DELTEK.getValue()));
+        Predicate mrpCondition = builder.or(nonDeltekErpCondition, deltekErpCondition);
+        predicates.add(mrpCondition);
+
         predicates.add(builder.equal(root.get("rStatus"), "A"));
-        predicates.add(builder.in(root.get("hostProjectId")).value(projectIdList));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         projectList = session.createQuery(criteria).getResultList();

@@ -1,4 +1,4 @@
-// LINT_TAG 940793A556274F165545CC7BB1844E2C9EC15027F321ECD53A5CCB9A14A56640
+// LINT_TAG 537877A23B7132ACBE861C410A414C011E1AA68C6C9D6C8382C2FA550B4FE122
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5546,7 +5546,11 @@ public class ShopFloorService {
         List<GProject> projectList = gProjectTaskDAO.getProjectList(request.getBusinessUnit(), projectIdList);
 
         for (GProject project : projectList) {
-            projectMap.put(Long.valueOf(project.getHostProjectId()), project.getProject());
+            if (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(project.getHostMrpType())) {
+                projectMap.put(Long.valueOf(project.getgProjectPK()), project.getProject());
+            } else {
+                projectMap.put(Long.valueOf(project.getHostProjectId()), project.getProject());
+            }
         }
 
         return projectMap;

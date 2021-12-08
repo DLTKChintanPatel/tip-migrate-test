@@ -1,4 +1,4 @@
-// LINT_TAG E132453F145BE40BD3DC8BE332FF639967493CDBE72612ABAE24042D55BFCF17
+// LINT_TAG 1282E02A711A1AE1B441322612027C9A0D538BA5759ABBA326D36FDBD3F4745F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.GProjectTaskDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDeltekViewsToTipQaDAO;
@@ -103,7 +104,9 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import static java.util.Objects.isNull;
@@ -213,6 +216,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     @Autowired
     private StgInventoryTransactionsDAO stgInventoryTransactionsDAO;
+
+    @Autowired
+    private GProjectTaskDAO gProjectTaskDAO;
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceDeltekToTipQaDAO.getEBSConnection();
@@ -3372,6 +3378,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     List<Object[]> inventoryTransactions = interfaceDeltekToTipQaDAO.getInventoryData(viewName, lastRan, agentOptions,
                             sessionFactoryDeltek, agentInfo);
 
+                    Map <String, Long> projectIdMap = new HashMap<>();
                     currentDate = lastRan;
 
                     for (Object[] queryResult : inventoryTransactions) {
@@ -3381,7 +3388,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                         int index = 0;
                         hostRecordDate = (Date) queryResult[index++];
-                        String organizationId = (String) queryResult[index++];
+                        String organizationId = Objects.toString(queryResult[index++], null);
                         String warehouse = Objects.toString(queryResult[index++], null);
                         String partNumber = Objects.toString(queryResult[index++], null);
 
@@ -3405,8 +3412,20 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgInventoryTransaction.setRack(isNull(queryColumnValue)? null: queryColumnValue.toString());
                         queryColumnValue = (Integer) queryResult[index++];
                         stgInventoryTransaction.setBin(isNull(queryColumnValue)? null: queryColumnValue.toString());
+
                         String queryColumnValueStr = (String) queryResult[index++];
-                        stgInventoryTransaction.setProjectId(queryColumnValueStr != null ? Long.valueOf(queryColumnValueStr) : null);
+                        if (!isNull(queryColumnValueStr)) {
+                            if (projectIdMap.containsKey(queryColumnValueStr)) {
+                                stgInventoryTransaction.setProjectId(projectIdMap.get(queryColumnValueStr));
+                            } else {
+                                GProject project = gProjectTaskDAO.getProject(agentInfo.getBusinessUnit(), queryColumnValueStr, "A");
+                                if (!isNull(project)) {
+                                    projectIdMap.put(project.getProject(), project.getgProjectPK());
+                                    stgInventoryTransaction.setProjectId(project.getgProjectPK());
+                                }
+                            }
+                        }
+
                         queryColumnValueStr = (String) queryResult[index++];
                         stgInventoryTransaction.setTaskId(queryColumnValueStr != null ? Long.valueOf(queryColumnValueStr) : null);
                         stgInventoryTransaction.setSerialNumber(Objects.toString(queryResult[index++], null));
