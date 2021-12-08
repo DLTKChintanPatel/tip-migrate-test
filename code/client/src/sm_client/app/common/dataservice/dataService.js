@@ -1,4 +1,4 @@
-// LINT_TAG 47D7CD0B948F68AF06C521A361832DF2170AAA7BC814F0D5274E1ECC4C408DB3
+// LINT_TAG 75A2FA0634E92BF48528796F1EF222CB39D7586DD14651805ACD0DA5D0E966C3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10978,6 +10978,10 @@ class DataService {
 
     validateStockRoomLocation(params) {
         return this.doPut('tcm/validateStockRoomLocation', params);
+    }
+
+    updateWorkOrderPriorityOrProject(params) {
+        return this.doPUT('updateWorkOrderPriorityOrProject', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,6 +1,8 @@
-// LINT_TAG 4E090C8F01C863A55D64327AA2B429A5B1A220767C0FDB42F5D561552F35A02C
+// LINT_TAG C095E33D6A7A2D650FE43F26521312BD6FE7A65DCC4B84FFE8550095864AF278
 'use strict';
 import MasterDataController from '../../masterData.controller';
+import { openProjectFindForm } from '../../../common/projectFindForm/projectFindForm.controller';
+import { openContractFindForm } from '../../../common/contractFindForm/contractFindForm.controller';
 
 class WoPriorityController extends  MasterDataController {
     constructor(woPriorityService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -34,6 +36,14 @@ class WoPriorityController extends  MasterDataController {
 
         $scope.$on('WO_RECORD_CHANGED', function () {
             self.loadData();
+        });
+
+        $scope.$on('WORK_ORDER_CHANGED', function (event, arg) {
+            self.loadData();
+        });
+
+        $scope.$on('WORK_ORDER_SAVE', function (event, arg) {
+            self.saveRecord();
         });
 
         $scope.$on('WORK_ORDER_CHANGED', function (event, arg) {
@@ -159,6 +169,80 @@ class WoPriorityController extends  MasterDataController {
             return this.domain.isReadOnlyFromSfeWoPriority;
         }
         return this.domain.screenIsViewOnly || (this.workOrderData && this.workOrderData.businessUnit && this.workOrderData.businessUnit != this.userData.businessUnit);
+    }
+
+    saveRecord() {
+        let params = {
+            "businessUnit":    this.userData.businessUnit,
+            "workOrderRecord": this.convertDatesForServer(this.workOrderData),
+            "priority":        this.workOrderData.woPriority,
+            "projectDesc":     this.workOrderData.projectDesc
+        };
+        var self = this;
+        this.dataService.updateWorkOrderPriorityOrProject(params).then(data => {
+
+        });
+    }
+
+    getProjectData(isProjectChanged) {
+        if (!this.isNullOrEmpty(this.workOrderData.project)) {
+            let params = {
+                "project":      this.workOrderData.project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = this.getVariMessage(data.data.message);
+                    angular.element('#warningMessWorkOrder').modal('show');
+                } else {
+                    let projectList = data.data.projectList;
+                    if (projectList && projectList.length > 0) {
+                        this.workOrderData.projectDesc = projectList[0].projectDesc;
+                        if (isProjectChanged) {
+                            this.workOrderData.contract = projectList[0].contract;
+                            this.workOrderData.woPriority = projectList[0].priorityRating;
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    openProjectFindForm() {
+        this.findFormLoaded.tipProjectFindForm = true;
+        this.timeout(() => {
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this, null);
+        }, 0);
+    }
+
+    projectFindFormGridClickOK(data) {
+        angular.element('#projectQuery').modal('hide');
+        this.workOrderData.project = data[0].project;
+        this.workOrderData.contract = data[0].contract;
+        this.workOrderData.woPriority = data[0].priorityRating;
+        this.workOrderData.projectDesc = data[0].projectDesc;
+        this.dataChangedForWO();
+    }
+
+    openContractFindForm() {
+        this.findFormLoaded.tipContractFindForm = true;
+        this.timeout(() => {
+            angular.element('#contractQuery').modal('show');
+            openContractFindForm(this);
+        }, 0);
+    }
+
+    contractFindFormGridClickOK (data) {
+        angular.element('#contractQuery').modal('hide');
+        this.workOrderData.contract = data[0].contract;
+        this.dataChangedForWO();
+    }
+
+    dataChangedForWO() {
+        if (!this.isLoading) {
+            this.domain.recordEdited = true;
+        }
     }
 }
 
