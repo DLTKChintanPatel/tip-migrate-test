@@ -1,4 +1,4 @@
-// LINT_TAG B6E4DF392D3B6C32383B96ABA2E866491A7939C7D877F5CA43CD59676876BFA4
+// LINT_TAG 5ABB9133A03B659D7E141A72816A745BEE7359D79ED90CBB5BE0F9E97FC7F41E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2337,7 +2337,19 @@ public class DMDocumentDAO extends BaseDAO {
                 + " G_DM_CUSTOMER_REL.SITE_ID, \n"
                 + " G_DM_CUSTOMER_REL.WHO_MODIFIED, \n"
                 + " G_DM_CUSTOMER_REL.DATE_MODIFIED, \n"
-                + " G_CUSTOMER.*, \n"
+                + " G_CUSTOMER.BUSINESS_UNIT, \n"
+                + " G_CUSTOMER.CUSTOMER_NUMBER, \n"
+                + " G_CUSTOMER.CUSTOMER_NAME, \n"
+                + " G_CUSTOMER.HOST_CUSTOMER_ID, \n"
+                + " G_CUSTOMER.R_STATUS, \n"
+                + " G_CUSTOMER.APPLIES_TO_FRACAS, \n"
+                + " G_CUSTOMER.DATE_LAST_LOGIN, \n"
+                + " G_CUSTOMER.ISSUING_AGENCY_CODE, \n"
+                + " G_CUSTOMER.ENTERPRISE_IDENTIFIER, \n"
+                + " G_CUSTOMER.HOST_MRP_TYPE, \n"
+                + " G_CUSTOMER.HOST_ORGANIZATION, \n"
+                + " G_CUSTOMER.HOST_LAST_IMPORT_DATE, \n"
+                + " G_CUSTOMER.G_CUSTOMER_PK, \n"
                 + " G_CUSTOMER_SITES.INSTITUTION, \n"
                 + " G_CUSTOMER_SITES.State, \n"
                 + " G_CUSTOMER_SITES.ADDRESS1, \n"
@@ -2380,7 +2392,7 @@ public class DMDocumentDAO extends BaseDAO {
     public List<DmSupplierDTO> getDmSupplierList(long dmsn, String businessUnit, List<String> businessUnitList) {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT R.*, \n"
+        sql.append(" SELECT R.DMSN, R.SUPPLIER, R.SITE_CODE, R.BUSINESS_UNIT, R.WHO_MODIFIED, R.DATE_MODIFIED, R.DMSN_BUSINESS_UNIT, R.G_DM_VENDOR_REL_PK, \n"
                 + " V.V_NAME, \n"
                 + " V.V_TYPE, \n"
                 + " V.SR_CATEGORY \n"
@@ -2408,7 +2420,7 @@ public class DMDocumentDAO extends BaseDAO {
     public List<DmItemDTO> getDmItemList(long dmsn, List<String> businessUnitList) {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT R.*, \n"
+        sql.append(" SELECT R.DMSN, R.PART_NUMBER, R.BUSINESS_UNIT, R.WHO_MODIFIED, R.DATE_MODIFIED, R.DMSN_BUSINESS_UNIT, R.G_DM_ITEM_MASTER_REL_PK, \n"
                 + " ITEM.PART_DESC, \n"
                 + " ITEM.DESIGN_AUTHORITY, \n"
                 + " ITEM.PART_CRITICALITY_CODE, \n"
