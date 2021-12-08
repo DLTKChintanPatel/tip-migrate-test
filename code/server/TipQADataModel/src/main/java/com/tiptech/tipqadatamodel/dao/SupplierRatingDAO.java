@@ -565,7 +565,7 @@ public class SupplierRatingDAO {
 
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
-            SRVendorRateQmDTO record = new SRVendorRateQmDTO(element);
+            SRVendorRateQmDTO record = new SRVendorRateQmDTO(element); //QARBON -->SR_VENDOR_RATE
             result.add(record);
         }
         return result;

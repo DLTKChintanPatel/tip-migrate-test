@@ -1,4 +1,4 @@
-// LINT_TAG 443ACBCF36A8B39AE52CA387EF1F11F05DBD69C439F47F476F7AF0C332ABC818
+// LINT_TAG 586371A83928BC350A4E3D59DD0A66A2F2C72908CB87173F05701E5F548FB8AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,16 +6,9 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
 import com.tiptech.tipqadatamodel.dto.SFEClockAPIRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
@@ -34,6 +27,15 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -479,4 +481,37 @@ public class SfeClockDAO extends BaseDAO {
         return sfeClockList;
     }
 
+    public List<ExternalClockData> getExternalClockedInDataByLoginId(String loginId, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "transactType", "I"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "clockedOut", "F"));
+        return queryList(ExternalClockData.class, conditions);
+    }
+
+    public ExternalClockData getExternalClockedInData(String loginId, String businessUnit, String workOrder, Long stepOrder, String timeChargeType) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "transactType", "I"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "clockedOut", "F"));
+        if (!StringHelper.isNullorEmpty(workOrder)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        }
+        if (!isNull(stepOrder)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        }
+        if (!StringHelper.isNullorEmpty(timeChargeType)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "timeChargeType", timeChargeType));
+        }
+        return querySingle(ExternalClockData.class, conditions);
+    }
+
+    public List<ExternalClockData> getExternalClockDataOffline(String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "eventOffline", "F"));
+        return queryList(ExternalClockData.class, conditions);
+    }
 }

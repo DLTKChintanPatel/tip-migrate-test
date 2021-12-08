@@ -1,4 +1,4 @@
-// LINT_TAG C584FCAD192ED039F1706DDB22CCD0C57E6176F0F43BC42A0F72547D4DAD77
+// LINT_TAG 1877CBEE25CF34EC649C7402CA3FDE1B58E8D72554DEB6CD457C803C257730FB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -1889,7 +1889,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         inventory.setPartDescription(inventoryObject.get("Maktx").asText());
         inventory.setUnitOfMeasure(inventoryObject.get("Meins").asText());
         inventory.setPartRevision(inventoryObject.get("Revision").asText());
-        inventory.setLocatorId(StringUtils.isNumeric(inventoryObject.get("Lgort").asText()) ? inventoryObject.get("Lgort").asLong() : null );
+        inventory.setLocatorId(inventoryObject.get("Lgort").asText());
         inventory.setSubinventoryCode(inventoryObject.get("Lgort").asText());
         inventory.setLocationDescription(inventoryObject.get("Lgobe").asText());
         inventory.setLotNumber(inventoryObject.get("Charg").asText());

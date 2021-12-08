@@ -335,7 +335,7 @@ public class CustomElementDAO extends BaseDAO {
         query.addEntity(GUiElementsData.class);
         query.setParameter("moduleSn", moduleSn);
         query.setParameterList("elementIdList", elementIdList);
-        List<GUiElementsData> result = query.list();
+        List<GUiElementsData> result = query.list();    //QARBON -->G_UI_ELEMENTS_DATA
         return result;
     }
 

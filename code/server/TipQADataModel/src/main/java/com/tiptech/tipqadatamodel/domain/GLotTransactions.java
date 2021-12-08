@@ -1,4 +1,4 @@
-// LINT_TAG F20C33D8E7FD7AAD5B5E3F91B3DF4BBA2F58C3D0014B75DAD3B1DFF4F0E7BB82
+// LINT_TAG 35F89487D0ACC572C1D62081ED0405E4308A23EB41356F0CDEE3A264A10D2B5D
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -21,7 +21,7 @@ public class GLotTransactions {
     private String unitOfMeasure;
     private String partRevision;
     private String subinventory;
-    private Long locatorId;
+    private String locatorId;
     private String locationDescription;
     private String row;
     private String rack;
@@ -126,11 +126,11 @@ public class GLotTransactions {
         this.subinventory = subinventory;
     }
 
-    public Long getLocatorId() {
+    public String getLocatorId() {
         return locatorId;
     }
 
-    public void setLocatorId(Long locatorId) {
+    public void setLocatorId(String locatorId) {
         this.locatorId = locatorId;
     }
 

@@ -37,8 +37,8 @@
         <property name="subinventory" type="string">
             <column name="SUBINVENTORY" length="20" not-null="true"/>
         </property>
-        <property name="locatorId" type="java.lang.Long">
-            <column name="LOCATOR_ID" precision="10" scale="0"/>
+        <property name="locatorId" type="string">
+            <column name="LOCATOR_ID" length="15" />
         </property>
         <property name="locationDescription" type="string">
             <column name="LOCATION_DESCRIPTION" length="50"/>

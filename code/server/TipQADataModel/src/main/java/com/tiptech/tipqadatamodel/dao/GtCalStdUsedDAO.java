@@ -39,7 +39,10 @@ public class GtCalStdUsedDAO extends BaseDAO{
     
     public StandardToolUsedResponseList getGtStdToolUsed(String businessUnit, long gtsn){
         StringBuilder sql = new StringBuilder(256);
-        sql.append("   SELECT CAL.*,\n" +
+        sql.append("   SELECT \n" +
+                " CAL.GTSN, CAL.TOOL_NUM, CAL.BUSINESS_UNIT, CAL.DATE_USED, \n" +
+                " CAL.AUTO_LOAD, CAL.APPLIES_TO_INSPECTION, CAL.WHO_MODIFIED, CAL.DATE_MODIFIED, \n" +
+                " CAL.GT_CAL_STD_USED_PK,  \n" +
                     "         (SELECT MAST.TOOL_NUM_DESC\n" +
                     "            FROM GT_MASTER MAST\n" +
                     "           WHERE     MAST.TOOL_NUM = CAL.TOOL_NUM\n" +
@@ -67,7 +70,10 @@ public class GtCalStdUsedDAO extends BaseDAO{
     
     public StandardToolUsedHistoryResponseDTO getGtStdToolUsedHist(String businessUnit, long gtsn){
         StringBuilder sql = new StringBuilder(256);
-        sql.append("   SELECT CAL.*,\n" +
+        sql.append("   SELECT \n" +
+                " CAL.GTSN, CAL.TOOL_NUM, CAL.BUSINESS_UNIT, CAL.DATE_USED, \n" +
+                " CAL.AUTO_LOAD, CAL.APPLIES_TO_INSPECTION, CAL.WHO_MODIFIED, CAL.DATE_MODIFIED, \n" +
+                " CAL.GT_CAL_STD_USED_PK,  CAL.GT_CAL_STD_USED_HIST_PK, \n" +
                     "         (SELECT MAST.TOOL_NUM_DESC\n" +
                     "            FROM GT_MASTER MAST\n" +
                     "           WHERE     MAST.TOOL_NUM = CAL.TOOL_NUM\n" +

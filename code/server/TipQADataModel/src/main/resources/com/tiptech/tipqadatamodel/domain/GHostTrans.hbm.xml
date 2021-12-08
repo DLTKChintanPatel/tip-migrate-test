@@ -294,8 +294,8 @@
       <column name="PROJECT_ID"  precision="10" scale="0">
       </column>
     </property>
-   <property name="locatorId" type="java.lang.Long">
-      <column name="LOCATOR_ID" precision="10" scale="0">
+   <property name="locatorId" type="string">
+      <column name="LOCATOR_ID" length="15">
       </column>
     </property>
     <property name="paymentDispDit" type="string">

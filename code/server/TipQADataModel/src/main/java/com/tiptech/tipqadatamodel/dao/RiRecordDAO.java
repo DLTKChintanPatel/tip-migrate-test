@@ -626,7 +626,7 @@ public class RiRecordDAO extends BaseDAO{
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
-            ReceivingInspectionPurchasingDetailReportDTO record = new ReceivingInspectionPurchasingDetailReportDTO(element);
+            ReceivingInspectionPurchasingDetailReportDTO record = new ReceivingInspectionPurchasingDetailReportDTO(element); //QARBON --> RI_RECEIVER_CLAUSE
             result.add(record);
             //result=record;
         }
@@ -687,7 +687,7 @@ public class RiRecordDAO extends BaseDAO{
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
-            ReceivingInspectionTraceableElementsReportDTO record = new ReceivingInspectionTraceableElementsReportDTO(element);
+            ReceivingInspectionTraceableElementsReportDTO record = new ReceivingInspectionTraceableElementsReportDTO(element); //QARBON -->RI_TRANSACT
             result.add(record);
             //result=record;
         }
