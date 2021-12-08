@@ -1,4 +1,4 @@
-// LINT_TAG F5813C12E252CAB36A01B39703DE835D7EDF23833B43DF10DCB6C19338F4A44B
+// LINT_TAG 23BDF7D840FB169FC8F5AF071CF6909C90CDEC66FDB2EDBD9D27C716208FCF6D
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -625,7 +625,7 @@ class TraceableResultController extends RIResultController {
         }
     }
 
-    openDisabled() {
+    openAllowed() {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
         if (dataGrid) {
             for (let row of dataGrid.getSelectedRowsData()) {
@@ -1667,6 +1667,15 @@ class TraceableResultController extends RIResultController {
             this.vari = [ lang ];
         }
         updateGridColumns(this.RITraceableResultGridContainer, this.traceableResultService.getListGridColumns(this.vari[0], this.enableTraceFieldsToEdit(), this.domain.riSetup), this.timeout);
+    }
+
+    updateTraceablityDisabled() {
+        return this.fieldReadOnly || this.domain.lockedByOther ||
+            ((this.getInspStatus() != 'S') && !this.allowEditSerialNumberForClosedRecord());
+    }
+
+    allowEditSerialNumberForClosedRecord() {
+        return this.getInspStatus() == 'C' && this.domain.riPwAdmin.editClosedSerial == 'T';
     }
 }
 
