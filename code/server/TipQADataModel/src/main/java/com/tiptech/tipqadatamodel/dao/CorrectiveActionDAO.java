@@ -1,4 +1,4 @@
-// LINT_TAG 2F6B0183E4AC35A17F8F805D6D0A44B41572B4796108BE53F0C624EFA2F26320
+// LINT_TAG DD637A894D63FE474F32B53E69CF28E34F6DCF262D0B68E49177E6E6BC8417C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3300,7 +3300,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         List<Object[]> qlist = query.list();
         
         for ( Object item[] : qlist ) {
-            Ca6MPopupDTO dto = new Ca6MPopupDTO();  //QARBON --> G_DLL_CODES
+            Ca6MPopupDTO dto = new Ca6MPopupDTO();
             dto.setCodetypeSn(((BigDecimal) item[0]).longValueExact());
             dto.setCodeId((String) item[1] );
             dto.setCodeDesc((String) item[2] );

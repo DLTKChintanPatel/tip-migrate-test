@@ -1,4 +1,4 @@
-// LINT_TAG 3ADA81D9D3E5C7A4009329CF638738E8132D70DAD842C1AF195DB09E909A9212
+// LINT_TAG E31BD93E6B0CA5D9FAD9A80B5810DE4F5F5107A77C64AD87B988031705C10DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1912,7 +1912,7 @@ public class NonconformanceDAO extends BaseDAO {
             if(!queryResponse.isEmpty()) {
                 List<NcApprovalResultDTO> ncApprovalResultList = new ArrayList();
                 for(Object[] queryRow : queryResponse) {
-                    ncApprovalResultList.add(new NcApprovalResultDTO(queryRow)); //QARBON -->NC_APPROVALS
+                    ncApprovalResultList.add(new NcApprovalResultDTO(queryRow));
                 }
                 for(NcApprovalResultDTO ncApprovalResult : ncApprovalResultList) {
                     if(!isNull(ncApprovalResult.getLocateCode()) || !"".equals(ncApprovalResult.getLocateCode())) {
@@ -1950,7 +1950,7 @@ public class NonconformanceDAO extends BaseDAO {
         if(!queryResponse.isEmpty()) {
             List<NcApprovalResultDTO> ncApprovalResultList = new ArrayList();
             for(Object[] queryRow : queryResponse) {
-                ncApprovalResultList.add(new NcApprovalResultDTO(queryRow));    //QARBON -->NC_APPROVALS
+                ncApprovalResultList.add(new NcApprovalResultDTO(queryRow));
             }
             NcApprovalResultListDTO response = new NcApprovalResultListDTO();
             response.setNcApprovalResultList(ncApprovalResultList);
@@ -3055,7 +3055,7 @@ public class NonconformanceDAO extends BaseDAO {
         List<Object[]> resultList = query.list();
         List<NcMutipleReceiversResponseDTO> response = new ArrayList();
         for(Object[] element : resultList) {
-            NcMutipleReceiversResponseDTO record = new NcMutipleReceiversResponseDTO(element); //QARBON -->NC_MULTIPLE_RECEIVERS
+            NcMutipleReceiversResponseDTO record = new NcMutipleReceiversResponseDTO(element);
             response.add(record);
         }
         return response;
@@ -5800,7 +5800,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("WHERE (NONCONFORM.BUSINESS_UNIT = :BU) ");
         sql.append("AND (NONCONFORM.NCSN IN :ncSnList) ");
         sql.append("ORDER BY NONCONFORM.NCSN");
-        return sql.toString(); //QARBON --> NONCONFORM
+        return sql.toString();
     }
 
     public List<NcTraceableHistObj> getTraceableHistoryList(String businessUnit, List<String> buList, String partNumber, List<String> sn, List<String> lotCode, List<String> dateCode, List<String> heatCode, List<String> traceCode) {

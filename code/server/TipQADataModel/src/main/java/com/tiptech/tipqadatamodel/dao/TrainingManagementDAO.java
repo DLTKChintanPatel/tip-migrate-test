@@ -1,4 +1,4 @@
-// LINT_TAG 9C4EE073A9DEF997D00442CCBF463BF26D8ED3B098E9E61E0E86E1D12E3A96FB
+// LINT_TAG EB1CCA0F645D96B30CEB2C69DBBC44FF893A72FD30021AE4371739D3EAD2B999
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -467,7 +467,7 @@ public class TrainingManagementDAO extends BaseDAO {
         List<Object[]> result = query.list();
 
         for (Object[] element : result) {
-            TmClassScheduleDTO record = new TmClassScheduleDTO(); //QARBON -->TM_TRAINING_CLASS
+            TmClassScheduleDTO record = new TmClassScheduleDTO();
             record.setTrainingClassSn(element[0] != null ? ((Number) element[0]).longValue() : 0);
             record.setTrainingClassDesc((String) element[1]);
             record.setCourseId((String) element[2]);
@@ -616,7 +616,7 @@ public class TrainingManagementDAO extends BaseDAO {
         List<Object[]> result = query.list();
 
         for (Object[] element : result) {
-            TmSchedulingDTO record = new TmSchedulingDTO(); //QARBON -->TM_CLASS_SCHEDULE
+            TmSchedulingDTO record = new TmSchedulingDTO();
             
             record.setClassScheduleSn(element[0] != null ? ((Number) element[0]).longValue() : 0);
             record.setTrainingClassSn(element[1] != null ? ((Number) element[1]).longValue() : 0);

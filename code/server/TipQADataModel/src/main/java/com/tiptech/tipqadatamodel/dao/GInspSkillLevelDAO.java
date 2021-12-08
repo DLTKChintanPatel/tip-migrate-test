@@ -1,4 +1,4 @@
-// LINT_TAG 34C48BEE292B701FB1F64EC81214D1776DE6F56D70A0CB13E926468430230FFA
+// LINT_TAG 9AD8A253471B67E4D3CD086D92B477F708CB88F30BFB07F2E2D73DF3FD04A03E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -603,7 +603,7 @@ public class GInspSkillLevelDAO extends BaseDAO{
         List<Object[]> resList = query.list();  
         List<SkillRelationRecord> recordList = new ArrayList<>();
         for(Object[] element: resList){
-            SkillRelationRecord receord = new SkillRelationRecord(element); //QARBON --> G_SKILLS_TO_EMP
+            SkillRelationRecord receord = new SkillRelationRecord(element);
             recordList.add(receord);
         }
         SkillRelationRecordsListResponseDTO response = new SkillRelationRecordsListResponseDTO();
@@ -792,7 +792,7 @@ public class GInspSkillLevelDAO extends BaseDAO{
         List<Object[]> resList = query.list();  
         List<SkillToEmpTestRecord> recordList = new ArrayList<>();
         for(Object[] element: resList){
-            SkillToEmpTestRecord receord = new SkillToEmpTestRecord(element);   //QARBON -->G_SKILLS_TO_EMP_TEST
+            SkillToEmpTestRecord receord = new SkillToEmpTestRecord(element);
             recordList.add(receord);
         }
         SkillsTestResultsResponseDTO response = new SkillsTestResultsResponseDTO();

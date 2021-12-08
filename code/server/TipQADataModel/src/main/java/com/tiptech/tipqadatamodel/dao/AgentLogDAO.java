@@ -1,4 +1,4 @@
-// LINT_TAG 77F80383B8B629A7C441EE9E3F614F28F18EB0515AF983F14BA50F0F77BCE08D
+// LINT_TAG 7D14E47016D4B968198389D7FB037EB3D787C7936F2BD7055B273D690B55828
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -89,7 +89,7 @@ public class AgentLogDAO {
 
         List<Object[]> agentLogs = query.list();
         for (Object[] queryResult : agentLogs) {
-            AgentLogDTO dto = new AgentLogDTO(queryResult); //QARBON --> G_AGENT_LOG_HEADER
+            AgentLogDTO dto = new AgentLogDTO(queryResult);
             response.add(dto);
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 96B2B1C9DB5737BECD67FBE14DD9B5D9C2D54B69994FB8AF2A05D37835180CF6
+// LINT_TAG 7B7802B78D782CF13C857274EE0DDFFB606091C1F9FB93BD43E6FD25F119F02D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -624,7 +624,7 @@ public class SupplierMasterDAO {
         if ( item == null) {
             return siteDetails;
         } else {
-            siteDetails = new SiteDetailsResultDTO(); //QARBON --> G_VENDOR_SITES
+            siteDetails = new SiteDetailsResultDTO();
             siteDetails.setVNumber((String)item[0]);
             siteDetails.setSiteCode((String)item[1]);
             siteDetails.setBusinessUnit((String)item[2]);

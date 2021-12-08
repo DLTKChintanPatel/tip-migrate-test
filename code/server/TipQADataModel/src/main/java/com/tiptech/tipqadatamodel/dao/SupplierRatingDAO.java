@@ -1,4 +1,4 @@
-// LINT_TAG 15DA76F1E6F2A643D8A7F638E43CEE67DFF09F022F9F50492D06E651BAFD3235
+// LINT_TAG 1BC577B03880C0354A9B956E50437C4A1ECAF6AC08DBA9E07CDFE79B9664F8EC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
@@ -565,7 +565,7 @@ public class SupplierRatingDAO {
 
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
-            SRVendorRateQmDTO record = new SRVendorRateQmDTO(element); //QARBON -->SR_VENDOR_RATE
+            SRVendorRateQmDTO record = new SRVendorRateQmDTO(element);
             result.add(record);
         }
         return result;

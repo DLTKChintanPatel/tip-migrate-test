@@ -1,4 +1,4 @@
-// LINT_TAG 91A7B4689F2F2FAF05DE04178B45CE67C38B070464B3D8ACAD5E305FE00A95B6
+// LINT_TAG AB99F802B951ACFFA699BAAA288E9ADE46CA0D5918F9C4EAE9A835E575C9394B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -626,7 +626,7 @@ public class RiRecordDAO extends BaseDAO{
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
-            ReceivingInspectionPurchasingDetailReportDTO record = new ReceivingInspectionPurchasingDetailReportDTO(element); //QARBON --> RI_RECEIVER_CLAUSE
+            ReceivingInspectionPurchasingDetailReportDTO record = new ReceivingInspectionPurchasingDetailReportDTO(element);
             result.add(record);
             //result=record;
         }
@@ -687,7 +687,7 @@ public class RiRecordDAO extends BaseDAO{
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
-            ReceivingInspectionTraceableElementsReportDTO record = new ReceivingInspectionTraceableElementsReportDTO(element); //QARBON -->RI_TRANSACT
+            ReceivingInspectionTraceableElementsReportDTO record = new ReceivingInspectionTraceableElementsReportDTO(element);
             result.add(record);
             //result=record;
         }

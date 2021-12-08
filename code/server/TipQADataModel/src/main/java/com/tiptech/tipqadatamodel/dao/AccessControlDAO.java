@@ -1,4 +1,4 @@
-// LINT_TAG BFB6E0516801BF44FFBB667C868A475B787CE56C810DFC534B8ECEC8063908C6
+// LINT_TAG BD52C0AE0BBF2FAEF25342C8F92FB877C4F5D0AE572E3D7AAE772A8E8FE94EA8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -1163,7 +1163,7 @@ public class AccessControlDAO extends BaseDAO {
         List<Object[]> queryResult = query.list();
         List<AcIdCountryCodeRelAuditDTO> response = new ArrayList();
         for(Object[] element: queryResult) {
-            AcIdCountryCodeRelAuditDTO record = new AcIdCountryCodeRelAuditDTO(element);    //QARBON --> AC_ID_COUNTRY_CODE_REL_AUDIT
+            AcIdCountryCodeRelAuditDTO record = new AcIdCountryCodeRelAuditDTO(element);
             response.add(record);
         }
 

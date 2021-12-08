@@ -1,4 +1,4 @@
-// LINT_TAG 753667296C63AD159BC8B61A02A428C38B68473F6F62C89178641964DDA32E5E
+// LINT_TAG 1BBAACCD8A77FC713087BD28EA105A5157136C77B1B3E12F23F3659EE2080AFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -216,7 +216,7 @@ public class GManufacturerDAO extends BaseDAO{
         List<GManufacturer> response = new ArrayList<>();
         List<Object[]> qlist = query.list();
         for ( Object item[] : qlist ){
-            GManufacturer code = new GManufacturer(); //QARBON --> G_MANUFACTURER
+            GManufacturer code = new GManufacturer(); 
             code.setManufacturer((String) item[0] );
             code.setManufacturerDesc((String) item[1] );
             code.setBusinessUnit((String) item[2] );

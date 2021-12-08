@@ -1,4 +1,4 @@
-// LINT_TAG 67C10088912648B674054E0FAA6AE876F2A76AD2C67CCFF93CB568849DCF43EA
+// LINT_TAG B5A1B5B38CEECB57AAB2F5ACF1FF5D3F3FBB12354516E4F50669F1E4B7460DC5
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -298,7 +298,7 @@ public class ExportLicenseDAO extends BaseDAO {
         List<AcExportLicenseDetail> acExportLicenseDetail = new ArrayList();
         Date currentDate = dateUtils.getCurrentUTCDate();
 
-        for(Object[] record : templist){    //QARBON -->AC_EXPORT_LICENSE_DETAIL
+        for(Object[] record : templist){
             if(currentDate.before((Date) record[13])){
                 tempObj = new AcExportLicenseDetail();
                 tempObj.updateObject(record);

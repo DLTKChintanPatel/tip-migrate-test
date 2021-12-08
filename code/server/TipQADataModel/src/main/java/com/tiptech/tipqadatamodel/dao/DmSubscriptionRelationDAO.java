@@ -1,4 +1,4 @@
-// LINT_TAG 93BD9F56CB793D4EE8304A5E8B69DC52EB4D192017DA30EAA1CE130915812A25
+// LINT_TAG 8D016CB8B8E7EB5C0645902404AC1FF49EDC984BA29FD77792EC9567CA9390A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,7 +90,7 @@ public class DmSubscriptionRelationDAO {
         query.setParameter("DMSN", dmsn);
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
-            DmSubscriptionRelationResponseDTO record = new DmSubscriptionRelationResponseDTO(element);  //QARBON -->DM_SUBSCRIPTION_RELATION
+            DmSubscriptionRelationResponseDTO record = new DmSubscriptionRelationResponseDTO(element);
             result.add(record);
         }
         return result;

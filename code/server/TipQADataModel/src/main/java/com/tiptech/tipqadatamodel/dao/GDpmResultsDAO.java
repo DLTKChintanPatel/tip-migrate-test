@@ -1,4 +1,4 @@
-// LINT_TAG 372466FDA4DA6C82460136557E8F6690CA7B09E1E201B1CFF07E42CD52682434
+// LINT_TAG 14D8962831FC05AD4500CC1E259CC7C980666236C3BCC14EF8680948E6070520
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -153,7 +153,7 @@ public class GDpmResultsDAO extends BaseDAO{
         List<Object[]> resultList = query.list();
         List<ViewDpmResultsResponse> result =  new ArrayList<>();
         for(Object[] element : resultList){
-            ViewDpmResultsResponse record = new ViewDpmResultsResponse(element); //QARBON -->G_DPM_RESULTS
+            ViewDpmResultsResponse record = new ViewDpmResultsResponse(element);
             result.add(record);
         }
         response.setViewDpmResultsList(result);

@@ -1,4 +1,4 @@
-// LINT_TAG 2BC8EC83FC3D67565B4F0317BAF374CA37EDF33A3787F7CCC3503002CA2CEF42
+// LINT_TAG 60B366E1CD04DB2F02891B2AE7D680DDF029739BB1381D7344448862070B94DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -108,7 +108,7 @@ public class GDmItemMasterDAO {
        // query.setParameter("DMSN_BUSINESS_UNIT", businessUnit);
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
-            GDmItemMasterRelResponseDTO record = new GDmItemMasterRelResponseDTO(element); //QARBON -->G_DM_ITEM_MASTER_REL
+            GDmItemMasterRelResponseDTO record = new GDmItemMasterRelResponseDTO(element);
             result.add(record);
         }
         return result;

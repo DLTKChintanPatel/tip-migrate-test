@@ -1,4 +1,4 @@
-// LINT_TAG F00FCD521E3527BFA75E066DD751CBF738C4B45CEF97E690AD76AC516154E593
+// LINT_TAG F3DCA9E4D1D15277F7E3E7B8E8A783A0C8C69870CEAFB20842F848094273ABDE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,7 +119,7 @@ public class GDmCustomerRelDAO {
         }
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
-            GDmCustomerRelResponseDTO record = new GDmCustomerRelResponseDTO(element);  //QARBON -->G_DM_CUSTOMER_REL
+            GDmCustomerRelResponseDTO record = new GDmCustomerRelResponseDTO(element);
             result.add(record);
         }
         return result;
