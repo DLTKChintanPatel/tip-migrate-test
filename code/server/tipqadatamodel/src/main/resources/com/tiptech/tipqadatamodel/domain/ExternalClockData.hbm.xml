@@ -60,14 +60,14 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "EXTERNAL_CLOCK_DATA001" ON "EXTERNAL_CLOCK_DATA" ("LOGINID", "BUSINESS_UNIT")
+            CREATE INDEX "EXTERNAL_CLOCK_DATA001" ON "EXTERNAL_CLOCK_DATA" ("LOGINID", "BUSINESS_UNIT")
         </create>
         <drop></drop>
     </database-object>
 
     <database-object>
         <create>
-            CREATE SEQUENCE  "EXTERNAL_CLOCK_DATA_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+            CREATE SEQUENCE  "EXTERNAL_CLOCK_DATA_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20
         </create>
         <drop></drop>
         <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

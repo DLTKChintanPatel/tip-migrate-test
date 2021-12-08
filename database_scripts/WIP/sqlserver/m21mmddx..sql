@@ -29,7 +29,7 @@ Begin
 	set @ex = dbo.columnExists('G_BUSINESS_UNIT_EXT', 'SEND_LABOR_CHARGING_DATA_EXT');
 	if @ex < 1
 	begin
-		ALTER TABLE G_BUSINESS_UNIT_EXT ADD SEND_LABOR_CHARGING_DATA_EXT nvarchar(1) DEFAULT 'F' WITH VALUES NOT NULL;
+		ALTER TABLE G_BUSINESS_UNIT_EXT ADD SEND_LABOR_CHARGING_DATA_EXT nvarchar(1) DEFAULT 'F' NOT NULL;
 	end;
 	
 	-- ----------------------------------------------------------------------

@@ -1,4 +1,4 @@
-// LINT_TAG A6F7F288CB43B0D1B497C42A0F49FCE89A8E64F8E1C8B4352797727B7C65900A
+// LINT_TAG 62E8502C50A2F2AF1D83A08E9642DEDDCEDC6DB36A3FDFD479C6805ED86BB76F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7258,7 +7258,7 @@ public class ShopFloorService {
                 sfeClockDAO.saveOrUpdate(data);
             }
         }
-        if ("F".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
+        if ("T".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
             String msg = sendDataToExternalAPI();
             response.setMessage(msg);
         }
@@ -7293,8 +7293,10 @@ public class ShopFloorService {
                         }
                         JsonNode responseJson = JsonHelper.stringToJSON(response.toString());
                         ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
-                        for (JsonNode error : errorDetail) {
-                            errorMsg += error.get("message") + "\n";
+                        if (errorDetail != null) {
+                            for (JsonNode error : errorDetail) {
+                                errorMsg += error.get("message") + "\n";
+                            }
                         }
                     }
                     data.setEventOffline("T");
