@@ -1,4 +1,4 @@
-// LINT_TAG A642231827DB9F1BF33F719A77CB2CDA5D00574219600E8DFA3969ED8C5EF3E6
+// LINT_TAG 454DB8FFBEC08F257B2312625E5C13FA878CD0AF27A02BB7570EF00FDC7078F2
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -11,6 +11,7 @@ public class GBusinessUnitExt {
     private String businessUnit;
     private long businessUnitRev;
     private String timeZoneId;
+    private String sendLaborChargingDataExt;
 
     @JsonIgnore
     private GBusinessUnit gBusinessUnit;
@@ -58,5 +59,13 @@ public class GBusinessUnitExt {
 
     public void setgBusinessUnit(GBusinessUnit gBusinessUnit) {
         this.gBusinessUnit = gBusinessUnit;
+    }
+
+    public String getSendLaborChargingDataExt() {
+        return sendLaborChargingDataExt;
+    }
+
+    public void setSendLaborChargingDataExt(String sendLaborChargingDataExt) {
+        this.sendLaborChargingDataExt = sendLaborChargingDataExt;
     }
 }
