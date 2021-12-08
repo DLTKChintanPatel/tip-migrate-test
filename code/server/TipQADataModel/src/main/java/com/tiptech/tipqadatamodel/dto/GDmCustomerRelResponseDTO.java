@@ -1,4 +1,4 @@
-// LINT_TAG 4CD0BEC909F667CF03EC3F1F33D525A7B5B3F673EFFE2707207A8D5E2CD99CD
+// LINT_TAG 4EAF142763BDC6A9AAB9E9F047110B132C42B5F427EFC1F411373CE63AC579A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import java.util.Date;
 public class GDmCustomerRelResponseDTO {
     
     private BigDecimal GDmCustomerRelPk;
+    private BigDecimal GCustomerPk;
     private BigDecimal dmDocumentPk;
     private BigDecimal siteId;
     private String businessUnit;
@@ -35,21 +36,22 @@ public class GDmCustomerRelResponseDTO {
     private String address2;
     private String address3;
     private String address4;
-    
-     public GDmCustomerRelResponseDTO(Object[] element) {
-        this.GDmCustomerRelPk = (BigDecimal) element[0];
+
+    public GDmCustomerRelResponseDTO(Object[] element) {
+        this.businessUnit = (String) element[0];
         this.dmDocumentPk = (BigDecimal) element[1];
-        this.siteId = (BigDecimal) element[2];
-        this.businessUnit = (String) element[3];
+        this.GCustomerPk = (BigDecimal) element[2];
+        this.siteId = (BigDecimal) element[3];
         this.whoModified = (String) element[4];
         this.dateModified = (element[5] != null) ? (Date) element[5] : null;
         this.customerNumber = (String) element[6];
-        this.institution = (String) element[7];
-        this.state = (String) element[8];
-        this.address1 = (String) element[9];
-        this.address2 = (String) element[10];
-        this.address3 = (String) element[11];
-        this.address4 = (String) element[12];
+        this.customerName = (String) element[7];
+        this.institution = (String) element[9];
+        this.state = (String) element[10];
+        this.address1 = (String) element[11];
+        this.address2 = (String) element[12];
+        this.address3 = (String) element[13];
+        this.address4 = (String) element[14];
     }
 
     public BigDecimal getGDmCustomerRelPk() {
@@ -58,6 +60,14 @@ public class GDmCustomerRelResponseDTO {
 
     public void setGDmCustomerRelPk(BigDecimal GDmCustomerRelPk) {
         this.GDmCustomerRelPk = GDmCustomerRelPk;
+    }
+
+    public BigDecimal getGCustomerPk() {
+        return GCustomerPk;
+    }
+
+    public void setGCustomerPk(BigDecimal GCustomerPk) {
+        this.GCustomerPk = GCustomerPk;
     }
 
     public BigDecimal getDmDocumentPk() {
