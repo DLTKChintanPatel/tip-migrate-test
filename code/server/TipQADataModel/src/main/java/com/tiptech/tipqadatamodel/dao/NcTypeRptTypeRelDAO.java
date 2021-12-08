@@ -37,7 +37,9 @@ public class NcTypeRptTypeRelDAO {
     public GetNcTypeToNcProcessReportTypeResponseDTO getNcTypeToNcProcessReportList(String businessUnit, String ncType) {
         GetNcTypeToNcProcessReportTypeResponseDTO response = new GetNcTypeToNcProcessReportTypeResponseDTO();
         StringBuilder sb = new StringBuilder(1024);
-        sb.append("SELECT NC_TYPE_RPT_TYPE_REL.*,\n" +
+        sb.append(" SELECT \n" +
+                    " NC_TYPE_RPT_TYPE_REL.NC_TYPE, NC_TYPE_RPT_TYPE_REL.NC_RPT_TYPE, NC_TYPE_RPT_TYPE_REL.BUSINESS_UNIT, NC_TYPE_RPT_TYPE_REL.NC_TYPE_RPT_TYPE_REL_PK, \n" +
+                    " NC_TYPE_RPT_TYPE_REL.WHO_MODIFIED, NC_TYPE_RPT_TYPE_REL.DATE_MODIFIED, \n" +
                     "         NC_PROCESS_REPORT.NC_RPT_INT_EXT,\n" +
                     "         NC_PROCESS_REPORT.ALLOW_REPORT_NEW,\n" +
                     "         NC_PROCESS_REPORT.ALLOW_REPORT_SPR,\n" +
@@ -68,7 +70,7 @@ public class NcTypeRptTypeRelDAO {
         List<Object[]> resultList = query.list();
         List<GetNcTypeToNcProcessReportTypeDTO> ncTypeToNcProcessReportList = new ArrayList<>();
         for(Object[] element: resultList){
-            GetNcTypeToNcProcessReportTypeDTO record = new GetNcTypeToNcProcessReportTypeDTO(element); //QARBON -->NC_TYPE_RPT_TYPE_REL
+            GetNcTypeToNcProcessReportTypeDTO record = new GetNcTypeToNcProcessReportTypeDTO(element);
             ncTypeToNcProcessReportList.add(record);
         }
         response.setNcTypeToNcProcessReportList(ncTypeToNcProcessReportList);
