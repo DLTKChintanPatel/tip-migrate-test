@@ -1,4 +1,4 @@
-// LINT_TAG B6DB2C9E5E112F2508363CEDB0351E6A1569337CA55DAD147B36BD4783734C0C
+// LINT_TAG 67C10088912648B674054E0FAA6AE876F2A76AD2C67CCFF93CB568849DCF43EA
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -278,7 +278,9 @@ public class ExportLicenseDAO extends BaseDAO {
     public List<AcExportLicenseDetail> getLicenseDetails(List<String> businessUnits) {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("select AD.*, AE.EXPORT_DATE_VALID from AC_EXPORT_LICENSE_DETAIL AD, AC_EXPORT_LICENSE AE ");
+        sql.append("select AD.DETAIL_ELSN, AD.ELSN, AD.REVISION, AD.RECORD_TYPE, AD.PART_NUMBER, AD.PART_TYPE, ");
+        sql.append("AD.LOGINID, AD.PERMISSION, AD.COUNTRY_CODE, AD.BUSINESS_UNIT, AD.DATE_MODIFIED, AD.WHO_MODIFIED, AD.AC_EXPORT_LICENSE_DETAIL_PK");
+        sql.append("AE.EXPORT_DATE_VALID from AC_EXPORT_LICENSE_DETAIL AD, AC_EXPORT_LICENSE AE ");
         sql.append("where AD.BUSINESS_UNIT in :businessUnits ");
         sql.append("and AD.ELSN = AE.ELSN "); 
         sql.append("and AD.BUSINESS_UNIT = AE.BUSINESS_UNIT ");
