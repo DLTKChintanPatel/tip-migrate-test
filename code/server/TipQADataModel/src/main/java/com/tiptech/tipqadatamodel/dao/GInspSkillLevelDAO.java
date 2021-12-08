@@ -576,7 +576,7 @@ public class GInspSkillLevelDAO extends BaseDAO{
         List<Object[]> resList = query.list();  
         List<SkillRelationRecord> recordList = new ArrayList<>();
         for(Object[] element: resList){
-            SkillRelationRecord receord = new SkillRelationRecord(element);
+            SkillRelationRecord receord = new SkillRelationRecord(element); //QARBON --> G_SKILLS_TO_EMP
             recordList.add(receord);
         }
         SkillRelationRecordsListResponseDTO response = new SkillRelationRecordsListResponseDTO();
@@ -763,7 +763,7 @@ public class GInspSkillLevelDAO extends BaseDAO{
         List<Object[]> resList = query.list();  
         List<SkillToEmpTestRecord> recordList = new ArrayList<>();
         for(Object[] element: resList){
-            SkillToEmpTestRecord receord = new SkillToEmpTestRecord(element);
+            SkillToEmpTestRecord receord = new SkillToEmpTestRecord(element);   //QARBON -->G_SKILLS_TO_EMP_TEST
             recordList.add(receord);
         }
         SkillsTestResultsResponseDTO response = new SkillsTestResultsResponseDTO();

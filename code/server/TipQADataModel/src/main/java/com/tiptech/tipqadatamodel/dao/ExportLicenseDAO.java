@@ -296,7 +296,7 @@ public class ExportLicenseDAO extends BaseDAO {
         List<AcExportLicenseDetail> acExportLicenseDetail = new ArrayList();
         Date currentDate = dateUtils.getCurrentUTCDate();
 
-        for(Object[] record : templist){
+        for(Object[] record : templist){    //QARBON -->AC_EXPORT_LICENSE_DETAIL
             if(currentDate.before((Date) record[13])){
                 tempObj = new AcExportLicenseDetail();
                 tempObj.updateObject(record);

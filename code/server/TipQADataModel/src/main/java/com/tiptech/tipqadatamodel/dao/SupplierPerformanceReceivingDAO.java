@@ -1,4 +1,4 @@
-// LINT_TAG 752E7F4EF7BBA6144A4FB78C61F9F5EC6893C308A93DE43DF03502DD0DE8E68F
+// LINT_TAG C3C00D89DBFF19ABD1A838B0F67F1A513AB24DD832303B19426B161A196B7EA9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,15 +8,12 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
-import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SupplierRIDelivery;
+import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -25,6 +22,10 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -195,7 +196,7 @@ public class SupplierPerformanceReceivingDAO {
 
     public List<SupplierRIDelivery> getSupplierRIDeliveryRecords(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, Date startDateOfMonth, Date endDateOfMonth, 
-            List<String> childBusinessUnitList, List<String> businessUnitMBUList) {    
+            List<String> childBusinessUnitList, List<String> businessUnitMBUList,boolean includeChildSuppliers) {
         
         StringBuilder sql = new StringBuilder(2048);
 
@@ -242,7 +243,13 @@ public class SupplierPerformanceReceivingDAO {
         }
         
         sql.append(" AND (R.SUPPLIER IN (SELECT V_NUMBER FROM G_VENDOR ");
-        sql.append("  WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
+
+        if(includeChildSuppliers) {
+            sql.append("  WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
+        } else {
+            sql.append("  WHERE (V_NUMBER = :SUPPLIER) ");
+        }
+
         sql.append("   AND (G_VENDOR.BUSINESS_UNIT in (:BU_MBU_LIST) or G_VENDOR.BUSINESS_UNIT IN (:CHILD_BU_LIST)))) ");
 
         //Replaced Purchase Types w/ Exclude Part Buyers

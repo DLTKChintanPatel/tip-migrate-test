@@ -426,7 +426,7 @@ public class TrainingManagementDAO extends BaseDAO {
         List<Object[]> result = query.list();
 
         for (Object[] element : result) {
-            TmClassScheduleDTO record = new TmClassScheduleDTO();
+            TmClassScheduleDTO record = new TmClassScheduleDTO(); //QARBON -->TM_TRAINING_CLASS
             record.setTrainingClassSn(element[0] != null ? ((Number) element[0]).longValue() : 0);
             record.setTrainingClassDesc((String) element[1]);
             record.setCourseId((String) element[2]);
@@ -554,7 +554,7 @@ public class TrainingManagementDAO extends BaseDAO {
         List<Object[]> result = query.list();
 
         for (Object[] element : result) {
-            TmSchedulingDTO record = new TmSchedulingDTO();
+            TmSchedulingDTO record = new TmSchedulingDTO(); //QARBON -->TM_CLASS_SCHEDULE
             
             record.setClassScheduleSn(element[0] != null ? ((Number) element[0]).longValue() : 0);
             record.setTrainingClassSn(element[1] != null ? ((Number) element[1]).longValue() : 0);

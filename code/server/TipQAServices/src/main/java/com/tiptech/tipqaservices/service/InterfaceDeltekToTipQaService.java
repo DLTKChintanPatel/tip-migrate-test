@@ -1,4 +1,4 @@
-// LINT_TAG 1B81D38560CBBF745D767E984A8D770B154F57717E7CC07F2D5DB50F09BC08B4
+// LINT_TAG 1282E02A711A1AE1B441322612027C9A0D538BA5759ABBA326D36FDBD3F4745F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.GProjectTaskDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDeltekViewsToTipQaDAO;
@@ -103,7 +104,9 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import static java.util.Objects.isNull;
@@ -213,6 +216,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     @Autowired
     private StgInventoryTransactionsDAO stgInventoryTransactionsDAO;
+
+    @Autowired
+    private GProjectTaskDAO gProjectTaskDAO;
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceDeltekToTipQaDAO.getEBSConnection();
@@ -3372,6 +3378,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     List<Object[]> inventoryTransactions = interfaceDeltekToTipQaDAO.getInventoryData(viewName, lastRan, agentOptions,
                             sessionFactoryDeltek, agentInfo);
 
+                    Map <String, Long> projectIdMap = new HashMap<>();
                     currentDate = lastRan;
 
                     for (Object[] queryResult : inventoryTransactions) {
@@ -3381,7 +3388,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                         int index = 0;
                         hostRecordDate = (Date) queryResult[index++];
-                        String organizationId = (String) queryResult[index++];
+                        String organizationId = Objects.toString(queryResult[index++], null);
                         String warehouse = Objects.toString(queryResult[index++], null);
                         String partNumber = Objects.toString(queryResult[index++], null);
 
@@ -3398,16 +3405,27 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgInventoryTransaction.setPartDescription(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setPartRevision(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setSubinventoryCode(Objects.toString(queryResult[index++], null));
-                        String  queryColumnValueStr = (String) queryResult[index++];
-                        stgInventoryTransaction.setLocatorId(isNull(queryColumnValueStr) ? null : Long.valueOf(queryColumnValueStr));
+                        stgInventoryTransaction.setLocatorId(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setLocationDescription(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setRowOrShelf(Objects.toString(queryResult[index++], null));
                         Integer queryColumnValue = (Integer) queryResult[index++];
                         stgInventoryTransaction.setRack(isNull(queryColumnValue)? null: queryColumnValue.toString());
                         queryColumnValue = (Integer) queryResult[index++];
                         stgInventoryTransaction.setBin(isNull(queryColumnValue)? null: queryColumnValue.toString());
-                        queryColumnValueStr = (String) queryResult[index++];
-                        stgInventoryTransaction.setProjectId(queryColumnValueStr != null ? Long.valueOf(queryColumnValueStr) : null);
+
+                        String queryColumnValueStr = (String) queryResult[index++];
+                        if (!isNull(queryColumnValueStr)) {
+                            if (projectIdMap.containsKey(queryColumnValueStr)) {
+                                stgInventoryTransaction.setProjectId(projectIdMap.get(queryColumnValueStr));
+                            } else {
+                                GProject project = gProjectTaskDAO.getProject(agentInfo.getBusinessUnit(), queryColumnValueStr, "A");
+                                if (!isNull(project)) {
+                                    projectIdMap.put(project.getProject(), project.getgProjectPK());
+                                    stgInventoryTransaction.setProjectId(project.getgProjectPK());
+                                }
+                            }
+                        }
+
                         queryColumnValueStr = (String) queryResult[index++];
                         stgInventoryTransaction.setTaskId(queryColumnValueStr != null ? Long.valueOf(queryColumnValueStr) : null);
                         stgInventoryTransaction.setSerialNumber(Objects.toString(queryResult[index++], null));

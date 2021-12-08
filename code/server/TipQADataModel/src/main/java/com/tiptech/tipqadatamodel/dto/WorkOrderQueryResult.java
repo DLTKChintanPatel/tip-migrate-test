@@ -1,4 +1,4 @@
-// LINT_TAG 67D75D6F1B2EAAC98DA6FCAB50A41A03C23BF0A15720C79AAA681AF327E0ECA2
+// LINT_TAG 61028200CCC57AE113B69E2CD706923FC7221CC5937858746291FE6D90A89DA3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,6 +101,11 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String changeEventParentWorkOrder;
     private Long holdStepOrder;
     private Long holdStepOrderSub;
+    private String bldInvtAbbrv;
+    private String bldProjAbbvr;
+    private String sasyInvtAbbrv;
+    private String rmInvtAbbrv;
+    private String csInvtAbbrv;
 
     //GItemMaster
     private String proprietary;
@@ -706,5 +711,45 @@ public class WorkOrderQueryResult extends BaseDTO{
 
     public void setHoldStepOrderSub(Long holdStepOrderSub) {
         this.holdStepOrderSub = holdStepOrderSub;
+    }
+
+    public String getBldInvtAbbrv() {
+        return bldInvtAbbrv;
+    }
+
+    public void setBldInvtAbbrv(String bldInvtAbbrv) {
+        this.bldInvtAbbrv = bldInvtAbbrv;
+    }
+
+    public String getBldProjAbbvr() {
+        return bldProjAbbvr;
+    }
+
+    public void setBldProjAbbvr(String bldProjAbbvr) {
+        this.bldProjAbbvr = bldProjAbbvr;
+    }
+
+    public String getSasyInvtAbbrv() {
+        return sasyInvtAbbrv;
+    }
+
+    public void setSasyInvtAbbrv(String sasyInvtAbbrv) {
+        this.sasyInvtAbbrv = sasyInvtAbbrv;
+    }
+
+    public String getRmInvtAbbrv() {
+        return rmInvtAbbrv;
+    }
+
+    public void setRmInvtAbbrv(String rmInvtAbbrv) {
+        this.rmInvtAbbrv = rmInvtAbbrv;
+    }
+
+    public String getCsInvtAbbrv() {
+        return csInvtAbbrv;
+    }
+
+    public void setCsInvtAbbrv(String csInvtAbbrv) {
+        this.csInvtAbbrv = csInvtAbbrv;
     }
 }

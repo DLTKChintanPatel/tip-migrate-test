@@ -1,4 +1,4 @@
-// LINT_TAG 61BA0B9A4E0F71E0EA33BCE9A69715C089E2B0972854FC8000A58FC71CC2F39A
+// LINT_TAG B69585D461CD1322198996A6C5E9292CE1250359536E6E8F02F11EFA7E89E88B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,9 +17,16 @@ import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrBaseScale;
 import com.tiptech.tipqadatamodel.domain.SrDelivery;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
-import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SupplierRIDelivery;
+import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
 import java.math.BigDecimal;
 import java.util.Comparator;
 import java.util.Date;
@@ -27,21 +34,16 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.BinaryOperator;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collector;
-import static java.util.stream.Collector.Characteristics.IDENTITY_FINISH;
 import java.util.stream.Collectors;
-import org.springframework.beans.BeanUtils;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
+
+import static java.util.Objects.isNull;
+import static java.util.stream.Collector.Characteristics.IDENTITY_FINISH;
 
 /**
  *
@@ -67,10 +69,10 @@ public class SupplierPerformanceReceivingService {
     
     public List<SupplierRIDelivery> getSupplierRIDeliveryRecords(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth) {
+            Date startDateOfMonth, Date endDateOfMonth,boolean includeChildSuppliers) {
         
         List<SupplierRIDelivery> resultList = supplierPerformanceReceivingDAO.getSupplierRIDeliveryRecords(
-             spSupplierSearch, srSetup, startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList);
+             spSupplierSearch, srSetup, startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList,includeChildSuppliers);
         
         return resultList;
     }
@@ -196,7 +198,7 @@ public class SupplierPerformanceReceivingService {
     private List<SupplierRIDelivery> calculateReceivingDelivery(SpSupplierSearch spSupplierSearch,
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<SrDelivery> srDeliveries, List<String> childBusinessUnitList, 
-            List<String> businessUnitMBUList, Date startDateOfMonth, Date endDateOfMonth, boolean doNotCalculateRating) throws Exception {
+            List<String> businessUnitMBUList, Date startDateOfMonth, Date endDateOfMonth, boolean doNotCalculateRating,boolean includeChildSuppliers) throws Exception {
 
         
         SpRIDelivery riDeliveryRating = spSupplierRatingResult.getRiDelivery();
@@ -207,7 +209,7 @@ public class SupplierPerformanceReceivingService {
                 srSetup.getSrCategory(), request.getBusinessUnit());
                     
         List<SupplierRIDelivery> resultList = getSupplierRIDeliveryRecords(spSupplierSearch, 
-                srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+                srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth,includeChildSuppliers);
         
         resultList.sort(Comparator.comparing(SupplierRIDelivery::toString));
         
@@ -323,12 +325,12 @@ public class SupplierPerformanceReceivingService {
     public List<SupplierRIDelivery> executeRIDeliveryRating(SpSupplierSearch spSupplierSearch, 
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult, 
             List<SrDelivery> srDeliveries, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth, boolean doNotCalculateRating) throws Exception {
+            Date startDateOfMonth, Date endDateOfMonth, boolean doNotCalculateRating,boolean includeChildSuppliers) throws Exception {
                 
         List<SupplierRIDelivery> riDeliveries = calculateReceivingDelivery(
                 spSupplierSearch, request, srSetup, spSupplierRatingResult, 
                 srDeliveries, childBusinessUnitList, businessUnitMBUList,
-                startDateOfMonth, endDateOfMonth, doNotCalculateRating);
+                startDateOfMonth, endDateOfMonth, doNotCalculateRating,includeChildSuppliers);
 
         return riDeliveries;
     }

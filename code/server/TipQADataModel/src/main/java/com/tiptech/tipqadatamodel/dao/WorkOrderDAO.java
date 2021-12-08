@@ -1,4 +1,4 @@
-// LINT_TAG 1865F760C894C03EE6360F6812246386B6E8B9893C21DA0B6417099BCEB378BF
+// LINT_TAG 3B076AE5B895185FE9D3F277128E237DC3AF977D3BBC021E2208A438C739C7D1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1739,7 +1739,12 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY, \n ");
         sb.append("G_WORK_ORDERS.CHANGE_EVENT_PARENT_WORK_ORDER, \n");
         sb.append("G_WORK_ORDERS.HOLD_STEP_ORDER, \n");
-        sb.append("G_WORK_ORDERS.HOLD_STEP_ORDER_SUB \n");
+        sb.append("G_WORK_ORDERS.HOLD_STEP_ORDER_SUB, \n");
+        sb.append("G_WORK_ORDERS.BLD_INVT_ABBRV, \n");
+        sb.append("G_WORK_ORDERS.SASY_INVT_ABBRV, \n");
+        sb.append("G_WORK_ORDERS.RM_INVT_ABBRV, \n");
+        sb.append("G_WORK_ORDERS.CS_INVT_ABBRV, \n");
+        sb.append("G_WORK_ORDERS.BLD_PROJ_ABBRV \n");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -2003,6 +2008,36 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append(" AND G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY = :hostWorkOrderPriority ");
         }
 
+        if (!isNullorEmpty( req.getDefaultBuildTo())) {
+            sb.append("AND G_WORK_ORDERS.BLD_INVT_ABBRV ");
+            sb.append( ( (req.getDefaultBuildTo().contains("%") || req.getDefaultBuildTo().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
+            sb.append(" :defaultBuildTo \n ");
+        }
+
+        if (!isNullorEmpty( req.getSubassembly())) {
+            sb.append("AND G_WORK_ORDERS.SASY_INVT_ABBRV ");
+            sb.append( ( (req.getSubassembly().contains("%") || req.getSubassembly().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
+            sb.append(" :subassembly \n ");
+        }
+
+        if (!isNullorEmpty( req.getRawMaterial())) {
+            sb.append("AND G_WORK_ORDERS.RM_INVT_ABBRV ");
+            sb.append( ( (req.getRawMaterial().contains("%") || req.getRawMaterial().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
+            sb.append(" :rawMaterial \n ");
+        }
+
+        if (!isNullorEmpty( req.getCommonStock())) {
+            sb.append("AND G_WORK_ORDERS.CS_INVT_ABBRV ");
+            sb.append( ( (req.getCommonStock().contains("%") || req.getCommonStock().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
+            sb.append(" :commonStock \n ");
+        }
+
+        if (!isNullorEmpty( req.getProjAbbrev())) {
+            sb.append("AND G_WORK_ORDERS.BLD_PROJ_ABBRV ");
+            sb.append( ( (req.getProjAbbrev().contains("%") || req.getProjAbbrev().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
+            sb.append(" :projAbbrev \n ");
+        }
+
         if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= :maxRecordCount \n ");
         }
@@ -2194,6 +2229,26 @@ public class WorkOrderDAO extends BaseDAO {
             query.setParameter("groupNumber", req.getGroupNumber());
         }
 
+        if(!isNullorEmpty(req.getDefaultBuildTo())) {
+            query.setParameter("defaultBuildTo", req.getDefaultBuildTo());
+        }
+
+        if(!isNullorEmpty(req.getSubassembly())) {
+            query.setParameter("subassembly", req.getSubassembly());
+        }
+
+        if(!isNullorEmpty(req.getRawMaterial())) {
+            query.setParameter("rawMaterial", req.getRawMaterial());
+        }
+
+        if(!isNullorEmpty(req.getCommonStock())) {
+            query.setParameter("commonStock", req.getCommonStock());
+        }
+
+        if(!isNullorEmpty(req.getProjAbbrev())) {
+            query.setParameter("projAbbrev", req.getProjAbbrev());
+        }
+
         if (limit > 0) {
             query.setParameter("maxRecordCount", limit);
         }
@@ -2277,6 +2332,11 @@ public class WorkOrderDAO extends BaseDAO {
             record.setChangeEventParentWorkOrder((String) element[71]);
             record.setHoldStepOrder((element[72] != null) ? ((BigDecimal) element[72]).longValue() : null);
             record.setHoldStepOrderSub((element[73] != null) ? ((BigDecimal) element[73]).longValue() : null);
+            record.setBldInvtAbbrv((String) element[74]);
+            record.setSasyInvtAbbrv((String) element[75]);
+            record.setRmInvtAbbrv((String) element[76]);
+            record.setCsInvtAbbrv((String) element[77]);
+            record.setBldProjAbbvr((String) element[78]);
 			response.add(record);
         }
         return response;

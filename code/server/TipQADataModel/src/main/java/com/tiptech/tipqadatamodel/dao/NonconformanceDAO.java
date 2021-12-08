@@ -1910,7 +1910,7 @@ public class NonconformanceDAO extends BaseDAO {
             if(!queryResponse.isEmpty()) {
                 List<NcApprovalResultDTO> ncApprovalResultList = new ArrayList();
                 for(Object[] queryRow : queryResponse) {
-                    ncApprovalResultList.add(new NcApprovalResultDTO(queryRow));
+                    ncApprovalResultList.add(new NcApprovalResultDTO(queryRow)); //QARBON -->NC_APPROVALS
                 }
                 for(NcApprovalResultDTO ncApprovalResult : ncApprovalResultList) {
                     if(!isNull(ncApprovalResult.getLocateCode()) || !"".equals(ncApprovalResult.getLocateCode())) {
@@ -1946,7 +1946,7 @@ public class NonconformanceDAO extends BaseDAO {
         if(!queryResponse.isEmpty()) {
             List<NcApprovalResultDTO> ncApprovalResultList = new ArrayList();
             for(Object[] queryRow : queryResponse) {
-                ncApprovalResultList.add(new NcApprovalResultDTO(queryRow));
+                ncApprovalResultList.add(new NcApprovalResultDTO(queryRow));    //QARBON -->NC_APPROVALS
             }
             NcApprovalResultListDTO response = new NcApprovalResultListDTO();
             response.setNcApprovalResultList(ncApprovalResultList);
@@ -3044,7 +3044,7 @@ public class NonconformanceDAO extends BaseDAO {
         List<Object[]> resultList = query.list();
         List<NcMutipleReceiversResponseDTO> response = new ArrayList();
         for(Object[] element : resultList) {
-            NcMutipleReceiversResponseDTO record = new NcMutipleReceiversResponseDTO(element);
+            NcMutipleReceiversResponseDTO record = new NcMutipleReceiversResponseDTO(element); //QARBON -->NC_MULTIPLE_RECEIVERS
             response.add(record);
         }
         return response;
@@ -5789,7 +5789,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("WHERE (NONCONFORM.BUSINESS_UNIT = :BU) ");
         sql.append("AND (NONCONFORM.NCSN IN :ncSnList) ");
         sql.append("ORDER BY NONCONFORM.NCSN");
-        return sql.toString();
+        return sql.toString(); //QARBON --> NONCONFORM
     }
 
     public List<NcTraceableHistObj> getTraceableHistoryList(String businessUnit, List<String> buList, String partNumber, List<String> sn, List<String> lotCode, List<String> dateCode, List<String> heatCode, List<String> traceCode) {

@@ -1,4 +1,4 @@
-// LINT_TAG 8909FE952B1BCFA3C01754C0341F1B9C4FE0F18089A50CB0382B1318B09118C5
+// LINT_TAG 6987D9627073A01E4E55B6EE95140262ABF37146CE2B7BD722127E94C7B25F9F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ExternalClockDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ExternalClockDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetCustomElementsFromBothOpAndSpecInstResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
@@ -1600,6 +1602,36 @@ public class ShopFloorController {
             }
         } catch (Exception e) {
             response = new GetCustomElementsFromBothOpAndSpecInstResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getExternalClockedInData", method = RequestMethod.PUT)
+    public ExternalClockDataResponseDTO getExternalClockedInData(@RequestBody BaseRequestDTO request) {
+        ExternalClockDataResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = shopFloorService.getExtClockedInDataForCurrentLoggedInUser(request);
+            }
+        } catch (Exception e) {
+            response = new ExternalClockDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/externalClockInOut", method = RequestMethod.PUT)
+    public BaseDTO externalClockInOut(@RequestBody ExternalClockDataRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = shopFloorService.externalClockInOut(request);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

@@ -107,7 +107,7 @@ public class GDmItemMasterDAO {
        // query.setParameter("DMSN_BUSINESS_UNIT", businessUnit);
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
-            GDmItemMasterRelResponseDTO record = new GDmItemMasterRelResponseDTO(element);
+            GDmItemMasterRelResponseDTO record = new GDmItemMasterRelResponseDTO(element); //QARBON -->G_DM_ITEM_MASTER_REL
             result.add(record);
         }
         return result;
