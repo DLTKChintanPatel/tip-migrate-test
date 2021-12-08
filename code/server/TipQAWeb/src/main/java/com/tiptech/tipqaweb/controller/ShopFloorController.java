@@ -1,4 +1,4 @@
-// LINT_TAG 1E69C035178B277E7637BF28169AC525EAF9C7A0C7989A8D2E00C9FECF55E1A9
+// LINT_TAG 6987D9627073A01E4E55B6EE95140262ABF37146CE2B7BD722127E94C7B25F9F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ExternalClockDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExternalClockDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetCustomElementsFromBothOpAndSpecInstResponseDTO;
