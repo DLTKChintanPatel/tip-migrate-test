@@ -1,4 +1,4 @@
-// LINT_TAG AFF25068C82B3CEF9A2411419F5D3EF66ACEA579545DAD4976863CAB28AA4DC7
+// LINT_TAG D7C922348B02290453CC26691755951698242A9BF173A629D6B8DD4CC58804E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -325,7 +325,7 @@ public class SupplierPerformanceService {
                     riDeliveries = supplierPerformanceReceivingService.executeRIDeliveryRating(
                             spSupplierSearch, request, srSetup, spSupplierRatingResult, 
                             srDeliveries, childBusinessUnitList, businessUnitMBUList,
-                            startDateOfMonth, endDateOfMonth, doNotCalculateRating);
+                            startDateOfMonth, endDateOfMonth, doNotCalculateRating,includeChildSuppliers);
                     logger.debug("executeRIQualityRating");
                     riQualities = supplierPerformanceRIQualityService.executeRIQualityRating(
                             spSupplierSearch, srSetup, spSupplierRatingResult, 
