@@ -1,11 +1,11 @@
-// LINT_TAG 70442F698C6382E9BC06BE962F79E5A18F6808F310B44142E268DB09FCC388CD
+// LINT_TAG D85FBA4535B1E6932C2ABC58A3F11BF7A1911DDDD2C0CDD3947743F7F4FD29B1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class CostWorkTypeController extends ComponentController {
     constructor(name, costWorkTypeService, dataService, $state, costWorkTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, costWorkTypeDomain);
         this.costWorkTypeService = costWorkTypeService;
         this.dataService = dataService;
         this.$state = $state;

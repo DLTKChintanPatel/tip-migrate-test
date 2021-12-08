@@ -1,4 +1,4 @@
-// LINT_TAG EEFBA0ABEDC98DCE0378A35AFD454BE39EF68669492B8E5A431DC6E98F19A512
+// LINT_TAG 76256E0D0EFF11F713F6C5D47C2D90EDCF489D9F53E10E70A03DE4DD2ACE3BD1
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,7 @@ class changePriorityDomain {
         this.gridDataResults = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
+        this.queryData.usingChildren = false;
     }
 
     createRecord() {

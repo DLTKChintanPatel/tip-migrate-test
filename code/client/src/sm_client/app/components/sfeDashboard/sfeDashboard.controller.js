@@ -1,4 +1,4 @@
-// LINT_TAG A2079ABE95ADFAC79329FD8EA4EE1E483CC0B6E89D9A0FD061A2DC65E0D92A17
+// LINT_TAG 6530F1B8869E0E1867A9C3639E993F86B7C8C17217E345971E09517268FC8B27
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -527,13 +527,16 @@ class SfeDashboardController extends ComponentController {
         }
     }
 
-    openSkillPersonnelFindFormModal(rowIndex) {
+    openSkillPersonnelFindFormModal(workAssignmentPk) {
         this.findFormLoaded.skillPersonnelFindForm = true;
+        let rowIndex = this.workAssignmentsGridData.findIndex((workAssignment) => {
+            return workAssignment.workOrderOperationStepsPk == workAssignmentPk;
+        });
         this.rowIndex = rowIndex;
         this.skillsRequired = this.workAssignmentsGridData[rowIndex].skillsRequired;
         this.businessUnit = this.userData.businessUnit;
         this.operationType = this.workAssignmentsGridData[rowIndex].operationType;
-        this.timeout(() => {
+        this.timeout( () => {
             openSkillPersonnelFindForm(this, this.skillsRequired, this.businessUnit, this.operationType);
         }, 0);
     }

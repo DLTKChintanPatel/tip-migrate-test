@@ -101,8 +101,11 @@
                     <span class="glyphicon glyphicon-dashboard" title="{{vm.vari[0].DASHBOARD}}" />
                 </a>
                 <!-- <a ui-sref="app.transfer({'workFlow': vm.tabWorkFlow})" target="_blank"> -->
-                <a ng-click="vm.launchNewTab()"">
+                <a ng-click="vm.launchNewTab()">
                     <span class="fa fa-external-link" title="{{vm.vari[0].OPEN_APPLICATION_IN_TAB}}"></span>
+                </a>
+                <a href="#" ng-click="vm.openClockOnOffModal()">
+                    <span class="glyphicon glyphicon-time" title="{{vm.vari[0].CLOCK_ON_OFF}}"></span>
                 </a>
             </div>
             <!-- END LOGO -->
@@ -792,6 +795,9 @@ j
 
 <!--Sfe multiple operation clock-->
 <tipsfemultiopclock lang='vm.vari[0]' pagescope='vm'></tipsfemultiopclock>
+
+<!--Clock On/Off-->
+<tipsfeclock lang='vm.vari[0]' pagescope='vm'></tipsfeclock>
 
 <script>
  $('.panel-collapse').on('show.bs.collapse', function () {

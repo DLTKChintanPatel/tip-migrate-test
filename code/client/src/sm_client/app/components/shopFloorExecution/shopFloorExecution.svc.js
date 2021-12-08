@@ -1,4 +1,4 @@
-// LINT_TAG 817FD0640D6FE5A6E1A5CD59C2DAAC367876E5D623780183C8226D6CDA28E577
+// LINT_TAG 89C3B0CDB44A104A95E0119DE658A1A31B80318CB4A02034495B0B67D97BFAD6
 'use strict';
 import $log from 'hlog';
 
@@ -866,6 +866,12 @@ class ShopFloorExecutionService {
                     var newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue);
                 }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'llCustCode',
+                "caption":      lang.CUSTOMER_CODE,
+                "allowEditing": false
             }
         ];
         return columns;
@@ -1287,6 +1293,21 @@ class ShopFloorExecutionService {
                 "alignment": "center",
                 "dataField": 'partRevision',
                 "caption":   lang.PART_REVISION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'invAbbr',
+                "caption":   lang.INV_ABBREV
+            },
+            {
+                "alignment":          "center",
+                "dataField":          'commonStockFl',
+                "caption":            lang.COMMON_INVENTORY,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.commonStockFl == 'T' || data.commonStockFl == true) ? true : false;
+                    return cellvalue;
+                },
             }
 
         ];

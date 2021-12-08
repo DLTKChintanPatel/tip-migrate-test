@@ -1,11 +1,11 @@
-// LINT_TAG 8CF5CF919AC8FC7671548017C072632E1168A62B2C54A4B348841E25E0BC6558
+// LINT_TAG 5677F9B43494302204F6A851EAA83B79283923B0D179A64D4A2BBB2CF38E6FCC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class EnvironmentController extends ComponentController {
     constructor(name, environmentService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, environmentDomain);
         this.domain = environmentDomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;

@@ -1,4 +1,4 @@
-// LINT_TAG 62E5437F145070F67DFAE48E6449276350EEFFE2037D3767AB3923351E55E7FE
+// LINT_TAG 81D84DCC0DDD30E86CE0653E8F1F36ECEEB9C3CE12EEE644C9F77A7D0FE3B1B6
 'use strict';
 import $log from 'hlog';
 import dmDepartmentToApprovalRelationController from '../dmDepartmentToApprovalRelation.controller';
@@ -42,7 +42,7 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
     loadData() {
         let params = {
             "deptNumber":   this.domain.currentSelectedRecord.deptNumber,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
         this.dmDepartmentToApprovalRelationFormViewService.getDmDeptToApprovalGroupRelationList(params).then(data => {
             if (data.message) {
@@ -310,11 +310,11 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
     }
 
     canInsert() {
-        return !this.domain.screenReadOnly && !this.domain.recordEdited && !this.objectIsEmpty(this.domain.currentSelectedRecord);
+        return !this.domain.screenReadOnly && !this.domain.recordEdited && !this.objectIsEmpty(this.domain.currentSelectedRecord) && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
     }
 
     canDelete() {
-        return !this.domain.screenReadOnly && !this.domain.recordEdited && this.domain.currentSelectedRelation && this.domain.currentSelectedRelation.businessUnit == this.userData.businessUnit;
+        return !this.domain.screenReadOnly && !this.domain.recordEdited && this.domain.currentSelectedRelation && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
     }
 
     canSaveOrCancel() {

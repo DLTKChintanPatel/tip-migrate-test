@@ -1,4 +1,4 @@
-// LINT_TAG A480D1FE722CE0567A390050D2775B71AA8EC4C5A3C4765CD9006A74B6FDF389
+// LINT_TAG 26527B89C1788C9C1E3F8A31E6D08E7E3D5DDB5B582BCBE038F4C6C541DC7D7D
 'use strict';
 import $log from 'hlog';
 import EventLocationController from '../eventLocation.controller';
@@ -22,6 +22,7 @@ class EventLocationQueryController extends EventLocationController {
         $log.info('clearQuery');
         this.domain.queryData = {};
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -31,6 +32,7 @@ class EventLocationQueryController extends EventLocationController {
             "eventLocDesc":  this.domain.queryData.eventLocDesc,
             "rStatus":       this.domain.active == true ? "A" : "I",
             "businessUnit":  this.userData.businessUnit,
+            "queryLbu":      this.domain.queryData.usingChildren
         };
         this.eventLocationQueryService.getEventLocationList(params)
             .then(data => {

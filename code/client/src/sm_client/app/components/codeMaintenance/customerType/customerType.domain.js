@@ -1,4 +1,4 @@
-// LINT_TAG CF044979478BF082E95D6685EC808CF0A491BCF361BA64E3CBC3B7DDFF94BA81
+// LINT_TAG D9171EBF7C8716B671C4067CBF5CFDFD5101E408B78E287FBEB776239503A273
 'use strict';
 import $log from 'hlog';
 
@@ -16,23 +16,24 @@ class CustomerTypeDomain {
         this.currentRecordIndex = 0;
         this.originalGridData = [];
         this.originalGridDataResults = [];
-        this.isScreenReadOnly =false;
+        this.isScreenReadOnly = false;
         this.queryData = {
-            active: true
+            "active":        true,
+            "usingChildren": false
         };
         this.mapSource = {};
     }
 
     createMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.originalGridData.slice(),
-            paginate: false
+            "store":    this.originalGridData.slice(),
+            "paginate": false
         });
     }
 
     dumpToLog () {
         $log.info( 'customerTypeDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new CustomerTypeDomain();

@@ -1,4 +1,4 @@
-// LINT_TAG EEFBA0ABEDC98DCE0378A35AFD454BE39EF68669492B8E5A431DC6E98F19A512
+// LINT_TAG 3E024ADA1EF9462E210C85B25D99E81E89663642C44D7D4AE976239D1C8F62C1
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,7 @@ class changeDispositionDomain {
         this.gridDataResults = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
+        this.queryData.usingChildren = false;
     }
 
     createRecord() {

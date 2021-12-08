@@ -1,11 +1,11 @@
-// LINT_TAG 1D5B44A8F00E057016D6B89B09CC7D6628B19E4660DECE4F1895566C795CCB7F
+// LINT_TAG C8DA26B9F0F7D87C78379151007039AD580C41C2540AD9E7C0C483A340D802A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class SourceCodeController extends ComponentController {
     constructor(name, sourceCodeService, dataService, $state, sourceCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, sourceCodeDomain);
         this.sourceCodeService = sourceCodeService;
         this.dataService = dataService;
         this.$state = $state;

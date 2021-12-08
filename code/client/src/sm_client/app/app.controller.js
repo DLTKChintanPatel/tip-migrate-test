@@ -11,6 +11,7 @@ import lodash from 'lodash';
 import { gridDoubleClick, gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from './components/grid/grid.controller';
 import { getTreeListInstance } from './components/treeList/treeList.controller';
 import { openMultiOpClockWarningModal } from './components/common/sfeMultiOpClock/sfeMultiOpClock.controller';
+import { runMultiClock } from './components/common/sfeClock/sfeClock.controller';
 const REST = new WeakMap(); //TODO: rename this to dataservice, like in the other controllers.
 var context = {};
 
@@ -6708,6 +6709,33 @@ class AppController extends ComponentController {
             helpDocRoot = this.userData.businessUnitObj.webHelpRootDir;
         }
         window.open(helpDocRoot + '/helpDoc/WHP/Default.htm', '_blank');
+    }
+
+    openClockOnOffModal() {
+        this.setInfoForExternalDataSend();
+        this.getPwadmin().then(() => {
+            runMultiClock(this, true);
+        });
+    }
+
+    setInfoForExternalDataSend() {
+        this.domain.selectedWorkOrderData = this.dataService.getSelectedWorkOrderData();
+        this.domain.currentOperationInfo = this.dataService.getCurrentOperationInfo();
+    }
+
+    getPwadmin() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getSFEPwAdmin(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.sfePwadmin = data.data.sfePwAdmin;
+            }
+        });
     }
 }
 

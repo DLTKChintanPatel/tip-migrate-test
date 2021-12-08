@@ -1,4 +1,4 @@
-// LINT_TAG D37CF4F6C72258759783A8A5FC265D787CD479A0848655D2658F460BDA22A57E
+// LINT_TAG 4902A99609B343616C81C58BA05F9FF63EEF6CDECC26A60407467D64196D501D
 'use strict';
 import $log from 'hlog';
 
@@ -14,11 +14,12 @@ class CAHumanFactoryCategoryDomain {
         this.queryDataRow = {};
         this.saveCaCategoryDataGridData = [];
         this.caHumanFactoryCategoryGridData = [];
+        this.queryData.usingChildren = false;
     }
-    
 
     clearQueryData() {
         this.queryData = {};
+        this.queryData.usingChildren = false;
     }
 
     clear () {
@@ -27,7 +28,7 @@ class CAHumanFactoryCategoryDomain {
 
     dumpToLog () {
         $log.info( 'caHumanFactoryCategoryDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new CAHumanFactoryCategoryDomain();
