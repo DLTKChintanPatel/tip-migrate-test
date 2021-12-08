@@ -1,4 +1,4 @@
-// LINT_TAG 9D1A2DD35A165BE9393DE682A6CF47D68E269AE1EFF6B22A9060F6C39116F384
+// LINT_TAG 372466FDA4DA6C82460136557E8F6690CA7B09E1E201B1CFF07E42CD52682434
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,8 +32,18 @@ public class GDpmResultsDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sql = new StringBuilder(128);
-        
-        sql.append("SELECT G_DPM_RESULTS.*,\n" +
+
+        sql.append("SELECT G_DPM_RESULTS.DPM_SN,\n" +
+                    "       G_DPM_RESULTS.PART_NUMBER,\n" +
+                    "       G_DPM_RESULTS.OPERATION_CODE,\n" +
+                    "       G_DPM_RESULTS.CALC_DATE,\n" +
+                    "       G_DPM_RESULTS.OPPORTUNITY_QTY,\n" +
+                    "       G_DPM_RESULTS.DEFECT_QTY,\n" +
+                    "       G_DPM_RESULTS.DPM_1,\n" +
+                    "       G_DPM_RESULTS.DPM_3,\n" +
+                    "       G_DPM_RESULTS.APPLIES_TO,\n" +
+                    "       G_DPM_RESULTS.BUSINESS_UNIT,\n" +
+                    "       G_DPM_RESULTS.G_DPM_RESULTS_PK,\n" +
                     "       G_ITEM_MASTER.PART_GROUP,\n" +
                     "       G_ITEM_MASTER.PROPRIETARY,\n" +
                     "       G_ITEM_MASTER.COUNTRY_CODE\n" +
