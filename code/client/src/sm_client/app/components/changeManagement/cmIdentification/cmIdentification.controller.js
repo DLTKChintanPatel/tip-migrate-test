@@ -1,4 +1,4 @@
-// LINT_TAG 6013A51E2AE2CF581542319EBEACACC9260436403A2A7B58141EC7DF8B9FCF4D
+// LINT_TAG 5BBCCAFA4E536CD98FF2918DBB9321EA1BD680B61F6BB656E1E5D1C6579257D6
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -1197,7 +1197,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             {
                 "id":                      "cmMslLevel",
                 "elementType":             "input",
-                "displayLabelID":          "MOISTURE_SENSITIVITY",
+                "displayLabelID":          "MOISTURE_SENSITIVITY_LEVEL",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,

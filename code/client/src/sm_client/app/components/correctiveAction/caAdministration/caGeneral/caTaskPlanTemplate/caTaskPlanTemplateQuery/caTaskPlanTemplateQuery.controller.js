@@ -1,4 +1,4 @@
-// LINT_TAG 2C04B9C530C4635AF446B62F7BF8C4287E3F933E07080E5B8A2E76B6D29792D6
+// LINT_TAG 583FA33271BF8C8043EEC46F3D39526B56232BF252380EFA804004530EDA2AC4
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -42,6 +42,7 @@ class caTaskPlanTemplateQueryController extends caTaskPlanTemplateController {
             "businessUnit": this.userData.businessUnit,
             "templateName": this.queryData.templateName ? this.queryData.templateName.toUpperCase() : "",
             "templateDesc": this.queryData.templateDesc ? this.queryData.templateDesc : "",
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getCaTemplateNameList(params)
             .then(data => {
@@ -64,6 +65,7 @@ class caTaskPlanTemplateQueryController extends caTaskPlanTemplateController {
 
     clearTemplateName() {
         this.queryData = [];
+        this.domain.usingChildren = false;
     }
 
     modelClickYes() {

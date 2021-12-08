@@ -1,4 +1,4 @@
-// LINT_TAG B81D4080A9D2501E6D0B8B0868EDDE76206755EE6A2FE11E446268E6E4A83485
+// LINT_TAG C8C71CDD0F7B953849EB41603EA21B7AE8DFFA0F4DECFDA28A7851832F7CF304
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -216,7 +216,8 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     loadData() {
         let params = {
             "templateULSN": this.domain.currentSelectedRecord.templateULSN,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dmTaskPlanTemplateResultService.getTaskTemplateLowerList(params).then(data => {
             if (data.message) {

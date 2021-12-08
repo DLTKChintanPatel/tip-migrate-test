@@ -1,11 +1,11 @@
-// LINT_TAG BBACF2B6EA38E6055342183DEB836232B915C2BDD6ECF3762340C572C511A5ED
+// LINT_TAG CB8534D70F3AA2C1FEB6664C2649E2133D74F7A7A8FFC343CE80D6D4BB1E4747
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
 
 const AP = new WeakMap();
-class dmDepartmentToApprovalRelationDomain{
-    constructor(){
+class dmDepartmentToApprovalRelationDomain {
+    constructor() {
         AP.set( this, {} );
         this.clear();
     }
@@ -21,6 +21,7 @@ class dmDepartmentToApprovalRelationDomain{
         this.currentRelationGridResults = [];
         this.currentSelectedRelation = {};
         this.originalRelationData = {};
+        this.queryData.usingChildren = false;
     }
 
     dumpToLog () {

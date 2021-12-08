@@ -1,4 +1,4 @@
-// LINT_TAG 2E2AB67303E7BEE03FA2542371EDCC69461E78C61F9925C18901A5E012AC9A5E
+// LINT_TAG DB8FB12F717135755A30CB2937425E304116543022F87ECC47DE968C5126D2FC
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +14,7 @@ class AmPassFailCodeDomain {
         this.currentRecordIndex = -1;
         this.readOnly = false;
         this.recordChanged = false;
+        this.usingChildren = false;
     }
 
     clear() {

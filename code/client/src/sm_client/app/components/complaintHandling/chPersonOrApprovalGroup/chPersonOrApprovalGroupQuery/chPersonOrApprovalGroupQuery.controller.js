@@ -1,4 +1,4 @@
-// LINT_TAG 119E4385EA4972FAF94C0EB25EE53E266037E32DF419E3337D54A3300E0C69C1
+// LINT_TAG 4DCF6884EE42D5ACC626D67DC7089580F525F43DEA57E8106E5DF37C4DB30CD3
 
 'use strict';
 import ChPersonOrApprovalGroupController from '../chPersonOrApprovalGroup.controller';
@@ -44,7 +44,8 @@ class ChPersonOrApprovalGroupQueryController extends ChPersonOrApprovalGroupCont
                 "firstname":    this.domain.query.person.firstName,
                 "lastname":     this.domain.query.person.lastName,
                 "orderBy":      this.domain.query.person.orderBy,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "queryLbu":     this.domain.query.usingChildren
             };
             this.chPersonOrApprovalGroupQueryService.getChPersonList(params).then(data => {
                 if (data.message) {
@@ -59,7 +60,8 @@ class ChPersonOrApprovalGroupQueryController extends ChPersonOrApprovalGroupCont
             const params = {
                 "approvalGroup": this.domain.query.approvalGroup.approvalGroup,
                 "description":   this.domain.query.approvalGroup.description,
-                "businessUnit":  this.userData.businessUnit
+                "businessUnit":  this.userData.businessUnit,
+                "queryLbu":      this.domain.query.usingChildren
             };
             this.chPersonOrApprovalGroupQueryService.getChApprovalGroupList(params).then(data => {
                 if (data.message) {
@@ -79,7 +81,8 @@ class ChPersonOrApprovalGroupQueryController extends ChPersonOrApprovalGroupCont
             "person": {
                 "orderBy": "department"
             },
-            "approvalGroup": {}
+            "approvalGroup": {},
+            "usingChildren": false
         };
     }
 

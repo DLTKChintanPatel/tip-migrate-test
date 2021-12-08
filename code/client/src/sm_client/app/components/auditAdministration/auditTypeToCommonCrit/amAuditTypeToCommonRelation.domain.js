@@ -1,4 +1,4 @@
-// LINT_TAG 537FEB1F43542F6035D5A3C63B2ADE4314A5E2A8E1F4ED768BEAC9A254164203
+// LINT_TAG 760105FA64A99F9AA1BCE801F73437F38A96101233F5179CFE256C8FCC4AA77B
 'use strict';
 import $log from 'hlog';
 
@@ -8,6 +8,9 @@ class AuditTypeToCommonRelationDomain {
         AP.set( this, {} );
         this.mapSource = [];
         this.memoMap = new Map();
+        this.usingChildren = false;
+        this.auditTypeList = [];
+        this.currentAuditTypeData = {};
     }
 
     clear () {
@@ -18,37 +21,37 @@ class AuditTypeToCommonRelationDomain {
         $log.info( 'amAuditTypeToCommonRelationDomain', AP.get( this ) );
     }
 
-    setAuditTypeList(data){
+    setAuditTypeList(data) {
         this.auditTypeList = data;
     }
 
-    getAuditTypeList(){
-        return this.auditTypeList
+    getAuditTypeList() {
+        return this.auditTypeList;
     }
 
-    getCurrentAuditTypeCodeData(){
-        return this.currentAuditTypeData 
+    getCurrentAuditTypeCodeData() {
+        return this.currentAuditTypeData;
     }
 
-    setCurrentAuditTypeCodeData(data){
+    setCurrentAuditTypeCodeData(data) {
         this.currentRecordIndex = this.auditTypeListForUI.findIndex(audit => audit.auditTypeCode === data.auditTypeCode);
-        this.currentAuditTypeData = data
+        this.currentAuditTypeData = data;
     }
 
-    getAuditTypeListForUI(){
-        return this.auditTypeListForUI
+    getAuditTypeListForUI() {
+        return this.auditTypeListForUI;
     }
 
-    setAuditTypeListForUI(data){
-        this.auditTypeListForUI = data
+    setAuditTypeListForUI(data) {
+        this.auditTypeListForUI = data;
     }
 
-    clearAuditTypeToCommCritDomain(){
-        this.auditTypeList = []
-        this.currentAuditTypeData ={};
-        this.currentAuditTypeRecordIndex = 0
-        this.auditTypeListForUI =[]
-        this.auditTypeGridState = {}
+    clearAuditTypeToCommCritDomain() {
+        this.auditTypeList = [];
+        this.currentAuditTypeData = {};
+        this.currentAuditTypeRecordIndex = 0;
+        this.auditTypeListForUI = [];
+        this.auditTypeGridState = {};
     }
 
     static factory () {

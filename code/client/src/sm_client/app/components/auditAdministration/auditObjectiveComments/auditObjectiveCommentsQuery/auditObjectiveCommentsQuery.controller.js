@@ -1,4 +1,4 @@
-// LINT_TAG 10BD3566D35026196E43C15AC4DFB33DE0BAEC2469313A684BAA4CC864837763
+// LINT_TAG E63C9A366D79EE6BF9C7BDC55D943B62AC16E6D93B673D21961D2B2C36D712A5
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -32,6 +32,7 @@ class AuditObjectiveCommentsQueryController extends AuditObjectiveCommentsContro
         params.businessUnit = this.userData.businessUnit;
         params.description = this.domain.descQuery;
         params.rStatus = this.domain.activeQuery ? 'A' : 'I';
+        params.queryLbu = this.domain.usingChildren;
 
         var self = this;
         this.auditObjectiveCommentsQueryService.getObjectiveComments(params).then(data => {
@@ -63,6 +64,7 @@ class AuditObjectiveCommentsQueryController extends AuditObjectiveCommentsContro
     clearFields() {
         this.domain.activeQuery = true;
         this.domain.descQuery = '';
+        this.domain.usingChildren = false;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 65DCD1EC50F48743BDEAEF32396D2DB8F2622F6D9D501AB0710D4AD9217D4BFA
+// LINT_TAG F2F4A22EC1BB2F22FC52BCFF7C0B4095DE41EC195EC18090B6F387B5F84BFCAA
 'use strict';
 import $log from 'hlog';
 import KeywordController from '../keyword.controller';
@@ -33,6 +33,7 @@ class KeywordQueryController extends KeywordController {
             "keyword":      this.domain.queryModel.keyword,
             "rStatus":      this.domain.queryModel.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryModel.usingChildren
         };
 
         this.domain.isActiveQuery = this.domain.queryModel.active;

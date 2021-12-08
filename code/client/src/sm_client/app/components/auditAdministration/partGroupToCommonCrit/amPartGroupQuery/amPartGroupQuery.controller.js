@@ -1,4 +1,4 @@
-// LINT_TAG FF49C06220279CF13DBE451C57A7CF118F1D0182C5A8016E0CA38B3CA7CCA39F
+// LINT_TAG 5CE7BA30A81A1541052F72870EF118422CD8DE4E827BE757CF157654C4119F54
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -22,7 +22,7 @@ class AmPartGroupQueryController extends PartGroupToCommonRelationController {
         let params = {
             "description":   this.partGroupDesc,
             "partGroup":     this.partGroup ? this.partGroup.toUpperCase() : this.partGroup,
-            "usingChildren": this.usingChildren,
+            "usingChildren": this.domain.usingChildren
         };
         this.amPartGroupQueryService.getPartGroupListForPartGroupToCommonRel(params).then(data =>{
             if (data.message) {
@@ -40,7 +40,7 @@ class AmPartGroupQueryController extends PartGroupToCommonRelationController {
     clearFields() {
         this.partGroupDesc = "";
         this.partGroup = "";
-        this.usingChildren = false;
+        this.domain.usingChildren = false;
     }
 }
 
