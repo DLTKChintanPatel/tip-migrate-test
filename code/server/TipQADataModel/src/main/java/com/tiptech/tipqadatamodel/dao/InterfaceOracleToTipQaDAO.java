@@ -1,4 +1,4 @@
-// LINT_TAG FA2E001FA7CF801D74DD0E77BA3813214459AB2CE4086E2757C30ADEF6A73D85
+// LINT_TAG 58E97BB54C75020A4196C7C81E2E4210FD5BB0A4E6A6F59DF7AD0B87AA64DE35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5565,7 +5565,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgInventoryTransaction.setPartRevision((String) queryResult[index++]);
                         stgInventoryTransaction.setSubinventoryCode((String) queryResult[index++]);
                         queryColumnValue = (Number) queryResult[index++];
-                        stgInventoryTransaction.setLocatorId(isNull(queryColumnValue) ? null : queryColumnValue.longValue());
+                        stgInventoryTransaction.setLocatorId(isNull(queryColumnValue) ? null : Long.toString(queryColumnValue.longValue()));
                         stgInventoryTransaction.setLocationDescription((String) queryResult[index++]);
                         stgInventoryTransaction.setRowOrShelf((String) queryResult[index++]);
                         stgInventoryTransaction.setRack((String) queryResult[index++]);

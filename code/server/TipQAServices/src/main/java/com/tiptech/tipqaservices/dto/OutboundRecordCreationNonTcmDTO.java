@@ -1,4 +1,4 @@
-// LINT_TAG 68C0433AC2B14CD9891B26FAF5120CA8B8332C4E5988C56C22EDC174FC281A41
+// LINT_TAG E4341C085D32775C9DD95FD2C2E20EDFB51E444D6A471D4D265A4DD8F8323833
 package com.tiptech.tipqaservices.dto;
 
 import java.math.BigDecimal;
@@ -14,7 +14,7 @@ public class OutboundRecordCreationNonTcmDTO {
     private String businessUnit;
     private Long projectId;
     private Long taskId;
-    private Long locatorId;
+    private String locatorId;
     private String lotNumber;
     private String serialnum;
     private BigDecimal transactionQuantity;
@@ -87,11 +87,11 @@ public class OutboundRecordCreationNonTcmDTO {
         this.taskId = taskId;
     }
 
-    public Long getLocatorId() {
+    public String getLocatorId() {
         return locatorId;
     }
 
-    public void setLocatorId(Long locatorId) {
+    public void setLocatorId(String locatorId) {
         this.locatorId = locatorId;
     }
 
