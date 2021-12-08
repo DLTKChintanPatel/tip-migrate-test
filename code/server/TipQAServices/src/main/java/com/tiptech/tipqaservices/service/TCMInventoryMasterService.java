@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -288,6 +289,9 @@ public class TCMInventoryMasterService {
 
     @Autowired
     private GtAssetToStockRoomRelDAO gtAssetToStockRoomRelDAO;
+    
+    @Autowired
+    private UserDAO userDAO;
 
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
@@ -1179,14 +1183,17 @@ public class TCMInventoryMasterService {
                     gHostTrans.setHostOrderNumber(allocationStatus.getHostTransactionTypeId());
                     gHostTrans.setInventoryUom(gLotTransResponse.gLotTransactions.getUnitOfMeasure());
                     gHostTrans.setPartRevision(gLotTransResponse.gLotTransactions.getPartRevision());
-                    gHostTrans.setWarehouse(gLotTransResponse.gLotTransactions.getHostOrganization());
-                    gHostTrans.setPartNumber(gLotTransResponse.gLotTransactions.getHostOrganization());
+                    gHostTrans.setWarehouse(gLotTransResponse.gLotTransactions.getWarehouse());
+                    gHostTrans.setPartNumber(gLotTransResponse.gLotTransactions.getPartNumber());
                     gHostTrans.setDateCompleted(dateUtils.getCurrentUTCDate());
                     gHostTrans.setTranstat("R");
                     gHostTrans.setBusinessUnit(materialAllocation.getBusinessUnit());
                     gHostTrans.setProjectId(gLotTransResponse.gLotTransactions.getProjectId());
                     gHostTrans.setTaskId(gLotTransResponse.gLotTransactions.getTaskId());
                     gHostTrans.setLocatorId(gLotTransResponse.gLotTransactions.getLocatorId());
+                    gHostTrans.setHostOrganization(gLotTransResponse.gLotTransactions.getHostOrganization());
+                    gHostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
+                    gHostTrans.setInvAbbrev(gLotTransResponse.gLotTransactions.getInvAbbr());
                     gHostTransDAO.saveOrUpdateGHostTrans(gHostTrans, true);
 
                     GHostTransDisp gHostTransDisp = new GHostTransDisp();

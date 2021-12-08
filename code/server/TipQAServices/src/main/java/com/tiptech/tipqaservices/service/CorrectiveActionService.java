@@ -1,4 +1,4 @@
-// LINT_TAG 7B951FF9362B0863B800EBA19E9F8E587C859A8B0A081474DBBB07306D587622
+// LINT_TAG 35DA5406CBE2715504110544C6AFB41BCF8807770A8EC1385E58AE9D795FEF31
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3308,7 +3308,12 @@ public class CorrectiveActionService extends BaseDAO {
 
     public CaHumanFactoryCategoryListResponseDTO getCaHumanFactoryCategories(CaHumanFactoryCategoryListRequestDTO request) {
         CaHumanFactoryCategoryListResponseDTO response = new CaHumanFactoryCategoryListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<CaHumanFactorCategory> humanFactorCategoryList = caHumanFactorCategoryDAO.getCaHumanFactoryCategoriesByQuery(request, businessUnitList);
         response.setCaHumanFactoryCategoryList(humanFactorCategoryList);
         return response;
@@ -3390,8 +3395,12 @@ public class CorrectiveActionService extends BaseDAO {
 
     public CaTemplateNameListResponseDTO getTemplateNameList(CaTemplateNameListRequestDTO request) {
         CaTemplateNameListResponseDTO response = new CaTemplateNameListResponseDTO();
-
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<CaTaskPlanTemplateUpper> templateNameList = correctiveActionDAO.getTemplateNameList(request.getTemplateName(), request.getTemplateDesc(), businessUnits);
         response.setTemplateNameList(templateNameList);
 
@@ -3402,7 +3411,12 @@ public class CorrectiveActionService extends BaseDAO {
         CaTaskPlanTemplateNameResponseDTO response = new CaTaskPlanTemplateNameResponseDTO();
         List<CaTaskPlanTemplateLowerDTO> res = new ArrayList();
 
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<CaTaskPlanTemplateLower> caTaskPlanTemplateLowerData = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTemplateUlsn(), businessUnits);
 
         for (int i = 0; i < caTaskPlanTemplateLowerData.size(); i++) {
@@ -3467,6 +3481,7 @@ public class CorrectiveActionService extends BaseDAO {
             CaTaskPlanTemplateNameRequestDTO caTaskPlanTemplateNameRequestDTO = new CaTaskPlanTemplateNameRequestDTO();
             caTaskPlanTemplateNameRequestDTO.setTemplateUlsn(request.getTemplateUlsn());
             caTaskPlanTemplateNameRequestDTO.setBusinessUnit(request.getBusinessUnit());
+            caTaskPlanTemplateNameRequestDTO.setQueryLbu(request.getQueryLbu());
             response = getCaTaskPlanTemplateNameData(caTaskPlanTemplateNameRequestDTO);
         }
         return response;
@@ -3479,6 +3494,7 @@ public class CorrectiveActionService extends BaseDAO {
         CaTaskPlanTemplateNameRequestDTO caTaskPlanTemplateNameRequestDTO = new CaTaskPlanTemplateNameRequestDTO();
         caTaskPlanTemplateNameRequestDTO.setTemplateUlsn(request.getTemplateUlsn());
         caTaskPlanTemplateNameRequestDTO.setBusinessUnit(request.getBusinessUnit());
+        caTaskPlanTemplateNameRequestDTO.setQueryLbu(request.getQueryLbu());
         response = getCaTaskPlanTemplateNameData(caTaskPlanTemplateNameRequestDTO);
 
         return response;
@@ -3511,6 +3527,7 @@ public class CorrectiveActionService extends BaseDAO {
         res.setTemplateName(request.getLastQueriedTemplateName());
         res.setTemplateDesc(request.getLastQueriedTemplateDesc());
         res.setBusinessUnit(request.getBusinessUnit());
+        res.setQueryLbu(request.getQueryLbu());
         response = getTemplateNameList(res);
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 8BF2A0662AC192083267558CDC85D01FE48EC8E064DFAF130BD8ECE0B4A5F929
+// LINT_TAG 5E83FF2712AFCD7B1366C64F16324F10A90F54FB6C1B5378468497BD0039595
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -19,7 +19,7 @@ public class STGInventoryTransaction extends StgMasterBase {
     private String partDescription;     //VARCHAR2	(240)
     private String partRevision;        //VARCHAR2(3)
     private String subinventoryCode;    //	VARCHAR2	(10)
-    private Long locatorId;             //Number
+    private String locatorId;           //  VARCHAR2    (15)
     private String locationDescription;     //VARCHAR2	(50)
     private String rowOrShelf;            //	VARCHAR2	(40)
     private String rack;                    //	VARCHAR2	(40)
@@ -118,11 +118,11 @@ public class STGInventoryTransaction extends StgMasterBase {
         this.subinventoryCode = subinventoryCode;
     }
 
-    public Long getLocatorId() {
+    public String getLocatorId() {
         return locatorId;
     }
 
-    public void setLocatorId(Long locatorId) {
+    public void setLocatorId(String locatorId) {
         this.locatorId = locatorId;
     }
 

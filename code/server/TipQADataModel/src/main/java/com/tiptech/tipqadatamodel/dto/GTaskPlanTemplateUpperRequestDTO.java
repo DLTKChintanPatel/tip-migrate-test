@@ -1,4 +1,4 @@
-// LINT_TAG 777722CE461CFFFC009B48722BEE7CEA8257B02E6A6B2589C37A53C8AD981C29
+// LINT_TAG A1EE3347D11B4D59EA200A02AA0694D2B29D5D743B15DB12BB69372AD3CC02E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,8 +34,17 @@ public class GTaskPlanTemplateUpperRequestDTO extends RequestDTO {
     private List<GTaskPlanTemplateLower> gtaskPlanTemplateLower;
     private String appliesToAPQ;
     private String appliesToCM;
+    private Boolean queryLbu = false;
 
     public GTaskPlanTemplateUpperRequestDTO() {
+    }
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
     }
 
     public long getTemplateULSN() {

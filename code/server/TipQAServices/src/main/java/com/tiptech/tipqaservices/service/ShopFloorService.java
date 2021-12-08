@@ -1,4 +1,4 @@
-// LINT_TAG 62E8502C50A2F2AF1D83A08E9642DEDDCEDC6DB36A3FDFD479C6805ED86BB76F
+// LINT_TAG 189DCDF46ACD0B9DB84049E2E3E3EF993054CD321BA11EE5756AB03885375A2C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5410,7 +5410,7 @@ public class ShopFloorService {
                 hostTrans.setLocationAccept(material.getSubinventory());
                 hostTrans.setInventoryUom(material.getUnitOfMeasure());
                 hostTrans.setPartRevision(material.getPartRevision());
-                hostTrans.setWarehouse(material.getHostOrganization());
+                hostTrans.setWarehouse(material.getWarehouse());
                 hostTrans.setPartNumber(material.getPartNumber());
                 hostTrans.setDateCompleted(today);
                 hostTrans.setTranstat("R");
@@ -5421,6 +5421,7 @@ public class ShopFloorService {
                 hostTrans.setDateModified(today);
                 hostTrans.setInvAbbrev(material.getInvAbbr());
                 hostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
+                hostTrans.setHostOrganization(material.getHostOrganization());
                 long GHostTransPk = inspectionDAO.saveGHostTrans(hostTrans);
                 GHostTransDisp hostTransDisp = new GHostTransDisp();
                 hostTransDisp.setgHostTransPk(GHostTransPk);

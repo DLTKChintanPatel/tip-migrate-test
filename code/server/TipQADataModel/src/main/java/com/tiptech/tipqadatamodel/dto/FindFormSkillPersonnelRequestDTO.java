@@ -1,4 +1,4 @@
-// LINT_TAG 35D0A4E91C81DCC2FF420FC5B76D19ABF336718CB4101F8332532CE958E59C54
+// LINT_TAG F41A14AAA6096EDE24D2E16A821BEB22A8869A787D0676872F9E2CC6D9AA801E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class FindFormSkillPersonnelRequestDTO extends BaseRequestDTO{
     private String skillLevel;
     private String businessUnit;
+    private String operationType;
 
     public String getSkillLevel() {
         return skillLevel;
@@ -30,5 +31,13 @@ public class FindFormSkillPersonnelRequestDTO extends BaseRequestDTO{
     @Override
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getOperationType() {
+        return operationType;
+    }
+
+    public void setOperationType(String operationType) {
+        this.operationType = operationType;
     }
 }

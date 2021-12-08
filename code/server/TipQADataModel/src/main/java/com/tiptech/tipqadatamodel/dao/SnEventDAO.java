@@ -1,4 +1,4 @@
-// LINT_TAG 5B8D5E0B4C4563289C64779DB0F8CA4699F66752C9D5833FC195E199C7A263D4
+// LINT_TAG 2BC78C54D549D5CA33CFB542CC4E46E45730C48FA72908A57D60FB27C8E449B2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -15,11 +15,14 @@ import com.tiptech.tipqadatamodel.dto.EventPartNumberRelDTO;
 import com.tiptech.tipqadatamodel.dto.EventSegmentRelDTO;
 import com.tiptech.tipqadatamodel.dto.MtbfReportingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MtbfReportingResultDTO;
+import com.tiptech.tipqadatamodel.dto.MtbfSegmentDataResultDTO;
 import com.tiptech.tipqadatamodel.dto.SnAllLogEventInfoDTO;
 import com.tiptech.tipqadatamodel.dto.SnLogEventDTO;
 import com.tiptech.tipqadatamodel.dto.SnLogEventSummaryExtraDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -36,13 +39,18 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.TemporalType;
 import java.math.BigDecimal;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -1199,185 +1207,291 @@ public class SnEventDAO extends BaseDAO{
     }
 
     public List<MtbfReportingResultDTO> getRecordsForMtbfReporting(List<String> buList, MtbfReportingRequestDTO req) {
-        StringBuilder sql = new StringBuilder(1024);
 
-        queryForMtbfReporting(sql, req, buList);
+        List<MtbfSegmentDataResultDTO> mtbfSegmentDataResultList = getMtbfSegmentDataResults(req, buList);
 
-        logger.debug(sql.toString());
+        Map<Long, List<MtbfSegmentDataResultDTO>> mtbfSegmentResultByLogEventPk = ListUtils.groupList(mtbfSegmentDataResultList,
+                MtbfSegmentDataResultDTO::getSnLogEventPk);
 
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        populateSqlConditionalValuesForTrackingReport(query, req, buList);
+        List<Long> allLogEventPks = mtbfSegmentDataResultList.stream()
+                .map(MtbfSegmentDataResultDTO::getSnLogEventPk)
+                .collect(Collectors.toSet())
+                .stream()
+                .toList();
 
-        List<Object[]> queryResponse = query.list();
-
+        if ("dataSegment".equals(req.getDataSource())) {
+            determineAndPopulateDataAfterAndBeforeForDataSegment(mtbfSegmentResultByLogEventPk, req);
+        }
+        mtbfSegmentDataResultList = distinctByLogEventAndElementId(mtbfSegmentDataResultList);
+        mtbfSegmentResultByLogEventPk = ListUtils.groupList(mtbfSegmentDataResultList,
+                MtbfSegmentDataResultDTO::getSnLogEventPk);
+        if (!allLogEventPks.isEmpty()) {
+            if(!"dataSegment".equals(req.getDataSource())) {
+                determineAndPopulateDataAfterAndBeforeForPartNumber(mtbfSegmentResultByLogEventPk, req, allLogEventPks);
+            }
+            mtbfSegmentDataResultList = populateDefectCountWithFilteringAndSorting(mtbfSegmentResultByLogEventPk, mtbfSegmentDataResultList, req, allLogEventPks, buList);
+        }
         List<MtbfReportingResultDTO> response = new ArrayList<>();
-        for (Object[] item : queryResponse) {
-            MtbfReportingResultDTO dto = new MtbfReportingResultDTO(item);
-            response.add(dto);
+        for(MtbfSegmentDataResultDTO mtbfSegmentDataResultDTO: mtbfSegmentDataResultList) {
+            response.add(new MtbfReportingResultDTO(mtbfSegmentDataResultDTO));
         }
 
         return response;
     }
 
-    void queryForMtbfReporting(StringBuilder sql, MtbfReportingRequestDTO req, List<String> buList) {
-        buList = buList.stream().map(bu -> "'" + bu.replaceAll("'", "''") + "'").collect(Collectors.toList());
-        String buListString = String.join(", ", buList);
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH);
+    List<MtbfSegmentDataResultDTO> getMtbfSegmentDataResults(MtbfReportingRequestDTO req, List<String> buList) {
+        StringBuilder sql = new StringBuilder();
 
-        String dateEvaluateFrom = null;
-        if (!isNull(req.getDateEvaluateFrom())) {
-            dateEvaluateFrom = "'" + simpleDateFormat.format(req.getDateEvaluateFrom()) + "'";
-        }
+        boolean includeUiElements = "dataSegment".equals(req.getDataSource()) || "segmentName".equals(req.getOrderBy())
+                || !isNullorEmpty(req.getSegmentName())
+                || !isNullorEmpty(req.getSegmentType());
+        boolean includeCustomData = "dataSegment".equals(req.getDataSource());
 
-        String dateEvaluateTo = null;
-        if (!isNull(req.getDateEvaluateTo())) {
-            dateEvaluateTo = "'" + simpleDateFormat.format(req.getDateEvaluateTo()) + "'";
-        }
-
-        sql.append("SELECT DISTINCT SN_LOG_EVENT.PART_NUMBER, \n");
+        sql.append("SELECT SN_LOG_EVENT.PART_NUMBER, \n");
         sql.append("SN_LOG_EVENT.SERIAL_NUMBER, \n");
         sql.append("SN_LOG_EVENT.EVENT_TYPE, \n");
+        sql.append("SN_LOG_EVENT.BUSINESS_UNIT, \n");
+        sql.append("SN_LOG_EVENT.SN_LOG_EVENT_PK \n");
 
-        if ("dataSegment".equals(req.getDataSource()) || "segmentName".equals(req.getOrderBy())) {
-            sql.append("G_UI_ELEMENTS.LABEL, \n");
-        } else {
-            sql.append("NULL AS LABEL, \n");
-        }
-
-        if ("defectCode".equals(req.getOrderBy())) {
-            sql.append("NCLINE_A.DEFECT_CODE, \n");
-        } else {
-            sql.append("NULL AS DEFECT_CODE, \n");
-        }
-
-        if ("dataSegment".equals(req.getDataSource())) {
-            if(req.getDateEvaluateFrom() != null) {
-                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                    sql.append("(SELECT ISNULL(MAX(SN_CUSTOM_DATA_B.NUMBER_VALUE), 0) \n");
-                } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                    sql.append("(SELECT COALESCE(MAX(SN_CUSTOM_DATA_B.NUMBER_VALUE), 0) \n");
-                }
-                sql.append("FROM SN_CUSTOM_DATA SN_CUSTOM_DATA_B \n");
-                sql.append("WHERE SN_CUSTOM_DATA_A.ELEMENT_ID = SN_CUSTOM_DATA_B.ELEMENT_ID \n");
-                sql.append("AND SN_CUSTOM_DATA_A.BUSINESS_UNIT = SN_CUSTOM_DATA_B.BUSINESS_UNIT \n");
-                sql.append("AND SN_CUSTOM_DATA_B.SN_CUSTOM_DATA_PK = \n");
-                sql.append("(SELECT MAX(SN_CUSTOM_DATA_D.SN_CUSTOM_DATA_PK) \n");
-                sql.append("FROM SN_CUSTOM_DATA SN_CUSTOM_DATA_D \n");
-                sql.append("WHERE SN_CUSTOM_DATA_A.ELEMENT_ID = SN_CUSTOM_DATA_D.ELEMENT_ID \n");
-                sql.append("AND SN_CUSTOM_DATA_A.BUSINESS_UNIT = SN_CUSTOM_DATA_D.BUSINESS_UNIT \n");
-                sql.append("AND SN_CUSTOM_DATA_D.DATE_MODIFIED < " + dateEvaluateFrom + " \n");
-                sql.append(")) AS DATA_BEFORE, \n");
-            } else {
-                sql.append(" 0 AS DATA_BEFORE,");
+        if (includeUiElements) {
+            sql.append(", G_UI_ELEMENTS.LABEL \n");
+            if(includeCustomData) {
+                sql.append(" , G_UI_ELEMENTS.ELEMENT_TYPE ");
+                sql.append(" , SN_CUSTOM_DATA_A.ELEMENT_ID");
+                sql.append(" , SN_CUSTOM_DATA_A.DATE_MODIFIED");
+                sql.append(" , SN_CUSTOM_DATA_A.NUMBER_VALUE");
             }
+        }
 
+        sql.append(" FROM SN_LOG_EVENT \n");
+        sql.append("INNER JOIN G_ITEM_MASTER \n");
+        sql.append("ON SN_LOG_EVENT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+        sql.append("AND G_ITEM_MASTER.BUSINESS_UNIT IN :buList \n");
+        sql.append("INNER JOIN G_ITEM_MASTER_EXT \n");
+        sql.append("ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+        sql.append("AND G_ITEM_MASTER_EXT.BUSINESS_UNIT =  G_ITEM_MASTER.BUSINESS_UNIT \n");
+        sql.append("AND G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING = 'T' \n");
+        sql.append("INNER JOIN SN_EVENT_HIST \n");
+        sql.append("ON SN_LOG_EVENT.EVENT_TYPE = SN_EVENT_HIST.EVENT_TYPE \n");
+        sql.append("AND SN_LOG_EVENT.EVENT_REVISION = SN_EVENT_HIST.REVISION \n");
+        sql.append("AND SN_EVENT_HIST.BUSINESS_UNIT IN :buList \n");
+
+        if(includeUiElements) {
+            sql.append("LEFT JOIN SN_EVENT_SEGMENT_REL \n");
+            sql.append("ON SN_EVENT_SEGMENT_REL.EVENT_TYPE = SN_EVENT_HIST.EVENT_TYPE \n");
+            sql.append("AND SN_EVENT_SEGMENT_REL.BUSINESS_UNIT = SN_EVENT_HIST.BUSINESS_UNIT \n");
+            sql.append("AND SN_EVENT_SEGMENT_REL.APPLIES_TO_EVENT = 'T' \n");
+            sql.append("LEFT JOIN G_UI_ELEMENTS \n");
+            sql.append("ON G_UI_ELEMENTS.ELEMENT_ID = SN_EVENT_SEGMENT_REL.ELEMENT_ID \n");
+            sql.append("AND G_UI_ELEMENTS.BUSINESS_UNIT = SN_EVENT_SEGMENT_REL.ORIG_BUSINESS_UNIT \n");
+            sql.append("AND G_UI_ELEMENTS.REVISION = 1 \n"); // since elementType and name is fixed after revision 1
+            if(includeCustomData) {
+                sql.append("LEFT JOIN SN_CUSTOM_DATA SN_CUSTOM_DATA_A \n");
+                sql.append("ON SN_CUSTOM_DATA_A.ELEMENT_ID = G_UI_ELEMENTS.ELEMENT_ID \n");
+                sql.append(" AND SN_CUSTOM_DATA_A.SCREEN_NAME = 'logEvents' \n");
+                sql.append(" AND SN_CUSTOM_DATA_A.SNSN = SN_LOG_EVENT.SN_LOG_EVENT_PK \n");
+                sql.append(" AND SN_CUSTOM_DATA_A.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
+            }
+        }
+
+        sql.append("WHERE SN_LOG_EVENT.BUSINESS_UNIT IN :buList \n");
+
+        if (includeCustomData) {
+            sql.append("AND G_UI_ELEMENTS.G_UI_ELEMENTS_PK IS NOT NULL \n");
+        }
+
+        addQueryConditions(sql, req);
+        addOrderByConditionForTrackingReport(sql, req.getOrderBy());
+        NativeQuery query = sessionFactory.getCurrentSession().createNativeQuery(sql.toString());
+        populateSqlParamsForMtbfSegmentResults(query, req, buList);
+        List<Object[]> list = query.list();
+        List<MtbfSegmentDataResultDTO> response = new ArrayList<>();
+        for(Object[] queryRecord: list) {
+            MtbfSegmentDataResultDTO resultDTO = new MtbfSegmentDataResultDTO();
+            int i = 0;
+            resultDTO.setPartNumber(StringHelper.getStringValueFromQueryResult(queryRecord[i++]));
+            resultDTO.setSerialNumber(StringHelper.getStringValueFromQueryResult(queryRecord[i++]));
+            resultDTO.setEventType(StringHelper.getStringValueFromQueryResult(queryRecord[i++]));
+            resultDTO.setBusinessUnit(StringHelper.getStringValueFromQueryResult(queryRecord[i++]));
+            resultDTO.setSnLogEventPk((queryRecord[i] != null) ? ((BigDecimal) queryRecord[i]).longValueExact() : 0L);
+            i++;
+
+            if (includeUiElements) {
+                resultDTO.setSegmentName(StringHelper.getStringValueFromQueryResult(queryRecord[i++]));
+                if(includeCustomData) {
+                    resultDTO.setElementType(StringHelper.getStringValueFromQueryResult(queryRecord[i++]));
+                    resultDTO.setElementId((queryRecord[i] != null) ? ((BigDecimal) queryRecord[i]).longValueExact() : 0L);
+                    i++;
+                    resultDTO.setCustomDataDateModified((Date) queryRecord[i++]);
+                    resultDTO.setNumberValue((BigDecimal) queryRecord[i]);
+                }
+            }
+            response.add(resultDTO);
+        }
+        return response;
+    }
+
+    private String generateSqlForCurrentIntervalUse(String reportType, Date dateEvaluateFrom, Date dateEvaluateTo, boolean dateBefore) {
+        StringBuilder sql = new StringBuilder();
+        if("Hours".equals(reportType)) {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                sql.append("(SELECT ISNULL(MAX(SN_CUSTOM_DATA_C.NUMBER_VALUE), 0) \n");
+                sql.append("(SELECT ISNULL(MAX(SN_LOG_EVENT_SUMMARY_HIST_A.CURRENT_INTERVAL_HOURS), 0.0) \n");
             } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("(SELECT COALESCE(MAX(SN_CUSTOM_DATA_C.NUMBER_VALUE), 0) \n");
+                sql.append("(SELECT COALESCE(MAX(SN_LOG_EVENT_SUMMARY_HIST_A.CURRENT_INTERVAL_HOURS), 0.0) \n");
             }
-            sql.append("FROM SN_CUSTOM_DATA SN_CUSTOM_DATA_C \n");
-            sql.append("WHERE SN_CUSTOM_DATA_A.ELEMENT_ID = SN_CUSTOM_DATA_C.ELEMENT_ID \n");
-            sql.append("AND SN_CUSTOM_DATA_A.BUSINESS_UNIT = SN_CUSTOM_DATA_C.BUSINESS_UNIT \n");
-            sql.append("AND SN_CUSTOM_DATA_C.SN_CUSTOM_DATA_PK = \n");
-            sql.append("(SELECT MAX(SN_CUSTOM_DATA_E.SN_CUSTOM_DATA_PK) \n");
-            sql.append("FROM SN_CUSTOM_DATA SN_CUSTOM_DATA_E \n");
-            sql.append("WHERE SN_CUSTOM_DATA_A.ELEMENT_ID = SN_CUSTOM_DATA_E.ELEMENT_ID \n");
-            sql.append("AND SN_CUSTOM_DATA_A.BUSINESS_UNIT = SN_CUSTOM_DATA_E.BUSINESS_UNIT \n");
-
-            if (req.getDateEvaluateFrom() != null) {
-                sql.append("AND SN_CUSTOM_DATA_E.DATE_MODIFIED >= " + dateEvaluateFrom + " \n");
-            }
-
-            if (req.getDateEvaluateTo() != null) {
-                sql.append("AND SN_CUSTOM_DATA_E.DATE_MODIFIED <= " + dateEvaluateTo + " \n");
-            }
-
-            sql.append(")) AS DATA_AFTER, \n");
         } else {
-            if("Hours".equals(req.getReportType())) {
-                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                    sql.append("(SELECT ISNULL(MAX(SN_LOG_EVENT_SUMMARY_HIST_A.CURRENT_INTERVAL_HOURS), 0) \n");
-                } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                    sql.append("(SELECT COALESCE(MAX(SN_LOG_EVENT_SUMMARY_HIST_A.CURRENT_INTERVAL_HOURS), 0) \n");
-                }
-            } else {
-                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                    sql.append("(SELECT ISNULL(MAX(SN_LOG_EVENT_SUMMARY_HIST_A.CURRENT_INTERVAL_USE), 0) \n");
-                } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                    sql.append("(SELECT COALESCE(MAX(SN_LOG_EVENT_SUMMARY_HIST_A.CURRENT_INTERVAL_USE), 0) \n");
-                }
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append("(SELECT ISNULL(MAX(SN_LOG_EVENT_SUMMARY_HIST_A.CURRENT_INTERVAL_USE), 0.0) \n");
+            } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                sql.append("(SELECT COALESCE(MAX(SN_LOG_EVENT_SUMMARY_HIST_A.CURRENT_INTERVAL_USE), 0.0) \n");
             }
-
-            sql.append("FROM SN_LOG_EVENT_SUMMARY_HIST SN_LOG_EVENT_SUMMARY_HIST_A \n");
-            sql.append("WHERE SN_LOG_EVENT_SUMMARY_HIST_A.PART_NUMBER = SN_LOG_EVENT.PART_NUMBER \n");
-            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_A.SERIAL_NUMBER = SN_LOG_EVENT.SERIAL_NUMBER \n");
-            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_A.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
-
-            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_A.SN_LOG_EVENT_SUMMARY_HIST_PK = \n");
-            sql.append("(SELECT MAX(SN_LOG_EVENT_SUMMARY_HIST_C.SN_LOG_EVENT_SUMMARY_HIST_PK) \n");
-            sql.append("FROM SN_LOG_EVENT_SUMMARY_HIST SN_LOG_EVENT_SUMMARY_HIST_C \n");
-            sql.append("WHERE SN_LOG_EVENT_SUMMARY_HIST_C.PART_NUMBER = SN_LOG_EVENT.PART_NUMBER \n");
-            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_C.SERIAL_NUMBER = SN_LOG_EVENT.SERIAL_NUMBER \n");
-            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_C.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
-
-            if (req.getDateEvaluateFrom() != null) {
-                sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_C.DATE_MODIFIED < " + dateEvaluateFrom + " \n");
-            } else {
-                sql.append("AND 1 = 0 \n");
-            }
-
-            sql.append(") \n");
-
-
-            sql.append(") AS DATA_BEFORE, \n");
-
-            if("Hours".equals(req.getReportType())) {
-                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                    sql.append("(SELECT ISNULL(MAX(SN_LOG_EVENT_SUMMARY_HIST_B.CURRENT_INTERVAL_HOURS), 0) \n");
-                } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                    sql.append("(SELECT COALESCE(MAX(SN_LOG_EVENT_SUMMARY_HIST_B.CURRENT_INTERVAL_HOURS), 0) \n");
-                }
-            } else {
-                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                    sql.append("(SELECT ISNULL(MAX(SN_LOG_EVENT_SUMMARY_HIST_B.CURRENT_INTERVAL_USE), 0) \n");
-                } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                    sql.append("(SELECT COALESCE(MAX(SN_LOG_EVENT_SUMMARY_HIST_B.CURRENT_INTERVAL_USE), 0) \n");
-                }
-            }
-
-            sql.append("FROM SN_LOG_EVENT_SUMMARY_HIST SN_LOG_EVENT_SUMMARY_HIST_B \n");
-            sql.append("WHERE SN_LOG_EVENT_SUMMARY_HIST_B.PART_NUMBER = SN_LOG_EVENT.PART_NUMBER \n");
-            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_B.SERIAL_NUMBER = SN_LOG_EVENT.SERIAL_NUMBER \n");
-            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_B.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
-
-            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_B.SN_LOG_EVENT_SUMMARY_HIST_PK = \n");
-            sql.append("(SELECT MAX(SN_LOG_EVENT_SUMMARY_HIST_D.SN_LOG_EVENT_SUMMARY_HIST_PK) \n");
-            sql.append("FROM SN_LOG_EVENT_SUMMARY_HIST SN_LOG_EVENT_SUMMARY_HIST_D \n");
-            sql.append("WHERE SN_LOG_EVENT_SUMMARY_HIST_D.PART_NUMBER = SN_LOG_EVENT.PART_NUMBER \n");
-            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_D.SERIAL_NUMBER = SN_LOG_EVENT.SERIAL_NUMBER \n");
-            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_D.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
-
-            if (req.getDateEvaluateFrom() != null) {
-                sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_D.DATE_MODIFIED >= " + dateEvaluateFrom + " \n");
-            }
-
-            if (req.getDateEvaluateTo() != null) {
-                sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_D.DATE_MODIFIED <= " + dateEvaluateTo + " \n");
-            }
-            sql.append(") \n");
-
-            sql.append(") AS DATA_AFTER, \n");
         }
 
-        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            sql.append("(SELECT ISNULL(COUNT(NONCONFORM.NCSN), 0) \n");
-        } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sql.append("(SELECT COALESCE(COUNT(NONCONFORM.NCSN), 0) \n");
+        sql.append("FROM SN_LOG_EVENT_SUMMARY_HIST SN_LOG_EVENT_SUMMARY_HIST_A \n");
+        sql.append("WHERE SN_LOG_EVENT_SUMMARY_HIST_A.PART_NUMBER = SN_LOG_EVENT.PART_NUMBER \n");
+        sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_A.SERIAL_NUMBER = SN_LOG_EVENT.SERIAL_NUMBER \n");
+        sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_A.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
+
+        sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_A.SN_LOG_EVENT_SUMMARY_HIST_PK = \n");
+        sql.append("(SELECT MAX(SN_LOG_EVENT_SUMMARY_HIST_C.SN_LOG_EVENT_SUMMARY_HIST_PK) \n");
+        sql.append("FROM SN_LOG_EVENT_SUMMARY_HIST SN_LOG_EVENT_SUMMARY_HIST_C \n");
+        sql.append("WHERE SN_LOG_EVENT_SUMMARY_HIST_C.PART_NUMBER = SN_LOG_EVENT.PART_NUMBER \n");
+        sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_C.SERIAL_NUMBER = SN_LOG_EVENT.SERIAL_NUMBER \n");
+        sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_C.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
+        if (dateEvaluateFrom != null) {
+            if(dateBefore) {
+                sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_C.DATE_MODIFIED < :dateEvaluateFrom \n");
+            } else {
+                sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_C.DATE_MODIFIED >= :dateEvaluateFrom \n");
+            }
         }
 
-        sql.append("FROM NONCONFORM \n");
+        if (!dateBefore && dateEvaluateTo != null) {
+            sql.append("AND SN_LOG_EVENT_SUMMARY_HIST_C.DATE_MODIFIED <= :dateEvaluateTo \n");
+        }
+        sql.append(") \n");
+
+        sql.append(") " + (dateBefore ? "DATA_BEFORE": "DATA_AFTER") + ", \n");
+        return sql.toString();
+    }
+
+    void determineAndPopulateDataAfterAndBeforeForPartNumber(Map<Long, List<MtbfSegmentDataResultDTO>> mtbfSegmentResultByLogEventPk,
+                                                MtbfReportingRequestDTO req,
+                                                List<Long> allLogEventPks) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT ");
+
+        if(req.getDateEvaluateFrom() != null) {
+            sql.append(generateSqlForCurrentIntervalUse(req.getReportType(), req.getDateEvaluateFrom(), null, true));
+        } else {
+            sql.append(" 0.0 DATA_BEFORE, ");
+        }
+
+        sql.append(generateSqlForCurrentIntervalUse(req.getReportType(), req.getDateEvaluateFrom(), req.getDateEvaluateTo(), false));
+        sql.append(" SN_LOG_EVENT.SN_LOG_EVENT_PK FROM SN_LOG_EVENT");
+        sql.append(" WHERE SN_LOG_EVENT.SN_LOG_EVENT_PK IN :snLogEventPks ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if(req.getDateEvaluateFrom() != null) {
+            query.setParameter("dateEvaluateFrom", req.getDateEvaluateFrom(), TemporalType.DATE);
+        }
+        if(req.getDateEvaluateTo() != null) {
+            query.setParameter("dateEvaluateTo", req.getDateEvaluateTo(), TemporalType.DATE);
+        }
+        List<Object[]> result = new ArrayList<>();
+        List<Long> currentParameter = new ArrayList<>();
+        for(Long pk: allLogEventPks) {
+            currentParameter.add(pk);
+            if(currentParameter.size() == 900) {
+                query.setParameter("snLogEventPks", currentParameter);
+                result.addAll(query.list());
+                currentParameter.clear();
+            }
+        }
+        if(!currentParameter.isEmpty()) {
+
+            query.setParameter("snLogEventPks", currentParameter);
+            result.addAll(query.list());
+        }
+        Set<Long> visitedPks = new HashSet<>();
+        for(Object[] row: result) {
+            BigDecimal dataBefore = (BigDecimal) row[0];
+            BigDecimal dataAfter = (BigDecimal) row[1];
+            Long snLogEventPk = row[2] == null ? 0L: ((BigDecimal) row[2]).longValue();
+            if(!visitedPks.contains(snLogEventPk) && mtbfSegmentResultByLogEventPk.containsKey(snLogEventPk)) {
+                visitedPks.add(snLogEventPk);
+                List<MtbfSegmentDataResultDTO> mtbfResults = mtbfSegmentResultByLogEventPk.get(snLogEventPk);
+                if(mtbfResults != null && !mtbfResults.isEmpty()) {
+                    for(MtbfSegmentDataResultDTO mtbfResult: mtbfResults) {
+                        mtbfResult.setBeforeInterval(dataBefore);
+                        mtbfResult.setAfterInterval(dataAfter);
+                    }
+                }
+            }
+        }
+    }
+
+    List<MtbfSegmentDataResultDTO> distinctByLogEventAndElementId(List<MtbfSegmentDataResultDTO> list) {
+        List<MtbfSegmentDataResultDTO> result = new ArrayList<>();
+        Set<String> logEventPkAndElementId = new HashSet<>();
+        for(MtbfSegmentDataResultDTO record: list) {
+            String key = "" + record.getSnLogEventPk() + "#" + record.getElementId();
+            if(!logEventPkAndElementId.contains(key)) {
+                logEventPkAndElementId.add(key);
+                result.add(record);
+            }
+        }
+        return result;
+    }
+
+    void determineAndPopulateDataAfterAndBeforeForDataSegment(Map<Long, List<MtbfSegmentDataResultDTO>> mtbfSegmentResultByLogEventPk,
+                                                MtbfReportingRequestDTO req) {
+        for (Map.Entry<Long, List<MtbfSegmentDataResultDTO>> mtbfLogEvent: mtbfSegmentResultByLogEventPk.entrySet()) {
+            List<MtbfSegmentDataResultDTO> mtbfSegments = mtbfLogEvent.getValue();
+            Map<Long, List<MtbfSegmentDataResultDTO>> mtbfSegmentResultsByElementId = ListUtils.groupList(mtbfSegments, MtbfSegmentDataResultDTO::getElementId);
+            for(Map.Entry<Long, List<MtbfSegmentDataResultDTO>> mtbfSegment: mtbfSegmentResultsByElementId.entrySet()) {
+                BigDecimal dataBefore = BigDecimal.ZERO;
+                BigDecimal dataAfter = BigDecimal.ZERO;
+                for(MtbfSegmentDataResultDTO customData: mtbfSegment.getValue()) {
+                    if(customData.getNumberValue() != null && "number".equals(customData.getElementType())) {
+                        if (req.getDateEvaluateFrom() != null
+                                && customData.getCustomDataDateModified() != null
+                                && customData.getCustomDataDateModified().before(req.getDateEvaluateFrom())) {
+                            dataBefore = dataBefore.max(customData.getNumberValue());
+                        }
+                        if (customData.getCustomDataDateModified() != null
+                                && (req.getDateEvaluateFrom() == null || customData.getCustomDataDateModified().compareTo(req.getDateEvaluateFrom()) >= 0)
+                                && (req.getDateEvaluateTo() == null || customData.getCustomDataDateModified().compareTo(req.getDateEvaluateTo()) <= 0)
+                        ) {
+                            dataAfter = dataAfter.max(customData.getNumberValue());
+                        }
+                    }
+                }
+                for(MtbfSegmentDataResultDTO customData: mtbfSegment.getValue()) {
+                    customData.setBeforeInterval(dataBefore);
+                    customData.setAfterInterval(dataAfter);
+                }
+            }
+        }
+    }
+
+
+    List<MtbfSegmentDataResultDTO> populateDefectCountWithFilteringAndSorting(Map<Long, List<MtbfSegmentDataResultDTO>> mtbfSegmentResultByLogEventPk,
+                                                             List<MtbfSegmentDataResultDTO> initialResults,
+                                                             MtbfReportingRequestDTO req,
+                                                             List<Long> allLogEventPks,
+                                                            List<String> buList) {
+        StringBuilder sql = new StringBuilder();
+        boolean filter = StringUtils.isNotEmpty(req.getProgramCode());
+        boolean sort = "defectCode".equals(req.getOrderBy());
+        sql.append(" SELECT ");
+
+
+        sql.append(" SN_LOG_EVENT.SN_LOG_EVENT_PK FROM SN_LOG_EVENT \n");
+
+        sql.append("INNER JOIN NONCONFORM ON NONCONFORM.NC_PN = SN_LOG_EVENT.PART_NUMBER \n")
+            .append(" AND NONCONFORM.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
         sql.append("INNER JOIN NC_SERIAL_MASTER \n");
         sql.append("ON NC_SERIAL_MASTER.NCSN = NONCONFORM.NCSN \n");
         sql.append("AND NC_SERIAL_MASTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
@@ -1387,129 +1501,109 @@ public class SnEventDAO extends BaseDAO{
         sql.append("AND NCLINE.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
         sql.append("INNER JOIN G_DEFECT_CODES \n");
         sql.append("ON NCLINE.DEFECT_CODE = G_DEFECT_CODES.DEFECT_CODE \n");
-        sql.append("AND G_DEFECT_CODES.BUSINESS_UNIT IN (" + buListString + ") \n");
+        sql.append("AND G_DEFECT_CODES.BUSINESS_UNIT IN :buList \n");
         sql.append("AND G_DEFECT_CODES.APPLIES_TO_MTBF_REPORTING = 'T' \n");
-        sql.append("WHERE NONCONFORM.NC_PN = SN_LOG_EVENT.PART_NUMBER \n");
-        sql.append("AND NONCONFORM.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
 
-        if (StringUtils.isNotEmpty(req.getProgramCode())) {
+        sql.append(" WHERE SN_LOG_EVENT.SN_LOG_EVENT_PK in :snLogEventPks ");
+
+        if (filter) {
             if (req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
-                sql.append("AND NONCONFORM.NC_PROGRAMCODE LIKE :programCode \n");
+                sql.append(" AND NONCONFORM.NC_PROGRAMCODE LIKE :programCode \n");
             } else {
-                sql.append("AND NONCONFORM.NC_PROGRAMCODE = :programCode \n");
+                sql.append(" AND NONCONFORM.NC_PROGRAMCODE = :programCode \n");
             }
         }
 
         if (req.getDateEvaluateFrom() != null) {
-            sql.append("AND NONCONFORM.NC_DATE_CREAT >= " + dateEvaluateFrom + " \n");
+            sql.append(" AND NONCONFORM.NC_DATE_CREAT >= :dateEvaluateFrom \n");
         }
 
         if (req.getDateEvaluateTo() != null) {
-            sql.append("AND NONCONFORM.NC_DATE_CREAT <= " + dateEvaluateTo + " \n");
+            sql.append(" AND NONCONFORM.NC_DATE_CREAT <= :dateEvaluateTo \n");
+        }
+        if(sort) {
+            sql.append(" ORDER BY G_DEFECT_CODES.DEFECT_CODE ");
+        }
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", buList);
+        if(req.getDateEvaluateFrom() != null) {
+            query.setParameter("dateEvaluateFrom", req.getDateEvaluateFrom(), TemporalType.DATE);
+        }
+        if(req.getDateEvaluateTo() != null) {
+            query.setParameter("dateEvaluateTo", req.getDateEvaluateTo(), TemporalType.DATE);
+        }
+        if(filter) {
+            query.setParameter("programCode", req.getProgramCode());
+        }
+        List<Long> orderedSnLogEventPk = new ArrayList<>();
+        List<Object[]> result = new ArrayList<>();
+        List<Long> currentParameter = new ArrayList<>();
+        for(Long pk: allLogEventPks) {
+            currentParameter.add(pk);
+            if(currentParameter.size() == 900) {
+                query.setParameter("snLogEventPks", currentParameter);
+                result.addAll(query.list());
+                currentParameter.clear();
+            }
+        }
+        if(!currentParameter.isEmpty()) {
+
+            query.setParameter("snLogEventPks", currentParameter);
+            result.addAll(query.list());
+        }
+        Map<Long, Long> defectCountByPk = new HashMap<>();
+        for(Object[] row: result) {
+            Long snLogEventPk = row[0] == null ? 0L: ((BigDecimal) row[0]).longValue();
+            Long count = 0L;
+            if(defectCountByPk.containsKey(snLogEventPk)) {
+                count = defectCountByPk.get(snLogEventPk);
+            } else {
+                orderedSnLogEventPk.add(snLogEventPk);
+            }
+            count++;
+            defectCountByPk.put(snLogEventPk, count);
         }
 
-        sql.append(") AS DEFECTS_COUNT \n");
-
-        sql.append("FROM SN_LOG_EVENT \n");
-        sql.append("INNER JOIN G_ITEM_MASTER \n");
-        sql.append("ON SN_LOG_EVENT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
-        sql.append("AND G_ITEM_MASTER.BUSINESS_UNIT IN (" + buListString + ") \n");
-        sql.append("INNER JOIN G_ITEM_MASTER_EXT \n");
-        sql.append("ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
-        sql.append("AND G_ITEM_MASTER_EXT.BUSINESS_UNIT =  G_ITEM_MASTER.BUSINESS_UNIT \n");
-        sql.append("AND G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING = 'T' \n");
-        sql.append("INNER JOIN SN_EVENT_HIST \n");
-        sql.append("ON SN_LOG_EVENT.EVENT_TYPE = SN_EVENT_HIST.EVENT_TYPE \n");
-        sql.append("AND SN_LOG_EVENT.EVENT_REVISION = SN_EVENT_HIST.REVISION \n");
-        sql.append("AND SN_EVENT_HIST.BUSINESS_UNIT IN (" + buListString + ") \n");
-
-        if (!isNullorEmpty(req.getProgramCode())) {
-
-            sql.append("INNER JOIN NCLINE NCLINE_A \n");
-            sql.append("ON NCLINE_A.NCSN IN \n");
-            sql.append("(SELECT NONCONFORM_A.NCSN \n");
-            sql.append("FROM NONCONFORM NONCONFORM_A \n");
-            sql.append("INNER JOIN NC_SERIAL_MASTER NC_SERIAL_MASTER_A \n");
-            sql.append("ON NC_SERIAL_MASTER_A.NCSN = NONCONFORM_A.NCSN \n");
-            sql.append("AND NC_SERIAL_MASTER_A.BUSINESS_UNIT = NONCONFORM_A.BUSINESS_UNIT \n");
-            sql.append("AND NC_SERIAL_MASTER_A.SN = SN_LOG_EVENT.SERIAL_NUMBER \n");
-            sql.append("WHERE NONCONFORM_A.NC_PN = SN_LOG_EVENT.PART_NUMBER \n");
-            sql.append("AND NONCONFORM_A.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
-
-            if (req.getDateEvaluateFrom() != null) {
-                sql.append("AND NONCONFORM_A.NC_DATE_CREAT >= " + dateEvaluateFrom + " \n");
+        for(MtbfSegmentDataResultDTO row: initialResults) {
+            if(defectCountByPk.containsKey(row.getSnLogEventPk())) {
+                row.setDefectCount(new BigDecimal(defectCountByPk.get(row.getSnLogEventPk())));
             }
+        }
 
-            if (req.getDateEvaluateTo() != null) {
-                sql.append("AND NONCONFORM_A.NC_DATE_CREAT <= " + dateEvaluateTo + " \n");
-            }
-
-            if (StringUtils.isNotEmpty(req.getProgramCode())) {
-                if (req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
-                    sql.append("AND NONCONFORM_A.NC_PROGRAMCODE LIKE :programCode \n");
-                } else {
-                    sql.append("AND NONCONFORM_A.NC_PROGRAMCODE = :programCode \n");
+        List<MtbfSegmentDataResultDTO> sortedResults = new ArrayList<>();
+        if(sort) {
+            for(Long snLogEventPk: orderedSnLogEventPk) {
+                List<MtbfSegmentDataResultDTO> mtbfResults = mtbfSegmentResultByLogEventPk.get(snLogEventPk);
+                if(mtbfResults != null && !mtbfResults.isEmpty()) {
+                    sortedResults.addAll(mtbfResults);
                 }
             }
-
-            sql.append(")\n");
-            sql.append("AND NCLINE_A.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
-
-        } else if ("defectCode".equals(req.getOrderBy())) {
-
-            sql.append("LEFT JOIN NCLINE NCLINE_A \n");
-            sql.append("ON NCLINE_A.NCSN IN \n");
-            sql.append("(SELECT NONCONFORM_A.NCSN \n");
-            sql.append("FROM NONCONFORM NONCONFORM_A \n");
-            sql.append("INNER JOIN NC_SERIAL_MASTER NC_SERIAL_MASTER_A \n");
-            sql.append("ON NC_SERIAL_MASTER_A.NCSN = NONCONFORM_A.NCSN \n");
-            sql.append("AND NC_SERIAL_MASTER_A.BUSINESS_UNIT = NONCONFORM_A.BUSINESS_UNIT \n");
-            sql.append("AND NC_SERIAL_MASTER_A.SN = SN_LOG_EVENT.SERIAL_NUMBER \n");
-            sql.append("WHERE NONCONFORM_A.NC_PN = SN_LOG_EVENT.PART_NUMBER \n");
-            sql.append("AND NONCONFORM_A.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
-
-            if (req.getDateEvaluateFrom() != null) {
-                sql.append("AND NONCONFORM_A.NC_DATE_CREAT >= " + dateEvaluateFrom + " \n");
-            }
-
-            if (req.getDateEvaluateTo() != null) {
-                sql.append("AND NONCONFORM_A.NC_DATE_CREAT <= " + dateEvaluateTo + " \n");
-            }
-
-            if (StringUtils.isNotEmpty(req.getProgramCode())) {
-                if (req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
-                    sql.append("AND NONCONFORM_A.NC_PROGRAMCODE LIKE :programCode \n");
-                } else {
-                    sql.append("AND NONCONFORM_A.NC_PROGRAMCODE = :programCode \n");
+            for(Long snLogEventPk: allLogEventPks) {
+                if(!defectCountByPk.containsKey(snLogEventPk)) {
+                    List<MtbfSegmentDataResultDTO> mtbfResults = mtbfSegmentResultByLogEventPk.get(snLogEventPk);
+                    if (mtbfResults != null && !mtbfResults.isEmpty()) {
+                        sortedResults.addAll(mtbfResults);
+                    }
                 }
             }
-
-            sql.append(")\n");
-            sql.append("AND NCLINE_A.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
-
-
+        } else {
+            sortedResults = initialResults;
         }
 
-        sql.append("LEFT JOIN SN_EVENT_SEGMENT_REL \n");
-        sql.append("ON SN_EVENT_SEGMENT_REL.EVENT_TYPE = SN_EVENT_HIST.EVENT_TYPE \n");
-        sql.append("AND SN_EVENT_SEGMENT_REL.BUSINESS_UNIT = SN_EVENT_HIST.BUSINESS_UNIT \n");
-        sql.append("AND SN_EVENT_SEGMENT_REL.APPLIES_TO_EVENT = 'T' \n");
-        sql.append("LEFT JOIN G_UI_ELEMENTS \n");
-        sql.append("ON G_UI_ELEMENTS.ELEMENT_ID = SN_EVENT_SEGMENT_REL.ELEMENT_ID \n");
-        sql.append("AND G_UI_ELEMENTS.BUSINESS_UNIT = SN_EVENT_SEGMENT_REL.ORIG_BUSINESS_UNIT \n");
-        sql.append("AND G_UI_ELEMENTS.ELEMENT_TYPE = 'number' \n");
-        sql.append("LEFT JOIN SN_CUSTOM_DATA SN_CUSTOM_DATA_A \n");
-        sql.append("ON SN_CUSTOM_DATA_A.ELEMENT_ID = G_UI_ELEMENTS.ELEMENT_ID \n");
-        sql.append("AND SN_CUSTOM_DATA_A.BUSINESS_UNIT = SN_LOG_EVENT.BUSINESS_UNIT \n");
+        List<MtbfSegmentDataResultDTO> filteredResults = new ArrayList<>();
 
-        sql.append("WHERE SN_LOG_EVENT.BUSINESS_UNIT IN (" + buListString + ") \n");
-
-        if ("dataSource".equals(req.getDataSource())) {
-            sql.append("AND G_UI_ELEMENTS.G_UI_ELEMENTS_PK IS NOT NULL \n");
+        if(filter) {
+            for(MtbfSegmentDataResultDTO mtbfResult: sortedResults) {
+                if(defectCountByPk.containsKey(mtbfResult.getSnLogEventPk())) {
+                    filteredResults.add(mtbfResult);
+                }
+            }
+        } else {
+            filteredResults = sortedResults;
         }
 
-        addQueryConditions(sql, req);
-        addOrderByConditionForTrackingReport(sql, req.getOrderBy());
+        return filteredResults;
     }
 
     private void addQueryConditions(StringBuilder sql, MtbfReportingRequestDTO req) {
@@ -1603,9 +1697,6 @@ public class SnEventDAO extends BaseDAO{
             case "segmentName":
                 sql.append("ORDER BY G_UI_ELEMENTS.LABEL ");
                 break;
-            case "defectCode":
-                sql.append("ORDER BY NCLINE_A.DEFECT_CODE ");
-                break;
             case "partNumber":
                 sql.append("ORDER BY SN_LOG_EVENT.PART_NUMBER ");
                 break;
@@ -1619,17 +1710,8 @@ public class SnEventDAO extends BaseDAO{
 
     }
 
-    private void populateSqlConditionalValuesForTrackingReport(NativeQuery query, MtbfReportingRequestDTO req, List<String> buList) { //NOPMD
-//        query.setParameterList("buList", buList);
-
-//        if (req.getDateEvaluateFrom() != null) {
-//            query.setParameter("dateEvaluateFrom", req.getDateEvaluateFrom());
-//        }
-//
-//        if (req.getDateEvaluateTo() != null) {
-//            query.setParameter("dateEvaluateTo", req.getDateEvaluateTo());
-//        }
-
+    private void populateSqlParamsForMtbfSegmentResults(NativeQuery query, MtbfReportingRequestDTO req, List<String> buList) {
+        query.setParameterList("buList", buList);
         if (StringUtils.isNotEmpty(req.getEventType())) {
             query.setParameter("eventType", req.getEventType());
         }
@@ -1664,10 +1746,6 @@ public class SnEventDAO extends BaseDAO{
 
         if (StringUtils.isNotEmpty(req.getProductGroup())) {
             query.setParameter("productGroup", req.getProductGroup());
-        }
-
-        if (StringUtils.isNotEmpty(req.getProgramCode())) {
-            query.setParameter("programCode", req.getProgramCode());
         }
 
     }

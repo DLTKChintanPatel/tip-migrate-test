@@ -1,3 +1,4 @@
+// LINT_TAG 4134DD2073BFABD7AF8CFFE09B8D6D116098CB925A09709622CD6CA8B5742ABD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +15,15 @@ public class AmObjectiveCommentsRequestDTO {
     private String description;
     private String businessUnit;
     private String rStatus;
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public String getDescription() {
         return description;

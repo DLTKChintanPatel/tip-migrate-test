@@ -1,4 +1,4 @@
-// LINT_TAG F25C14A5693AAE7A44359E8599F9CD4A7307FEE797534C4F0CEADFA0CD53611E
+// LINT_TAG E1ABDCFFDFAF6ED8DFB062659AB00762E8025249AE0BDA36CC5920ED3CEAA453
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,15 @@ public class GDepartmentsRequestDTO extends RequestDTO {
      private String rstatus;
      private boolean isDeleted;
     private List<GDepartmentToAprovals> gDepartmentToAprovalsList;
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public long getGdepartmentsPk() {
         return gdepartmentsPk;

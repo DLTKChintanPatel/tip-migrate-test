@@ -1,4 +1,4 @@
-// LINT_TAG 65F2A35ABE32E81F1AF06AD71397711B4AF82AD3B69B3A0758CA8CCBB9EB7960
+// LINT_TAG D481C24CC692D5D06DDA8B158ADCCCD878D860493C798C041C2ABF969BB315F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1018,7 +1018,7 @@ public class LookupService {
     public FindFormSkillPersonnelResponseDTO getSkillPersonnelList(FindFormSkillPersonnelRequestDTO request) throws Exception {
         FindFormSkillPersonnelResponseDTO response = new FindFormSkillPersonnelResponseDTO();
 //        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setSkillPersonnelList(tmCodeMaintDAO.getSkillPersonnelList(request.getSkillLevel(),request.getBusinessUnit()));
+        response.setSkillPersonnelList(tmCodeMaintDAO.getSkillPersonnelList(request, userInfo.getConsolidatedSecurityGroup().getSecurityGroup()));
         return response;
     }
 
@@ -1050,7 +1050,7 @@ public class LookupService {
 
     public FindFormAmCommonCriteriaResponseDTO getAmCommonCriteriaList(FindFormCommonCriteriaRequestDTO req) {
         FindFormAmCommonCriteriaResponseDTO response = new FindFormAmCommonCriteriaResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<AmCommCrit> commCritList = critieraDAO.getAmCommonCriteriaList(businessUnits, req.getCritCode(), req.getCritDesc());
         response.setCommonCriteriaList(commCritList);
         return response;

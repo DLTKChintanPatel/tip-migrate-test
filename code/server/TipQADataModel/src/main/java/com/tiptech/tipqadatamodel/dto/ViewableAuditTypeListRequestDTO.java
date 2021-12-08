@@ -1,4 +1,4 @@
-// LINT_TAG D04DF54F19E5BA1BBC1629EE0ABA854DDF2B4398A93F94D6CB2DA21322B83CE0
+// LINT_TAG 7DBA56E73A721580006CE255A5FD3C11DEADDEE79EBB6EF5B08506879DF1443C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,24 @@ package com.tiptech.tipqadatamodel.dto;
 public class ViewableAuditTypeListRequestDTO {
     private String auditTypeCode;
     private String typeDesc;
+    private String businessUnit;
+    private Boolean queryLbu = false;
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public String getAuditTypeCode() {
         return auditTypeCode;

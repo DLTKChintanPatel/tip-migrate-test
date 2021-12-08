@@ -1,4 +1,4 @@
-// LINT_TAG D01FBE5EB8E42604BAF4050C77AB8F9A238B33BFCA4845F047369287AF901027
+// LINT_TAG E132453F145BE40BD3DC8BE332FF639967493CDBE72612ABAE24042D55BFCF17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3398,27 +3398,28 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgInventoryTransaction.setPartDescription(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setPartRevision(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setSubinventoryCode(Objects.toString(queryResult[index++], null));
-                        Number queryColumnValue = (Number) queryResult[index++];
-                        stgInventoryTransaction.setLocatorId(isNull(queryColumnValue) ? null : queryColumnValue.longValue());
+                        stgInventoryTransaction.setLocatorId(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setLocationDescription(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setRowOrShelf(Objects.toString(queryResult[index++], null));
-                        queryColumnValue = (Number) queryResult[index++];
-                        stgInventoryTransaction.setRack(queryColumnValue.toString());
-                        queryColumnValue = (Number) queryResult[index++];
-                        stgInventoryTransaction.setBin(queryColumnValue.toString());
-                        String  queryColumnValueStr = (String) queryResult[index++];
+                        Integer queryColumnValue = (Integer) queryResult[index++];
+                        stgInventoryTransaction.setRack(isNull(queryColumnValue)? null: queryColumnValue.toString());
+                        queryColumnValue = (Integer) queryResult[index++];
+                        stgInventoryTransaction.setBin(isNull(queryColumnValue)? null: queryColumnValue.toString());
+                        String queryColumnValueStr = (String) queryResult[index++];
                         stgInventoryTransaction.setProjectId(queryColumnValueStr != null ? Long.valueOf(queryColumnValueStr) : null);
-                        queryColumnValue = (Number) queryResult[index++];
-                        stgInventoryTransaction.setTaskId(queryColumnValue.longValue());
+                        queryColumnValueStr = (String) queryResult[index++];
+                        stgInventoryTransaction.setTaskId(queryColumnValueStr != null ? Long.valueOf(queryColumnValueStr) : null);
                         stgInventoryTransaction.setSerialNumber(Objects.toString(queryResult[index++], null));
-                        queryColumnValue = (Number) queryResult[index++];
-                        stgInventoryTransaction.setSnProvidedLotNumber(queryColumnValue.toString());
-                        stgInventoryTransaction.setSnCurrentStatusDescription(Objects.toString(queryResult[index++], null));
+                        queryColumnValue = (Integer) queryResult[index++];
+                        stgInventoryTransaction.setSnProvidedLotNumber(isNull(queryColumnValue)? null: queryColumnValue.toString());
+                        queryColumnValue = (Integer) queryResult[index++];
+                        stgInventoryTransaction.setSnCurrentStatusDescription(isNull(queryColumnValue)? null: queryColumnValue.toString());
                         stgInventoryTransaction.setLotNumber(Objects.toString(queryResult[index++], null));
-                        stgInventoryTransaction.setLotExpirationDate((Date) queryResult[index++]);
+                        stgInventoryTransaction.setLotExpirationDate(isNull(queryResult[index])? null: (Date) queryResult[index]);
+                        index++;
                         stgInventoryTransaction.setPlanningGroup(Objects.toString(queryResult[index++], null));
-                        queryColumnValue = (Number) queryResult[index++];
-                        stgInventoryTransaction.setTransactionQuantity(new BigDecimal(queryColumnValue.toString()));
+                        stgInventoryTransaction.setTransactionQuantity(isNull(queryResult[index])? null: new BigDecimal(Objects.toString(queryResult[index])));
+                        index++;
                         stgInventoryTransaction.setInvAbbr(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setRawInv(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setSubInv(Objects.toString(queryResult[index++], null));

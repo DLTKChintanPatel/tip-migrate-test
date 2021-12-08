@@ -1,4 +1,4 @@
-// LINT_TAG 1A6FD0B4558303EFD49D3720986F7DC5B7DCAA16D4827B71303B6FD8314CF900
+// LINT_TAG D742E4D3DD2FC934D07D960E42664A73155DA62FFCD51D5874336D921397C70D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1764,7 +1764,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
                 "PROJECT_ID, " +                // 14
                 "TASK_ID, " +                   // 15
                 "SERIAL_NUMBER, " +             // 16
-                "SN_LOT_NUMBER, " +             // 17
+                "SN_LOT_NUMBERS, " +            // 17
                 "SERIAL_NUMBER_STATUS, " +      // 18
                 "LOT_NUMBER, " +                // 19
                 "LOT_EXPIRATION_DATE, " +       // 20
@@ -1779,18 +1779,18 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
                 "FROM ");
         sql.append(viewName);
         sql.append(" WHERE ");
+        sql.append(" HOST_LAST_MODIFIED_DATE > :lastRan");
         if (!agentOptions.companyID.isEmpty()) {
             sql.append(" AND ORGANIZATION_ID IN :hostOrganizationFilter ");
         }
         if (!agentOptions.warehouses.isEmpty()) {
             sql.append(" AND WAREHOUSE IN :warehouseFilter ");
         }
-        sql.append(" and HOST_LAST_MODIFIED_DATE > :lastRan");
 
         try {
             session = sessionFactoryDeltek.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
-            setOrganizationIdFilterParameter(agentOptions, query);
+            addHostOrganizationQueryParamValue(agentOptions, query);
             setWareHouseFilterParameter(agentOptions, query);
             result = getQueryResultFromERP(query, lastRan, agentInfo);
         } finally {
