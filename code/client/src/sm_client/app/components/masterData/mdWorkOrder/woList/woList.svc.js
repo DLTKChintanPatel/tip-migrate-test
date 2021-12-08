@@ -1,4 +1,4 @@
-// LINT_TAG F8BBB30B4A341424D0BBA87B31D6D9439A70C347E07DCF21DAB557A67D517BE3
+// LINT_TAG 9BB7965F54A607656CD069E42607E54BB5BD4C7F65A4F942B24518DFC9FE09D5
 'use strict';
 
 class woListService {
@@ -248,27 +248,27 @@ class woListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'defaultBuildTo',
+                "dataField": 'bldInvtAbbrv',
                 "caption":   lang.DEFAULT_BUILD
             },
             {
                 "alignment": 'center',
-                "dataField": 'subassembly',
+                "dataField": 'sasyInvtAbbrv',
                 "caption":   lang.SUBASSEMBLY
             },
             {
                 "alignment": 'center',
-                "dataField": 'rawMaterial',
+                "dataField": 'rmInvtAbbrv',
                 "caption":   lang.RAW_MATERIAL
             },
             {
                 "alignment": 'center',
-                "dataField": 'commonStock',
+                "dataField": 'csInvtAbbrv',
                 "caption":   lang.COMMON_STOCK
             },
             {
                 "alignment": 'center',
-                "dataField": 'projAbbrev',
+                "dataField": 'bldProjAbbvr',
                 "caption":   lang.PROJECT_ABBREV
             }
         ];

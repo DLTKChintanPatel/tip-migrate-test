@@ -1,4 +1,4 @@
-// LINT_TAG 6B93E1942EC05E90283B132833D1FD1D256156E3F070B9AAAADA3C07AFB8AF
+// LINT_TAG 4674B883C3C5653FFD80436BBEA68CB9BF208D10B4002DF9530512342DD7B5FD
 class woPriorityService {
     constructor (dataService) {
         this.dataService = dataService;
@@ -12,8 +12,8 @@ class woPriorityService {
         this.dataService.updateSaveSfePriority(params);
     }
 
-    updateWorkOrderPriorityOrProject(params) {
-        this.dataService.updateWorkOrderPriorityOrProject(params);
+    updateWorkOrder(params) {
+        this.dataService.updateWorkOrder(params);
     }
 }
 

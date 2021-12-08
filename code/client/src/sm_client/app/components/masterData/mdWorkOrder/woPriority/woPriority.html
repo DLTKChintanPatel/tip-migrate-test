@@ -50,7 +50,7 @@
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER_PRIORITY}}">{{vm.vari[0].WORK_ORDER_PRIORITY}}</label>
-                <input type="text" readonly maxlength="20" class="form-control" ng-change="vm.dataChangedForWO()" ng-model="vm.workOrderData.woPriority" capitalize="true"
+                <input type="text"  maxlength="20" class="form-control" ng-disabled="!vm.getCurrentSelectedWorkOrder()" ng-change="vm.dataChangedForWO()" ng-model="vm.workOrderData.woPriority" capitalize="true"/>
             </div>
         </div>
     </div>
@@ -89,10 +89,11 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PROJECT_INFORMATION}}">{{vm.vari[0].PROJECT_INFORMATION}}</legend>
                 <div class="col-sm-12 col-md-6 col-lg-6">
                     <div class="row">
-                        <div class="col-sm-12 col-md-12 col-lg-12">
+                        <div class="col-sm-12 col-md-12 col-lg-12 has-feedback">
                             <label for="project">{{vm.vari[0].PROJECT}}</label>
-                            <input class="form-control input-sm" maxlength="50" ng-change="vm.dataChangedForWO()" ng-blur="vm.getProjectData(true)" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.project"
-                            <span ng-click="vm.openProjectFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                            <input class="form-control input-sm" maxlength="50" ng-change="vm.dataChangedForWO()"
+                                   ng-disabled="!vm.getCurrentSelectedWorkOrder() || vm.domain.screenIsViewOnly" ng-blur="vm.getProjectData(true)" ng-model="vm.workOrderData.project"/>
+                            <span ng-hide="!vm.getCurrentSelectedWorkOrder() && !vm.domain.screenIsViewOnly" ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
@@ -101,26 +102,25 @@
                         <div class="col-sm-12 col-md-12 col-lg-12">
                             <div class="equal-margin has-feedback">
                                 <label for="projectDesc">{{vm.vari[0].PROJECT_DESC}}</label>
-                                <input type="text" readonly maxlength="50" class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.projectDesc"
+                                <input type="text" readonly maxlength="50" class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.projectDesc"/>
                             </div>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-sm-12 col-md-12 col-lg-12">
-                            <div class="equal-margin has-feedback">
-                                <label for="contract">{{vm.vari[0].CONTRACT}}</label>
-                                <input class="form-control   input-sm" maxlength="130" ng-change="vm.dataChangedForWO()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.contract" capitalize="true"
-                                <span ng-click="vm.openContractFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
-                                    <i class="fa fa-ellipsis-v"></i>
-                                </span>
-                            </div>
+                        <div class="col-sm-12 col-md-12 col-lg-12 has-feedback">
+                            <label for="contract">{{vm.vari[0].CONTRACT}}</label>
+                            <input class="form-control  input-sm" maxlength="130" ng-change="vm.dataChangedForWO()"
+                                   ng-disabled="!vm.getCurrentSelectedWorkOrder() || vm.domain.screenIsViewOnly" ng-model="vm.workOrderData.contract" capitalize="true"/>
+                            <span ng-hide="!vm.getCurrentSelectedWorkOrder() || vm.domain.screenIsViewOnly" ng-click="vm.openContractFindForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12 col-md-12 col-lg-12">
                             <div class="equal-margin has-feedback">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT_ABBREV}}">{{vm.vari[0].PROJECT_ABBREV}}</label>
-                                <input type="text" readonly class="form-control" ng-model="vm.workOrderData.projAbbrev" capitalize="true"
+                                <input type="text" readonly class="form-control" ng-model="vm.workOrderData.bldProjAbbvr" capitalize="true"/>
                             </div>
                         </div>
                     </div>
@@ -132,7 +132,7 @@
                             <div class="col-sm-12 col-md-12 col-lg-12">
                                 <div class="equal-margin has-feedback">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFAULT_BUILD}}">{{vm.vari[0].DEFAULT_BUILD}}</label>
-                                    <input type="text" readonly class="form-control" ng-model="vm.workOrderData.defaultBuildTo" capitalize="true"
+                                    <input type="text" readonly class="form-control" ng-model="vm.workOrderData.bldInvtAbbrv" capitalize="true"/>
                                 </div>
                             </div>
                         </div>
@@ -140,7 +140,7 @@
                             <div class="col-sm-12 col-md-12 col-lg-12">
                                 <div class="equal-margin has-feedback">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUBASSEMBLY}}">{{vm.vari[0].SUBASSEMBLY}}</label>
-                                    <input type="text" readonly class="form-control" ng-model="vm.workOrderData.subassembly" capitalize="true"
+                                    <input type="text" readonly class="form-control" ng-model="vm.workOrderData.sasyInvtAbbrv" capitalize="true"/>
                                 </div>
                             </div>
                         </div>
@@ -148,7 +148,7 @@
                             <div class="col-sm-12 col-md-12 col-lg-12">
                                 <div class="equal-margin has-feedback">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RAW_MATERIAL}}">{{vm.vari[0].RAW_MATERIAL}}</label>
-                                    <input type="text" readonly class="form-control" ng-model="vm.workOrderData.rawMaterial" capitalize="true"
+                                    <input type="text" readonly class="form-control" ng-model="vm.workOrderData.rmInvtAbbrv" capitalize="true"/>
                                 </div>
                             </div>
                         </div>
@@ -156,7 +156,7 @@
                             <div class="col-sm-12 col-md-12 col-lg-12">
                                 <div class="equal-margin has-feedback">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMON_STOCK}}">{{vm.vari[0].COMMON_STOCK}}</label>
-                                    <input type="text" readonly class="form-control" ng-model="vm.workOrderData.commonStock" capitalize="true"
+                                    <input type="text" readonly class="form-control" ng-model="vm.workOrderData.csInvtAbbrv" capitalize="true"/>
                                 </div>
                             </div>
                         </div>
@@ -166,3 +166,6 @@
         </div>
     </div>
 </div>
+
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipProjectFindForm"></tipprojectfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipContractFindForm"></tipcontractfindform>
