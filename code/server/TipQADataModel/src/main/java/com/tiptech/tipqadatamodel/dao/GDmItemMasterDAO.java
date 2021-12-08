@@ -1,4 +1,4 @@
-// LINT_TAG 6234D095F900DE7B151FBCD8D9F4CC62B0700974AECCA1E27E41562C276EE0EC
+// LINT_TAG 2BC8EC83FC3D67565B4F0317BAF374CA37EDF33A3787F7CCC3503002CA2CEF42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,7 +91,8 @@ public class GDmItemMasterDAO {
     public List<GDmItemMasterRelResponseDTO> getGDmItemMasterRelList(String businessUnit, long dmsn) {
 
         StringBuilder sql = new StringBuilder(2048); // need to do proper queris
-        sql.append("SELECT R.*, ITEM.PART_DESC, ITEM.DESIGN_AUTHORITY, ITEM.PART_CRITICALITY_CODE,\n"
+        sql.append("SELECT R.DMSN, R.PART_NUMBER, R.BUSINESS_UNIT, R.WHO_MODIFIED, R.DATE_MODIFIED, R.DMSN_BUSINESS_UNIT, R.G_DM_ITEM_MASTER_REL_PK, "
+                + "ITEM.PART_DESC, ITEM.DESIGN_AUTHORITY, ITEM.PART_CRITICALITY_CODE,\n"
                 + "ITEM.PART_GROUP, ITEM.PART_BUYER, ITEM.PART_PLANNER, ITEM.COMM_REF_NUM\n"
                 + "FROM G_DM_ITEM_MASTER_REL R, G_ITEM_MASTER ITEM\n"
                 + "WHERE (R.PART_NUMBER = ITEM.PART_NUMBER)\n"

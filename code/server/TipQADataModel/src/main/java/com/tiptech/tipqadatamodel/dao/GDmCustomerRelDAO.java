@@ -1,4 +1,4 @@
-// LINT_TAG 68977AC2462580FFD2164277A3269C0CE6F346C1B312C3876FFEE3619830C3EC
+// LINT_TAG F00FCD521E3527BFA75E066DD751CBF738C4B45CEF97E690AD76AC516154E593
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,7 +100,8 @@ public class GDmCustomerRelDAO {
     public List<GDmCustomerRelResponseDTO> getGDmCustomerRelList(long dmDocumentPk, String customer) {
 
         StringBuilder sql = new StringBuilder(2048); // need to do proper queris
-        sql.append("SELECT R.*, GCS.CUSTOMER_NUMBER,GCS.CUSTOMER_NAME_2,GCS.SITE_ID,GCS.INSTITUTION,GCS.STATE,GCS.ADDRESS1,GCS.ADDRESS2,GCS.ADDRESS3,GCS.ADDRESS4\n"
+        sql.append("SELECT R.BUSINESS_UNIT, R.DM_DOCUMENT_PK, R.G_CUSTOMER_PK, R.SITE_ID, R.WHO_MODIFIED, R.DATE_MODIFIED, "
+                + "GCS.CUSTOMER_NUMBER,GCS.CUSTOMER_NAME_2,GCS.SITE_ID,GCS.INSTITUTION,GCS.STATE,GCS.ADDRESS1,GCS.ADDRESS2,GCS.ADDRESS3,GCS.ADDRESS4\n"
                 + "FROM G_DM_CUSTOMER_REL R, G_CUSTOMER_SITES GCS\n"
                 + "WHERE (R.SITE_ID = GCS.SITE_ID)\n"
                 + "AND R.DM_DOCUMENT_PK = :DM_DOCUMENT_PK\n");
