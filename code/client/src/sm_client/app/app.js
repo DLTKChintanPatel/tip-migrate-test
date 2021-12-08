@@ -1,4 +1,4 @@
-// LINT_TAG 32FBF885083294CE005FC4DF91E83E6E027C9664680176D5AEB1B24A8E3CD558
+// LINT_TAG D414A40506395C9D80AC713656C222A5A88019E3D50D30756D78303EDFCC555D
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -12,6 +12,7 @@ import domain from './components/transfer/transfer.domain';
 import helpForm from './components/common/modalHelpDoc/helpForm';
 import downloadFile from './components/common/downloadFile/downloadFile';
 import sfeMultiOpClock from './components/common/sfeMultiOpClock/sfeMultiOpClock';
+import sfeClock from './components/common/sfeClock/sfeClock';
 
 function ConfigureHttpProvider ( $httpProvider ) {
     $log.info( 'Configuring httpProvider' );
@@ -33,7 +34,8 @@ let appModule = angular.module( 'app', [
     Components.name,
     helpForm.name,
     downloadFile.name,
-    sfeMultiOpClock.name
+    sfeMultiOpClock.name,
+    sfeClock.name
 ] ).factory( 'domain', domain.factory )
 // .config(function($urlRouterProvider){
 //     // when there is an empty route, redirect to /app/dashboard

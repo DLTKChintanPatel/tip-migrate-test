@@ -1,4 +1,4 @@
-// LINT_TAG 123B0934048101E192E93B8E597B2D4BD4DA57365B2AA5BFCD7FDFDD85E57977
+// LINT_TAG 47D7CD0B948F68AF06C521A361832DF2170AAA7BC814F0D5274E1ECC4C408DB3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10978,6 +10978,32 @@ class DataService {
 
     validateStockRoomLocation(params) {
         return this.doPut('tcm/validateStockRoomLocation', params);
+    }
+
+    getExtClockedInDataForCurrentLoggedInUser(params) {
+        return this.doPut('sf/getExternalClockedInData', params);
+    }
+
+    externalClockInOut(params) {
+        return this.doPut('sf/externalClockInOut', params);
+    }
+
+    // Setting data for sending clock on/off data to external API
+
+    setSelectedWorkOrderData(data) {
+        this.selectedWorkOrderData = data;
+    }
+
+    getSelectedWorkOrderData() {
+        return this.selectedWorkOrderData;
+    }
+
+    setCurrentOperationInfo(data) {
+        this.currentOperationInfo = data;
+    }
+
+    getCurrentOperationInfo() {
+        return this.currentOperationInfo;
     }
 
     updateWorkOrder(params) {

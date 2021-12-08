@@ -1,4 +1,4 @@
-// LINT_TAG E91DD435C2359C7AA23C7F3CE522E46789C7B92F9A7085C65424822D8454C8A8
+// LINT_TAG 6AA804CF548A74057899498D819EB3EF3782A96B23194A09C114A1FD8FBA7A63
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -642,6 +642,8 @@ class ShopFloorExecutionController extends ComponentController {
                         //User going to leave the page, unscubscribe
                         this.notificationService.unsubscribe(this.userData.businessUnit, this);
                     }
+                    this.dataService.setSelectedWorkOrderData(null);
+                    this.dataService.setCurrentOperationInfo(null);
                 }
                 if (!this.objectIsEmpty(this.domain.currentSelectedBatch)) {
                     this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk, true);
@@ -1435,6 +1437,7 @@ class ShopFloorExecutionController extends ComponentController {
         let self = thisScope;
         self.domain.current.recordIndex = rowIndex;
         self.domain.selectedWorkOrderData = rowData;
+        this.dataService.setSelectedWorkOrderData(rowData);
         self.domain.currentOperationInfo = {};
         self.setHeaderInfo(rowData, self);
         self.domain.stepsToColor = [];
@@ -1774,6 +1777,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.scope.$broadcast('OPERATION_CHANGED');
             this.domain.opChngEventBroadcastedFromOpSelChange = true;
         }
+        this.dataService.setCurrentOperationInfo(this.domain.currentOperationInfo);
     }
 
     enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, parentScope) {
