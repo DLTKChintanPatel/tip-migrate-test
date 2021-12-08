@@ -134,7 +134,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                 String poLineStatus = (String) element[8];
                 String insRequired = (String) element[9];
                 String routeCodeSn = (String) element[12];
-                Long transId = ((BigDecimal) element[35]).longValue();;
+                Long transId = ((BigDecimal) element[35]).longValue();
                 String partGroup = (String) element[37];
 
 
@@ -160,7 +160,17 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
     private List<Object[]> getCommodityCodesForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, Session session) throws Exception {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" select rp.*, rr.trans_id, gi.COMM_REF_NUM, gi.PART_GROUP ");
+        sql.append(" select ");
+        sql.append(" rp.BUSINESS_UNIT, rp.PO_NUMBER, rp.PO_LINE, rp.PART_NUMBER, ");
+        sql.append(" rp.PART_REVISION, rp.SUPPLIER, rp.SCHEDULE_DATE, rp.DATE_ORG_PROMISED, ");
+        sql.append(" rp.PO_LINE_STATUS, rp.INSP_REQUIRED, rp.PROCESS_DATE, rp.R_STATUS, ");
+        sql.append(" rp.ROUTE_CODE_SN, rp.PURCH_NOTES_MTSN, rp.ATTACHMENT_GRP, rp.PURCHASE_TYPE, ");
+        sql.append(" rp.CONTRACT_HEADER, rp.CONTRACT_LINE_ITEM, rp.RIROUTING_LAST_RUN_DATE, rp.PLANNING_STATUS, ");
+        sql.append(" rp.PRIORITY_RATING, rp.PURCH_HEADER_NOTES_MTSN, rp.REVISION, rp.DATE_MODIFIED, ");
+        sql.append(" rp.WHO_MODIFIED, rp.SITE_CODE, rp.TRANSTAT, rp.HOST_MRP_TYPE, ");
+        sql.append(" rp.HOST_ORGANIZATION, rp.HOST_LAST_IMPORT_DATE, rp.ALT_MAT_NUM, rp.MFG_PART_NUMBER, ");
+        sql.append(" rp.SUPPLIER_PART_NUMBER, rp.RI_PO_LINE_ITEM_PK, rp.RELEASE_NUM,  ");
+        sql.append(" rr.trans_id, gi.COMM_REF_NUM, gi.PART_GROUP ");
         sql.append(" from ri_routings_trans_tmp rr left outer join G_ITEM_MASTER GI ");
         sql.append(" on gi.part_group = rr.part_group and gi.business_Unit in (:BU, :MBU) ");
         sql.append(" left outer join ri_po_line_item rp  ");
@@ -227,7 +237,17 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
     private List<Object[]> getPartGroupsForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, Session session) throws Exception {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" select rp.*, rr.trans_id, gi.COMM_REF_NUM, gi.PART_GROUP ");
+        sql.append(" select ");
+        sql.append(" rp.BUSINESS_UNIT, rp.PO_NUMBER, rp.PO_LINE, rp.PART_NUMBER, ");
+        sql.append(" rp.PART_REVISION, rp.SUPPLIER, rp.SCHEDULE_DATE, rp.DATE_ORG_PROMISED, ");
+        sql.append(" rp.PO_LINE_STATUS, rp.INSP_REQUIRED, rp.PROCESS_DATE, rp.R_STATUS, ");
+        sql.append(" rp.ROUTE_CODE_SN, rp.PURCH_NOTES_MTSN, rp.ATTACHMENT_GRP, rp.PURCHASE_TYPE, ");
+        sql.append(" rp.CONTRACT_HEADER, rp.CONTRACT_LINE_ITEM, rp.RIROUTING_LAST_RUN_DATE, rp.PLANNING_STATUS, ");
+        sql.append(" rp.PRIORITY_RATING, rp.PURCH_HEADER_NOTES_MTSN, rp.REVISION, rp.DATE_MODIFIED, ");
+        sql.append(" rp.WHO_MODIFIED, rp.SITE_CODE, rp.TRANSTAT, rp.HOST_MRP_TYPE, ");
+        sql.append(" rp.HOST_ORGANIZATION, rp.HOST_LAST_IMPORT_DATE, rp.ALT_MAT_NUM, rp.MFG_PART_NUMBER, ");
+        sql.append(" rp.SUPPLIER_PART_NUMBER, rp.RI_PO_LINE_ITEM_PK, rp.RELEASE_NUM,  ");
+        sql.append(" rr.trans_id, gi.COMM_REF_NUM, gi.PART_GROUP ");
         sql.append(" from ri_routings_trans_tmp rr left outer join G_ITEM_MASTER GI ");
         sql.append(" on  gi.comm_ref_num = rr.comm_ref_num and gi.business_Unit in (:BU, :MBU) ");
         sql.append(" left outer join ri_po_line_item rp ");
@@ -292,7 +312,17 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
     private List<Object[]> getClauseCodesForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, Session session) throws Exception {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" select rp.*, rr.trans_id, gi.COMM_REF_NUM, gi.PART_GROUP ");
+        sql.append(" select ");
+        sql.append(" rp.BUSINESS_UNIT, rp.PO_NUMBER, rp.PO_LINE, rp.PART_NUMBER, ");
+        sql.append(" rp.PART_REVISION, rp.SUPPLIER, rp.SCHEDULE_DATE, rp.DATE_ORG_PROMISED, ");
+        sql.append(" rp.PO_LINE_STATUS, rp.INSP_REQUIRED, rp.PROCESS_DATE, rp.R_STATUS, ");
+        sql.append(" rp.ROUTE_CODE_SN, rp.PURCH_NOTES_MTSN, rp.ATTACHMENT_GRP, rp.PURCHASE_TYPE, ");
+        sql.append(" rp.CONTRACT_HEADER, rp.CONTRACT_LINE_ITEM, rp.RIROUTING_LAST_RUN_DATE, rp.PLANNING_STATUS, ");
+        sql.append(" rp.PRIORITY_RATING, rp.PURCH_HEADER_NOTES_MTSN, rp.REVISION, rp.DATE_MODIFIED, ");
+        sql.append(" rp.WHO_MODIFIED, rp.SITE_CODE, rp.TRANSTAT, rp.HOST_MRP_TYPE, ");
+        sql.append(" rp.HOST_ORGANIZATION, rp.HOST_LAST_IMPORT_DATE, rp.ALT_MAT_NUM, rp.MFG_PART_NUMBER, ");
+        sql.append(" rp.SUPPLIER_PART_NUMBER, rp.RI_PO_LINE_ITEM_PK, rp.RELEASE_NUM,  ");
+        sql.append(" rr.trans_id, gi.COMM_REF_NUM, gi.PART_GROUP ");
         sql.append(" from ri_routings_trans_tmp rr left join RI_PO_LINE_ITEM_CLAUSE RC ");
         sql.append(" on rr.CLAUSE_CODE = rc.CLAUSE_CODE and rr.BUSINESS_UNIT = rc.BUSINESS_UNIT  ");
         sql.append(" left outer join ri_po_line_item rp on rc.business_unit = rp.business_unit ");
@@ -359,7 +389,17 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
     private List<Object[]> getItemMasterForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, Session session) throws Exception {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" select rp.*, rr.trans_id, gi.COMM_REF_NUM, gi.PART_GROUP ");
+        sql.append(" select ");
+        sql.append(" rp.BUSINESS_UNIT, rp.PO_NUMBER, rp.PO_LINE, rp.PART_NUMBER, ");
+        sql.append(" rp.PART_REVISION, rp.SUPPLIER, rp.SCHEDULE_DATE, rp.DATE_ORG_PROMISED, ");
+        sql.append(" rp.PO_LINE_STATUS, rp.INSP_REQUIRED, rp.PROCESS_DATE, rp.R_STATUS, ");
+        sql.append(" rp.ROUTE_CODE_SN, rp.PURCH_NOTES_MTSN, rp.ATTACHMENT_GRP, rp.PURCHASE_TYPE, ");
+        sql.append(" rp.CONTRACT_HEADER, rp.CONTRACT_LINE_ITEM, rp.RIROUTING_LAST_RUN_DATE, rp.PLANNING_STATUS, ");
+        sql.append(" rp.PRIORITY_RATING, rp.PURCH_HEADER_NOTES_MTSN, rp.REVISION, rp.DATE_MODIFIED, ");
+        sql.append(" rp.WHO_MODIFIED, rp.SITE_CODE, rp.TRANSTAT, rp.HOST_MRP_TYPE, ");
+        sql.append(" rp.HOST_ORGANIZATION, rp.HOST_LAST_IMPORT_DATE, rp.ALT_MAT_NUM, rp.MFG_PART_NUMBER, ");
+        sql.append(" rp.SUPPLIER_PART_NUMBER, rp.RI_PO_LINE_ITEM_PK, rp.RELEASE_NUM,  ");
+        sql.append(" rr.trans_id, gi.COMM_REF_NUM, gi.PART_GROUP ");
         sql.append(" from ri_routings_trans_tmp rr left outer join ri_po_line_item rp ");
         sql.append(" on rr.part_number = COALESCE(rp.ALT_MAT_NUM,rp.PART_NUMBER) and rr.business_unit = rp.business_unit ");
         sql.append(" and ((RIROUTING_LAST_RUN_DATE < :RUN_DATE) or (RIROUTING_LAST_RUN_DATE is null)) ");
@@ -425,7 +465,17 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
     private List<Object[]> getPoDetailsForRoutingCron(GBusinessUnit businessUnit, Session session) throws Exception {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT rp.*,  rr.trans_id, gi.COMM_REF_NUM, gi.PART_GROUP ");
+        sql.append(" select ");
+        sql.append(" rp.BUSINESS_UNIT, rp.PO_NUMBER, rp.PO_LINE, rp.PART_NUMBER, ");
+        sql.append(" rp.PART_REVISION, rp.SUPPLIER, rp.SCHEDULE_DATE, rp.DATE_ORG_PROMISED, ");
+        sql.append(" rp.PO_LINE_STATUS, rp.INSP_REQUIRED, rp.PROCESS_DATE, rp.R_STATUS, ");
+        sql.append(" rp.ROUTE_CODE_SN, rp.PURCH_NOTES_MTSN, rp.ATTACHMENT_GRP, rp.PURCHASE_TYPE, ");
+        sql.append(" rp.CONTRACT_HEADER, rp.CONTRACT_LINE_ITEM, rp.RIROUTING_LAST_RUN_DATE, rp.PLANNING_STATUS, ");
+        sql.append(" rp.PRIORITY_RATING, rp.PURCH_HEADER_NOTES_MTSN, rp.REVISION, rp.DATE_MODIFIED, ");
+        sql.append(" rp.WHO_MODIFIED, rp.SITE_CODE, rp.TRANSTAT, rp.HOST_MRP_TYPE, ");
+        sql.append(" rp.HOST_ORGANIZATION, rp.HOST_LAST_IMPORT_DATE, rp.ALT_MAT_NUM, rp.MFG_PART_NUMBER, ");
+        sql.append(" rp.SUPPLIER_PART_NUMBER, rp.RI_PO_LINE_ITEM_PK, rp.RELEASE_NUM,  ");
+        sql.append(" rr.trans_id, gi.COMM_REF_NUM, gi.PART_GROUP ");
         sql.append(" from ri_po_line_item rp, ri_routings_trans_tmp rr, G_ITEM_MASTER gi ");
         sql.append(" where rr.TRANS_TYPE = 'P' ");
         sql.append(" and rr.r_status = 'P' ");
