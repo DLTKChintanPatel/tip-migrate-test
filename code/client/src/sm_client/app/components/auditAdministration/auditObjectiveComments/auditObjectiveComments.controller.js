@@ -1,4 +1,4 @@
-// LINT_TAG E59C46C1505B1D2EBEF55DD96512BB1B2F3EBC87F3B894A2ED0DCF3C0EC72AD2
+// LINT_TAG F8606F9A7391FA6C5651ADFE68F6554019AC1288DE471321C168CB2D5CCADC02
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -6,7 +6,7 @@ import ComponentController from '../../components.controller';
 //insert code here
 class AuditObjectiveCommentsController extends ComponentController {
     constructor(name, dataService, auditobjectivecommentsdomain, auditObjectiveCommentsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope, $timeout);
+        super(name, dataService, $state, $q, $scope, auditobjectivecommentsdomain);
         this.domain = auditobjectivecommentsdomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.relationScope = $scope;

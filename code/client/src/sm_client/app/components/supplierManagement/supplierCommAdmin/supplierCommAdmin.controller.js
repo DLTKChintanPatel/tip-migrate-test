@@ -1,4 +1,4 @@
-// LINT_TAG C0F39E9CA5DAA51C6CEB52FD0FD72F0C9A871C36C9621C49B1B7C174112E113F
+// LINT_TAG 75806A0A9456E1B71A6C11A01D6DC0FBCEFAB95DDD219A2ED13F8D6F1AA49984
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -85,7 +85,7 @@ class SupplierCommAdminController extends SupplierManagementController {
             this.supplierCommAdminService.commAdminMemoData.updateGoalsText || this.supplierCommAdminService.commAdminMemoData.updateCloseText;
         if (changesMade) {
             if (this.supplierCommAdminService.addLetter) {
-                this.supplierCommAdminService.commAdminData.configName = angular.uppercase(this.supplierCommAdminService.commAdminData.configName);
+                this.supplierCommAdminService.commAdminData.configName = this.supplierCommAdminService.commAdminData.configName.toUpperCase();
                 this.supplierCommAdminService.letterSetupQmData.configName = this.supplierCommAdminService.commAdminData.configName;
                 var typeParams = {
                     "businessUnit": this.supplierCommAdminService.commAdminData.businessUnit,

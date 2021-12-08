@@ -1,4 +1,4 @@
-// LINT_TAG 38C381BB50EAB33DD958088745A5262962C35BED497A9825341C58B7AEDA008E
+// LINT_TAG 5BA8DCF8387F81C0CACF98B0D62DDC5C7F8D4393F854056C57D3A3E44660F8F6
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,7 @@ class DetectionControlDomain {
         this.currentGridResults = [];
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = null;
+        this.queryData.usingChildren = false;
     }
 
     createRecord() {

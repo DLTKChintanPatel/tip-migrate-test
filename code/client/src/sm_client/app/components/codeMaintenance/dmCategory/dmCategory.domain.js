@@ -1,36 +1,35 @@
+// LINT_TAG E214E387235B8BFA7512012312B45516C7581E1E041969ED937941B179AB93A6
 'use strict';
-
 
 class DMCategoryDomain {
     constructor() {
         this.resetDomain();
     }
 
-    setUserData(data){
+    setUserData(data) {
         this.userData = data;
     }
 
     resetDomain() {
-
         this.disableBtn = {
-            First: true,
-            Prev: true,
-            Next: true,
-            Last: true,
-            New: true,
-            Delete: true,
-            Accept: true,
-            Cancel: true,
-            Reactive: true
+            "First":    true,
+            "Prev":     true,
+            "Next":     true,
+            "Last":     true,
+            "New":      true,
+            "Delete":   true,
+            "Accept":   true,
+            "Cancel":   true,
+            "Reactive": true
         };
 
-        this.hideBtn={
-            New: false,
-            Delete: false,
-            Accept: false,
-            Cancel: false,
-            Reactive: true 
-        }
+        this.hideBtn = {
+            "New":      false,
+            "Delete":   false,
+            "Accept":   false,
+            "Cancel":   false,
+            "Reactive": true
+        };
 
         this.gridData = [];
         this.currentRecordIndex = -1;
@@ -38,26 +37,23 @@ class DMCategoryDomain {
         this.visibleItems = [];
 
         this.resetQueryModel();
-
     }
 
     setQueryModeBtnState() {
-
         this.disableBtn = {
-            First: true,
-            Prev: true,
-            Next: true,
-            Last: true,
-            New: false,
-            Delete: true,
-            Accept: true,
-            Cancel: true,
-            Reactive: true
+            "First":    true,
+            "Prev":     true,
+            "Next":     true,
+            "Last":     true,
+            "New":      false,
+            "Delete":   true,
+            "Accept":   true,
+            "Cancel":   true,
+            "Reactive": true
         };
     }
 
     setBrowseModeBtnState() {
-
         let index = this.currentRecordIndex;
         this.hideBtn.New = !this.isActiveQuery;
         this.hideBtn.Delete = !this.isActiveQuery;
@@ -65,74 +61,70 @@ class DMCategoryDomain {
         this.hideBtn.Cancel = !this.isActiveQuery;
         this.hideBtn.Reactive = this.isActiveQuery;
 
-
         if (this.visibleItems.length > 1) {
-
             this.disableBtn = {
-                First: index == 0,
-                Prev: index == 0,
-                Next: index == (this.visibleItems.length - 1),
-                Last: index == (this.visibleItems.length - 1),
+                "First": index == 0,
+                "Prev":  index == 0,
+                "Next":  index == (this.visibleItems.length - 1),
+                "Last":  index == (this.visibleItems.length - 1),
 
-                New: false,
+                "New": false,
 
-                Delete: (this.visibleItems.length == 0)
+                "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
                     || (this.currentSelectedRecord.rstatus == 'I')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit),
 
-                Accept: true,
-                Cancel: true,
-                Reactive: (this.currentRecordIndex == -1)
+                "Accept":   true,
+                "Cancel":   true,
+                "Reactive": (this.currentRecordIndex == -1)
                     || (this.currentSelectedRecord.rstatus == 'A')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit)
-            }
-        }
-        else {
-
+            };
+        } else {
             this.disableBtn = {
-                First: true,
-                Prev: true,
-                Next: true,
-                Last: true,
+                "First": true,
+                "Prev":  true,
+                "Next":  true,
+                "Last":  true,
 
-                New: false,
+                "New": false,
 
-                Delete: (this.visibleItems.length == 0)
+                "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
                     || (this.currentSelectedRecord.rstatus == 'I')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit),
-                Accept: true,
-                Cancel: true,
-                Reactive: (this.visibleItems.length == 0)
+                "Accept":   true,
+                "Cancel":   true,
+                "Reactive": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
                     || (this.currentSelectedRecord.rstatus == 'A')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit)
-            }
+            };
         }
     }
 
     setEditModeBtnState() {
-
         this.disableBtn = {
-            First: true,
-            Prev: true,
-            Next: true,
-            Last: true,
-            New: true,
-            Delete: true,
-            Accept: false,
-            Cancel: false,
-            Reactive: true
+            "First":    true,
+            "Prev":     true,
+            "Next":     true,
+            "Last":     true,
+            "New":      true,
+            "Delete":   true,
+            "Accept":   false,
+            "Cancel":   false,
+            "Reactive": true
         };
     }
 
     resetQueryModel() {
         this.queryModel = {
-            active: true,
-            dmCategory: '',
-            dmCategoryDesc: ''
-        }
+            "active":         true,
+            "dmCategory":     '',
+            "dmCategoryDesc": '',
+            "usingChildren":  false
+        };
     }
 
     recordUpdated(row) {
@@ -163,7 +155,7 @@ class DMCategoryDomain {
 
     updateNavigationButtonState() {
         let total = this.recordList.length;
-        this.btnDisabled.first = this.currentSelectedRecord == 0
+        this.btnDisabled.first = this.currentSelectedRecord == 0;
     }
 
     static factory() {

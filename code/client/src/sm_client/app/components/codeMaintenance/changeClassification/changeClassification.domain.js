@@ -1,4 +1,4 @@
-// LINT_TAG EEFBA0ABEDC98DCE0378A35AFD454BE39EF68669492B8E5A431DC6E98F19A512
+// LINT_TAG 979394507365AACF7D13D2ABCDD12DC373CA396E9F824CE629F03EB910F8B1
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,7 @@ class changeClassificationDomain {
         this.gridDataResults = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
+        this.queryData.usingChildren = false;
     }
 
     createRecord() {

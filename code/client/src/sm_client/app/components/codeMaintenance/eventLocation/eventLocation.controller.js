@@ -1,11 +1,11 @@
-// LINT_TAG B283E599E871F65DB4B7861347757BAA56E394B2A20DE84A43D46DEB06CAB197
+// LINT_TAG 89375D98FC3F5D2C42A35EC8D80C7096167A65B3D183A94F337D367B3BBDC8C5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class EventLocationController extends ComponentController {
     constructor(name, eventLocationService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, eventLocationDomain);
         this.domain = eventLocationDomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;

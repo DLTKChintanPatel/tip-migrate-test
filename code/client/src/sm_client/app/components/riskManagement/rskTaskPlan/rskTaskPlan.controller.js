@@ -1,4 +1,4 @@
-// LINT_TAG FFEF9394933613E8FCF08FEB3EFD254A881D76AD32EB92F5E173B25463149B8D
+// LINT_TAG 973F7425A80B9F65315A4EF815F0BC28BC5CCA0EC2BF3C50D0AEFC574710F21C
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -72,7 +72,7 @@ class RskTaskPlanController extends RiskManagementController {
         this.rskTaskPlanRecordsForCaList = [];
         this.rskTaskPlanGridData = [];
         this.originalRskTaskPlanGridData = [];
-        this.gridCanEdit = !this.isScreenReadOnly() && this.rskRecord.rskStatus === "WP";
+        this.gridCanEdit = !this.isScreenReadOnly() && this.rskRecord.rskStatus === "WP" && this.domain.currentRecordLockedByOther === false;
         this.isScreenViewOnly = !this.gridCanEdit;
         this.isTaskPlanRestrictToClose = false;
         this.enableRskTaskPlanRecordsForCaOk = false;
@@ -80,6 +80,7 @@ class RskTaskPlanController extends RiskManagementController {
 
         if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.rskRecord.rsksn) {
             this.lockRsk(this.rskRecord.rsksn);
+            this.domain.currentRecordLockedByOther = true;
             this.subscribeRskRecord();
         }
 

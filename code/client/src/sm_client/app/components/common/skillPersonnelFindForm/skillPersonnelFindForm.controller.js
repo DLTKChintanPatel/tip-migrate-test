@@ -1,4 +1,4 @@
-// LINT_TAG 1356C78BE87288F0A3FE91B5D90F7F705042AC4ED4FBB622FFD8DD107086DC43
+// LINT_TAG 282E4CFEE41C817CA8B518610EEB74DED9CDA39CECE46356C4F4A64517A4104B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -43,16 +43,16 @@ class SkillPersonnelFindFormController {
         return false;
     }
 
-    loadOperatorGrid(rowIndex,operator) {
+    loadOperatorGrid(rowIndex, operator) {
         var self = this;
-       // this.scope.IsVisible = false;
+        // this.scope.IsVisible = false;
         let datagrid = getGridInstance(this.sfeDashboardGridContainer);
         let key = datagrid.getKeyByRowIndex(rowIndex);
         if (key) {
             datagrid.byKey(key).then(data => {
                 setTimeout(() => { // Timeout will push the execution until find form is loaded in DOM
                     let params = {
-                        "loginid": data[operator],
+                        "loginid":      data[operator],
                         "businessUnit": this.userData.businessUnit
                     };
                     //Load operator related grids one by one
@@ -60,7 +60,7 @@ class SkillPersonnelFindFormController {
                     let promise2 = this.getOperatorNcActivity(params);
                     let promise3 = this.getOperatorSkills(params);
 
-                    Promise.all([promise1, promise2, promise3]).then(data => {
+                    Promise.all([ promise1, promise2, promise3 ]).then(data => {
                         $log.info('Operator Dashboard Grid: ', data);
                     });
                 }, 0);
@@ -113,7 +113,6 @@ class SkillPersonnelFindFormController {
     }
 
     getSkillPersonnelListGridColumns(lang) {
-
         this.columns = [
             {
                 "alignment": 'center',
@@ -175,28 +174,30 @@ class SkillPersonnelFindFormController {
     findSkillPersonnel() {
         this.skillPersonnelListGridData = [];
         let params = {
-            "skillLevel": skillParams.skillLevel,
-            "businessUnit": skillParams.businessUnit
+            "skillLevel":    skillParams.skillLevel,
+            "businessUnit":  skillParams.businessUnit,
+            "operationType": skillParams.operationType
         };
-            this.dataService.findSkillPersonnelList(params).then(data =>{
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
-                } else {
-                        this.skillPersonnelListGridData = data.data.skillPersonnelList;
-                        angular.element('#skillPersonnelQuery').modal('show');
-                }
-            });
+        this.dataService.findSkillPersonnelList(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.skillPersonnelListGridData = data.data.skillPersonnelList;
+                angular.element('#skillPersonnelQuery').modal('show');
+            }
+        });
     }
 }
 
-export function openSkillPersonnelFindForm(pageScope, skillsRequired, businessUnit) {
+export function openSkillPersonnelFindForm(pageScope, skillsRequired, businessUnit, operationType) {
     self = this;
     parentScope = pageScope;
     skillParams = {
-        "skillLevel": skillsRequired,
-        "businessUnit": businessUnit
-    }
+        "skillLevel":    skillsRequired,
+        "businessUnit":  businessUnit,
+        "operationType": operationType
+    };
     skillInit.initialize();
 }
 

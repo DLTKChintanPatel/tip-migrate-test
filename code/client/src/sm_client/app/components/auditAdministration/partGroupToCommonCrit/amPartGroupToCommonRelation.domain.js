@@ -1,4 +1,4 @@
-// LINT_TAG 64619C4C6C4FBA9A0C75B911DC88EACDED211ABBA10D4FF79F6B5AEE733E0820
+// LINT_TAG C27D4BA17CFB652AACE733A46A8E632FB4AD19DDD0690D7A669B8EABA17C3F48
 'use strict';
 import $log from 'hlog';
 
@@ -8,6 +8,9 @@ class PartGroupToCommonRelationDomain {
         AP.set( this, {} );
         this.mapSource = [];
         this.memoMap = new Map();
+        this.usingChildren = false;
+        this.partGroupList = [];
+        this.currentPartGroupData = {};
     }
 
     clear () {
