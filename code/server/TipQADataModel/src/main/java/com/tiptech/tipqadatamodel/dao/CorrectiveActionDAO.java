@@ -3175,7 +3175,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
 
-        sb.append("Select GDC.*, "
+        sb.append("Select GDC.CODETYPE_SN, GDC.CODE_ID, GDC.CODE_DESC, GDC.R_STATUS, GDC.IS_DEFAULT, GDC.BUSINESS_UNIT, GDC.LOGINID, GDC.G_DLL_CODES_PK, GDC.PARENT_PK, "
                 + "CASE when exists(select G_DLL_CODES_PK FROM CA_6M_POPUP_CODES_REL where CA_6M_POPUP_PK = :ca6MPopupPk and G_DLL_CODES_PK = GDC.G_DLL_CODES_PK) THEN 'T' ELSE 'F' END as SELECTED, "
                 + "'F' as UPDATED, 'F' as VISIBLE, "
                 + "CASE when exists(select G_DLL_CODES_PK FROM G_DLL_CODES where PARENT_PK = GDC.G_DLL_CODES_PK) THEN 'F' ELSE 'T' END as CANSELECT \n"

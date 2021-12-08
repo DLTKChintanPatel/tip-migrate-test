@@ -65,7 +65,8 @@ public class ConditionalFormatDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sql = new StringBuilder(200);
-        sql.append("SELECT CFER.*, AI.FIRSTNAME, AI.LASTNAME, GD.DEPT_NUM");
+        sql.append("SELECT CFER.OWNER_ID, CFER.FORMAT_NAME, CFER.MODULE_TYPE, CFER.LOGIN_ID, CFER.REVISED_BY, CFER.DATE_REVISED, CFER.CONDTNL_FRMT_EMAIL_RCPNT_PK,");
+        sql.append(" AI.FIRSTNAME, AI.LASTNAME, GD.DEPT_NUM");
         sql.append(" FROM CONDTNL_FRMT_EMAIL_RCPNT CFER");
         sql.append(" LEFT JOIN AC_IDS AI ON CFER.LOGIN_ID = AI.LOGINID");
         sql.append(" LEFT JOIN AC_IDS_BUM GD ON CFER.LOGIN_ID = GD.LOGINID");
