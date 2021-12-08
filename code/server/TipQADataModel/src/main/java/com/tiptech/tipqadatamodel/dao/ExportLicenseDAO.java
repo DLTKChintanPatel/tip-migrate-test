@@ -279,7 +279,7 @@ public class ExportLicenseDAO extends BaseDAO {
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select AD.DETAIL_ELSN, AD.ELSN, AD.REVISION, AD.RECORD_TYPE, AD.PART_NUMBER, AD.PART_TYPE, ");
-        sql.append("AD.LOGINID, AD.PERMISSION, AD.COUNTRY_CODE, AD.BUSINESS_UNIT, AD.DATE_MODIFIED, AD.WHO_MODIFIED, AD.AC_EXPORT_LICENSE_DETAIL_PK");
+        sql.append("AD.LOGINID, AD.PERMISSION, AD.COUNTRY_CODE, AD.BUSINESS_UNIT, AD.DATE_MODIFIED, AD.WHO_MODIFIED, AD.AC_EXPORT_LICENSE_DETAIL_PK, ");
         sql.append("AE.EXPORT_DATE_VALID from AC_EXPORT_LICENSE_DETAIL AD, AC_EXPORT_LICENSE AE ");
         sql.append("where AD.BUSINESS_UNIT in :businessUnits ");
         sql.append("and AD.ELSN = AE.ELSN "); 
