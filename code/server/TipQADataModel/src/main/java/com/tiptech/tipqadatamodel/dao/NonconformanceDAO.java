@@ -1,4 +1,4 @@
-// LINT_TAG CE98CDFFDB0CE16DA7996491941BA72B01EA2AD1F86723D982FB3880E6565883
+// LINT_TAG 3ADA81D9D3E5C7A4009329CF638738E8132D70DAD842C1AF195DB09E909A9212
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1885,7 +1885,9 @@ public class NonconformanceDAO extends BaseDAO {
 
         if(enableApprovalRelation) {
             sql = new StringBuilder(2048);
-            sql.append("SELECT NA.*, GAP.FORCE_LOGINID_USE  \n");
+            sql.append("SELECT NA.NC_TYPE, NA.APPROVAL_GROUP, NA.DISPOSITION, NA.ASMNT_ORDER, NA.APPLY_TO_WA, NA.APPLY_TO_POPUP, NA.BUSINESS_UNIT, NA.LOCATE_CODE, \n");
+            sql.append("NA.DATE_MODIFIED, NA.WHO_MODIFIED, NA.NC_APPROVALS_PK, NA.MINIMUM_EXTENDED_COST, NA.MAXIMUM_EXTENDED_COST, \n");
+            sql.append("GAP.FORCE_LOGINID_USE  \n");
             sql.append("FROM NC_APPROVALS NA, G_APPR_GROUPS GAP, NCLINE_D ND, NONCONFORM NON  \n");
             sql.append("WHERE (ND.NCSN = :ncsn)  \n");
             sql.append("AND (ND.BUSINESS_UNIT = :businessUnit)  \n");
@@ -1924,7 +1926,9 @@ public class NonconformanceDAO extends BaseDAO {
         }
 
         sql = new StringBuilder(2048);
-        sql.append("SELECT NA.*, GAP.FORCE_LOGINID_USE  \n");
+        sql.append("SELECT NA.NC_TYPE, NA.APPROVAL_GROUP, NA.DISPOSITION, NA.ASMNT_ORDER, NA.APPLY_TO_WA, NA.APPLY_TO_POPUP, NA.BUSINESS_UNIT, NA.LOCATE_CODE, \n");
+        sql.append("NA.DATE_MODIFIED, NA.WHO_MODIFIED, NA.NC_APPROVALS_PK, NA.MINIMUM_EXTENDED_COST, NA.MAXIMUM_EXTENDED_COST, \n");
+        sql.append("GAP.FORCE_LOGINID_USE  \n");
         sql.append("FROM NC_APPROVALS NA, G_APPR_GROUPS GAP, NCLINE_D ND  \n");
         sql.append("WHERE (ND.NCSN = :ncsn)  \n");
         sql.append("AND (ND.BUSINESS_UNIT = :businessUnit)  \n");
@@ -3018,7 +3022,14 @@ public class NonconformanceDAO extends BaseDAO {
     
     public List<NcMutipleReceiversResponseDTO> getNcMultipleAssociatedReceivers(long ncsn, String businessUnit) throws Exception {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("  SELECT NC_MULTIPLE_RECEIVERS.*,\n"
+        sql.append("  SELECT NC_MULTIPLE_RECEIVERS.NCSN,\n"
+                + "         NC_MULTIPLE_RECEIVERS.RECEIVER_NUM,\n"
+                + "         NC_MULTIPLE_RECEIVERS.PO_NUMBER,\n"
+                + "         NC_MULTIPLE_RECEIVERS.LINE_NUMBER,\n"
+                + "         NC_MULTIPLE_RECEIVERS.BUSINESS_UNIT,\n"
+                + "         NC_MULTIPLE_RECEIVERS.NC_MULTIPLE_RECEIVERS_PK,\n"
+                + "         NC_MULTIPLE_RECEIVERS.ADDED_RECEIVER_QTY,\n"
+                + "         NC_MULTIPLE_RECEIVERS.RELEASE_NUM,\n"
                 + "         RI_RECORD.PART_NUMBER,\n"
                 + "         RI_RECORD.SUPPLIER,\n"
                 + "         RI_RECORD.INSP_BY,\n"
