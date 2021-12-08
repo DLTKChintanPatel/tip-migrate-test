@@ -58,7 +58,7 @@ public class GtCalStdUsedDAO extends BaseDAO{
         List<StandardToolUsedObj> standardToolUsedList = new ArrayList<>();
         List<Object[]> queryResponse = query.list();
         for(Object[] element : queryResponse){
-            StandardToolUsedObj record = new StandardToolUsedObj(element);
+            StandardToolUsedObj record = new StandardToolUsedObj(element); //QARBON -->GT_CAL_STD_USED
             standardToolUsedList.add(record);
         }
         response.setStandardToolUsedList(standardToolUsedList);
@@ -86,7 +86,7 @@ public class GtCalStdUsedDAO extends BaseDAO{
         List<StandardToolUsedHistoryObj> standardToolUsedHistList = new ArrayList<>();
         List<Object[]> queryResponse = query.list();
         for(Object[] element : queryResponse){
-            StandardToolUsedHistoryObj record = new StandardToolUsedHistoryObj(element);
+            StandardToolUsedHistoryObj record = new StandardToolUsedHistoryObj(element); //QARBON -->GT_CAL_STD_USED_HIST
             standardToolUsedHistList.add(record);
         }
         response.setStandardToolUsedHistoryList(standardToolUsedHistList);

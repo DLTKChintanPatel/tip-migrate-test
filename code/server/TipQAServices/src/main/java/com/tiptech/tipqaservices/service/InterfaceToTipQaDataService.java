@@ -6166,7 +6166,7 @@ public class InterfaceToTipQaDataService {
 
                 return;
             }
-            Object[] queryResult = records.get(0);
+            Object[] queryResult = records.get(0);  //QARBON --> SR_RECEIVER
             String rStatus = (String) queryResult[5];
             String riRstatus = (String) queryResult[22];
             if (!Objects.equals("A", riRstatus) || !Objects.equals("A", rStatus)) {

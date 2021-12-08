@@ -209,7 +209,7 @@ public class GManufacturerDAO extends BaseDAO{
         List<GManufacturer> response = new ArrayList<>();
         List<Object[]> qlist = query.list();
         for ( Object item[] : qlist ){
-            GManufacturer code = new GManufacturer();
+            GManufacturer code = new GManufacturer(); //QARBON --> G_MANUFACTURER
             code.setManufacturer((String) item[0] );
             code.setManufacturerDesc((String) item[1] );
             code.setBusinessUnit((String) item[2] );

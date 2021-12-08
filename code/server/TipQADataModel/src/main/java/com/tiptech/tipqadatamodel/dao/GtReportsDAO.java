@@ -1673,7 +1673,7 @@ public class GtReportsDAO {
         sql.append("                  AND AC.SECURITY_GROUP IN ( :securityGroupList )) \n");
         sql.append("ORDER BY GT_MASTER.TOOL_NUM ASC \n");
         
-        return sql.toString();
+        return sql.toString(); //QARBON -->GT_MASTER
     }
     
     public static String getSqlQueryStringForAllGtProcessListReport(){
@@ -1703,7 +1703,7 @@ public class GtReportsDAO {
         sql.append("AND gt_master.Business_Unit = :businessUnit \n");
         sql.append("AND gt_master.tool_num = gt_cal_record.tool_num \n");
         sql.append("ORDER BY GT_CAL_RECORD.GTSN \n");
-        return sql.toString();
+        return sql.toString(); //QARBON -->gt_master
     }
 
     public List<GtInactiveToolsResponseDTO> getGtInactiveToolsList(GtInactiveToolsRequestDTO req) {

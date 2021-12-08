@@ -1161,7 +1161,7 @@ public class AccessControlDAO extends BaseDAO {
         List<Object[]> queryResult = query.list();
         List<AcIdCountryCodeRelAuditDTO> response = new ArrayList();
         for(Object[] element: queryResult) {
-            AcIdCountryCodeRelAuditDTO record = new AcIdCountryCodeRelAuditDTO(element);
+            AcIdCountryCodeRelAuditDTO record = new AcIdCountryCodeRelAuditDTO(element);    //QARBON --> AC_ID_COUNTRY_CODE_REL_AUDIT
             response.add(record);
         }
 

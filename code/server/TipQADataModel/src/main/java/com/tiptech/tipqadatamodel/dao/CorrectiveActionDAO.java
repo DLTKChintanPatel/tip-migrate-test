@@ -3300,7 +3300,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         List<Object[]> qlist = query.list();
         
         for ( Object item[] : qlist ) {
-            Ca6MPopupDTO dto = new Ca6MPopupDTO();
+            Ca6MPopupDTO dto = new Ca6MPopupDTO();  //QARBON --> G_DLL_CODES
             dto.setCodetypeSn(((BigDecimal) item[0]).longValueExact());
             dto.setCodeId((String) item[1] );
             dto.setCodeDesc((String) item[2] );

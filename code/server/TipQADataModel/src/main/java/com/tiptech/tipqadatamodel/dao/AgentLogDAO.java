@@ -88,7 +88,7 @@ public class AgentLogDAO {
 
         List<Object[]> agentLogs = query.list();
         for (Object[] queryResult : agentLogs) {
-            AgentLogDTO dto = new AgentLogDTO(queryResult);
+            AgentLogDTO dto = new AgentLogDTO(queryResult); //QARBON --> G_AGENT_LOG_HEADER
             response.add(dto);
         }
 
@@ -242,7 +242,7 @@ public class AgentLogDAO {
 
         List<Object[]> agentLogs = query.list();
         for (Object[] queryResult : agentLogs) {
-            AgentLogDTO dto = new AgentLogDTO(queryResult);
+            AgentLogDTO dto = new AgentLogDTO(queryResult); //QARBON -->G_AGENT_LOG_HEADER
             response.add(dto);
         }    
 

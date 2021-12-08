@@ -118,7 +118,7 @@ public class GDmCustomerRelDAO {
         }
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
-            GDmCustomerRelResponseDTO record = new GDmCustomerRelResponseDTO(element);
+            GDmCustomerRelResponseDTO record = new GDmCustomerRelResponseDTO(element);  //QARBON -->G_DM_CUSTOMER_REL
             result.add(record);
         }
         return result;
