@@ -1,4 +1,4 @@
-// LINT_TAG 7990C026AF7589C2A4D2FACDABD1BAB073EF31BEA3BCE01F8D81D60B216C667D
+// LINT_TAG C7CE861EAD4B680F4869EA3717F35F1EF7F52EEE108661E15F241D3F64711533
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -708,6 +708,20 @@ public class WorkOrderService {
             workOrderQueryResult.subList(max, workOrderQueryResult.size()).clear();
         }
         response.setWorkOrderQueryResult(workOrderQueryResult);
+        return response;
+    }
+    
+    public SaveWorkOrderResponseDTO updateWorkOrder(SaveWorkOrderDataRequestDTO request) throws Exception, Throwable {
+        SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit());
+        if(workOrder == null) {
+            response.setMessage("WORK_ORDER_NOT_FOUND");
+            return response;
+        }
+        BeanUtils.copyProperties(request.getWorkOrderRecord(), workOrder);
+        workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
+        workOrderDAO.saveGWorkOrders(workOrder);
+        response.setWorkOrder(workOrder);
         return response;
     }
 

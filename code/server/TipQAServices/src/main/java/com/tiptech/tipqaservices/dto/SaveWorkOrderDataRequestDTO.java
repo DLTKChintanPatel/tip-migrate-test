@@ -1,4 +1,4 @@
-// LINT_TAG 11D0F99BB021BC9A9EC1B4CE4552A2D29110D9A57244E4F2C5E5879E2AF83F0A
+// LINT_TAG CA701DC8B93510FC5CB45C53110A803E165837B055D202D77950FA9DC1DCF28A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultTextDTO;
-import java.util.List;
 import org.apache.commons.lang3.StringUtils;
+
+import java.util.List;
 
 /**
  *
@@ -25,6 +26,7 @@ public class SaveWorkOrderDataRequestDTO {
     private List<WoOpStepResultTextDTO> initWoOperationStepsList;
     private String priority;
     private boolean cloneInstructions;
+    private String projectDesc;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -104,6 +106,22 @@ public class SaveWorkOrderDataRequestDTO {
 
     public void setCloneInstructions(boolean cloneInstructions) {
         this.cloneInstructions = cloneInstructions;
+    }
+
+    public boolean isNew() {
+        return isNew;
+    }
+
+    public void setNew(boolean aNew) {
+        isNew = aNew;
+    }
+
+    public String getProjectDesc() {
+        return projectDesc;
+    }
+
+    public void setProjectDesc(String projectDesc) {
+        this.projectDesc = projectDesc;
     }
 
     public boolean validate() {
