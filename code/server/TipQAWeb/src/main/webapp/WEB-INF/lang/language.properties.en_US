@@ -11400,3 +11400,11 @@ LOCATION_RELATION_INVALID = The Stock Room Location selected has not been relate
 STOCK_ROOM_LOCATION_LOOKUP_WARN = No Stock Room Location has been selected. Do you wish to continue?
 SEND_WORK_ORDER_MATERIAL_TRANSACTIONS_TO_HOST=Send Work Order Material Transactions to Host
 
+PRIORITY_PROJECT = Priority/Project
+PROJECT_INFORMATION = Project Information
+INVENTORY_ABBREVIATIONS = Inventory Abbreviations
+PROJECT_ABBREV = Proj Abbrev
+DEFAULT_BUILD = Default Build To
+SUBASSEMBLY = Subassembly
+RAW_MATERIAL = Raw Material
+COMMON_STOCK = Common Stock

@@ -1,4 +1,4 @@
-// LINT_TAG 67D75D6F1B2EAAC98DA6FCAB50A41A03C23BF0A15720C79AAA681AF327E0ECA2
+// LINT_TAG D5C31C2C1DFE89C3417D043AD45ED60594ECCBED48E5C6574019A241C6F671C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,6 +101,11 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String changeEventParentWorkOrder;
     private Long holdStepOrder;
     private Long holdStepOrderSub;
+    private String defaultBuildTo;
+    private String subassembly;
+    private String rawMaterial;
+    private String commonStock;
+    private String projAbbrev;
 
     //GItemMaster
     private String proprietary;
@@ -706,5 +711,45 @@ public class WorkOrderQueryResult extends BaseDTO{
 
     public void setHoldStepOrderSub(Long holdStepOrderSub) {
         this.holdStepOrderSub = holdStepOrderSub;
+    }
+
+    public String getDefaultBuildTo() {
+        return defaultBuildTo;
+    }
+
+    public void setDefaultBuildTo(String defaultBuildTo) {
+        this.defaultBuildTo = defaultBuildTo;
+    }
+
+    public String getSubassembly() {
+        return subassembly;
+    }
+
+    public void setSubassembly(String subassembly) {
+        this.subassembly = subassembly;
+    }
+
+    public String getRawMaterial() {
+        return rawMaterial;
+    }
+
+    public void setRawMaterial(String rawMaterial) {
+        this.rawMaterial = rawMaterial;
+    }
+
+    public String getCommonStock() {
+        return commonStock;
+    }
+
+    public void setCommonStock(String commonStock) {
+        this.commonStock = commonStock;
+    }
+
+    public String getProjAbbrev() {
+        return projAbbrev;
+    }
+
+    public void setProjAbbrev(String projAbbrev) {
+        this.projAbbrev = projAbbrev;
     }
 }

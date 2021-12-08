@@ -1,4 +1,4 @@
-// LINT_TAG E9AE2AE96ACC25561F9B58CFEF49D2D2CA45714BB1B24DC5BA6D768ECBB4441E
+// LINT_TAG 5A32143671DF17EF4257D31DA0253C9F42710164E1960D618F5CCCDAD19F05E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -279,6 +279,25 @@ public class WorkOrderController {
         return response;
     }
 
+    @RequestMapping(value = "/updateWorkOrderPriorityOrProject", method = RequestMethod.PUT)
+    public SaveWorkOrderResponseDTO updateWorkOrderPriorityOrProject(@RequestBody SaveWorkOrderDataRequestDTO request) throws Throwable {
+        SaveWorkOrderResponseDTO response = null;
+        try {
+            if ( request != null && request.validate() ) {
+                response = workOrderService.updateWorkOrderProjectOrPriority(request);
+            } else {
+                response = new SaveWorkOrderResponseDTO();
+                response.setMessage("REQUEST_PARAMS_INVALID");
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveWorkOrderResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/deleteWorkOrderData", method = RequestMethod.PUT)
     public BaseDTO deleteRoutingData(@RequestBody WorkOrderQueryRequestDTO req) {
         BaseDTO response = null;

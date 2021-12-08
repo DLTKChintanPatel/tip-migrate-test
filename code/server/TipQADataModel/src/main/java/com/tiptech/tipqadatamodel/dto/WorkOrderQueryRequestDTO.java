@@ -1,4 +1,4 @@
-// LINT_TAG 7D4A758A9D9E58201916EE9FB818C26EF1095CAE876D6CED5435D587C35B5322
+// LINT_TAG 564C15A770EE4E83C7A62FAC62BB947BFE69C73DCF3C6B2C5E5CB49E4A8045D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -120,6 +120,11 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private boolean includeBatchData;
     private boolean includeInstructions;
     private boolean includeTimeCharges;
+    private String defaultBuildTo;
+    private String subassembly;
+    private String rawMaterial;
+    private String commonStock;
+    private String projAbbrev;
 
     public WorkOrderQueryRequestDTO() {
     }
@@ -669,6 +674,46 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
 
     public String getDashboardSelectedGroup() {
         return dashboardSelectedGroup;
+    }
+
+    public String getDefaultBuildTo() {
+        return defaultBuildTo;
+    }
+
+    public void setDefaultBuildTo(String defaultBuildTo) {
+        this.defaultBuildTo = defaultBuildTo;
+    }
+
+    public String getSubassembly() {
+        return subassembly;
+    }
+
+    public void setSubassembly(String subassembly) {
+        this.subassembly = subassembly;
+    }
+
+    public String getRawMaterial() {
+        return rawMaterial;
+    }
+
+    public void setRawMaterial(String rawMaterial) {
+        this.rawMaterial = rawMaterial;
+    }
+
+    public String getCommonStock() {
+        return commonStock;
+    }
+
+    public void setCommonStock(String commonStock) {
+        this.commonStock = commonStock;
+    }
+
+    public String getProjAbbrev() {
+        return projAbbrev;
+    }
+
+    public void setProjAbbrev(String projAbbrev) {
+        this.projAbbrev = projAbbrev;
     }
 
     public void setDashboardSelectedGroup(String dashboardSelectedGroup) {
