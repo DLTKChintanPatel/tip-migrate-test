@@ -31,7 +31,7 @@ public class AcIdCountryCodeRelAuditDTO {
         this.whoModified = (String)element[3];
         this.recordStatus = (String)element[4];
         this.acIdCntryCodeRelAuditPk = ((Number)element[5]).longValue();
-//        this.countryName = (String)element[6];
+        this.countryName = (String)element[6];
     }
 
     public void setAcIdCntryCodeRelAuditPk(long acIdCntryCodeRelAuditPk) {
