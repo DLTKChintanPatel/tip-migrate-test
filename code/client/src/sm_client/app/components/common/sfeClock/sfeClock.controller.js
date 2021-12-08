@@ -1,4 +1,4 @@
-// LINT_TAG 4B7A3DCEB6D6BEFB07517FEB39D8E5825C0B7AFF1E95587C230FBA9B73AB5E10
+// LINT_TAG 37AFA5CDC26262E05F1D201F1A0ACB14ABDB165F8677891AB5C91DC57074BFC5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -270,7 +270,7 @@ class SFEClockController extends ComponentController {
         this.isNcNumberDisabled = true;
         this.multiFlag = true;
 
-        if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.reworkStep == "T") {
+        if (this.sfeDomain.currentOperationInfo && this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.reworkStep == "T") {
             this.laborType = "REW";
             this.isNcNumberDisabled = false;
             this.laborTypeDisable = true;
@@ -305,7 +305,13 @@ class SFEClockController extends ComponentController {
 
     sfeClockMultiOK() {
         $log.info("sfeClockMultiOK");
-        if (!this.onFlag && this.userData.businessUnitObj.allowClockMultipleOp == 'T') {
+        if (this.isForExternalDataSend) {
+            if (this.onFlag) {
+                this.clockInForExternalDataSend();
+            } else {
+                this.clockOffForExternalDataSend();
+            }
+        } else if (!this.onFlag && this.userData.businessUnitObj.allowClockMultipleOp == 'T') {
             //If clocking off to multiple operation is allowded
             let params = {};
             let rows = gridGetSelectedRowsDataAll(this.sfeClockGridContainer);
@@ -844,6 +850,7 @@ class SFEClockController extends ComponentController {
             this.deferred = this.$q.defer();
         }
         this.sfeClockGridConfig = this.listGetGridConfig();
+        this.updateGridColumns();
         this.loginid = "";
         this.password = "";
         this.loginAuthenticated = "";
@@ -875,6 +882,20 @@ class SFEClockController extends ComponentController {
                             this.deferred.resolve(val);
                         }
                     });
+            } else if (this.isForExternalDataSend) {
+                this.populateChargeTypeList();
+                let params = {
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.dataService.getExtClockedInDataForCurrentLoggedInUser(params).then(result => {
+                    let data = result.data;
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.sfeClockGridData = data.externalClockData ? data.externalClockData : [];
+                        this.openMultiClockModal();
+                    }
+                });
             } else {
                 let params = {
                     "businessUnit":              this.userData.businessUnit,
@@ -1106,6 +1127,161 @@ class SFEClockController extends ComponentController {
             }
         }
     }
+
+    populateChargeTypeList() {
+        this.timeChargeType = "M";
+        this.chargeTypeList = [
+            {
+                "value": "U",
+                "label": "Lunch"
+            },
+            {
+                "value": "B",
+                "label": "Break"
+            },
+            {
+                "value": "M",
+                "label": "Misc"
+            }
+        ];
+        if (this.sfeDomain.selectedWorkOrderData && this.sfeDomain.currentOperationInfo) {
+            this.timeChargeType = "L";
+            this.chargeTypeList.push({
+                "value": "L",
+                "label": "Labor"
+            });
+        }
+    }
+
+    clockInForExternalDataSend() {
+        let params = {
+            "isClockIn":         true,
+            "businessUnit":      this.userData.businessUnit,
+            "externalClockData": {
+                "loginid":        this.loginid,
+                "businessUnit":   this.userData.businessUnit,
+                "transactType":   "I",
+                "laborType":      this.laborType,
+                "timeChargeType": this.timeChargeType,
+                "workOrder":      this.sfeDomain.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData.workOrder : null,
+                "stepOrder":      this.sfeDomain.currentOperationInfo ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : null,
+                "workCenter":     this.sfeDomain.currentOperationInfo ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.workCenter : null,
+                "orgId":          this.sfeDomain.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData.hostOrganization : null
+            }
+        };
+        this.dataService.externalClockInOut(params).then(result => {
+            angular.element("#sfeClockMultiModal").modal("hide");
+            let data = result.data;
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    clockOffForExternalDataSend() {
+        let rows = gridGetSelectedRowsDataAll(this.sfeClockGridContainer);
+        if (rows && rows.length > 0) {
+            let rowsToDeslect = [];
+            for (let clockIndex in rows) {
+                if (rows[clockIndex].loginid != this.loginid) {
+                    rowsToDeslect.push(rows[clockIndex]);
+                }
+            }
+            if (rowsToDeslect.length > 0) {
+                let gridInstance = getGridInstance(this.sfeClockGridContainer);
+                if (gridInstance) {
+                    gridInstance.deselectRows(rowsToDeslect);
+                    this.messageDialogBoxService.show(this.getVariMessage("ON_OR_MORE_LOGIN_ID_ARE_DIFFERENT"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            } else {
+                let params = {
+                    "isClockIn":             false,
+                    "externalClockDataList": rows,
+                    "businessUnit":          this.userData.businessUnit
+                };
+                this.dataService.externalClockInOut(params).then(result => {
+                    let data = result.data;
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let gridInstance = getGridInstance(this.sfeClockGridContainer);
+                        if (gridInstance) {
+                            gridInstance.deselectAll();
+                            this.messageDialogBoxService.show("CLOCKED_OFF_RECORDS_SUCCESS", this.enums.MESSAGE_DIALOG_BOX.OK);
+                            for (let row in rows) {
+                                rows[row].highlightGray = true;
+                            }
+                            gridInstance.repaint();
+                        }
+                    }
+                });
+            }
+        }
+    }
+
+    updateGridColumns() {
+        this.timeout(() => {
+            let dataGrid = getGridInstance(this.sfeClockGridContainer);
+            if (dataGrid) {
+                let state = dataGrid.state();
+                if (this.isForExternalDataSend) {
+                    dataGrid.option("columns", this.getGridColumnsForExternalDataSend(this.vari[0]));
+                } else {
+                    dataGrid.option("columns", this.getListGridColumns(this.vari[0]));
+                }
+                dataGrid.state(state);
+                dataGrid.refresh();
+            }
+        }, 0);
+    }
+
+    getGridColumnsForExternalDataSend(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "dataType":  'string',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'clockInOutTime',
+                "dataType":  'datetime',
+                "caption":   lang.CLOCK_IN_TIME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'laborType',
+                "dataType":  'string',
+                "caption":   lang.LABOR_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'timeChargeType',
+                "dataType":  'string',
+                "caption":   lang.CHARGE_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "dataType":  'string',
+                "caption":   lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "dataType":  'number',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "dataType":  'string',
+                "caption":   lang.WORK_CENTER
+            }
+        ];
+        return columns;
+    }
 }
 
 export function runClockOn(userId, domain, pageScope, fromGroupManagement) {
@@ -1149,13 +1325,14 @@ export function runClockOff(userId, domain, pageScope, fromGroupManagement) {
     return scthis.clockOff();
 }
 
-export function runMultiClock(pageScope) {
+export function runMultiClock(pageScope, isForExternalDataSend) {
     $log.info("runMultiClock");
     parentScope = pageScope;
     scthis.setSfeDomain(pageScope.domain);
     scthis.vari = pageScope.vari;
     scthis.userData = pageScope.userData;
-    return scthis.clockMulti();
+    scthis.isForExternalDataSend = isForExternalDataSend;
+    return scthis.clockMulti(isForExternalDataSend);
 }
 
 export default SFEClockController;
