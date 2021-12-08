@@ -1,4 +1,4 @@
-// LINT_TAG 843F2FC5008388357D2BAC3A2EEFF72AE5D03AABC7CB73626914F8E38FF9B74D
+// LINT_TAG A66EB8D9BF7E415EB09229480E280C55AFF05F55652B95F4DBAB6413A79A161A
 'use strict';
 import $log from 'hlog';
 
@@ -284,7 +284,7 @@ class SfeDashboardService  {
                     }
                     // if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
                     if (options.data.isHeader !== "T") {
-                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openSkillPersonnelFindFormModal(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openSkillPersonnelFindFormModal(${options.data.workOrderOperationStepsPk})"></i>`)($scope));
                     }
                 },
             },
