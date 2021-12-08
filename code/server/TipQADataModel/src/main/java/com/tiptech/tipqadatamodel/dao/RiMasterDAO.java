@@ -1,4 +1,4 @@
-// LINT_TAG 67C747776D2068B5E92B86BBD63C563847DCF488FDF83E89ED0C60D643CEC534
+// LINT_TAG F272A2E3AEE6450C77E74DC962DE52F62AB1D7A83D2026FDDF9763E36146333
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -241,7 +241,37 @@ public class RiMasterDAO extends BaseDAO {
             isSamplingFieldFilled = true;
         }
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT DISTINCT RI_MASTER.*,\n"
+        sql.append("SELECT RI_MASTER.PART_NUMBER,\n" +
+                "RI_MASTER.PART_REVISION,\n" +
+                "RI_MASTER.SUPPLIER,\n" +
+                "RI_MASTER.MANUFACTURER,\n" +
+                "RI_MASTER.USE_AS_SKIP_LOT,\n" +
+                "RI_MASTER.LOTS_SKIPPED,\n" +
+                "RI_MASTER.SKIP_FREQUENCY,\n" +
+                "RI_MASTER.LAST_SKIP_DATE,\n" +
+                "RI_MASTER.LAST_SKIP_SN,\n" +
+                "RI_MASTER.LAST_INSPECTION,\n" +
+                "RI_MASTER.OVERRIDE_DAYS,\n" +
+                "RI_MASTER.QUAL_LOTS_REQ,\n" +
+                "RI_MASTER.QUAL_LOTS_COMPL,\n" +
+                "RI_MASTER.QUAL_DAYS,\n" +
+                "RI_MASTER.USE_AS_FIRST_RCPT,\n" +
+                "RI_MASTER.FIRST_DATE,\n" +
+                "RI_MASTER.FORCE_F_ON_NEXT_R,\n" +
+                "RI_MASTER.CHANGE_DATE,\n" +
+                "RI_MASTER.R_STATUS,\n" +
+                "RI_MASTER.BUSINESS_UNIT,\n" +
+                "RI_MASTER.SKIP_WHO_MOD,\n" +
+                "RI_MASTER.SKIP_DATE_MOD,\n" +
+                "RI_MASTER.SKIP_REV,\n" +
+                "RI_MASTER.FRST_RCPT_WHO_MOD,\n" +
+                "RI_MASTER.FRST_RCPT_DATE_MOD,\n" +
+                "RI_MASTER.FRST_RCPT_REV,\n" +
+                "RI_MASTER.ALLOW_SKIP_LOT_TMPL,\n" +
+                "RI_MASTER.SKIP_CHNG_REASON,\n" +
+                "RI_MASTER.PART_FAMILY,\n" +
+                "RI_MASTER.SITE_CODE,\n" +
+                "RI_MASTER.RI_MASTER_PK,\n"
                 + "         G_ITEM_MASTER.PART_CRITICALITY_CODE \n");
 //        if(isSamplingFieldFilled){
 //            sql.append("        , RI_SAMP_LEVEL.PLAN_CODE,\n"

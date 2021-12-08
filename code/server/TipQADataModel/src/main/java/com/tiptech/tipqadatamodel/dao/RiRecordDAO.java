@@ -1,4 +1,4 @@
-// LINT_TAG F703CA365A6FEDBFCF9C2193AB5A2BABD40C1911938D43EC50787C266B62FC1A
+// LINT_TAG 91A7B4689F2F2FAF05DE04178B45CE67C38B070464B3D8ACAD5E305FE00A95B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -604,7 +604,13 @@ public class RiRecordDAO extends BaseDAO{
     public List<ReceivingInspectionPurchasingDetailReportDTO> queryPurList(ReceivingInspectionRecordRequestDTO req, List<String> buList,BigDecimal risn, String receiverNu) throws Exception {
         StringBuilder sql = new StringBuilder(6144);
         //Purchasing Detail
-        sql.append("SELECT RI_RECEIVER_CLAUSE.*, G_CLAUSE_CODE.CLAUSE_DESC\n"
+        sql.append("SELECT RI_RECEIVER_CLAUSE.RISN,\n" +
+                "RI_RECEIVER_CLAUSE.BUSINESS_UNIT,\n" +
+                "RI_RECEIVER_CLAUSE.CLAUSE_CODE,\n" +
+                "RI_RECEIVER_CLAUSE.CLAUSE_MTSN,\n" +
+                "RI_RECEIVER_CLAUSE.ATTACHMENT_GRP,\n" +
+                "RI_RECEIVER_CLAUSE.RI_RECEIVER_CLAUSE_PK,\n" +
+                "RI_RECEIVER_CLAUSE.ORIG_BUSINESS_UNIT, G_CLAUSE_CODE.CLAUSE_DESC\n"
                 + "FROM RI_RECEIVER_CLAUSE, G_CLAUSE_CODE\n"
                 + "WHERE RI_RECEIVER_CLAUSE.CLAUSE_CODE = G_CLAUSE_CODE.CLAUSE_CODE\n"
                 + "               AND G_CLAUSE_CODE.BUSINESS_UNIT in (:businessUnitLis)\n"
@@ -631,7 +637,42 @@ public class RiRecordDAO extends BaseDAO{
     public List<ReceivingInspectionTraceableElementsReportDTO> queryTramnsList(ReceivingInspectionRecordRequestDTO req, List<String> buList,BigDecimal risn, String receiverNu) throws Exception {
         StringBuilder sql = new StringBuilder(6144);
         //Purchasing Detail
-        sql.append("SELECT RI_TRANSACT.*, G_MANUFACTURER.MANUFACTURER_DESC\n"
+        sql.append("SELECT RI_TRANSACT.RECEIVER_NUM,\n" +
+                "RI_TRANSACT.PART_NUMBER,\n" +
+                "RI_TRANSACT.BEGINNING_SN,\n" +
+                "RI_TRANSACT.ENDING_SN,\n" +
+                "RI_TRANSACT.ACTION,\n" +
+                "RI_TRANSACT.R_STATUS,\n" +
+                "RI_TRANSACT.WHO_RESP,\n" +
+                "RI_TRANSACT.QTY_SN,\n" +
+                "RI_TRANSACT.RI_NCSN,\n" +
+                "RI_TRANSACT.DATE_TRANSACT,\n" +
+                "RI_TRANSACT.RI_TRANSACT_SN,\n" +
+                "RI_TRANSACT.BUSINESS_UNIT,\n" +
+                "RI_TRANSACT.SUPPLIER_SN,\n" +
+                "RI_TRANSACT.USED_IN_RECEIPT,\n" +
+                "RI_TRANSACT.UID_CONFIRMED,\n" +
+                "RI_TRANSACT.DATE_CONFIRMED,\n" +
+                "RI_TRANSACT.WHO_CONFIRMED,\n" +
+                "RI_TRANSACT.STORED_UID,\n" +
+                "RI_TRANSACT.DATE_CODE,\n" +
+                "RI_TRANSACT.LOT_CODE,\n" +
+                "RI_TRANSACT.HEAT_CODE,\n" +
+                "RI_TRANSACT.TRACE_CODE,\n" +
+                "RI_TRANSACT.RAW_UID,\n" +
+                "RI_TRANSACT.CONCATENATED_UID,\n" +
+                "RI_TRANSACT.HOST_SERIAL_LOT_SUB_KEY,\n" +
+                "RI_TRANSACT.HOST_TRANS_QTY,\n" +
+                "RI_TRANSACT.REVISION,\n" +
+                "RI_TRANSACT.MOD_LINK_TRANSACT_SN,\n" +
+                "RI_TRANSACT.SITE_CODE,\n" +
+                "RI_TRANSACT.ARD_NUMBER,\n" +
+                "RI_TRANSACT.MANUFACTURER,\n" +
+                "RI_TRANSACT.SYSTEM_LOT,\n" +
+                "RI_TRANSACT.HOST_ORDER_NUMBER,\n" +
+                "RI_TRANSACT.RI_TRANSACT_PK,\n" +
+                "RI_TRANSACT.SHELF_LIFE_EXPIRE,\n" +
+                "G_MANUFACTURER.MANUFACTURER_DESC\n"
                 + "FROM RI_TRANSACT LEFT JOIN G_MANUFACTURER ON RI_TRANSACT.MANUFACTURER = G_MANUFACTURER.MANUFACTURER AND G_MANUFACTURER.BUSINESS_UNIT in (:businessUnitLis)\n"
                 + "WHERE RI_TRANSACT.RECEIVER_NUM =:RECEIVER_NUM\n"
                 + "               AND RI_TRANSACT.BUSINESS_UNIT=:BUSINESS_UNIT\n"
