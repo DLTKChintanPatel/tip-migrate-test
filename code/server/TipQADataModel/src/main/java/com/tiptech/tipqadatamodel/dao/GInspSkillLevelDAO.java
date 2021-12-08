@@ -1,4 +1,4 @@
-// LINT_TAG D9EE643A7A50A8B654D2EE0B7C66F70B1914936C71856EBDB1A2993B8A2A2E5A
+// LINT_TAG 34C48BEE292B701FB1F64EC81214D1776DE6F56D70A0CB13E926468430230FFA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -352,7 +352,7 @@ public class GInspSkillLevelDAO extends BaseDAO{
     
     public List<TmSkillToPrereqSkill> getTmSkillToPrereqSkillList(String skillLevel, String businessUnit, List<String> businessUnitList){
          StringBuilder sb = new StringBuilder( 1024 );
-         sb.append("SELECT p.*,\n" +  
+         sb.append("SELECT p.SKILL_LEVEL, p.BUSINESS_UNIT, p.PREREQ_SKILL, p.ORIG_BUSINESS_UNIT, p.TM_SKILL_TO_PREREQ_SKILL_PK,\n" +
                     "       s.SKILL_DESC\n" +
                     "  FROM TM_SKILL_TO_PREREQ_SKILL  p\n" +
                     "       LEFT JOIN G_INSP_SKILL_LEVEL s\n" +
@@ -537,7 +537,34 @@ public class GInspSkillLevelDAO extends BaseDAO{
     
     public SkillRelationRecordsListResponseDTO getSkillRelationList(long pisn, String masterBusinessUnit, String businessUnit, String loginId){
          StringBuilder sb = new StringBuilder( 1024 );
-         sb.append("SELECT G_SKILLS_TO_EMP.*,\n" +
+         sb.append("SELECT G_SKILLS_TO_EMP.SKILL_LEVEL,\n" +
+                    "         G_SKILLS_TO_EMP.LOGINID,\n" +
+                    "         G_SKILLS_TO_EMP.BUSINESS_UNIT,\n" +
+                    "         G_SKILLS_TO_EMP.DATE_SKILL_OBTAINED,\n" +
+                    "         G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES,\n" +
+                    "         G_SKILLS_TO_EMP.R_STATUS,\n" +
+                    "         G_SKILLS_TO_EMP.REVISION,\n" +
+                    "         G_SKILLS_TO_EMP.DATE_EXTENDED,\n" +
+                    "         G_SKILLS_TO_EMP.REASON_MODIFIED,\n" +
+                    "         G_SKILLS_TO_EMP.DATE_MODIFIED,\n" +
+                    "         G_SKILLS_TO_EMP.WHO_MODIFIED,\n" +
+                    "         G_SKILLS_TO_EMP.TEST_SCORE,\n" +
+                    "         G_SKILLS_TO_EMP.DATE_TESTED,\n" +
+                    "         G_SKILLS_TO_EMP.TEST_RESULT,\n" +
+                    "         G_SKILLS_TO_EMP.SKILL_REL_MTSN,\n" +
+                    "         G_SKILLS_TO_EMP.ATTACHMENT_GRP,\n" +
+                    "         G_SKILLS_TO_EMP.NEXT_ESC_DATE,\n" +
+                    "         G_SKILLS_TO_EMP.LAST_ESC_LOGINID,\n" +
+                    "         G_SKILLS_TO_EMP.PISN,\n" +
+                    "         G_SKILLS_TO_EMP.SKILL_REQ,\n" +
+                    "         G_SKILLS_TO_EMP.COURSE_OF_STUDY,\n" +
+                    "         G_SKILLS_TO_EMP.SCHOOL_NAME,\n" +
+                    "         G_SKILLS_TO_EMP.DATE_ATTENDED,\n" +
+                    "         G_SKILLS_TO_EMP.DOCUMENT_ACHIEVED,\n" +
+                    "         G_SKILLS_TO_EMP.DESIGNATION_ACHIEVED,\n" +
+                    "         G_SKILLS_TO_EMP.ESCSN,\n" +
+                    "         G_SKILLS_TO_EMP.ORIG_BUSINESS_UNIT,\n" +
+                    "         G_SKILLS_TO_EMP.G_SKILLS_TO_EMP_PK,\n" +
                     "         G_INSP_SKILL_LEVEL.SKILL_DESC,\n" +
                     "         G_INSP_SKILL_LEVEL.APPLIES_TO_AM,\n" +
                     "         G_INSP_SKILL_LEVEL.APPLIES_TO_CA,\n" +
@@ -746,7 +773,9 @@ public class GInspSkillLevelDAO extends BaseDAO{
     
     public SkillsTestResultsResponseDTO getSkillToTestResultList(long pisn, String businessUnit, String skillLevel){
          StringBuilder sb = new StringBuilder( 1024 );
-         sb.append("SELECT T.*, C.COURSE_DESC AS DESCRIPTION, S.TRAINING_CLASS_SN AS CLASS_ID\n" +
+         sb.append("SELECT T.SKILL_LEVEL, T.PISN, T.BUSINESS_UNIT, T.CLASS_SCHEDULE_SN, T.COURSE_ID, T.DATE_CLASS_TAKEN, T.INSTRUCTOR_ID, T.DATE_TEST_RESULT_ENTERED,\n" +
+                        " T.WHO_ENTERED_TEST_RESULT, T.TEST_CONSUMED, T.REFRESHER_COURSE_ONLY, T.TEST_SCORE, T.DATE_TESTED, T.TEST_RESULTS, T.G_SKILLS_TO_EMP_TEST_PK,\n" +
+                        " C.COURSE_DESC AS DESCRIPTION, S.TRAINING_CLASS_SN AS CLASS_ID\n" +
                         "    FROM G_SKILLS_TO_EMP_TEST T\n" +
                         "         LEFT JOIN TM_COURSE_TEMPLATES C\n" +
                         "             ON T.COURSE_ID = C.COURSE_ID AND T.BUSINESS_UNIT = C.BUSINESS_UNIT\n" +
