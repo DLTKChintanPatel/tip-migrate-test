@@ -43,14 +43,14 @@ public class InternalCustSerialNumRelQueryResponseObj extends GSerialAssign{
         this.assetNumber = element[21] != null? ((Number)element[21]).longValue() : null;
         this.locateCode = (String) element[22];
         this.custSnMtsn = element[23] != null? ((Number)element[23]).longValue() : 0;
-        this.custSnAttachmentGrp = element[24] != null? ((BigDecimal)element[23]).longValue() : 0;
+        this.custSnAttachmentGrp = element[24] != null? ((BigDecimal)element[24]).longValue() : 0;
         this.isCustSnAttachmentRevised = "F";
         this.isCustSnTextRevised = "F";
         this.project = (String) element[27];
         this.GSerialAssignPk = element[28] != null? ((Number)element[28]).longValue() : 0;
-        this.modelNumber = (String) element[29];
-        this.proprietary = (String) element[30];
-        this.operatorName = (String) element[31];
+        this.modelNumber = (String) element[33];
+        this.proprietary = (String) element[34];
+        this.operatorName = (String) element[35];
     }
     
 
