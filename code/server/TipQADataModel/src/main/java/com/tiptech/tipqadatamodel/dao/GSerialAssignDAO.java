@@ -853,7 +853,7 @@ public class GSerialAssignDAO extends BaseDAO {
         List<Object[]> qlist = query.list();
         List<InternalCustSerialNumRelQueryResponseObj> recordList = new ArrayList();
         for(Object[] element: qlist){
-            InternalCustSerialNumRelQueryResponseObj record =  new InternalCustSerialNumRelQueryResponseObj(element);
+            InternalCustSerialNumRelQueryResponseObj record =  new InternalCustSerialNumRelQueryResponseObj(element);   //QARBON -->G_SERIAL_ASSIGN
             recordList.add(record);
         }
         response.setInternalCustSnRelList(recordList);
@@ -1848,7 +1848,7 @@ public class GSerialAssignDAO extends BaseDAO {
         List<Object[]> qlist = query.list();
          List<SerialNumberAssignmentsQueryResultObj> serialNumberAssignmentList = new ArrayList();
         for(Object[] element: qlist){
-            SerialNumberAssignmentsQueryResultObj record =  new SerialNumberAssignmentsQueryResultObj(element);
+            SerialNumberAssignmentsQueryResultObj record =  new SerialNumberAssignmentsQueryResultObj(element); //QARBON -->G_SERIAL_ASSIGN
             serialNumberAssignmentList.add(record);
         }
         response.setSerialNumberAssignmentList(serialNumberAssignmentList);

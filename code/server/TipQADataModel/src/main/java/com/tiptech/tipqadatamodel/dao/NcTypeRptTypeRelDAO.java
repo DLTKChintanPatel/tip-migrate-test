@@ -68,7 +68,7 @@ public class NcTypeRptTypeRelDAO {
         List<Object[]> resultList = query.list();
         List<GetNcTypeToNcProcessReportTypeDTO> ncTypeToNcProcessReportList = new ArrayList<>();
         for(Object[] element: resultList){
-            GetNcTypeToNcProcessReportTypeDTO record = new GetNcTypeToNcProcessReportTypeDTO(element);
+            GetNcTypeToNcProcessReportTypeDTO record = new GetNcTypeToNcProcessReportTypeDTO(element); //QARBON -->NC_TYPE_RPT_TYPE_REL
             ncTypeToNcProcessReportList.add(record);
         }
         response.setNcTypeToNcProcessReportList(ncTypeToNcProcessReportList);

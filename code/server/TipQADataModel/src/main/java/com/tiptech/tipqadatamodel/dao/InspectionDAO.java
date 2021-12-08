@@ -3640,7 +3640,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append(" AND (GIM.BUSINESS_UNIT IN :buList ) ");
         sql.append(" WHERE \n (IPR.IPSN = :ipsn ) \n AND (IPR.BUSINESS_UNIT = :bu ) \n");
         sql.append("ORDER BY IPR.IPSN ");
-        return sql.toString();
+        return sql.toString(); //QARBON -->IP_RECORD
     }
 
     public String getAllIpRecordSql() {
@@ -3649,7 +3649,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append(" WHERE (IPSN in :ipSnList) ");
         sql.append(" And (BUSINESS_UNIT = :BU) ");
         sql.append(" ORDER BY WORK_ORDER");
-        return sql.toString();
+        return sql.toString(); //QARBON -->IP_RECORD
     }
     
     public List<IpCriteria> getIpCriteriaForGenericIntf (String critCode, String businessUnit, String partNumber, String partRevision) {

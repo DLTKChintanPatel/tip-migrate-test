@@ -612,7 +612,7 @@ public class GtProcessDAO extends BaseDAO {
         }
         sql.append("AND GT_MASTER.BUSINESS_UNIT = :businessUnit \n");
         
-        return sql.toString();
+        return sql.toString(); //QARBON -->GT_MASTER
     }
 
     public List<GtCalRecord> getGtCalRecordList(List<String> toolNum, List<Long> gtsn, String businessUnit){

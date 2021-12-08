@@ -89,7 +89,7 @@ public class DmSubscriptionRelationDAO {
         query.setParameter("DMSN", dmsn);
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
-            DmSubscriptionRelationResponseDTO record = new DmSubscriptionRelationResponseDTO(element);
+            DmSubscriptionRelationResponseDTO record = new DmSubscriptionRelationResponseDTO(element);  //QARBON -->DM_SUBSCRIPTION_RELATION
             result.add(record);
         }
         return result;

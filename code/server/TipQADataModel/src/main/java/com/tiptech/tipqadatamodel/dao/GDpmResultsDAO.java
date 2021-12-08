@@ -140,7 +140,7 @@ public class GDpmResultsDAO extends BaseDAO{
         List<Object[]> resultList = query.list();
         List<ViewDpmResultsResponse> result =  new ArrayList<>();
         for(Object[] element : resultList){
-            ViewDpmResultsResponse record = new ViewDpmResultsResponse(element);
+            ViewDpmResultsResponse record = new ViewDpmResultsResponse(element); //QARBON -->G_DPM_RESULTS
             result.add(record);
         }
         response.setViewDpmResultsList(result);

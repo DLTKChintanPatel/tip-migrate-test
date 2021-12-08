@@ -555,7 +555,7 @@ public class SupplierMasterDAO {
         if ( item == null) {
             return siteDetails;
         } else {
-            siteDetails = new SiteDetailsResultDTO();
+            siteDetails = new SiteDetailsResultDTO(); //QARBON --> G_VENDOR_SITES
             siteDetails.setVNumber((String)item[0]);
             siteDetails.setSiteCode((String)item[1]);
             siteDetails.setBusinessUnit((String)item[2]);
@@ -990,7 +990,7 @@ public class SupplierMasterDAO {
         query.setParameter("BUSINESS_UNIT", businesUnit);
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
-            SupplierMasterAssocitedDocumentsForReportDTO record = new SupplierMasterAssocitedDocumentsForReportDTO(element);
+            SupplierMasterAssocitedDocumentsForReportDTO record = new SupplierMasterAssocitedDocumentsForReportDTO(element); //QARBON -->G_DM_VENDOR_REL
             result.add(record);
         }
         return result;
