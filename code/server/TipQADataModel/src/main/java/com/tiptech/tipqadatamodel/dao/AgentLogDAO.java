@@ -1,4 +1,4 @@
-// LINT_TAG 2EE27BDD0D1E505327E8540410B95767557AD405890439935F0232D32729139D
+// LINT_TAG 77F80383B8B629A7C441EE9E3F614F28F18EB0515AF983F14BA50F0F77BCE08D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,7 +55,8 @@ public class AgentLogDAO {
         List<AgentLogDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select H.*, D.LOG_DATE, D.LOG_LEVEL, D.LOG_TRACE, D.AGENT_LOG_DETAIL_ID ");
+		sql.append("select H.LOG_ID, H.SERVICE_TYPE, H.PROCESS_TYPE, H.AGENT_TYPE, H.BUSINESS_UNIT, ");
+        sql.append("D.LOG_DATE, D.LOG_LEVEL, D.LOG_TRACE, D.AGENT_LOG_DETAIL_ID ");
 		sql.append("from G_AGENT_LOG_HEADER H, G_AGENT_LOG_DETAIL D ");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             sql.append(" WITH(NOLOCK) ");
@@ -221,7 +222,8 @@ public class AgentLogDAO {
         List<AgentLogDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select H.*, D.LOG_DATE, D.LOG_LEVEL, D.LOG_TRACE, D.AGENT_LOG_DETAIL_ID ");
+		sql.append("select H.LOG_ID, H.SERVICE_TYPE, H.PROCESS_TYPE, H.AGENT_TYPE, H.BUSINESS_UNIT, ");
+        sql.append("D.LOG_DATE, D.LOG_LEVEL, D.LOG_TRACE, D.AGENT_LOG_DETAIL_ID ");
 		sql.append("from G_AGENT_LOG_HEADER H, G_AGENT_LOG_DETAIL D ");
 		sql.append("where H.LOG_ID = D.LOG_ID");
 		sql.append("  and BUSINESS_UNIT = :businessUnit ");

@@ -1,4 +1,4 @@
-// LINT_TAG 776D6E4B44CAF0CD1522EB8C52C40DFFE958182A49D15D824405D37A09C43021
+// LINT_TAG 1FF4A080D69C9326D1424E158EE284B03A1E0BCBD1B44486A45AEFBA490C6BB7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ConditionalField;
@@ -92,7 +92,8 @@ public class ConditionalFormatDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sql = new StringBuilder(200);
-        sql.append("SELECT CFER.*, AI.FIRSTNAME, AI.LASTNAME, GD.DEPT_NUM");
+        sql.append("SELECT CFER.OWNER_ID, CFER.FORMAT_NAME, CFER.MODULE_TYPE, CFER.LOGIN_ID, CFER.REVISED_BY, CFER.DATE_REVISED, CFER.CONDTNL_FRMT_EMAIL_RCPNT_PK,");
+        sql.append(" AI.FIRSTNAME, AI.LASTNAME, GD.DEPT_NUM");
         sql.append(" FROM CONDTNL_FRMT_EMAIL_RCPNT CFER");
         sql.append(" LEFT JOIN AC_IDS AI ON CFER.LOGIN_ID = AI.LOGINID");
         sql.append(" LEFT JOIN AC_IDS_BUM GD ON CFER.LOGIN_ID = GD.LOGINID");

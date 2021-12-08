@@ -1,4 +1,4 @@
-// LINT_TAG F597F501284C223D48830B675619D4D5AE657CFAFA4332D64DFC9DE6640B2618
+// LINT_TAG 2F6B0183E4AC35A17F8F805D6D0A44B41572B4796108BE53F0C624EFA2F26320
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3282,7 +3282,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
 
-        sb.append("Select GDC.*, "
+        sb.append("Select GDC.CODETYPE_SN, GDC.CODE_ID, GDC.CODE_DESC, GDC.R_STATUS, GDC.IS_DEFAULT, GDC.BUSINESS_UNIT, GDC.LOGINID, GDC.G_DLL_CODES_PK, GDC.PARENT_PK, "
                 + "CASE when exists(select G_DLL_CODES_PK FROM CA_6M_POPUP_CODES_REL where CA_6M_POPUP_PK = :ca6MPopupPk and G_DLL_CODES_PK = GDC.G_DLL_CODES_PK) THEN 'T' ELSE 'F' END as SELECTED, "
                 + "'F' as UPDATED, 'F' as VISIBLE, "
                 + "CASE when exists(select G_DLL_CODES_PK FROM G_DLL_CODES where PARENT_PK = GDC.G_DLL_CODES_PK) THEN 'F' ELSE 'T' END as CANSELECT \n"

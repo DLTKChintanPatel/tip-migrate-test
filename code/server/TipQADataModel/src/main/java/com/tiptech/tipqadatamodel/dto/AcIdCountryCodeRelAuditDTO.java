@@ -1,4 +1,4 @@
-// LINT_TAG 486B7CBDFB40E7013BA58A1CCB7D9BD3CE5C3919BC8CFB3D75CF9286EE30BC00
+// LINT_TAG 574EA4E945525BB3CBC67FABE0C113A4B5BBA85B5B5596067723AB72CFD7749A
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -31,7 +31,7 @@ public class AcIdCountryCodeRelAuditDTO {
         this.whoModified = (String)element[3];
         this.recordStatus = (String)element[4];
         this.acIdCntryCodeRelAuditPk = ((Number)element[5]).longValue();
-        this.countryName = (String)element[6];
+//        this.countryName = (String)element[6];
     }
 
     public void setAcIdCntryCodeRelAuditPk(long acIdCntryCodeRelAuditPk) {
