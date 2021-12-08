@@ -1,4 +1,4 @@
-// LINT_TAG 5765CDD9734F2B52D5488C70DB954A4DCAB25CD8E1C56F2A8B4C1CFB006B6A91
+// LINT_TAG C7CE861EAD4B680F4869EA3717F35F1EF7F52EEE108661E15F241D3F64711533
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -711,10 +711,17 @@ public class WorkOrderService {
         return response;
     }
     
-    public SaveWorkOrderResponseDTO updateWorkOrderProjectOrPriority(SaveWorkOrderDataRequestDTO request) throws Exception, Throwable {
+    public SaveWorkOrderResponseDTO updateWorkOrder(SaveWorkOrderDataRequestDTO request) throws Exception, Throwable {
         SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
-        updateWorkOrderProjectOrPriority(response, request, businessUnits);
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit());
+        if(workOrder == null) {
+            response.setMessage("WORK_ORDER_NOT_FOUND");
+            return response;
+        }
+        BeanUtils.copyProperties(request.getWorkOrderRecord(), workOrder);
+        workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
+        workOrderDAO.saveGWorkOrders(workOrder);
+        response.setWorkOrder(workOrder);
         return response;
     }
 
@@ -850,32 +857,6 @@ public class WorkOrderService {
                 sfePriorityDAO.getSfeWorkOrderPriorityList(
                         businessUnitService.getBusinessUnitList(req.getBusinessUnit())));
         return response;
-    }
-
-    private void updateWorkOrderProjectOrPriority(SaveWorkOrderResponseDTO response, SaveWorkOrderDataRequestDTO request, List<String> businessUnits) throws Exception, Throwable {
-        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getWorkOrderRecord().getWorkOrder(), businessUnits);
-        if(!isNullorEmpty(request.getWorkOrderRecord().getProject())) {
-            workOrder.setProject(request.getWorkOrderRecord().getProject());
-        }
-        if(!isNullorEmpty(request.getProjectDesc())) {
-            //workOrder.(request.getProjectDesc());
-        }
-        if(!isNullorEmpty(request.getWorkOrderRecord().getContract())) {
-            workOrder.setContract(request.getWorkOrderRecord().getContract());
-        }
-        if(!isNullorEmpty(request.getPriority())) {
-            workOrder.setWoPriority(Long.parseLong(request.getPriority()));
-        }
-        workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
-        
-        try{
-            workOrderDAO.saveGWorkOrders(workOrder);
-            response.setWorkOrder(workOrder);
-        } catch (Exception e) {
-            if (isNullorEmpty(response.getMessage())) {
-                response.setMessage(e.getMessage());
-            }
-        }
     }
 
     private void saveUpdateData(GWorkOrders workOrderNew, SaveWorkOrderResponseDTO response, SaveWorkOrderDataRequestDTO request, List<String> businessUnits) throws Exception, Throwable {

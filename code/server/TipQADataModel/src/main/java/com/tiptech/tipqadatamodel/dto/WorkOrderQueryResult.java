@@ -1,4 +1,4 @@
-// LINT_TAG D5C31C2C1DFE89C3417D043AD45ED60594ECCBED48E5C6574019A241C6F671C2
+// LINT_TAG 61028200CCC57AE113B69E2CD706923FC7221CC5937858746291FE6D90A89DA3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,11 +101,11 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String changeEventParentWorkOrder;
     private Long holdStepOrder;
     private Long holdStepOrderSub;
-    private String defaultBuildTo;
-    private String subassembly;
-    private String rawMaterial;
-    private String commonStock;
-    private String projAbbrev;
+    private String bldInvtAbbrv;
+    private String bldProjAbbvr;
+    private String sasyInvtAbbrv;
+    private String rmInvtAbbrv;
+    private String csInvtAbbrv;
 
     //GItemMaster
     private String proprietary;
@@ -713,43 +713,43 @@ public class WorkOrderQueryResult extends BaseDTO{
         this.holdStepOrderSub = holdStepOrderSub;
     }
 
-    public String getDefaultBuildTo() {
-        return defaultBuildTo;
+    public String getBldInvtAbbrv() {
+        return bldInvtAbbrv;
     }
 
-    public void setDefaultBuildTo(String defaultBuildTo) {
-        this.defaultBuildTo = defaultBuildTo;
+    public void setBldInvtAbbrv(String bldInvtAbbrv) {
+        this.bldInvtAbbrv = bldInvtAbbrv;
     }
 
-    public String getSubassembly() {
-        return subassembly;
+    public String getBldProjAbbvr() {
+        return bldProjAbbvr;
     }
 
-    public void setSubassembly(String subassembly) {
-        this.subassembly = subassembly;
+    public void setBldProjAbbvr(String bldProjAbbvr) {
+        this.bldProjAbbvr = bldProjAbbvr;
     }
 
-    public String getRawMaterial() {
-        return rawMaterial;
+    public String getSasyInvtAbbrv() {
+        return sasyInvtAbbrv;
     }
 
-    public void setRawMaterial(String rawMaterial) {
-        this.rawMaterial = rawMaterial;
+    public void setSasyInvtAbbrv(String sasyInvtAbbrv) {
+        this.sasyInvtAbbrv = sasyInvtAbbrv;
     }
 
-    public String getCommonStock() {
-        return commonStock;
+    public String getRmInvtAbbrv() {
+        return rmInvtAbbrv;
     }
 
-    public void setCommonStock(String commonStock) {
-        this.commonStock = commonStock;
+    public void setRmInvtAbbrv(String rmInvtAbbrv) {
+        this.rmInvtAbbrv = rmInvtAbbrv;
     }
 
-    public String getProjAbbrev() {
-        return projAbbrev;
+    public String getCsInvtAbbrv() {
+        return csInvtAbbrv;
     }
 
-    public void setProjAbbrev(String projAbbrev) {
-        this.projAbbrev = projAbbrev;
+    public void setCsInvtAbbrv(String csInvtAbbrv) {
+        this.csInvtAbbrv = csInvtAbbrv;
     }
 }

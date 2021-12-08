@@ -11408,3 +11408,5 @@ DEFAULT_BUILD = Default Build To
 SUBASSEMBLY = Subassembly
 RAW_MATERIAL = Raw Material
 COMMON_STOCK = Common Stock
+INV_ABBREV = Inv Abbrev
+COMMON_INVENTORY = Common Inventory

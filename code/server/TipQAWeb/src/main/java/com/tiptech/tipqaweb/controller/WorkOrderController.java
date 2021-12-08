@@ -1,4 +1,4 @@
-// LINT_TAG 5A32143671DF17EF4257D31DA0253C9F42710164E1960D618F5CCCDAD19F05E3
+// LINT_TAG 6BB4A6EB59D2698DFC1DA40C20F504AFDE9D59D2F232A6F2F7489B597DBEE32A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -279,12 +279,12 @@ public class WorkOrderController {
         return response;
     }
 
-    @RequestMapping(value = "/updateWorkOrderPriorityOrProject", method = RequestMethod.PUT)
-    public SaveWorkOrderResponseDTO updateWorkOrderPriorityOrProject(@RequestBody SaveWorkOrderDataRequestDTO request) throws Throwable {
+    @RequestMapping(value = "/updateWorkOrder", method = RequestMethod.PUT)
+    public SaveWorkOrderResponseDTO updateWorkOrder(@RequestBody SaveWorkOrderDataRequestDTO request) throws Throwable {
         SaveWorkOrderResponseDTO response = null;
         try {
             if ( request != null && request.validate() ) {
-                response = workOrderService.updateWorkOrderProjectOrPriority(request);
+                response = workOrderService.updateWorkOrder(request);
             } else {
                 response = new SaveWorkOrderResponseDTO();
                 response.setMessage("REQUEST_PARAMS_INVALID");

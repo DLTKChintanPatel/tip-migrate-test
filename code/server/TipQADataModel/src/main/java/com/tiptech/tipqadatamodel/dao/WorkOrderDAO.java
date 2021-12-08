@@ -1,4 +1,4 @@
-// LINT_TAG 7ABEB36522724B9E8B812949FECB9D00C536B50FA9C676ABDDCB5CD61438829B
+// LINT_TAG 3B076AE5B895185FE9D3F277128E237DC3AF977D3BBC021E2208A438C739C7D1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -2332,11 +2332,11 @@ public class WorkOrderDAO extends BaseDAO {
             record.setChangeEventParentWorkOrder((String) element[71]);
             record.setHoldStepOrder((element[72] != null) ? ((BigDecimal) element[72]).longValue() : null);
             record.setHoldStepOrderSub((element[73] != null) ? ((BigDecimal) element[73]).longValue() : null);
-            record.setDefaultBuildTo((String) element[74]);
-            record.setSubassembly((String) element[75]);
-            record.setRawMaterial((String) element[76]);
-            record.setCommonStock((String) element[77]);
-            record.setProjAbbrev((String) element[78]);
+            record.setBldInvtAbbrv((String) element[74]);
+            record.setSasyInvtAbbrv((String) element[75]);
+            record.setRmInvtAbbrv((String) element[76]);
+            record.setCsInvtAbbrv((String) element[77]);
+            record.setBldProjAbbvr((String) element[78]);
 			response.add(record);
         }
         return response;
