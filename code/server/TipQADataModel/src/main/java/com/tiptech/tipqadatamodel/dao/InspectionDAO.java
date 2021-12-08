@@ -3625,7 +3625,7 @@ public class InspectionDAO extends BaseDAO {
 
     public String getIpInspectionReportSql() {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append(" SELECT IPR.*, ");
+        sql.append(" SELECT IPR.*, ");  // We shouldn't be doing this, but this does not appear to be used anywhere except to provide visible SQL to the user
         sql.append(" GIM.PART_DESC, ");
         sql.append(" A1.LASTNAME AS INSPECT_LAST, ");
         sql.append(" A1.FIRSTNAME AS INSPECT_FIRST, ");
@@ -3640,7 +3640,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append(" AND (GIM.BUSINESS_UNIT IN :buList ) ");
         sql.append(" WHERE \n (IPR.IPSN = :ipsn ) \n AND (IPR.BUSINESS_UNIT = :bu ) \n");
         sql.append("ORDER BY IPR.IPSN ");
-        return sql.toString(); //QARBON -->IP_RECORD
+        return sql.toString();
     }
 
     public String getAllIpRecordSql() {
