@@ -1,4 +1,4 @@
-// LINT_TAG 948436239AA331137E05A95496EB3206383401719ABEFB25795C9F55E5B4C1C6
+// LINT_TAG DC3E709BDDAD886B9B15EE20A108B87EA9CB109CFB1BA6D2887B8D9FDCB9E6C1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5705,20 +5705,7 @@ public class NonconformanceService {
         List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
         if(nclineDList == null || nclineDList.isEmpty()){
             for(Ncline ncline: nclineList){
-                NcLetterRequestDTO req = new NcLetterRequestDTO();
-                req.setNcsn(ncline.getNcsn());
-                req.setBusinessUnit(ncline.getBusinessUnit());
-                req.setNcLetter(ncline.getNcLetter());
-                if (checkModifyNclineC(req).isModifiable()) {
-                    NclineD nclineD = new NclineD();
-                    insertIntoNclineDFromNcline(nclineD, ncline);
-                    NclineC nclineC = nonconformanceDAO.getNclineCaCo(ncline.getNcsn(), ncline.getBusinessUnit(), ncline.getNcLetter());
-                    if (nclineC != null && !isNullorEmpty(nclineC.getCaCode())) {
-                        nclineD.setCauseCode(nclineC.getCaCode());
-                    }
-                    nonconformanceDAO.saveNcLineD(nclineD);
-                    nclineDList.add(nclineD);
-                }
+                saveNclineDFromNcline(ncline, nclineDList);
             }
             //Insert into NcSerialCreate
             List<NcSerialCreate> ncSerialCreateList = nonconformanceDAO.getNcSerialCreates(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
@@ -5737,6 +5724,30 @@ public class NonconformanceService {
                     record.setQuantity(tempObj.getQuantity());
                     record.setLineNumber(1);    //Alsways 1 if WD status is not enabled
                     nonconformanceDAO.saveNcSerialDisp(record);
+                }
+            }
+        } else {
+            for(Ncline ncline: nclineList) {
+                List<NclineD> letterSpecificNclineDList = nclineDList.stream().filter(nclineD -> nclineD.getNcLetter().equals(ncline.getNcLetter())).collect(Collectors.toList());
+                if (letterSpecificNclineDList.isEmpty()) {
+                    //insert into NcLineD
+                    saveNclineDFromNcline(ncline, nclineDList);
+                } else if (letterSpecificNclineDList.size() == 1 && !isEqualLineQtyOfNclineAndNclineD(letterSpecificNclineDList.get(0), ncline.getLineQty())) {
+                    //update NcLineD
+                    NclineD previousNclineD = letterSpecificNclineDList.get(0);
+                    NclineD nclineD = new NclineD();
+                    BeanUtils.copyProperties(previousNclineD, nclineD);
+                    nclineD.setLineQty(ncline.getLineQty());
+                    nclineD.setRevision(previousNclineD.getRevision() + 1);
+                    nclineD.setLoginid(userInfo.getLoginId());
+                    nclineD.setNdate(dateUtils.getCurrentUTCDate());
+                    nonconformanceDAO.saveNcLineD(nclineD);
+                    NclineD lineDObj = nclineDList.stream().filter(element -> element.getNclineDPk() == previousNclineD.getNclineDPk())
+                            .findFirst().orElse(null);
+                    int index = nclineDList.indexOf(lineDObj);
+                    if (index > -1) {
+                        nclineDList.set(index, nclineD);
+                    }
                 }
             }
         }
@@ -8504,5 +8515,26 @@ public class NonconformanceService {
         nonconformanceDAO.saveOrUpdate(ncAging);
         response.setNcAging(ncAging);
         return response;
+    }
+
+    public void saveNclineDFromNcline(Ncline ncline, List<NclineD> nclineDList) throws SQLException, InvocationTargetException, IllegalAccessException {
+        NcLetterRequestDTO req = new NcLetterRequestDTO();
+        req.setNcsn(ncline.getNcsn());
+        req.setBusinessUnit(ncline.getBusinessUnit());
+        req.setNcLetter(ncline.getNcLetter());
+        if (checkModifyNclineC(req).isModifiable()) {
+            NclineD nclineD = new NclineD();
+            insertIntoNclineDFromNcline(nclineD, ncline);
+            NclineC nclineC = nonconformanceDAO.getNclineCaCo(ncline.getNcsn(), ncline.getBusinessUnit(), ncline.getNcLetter());
+            if (nclineC != null && !isNullorEmpty(nclineC.getCaCode())) {
+                nclineD.setCauseCode(nclineC.getCaCode());
+            }
+            nonconformanceDAO.saveNcLineD(nclineD);
+            nclineDList.add(nclineD);
+        }
+    }
+
+    private boolean isEqualLineQtyOfNclineAndNclineD(NclineD nclineD, BigDecimal lineQtyOfNcline) {
+        return nclineD.getLineQty().equals(lineQtyOfNcline);
     }
 }
