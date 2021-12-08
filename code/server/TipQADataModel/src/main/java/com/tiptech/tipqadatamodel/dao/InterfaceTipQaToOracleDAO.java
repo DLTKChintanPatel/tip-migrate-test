@@ -181,7 +181,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 query.setNull("taskId",java.sql.Types.NUMERIC);
             }
             if(gHostTrans.getLocatorId() != null) {
-                query.setLong("locatorId",gHostTrans.getLocatorId());
+                String locatorId = gHostTrans.getLocatorId();
+                query.setLong("locatorId", Long.parseLong(locatorId));
             } else {
                 query.setNull("locatorId",java.sql.Types.NUMERIC);
             }

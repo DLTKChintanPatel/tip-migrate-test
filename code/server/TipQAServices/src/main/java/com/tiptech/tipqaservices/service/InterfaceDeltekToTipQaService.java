@@ -1,4 +1,4 @@
-// LINT_TAG 1B81D38560CBBF745D767E984A8D770B154F57717E7CC07F2D5DB50F09BC08B4
+// LINT_TAG E132453F145BE40BD3DC8BE332FF639967493CDBE72612ABAE24042D55BFCF17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3398,15 +3398,14 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgInventoryTransaction.setPartDescription(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setPartRevision(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setSubinventoryCode(Objects.toString(queryResult[index++], null));
-                        String  queryColumnValueStr = (String) queryResult[index++];
-                        stgInventoryTransaction.setLocatorId(isNull(queryColumnValueStr) ? null : Long.valueOf(queryColumnValueStr));
+                        stgInventoryTransaction.setLocatorId(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setLocationDescription(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setRowOrShelf(Objects.toString(queryResult[index++], null));
                         Integer queryColumnValue = (Integer) queryResult[index++];
                         stgInventoryTransaction.setRack(isNull(queryColumnValue)? null: queryColumnValue.toString());
                         queryColumnValue = (Integer) queryResult[index++];
                         stgInventoryTransaction.setBin(isNull(queryColumnValue)? null: queryColumnValue.toString());
-                        queryColumnValueStr = (String) queryResult[index++];
+                        String queryColumnValueStr = (String) queryResult[index++];
                         stgInventoryTransaction.setProjectId(queryColumnValueStr != null ? Long.valueOf(queryColumnValueStr) : null);
                         queryColumnValueStr = (String) queryResult[index++];
                         stgInventoryTransaction.setTaskId(queryColumnValueStr != null ? Long.valueOf(queryColumnValueStr) : null);
