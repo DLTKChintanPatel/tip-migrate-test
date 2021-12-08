@@ -1632,7 +1632,7 @@ public class GtReportsDAO {
         
         StringBuilder sql = new StringBuilder(4096);
         
-        sql.append("SELECT GT_MASTER.*, \n");
+        sql.append("SELECT GT_MASTER.*, \n");   // We shouldn't be doing this, but this does not appear to be used anywhere except to provide visible SQL to the user
         sql.append("       G_ITEM_MASTER.PROPRIETARY, \n");
         sql.append("       AC_IDS1.FIRSTNAME + ' ' + AC_IDS1.LASTNAME AS REVISED_BY_FULLNAME, \n");
         sql.append("       AC_IDS2.FIRSTNAME + ' ' + AC_IDS2.LASTNAME AS STATUS_REVISED_BY_FULLNAME, \n");
@@ -1679,7 +1679,7 @@ public class GtReportsDAO {
     public static String getSqlQueryStringForAllGtProcessListReport(){
         StringBuilder sql = new StringBuilder(2048);
         sql.append("Query\n");
-        sql.append("SELECT gt_master.*, ");
+        sql.append("SELECT gt_master.*, "); // We shouldn't be doing this, but this does not appear to be used anywhere except to provide visible SQL to the user
         sql.append("gt_cal_record.gtsn, ");
         sql.append("gt_cal_record.start_date, ");
         sql.append("gt_cal_record.complete_date, \n");

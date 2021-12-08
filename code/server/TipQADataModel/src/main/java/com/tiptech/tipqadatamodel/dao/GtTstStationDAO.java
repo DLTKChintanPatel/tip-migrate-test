@@ -114,7 +114,13 @@ public class GtTstStationDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
-        sb.append("SELECT GT_TST_STATION_HST.*, GT_MASTER.TOOL_NUM_DESC FROM GT_TST_STATION_HST LEFT JOIN GT_MASTER on GT_TST_STATION_HST.TOOL_NUM = GT_MASTER.TOOL_NUM and GT_TST_STATION_HST.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT WHERE GT_TST_STATION_HST.BUSINESS_UNIT = :businessUnit AND GT_TST_STATION_HST.TOOL_NUM = :toolNum ");
+        sb.append(" SELECT \n" +
+                  " GT_TST_STATION_HST.TOOL_NUM, GT_TST_STATION_HST.SUB_TOOL_NUM, GT_TST_STATION_HST.WHO_MODIFIED, GT_TST_STATION_HST.DATE_MODIFIED, \n" +
+                  " GT_TST_STATION_HST.REASON_MODIFIED, GT_TST_STATION_HST.BUSINESS_UNIT, GT_TST_STATION_HST.GT_TST_STATION_HST_PK, \n" +
+                " GT_MASTER.TOOL_NUM_DESC \n" +
+                " FROM GT_TST_STATION_HST \n" +
+                " LEFT JOIN GT_MASTER on GT_TST_STATION_HST.TOOL_NUM = GT_MASTER.TOOL_NUM and GT_TST_STATION_HST.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n" +
+                " WHERE GT_TST_STATION_HST.BUSINESS_UNIT = :businessUnit AND GT_TST_STATION_HST.TOOL_NUM = :toolNum ");
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("toolNum", toolNum);
