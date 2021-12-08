@@ -1,4 +1,4 @@
-// LINT_TAG C095E33D6A7A2D650FE43F26521312BD6FE7A65DCC4B84FFE8550095864AF278
+// LINT_TAG C5D22D5ECF248F0403264BC20FBDE4DACF883B1F6329247DDBCFFEE66E93C92D
 'use strict';
 import MasterDataController from '../../masterData.controller';
 import { openProjectFindForm } from '../../../common/projectFindForm/projectFindForm.controller';
@@ -19,6 +19,7 @@ class WoPriorityController extends  MasterDataController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.sfePriority = {};
         this.curresntSfePriority = {};
+        this.findFormLoaded = {};
 
         $scope.$on( 'tip:logout', () => {
             $log.info("woList tip:logout");
@@ -57,6 +58,7 @@ class WoPriorityController extends  MasterDataController {
         let currentSelectedWorkOrder = this.getCurrentSelectedWorkOrder();
         if (currentSelectedWorkOrder) {
             this.workOrderData = currentSelectedWorkOrder;
+            this.getProjectData(true);
             this.loadSfePriority();
         }
     }
@@ -175,12 +177,17 @@ class WoPriorityController extends  MasterDataController {
         let params = {
             "businessUnit":    this.userData.businessUnit,
             "workOrderRecord": this.convertDatesForServer(this.workOrderData),
-            "priority":        this.workOrderData.woPriority,
-            "projectDesc":     this.workOrderData.projectDesc
         };
-        var self = this;
-        this.dataService.updateWorkOrderPriorityOrProject(params).then(data => {
-
+        this.dataService.updateWorkOrder(params).then(data => {
+            if (data.data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.workOrderData = angular.copy(data.data.workOrder);
+                this.convertDates(this.workOrderData);
+                this.domain.currentGridResults[this.domain.currentWoRecordIndex] = angular.copy(this.workOrderData);
+                this.domain.recordEdited = false;
+                this.getProjectData(true);
+            }
         });
     }
 
@@ -200,7 +207,6 @@ class WoPriorityController extends  MasterDataController {
                         this.workOrderData.projectDesc = projectList[0].projectDesc;
                         if (isProjectChanged) {
                             this.workOrderData.contract = projectList[0].contract;
-                            this.workOrderData.woPriority = projectList[0].priorityRating;
                         }
                     }
                 }
