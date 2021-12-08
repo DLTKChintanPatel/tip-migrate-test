@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: mm/dd/2021
+       date: 12/08/2021
    versions: 10.0.0.16
       issue: TWJ-6080
        desc: Added new column SEND_LABOR_CHARGING_DATA_EXT in G_BUSINESS_UNIT_EXT table
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm21mmddx'
+select @filename = 'm211208a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
