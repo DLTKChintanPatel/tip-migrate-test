@@ -32,7 +32,7 @@
             <column name="DEPARTMENT_ID" precision="10" scale="0"/>
         </property>
         <property name="standardOperationId" type="long">
-            <column name="STANDARD_OPERATION_ID" precision="10" scale="0"/>
+            <column name="STANDARD_OPERATION_ID" precision="10" scale="0" not-null="true" default="0"/>
         </property>
         <property name="errorCode" type="java.lang.Integer">
             <column name="ERROR_CODE" precision="1" scale="0"/>
