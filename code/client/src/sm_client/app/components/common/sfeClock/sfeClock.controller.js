@@ -1,4 +1,4 @@
-// LINT_TAG 849E2709E03D0F6D7F7F101665861520D4B6ED2FEDE5DB0DB621CFFD253A73AB
+// LINT_TAG 37AFA5CDC26262E05F1D201F1A0ACB14ABDB165F8677891AB5C91DC57074BFC5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1222,14 +1222,16 @@ class SFEClockController extends ComponentController {
     updateGridColumns() {
         this.timeout(() => {
             let dataGrid = getGridInstance(this.sfeClockGridContainer);
-            let state = dataGrid.state();
-            if (this.isForExternalDataSend) {
-                dataGrid.option("columns", this.getGridColumnsForExternalDataSend(this.vari[0]));
-            } else {
-                dataGrid.option("columns", this.getListGridColumns(this.vari[0]));
+            if (dataGrid) {
+                let state = dataGrid.state();
+                if (this.isForExternalDataSend) {
+                    dataGrid.option("columns", this.getGridColumnsForExternalDataSend(this.vari[0]));
+                } else {
+                    dataGrid.option("columns", this.getListGridColumns(this.vari[0]));
+                }
+                dataGrid.state(state);
+                dataGrid.refresh();
             }
-            dataGrid.state(state);
-            dataGrid.refresh();
         }, 0);
     }
 
