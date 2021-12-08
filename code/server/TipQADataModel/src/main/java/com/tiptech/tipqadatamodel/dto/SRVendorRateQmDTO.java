@@ -1,4 +1,4 @@
-// LINT_TAG FE239C516C11E17E1CFDA6BFA6B483327DA933274D56328DC6AA9A3E3E53ADEE
+// LINT_TAG D70101D0326C877FF703FE33DA10C1BF3B4AFAAF23660C2AEFA74F68FC28ED5D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -121,33 +121,33 @@ public class SRVendorRateQmDTO {
         this.q12Month = (BigDecimal) element[35];
         this.overall = (BigDecimal) element[36];
         this.o3Month = (BigDecimal) element[37];
-        this.o12Month = (BigDecimal) element[39];
-        this.lotEarly = (BigDecimal) element[40];
-        this.lotLate = (BigDecimal) element[41];
-        this.lotTotal = (BigDecimal) element[42];
-        this.o6Month = (BigDecimal) element[43];
-        this.q6Month = (BigDecimal) element[44];
-        this.businessUnit = (String) element[45];
-        this.caPenalty = (BigDecimal) element[46];
-        this.srCategory = (String) element[47];
-        this.srCategoryRev = (BigDecimal) element[48];
-        this.siteCode = (String) element[49];
-        this.srVendorRatePk = (BigDecimal) element[50];
+        this.o12Month = (BigDecimal) element[38];
+        this.lotEarly = (BigDecimal) element[39];
+        this.lotLate = (BigDecimal) element[40];
+        this.lotTotal = (BigDecimal) element[41];
+        this.o6Month = (BigDecimal) element[42];
+        this.q6Month = (BigDecimal) element[43];
+        this.businessUnit = (String) element[44];
+        this.caPenalty = (BigDecimal) element[45];
+        this.srCategory = (String) element[46];
+        this.srCategoryRev = (BigDecimal) element[47];
+        this.siteCode = (String) element[48];
+        this.srVendorRatePk = (BigDecimal) element[49];
 
-        this.ncOverallLots = (BigDecimal) element[51];
-        this.ncOverallPieces = (BigDecimal) element[52];
-        this.ncOverallFinal = (BigDecimal) element[53];
-        this.caTaskPlanLateAction = (BigDecimal) element[54];
-        this.poQtyOrdered = (BigDecimal) element[55];
-        this.poQtyReceived = (BigDecimal) element[56];
-        this.poQtyOutstanding = (BigDecimal) element[57];
+        this.ncOverallLots = (BigDecimal) element[50];
+        this.ncOverallPieces = (BigDecimal) element[51];
+        this.ncOverallFinal = (BigDecimal) element[52];
+        this.caTaskPlanLateAction = (BigDecimal) element[53];
+        this.poQtyOrdered = (BigDecimal) element[54];
+        this.poQtyReceived = (BigDecimal) element[55];
+        this.poQtyOutstanding = (BigDecimal) element[56];
 
-        this.poQtyEarly = (BigDecimal) element[58];
-        this.poQtyLate = (BigDecimal) element[59];
-        this.poPercentOutstanding = (BigDecimal) element[60];
-        this.poPercentEarly = (BigDecimal) element[61];
-        this.poPercentLate = (BigDecimal) element[62];
-        this.poDelivery = (BigDecimal) element[63];
+        this.poQtyEarly = (BigDecimal) element[57];
+        this.poQtyLate = (BigDecimal) element[58];
+        this.poPercentOutstanding = (BigDecimal) element[59];
+        this.poPercentEarly = (BigDecimal) element[60];
+        this.poPercentLate = (BigDecimal) element[61];
+        this.poDelivery = (BigDecimal) element[62];
 
     }
 

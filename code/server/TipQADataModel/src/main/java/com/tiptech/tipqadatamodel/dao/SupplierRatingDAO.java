@@ -1,4 +1,4 @@
-// LINT_TAG 584A90F700F76E059F4F3487E2FDDADB1E534E1D6A9689F1318DB5E762B23BB8
+// LINT_TAG 15DA76F1E6F2A643D8A7F638E43CEE67DFF09F022F9F50492D06E651BAFD3235
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
@@ -492,7 +492,58 @@ public class SupplierRatingDAO {
      public List<SRVendorRateQmDTO> getSupplierRatingForReport(String businessUnit, String supplierNumber) {
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("select R.* ,nc_overall_lots,nc_overall_pieces,nc_overall_final,ca_task_plan_late_action,po_qty_ordered,po_qty_received\n"
+        sql.append("select " +
+                "R.V_NUMBER,\n" +
+                "R.R_YR,\n" +
+                "R.R_MNT,\n" +
+                "R.ACTIVITY,\n" +
+                "R.B_C,\n" +
+                "R.L_T,\n" +
+                "R.Q_R,\n" +
+                "R.D_R,\n" +
+                "R.P_R,\n" +
+                "R.O_R,\n" +
+                "R.QTY_ACC,\n" +
+                "R.QTY_REJ,\n" +
+                "R.QTY_TOTAL,\n" +
+                "R.QTY_PERCENT_ACC,\n" +
+                "R.LOT_ACC,\n" +
+                "R.LOT_REJ,\n" +
+                "R.LOT_PERCENT_ACC,\n" +
+                "R.QTY_EARLY,\n" +
+                "R.QTY_LATE,\n" +
+                "R.PERCENT_EARLY,\n" +
+                "R.PERCENT_LATE,\n" +
+                "R.RI_DELIVERY,\n" +
+                "R.RI_QUALITY,\n" +
+                "R.NC_QTY,\n" +
+                "R.NC_QTY_PCS,\n" +
+                "R.NC_QTY_PROD,\n" +
+                "R.NC_QTY_PCS_PROD,\n" +
+                "R.NC_RECEIVING,\n" +
+                "R.NC_PRODUCTION,\n" +
+                "R.CA_LATE_ACTION,\n" +
+                "R.CA_LATE_RESPONSE,\n" +
+                "R.CA_TOTAL,\n" +
+                "R.CA_RATE,\n" +
+                "R.Q_OVERALL,\n" +
+                "R.Q_3_MONTH,\n" +
+                "R.Q_12_MONTH,\n" +
+                "R.OVERALL,\n" +
+                "R.O_3_MONTH,\n" +
+                "R.O_12_MONTH,\n" +
+                "R.LOT_EARLY,\n" +
+                "R.LOT_LATE,\n" +
+                "R.LOT_TOTAL,\n" +
+                "R.O_6_MONTH,\n" +
+                "R.Q_6_MONTH,\n" +
+                "R.BUSINESS_UNIT,\n" +
+                "R.CA_PENALTY,\n" +
+                "R.SR_CATEGORY,\n" +
+                "R.SR_CATEGORY_REV,\n" +
+                "R.SITE_CODE,\n" +
+                "R.SR_VENDOR_RATE_PK" +
+                " ,nc_overall_lots,nc_overall_pieces,nc_overall_final,ca_task_plan_late_action,po_qty_ordered,po_qty_received\n"
                 + " po_qty_outstanding,po_qty_early,po_qty_late,po_percent_outstanding,po_percent_early,po_percent_late,po_delivery "
                 + " from  SR_VENDOR_RATE R LEFT JOIN SR_VENDOR_RATE_QM qm ON (R.V_NUMBER = qm.V_NUMBER)\n"
                 + "  AND (R.BUSINESS_UNIT = qm.BUSINESS_UNIT) and (R.SITE_CODE=qm.SITE_CODE) and (R.R_MNT =qm.R_MNT) and (R.R_YR=qm.R_YR),"

@@ -1,4 +1,4 @@
-// LINT_TAG A878B1E0800AC4E508B6AA18195AD7D4D35A28F1B56EF9319EBA6DBD9F4A43C6
+// LINT_TAG FF9CA2BE7D872120F17112B359EFA47DA451CC15FE653BCD812E7E1F221FEB37
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.DmCategory;
@@ -379,7 +379,83 @@ public class RiCriteriaDAO extends BaseDAO{
 
             StringBuilder sql = new StringBuilder(2048);
 
-            sql.append("SELECT RIC.*,RMT.MEMO_TEXT \n");
+            sql.append("SELECT RIC.CRIT_SN,\n" +
+                    "RIC.PART_NUMBER,\n" +
+                    "RIC.PART_REVISION,\n" +
+                    "RIC.SUPPLIER,\n" +
+                    "RIC.MANUFACTURER,\n" +
+                    "RIC.PO_NUMBER,\n" +
+                    "RIC.PO_LINE,\n" +
+                    "RIC.CRIT_CODE,\n" +
+                    "RIC.CRIT_DESC,\n" +
+                    "RIC.CRIT_REV,\n" +
+                    "RIC.AQL,\n" +
+                    "RIC.MEASUREMENT_REQ,\n" +
+                    "RIC.PLAN_CODE,\n" +
+                    "RIC.CRIT_DATE,\n" +
+                    "RIC.WHO_MODIFIED,\n" +
+                    "RIC.SAMPLE_SIZE,\n" +
+                    "RIC.SPEC_MIN,\n" +
+                    "RIC.TARGET,\n" +
+                    "RIC.SPEC_MAX,\n" +
+                    "RIC.UNITS2,\n" +
+                    "RIC.FIRSTARTICLE,\n" +
+                    "RIC.ENGINEERING,\n" +
+                    "RIC.LOT_BY_LOT,\n" +
+                    "RIC.PERIODIC_INSP,\n" +
+                    "RIC.CLASSIFICATION,\n" +
+                    "RIC.INSPECTION_LEVEL,\n" +
+                    "RIC.DISPLAY_ORDER,\n" +
+                    "RIC.SKILL_LEVEL,\n" +
+                    "RIC.INST_MTSN,\n" +
+                    "RIC.PERCENT_QTY,\n" +
+                    "RIC.APPLIES_TO_CERTIFY,\n" +
+                    "RIC.SOURCE_INSP,\n" +
+                    "RIC.R_STATUS,\n" +
+                    "RIC.SPC_CRIT_SN,\n" +
+                    "RIC.ATTACHMENT_GRP,\n" +
+                    "RIC.BUSINESS_UNIT,\n" +
+                    "RIC.PERIOD_TYPE,\n" +
+                    "RIC.FREQUENCY_TYPE,\n" +
+                    "RIC.FREQUENCY,\n" +
+                    "RIC.QUANTITY_TYPE,\n" +
+                    "RIC.QUANTITY,\n" +
+                    "RIC.DATE_EXPIRES,\n" +
+                    "RIC.DATE_NEXT_LOAD,\n" +
+                    "RIC.QUANTITY_COUNT,\n" +
+                    "RIC.APPROVED_BY,\n" +
+                    "RIC.DATE_APPROVED,\n" +
+                    "RIC.CRIT_STATUS,\n" +
+                    "RIC.ACCOUNTABILITY,\n" +
+                    "RIC.REFERENCE_LOCATION,\n" +
+                    "RIC.ATTACHMENT_GRP_TEMPLATE,\n" +
+                    "RIC.NEGATIVE_TOLERANCE,\n" +
+                    "RIC.BILATERAL_TOLERANCE,\n" +
+                    "RIC.POSITIVE_TOLERANCE,\n" +
+                    "RIC.MEASUREMENT_TYPE,\n" +
+                    "RIC.TOLERANCE_TYPE,\n" +
+                    "RIC.PRELOAD_QTY_TYPE,\n" +
+                    "RIC.NUMBER_ROWS_PER_PIECE,\n" +
+                    "RIC.ATTACHMENT_GRP_VIEWABLE,\n" +
+                    "RIC.GDT_PRIMARY,\n" +
+                    "RIC.GDT_DESCRIPTION,\n" +
+                    "RIC.TOOL_NUMBERS_REQUIRED,\n" +
+                    "RIC.MINIMUM_NUMBER_TOOLS_REQUIRED,\n" +
+                    "RIC.COMPONENT_PART_NUMBER,\n" +
+                    "RIC.ALLOW_ATTRIBUTE_SPECS,\n" +
+                    "RIC.HOST_MRP_TYPE,\n" +
+                    "RIC.HOST_LAST_IMPORT_DATE,\n" +
+                    "RIC.SITE_CODE,\n" +
+                    "RIC.CUSTOMER_NUMBER,\n" +
+                    "RIC.HOST_ORGANIZATION,\n" +
+                    "RIC.DEFECT_LOCATION,\n" +
+                    "RIC.RI_CRITERIA_PK,\n" +
+                    "RIC.MIN_DECIMAL_PRECISION,\n" +
+                    "RIC.MACHINE_CAPABLE,\n" +
+                    "RIC.MACHINE_DATA_RETRIEVAL_METHOD,\n" +
+                    "RIC.MACHINE_DATA_DEVICE_ID,\n" +
+                    "RIC.MACHINE_DATA_TEST_NAME,\n" +
+                    "RMT.MEMO_TEXT \n");
             sql.append("FROM RI_CRITERIA RIC \n");
             sql.append("INNER JOIN RI_MEMO_TEXT RMT ON RMT.MTSN =RIC.INST_MTSN \n");
             sql.append("WHERE RIC.CRIT_REV = (SELECT MAX(RICIN.CRIT_REV) FROM RI_CRITERIA RICIN WHERE RICIN.CRIT_SN = RIC.CRIT_SN AND RICIN.BUSINESS_UNIT = RIC.BUSINESS_UNIT) \n");

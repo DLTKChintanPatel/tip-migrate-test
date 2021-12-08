@@ -1,4 +1,4 @@
-// LINT_TAG 9D8D253AA29418B167B2B34A6E6D40D3568A944324A00CD989D22D674E371918
+// LINT_TAG 96B2B1C9DB5737BECD67FBE14DD9B5D9C2D54B69994FB8AF2A05D37835180CF6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -537,7 +537,72 @@ public class SupplierMasterDAO {
     public SiteDetailsResultDTO getSiteDetails(Session session, String businessUnit, String VNumber, String siteCode){
         
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT G_VENDOR_SITES.*  \n");
+        sql.append("SELECT " +
+                "G_VENDOR_SITES.V_NUMBER,\n" +
+                "G_VENDOR_SITES.SITE_CODE,\n" +
+                "G_VENDOR_SITES.BUSINESS_UNIT,\n" +
+                "G_VENDOR_SITES.ADD1,\n" +
+                "G_VENDOR_SITES.ADD2,\n" +
+                "G_VENDOR_SITES.ADD3,\n" +
+                "G_VENDOR_SITES.CITY,\n" +
+                "G_VENDOR_SITES.STATE,\n" +
+                "G_VENDOR_SITES.ZIP,\n" +
+                "G_VENDOR_SITES.PROVINCE,\n" +
+                "G_VENDOR_SITES.COUNTY,\n" +
+                "G_VENDOR_SITES.COUNTRY,\n" +
+                "G_VENDOR_SITES.PHONE,\n" +
+                "G_VENDOR_SITES.FAX,\n" +
+                "G_VENDOR_SITES.WWW,\n" +
+                "G_VENDOR_SITES.CONTACT1,\n" +
+                "G_VENDOR_SITES.CONTACT1_PHONE,\n" +
+                "G_VENDOR_SITES.CONTACT1_EMAIL,\n" +
+                "G_VENDOR_SITES.CONTACT2,\n" +
+                "G_VENDOR_SITES.CONTACT2_PHONE,\n" +
+                "G_VENDOR_SITES.CONTACT2_EMAIL,\n" +
+                "G_VENDOR_SITES.USE_FOR_REPORTS,\n" +
+                "G_VENDOR_SITES.R_STATUS,\n" +
+                "G_VENDOR_SITES.ADD4,\n" +
+                "G_VENDOR_SITES.ADD5,\n" +
+                "G_VENDOR_SITES.ADD6,\n" +
+                "G_VENDOR_SITES.V_NAME_2,\n" +
+                "G_VENDOR_SITES.HOST_SITE_ID,\n" +
+                "G_VENDOR_SITES.IAC_D_CAGE_CODE,\n" +
+                "G_VENDOR_SITES.IAC_LB_ANSI_TI_220,\n" +
+                "G_VENDOR_SITES.IAC_LD_DO_DAAC,\n" +
+                "G_VENDOR_SITES.IAC_LH_EHIBCC,\n" +
+                "G_VENDOR_SITES.IAC_UN_DUNS,\n" +
+                "G_VENDOR_SITES.IAC_EAN_UCC_0,\n" +
+                "G_VENDOR_SITES.IAC_EAN_UCC_1,\n" +
+                "G_VENDOR_SITES.IAC_EAN_UCC_2,\n" +
+                "G_VENDOR_SITES.IAC_EAN_UCC_3,\n" +
+                "G_VENDOR_SITES.IAC_EAN_UCC_4,\n" +
+                "G_VENDOR_SITES.IAC_EAN_UCC_5,\n" +
+                "G_VENDOR_SITES.IAC_EAN_UCC_6,\n" +
+                "G_VENDOR_SITES.IAC_EAN_UCC_7,\n" +
+                "G_VENDOR_SITES.IAC_EAN_UCC_8,\n" +
+                "G_VENDOR_SITES.IAC_EAN_UCC_9,\n" +
+                "G_VENDOR_SITES.ENTID_D_CAGE_CODE,\n" +
+                "G_VENDOR_SITES.ENTID_LB_ANSI_TI_220,\n" +
+                "G_VENDOR_SITES.ENTID_LD_DO_DAAC,\n" +
+                "G_VENDOR_SITES.ENTID_LH_EHIBCC,\n" +
+                "G_VENDOR_SITES.ENTID_UN_DUNS,\n" +
+                "G_VENDOR_SITES.ENTID_EAN_UCC_0,\n" +
+                "G_VENDOR_SITES.ENTID_EAN_UCC_1,\n" +
+                "G_VENDOR_SITES.ENTID_EAN_UCC_2,\n" +
+                "G_VENDOR_SITES.ENTID_EAN_UCC_3,\n" +
+                "G_VENDOR_SITES.ENTID_EAN_UCC_4,\n" +
+                "G_VENDOR_SITES.ENTID_EAN_UCC_5,\n" +
+                "G_VENDOR_SITES.ENTID_EAN_UCC_6,\n" +
+                "G_VENDOR_SITES.ENTID_EAN_UCC_7,\n" +
+                "G_VENDOR_SITES.ENTID_EAN_UCC_8,\n" +
+                "G_VENDOR_SITES.ENTID_EAN_UCC_9,\n" +
+                "G_VENDOR_SITES.CODE_USED_FOR_UID,\n" +
+                "G_VENDOR_SITES.G_VENDOR_SITES_PK,\n" +
+                "G_VENDOR_SITES.DEFAULT_INTERNAL_CONTACT1,\n" +
+                "G_VENDOR_SITES.DEFAULT_INTERNAL_CONTACT2,\n" +
+                "G_VENDOR_SITES.BYPASS_FAI_ENGINEERING,\n" +
+                "G_VENDOR_SITES.BYPASS_FAI_MANUFACTURING,\n" +
+                "G_VENDOR_SITES.BYPASS_FAI_REPAIR  \n");
         sql.append("FROM G_VENDOR_SITES \n");
         sql.append("WHERE G_VENDOR_SITES.V_NUMBER = :VNumber \n");
         sql.append("AND G_VENDOR_SITES.BUSINESS_UNIT = :businessUnit \n");
