@@ -1,4 +1,4 @@
-// LINT_TAG E846848C9328FF40715E74084978CBC8A9CB6538837346FC9A05075BE91F0F36
+// LINT_TAG 9C4EE073A9DEF997D00442CCBF463BF26D8ED3B098E9E61E0E86E1D12E3A96FB
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -295,7 +295,48 @@ public class TrainingManagementDAO extends BaseDAO {
 
     public List<TmClassScheduleDTO> getTrainingClassQueryResult(TmClassListRequestDTO req, List<String> businessUnits) {
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT T.*, C.COURSE_DESC, S.SKILL_DESC");
+        sb.append(" SELECT " +
+                "T.TRAINING_CLASS_SN, \n" +
+                "T.TRAINING_CLASS_DESC, \n" +
+                "T.COURSE_ID, \n" +
+                "T.SKILL_LEVEL, \n" +
+                "T.COURSE_DURATION_TYPE, \n" +
+                "T.COURSE_DURATION, \n" +
+                "T.TRAINING_METHOD, \n" +
+                "T.ROOM_SETUP,\n" +
+                "T.TRAINING_LOCATION, \n" +
+                "T.INSTRUCTOR_ID, \n" +
+                "T.PLANNED_START_DATE, \n" +
+                "T.PLANNED_END_DATE,\n" +
+                "T.DATE_COMPLETED, \n" +
+                "T.START_TIME, \n" +
+                "T.END_TIME, \n" +
+                "T.MIN_ATTENDEES,\n" +
+                "T.MAX_ATTENDEES, \n" +
+                "T.SURVEY_REQ,\n" +
+                "T.FOLLOWUP_SURVEY_REQ,\n" +
+                "T.SURVEY_FREQ, \n" +
+                "T.COURSE_BUDGET, \n" +
+                "T.BUDGET_APPROVED, \n" +
+                "T.ACTUAL_COST, \n" +
+                "T.TC_MTSN, \n" +
+                "T.ATTACHMENT_GRP, \n" +
+                "T.BUSINESS_UNIT, \n" +
+                "T.R_STATUS, \n" +
+                "T.REVISION, \n" +
+                "T.WHO_MODIFIED, \n" +
+                "T.DATE_MODIFIED, \n" +
+                "T.TI_MTSN,\n" +
+                "T.ATTACHMENT_GRP2, \n" +
+                "T.REGISTRATION_NOTIFICATION_SENT, \n" +
+                "T.TESTING_REQ, \n" +
+                "T.GRADE_REQ, \n" +
+                "T.CERTIFICATE_REQ, \n" +
+                "T.REFRESHER_COURSE_ONLY, \n" +
+                "T.GRADE_PARAMS, \n" +
+                "T.UPDATE_PERSONNEL_TO_SKILL_REL, \n" +
+                "T.TM_TRAINING_CLASS_PK" +
+                ", C.COURSE_DESC, S.SKILL_DESC");
         sb.append("  FROM TM_TRAINING_CLASS T \n");
         sb.append(" LEFT JOIN TM_COURSE_TEMPLATES C \n"
                 + "  ON C.COURSE_ID = T.COURSE_ID AND C.BUSINESS_UNIT = T.BUSINESS_UNIT \n"
@@ -516,7 +557,28 @@ public class TrainingManagementDAO extends BaseDAO {
 
     public List<TmSchedulingDTO> getTrainingScheduleQueryResult(long trainingClassSn, String skillLevel, String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT TM_CLASS_SCHEDULE.*, TM_PERSONNEL.LOGINID, TM_PERSONNEL.LASTNAME, TM_PERSONNEL.FIRSTNAME, TM_MEMO_TEXT.MEMO_TEXT ");
+        sb.append(" SELECT " +
+                "TM_CLASS_SCHEDULE.CLASS_SCHEDULE_SN,\n" +
+                "TM_CLASS_SCHEDULE.TRAINING_CLASS_SN,\n" +
+                "TM_CLASS_SCHEDULE.PERSONNEL_ID,\n" +
+                "TM_CLASS_SCHEDULE.DATE_ADDED,\n" +
+                "TM_CLASS_SCHEDULE.SCHEDULED,\n" +
+                "TM_CLASS_SCHEDULE.CONFIRMED,\n" +
+                "TM_CLASS_SCHEDULE.ATTENDANCE,\n" +
+                "TM_CLASS_SCHEDULE.REASON_FOR_ABSENCE,\n" +
+                "TM_CLASS_SCHEDULE.CS_MTSN,\n" +
+                "TM_CLASS_SCHEDULE.ATTACHMENT_GRP,\n" +
+                "TM_CLASS_SCHEDULE.BUSINESS_UNIT,\n" +
+                "TM_CLASS_SCHEDULE.REASON_MODIFIED,\n" +
+                "TM_CLASS_SCHEDULE.REVISION,\n" +
+                "TM_CLASS_SCHEDULE.WHO_MODIFIED,\n" +
+                "TM_CLASS_SCHEDULE.DATE_MODIFIED \n" +
+                "TM_CLASS_SCHEDULE.TEST_SCORE,\n" +
+                "TM_CLASS_SCHEDULE.DATE_TESTED,\n" +
+                "TM_CLASS_SCHEDULE.DATE_CLASS_TAKEN,\n" +
+                "TM_CLASS_SCHEDULE.TEST_RESULTS,\n" +
+                "TM_CLASS_SCHEDULE.TM_CLASS_SCHEDULE_PK" +
+                ", TM_PERSONNEL.LOGINID, TM_PERSONNEL.LASTNAME, TM_PERSONNEL.FIRSTNAME, TM_MEMO_TEXT.MEMO_TEXT ");
         sb.append(" , TM_PERSONNEL_BUM.SUPERVISOR AS SUPERVISOR," +
                 " G_SKILLS_TO_EMP.DATE_SKILL_OBTAINED AS DATE_SKILL_OBTAINED," +
                 " G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES AS DATE_SKILL_EXPIRES," +

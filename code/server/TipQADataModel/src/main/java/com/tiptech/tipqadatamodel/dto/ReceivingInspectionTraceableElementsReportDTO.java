@@ -1,4 +1,4 @@
-// LINT_TAG 3F3B479E1D8249E8332AF4CB16188A89EC799D7EA38A39E81FD4E8D2330DDB50
+// LINT_TAG A868BFBBADD4C2331D45BDE859B0410AB53AD28B39C3C70AF0943A7C48470E46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -97,7 +97,7 @@ public class ReceivingInspectionTraceableElementsReportDTO extends BaseDTO {
         this.manufacturer = (String) element[30];
         this.systemLot = (String) element[31];
         this.hostOrderNumber = (String) element[32];
-        this.riTransactPk=(BigDecimal) element[23];
+        this.riTransactPk=(BigDecimal) element[33];
         // this.shelfLifeExpire = (String) element[5]; dddddddddddddd
         this.shelfLifeExpire = (element[33] != null) ? (Date) element[34] : null;
         this.manufacturerDesc = (String) element[35]; 

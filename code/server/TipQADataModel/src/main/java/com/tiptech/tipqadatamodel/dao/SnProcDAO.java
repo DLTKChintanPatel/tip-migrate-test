@@ -1,4 +1,4 @@
-// LINT_TAG 59E1EDF0AB7638AF05A389A11781E8CE5EB7AE018888A7AF1487E739F7681AB8
+// LINT_TAG 3DFCD20D0E2B0FCF9A63734EA1F66BBC591DB9E868282D6303CD5D7127F9F996
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1311,7 +1311,59 @@ public class SnProcDAO extends BaseDAO {
             itemTypeList.add("P");
         }
         StringBuilder sql = new StringBuilder( 2048 );
-        sql.append( "SELECT SN_TRANS_CURR.*,\n" +
+        sql.append( "SELECT " +
+                "SN_TRANS_CURR.SNSN,\n" +
+                "SN_TRANS_CURR.SERIALNUM,\n" +
+                "SN_TRANS_CURR.OPERATOR,\n" +
+                "SN_TRANS_CURR.OPDATETIME,\n" +
+                "SN_TRANS_CURR.PART_NUMBER,\n" +
+                "SN_TRANS_CURR.PART_REVISION,\n" +
+                "SN_TRANS_CURR.WORK_ORDER,\n" +
+                "SN_TRANS_CURR.LAST_OPERATION,\n" +
+                "SN_TRANS_CURR.PASS_FAIL,\n" +
+                "SN_TRANS_CURR.NEXT_OPERATION,\n" +
+                "SN_TRANS_CURR.R_STATUS,\n" +
+                "SN_TRANS_CURR.NCSN,\n" +
+                "SN_TRANS_CURR.BUSINESS_UNIT,\n" +
+                "SN_TRANS_CURR.PREV_WORK_ORDER,\n" +
+                "SN_TRANS_CURR.NCNUMBER,\n" +
+                "SN_TRANS_CURR.NC_LETTER,\n" +
+                "SN_TRANS_CURR.LINE_QTY,\n" +
+                "SN_TRANS_CURR.WORK_CENTER,\n" +
+                "SN_TRANS_CURR.DATE_CODE,\n" +
+                "SN_TRANS_CURR.ACCEPTED,\n" +
+                "SN_TRANS_CURR.DATE_CODE_QUANTITY,\n" +
+                "SN_TRANS_CURR.LOT_CODE,\n" +
+                "SN_TRANS_CURR.REVISION,\n" +
+                "SN_TRANS_CURR.WHO_MODIFIED,\n" +
+                "SN_TRANS_CURR.DATE_MODIFIED,\n" +
+                "SN_TRANS_CURR.STORED_UID,\n" +
+                "SN_TRANS_CURR.RAW_UID,\n" +
+                "SN_TRANS_CURR.CONCATENATED_UID,\n" +
+                "SN_TRANS_CURR.STEP_ORDER,\n" +
+                "SN_TRANS_CURR.HEAT_CODE,\n" +
+                "SN_TRANS_CURR.FROM_HOST,\n" +
+                "SN_TRANS_CURR.HOST_MRP_TYPE,\n" +
+                "SN_TRANS_CURR.HOST_ORGANIZATION,\n" +
+                "SN_TRANS_CURR.HOST_LAST_IMPORT_DATE,\n" +
+                "SN_TRANS_CURR.TRACE_CODE,\n" +
+                "SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER,\n" +
+                "SN_TRANS_CURR.LOCATE_CODE,\n" +
+                "SN_TRANS_CURR.FACTORY_CODE,\n" +
+                "SN_TRANS_CURR.STEP_ORDER_SUB,\n" +
+                "SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER_SUB,\n" +
+                "SN_TRANS_CURR.REWORK_STEP,\n" +
+                "SN_TRANS_CURR.UID_CONFIRMED,\n" +
+                "SN_TRANS_CURR.DATE_UID_CONFIRMED,\n" +
+                "SN_TRANS_CURR.WHO_UID_CONFIRMED,\n" +
+                "SN_TRANS_CURR.OP_CONTROL_INSPECTION,\n" +
+                "SN_TRANS_CURR.OP_CONTROL_MANUFACTURING,\n" +
+                "SN_TRANS_CURR.OP_CONTROL_OSP,\n" +
+                "SN_TRANS_CURR.SN_TRANS_CURR_PK,\n" +
+                "SN_TRANS_CURR.OPCODE_REVISION,\n" +
+                "SN_TRANS_CURR.SUPERVISOR,\n" +
+                "SN_TRANS_CURR.COMMENTS_MTSN,\n" +
+                "SN_TRANS_CURR.ATTACHMENT_GRP,\n" +
                     "       G_ITEM_MASTER.ITEM_TYPE,\n" +
                     "       G_WORK_ORDERS.PROJECT,\n" +
                     "       G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED,\n" +
