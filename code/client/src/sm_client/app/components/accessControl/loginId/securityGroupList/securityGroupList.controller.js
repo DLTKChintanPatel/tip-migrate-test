@@ -1,4 +1,4 @@
-// LINT_TAG AB00B0143B61FDB5BD849E0DBFD688C5BC3998C73BCBF2E6A12D01E173257772
+// LINT_TAG C02C44BBEC05DE6EF64AB41D573A5156069461D6A200B58B602A3FEE221F50A
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -79,13 +79,11 @@ class securityGroupListController extends LoginIdController {
     }
 
     loadData() {
-
-        
         if (this.domain.isCreatingNew) {
             this.domain.securityGroupGridData = this.domain.securityGroupGridData || [];
         } else {
-            if(this.domain && 
-                this.domain.currentSelectedLoginIdRecord && 
+            if (this.domain &&
+                this.domain.currentSelectedLoginIdRecord &&
                 this.domain.currentSelectedLoginIdRecord.loginid) {
                 let params = {
                     "loginId": this.domain.currentSelectedLoginIdRecord.loginid
@@ -137,7 +135,7 @@ class securityGroupListController extends LoginIdController {
             if (group.acIdSecgrpRelPk && ((group.allowMaintainPublicGrids != unchangedSecGroupById[group.acIdSecgrpRelPk].allowMaintainPublicGrids)
                                           || (group.primarySecGroup != unchangedSecGroupById[group.acIdSecgrpRelPk].primarySecGroup))) {
                 group.allowMaintainPublicGrids = group.allowMaintainPublicGrids ? 'T' : 'F';
-                group.dateModified = new Date(group.dateModified);
+                group.dateModified = this.frmtDateDetailedToDate(group.dateModified, true);
                 params.updatedSecurityGroups.push(group);
             } else if (!group.acIdSecgrpRelPk) {
                 group.loginid = this.domain.currentSelectedLoginIdRecord.loginid;
@@ -326,7 +324,7 @@ class securityGroupListController extends LoginIdController {
         const deletedSecGroup = this.domain.securityGroupGridData.splice(this.currentRecordIndex, 1);
         const group = deletedSecGroup.pop();
         if (group.acIdSecgrpRelPk) {
-            group.dateModified = this.frmtDateDetailedToDate(new Date(), true);
+            group.dateModified = this.frmtDateDetailedToDate(group.dateModified, true);
             group.allowMaintainPublicGrids = group.allowMaintainPublicGrids ? 'T' : 'F';
             this.deletedSecurityGroups.push(group);
         }
