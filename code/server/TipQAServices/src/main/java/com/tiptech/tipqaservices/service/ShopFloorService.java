@@ -1,4 +1,4 @@
-// LINT_TAG 189DCDF46ACD0B9DB84049E2E3E3EF993054CD321BA11EE5756AB03885375A2C
+// LINT_TAG 940793A556274F165545CC7BB1844E2C9EC15027F321ECD53A5CCB9A14A56640
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,8 +10,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -345,8 +343,6 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.json.Json;
-import javax.json.JsonArray;
 import javax.servlet.ServletContext;
 import java.io.BufferedReader;
 import java.io.File;
