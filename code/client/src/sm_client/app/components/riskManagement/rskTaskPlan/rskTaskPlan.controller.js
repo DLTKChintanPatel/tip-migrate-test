@@ -1,4 +1,4 @@
-// LINT_TAG 973F7425A80B9F65315A4EF815F0BC28BC5CCA0EC2BF3C50D0AEFC574710F21C
+// LINT_TAG D65D43A58FBD4FB9A087B2E8F60979B72AAFA571AA8CA1C2F61C97B062583ACE
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -50,6 +50,10 @@ class RskTaskPlanController extends RiskManagementController {
             }
         });
 
+        $scope.$on(this.BROADCAST_MESSAGES.MAKE_SCREEN_VIEW_ONLY, () => {
+            this.setScreenViewOnly();
+        });
+
         this.scope.$on('tip:logout', () => {
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
@@ -72,7 +76,7 @@ class RskTaskPlanController extends RiskManagementController {
         this.rskTaskPlanRecordsForCaList = [];
         this.rskTaskPlanGridData = [];
         this.originalRskTaskPlanGridData = [];
-        this.gridCanEdit = !this.isScreenReadOnly() && this.rskRecord.rskStatus === "WP" && this.domain.currentRecordLockedByOther === false;
+        this.gridCanEdit = !this.isScreenReadOnly() && this.rskRecord.rskStatus === "WP";
         this.isScreenViewOnly = !this.gridCanEdit;
         this.isTaskPlanRestrictToClose = false;
         this.enableRskTaskPlanRecordsForCaOk = false;
@@ -80,7 +84,6 @@ class RskTaskPlanController extends RiskManagementController {
 
         if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.rskRecord.rsksn) {
             this.lockRsk(this.rskRecord.rsksn);
-            this.domain.currentRecordLockedByOther = true;
             this.subscribeRskRecord();
         }
 
@@ -252,6 +255,11 @@ class RskTaskPlanController extends RiskManagementController {
         };
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
+    }
+
+    setScreenViewOnly () { 
+        this.gridCanEdit = false;
+        this.isScreenViewOnly = true;
     }
 
     validateAndSetLoginIdData(loginId, rowIndex, cellElement, field, self) {
