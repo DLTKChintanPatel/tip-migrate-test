@@ -621,7 +621,15 @@ public class GSerialAssignDAO extends BaseDAO {
             String workOrder, String customerSerialNumber, String salesOrderNumber, Date dateOfOperationFrom, Date dateOfOperationTo, String assetIdentifier, String assetNumber, String project, String contract, Long contractLine, String customer, String lastOperation, String locationCode, String checkProjectAccess, String loginId){
         InternalCustSerialNumRelQueryResultListResponseDTO response = new InternalCustSerialNumRelQueryResultListResponseDTO();
         StringBuilder sql = new StringBuilder( 2048 );
-        sql.append( "SELECT G_SERIAL_ASSIGN.*,\n" +
+        sql.append( "SELECT \n" +
+                " G_SERIAL_ASSIGN.SERIALNUM,  G_SERIAL_ASSIGN.PART_NUMBER,  G_SERIAL_ASSIGN.WORK_ORDER,  G_SERIAL_ASSIGN.OPERATOR, \n" +
+                "G_SERIAL_ASSIGN.OPDATETIME,  G_SERIAL_ASSIGN.ASSIGN_REVISION,  G_SERIAL_ASSIGN.LAST_OPERATION,  G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER,  \n" +
+                "G_SERIAL_ASSIGN.SALES_ORDER_NUM,  G_SERIAL_ASSIGN.BUSINESS_UNIT,  G_SERIAL_ASSIGN.REVISION,  G_SERIAL_ASSIGN.WHO_MODIFIED,  G_SERIAL_ASSIGN.DATE_MODIFIED,  \n" +
+                "G_SERIAL_ASSIGN.STORED_UID,  G_SERIAL_ASSIGN.RAW_UID,  G_SERIAL_ASSIGN.CONCATENATED_UID,  G_SERIAL_ASSIGN.LABEL_PRINTED,  \n" +
+                "G_SERIAL_ASSIGN.CONTRACT,  G_SERIAL_ASSIGN.CONTRACT_LINE,  G_SERIAL_ASSIGN.ASSET_ID,  G_SERIAL_ASSIGN.CUSTOMER_NUMBER, \n" +
+                "G_SERIAL_ASSIGN.ASSET_NUMBER,  G_SERIAL_ASSIGN.LOCATE_CODE,  G_SERIAL_ASSIGN.CUST_SN_MTSN,  G_SERIAL_ASSIGN.CUST_SN_ATTACHMENT_GRP, \n" +
+                "G_SERIAL_ASSIGN.IS_CUST_SN_ATTACHMENT_REVISED,  G_SERIAL_ASSIGN.IS_CUST_SN_TEXT_REVISED,  G_SERIAL_ASSIGN.PROJECT,  G_SERIAL_ASSIGN.G_SERIAL_ASSIGN_PK,  \n" +
+                "G_SERIAL_ASSIGN.FROM_HOST,  G_SERIAL_ASSIGN.HOST_MRP_TYPE,  G_SERIAL_ASSIGN.HOST_ORGANIZATION,  G_SERIAL_ASSIGN.HOST_LAST_IMPORT_DATE, \n" +
                     "       G_ITEM_MASTER.MODEL_NUMBER,\n" +
                     "       G_ITEM_MASTER.PROPRIETARY,\n" );
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
@@ -853,7 +861,7 @@ public class GSerialAssignDAO extends BaseDAO {
         List<Object[]> qlist = query.list();
         List<InternalCustSerialNumRelQueryResponseObj> recordList = new ArrayList();
         for(Object[] element: qlist){
-            InternalCustSerialNumRelQueryResponseObj record =  new InternalCustSerialNumRelQueryResponseObj(element);   //QARBON -->G_SERIAL_ASSIGN
+            InternalCustSerialNumRelQueryResponseObj record =  new InternalCustSerialNumRelQueryResponseObj(element);
             recordList.add(record);
         }
         response.setInternalCustSnRelList(recordList);
@@ -1483,7 +1491,15 @@ public class GSerialAssignDAO extends BaseDAO {
             String workOrder, String customerSerialNumber, String salesOrderNumber, Date dateOfOperationFrom, Date dateOfOperationTo, String assetIdentifier, String assetNumber, String project, String contract, Long contractLine, String customer, String lastOperation, String locationCode, String checkProjectAccess, String loginId, Long stepOrder, Long subStepOrder, String itemTypeE, String itemTypeM, String itemTypeP){
         SerialNumberAssignmentsQueryResultListResponseDTO response = new SerialNumberAssignmentsQueryResultListResponseDTO();
         StringBuilder sql = new StringBuilder( 2048 );
-        sql.append( "SELECT G_SERIAL_ASSIGN.*,\n" +
+        sql.append( "SELECT \n" +
+                " G_SERIAL_ASSIGN.SERIALNUM,  G_SERIAL_ASSIGN.PART_NUMBER,  G_SERIAL_ASSIGN.WORK_ORDER,  G_SERIAL_ASSIGN.OPERATOR, \n" +
+                " G_SERIAL_ASSIGN.OPDATETIME,  G_SERIAL_ASSIGN.ASSIGN_REVISION,  G_SERIAL_ASSIGN.LAST_OPERATION,  G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER,  \n" +
+                " G_SERIAL_ASSIGN.SALES_ORDER_NUM,  G_SERIAL_ASSIGN.BUSINESS_UNIT,  G_SERIAL_ASSIGN.REVISION,  G_SERIAL_ASSIGN.WHO_MODIFIED,  G_SERIAL_ASSIGN.DATE_MODIFIED,  \n" +
+                " G_SERIAL_ASSIGN.STORED_UID,  G_SERIAL_ASSIGN.RAW_UID,  G_SERIAL_ASSIGN.CONCATENATED_UID,  G_SERIAL_ASSIGN.LABEL_PRINTED,  \n" +
+                " G_SERIAL_ASSIGN.CONTRACT,  G_SERIAL_ASSIGN.CONTRACT_LINE,  G_SERIAL_ASSIGN.ASSET_ID,  G_SERIAL_ASSIGN.CUSTOMER_NUMBER, \n" +
+                " G_SERIAL_ASSIGN.ASSET_NUMBER,  G_SERIAL_ASSIGN.LOCATE_CODE,  G_SERIAL_ASSIGN.CUST_SN_MTSN,  G_SERIAL_ASSIGN.CUST_SN_ATTACHMENT_GRP, \n" +
+                " G_SERIAL_ASSIGN.IS_CUST_SN_ATTACHMENT_REVISED,  G_SERIAL_ASSIGN.IS_CUST_SN_TEXT_REVISED,  G_SERIAL_ASSIGN.PROJECT,  G_SERIAL_ASSIGN.G_SERIAL_ASSIGN_PK,  \n" +
+                " G_SERIAL_ASSIGN.FROM_HOST,  G_SERIAL_ASSIGN.HOST_MRP_TYPE,  G_SERIAL_ASSIGN.HOST_ORGANIZATION,  G_SERIAL_ASSIGN.HOST_LAST_IMPORT_DATE, \n" +
 //                    "         'F' AS CONFIG_CREATED,\n" +
                     "         (SELECT MODEL_NUMBER\n" +
                     "            FROM G_ITEM_MASTER\n" +
@@ -1848,7 +1864,7 @@ public class GSerialAssignDAO extends BaseDAO {
         List<Object[]> qlist = query.list();
          List<SerialNumberAssignmentsQueryResultObj> serialNumberAssignmentList = new ArrayList();
         for(Object[] element: qlist){
-            SerialNumberAssignmentsQueryResultObj record =  new SerialNumberAssignmentsQueryResultObj(element); //QARBON -->G_SERIAL_ASSIGN
+            SerialNumberAssignmentsQueryResultObj record =  new SerialNumberAssignmentsQueryResultObj(element);
             serialNumberAssignmentList.add(record);
         }
         response.setSerialNumberAssignmentList(serialNumberAssignmentList);
