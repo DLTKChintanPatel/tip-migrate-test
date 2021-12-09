@@ -23,11 +23,10 @@ public class SupplierMasterAssocitedDocumentsForReportDTO {
       
      public SupplierMasterAssocitedDocumentsForReportDTO(Object[] element) {
         this.dmsn = (BigDecimal) element[0];
-        this.owner = (String) element[1];
-        this.document = (String) element[2];
-        this.dmStaus = (String) element[3];
-        this.revision = (String) element[4];
-        this.document = (String) element[11];
+        this.revision = (String) element[1];
+        this.dmStaus = (String) element[2];
+        this.owner = (String) element[3];
+        this.document = (String) element[4];
     }
 
     public BigDecimal getDmsn() {
