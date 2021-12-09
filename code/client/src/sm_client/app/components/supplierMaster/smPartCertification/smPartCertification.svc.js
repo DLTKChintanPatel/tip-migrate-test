@@ -1,4 +1,4 @@
-// LINT_TAG 4864FD9406A35B8C3265BC271F833925C54440BD9964BEF49191F780C3315137
+// LINT_TAG 18924D38AE7579752475FB5CFE7A69119ECA030E0EEB91C9ADD5F22E808AC192
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -21,15 +21,14 @@ class smPartCertificationService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
-    getPartNumberList(request){
+    getPartNumberList(request) {
         return this.dataService.getPartNumberList(request).then(result => result.data);
     }
-    validatePartNumber(request, hideLoadPanel){
+    validatePartNumber(request, hideLoadPanel) {
         return this.dataService.validatePartAndMfgPart(request, hideLoadPanel).then(result => result.data);
     }
 
-    getPnCertParams(request, hideLoadPanel){
-        
+    getPnCertParams(request, hideLoadPanel) {
         return this.dataService.getPnCertParams(request, hideLoadPanel).then(result => result.data);
     }
 
@@ -37,23 +36,23 @@ class smPartCertificationService {
         let self = this;
         let columns = [
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'siteCode',
+                "caption":      lang.SITE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER,
+                "alignment":    'center',
+                "dataField":    'partNumber',
+                "caption":      lang.PART_NUMBER,
                 // cellTemplate: function (container, options) {
                 //     container[0].innerText = options.data.partNumber? options.data.partNumber : "";
                 //     $("<div>")
                 //     .append($("<button>", { "name": 'find' }))
                 //     .appendTo(container);
                 // },
-				setCellValue: function (rowData, value) {
-                    var newValue = value? lodash.upperCase(value): "";
+                "setCellValue": function (rowData, value) {
+                    var newValue = value ? lodash.upperCase(value) : "";
                     this.defaultSetCellValue(rowData, newValue);
                 }
                 // setCellValue: function(rowData, value){
@@ -68,143 +67,143 @@ class smPartCertificationService {
                 // }
             },
             {
-                allowEditing: false,
-                cssClass: 'readonly',        
-                alignment: 'center',
-                dataField: 'partDescription',
-                caption: lang.PART_NUMBER_DESCRIPTION
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "alignment":    'center',
+                "dataField":    'partDescription',
+                "caption":      lang.PART_NUMBER_DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'mfgPartNumber',
-                caption: lang.MFG_PART_NUMBER,
-                setCellValue: function (rowData, value) {
-                    var newValue = value? lodash.upperCase(value): "";
+                "alignment":    'center',
+                "dataField":    'mfgPartNumber',
+                "caption":      lang.MFG_PART_NUMBER,
+                "setCellValue": function (rowData, value) {
+                    var newValue = value ? lodash.upperCase(value) : "";
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'certificationFlag',
-                caption: lang.CERTIFIED,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.certificationFlag == 'T' || data.certificationFlag == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'certificationFlag',
+                "caption":            lang.CERTIFIED,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.certificationFlag == 'T' || data.certificationFlag == true) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                "setCellValue": function (rowData, value) {
                     var newValue = (value == true ? 'T' : "F") ;
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'pnCertRevCode',
-                caption: lang.CERT_REV_CODE,
-                setCellValue: function (rowData, value) {
-                    var newValue = value? lodash.upperCase(value): "";
+                "alignment":    'center',
+                "dataField":    'pnCertRevCode',
+                "caption":      lang.CERT_REV_CODE,
+                "setCellValue": function (rowData, value) {
+                    var newValue = value ? lodash.upperCase(value) : "";
                     this.defaultSetCellValue(rowData, newValue);
                 }
-            },{
-                alignment: 'center',
-                dataField: 'skipLotApproved',
-                caption: lang.SKIP_LOT_APPROVED,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.skipLotApproved == 'T' || data.skipLotApproved == true)? true: false;
+            }, {
+                "alignment":          'center',
+                "dataField":          'skipLotApproved',
+                "caption":            lang.SKIP_LOT_APPROVED,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.skipLotApproved == 'T' || data.skipLotApproved == true) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                "setCellValue": function (rowData, value) {
                     var newValue = (value == true ? 'T' : "F") ;
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
-                allowEditing: false,
-                cssClass: 'readonly',        
-                alignment: 'center',
-                dataField: 'loginId',
-                caption: lang.REVISED_BY
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "alignment":    'center',
+                "dataField":    'loginId',
+                "caption":      lang.REVISED_BY
             },
             {
-                allowEditing: false,
-                cssClass: 'readonly',        
-                alignment: 'center',
-                dataField: 'changeDate',
-                dataType : 'date',
-                caption: lang.DATE_REVISED
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "alignment":    'center',
+                "dataField":    'changeDate',
+                "dataType":     'date',
+                "caption":      lang.DATE_REVISED
             },
             {
-                alignment: 'center',
-                dataField: 'hostOrganization',
-                caption: lang.HOST_ORGANIZATION
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption":   lang.HOST_ORGANIZATION
             },
             {
-                allowEditing: false,
-                cssClass: 'readonly',        
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT
             }
         ];
         return columns;
     }
-   
-    getPartListGridColumns(lang){
+
+    getPartListGridColumns(lang) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
-            }, 
             {
-                alignment: 'center',
-                dataField: 'partDesc',
-                caption: lang.DESCRIPTION
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'commRefNum',
-                caption: lang.COMMODITY_CODE
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'partBuyer',
-                caption: lang.BUYER
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'routeCodeSn',
-                caption: lang.ROUTE_CODE
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'partGroup',
-                caption: lang.PART_GROUP
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "caption":   lang.COMMODITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'partRevision',
-                caption: lang.PART_REVISION
+                "alignment": 'center',
+                "dataField": 'partBuyer',
+                "caption":   lang.BUYER
             },
             {
-                alignment: 'center',
-                dataField: 'partGroup',
-                caption: lang.PART_GROUP
+                "alignment": 'center',
+                "dataField": 'routeCodeSn',
+                "caption":   lang.ROUTE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            }   
-       ];
-       return columns;
-   }
+                "alignment": 'center',
+                "dataField": 'partGroup',
+                "caption":   lang.PART_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partGroup',
+                "caption":   lang.PART_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            }
+        ];
+        return columns;
+    }
 
     static factory(dataService) {
         return new smPartCertificationService(dataService);
     }
 }
 
-smPartCertificationService.factory.$inject = ['dataService'];
+smPartCertificationService.factory.$inject = [ 'dataService' ];
 export default smPartCertificationService;

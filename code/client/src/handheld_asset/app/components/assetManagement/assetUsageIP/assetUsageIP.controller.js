@@ -10,7 +10,7 @@ import lodash from 'lodash';
 class AssetUsageIPController extends AssetManagementController {
     constructor(assetUsageIPService, dataService, $state, $stateParams, $q, assetManagementDomain, $scope) {
         super('assetUsageIP', dataService, $state, $stateParams, $q, assetManagementDomain, $scope);
-        
+
         this.$q = $q;
         this.$state = $state;
         this.$scope = $scope;
@@ -18,17 +18,17 @@ class AssetUsageIPController extends AssetManagementController {
         $log.info("AssetUsageIPController!");
         this.assetUsageIPService = assetUsageIPService;
 
-        this.businessUnit ='';
+        this.businessUnit = '';
         this.loginId = '';
         this.workOrder = '';
         this.stepOrder = '';
         this.operationCode = '';
         this.stepOrderSub = '';
-        this.toolNumbers =[];
+        this.toolNumbers = [];
 
         this.criteriaMap = {};
         this.selectedCriteria = [];
-        this.criteria = []; 
+        this.criteria = [];
 
         this.ipsn = '';
         this.ipsns = [];
@@ -38,15 +38,14 @@ class AssetUsageIPController extends AssetManagementController {
         this.activate();
 
         $('#stepOrderFieldIP').on('keydown', (e) => {
-        var keyCode = e.keyCode || e.which;
-        
+            var keyCode = e.keyCode || e.which;
+
             if (keyCode == 9 || keyCode == 13) {
                 e.preventDefault();
                 // alert("tabed");
-                if(this.stepOrder != '' ? !isNaN(this.stepOrder) : false){
+                if (this.stepOrder != '' ? !isNaN(this.stepOrder) : false) {
                     this.getHandHeldToolUsageOperationAndIpSn();
-                }
-                else{
+                } else {
                     this.showMessage("Step Order has to be Number");
                     this.stepOrder = '';
                     this.errorCause == "dataTypeOfStepOrder";
@@ -54,48 +53,46 @@ class AssetUsageIPController extends AssetManagementController {
             }
         });
 
-        $("#toolListIP").delegate("input", "change", function(e){
+        $("#toolListIP").delegate("input", "change", function(e) {
             let elementIdNumber = parseInt(e.target.id.substring(4));
-            console.log('elementIdNumber',elementIdNumber);
-            $("#submitButton").prop("disabled",false);
-            if(elementIdNumber >= 1){
-               e.preventDefault();
-               let temp = elementIdNumber + 3;
-                if($("#tool"+temp).length == 0){
-                    $("#toolListIP").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center uppercase">')
+            console.log('elementIdNumber', elementIdNumber);
+            $("#submitButton").prop("disabled", false);
+            if (elementIdNumber >= 1) {
+                e.preventDefault();
+                let temp = elementIdNumber + 3;
+                if ($("#tool" + temp).length == 0) {
+                    $("#toolListIP").append('<input placeholder="Scan Tool ' + temp + '" id="tool' + temp + '" class="form-control placeholder-center uppercase">');
                 }
             }
         });
-    };
-    
-    initVars(){
+    }
+
+    initVars() {
         this.stepOrder = '';
         this.operationCode = '';
         this.stepOrderSub = '';
-        this.toolNumbers =[];
+        this.toolNumbers = [];
 
         this.criteriaMap = {};
         this.selectedCriteria = [];
-        this.criteria = []; 
+        this.criteria = [];
 
         this.ipsn = '';
         this.ipsns = [];
-
     }
 
-    loginIdChanged(){
-        this.businessUnit ='';
-        this.workOrder ='';
+    loginIdChanged() {
+        this.businessUnit = '';
+        this.workOrder = '';
         this.initVars();
     }
 
     getHandHeldToolUsageOperationAndIpSn() {
-        
         let operationRequest = {
-                loginId: this.loginId,
-                workOrder: lodash.upperCase(this.workOrder),
-                stepOrder: this.stepOrder
-            };
+            "loginId":   this.loginId,
+            "workOrder": lodash.upperCase(this.workOrder),
+            "stepOrder": this.stepOrder
+        };
 
         this.assetUsageIPService.getHandHeldToolUsageOperationAndIpSn(operationRequest).then(data => {
             if (data) {
@@ -110,31 +107,30 @@ class AssetUsageIPController extends AssetManagementController {
                     this.loginId = data.loginId;
                     this.ipsns = data.usageIpSNs;
                     this.criteriaMap = data.criteria;
-                };
+                }
             }
         });
-    };
-
-
+    }
 
     validateWorkOrder() {
         if (this.workOrder === "") {
             return;
-        };
-    };
+        }
+    }
 
     containsAsset(anAssetName) {
-        return (this.assets.filter(
-                    function(e) { return e.toolNum == anAssetName; })
-                .length > 0);
-    };
+        return (this.assets.filter(function(e) {
+            return e.toolNum == anAssetName;
+        })
+            .length > 0);
+    }
 
     onWorkOrderChange() {
         if (this.workOrder === "") {
-            
+
         }
         this.initVars();
-    };
+    }
 
     onSequenceChange() {
         if (this.criteriaMap[this.ipsn]) {
@@ -146,85 +142,85 @@ class AssetUsageIPController extends AssetManagementController {
 
     clickSave() {
         this.saveAssets();
-    };
-    
+    }
 
-    
     removeAsset(anAssetName) {
-        this.assets = this.assets.filter(function(ary){return ary.toolNum !== anAssetName});
-    };
-    
+        this.assets = this.assets.filter(function(ary) {
+            return ary.toolNum !== anAssetName;
+        });
+    }
+
     submitToolInfo() {
-            this.toolNumbers = [];
-            let numberOfTools = $("#toolListIP input").length;
-            console.log('numberOfTools',numberOfTools);
-            for(let i=1;i<=numberOfTools;i++){
-                if($("#tool"+i).val().trim() != "" && $("#tool"+i).val() != undefined){
-                    this.toolNumbers.push(lodash.upperCase($("#tool"+i).val()));
-                }
+        this.toolNumbers = [];
+        let numberOfTools = $("#toolListIP input").length;
+        console.log('numberOfTools', numberOfTools);
+        for (let i = 1;i <= numberOfTools;i++) {
+            if ($("#tool" + i).val().trim() != "" && $("#tool" + i).val() != undefined) {
+                this.toolNumbers.push(lodash.upperCase($("#tool" + i).val()));
             }
-            console.log("this.toolNumbers",this.toolNumbers);
-            if(this.toolNumbers.length == 0){
-                this.userMessage = "No tool is scanned. Please scan atleast one tool."
-                angular.element('#userMessage').modal('show'); 
-            }
-            else{
-                let critCodeTemp = [];
-                let critTypeTemp = [];
-                let critSnTemp = [];
-                for (let criterion of this.selectedCriteria) {
-                    let crit = this.criteria.filter(function(e) {return e.critCode == criterion});
-                    critCodeTemp.push(crit[0].critCode);
-                    critTypeTemp.push(crit[0].critType);
-                    critSnTemp.push(crit[0].critSn);
-                }
-                let assetUpdateIPObject = {
-                    toolNumbers: this.toolNumbers,
-                    loginId: this.loginId,
-                    businessUnit: this.businessUnit,
-                    moduleSn: this.ipsn,
-                    workOrder: lodash.upperCase(this.workOrder),
-                    critCodeList: critCodeTemp,
-                    critTypeList: critTypeTemp,
-                    critSnList: critSnTemp,
-                    operation: lodash.upperCase(this.operationCode),
-                    whoModified: this.loginId,
-                    stepOrder: lodash.upperCase(this.stepOrder),
-                    stepOrderSub: lodash.upperCase(this.stepOrderSub)
-                }
-                this.assetUsageIPService.handHeldUpdateAssetsUsageIP(assetUpdateIPObject).then(data => {
-                if (data) {
-                        if ((data.message) && data.message !== "") {
-                            this.showMessage(data.message);
-                        } else {
-                            this.$state.go("app.assetmanagement.assethome");
-                        };
-                    };
+        }
+        console.log("this.toolNumbers", this.toolNumbers);
+        if (this.toolNumbers.length == 0) {
+            this.userMessage = "No tool is scanned. Please scan atleast one tool.";
+            angular.element('#userMessage').modal('show');
+        } else {
+            let critCodeTemp = [];
+            let critTypeTemp = [];
+            let critSnTemp = [];
+            for (let criterion of this.selectedCriteria) {
+                let crit = this.criteria.filter(function(e) {
+                    return e.critCode == criterion;
                 });
+                critCodeTemp.push(crit[0].critCode);
+                critTypeTemp.push(crit[0].critType);
+                critSnTemp.push(crit[0].critSn);
             }
-    };
+            let assetUpdateIPObject = {
+                "toolNumbers":  this.toolNumbers,
+                "loginId":      this.loginId,
+                "businessUnit": this.businessUnit,
+                "moduleSn":     this.ipsn,
+                "workOrder":    lodash.upperCase(this.workOrder),
+                "critCodeList": critCodeTemp,
+                "critTypeList": critTypeTemp,
+                "critSnList":   critSnTemp,
+                "operation":    lodash.upperCase(this.operationCode),
+                "whoModified":  this.loginId,
+                "stepOrder":    lodash.upperCase(this.stepOrder),
+                "stepOrderSub": lodash.upperCase(this.stepOrderSub)
+            };
+            this.assetUsageIPService.handHeldUpdateAssetsUsageIP(assetUpdateIPObject).then(data => {
+                if (data) {
+                    if ((data.message) && data.message !== "") {
+                        this.showMessage(data.message);
+                    } else {
+                        this.$state.go("app.assetmanagement.assethome");
+                    }
+                }
+            });
+        }
+    }
 
     activate() {
-        $('#changeBU').attr('disabled',false);
+        $('#changeBU').attr('disabled', false);
         this.vari = this.dataService.returnLanguage();
-        this.$scope.$parent.$on('UPDATE_LANG',function(event,arg){
+        this.$scope.$parent.$on('UPDATE_LANG', function(event, arg) {
             this.vari = this.dataService.returnLanguage();
         });
 
-        $("#loginIdFieldIP").focus(); 
-    };
+        $("#loginIdFieldIP").focus();
+    }
 
-   
     clickOperation() {
         this.getWorkOrderOperations();
-        
+
         angular.element("#selectOperation").modal("show");
     }
 
     operationSubmit() {
         let rowData = gridGetSelectedRowsData(this.gridContainerOperation);
 
-        this.operationData.operationCode = rowData.operationCode; 
+        this.operationData.operationCode = rowData.operationCode;
         this.operationData.stepOrder = rowData.stepOrder;
         this.operationData.stepOrderSub = rowData.stepOrderSub;
 
@@ -236,12 +232,12 @@ class AssetUsageIPController extends AssetManagementController {
     getSequences() {
         let businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
         let request = {
-                workOrder: lodash.upperCase(this.workOrder),
-                businessUnit: businessUnit, 
-                operationCode: this.operationData.operationCode,
-                stepOrder: this.operationData.stepOrder,
-                subStepOrder: this.operationData.stepOrderSub  
-            };
+            "workOrder":     lodash.upperCase(this.workOrder),
+            "businessUnit":  businessUnit,
+            "operationCode": this.operationData.operationCode,
+            "stepOrder":     this.operationData.stepOrder,
+            "subStepOrder":  this.operationData.stepOrderSub
+        };
 
         this.assetUsageIPService.getAssetUsageIpSns(request).then(data => {
             if (data) {
@@ -250,7 +246,7 @@ class AssetUsageIPController extends AssetManagementController {
                 } else {
                     this.ipsns = data.usageIpSNs;
                     this.criteriaMap = data.criteria;
-                };
+                }
             }
         });
     }
@@ -259,33 +255,32 @@ class AssetUsageIPController extends AssetManagementController {
         this.userMessage = '';
         if (aMessage !== "") {
             this.userMessage = aMessage;
-            angular.element('#userMessage').modal('show');                            
+            angular.element('#userMessage').modal('show');
         }
-    };
+    }
 
     clickHideMessage() {
-        angular.element('#userMessage').modal('hide'); 
-        if(this.errorCause === "dataTypeOfStepOrder"){
+        angular.element('#userMessage').modal('hide');
+        if (this.errorCause === "dataTypeOfStepOrder") {
             $("#stepOrderFieldIP").focus();
-        }else{
+        } else {
             $("#loginIdFieldIP").focus();
         }
-        this.errorCause ='';
-    };
+        this.errorCause = '';
+    }
 
-    cancelToolUsageIP(){
-       if(this.loginId && this.businessUnit){
+    cancelToolUsageIP() {
+        if (this.loginId && this.businessUnit) {
             let request = {
-                loginId: this.loginId,
-                businessUnit: this.businessUnit
-             };
+                "loginId":      this.loginId,
+                "businessUnit": this.businessUnit
+            };
             this.assetUsageIPService.handHeldLogOut(request).then(data => {
-                
+
             });
         }
         this.$state.go("app.assetmanagement.assethome");
     }
-
 }
 
 export default AssetUsageIPController;
