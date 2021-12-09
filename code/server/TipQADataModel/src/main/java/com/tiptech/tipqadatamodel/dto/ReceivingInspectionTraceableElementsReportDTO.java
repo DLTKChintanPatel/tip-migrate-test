@@ -99,7 +99,7 @@ public class ReceivingInspectionTraceableElementsReportDTO extends BaseDTO {
         this.hostOrderNumber = (String) element[32];
         this.riTransactPk=(BigDecimal) element[33];
         // this.shelfLifeExpire = (String) element[5]; dddddddddddddd
-        this.shelfLifeExpire = (element[33] != null) ? (Date) element[34] : null;
+        this.shelfLifeExpire = (element[34] != null) ? (Date) element[34] : null;
         this.manufacturerDesc = (String) element[35]; 
         
 
