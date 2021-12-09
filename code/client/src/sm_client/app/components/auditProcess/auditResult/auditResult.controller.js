@@ -1,4 +1,4 @@
-// LINT_TAG D676C87E7022A7CF0611EBF50835E66659DF52B9B1050B6AEF7472DCB2E0B6F1
+// LINT_TAG DD0648154A5ED6B9F658A55DBC3DDD6182EE84C83B5FF38961FE64C472EC9872
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -279,9 +279,9 @@ class AuditResultController extends AuditProcessController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         };
-        this.gridConfig.sorting = {
-            "mode": 'none'
-        };
+        // this.gridConfig.sorting = {
+        //     "mode": 'none'
+        // };
         this.gridConfig.headerFilter = {
             "visible":     false,
             "allowSearch": false
