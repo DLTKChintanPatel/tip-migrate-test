@@ -1444,7 +1444,7 @@ class TcDetailController extends TraceableConfigurationController {
                             }
                         } else if ((!column.dataType || column.dataType === 'string') && column.dataField !== 'buildComment' && column.dataField !== 'whoConfirmed' && column.dataField !== 'whoQaConfirmed' && column.dataField !== 'llPartPlanner' && column.dataField !== 'rawUid' && column.dataField !== 'concatenatedUid') {
                             if (e.newData[column.dataField]) {
-                                e.newData[column.dataField] = angular.uppercase(e.newData[column.dataField]);
+                                e.newData[column.dataField] = lodash.upperCase(e.newData[column.dataField]);
                             }
                         }
                     }

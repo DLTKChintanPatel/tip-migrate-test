@@ -598,7 +598,7 @@ class SourceCreateController extends ComponentController {
     //         "supplier":     siRecord.supplier,
     //         "siteCode":     siRecord.siteCode,
     //         "lotQty":       siRecord.lotQty,
-    //         "poNumber":     angular.uppercase(siRecord.poNumber),
+    //         "poNumber":     lodash.upperCase(siRecord.poNumber),
     //         "poLine":       siRecord.lineNumber,
     //         "partNumber":   siRecord.partNumber,
     //         "manufacturer": siRecord.manufacturer,

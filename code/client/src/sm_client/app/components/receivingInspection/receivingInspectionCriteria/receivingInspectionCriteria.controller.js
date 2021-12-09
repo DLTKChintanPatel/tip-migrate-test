@@ -1603,7 +1603,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.toolNumEntry.toolNum = lodash.upperCase(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
             this.reqToolSatisfied();
         }

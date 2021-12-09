@@ -5,6 +5,7 @@ import AssetManagementController from '../assetManagement.controller';
 import GridController from '../../grid/grid.controller';
 import { gridOption, gridSaveEditData, gridGetSelectedRowsData, gridAddRow, getGridInstance, gridFilter, gridSelectRows, gridSelectRowsByIndexes, gridGetRowIndexByKey, gridByKey, gridEditCell} from '../../grid/grid.controller';
 import controller from '../../../app.controller';
+import lodash from 'lodash';
 
 class AssetUsageWOController extends AssetManagementController {
     constructor(assetUsageWOService, dataService, $state, $stateParams, $q, assetManagementDomain, $scope) {
@@ -97,7 +98,7 @@ class AssetUsageWOController extends AssetManagementController {
     };
     
     clickPlus() {
-        this.assetName = angular.uppercase(this.assetName);
+        this.assetName = lodash.upperCase(this.assetName);
         
         if (this.containsAsset(this.assetName)) {
             this.assetName = "";
@@ -121,10 +122,10 @@ class AssetUsageWOController extends AssetManagementController {
                 } else {
                 let assetResponse = {toolNum: data.toolNum, 
                                     toolNumDesc: data.toolNumDesc, 
-                                    workOrder: angular.uppercase(this.workOrder),
-                                    operationCode: angular.uppercase(this.operationData.operationCode),
-                                    stepOrder: angular.uppercase(this.operationData.stepOrder),
-                                    stepOrderSub: angular.uppercase(this.operationData.stepOrderSub),
+                                    workOrder: lodash.upperCase(this.workOrder),
+                                    operationCode: lodash.upperCase(this.operationData.operationCode),
+                                    stepOrder: lodash.upperCase(this.operationData.stepOrder),
+                                    stepOrderSub: lodash.upperCase(this.operationData.stepOrderSub),
                                     gtStatusCode: data.gtStatusCode,
                                     loginId: this.loginId
                                 };
@@ -161,7 +162,7 @@ class AssetUsageWOController extends AssetManagementController {
 
         for (let asset of this.assets) {
             let saveAsset = {};
-            saveAsset.workOrder = angular.uppercase(asset.workOrder);
+            saveAsset.workOrder = lodash.upperCase(asset.workOrder);
             saveAsset.toolNum = asset.toolNum;
             saveAsset.operation = asset.operationCode;
             saveAsset.stepOrder = asset.stepOrder;
@@ -188,7 +189,7 @@ class AssetUsageWOController extends AssetManagementController {
     getWorkOrderOperations() {
         let businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
         let operationRequest = {
-                workOrder: angular.uppercase(this.workOrder),
+                workOrder: lodash.upperCase(this.workOrder),
                 businessUnit: businessUnit  
             };
 

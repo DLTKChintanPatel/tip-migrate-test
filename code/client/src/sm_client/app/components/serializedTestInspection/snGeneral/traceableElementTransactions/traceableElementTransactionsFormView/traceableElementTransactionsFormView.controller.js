@@ -15,6 +15,7 @@ import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/de
 import { openWorkShiftFindForm } from '../../../../common/workShiftFindForm/workShiftFindForm.controller';
 import { openLinkedNcCreationPrompt } from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import { showInfoDrilldown } from '../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import lodash from 'lodash';
 
 class traceableElementTransactionsFormViewController extends traceableElementTransactionsController {
     constructor(traceableElementTransactionsFormViewService, dataService, $state, traceableelementtransactionsdomain, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {
@@ -1533,7 +1534,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
 
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.toolNumEntry.toolNum = lodash.upperCase(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
         }
     }

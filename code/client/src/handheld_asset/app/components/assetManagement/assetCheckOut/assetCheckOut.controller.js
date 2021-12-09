@@ -5,6 +5,7 @@ import AssetManagementController from '../assetManagement.controller';
 //import GridController from '../../grid/grid.controller';
 //import { gridOption, gridSaveEditData, gridGetSelectedRowsData, gridAddRow, getGridInstance, gridFilter, gridSelectRows, gridSelectRowsByIndexes, gridGetRowIndexByKey, gridByKey, gridEditCell} from '../../grid/grid.controller';
 import controller from '../../../app.controller';
+import lodash from 'lodash';
 
 class AssetCheckOutController extends AssetManagementController {
     constructor(assetCheckOutService, dataService, $state, $stateParams, $q, assetManagementDomain, $scope) {
@@ -45,7 +46,7 @@ class AssetCheckOutController extends AssetManagementController {
             console.log('numberOfTools',numberOfTools);
             for(let i=1;i<=numberOfTools;i++){
                 if($("#tool"+i).val().trim() != "" && $("#tool"+i).val() != undefined){
-                    this.toolNumbers.push(angular.uppercase($("#tool"+i).val()));
+                    this.toolNumbers.push(lodash.upperCase($("#tool"+i).val()));
                 }
             }
             console.log("this.toolNumbers",this.toolNumbers);
@@ -56,7 +57,7 @@ class AssetCheckOutController extends AssetManagementController {
             else{
                 let checkOutToolObject = {
                     loginId : this.loginId,
-                    locationCode: angular.uppercase(this.locationCode),
+                    locationCode: lodash.upperCase(this.locationCode),
                     toolNumbers: this.toolNumbers
                 }
                 this.assetCheckOutService.handHeldCheckOutTools(checkOutToolObject).then(data => {
@@ -86,7 +87,7 @@ class AssetCheckOutController extends AssetManagementController {
             return;
         };
         
-        this.locationCode = angular.uppercase(this.locationCode);
+        this.locationCode = lodash.upperCase(this.locationCode);
         if (!this.containsLocationCode(this.locationCode)) {
             this.locationCode = "";
             this.focusId = "txtLocationCode";
@@ -154,7 +155,7 @@ class AssetCheckOutController extends AssetManagementController {
     };
     
     clickPlus() {
-        this.assetName = angular.uppercase(this.assetName);
+        this.assetName = lodash.upperCase(this.assetName);
         
         if (this.containsAsset(this.assetName)) {
             this.assetName = "";
@@ -184,9 +185,9 @@ class AssetCheckOutController extends AssetManagementController {
                 let assetResponse = {toolNum: data.toolNum, 
                                     toolNumDesc: data.toolNumDesc, 
                                     calDueDate: data.calDueDate,
-                                    locationCode: angular.uppercase(this.locationCode),
+                                    locationCode: lodash.upperCase(this.locationCode),
                                     gtStatusCode: data.gtStatusCode,
-                                    requestingEmployee: angular.lowercase(this.requestingEmployee),
+                                    requestingEmployee: lodash.lowerCase(this.requestingEmployee),
                                     loginId: this.loginId
                                 };
                     this.addAsset(assetResponse);

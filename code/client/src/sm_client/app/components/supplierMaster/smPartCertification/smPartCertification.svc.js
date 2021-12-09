@@ -1,6 +1,7 @@
 // LINT_TAG 4864FD9406A35B8C3265BC271F833925C54440BD9964BEF49191F780C3315137
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 
 class smPartCertificationService {
     constructor(dataService) {
@@ -52,7 +53,7 @@ class smPartCertificationService {
                 //     .appendTo(container);
                 // },
 				setCellValue: function (rowData, value) {
-                    var newValue = value? angular.uppercase(value): "";
+                    var newValue = value? lodash.upperCase(value): "";
                     this.defaultSetCellValue(rowData, newValue);
                 }
                 // setCellValue: function(rowData, value){
@@ -78,7 +79,7 @@ class smPartCertificationService {
                 dataField: 'mfgPartNumber',
                 caption: lang.MFG_PART_NUMBER,
                 setCellValue: function (rowData, value) {
-                    var newValue = value? angular.uppercase(value): "";
+                    var newValue = value? lodash.upperCase(value): "";
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },
@@ -101,7 +102,7 @@ class smPartCertificationService {
                 dataField: 'pnCertRevCode',
                 caption: lang.CERT_REV_CODE,
                 setCellValue: function (rowData, value) {
-                    var newValue = value? angular.uppercase(value): "";
+                    var newValue = value? lodash.upperCase(value): "";
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },{

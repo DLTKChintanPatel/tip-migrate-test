@@ -6,6 +6,7 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetRowIndexByKey, gridDeleteRow, gridSaveEditData  } from '../../../grid/grid.controller';
 
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import lodash from 'lodash';
 
 class ExportLicensePartNumberRelController extends ExportLicenseController {
     constructor(exportLicensePartNumberRelService, dataService, $state, exportlicensedomain, $stateParams, $q, $scope, $location, $timeout, exportlicenseservice, $compile, messageDialogBoxService) {
@@ -252,7 +253,7 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
             if (e.data.partNumber || e.data.partNumber === "" && e.data.partNumber !== "") {
-                e.data.partNumber = angular.uppercase(e.data.partNumber);
+                e.data.partNumber = lodash.upperCase(e.data.partNumber);
             }
             if (e.data.partNumber) {
                 if (!this.checkIfSameRecordExist(this.partNumberRelationList, e.data.partNumber)) {
@@ -770,7 +771,7 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
             if (e.data.partNumber || e.data.partNumber === "" && e.data.partNumber !== "") {
-                e.data.partNumber = angular.uppercase(e.data.partNumber);
+                e.data.partNumber = lodash.upperCase(e.data.partNumber);
             }
             if (e.data.partNumber) {
                 if (!this.checkIfSameRecordExist(this.lowerPartNumberRelationList, e.data.partNumber)) {

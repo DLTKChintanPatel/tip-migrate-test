@@ -10,6 +10,7 @@ import { openSkillLevelOverride } from '../../common/skillLevelOverride/skillLev
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import GridController, { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 import GtProcessController from '../gtProcess.controller';
+import lodash from 'lodash';
 
 class GtProcessToolCriteriaController extends GtProcessController {
     constructor ( gtProcessToolCriteriaService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile, notificationService) {
@@ -1160,7 +1161,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     addTool () { //Validate entered Tool Number and save.
         if ( this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated ) {
-            this.toolNumEntry.toolNum = angular.uppercase( this.toolNumEntry.toolNum );
+            this.toolNumEntry.toolNum = lodash.upperCase( this.toolNumEntry.toolNum );
             this.validateAndSaveToolNumberEntry();
         }
     }

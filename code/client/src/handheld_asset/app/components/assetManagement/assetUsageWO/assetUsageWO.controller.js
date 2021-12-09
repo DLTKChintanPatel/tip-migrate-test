@@ -5,6 +5,7 @@ import AssetManagementController from '../assetManagement.controller';
 // import GridController from '../../grid/grid.controller';
 // import { gridOption, gridSaveEditData, gridGetSelectedRowsData, gridAddRow, getGridInstance, gridFilter, gridSelectRows, gridSelectRowsByIndexes, gridGetRowIndexByKey, gridByKey, gridEditCell} from '../../grid/grid.controller';
 import controller from '../../../app.controller';
+import lodash from 'lodash';
 
 class AssetUsageWOController extends AssetManagementController {
     constructor(assetUsageWOService, dataService, $state, $stateParams, $q, assetManagementDomain, $scope) {
@@ -38,7 +39,7 @@ class AssetUsageWOController extends AssetManagementController {
             if(this.stepOrder != '' ? !isNaN(this.stepOrder) : false){
                 let operationRequest = {
                     loginId: this.loginId,
-                    workOrder: angular.uppercase(this.workOrder),
+                    workOrder: lodash.upperCase(this.workOrder),
                     stepOrder: this.stepOrder
                 };
 
@@ -130,7 +131,7 @@ class AssetUsageWOController extends AssetManagementController {
     
     
     clickPlus() {
-        this.assetName = angular.uppercase(this.assetName);
+        this.assetName = lodash.upperCase(this.assetName);
         
         if (this.containsAsset(this.assetName)) {
             this.assetName = "";
@@ -154,10 +155,10 @@ class AssetUsageWOController extends AssetManagementController {
                 } else {
                 let assetResponse = {toolNum: data.toolNum, 
                                     toolNumDesc: data.toolNumDesc, 
-                                    workOrder: angular.uppercase(this.workOrder),
-                                    operationCode: angular.uppercase(this.operationData.operationCode),
-                                    stepOrder: angular.uppercase(this.operationData.stepOrder),
-                                    stepOrderSub: angular.uppercase(this.operationData.stepOrderSub),
+                                    workOrder: lodash.upperCase(this.workOrder),
+                                    operationCode: lodash.upperCase(this.operationData.operationCode),
+                                    stepOrder: lodash.upperCase(this.operationData.stepOrder),
+                                    stepOrderSub: lodash.upperCase(this.operationData.stepOrderSub),
                                     gtStatusCode: data.gtStatusCode,
                                     loginId: this.loginId
                                 };
@@ -178,7 +179,7 @@ submitToolInfo() {
             console.log('numberOfTools',numberOfTools);
             for(let i=1;i<=numberOfTools;i++){
                 if($("#tool"+i).val().trim() != "" && $("#tool"+i).val() != undefined){
-                    this.toolNumbers.push(angular.uppercase($("#tool"+i).val()));
+                    this.toolNumbers.push(lodash.upperCase($("#tool"+i).val()));
                 }
             }
             console.log("this.toolNumbers",this.toolNumbers);
@@ -188,7 +189,7 @@ submitToolInfo() {
             }
             else{
                 let assetUsageWOObject = {
-                    workOrder: angular.uppercase(this.workOrder),
+                    workOrder: lodash.upperCase(this.workOrder),
                     operation: this.operationCode,
                     stepOrder: this.stepOrder,
                     stepOrderSub: this.stepOrderSub,

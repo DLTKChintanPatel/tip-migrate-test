@@ -2545,7 +2545,7 @@ class SourceResultsController extends SourceInspectionController {
             "risn":         siRecord.risn,
             "supplier":     siRecord.supplier,
             "lotQty":       siRecord.lotQty,
-            "poNumber":     angular.uppercase(siRecord.poNumber),
+            "poNumber":     lodash.upperCase(siRecord.poNumber),
             "poLine":       siRecord.lineNumber,
             "partNumber":   siRecord.partNumber,
             "manufacturer": siRecord.manufacturer,

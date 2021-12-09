@@ -5,6 +5,7 @@ import ExportLicenseController from './../exportLicense.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetRowIndexByKey, gridDeleteRow, gridSaveEditData } from './../../../grid/grid.controller';
 import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/countryCodeFindForm.controller';
+import lodash from 'lodash';
 
 class ExportLicenseCountryCodeRelController extends ExportLicenseController {
     constructor(exportLicenseCountryCodeRelService, dataService, $state, exportlicensedomain, $stateParams, $q, $scope, $location, $timeout, exportlicenseservice, $compile, messageDialogBoxService) {
@@ -271,7 +272,7 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
             if (e.data.countryCode || e.data.countryCode === "" && e.data.countryCode !== "") {
-                e.data.countryCode = angular.uppercase(e.data.countryCode);
+                e.data.countryCode = lodash.upperCase(e.data.countryCode);
             }
             if (e.data.countryCode) {
                 if (!this.checkIfSameRecordExist(e.data.countryCode)) {

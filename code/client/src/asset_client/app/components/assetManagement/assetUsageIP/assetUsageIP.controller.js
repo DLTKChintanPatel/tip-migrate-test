@@ -5,6 +5,7 @@ import AssetManagementController from '../assetManagement.controller';
 import GridController from '../../grid/grid.controller';
 import { gridOption, gridSaveEditData, gridGetSelectedRowsData, gridAddRow, getGridInstance, gridFilter, gridSelectRows, gridSelectRowsByIndexes, gridGetRowIndexByKey, gridByKey, gridEditCell} from '../../grid/grid.controller';
 import controller from '../../../app.controller';
+import lodash from 'lodash';
 
 class AssetUsageIPController extends AssetManagementController {
     constructor(assetUsageIPService, dataService, $state, $stateParams, $q, assetManagementDomain, $scope) {
@@ -112,7 +113,7 @@ class AssetUsageIPController extends AssetManagementController {
     };
     
     clickPlus() {
-        this.assetName = angular.uppercase(this.assetName);
+        this.assetName = lodash.upperCase(this.assetName);
         
         if (this.containsAsset(this.assetName)) {
             this.assetName = "";
@@ -139,11 +140,11 @@ class AssetUsageIPController extends AssetManagementController {
                         let assetResponse = {
                                         toolNum: data.toolNum, 
                                         toolNumDesc: data.toolNumDesc, 
-                                        workOrder: angular.uppercase(this.workOrder),
+                                        workOrder: lodash.upperCase(this.workOrder),
                                         ipsn: this.ipsn,
-                                        operationCode: angular.uppercase(this.operationData.operationCode),
-                                        stepOrder: angular.uppercase(this.operationData.stepOrder),
-                                        stepOrderSub: angular.uppercase(this.operationData.stepOrderSub),
+                                        operationCode: lodash.upperCase(this.operationData.operationCode),
+                                        stepOrder: lodash.upperCase(this.operationData.stepOrder),
+                                        stepOrderSub: lodash.upperCase(this.operationData.stepOrderSub),
                                         critCode: crit[0].critCode,
                                         critType: crit[0].critType,
                                         critSn: crit[0].critSn,
@@ -190,7 +191,7 @@ class AssetUsageIPController extends AssetManagementController {
             saveAsset.loginid = this.loginId;
             saveAsset.businessUnit = businessUnit;
             saveAsset.moduleSn = asset.ipsn;
-            saveAsset.workOrder = angular.uppercase(asset.workOrder);
+            saveAsset.workOrder = lodash.upperCase(asset.workOrder);
             saveAsset.critCode = asset.critCode;
             saveAsset.critType = asset.critType;
             saveAsset.critSn = asset.critSn;
@@ -217,7 +218,7 @@ class AssetUsageIPController extends AssetManagementController {
     getWorkOrderOperations() {
         let businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
         let operationRequest = {
-                workOrder: angular.uppercase(this.workOrder),
+                workOrder: lodash.upperCase(this.workOrder),
                 businessUnit: businessUnit  
             };
 
@@ -328,7 +329,7 @@ class AssetUsageIPController extends AssetManagementController {
     getSequences() {
         let businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
         let request = {
-                workOrder: angular.uppercase(this.workOrder),
+                workOrder: lodash.upperCase(this.workOrder),
                 businessUnit: businessUnit, 
                 operationCode: this.operationData.operationCode,
                 stepOrder: this.operationData.stepOrder,

@@ -5,6 +5,7 @@ import AssetManagementController from '../assetManagement.controller';
 import GridController from '../../grid/grid.controller';
 import { gridOption, gridSaveEditData, gridGetSelectedRowsData, gridAddRow, getGridInstance, gridFilter, gridSelectRows, gridSelectRowsByIndexes, gridGetRowIndexByKey, gridByKey, gridEditCell} from '../../grid/grid.controller';
 import controller from '../../../app.controller';
+import lodash from 'lodash';
 
 class UpdateLocationController extends AssetManagementController {
     constructor(updateLocationService, dataService, $state, $stateParams, $q, assetManagementDomain, $scope) {
@@ -64,7 +65,7 @@ class UpdateLocationController extends AssetManagementController {
             return;
         };
         
-        this.locationCode = angular.uppercase(this.locationCode);
+        this.locationCode = lodash.upperCase(this.locationCode);
         if (!this.containsLocationCode(this.locationCode)) {
             this.locationCode = "";
             this.focusId = "txtLocationCode";
@@ -111,7 +112,7 @@ class UpdateLocationController extends AssetManagementController {
     };
     
     clickPlus() {
-        this.assetName = angular.uppercase(this.assetName);
+        this.assetName = lodash.upperCase(this.assetName);
         
         if (this.containsAsset(this.assetName)) {
             this.assetName = "";
@@ -141,9 +142,9 @@ class UpdateLocationController extends AssetManagementController {
                 let assetResponse = {toolNum: data.toolNum, 
                                     toolNumDesc: data.toolNumDesc, 
                                     calDueDate: data.calDueDate,
-                                    locationCode: angular.uppercase(this.locationCode),
+                                    locationCode: lodash.upperCase(this.locationCode),
                                     gtStatusCode: data.gtStatusCode,
-                                    requestingEmployee: angular.lowercase(this.requestingEmployee),
+                                    requestingEmployee: lodash.lowerCase(this.requestingEmployee),
                                     loginId: this.loginId
                                 };
                     this.addAsset(assetResponse);

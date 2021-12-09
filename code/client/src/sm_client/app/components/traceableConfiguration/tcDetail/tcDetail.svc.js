@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
+import lodash from 'lodash';
 
 class tcDetailService {
     constructor ( dataService ) {
@@ -2220,18 +2221,18 @@ class tcDetailService {
             }
 
             if (e.newData.llSerialNumber) {
-                e.newData.llSerialNumber = angular.uppercase(e.newData.llSerialNumber);
+                e.newData.llSerialNumber = lodash.upperCase(e.newData.llSerialNumber);
                 thisScope.llSerialNumberChanged = e.newData.llSerialNumber != e.oldData.llSerialNumber;
                 thisScope.oldLlSerialNumber = e.oldData.llSerialNumber;
             }
 
             if (e.newData.llPartNumber) {
-                e.newData.llPartNumber = angular.uppercase( e.newData.llPartNumber );
+                e.newData.llPartNumber = lodash.upperCase( e.newData.llPartNumber );
                 thisScope.llPartNumberChanged = e.newData.llPartNumber != e.oldData.llPartNumber;
             }
 
             if (e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== "") {
-                e.newData.llRefDesignator = angular.uppercase(e.newData.llRefDesignator);
+                e.newData.llRefDesignator = lodash.upperCase(e.newData.llRefDesignator);
                 if (!e.oldData.isInserted) {
                     e.newData.isModified = true;
                 }

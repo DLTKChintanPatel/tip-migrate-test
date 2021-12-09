@@ -5,6 +5,7 @@ import AssetManagementController from '../assetManagement.controller';
 //import GridController from '../../grid/grid.controller';
 //import { gridOption, gridSaveEditData, gridGetSelectedRowsData, gridAddRow, getGridInstance, gridFilter, gridSelectRows, gridSelectRowsByIndexes, gridGetRowIndexByKey, gridByKey, gridEditCell} from '../../grid/grid.controller';
 import controller from '../../../app.controller';
+import lodash from 'lodash';
 
 class AssetUsageIPController extends AssetManagementController {
     constructor(assetUsageIPService, dataService, $state, $stateParams, $q, assetManagementDomain, $scope) {
@@ -92,7 +93,7 @@ class AssetUsageIPController extends AssetManagementController {
         
         let operationRequest = {
                 loginId: this.loginId,
-                workOrder: angular.uppercase(this.workOrder),
+                workOrder: lodash.upperCase(this.workOrder),
                 stepOrder: this.stepOrder
             };
 
@@ -159,7 +160,7 @@ class AssetUsageIPController extends AssetManagementController {
             console.log('numberOfTools',numberOfTools);
             for(let i=1;i<=numberOfTools;i++){
                 if($("#tool"+i).val().trim() != "" && $("#tool"+i).val() != undefined){
-                    this.toolNumbers.push(angular.uppercase($("#tool"+i).val()));
+                    this.toolNumbers.push(lodash.upperCase($("#tool"+i).val()));
                 }
             }
             console.log("this.toolNumbers",this.toolNumbers);
@@ -182,14 +183,14 @@ class AssetUsageIPController extends AssetManagementController {
                     loginId: this.loginId,
                     businessUnit: this.businessUnit,
                     moduleSn: this.ipsn,
-                    workOrder: angular.uppercase(this.workOrder),
+                    workOrder: lodash.upperCase(this.workOrder),
                     critCodeList: critCodeTemp,
                     critTypeList: critTypeTemp,
                     critSnList: critSnTemp,
-                    operation: angular.uppercase(this.operationCode),
+                    operation: lodash.upperCase(this.operationCode),
                     whoModified: this.loginId,
-                    stepOrder: angular.uppercase(this.stepOrder),
-                    stepOrderSub: angular.uppercase(this.stepOrderSub)
+                    stepOrder: lodash.upperCase(this.stepOrder),
+                    stepOrderSub: lodash.upperCase(this.stepOrderSub)
                 }
                 this.assetUsageIPService.handHeldUpdateAssetsUsageIP(assetUpdateIPObject).then(data => {
                 if (data) {
@@ -235,7 +236,7 @@ class AssetUsageIPController extends AssetManagementController {
     getSequences() {
         let businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
         let request = {
-                workOrder: angular.uppercase(this.workOrder),
+                workOrder: lodash.upperCase(this.workOrder),
                 businessUnit: businessUnit, 
                 operationCode: this.operationData.operationCode,
                 stepOrder: this.operationData.stepOrder,

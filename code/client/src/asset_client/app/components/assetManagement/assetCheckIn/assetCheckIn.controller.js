@@ -5,6 +5,7 @@ import AssetManagementController from '../assetManagement.controller';
 import GridController from '../../grid/grid.controller';
 import { gridOption, gridSaveEditData, gridGetSelectedRowsData, gridAddRow, getGridInstance, gridFilter, gridSelectRows, gridSelectRowsByIndexes, gridGetRowIndexByKey, gridByKey, gridEditCell} from '../../grid/grid.controller';
 import controller from '../../../app.controller';
+import lodash from 'lodash';
 
 class AssetCheckInController extends AssetManagementController {
     constructor(assetCheckInService, dataService, $state, $stateParams, $q, assetManagementDomain, $scope) {
@@ -103,7 +104,7 @@ class AssetCheckInController extends AssetManagementController {
             return;
         }
         
-        this.assetName = angular.uppercase(this.assetName);
+        this.assetName = lodash.upperCase(this.assetName);
     };
 
     onCriticalityChange(e) {
@@ -214,9 +215,9 @@ class AssetCheckInController extends AssetManagementController {
                     this.assetResponse = {
                             toolNum: data.toolNum, 
                             toolNumDesc: data.toolNumDesc, 
-                            locationCode: angular.uppercase(this.locationCode),
+                            locationCode: lodash.upperCase(this.locationCode),
                             gtStatusCode: data.gtStatusCode,
-                            requestingEmployee: angular.lowercase(this.requestingEmployee),
+                            requestingEmployee: lodash.lowerCase(this.requestingEmployee),
                             loginId: this.loginId,
                             toolCriticalityCode: data.toolCriticalityCode,
                             priority: data.priority,
