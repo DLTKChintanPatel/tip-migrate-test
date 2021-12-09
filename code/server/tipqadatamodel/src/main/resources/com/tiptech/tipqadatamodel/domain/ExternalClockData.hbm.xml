@@ -46,7 +46,7 @@
             <column name="STEP_ORDER" precision="10" scale="0"/>
         </property>
         <property name="clockedOut" type="string">
-            <column name="CLOCKED_OUT" default="'F'" not-null="true" />
+            <column name="CLOCKED_OUT" length="1" default="'F'" not-null="true" />
         </property>
     </class>
 
