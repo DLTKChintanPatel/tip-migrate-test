@@ -1,4 +1,4 @@
-// LINT_TAG 2FB95A043A55A58097C70291E0515A0E87F3D6AFF88FF465FF0A4F9F8AE77833
+// LINT_TAG 53B12566676DFB44E9DED3AC4CEFF7CCA79C96913A45DE187626E9D0BC8FCC7F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4999,6 +4999,7 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields(forSubject, "Date Due"), getDateString(rskRecord.getDueDate()));
         text = text.replace(generateKeyForFields(forSubject, "Date Extended"), getDateString(rskRecord.getRskExtension()));
         text = text.replace(generateKeyForFields(forSubject, "Date Modified"), getDateString(rskRecord.getDateModified()));
+        text = text.replace(generateKeyForFields(forSubject, "DATE_MODIFIED"), getDateString(rskRecord.getDateModified()));
         text = text.replace(generateKeyForFields(forSubject, "Who Modified"), sanitizeString(rskRecord.getWhoModified()));
         text = text.replace(generateKeyForFields(forSubject, "Who Modified Details"), getLoginIdDetailsString(rskRecord.getWhoModified()));
         text = text.replace(generateKeyForFields(forSubject, "RSK Who Resp"), sanitizeString(rskRecord.getRskWhoResp()));
