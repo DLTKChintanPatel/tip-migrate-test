@@ -1,4 +1,4 @@
-// LINT_TAG 6089D01C7E1B90A40BC8B61194438767499581D56E8258BE0BC910C5AB1E3529
+// LINT_TAG 32F67CA56647A4EFC846FFF010655A8BF72953BF13C48FEC76AF572FEFC261F0
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -757,6 +757,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     }
 
     gridValueChanged(field, value) {
+        this.setOriginalApprovalGroupRelRecord();
         if (this.formMode == this.enums.FROM_MODE_BROWSE) {
             this.formMode = this.enums.FROM_MODE_EDIT;
         }
@@ -785,6 +786,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
     approvalGroupClickOk(data) {
         if (data) {
+            this.setOriginalApprovalGroupRelRecord();
             let dxdatagrid = getGridInstance(this.gridParameters.containerName);
             // dxdatagrid.saveEditData(() => {
             this.currentSelectedRecord = dxdatagrid.getKeyByRowIndex(this.openFindFormIndex);
@@ -806,6 +808,12 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         let approvalGroupField = $('#approvalGroup');
         if (approvalGroupField) {
             approvalGroupField.focus();
+        }
+    }
+
+    setOriginalApprovalGroupRelRecord() {
+        if (this.formMode != this.enums.FROM_MODE_EDIT && this.currentSelectedRecord) {
+            this.oldDataForCancel = angular.copy(this.currentSelectedRecord);
         }
     }
 
