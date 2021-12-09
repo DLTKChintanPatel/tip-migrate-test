@@ -8764,7 +8764,6 @@ IMPORT_UPDATE_RECS=Importation, jour des enregistrements
 DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT=Nombre d'actifs%1% actuellement Transferé. Souhaitez-vous continuer?
 CREATE_CORRECTIVE_ACTION=Créer une action corrective
 NC_DESCRIPTION_TASK_PLAN=S'il vous plaît se référer à la fenêtre de planification des tâches pour plus d'informations associées à ce document non-conformité.
-USE_AS_DEFAULT_MONTHLY_LETTER_TYPE=Utiliser comme la valeur par défaut Lettre Mensuelle Type pour les graphiques Résumé Tab dans le système Portal
 DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST=Un contrat en double au Code de programme Lieu exist Relation. S'il vous plaît retapez
 SHELF_EXPIRE=étagère Expirez
 COPY_WIZARD=Copier Assistant

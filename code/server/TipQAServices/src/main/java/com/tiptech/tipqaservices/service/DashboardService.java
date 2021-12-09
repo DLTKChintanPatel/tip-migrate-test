@@ -1,4 +1,4 @@
-// LINT_TAG 94517574D7EBBBCA4FDC58F89CC8956532F4D5AA59EE4CFCDBB62F8B2102B54B
+// LINT_TAG CD36B9BE848A6E4E181DA1F22694F85204067CBD5849F4FBD2C7B2C37E99302D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierCommunicationDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceBlendDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -35,6 +36,7 @@ import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
+import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
@@ -108,6 +110,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqaservices.service.QueryService.logger;
@@ -205,6 +208,9 @@ public class DashboardService {
 
     @Autowired
     SupplierCommunicationDAO supplierCommunicationDao;
+    
+    @Autowired
+    SupplierDAO supplierDAO;
 
     public List<DashboardResponseDTO> getQueries(String loginId, String businessUnit) throws SQLException {
         return gDashboardConfigWebDAO.getQueries()
@@ -730,10 +736,13 @@ public class DashboardService {
             
         //Get all supplier sitecode code combination
         Map<String, Set<String>> suppliers = userInfo.getSiteCodesBySupplierNum();
+        List<GVendor> suppliersInfo = supplierDAO.getSuppliersWithSupNumber(userInfo.getSuppliers(), businessUnitList);
+        Map<String, GVendor> suppliersMap = suppliersInfo.stream().collect(Collectors.toMap(GVendor::getVNumber, Function.identity()));
         List<DashboardSummaryBySupplierDTO> ratingSummary = new ArrayList<>();
         long chartId = 0;
         for (Map.Entry<String, Set<String>> supplierEntry : suppliers.entrySet()) {
             String supplierNum = supplierEntry.getKey();
+            String supplierName = suppliersMap.get(supplierNum).getVName();
             Set<String> siteCodes = supplierEntry.getValue();
             
             //For each supplier, fill DashboardSummaryBySupplierDTO
@@ -742,6 +751,7 @@ public class DashboardService {
             if(!bySiteCode){
                 DashboardSummaryBySupplierDTO ratingSummaryBySupplier = new DashboardSummaryBySupplierDTO();
                 ratingSummaryBySupplier.setSupplier(supplierNum);
+                ratingSummaryBySupplier.setSupplierName(supplierName);
                 ratingSummaryBySupplier.setBusinessUnit(request.getBusinessUnit());
                 ratingSummaryBySupplier.setChartId(chartId++);
                 List<DashBoardSummaryDTO> ratingForEachSupplier = getRowForSupplierSite(request.getBusinessUnit(), supplierNum, null, startYear, startMonth, endYear, endMonth, bySiteCode);
@@ -751,6 +761,7 @@ public class DashboardService {
                 for (String siteCode : siteCodes) {
                     DashboardSummaryBySupplierDTO ratingSummaryBySupplier = new DashboardSummaryBySupplierDTO();
                     ratingSummaryBySupplier.setSupplier(supplierNum);
+                    ratingSummaryBySupplier.setSupplierName(supplierName);
                     ratingSummaryBySupplier.setSiteCode(siteCode);
                     ratingSummaryBySupplier.setChartId(chartId++);
                     ratingSummaryBySupplier.setBusinessUnit(request.getBusinessUnit());

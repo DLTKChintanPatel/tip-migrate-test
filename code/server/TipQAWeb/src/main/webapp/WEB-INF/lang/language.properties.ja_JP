@@ -8764,7 +8764,6 @@ IMPORT_UPDATE_RECS=インポート、更新レコード
 DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT=資産番号％1％は現在、搬出されます。続行しますか？
 CREATE_CORRECTIVE_ACTION=是正処置を作成
 NC_DESCRIPTION_TASK_PLAN=この不適合文書に関連する追加情報については、作業計画のウィンドウを参照してください。
-USE_AS_DEFAULT_MONTHLY_LETTER_TYPE=ポータルシステムでの概要タブチャートのデフォルト月信タイプとして使用します
 DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST=プログラム・コードの位置関係が存在すると重複契約。再入力してください。
 SHELF_EXPIRE=棚は期限切れ
 COPY_WIZARD=コピーウィザード
