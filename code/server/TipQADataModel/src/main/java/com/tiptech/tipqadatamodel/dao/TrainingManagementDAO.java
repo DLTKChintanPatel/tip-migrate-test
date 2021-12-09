@@ -545,30 +545,30 @@ public class TrainingManagementDAO extends BaseDAO {
     public List<TmSchedulingDTO> getTrainingScheduleQueryResult(long trainingClassSn, String skillLevel, String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT " +
-                "TM_CLASS_SCHEDULE.CLASS_SCHEDULE_SN,\n" +
-                "TM_CLASS_SCHEDULE.TRAINING_CLASS_SN,\n" +
-                "TM_CLASS_SCHEDULE.PERSONNEL_ID,\n" +
-                "TM_CLASS_SCHEDULE.DATE_ADDED,\n" +
-                "TM_CLASS_SCHEDULE.SCHEDULED,\n" +
-                "TM_CLASS_SCHEDULE.CONFIRMED,\n" +
-                "TM_CLASS_SCHEDULE.ATTENDANCE,\n" +
-                "TM_CLASS_SCHEDULE.REASON_FOR_ABSENCE,\n" +
-                "TM_CLASS_SCHEDULE.CS_MTSN,\n" +
-                "TM_CLASS_SCHEDULE.ATTACHMENT_GRP,\n" +
-                "TM_CLASS_SCHEDULE.BUSINESS_UNIT,\n" +
-                "TM_CLASS_SCHEDULE.REASON_MODIFIED,\n" +
-                "TM_CLASS_SCHEDULE.REVISION,\n" +
-                "TM_CLASS_SCHEDULE.WHO_MODIFIED,\n" +
-                "TM_CLASS_SCHEDULE.DATE_MODIFIED \n" +
-                "TM_CLASS_SCHEDULE.TEST_SCORE,\n" +
-                "TM_CLASS_SCHEDULE.DATE_TESTED,\n" +
-                "TM_CLASS_SCHEDULE.DATE_CLASS_TAKEN,\n" +
-                "TM_CLASS_SCHEDULE.TEST_RESULTS,\n" +
-                "TM_CLASS_SCHEDULE.TM_CLASS_SCHEDULE_PK" +
-                ", TM_PERSONNEL.LOGINID, TM_PERSONNEL.LASTNAME, TM_PERSONNEL.FIRSTNAME, TM_MEMO_TEXT.MEMO_TEXT ");
-        sb.append(" , TM_PERSONNEL_BUM.SUPERVISOR AS SUPERVISOR," +
-                " G_SKILLS_TO_EMP.DATE_SKILL_OBTAINED AS DATE_SKILL_OBTAINED," +
-                " G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES AS DATE_SKILL_EXPIRES," +
+                " TM_CLASS_SCHEDULE.CLASS_SCHEDULE_SN,\n" +
+                " TM_CLASS_SCHEDULE.TRAINING_CLASS_SN,\n" +
+                " TM_CLASS_SCHEDULE.PERSONNEL_ID,\n" +
+                " TM_CLASS_SCHEDULE.DATE_ADDED,\n" +
+                " TM_CLASS_SCHEDULE.SCHEDULED,\n" +
+                " TM_CLASS_SCHEDULE.CONFIRMED,\n" +
+                " TM_CLASS_SCHEDULE.ATTENDANCE,\n" +
+                " TM_CLASS_SCHEDULE.REASON_FOR_ABSENCE,\n" +
+                " TM_CLASS_SCHEDULE.CS_MTSN,\n" +
+                " TM_CLASS_SCHEDULE.ATTACHMENT_GRP,\n" +
+                " TM_CLASS_SCHEDULE.BUSINESS_UNIT,\n" +
+                " TM_CLASS_SCHEDULE.REASON_MODIFIED,\n" +
+                " TM_CLASS_SCHEDULE.REVISION,\n" +
+                " TM_CLASS_SCHEDULE.WHO_MODIFIED,\n" +
+                " TM_CLASS_SCHEDULE.DATE_MODIFIED, \n" +
+                " TM_CLASS_SCHEDULE.TEST_SCORE,\n" +
+                " TM_CLASS_SCHEDULE.DATE_TESTED,\n" +
+                " TM_CLASS_SCHEDULE.DATE_CLASS_TAKEN,\n" +
+                " TM_CLASS_SCHEDULE.TEST_RESULTS,\n" +
+                " TM_CLASS_SCHEDULE.TM_CLASS_SCHEDULE_PK, " +
+                " TM_PERSONNEL.LOGINID, TM_PERSONNEL.LASTNAME, TM_PERSONNEL.FIRSTNAME, TM_MEMO_TEXT.MEMO_TEXT, ");
+        sb.append(" TM_PERSONNEL_BUM.SUPERVISOR AS SUPERVISOR, " +
+                " G_SKILLS_TO_EMP.DATE_SKILL_OBTAINED AS DATE_SKILL_OBTAINED, " +
+                " G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES AS DATE_SKILL_EXPIRES, " +
                 " G_SKILLS_TO_EMP.DATE_EXTENDED AS DATE_EXTENDED \n");
         sb.append("  FROM TM_CLASS_SCHEDULE \n");
         sb.append(" LEFT JOIN TM_PERSONNEL \n"
@@ -585,7 +585,7 @@ public class TrainingManagementDAO extends BaseDAO {
                 + " AND (G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit)\n"
                 + " AND (G_SKILLS_TO_EMP.R_STATUS = 'A')\n"); // TODO: need to find a better join statement here, might be the max revision condition
         // }
-        sb.append(" WHERE (TRAINING_CLASS_SN = :trainingClassSn) AND (TM_CLASS_SCHEDULE.BUSINESS_UNIT = :businessUnit)");
+        sb.append(" WHERE (TM_CLASS_SCHEDULE.TRAINING_CLASS_SN = :trainingClassSn) AND (TM_CLASS_SCHEDULE.BUSINESS_UNIT = :businessUnit)");
         sb.append(" AND (TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit)");
 
         Session session = sessionFactory.getCurrentSession();
