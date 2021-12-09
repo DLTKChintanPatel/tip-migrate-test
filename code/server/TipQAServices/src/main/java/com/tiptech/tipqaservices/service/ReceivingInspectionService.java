@@ -7391,7 +7391,8 @@ public class ReceivingInspectionService {
 //          saveGHostTransPerNcline(gHostTrans, riRecord); // will create only one GHostTrans record for this time
 //      }
 
-        GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
+        GItemMaster gItemMaster = itemDAO.getItemMasterAll(riRecord.getPartNumber(), "A", businessUnitService.getBusinessUnitList(riRecord.getBusinessUnit()) );
+
         boolean isDeltekInterface = MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType());
         if(transactList != null) {
             RiTransactDAO.sortRiTransactForDeltek(transactList); // till now there is no way to relate GhostTransDisp with RiTransact later, Only probable way is to depend on order
