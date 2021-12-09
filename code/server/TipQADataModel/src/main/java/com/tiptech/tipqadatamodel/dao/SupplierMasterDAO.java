@@ -1026,7 +1026,7 @@ public class SupplierMasterDAO {
     public List<SupplierMasterAssocitedDocumentsForReportDTO> getGDmVendorRelListForReport(String supplier, String businesUnit) {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("select GDM.* , DM.REVISION,DM.DM_STATUS,DM.OWNER,DM.DOC_TITLE FROM  G_DM_VENDOR_REL GDM, DM_DOCUMENT DM \n"
+        sql.append("select GDM.DMSN , DM.REVISION,DM.DM_STATUS,DM.OWNER,DM.DOC_TITLE FROM  G_DM_VENDOR_REL GDM, DM_DOCUMENT DM \n"
                 + "WHERE GDM.SUPPLIER=:SUPPLIER AND GDM.DMSN=DM.DMSN AND GDM.DMSN=DM.DMSN AND GDM.BUSINESS_UNIT= DM.BUSINESS_UNIT AND GDM.BUSINESS_UNIT= :BUSINESS_UNIT ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
