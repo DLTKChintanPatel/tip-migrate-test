@@ -1,4 +1,4 @@
-// LINT_TAG 958DA704F2D0426B6255056796856C6D747B33B1BBBC8353F0B40619882B290E
+// LINT_TAG 27E4FF37C7D97336001A2719828C9730FDB171D6B96C5F8084160C29D5C1A519
 'use strict';
 import $log from 'hlog';
 
@@ -111,6 +111,9 @@ class ApqRiskStatusGanttChartController {
                 task.dateExtended,
                 task.daysRequired);
             if (taskToBeAdded) {
+                if (task && task.isHeader == "F" && taskToBeAdded.parentId === 0) {
+                    taskToBeAdded.dontAddSpike = true;
+                }
                 ganttTaskList.push(taskToBeAdded);
                 if (task && task.isHeader == "T") {
                     parentId = currentId;
@@ -249,7 +252,7 @@ class ApqRiskStatusGanttChartController {
         let ganttTaskList = this.getTaskListForGantt(this.apqTaskList, this.childTaskListMap);
         this.parentIdxList = [];
         ganttTaskList.forEach(task => {
-            if (task.parentId === 0) {
+            if (task.parentId === 0 && !task.dontAddSpike) {
                 this.parentIdxList.push(task.id);
             }
         });
