@@ -20,7 +20,6 @@ import java.util.Date;
 public class GDmCustomerRelResponseDTO {
     
     private BigDecimal GDmCustomerRelPk;
-    private BigDecimal GCustomerPk;
     private BigDecimal dmDocumentPk;
     private BigDecimal siteId;
     private String businessUnit;
@@ -40,7 +39,7 @@ public class GDmCustomerRelResponseDTO {
     public GDmCustomerRelResponseDTO(Object[] element) {
         this.businessUnit = (String) element[0];
         this.dmDocumentPk = (BigDecimal) element[1];
-        this.GCustomerPk = (BigDecimal) element[2];
+        this.GDmCustomerRelPk = (BigDecimal) element[2];
         this.siteId = (BigDecimal) element[3];
         this.whoModified = (String) element[4];
         this.dateModified = (element[5] != null) ? (Date) element[5] : null;
@@ -60,14 +59,6 @@ public class GDmCustomerRelResponseDTO {
 
     public void setGDmCustomerRelPk(BigDecimal GDmCustomerRelPk) {
         this.GDmCustomerRelPk = GDmCustomerRelPk;
-    }
-
-    public BigDecimal getGCustomerPk() {
-        return GCustomerPk;
-    }
-
-    public void setGCustomerPk(BigDecimal GCustomerPk) {
-        this.GCustomerPk = GCustomerPk;
     }
 
     public BigDecimal getDmDocumentPk() {
