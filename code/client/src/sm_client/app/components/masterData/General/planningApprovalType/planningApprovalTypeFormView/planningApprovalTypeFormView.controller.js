@@ -1,4 +1,4 @@
-// LINT_TAG 32F67CA56647A4EFC846FFF010655A8BF72953BF13C48FEC76AF572FEFC261F0
+// LINT_TAG 28B4F1DFC65B72D79F5E15D875179241BAEB35E99C27842A0D91E081E86F1A58
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -513,6 +513,11 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
     newRecord() {
         this.formMode = this.enums.FROM_MODE_NEW;
+        this.currentSelectedRecord = {
+            "approvalGroup":          '',
+            "asmntOrder":             null,
+            "gPlanApprTypeApprGrpPk": 0
+        };
         this.customEditField.approvalGroup = '';
         this.timeout(() => {
             this.setApprovalsEditModeBtnState();
@@ -788,10 +793,11 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         if (data) {
             this.setOriginalApprovalGroupRelRecord();
             let dxdatagrid = getGridInstance(this.gridParameters.containerName);
-            // dxdatagrid.saveEditData(() => {
-            this.currentSelectedRecord = dxdatagrid.getKeyByRowIndex(this.openFindFormIndex);
+            if (this.formMode != this.enums.FROM_MODE_NEW) {
+                this.currentSelectedRecord = dxdatagrid.getKeyByRowIndex(this.openFindFormIndex);
+                this.currentSelectedRecord.approvalGroup = data;
+            }
             this.currentRecordIndex = this.openFindFormIndex;
-            this.currentSelectedRecord.approvalGroup = data;
             this.customEditField.approvalGroup = data;
             dxdatagrid.cellValue(this.currentRecordIndex, 'approvalGroup', data);
             if (this.formMode == this.enums.FROM_MODE_BROWSE) {
@@ -800,7 +806,6 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             this.timeout(() => {
                 this.setApprovalsEditModeBtnState();
             }, 0);
-            // });
         }
     }
 
