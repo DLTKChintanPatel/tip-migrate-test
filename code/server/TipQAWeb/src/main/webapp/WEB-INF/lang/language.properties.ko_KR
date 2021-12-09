@@ -8764,7 +8764,6 @@ IMPORT_UPDATE_RECS=가져 오기, 업데이트 기록
 DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT=자산 번호 %1%는 현재 아웃 전송됩니다. 당신은 계속 하시겠습니까?
 CREATE_CORRECTIVE_ACTION=수정 작업을 만듭니다
 NC_DESCRIPTION_TASK_PLAN=이 부적합 문서와 관련된 자세한 내용은 작업 계획 창을 참조하십시오.
-USE_AS_DEFAULT_MONTHLY_LETTER_TYPE=포털 시스템의 요약 탭 차트의 기본 월간 편지 형식으로 사용
 DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST=프로그램 코드 위치 관계 존재하는 중복 계약. 다시 입력 해주세요
 SHELF_EXPIRE=선반 만료
 COPY_WIZARD=복사 마법사

@@ -8764,7 +8764,6 @@ IMPORT_UPDATE_RECS=Import, Update Aufzeichnungen
 DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT=Anlagennummer% 1% wird zur Zeit ausgeschleust. Möchten Sie fortfahren?
 CREATE_CORRECTIVE_ACTION=Erstellen Sie eine Korrekturmaßnahme
 NC_DESCRIPTION_TASK_PLAN=Bitte beachten Sie die Aufgabenplanung Fenster für zusätzliche Informationen im Zusammenhang mit diesem Nonconformance Dokument.
-USE_AS_DEFAULT_MONTHLY_LETTER_TYPE=Verwenden Sie als Standard-Monatsbrief Typ für die Registerkarte Zusammenfassung Charts im Portal System
 DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST=Ein doppelter Vertrag Programmcode Ort Beziehung existieren. Bitte erneut eingeben
 SHELF_EXPIRE=Shelf ablaufen
 COPY_WIZARD=Assistent zum Kopieren
