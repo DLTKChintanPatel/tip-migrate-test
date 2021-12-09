@@ -1,4 +1,4 @@
-// LINT_TAG 6AA804CF548A74057899498D819EB3EF3782A96B23194A09C114A1FD8FBA7A63
+// LINT_TAG 69DAA292FD477B216BD1A594BB8558D4B8089A475DC502D42C2C3A942EE0987B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14615,6 +14615,8 @@ class ShopFloorExecutionController extends ComponentController {
             }
             dataGrid.endUpdate();
         }
+        this.lowerLevelCustomElementIds = [];
+        this.lowerLevelIdToElementMap = {};
         this.getUILayoutForLowerLevel().then(() => {
             this.getTcLowerLevelListForMassDataEntry();
         });
