@@ -11401,7 +11401,6 @@ INCLUDE_CHILD_SUPPLIERS=Include Child Suppliers in Ratings and Status Updates
 SEND_TIME_CHARGING_DATA_EXTERNALLY = Send Time (Labor) Charging Data Externally
 CLOCK_ON_OFF = Clock On/Off
 CHARGE_TYPE = Charge Type
-
 PRIORITY_PROJECT = Priority/Project
 PROJECT_INFORMATION = Project Information
 INVENTORY_ABBREVIATIONS = Inventory Abbreviations
@@ -11413,3 +11412,4 @@ COMMON_STOCK = Common Stock
 INV_ABBREV = Inv Abbrev
 COMMON_INVENTORY = Common Inventory
 USE_SETTINGS_FOR_DASHBOARD_CHART_FOR_SUPPLIER_RESTRICTED_USERS = Use These Settings for Dashboard Chart Presentation for a Supplier Restricted Login ID
+OPERATOR_ASSIGNED = Operator Assigned
