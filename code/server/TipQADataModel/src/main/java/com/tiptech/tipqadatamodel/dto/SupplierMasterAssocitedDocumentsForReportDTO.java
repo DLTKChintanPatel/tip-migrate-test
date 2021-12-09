@@ -46,10 +46,11 @@ public class SupplierMasterAssocitedDocumentsForReportDTO {
         this.dateModified = (element[5] != null) ? (Date) element[5] : null;
         this.dmsnBusinessUnit = (String) element[6];
         this.GDmVendorRelPk = element[7] != null ? ((Number)element[7]).longValue(): 0;
-        this.revision =  element[7] != null ? ((Number)element[8]).longValue(): 0;
+        this.revision =  element[8] != null ? ((Number)element[8]).longValue(): 0;
         this.dmStaus = (String) element[9];
         this.owner = (String) element[10];
         this.docTitle = (String) element[11];
+        this.document = (String) element[11];
     }
 
     public BigDecimal getDmsn() {
