@@ -1,19 +1,21 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: Enosis
+    mods by: ENOSIS.
        date: 12/08/2021
-   versions: WEB
-      issue: TWJ-6386
-       desc: Change LOCATOR_ID DataType in G_SN_TRANSACTIONS, G_LOT_TRANSACTIONS, G_HOST_TRANS, STG_INV_TRANSACTIONS tables. 
+    versions: 10.0.0.16
+      issue: TWJ-5723
+       desc: Add property not null to STANDARD_OPERATION_ID column in STG_OPERATION table.
 */
 
-set serveroutput on;
 
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0; 
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  already_not_null EXCEPTION;
+  PRAGMA EXCEPTION_INIT(already_not_null, -1442);
 BEGIN
   filename := 'o211208c';
   res := update_begin_step(filename, '10.0.0.16');
@@ -28,48 +30,19 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	 
+	  
+	  BEGIN
+		Execute Immediate
+		'UPDATE STG_OPERATION SET STANDARD_OPERATION_ID = 0 WHERE STANDARD_OPERATION_ID IS NULL';
+		Execute Immediate 
+		'ALTER TABLE STG_OPERATION MODIFY STANDARD_OPERATION_ID NUMBER(10,0) DEFAULT 0 NOT NULL';
+	  EXCEPTION
+	    WHEN already_not_null THEN
+		  NULL;
+      WHEN column_not_exists THEN
+      NULL;
+	  END;		  
 
-	 Select count(*) into v_column_exists
-     from user_tab_cols
-     where upper(column_name) = 'LOCATOR_ID'
-      and upper(table_name) = 'G_SN_TRANSACTIONS';
-      
-
-     if (v_column_exists <> 0) then
-      execute immediate 'alter table G_SN_TRANSACTIONS modify (LOCATOR_ID varchar2(15))';
-    end if;
-	
-	Select count(*) into v_column_exists
-     from user_tab_cols
-     where upper(column_name) = 'LOCATOR_ID'
-      and upper(table_name) = 'G_LOT_TRANSACTIONS';
-      
-
-     if (v_column_exists <> 0) then
-      execute immediate 'alter table G_LOT_TRANSACTIONS modify (LOCATOR_ID varchar2(15))';
-    end if;
-	
-	Select count(*) into v_column_exists
-     from user_tab_cols
-     where upper(column_name) = 'LOCATOR_ID'
-      and upper(table_name) = 'STG_INV_TRANSACTIONS';
-      
-
-     if (v_column_exists <> 0) then
-      execute immediate 'alter table STG_INV_TRANSACTIONS modify (LOCATOR_ID varchar2(15))';
-    end if;
-	
-	
-	 Select count(*) into v_column_exists
-     from user_tab_cols
-     where upper(column_name) = 'LOCATOR_ID'
-      and upper(table_name) = 'G_HOST_TRANS';
-      
-
-     if (v_column_exists <> 0) then
-      execute immediate 'alter table G_HOST_TRANS modify (LOCATOR_ID varchar2(15))';
-    end if; 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
@@ -80,5 +53,4 @@ BEGIN
   End If;	 
 END;
 /
-
 Exit;
