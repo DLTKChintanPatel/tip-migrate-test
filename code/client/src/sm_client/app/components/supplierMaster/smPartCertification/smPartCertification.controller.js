@@ -1,10 +1,11 @@
-// LINT_TAG FF30A702203A008AC9DEBF7D6065F75777BA80AB99E312C6DFB841A5722691C9
+// LINT_TAG C7B0CFE581E7FCF3C8DE23E1F33B45031A61793D7F2FB324AE24F38A154E661F
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridAddRow, gridGetSelectedRowKeys, getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class SmListController extends SupplierMasterController {
     constructor(smPartCertificationService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -748,11 +749,11 @@ class SmListController extends SupplierMasterController {
             this.dataService.addMRUEntry('partNumberMRU', this.partNumberToFind);
         }
         let request = {
-            "partNumber":    this.partNumberToFind ? angular.uppercase(this.partNumberToFind) : null,
-            "partGroup":     this.partGroupToFind ? angular.uppercase(this.partGroupToFind) : null,
-            "commodityCode": this.commodityCodeToFind ? angular.uppercase(this.commodityCodeToFind) : null,
-            "routeCode":     this.routeCodeToFind ? angular.uppercase(this.routeCodeToFind) : null,
-            "altMfgPart":    this.altMfgPartToFind ? angular.uppercase(this.altMfgPartToFind) : null,
+            "partNumber":    this.partNumberToFind ? lodash.upperCase(this.partNumberToFind) : null,
+            "partGroup":     this.partGroupToFind ? lodash.upperCase(this.partGroupToFind) : null,
+            "commodityCode": this.commodityCodeToFind ? lodash.upperCase(this.commodityCodeToFind) : null,
+            "routeCode":     this.routeCodeToFind ? lodash.upperCase(this.routeCodeToFind) : null,
+            "altMfgPart":    this.altMfgPartToFind ? lodash.upperCase(this.altMfgPartToFind) : null,
             "businessUnit":  this.userData.businessUnit
         };
         this.partListGridContainer = 'partListGridContainer';

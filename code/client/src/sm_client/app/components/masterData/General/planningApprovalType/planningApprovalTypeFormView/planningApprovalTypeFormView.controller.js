@@ -1,4 +1,4 @@
-// LINT_TAG D73E848B49670576F1069AD63BDB409DA48F5CCA100DD9E0972BD94A0D36CD74
+// LINT_TAG 28B4F1DFC65B72D79F5E15D875179241BAEB35E99C27842A0D91E081E86F1A58
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -281,7 +281,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                             container.append(`${""} `);
                         }
                         if (!self.readOnly && options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openFindForm(${options.rowIndex}, vm.isNullOrEmpty(${options.data.gPlanApprTypeApprGrpPk}))"></i>`)(self.scope));
                         }
                     };
                     col.editCellTemplate = (container, options) => {
@@ -301,7 +301,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                         if (!self.readOnly && (!options.data.businessUnit || options.data.businessUnit == self.userData.businessUnit)) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click = "vm.openFindForm(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click = "vm.openFindForm(${options.rowIndex}, vm.isNullOrEmpty(${options.data.gPlanApprTypeApprGrpPk}))">`;
                             template += `</i>`;
                             container.append(self.$compile(template)(self.scope));
                         }
@@ -513,6 +513,11 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
     newRecord() {
         this.formMode = this.enums.FROM_MODE_NEW;
+        this.currentSelectedRecord = {
+            "approvalGroup":          '',
+            "asmntOrder":             null,
+            "gPlanApprTypeApprGrpPk": 0
+        };
         this.customEditField.approvalGroup = '';
         this.timeout(() => {
             this.setApprovalsEditModeBtnState();
@@ -757,6 +762,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     }
 
     gridValueChanged(field, value) {
+        this.setOriginalApprovalGroupRelRecord();
         if (this.formMode == this.enums.FROM_MODE_BROWSE) {
             this.formMode = this.enums.FROM_MODE_EDIT;
         }
@@ -776,18 +782,22 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         }, 0);
     }
 
-    openFindForm(index) {
-        this.openFindFormIndex = index;
-        openPersonApprovalGroupModal(this, "PLANNING_APPROVAL_TYPE", true, false);
+    openFindForm(index, isNewlyInsertedRow) {
+        if (this.isValidForEditingApprovalGroup(index, isNewlyInsertedRow)) {
+            this.openFindFormIndex = index;
+            openPersonApprovalGroupModal(this, "PLANNING_APPROVAL_TYPE", true, false);
+        }
     }
 
     approvalGroupClickOk(data) {
         if (data) {
+            this.setOriginalApprovalGroupRelRecord();
             let dxdatagrid = getGridInstance(this.gridParameters.containerName);
-            // dxdatagrid.saveEditData(() => {
-            this.currentSelectedRecord = dxdatagrid.getKeyByRowIndex(this.openFindFormIndex);
+            if (this.formMode != this.enums.FROM_MODE_NEW) {
+                this.currentSelectedRecord = dxdatagrid.getKeyByRowIndex(this.openFindFormIndex);
+                this.currentSelectedRecord.approvalGroup = data;
+            }
             this.currentRecordIndex = this.openFindFormIndex;
-            this.currentSelectedRecord.approvalGroup = data;
             this.customEditField.approvalGroup = data;
             dxdatagrid.cellValue(this.currentRecordIndex, 'approvalGroup', data);
             if (this.formMode == this.enums.FROM_MODE_BROWSE) {
@@ -796,7 +806,6 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             this.timeout(() => {
                 this.setApprovalsEditModeBtnState();
             }, 0);
-            // });
         }
     }
 
@@ -805,6 +814,17 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         if (approvalGroupField) {
             approvalGroupField.focus();
         }
+    }
+
+    setOriginalApprovalGroupRelRecord() {
+        if (this.formMode != this.enums.FROM_MODE_EDIT && this.currentSelectedRecord) {
+            this.oldDataForCancel = angular.copy(this.currentSelectedRecord);
+        }
+    }
+
+    isValidForEditingApprovalGroup(index, isNewlyInsertedRow) {
+        return !this.readOnly && ((this.formMode == this.enums.FROM_MODE_NEW && isNewlyInsertedRow)
+                || (this.formMode != this.enums.FROM_MODE_NEW && (this.formMode == this.enums.FROM_MODE_BROWSE || this.currentRecordIndex == index)));
     }
 
     cleanup ( eventType, event ) {

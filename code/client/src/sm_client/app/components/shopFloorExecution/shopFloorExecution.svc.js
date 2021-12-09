@@ -1,4 +1,4 @@
-// LINT_TAG 89C3B0CDB44A104A95E0119DE658A1A31B80318CB4A02034495B0B67D97BFAD6
+// LINT_TAG 2306991F6EE7F71366DDACD53ED5A5AC6EDF309E78F7B6464A64544D3824DEA8
 'use strict';
 import $log from 'hlog';
 
@@ -365,7 +365,7 @@ class ShopFloorExecutionService {
             {
                 "alignment":    'center',
                 "dataField":    'operator',
-                "caption":      lang.OPERATOR,
+                "caption":      lang.OPERATOR_ASSIGNED,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }
@@ -1305,7 +1305,7 @@ class ShopFloorExecutionService {
                 "caption":            lang.COMMON_INVENTORY,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
-                    let cellvalue = (data.commonStockFl == 'T' || data.commonStockFl == true) ? true : false;
+                    let cellvalue = (data.commonStockFl === 'Y' || data.commonStockFl === true) ? true : false;
                     return cellvalue;
                 },
             }

@@ -1,4 +1,4 @@
-// LINT_TAG CD118AA899124FFF696DD60F717893CD7EBCAF9CE46E775FB45A22AC703F9C1E
+// LINT_TAG CE6EDFFD98BD9940671C86E771EC257C18BBDB52F2B79C9E1F8CF9B5844C2FAF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2091,7 +2091,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.toolNumEntry.toolNum = lodash.upperCase(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
         }
     }

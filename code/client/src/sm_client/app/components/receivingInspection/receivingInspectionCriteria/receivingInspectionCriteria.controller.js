@@ -1,4 +1,4 @@
-// LINT_TAG A51C0B3D140BE5DFB82264B59D175EC68A6E36C8646534443ADCE442B78EF443
+// LINT_TAG 454AD8A5D5284B3BCA2B3467B6FE9E6B803BB1D5FAD8E9B2D22D3364F576C602
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1603,7 +1603,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.toolNumEntry.toolNum = lodash.upperCase(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
             this.reqToolSatisfied();
         }

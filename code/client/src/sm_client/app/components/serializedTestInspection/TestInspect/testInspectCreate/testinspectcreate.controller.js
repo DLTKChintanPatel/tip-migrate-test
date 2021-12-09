@@ -1,4 +1,4 @@
-// LINT_TAG ACF6AA4E999BE2B72E168E536C255286DFD290A82F18F654F1893DB2926EAAFC
+// LINT_TAG E17C5D5699D4FAA70DEB3D6B115B4A140DFE3A35EE6C5E488A1C948B34E1DB
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -14,6 +14,7 @@ import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCente
 import { openNcWorkflowHoldStatusPrompt } from '../../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
+import lodash from 'lodash';
 
 class TetsInspectionCreateController extends TestInspectController {
     constructor(testInspectCreateService, dataService, $state, testinpectdomain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
@@ -1611,7 +1612,7 @@ class TetsInspectionCreateController extends TestInspectController {
 
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.toolNumEntry.toolNum = lodash.upperCase(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
         }
     }
