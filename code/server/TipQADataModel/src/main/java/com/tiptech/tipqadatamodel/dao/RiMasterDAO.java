@@ -1,4 +1,4 @@
-// LINT_TAG F272A2E3AEE6450C77E74DC962DE52F62AB1D7A83D2026FDDF9763E36146333
+// LINT_TAG BCF510FB15AF4CF78479ABED3F1C3C7DFB593A6A9DE2058FA651850F036AF1B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -241,7 +241,7 @@ public class RiMasterDAO extends BaseDAO {
             isSamplingFieldFilled = true;
         }
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT RI_MASTER.PART_NUMBER,\n" +
+        sql.append("SELECT DISTINCT RI_MASTER.PART_NUMBER,\n" +
                 "RI_MASTER.PART_REVISION,\n" +
                 "RI_MASTER.SUPPLIER,\n" +
                 "RI_MASTER.MANUFACTURER,\n" +
