@@ -1,4 +1,4 @@
-// LINT_TAG 8674323C18E542FA4C679720426B21500FC2373B13F544D3A4E3470E13C29A8
+// LINT_TAG 943A09E27F7E830C09323E1B3560CFD3D90CBD1CD10844AAB9549C7B6A6B466D
 package com.tiptech.tipqadatamodel.dto;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -16,7 +16,7 @@ public class UpdateGWorkOrdersPickListRequestDTO extends BaseRequestDTO {
     private Date  hostLastImportdate;
     private String hostMrpType;
     private String hostOrganization;
-    private Long locatorId;
+    private String locatorId;
     private String planningGroup;
     private Long projectId;
     private Long taskId;
@@ -132,11 +132,11 @@ public class UpdateGWorkOrdersPickListRequestDTO extends BaseRequestDTO {
         this.hostOrganization = hostOrganization;
     }
 
-    public Long getLocatorId() {
+    public String getLocatorId() {
         return locatorId;
     }
 
-    public void setLocatorId(Long locatorId) {
+    public void setLocatorId(String locatorId) {
         this.locatorId = locatorId;
     }
 

@@ -91,8 +91,8 @@
         <property name="hostOrganization" type="string">
             <column name="HOST_ORGANIZATION" length="10"/>
         </property>
-        <property name="locatorId" type="java.lang.Long">
-            <column name="LOCATOR_ID" precision="10" scale="0"/>
+        <property name="locatorId" type="string">
+            <column name="LOCATOR_ID" length="15"/>
         </property>
         <property name="projectId" type="java.lang.Long">
             <column name="PROJECT_ID" precision="10" scale="0"/>
