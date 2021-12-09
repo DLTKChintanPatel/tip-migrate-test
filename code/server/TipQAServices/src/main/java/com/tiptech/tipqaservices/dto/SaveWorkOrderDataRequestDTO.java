@@ -1,4 +1,4 @@
-// LINT_TAG CA701DC8B93510FC5CB45C53110A803E165837B055D202D77950FA9DC1DCF28A
+// LINT_TAG F65C9C19F48859DB47A991509ECF6687DC8A95EAF3845BAA9A10860CC3FFC1DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,7 +26,6 @@ public class SaveWorkOrderDataRequestDTO {
     private List<WoOpStepResultTextDTO> initWoOperationStepsList;
     private String priority;
     private boolean cloneInstructions;
-    private String projectDesc;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -107,23 +106,7 @@ public class SaveWorkOrderDataRequestDTO {
     public void setCloneInstructions(boolean cloneInstructions) {
         this.cloneInstructions = cloneInstructions;
     }
-
-    public boolean isNew() {
-        return isNew;
-    }
-
-    public void setNew(boolean aNew) {
-        isNew = aNew;
-    }
-
-    public String getProjectDesc() {
-        return projectDesc;
-    }
-
-    public void setProjectDesc(String projectDesc) {
-        this.projectDesc = projectDesc;
-    }
-
+    
     public boolean validate() {
         StringBuffer message = new StringBuffer(500);
             
