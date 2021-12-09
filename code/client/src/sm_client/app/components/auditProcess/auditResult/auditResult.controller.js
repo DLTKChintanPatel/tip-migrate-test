@@ -1,4 +1,4 @@
-// LINT_TAG 5F52A0CBBACEDF71D1CD16C09B9ACD1E24F3D4382102C3C9880E2FA07752E938
+// LINT_TAG DD0648154A5ED6B9F658A55DBC3DDD6182EE84C83B5FF38961FE64C472EC9872
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -298,9 +298,9 @@ class AuditResultController extends AuditProcessController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         };
-        this.gridConfig.sorting = {
-            "mode": 'none'
-        };
+        // this.gridConfig.sorting = {
+        //     "mode": 'none'
+        // };
         let superCustomizeColumns = this.gridConfig.customizeColumns;
         this.gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);

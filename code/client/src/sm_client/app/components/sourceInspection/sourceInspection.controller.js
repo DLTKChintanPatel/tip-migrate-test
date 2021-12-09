@@ -1,4 +1,4 @@
-// LINT_TAG 859A72233A75A110D6586D7FE14E2E08FDC691A6B85D0C19DBA7B9A7B537A4B8
+// LINT_TAG A4B84FFF3C2BF227C2100F853909D01C7F2E256E85FCD8A0FDCA0244C93F55C9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7,6 +7,7 @@ import { openPoNumberFindForm } from '../common/poNumberFindForm/poNumberFindFor
 import { openManufacturerFindForm } from '../common/manufacturerFindForm/manufacturerFindForm.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../grid/grid.controller';
+import lodash from 'lodash';
 
 class SourceInspectionController extends ComponentController {
     constructor(name, dataService, sourceinspectiondomain, sourceinspectionservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -266,7 +267,7 @@ class SourceInspectionController extends ComponentController {
         this.siConfigData = this.domain.getSiConfig();
         this.poLineReq = this.siConfigData.reqPoLineNumSi;
         let requestData = {
-            "poNumber":       angular.uppercase(this.poNumber),
+            "poNumber":       lodash.upperCase(this.poNumber),
             "poLineNumber":   this.poLineNumber,
             "releaseNum":     this.releaseNum,
             "reqPoLineNumSi": this.poLineReq
@@ -442,7 +443,7 @@ class SourceInspectionController extends ComponentController {
         let params = {
             "supplier":     this.supplier,
             "siteCode":     this.siteCode,
-            "poNumber":     angular.uppercase(this.poNumber),
+            "poNumber":     lodash.upperCase(this.poNumber),
             "lineNumber":   this.poLineNumber,
             "partNumber":   this.siPoPartNumber,
             "dueDate":      this.siScheduleDate,
@@ -634,7 +635,7 @@ class SourceInspectionController extends ComponentController {
             "supplier":     siRecord.supplier,
             "siteCode":     siRecord.siteCode,
             "lotQty":       siRecord.lotQty,
-            "poNumber":     angular.uppercase(siRecord.poNumber),
+            "poNumber":     lodash.upperCase(siRecord.poNumber),
             "poLine":       siRecord.lineNumber,
             "partNumber":   siRecord.partNumber,
             "manufacturer": siRecord.manufacturer,

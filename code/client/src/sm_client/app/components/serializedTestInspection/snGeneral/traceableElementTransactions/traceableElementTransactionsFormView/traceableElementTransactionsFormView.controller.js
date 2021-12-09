@@ -1,4 +1,4 @@
-// LINT_TAG 2C80836BF7E90F763FCE45FFFFF7AE9374B302C02DB7A726D9EB7F46C7F1967B
+// LINT_TAG 2CC9EDEC2523B615C95D2291C6FB4A8A5BFB26C69FDCD77F3AA0DED65475FC5F
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -15,6 +15,7 @@ import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/de
 import { openWorkShiftFindForm } from '../../../../common/workShiftFindForm/workShiftFindForm.controller';
 import { openLinkedNcCreationPrompt } from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import { showInfoDrilldown } from '../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import lodash from 'lodash';
 
 class traceableElementTransactionsFormViewController extends traceableElementTransactionsController {
     constructor(traceableElementTransactionsFormViewService, dataService, $state, traceableelementtransactionsdomain, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {
@@ -1533,7 +1534,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
 
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.toolNumEntry.toolNum = lodash.upperCase(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
         }
     }

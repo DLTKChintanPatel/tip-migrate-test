@@ -1,4 +1,4 @@
-// LINT_TAG B24D4F3DFD1295484CED724A9E5A14F01FEC210837A8EF6B42B2FBF754A8779F
+// LINT_TAG 2540320738F3B5690D920AEAC8A6D0AD9547D36AFA5AE23006FBC0A266ACB96B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2526,7 +2526,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditiableOnWaWclCls("F", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
         // $('#ncSummary').attr('contenteditable', !this.lookUpUIElementById["ncSummary"].isReadOnly);
         this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editSupplierWoReverse, statusList));
-        this.setElementState("ncSupPn", "F", this.domain.isNcCreating && !this.isFromNcUIConfig ? "D" : this.ncType.supplierPartValidate, "F");
+        this.setElementState("ncSupPn", "F", this.ncType.supplierPartValidate, "F");
         this.setElementState("operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F");
         this.setElementState("partFamily", this.ncType.lockPartFam, this.ncType.partFamilyValidate, "F");
         this.setElementState("planner", this.ncType.lockPlannerFld, this.ncType.plannerValidate, "F");

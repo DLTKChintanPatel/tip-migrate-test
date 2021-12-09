@@ -1,4 +1,4 @@
-// LINT_TAG 17DDE44B2EFCEEFA9679652CDD53AF1649AE35D4558C717ACFE28CF5F9C95913
+// LINT_TAG D6036D935E5BBCEB8E9C3B0430B5162A91CA9E50DAF70AE2A8192657723ECCF3
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1444,7 +1444,7 @@ class TcDetailController extends TraceableConfigurationController {
                             }
                         } else if ((!column.dataType || column.dataType === 'string') && column.dataField !== 'buildComment' && column.dataField !== 'whoConfirmed' && column.dataField !== 'whoQaConfirmed' && column.dataField !== 'llPartPlanner' && column.dataField !== 'rawUid' && column.dataField !== 'concatenatedUid') {
                             if (e.newData[column.dataField]) {
-                                e.newData[column.dataField] = angular.uppercase(e.newData[column.dataField]);
+                                e.newData[column.dataField] = lodash.upperCase(e.newData[column.dataField]);
                             }
                         }
                     }
