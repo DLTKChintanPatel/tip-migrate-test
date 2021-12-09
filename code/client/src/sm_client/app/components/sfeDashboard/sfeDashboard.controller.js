@@ -1,4 +1,4 @@
-// LINT_TAG 6530F1B8869E0E1867A9C3639E993F86B7C8C17217E345971E09517268FC8B27
+// LINT_TAG 8C08FB146925B0AE42F257621EEEBB4D305FEBFB720FB6287CB40E70FF7F7D07
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -415,10 +415,8 @@ class SfeDashboardController extends ComponentController {
     skillPersonnelFindFormGridClickOK(selectedRowData) {
         angular.element("#skillPersonnelQuery").modal("hide");
         let datagrid = getGridInstance(this.workAssignmentsGridContainer);
-        let key = datagrid.getKeyByRowIndex(this.rowIndex);
         if (selectedRowData) {
-            let index = this.workAssignmentsGridData.findIndex(row => key);
-            if (index > -1) {
+            if (this.rowIndex > -1) {
                 this.workAssignmentsGridData[this.rowIndex].operator = selectedRowData.loginId;
                 this.dataChanged();
             }

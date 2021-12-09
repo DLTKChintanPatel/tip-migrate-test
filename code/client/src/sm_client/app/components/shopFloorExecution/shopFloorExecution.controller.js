@@ -1,4 +1,4 @@
-// LINT_TAG 69DAA292FD477B216BD1A594BB8558D4B8089A475DC502D42C2C3A942EE0987B
+// LINT_TAG 6DB431C2E53A5B071D1AA6E51C028E578CED0C89722512D595AB8190E0FAD9B8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4175,7 +4175,7 @@ class ShopFloorExecutionController extends ComponentController {
             {
                 "alignment":    'center',
                 "dataField":    'operator',
-                "caption":      lang.OPERATOR,
+                "caption":      lang.OPERATOR_ASSIGNED,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

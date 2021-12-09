@@ -1,4 +1,4 @@
-// LINT_TAG 7FFEFD97D3DCE37C9F4BFB9FB1DB61EDE3AA44F35FC047993F02E274FC8DBC26
+// LINT_TAG 2306991F6EE7F71366DDACD53ED5A5AC6EDF309E78F7B6464A64544D3824DEA8
 'use strict';
 import $log from 'hlog';
 
@@ -365,7 +365,7 @@ class ShopFloorExecutionService {
             {
                 "alignment":    'center',
                 "dataField":    'operator',
-                "caption":      lang.OPERATOR,
+                "caption":      lang.OPERATOR_ASSIGNED,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }
