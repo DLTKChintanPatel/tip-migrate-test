@@ -96,7 +96,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         }
     }
 
-    getRouteCodeData(routeData) {
+    getRouteCodeData(routeData, limitOpMethods) {
         let params = {
             "businessUnit":           this.userData.businessUnit,
             "routeCode":              routeData.routeCode,
@@ -107,9 +107,11 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             "planNumber":             routeData.planNumber,
             "planRevision":           routeData.planRevision,
             "mrpRouteRev":            routeData.mrpRouteRev,
-            "rStatus":                "A",
-            "launchExternalTypeList": this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : null
+            "rStatus":                "A"
         };
+        if(limitOpMethods) {
+            params.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : null
+        }
         return this.dataService.getRoutingData(params)
             .then(data => {
                 $log.info('routingList: ', data);
@@ -607,7 +609,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         if (this.objectIsEmpty(routeCode)) {
             return;
         }
-        this.getRouteCodeData(routeCode).then(data => {
+        this.getRouteCodeData(routeCode, this.fromCopyPlan).then(data => {
             if (data) {
                 if (this.fromCopyPlan) {
                     this.initSelectRouteStepModal(data);
