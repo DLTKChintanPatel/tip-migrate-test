@@ -37,7 +37,8 @@ BEGIN
 		LOOP	
 			FETCH business_unit_cursor into BusinessUnit, BusinessUnitRev, BusinessUnitPK; 
 			EXIT WHEN business_unit_cursor%notfound;	
-			INSERT INTO G_BUSINESS_UNIT_EXT VALUES(BusinessUnitPK, BusinessUnit, BusinessUnitRev, :timeZoneId);
+			INSERT INTO G_BUSINESS_UNIT_EXT (G_BUSINESS_UNIT_PK, BUSINESS_UNIT, BUSINESS_UNIT_REV, TIME_ZONE_ID)
+        VALUES(BusinessUnitPK, BusinessUnit, BusinessUnitRev, :timeZoneId);
 		END LOOP;
 		CLOSE business_unit_cursor; 
 	  END;
