@@ -70,6 +70,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 this.domain.fromRemoveRouting = false;
             }
         });
+        this.selectFirstRouteHistory = false;
     }
 
     getManufacturingPlanRouteCodeData() {
@@ -210,11 +211,17 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         this.historyOpStepsGridData = [];
         this.historyOpStepsGridContainer = 'historyOpStepsGridContainer';
         this.historyOpStepsGridConfig = this.getHistoryOpStepsGridConfig(this);
-
+        const routeData = this.domain.routingData.gRouteCode;
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "routeCode":         this.domain.routingData.gRouteCode.routeCode,
-            "routingSequenceId": this.domain.routingData.gRouteCode.routingSequenceId,
+            "businessUnit":           this.userData.businessUnit,
+            "routeCode":              routeData.routeCode,
+            "alternate":              routeData.alternate,
+            "routingSequenceId":      routeData.routingSequenceId,
+            "routingNumber":            routeData.routeNumber,
+            "planNumber":             routeData.planNumber,
+            "planRevision":           routeData.planRevision,
+            "mrpRouteRev":            routeData.mrpRouteRev
+
         };
         this.dataService.getRoutingAuditList(params)
             .then(data => {
@@ -223,6 +230,11 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                     this.warningMessage = data.data.message;
                     angular.element('#generalRoutingWarningModal').modal('show');
                 } else {
+                    this.selectFirstRouteHistory = true;
+                    let historyGrid = getGridInstance(this.historyRouteCodeGridContainer);
+                    if(historyGrid) {
+                        historyGrid.deselectAll();
+                    }
                     this.historyRouteCodeGridData = data.data.routeCodeList;
                     angular.element('#mfgRouteAuditModal').modal('show');
                 }
@@ -237,7 +249,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0) {
+            if (keys.length == 0 || this.selectFirstRouteHistory) {
+                this.selectFirstRouteHistory = false;
                 e.component.selectRowsByIndexes(0);
             }
             self.setVisibility(self.historyRouteCodeGridContainer, 'routeReleased', !self.isBUOracleERPIntegrated);
@@ -280,6 +293,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             "alternate":         routeData.alternate,
             "rStatus":           routeData.rStatus,
             "routingSequenceId": routeData.routingSequenceId,
+            "routeNumber":            routeData.routeNumber,
+            "planNumber":             routeData.planNumber,
+            "planRevision":           routeData.planRevision,
+            "mrpRouteRev":            routeData.mrpRouteRev
         };
         this.dataService.getRoutingData(params)
             .then(data => {
