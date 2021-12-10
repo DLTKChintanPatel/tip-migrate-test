@@ -3711,56 +3711,56 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcAgingRpt119'),
+                                        "isVisible":  this.userCanViewPage('NCfrmNcAgingRpt119') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.NC_AGING,
                                         "url":        "app.ncreports.ncreportsaging",
                                         "parentName": "app.ncreports.ncreportsaging",
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcAgingRpt119 ? this.userData.menuAccessMap.NCfrmNcAgingRpt119.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcDailyNcRpt119'),
+                                        "isVisible":  this.userCanViewPage('NCfrmNcDailyNcRpt119') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.NC_DAILY_ACTIVITY_LOG,
                                         "url":        "app.ncreports.ncdailyactivitylog",
                                         "parentName": "app.ncreports.ncdailyactivitylog",
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcDailyNcRpt119 ? this.userData.menuAccessMap.NCfrmNcDailyNcRpt119.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcHistoryRpt119'),
+                                        "isVisible":  this.userCanViewPage('NCfrmNcHistoryRpt119') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.NC_HISTORY,
                                         "url":        "app.ncreports.ncreportshistory",
                                         "parentName": "app.ncreports.ncreportshistory",
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcHistoryRpt119 ? this.userData.menuAccessMap.NCfrmNcHistoryRpt119.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcListingRpt119'),
+                                        "isVisible":  this.userCanViewPage('NCfrmNcListingRpt119') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.NC_LISTING,
                                         "url":        "app.ncreports.ncreportslisting",
                                         "parentName": "app.ncreports.ncreportslisting",
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcListingRpt119 ? this.userData.menuAccessMap.NCfrmNcListingRpt119.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcParetoRpt119'),
+                                        "isVisible":  this.userCanViewPage('NCfrmNcParetoRpt119') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.NC_PARETO,
                                         "url":        "app.ncreports.ncreportspareto",
                                         "parentName": "app.ncreports.ncreportspareto",
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcParetoRpt119 ? this.userData.menuAccessMap.NCfrmNcParetoRpt119.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcRelaNcToCaRpt119'),
+                                        "isVisible":  this.userCanViewPage('NCfrmNcRelaNcToCaRpt119') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.NC_TO_CA_RELATION,
                                         "url":        "app.ncreports.ncnctocarelation",
                                         "parentName": "app.ncreports.ncnctocarelation",
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcRelaNcToCaRpt119 ? this.userData.menuAccessMap.NCfrmNcRelaNcToCaRpt119.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcRelaNcToChRpt119'),
+                                        "isVisible":  this.userCanViewPage('NCfrmNcRelaNcToChRpt119') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.NC_TO_CH_RELATION,
                                         "url":        "app.ncreports.ncnctochrelation",
                                         "parentName": "app.ncreports.ncnctochrelation",
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcRelaNcToChRpt119 ? this.userData.menuAccessMap.NCfrmNcRelaNcToChRpt119.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmGblRouterRpt119'),
+                                        "isVisible":  this.userCanViewPage('NCfrmGblRouterRpt119') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.WORK_ORDER_SPECIFIC_ROUTER,
                                         "url":        "app.ncreports.ncworkorderspecificrouter",
                                         "parentName": "app.ncreports.ncworkorderspecificrouter",
@@ -3810,7 +3810,7 @@ class AppController extends ComponentController {
                                 "name": lang.GENERAL,
                                 "li":   [
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcEscalation199'),
+                                        "isVisible":  this.userCanViewPage('NCfrmNcEscalation199') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.ESCALATION,
                                         "url":        "app.ncescalation.ncescalationquery",
                                         "parentName": "app.ncescalation",
@@ -3824,28 +3824,28 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmFactoryToDispCmnts199 ? this.userData.menuAccessMap.NCfrmFactoryToDispCmnts199.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcProgramToLogin199'),
+                                        "isVisible":  this.userCanViewPage('NCfrmNcProgramToLogin199') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.PROGRAM_TO_NCR_APPROVAL_REL,
                                         "url":        "app.programtoncrapprovalrelation.programtoncrapprovalrelationquery",
                                         "parentName": "app.programtoncrapprovalrelation",
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcProgramToLogin199 ? this.userData.menuAccessMap.NCfrmNcProgramToLogin199.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcProLog199'),
+                                        "isVisible":  this.userCanViewPage('NCfrmNcProLog199') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.PROJECT_TO_NCR_APPROVAL_RELATION,
                                         "url":        "app.projecttoncrapprovalrelation.projecttoncrapprovalrelationquery",
                                         "parentName": "app.projecttoncrapprovalrelation",
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcProLog199 ? this.userData.menuAccessMap.NCfrmNcProLog199.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcTaskPlanTemplates199'),
+                                        "isVisible":  this.userCanViewPage('NCfrmNcTaskPlanTemplates199') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.TASK_PLAN_TEMPLATE,
                                         "url":        "app.nctaskplantemplate.nctaskplantemplatequery",
                                         "parentName": "app.nctaskplantemplate",
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcTaskPlanTemplates199 ? this.userData.menuAccessMap.NCfrmNcTaskPlanTemplates199.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcVoid199'),
+                                        "isVisible":  this.userCanViewPage('NCfrmNcVoid199') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.VOID_NONCONFORMANCE,
                                         "url":        "app.ncvoid.ncvoidquery",
                                         "parentName": "app.ncvoid",
