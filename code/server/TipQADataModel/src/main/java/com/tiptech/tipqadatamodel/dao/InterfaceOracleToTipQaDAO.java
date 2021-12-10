@@ -1,4 +1,4 @@
-// LINT_TAG 58E97BB54C75020A4196C7C81E2E4210FD5BB0A4E6A6F59DF7AD0B87AA64DE35
+// LINT_TAG 5B3350B31039731EE190E3CA55F2492EA9C302AC2D60D8FB0FCC139BED704C95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2125,12 +2125,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWoPickList.setrStatus("I");
                     }
                     BigDecimal locatorId  = (BigDecimal) queryResult[index++];
+                    String locatorIdStr = locatorId == null ? null : locatorId.toString();
                     BigDecimal projectId  = (BigDecimal) queryResult[index++];
                     BigDecimal taskId  = (BigDecimal) queryResult[index++];
                     stgWoPickList.setPlanningGroup((String) queryResult[index++]);
                     BigDecimal transactionId = (BigDecimal) queryResult[index];
 
-                    stgWoPickList.setLocatorId(locatorId == null ? null : locatorId.longValue());
+                    stgWoPickList.setLocatorId(locatorIdStr);
                     stgWoPickList.setProjectId(projectId == null ? null : projectId.longValue());
                     stgWoPickList.setTaskId(taskId == null ? null : taskId.longValue());
                     stgWoPickList.setTransactionId(transactionId == null ? null : transactionId.longValue());

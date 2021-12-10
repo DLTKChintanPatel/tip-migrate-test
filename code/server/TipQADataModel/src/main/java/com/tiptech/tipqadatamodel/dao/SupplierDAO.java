@@ -1,4 +1,4 @@
-// LINT_TAG 852219A208D9D84DEE02ED8B5F69DBB27EA66352AF1E97C2421927C2B9C2E9FF
+// LINT_TAG 62F3D6F5B3FCEA03377F6C372A6BC0FAD6FA47C698C4E15385C06252D5B702C9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -154,5 +154,14 @@ public class SupplierDAO extends BaseDAO {
             siteCodeMap.put(supplier.getVNumber(), new HashSet<String>(siteCodes));
         }
         return siteCodeMap;
+    }
+
+    @Transactional
+    public List<GVendor> getSuppliersWithSupNumber(List<String> supplierNumbers, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "VNumber", supplierNumbers));
+        return queryList(GVendor.class, conditions);
     }
 }

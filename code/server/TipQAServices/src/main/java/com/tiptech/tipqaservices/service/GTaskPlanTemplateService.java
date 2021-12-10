@@ -1,4 +1,4 @@
-// LINT_TAG A9ABAEC76A9BDE6FAFB4F515924A4C98EC9973C40853D21AABE344C1573CC2DC
+// LINT_TAG BFBA4E336B47F961D34509F95F16538E47D8AA48B9CAE3766430CDFF4E2AEFC8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -279,11 +279,11 @@ public class GTaskPlanTemplateService {
             MemoRequestDTO memoRequestDTO = new MemoRequestDTO("G", "A", taskCode.getTaskPlanMtsn());
             memoRequestDTO.setBusinessUnit(taskCode.getBusinessUnit());
             String memoText = memoService.getMemoText(memoRequestDTO, taskCode.getBusinessUnit()).getText();
-            mtsn = memoService.saveMemo("G", taskCode.getBusinessUnit(), memoText, 0L);
+            mtsn = memoService.saveMemo("G", req.getBusinessUnit(), memoText, 0L);
         } else {
             mtsn = lowerRecord.getTaskPlanMtsn() == null ? 0L: ((Number)lowerRecord.getTaskPlanMtsn()).longValue();
             if(req.isTemplateTextUpdated()) {
-                mtsn = memoService.saveMemo("G", taskCode.getBusinessUnit(), req.getTemplateText(), lowerRecord.getTaskPlanMtsn());
+                mtsn = memoService.saveMemo("G", req.getBusinessUnit(), req.getTemplateText(), lowerRecord.getTaskPlanMtsn());
             }
         }
         return mtsn;

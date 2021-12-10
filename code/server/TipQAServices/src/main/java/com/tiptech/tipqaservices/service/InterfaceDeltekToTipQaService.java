@@ -1,4 +1,4 @@
-// LINT_TAG 1282E02A711A1AE1B441322612027C9A0D538BA5759ABBA326D36FDBD3F4745F
+// LINT_TAG C77E27346ECA8C3C8F51DD39950D8964A4BAB673865559DCB354C67C7CB8440F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3348,7 +3348,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Inventory");
 
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
             if(agentOptions.companyID.isEmpty()) {

@@ -1,4 +1,4 @@
-// LINT_TAG 2505D17D50EB5592DFD9CE96FE2BDD95805BD300AFA781E42710700221CB1E8A
+// LINT_TAG 10BFF23119DFA23ED19CEA1A391685DF392D4AFE9EBDB01B26B94E22B1C283F4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,7 @@ public class StgWoPickList extends StgMasterBase {
     private String heatCode;
     private String lowerWorkOrder;
     private String llComponentBomConfigId;
-    private Long locatorId;
+    private String locatorId;
     private Long projectId;
     private Long taskId;
     private String planningGroup;
@@ -192,11 +192,11 @@ public class StgWoPickList extends StgMasterBase {
         this.llComponentBomConfigId = llComponentBomConfigId;
     }
 
-    public Long getLocatorId() {
+    public String getLocatorId() {
         return locatorId;
     }
 
-    public void setLocatorId(Long locatorId) {
+    public void setLocatorId(String locatorId) {
         this.locatorId = locatorId;
     }
 

@@ -8764,7 +8764,6 @@ IMPORT_UPDATE_RECS=Importación, actualizar los registros
 DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT=Número de activos%1% está actualmente transferidos fuera. ¿Desea continuar?
 CREATE_CORRECTIVE_ACTION=Crear una acción correctiva
 NC_DESCRIPTION_TASK_PLAN=Por favor refiérase a la ventana de planificación de tareas para obtener información adicional asociada con este documento no conformidad.
-USE_AS_DEFAULT_MONTHLY_LETTER_TYPE=Utilizar como predeterminado Mensual Tipo letra de las listas de pestaña Resumen del sistema de portal
 DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST=Un contrato duplicado de existir Relación Código del programa Ubicación. Por favor, vuelva a introducir
 SHELF_EXPIRE=estantería caducar
 COPY_WIZARD=Asistente para copiar
