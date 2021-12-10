@@ -1,4 +1,4 @@
-// LINT_TAG D68D4747B6C988E32415E205F8CBF4124BDB82CD86D94B233F82C1E00481C94
+// LINT_TAG 74BDD40131CA08087C728A9210C419B5E6776D276322EB1B978A07EE6C96F83D
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -163,6 +163,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         this.dataObject = {};
         this.taskCodeNotes = "";
         this.taskCodeAttachSettings.attachmentGrp = 0;
+        this.taskCodeAttachSettings.businessUnit = this.userData.businessUnit;
         this.disabledLowerDataField = true;
         this.disabledUpperDataField = false;
         this.dataObject.whoModified = this.userData.loginId;
@@ -299,6 +300,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         let dataGrid = getGridInstance(this.gridListContainer);
         dataGrid.selectRowsByIndexes(this.selectedTaskCodeIndex);
         this.taskCodeAttachSettings.attachmentGrp = 0;
+        this.taskCodeAttachSettings.businessUnit = this.userData.businessUnit;
         this.taskCodeNotes = "";
     }
 
@@ -363,7 +365,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             let param = {
                 "ncTaskPlanTemplateLowPk": this.oldRecord.ncTaskPlanTemplateLowPk ? 0 : this.selectedTaskCode.ncTaskPlanTemplateLowPk,
                 "taskCode":                this.selectedTaskCode.taskCode ? this.selectedTaskCode.taskCode.toUpperCase() : null,
-                "businessUnit":            this.selectedTaskCode.businessUnit,
+                "businessUnit":            this.userData.businessUnit,
                 "taskSequence":            this.selectedTaskCode.taskSequence || this.findNextSequenceNumber(),
                 "taskDesc":                this.selectedTaskCode.taskDesc ? this.selectedTaskCode.taskDesc : null,
                 "assignTo":                this.selectedTaskCode.assignTo ? this.selectedTaskCode.assignTo : null,
@@ -637,9 +639,26 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                     this.LocationGridkey.dateModified = this.getCurrentDate();
                     this.LocationGridkey.memoText = taskCodeRowData.memoText;
                     this.taskCodeNotes = taskCodeRowData.memoText;
-                    this.taskCodeAttachSettings.attachmentGrp = taskCodeRowData.attachGrpTaskPlan;
-                    this.LocationGridkey.attachGrpTaskPlan = taskCodeRowData.attachGrpTaskPlan;
-                    this.LocationGridkey.businessUnit = taskCodeRowData.businessUnit;
+                    if (taskCodeRowData.attachGrpTaskPlan) {
+                        var copyAttachmentsDTO = {
+                            "copyFromAttachmentDTO": {},
+                            "copyToAttachmentDTO":   {}
+                        };
+                        copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = 'NC';
+                        copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+                        copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = taskCodeRowData.businessUnit;
+                        copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = taskCodeRowData.attachGrpTaskPlan;
+                        copyAttachmentsDTO.copyToAttachmentDTO.moduleType = 'NC';
+                        copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+                        copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
+                        copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.LocationGridkey.attachGrpTaskPlan ? this.LocationGridkey.attachGrpTaskPlan : 0;
+                        this.dataService.copyAttachments( copyAttachmentsDTO ).then( result => {
+                            this.taskCodeAttachSettings.attachmentGrp = result.data;
+                            this.LocationGridkey.attachGrpTaskPlan = result.data;
+                        } );
+                    }
+                    this.taskCodeAttachSettings.businessUnit = this.userData.businessUnit;
+                    this.LocationGridkey.businessUnit = this.userData.businessUnit;
                     this.domain.taskCodeDataEdited = true;
                 }
             }
@@ -667,7 +686,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
     ncTaskCodeFindFormGridClickOK(data) {
         angular.element('#taskCodeQuery').modal('hide');
         if (this.multiSelectTaskCodeFindForm) {
-            this.saveNctaskCodeTemplateData(data);
+            this.prepareMultiSelectDataForSaving(data);
         } else {
             this.LocationGridkey.taskCode = data[0].taskCode;
             this.LocationGridkey.taskDesc = data[0].taskDesc;
@@ -679,11 +698,56 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             this.LocationGridkey.dateModified = this.getCurrentDate();
             this.LocationGridkey.memoText = data[0].memoText;
             this.taskCodeNotes = data[0].memoText;
-            this.taskCodeAttachSettings.attachmentGrp = data[0].attachGrpTaskPlan;
-            this.LocationGridkey.attachGrpTaskPlan = data[0].attachGrpTaskPlan;
-            this.LocationGridkey.businessUnit = data[0].businessUnit;
+            if (data[0].attachGrpTaskPlan) {
+                var copyAttachmentsDTO = {
+                    "copyFromAttachmentDTO": {},
+                    "copyToAttachmentDTO":   {}
+                };
+                copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = 'NC';
+                copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+                copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = data[0].businessUnit;
+                copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = data[0].attachGrpTaskPlan;
+                copyAttachmentsDTO.copyToAttachmentDTO.moduleType = 'NC';
+                copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+                copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
+                copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.LocationGridkey.attachGrpTaskPlan ? this.LocationGridkey.attachGrpTaskPlan : 0;
+                this.dataService.copyAttachments( copyAttachmentsDTO ).then( result => {
+                    this.taskCodeAttachSettings.attachmentGrp = result.data;
+                    this.LocationGridkey.attachGrpTaskPlan = result.data;
+                } );
+            }
+            this.LocationGridkey.businessUnit = this.userData.businessUnit;
             this.domain.taskCodeDataEdited = true;
         }
+    }
+
+    prepareMultiSelectDataForSaving(data) {
+        var promiseList = [];
+        let self = this;
+        data.forEach( function (recordData ) {
+            if (recordData.attachGrpTaskPlan) {
+                var copyAttachmentsDTO = {
+                    "copyFromAttachmentDTO": {},
+                    "copyToAttachmentDTO":   {}
+                };
+                copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = 'NC';
+                copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+                copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = recordData.businessUnit;
+                copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = recordData.attachGrpTaskPlan;
+                copyAttachmentsDTO.copyToAttachmentDTO.moduleType = 'NC';
+                copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+                copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = self.userData.businessUnit;
+                copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
+                let promise = self.dataService.copyAttachments( copyAttachmentsDTO ).then( result => {
+                    recordData.attachGrpTaskPlan = result.data;
+                });
+                promiseList.push(promise);
+            }
+            recordData.businessUnit = self.userData.businessUnit;            
+        });
+        Promise.all( promiseList ).then( function () {
+            self.saveNctaskCodeTemplateData(data);
+        } );
     }
 
     openPersonApprovalGroupModal(index) {

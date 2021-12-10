@@ -1,4 +1,4 @@
-// LINT_TAG C6BBDBEDFEB1D5EE670A20769BB82BA12BB4AA2727616FB4754C4869B6B4CAD3
+// LINT_TAG E1A379AB1A31ADD5782D22F29B0A73ECAA62971B22AEC4AC33D1691FDC4FE907
 'use strict';
 import $log from 'hlog';
 import gtEscalationController from '../gtEscalation.controller';
@@ -34,31 +34,6 @@ class gtEscalationQueryController extends gtEscalationController {
                 self.springlogout();
             }
         });
-        this.activate();
-    }
-
-    activate() {
-        this.getNcTypeList();
-    }
-
-    getNcTypeList() {
-        let request = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getDmVoidDocumentList(request)
-            .then(data => {
-                $log.info('Received: ', data.data);
-                if (data.data.message) {
-                    this.$state.go('error', { "data": data.data.message });
-                } else {
-                    this.ncTypeList = data.data.ncTypeList;
-                }
-            });
-    }
-
-    NcTypeModified(ncType) {
-        this.selectedNcType = this.ncTypeList.find(t => t.typeCode === ncType);
-        this.queryData.typeDesc = this.selectedNcType.typeDesc;
     }
 
     queryGt() {
