@@ -1,8 +1,8 @@
-// LINT_TAG 7471078040D0FB83C99FA7A0EE9F6382EC9F528BBA3C836296D507AE86FEBB7F
+// LINT_TAG 7784FB3F5084B14837F06BC2BDF10001BAD7824468284978F94997E4368FBBD0
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
-import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../grid/grid.controller';
 import $log from 'hlog';
 import lodash from 'lodash';
 
@@ -17,6 +17,7 @@ class mdRoutingController extends masterDataController {
         this.mdRoutingService = mdroutingservice;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.selectFirstRouteHistory = false;
 
         this.continueModelGen = [];
 
@@ -437,10 +438,16 @@ class mdRoutingController extends masterDataController {
             this.historyOpStepsGridConfig = this.getHistoryOpStepsGridConfig(this);
         }
 
+        const routeData = this.domain.selectedRouting;
         let params = {
             "businessUnit":      this.userData.businessUnit,
-            "routeCode":         this.domain.selectedRouting.routeCode,
-            "routingSequenceId": this.domain.selectedRouting.routingSequenceId,
+            "routeCode":         routeData.routeCode,
+            "alternate":         routeData.alternate,
+            "routingSequenceId": routeData.routingSequenceId,
+            "routingNumber":     routeData.routeNumber,
+            "planNumber":        routeData.planNumber,
+            "planRevision":      routeData.planRevision,
+            "mrpRouteRev":       routeData.mrpRouteRev
         };
         this.dataService.getRoutingAuditList(params)
             .then(data => {
@@ -449,6 +456,11 @@ class mdRoutingController extends masterDataController {
                     this.warningMessage = data.data.message;
                     angular.element('#generalRoutingWarningModal').modal('show');
                 } else {
+                    this.selectFirstRouteHistory = true;
+                    let historyGrid = getGridInstance(this.historyRouteCodeGridContainer);
+                    if (historyGrid) {
+                        historyGrid.deselectAll();
+                    }
                     this.historyRouteCodeGridData = data.data.routeCodeList;
                     angular.element('#auditModal').modal('show');
                 }
@@ -465,7 +477,8 @@ class mdRoutingController extends masterDataController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
+            if ( keys.length == 0 || this.selectFirstRouteHistory) {
+                this.selectFirstRouteHistory = false;
                 e.component.selectRowsByIndexes( 0 );
             }
         };
@@ -517,6 +530,8 @@ class mdRoutingController extends masterDataController {
             "alternate":         routeData.alternate,
             "rStatus":           routeData.rstatus,
             "routingSequenceId": routeData.routingSequenceId,
+            "planNumber":        routeData.planNumber,
+            "planRevision":      routeData.planRevision,
             "routeNumber":       routeData.routeNumber,
             "mrpRouteRev":       routeData.mrpRouteRev
         };
