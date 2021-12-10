@@ -1,4 +1,4 @@
-// LINT_TAG 5C89DF3D1B016EEA6B81FC9EED847168BC02B26C7757A9DA6B1D9C174CC3BA45
+// LINT_TAG F6F03E82A925F9E0199C72A91136AB861716701C7889302616C10D3532E46B08
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -161,6 +161,7 @@ class NcTaskCodeFindFormController {
 
     getTaskCodeNotesData(data) {
         this.taskCodeAttachSettings.attachmentGrp = data.attachGrpTaskPlan;
+        this.taskCodeAttachSettings.businessUnit = data.businessUnit;
         this.ncTaskCodeNotes = data.memoText;
     }
 
