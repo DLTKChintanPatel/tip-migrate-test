@@ -35,7 +35,10 @@ BEGIN
 		and upper(table_name) = 'G_SN_TRANSACTIONS';
 
     if (v_column_exists <> 0) then
-		execute immediate 'alter table G_SN_TRANSACTIONS modify (LOCATOR_ID varchar2(15))';
+		execute immediate 'alter table G_SN_TRANSACTIONS ADD (LOCATOR_ID_NEW varchar2(15))';
+		execute immediate 'UPDATE G_SN_TRANSACTIONS set LOCATOR_ID_NEW = TO_CHAR(LOCATOR_ID)';
+		execute immediate 'alter table G_SN_TRANSACTIONS drop column LOCATOR_ID';
+		execute immediate 'alter table G_SN_TRANSACTIONS rename column LOCATOR_ID_NEW to LOCATOR_ID';
 	end if;
 	
 	
@@ -45,7 +48,10 @@ BEGIN
 		and upper(table_name) = 'G_LOT_TRANSACTIONS';
 
     if (v_column_exists <> 0) then
-		execute immediate 'alter table G_LOT_TRANSACTIONS modify (LOCATOR_ID varchar2(15))';
+		execute immediate 'alter table G_LOT_TRANSACTIONS ADD (LOCATOR_ID_NEW varchar2(15))';
+		execute immediate 'UPDATE G_LOT_TRANSACTIONS set LOCATOR_ID_NEW = TO_CHAR(LOCATOR_ID)';
+		execute immediate 'alter table G_LOT_TRANSACTIONS drop column LOCATOR_ID';
+		execute immediate 'alter table G_LOT_TRANSACTIONS rename column LOCATOR_ID_NEW to LOCATOR_ID';
 	end if;
 	
 	
@@ -55,7 +61,10 @@ BEGIN
 		and upper(table_name) = 'G_HOST_TRANS';
       
     if (v_column_exists <> 0) then
-		execute immediate 'alter table G_HOST_TRANS modify (LOCATOR_ID varchar2(15))';
+		execute immediate 'alter table G_HOST_TRANS ADD (LOCATOR_ID_NEW varchar2(15))';
+		execute immediate 'UPDATE G_HOST_TRANS set LOCATOR_ID_NEW = TO_CHAR(LOCATOR_ID)';
+		execute immediate 'alter table G_HOST_TRANS drop column LOCATOR_ID';
+		execute immediate 'alter table G_HOST_TRANS rename column LOCATOR_ID_NEW to LOCATOR_ID';
 	end if;
 	
 	
@@ -65,7 +74,10 @@ BEGIN
 		and upper(table_name) = 'STG_INV_TRANSACTIONS';
       
     if (v_column_exists <> 0) then
-		execute immediate 'alter table STG_INV_TRANSACTIONS modify (LOCATOR_ID varchar2(15))';
+		execute immediate 'alter table STG_INV_TRANSACTIONS ADD (LOCATOR_ID_NEW varchar2(15))';
+		execute immediate 'UPDATE STG_INV_TRANSACTIONS set LOCATOR_ID_NEW = TO_CHAR(LOCATOR_ID)';
+		execute immediate 'alter table STG_INV_TRANSACTIONS drop column LOCATOR_ID';
+		execute immediate 'alter table STG_INV_TRANSACTIONS rename column LOCATOR_ID_NEW to LOCATOR_ID';
 	end if;
 	
 	
@@ -75,7 +87,10 @@ BEGIN
 		and upper(table_name) = 'G_WORK_ORDERS_PICK_LIST';
       
     if (v_column_exists <> 0) then
-		execute immediate 'alter table G_WORK_ORDERS_PICK_LIST modify (LOCATOR_ID varchar2(15))';
+		execute immediate 'alter table G_WORK_ORDERS_PICK_LIST ADD (LOCATOR_ID_NEW varchar2(15))';
+		execute immediate 'UPDATE G_WORK_ORDERS_PICK_LIST set LOCATOR_ID_NEW = TO_CHAR(LOCATOR_ID)';
+		execute immediate 'alter table G_WORK_ORDERS_PICK_LIST drop column LOCATOR_ID';
+		execute immediate 'alter table G_WORK_ORDERS_PICK_LIST rename column LOCATOR_ID_NEW to LOCATOR_ID';
 	end if;
 	
 	
@@ -86,7 +101,10 @@ BEGIN
       
 
     if (v_column_exists <> 0) then
-		execute immediate 'alter table STG_WO_PICK_LIST modify (LOCATOR_ID varchar2(15))';
+		execute immediate 'alter table STG_WO_PICK_LIST ADD (LOCATOR_ID_NEW varchar2(15))';
+		execute immediate 'UPDATE STG_WO_PICK_LIST set LOCATOR_ID_NEW = TO_CHAR(LOCATOR_ID)';
+		execute immediate 'alter table STG_WO_PICK_LIST drop column LOCATOR_ID';
+		execute immediate 'alter table STG_WO_PICK_LIST rename column LOCATOR_ID_NEW to LOCATOR_ID';
 	end if;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
