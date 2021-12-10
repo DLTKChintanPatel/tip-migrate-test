@@ -91,7 +91,15 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                     }
                     this.domain.clonedRoutingData = angular.copy(data.data);
                     this.domain.routingData = data.data;
-                    this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
+                    if (this.domain.routingData.gRouteCode) {
+                        this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
+                    } else {
+                        this.domain.routingData.gRouteCode = {};
+                        this.domain.routingData.operationSteps = [];
+                        this.domain.mfgPlanReportOpStepGridData = [];
+                        this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
+                        this.scope.$broadcast('ROUTING_CHANGED');
+                    }
                 }
             });
         }
