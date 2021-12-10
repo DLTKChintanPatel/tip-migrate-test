@@ -1,4 +1,4 @@
-// LINT_TAG A439749FD65F50743EBB081D05970B0007F66402D6BC5EE2E1DED11205D5CE12
+// LINT_TAG F9F94FD9E2770C0343C4219C96EBD734EA3884571A72BE3097EDB4B00B0DE95
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -107,19 +107,19 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
     getRouteCodeData(routeData, limitOpMethods) {
         let params = {
-            "businessUnit":           this.userData.businessUnit,
-            "routeCode":              routeData.routeCode,
-            "alternate":              routeData.alternate,
-            "routingSequenceId":      routeData.routingSequenceId,
-            "routeRev":               routeData.routeRev,
-            "routeNumber":            routeData.routeNumber,
-            "planNumber":             routeData.planNumber,
-            "planRevision":           routeData.planRevision,
-            "mrpRouteRev":            routeData.mrpRouteRev,
-            "rStatus":                "A"
+            "businessUnit":      this.userData.businessUnit,
+            "routeCode":         routeData.routeCode,
+            "alternate":         routeData.alternate,
+            "routingSequenceId": routeData.routingSequenceId,
+            "routeRev":          routeData.routeRev,
+            "routeNumber":       routeData.routeNumber,
+            "planNumber":        routeData.planNumber,
+            "planRevision":      routeData.planRevision,
+            "mrpRouteRev":       routeData.mrpRouteRev,
+            "rStatus":           "A"
         };
-        if(limitOpMethods) {
-            params.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : null
+        if (limitOpMethods) {
+            params.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : null;
         }
         return this.dataService.getRoutingData(params)
             .then(data => {
@@ -221,14 +221,14 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         this.historyOpStepsGridConfig = this.getHistoryOpStepsGridConfig(this);
         const routeData = this.domain.routingData.gRouteCode;
         let params = {
-            "businessUnit":           this.userData.businessUnit,
-            "routeCode":              routeData.routeCode,
-            "alternate":              routeData.alternate,
-            "routingSequenceId":      routeData.routingSequenceId,
-            "routingNumber":            routeData.routeNumber,
-            "planNumber":             routeData.planNumber,
-            "planRevision":           routeData.planRevision,
-            "mrpRouteRev":            routeData.mrpRouteRev
+            "businessUnit":      this.userData.businessUnit,
+            "routeCode":         routeData.routeCode,
+            "alternate":         routeData.alternate,
+            "routingSequenceId": routeData.routingSequenceId,
+            "routingNumber":     routeData.routeNumber,
+            "planNumber":        routeData.planNumber,
+            "planRevision":      routeData.planRevision,
+            "mrpRouteRev":       routeData.mrpRouteRev
 
         };
         this.dataService.getRoutingAuditList(params)
@@ -240,7 +240,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 } else {
                     this.selectFirstRouteHistory = true;
                     let historyGrid = getGridInstance(this.historyRouteCodeGridContainer);
-                    if(historyGrid) {
+                    if (historyGrid) {
                         historyGrid.deselectAll();
                     }
                     this.historyRouteCodeGridData = data.data.routeCodeList;
@@ -301,10 +301,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             "alternate":         routeData.alternate,
             "rStatus":           routeData.rStatus,
             "routingSequenceId": routeData.routingSequenceId,
-            "routeNumber":            routeData.routeNumber,
-            "planNumber":             routeData.planNumber,
-            "planRevision":           routeData.planRevision,
-            "mrpRouteRev":            routeData.mrpRouteRev
+            "routeNumber":       routeData.routeNumber,
+            "planNumber":        routeData.planNumber,
+            "planRevision":      routeData.planRevision,
+            "mrpRouteRev":       routeData.mrpRouteRev
         };
         this.dataService.getRoutingData(params)
             .then(data => {
