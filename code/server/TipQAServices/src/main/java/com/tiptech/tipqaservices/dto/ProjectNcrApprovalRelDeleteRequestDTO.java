@@ -1,12 +1,14 @@
-// LINT_TAG 1FDE8239B17D7E5C53C1177A242B7B6FC24940EF1FF866E401EE9CEF4F15539E
+// LINT_TAG EC79F2ABC760DFA6BB1AA450261DBF7E69E12533B7BACC1AF0D966A4E76E59E7
 
 package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 /**
  *
  * @author Anand
  */
-public class ProjectNcrApprovalRelDeleteRequestDTO {
+public class ProjectNcrApprovalRelDeleteRequestDTO extends BaseRequestDTO {
     private long ncProLogPk;
     private String ncProject;
 

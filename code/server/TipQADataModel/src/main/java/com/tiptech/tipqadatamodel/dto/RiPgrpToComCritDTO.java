@@ -1,4 +1,4 @@
-// LINT_TAG A3C8C5F285FB5D1AF35BF30BE8C58468861A7FABADC6C1299FF39382306F425E
+// LINT_TAG A016AF0F7248CB7F3D7BC6120DC71586A80CA6BF8EAF7BF964F6346B3E675004
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,15 @@ public class RiPgrpToComCritDTO {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private boolean isCreating;
+    private String origBusinessUnit;
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
 
     public String getRevisedBy() {
         return revisedBy;

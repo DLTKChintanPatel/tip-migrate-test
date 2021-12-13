@@ -1,7 +1,8 @@
-// LINT_TAG A943E221C0A54F7CD0ADB63FA153704B880C3A60A7A70874804B6EF5DA608CB7
+// LINT_TAG EC3836DA4443B0AFB393ADFFCAFDF34231234485F8D563ECB79F1FF179C84AAE
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryDisposionCommentRelDTO;
 import java.util.List;
 
@@ -9,7 +10,7 @@ import java.util.List;
  *
  * @author Anand
  */
-public class FactoryDispositionCommentRelSaveRequestDTO {
+public class FactoryDispositionCommentRelSaveRequestDTO extends BaseRequestDTO {
     private List<FactoryDisposionCommentRelDTO> gFactoryDispositionRel;
     private String factoryCode;
     private long oldRecordKey;

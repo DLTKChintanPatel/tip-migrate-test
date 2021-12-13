@@ -1,4 +1,4 @@
-// LINT_TAG D481C24CC692D5D06DDA8B158ADCCCD878D860493C798C041C2ABF969BB315F5
+// LINT_TAG E82557DC6627058F9BA3E9D62C1EAB4F59800DF0AFBB77C7AD254BBF25B4A63F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -811,7 +811,12 @@ public class LookupService {
     public GetProcessCodesResponseDTO getProcessCodesBasedOnModule(GetProcessCodesRequestDTO request) {
         GetProcessCodesResponseDTO response = new GetProcessCodesResponseDTO();
         if("T".equals(this.userInfo.getConsolidatedSecurityGroup().getItarAllowFindProcessForm())) {
-            List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+            List<String> businessUnitList;
+            if(request.getQueryLbu()) {
+                businessUnitList = businessUnitService.getChildParentBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+            } else {
+                businessUnitList = businessUnitService.getBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+            }
             List<GProcessCodes> processCodesList = gprocessCodesDAO.getProcessCodesBasedOnModule(request.getProcessCode(), request.getDescription(), businessUnitList, request.getScreen(), request.getSpecification(), request.getSpecificationRevision(), request.getCategoryCode(), request.getInternalSpecification(), request.getInternalSpecificationRevision());
             response.setProcessCodeList(processCodesList);
         } else {
@@ -993,7 +998,12 @@ public class LookupService {
 
     public FindFormDispositionResponseDTO getDispositionCodeList(FindFormDispositionCodeRequestDTO req) {
         FindFormDispositionResponseDTO response = new FindFormDispositionResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<GDispCodes> dispositionCodeList = dispositionCodesDAO.getDispositionCodeList(businessUnits, req.getDisCode(), req.getDisLongDesc(), req.getMrpDisCode(), req.getForceFailChain(), req.getForcePopupComplete(), req.getPromptForConfigUpdate(), req.getDeviceHistoryCheck(), req.getUseForRework(), req.getMarkNoNaAppr(), req.getrStatus());
         response.setDispositionCodeList(dispositionCodeList);
         return response;
@@ -1009,7 +1019,7 @@ public class LookupService {
 
     public FindFormSkillLevelResponseDTO getSkillLevelList(FindFormSkillLevelRequestDTO req){
         FindFormSkillLevelResponseDTO response = new FindFormSkillLevelResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getInspSkillLevelList(req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass(), null,null, businessUnits);
         response.setSkillLevelList(skillLevelList);
         return response;
@@ -1024,7 +1034,7 @@ public class LookupService {
 
     public FindFormWarehouseResponseDTO getWarehouseList(FindFormWarehouseRequestDTO req) {
         FindFormWarehouseResponseDTO response = new FindFormWarehouseResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GWarehouse> warehouseList = warehouseDAO.getWarehouseList(businessUnits, req.getWarehouse(), req.getLocation(), req.getCountry(), req.getReqBaanAutomation(), req.getAutoCompleteReceiver());
         response.setWarehouseNameList(getWarehouseNames(warehouseList));
         response.setWarehouseList(warehouseList);
@@ -1042,7 +1052,7 @@ public class LookupService {
 
     public FindFormIpCommonCriteriaResponseDTO getIpCommonCriteriaList(FindFormIpCommonCriteriaRequestDTO req) {
         FindFormIpCommonCriteriaResponseDTO response = new FindFormIpCommonCriteriaResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<IpCommCrit> commCritList = critieraDAO.getIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getCritDesc(), req.getClassification());
         response.setCommonCriteriaList(commCritList);
         return response;
@@ -1058,7 +1068,12 @@ public class LookupService {
 
     public FindFormIpCommonCriteriaResponseDTO queryIpCommonCriteriaList(QueryIpCommonCriteriaRequestDTO req) {
         FindFormIpCommonCriteriaResponseDTO response = new FindFormIpCommonCriteriaResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         List<IpCommCrit> commCritList = critieraDAO.queryIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getSkillLevel(),req.getAccountabilityType(), req.getDefectLocation(), req.getReferenceLocation(), req.getCritDate(), req.getWhoModified(), req.getCritStatus(), req.getApprovedBy(), req.getCompletedBy(), req.getDateApproved(), req.getDateCompleted(), req.getClassification(), req.getCritDesc(), req.getPrvntIfPriorCritIncmp(), req.getApproved(), req.getCompleted(), req.isRequireRevision(), req.getMachineDataDeviceId());
         response.setCommonCriteriaList(commCritList);
         return response;
@@ -1208,7 +1223,12 @@ public class LookupService {
 
     public GetPartGroupResponseDTO getPartGroupList(GetPartGroupForAMRequestDTO request){
         GetPartGroupResponseDTO response = new GetPartGroupResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()){
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        }
         List<GPartGroup> partGroupList = gPartGroupDAO.getPartGroupForPartGroupQuery(businessUnitList, request.getPartGroup(), request.getDescription());
         response.setPartGroupList(partGroupList);
         return response;
@@ -1235,7 +1255,7 @@ public class LookupService {
         FindFormTaskCodeListResponseDTO response = new FindFormTaskCodeListResponseDTO();
         List<NcTaskCodeDTO> res = new ArrayList();
 
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<NcTaskCode> taskCodeList = nonconformanceDAO.getTaskCodeList(businessUnits, req);
 
         for (int i = 0; i < taskCodeList.size(); i++) {

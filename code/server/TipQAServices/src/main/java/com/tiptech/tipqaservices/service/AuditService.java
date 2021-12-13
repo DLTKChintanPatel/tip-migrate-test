@@ -1,4 +1,4 @@
-// LINT_TAG 5E9BA670B1D90BB1D5A4B17DEDEA3D735E945FAFC073F0F7B331E4DBF0320B79
+// LINT_TAG 619ED269AB048BB1AAEB2C080BB7631554F914C0859DA51D4E55E1D81D8108E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1742,20 +1742,11 @@ public class AuditService {
         if(request.getBusinessUnit() == null) {
             request.setBusinessUnit(userInfo.getBusinessUnit());
         }
-        if(isNullorEmpty(request.getAllowQueryLbuCodeMaint())) {
-            businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+
+        if(request.getQueryLbu() || request.isUsingChildren()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         } else {
-            GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-            if ("T".equals(gBusUnit.getBuIsMasterBu())) {
-                if (request.isUsingChildren()) {
-                    businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-                } else {
-                    businessUnitList = new ArrayList<>();
-                    businessUnitList.add(request.getBusinessUnit());
-                }
-            } else {
-                businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-            }
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
         
         List<GCommCode> commCodeList = gCommCodeDAO.getCommodityCodeList(request.getCommodityCode(), request.getDescription(), businessUnitList);

@@ -1,4 +1,4 @@
-// LINT_TAG 4DEA7568B9EA11CFF6654D5DCF9E1E79214544576A088FA8C2D6481113065F6F
+// LINT_TAG 93346599718800F9A71E309295B57BAA495418464BCBC1DF70B08176A65F8321
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,9 +67,14 @@ public class ProcessCodeService {
     }
     //returns list of response object
     public IpProcessToCommonCriteriaListResponseDTO getIpProcessToCommonCriteriaList(IpProcessToCommonCriteriaRequestDTO request){
-        List<String> businessUnits = new ArrayList<String>();
-        businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        IpProcessToCommonCriteriaListResponseDTO response = criteriaDAO.getIpProcessToCommonCriteriaList(request.getProcessCode(), businessUnits, null);
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+
+        IpProcessToCommonCriteriaListResponseDTO response = criteriaDAO.getIpProcessToCommonCriteriaList(request.getProcessCode(), businessUnits, null, userInfo.getMasterBusinessUnit());
 
         return response;
     }

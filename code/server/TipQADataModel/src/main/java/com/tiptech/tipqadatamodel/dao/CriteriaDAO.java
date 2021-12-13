@@ -1,4 +1,4 @@
-// LINT_TAG BF60F26FA62D11822F9ABDB719451276E0FA1C0100AAAC60874AB29237F0DC09
+// LINT_TAG 9A5188C7D1357FDA8A447D9B749C5E19B4F6C75B4263EBB7D82ADBFACEA4CBD3
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1289,7 +1289,7 @@ public class CriteriaDAO extends BaseDAO{
     }
 
     //grab list of active opToComCriteria
-    public OperationCodeToCommonCriteriaResponseListDTO getOperationToCommonCriteriaList(String operationCode, List<String> businessUnits, String critCode){
+    public OperationCodeToCommonCriteriaResponseListDTO getOperationToCommonCriteriaList(String operationCode, List<String> businessUnits, String critCode, String parentBu){
         StringBuilder sb = new StringBuilder();
         sb.append("SELECT IP_OPERATION_TO_CRIT.CRIT_CODE \n");
         sb.append(",ICC.CRIT_DESC \n");
@@ -1303,7 +1303,11 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("FROM IP_OPERATION_TO_CRIT \n");
         sb.append("INNER JOIN IP_COMM_CRIT ICC \n");
         sb.append("ON IP_OPERATION_TO_CRIT.CRIT_CODE = ICC.CRIT_CODE \n");
-        sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits) \n");
+        if(isNullorEmpty(parentBu)) {
+            sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits) \n");
+        } else {
+            sb.append("AND (IP_OPERATION_TO_CRIT.BUSINESS_UNIT = ICC.BUSINESS_UNIT OR ICC.BUSINESS_UNIT = :parentBu ) \n");
+        }
         sb.append("LEFT JOIN IP_OPERATION_TO_CRIT_EXT \n");
         sb.append("ON IP_OPERATION_TO_CRIT_EXT.IP_OPERATION_TO_CRIT_PK = IP_OPERATION_TO_CRIT.IP_OPERATION_TO_CRIT_PK \n");
         sb.append("WHERE \n");
@@ -1328,6 +1332,10 @@ public class CriteriaDAO extends BaseDAO{
 
         if (!isNullorEmpty(critCode)) {
             query.setParameter("critCode", critCode);
+        }
+
+        if(!isNullorEmpty(parentBu)) {
+            query.setParameter("parentBu", parentBu);
         }
 
         List<Object[]> qlist = query.list();
@@ -1488,7 +1496,7 @@ public class CriteriaDAO extends BaseDAO{
             return isSuccess;
     }
 
-    public PartGroupToCommonCriteriaListResponseDTO getPartGroupToCommonCriteriaList(String partGroup, List<String> businessUnitList, String critCode){
+    public PartGroupToCommonCriteriaListResponseDTO getPartGroupToCommonCriteriaList(String partGroup, List<String> businessUnitList, String critCode, String parentBu){
         StringBuilder sb = new StringBuilder();
 
         sb.append("select IP_PGRP_TO_CRIT.CRIT_CODE \n");
@@ -1504,7 +1512,11 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("FROM IP_PGRP_TO_CRIT \n");
         sb.append("INNER JOIN IP_COMM_CRIT ICC \n");
         sb.append("ON IP_PGRP_TO_CRIT.CRIT_CODE = ICC.CRIT_CODE \n");
-        sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits) \n");
+        if(isNullorEmpty(parentBu)) {
+            sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits) \n");
+        } else {
+            sb.append("AND (IP_PGRP_TO_CRIT.BUSINESS_UNIT = ICC.BUSINESS_UNIT OR ICC.BUSINESS_UNIT = :parentBu ) \n");
+        }
         sb.append("LEFT JOIN IP_PGRP_TO_CRIT_EXT \n");
         sb.append("ON IP_PGRP_TO_CRIT_EXT.IP_PGRP_TO_CRIT_PK = IP_PGRP_TO_CRIT.IP_PGRP_TO_CRIT_PK \n");
         sb.append("WHERE \n");
@@ -1528,6 +1540,9 @@ public class CriteriaDAO extends BaseDAO{
 
         if (!isNullorEmpty(critCode)) {
             query.setParameter("critCode", critCode);
+        }
+        if(!isNullorEmpty(parentBu)) {
+            query.setParameter("parentBu", parentBu);
         }
 
         List<Object[]> qlist = query.list();
@@ -1716,7 +1731,7 @@ public class CriteriaDAO extends BaseDAO{
     }
 
     //grab list of active IpCommodityToComCriteria
-    public IpCommodityCodeToCommonCriteriaResponseListDTO getIpCommodityToCommonCriteriaList(String commRefNum, List<String> businessUnits,String critCode){
+    public IpCommodityCodeToCommonCriteriaResponseListDTO getIpCommodityToCommonCriteriaList(String commRefNum, List<String> businessUnits,String critCode, String parentBu){
         StringBuilder sb = new StringBuilder();
         sb.append("SELECT IP_COMM_TO_CRIT.CRIT_CODE \n");
         sb.append(",ICC.CRIT_DESC \n");
@@ -1731,7 +1746,11 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("FROM IP_COMM_TO_CRIT \n");
         sb.append("INNER JOIN IP_COMM_CRIT ICC \n");
         sb.append("ON IP_COMM_TO_CRIT.CRIT_CODE = ICC.CRIT_CODE \n");
-        sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits) \n");
+        if(isNullorEmpty(parentBu)) {
+            sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits) \n");
+        } else {
+            sb.append("AND (IP_COMM_TO_CRIT.BUSINESS_UNIT = ICC.BUSINESS_UNIT OR ICC.BUSINESS_UNIT = :parentBu ) \n");
+        }
         sb.append("LEFT JOIN IP_COMM_TO_CRIT_EXT \n");
         sb.append("ON IP_COMM_TO_CRIT_EXT.IP_COMM_TO_CRIT_PK = IP_COMM_TO_CRIT.IP_COMM_TO_CRIT_PK \n");
         sb.append("WHERE \n");
@@ -1753,6 +1772,10 @@ public class CriteriaDAO extends BaseDAO{
         query.setParameterList("businessUnits", businessUnits);
         if (!isNullorEmpty(critCode)) {
             query.setParameter("critCode", critCode);
+        }
+
+        if(!isNullorEmpty(parentBu)) {
+            query.setParameter("parentBu", parentBu);
         }
 
         List<Object[]> qlist = query.list();
@@ -1937,7 +1960,7 @@ public class CriteriaDAO extends BaseDAO{
             return isSuccess;
     }
 
-    public IpProcessToCommonCriteriaListResponseDTO getIpProcessToCommonCriteriaList(String processCode, List<String> businessUnitList, String critCode){
+    public IpProcessToCommonCriteriaListResponseDTO getIpProcessToCommonCriteriaList(String processCode, List<String> businessUnitList, String critCode, String parentBu){
         StringBuilder sb = new StringBuilder();
 
         sb.append("SELECT IP_PROCESS_TO_CRIT.CRIT_CODE \n");
@@ -1952,7 +1975,11 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("FROM IP_PROCESS_TO_CRIT \n");
         sb.append("INNER JOIN IP_COMM_CRIT ICC \n");
         sb.append("ON IP_PROCESS_TO_CRIT.CRIT_CODE = ICC.CRIT_CODE \n");
-        sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits) \n");
+        if(isNullorEmpty(parentBu)) {
+            sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits) \n");
+        } else {
+            sb.append("AND (IP_PROCESS_TO_CRIT.BUSINESS_UNIT = ICC.BUSINESS_UNIT OR ICC.BUSINESS_UNIT = :parentBu ) \n");
+        }
         sb.append("LEFT JOIN IP_PROCESS_TO_CRIT_EXT \n");
         sb.append("ON IP_PROCESS_TO_CRIT_EXT.IP_PROCESS_TO_CRIT_PK = IP_PROCESS_TO_CRIT.IP_PROCESS_TO_CRIT_PK \n");
         sb.append("WHERE \n");
@@ -1976,6 +2003,9 @@ public class CriteriaDAO extends BaseDAO{
 
         if (!isNullorEmpty(critCode)) {
             query.setParameter("critCode", critCode);
+        }
+        if(!isNullorEmpty(parentBu)) {
+            query.setParameter("parentBu", parentBu);
         }
 
         List<Object[]> qlist = query.list();

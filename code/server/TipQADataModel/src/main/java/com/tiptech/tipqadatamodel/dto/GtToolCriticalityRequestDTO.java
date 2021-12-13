@@ -1,4 +1,4 @@
-// LINT_TAG B00C34B24936DBC0BBC01B7A6808195D79E4CB1512F37EB562EC584116614885
+// LINT_TAG 8BE6A81E81EA4688850EEEBC28731E53B536C7F1A1FA79C5C7855EDE585F5D07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,15 @@ public class GtToolCriticalityRequestDTO extends BaseDTO{
     private String isDefault;
     private String businessUnit;
     private boolean isNew;
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public String getToolCriticalityCode() {
         return toolCriticalityCode;

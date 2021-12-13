@@ -1,12 +1,14 @@
-// LINT_TAG 9708DA3E08BC4448BE2BB77AB7D66C4A176EF169138B92E9A689E18C6940FC51
+// LINT_TAG DA09F4A2685BC05A274ACB48B10F26F33367E05F6EA05B084C2DFB91AC2327FC
 
 package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 /**
  *
  * @author Anand
  */
-public class FactoryDispCommentlRelDeleteRequestDTO {
+public class FactoryDispCommentlRelDeleteRequestDTO extends BaseRequestDTO {
     private long ncStdDspToFctPk;
     private String factoryCode;
 

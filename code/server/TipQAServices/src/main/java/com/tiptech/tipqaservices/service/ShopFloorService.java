@@ -1,4 +1,4 @@
-// LINT_TAG 537877A23B7132ACBE861C410A414C011E1AA68C6C9D6C8382C2FA550B4FE122
+// LINT_TAG 976799453159621EE46E9217C949E37538AAA24F37EEF734AF045010D0898D2C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1151,7 +1151,12 @@ public class ShopFloorService {
     }
     public SpecificInstructionQueryResponseDTO getSpecificInstructionQueryResult(SFEInstructionDataRequestDTO request) {
         SpecificInstructionQueryResponseDTO response = null;
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits( request.getBusinessUnit() );
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response = shopFloorDAO.getSpecificInstructionQueryResult(request, businessUnits);
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 272D7EADCC6FE43A46B8F676126035AB60FEFE759E54C87C52828DAC4F0B1F7E
+// LINT_TAG D2B6A29828A37A5392389051FC2D39875ADA1195B745C103C8A86D91AFE7B61C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -88,6 +88,8 @@ public class CriteriaService {
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
 
+    @Autowired
+    private UserInfo userInfo;
 
     public CommonCriteriaLookupResponseDTO lookupCommonCriteria(CommonCriteriaLookupRequestDTO request) throws Exception{
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -115,7 +117,7 @@ public class CriteriaService {
     public IpCommodityCodeToCommonCriteriaResponseListDTO getIpCommodityToCommonCritList(IpCommodityToCommonCritRequestDTO request) throws Exception{
         List<String> businessUnits = null;
         businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        IpCommodityCodeToCommonCriteriaResponseListDTO response = criteriaDAO.getIpCommodityToCommonCriteriaList(request.getCommRefNum(), businessUnits,null);
+        IpCommodityCodeToCommonCriteriaResponseListDTO response = criteriaDAO.getIpCommodityToCommonCriteriaList(request.getCommRefNum(), businessUnits,null, userInfo.getMasterBusinessUnit());
         return response;
     }
 
