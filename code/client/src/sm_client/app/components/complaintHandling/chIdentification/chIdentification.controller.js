@@ -1,4 +1,4 @@
-// LINT_TAG 3D12C27B544D24D0C2BE0B3DE46688EA019FFD85A7380BABAF6277DB09DACF7E
+// LINT_TAG 336D57DDDAC29E38F69351428EFB77BC19BF0E4CF9B4A50AA3931E92CE12C1E7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -549,6 +549,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             } else {
                 chRecordParams.chRecord.chDateAware = $('#chDateAware').val() ? $('#chDateAware').val() : null;
             }
+            this.chRecord.processDateWcl =  this.chRecord.processDateWcl ?  this.dateToFrmtDateDetailed( this.chRecord.processDateWcl) : null;
 
             chRecordParams.loginId = this.userData.loginId;
             chRecordParams.businessUnit = this.userData.businessUnit;
@@ -2211,6 +2212,7 @@ class ChIdentificationController extends ComplaintHandlingController {
     formatDate() {
         this.chRecord.chDateCreat = this.chRecord.chDateCreat ? this.frmtDateToDate(this.chRecord.chDateCreat) : null;
         this.chRecord.chDateAware = this.chRecord.chDateAware ? this.frmtDateToDate(this.chRecord.chDateAware) : null;
+        this.chRecord.processDateWcl =  this.chRecord.processDateWcl ?  this.frmtDateToDate( this.chRecord.processDateWcl) : null;
     }
 
     populateCodes() {
@@ -2672,6 +2674,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         } else {
             chRecord.chDateAware = $('#chDateAware').val() ? $('#chDateAware').val() : null;
         }
+        this.chRecord.processDateWcl =  this.chRecord.processDateWcl ?  this.dateToFrmtDateDetailed( this.chRecord.processDateWcl) : null;
     }
 
     addLinkedSerials(serialNumbers) {
