@@ -1,4 +1,4 @@
-// LINT_TAG 336D57DDDAC29E38F69351428EFB77BC19BF0E4CF9B4A50AA3931E92CE12C1E7
+// LINT_TAG 72E01DBAF45D521A26304ADC9A9AAA0BAB323FCFFAF3F4427435EA3408405E19
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19,6 +19,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         $log.info(this.$state.includes.params);
         this.stateParams = $stateParams;
         this.location = $location;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         //if redirected from a ca-link
         let url = new URL(window.location.href);
@@ -58,6 +59,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.chPwAdmin = this.domain.getPwadmin();
         this.traceByLotGridCanEdit = true;
         this.addNewReceiversFlag = false;
+        this.isSerialRemoved = false;
         // this.isSaveDisable = false;
         this.isFromChUIConfig = false;
         if (this.$state.current.name.includes('chtypeuiconfig')) {
@@ -644,6 +646,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                         this.isPaCommentsUpdating = false;
                         this.paUpdatedComments = null;
                     } else {
+                        this.domain.shouldAutoAllocateSerial = true;
                         this.domain.isChCreating = false;
                         this.domain.setChType({});
                         super.navigateToPage('chproductcomplaint');
@@ -957,10 +960,18 @@ class ChIdentificationController extends ComplaintHandlingController {
             this.domain.isChUpdating = true;
             this.isChUpdating = true;
         }
+        if (this.isSerialRemoved) {
+            if (this.traceBySerialGridData.length == 0) {
+                this.disOkRemoveSerialBtn = true;
+            } else {
+                this.disOkRemoveSerialBtn = false;
+            }
+        }
         $log.info('traceBySerialOk');
         if (this.validateTraceBySerial()) {
             angular.element('#traceBySerial').modal('hide');
             this.processNextFromSerialModel();
+            this.isSerialRemoved = false;
         }
     }
 
@@ -1111,11 +1122,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 }
             }
 
-            if (this.traceBySerialGridData.length == 0) {
-                this.disOkRemoveSerialBtn = true;
-            } else {
-                this.disOkRemoveSerialBtn = false;
-            }
+            this.isSerialRemoved = true;
             getGridInstance(this.traceBySerialGridContainer).refresh();
         } else {
             this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
@@ -1155,8 +1162,14 @@ class ChIdentificationController extends ComplaintHandlingController {
         } else if (this.traceBySerialGridData.length < this.chRecord.chQtyCh) {
             angular.element('#warningMessForSerial').modal('hide');
             if (this.traceBySerialGridData.length == 0) {
-                this.warningMessForSerialRequired = this.vari[0].SERIAL_REQUIRED;
-                angular.element('#warningMessForSerialRequired').modal('show');
+                // this.warningMessForSerialRequired = this.vari[0].SERIAL_REQUIRED;
+                // angular.element('#warningMessForSerialRequired').modal('show');
+                let msg = this.vari[0].NO_SERIAL_NUMBER_WARN;
+                this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response=>{
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.processNextFromSerialModel();
+                    }
+                });
             } else {
                 this.processNextFromSerialModel();
             }

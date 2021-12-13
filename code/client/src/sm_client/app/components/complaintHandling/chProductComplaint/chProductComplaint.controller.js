@@ -1,4 +1,4 @@
-// LINT_TAG 293D42CA1669E3165DBEB95D382C197479263A07CA5AB8E8FE82D870A55504AB
+// LINT_TAG 7E39C627847D8B6282FFA345A8EDAF8E8D6B3AE429980CD4D98479F31925A297
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -3061,7 +3061,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                             self.chSerialMasterListBasedOnLetterForAssign = data.chSerialMasterList;
                             self.chSerialMasterListBasedOnLetterForTrace = data.chSerialMasterForUnassigned;
                             this.autoAssignSerial = false;
-                            if (self.chSerialMasterListBasedOnLetterForTrace.length == 1 && self.chSerialMasterListBasedOnLetterForAssign.length == 0) {
+                            if (self.chSerialMasterListBasedOnLetterForTrace.length == 1 && self.chSerialMasterListBasedOnLetterForAssign.length == 0 && self.domain.shouldAutoAllocateSerial) {
+                                self.domain.shouldAutoAllocateSerial = false;
                                 this.moveData = self.chSerialMasterListBasedOnLetterForTrace;
                                 this.moveData[0].chLetter = "A";
                                 this.autoAssignSerial = true;
@@ -3103,27 +3104,27 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 };
                 chSerialProductList.push( element );
             }
-        }
-        let params = {
-            "chSerialProductList": chSerialProductList
-        };
-        this.chProductComplaintService.saveChSerialProductPerLetterPerTracebility( params )
-            .then( data => {
-                if ( data.message ) {
-                    if (self.vari[0][data.message]) {
-                        self.warningMessage = self.vari[0][data.message];
+            let params = {
+                "chSerialProductList": chSerialProductList
+            };
+            this.chProductComplaintService.saveChSerialProductPerLetterPerTracebility( params )
+                .then( data => {
+                    if ( data.message ) {
+                        if (self.vari[0][data.message]) {
+                            self.warningMessage = self.vari[0][data.message];
+                        } else {
+                            self.warningMessage = data.message;
+                        }
+                        angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                     } else {
-                        self.warningMessage = data.message;
+                        this.getAllocatedBasedOnLetterForProduct( true );
+                        this.moveData = [];
+                        if (this.autoAssignSerial) {
+                            this.closeAllocateDeallocate();
+                        }
                     }
-                    angular.element( '#warningMessChDiscrep' ).modal( 'show' );
-                } else {
-                    this.getAllocatedBasedOnLetterForProduct( true );
-                    this.moveData = [];
-                    if (this.autoAssignSerial) {
-                        this.closeAllocateDeallocate();
-                    }
-                }
-            } );
+                } );
+        }
     }
 
     deleteChSerialProduct ( moveData ) {
