@@ -1,4 +1,4 @@
-// LINT_TAG 2540320738F3B5690D920AEAC8A6D0AD9547D36AFA5AE23006FBC0A266ACB96B
+// LINT_TAG C0FFDBD68E3AB825C0CD782A2089D72ED66D1CD17F68CF807703D5DADAD4D0DC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -939,7 +939,7 @@ class NcIdentificationController extends NonconformanceController {
                         //ncRecordParams.parentNcsn = this.dataService.tempNcData.ncRecord.ncsn ? this.dataService.tempNcData.ncRecord.ncsn : this.domain.parentNcData.ncsn;
                         ncRecordParams.parentNcLetter = this.dataService.tempNcData.ncLetter;
                         ncRecordParams.parentLineNumber = this.dataService.tempNcData.lineNumber;
-                        ncRecordParams.nonconformance.ncReferenceDoc = this.dataService.tempNcData.ncRecord.ncnumber ? this.dataService.tempNcData.ncRecord.ncnumber : this.domain.parentNcData.ncnumber;
+                        ncRecordParams.nonconformance.ncReferenceDoc = this.domain.parentNcData.ncnumber ? this.domain.parentNcData.ncnumber : this.dataService.tempNcData.ncRecord.ncnumber;
                         ncRecordParams.nonconformance.ncFailChain = this.dataService.tempNcData.ncRecord.ncFailChain ? this.dataService.tempNcData.ncRecord.ncFailChain : this.domain.parentNcData ? this.domain.parentNcData.ncFailChain : null;
                         //if sends null set this and parent on server side
                         if (this.dataService.tempNcData.ncRecord.ncFailChainLvl) {
