@@ -1,4 +1,4 @@
-// LINT_TAG 4A0510364A0DC7613E2CD3D8BAC6685556843572E371CE7DDAFE64E068F1924E
+// LINT_TAG 33133AD95949B372DB2AA35371161E927C8FCEBF7785DBE7024F1FAAB18702D0
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -389,7 +389,8 @@ class WOQueryController extends MasterDataController {
             'subassembly':             this.dataObject.subassembly ? this.dataObject.subassembly : null,
             'rawMaterial':             this.dataObject.rawMaterial ? this.dataObject.rawMaterial : null,
             'commonStock':             this.dataObject.commonStock ? this.dataObject.commonStock : null,
-            'projAbbrev':              this.dataObject.projAbbrev ? this.dataObject.projAbbrev : null
+            'projAbbrev':              this.dataObject.projAbbrev ? this.dataObject.projAbbrev : null,
+            'currentSNAssignment':     this.dataObject.mdCurrentSNAssignment == true ? 'T' : (this.dataObject.mdCurrentSNAssignment == false ? 'F' : this.dataObject.mdCurrentSNAssignment)
         };
     }
 
