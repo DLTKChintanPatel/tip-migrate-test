@@ -1,4 +1,4 @@
-// LINT_TAG 7AD91C7C50A6826DC293F4FAC69D70198FCFC46FF658F2E30D4061393603EED
+// LINT_TAG 32FC00E7B9C1DDB139C5916B9454573206B7905436D1995E8548F6CDF8549DF1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -987,7 +987,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
         List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
         RiSetup riSetup = riSetupDAO.getSiConfig(req.getBusinessUnit());
-        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(req, riSetup, buList);
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(req, riSetup, buList, false);
         response.setRiFaiList(riFaiList);
         return response;
     }

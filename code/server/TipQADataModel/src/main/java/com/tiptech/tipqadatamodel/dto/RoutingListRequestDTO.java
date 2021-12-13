@@ -1,4 +1,4 @@
-// LINT_TAG B85AC044E2F14C485F5578D78638C3546486EC8932C975C2580FCE68648DB143
+// LINT_TAG D9A40FC2DDCD87FD6B6E6254E521014154387DEF28DE2A283B18026A1F8062D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
     private Long planRevision;
     private String workCenterDesc;
     private boolean allowMaxRecordsLimit;
+    private String mrpRouteRev;
 
     public String getWorkCenterDesc() {
         return workCenterDesc;
@@ -246,5 +247,13 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
 
     public void setAllowMaxRecordsLimit(boolean allowMaxRecordsLimit) {
         this.allowMaxRecordsLimit = allowMaxRecordsLimit;
+    }
+
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
+    }
+
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
     }
 }

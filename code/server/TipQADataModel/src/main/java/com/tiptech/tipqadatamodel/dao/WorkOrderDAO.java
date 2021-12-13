@@ -1,4 +1,4 @@
-// LINT_TAG 3B076AE5B895185FE9D3F277128E237DC3AF977D3BBC021E2208A438C739C7D1
+// LINT_TAG 8DA761C1B7EAD237B7D6120D4833476FBAD7DCC9B6FC1F5AD5A2FEFFC14712FF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1762,11 +1762,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("      AND G_PROJECT.BUSINESS_UNIT IN ( :businessUnitList )  \n");
         sb.append("LEFT JOIN SFE_WORK_ORDER_PRIORITY ON ( SFE_PRIORITY.PRIORITY =  SFE_WORK_ORDER_PRIORITY.PRIORITY )  \n");
         sb.append("      AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN ( :businessUnitList )  \n");
-        if(!isNullorEmpty(req.getSerialNmber())) {
-            sb.append("INNER JOIN G_SERIAL_ASSIGN GSN ON (G_WORK_ORDERS.WORK_ORDER = GSN.WORK_ORDER) \n ");
-            sb.append("      AND GSN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
-            sb.append("      AND GSN.SERIALNUM = :serialNumber \n ");
-        }
+        getQueryForSerialAssign(req, sb, ignorWildCard);
 
         if(!isNullorEmpty(req.getGroupNumber())) {
             sb.append("INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS \n ");
@@ -2057,6 +2053,37 @@ public class WorkOrderDAO extends BaseDAO {
                 sb.append("AND G_WORK_ORDERS.WORK_ORDER NOT IN (SELECT x.CHANGE_EVENT_PARENT_WORK_ORDER FROM G_WORK_ORDERS x WHERE x.CHANGE_EVENT_PARENT_WORK_ORDER IS NOT NULL AND x.BUSINESS_UNIT IN (:businessUnitList)) \n");
             }
         }
+
+        if ( !isNullorEmpty( req.getCustomerId() ) ) {
+            sb.append(" AND G_WORK_ORDERS.CUSTOMER_ID ");
+            sb.append( (( req.getCustomerId().contains("%") || req.getCustomerId().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
+            sb.append(" :customerId \n ");
+        }
+
+        if ( !isNullorEmpty( req.getProductGroup() ) ) {
+            sb.append(" AND G_WORK_ORDERS.PRODUCT_GROUP ");
+            sb.append( (( req.getProductGroup().contains("%") || req.getProductGroup().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
+            sb.append(" :productGroup \n ");
+        }
+
+        if ( !isNullorEmpty( req.getRepairNumber() ) ) {
+            sb.append(" AND G_WORK_ORDERS.REPAIR_NUMBER ");
+            sb.append( (( req.getRepairNumber().contains("%") || req.getRepairNumber().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
+            sb.append(" :repairNumber \n ");
+        }
+
+        if(req.getActualCost() != null) {
+            sb.append(" AND G_WORK_ORDERS.ACTUAL_COST = :actualCost ");
+        }
+
+        if ( req.getTemplateRouteRevUsed() != null ) {
+            sb.append(" AND G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED = :templateRouteRevUsed ");
+        }
+
+        if( req.getTemplateRouteNumberUsed() > 0) {
+            sb.append(" AND G_WORK_ORDERS.TEMPLATE_ROUTE_NUMBER_USED = :templateRouteNumberUsed ");
+        }
+
         sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER");
         
         logger.debug( sb.toString() );
@@ -2252,6 +2279,31 @@ public class WorkOrderDAO extends BaseDAO {
         if (limit > 0) {
             query.setParameter("maxRecordCount", limit);
         }
+
+
+        if(!isNullorEmpty(req.getCustomerId())){
+            query.setParameter("customerId", req.getCustomerId());
+        }
+
+        if(!isNullorEmpty(req.getProductGroup())){
+            query.setParameter("productGroup", req.getProductGroup());
+        }
+
+        if(!isNullorEmpty(req.getRepairNumber())){
+            query.setParameter("repairNumber", req.getRepairNumber());
+        }
+
+        if(req.getActualCost() != null){
+            query.setParameter("actualCost", req.getActualCost());
+        }
+
+        if(req.getTemplateRouteRevUsed() != null) {
+            query.setParameter("templateRouteRevUsed", req.getTemplateRouteRevUsed());
+        }
+
+        if(req.getTemplateRouteNumberUsed() > 0) {
+            query.setParameter("templateRouteNumberUsed", req.getTemplateRouteNumberUsed());
+        }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         List<WorkOrderQueryResult> response = new ArrayList<>();
@@ -2340,6 +2392,22 @@ public class WorkOrderDAO extends BaseDAO {
 			response.add(record);
         }
         return response;
+    }
+
+    public void getQueryForSerialAssign(WorkOrderQueryRequestDTO req, StringBuilder sb, boolean ignoreWildCard) {
+        String tableName = "G_SERIAL_ASSIGN_AUDIT";
+        if(isNullorEmpty(req.getSerialNmber())) {
+            return;
+        }
+        else if(isNullorEmpty(req.getCurrentSNAssignment()) || "T".equals(req.getCurrentSNAssignment())) {
+            tableName = "G_SERIAL_ASSIGN";
+        }
+
+        sb.append(" INNER JOIN ").append(tableName).append(" GSN ON (G_WORK_ORDERS.WORK_ORDER = GSN.WORK_ORDER) \n ");
+        sb.append("      AND GSN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
+        sb.append("      AND GSN.SERIALNUM \n ");
+        sb.append( ( (req.getSerialNmber().contains("%") || req.getSerialNmber().contains("_")) && !ignoreWildCard ) ? "LIKE" : "=" );
+        sb.append(" :serialNumber \n ");
     }
     
     public List<WorkOrderManufacturingDTO> getWorkOrderManufacturing(String partNumber, String partRevision, String alternate, String mrpRouteRev, List<String> businessUnits) {

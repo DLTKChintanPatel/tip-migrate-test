@@ -1,4 +1,4 @@
-// LINT_TAG 6A0AE94C37DEC53AD2F20372FAC3024502C42798E9E160C4A6CA6C6820B9D98
+// LINT_TAG 82000D37DAC0A6E699BD2A3A48765EF4FA158C033E7B885D0F0B6B120D46AAAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,14 +64,28 @@ public class GRouteCodeDAO extends BaseDAO{
         return RouteCodeList;
     }
     
-    public List<GRouteCode> getRouteCodeAuditList (String routeCode, Long routingSequenceId, List<String> businessUnitList){
+    public List<GRouteCode> getRouteCodeAuditList (String routeCode, long routingSequenceId, List<String> businessUnitList,
+                                                   Long routeNumber, String mrpRouteRev, String alternate, Long planNumber, Long planRevision){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteCode.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("routeCode", routeCode));
-        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
-        List<GRouteCode> RouteCodeList = cr.list();   
-        return RouteCodeList;
+        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId));
+        cr.add(Restrictions.eq("routeNumber", routeNumber == null ? 0L: routeNumber));
+        cr.add(Restrictions.eq("planNumber", planNumber == null ? 0L: planNumber));
+        cr.add(Restrictions.eq("planRevision", planRevision == null ? 0L: planRevision));
+        if (mrpRouteRev != null) {
+            cr.add(Restrictions.eq("mrpRouteRev", mrpRouteRev));
+        } else {
+            cr.add(Restrictions.isNull("mrpRouteRev"));
+        }
+
+        if (!StringHelper.isNullorEmpty(alternate)) {
+            cr.add(Restrictions.eq("alternate", alternate));
+        } else {
+            cr.add(Restrictions.isNull("alternate"));
+        }
+        return (List<GRouteCode>) cr.list();
     }
         
     public List<GRouteCode> getRouteCodeList (FindFormRouteCodeRequestDTO req, List<String> businessUnitList){

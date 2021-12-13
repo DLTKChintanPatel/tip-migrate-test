@@ -1,4 +1,4 @@
-// LINT_TAG 6150570507EE28D5BCF818A7C12EA6C7043FC1FFE73DE732B610EFD80E7E40D9
+// LINT_TAG 734C97C3E1E3DE14A38F3751DD4F96486D6D7137B6AFA88BCCF768F9CFC2296A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -668,7 +668,7 @@ public class NonconformanceReportService {
         //NC Action History Data        
         ArrayList<NcAging> ncHistoryData = new ArrayList<>();
         fillNcActionHistory(ncHistoryData, ncRecord);
-        timeZoneConvertService.convertTimeZoneForNcAging(ncHistoryData);
+        ncHistoryData = timeZoneConvertService.convertTimeZoneForNcAging(ncHistoryData);
         JRBeanCollectionDataSource ncActionHistoryDataSource = new JRBeanCollectionDataSource(ncHistoryData);
         
         //NC Task Plan Data        

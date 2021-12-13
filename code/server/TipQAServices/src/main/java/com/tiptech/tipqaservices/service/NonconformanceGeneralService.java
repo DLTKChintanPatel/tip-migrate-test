@@ -1,4 +1,4 @@
-// LINT_TAG 9791C5C96BD04E26DC9910CF92642763550C670EAE4C2361F82315B90911E97
+// LINT_TAG 73C1D553674B02D01EB2C507450A7664101A2308B9C1EA1682BC98743ADF2DE5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -496,7 +496,8 @@ public class NonconformanceGeneralService extends BaseDAO {
         NcTaskPlanTemplateNameResponseDTO response = new NcTaskPlanTemplateNameResponseDTO();
 
         for (int i = 0; i < request.getTaskPlanTemplateLowerData().size(); i++) {
-            NcTaskCode ncTaskCodeData = nonconformanceGeneralDAO.getNcTaskCodeData(request.getTaskPlanTemplateLowerData().get(i).getTaskCode(), request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
+            NcTaskCode ncTaskCodeData = nonconformanceGeneralDAO.getNcTaskCodeData(request.getTaskPlanTemplateLowerData().get(i).getTaskCode(), businessUnits);
             if (!isNull(ncTaskCodeData)) {
                 if(!isNullorEmpty(request.getTaskPlanTemplateLowerData().get(i).getAssignTo())){
                     validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(request.getTaskPlanTemplateLowerData().get(i).getAssignTo());

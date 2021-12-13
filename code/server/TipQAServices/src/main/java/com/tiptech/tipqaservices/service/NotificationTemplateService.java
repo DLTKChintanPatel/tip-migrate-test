@@ -1,4 +1,4 @@
-// LINT_TAG 53B12566676DFB44E9DED3AC4CEFF7CCA79C96913A45DE187626E9D0BC8FCC7F
+// LINT_TAG C9A3FC61D3D7619BE8B5919FA209DB64DB9BC13D5B7831819F8EA9F422286C6F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4037,8 +4037,11 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Date Due"), getDateString(cmRecord.getDueDate()));
         text = text.replace(generateKeyForFields("Date Extended"), getDateString(cmRecord.getCmExtension()));
         text = text.replace(generateKeyForFields("Date Modified"), getDateString(cmRecord.getDateModified()));
-        text = text.replace(generateKeyForFields("Who Modified"), sanitizeString(cmRecord.getWhoModified()));
-        text = text.replace(generateKeyForFields("Who Modified Details"), getLoginIdDetailsString(cmRecord.getWhoModified()));
+
+        String whoModified = isNull(taskPlanRecord) ? cmRecord.getWhoModified() : taskPlanRecord.getWhoModified();
+        text = text.replace(generateKeyForFields(forSubject, "Who Modified"), sanitizeString(whoModified));
+        text = text.replace(generateKeyForFields(forSubject, "Who Modified Details"), getLoginIdDetailsString(whoModified));
+
         text = text.replace(generateKeyForFields("CM Who Resp"), sanitizeString(cmRecord.getCmWhoResp()));
         text = text.replace(generateKeyForFields("CM Who Resp Details"), getLoginIdDetailsString(cmRecord.getCmWhoResp()));
         text = text.replace(generateKeyForFields("Task Code"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskCode() : null));
@@ -4417,8 +4420,11 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Date Due"), getDateString(apqRecord.getDueDate()));
         text = text.replace(generateKeyForFields("Date Extended"), getDateString(apqRecord.getApqExtension()));
         text = text.replace(generateKeyForFields("Date Modified"), getDateString(apqRecord.getDateModified()));
-        text = text.replace(generateKeyForFields("Who Modified"), sanitizeString(apqRecord.getWhoModified()));
-        text = text.replace(generateKeyForFields("Who Modified Details"), getLoginIdDetailsString(apqRecord.getWhoModified()));
+
+        String whoModified = isNull(taskPlanRecord) ? apqRecord.getWhoModified() : taskPlanRecord.getWhoModified();
+        text = text.replace(generateKeyForFields(forSubject, "Who Modified"), sanitizeString(whoModified));
+        text = text.replace(generateKeyForFields(forSubject, "Who Modified Details"), getLoginIdDetailsString(whoModified));
+
         text = text.replace(generateKeyForFields("APQ Who Resp"), sanitizeString(apqRecord.getApqWhoResp()));
         text = text.replace(generateKeyForFields("APQ Who Resp Details"), getLoginIdDetailsString(apqRecord.getApqWhoResp()));
         text = text.replace(generateKeyForFields("Task Code"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskCode() : null));
@@ -4915,8 +4921,11 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields(forSubject, "Date Due"), getDateString(fmeRecord.getDueDate()));
         text = text.replace(generateKeyForFields(forSubject, "Date Extended"), getDateString(fmeRecord.getFmeExtension()));
         text = text.replace(generateKeyForFields(forSubject, "Date Modified"), getDateString(fmeRecord.getDateModified()));
-        text = text.replace(generateKeyForFields(forSubject, "Who Modified"), sanitizeString(fmeRecord.getWhoModified()));
-        text = text.replace(generateKeyForFields(forSubject, "Who Modified Details"), getLoginIdDetailsString(fmeRecord.getWhoModified()));
+
+        String whoModified = isNull(taskPlanRecord) ? fmeRecord.getWhoModified() : taskPlanRecord.getWhoModified();
+        text = text.replace(generateKeyForFields(forSubject, "Who Modified"), sanitizeString(whoModified));
+        text = text.replace(generateKeyForFields(forSubject, "Who Modified Details"), getLoginIdDetailsString(whoModified));
+
         text = text.replace(generateKeyForFields(forSubject, "FME Who Resp"), sanitizeString(fmeRecord.getFmeWhoResp()));
         text = text.replace(generateKeyForFields(forSubject, "FME Who Resp Details"), getLoginIdDetailsString(fmeRecord.getFmeWhoResp()));
         text = text.replace(generateKeyForFields(forSubject, "Task Item"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getItem() : null));
@@ -5000,8 +5009,11 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields(forSubject, "Date Extended"), getDateString(rskRecord.getRskExtension()));
         text = text.replace(generateKeyForFields(forSubject, "Date Modified"), getDateString(rskRecord.getDateModified()));
         text = text.replace(generateKeyForFields(forSubject, "DATE_MODIFIED"), getDateString(rskRecord.getDateModified()));
-        text = text.replace(generateKeyForFields(forSubject, "Who Modified"), sanitizeString(rskRecord.getWhoModified()));
-        text = text.replace(generateKeyForFields(forSubject, "Who Modified Details"), getLoginIdDetailsString(rskRecord.getWhoModified()));
+
+        String whoModified = isNull(taskPlanRecord) ? rskRecord.getWhoModified() : taskPlanRecord.getWhoModified();
+        text = text.replace(generateKeyForFields(forSubject, "Who Modified"), sanitizeString(whoModified));
+        text = text.replace(generateKeyForFields(forSubject, "Who Modified Details"), getLoginIdDetailsString(whoModified));
+
         text = text.replace(generateKeyForFields(forSubject, "RSK Who Resp"), sanitizeString(rskRecord.getRskWhoResp()));
         text = text.replace(generateKeyForFields(forSubject, "RSK Who Resp Details"), getLoginIdDetailsString(rskRecord.getRskWhoResp()));
         text = text.replace(generateKeyForFields(forSubject, "Task Risk"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getRisk() : null));

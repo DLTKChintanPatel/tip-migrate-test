@@ -1,4 +1,4 @@
-// LINT_TAG 72DE5C7DFABB2E5998C80C141A6898C6C3F6C8667D0BF64A53AFF57F74D664E7
+// LINT_TAG 12FFC74E8750EA944AF95BAA35A300BAEA241C5D433045E143BED180CFC44C54
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -206,7 +206,7 @@ public class SupplierCommunicationService {
     
     public SupplierCommunicationSaveResponseDTO checkForDuplicateLetterType(SupplierCommunicationDuplicateCheckRequestDTO request){
         SupplierCommunicationSaveResponseDTO response = new SupplierCommunicationSaveResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         boolean recordExists = supplierCommunicationDao.checkForDuplicateLetterType(request.getConfigName(), businessUnitList);
         response.setIsSuccess(recordExists);
         if (recordExists){

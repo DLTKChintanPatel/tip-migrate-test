@@ -78,14 +78,14 @@
 
   <database-object>
     <create>
-      CREATE INDEX "G_STANDARD_DISP002" ON "G_STANDARD_DISP" ("BUSINESS_UNIT", "R_STATUS", "SHORT_DESC")
+      CREATE INDEX "G_STANDARD_DISP003" ON "G_STANDARD_DISP" ("BUSINESS_UNIT", "R_STATUS", "SHORT_DESC")
     </create>
     <drop></drop>
   </database-object>
 
   <database-object>
     <create>
-      CREATE INDEX "G_STANDARD_DISP002" ON "G_STANDARD_DISP" ("BUSINESS_UNIT", "UNIQUESN", "R_STATUS")
+      CREATE INDEX "G_STANDARD_DISP004" ON "G_STANDARD_DISP" ("BUSINESS_UNIT", "UNIQUESN", "R_STATUS")
     </create>
     <drop></drop>
   </database-object>

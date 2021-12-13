@@ -1,4 +1,4 @@
-// LINT_TAG A2B26F9C652F26199C4E1C52E9FCFCEA5FA398ABE3EEBA21E9C4C4029F8F739D
+// LINT_TAG DDCA2BA56DA8DAD074913632BBD460F63F4B31B393F921BCFFEA71E4502BAB05
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -374,6 +374,16 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         Criteria cr = session.createCriteria(NcTaskCode.class);
         cr.add(Restrictions.eq("taskCode", taskCode));
         cr.add(Restrictions.in("businessUnit", businessUnit));
+        NcTaskCode ncTaskCode = (NcTaskCode) cr.uniqueResult();
+        return ncTaskCode;
+    }
+
+    public NcTaskCode getNcTaskCodeData(String taskCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTaskCode.class);
+        cr.add(Restrictions.eq("taskCode", taskCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
         NcTaskCode ncTaskCode = (NcTaskCode) cr.uniqueResult();
         return ncTaskCode;
     }
