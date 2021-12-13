@@ -276,7 +276,7 @@
           </column>
       </property>
       <property name="inspectionType" type="string">
-          <column length="2" name="INSPECTION_TYPE" not-null="true" default="'RI'">
+          <column length="2" name="INSPECTION_TYPE">
               <comment>Inspection Type: which type of inspection criteria are created from the bubbles.</comment>
           </column>
       </property>
