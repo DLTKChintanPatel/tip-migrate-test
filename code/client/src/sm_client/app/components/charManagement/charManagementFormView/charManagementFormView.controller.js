@@ -1,4 +1,4 @@
-// LINT_TAG B10D67EB80E90A7A760DB3DAB9D017E9435AF6A5E1CA6FE91695FCE567721382
+// LINT_TAG 2CE7F930E406A9D6640B080F00FE9FFA05B9C9E237FCE5EDAD0030436C8456BD
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -2838,6 +2838,7 @@ class CharManagementFormViewController extends CharManagementController {
         if (this.critRecordEdited) {
             this.critRecordList[this.currentBubbleRowIndex] = this.currentCritRecord;
             this.updateBubbleCritRecordList(this.currentBubbleRecord, this.critRecordList);
+            this.currentCriteriaModalScope.clearFlags();
             this.dataModified();
         }
         this.criteriaModalOpened = false;
@@ -2847,6 +2848,7 @@ class CharManagementFormViewController extends CharManagementController {
     criteriaClickCancel() {
         this.currentCriteriaModalScope.cancelEdit();
         this.critRecordList = JSON.parse(this.currentBubbleRecord.critRecordList);
+        this.currentCriteriaModalScope.clearFlags();
         this.criteriaModalOpened = false;
     }
 
@@ -2952,11 +2954,8 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     initCriteriaModal(criteriaScope) {
-        criteriaScope.externalScope = this;
-        criteriaScope.critRecord = this.currentCritRecord;
-        criteriaScope.isDataModified = false;
-        criteriaScope.requiredToolChanged = false;
-        criteriaScope.domain.customDataEdited = false;
+        criteriaScope.setDatafromExternal(this, this.currentCritRecord);
+        criteriaScope.clearFlags();
 
         if (this.charManagementRecord.inspectionType == "RI") {
             this.prepareRiDomain(criteriaScope);

@@ -1,4 +1,4 @@
-// LINT_TAG 8BAF19C827456D6B210027CDAB8C9D2FDEEB283487818EF8420E91DECFB5C557
+// LINT_TAG D5F8881C1F68B17F1FA8542016D4A86C3F303695D57FE6990D1CA180959DE555
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -211,7 +211,7 @@ class ReceivingInspectionCriteriaService {
                 if (options.data.measurementType == 'A') {
                     container.addClass('readonly');
                 } else if (options.data.measurementType == 'V') {
-                    if (options.data.gdtPrimary == '#' && !thisScope.isNullOrEmptyString(options.data.charDimensionProperties)) {
+                    if (options.data.toleranceType == 'P' && !thisScope.isNullOrEmptyString(options.data.charDimensionProperties)) {
                         container.append(thisScope.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRecordMeasurementPopUp(${options.rowIndex})"></i>`)(thisScope.scope));
                     }
                     if (options.data.measure !== null && options.data.measure !== undefined) {
