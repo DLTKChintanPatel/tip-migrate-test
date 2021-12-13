@@ -1,4 +1,4 @@
-// LINT_TAG 83EC5F0D7503C12A6030973BCF7F3F3BCF81F6906B2AAB3B77BCC12AB8BDBB25
+// LINT_TAG 66FA9EA8E55C25746F97758B34D4C89C56E6FFD8AB0824A4A4ECEA9C6A9D5214
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -67,6 +67,7 @@ public class CaTypeExt {
         this.reqApprRejectComment = "N";
         this.reqApprRejectReason = "N";
         this.editOwnerWoReverse = "F";
+        this.forceActionDueDate = "F";
     }
 
     public Long getDfltEffectivenessDays() {
