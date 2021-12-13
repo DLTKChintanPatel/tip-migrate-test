@@ -1,4 +1,4 @@
-// LINT_TAG 3651454ABD83EB7E931C13463C1F172B9AAEA7E3BDF1338CDE6CE106906C48E1
+// LINT_TAG A74B694ACFB165B2712AE027D7925CE7054CC10BE8B383D81F1FAC80559EDEB7
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -666,7 +666,7 @@ class CorrectiveActionController extends ComponentController {
     formatDatesDB ( caRecord ) {
         if ( caRecord ) {
             caRecord.caActionBy = caRecord.caActionBy ? this.dateToFrmtDate( caRecord.caActionBy ) : null;
-            caRecord.caDateCreat = caRecord.caDateCreat ? this.dateToFrmtDate( caRecord.caDateCreat ) : null;
+            caRecord.caDateCreat = caRecord.caDateCreat ? this.dateToFrmtDateDetailedWithoutAmPm( caRecord.caDateCreat ) : null;
             caRecord.caDateEff = caRecord.caDateEff ? this.dateToFrmtDate( caRecord.caDateEff ) : null;
             caRecord.caDateReq = caRecord.caDateReq ? this.dateToFrmtDate( caRecord.caDateReq ) : null;
             caRecord.caDAnswer = caRecord.caDAnswer ? this.dateToFrmtDate( caRecord.caDAnswer ) : null;
@@ -677,12 +677,11 @@ class CorrectiveActionController extends ComponentController {
             caRecord.customerDueDate = caRecord.customerDueDate ? this.dateToFrmtDate( caRecord.customerDueDate ) : null;
             caRecord.dateEffectVerified = caRecord.dateEffectVerified ? this.dateToFrmtDate( caRecord.dateEffectVerified ) : null;
             caRecord.dateIdentified = caRecord.dateIdentified ? this.dateToFrmtDate( caRecord.dateIdentified ) : null;
-            caRecord.dateModified = caRecord.dateModified ? this.dateToFrmtDate( caRecord.dateModified ) : null;
-            caRecord.dateModified = caRecord.dateModified ? this.dateToFrmtDate( caRecord.dateModified ) : null;
+            caRecord.dateModified = caRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( caRecord.dateModified ) : null;
             caRecord.datePcaVerified = caRecord.datePcaVerified ? this.dateToFrmtDate( caRecord.datePcaVerified ) : null;
             caRecord.dateResponseReceived = caRecord.dateResponseReceived ? this.dateToFrmtDate( caRecord.dateResponseReceived ) : null;
             caRecord.dateSubmitToCust = caRecord.dateSubmitToCust ? this.dateToFrmtDate( caRecord.dateSubmitToCust ) : null;
-            caRecord.flwDateModified = caRecord.flwDateModified ? this.dateToFrmtDate( caRecord.flwDateModified ) : null;
+            caRecord.flwDateModified = caRecord.flwDateModified ? this.dateToFrmtDateDetailedWithoutAmPm( caRecord.flwDateModified ) : null;
             caRecord.nextEscDate = caRecord.nextEscDate ? this.dateToFrmtDate( caRecord.nextEscDate ) : null;
             caRecord.dateEffectivenessDue = caRecord.dateEffectivenessDue ? this.dateToFrmtDate( caRecord.dateEffectivenessDue ) : null;
         }
