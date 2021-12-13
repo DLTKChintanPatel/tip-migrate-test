@@ -1,4 +1,4 @@
-// LINT_TAG 3F47CAB8F3DA7877285351293E9F29E39FDF33BC613E7E815B5AF1A9FFD4598C
+// LINT_TAG 584762A0F91512864849304B660E30BD08CE4C945055D790AD893CF24E32E477
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,15 @@ public class PartGroupToCommonCriteriaRequestDTO extends BaseDTO{
     private boolean rStatus; //nullable
     private boolean isNew; //nullable
     private long ipPgrpToCritPk;
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public String getPartGroup() {
         return partGroup;

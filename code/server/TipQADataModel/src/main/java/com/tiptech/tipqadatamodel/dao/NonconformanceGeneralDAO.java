@@ -1,4 +1,4 @@
-// LINT_TAG 8DAC141B03FA9471B0261E52713F9E15447E4A20E9C6B01EBF479B9AC4AE031F
+// LINT_TAG A2B26F9C652F26199C4E1C52E9FCFCEA5FA398ABE3EEBA21E9C4C4029F8F739D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -1132,6 +1132,26 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return true;
     }
 
+    public List<NcProgramToLogin> validateProgramNcrData(Session session, String programCode, String loginid, long ncProgramToLoginPk, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(NcProgramToLogin.class);
+        cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("loginid", loginid));
+        cr.add(Restrictions.ne("ncProgramToLoginPk", ncProgramToLoginPk));
+        List<NcProgramToLogin> result = cr.list();
+        return result;
+    }
+
+    public List<NcProLog> validateProjectNcrData(Session session, String ncProject, String loginid, long ncProLogPk, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(NcProLog.class);
+        cr.add(Restrictions.eq("ncProject", ncProject));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("loginid", loginid));
+        cr.add(Restrictions.ne("ncProLogPk", ncProLogPk));
+        List<NcProLog> result = cr.list();
+        return result;
+    }
+
     public void saveUpdateProjectToNcrApprovalCode(NcProLog ncProLog) {
 
         Transaction tx = null;
@@ -1165,11 +1185,25 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
     public GStandardDisp getDispCommentDataByShortDesc(String shortDesc, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getDispCommentDataByShortDesc(session, shortDesc, businessUnit);
+    }
+
+    public GStandardDisp getDispCommentDataByShortDesc(Session session, String shortDesc, String businessUnit) {
         Criteria cr = session.createCriteria(GStandardDisp.class);
         cr.add(Restrictions.eq("shortDesc", shortDesc));
         cr.add(Restrictions.in("businessUnit", businessUnit));
         GStandardDisp dispCommentData = (GStandardDisp) cr.uniqueResult();
         return dispCommentData;
+    }
+
+    public List<NcStdDspToFct> validateFactoryDspData(Session session, String factoryCode, long uniquesn, long ncStdDspToFctPk, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(NcStdDspToFct.class);
+        cr.add(Restrictions.eq("factoryCode", factoryCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("uniquesn", uniquesn));
+        cr.add(Restrictions.ne("ncStdDspToFctPk", ncStdDspToFctPk));
+        List<NcStdDspToFct> result = cr.list();
+        return result;
     }
 
     public List<NcStdDspToFct> getFactoryDispCommentsData(String factoryCode, List<String> businessUnits) {

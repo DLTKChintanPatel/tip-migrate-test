@@ -1,4 +1,4 @@
-// LINT_TAG 8DFE8C05D41C9C171A9E58C8F9AF39721FBC7C3F7B1EEB6AD6260D98CF4029A1
+// LINT_TAG 9791C5C96BD04E26DC9910CF92642763550C670EAE4C2361F82315B90911E97
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -464,7 +464,12 @@ public class NonconformanceGeneralService extends BaseDAO {
         NcTaskPlanTemplateNameResponseDTO response = new NcTaskPlanTemplateNameResponseDTO();
         List<TaskPlanTemplateLowerDTO> res = new ArrayList();
 
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        }
         List<NcTaskPlanTemplateLower> ncTaskPlanTemplateLowerData = nonconformanceGeneralDAO.getNcTaskPlanTemplateLowerData(request.getTemplateUlsn(), businessUnits);
 
         for (int i = 0; i < ncTaskPlanTemplateLowerData.size(); i++) {
@@ -1149,7 +1154,12 @@ public class NonconformanceGeneralService extends BaseDAO {
         ProgramNcrApprovalDataResponseDTO response = new ProgramNcrApprovalDataResponseDTO();
         List<ProgramLoginRelDTO> res = new ArrayList();
 
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        }
         List<NcProgramToLogin> programLoginData = nonconformanceGeneralDAO.getProgramLoginIdData(request.getProgramCode(), businessUnits);
 
         for (int i = 0; i < programLoginData.size(); i++) {
@@ -1168,20 +1178,49 @@ public class NonconformanceGeneralService extends BaseDAO {
     public ProgramNcrApprovalDataResponseDTO saveUpdateProgramNcrApprovalCodeData(ProgramNcrApprovalRelSaveRequestDTO request) {
         ProgramNcrApprovalDataResponseDTO response = new ProgramNcrApprovalDataResponseDTO();
 
-        for (int i = 0; i < request.getNcProgramToLoginRel().size(); i++) {
-            AcIds loginIdData = userDAO.getAcIds(request.getNcProgramToLoginRel().get(i).getLoginid());
-            if (!isNull(loginIdData)) {
-                if (request.getOldRecordKey() != 0) {
-                    nonconformanceGeneralDAO.deleteProgramToNcrApprovalCode(request.getOldRecordKey());
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            for(NcProgramToLogin rel : request.getNcProgramToLoginRel()) {
+                AcIds loginIdData = userDAO.getAcIds(session, rel.getLoginid());
+                if (!isNull(loginIdData)) {
+                    // need to check for existing relation
+                    List<NcProgramToLogin> duplicateCheck =  nonconformanceGeneralDAO.validateProgramNcrData(session, rel.getProgramCode(), rel.getLoginid(), rel.getNcProgramToLoginPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, rel.getBusinessUnit()));
+                    if(duplicateCheck != null && duplicateCheck.size() > 0){
+                        response.setMessage("DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST");
+                        break;
+                    }
+                    nonconformanceGeneralDAO.saveOrUpdate(session, rel);
+                } else {
+                    response.setMessage("ENTER_VALID_LOGIN_ID");
+                    break;
                 }
-                nonconformanceGeneralDAO.saveUpdateProgramNcrApprovalCodeData(request.getNcProgramToLoginRel().get(i));
-                ProgramListRequestDTO programListRequestDTO = new ProgramListRequestDTO();
-                programListRequestDTO.setProgramCode(request.getProgramCode());
-                response = getProgramNcrApprovalData(programListRequestDTO);
+            }
+            if(isNullorEmpty(response.getMessage())) {
+                tx.commit();
             } else {
-                response.setMessage("ENTER_VALID_LOGIN_ID");
+                tx.rollback();
+            }
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
             }
         }
+
+        ProgramListRequestDTO programListRequestDTO = new ProgramListRequestDTO();
+        programListRequestDTO.setProgramCode(request.getProgramCode());
+        programListRequestDTO.setBusinessUnit(request.getBusinessUnit());
+        programListRequestDTO.setQueryLbu(request.getQueryLbu());
+        response = getProgramNcrApprovalData(programListRequestDTO);
+
         return response;
     }
 
@@ -1191,6 +1230,8 @@ public class NonconformanceGeneralService extends BaseDAO {
         nonconformanceGeneralDAO.deleteProgramToNcrApprovalCode(request.getNcProgramToLoginPk());
         ProgramListRequestDTO programListRequestDTO = new ProgramListRequestDTO();
         programListRequestDTO.setProgramCode(request.getProgramCode());
+        programListRequestDTO.setBusinessUnit(request.getBusinessUnit());
+        programListRequestDTO.setQueryLbu(request.getQueryLbu());
         response = getProgramNcrApprovalData(programListRequestDTO);
 
         return response;
@@ -1200,7 +1241,12 @@ public class NonconformanceGeneralService extends BaseDAO {
         ProjectNcrApprovalDataResponseDTO response = new ProjectNcrApprovalDataResponseDTO();
         List<ProjectLoginRelDTO> res = new ArrayList();
 
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        }
         List<NcProLog> projectLoginData = nonconformanceGeneralDAO.getProjectLoginIdData(request.getProject(), businessUnits);
 
         for (int i = 0; i < projectLoginData.size(); i++) {
@@ -1219,20 +1265,49 @@ public class NonconformanceGeneralService extends BaseDAO {
     public ProjectNcrApprovalDataResponseDTO saveUpdateProjectToNcrApprovalCode(ProjectNcrApprovalRelSaveRequestDTO request) {
         ProjectNcrApprovalDataResponseDTO response = new ProjectNcrApprovalDataResponseDTO();
 
-        for (int i = 0; i < request.getNcProjectToLoginRel().size(); i++) {
-            AcIds loginIdData = userDAO.getAcIds(request.getNcProjectToLoginRel().get(i).getLoginid());
-            if (!isNull(loginIdData)) {
-                if (request.getOldRecordKey() != 0) {
-                    nonconformanceGeneralDAO.deleteProjectToNcrApprovalCode(request.getOldRecordKey());
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            for(NcProLog rel : request.getNcProjectToLoginRel()) {
+                AcIds loginIdData = userDAO.getAcIds(session, rel.getLoginid());
+                if (!isNull(loginIdData)) {
+                    // need to check for existing relation
+                    List<NcProLog> duplicateCheck =  nonconformanceGeneralDAO.validateProjectNcrData(session, rel.getNcProject(), rel.getLoginid(), rel.getNcProLogPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, rel.getBusinessUnit()));
+                    if(duplicateCheck != null && duplicateCheck.size() > 0){
+                        response.setMessage("DUPLICATE_PROJECT_TO_LOGIN_ID_REL_EXIST");
+                        break;
+                    }
+                    nonconformanceGeneralDAO.saveOrUpdate(session, rel);
+                } else {
+                    response.setMessage("ENTER_VALID_LOGIN_ID");
+                    break;
                 }
-                nonconformanceGeneralDAO.saveUpdateProjectToNcrApprovalCode(request.getNcProjectToLoginRel().get(i));
-                ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
-                projectListRequestDTO.setProject(request.getNcProject());
-                response = getProjectNcrApprovalData(projectListRequestDTO);
+            }
+            if(isNullorEmpty(response.getMessage())) {
+                tx.commit();
             } else {
-                response.setMessage("ENTER_VALID_LOGIN_ID");
+                tx.rollback();
+            }
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
             }
         }
+
+        ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
+        projectListRequestDTO.setProject(request.getNcProject());
+        projectListRequestDTO.setBusinessUnit(request.getBusinessUnit());
+        projectListRequestDTO.setQueryLbu(request.getQueryLbu());
+        response = getProjectNcrApprovalData(projectListRequestDTO);
+
         return response;
     }
 
@@ -1242,6 +1317,8 @@ public class NonconformanceGeneralService extends BaseDAO {
         nonconformanceGeneralDAO.deleteProjectToNcrApprovalCode(request.getNcProLogPk());
         ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
         projectListRequestDTO.setProject(request.getNcProject());
+        projectListRequestDTO.setBusinessUnit(request.getBusinessUnit());
+        projectListRequestDTO.setQueryLbu(request.getQueryLbu());
         response = getProjectNcrApprovalData(projectListRequestDTO);
 
         return response;
@@ -1250,8 +1327,12 @@ public class NonconformanceGeneralService extends BaseDAO {
     public FactoryDispositionCommentDataResponseDTO getFactoryDispCommentsData(FactoryListRequestDTO request) {
         FactoryDispositionCommentDataResponseDTO response = new FactoryDispositionCommentDataResponseDTO();
         List<FactoryDisposionCommentRelDTO> res = new ArrayList();
-
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
+        }
         List<NcStdDspToFct> factoryDispData = nonconformanceGeneralDAO.getFactoryDispCommentsData(request.getFactoryCode(), businessUnits);
 
         for (int i = 0; i < factoryDispData.size(); i++) {
@@ -1281,27 +1362,52 @@ public class NonconformanceGeneralService extends BaseDAO {
     public FactoryDispositionCommentDataResponseDTO saveUpdateFactoryToDispComment(FactoryDispositionCommentRelSaveRequestDTO request) {
         FactoryDispositionCommentDataResponseDTO response = new FactoryDispositionCommentDataResponseDTO();
 
-        for (int i = 0; i < request.getgFactoryDispositionRel().size(); i++) {
-            GStandardDisp dispCommentData = nonconformanceGeneralDAO.getDispCommentDataByShortDesc(request.getgFactoryDispositionRel().get(i).getShortDesc(), request.getgFactoryDispositionRel().get(i).getBusinessUnit());
-            if (!isNull(dispCommentData)) {
-                if (request.getOldRecordKey() != 0) {
-                    nonconformanceGeneralDAO.deleteFactoryToDispositionComment(request.getOldRecordKey());
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            for(FactoryDisposionCommentRelDTO rel : request.getgFactoryDispositionRel()) {
+                GStandardDisp dispCommentData = nonconformanceGeneralDAO.getDispCommentDataByShortDesc(session, rel.getShortDesc(), rel.getBusinessUnit());
+                if (!isNull(dispCommentData)) {
+                    // need to check for existing relation
+                    List<NcStdDspToFct> duplicateCheck =  nonconformanceGeneralDAO.validateFactoryDspData(session, rel.getFactoryCode(), rel.getUniquesn(), rel.getNcStdDspToFctPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, rel.getBusinessUnit()));
+                    if(duplicateCheck != null && duplicateCheck.size() > 0){
+                        response.setMessage("DUPLICATE_FACTORY_TO_DISP_COMMENT_REL_EXIST");
+                        break;
+                    }
+                    NcStdDspToFct ncStdDspToFct = new NcStdDspToFct();
+                    PropertyHelper.copyProperties(rel, ncStdDspToFct);
+                    ncStdDspToFct.setUniquesn(dispCommentData.getUniquesn());
+                    nonconformanceGeneralDAO.saveOrUpdate(session, ncStdDspToFct);
+                } else {
+                    response.setMessage("ENTER_VALID_DISP_COMMENT");
+                    break;
                 }
-                NcStdDspToFct ncStdDspToFct = new NcStdDspToFct();
-                PropertyHelper.copyProperties(request.getgFactoryDispositionRel().get(i), ncStdDspToFct);
-//                if(request.getgFactoryDispositionRel().get(i).isTextEdited()){
-//                    dispCommentData.setStandDispMtsn(memoService.saveMemo("NC", request.getgFactoryDispositionRel().get(i).getBusinessUnit(), request.getgFactoryDispositionRel().get(i).getMemoText(), request.getgFactoryDispositionRel().get(i).getStandDispMtsn()));
-//                }
-                ncStdDspToFct.setUniquesn(dispCommentData.getUniquesn());
-                nonconformanceGeneralDAO.saveUpdateFactoryToDispComment(ncStdDspToFct);
-//                nonconformanceGeneralDAO.saveUpdateStandardDispComment(dispCommentData);
-                FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
-                factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
-                response = getFactoryDispCommentsData(factoryListRequestDTO);
+            }
+            if(isNullorEmpty(response.getMessage())) {
+                tx.commit();
             } else {
-                response.setMessage("ENTER_VALID_DISP_COMMENT");
+                tx.rollback();
+            }
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
             }
         }
+
+        FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
+        factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
+        factoryListRequestDTO.setQueryLbu(request.getQueryLbu());
+        factoryListRequestDTO.setBusinessUnit(request.getBusinessUnit());
+        response = getFactoryDispCommentsData(factoryListRequestDTO);
+
         return response;
     }
 
@@ -1311,6 +1417,8 @@ public class NonconformanceGeneralService extends BaseDAO {
         nonconformanceGeneralDAO.deleteFactoryToDispositionComment(request.getNcStdDspToFctPk());
         FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
         factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
+        factoryListRequestDTO.setQueryLbu(request.getQueryLbu());
+        factoryListRequestDTO.setBusinessUnit(request.getBusinessUnit());
         response = getFactoryDispCommentsData(factoryListRequestDTO);
 
         return response;
