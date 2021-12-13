@@ -1,4 +1,4 @@
-// LINT_TAG A833342584C742B1B817382AD78C737252EE56CDAC826D6FA0E9A84C4E23DB2D
+// LINT_TAG 551D2C19537A3E357CA2BB066794C839F44FFA064AB49C95876C632BEA192E39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6982,6 +6982,9 @@ public class InterfaceToTipQaDataService {
                 riTransact.setCustom2(stgSerialNum.getCustom2());
                 riTransact.setCustom3(stgSerialNum.getCustom3());
                 riTransact.setHostOrderNumber(stgSerialNum.getHostOrderNumber());
+                if(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType()) && isNull(riTransact.getShelfLifeExpire())) {
+                    riTransact.setShelfLifeExpire(stgSerialNum.getShelfLifeExpire());
+                }
 
                 if("T".equals(riSetup.getAllowAutoGenTraceCode())) {
                     if ("L".equals(riSetup.getTraceCodeMethod())) {

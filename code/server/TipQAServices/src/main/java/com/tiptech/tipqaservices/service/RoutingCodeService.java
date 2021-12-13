@@ -1,4 +1,4 @@
-// LINT_TAG 343B16B6A05EC0311BF3CEB015EC93D79B28C3832901037A0D6450F8BD8F7F4A
+// LINT_TAG 2AB23E034A37D9D2F2D8BB9F57F297596039963704B9D2E0C4EB64EFF5F0CA89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -118,7 +118,8 @@ public class RoutingCodeService {
     public RoutingAuditListResponseDTO getRoutingAuditList(RoutingListRequestDTO req){
        RoutingAuditListResponseDTO response = new RoutingAuditListResponseDTO();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
-       response.setRouteCodeList(routeCodeDAO.getRouteCodeAuditList(req.getRouteCode(), req.getRoutingSequenceId(), businessUnitList));
+       response.setRouteCodeList(routeCodeDAO.getRouteCodeAuditList(req.getRouteCode(), req.getRoutingSequenceId(), businessUnitList,
+               req.getRoutingNumber(), req.getMrpRouteRev(), req.getAlternate(), req.getPlanNumber(), req.getPlanRevision()));
        return response;
    }
    

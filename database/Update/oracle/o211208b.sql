@@ -51,13 +51,6 @@ BEGIN
         WHEN object_exists THEN
             NULL;
         END;
-
-        BEGIN
-            Execute Immediate 'CREATE UNIQUE INDEX EXTERNAL_CLOCK_DATA_PK ON EXTERNAL_CLOCK_DATA (EXTERNAL_CLOCK_DATA_PK)';
-        EXCEPTION
-        WHEN object_exists THEN
-            NULL;
-        END;
         
         BEGIN
             Execute Immediate 'CREATE INDEX EXTERNAL_CLOCK_DATA001 ON EXTERNAL_CLOCK_DATA (LOGINID, BUSINESS_UNIT)';

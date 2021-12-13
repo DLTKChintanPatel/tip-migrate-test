@@ -1,4 +1,4 @@
-// LINT_TAG A1AE6F2268C375D5AA9020BA33A8621BE0A70ED464AC75356D8787510EB90A09
+// LINT_TAG C3435952357A9EFB36615A10C8C16349E05C20F28D81693531F7D77452729A74
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1472,7 +1472,7 @@ public class ReceivingInspectionService {
         req.setSiteCode(riRecord.getSiteCode());
         req.setManufacturer(riRecord.getManufacturer());
         req.setIncludeMbu(false);
-        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(session, req, riSetup, buList);
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(session, req, riSetup, buList, true);
         if (!riFaiList.isEmpty()) {
             return receivingDAO.getFaiIncompleteCritCodes(session, riRecord.getBusinessUnit(), riFaiList.get(0).getRisn());
         } else {
@@ -7391,7 +7391,8 @@ public class ReceivingInspectionService {
 //          saveGHostTransPerNcline(gHostTrans, riRecord); // will create only one GHostTrans record for this time
 //      }
 
-        GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
+        GItemMaster gItemMaster = itemDAO.getItemMasterAll(riRecord.getPartNumber(), "A", businessUnitService.getBusinessUnitList(riRecord.getBusinessUnit()) );
+
         boolean isDeltekInterface = MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType());
         if(transactList != null) {
             RiTransactDAO.sortRiTransactForDeltek(transactList); // till now there is no way to relate GhostTransDisp with RiTransact later, Only probable way is to depend on order
@@ -9034,7 +9035,7 @@ public class ReceivingInspectionService {
         faiReq.setManufacturer(riRecord.getManufacturer());
         faiReq.setIncludeMbu(false);
 
-        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(faiReq, riSetup, buList);
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(faiReq, riSetup, buList, true);
 
         if((riFaiList == null || riFaiList.isEmpty()) && "T".equals(riSetup.getActivateFirstArticle())) {
             isFaiRequired = true;

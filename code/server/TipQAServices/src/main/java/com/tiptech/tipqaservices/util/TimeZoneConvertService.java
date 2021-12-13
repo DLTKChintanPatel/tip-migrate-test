@@ -54,11 +54,13 @@ import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToProcTabDTO;
 import com.tiptech.tipqaservices.dto.AmRecordAndDescriptionDTO;
 import com.tiptech.tipqaservices.service.UserInfo;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
@@ -286,12 +288,17 @@ public class TimeZoneConvertService {
         }
     }
 
-    public void convertTimeZoneForCaActionHistory(List<CaAging> caAgingList) throws Exception {
+    public List<CaAging> convertTimeZoneForCaActionHistory(List<CaAging> caAgingList) throws Exception {
+        List<CaAging> convertedCaAgingList = new ArrayList<>();
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"prevActionDate", "actionDate"};
         for(CaAging caAging : caAgingList) {
-            convertToBuTimeZoneForObject(caAging, fields, timeZoneId);
+            CaAging copiedCaAging = new CaAging();
+            BeanUtils.copyProperties(caAging, copiedCaAging);
+            convertToBuTimeZoneForObject(copiedCaAging, fields, timeZoneId);
+            convertedCaAgingList.add(copiedCaAging);
         }
+        return convertedCaAgingList;
     }
 
     public void convertTimeZoneForChAging(List<ChAging> chAgingList) throws Exception {
@@ -318,12 +325,17 @@ public class TimeZoneConvertService {
         }
     }
 
-    public void convertTimeZoneForNcAging(List<NcAging> ncAgingList) throws Exception{
+    public ArrayList<NcAging> convertTimeZoneForNcAging(List<NcAging> ncAgingList) throws Exception{
+        ArrayList<NcAging> convertedNcAgingList = new ArrayList<>();
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"prevActionDate", "actionDate"};
         for(NcAging ncAging : ncAgingList) {
-            convertToBuTimeZoneForObject(ncAging, fields, timeZoneId);
+            NcAging copiedNcAging = new NcAging();
+            BeanUtils.copyProperties(ncAging, copiedNcAging);
+            convertToBuTimeZoneForObject(copiedNcAging, fields, timeZoneId);
+            convertedNcAgingList.add(copiedNcAging);
         }
+        return convertedNcAgingList;
     }
 
     public void convertTimeZoneForSrReceiver(List<SrReceiver> srReceiverList) throws Exception {

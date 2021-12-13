@@ -1,4 +1,4 @@
-// LINT_TAG 87A4CF9C8B8C9A8907A4BE3E73C4C0BEB5C37BE1823052BB792564934C5706C1
+// LINT_TAG CB6342C8D3AAD46DA84B6DF2DAF7DF27947EC0B8FD6C7B5A512334EC7EF8C272
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -734,7 +734,7 @@ public class CorrectiveActionReportService {
 
         //CA Action History Data        
         List<CaAging> actionHistoryData = fillActionHistory(session, caRecord);
-        timeZoneConvertService.convertTimeZoneForCaActionHistory(actionHistoryData);
+        actionHistoryData = timeZoneConvertService.convertTimeZoneForCaActionHistory(actionHistoryData);
         JRBeanCollectionDataSource caActionHistoryDataSource = new JRBeanCollectionDataSource(actionHistoryData);
 
         //CA Task Plan Data        

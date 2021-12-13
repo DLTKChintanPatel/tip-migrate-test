@@ -1,4 +1,4 @@
-// LINT_TAG 8F7DF8CB3DDE6060A390069D7AA611318673D8C750740E6EDBA3C692E7DEFA3
+// LINT_TAG 649DD8810B969CE0ABC8AD0F6BCB406EC1F2CA067126B3BE0C4DD90957466ADD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -524,14 +524,16 @@ public class ComplaintHandlingService {
     }
     
     private void saveChSerialMaster(List<ChSerialMaster> serials, long chsn, String businessUnit ) throws IllegalAccessException, InvocationTargetException{
-        if (serials != null && serials.size() > 0) {
-            List<ChSerialMaster> chSerialMasters = complaintHandlingDAO.getChSerialMaster(chsn, businessUnit);
+        List<ChSerialMaster> chSerialMasters = complaintHandlingDAO.getChSerialMaster(chsn, businessUnit);
+        if ((serials != null && serials.size() > 0) || (chSerialMasters != null && chSerialMasters.size() > 0)) {
             for (ChSerialMaster serialMaster : chSerialMasters) {
                 boolean serialIsExits = false;
-                for (int i = 0; i < serials.size(); i++) {
-                    if (serialMaster.getSn().equals(serials.get(i).getSn())) {
-                        serialIsExits = true;
-                        break;
+                if (serials != null) {
+                    for (int i = 0; i < serials.size(); i++) {
+                        if (serialMaster.getSn().equals(serials.get(i).getSn())) {
+                            serialIsExits = true;
+                            break;
+                        }
                     }
                 }
                 //If serial is not exits then delete from Master table before Update

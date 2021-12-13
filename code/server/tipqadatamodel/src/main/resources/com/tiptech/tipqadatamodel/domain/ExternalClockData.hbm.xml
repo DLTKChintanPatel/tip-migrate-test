@@ -52,14 +52,6 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "EXTERNAL_CLOCK_DATA_PK" ON "EXTERNAL_CLOCK_DATA" ("EXTERNAL_CLOCK_DATA_PK")
-        </create>
-        <drop></drop>
-    </database-object>
-
-
-    <database-object>
-        <create>
             CREATE INDEX "EXTERNAL_CLOCK_DATA001" ON "EXTERNAL_CLOCK_DATA" ("LOGINID", "BUSINESS_UNIT")
         </create>
         <drop></drop>
