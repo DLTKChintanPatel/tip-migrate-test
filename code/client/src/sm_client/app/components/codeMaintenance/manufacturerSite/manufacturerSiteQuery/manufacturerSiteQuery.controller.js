@@ -1,4 +1,4 @@
-// LINT_TAG F678574D06C68BB8759BF1414A5367EA79625F7AC980DC1D2C336B523DD99DAA
+// LINT_TAG FDD31F37130CB7C1CD05381AB67B523EE66618409E92849C273D03A64179B31
 'use strict';
 import $log from 'hlog';
 import ManufacturerSiteController from '../manufacturerSite.controller';
@@ -22,6 +22,7 @@ class ManufacturerSiteQueryController extends ManufacturerSiteController {
         $log.info('clearQuery');
         this.domain.queryData = {};
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -31,6 +32,7 @@ class ManufacturerSiteQueryController extends ManufacturerSiteController {
             "manufactureSiteDesc": this.domain.queryData.manufactureSiteDesc,
             "rStatus":             this.domain.active == true ? "A" : "I",
             "businessUnit":        this.userData.businessUnit,
+            "queryLbu":            this.domain.queryData.usingChildren
         };
         this.manufacturerSiteQueryService.getManufacturerSiteList(params)
             .then(data => {

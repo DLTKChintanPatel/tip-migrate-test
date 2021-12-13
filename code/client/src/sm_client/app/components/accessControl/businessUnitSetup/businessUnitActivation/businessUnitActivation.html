@@ -452,6 +452,21 @@
                         <div class="col-sm-12">
                             <div class="row">
                                 <div class="col-md-6 col-sm-10">
+                                    <label style="float:right">{{vm.vari[0].SEND_TIME_CHARGING_DATA_EXTERNALLY}}</label>
+                                </div>
+                                <div class="col-md-1 col-sm-2">
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.gBusinessUnitExt.sendLaborChargingDataExt" ng-true-value="'T'" ng-false-value="'F'"
+                                        ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateTimeCharging == 'F'" ng-change="vm.dataModified()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-12">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-md-6 col-sm-10">
                                     <label style="float:right">{{vm.vari[0].ALLOW_MULTI_TIME}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-2">

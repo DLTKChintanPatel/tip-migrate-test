@@ -1,4 +1,4 @@
-// LINT_TAG 72821B433E58B722FDEDACB8CFC4CDD20DC15870F335D2E000158E6DB6C4B10B
+// LINT_TAG D75FD75A9D21328DA2148A92BF66E1CA59A04EDB4414726DEE3B6BA158498C25
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +14,7 @@ class AuditObjectiveCommentsDomain {
         this.currentRecordIndex = -1;
         this.readOnly = false;
         this.recordChanged = false;
+        this.usingChildren = false;
     }
 
     clear() {

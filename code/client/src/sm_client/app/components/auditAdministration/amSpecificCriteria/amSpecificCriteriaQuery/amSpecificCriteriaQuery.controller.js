@@ -1,4 +1,4 @@
-// LINT_TAG 8C4D59ED1F874D2DC39A00D6C46D3A386238D3E1E8845AD5DF3A8B64A54606B1
+// LINT_TAG 55DA90541316BAE5700B2A4D3416022480D22DA309D747D8452D3EC8842D1C
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -74,7 +74,8 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
             "location":     this.domain.query.locationCode,
             "auditType":    this.domain.query.auditType,
             "orderBy":      this.domain.query.orderBy,
-            "rStatus":      this.domain.query.active ? 'A' : 'I'
+            "rStatus":      this.domain.query.active ? 'A' : 'I',
+            "queryLbu":     this.domain.query.usingChildren
         };
         this.amSpecificCriteriaService.queryAmSpecificCriteria( params ).then( data => {
             $log.info("queryAmSpecificCriteria result: ", data);
@@ -108,6 +109,7 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
             "auditType":      '',
             "orderBy":        '',
             "active":         true,
+            "usingChildren":  false
         };
         this.updatedSupplier();
         // this.domain.clear();

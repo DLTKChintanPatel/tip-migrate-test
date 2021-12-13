@@ -10980,6 +10980,36 @@ class DataService {
         return this.doPut('tcm/validateStockRoomLocation', params);
     }
 
+    getExtClockedInDataForCurrentLoggedInUser(params) {
+        return this.doPut('sf/getExternalClockedInData', params);
+    }
+
+    externalClockInOut(params) {
+        return this.doPut('sf/externalClockInOut', params);
+    }
+
+    // Setting data for sending clock on/off data to external API
+
+    setSelectedWorkOrderData(data) {
+        this.selectedWorkOrderData = data;
+    }
+
+    getSelectedWorkOrderData() {
+        return this.selectedWorkOrderData;
+    }
+
+    setCurrentOperationInfo(data) {
+        this.currentOperationInfo = data;
+    }
+
+    getCurrentOperationInfo() {
+        return this.currentOperationInfo;
+    }
+
+    updateWorkOrder(params) {
+        return this.doPut('updateWorkOrder', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

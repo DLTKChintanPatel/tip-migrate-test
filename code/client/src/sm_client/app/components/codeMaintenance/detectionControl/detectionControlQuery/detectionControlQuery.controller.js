@@ -1,4 +1,4 @@
-// LINT_TAG C53BBA0D4154CE018BC6573A8D9AC5DD58BC4EC077D547DFE5AF8A249B3CD325
+// LINT_TAG 81F84D02DEB16D9C4148D7DA5552B18F90A4D0C4AD73335E48D331D171925837
 'use strict';
 import $log from 'hlog';
 import DetectionControlController from '../detectionControl.controller';
@@ -16,6 +16,7 @@ class DetectionControlQueryController extends DetectionControlController {
 
     clearQuery() {
         this.domain.queryData = [];
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -25,7 +26,8 @@ class DetectionControlQueryController extends DetectionControlController {
         let params = {
             "detectionControl": this.domain.queryData.detectionControl,
             "rStatus":          this.domain.active == true ? "A" : "I",
-            "businessUnit":     this.userData.businessUnit
+            "businessUnit":     this.userData.businessUnit,
+            "queryLbu":         this.domain.queryData.usingChildren
         };
         this.dataService.getDetectionControlList( params )
             .then( data => {

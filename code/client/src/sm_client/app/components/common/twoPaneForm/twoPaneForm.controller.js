@@ -1,4 +1,4 @@
-// LINT_TAG 278DB2C458F77DB26A95D03DC2E83D12E5D7A39B81F311920F48AE792BBE2A79
+// LINT_TAG DFD13932C80E2E7D9F9274450A4BAE70AED7CC5FBC5CEDAAE8CB9F5CDBB051D6
 'use strict';
 import $log from 'hlog';
 
@@ -12,7 +12,9 @@ class TwoPaneFormController {
         this.name = 'twoPaneForm';
         this.dataService = dataService;
         this.scope = $scope;
-        this.userData = this.dataService.getUser().getUserData();
+        if (this.dataService.getUser()) {
+            this.userData = this.dataService.getUser().getUserData();
+        }
         this.vari = this.dataService.returnLanguage();
         lrmc = this;
         $log.info("twopane constructor: lrmc = " + lrmc);

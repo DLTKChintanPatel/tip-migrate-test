@@ -1,4 +1,4 @@
-// LINT_TAG 1405AB0B08EF0A6D83C4E1460078F37DE21EC17025B725559AD88FBBECBB5E98
+// LINT_TAG 8544B89D95E97E5C7F2A4C3D47E9E57138B9AA168198FBDD72917E465633DEF4
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -2545,7 +2545,7 @@ class SourceResultsController extends SourceInspectionController {
             "risn":         siRecord.risn,
             "supplier":     siRecord.supplier,
             "lotQty":       siRecord.lotQty,
-            "poNumber":     angular.uppercase(siRecord.poNumber),
+            "poNumber":     lodash.upperCase(siRecord.poNumber),
             "poLine":       siRecord.lineNumber,
             "partNumber":   siRecord.partNumber,
             "manufacturer": siRecord.manufacturer,

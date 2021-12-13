@@ -1,7 +1,8 @@
-// LINT_TAG 49FED8527258C5D2BA4A86E1FC680158A5865A83E9D7BCC0C01CB17A0139B800
+// LINT_TAG ED622BDD4F5675348104006647F31213B259A4E8F7C9A202D90382A2052CB855
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
+import lodash from 'lodash';
 
 class tcDetailService {
     constructor ( dataService ) {
@@ -2220,18 +2221,18 @@ class tcDetailService {
             }
 
             if (e.newData.llSerialNumber) {
-                e.newData.llSerialNumber = angular.uppercase(e.newData.llSerialNumber);
+                e.newData.llSerialNumber = lodash.upperCase(e.newData.llSerialNumber);
                 thisScope.llSerialNumberChanged = e.newData.llSerialNumber != e.oldData.llSerialNumber;
                 thisScope.oldLlSerialNumber = e.oldData.llSerialNumber;
             }
 
             if (e.newData.llPartNumber) {
-                e.newData.llPartNumber = angular.uppercase( e.newData.llPartNumber );
+                e.newData.llPartNumber = lodash.upperCase( e.newData.llPartNumber );
                 thisScope.llPartNumberChanged = e.newData.llPartNumber != e.oldData.llPartNumber;
             }
 
             if (e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== "") {
-                e.newData.llRefDesignator = angular.uppercase(e.newData.llRefDesignator);
+                e.newData.llRefDesignator = lodash.upperCase(e.newData.llRefDesignator);
                 if (!e.oldData.isInserted) {
                     e.newData.isModified = true;
                 }

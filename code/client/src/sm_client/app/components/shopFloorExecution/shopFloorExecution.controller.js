@@ -1,4 +1,4 @@
-// LINT_TAG E91DD435C2359C7AA23C7F3CE522E46789C7B92F9A7085C65424822D8454C8A8
+// LINT_TAG 41D0748C23FEEBAC284E8643ECE8420C2B6042D764688AFAB16A8960FF081FF1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -642,6 +642,8 @@ class ShopFloorExecutionController extends ComponentController {
                         //User going to leave the page, unscubscribe
                         this.notificationService.unsubscribe(this.userData.businessUnit, this);
                     }
+                    this.dataService.setSelectedWorkOrderData(null);
+                    this.dataService.setCurrentOperationInfo(null);
                 }
                 if (!this.objectIsEmpty(this.domain.currentSelectedBatch)) {
                     this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk, true);
@@ -1435,6 +1437,7 @@ class ShopFloorExecutionController extends ComponentController {
         let self = thisScope;
         self.domain.current.recordIndex = rowIndex;
         self.domain.selectedWorkOrderData = rowData;
+        this.dataService.setSelectedWorkOrderData(rowData);
         self.domain.currentOperationInfo = {};
         self.setHeaderInfo(rowData, self);
         self.domain.stepsToColor = [];
@@ -1774,6 +1777,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.scope.$broadcast('OPERATION_CHANGED');
             this.domain.opChngEventBroadcastedFromOpSelChange = true;
         }
+        this.dataService.setCurrentOperationInfo(this.domain.currentOperationInfo);
     }
 
     enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, parentScope) {
@@ -3628,7 +3632,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.toolNumEntry.toolNum = lodash.upperCase(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
         }
     }
@@ -4171,7 +4175,7 @@ class ShopFloorExecutionController extends ComponentController {
             {
                 "alignment":    'center',
                 "dataField":    'operator',
-                "caption":      lang.OPERATOR,
+                "caption":      lang.OPERATOR_ASSIGNED,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }
@@ -9365,7 +9369,7 @@ class ShopFloorExecutionController extends ComponentController {
                 //             }
                 //         } else if ((!column.dataType || column.dataType === 'string') && column.dataField !== 'buildComment' && column.dataField !== 'whoConfirmed' && column.dataField !== 'whoQaConfirmed' && column.dataField !== 'llPartPlanner' && column.dataField !== 'rawUid' && column.dataField !== 'concatenatedUid') {
                 //             if (e.newData[column.dataField]) {
-                //                 e.newData[column.dataField] = angular.uppercase(e.newData[column.dataField]);
+                //                 e.newData[column.dataField] = lodash.upperCase(e.newData[column.dataField]);
                 //             }
                 //         }
                 //     }
@@ -14611,6 +14615,8 @@ class ShopFloorExecutionController extends ComponentController {
             }
             dataGrid.endUpdate();
         }
+        this.lowerLevelCustomElementIds = [];
+        this.lowerLevelIdToElementMap = {};
         this.getUILayoutForLowerLevel().then(() => {
             this.getTcLowerLevelListForMassDataEntry();
         });

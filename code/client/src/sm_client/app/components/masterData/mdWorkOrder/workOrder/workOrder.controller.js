@@ -1,4 +1,4 @@
-// LINT_TAG AAB6BA6AA4FAABA33D6C01238E21069F9A751665026E57DBACFB9D2E104E987E
+// LINT_TAG F415EC429F2035EB9825FF03FEDA9B73877A1F08531E4C82F007184F27B491FB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -119,7 +119,6 @@ class WorkOrderController extends MasterDataController {
         setTimeout(function() {
             self.isDataLoading = false;
         }, 600);
-        this.getProjectData(false);
         this.getWorkOrderAssociatedPlan();
     }
 
@@ -292,7 +291,6 @@ class WorkOrderController extends MasterDataController {
                             setTimeout(() => {
                                 this.isDataLoading = false;
                             }, 600);
-                            this.getProjectData(false);
                         }
                     });
                 }
@@ -536,37 +534,6 @@ class WorkOrderController extends MasterDataController {
         // this.validateAndPopulatePartNumData();
     }
 
-    openProjectFindForm() {
-        this.findFormLoaded.tipProjectFindForm = true;
-        this.timeout(() => {
-            angular.element('#projectQuery').modal('show');
-            openProjectFindForm(this, null);
-        }, 0);
-    }
-
-    projectFindFormGridClickOK(data) {
-        angular.element('#projectQuery').modal('hide');
-        this.workOrderData.project = data[0].project;
-        this.workOrderData.contract = data[0].contract;
-        this.workOrderData.woPriority = data[0].priorityRating;
-        this.workOrderData.projectDesc = data[0].projectDesc;
-        this.dataChanged();
-    }
-
-    openContractFindForm() {
-        this.findFormLoaded.tipContractFindForm = true;
-        this.timeout(() => {
-            angular.element('#contractQuery').modal('show');
-            openContractFindForm(this);
-        }, 0);
-    }
-
-    contractFindFormGridClickOK (data) {
-        angular.element('#contractQuery').modal('hide');
-        this.workOrderData.contract = data[0].contract;
-        this.dataChanged();
-    }
-
     queryProductGroup() {
         this.findFormLoaded.tipProductGroupFindForm = true;
         this.timeout(() => {
@@ -722,30 +689,6 @@ class WorkOrderController extends MasterDataController {
         if (selectedRows && selectedRows[0] && selectedRows[0].loginId) {
             this.workOrderData.workSupervisor = selectedRows[0].loginId;
             this.dataChanged();
-        }
-    }
-
-    getProjectData(isProjectChanged) {
-        if (!this.isNullOrEmpty(this.workOrderData.project)) {
-            let params = {
-                "project":      this.workOrderData.project,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.getProjectList(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = this.getVariMessage(data.data.message);
-                    angular.element('#warningMessWorkOrder').modal('show');
-                } else {
-                    let projectList = data.data.projectList;
-                    if (projectList && projectList.length > 0) {
-                        this.workOrderData.projectDesc = projectList[0].projectDesc;
-                        if (isProjectChanged) {
-                            this.workOrderData.contract = projectList[0].contract;
-                            this.workOrderData.woPriority = projectList[0].priorityRating;
-                        }
-                    }
-                }
-            });
         }
     }
 

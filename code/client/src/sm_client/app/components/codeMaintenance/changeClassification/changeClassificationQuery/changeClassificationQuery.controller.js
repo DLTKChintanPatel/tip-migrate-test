@@ -1,4 +1,4 @@
-// LINT_TAG 3259917691C2E99376FBA6FDD9A9FFD2C39F37D54FE61B81534B77DCEAB23BDC
+// LINT_TAG 8923B24323F4904C3DDEE5F1EFB80DB7CEDAA1DE594DAF4A8AA605BBA60DBB00
 'use strict';
 import $log from 'hlog';
 import ChangeClassificationController from '../changeClassification.controller';
@@ -26,6 +26,7 @@ class ChangeClassificationQueryController extends ChangeClassificationController
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -33,8 +34,9 @@ class ChangeClassificationQueryController extends ChangeClassificationController
         let params = {
             "changeClassification":     this.domain.queryData.changeClassification,
             "changeClassificationDesc": this.domain.queryData.changeClassificationDesc,
-            "rStatus":               this.domain.active == true ? "A" : "I",
-            "businessUnit":          this.userData.businessUnit
+            "rStatus":                  this.domain.active == true ? "A" : "I",
+            "businessUnit":             this.userData.businessUnit,
+            "queryLbu":                 this.domain.queryData.usingChildren
         };
         this.changeClassificationQueryService.getChangeClassificationList( params )
             .then( data => {

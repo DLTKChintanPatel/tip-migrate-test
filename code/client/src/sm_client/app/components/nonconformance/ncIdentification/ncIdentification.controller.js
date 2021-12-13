@@ -1,4 +1,4 @@
-// LINT_TAG B24D4F3DFD1295484CED724A9E5A14F01FEC210837A8EF6B42B2FBF754A8779F
+// LINT_TAG C0FFDBD68E3AB825C0CD782A2089D72ED66D1CD17F68CF807703D5DADAD4D0DC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -939,7 +939,7 @@ class NcIdentificationController extends NonconformanceController {
                         //ncRecordParams.parentNcsn = this.dataService.tempNcData.ncRecord.ncsn ? this.dataService.tempNcData.ncRecord.ncsn : this.domain.parentNcData.ncsn;
                         ncRecordParams.parentNcLetter = this.dataService.tempNcData.ncLetter;
                         ncRecordParams.parentLineNumber = this.dataService.tempNcData.lineNumber;
-                        ncRecordParams.nonconformance.ncReferenceDoc = this.dataService.tempNcData.ncRecord.ncnumber ? this.dataService.tempNcData.ncRecord.ncnumber : this.domain.parentNcData.ncnumber;
+                        ncRecordParams.nonconformance.ncReferenceDoc = this.domain.parentNcData.ncnumber ? this.domain.parentNcData.ncnumber : this.dataService.tempNcData.ncRecord.ncnumber;
                         ncRecordParams.nonconformance.ncFailChain = this.dataService.tempNcData.ncRecord.ncFailChain ? this.dataService.tempNcData.ncRecord.ncFailChain : this.domain.parentNcData ? this.domain.parentNcData.ncFailChain : null;
                         //if sends null set this and parent on server side
                         if (this.dataService.tempNcData.ncRecord.ncFailChainLvl) {
@@ -2526,7 +2526,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditiableOnWaWclCls("F", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
         // $('#ncSummary').attr('contenteditable', !this.lookUpUIElementById["ncSummary"].isReadOnly);
         this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editSupplierWoReverse, statusList));
-        this.setElementState("ncSupPn", "F", this.domain.isNcCreating && !this.isFromNcUIConfig ? "D" : this.ncType.supplierPartValidate, "F");
+        this.setElementState("ncSupPn", "F", this.ncType.supplierPartValidate, "F");
         this.setElementState("operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F");
         this.setElementState("partFamily", this.ncType.lockPartFam, this.ncType.partFamilyValidate, "F");
         this.setElementState("planner", this.ncType.lockPlannerFld, this.ncType.plannerValidate, "F");

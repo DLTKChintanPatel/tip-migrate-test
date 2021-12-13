@@ -1,4 +1,4 @@
-// LINT_TAG A57D7902E62934CD5E461C33E9A078A404067CBBB83E73BC9EDA1C056403C0B7
+// LINT_TAG 42E13BAA766F543EBCCF64E384ACC8B695EB065A575DA095D60D3DE55C50240D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -830,7 +830,7 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onInitNewRow', e);
             e.component.columnOption("daysEarlyLate", "allowEditing", true);
             e.data.businessUnit = this.userData.businessUnit;
-            e.data.srCategory = angular.uppercase(this.srCategory);
+            e.data.srCategory = e.data.srCategory.toUpperCase();
         };
         receivingGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
@@ -870,7 +870,7 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onInitNewRow', e);
             e.component.columnOption("daysEarlyLate", "allowEditing", true);
             e.data.businessUnit = this.userData.businessUnit;
-            e.data.srCategory = angular.uppercase(this.srCategory);
+            e.data.srCategory = e.data.srCategory.toUpperCase();
         };
 
         poGridConfig['onRowInserting'] = (e) => {
@@ -1037,7 +1037,7 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onInitNewRow', e);
             e.component.columnOption("qicCode", "allowEditing", true);
             e.data.businessUnit = this.userData.businessUnit;
-            e.data.srCategory = angular.uppercase(this.srCategory);
+            e.data.srCategory =  e.data.srCategory.toUpperCase();
             this.updateQualitativeGridEditFlags();
         };
         qualitativeGridConfig['onRowInserting'] = (e) => {
@@ -1234,7 +1234,7 @@ class SupplierCategoryController extends ComponentController {
             "isPoScaleUpdating":                this.isPoScaleUpdating,
             "isQicWeightsUpdating":             this.isQicWeightsUpdating,
             "isCommentsUpdating":               this.commentOriginal != this.comment ? true : false,
-            "srCategory":                       angular.uppercase(this.srCategory),
+            "srCategory":                       this.srCategory.toUpperCase(),
             "srCategoryDesc":                   this.srCategoryDesc,
             "calcActiveOrCal":                  this.calcActiveOrCal,
             "dormantInactiveMonths":            this.dormantInactiveMonths,
@@ -1363,7 +1363,7 @@ class SupplierCategoryController extends ComponentController {
                     if (this.domain.isCategoryCreating) {
                         this.domain.categoryListGridData = this.domain.categoryListGridData ? this.domain.categoryListGridData : [];
                         let categoryObj = {
-                            "srCategory":   angular.uppercase(this.srCategory),
+                            "srCategory":   this.srCategory.toUpperCase(),
                             "businessUnit": params.businessUnit
                         };
                         this.domain.categoryListGridData.push(categoryObj);
@@ -1501,7 +1501,7 @@ class SupplierCategoryController extends ComponentController {
     }
 
     checkSupplierCategoryName() {
-        const category = angular.uppercase(this.srCategory);
+        const category = this.srCategory.toUpperCase();
         if (this.domain.lastCheckedSupplierCategory != category) {
             this.domain.lastCheckedSupplierCategory = category;
             let params = {

@@ -27,7 +27,11 @@
                             ng-model="vm.domain.queryData.supplier" ng-focus="vm.helpModalListener(vm.vari[0].GT_SUPPLIER, 'Supplier', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:1')" ></select>
                         </div>
                         <div ng-hide="vm.userData.restrictSupplier != null">
-                            <input ng-disabled="vm.domain.queryData.toolOptions != 'S'" type="text" class="form-control" ng-model="vm.domain.queryData.supplier" name="none" autocomplete="off"><span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input ng-disabled="vm.domain.queryData.toolOptions != 'S'" type="text" class="form-control" list="supplierMRUList" ng-model="vm.domain.queryData.supplier" name="none" autocomplete="off">
+                            <datalist id="supplierMRUList">
+                                <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                            </datalist>
+                            <span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                 </div>

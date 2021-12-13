@@ -1,4 +1,4 @@
-// LINT_TAG 6FB46D5A852674D138C43E4466561A0453C0A1F661E0CF5782BA54E51393C106
+// LINT_TAG A29E91C4261E233B7D219922DC19C37BCDADAAAD06F84FA8940FD3894E116648
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -13,7 +13,6 @@ class AmCommodityQueryController extends CommodityToCommonRelation {
         this.scope = $scope;
         this.amCommodityQueryService = amCommodityQueryService;
         this.domain = amcommoditytocommonrelationdomain;
-        this.usingChildren = false;
         this.userData = this.dataService.getUser().getUserData();
         this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
         this.scope.$broadcast('STATE_LOADED', this);
@@ -31,7 +30,7 @@ class AmCommodityQueryController extends CommodityToCommonRelation {
             "businessUnit":           this.userData.businessUnit,
             "parentBusinessUnit":     this.userData.masterBusinessUnit,
             "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-            "usingChildren":          this.usingChildren
+            "usingChildren":          this.domain.usingChildren
         };
         this.amCommodityQueryService.getCommodityListForCommToCommonRel(params).then(data =>{
             if (data.message) {
@@ -48,6 +47,7 @@ class AmCommodityQueryController extends CommodityToCommonRelation {
     clearFields() {
         this.description = "";
         this.commodityCode = "";
+        this.domain.usingChildren = false;
     }
 }
 

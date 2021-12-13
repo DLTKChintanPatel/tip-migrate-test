@@ -1,4 +1,4 @@
-// LINT_TAG 16106CA8277C13CE9E23A2784FE1D7D13A7CD01E72133E3F50B07331F77E877
+// LINT_TAG BE9E92D475833D08A550B3306135043CFC74E4A4DD70C0E7CC9FD8CA78634907
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -199,7 +199,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
             }
 
             if ( e.data ) {
-                if (e.column.dataField != 'percentComplete' && self.currentSelectedTask.isHeader == 'T') {
+                if (e.column.dataField != 'percentComplete' && e.data.isHeader == 'T') {
                     e.cancel = true;
                 } else if ((e.column.dataField == 'daysRequired' && e.data.dateActionDue)
                     || (e.column.dataField == 'dateActionDue' && e.data.daysRequired && e.data.daysRequired > 0)
@@ -350,6 +350,16 @@ class ApqTaskPlanController extends AdvProductQualityController {
         };
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly(canEditThisStatus) {
+        setTimeout(() => {
+            this.isScreenViewOnly = true;
+            this.gridCanEdit = false;
+            this.taskDescriptionAttachSettings.isViewOnly = true;
+            this.taskResultsAttachSettings.isViewOnly = true;
+        });
     }
 
     loginInputValidityTest(deferred, gridEvent, field, self) {
@@ -1156,7 +1166,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 }
                 if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
                     this.lockApq(this.apqRecord.apqsn);
-                }  
+                }
             }
         }
     }

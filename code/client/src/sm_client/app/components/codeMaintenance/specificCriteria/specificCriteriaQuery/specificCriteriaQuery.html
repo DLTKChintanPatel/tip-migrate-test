@@ -44,9 +44,12 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].CUSTOMER }}</label>
                 <div class="input-group" style="width: 100%;">
-                    <input type="text" ng-model="vm.specificcriteriadomain.queryObject.customer" ng-disabled="vm.userData.restrictCustomer" class="input form-control"
+                    <input type="text" list="customerNumberMRUList" ng-model="vm.specificcriteriadomain.queryObject.customer" ng-disabled="vm.userData.restrictCustomer" class="input form-control"
                     maxlength="30" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:5')" />
+                    <datalist id="customerNumberMRUList">
+                        <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                    </datalist>
                     <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>

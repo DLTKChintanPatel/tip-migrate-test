@@ -1,4 +1,4 @@
-// LINT_TAG 6F3F326805FE57691FE6FD5114B8017FA20C9AC863BB1E466CD0572C6CB0A44
+// LINT_TAG 7345EC4B948A392DBF5F39F6A44DD5E69A9478D4CFD697A3A449FDDA600048AB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,7 +7,7 @@ import GridController from '../../../../grid/grid.controller';
 
 class CaTaskPlanTemplateController extends ComponentController {
     constructor(name, dataService, cataskplantemplatedomain, cataskplantemplateservice, $state, $stateParams, $q, $scope, $timeout) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, cataskplantemplatedomain);
         this.domain = cataskplantemplatedomain;
         this.cataskplantemplateservice = cataskplantemplateservice;
         this.dataService = dataService;
@@ -25,7 +25,8 @@ class CaTaskPlanTemplateController extends ComponentController {
         if (templateNameData && templateNameData.businessUnit) {
             let params = {
                 "businessUnit": templateNameData.businessUnit,
-                "templateUlsn": templateNameData.templateUlsn
+                "templateUlsn": templateNameData.templateUlsn,
+                "queryLbu":     this.domain.usingChildren
             };
             this.dataService.getCaTaskPlanTemplateNameData(params, hideLoadPanel ? true : false)
                 .then(data => {

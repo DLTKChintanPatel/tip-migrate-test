@@ -1,21 +1,20 @@
-// LINT_TAG 214EB10D7F9EA6007BC5996FD767CBF3F97FDC0C1EF701EDB358C840A38D4211
+// LINT_TAG 56ECB494DBADFE2E8DA47487EFFB4014CD08967E82363127F15DDE606B39C193
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
 
 const AP = new WeakMap();
-class caTaskPlanTemplateDomain{
-    constructor(){
+class caTaskPlanTemplateDomain {
+    constructor() {
         AP.set( this, {} );
         this.contractList = {};
         this.templateNameDataEdited = false;
         this.caCodeDataEdited = false;
+        this.usingChildren = false;
     }
-    
-    
+
     clear () {
         AP.set( this, {} );
-        
     }
 
     dumpToLog () {

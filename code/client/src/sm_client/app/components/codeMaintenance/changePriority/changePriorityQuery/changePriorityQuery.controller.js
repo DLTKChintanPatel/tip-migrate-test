@@ -1,4 +1,4 @@
-// LINT_TAG 3259917691C2E99376FBA6FDD9A9FFD2C39F37D54FE61B81534B77DCEAB23BDC
+// LINT_TAG 1681B4AFD5EE4F935D423CB26BFBBA347E4FB0DB55B32F63B8FEC854782E9125
 'use strict';
 import $log from 'hlog';
 import ChangePriorityController from '../changePriority.controller';
@@ -26,6 +26,7 @@ class ChangePriorityQueryController extends ChangePriorityController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -33,8 +34,9 @@ class ChangePriorityQueryController extends ChangePriorityController {
         let params = {
             "changePriority":     this.domain.queryData.changePriority,
             "changePriorityDesc": this.domain.queryData.changePriorityDesc,
-            "rStatus":               this.domain.active == true ? "A" : "I",
-            "businessUnit":          this.userData.businessUnit
+            "rStatus":            this.domain.active == true ? "A" : "I",
+            "businessUnit":       this.userData.businessUnit,
+            "queryLbu":           this.domain.queryData.usingChildren
         };
         this.changePriorityQueryService.getChangePriorityList( params )
             .then( data => {

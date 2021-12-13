@@ -1,31 +1,33 @@
-// LINT_TAG 15D6CA91EBF8FCFB9F116A3CA39CE96D5AA140B41E591C5DFAB4038B2657E6EE
+// LINT_TAG AD71D4C785453DD6572D712D65E0624597B5B2876D78C9849029F918E6C5A368
 'use strict';
 import $log from 'hlog';
-import CustomerTypeController from '../customerType.controller'
+import CustomerTypeController from '../customerType.controller';
 
 class CustomerTypeQueryController extends CustomerTypeController {
     constructor(customerTypeQueryService, dataService, $state, customerTypeDomain, $stateParams, $q, $scope, $location, $timeout, customerTypeService, messageDialogBoxService) {
-        super("customerTypeQuery", customerTypeService, dataService, $state, customerTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("customerTypeQuery", customerTypeService, dataService, $state, customerTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.customerTypeQueryService = customerTypeQueryService;
         this.parentScope = $scope.$parent.$parent;
-    } 
+    }
 
-    clearQuery(){
+    clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = {
-            active: true
+            "active":        true,
+            "usingChildren": false
         };
     }
 
-    queryData(){
+    queryData() {
         $log.info('queryData');
         let params = {
-            customerType: this.domain.queryData.customerType,
-            customerTypeDesc: this.domain.queryData.customerTypeDesc,
-            rStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "customerType":     this.domain.queryData.customerType,
+            "customerTypeDesc": this.domain.queryData.customerTypeDesc,
+            "rStatus":          this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":     this.userData.businessUnit,
+            "queryLbu":         this.domain.queryData.usingChildren
         };
         this.customerTypeQueryService.getCustomerTypeList(params)
             .then(data => {

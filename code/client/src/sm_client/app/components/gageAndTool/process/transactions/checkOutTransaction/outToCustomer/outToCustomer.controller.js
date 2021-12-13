@@ -1,4 +1,4 @@
-// LINT_TAG 8D17D26FCEB1A49DDAB3F77DEEDE4EF98FB6EEA2782BA418DB47B3BC8F67B157
+// LINT_TAG F76ACE58AF139BF1EFD9261B22606C278438B138B78D6CBB3090F0D518DD1D57
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -34,6 +34,7 @@ class OutToCustomerController extends CheckOutTransactionController {
         this.domain.outToCustomerInfo.sendNotifToProgram = (this.domain.gtSetup && this.domain.gtSetup.sendProgramNotification == 'T') ? true : false;
         this.domain.outToCustomerInfo.dateSentForUI = this.domain.transactionDate;
         this.loadTreeList();
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         // this.loadAssetStatus();
         // this.domain.header.loginId = this.userData.loginId;
         // this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];

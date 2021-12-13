@@ -25,8 +25,11 @@
                                 <label>{{vm.vari[0].CUSTOMER}}</label>
                                 <span class="required">*</span>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="customerNumberFromCustomer"
-                                ng-model="vm.currentSelectedRecord.customerNumber" ng-disabled="vm.fieldReadOnly()" name="customerNumberFromCustomer" autocomplete="off"
+                                list="customerNumberMRUList" ng-model="vm.currentSelectedRecord.customerNumber" ng-disabled="vm.fieldReadOnly()" name="customerNumberFromCustomer" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:0')" />
+                                <datalist id="customerNumberMRUList">
+                                    <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                                </datalist>
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>

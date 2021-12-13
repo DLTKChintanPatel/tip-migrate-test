@@ -1,4 +1,4 @@
-// LINT_TAG 3259917691C2E99376FBA6FDD9A9FFD2C39F37D54FE61B81534B77DCEAB23BDC
+// LINT_TAG 5857414A5FB9C4E723C9A5F55B1ED5934293585F58432BA56FFE5533FC74C1B
 'use strict';
 import $log from 'hlog';
 import ChangeDispositionController from '../changeDisposition.controller';
@@ -26,6 +26,7 @@ class ChangeDispositionQueryController extends ChangeDispositionController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class ChangeDispositionQueryController extends ChangeDispositionController {
             "changeDisposition":     this.domain.queryData.changeDisposition,
             "changeDispositionDesc": this.domain.queryData.changeDispositionDesc,
             "rStatus":               this.domain.active == true ? "A" : "I",
-            "businessUnit":          this.userData.businessUnit
+            "businessUnit":          this.userData.businessUnit,
+            "queryLbu":              this.domain.queryData.usingChildren
         };
         this.changeDispositionQueryService.getChangeDispositionList( params )
             .then( data => {

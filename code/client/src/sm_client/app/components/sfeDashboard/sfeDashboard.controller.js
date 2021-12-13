@@ -1,4 +1,4 @@
-// LINT_TAG 594D979C950C7976C6C78E8C883BC663DAF31027D8EAF8B687B348F7CE26858D
+// LINT_TAG 8C08FB146925B0AE42F257621EEEBB4D305FEBFB720FB6287CB40E70FF7F7D07
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -415,10 +415,8 @@ class SfeDashboardController extends ComponentController {
     skillPersonnelFindFormGridClickOK(selectedRowData) {
         angular.element("#skillPersonnelQuery").modal("hide");
         let datagrid = getGridInstance(this.workAssignmentsGridContainer);
-        let key = datagrid.getKeyByRowIndex(this.rowIndex);
         if (selectedRowData) {
-            let index = this.workAssignmentsGridData.findIndex(row => key);
-            if (index > -1) {
+            if (this.rowIndex > -1) {
                 this.workAssignmentsGridData[this.rowIndex].operator = selectedRowData.loginId;
                 this.dataChanged();
             }
@@ -527,13 +525,17 @@ class SfeDashboardController extends ComponentController {
         }
     }
 
-    openSkillPersonnelFindFormModal(rowIndex) {
+    openSkillPersonnelFindFormModal(workAssignmentPk) {
         this.findFormLoaded.skillPersonnelFindForm = true;
+        let rowIndex = this.workAssignmentsGridData.findIndex((workAssignment) => {
+            return workAssignment.workOrderOperationStepsPk == workAssignmentPk;
+        });
         this.rowIndex = rowIndex;
         this.skillsRequired = this.workAssignmentsGridData[rowIndex].skillsRequired;
         this.businessUnit = this.userData.businessUnit;
-        this.timeout(() => {
-            openSkillPersonnelFindForm(this, this.skillsRequired, this.businessUnit);
+        this.operationType = this.workAssignmentsGridData[rowIndex].operationType;
+        this.timeout( () => {
+            openSkillPersonnelFindForm(this, this.skillsRequired, this.businessUnit, this.operationType);
         }, 0);
     }
 

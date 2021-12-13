@@ -1,4 +1,4 @@
-// LINT_TAG 1151D2F6E8648F81FAF7AEA5D2D5D7C76A32DC196D53C5F5BB6F6EDEDD450D70
+// LINT_TAG C6AA032E89B7FF436F62681A4F776BB9579F29451EE7AF38A7265D3CF82DAEF7
 'use strict';
 import $log from 'hlog';
 
@@ -13,26 +13,25 @@ class KeywordDomain {
     }
 
     resetDomain() {
-
         this.disableBtn = {
-            First: true,
-            Prev: true,
-            Next: true,
-            Last: true,
-            New: true,
-            Delete: true,
-            Accept: true,
-            Cancel: true,
-            Reactive: true
+            "First":    true,
+            "Prev":     true,
+            "Next":     true,
+            "Last":     true,
+            "New":      true,
+            "Delete":   true,
+            "Accept":   true,
+            "Cancel":   true,
+            "Reactive": true
         };
 
         this.hideBtn = {
-            New: false,
-            Delete: false,
-            Accept: false,
-            Cancel: false,
-            Reactive: true
-        }
+            "New":      false,
+            "Delete":   false,
+            "Accept":   false,
+            "Cancel":   false,
+            "Reactive": true
+        };
 
         this.gridData = [];
         this.currentRecordIndex = -1;
@@ -40,26 +39,23 @@ class KeywordDomain {
         this.visibleItems = [];
 
         this.resetQueryModel();
-
     }
 
     setQueryModeBtnState() {
-
         this.disableBtn = {
-            First: true,
-            Prev: true,
-            Next: true,
-            Last: true,
-            New: false,
-            Delete: true,
-            Accept: true,
-            Cancel: true,
-            Reactive: true
+            "First":    true,
+            "Prev":     true,
+            "Next":     true,
+            "Last":     true,
+            "New":      false,
+            "Delete":   true,
+            "Accept":   true,
+            "Cancel":   true,
+            "Reactive": true
         };
     }
 
     setBrowseModeBtnState() {
-
         let index = this.currentRecordIndex;
         this.hideBtn.New = !this.isActiveQuery;
         this.hideBtn.Delete = !this.isActiveQuery;
@@ -67,73 +63,69 @@ class KeywordDomain {
         this.hideBtn.Cancel = !this.isActiveQuery;
         this.hideBtn.Reactive = this.isActiveQuery;
 
-
         if (this.visibleItems.length > 1) {
-
             this.disableBtn = {
-                First: index == 0,
-                Prev: index == 0,
-                Next: index == (this.visibleItems.length - 1),
-                Last: index == (this.visibleItems.length - 1),
+                "First": index == 0,
+                "Prev":  index == 0,
+                "Next":  index == (this.visibleItems.length - 1),
+                "Last":  index == (this.visibleItems.length - 1),
 
-                New: false,
+                "New": false,
 
-                Delete: (this.visibleItems.length == 0)
+                "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
                     || (this.currentSelectedRecord.rstatus == 'I')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit),
 
-                Accept: true,
-                Cancel: true,
-                Reactive: (this.currentRecordIndex == -1)
+                "Accept":   true,
+                "Cancel":   true,
+                "Reactive": (this.currentRecordIndex == -1)
                     || (this.currentSelectedRecord.rstatus == 'A')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit)
-            }
-        }
-        else {
-
+            };
+        } else {
             this.disableBtn = {
-                First: true,
-                Prev: true,
-                Next: true,
-                Last: true,
+                "First": true,
+                "Prev":  true,
+                "Next":  true,
+                "Last":  true,
 
-                New: false,
+                "New": false,
 
-                Delete: (this.visibleItems.length == 0)
+                "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
                     || (this.currentSelectedRecord.rstatus == 'I')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit),
-                Accept: true,
-                Cancel: true,
-                Reactive: (this.visibleItems.length == 0)
+                "Accept":   true,
+                "Cancel":   true,
+                "Reactive": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
                     || (this.currentSelectedRecord.rstatus == 'A')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit)
-            }
+            };
         }
     }
 
     setEditModeBtnState() {
-
         this.disableBtn = {
-            First: true,
-            Prev: true,
-            Next: true,
-            Last: true,
-            New: true,
-            Delete: true,
-            Accept: false,
-            Cancel: false,
-            Reactive: true
+            "First":    true,
+            "Prev":     true,
+            "Next":     true,
+            "Last":     true,
+            "New":      true,
+            "Delete":   true,
+            "Accept":   false,
+            "Cancel":   false,
+            "Reactive": true
         };
     }
 
     resetQueryModel() {
         this.queryModel = {
-            active: true,
-            keyword: ''
-        }
+            "active":        true,
+            "keyword":       '',
+            "usingChildren": false
+        };
     }
 
     recordUpdated(row) {
@@ -163,7 +155,7 @@ class KeywordDomain {
     }
 
     updateNavigationButtonState() {
-        this.btnDisabled.first = this.currentSelectedRecord == 0
+        this.btnDisabled.first = this.currentSelectedRecord == 0;
     }
 
     static factory() {

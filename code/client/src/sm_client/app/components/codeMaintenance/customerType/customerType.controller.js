@@ -1,11 +1,11 @@
-// LINT_TAG CB2E11DB093F8304C28A66D411AF5FF455B96CC177C76054E877A5525C1FBFA9
+// LINT_TAG AFA5A81B6100696249FE0DF43E5903BFD212F46265EE4EEEF4543DB5DC8C573C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class CustomerTypeController extends ComponentController {
     constructor(name, customerTypeService, dataService, $state, customerTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, customerTypeDomain);
         this.customerTypeService = customerTypeService;
         this.dataService = dataService;
         this.$state = $state;

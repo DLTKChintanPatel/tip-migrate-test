@@ -1,4 +1,4 @@
-// LINT_TAG C07431751187B748552E414FF55FA8E08B04835FB282B413FA1E1FC456667FE3
+// LINT_TAG 4A0510364A0DC7613E2CD3D8BAC6685556843572E371CE7DDAFE64E068F1924E
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -384,7 +384,12 @@ class WOQueryController extends MasterDataController {
             'projectPriorityRating':   this.dataObject.projectPriorityRating || null,
             'prioritySequence':        this.dataObject.prioritySequence || null,
             'hostWorkOrderPriority':   this.dataObject.hostWorkOrderPriority || null,
-            'groupNumber':             this.dataObject.groupNumber ? this.dataObject.groupNumber : null
+            'groupNumber':             this.dataObject.groupNumber ? this.dataObject.groupNumber : null,
+            'defaultBuildTo':          this.dataObject.defaultBuildTo ? this.dataObject.defaultBuildTo : null,
+            'subassembly':             this.dataObject.subassembly ? this.dataObject.subassembly : null,
+            'rawMaterial':             this.dataObject.rawMaterial ? this.dataObject.rawMaterial : null,
+            'commonStock':             this.dataObject.commonStock ? this.dataObject.commonStock : null,
+            'projAbbrev':              this.dataObject.projAbbrev ? this.dataObject.projAbbrev : null
         };
     }
 

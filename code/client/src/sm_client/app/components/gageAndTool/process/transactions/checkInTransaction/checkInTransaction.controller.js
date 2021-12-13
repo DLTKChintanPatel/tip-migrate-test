@@ -1,4 +1,4 @@
-// LINT_TAG B749F3BF3F5935691A761A6BE32935F11516BDDB1BDAD7530800A1AE0E2BDAF0
+// LINT_TAG E3BDCD6E7332AF26C1A36A63F584B34A616098727B9A04287B1A6892EC6E9BA3
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -704,6 +704,13 @@ class CheckInTransactionController extends ComponentController {
                 this.invalidHeader();
             });
         } else {
+            if (this.domain.screenName == "FromCustomer") {
+                this.domain.selectedRows.forEach(row => {
+                    if (row.customerNumber) {
+                        this.dataService.addMRUEntry( "customerNumberMRU", row.customerNumber);
+                    }
+                });
+            }
             // TODO: Client side validation needed for requirement WR-VII-JW-0095.05 - 06
             let commentsText = this.commentsInMemoText;
             this.domain.selectedRows = this.domain.selectedRows.map(item => {

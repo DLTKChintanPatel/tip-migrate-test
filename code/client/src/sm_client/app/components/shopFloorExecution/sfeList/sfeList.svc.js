@@ -1,4 +1,4 @@
-// LINT_TAG E03654F33AF6EDD44F852D302D7C5EE8470CAB8DC58E7C35078687F134C3E726
+// LINT_TAG 3C816799179736562B3EBB2CEACDDDFC78ED5A98324BE300039122B6A78895C0
 'use strict';
 import $log from 'hlog';
 
@@ -480,7 +480,7 @@ class sfeListService {
             {
                 "alignment":    'center',
                 "dataField":    'operator',
-                "caption":      lang.OPERATOR,
+                "caption":      lang.OPERATOR_ASSIGNED,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }

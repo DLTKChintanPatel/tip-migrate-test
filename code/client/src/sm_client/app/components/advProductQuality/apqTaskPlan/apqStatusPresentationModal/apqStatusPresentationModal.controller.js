@@ -1,4 +1,4 @@
-// LINT_TAG 2B4B263BC0DBC6E74EE00856D9C86CE3B7943BD1F98CEC88211E32C3724DDEF7
+// LINT_TAG 93433D6B9000FF93BAD3F2D4BD1B46A81E2FD15C1AC693B8D1FFAE9306983993
 'use strict';
 import $log from 'hlog';
 
@@ -84,11 +84,21 @@ class ApqStatusPresentationController {
         return childTasks;
     }
 
+    getTasksWithoutPriorHeaderTask() {
+        let firstHeaderTaskIndex = lodash.findIndex(this.taskList, task => task.isHeader == "T");
+        firstHeaderTaskIndex = firstHeaderTaskIndex < 0 ? this.taskList.length : firstHeaderTaskIndex;
+        let tasksWithoutPriorHeaderTask = lodash.slice(this.taskList, 0, firstHeaderTaskIndex);
+        return tasksWithoutPriorHeaderTask ? tasksWithoutPriorHeaderTask : [];
+    }
+
     presentationModalOkButtonClicked() {
         let selectedHeaderTaskList = this.getSelectedHeaderTasks();
         this.taskListForGantt = [];
         this.childTaskListMap = {};
-        if (selectedHeaderTaskList.length) {
+        if (this.includeDetails) {
+            this.taskListForGantt = this.getTasksWithoutPriorHeaderTask();
+        }
+        if (selectedHeaderTaskList.length || this.taskListForGantt.length) {
             selectedHeaderTaskList.forEach(headerTask => {
                 this.taskListForGantt.push(headerTask);
                 let childTaskList = this.getChildTasksOfHeader(headerTask);

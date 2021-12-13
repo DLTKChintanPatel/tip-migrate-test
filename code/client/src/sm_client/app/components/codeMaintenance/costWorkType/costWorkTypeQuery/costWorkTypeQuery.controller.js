@@ -1,30 +1,32 @@
-// LINT_TAG 896C791D4B5967A3ECF5CCCFA5A197EABF0F73DCE81F392539FDD7BE4AAA984A
+// LINT_TAG 61C4A73510F374FF5CAFA4D221DDC278DA0DC8D5C481E31B8D2A5F491DE6F827
 'use strict';
 import $log from 'hlog';
-import CostWorkTypeController from '../costWorkType.controller'
+import CostWorkTypeController from '../costWorkType.controller';
 
 class CostWorkTypeQueryController extends CostWorkTypeController {
     constructor(costWorkTypeQueryService, dataService, $state, costWorkTypeDomain, $stateParams, $q, $scope, $location, $timeout, costWorkTypeService, messageDialogBoxService) {
-        super("costWorkTypeQuery", costWorkTypeService, dataService, $state, costWorkTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("costWorkTypeQuery", costWorkTypeService, dataService, $state, costWorkTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.costWorkTypeQueryService = costWorkTypeQueryService;
         this.parentScope = $scope.$parent.$parent;
-    } 
+    }
 
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = {
-            active: true
+            "active":        true,
+            "usingChildren": false
         };
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            costWorkType: this.domain.queryData,
-            rStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "costWorkType": this.domain.queryData,
+            "rStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.costWorkTypeQueryService.getCostWorkTypeList( params )
             .then( data => {
@@ -41,7 +43,6 @@ class CostWorkTypeQueryController extends CostWorkTypeController {
                 }
             } );
     }
-  
 }
 
 export default CostWorkTypeQueryController;

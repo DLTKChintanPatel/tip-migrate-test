@@ -1,11 +1,11 @@
-// LINT_TAG 1BF86DB5EF0F180E546B9C75F7B7E75582B27A2DD5D6237E2D4995A937C4BAF4
+// LINT_TAG 373BF0E4914A35A9A20205CCE5ABBF97D3E048F0B94244C8A3FDDB114D4C9874
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class DMDepartmentToApprovalRelationController extends ComponentController {
     constructor(name, dmDepartmentToApprovalRelationService, dataService, $state, dmDepartmentToApprovalRelationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, dmDepartmentToApprovalRelationDomain);
         this.domain = dmDepartmentToApprovalRelationDomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;

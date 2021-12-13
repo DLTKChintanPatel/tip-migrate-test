@@ -85,9 +85,12 @@
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].SUPPLIER}}</label>
-            <input id="supplier" type="text" ng-model="vm.domain.headerData.supplier" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"
+            <input id="supplier" type="text" list="supplierMRUList" ng-model="vm.domain.headerData.supplier" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"
             capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes('main')" name="supplier" autocomplete="off" maxlength="30"
             ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:2')" >
+            <datalist id="supplierMRUList" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
+                <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+            </datalist>
             <span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
@@ -118,9 +121,12 @@
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].CUSTOMER}}</label>
-            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control"
+            <input type="text" list="customerNumberMRUList" ng-model="vm.domain.headerData.customerNumber" class="form-control"
             ng-disabled="vm.userData.restrictCustomer || !vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="none" autocomplete="off" maxlength="30"
             ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:7')" >
+            <datalist id="customerNumberMRUList" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
+                <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+            </datalist>
             <span ng-click="(!vm.userData.restrictCustomer && vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openHeaderCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
@@ -278,8 +284,11 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.supplier"  ng-blur="vm.validateSupplierAndGetSiteCodes('copyCriteria')"
+                                <input type="text" class="form-control input-sm uppercase" list="supplierMRUListCC" ng-model="vm.copyWizQuery.supplier"  ng-blur="vm.validateSupplierAndGetSiteCodes('copyCriteria')"
                                 capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:11')" />
+                                <datalist id="supplierMRUListCC" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
+                                    <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                                </datalist>
                                 <span ng-click="vm.openCopyCriteriaSupplierFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
@@ -388,8 +397,11 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.supplier" capitalize="true"  name="none" autocomplete="off"
+                                <input type="text" class="form-control input-sm uppercase" list="supplierMRUListNH" ng-model="vm.newHeaderObj.supplier" capitalize="true"  name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:18')" />
+                                <datalist id="supplierMRUListNH" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
+                                    <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                                </datalist>
                                 <span ng-click="vm.openNewHeaderSupplierFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback" ng-blur="vm.validateSupplierAndGetSiteCodes('newHeaderCriteria')"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>                    </div>

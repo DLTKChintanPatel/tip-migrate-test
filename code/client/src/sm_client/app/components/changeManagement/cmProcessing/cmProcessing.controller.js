@@ -1,4 +1,4 @@
-// LINT_TAG E8695F29AA1C6807BFC1208627046B5F7341DC73F9E2F0E474AA9A5B8DA079E6
+// LINT_TAG B5A6278818A5B723D37D2E1CE5B8C2350AC15E09E7AE506282880EF3D90465FD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -834,7 +834,7 @@ class CmProcessingController extends ChangeManagementController {
                 "dropdownselection":       "changeDispositionList",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,

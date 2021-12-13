@@ -1,4 +1,4 @@
-// LINT_TAG 8C467DE583DB401339A740CBD66622B8224C311845A6C4D75E27D6B2E9B3325A
+// LINT_TAG 2D3B95A091BAE3515D683FE6E2553995E489D2D8EB3E1AF2F4DBF1EE8EF467EF
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1123,6 +1123,7 @@ class AdvProductQualityController extends ComponentController {
 
     onNotificationArrived(data) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenViewOnly(true);
             this.setRecordLockedByOther(data);
             this.showWarningMessage(this.getRecordLockStatusMessage());
         } else {
