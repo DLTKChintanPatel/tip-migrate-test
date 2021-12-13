@@ -1,4 +1,4 @@
-// LINT_TAG F5A0B0500B366AB9000C2F337BEB75E3EA9004EAAA0F76F865D8D77D2DC84F26
+// LINT_TAG 37A3340D6F66525D63D317344B96BFF8D192069784AD417DBDCE5308501C2DC2
 'use strict';
 import $log from 'hlog';
 import RiClauseController from '../riClause.controller';
@@ -30,6 +30,7 @@ class RiClauseQueryController extends RiClauseController {
         this.domain.query.active = true;
         this.domain.query.clauseCode = null;
         this.domain.query.clauseDesc = null;
+        this.domain.usingChildren = false;
     }
 
     query() {
@@ -38,7 +39,8 @@ class RiClauseQueryController extends RiClauseController {
             "clauseCode":   this.domain.query.clauseCode,
             "clauseDesc":   this.domain.query.clauseDesc,
             "RStatus":      this.domain.query.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.usingChildren
         };
         this.riClauseQueryService.listClauseCodes( params )
             .then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 8FB93BC533270098CB256A97A8939C89A59098DB38CAD50B00D27769EA82823E
+// LINT_TAG 266E46A92A2BD398A647F5A97FC965757AD2C688B4C9C4EF4B86F72A2B94A62C
 'use strict';
 
 import $log from 'hlog';
@@ -8,7 +8,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 
 class PotentialAreasOfImpactController extends ComponentController {
     constructor(name, dataService, potentialAreasOfImpactDomain, potentialAreasOfImpactService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope, messageDialogBoxService);
+        super(name, dataService, $state, $q, $scope, potentialAreasOfImpactDomain);
         this.domain = potentialAreasOfImpactDomain;
         this.scope = $scope;
         this.$stateParams = $stateParams;

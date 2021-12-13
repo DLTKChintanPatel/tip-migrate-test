@@ -1,4 +1,4 @@
-// LINT_TAG F0ED3221B7100245903575643BF20E72ABB5B0AF994C0682B86666D0A96AAD93
+// LINT_TAG E8285BBA46D3D72B7049043C5C533CB134AFF5FB32B238B329555FAF9DBAA0C7
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -53,7 +53,8 @@ class CommodityToCommonQueryController extends IpCommodityToCommonRelationContro
             "description":            this.domain.queryObj.description,
             "businessUnit":           this.userData.businessUnit,
             "parentBusinessUnit":     this.userData.masterBusinessUnit,
-            "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
+            "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+            "queryLbu":               this.domain.usingChildren
         };
         this.commodityToCommonQueryService.getCommodityList(params).then(data =>{
             $log.info( "performQuery", data );
@@ -77,6 +78,7 @@ class CommodityToCommonQueryController extends IpCommodityToCommonRelationContro
     clear() {
         this.domain.queryObj.commodityCode = "";
         this.domain.queryObj.description = "";
+        this.domain.usingChildren = false;
     }
 
     insertCommodityCode() {

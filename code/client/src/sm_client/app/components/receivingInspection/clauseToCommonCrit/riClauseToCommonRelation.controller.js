@@ -1,4 +1,4 @@
-// LINT_TAG 11874DDB5B62CD58550C2DDD536708DF6255FCC161E357EC343E0FD308DAEA04
+// LINT_TAG C925BD7EFF4F5C187117958DA29BAD0563CD3223E7069AC1CD9B8361CE9779A3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -8,7 +8,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 //insert code here
 class ClauseToCommonRelation extends ComponentController {
     constructor ( name, dataService, riclausetocommonrelationdomain, riClauseToCommonRelationService, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope, $timeout );
+        super( name, dataService, $state, $q, $scope, riclausetocommonrelationdomain);
         this.domain = riclausetocommonrelationdomain;
         this.relationScope = $scope;
         this.Scope = $scope.vm;

@@ -1,4 +1,4 @@
-// LINT_TAG C9151C6FC61C5AE881B73E6C5C4F0B0BE4BCB75C6EC3E393714414E6576E3679
+// LINT_TAG A652A455998AFA1F0A15946F523E25053A43DA8CBD183272A3E55C244680511A
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -56,7 +56,8 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         if (currentPartGroupCode) {
             let params = {
                 "partGroup":    currentPartGroupCode.partGroup,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? currentPartGroupCode.businessUnit : this.userData.businessUnit,
+                "queryLbu":     this.domain.usingChildren
             };
             this.riPartGroupToCommonCritService.getRIPartGroupToCommonCriteriaList(params).then(data =>{
                 if (data.message) {
@@ -237,14 +238,14 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         gridConfig.onEditingStart = (row) => {
             if (this.currentSelectedRecord != row.data && this.relationDataEdited) {
                 row.cancel = true;
-            } else if (row.data.businessUnit != this.userData.businessUnit) {
-                row.cancel = true;
             } else {
                 this.currentSelectedRecord = row.data;
                 this.oldData = angular.copy(this.currentSelectedRecord);
                 this.changeSelectedRow();
                 row.cancel = false;
                 if (row.column && row.column.dataField && (row.column.dataField != 'critCode' && row.column.dataField != 'warehouse')) {
+                    row.cancel = true;
+                } else if (row.data.businessUnit != this.userData.businessUnit) {
                     row.cancel = true;
                 }
             }

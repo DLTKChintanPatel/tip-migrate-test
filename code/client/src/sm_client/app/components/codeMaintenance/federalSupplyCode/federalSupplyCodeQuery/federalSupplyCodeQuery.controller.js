@@ -1,4 +1,4 @@
-// LINT_TAG C27435C195C199CEAD2CD3B23C8CDD513FC6A8D38AA64702751ECD09CFBB865F
+// LINT_TAG 4854752512B2CA8DF4ACE520E54B866DB3DA99B557BEAEDC639AC23146068E81
 'use strict';
 import $log from 'hlog';
 import FederalSupplyCodeController from '../federalSupplyCode.controller';
@@ -24,6 +24,7 @@ class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -32,7 +33,8 @@ class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
             "fedSupplyCode":     this.domain.queryData.fedSupplyCode,
             "fedSupplyCodeDesc": this.domain.queryData.fedSupplyCodeDesc,
             "status":            this.domain.active == true ? "A" : "I",
-            "businessUnit":      this.userData.businessUnit
+            "businessUnit":      this.userData.businessUnit,
+            "queryLbu":          this.domain.usingChildren
         };
         this.listFederalSupplyCode( params )
             .then( data => {

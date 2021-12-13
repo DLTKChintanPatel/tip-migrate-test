@@ -1,5 +1,5 @@
 
-// LINT_TAG 984097182842CFE8461BDFBCAB79C7874F9D94DDE1F813EA639ED28DB0655569
+// LINT_TAG 939C8D449A25FE1F566D81905F0D8FC2EFC765DE1ECF06B4D65C9F19DAA7D8BA
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -38,6 +38,7 @@ class SpecificInstructionDomain {
         this.allAttachmentBarSettings = [];
         this.alwEditRouteInspStepOnly = false;
         this.allowedOpMethods = [ "I", "S" ];
+        this.usingChildren = false;
     }
 
     clearDomain() {

@@ -1,4 +1,4 @@
-// LINT_TAG 65C8329E9EA07A6ACF44D1ABE27D8633395902074384D10CD02AC78887E2A46F
+// LINT_TAG AFE8BE37AB2F208FBCAC14EAEA4EDEFA5B2EE0F861730A25A124C449AB2BCA09
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -6,7 +6,7 @@ import ComponentController from '../../components.controller';
 //insert code here
 class PartGroupToCommonRelation extends ComponentController {
     constructor ( name, dataService, ripartgrouptocommonrelationdomain, riPartGroupToCommonRelationService, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope, $timeout );
+        super( name, dataService, $state, $q, $scope, ripartgrouptocommonrelationdomain);
         this.domain = ripartgrouptocommonrelationdomain;
         this.relationScope = $scope;
         this.Scope = $scope.vm;

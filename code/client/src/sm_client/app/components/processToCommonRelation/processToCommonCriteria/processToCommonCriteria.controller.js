@@ -1,4 +1,4 @@
-// LINT_TAG 64FDD20CEFCE0F71848862354AE5D431CC1F63A901458A4086625301300CE848
+// LINT_TAG 4810973BE2A48838E416F7C46F4ED29E329307BDF8F63F983466567845C402E1
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -31,6 +31,8 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         //this.screenIsViewOnly = this.domain.accessType != "E";
         if (this.domain.accessType != 'E') {
             this.relationIsScreenReadOnly = true;
+        } else {
+            this.relationIsScreenReadOnly = false;
         }
 
         this.currentRowIndex = null;
@@ -70,9 +72,10 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         if ( this.domain.currentSelectedProcessRecord ) {
             let params = {
                 "processCode":          this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
-                "businessUnit":         this.userData.businessUnit,
+                "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedProcessRecord.businessUnit : this.userData.businessUnit,
                 "screenOrModule":       "IP",
-                "isActivatedCriterias": true
+                "isActivatedCriterias": true,
+                "queryLbu":             this.domain.usingChildren
             };
             this.processToCommonCriteriaService.getProcessToCommonCriteriaList( params ).then( data =>{
                 if ( data.message ) {
@@ -252,7 +255,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
             "processCode":   this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
             "criteriaCode":  row.criteriaCode,
             "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
-            "businessUnit":  row.businessUnit,
+            "businessUnit":  this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedProcessRecord.businessUnit : this.userData.businessUnit,
             "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
             "loginId":       this.userData.loginId,
             "warehouse":     row.warehouse ? row.warehouse : null,
@@ -269,7 +272,8 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 let params2 = {
                     "processCode":  this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
                     "criteriaCode": row.criteriaCode.toUpperCase(),
-                    "businessUnit": this.userData.businessUnit
+                    "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedProcessRecord.businessUnit : this.userData.businessUnit,
+                    "queryLbu":     this.domain.usingChildren
                 };
                 defer.resolve();
                 this.processToCommonCriteriaService.getProcessToCommonCriteria( params2 ).then( data2 =>{
@@ -302,7 +306,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 "criteriaCode":      row.criteriaCode.toUpperCase(),
                 "critCodeOrder":     row.critCodeOrder ? row.critCodeOrder : null,
                 "operationCode":     row.operationCode ? row.operationCode.toUpperCase() : null,
-                "businessUnit":      this.userData.businessUnit,
+                "businessUnit":      this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedProcessRecord.businessUnit : this.userData.businessUnit,
                 "loginId":           this.userData.loginId,
                 "isNew":             this.isCreatingNewRelation,
                 "ipProcessToCritPk": row.ipProcessToCritPk ? row.ipProcessToCritPk : 0,
@@ -414,6 +418,14 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                     self.selectedRelation = e.component.getSelectedRowsData()[0];
                 } else {
                     e.component.selectRows(self.selectedRelation, false);
+                }
+
+                if ((self.selectedRelation && self.selectedRelation.businessUnit != self.userData.businessUnit) || self.relationIsScreenReadOnly || !self.selectedRelation) {
+                    self.disableDeleteButton = true;
+                    e.component.columnOption("criteriaCode", "allowEditing", false);
+                } else {
+                    self.disableDeleteButton = false;
+                    e.component.columnOption("criteriaCode", "allowEditing", true);
                 }
             }
         };
@@ -630,6 +642,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 "loginId":      this.userData.loginId
             };
             params.processToCritList.push(processToCrit);
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedProcessRecord.businessUnit : this.userData.businessUnit;
         }
         this.processToCommonCriteriaService.saveMultipleProcessToCommonCriteria(params).then(data2 => {
             if (data2.message) {

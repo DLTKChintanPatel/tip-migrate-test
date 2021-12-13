@@ -1,4 +1,4 @@
-// LINT_TAG A8BB4608882CDDE4C6B6FD01EB578867778358B6F6A25AF92A20FF57108E02F5
+// LINT_TAG 4D026B22C208598BFE2FBF2C989AFEDF95475AE1EA58BA4276D999B8628C180C
 'use strict';
 import $log from 'hlog';
 import StockRoomLocationController from '../stockRoomLocation.controller';
@@ -25,6 +25,7 @@ class StockRoomLocationQueryController extends StockRoomLocationController {
         $log.info('clearQuery');
         this.domain.queryData = {};
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -41,6 +42,7 @@ class StockRoomLocationQueryController extends StockRoomLocationController {
             "secondaryGtLocationContact": this.domain.queryData.secondaryGtLocationContact ? this.domain.queryData.secondaryGtLocationContact : null,
 
             "alternateGtLocationContact": this.domain.queryData.alternateGtLocationContact ? this.domain.queryData.alternateGtLocationContact : null,
+            "queryLbu":                   this.domain.usingChildren
         };
         this.listStockRoomLocation(params)
             .then(data => {

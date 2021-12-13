@@ -1,4 +1,4 @@
-// LINT_TAG 1EE40A3A960F3713E7B419674249070311A47C11C47DB60E987733F0161E0A01
+// LINT_TAG 40507960CB663984E78E71847B5A912E06005FF60B0FFBBAFA9AA1A9A5932788
 'use strict';
 import $log from 'hlog';
 
@@ -21,6 +21,7 @@ class RiClauseDomain {
             "active": true
         };
         this.mapSource = {};
+        this.usingChildren = false;
     }
 
     createMapSource() {

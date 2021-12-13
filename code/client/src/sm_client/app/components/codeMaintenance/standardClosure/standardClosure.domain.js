@@ -1,4 +1,4 @@
-// LINT_TAG DDB2909CFBAFC05A435F0C806635505DAFDEDC9F99FD4977B7BC8E9404F60064
+// LINT_TAG D175E3A1621AB9F29F4260A7819924F28CD765A8D501B5EB8CDA6F57898B401
 'use strict';
 import $log from 'hlog';
 
@@ -16,6 +16,7 @@ class StandardClosureDomain {
         this.accessType = "";
         this.currentStandardClosureGridResults = [];
         this.allAttachmentBarSettings = [];
+        this.usingChildren = false;
     }
 
     createRecord() {

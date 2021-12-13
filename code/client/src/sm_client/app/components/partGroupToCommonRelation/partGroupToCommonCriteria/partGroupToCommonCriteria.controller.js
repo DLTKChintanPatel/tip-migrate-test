@@ -1,4 +1,4 @@
-// LINT_TAG 6E29B98923480935A63EEEC0AB09E9F95928D5E519F8DABFA80830A4831C086C
+// LINT_TAG 5A18762F5AE38250E8A15BCDFF0D2D91096502D8D7BF467E78D897CED234960B
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -73,6 +73,8 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
     loadData () {
         if (this.domain.accessType != 'E' || !this.domain.currentSelectedPartGroupRecord) {
             this.screenIsViewOnly = true;
+        } else {
+            this.screenIsViewOnly = false;
         }
         this.currentCriteriaRecord = {};
         this.gridClean = true;
@@ -85,7 +87,8 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         if ( this.domain.currentSelectedPartGroupRecord ) {
             let params = {
                 "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedPartGroupRecord.businessUnit : this.userData.businessUnit,
+                "queryLbu":     this.domain.usingChildren
             };
             this.partGroupToCommonCriteriaService.getPartGroupToCommonCriteriaList( params ).then( data =>{
                 if ( data.message ) {
@@ -159,7 +162,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                         } else {
                             container.append(`${""} `);
                         }
-                        if (!self.screenIsViewOnly) {
+                        if (!self.screenIsViewOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaForm(true, ${options.rowIndex})"></i>`)(self.$scope));
                         }
                     };
@@ -176,7 +179,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (options.component.getKeyByRowIndex(options.rowIndex) == self.currentCriteriaRecord && !self.screenIsViewOnly) {
+                        if (options.component.getKeyByRowIndex(options.rowIndex) == self.currentCriteriaRecord && !self.screenIsViewOnly && options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCriteriaForm(${options.rowIndex})">`;
@@ -191,7 +194,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                         } else {
                             container.append(`${""} `);
                         }
-                        if (!self.screenIsViewOnly) {
+                        if (!self.screenIsViewOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.$scope));
                         }
                     };
@@ -216,7 +219,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                     }
                                 }
                             });
-                        if (!self.screenIsViewOnly) {
+                        if (!self.screenIsViewOnly && options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
@@ -315,9 +318,13 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         gridConfig.onEditingStart = (e) => {
             if (!this.relationDataEdited || this.currentCriteriaRecord == e.key) {
                 this.currentCriteriaRecord = e.key;
+                this.changeSelectedRow();
             } else if (!this.relationNewRecord && e.column.dataField == 'criteriaCode') {
                 e.cancel = true;
             } else {
+                e.cancel = true;
+            }
+            if (this.currentCriteriaRecord.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
             }
         };
@@ -386,7 +393,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             "partGroup":      this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
             "criteriaCode":   row.criteriaCode,
             "critCodeOrder":  row.critCodeOrder ? row.critCodeOrder : null,
-            "businessUnit":   row.businessUnit,
+            "businessUnit":   this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedPartGroupRecord.businessUnit : this.userData.businessUnit,
             "operationCode":  row.operationCode ? row.operationCode.toUpperCase() : null,
             "warehouse":      row.warehouse ? row.warehouse : null,
             "loginId":        this.userData.loginId,
@@ -567,7 +574,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
     }
 
     disableComCritRelDelete() {
-        return (!this.domain.currentSelectedPartGroupRecord || this.relationDataEdited  || this.isScreenReadOnly || this.screenIsViewOnly || this.objectIsEmpty(this.currentCriteriaRecord));
+        return (!this.domain.currentSelectedPartGroupRecord || this.relationDataEdited  || this.isScreenReadOnly || this.screenIsViewOnly || this.objectIsEmpty(this.currentCriteriaRecord) || this.currentCriteriaRecord.businessUnit != this.userData.businessUnit);
     }
 }
 

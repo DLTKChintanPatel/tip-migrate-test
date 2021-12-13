@@ -1,4 +1,4 @@
-// LINT_TAG 1B3FD9CBC0984FB247F62DFB2DFE5D9498848851E6809002FBC7A8955609DCE
+// LINT_TAG F15C11AA6F978D2AA5237EF8654D89567FB6FA8AAA0F3EFC13139E511531B63A
 'use strict';
 import $log from 'hlog';
 import RepairController from '../repair.controller';
@@ -24,6 +24,7 @@ class RepairQueryController extends RepairController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -33,7 +34,7 @@ class RepairQueryController extends RepairController {
             "repairDesc":   this.domain.queryData.repairDesc,
             "status":       this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
-
+            "queryLbu":     this.domain.usingChildren
         };
         this.listRepair( params )
             .then( data => {

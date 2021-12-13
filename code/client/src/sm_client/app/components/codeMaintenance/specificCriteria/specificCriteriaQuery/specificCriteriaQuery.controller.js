@@ -1,4 +1,4 @@
-// LINT_TAG E8289049B802BC532CC037BDA07C1B8BBEAD9DFC0E7BB7C22E752728A9259BA8
+// LINT_TAG 77D08FC78D76C34FD8C512D6C8FB08EE6A49DBE7B78C6C73BAA96DED7F58B9F3
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -99,6 +99,7 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         // this.domain.deleteDisable = true;
         // this.domain.createNewDisable = true;
         this.domain.saveDataDisable = true;
+        this.specificcriteriadomain.usingChildren = false;
     }
 
     performQuery() {
@@ -135,7 +136,8 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
             "dateRevised":           this.specificcriteriadomain.queryObject.dateRevised ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateRevised) : this.specificcriteriadomain.queryObject.dateRevised,
             "dateApproved":          this.specificcriteriadomain.queryObject.dateApproved ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateApproved) : this.specificcriteriadomain.queryObject.dateApproved,
             "dateCompleted":         this.specificcriteriadomain.queryObject.dateCompleted ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateCompleted) : this.specificcriteriadomain.queryObject.dateCompleted,
-            "machineDataDeviceId":   this.specificcriteriadomain.queryObject.deviceId
+            "machineDataDeviceId":   this.specificcriteriadomain.queryObject.deviceId,
+            "queryLbu":              this.specificcriteriadomain.usingChildren
         };
         this.specificCriteriaQueryService.getSpecificCriteriaList(params).then(data =>{
             if (data.message) {

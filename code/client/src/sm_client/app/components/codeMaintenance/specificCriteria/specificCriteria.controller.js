@@ -1,4 +1,4 @@
-// LINT_TAG D2B37D45AA8ED41F7B67A0D673F7269F85BB162ED269BE5452F9BFDD0CF2EE0B
+// LINT_TAG 49671A822ABC87AA9C2D59B27C9BB1CBB25165A9933C1B62B35F381617ECF3F3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -18,7 +18,7 @@ var inputElem = null;
 
 class SpecificCriteriaController extends ComponentController {
     constructor ( name, dataService, specificcriteriadomain, specificcriteriaservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, specificcriteriadomain);
         this.domain = specificcriteriadomain;
         this.Scope = $scope.vm;
         this.critCodeScope = $scope;

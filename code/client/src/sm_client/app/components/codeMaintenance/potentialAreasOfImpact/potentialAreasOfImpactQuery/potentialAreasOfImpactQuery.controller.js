@@ -1,4 +1,4 @@
-// LINT_TAG 11A56B1CF0368454DA8330E293CEEF8D7A8061D24FEB37C9F8B3BAD5EB6F5462
+// LINT_TAG DDAEAABD917FEDBC19D8559DED4A0D23040760460795A97FCD5E89B3D6EF1912
 'use strict';
 import $log from 'hlog';
 import PotentialAreasOfImpactController from '../potentialAreasOfImpact.controller';
@@ -38,6 +38,7 @@ class PotentialAreasOfImpactQueryController extends PotentialAreasOfImpactContro
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -48,6 +49,7 @@ class PotentialAreasOfImpactQueryController extends PotentialAreasOfImpactContro
             "potAreaOfImpactName": this.domain.queryData.potentialAreasOfImpact,
             "businessUnit":        this.userData.businessUnit,
             "rStatus":             this.domain.active == true ? "A" : "I",
+            "queryLbu":            this.domain.usingChildren
         };
         this.dataService.getPotentialAreasOfImpactList( params )
             .then( data => {

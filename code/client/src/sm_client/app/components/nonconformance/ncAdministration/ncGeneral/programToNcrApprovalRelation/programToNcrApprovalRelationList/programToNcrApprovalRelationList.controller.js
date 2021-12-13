@@ -1,4 +1,4 @@
-// LINT_TAG E617C1E1139146F8BA64A67AB668011D469196B02583DD3FC2BC41A88C7992DE
+// LINT_TAG 48B97846E1C5CFCFBFF82D680F4EA04954E4F7B25A174A30C4BAD6ECFEDA31D4
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -134,6 +134,7 @@ class programToNcrApprovalRelationListController extends programToNcrApprovalRel
                     self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.data);
                     self.domain.selectedProgram = e.data;
                     self.updateGridRow();
+                    self.domain.programCodeNcrApprovalData = null;
                 }
             }
         };

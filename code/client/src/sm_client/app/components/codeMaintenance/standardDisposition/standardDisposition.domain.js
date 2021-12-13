@@ -1,4 +1,4 @@
-// LINT_TAG 71EAB6E82AF1D431DD920088CEFCE0772709C05C0174E0F4CD59C1F498A1DA29
+// LINT_TAG 835605D14CD0FAB293D64A6487B5408178408C92D04148E2D3177B74FC1058F2
 'use strict';
 import $log from 'hlog';
 
@@ -15,6 +15,7 @@ class StandardDispositionDomain {
         this.originalGridData = [];
         this.currentStandardDispositionGridResults = [];
         this.allAttachmentBarSettings = [];
+        this.usingChildren = false;
     }
 
     createRecord() {

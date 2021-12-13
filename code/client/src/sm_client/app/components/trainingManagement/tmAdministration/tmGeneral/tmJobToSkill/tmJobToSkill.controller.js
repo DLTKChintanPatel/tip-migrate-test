@@ -1,11 +1,11 @@
-// LINT_TAG E888359AC95E5F1D59907818228419A0C9C17FB6D0B74E5AED432E7FD61D3EEB
+// LINT_TAG 8F0A2677B5A0F3E98F0214FBA8AE4F815346E7D268EFB4A8C8A0C393233DC04B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
 
 class TmJobToSkillController extends ComponentController {
     constructor(name, tmJobToSkillService, dataService, $state, tmJobToSkillDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, tmJobToSkillDomain);
         this.domain = tmJobToSkillDomain;
         this.Scope = $scope.vm;
         this.timeout = $timeout;

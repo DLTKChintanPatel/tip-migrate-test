@@ -1,4 +1,4 @@
-// LINT_TAG 697D8BA02D4C0FA57F70134A92EA8B1D8D48F7D9957ACE6E6C8AC3100524C6B9
+// LINT_TAG AC26B4BCB8FA5CDAF7740C04BFAE5BE4B49A90A48704AFBEA34F9CE199088D6B
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -14,7 +14,7 @@ var inputElem = null;
 
 class RiSpecificCriteriaController extends ComponentController {
     constructor ( name, dataService, rispecificcriteriadomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, rispecificcriteriadomain);
         this.domain = rispecificcriteriadomain;
         this.Scope = $scope.vm;
         this.critCodeScope = $scope;

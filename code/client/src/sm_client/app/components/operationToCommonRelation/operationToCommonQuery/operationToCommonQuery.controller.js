@@ -1,4 +1,4 @@
-// LINT_TAG DCC30C7027879E1901275B7DBEE9C0136EE07DF6B2458C797637ECDAAEB4654B
+// LINT_TAG 1CF9CF7BDEF095DDEF6CAB4DB87705C714D1ED9E8D38FA7578A21A7119BFE2
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -47,7 +47,8 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
             "operationCode":          this.domain.queryObject.operationCode ? this.domain.queryObject.operationCode.toUpperCase() : "",
             "operationDesc":          this.domain.queryObject.operationDesc,
             "businessUnit":           this.userData.businessUnit,
-            "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
+            "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+            "queryLbu":               this.domain.usingChildren
         };
         this.operationToCommonQueryService.getOperationCodeQueryResult( params ).then( data =>{
             if ( data.message ) {
@@ -68,6 +69,7 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
     }
     clear () {
         this.domain.queryObject = {};
+        this.domain.usingChildren = false;
     }
 
     openOperationFind () {

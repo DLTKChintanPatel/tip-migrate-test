@@ -1,4 +1,4 @@
-// LINT_TAG 97BC3BB1265C625519C804B108F283E4FB4D6C022ADA4F63C1FF4DFC8608B433
+// LINT_TAG 38053BFAFD8801E07E09D18D5FDA2BAC7E0013F1D34D4050C67F55BA7602CD5E
 'use strict';
 import $log from 'hlog';
 import TmJobToSkillController from '../tmJobToSkill.controller';
@@ -47,7 +47,8 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
     loadData() {
         let params = {
             "jobCode":      this.domain.currentSelectedRecord.jobCode,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            "queryLbu":     this.domain.usingChildren
         };
         this.tmJobToSkillRelationService.getTmJobCodeToSkillRelationList(params).then(data => {
             if (data.message) {
@@ -232,7 +233,7 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
     }
 
     canInsert() {
-        return !this.domain.screenReadOnly && !this.domain.recordEdited && !this.objectIsEmpty(this.domain.currentSelectedRecord);
+        return !this.domain.screenReadOnly && !this.domain.recordEdited && !this.objectIsEmpty(this.domain.currentSelectedRecord) && !(this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
     }
 
     canDelete() {
@@ -281,7 +282,8 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
             "jobCodeToSkillRelationList": skillLevelList,
             "jobCode":                    this.domain.currentSelectedRecord.jobCode,
             "isNew":                      true,
-            "businessUnit":               this.userData.businessUnit
+            "businessUnit":               this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            "queryLbu":                   this.domain.usingChildren
         };
         this.tmJobToSkillRelationService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
@@ -339,7 +341,8 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
             "jobCodeToSkillRelationList": [ this.domain.currentSelectedRelation ],
             "jobCode":                    this.domain.currentSelectedRecord.jobCode,
             "isDeleting":                 true,
-            "businessUnit":               this.userData.businessUnit
+            "businessUnit":               this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            "queryLbu":                   this.domain.usingChildren
         };
         let tmJobCodeToSkillsPk = this.domain.currentSelectedRelation.tmJobCodeToSkillsPk;
         this.tmJobToSkillRelationService.saveOrUpdateRecord(params).then(data => {
@@ -405,7 +408,8 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
                 "jobCode":                    this.domain.currentSelectedRecord.jobCode,
                 "isDeleting":                 false,
                 "isNew":                      this.domain.newRecord ? true : false,
-                "businessUnit":               this.userData.businessUnit
+                "businessUnit":               this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+                "queryLbu":                   this.domain.usingChildren
             };
 
             this.tmJobToSkillRelationService.saveOrUpdateRecord(params).then(data => {

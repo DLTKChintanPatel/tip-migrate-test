@@ -13,6 +13,7 @@
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>    
         </div> 
         <div class="col-md-offset-3 col-md-3 co-md-4">
+            <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
             <button class="btn btn-primary" ng-click="vm.clear()">{{vm.vari[0].CLEAR}}</button>   
             <button class="btn btn-primary" ng-click="vm.performQuery()">{{vm.vari[0].OK}}</button>  
         </div>  

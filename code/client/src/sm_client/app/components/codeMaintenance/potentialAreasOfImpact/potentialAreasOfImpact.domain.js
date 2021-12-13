@@ -1,4 +1,4 @@
-// LINT_TAG A9D715AB6787DB86005B1F5B6B25BF3F839F6AC84F066DFD57A9614985833067
+// LINT_TAG 14E5CF7AFB40E70A317F72225D32BADC76DFBF35B45C39082EBC25C8D69F8854
 'use strict';
 
 import $log from 'hlog';
@@ -12,6 +12,7 @@ class PotentialAreasOfImpactDomain {
 
     clearQueryData() {
         this.queryData = {};
+        this.usingChildren = false;
     }
 
     clear() {
@@ -24,6 +25,7 @@ class PotentialAreasOfImpactDomain {
         this.approvalGroupGridData = [];
         this.originalGridData = [];
         this.potentialAreasOfImpactGridData = [];
+        this.usingChildren = false;
     }
 
     createMapSource() {

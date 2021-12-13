@@ -1,4 +1,4 @@
-// LINT_TAG C02E549B5C85799E72F91AD548777ACF2F9CDAB579F515C3EDA71B29AAD52704
+// LINT_TAG E44A65641592ABEF8F13AF03295DC16308A32ADC6616F788C88F40E01E908D91
 'use strict';
 import $log from 'hlog';
 import IntervalTypeController from '../intervalType.controller';
@@ -24,6 +24,7 @@ class IntervalTypeQueryController extends IntervalTypeController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class IntervalTypeQueryController extends IntervalTypeController {
             "status":                   this.domain.active == true ? "A" : "I",
             "businessUnit":             this.userData.businessUnit,
             "alwInterQtyCheckInUpdate": this.domain.queryData.alwInterQtyCheckInUpdate == true ? 'T' : this.domain.queryData.alwInterQtyCheckInUpdate == false ? 'F' : null,
-            "alwInterQtyPmUpdate":      this.domain.queryData.alwInterQtyPmUpdate == true ? 'T' : this.domain.queryData.alwInterQtyPmUpdate == false ? 'F' : null
+            "alwInterQtyPmUpdate":      this.domain.queryData.alwInterQtyPmUpdate == true ? 'T' : this.domain.queryData.alwInterQtyPmUpdate == false ? 'F' : null,
+            "queryLbu":                 this.domain.usingChildren
         };
         this.listIntervalType( params )
             .then( data => {

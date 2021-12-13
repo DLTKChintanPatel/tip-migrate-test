@@ -1,4 +1,4 @@
-// LINT_TAG 8E399318524B649D9C44E91A32ACD0977FBC6E6BEB244E5145306C626EF156CF
+// LINT_TAG C07B570919F81FA82A2793790CCF74073CED55338F8CAD9BC7533AE9555A0E6E
 'use strict';
 import $log from 'hlog';
 
@@ -8,6 +8,7 @@ class ClauseToCommonRelationDomain {
         this.clear();
         this.mapSource = [];
         this.memoMap = new Map();
+        this.domain.usingChildren = false;
     }
 
     clear () {

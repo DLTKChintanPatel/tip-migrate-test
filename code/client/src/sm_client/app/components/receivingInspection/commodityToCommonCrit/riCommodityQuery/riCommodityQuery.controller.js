@@ -1,4 +1,4 @@
-// LINT_TAG 8769081B50E46BA2630D06C872B20CFD9C82E5AE83A482B49AB44DB743F98056
+// LINT_TAG 70A31C83C6F8CD7D21E290A5596FB38D2F98E23DD92305376BEED96C03AD0627
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -31,7 +31,8 @@ class RiCommodityQueryController extends CommodityToCommonRelation {
         let params = {
             "commDesc":     this.description,
             "commRefNum":   this.commodityCode ? this.commodityCode.toUpperCase() : this.commodityCode,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.usingChildren
         };
         this.riCommodityQueryService.getCommodityListForCommToCommonRel(params).then(data =>{
             if (data.message) {
@@ -48,6 +49,7 @@ class RiCommodityQueryController extends CommodityToCommonRelation {
     clearFields() {
         this.description = "";
         this.commodityCode = "";
+        this.domain.usingChildren = false;
     }
 
     openCommodityFindForm() {

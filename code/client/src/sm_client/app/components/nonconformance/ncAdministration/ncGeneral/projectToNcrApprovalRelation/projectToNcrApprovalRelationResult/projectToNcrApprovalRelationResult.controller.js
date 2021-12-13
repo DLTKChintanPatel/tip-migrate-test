@@ -1,4 +1,4 @@
-// LINT_TAG 6858CE8A8B0D7D1828497A784DE7C6D821CA0BCA4B53320864DD2FC49DBAB700
+// LINT_TAG B3E933F8D994392BD34BA11224A84C079CC091F78A609602CAB40729D05B93FB
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -81,8 +81,9 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
 
     loadProjectToNcrApprovalData() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedProject.businessUnit : this.userData.businessUnit,
             "project":      this.domain.selectedProject.project,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getProjectNcrApprovalData(params)
             .then(data => {
@@ -130,8 +131,11 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
 
     deleteRelation() {
         let params = {
-            "ncProLogPk": this.selectedRelation.ncProLogPk,
-            "ncProject":  this.domain.selectedProject.project
+            "ncProLogPk":   this.selectedRelation.ncProLogPk,
+            "ncProject":    this.domain.selectedProject.project,
+            "queryLbu":     this.domain.usingChildren,
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedProject.businessUnit : this.userData.businessUnit,
+
         };
         this.dataService.deleteProjectToNcrApprovalCode(params).then(data => {
             if (data.data.message) {
@@ -205,12 +209,17 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && !self.newRec) {
-                e.component.selectRowsByIndexes(0);
-                self.selectedRelationIndex = 0;
-                self.selectedRelation = self.projectToNcrApprovalRelationGridData[self.selectedRelationIndex];
+            if (self.projectToNcrApprovalRelationGridData && self.projectToNcrApprovalRelationGridData.length > 0) {
+                if (keys.length == 0 && !self.newRec) {
+                    e.component.selectRowsByIndexes(0);
+                    self.selectedRelationIndex = 0;
+                    self.selectedRelation = self.projectToNcrApprovalRelationGridData[self.selectedRelationIndex];
+                } else {
+                    e.component.selectRowsByIndexes(self.newRec);
+                }
             } else {
-                e.component.selectRowsByIndexes(self.newRec);
+                self.selectedRelation = null;
+                self.disableDeleteButton = true;
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -221,10 +230,12 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+            if (!(e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
+                e.component.columnOption("loginid", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
+                e.component.columnOption("loginid", "allowEditing", true);
             }
         };
         gridConfig.onRowClick = (e) => {
@@ -419,6 +430,8 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
             }
         }
         if (!exists) {
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedProject.businessUnit : this.userData.businessUnit;
+            params.queryLbu = this.domain.usingChildren;
             this.dataService.saveProjectToNcrApprovalCode(params).then(result => {
                 if (result.data.message) {
                     if (result.data.message == "ENTER_VALID_LOGIN_ID") {

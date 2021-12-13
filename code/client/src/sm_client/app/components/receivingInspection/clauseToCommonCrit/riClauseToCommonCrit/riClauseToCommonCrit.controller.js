@@ -1,4 +1,4 @@
-// LINT_TAG BEEB1E6EB07989D6E2528F32D8D0B17C0396FF810EE6FB545987D6DE6CAFBD83
+// LINT_TAG 48C9E2D4B321AE193E3C4ED564FB3C1DCF508C1DEFB7A14EE6FBF0A2C7AF1B1E
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -55,7 +55,8 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
         if (currentClauseCode) {
             let params = {
                 "clauseCode":   currentClauseCode.clauseCode,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? currentClauseCode.businessUnit : this.userData.businessUnit,
+                "queryLbu":     this.domain.usingChildren
             };
             this.riClauseToCommonCritService.getRiClauseToCommonCritRelList(params).then(data =>{
                 if (data.message) {
@@ -136,8 +137,6 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
             $log.info('onEditingStart', e);
             if ((JSON.stringify(this.currentSelectedRecord) !== JSON.stringify( e.data)) && this.relationDataEdited) {
                 e.cancel = true;
-            } else if (e.data.businessUnit != this.userData.businessUnit) {
-                e.cancel = true;
             } else {
                 this.currentSelectedRecord = e.data;
                 this.changeSelectedRow();
@@ -145,6 +144,8 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                 this.oldRecord.amCommToCritPk = e.data.amCommToCritPk;
                 this.gridDataCopyBeforeInserting = angular.copy(this.riClauseToCommonCritListGridData);
                 if (e.column && e.column.dataField && (e.column.dataField != 'critCode' && e.column.dataField != 'warehouse')) {
+                    e.cancel = true;
+                } else if (e.data.businessUnit != this.userData.businessUnit) {
                     e.cancel = true;
                 }
             }

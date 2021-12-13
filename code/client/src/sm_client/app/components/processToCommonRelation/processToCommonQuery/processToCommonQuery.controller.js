@@ -1,4 +1,4 @@
-// LINT_TAG BB9E9CAF1A2A1A810F985D78B260F8C4B07E6A6709678AA9421F2F3258B9ADA9
+// LINT_TAG D714AB02F58A676E414DADE1428E3F38D5F60E194DD007C597EE0FC6C394DEED
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -12,8 +12,8 @@ class ProcessToCommonQueryController extends ProcessToCommonRelationController {
         this.processToCommonQueryService = processToCommonQueryService;
         this.domain = processtocommonrelationdomain;
         this.warningMessage = "";
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
         this.process = "";
         this.processDesc = "";
@@ -47,6 +47,7 @@ class ProcessToCommonQueryController extends ProcessToCommonRelationController {
             "description":  this.processDesc,
             "businessUnit": this.userData.businessUnit, // server validate wants the business unit, but server is doing all the checks and ignores business unit from request.
             //"allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint //not needed as server call is apparently doing all the security checks
+            "queryLbu":     this.domain.usingChildren
         };
         this.processToCommonQueryService.findProcessCodeList( params ).then( data =>{//same call as for process code find form
             if ( data.message ) {
@@ -68,6 +69,7 @@ class ProcessToCommonQueryController extends ProcessToCommonRelationController {
     clear () {
         this.process = "";
         this.processDesc = "";
+        this.domain.usingChildren = false;
     }
 }
 

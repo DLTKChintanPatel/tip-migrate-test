@@ -1,4 +1,4 @@
-// LINT_TAG 6AE611272A6BDCBC050F05349F24D9294B81ABF22D9405D4C6440593C4E1E975
+// LINT_TAG 3538053B4911714BEE151A72522105B10FA9899355E74C21933FC74751AC1DBA
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,7 @@ class AssetCriticalitycodeDomain {
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
         this.gridSettings = {};
+        this.usingChildren = false;
     }
 
     createRecord() {

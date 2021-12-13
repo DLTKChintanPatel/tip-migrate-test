@@ -1,4 +1,4 @@
-// LINT_TAG CE317D21D99DD9FD7F138871F91BD302EFFF135F8FC3A1336173507C11D445C8
+// LINT_TAG F6ABAC5D66831E4ED6BE8AE2D4F9FF2212D77E880D7D39AA002CD2A75CD1A453
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -83,6 +83,7 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
         let params = {
             "businessUnit": this.userData.businessUnit,
             "programCode":  this.domain.selectedProgram.programCode,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getProgramNcrApprovalData(params)
             .then(data => {
@@ -131,7 +132,10 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
     deleteRelation() {
         let params = {
             "ncProgramToLoginPk": this.selectedRelation.ncProgramToLoginPk,
-            "programCode":        this.domain.selectedProgram.programCode
+            "programCode":        this.domain.selectedProgram.programCode,
+            "queryLbu":           this.domain.usingChildren,
+            "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedProgram.businessUnit : this.userData.businessUnit,
+
         };
         this.dataService.deleteProgramToNcrApprovalCode(params).then(data => {
             if (data.data.message) {
@@ -205,12 +209,17 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && !self.newRec) {
-                e.component.selectRowsByIndexes(0);
-                self.selectedRelationIndex = 0;
-                self.selectedRelation = self.programToNcrApprovalRelationGridData[self.selectedRelationIndex];
+            if (self.programToNcrApprovalRelationGridData && self.programToNcrApprovalRelationGridData.length > 0) {
+                if (keys.length == 0 && !self.newRec) {
+                    e.component.selectRowsByIndexes(0);
+                    self.selectedRelationIndex = 0;
+                    self.selectedRelation = self.programToNcrApprovalRelationGridData[self.selectedRelationIndex];
+                } else {
+                    e.component.selectRowsByIndexes(self.newRec);
+                }
             } else {
-                e.component.selectRowsByIndexes(self.newRec);
+                self.selectedRelation = null;
+                self.disableDeleteButton = true;
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -221,10 +230,12 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+            if (!(e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
+                e.component.columnOption("loginid", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
+                e.component.columnOption("loginid", "allowEditing", true);
             }
         };
         gridConfig.onRowClick = (e) => {
@@ -419,6 +430,8 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
             }
         }
         if (!exists) {
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedProgram.businessUnit : this.userData.businessUnit;
+            params.queryLbu = this.domain.usingChildren;
             this.dataService.saveProgramToNcrApprovalCode(params).then(result => {
                 if (result.data.message) {
                     if (result.data.message == "ENTER_VALID_LOGIN_ID") {

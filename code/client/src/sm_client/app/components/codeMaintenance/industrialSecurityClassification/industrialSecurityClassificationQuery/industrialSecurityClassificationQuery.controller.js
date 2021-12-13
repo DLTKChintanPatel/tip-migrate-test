@@ -1,4 +1,4 @@
-// LINT_TAG 3611D5990977359843E1D3C0C953A43F3B78778A1A9BC508E437C3C2085DF99
+// LINT_TAG 94BB18A867AE564C3E7E44BE933E77E0B9DC5D06D97871794237046989C93498
 'use strict';
 import $log from 'hlog';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller';
@@ -24,6 +24,7 @@ class IndustrialSecurityClassificationQueryController extends IndustrialSecurity
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -33,6 +34,7 @@ class IndustrialSecurityClassificationQueryController extends IndustrialSecurity
             "industrialSecClassDesc": this.domain.queryData.industrialSecClassDesc,
             "status":                 this.domain.active == true ? "A" : "I",
             "businessUnit":           this.userData.businessUnit,
+            "queryLbu":               this.domain.usingChildren
 
         };
         this.listIndustrialSecurityClassification( params )

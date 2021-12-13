@@ -1,4 +1,4 @@
-// LINT_TAG D34B1E1296B76D65A26A4998A19E80D43A71D2C782EAE425E380AF02B87F50B8
+// LINT_TAG 27E0A1B202235860F493303DA27B0C4E01564D84A9E1241B164D84FBAA81AB40
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -31,7 +31,8 @@ class RiClauseQueryController extends ClauseToCommonRelation {
             "RStatus":                this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":           this.userData.businessUnit,
             "parentBusinessUnit":     this.userData.masterBusinessUnit,
-            "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
+            "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+            "queryLbu":               this.domain.usingChildren
         };
         this.riClauseQueryService.listClauseCodes(params).then(data =>{
             if (data.message) {
@@ -50,6 +51,7 @@ class RiClauseQueryController extends ClauseToCommonRelation {
         this.clauseCode = "";
         this.clauseDesc = "";
         this.domain.queryData.active = true;
+        this.domain.usingChildren = false;
     }
 }
 

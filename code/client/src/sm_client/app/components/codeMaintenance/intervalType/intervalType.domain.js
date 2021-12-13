@@ -1,4 +1,4 @@
-// LINT_TAG 48F0EB90B1C0271A798FF297B9AB662015E643227B540F1F2D602D4E554E4EAC
+// LINT_TAG 2F853A9D615EA3F57B8B55BB8B94FCB1FECCD5EF33BD18CECD52A86B73C94E71
 'use strict';
 import $log from 'hlog';
 
@@ -20,6 +20,7 @@ class IntervalTypeDomain {
         this.currentSelectedRecord = {};
         this.originalGridDataResults = [];
         this.gridSettings = {};
+        this.usingChildren = false;
     }
 
     createMapSource() {

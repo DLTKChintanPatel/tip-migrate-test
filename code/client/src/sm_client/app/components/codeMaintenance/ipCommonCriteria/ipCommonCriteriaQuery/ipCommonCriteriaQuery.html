@@ -156,13 +156,15 @@
             </div>
             <div class="col-sm-5">
                 <div class="row">
-                        <div class="col-sm-9 col-xs-6"></div>
-                        <div class="col-sm-3 col-xs-6">
+                    <div class="col-md-12">
+                        <div class="pull-right">
                             <div class="row">
+                                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.ipcommoncriteriadomain.usingChildren" class="dx-check-box-font-fix"></div></span>
                                 <button class="btn btn-primary" type="button" ng-click="vm.queryClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
                                 <button class="btn btn-primary" type="button" ng-click="vm.queryOk()" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
                             </div>
                         </div>
+                    </div>
                 </div>
             </div>
         </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 5EAE90C16E7B2FAF0C1958BDA4D73109786EC74B8888F2935BEBCACECC02234F
+// LINT_TAG 448EBE95ABA151DA6A6BC16AE8334263C4E721B84D06A52B9968C839CB4A3626
 'use strict';
 import $log from 'hlog';
 
@@ -20,6 +20,7 @@ class TmJobToSkillDomain {
         this.currentTmJobToSkillRelationGridResults = [];
         this.currentSelectedRelation = {};
         this.originalRelationData = {};
+        this.usingChildren = false;
     }
 
     dumpToLog() {

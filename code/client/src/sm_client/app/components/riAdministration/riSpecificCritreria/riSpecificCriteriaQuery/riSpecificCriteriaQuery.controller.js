@@ -1,4 +1,4 @@
-// LINT_TAG DFE9768F9F0268CA9261BD196598423BF294EFE28EBC62EBA03DF5BFD8D2032C
+// LINT_TAG 72E60CEE31DE55D30E9BBA475C1F0A2252D4D7AAAC86887950EF2C40C345AC61
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -86,6 +86,7 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         this.domain.queryObject.dateApproved = null;
         this.domain.queryObject.dateCompleted = null;
         this.domain.queryObject.machineDataDeviceId = null;
+        this.domain.usingChildren = false;
 
         // this.domain.deleteDisable = true;
         // this.domain.createNewDisable = true;
@@ -132,7 +133,8 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
             "dateRevisedTo":       this.domain.queryObject.dateRevisedTo ? this.dateToFrmtDate(this.domain.queryObject.dateRevisedTo) : this.domain.queryObject.dateRevisedTo,
             "dateApproved":        this.domain.queryObject.dateApproved ? this.dateToFrmtDate(this.domain.queryObject.dateApproved) : this.domain.queryObject.dateApproved,
             "dateCompleted":       this.domain.queryObject.dateCompleted ? this.dateToFrmtDate(this.domain.queryObject.dateCompleted) : this.domain.queryObject.dateCompleted,
-            "machineDataDeviceId": this.domain.queryObject.machineDataDeviceId
+            "machineDataDeviceId": this.domain.queryObject.machineDataDeviceId,
+            "queryLbu":            this.domain.usingChildren
         };
         this.riSpecificCriteriaQueryService.getRiSpecificCriteriaList(params).then(data =>{
             if (data.message) {

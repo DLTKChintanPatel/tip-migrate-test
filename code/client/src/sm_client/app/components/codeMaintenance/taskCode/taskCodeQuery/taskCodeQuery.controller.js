@@ -1,4 +1,4 @@
-// LINT_TAG 549399B5BE4CEFB8D7FBD8E52EF03265BFFC057F95CB3A67EF7413187E5DE728
+// LINT_TAG C68AA103511D673A41BEB3997385E4BCEECB3FF06209639A8499B9DA7A408CC9
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller';
@@ -25,6 +25,7 @@ class TaskCodeQueryController extends TaskCodeController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class TaskCodeQueryController extends TaskCodeController {
             "taskDesc":     this.domain.queryData.taskDesc,
             "skillLevel":   this.domain.queryData.skillLevel,
             "rStatus":      this.domain.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getTaskCodeList( params )
             .then( data => {

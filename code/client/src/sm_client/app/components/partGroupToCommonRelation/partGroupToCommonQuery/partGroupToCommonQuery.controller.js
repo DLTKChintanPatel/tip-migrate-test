@@ -1,4 +1,4 @@
-// LINT_TAG 559050E26B910E78CCCCFCA8FDA270A6FD3AB42ED0976AE72AB497E568FC9E93
+// LINT_TAG 3D997E9C9F392BB64B10972D68C0D60969881F8B8A6450A792D1BC9218312D05
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -42,7 +42,8 @@ class PartGroupToCommonQueryController extends PartGroupToCommonRelationControll
     performQuery () {
         let params = {
             "partGroup":   this.domain.queryObject.partGroup ? this.domain.queryObject.partGroup.toUpperCase() : "",
-            "description": this.domain.queryObject.partGroupDesc
+            "description": this.domain.queryObject.partGroupDesc,
+            "queryLbu":    this.domain.usingChildren
             //"businessUnit": this.userData.businessUnit, //not needed as server is doing all the checks
             //"allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint //not needed as server call is apparently doing all the security checks
         };
@@ -65,6 +66,7 @@ class PartGroupToCommonQueryController extends PartGroupToCommonRelationControll
     }
     clear () {
         this.domain.queryObject = {};
+        this.domain.usingChildren = false;
     }
 }
 

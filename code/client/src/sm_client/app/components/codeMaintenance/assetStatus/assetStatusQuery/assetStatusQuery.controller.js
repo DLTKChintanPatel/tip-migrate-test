@@ -1,4 +1,4 @@
-// LINT_TAG 8E0122017C92C57E6982F54192CA9AF68A646D0C3B6DBE0FD12F4678379CC5E7
+// LINT_TAG 3937777FC0F7A54CADDE1F9D605427373D642F1598F4A285AB93F794C703B1EA
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller';
@@ -24,6 +24,7 @@ class AssetStatusQueryController extends AssetStatusController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData () {
@@ -39,7 +40,8 @@ class AssetStatusQueryController extends AssetStatusController {
             "recalcCalDueTransOut":   this.convertCheckbox(this.domain.queryData.recalcCalDueTransOut),
             "status":                 this.domain.active == true ? "A" : "I",
             "preventToolsFromReport": this.convertCheckbox(this.domain.queryData.preventToolsFromReport),
-            "isNew":                  this.domain.isNew
+            "isNew":                  this.domain.isNew,
+            "queryLbu":               this.domain.usingChildren
 
         };
         this.listAssetStatus( params )

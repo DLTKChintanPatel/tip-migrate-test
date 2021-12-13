@@ -1,4 +1,4 @@
-// LINT_TAG 1392250EADD6F01931B0CD83F1B8A0ABFDDA806F9175A618A037AE4E6FB8B8FB
+// LINT_TAG 16D5594B1E937B850B754FC2B49625569A2AFF193E2D21AE0978857DA7F09736
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,7 +7,7 @@ import GridController from '../../../../grid/grid.controller';
 
 class ProgramToNcrApprovalRelationController extends ComponentController {
     constructor(name, dataService, programtoncrapprovalrelationdomain, programtoncrapprovalrelationservice, $state, $stateParams, $q, $scope, $timeout) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, programtoncrapprovalrelationdomain);
         this.domain = programtoncrapprovalrelationdomain;
         this.programtoncrapprovalrelationservice = programtoncrapprovalrelationservice;
         this.dataService = dataService;
@@ -22,8 +22,9 @@ class ProgramToNcrApprovalRelationController extends ComponentController {
 
     getProgramData(programData, onClick) {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? programData.businessUnit : this.userData.businessUnit,
             "programCode":  programData.programCode,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getProgramNcrApprovalData(params)
             .then(data => {

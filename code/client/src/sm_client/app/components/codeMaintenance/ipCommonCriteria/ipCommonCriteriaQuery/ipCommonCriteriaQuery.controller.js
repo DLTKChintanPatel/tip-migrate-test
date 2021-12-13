@@ -1,4 +1,4 @@
-// LINT_TAG 7477CCAE73B816AE0CD7EC0E3E0E74CB70EE83B58733418CCC02A1D0A6E2CA68
+// LINT_TAG 33ADCFD0286081B0BF8338EFF67B2EB89DB345274747B2EC5F547D5E82389E2
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -45,7 +45,7 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
         //     "completedBy":       ""
         // };
         this.critStatusArray = [ "", "N", "W", "A" ];
-        this.accountabilityArray = [ "", "C", "P", "F", "A"];
+        this.accountabilityArray = [ "", "C", "P", "F", "A" ];
 
         let self = this;
         $scope.$on( 'tip:logout', () => {
@@ -94,7 +94,8 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
             "completed":             this.ipcommoncriteriadomain.query.completed == true ? "T" : (this.ipcommoncriteriadomain.query.completed == false ? 'F' : this.ipcommoncriteriadomain.query.completed),
             "dateApproved":          this.ipcommoncriteriadomain.query.dateApproved ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.dateApproved ) : this.ipcommoncriteriadomain.query.dateApproved,
             "dateCompleted":         this.ipcommoncriteriadomain.query.dateCompleted ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.dateCompleted ) : this.ipcommoncriteriadomain.query.dateCompleted,
-            "machineDataDeviceId":   this.ipcommoncriteriadomain.query.deviceId
+            "machineDataDeviceId":   this.ipcommoncriteriadomain.query.deviceId,
+            "queryLbu":              this.ipcommoncriteriadomain.usingChildren
         };
         this.ipCommonCriteriaService.queryIpCommonCriteria( params ).then( data => {
             if ( data.message ) {
@@ -135,6 +136,7 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
             "completedBy":           "",
             "accountabilityType":    ""
         };
+        this.ipcommoncriteriadomain.usingChildren = false;
         // this.ipcommoncriteriadomain.clear();
     }
 

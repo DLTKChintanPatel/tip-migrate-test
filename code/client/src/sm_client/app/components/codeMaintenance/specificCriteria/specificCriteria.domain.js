@@ -1,4 +1,4 @@
-// LINT_TAG AA6120B2624BA68A1CE73362055269AEB9FE473A3A7AEA9222B486B1AD05F7E7
+// LINT_TAG 5EAFEE7613A3D139FBB87EE03BA2C635B283E06F0057BC01408628F26D6F4B28
 'use strict';
 import $log from 'hlog';
 
@@ -34,6 +34,7 @@ class SpecificCriteriaDomain {
         this.allAttachmentBarSettings = [];
         this.gridSettings = {};
         this.charDimPropertiesChanged = false;
+        this.usingChildren = false;
     }
 
     clear () {
@@ -45,6 +46,7 @@ class SpecificCriteriaDomain {
         this.currentGridResults = [];
         this.allAttachmentBarSettings = [];
         this.gridSettings = {};
+        this.usingChildren = false;
     }
 
     getSelectedListRow() {

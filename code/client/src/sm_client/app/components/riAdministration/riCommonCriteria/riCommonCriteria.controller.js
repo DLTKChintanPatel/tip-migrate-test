@@ -1,4 +1,4 @@
-// LINT_TAG 605078E696C2D1E4606C25F0081F4A30A2F501AF19A318CE73672C908F001CDF
+// LINT_TAG E78B644A688BEEACA07234694A786A69D2E716AC89B85D423DC577267D827FB6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -6,7 +6,7 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/at
 
 class RiCommonCriteriaController extends ComponentController {
     constructor ( name, dataService, ricommoncriteriadomain, ricommoncriteriaservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, ricommoncriteriadomain);
         this.domain = ricommoncriteriadomain;
         this.Scope = $scope.vm;
         this.critCodeScope = $scope;

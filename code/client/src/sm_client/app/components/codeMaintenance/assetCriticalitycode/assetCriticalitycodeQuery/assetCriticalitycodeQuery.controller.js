@@ -1,4 +1,4 @@
-// LINT_TAG EEFAB575A6D841E58FAC59FCDA6B89203712E5F2A700DFD35116644BE0A99E93
+// LINT_TAG 1732B1B7373E1109666A383BB92D4EDC4882F42E4201CD773B8E00697DAE4E20
 'use strict';
 import $log from 'hlog';
 import AssetCriticalitycodeController from '../assetCriticalitycode.controller';
@@ -24,6 +24,7 @@ class AssetCriticalitycodeQueryController extends AssetCriticalitycodeController
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
     test() {
         console.log('ButtonClcicked');
@@ -38,6 +39,7 @@ class AssetCriticalitycodeQueryController extends AssetCriticalitycodeController
             "isDefault":           this.convertCheckbox(this.domain.queryData.isDefault),
             "isNew":               this.domain.isNew,
             "priority":            this.domain.queryData.priority,
+            "queryLbu":            this.domain.usingChildren
         };
         this.listAssetCriticality( params )
             .then( data => {
