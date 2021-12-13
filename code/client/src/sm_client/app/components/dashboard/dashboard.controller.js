@@ -1,4 +1,4 @@
-// LINT_TAG B12BAC1E285EB86362BF34F8FB0D06E58E7247C10962AC378EACA31CB351F415
+// LINT_TAG 3552BD057E1741594C0B20280FEB4D174528363D8498BF51C9D09744E1F26
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -309,7 +309,8 @@ class DashboardController extends ComponentController {
 
     getSupplierPerformanceChartOptions(chartId, typeOfChart, item) {
         let chartTitle = (typeOfChart == 'quality') ? 'Quality Performance' : 'Delivery Performance';
-        let caption = item.siteCode ? item.siteCode + " - " + item.supplier : item.supplier;
+        let supNumName = item.supplierName ? item.supplier + " - " + item.supplierName : item.supplier;
+        let caption = item.siteCode ? item.siteCode + " - " + supNumName :  supNumName;
         let fieldName = (typeOfChart == 'quality') ? 'qualityRating' : 'deliveryRating';
         let barChartOptions = {
             "bindingOptions": {

@@ -1,4 +1,4 @@
-// LINT_TAG 6F473F4F8DEB9A1C5D5965A1F1D474E3FA05AA3F847F0A8DE9AC5446FCFF12CB
+// LINT_TAG 99195E09F6950E2C59BCC19F0C8047716230276613ECE89733E6B3EF581791E1
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -77,12 +77,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         } );
 
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
-            self.isDataModified = false;
-            self.requiredToolChanged = false;
-            self.domain.customDataEdited = false;
-            // self.rispecificcriteriadomain.requiredToolsListNeedsLoading = true;
-            self.initializeCustomDataVariables();
-            self.emptyDescriptionFields();
+            self.clearFlags();
             self.loadDataOnScreen();
         } );
 
@@ -1961,6 +1956,20 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     charDimPropertiesChanged() {
         this.domain.charDimPropertiesChanged = true;
         this.dataChanged();
+    }
+
+    clearFlags() {
+        this.isDataModified = false;
+        this.requiredToolChanged = false;
+        this.domain.customDataEdited = false;
+        // self.rispecificcriteriadomain.requiredToolsListNeedsLoading = true;
+        this.initializeCustomDataVariables();
+        this.emptyDescriptionFields();
+    }
+
+    setDatafromExternal(scope, critRecord) {
+        this.externalScope = scope;
+        this.critRecord = critRecord;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 35DCF000FF1E8763019305F486765AC214150F49A1EDE2E35E86D55767891392
+// LINT_TAG 352A5E9327BB31C3BA4BACD53015CFE5A0C65802AAF1952C5FC35D3FC244FEAE
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -10,6 +10,7 @@ import { openSkillLevelOverride } from '../../common/skillLevelOverride/skillLev
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import GridController, { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 import GtProcessController from '../gtProcess.controller';
+import lodash from 'lodash';
 
 class GtProcessToolCriteriaController extends GtProcessController {
     constructor ( gtProcessToolCriteriaService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile, notificationService) {
@@ -1160,7 +1161,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     addTool () { //Validate entered Tool Number and save.
         if ( this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated ) {
-            this.toolNumEntry.toolNum = angular.uppercase( this.toolNumEntry.toolNum );
+            this.toolNumEntry.toolNum = lodash.upperCase( this.toolNumEntry.toolNum );
             this.validateAndSaveToolNumberEntry();
         }
     }

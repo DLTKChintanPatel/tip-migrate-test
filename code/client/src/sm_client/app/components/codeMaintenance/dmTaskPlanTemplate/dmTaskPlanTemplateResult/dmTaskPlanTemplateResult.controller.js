@@ -1,4 +1,4 @@
-// LINT_TAG C8C71CDD0F7B953849EB41603EA21B7AE8DFFA0F4DECFDA28A7851832F7CF304
+// LINT_TAG F65374BE959EDA802A01E0C455D7150228C3C8F2498D8B89AD6515746F4261C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -191,7 +191,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 "maxAttachmentSize":   0,
                 "allowProprietary":    false,
                 "canShowProprietary":  false,
-                "businessUnit":        "",
+                "businessUnit":        this.domain.currentSelectedRelation.businessUnit,
                 "attachmentGrp":       this.domain.currentSelectedRelation.attachGrpTaskPlan,
                 "viewingDoc":          false,
                 "isNotLegacy":         true
@@ -615,30 +615,46 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         angular.element("#dmTaskCodeQuery").modal('hide');
         if (this.insertMultiple) {
             this.insertMultiple = false;
-            this.dmTaskInsertMultiple(data);
+            this.prepareMultiSelectDataForSaving(data);
         } else {
             this.domain.currentSelectedRelation.taskCode = data[0].taskCode;
             this.domain.currentSelectedRelation.taskDesc = data[0].taskDesc;
             this.domain.currentSelectedRelation.header = data[0].header;
-            this.domain.currentSelectedRelation.attachGrpTaskPlan = data[0].attachGrpTaskPlan;
+            if (data[0].attachGrpTaskPlan) {
+                var copyAttachmentsDTO = {
+                    "copyFromAttachmentDTO": {},
+                    "copyToAttachmentDTO":   {}
+                };
+                copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = 'G';
+                copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+                copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = data[0].businessUnit;
+                copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = data[0].attachGrpTaskPlan;
+                copyAttachmentsDTO.copyToAttachmentDTO.moduleType = 'G';
+                copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+                copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
+                copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.domain.currentSelectedRelation.attachGrpTaskPlan ? this.domain.currentSelectedRelation.attachGrpTaskPlan : 0;
+                this.dataService.copyAttachments( copyAttachmentsDTO ).then( result => {
+                    this.domain.currentSelectedRelation.attachGrpTaskPlan = result.data;
+                } );
+            }
             this.domain.relationRecordEdited = true;
             this.loadMemoAndAttachments();
+            this.findFormMtsn = data[0].taskPlanMtsn;
+            this.findFormBusinessUnit = data[0].businessUnit;
             if (this.templateText == "" || this.templateText == null || this.templateText == undefined) {
-                this.findFormMtsn = data[0].taskPlanMtsn;
                 this.replaceText();
             } else {
-                this.warningForAppendOrReplace(data[0].taskPlanMtsn);
+                this.warningForAppendOrReplace();
             }
         }
     }
 
-    warningForAppendOrReplace(mtsn) {
-        this.findFormMtsn = mtsn;
+    warningForAppendOrReplace() {
         angular.element('#dmWarningMemo').modal('show');
     }
 
     replaceText() {
-        this.getMemoText(this.findFormMtsn).then(text => {
+        this.getMemoText(this.findFormMtsn, this.findFormBusinessUnit).then(text => {
             this.timeout(()=>{
                 this.templateText = text;
                 this.domain.relationRecordEdited = true;
@@ -648,7 +664,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     }
 
     appendText() {
-        this.getMemoText(this.findFormMtsn).then(text => {
+        this.getMemoText(this.findFormMtsn, this.findFormBusinessUnit).then(text => {
             this.timeout(()=>{
                 this.templateText += '<br/>' + text;
                 this.domain.relationRecordEdited = true;
@@ -677,6 +693,34 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             this.loadOldData();
             this.changeSelectedRow();
         }
+    }
+
+    prepareMultiSelectDataForSaving(data) {
+        var promiseList = [];
+        let self = this;
+        data.forEach( function (recordData ) {
+            if (recordData.attachGrpTaskPlan) {
+                var copyAttachmentsDTO = {
+                    "copyFromAttachmentDTO": {},
+                    "copyToAttachmentDTO":   {}
+                };
+                copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = 'G';
+                copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+                copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = recordData.businessUnit;
+                copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = recordData.attachGrpTaskPlan;
+                copyAttachmentsDTO.copyToAttachmentDTO.moduleType = 'G';
+                copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+                copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = self.userData.businessUnit;
+                copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
+                let promise = self.dataService.copyAttachments( copyAttachmentsDTO ).then( result => {
+                    recordData.attachGrpTaskPlan = result.data;
+                });
+                promiseList.push(promise);
+            }
+        });
+        Promise.all( promiseList ).then( function () {
+            self.dmTaskInsertMultiple(data);
+        } );
     }
 
     dmTaskInsertMultiple(relationList) {
@@ -931,7 +975,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         if (mtsn == this.loadedMtsn) {
             return;
         }
-        this.getMemoText(mtsn).then(text => {
+        this.getMemoText(mtsn, this.domain.currentSelectedRelation.businessUnit).then(text => {
             if (taskCode == this.domain.currentSelectedRelation.taskCode) {
                 this.originalTemplateText = text;
                 this.templateText = text;
@@ -940,7 +984,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         });
     }
 
-    getMemoText(mtsn) {
+    getMemoText(mtsn, businessUnit) {
         if (!mtsn) {
             return new Promise((resolve, reject) => {
                 resolve('');
@@ -952,7 +996,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                     "moduleType":   "G",
                     "rStatus":      "A",
                     "mtsn":         mtsn,
-                    "businessUnit": this.domain.currentSelectedRelation.businessUnit
+                    "businessUnit": businessUnit
                 };
                 if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
                     this.dmTaskPlanTemplateResultService.getMemoText(riMemoTextRequestDTO).then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG F2943748F08B9E3AAEE8C4EC576F999FC5EDD4CA296462CEF2DB65DE488EFDDF
+// LINT_TAG 714D136EB894AFECCC998ADA81723824EA04DFD8CED2345AE3148DEB2DC2C053
 'use strict';
 import $log from 'hlog';
 
@@ -25,6 +25,7 @@ class ComplaintHandlingDomain {
         this.reassignEnabled = false;
         this.lockedChsn = 0;
         this.allAttachmentBarSettings = [];
+        this.shouldAutoAllocateSerial = false;
     }
 
     dumpToLog () {

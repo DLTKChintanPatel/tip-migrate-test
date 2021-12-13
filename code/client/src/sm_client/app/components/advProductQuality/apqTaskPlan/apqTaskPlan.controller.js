@@ -1,4 +1,4 @@
-// LINT_TAG 96228DB3A5D893F65A75EA4FF9D4F182B37864F44D593152FC768C14757A34C2
+// LINT_TAG BE9E92D475833D08A550B3306135043CFC74E4A4DD70C0E7CC9FD8CA78634907
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -350,6 +350,16 @@ class ApqTaskPlanController extends AdvProductQualityController {
         };
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly(canEditThisStatus) {
+        setTimeout(() => {
+            this.isScreenViewOnly = true;
+            this.gridCanEdit = false;
+            this.taskDescriptionAttachSettings.isViewOnly = true;
+            this.taskResultsAttachSettings.isViewOnly = true;
+        });
     }
 
     loginInputValidityTest(deferred, gridEvent, field, self) {

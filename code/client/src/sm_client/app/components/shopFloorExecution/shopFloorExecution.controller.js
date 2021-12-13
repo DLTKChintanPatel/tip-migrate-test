@@ -1,4 +1,4 @@
-// LINT_TAG 6AA804CF548A74057899498D819EB3EF3782A96B23194A09C114A1FD8FBA7A63
+// LINT_TAG 41D0748C23FEEBAC284E8643ECE8420C2B6042D764688AFAB16A8960FF081FF1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3632,7 +3632,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.toolNumEntry.toolNum = lodash.upperCase(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
         }
     }
@@ -4175,7 +4175,7 @@ class ShopFloorExecutionController extends ComponentController {
             {
                 "alignment":    'center',
                 "dataField":    'operator',
-                "caption":      lang.OPERATOR,
+                "caption":      lang.OPERATOR_ASSIGNED,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }
@@ -9369,7 +9369,7 @@ class ShopFloorExecutionController extends ComponentController {
                 //             }
                 //         } else if ((!column.dataType || column.dataType === 'string') && column.dataField !== 'buildComment' && column.dataField !== 'whoConfirmed' && column.dataField !== 'whoQaConfirmed' && column.dataField !== 'llPartPlanner' && column.dataField !== 'rawUid' && column.dataField !== 'concatenatedUid') {
                 //             if (e.newData[column.dataField]) {
-                //                 e.newData[column.dataField] = angular.uppercase(e.newData[column.dataField]);
+                //                 e.newData[column.dataField] = lodash.upperCase(e.newData[column.dataField]);
                 //             }
                 //         }
                 //     }
@@ -14615,6 +14615,8 @@ class ShopFloorExecutionController extends ComponentController {
             }
             dataGrid.endUpdate();
         }
+        this.lowerLevelCustomElementIds = [];
+        this.lowerLevelIdToElementMap = {};
         this.getUILayoutForLowerLevel().then(() => {
             this.getTcLowerLevelListForMassDataEntry();
         });

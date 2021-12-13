@@ -1,4 +1,4 @@
-// LINT_TAG C5D22D5ECF248F0403264BC20FBDE4DACF883B1F6329247DDBCFFEE66E93C92D
+// LINT_TAG 32E95DC2F1F73E01ABE12BA173AC755E0B7631B36C0480F406E706BC579D7304
 'use strict';
 import MasterDataController from '../../masterData.controller';
 import { openProjectFindForm } from '../../../common/projectFindForm/projectFindForm.controller';
@@ -58,7 +58,7 @@ class WoPriorityController extends  MasterDataController {
         let currentSelectedWorkOrder = this.getCurrentSelectedWorkOrder();
         if (currentSelectedWorkOrder) {
             this.workOrderData = currentSelectedWorkOrder;
-            this.getProjectData(true);
+            this.getProjectData(false);
             this.loadSfePriority();
         }
     }
@@ -186,7 +186,7 @@ class WoPriorityController extends  MasterDataController {
                 this.convertDates(this.workOrderData);
                 this.domain.currentGridResults[this.domain.currentWoRecordIndex] = angular.copy(this.workOrderData);
                 this.domain.recordEdited = false;
-                this.getProjectData(true);
+                this.getProjectData(false);
             }
         });
     }

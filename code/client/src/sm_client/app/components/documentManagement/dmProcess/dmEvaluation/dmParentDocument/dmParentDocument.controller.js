@@ -1,4 +1,4 @@
-// LINT_TAG D8E34646EC76EFDEE829D79F7D97FD2554BD13613EA6D61AF5ADD1539F31C284
+// LINT_TAG A27A118DE562B95B06B8E80C039CCF95F9623636E79556B1377221BA455FCD06
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -2721,6 +2721,7 @@ class DmParentDocumentController extends dmEvaluationController {
         let linkView = this.getViewWithoutDataSources(this.linkView);
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
         let confManagementView = this.getViewWithoutDataSources(this.confManagementView);
+        let nonconfomView = this.getViewWithoutDataSources(this.nonconfomView);
         //Create the layout object for persistence.
         let uiLayout = { "criticalView": criticalView, "projectView": projectView, "classificationView": classificationView, "linkView": linkView, "nonconfomView": nonconfomView, "confManagementView": confManagementView, "adminDrawerView": adminDrawerView };
         //Convert layout object to a string.

@@ -17,12 +17,12 @@
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RISK_ASSESSMENT_LEVEL}}">{{vm.vari[0].RISK_ASSESSMENT_LEVEL}}</label>
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.riskAssessmentLevel" capitalize="true" ng-enter="vm.performQuery()"
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.riskAssessmentLevel" capitalize="true" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.performQuery()"
                 name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RISK_ASSESSMENT_LEVEL, 'Risk_Assessment_Code', 'ec9c50f1dbd439c8cfff48b4622fa19f54b141ca7a165871d93adf9063370126:1')" >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.riskAssessmentDescription" maxlength="40" ng-enter="vm.performQuery()"
+                <input type="text" class="form-control" ng-model="vm.domain.queryData.riskAssessmentDescription" maxlength="40" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.performQuery()"
                 name="none1" autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'ec9c50f1dbd439c8cfff48b4622fa19f54b141ca7a165871d93adf9063370126:2')" >
             </div>
         </div>
