@@ -1,4 +1,4 @@
-// LINT_TAG C7A29833BB42CA77D306E5A3556E92B136C95D1E2FC9FEA2814325FE8AB7860F
+// LINT_TAG 985675375E329D0A9ED6FA65EB8AEF92E4C46B8B4B0876ED1168CB7C1BEA3A25
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7540,7 +7540,12 @@ public class CommonCodeMaintService {
 
     public CapabilityCodesListResponseDTO getCapabilityCodeList(CapabilityCodesListRequestDTO req) {
         CapabilityCodesListResponseDTO response = new CapabilityCodesListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         response.setCapabilityCodes(processCapabilityDAO.getCapabilityCodesList(businessUnits, req.getrStatus(), req.getStatusCode(), req.getStatusDesc()));
         return response;
     }

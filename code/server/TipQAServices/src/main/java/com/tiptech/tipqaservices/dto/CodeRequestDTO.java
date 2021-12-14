@@ -1,4 +1,4 @@
-// LINT_TAG C3CB6ECAD917BCA59F011C63D801F24D2ABAAC96E22ACA2320453AE83364FD0C
+// LINT_TAG A1EFA728D2E7F386A3D3BD16753477ED52879D71D4F2ABD2DA3076873EC5676B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,15 @@ public class CodeRequestDTO {
     private String appliesToPart;
     private String appliesToCommodity;
     private String mrp;
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public String getMrp() {
         return mrp;
