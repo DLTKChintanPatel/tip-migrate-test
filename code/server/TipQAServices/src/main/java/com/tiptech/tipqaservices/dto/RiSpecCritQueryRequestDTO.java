@@ -1,4 +1,4 @@
-// LINT_TAG AABCDE17F61E928A9AFBEC15493351E5AA06E8C83893E779064884BA5F3B778B
+// LINT_TAG 7BF3A7F605929D2BCD00613E142EB9EF8E298C2EF8ED6BF0121B7ED433E08744
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,7 +41,15 @@ public class RiSpecCritQueryRequestDTO {
     @JsonProperty("rStatus")
     private String rStatus;
     private String machineDataDeviceId;
-    
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public String getPartNumber() {
         return partNumber;

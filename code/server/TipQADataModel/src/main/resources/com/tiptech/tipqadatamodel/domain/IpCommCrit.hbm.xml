@@ -294,7 +294,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "IP_COMM_CRIT002" ON "IP_COMM_CRIT_HIST" ("BUSINESS_UNIT", "CRIT_CODE", "CRIT_STATUS")
+      CREATE INDEX "IP_COMM_CRIT002" ON "IP_COMM_CRIT" ("BUSINESS_UNIT", "CRIT_CODE", "CRIT_STATUS")
     </create>
     <drop></drop>
   </database-object>

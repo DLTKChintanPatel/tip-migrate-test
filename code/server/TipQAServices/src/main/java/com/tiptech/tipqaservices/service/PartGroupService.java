@@ -1,4 +1,4 @@
-// LINT_TAG 6D9154CAB17D0761DDCA694751F0F061CD8C0CBE734B936B24DA0BADAAF6EE33
+// LINT_TAG B64F9948B8F105939695B3AB09F701E0334AE2C09C50B1C2D38E92E62FBA3973
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -85,9 +85,14 @@ public class PartGroupService {
     }
 
     public PartGroupToCommonCriteriaListResponseDTO getPartGroupToCommonCriteriaList(PartGroupToCommonCriteriaRequestDTO request){
-        List<String> businessUnits = new ArrayList<String>();
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        PartGroupToCommonCriteriaListResponseDTO response = criteriaDAO.getPartGroupToCommonCriteriaList(request.getPartGroup(), businessUnits, null);
+        PartGroupToCommonCriteriaListResponseDTO response = criteriaDAO.getPartGroupToCommonCriteriaList(request.getPartGroup(), businessUnits, null, userInfo.getMasterBusinessUnit());
 
         return response;
     }

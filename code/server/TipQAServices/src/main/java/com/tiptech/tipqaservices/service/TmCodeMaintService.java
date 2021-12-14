@@ -1,4 +1,4 @@
-// LINT_TAG A44D12A97E8FACB30DFF2F717961F728A249D67FAE7C8440B0B6D1B640E66F57
+// LINT_TAG F4F1FAE360BD2615E4B4A57FC27EBCD09A263D6EA0761D55EF7074ADDC5F6C60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -185,7 +185,12 @@ public class TmCodeMaintService {
     
     public SkillClassificationListResponseDTO getSkillClassificationList(SkillClassificationListRequestDTO request) throws Exception {
         SkillClassificationListResponseDTO response = new SkillClassificationListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setSkillClassificationList(tmCodeMaintDAO.getSkillClassificationList(request.getSkillClass(), request.getSkillClassDesc(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -211,7 +216,12 @@ public class TmCodeMaintService {
     
     public SurveyFollowUpListResponseDTO getSurveyFollowUpList(SurveyFollowUpListRequestDTO request) throws Exception {
         SurveyFollowUpListResponseDTO response = new SurveyFollowUpListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setSurveyFollowUpList(tmCodeMaintDAO.getSurveyFollowUpList(request.getSurveyFreq(), request.getSurveyFreqDesc(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -237,7 +247,12 @@ public class TmCodeMaintService {
     
     public TrainingMethodListResponseDTO getTrainingMethodList(TrainingMethodListRequestDTO request) throws Exception {
         TrainingMethodListResponseDTO response = new TrainingMethodListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setTrainingMethodList(tmCodeMaintDAO.getTrainingMethodList(request.getTrainingMethod(), request.getTrainingMethodDesc(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -263,7 +278,12 @@ public class TmCodeMaintService {
     
     public RoomSetupListResponseDTO getRoomSetupList(RoomSetupListRequestDTO request) throws Exception {
         RoomSetupListResponseDTO response = new RoomSetupListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setRoomSetupList(tmCodeMaintDAO.getRoomSetupList(request.getRoomSetup(), request.getRoomSetupDesc(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -289,7 +309,12 @@ public class TmCodeMaintService {
     
     public TrainingTypeListResponseDTO getTrainingTypeList(TrainingTypeListRequestDTO request) throws Exception {
         TrainingTypeListResponseDTO response = new TrainingTypeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setTrainingTypeList(tmCodeMaintDAO.getTrainingTypeList(request.getTrainingType(), request.getTrainingTypeDesc(), request.getrStatus(), businessUnits));
         return response;
     }

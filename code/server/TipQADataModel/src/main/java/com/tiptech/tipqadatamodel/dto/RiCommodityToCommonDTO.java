@@ -1,4 +1,4 @@
-// LINT_TAG 2A473C710E6ECE06681183B8927F76FB7E08DBA2709C5BB8B032EC78AB13C85E
+// LINT_TAG 3CAECDF089C3BAB261AD32B3DBDA8FE32C26037A6D01EF99C837DCDF72BB1127
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,15 @@ public class RiCommodityToCommonDTO {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private boolean isCreating;
+    private String origBusinessUnit;
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
 
     public String getRevisedBy() {
         return revisedBy;

@@ -1,4 +1,4 @@
-// LINT_TAG 98911BFC231DD389B251AEA0A39EF1D1D4ED80A2889A3432AEE499FA18B99C0C
+// LINT_TAG F8D4A344A560BEC4D93A0AEB0208E410B9291ED365472E1B1B43A8693F8B27ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1769,6 +1769,7 @@ public class SupplierMasterService {
         }
         String[] ignoreProperties = {"hostMrpType", "hostOrganization", "hostLastImportDate"};
         BeanUtils.copyProperties( req, commodityStatus, ignoreProperties );
+        commodityStatus.setDateModified(dateUtils.getCurrentUTCDate());
 
         boolean success = srCommodityStatusDAO.saveCommodityStatus( commodityStatus, latestSupplierRevision );
 

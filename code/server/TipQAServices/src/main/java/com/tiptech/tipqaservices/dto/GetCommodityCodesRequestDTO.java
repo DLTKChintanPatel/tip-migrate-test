@@ -1,4 +1,4 @@
-// LINT_TAG 22AEEF92C82CF952A8709652B2F164543EAB41AF158BBA0632A497F356A1A35B
+// LINT_TAG 62D9D5295FE51236E8938C8F4A6DF2559CE497ABB278A51E3CF0768015E327BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,15 @@ public class GetCommodityCodesRequestDTO {
     private String parentBusinessUnit;
     private String allowQueryLbuCodeMaint;
     private boolean usingChildren;
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public String getCommodityCode() {
         return commodityCode;
