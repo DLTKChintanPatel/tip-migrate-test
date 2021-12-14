@@ -1,4 +1,4 @@
-// LINT_TAG 5CB4467F994831926A520CB230AE4B0FA38AEF01F7233BC9CC1B25E544A932AD
+// LINT_TAG 683DCE6CF1CA3AE08071B9A41DF465C53FCF6FD6C0F5B9891C819A985DF60AAA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3414,14 +3414,14 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('TMfrmTMSkillExpirationRPT573'),
+                                        "isVisible":  this.userCanViewPage('TMfrmTMSkillExpirationRPT573') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.SKILLS_EXPIRATION,
                                         "url":        "app.trainingmanagement.tmreports.skillsexpiration",
                                         "parentName": "app.trainingmanagement.tmreports",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMSkillExpirationRPT573 ? this.userData.menuAccessMap.TMfrmTMSkillExpirationRPT573.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('TMfrmTMSkillLevelByEmpRpt573'),
+                                        "isVisible":  this.userCanViewPage('TMfrmTMSkillLevelByEmpRpt573') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.SKILL_LEVEL_BY_PERSONNEL,
                                         "url":        "app.trainingmanagement.tmreports.skilllevelbypersonnel",
                                         "parentName": "app.trainingmanagement.tmreports",
