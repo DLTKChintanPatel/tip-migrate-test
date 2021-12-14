@@ -1,4 +1,4 @@
-// LINT_TAG 73EEACDB554C57D07FF6ADF981052B62E5DB28EF0543DF40912FF60278A91110
+// LINT_TAG 88C1F7A28594CC65A0005C69CEFDDA00954D622A70287099CB502C8D41A1187E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -249,7 +249,7 @@ public class RiskManagementReportService extends BaseDAO {
         RskRecord rskRecordFromDb = riskManagementDAO.getRskRecordByRskSn(request.getRsksn(), request.getBusinessUnit());
         RskRecord rskRecord = new RskRecord();
         copyProperties(rskRecordFromDb, rskRecord);
-        timeZoneConvertService.convertTimeZoneForRskRecord(rskRecord);
+        rskRecord = timeZoneConvertService.convertTimeZoneForRskRecord(rskRecord);
         RskListResultDTO rskData = new RskListResultDTO();
 
         copyProperties(rskRecord, rskData);
@@ -419,7 +419,7 @@ public class RiskManagementReportService extends BaseDAO {
         for (RskAppr item : rskApprList) {
             RskAppr cloneRskAppr = new RskAppr();
             copyProperties(item, cloneRskAppr);
-            timeZoneConvertService.convertTimeZoneForRskAppr(cloneRskAppr);
+            cloneRskAppr = timeZoneConvertService.convertTimeZoneForRskAppr(cloneRskAppr);
             approvalRows.add(cloneRskAppr);
         }
         if(showBlankApproval && approvalRows.isEmpty()) {
@@ -504,7 +504,7 @@ public class RiskManagementReportService extends BaseDAO {
         for (RskAging actionHistory : rskAgingList) {
             RskAging cloneActionHistory = new RskAging();
             copyProperties(actionHistory, cloneActionHistory);
-            timeZoneConvertService.convertTimeZoneForRskAging(cloneActionHistory);
+            cloneActionHistory = timeZoneConvertService.convertTimeZoneForRskAging(cloneActionHistory);
             response.add(cloneActionHistory);
             if(!isNull(actionHistory.getAttachmentGrp()) && actionHistory.getAttachmentGrp() > 0){
                 attachmentList.add(actionHistory.getAttachmentGrp());

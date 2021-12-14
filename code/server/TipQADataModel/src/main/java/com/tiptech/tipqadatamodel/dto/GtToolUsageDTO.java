@@ -1,6 +1,11 @@
-// LINT_TAG 47460A510719B010B5878216522ADFFDD001BF8841CF0C90A6679BB189901F5B
+// LINT_TAG F57DF93739CA3A7FF3E40A6C1BC74DBDB04861AFAA978799A0576AF2F37ABFE7
 
 package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -18,6 +23,8 @@ public class GtToolUsageDTO {
     private String critType;
     private Long critSn;
     private String loginid;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateUsed;
     private String businessUnit;
     private long revision;

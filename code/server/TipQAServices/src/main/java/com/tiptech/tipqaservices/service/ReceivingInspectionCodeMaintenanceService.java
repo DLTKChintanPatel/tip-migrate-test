@@ -2053,7 +2053,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 
         List<SrReceiver> srReceiverData = new ArrayList<>();
         srReceiverData= fillSrReceiver(request, receiverNu);
-        timeZoneConvertService.convertTimeZoneForSrReceiver(srReceiverData);
+        srReceiverData = timeZoneConvertService.convertTimeZoneForSrReceiver(srReceiverData);
         JRBeanCollectionDataSource srReceivertDataSource = new JRBeanCollectionDataSource(srReceiverData);
 
         byte companyLogoByteArray[] = userInfo.getReportHeaderImage();
@@ -2413,7 +2413,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         /* Fetching All Ri Records */
         List<RiRecord> riRecords = getRiRecords(request.getRisnList(), businessUnitList);
-        timeZoneConvertService.convertTimeZoneForRiRecords(riRecords);
+        riRecords = timeZoneConvertService.convertTimeZoneForRiRecords(riRecords);
 
         /* Convert List to JRBeanCollectionDataSource */
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(riRecords);

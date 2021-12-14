@@ -1,4 +1,4 @@
-// LINT_TAG 976799453159621EE46E9217C949E37538AAA24F37EEF734AF045010D0898D2C
+// LINT_TAG CBF720169FE809837BBBD711945DD2D69D2B39BA9B6ECFC4825A417077F3A74
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -218,6 +218,7 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ApiAttachmentDTO;
+import com.tiptech.tipqaservices.dto.BatchInformationForWorkOrdersRequestDTO;
 import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomDataFieldDTO;
 import com.tiptech.tipqaservices.dto.CustomElementActivationResponseDTO;
@@ -629,42 +630,7 @@ public class ShopFloorService {
         } else {
             // Done, send the result
             response.setList( pass );
-            //Populating batch information
-            List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
-            for(SFEWorkOrderDTO workOrderData : pass) {
-                List<WorkOrderOperationsResponseDTO> operationListByWo = workOrderDAO.getWorkOrderOperationsItems(
-                        workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), buList, workOrderData.getRouteRev(), false, 0,0, 0, req.getShowGroupOp());
-                WorkOrderOperationStepBatchDTO woBatchDto = new WorkOrderOperationStepBatchDTO();
-                woBatchDto.setWorkOrder(workOrderData.getWorkOrder());
-                woBatchDto.setBusinessUnit(workOrderData.getBusinessUnit());
-                List<OperationStepBatchDTO> operationBatches = new ArrayList<>();
-                for(WorkOrderOperationsResponseDTO operationData : operationListByWo) {
-                    List<SfeWorkOrderGroups> groupInfo = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(operationData.getMinStepSn(), operationData.getBusinessUnit());
-                    if(groupInfo != null && groupInfo.size() > 0)  {
-                        for(SfeWorkOrderGroups group : groupInfo) {
-                            OperationStepBatchDTO groupDto = new OperationStepBatchDTO();
-                            BeanUtils.copyProperties(group, groupDto);
-                            BeanUtils.copyProperties(workOrderData, groupDto);
-                            BeanUtils.copyProperties(operationData, groupDto);
-                            groupDto.setgOperationPk(operationData.getGOperationPk());
-                                if(group.getBatchNumber() != null) {
-                                SfeBatchRecords opBatchRecord = shopFloorDAO.getBatchRecordBySnsnAndBatchNumber(group.getSnsn(), group.getBatchNumber(), group.getBusinessUnit());
-                                if(opBatchRecord != null)  {
-                                    BeanUtils.copyProperties(opBatchRecord, groupDto);
-                                    groupDto.setBatchRevision(opBatchRecord.getRevision());
-                                    List<SfeBatchToSerialNums> serialNumsPerBatch = shopFloorDAO.getSerialNumbersListPerBatch(opBatchRecord.getSfeBatchRecordsPk());
-                                    groupDto.setSerialNumbersAssociatedToBatch(serialNumsPerBatch);
-                                }
-                            }
-                            operationBatches.add(groupDto);
-                        }
-                    }
-                }
-                woBatchDto.setBatchesUnderWo(operationBatches);
-                //Populating all the batches associated with this work order
-                woBatchRecords.add(woBatchDto);
-            }
-            response.setWorkOrderBatchs(woBatchRecords);
+            response.setWorkOrderBatchs(new ArrayList<>());
         }
 
         if (response.getList().size() > 0) {
@@ -673,6 +639,52 @@ public class ShopFloorService {
             response.setSfeMaterialAllocationList(tcmInventoryDAO.getSfeMaterialAllocationList(workOrderList, userInfo.getBusinessUnit(), buList));
         }
 
+        return response;
+    }
+
+    public SFEWorkOrderListResponseDTO getBatchInformationForWorkOrders(BatchInformationForWorkOrdersRequestDTO req) {
+        List<String> buList = new ArrayList<>();
+        buList.add( userInfo.getBusinessUnit() );
+        if ( userInfo.getMasterBusinessUnit() != null ) {
+            buList.add( userInfo.getMasterBusinessUnit() );
+        }
+        SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
+        List<SFEWorkOrderDTO> workOrders = req.getWorkOrders();
+        List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
+        for(SFEWorkOrderDTO workOrderData : workOrders) {
+            List<WorkOrderOperationsResponseDTO> operationListByWo = workOrderDAO.getWorkOrderOperationsItems(
+                    workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), buList, workOrderData.getRouteRev(), false, 0,0, 0, req.getShowGroupOp());
+            WorkOrderOperationStepBatchDTO woBatchDto = new WorkOrderOperationStepBatchDTO();
+            woBatchDto.setWorkOrder(workOrderData.getWorkOrder());
+            woBatchDto.setBusinessUnit(workOrderData.getBusinessUnit());
+            List<OperationStepBatchDTO> operationBatches = new ArrayList<>();
+            for(WorkOrderOperationsResponseDTO operationData : operationListByWo) {
+                List<SfeWorkOrderGroups> groupInfo = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(operationData.getMinStepSn(), operationData.getBusinessUnit());
+                if(groupInfo != null && groupInfo.size() > 0)  {
+                    for(SfeWorkOrderGroups group : groupInfo) {
+                        OperationStepBatchDTO groupDto = new OperationStepBatchDTO();
+                        BeanUtils.copyProperties(group, groupDto);
+                        BeanUtils.copyProperties(workOrderData, groupDto);
+                        BeanUtils.copyProperties(operationData, groupDto);
+                        groupDto.setgOperationPk(operationData.getGOperationPk());
+                        if(group.getBatchNumber() != null) {
+                            SfeBatchRecords opBatchRecord = shopFloorDAO.getBatchRecordBySnsnAndBatchNumber(group.getSnsn(), group.getBatchNumber(), group.getBusinessUnit());
+                            if(opBatchRecord != null)  {
+                                BeanUtils.copyProperties(opBatchRecord, groupDto);
+                                groupDto.setBatchRevision(opBatchRecord.getRevision());
+                                List<SfeBatchToSerialNums> serialNumsPerBatch = shopFloorDAO.getSerialNumbersListPerBatch(opBatchRecord.getSfeBatchRecordsPk());
+                                groupDto.setSerialNumbersAssociatedToBatch(serialNumsPerBatch);
+                            }
+                        }
+                        operationBatches.add(groupDto);
+                    }
+                }
+            }
+            woBatchDto.setBatchesUnderWo(operationBatches);
+            //Populating all the batches associated with this work order
+            woBatchRecords.add(woBatchDto);
+        }
+        response.setWorkOrderBatchs(woBatchRecords);
         return response;
     }
     

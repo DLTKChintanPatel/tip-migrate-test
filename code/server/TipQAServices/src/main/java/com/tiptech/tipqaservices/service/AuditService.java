@@ -1,4 +1,4 @@
-// LINT_TAG 619ED269AB048BB1AAEB2C080BB7631554F914C0859DA51D4E55E1D81D8108E1
+// LINT_TAG BEC1CFF29EC0BA51617D748090F55D71B05AF5D4A7E1B0BE0FF33EAB85C0F7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -533,6 +533,7 @@ public class AuditService {
 //                        return req;
 //                    }
                     if("C".equals(request.getAmRecord().getAuditStatus()) && !"C".equals(amRecord.getAuditStatus())){
+                        request.getAmRecord().setDateCompleted(dateUtils.getCurrentUTCDate());
                         isCompleting = true;
                     }
                     oldAmRecord = new AmRecord();

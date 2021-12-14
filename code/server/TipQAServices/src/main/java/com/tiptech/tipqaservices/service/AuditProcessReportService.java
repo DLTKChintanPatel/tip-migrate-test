@@ -1,4 +1,4 @@
-// LINT_TAG 70947FC030464245DCA041771598890DFC583E813243FE5F663CC9A8F6DFA23
+// LINT_TAG 73A2181CC0E9A682DF5DBA472278DE87D174C1723D940C57187FDA4B144908AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -123,7 +123,7 @@ public class AuditProcessReportService {
         long start = System.currentTimeMillis();
         ReportResponseDTO response = new ReportResponseDTO();
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
-        timeZoneConvertService.convertTimeZoneForAmRecord(amRecord);
+        amRecord = timeZoneConvertService.convertTimeZoneForAmRecord(amRecord);
         String webAppContextPath = context.getRealPath("");
         webAppContextPath = webAppContextPath + File.separator+"WEB-INF"+ File.separator+"reports"+File.separator+"amProcessReport"+File.separator + "amProcessReport.properties";
         Map<String,String> languageMap = getAuditProcessReportProperties(webAppContextPath);
@@ -281,11 +281,11 @@ public class AuditProcessReportService {
         SavedCriteriaListResponseDTO responseForCriteria = new SavedCriteriaListResponseDTO();
         responseForCriteria = auditService.getCriteria(requestForCriteria);
         timeZoneConvertService.convertTimeZoneForAmRecordAndDescriptionDTO(responseForCriteria.getAuditRecord());
-        timeZoneConvertService.convertTimeZoneForAmType(responseForCriteria.getAmType());
+        responseForCriteria.setAmType(timeZoneConvertService.convertTimeZoneForAmType(responseForCriteria.getAmType()));
         timeZoneConvertService.convertTimeZoneForCorrect(responseForCriteria.getCaRecordsList());
 
         for( CriteriaDetailsResponseDTO criteria: responseForCriteria.getCriteriaDetailsResponseListDTO()){
-            timeZoneConvertService.convertTimeZoneForAmResult(criteria.getAmResult());
+            criteria.setAmResult(timeZoneConvertService.convertTimeZoneForAmResult(criteria.getAmResult()));
             CriteriaDetailReportDTO criteriaDetailReportRow =  new CriteriaDetailReportDTO();
             if(criteria.getInstMtsn() != 0){
                 MemoRequestDTO memoRequest = new MemoRequestDTO();

@@ -1,4 +1,4 @@
-// LINT_TAG 97ADF9FD0819DF4AD69813A455F6A9B050F2261DB4E595607546FD87229413B
+// LINT_TAG FF8CBE72563C51944939F56747B84D628D7FE23BF99931E7AFAC323BAF6F41FC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -176,7 +176,7 @@ public class IpInspectionReportService {
         List<String> buList = new ArrayList<>();
         buList.add(businessUnit);
         List<IpRecord> ipRecords = inspectionDAO.getIpRecords(ipSnList, buList);
-        timeZoneConvertService.convertTimeZoneForIpRecords(ipRecords);
+        ipRecords = timeZoneConvertService.convertTimeZoneForIpRecords(ipRecords);
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(ipRecords);
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("ItemDataSource", itemsJRBean);

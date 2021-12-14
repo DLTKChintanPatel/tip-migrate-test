@@ -1,4 +1,4 @@
-// LINT_TAG 734C97C3E1E3DE14A38F3751DD4F96486D6D7137B6AFA88BCCF768F9CFC2296A
+// LINT_TAG CAD192F6B6B44274B4C8324A8CBD2FA324C5D856EEDFE47D7528167B16E76AE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -461,7 +461,7 @@ public class NonconformanceReportService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, businessUnit);
         /* Fetching All NC Records */
         List<Nonconform> ncRecords = nonconformanceDAO.getNonconformance(session, ncsnList, businessUnitList);
-        timeZoneConvertService.convertTimeZoneForNonConforms(ncRecords);
+        ncRecords = timeZoneConvertService.convertTimeZoneForNonConforms(ncRecords);
 
         /* Convert List to JRBeanCollectionDataSource */
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(ncRecords);
@@ -579,7 +579,7 @@ public class NonconformanceReportService {
 
         ncIdentificationData.add(ncRecord);
 
-        timeZoneConvertService.convertTimeZoneForNonConforms(ncIdentificationData);
+        ncIdentificationData = timeZoneConvertService.convertTimeZoneForNonConforms(ncIdentificationData);
         JRBeanCollectionDataSource ncIdentificationDataSource = new JRBeanCollectionDataSource(ncIdentificationData);
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
                 new CustomElementGetRequestDTO(ncType.getNcTypePk(), ncType.getTypeRev(), "NC",
@@ -598,7 +598,7 @@ public class NonconformanceReportService {
 
         ArrayList<Nonconform> ncProcessingDatesData = new ArrayList<>();
         ncProcessingDatesData.add(ncRecord);
-        timeZoneConvertService.convertTimeZoneForNonConforms(ncProcessingDatesData);
+        ncProcessingDatesData = timeZoneConvertService.convertTimeZoneForNonConforms(ncProcessingDatesData);
         JRBeanCollectionDataSource ncProcessingDatesDataSource = new JRBeanCollectionDataSource(ncProcessingDatesData);
 
         //NC Create/Predisp data
@@ -638,7 +638,7 @@ public class NonconformanceReportService {
            
         //NC Approval Data        
         List<NcAppr> approvalRows = nonconformanceDAO.getNcApprovals(session, ncRecord.getNcsn(), ncRecord.getBusinessUnit());
-        timeZoneConvertService.convertTimeZoneForNcAppr(approvalRows);
+        approvalRows = timeZoneConvertService.convertTimeZoneForNcAppr(approvalRows);
         String approvalComments = (memoService.getMemoText(session, new MemoRequestDTO("NC", "A", isNull(ncRecord.getApprovalMtsn())? 0 : ncRecord.getApprovalMtsn()), ncRecord.getBusinessUnit(), false).getText());
         approvalComments = utilService.removeImageTagFromHtml(StringHelper.filterMemoTextForPdf(approvalComments));
         List<String> approvalAttachments = new ArrayList<>();
