@@ -3348,11 +3348,11 @@ class AppController extends ComponentController {
                                 "name": lang.MODULE_SETUP,
                                 "li":   [
                                     {
-                                        "isVisible":  this.userCanViewPage('SPCfrmSpcSetup481') && this.userData.businessUnitObj.buIsMasterBu === 'F',
+                                        "isVisible":  this.userCanViewPage('SPCfrmSpcSetup481'),
                                         "name":       lang.SPC_PARAMETERS,
                                         "url":        "app.statisticalprocesscontrol.spcparameters.spcparametersrevisionhistory",
                                         "parentName": "app.statisticalprocesscontrol.spcparameters",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SPCfrmSpcSetup481 ? (this.userData.businessUnitObj.buIsMasterBu === 'F' ? this.userData.menuAccessMap.SPCfrmSpcSetup481.accessType : "N") : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.SPCfrmSpcSetup481 ? this.userData.menuAccessMap.SPCfrmSpcSetup481.accessType : "N"
                                     }
                                 ]
                             }
@@ -3375,7 +3375,7 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('TMfrmTMClassSchedule571'),
+                                        "isVisible":  this.userCanViewPage('TMfrmTMClassSchedule571') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.CLASS_SCHEDULING,
                                         "url":        "app.trainingmanagement.tmclassscheduling.classschedulinglist",
                                         "parentName": "app.trainingmanagement.tmclassscheduling",
@@ -3438,7 +3438,7 @@ class AppController extends ComponentController {
                                 "name": lang.GENERAL,
                                 "li":   [
                                     {
-                                        "isVisible":  this.userCanViewPage('TMfrmTMCourseTemplate598'),
+                                        "isVisible":  this.userCanViewPage('TMfrmTMCourseTemplate598') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.COURSE_TEMPLATE,
                                         "url":        "app.tmcoursetemplate.tmcoursetemplatelist",
                                         "parentName": "app.tmcoursetemplate",
