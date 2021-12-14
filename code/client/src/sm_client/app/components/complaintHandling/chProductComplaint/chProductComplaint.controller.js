@@ -1,4 +1,4 @@
-// LINT_TAG C5FFBA6E64CB9C80729060964344B11FEC905C4187E9B02AAE235F6F707C8573
+// LINT_TAG 9BA28DDBD11EDCC8F724CAF54827C323FFF2DD05C7376B03DE4869B9D58E28F
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -201,6 +201,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.chType = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChType();
         this.chPwAdmin = this.domain.getPwadmin();
         this.oldCaValues.clear();
+        this.preventAutoAllocateExistingLetters = false;
         if (this.chData && this.chData.chProductComplaint) {
             for ( let i = 0; i < this.chData.chProductComplaint.length; i++ ) {
                 // this.oldCaValues.set( i, this.chData.chProductComplaint[i].canumber );
@@ -2384,6 +2385,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.creatingCh = false;
         this.domain.isChUpdating = true;
         this.domain.shouldAutoAllocateSerial = true;
+        this.preventAutoAllocateExistingLetters = true;
     }
 
     clickDelete (confirm) {
@@ -3067,6 +3069,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                                 this.moveData = self.chSerialMasterListBasedOnLetterForTrace;
                                 this.moveData[0].chLetter = this.chProductComplaint.product.chLetter;
                                 this.autoAssignSerial = true;
+                                this.autoAllocateExistingLetters();
                                 this.insertChSerialProduct ( this.moveData );
                                 self.chSerialMasterListBasedOnLetterForAssign = self.chSerialMasterListBasedOnLetterForTrace;
                                 self.chSerialMasterListBasedOnLetterForTrace = [];
@@ -3088,6 +3091,20 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 } );
         } else {
             this.updateViews();
+        }
+    }
+
+    autoAllocateExistingLetters() {
+        if (this.chData.chProductComplaint && this.chData.chProductComplaint.length > 1
+            && !this.preventAutoAllocateExistingLetters) {
+            // The first letter is already included in the moveData array.
+            for (let i = 1; i < this.chData.chProductComplaint.length; i++) {
+                let chProductComplaint = this.chData.chProductComplaint[i];
+                let tempMoveData = lodash.cloneDeep(this.moveData[0]);
+                tempMoveData.chLetter = chProductComplaint.product.chLetter;
+                this.moveData.push(tempMoveData);
+            }
+            this.preventAutoAllocateExistingLetters = true;
         }
     }
 
