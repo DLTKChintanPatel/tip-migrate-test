@@ -1,4 +1,4 @@
-// LINT_TAG EF533167D167EA3901EAC8FD515F720BFAC3F92A4E7EBDD4183984BEEA7020A9
+// LINT_TAG BB32F6B9E8FFC092A68D39FE077B075C3D160D05CC960D81AE00D05BEEB1C0ED
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -168,7 +168,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     if (self.domain.workInstructions.recordEdited == false && self.canEditOrDeleteSpecificInstruction()
                         && self.domain.workInstructions.specificInstructionsHeaderText !== contents) {
                         self.updateSpecificInstructionText();
-                        $('#summernote').summernote('insertText', '');
+                        //$('#summernote').summernote('insertText', '');
                     }
                 }
             },
@@ -822,6 +822,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                             }
                         });
                         valueChangedSuper(args);
+                        $('#summernote').summernote('insertText', '');
                     };
                 }
             }
