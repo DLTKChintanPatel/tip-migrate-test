@@ -1,4 +1,4 @@
-// LINT_TAG 49595485E6BFC7532B2A14BB0D67C8B6F810AEAEDFAE58F24136DF30C4FEAC8C
+// LINT_TAG A0400055E98DEC1D362DFB0016CE215298E314CC17C2E1C2E7E1A7CF36CCA961
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,7 +119,7 @@ public class CaTypeService {
     
     public CaTypeListResponseDTO getCaTypeList(CaTypeRequestDTO request) {
         CaTypeListResponseDTO response = new CaTypeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         List<CaType> caTypeList = new ArrayList<>();
         if(isNullorEmpty(request.getUseRisk())) {

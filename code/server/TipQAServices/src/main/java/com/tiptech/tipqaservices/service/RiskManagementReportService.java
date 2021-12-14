@@ -1,4 +1,4 @@
-// LINT_TAG DD16E4017B22FBD1D6C375A4CC0AC5B2540A62D42806A867FC395AB2622BB1BC
+// LINT_TAG 73EEACDB554C57D07FF6ADF981052B62E5DB28EF0543DF40912FF60278A91110
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -133,7 +133,7 @@ public class RiskManagementReportService extends BaseDAO {
 
     public RskProcessReportListResponseDTO getRskProcessReportList(BaseRequestDTO request) {
         RskProcessReportListResponseDTO response = new RskProcessReportListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<RskProcessReport> rskProcessReportList = rskProcessReportDAO.getRskProcessReportTypeRecordsList(businessUnits);
         response.setRskProcessReportList(rskProcessReportList);
         return response;

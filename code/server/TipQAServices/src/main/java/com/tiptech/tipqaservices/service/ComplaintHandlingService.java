@@ -1,4 +1,4 @@
-// LINT_TAG 649DD8810B969CE0ABC8AD0F6BCB406EC1F2CA067126B3BE0C4DD90957466ADD
+// LINT_TAG AC9BAA710BCF7841F508CFB304B7067D8074B769096342E7CE254868952CE925
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2728,7 +2728,7 @@ public class ComplaintHandlingService {
     
     public ChProcessReportListResponseDTO getChProcessReportList(ChProcessReportListRequestDTO request) {
         ChProcessReportListResponseDTO response = new ChProcessReportListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setChProcessReportList(complaintHandlingDAO.getChProcessReportList(null, businessUnitList));
         return response;
     }
