@@ -1,4 +1,4 @@
-// LINT_TAG B579A522446C8E5439AAA50F5460ABD79E491DF5D0D2CA6B36DA4CD0E2C8145F
+// LINT_TAG 36588FB287476D20DA346A4FEAEF2949E37BFDE7ADCD664ECAD50AAAD16F7BE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -246,7 +246,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
     private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, FmeReportRequestDTO request, List<Long> attachmentList) throws Exception {
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         FmeRecord fmeRecord = failureModeEffectsDAO.getFmeRecordByFmeSn(request.getFmesn(), request.getBusinessUnit());
-        timeZoneConvertService.convertTimeZoneForFME(fmeRecord);
+        fmeRecord = timeZoneConvertService.convertTimeZoneForFME(fmeRecord);
         FmeListResultDTO fmeData = new FmeListResultDTO();
 
         copyProperties(fmeRecord, fmeData);
@@ -284,7 +284,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         List<FmeAppr> approvalRows = new ArrayList<>();
         List<String> approvalComments = new ArrayList<>();
         ArrayList<FmeClosureReportDTO> fmeClosureData = new ArrayList<>();
-        ArrayList<FmeAging> fmeHistoryData = new ArrayList<>();
+        List <FmeAging> fmeHistoryData = new ArrayList<>();
 
         FmeProcessReport fmeProcessReport = failureModeEffectsDAO.getFmeProcessReportRecordData(request.getReportType(), request.getReportBusinessUnit());
         fillHeaderContents(headerContents, fmeRecord);
@@ -305,7 +305,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         //FME Approval
         fillApprovalData(approvalRows, fmeRecord, "T".equals(fmeProcessReport.getShowBlankApproval()),
                 approvalComments, approvalAttachments, attachmentList);
-        timeZoneConvertService.convertTimeZoneForFMEApprovals(approvalRows);
+        approvalRows = timeZoneConvertService.convertTimeZoneForFMEApprovals(approvalRows);
         JRBeanCollectionDataSource fmeApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
 
         //FME Closure Data
@@ -315,7 +315,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
 
         //FME Action History Data
         fillFmeActionHistory(fmeHistoryData, fmeRecord, attachmentList);
-        timeZoneConvertService.convertTimeZoneForFMEAging(fmeHistoryData);
+        fmeHistoryData = timeZoneConvertService.convertTimeZoneForFMEAging(fmeHistoryData);
         JRBeanCollectionDataSource fmeActionHistoryDataSource = new JRBeanCollectionDataSource(fmeHistoryData);
 
         Map parameters = new HashMap();
