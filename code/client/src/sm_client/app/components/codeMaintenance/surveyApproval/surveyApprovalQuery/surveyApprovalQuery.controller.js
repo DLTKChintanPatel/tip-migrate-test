@@ -1,4 +1,4 @@
-// LINT_TAG 90B3FD8101A6029280FF505D3942977F659BDB57BD536EE0FED069BF6DC11D63
+// LINT_TAG C2DA3D2C50A9638139AB00894FEF79AAED18BCC82DB12EA30238542AE4DAC2D9
 'use strict';
 import $log from 'hlog';
 import SurveyApprovalController from '../surveyApproval.controller';
@@ -26,6 +26,7 @@ class SurveyApprovalQueryController extends SurveyApprovalController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class SurveyApprovalQueryController extends SurveyApprovalController {
             "code":         this.domain.queryData.appClass,
             "codeDesc":     this.domain.queryData.appDescription,
             "rStatus":      this.domain.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getSurveyApprovalClass( params )
             .then( data => {

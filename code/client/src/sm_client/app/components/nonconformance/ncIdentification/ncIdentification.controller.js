@@ -1,4 +1,4 @@
-// LINT_TAG C0FFDBD68E3AB825C0CD782A2089D72ED66D1CD17F68CF807703D5DADAD4D0DC
+// LINT_TAG AB6D913D883D30F34D2892E672ED773C6C17CE2EF37D83B9D81CA033F98CEFAF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2330,6 +2330,10 @@ class NcIdentificationController extends NonconformanceController {
                         }
                         if (uiLayoutObj.adminDrawerView) {
                             this.NCDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements);
+                            this.originalNCDrawerView = [];
+                            this.NCDrawerView.forEach(drawerRecord => {
+                                this.originalNCDrawerView.push(drawerRecord);
+                            });
                         }
                         if (uiLayoutObj.popupView) {
                             this.popupView = this.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
@@ -4230,7 +4234,9 @@ class NcIdentificationController extends NonconformanceController {
         }
         if (this.domain.isNcCreating || this.dataService.childNcCreating) {
             this.ncRecord.ncInspector = this.userData.loginId;
-            this.ncRecord.ncDateCreat = this.getCurrentDate();
+            this.dataService.getCurrentDBTime().then(result => {
+                this.ncRecord.ncDateCreat = result.data.currentDate;
+            });
             if (this.userData.restrictCustomer) {
                 this.ncRecord.customerNumber = this.userData.restrictCustomer;
             }

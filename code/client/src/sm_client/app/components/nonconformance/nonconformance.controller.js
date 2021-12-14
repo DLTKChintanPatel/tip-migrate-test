@@ -1,4 +1,4 @@
-// LINT_TAG CC0467B8F2CF93F6EC6D94AC38289858935126CB24BE8FE86D720F3C932C23C7
+// LINT_TAG 3165D2392DE18E87746B93D92A140EC47ABE2386ACA6FF07360E8633E823357
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -3602,6 +3602,17 @@ class NonconformanceController extends ComponentController {
     }
 
     updateCustomElementValidations(self) {
+        let tmpNCDrawerView = self.originalNCDrawerView;
+        let ncDrawerViewDiff = tmpNCDrawerView.filter(x => !self.NCDrawerView.includes(x));
+        ncDrawerViewDiff.forEach(diffRecord => {
+            if (diffRecord.elementType == "dropdown" && diffRecord.isCustomElement) {
+                self.isCustomElementUpdated = true;
+            }
+        });
+        self.originalNCDrawerView = [];
+        self.NCDrawerView.forEach(drawerRecord => {
+            self.originalNCDrawerView.push(drawerRecord);
+        });
         if (self.lookUpUIElementById) {
             for (var key in self.lookUpUIElementById) {
                 if (self.lookUpUIElementById[key].isCustomElement) {

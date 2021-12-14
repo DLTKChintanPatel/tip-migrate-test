@@ -1,4 +1,4 @@
-// LINT_TAG C551ECAF5CC3074213C14AF59D47F3A3E6D8A6FCD704F6DB24B370BF544559BB
+// LINT_TAG 318B7AB008C239C5D9ECE50ED5A0236EE14E663D628E3F946FBA6AE35B2D7963
 'use strict';
 import $log from 'hlog';
 import SupplierTypeController from '../supplierType.controller';
@@ -26,6 +26,7 @@ class SupplierTypeQueryController extends SupplierTypeController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class SupplierTypeQueryController extends SupplierTypeController {
             "code":         this.domain.queryData.vendorType,
             "codeDesc":     this.domain.queryData.vendorTypeDesc,
             "rStatus":      this.domain.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getSupplierType( params )
             .then( data => {

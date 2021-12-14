@@ -1,4 +1,4 @@
-// LINT_TAG AD881FEA4C910E0E5BEF9B1CF299CAE3E97404E0BDA078E346D6DB4939FE12B1
+// LINT_TAG 677B3476074000307C64676449D0B8EA88A20C072D5BB458604182D7BC55F9C0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1113,6 +1113,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.NCDrawerView, this.popupView ] );
                         if ( uiLayoutObj.adminDrawerView ) {
                             this.NCDrawerView = this.mergeUiLayout( uiLayoutObj.adminDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements );
+                            this.originalNCDrawerView = [];
+                            this.NCDrawerView.forEach(drawerRecord => {
+                                this.originalNCDrawerView.push(drawerRecord);
+                            });
                         }
                         if ( uiLayoutObj.generalView ) {
                             this.generalView = this.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );

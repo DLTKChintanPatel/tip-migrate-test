@@ -402,7 +402,7 @@
                         <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdSerialNumber" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:52')">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <div id="mdCurrentSNAssignment" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.dataObject.mdCurrentSNAssignment"
+                        <div id="currentSNAssignment" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.dataObject.currentSNAssignment"
                         ng-focus="vm.helpModalListener(vm.vari[0].CURRENT_SN_ASSIG_ONLY, 'Current_SN_Assignment_only', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:53')" ></div>
                         <label style="margin-left:5px;">{{vm.vari[0].CURRENT_SN_ASSIG_ONLY}}</label>
                     </div>
@@ -444,7 +444,7 @@
                     <div class="row">
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdRoutingNum" >{{vm.vari[0].ROUTING_NUMBER}}</label>
-                            <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdRoutingNum" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_NUMBER, 'Routing_Number', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:59')">
+                            <input class="form-control   input-sm" validate-number ng-model="vm.domain.dataObject.mdRoutingNum" ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_NUMBER, 'Routing_Number', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:59')">
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdMRPRev" >{{vm.vari[0].MRP_REVISION}}</label>

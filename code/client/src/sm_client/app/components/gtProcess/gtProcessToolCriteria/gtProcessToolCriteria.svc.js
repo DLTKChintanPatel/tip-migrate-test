@@ -1,4 +1,4 @@
-// LINT_TAG 51C575F64C93F5A1062A0DB49FDF755C7E89172DB5F53D76178D889D973370BA
+// LINT_TAG 8A87EBBE04AB3D57D3470E3C67A3F4958A7BF9AF41117758737C51B901684EDC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -364,7 +364,8 @@ class GtProcessToolCriteriaService {
                 "alignment":    "center",
                 "allowEditing": false,
                 "caption":      lang.DATE_RECORDED,
-                "dataField":    'dateUsed'
+                "dataField":    'dateUsed',
+                "dataType":     'datetime'
             },
             {
                 "alignment":    "center",
@@ -477,7 +478,7 @@ class GtProcessToolCriteriaService {
             "critType":            currentCriteriaRow.critType,
             "critSn":              currentCriteriaRow.critSN,
             "loginid":             loginId,
-            "dateUsed":            0,
+            "dateUsed":            null,
             "businessUnit":        businessUnit,
             "revision":            1,
             "reasonModified":      "I",

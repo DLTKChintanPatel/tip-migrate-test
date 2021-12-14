@@ -1,4 +1,4 @@
-// LINT_TAG FC61D901E97C539E3E8E7C9C59B8DEF21AE740F0AC33A3D643C8219E65D86746
+// LINT_TAG 24BA2115E967297F4A4B7FCEE50494892410448FC086E0D226CA0E947134666A
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -281,7 +281,6 @@ class SmCommodityController extends SupplierMasterController {
             e.component.columnOption("businessUnit", "allowEditing", false);
             e.data.whoModified = this.userData.loginId;
             e.component.columnOption("whoModified", "allowEditing", false);
-            e.data.dateModified = this.frmtDateDetailedToDate(new Date(), true);
             e.component.columnOption("dateModified", "allowEditing", false);
             // e.data.supplierStatus = this.domain.currentSupplier.supplierStatus
             // e.component.columnOption("supplierStatus", "allowEditing", false);

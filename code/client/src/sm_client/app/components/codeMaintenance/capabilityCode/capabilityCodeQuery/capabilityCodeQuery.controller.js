@@ -1,4 +1,4 @@
-// LINT_TAG E653B4BA86E12A396B38A7866A7DE66BEC7327C60A2633D2CDC9DA76E0BFCCC3
+// LINT_TAG AB1B275861874A2D89B58B6F5532A6E37D75E1E67DA5A5C75E5DC56DB2CAA6D6
 'use strict';
 import $log from 'hlog';
 import CapabilityCodeController from '../capabilityCode.controller';
@@ -26,6 +26,7 @@ class CapabilityCodeQueryController extends CapabilityCodeController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class CapabilityCodeQueryController extends CapabilityCodeController {
             "statusCode":   this.domain.queryData.statusCode,
             "statusDesc":   this.domain.queryData.statusDesc,
             "rStatus":      this.domain.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getCapabilityCodeList( params )
             .then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 7E39C627847D8B6282FFA345A8EDAF8E8D6B3AE429980CD4D98479F31925A297
+// LINT_TAG 9BA28DDBD11EDCC8F724CAF54827C323FFF2DD05C7376B03DE4869B9D58E28F
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -201,6 +201,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.chType = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChType();
         this.chPwAdmin = this.domain.getPwadmin();
         this.oldCaValues.clear();
+        this.preventAutoAllocateExistingLetters = false;
         if (this.chData && this.chData.chProductComplaint) {
             for ( let i = 0; i < this.chData.chProductComplaint.length; i++ ) {
                 // this.oldCaValues.set( i, this.chData.chProductComplaint[i].canumber );
@@ -2383,6 +2384,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.updateViews();
         this.creatingCh = false;
         this.domain.isChUpdating = true;
+        this.domain.shouldAutoAllocateSerial = true;
+        this.preventAutoAllocateExistingLetters = true;
     }
 
     clickDelete (confirm) {
@@ -3064,11 +3067,14 @@ class ChProductComplaintController extends ComplaintHandlingController {
                             if (self.chSerialMasterListBasedOnLetterForTrace.length == 1 && self.chSerialMasterListBasedOnLetterForAssign.length == 0 && self.domain.shouldAutoAllocateSerial) {
                                 self.domain.shouldAutoAllocateSerial = false;
                                 this.moveData = self.chSerialMasterListBasedOnLetterForTrace;
-                                this.moveData[0].chLetter = "A";
+                                this.moveData[0].chLetter = this.chProductComplaint.product.chLetter;
                                 this.autoAssignSerial = true;
+                                this.autoAllocateExistingLetters();
                                 this.insertChSerialProduct ( this.moveData );
                                 self.chSerialMasterListBasedOnLetterForAssign = self.chSerialMasterListBasedOnLetterForTrace;
                                 self.chSerialMasterListBasedOnLetterForTrace = [];
+                            } else {
+                                self.domain.shouldAutoAllocateSerial = false;
                             }
                             self.loadAllocateDeallocateAssign( self.chSerialMasterListBasedOnLetterForAssign );
                             self.loadAllocateDeallocateTrace( self.chSerialMasterListBasedOnLetterForTrace );
@@ -3085,6 +3091,20 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 } );
         } else {
             this.updateViews();
+        }
+    }
+
+    autoAllocateExistingLetters() {
+        if (this.chData.chProductComplaint && this.chData.chProductComplaint.length > 1
+            && !this.preventAutoAllocateExistingLetters) {
+            // The first letter is already included in the moveData array.
+            for (let i = 1; i < this.chData.chProductComplaint.length; i++) {
+                let chProductComplaint = this.chData.chProductComplaint[i];
+                let tempMoveData = lodash.cloneDeep(this.moveData[0]);
+                tempMoveData.chLetter = chProductComplaint.product.chLetter;
+                this.moveData.push(tempMoveData);
+            }
+            this.preventAutoAllocateExistingLetters = true;
         }
     }
 
