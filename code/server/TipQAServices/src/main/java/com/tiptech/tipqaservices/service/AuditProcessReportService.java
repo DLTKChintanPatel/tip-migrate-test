@@ -1,4 +1,4 @@
-// LINT_TAG F1A7396E5625DAF60B8F14032DE9E88F637E5720CD763F7B2159BCAE1257E9E5
+// LINT_TAG 73A2181CC0E9A682DF5DBA472278DE87D174C1723D940C57187FDA4B144908AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -280,7 +280,7 @@ public class AuditProcessReportService {
         requestForCriteria.setLockRecord(false);
         SavedCriteriaListResponseDTO responseForCriteria = new SavedCriteriaListResponseDTO();
         responseForCriteria = auditService.getCriteria(requestForCriteria);
-        responseForCriteria.setAuditRecord(timeZoneConvertService.convertTimeZoneForAmRecordAndDescriptionDTO(responseForCriteria.getAuditRecord()));
+        timeZoneConvertService.convertTimeZoneForAmRecordAndDescriptionDTO(responseForCriteria.getAuditRecord());
         responseForCriteria.setAmType(timeZoneConvertService.convertTimeZoneForAmType(responseForCriteria.getAmType()));
         timeZoneConvertService.convertTimeZoneForCorrect(responseForCriteria.getCaRecordsList());
 

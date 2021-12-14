@@ -1,4 +1,4 @@
-// LINT_TAG 2C918D2E4051FF70651E88F9078211A558A024F9D4A3FF17945A1BD40FC66A9D
+// LINT_TAG F927F17AAD5FFD20DD73B42AAD790199AC50A77DCEA3A43E6D13ADE1F505AC8C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -221,7 +221,7 @@ public class AdvProductQualityReportService extends BaseDAO {
             apqDataList = advProductQualityDAO.getApqList(null, null, null,
                     businessUnit, businessUnitList, null, new QueryOptionsDTO(), 0, 0L, apqsnList, false);
             for (ApqListResultDTO item : apqDataList) {
-                item = timeZoneConvertService.convertTimeZoneForApqListResultDTO(item);
+                timeZoneConvertService.convertTimeZoneForApqListResultDTO(item);
             }
         }
 

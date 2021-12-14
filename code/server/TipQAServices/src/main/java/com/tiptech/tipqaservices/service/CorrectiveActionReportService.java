@@ -1,4 +1,4 @@
-// LINT_TAG CB6342C8D3AAD46DA84B6DF2DAF7DF27947EC0B8FD6C7B5A512334EC7EF8C272
+// LINT_TAG 89F5EBEB4D71C42380388B2DD989573097984A159C4A07A1C5DD060D2BE929DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -576,7 +576,7 @@ public class CorrectiveActionReportService {
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(request.getCaBusinessUnit());
         Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getCaBusinessUnit(), request.getCasn());
-        timeZoneConvertService.convertTimeZoneForCorrect(caRecord);
+        caRecord = timeZoneConvertService.convertTimeZoneForCorrect(caRecord);
         CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
         request.setCaNumber(caRecord.getCanumber());
         String webAppContextPath = context.getRealPath("");
