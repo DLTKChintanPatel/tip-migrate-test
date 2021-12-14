@@ -1,4 +1,4 @@
-// LINT_TAG 52BC4DB74D85130867A24E9E0A6C0E73896050A3C4B9BCFEF19A4C6122CC74B
+// LINT_TAG 576219F73AE76ACF4707F9F1343C7D4B13DB180F74A821291FE59D1D6F53D58
 'use strict';
 import $log from 'hlog';
 import SupplierStatusController from '../supplierStatus.controller';
@@ -27,6 +27,7 @@ class SupplierStatusQueryController extends SupplierStatusController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -39,7 +40,8 @@ class SupplierStatusQueryController extends SupplierStatusController {
             "appliesToSupplier":  this.domain.queryData.appliesToSupplier == true ? 'T' : this.domain.queryData.appliesToSupplier == false ? 'F' : null,
             "appliesToPart":      this.domain.queryData.appliesToPart == true ? 'T' : this.domain.queryData.appliesToPart == false ? 'F' : null,
             "appliesToCommodity": this.domain.queryData.appliesToCommodity == true ? 'T' : this.domain.queryData.appliesToCommodity == false ? 'F' : null,
-            "businessUnit":       this.userData.businessUnit
+            "businessUnit":       this.userData.businessUnit,
+            "queryLbu":           this.domain.usingChildren
         };
         this.dataService.getSupplierStatusList( params )
             .then( data => {

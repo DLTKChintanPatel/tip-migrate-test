@@ -1,3 +1,4 @@
+// LINT_TAG 90D9576B3EDEDBF87DE1CBF669896AA6F5F0AEF846FFC0522934E500E07FC1B
 'use strict';
 import $log from 'hlog';
 
@@ -12,6 +13,7 @@ class SurveyApprovalDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.usingChildren = false;
     }
 
     createRecord() {

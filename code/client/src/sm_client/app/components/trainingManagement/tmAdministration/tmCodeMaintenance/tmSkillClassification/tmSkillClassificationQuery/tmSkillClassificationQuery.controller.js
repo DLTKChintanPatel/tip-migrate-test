@@ -1,4 +1,4 @@
-// LINT_TAG 6A7B2363400734D2C64A4C4D556AC6B18B60178ADD3110FF1648F36DA6DDB0DF
+// LINT_TAG C908234F10943673BEC42ED9FDB891EFE2A91FC9A5281A3E27F6991DAFC42F88
 'use strict';
 import $log from 'hlog';
 import TmSkillClassificationController from '../tmSkillClassification.controller';
@@ -26,6 +26,7 @@ class TmSkillClassificationQueryController extends TmSkillClassificationControll
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class TmSkillClassificationQueryController extends TmSkillClassificationControll
             "skillClass":     this.domain.queryData.skillClassification,
             "skillClassDesc": this.domain.queryData.skillClassificationDesc,
             "rStatus":        this.domain.active == true ? "A" : "I",
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit":   this.userData.businessUnit,
+            "queryLbu":       this.domain.usingChildren
         };
         this.dataService.getTmSkillClassificationList( params )
             .then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG AEE4DE07B5A803DED7C4DC598AB713E724D9F488BB5BCBFBC6E72D5F61050377
+// LINT_TAG 100E12A3B2AE01C4E1F37B6408B71962EF75EBE00159956497E7BAEB15E1DC94
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +14,7 @@ class TmSkillClassificationDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentGridResults = [];
+        this.usingChildren = false;
     }
 
     createRecord() {

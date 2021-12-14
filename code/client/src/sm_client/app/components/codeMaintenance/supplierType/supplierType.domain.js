@@ -1,4 +1,4 @@
-// LINT_TAG 28915601E9DB0D0809A8C5E72A50B1279CC76998F33CCC36D0C9EA23017072DD
+// LINT_TAG FE4F67EBDD23C2BBD9FAEDD98FAEDF92686CB9667A7BDC45BA5396A3489A19F8
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,7 @@ class SupplierTypeDomain {
         this.mapSourceGridData = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
+        this.usingChildren = false;
     }
 
     createRecord() {

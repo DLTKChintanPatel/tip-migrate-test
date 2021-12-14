@@ -1,4 +1,4 @@
-// LINT_TAG 686D0E54D69C6F5E68D439F575BE1E47CACCC34F1B28AC602F3D8423BF8D2B88
+// LINT_TAG D9EF04680C9912AD6D2A108C7B9FA5755577F9534C8477231208D51374065AA6
 'use strict';
 import $log from 'hlog';
 import TmSurveyFollowUpFreqController from '../tmSurveyFollowUpFreq.controller';
@@ -26,6 +26,7 @@ class TmSurveyFollowUpFreqQueryController extends TmSurveyFollowUpFreqController
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class TmSurveyFollowUpFreqQueryController extends TmSurveyFollowUpFreqController
             "surveyFreq":     this.domain.queryData.surveyFreq,
             "surveyFreqDesc": this.domain.queryData.surveyFreqDesc,
             "rStatus":        this.domain.active == true ? "A" : "I",
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit":   this.userData.businessUnit,
+            "queryLbu":       this.domain.usingChildren
         };
         this.dataService.getTmSurveyFollowUpFreqList( params )
             .then( data => {

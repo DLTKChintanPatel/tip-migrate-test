@@ -1,4 +1,4 @@
-// LINT_TAG 1E8688A1626D89044F37E286AD230C9B2A0E33ECB53BB0185081CF04895D2B4A
+// LINT_TAG F3177359FC4267E0353B43CBF653F8F33CE4DFA2231E9A24BD922E1F4F051001
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +14,7 @@ class TmSurveyFollowUpFreqDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentGridResults = [];
+        this.usingChildren = false;
     }
 
     createRecord() {
