@@ -355,8 +355,8 @@ public class TimeZoneConvertService {
         }
     }
 
-    public List<NcAging> convertTimeZoneForNcAging(List<NcAging> ncAgingList) throws Exception{
-        List<NcAging> convertedNcAgingList = new ArrayList<>();
+    public ArrayList<NcAging> convertTimeZoneForNcAging(ArrayList<NcAging> ncAgingList) throws Exception{
+        ArrayList<NcAging> convertedNcAgingList = new ArrayList<>();
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"prevActionDate", "actionDate"};
         for(NcAging ncAging : ncAgingList) {
