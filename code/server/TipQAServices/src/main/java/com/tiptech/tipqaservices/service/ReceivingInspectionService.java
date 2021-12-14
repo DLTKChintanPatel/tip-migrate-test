@@ -1,4 +1,4 @@
-// LINT_TAG C3435952357A9EFB36615A10C8C16349E05C20F28D81693531F7D77452729A74
+// LINT_TAG B9FBAD09DF790BB126961072C8BAD281D6D0E12F353440F8D0F59368BD92C583
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3841,6 +3841,28 @@ public class ReceivingInspectionService {
         List<RiCriteria> riCritList = new ArrayList<>();
         if(request.getRiCritList()!= null && !(request.getRiCritList().isEmpty()) && !isNullorEmpty(request.getBusinessUnit())){
             for(RiCriteria riCritRecord: request.getRiCritList()){
+                // copy attachments and memotext
+                if(riCritRecord.getAttachmentGrp() != 0) {
+                    AttachmentRequestDTO toAttach = new AttachmentRequestDTO("RI", "A", 0, request.getBusinessUnit());
+                    AttachmentRequestDTO fromAttach = new AttachmentRequestDTO("RI", "A", riCritRecord.getAttachmentGrp(), riCritRecord.getBusinessUnit());
+                    AttachmentCopyRequestDTO copyAttachmentRequest = new AttachmentCopyRequestDTO(fromAttach, toAttach);
+                    riCritRecord.setAttachmentGrp(attachmentsService.copyAttachments(copyAttachmentRequest));
+                }
+                if(riCritRecord.getAttachmentGrpTemplate() != 0) {
+                    AttachmentRequestDTO toAttach = new AttachmentRequestDTO("RI", "A", 0, request.getBusinessUnit());
+                    AttachmentRequestDTO fromAttach = new AttachmentRequestDTO("RI", "A", riCritRecord.getAttachmentGrpTemplate(), riCritRecord.getBusinessUnit());
+                    AttachmentCopyRequestDTO copyAttachmentRequest = new AttachmentCopyRequestDTO(fromAttach, toAttach);
+                    riCritRecord.setAttachmentGrpTemplate(attachmentsService.copyAttachments(copyAttachmentRequest));
+                }
+                if(riCritRecord.getAttachmentGrpViewable() != 0) {
+                    AttachmentRequestDTO toAttach = new AttachmentRequestDTO("RI", "A", 0, request.getBusinessUnit());
+                    AttachmentRequestDTO fromAttach = new AttachmentRequestDTO("RI", "A", riCritRecord.getAttachmentGrpViewable(), riCritRecord.getBusinessUnit());
+                    AttachmentCopyRequestDTO copyAttachmentRequest = new AttachmentCopyRequestDTO(fromAttach, toAttach);
+                    riCritRecord.setAttachmentGrpViewable(attachmentsService.copyAttachments(copyAttachmentRequest));
+                }
+                if(riCritRecord.getInstMtsn() != null && riCritRecord.getInstMtsn() != 0) {
+                    riCritRecord.setInstMtsn(memoService.copyMemo("RI", riCritRecord.getInstMtsn(), riCritRecord.getBusinessUnit(), "RI", request.getBusinessUnit()));
+                }
                 riCritRecord.setRiCriteriaPk(0);
                 riCritRecord.setBusinessUnit(request.getBusinessUnit());
                 riCritRecord.setCritSn(0L);
