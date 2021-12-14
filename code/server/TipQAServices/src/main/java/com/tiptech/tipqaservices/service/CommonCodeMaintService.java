@@ -1,4 +1,4 @@
-// LINT_TAG 985675375E329D0A9ED6FA65EB8AEF92E4C46B8B4B0876ED1168CB7C1BEA3A25
+// LINT_TAG 346A62D5102B67630A7691DAAC48437717D40CC8FA02C4576B9E129250072DC5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6379,7 +6379,7 @@ public class CommonCodeMaintService {
 
     public StandardTextListResponseDTO getStandardTextListForCa(StandardTextListRequestDTO request) throws Exception {
         StandardTextListResponseDTO response = new StandardTextListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setStandardTextList(gStandardTextDAO.getStandardTextListForCa(request.getStandardText(), request.getrStatus(), businessUnits));
         //also need to get ca_std_line
         List<CaStdLines> stdLines =  caStdLinesDAO.getStandardText(businessUnits, null, "F", null);

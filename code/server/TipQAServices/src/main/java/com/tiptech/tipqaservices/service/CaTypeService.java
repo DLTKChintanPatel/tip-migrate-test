@@ -119,7 +119,7 @@ public class CaTypeService {
     
     public CaTypeListResponseDTO getCaTypeList(CaTypeRequestDTO request) {
         CaTypeListResponseDTO response = new CaTypeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         List<CaType> caTypeList = new ArrayList<>();
         if(isNullorEmpty(request.getUseRisk())) {

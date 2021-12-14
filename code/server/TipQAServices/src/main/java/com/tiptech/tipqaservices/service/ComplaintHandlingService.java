@@ -1203,7 +1203,7 @@ public class ComplaintHandlingService {
         response.setChProductComplaint(chProductComplaintResponse);
         return response;
     }
-
+    
     private void deleteChProductSerials(ChProduct req) {
         ChSerialProductListDTO serialReq = new ChSerialProductListDTO();
         List<ChSerialProduct> serProdList = complaintHandlingDAO.getChSerialProductList(req.getChsn(), req.getChLetter(), req.getBusinessUnit());
@@ -2747,7 +2747,7 @@ public class ComplaintHandlingService {
     
     public ChProcessReportListResponseDTO getChProcessReportList(ChProcessReportListRequestDTO request) {
         ChProcessReportListResponseDTO response = new ChProcessReportListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setChProcessReportList(complaintHandlingDAO.getChProcessReportList(null, businessUnitList));
         return response;
     }

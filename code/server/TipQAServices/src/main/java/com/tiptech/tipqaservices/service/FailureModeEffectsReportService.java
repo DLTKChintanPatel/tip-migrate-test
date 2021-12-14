@@ -131,7 +131,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
 
     public FmeProcessReportListResponseDTO getFmeProcessReportList(BaseRequestDTO request) {
         FmeProcessReportListResponseDTO response = new FmeProcessReportListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<FmeProcessReport> fmeProcessReportList = fmeProcessReportDAO.getFmeProcessReportTypeRecordsList(businessUnits);
         response.setFmeProcessReportList(fmeProcessReportList);
         return response;

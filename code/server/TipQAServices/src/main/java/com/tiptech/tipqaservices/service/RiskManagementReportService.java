@@ -133,7 +133,7 @@ public class RiskManagementReportService extends BaseDAO {
 
     public RskProcessReportListResponseDTO getRskProcessReportList(BaseRequestDTO request) {
         RskProcessReportListResponseDTO response = new RskProcessReportListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<RskProcessReport> rskProcessReportList = rskProcessReportDAO.getRskProcessReportTypeRecordsList(businessUnits);
         response.setRskProcessReportList(rskProcessReportList);
         return response;
