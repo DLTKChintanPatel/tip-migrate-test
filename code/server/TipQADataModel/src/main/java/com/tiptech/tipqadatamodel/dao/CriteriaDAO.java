@@ -1,4 +1,4 @@
-// LINT_TAG BF60F26FA62D11822F9ABDB719451276E0FA1C0100AAAC60874AB29237F0DC09
+// LINT_TAG FC289FD84EC014FFE61A7589C0F11E4862458466ACB10FB29573D7B2C2EB4D18
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommToCritHist;
 import com.tiptech.tipqadatamodel.domain.AmCriteria;
 import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
+import com.tiptech.tipqadatamodel.domain.AmPgrpToCritHist;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCritHist;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
@@ -56,6 +57,7 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -926,8 +928,8 @@ public class CriteriaDAO extends BaseDAO{
         tx.setTimeout(10000);
 
         try {
-//            AmProcessToCritHist amProcessToCritHist = new AmProcessToCritHist();
-//            BeanUtils.copyProperties(amProcessToCrit, amProcessToCritHist);
+            AmPgrpToCritHist amPgrpToCritHist = new AmPgrpToCritHist();
+            BeanUtils.copyProperties(amPartGroupToCrit, amPgrpToCritHist);
             if (isNewRecord) {
                 session.save(amPartGroupToCrit);
             } else {
@@ -938,7 +940,7 @@ public class CriteriaDAO extends BaseDAO{
                 }
 
             }
-//            session.save(amProcessToCritHist);
+            session.save(amPgrpToCritHist);
             tx.commit();
             session.close();
         } catch (Exception e) {
