@@ -933,7 +933,7 @@ class ncDispositionController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "ngChangeEventName": "dataModified",
                 "bindValue":         "customerReportable",
-                "helpdoc_key":       "DETAIL_TASK_PLANNING_REQUIRED_FOR_THIS_LINE_ITEM"
+                "helpdoc_key":       "CUSTOMER_REPORTABLE"
             }
 
         ];
