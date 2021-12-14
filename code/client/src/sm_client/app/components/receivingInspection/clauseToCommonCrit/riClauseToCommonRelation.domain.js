@@ -1,4 +1,4 @@
-// LINT_TAG C07B570919F81FA82A2793790CCF74073CED55338F8CAD9BC7533AE9555A0E6E
+// LINT_TAG 563C1DAD16E32E29E56902478FAA95FF803027F7C7AD47A399866CFF90D9EFF1
 'use strict';
 import $log from 'hlog';
 
@@ -8,7 +8,7 @@ class ClauseToCommonRelationDomain {
         this.clear();
         this.mapSource = [];
         this.memoMap = new Map();
-        this.domain.usingChildren = false;
+        this.usingChildren = false;
     }
 
     clear () {
