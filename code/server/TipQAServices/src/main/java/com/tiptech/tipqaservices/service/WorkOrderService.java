@@ -1257,7 +1257,7 @@ public class WorkOrderService {
             }
 
             GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(req.getPartNumber(), businessUnitList);
-            response.setManufacturingPlanRequired(gItemMasterExt.getManufacturingPlanRequired());
+            response.setManufacturingPlanRequired(gItemMasterExt != null ? gItemMasterExt.getManufacturingPlanRequired() : "F");
         }
         return response;
     }
