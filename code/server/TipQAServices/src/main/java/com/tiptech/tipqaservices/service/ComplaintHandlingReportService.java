@@ -1,4 +1,4 @@
-// LINT_TAG 2E3587E09597ED6F988F6CADE2D8004B1B38C09BF85F3C984214E951523660DB
+// LINT_TAG E20BB88C1F6C8A14CFE3A5941268AD6389F9890748CB31C794FB9331F7F000FD
 package com.tiptech.tipqaservices.service;
 
 
@@ -930,7 +930,7 @@ public class ComplaintHandlingReportService {
                 }
                 List<ChCustomData> custData = customElementDAO.getChCustomElementsData(chRecord.getChsn(),
                         null, "chIdentification", elemList, chRecord.getBusinessUnit());
-                timeZoneConvertService.convertTimeZoneForChCustomData(custData);
+                custData = timeZoneConvertService.convertTimeZoneForChCustomData(custData);
                 mergeCustDatatoCustRec(identCustRec, custData);
             }
         }
@@ -1007,7 +1007,7 @@ public class ComplaintHandlingReportService {
 
                 if (productInclude != null && !productInclude.isEmpty()) {
                     List<ChCustomData> custData = customElementDAO.getChCustomElementsData(prod.getChsn(), prod.getChLetter(), "chProductComplaint", productInclude, prod.getBusinessUnit());
-                    timeZoneConvertService.convertTimeZoneForChCustomData(custData);
+                    custData = timeZoneConvertService.convertTimeZoneForChCustomData(custData);
                     mergeCustDatatoCustRec(prodCustRec, custData);
                 }
 
@@ -1068,7 +1068,7 @@ public class ComplaintHandlingReportService {
                 if (complaintInclude != null && !complaintInclude.isEmpty()) {
                     List<ChCustomData> custData = customElementDAO.getChCustomElementsData(complaint.getChsn(),
                             complaint.getChLetter(), "chProductComplaint", complaintInclude, complaint.getBusinessUnit());
-                    timeZoneConvertService.convertTimeZoneForChCustomData(custData);
+                    custData = timeZoneConvertService.convertTimeZoneForChCustomData(custData);
                     mergeCustDatatoCustRec(complaintCustRec, custData);
                 }
 
@@ -1121,7 +1121,7 @@ public class ComplaintHandlingReportService {
                         }
                         List<ChCustomData> custData = customElementDAO.getChCustomElementsData(chRecord.getChsn(),
                                 eval.getChLetter(), "chEvaluation", elemList, chRecord.getBusinessUnit());
-                        timeZoneConvertService.convertTimeZoneForChCustomData(custData);
+                        custData = timeZoneConvertService.convertTimeZoneForChCustomData(custData);
                         mergeCustDatatoCustRec(evalCustRec, custData);
                     }
                 }
@@ -1184,7 +1184,7 @@ public class ComplaintHandlingReportService {
                         }
                         List<ChCustomData> custData = customElementDAO.getChCustomElementsData(chRecord.getChsn(),
                                 cca.getChLetter(), "chCauseCorrectiveAction", elemList, chRecord.getBusinessUnit());
-                        timeZoneConvertService.convertTimeZoneForChCustomData(custData);
+                        custData = timeZoneConvertService.convertTimeZoneForChCustomData(custData);
                         mergeCustDatatoCustRec(ccaCustRec, custData);
                     }
                 }
@@ -1292,7 +1292,7 @@ public class ComplaintHandlingReportService {
                         }
                         List<ChCustomData> custData = customElementDAO.getChCustomElementsData(chRecord.getChsn(),
                                 close.getChLetter(), "chClosure", elemList, chRecord.getBusinessUnit());
-                        timeZoneConvertService.convertTimeZoneForChCustomData(custData);
+                        custData = timeZoneConvertService.convertTimeZoneForChCustomData(custData);
                         mergeCustDatatoCustRec(closeCustRec, custData);
                     }
                 }

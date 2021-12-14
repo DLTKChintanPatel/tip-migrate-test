@@ -1,4 +1,4 @@
-// LINT_TAG 9B0E7CF14431D03A2348E7D4705FC827EC010737C32109BAF116485A05E22595
+// LINT_TAG 363E33718A0262DD167CAF635C74F88150AE4521B2C68E3B9CCA8D9561DDA005
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2033,7 +2033,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 
         List<SrReceiver> srReceiverData = new ArrayList<>();
         srReceiverData= fillSrReceiver(request, receiverNu);
-        timeZoneConvertService.convertTimeZoneForSrReceiver(srReceiverData);
+        srReceiverData = timeZoneConvertService.convertTimeZoneForSrReceiver(srReceiverData);
         JRBeanCollectionDataSource srReceivertDataSource = new JRBeanCollectionDataSource(srReceiverData);
 
         byte companyLogoByteArray[] = userInfo.getReportHeaderImage();
