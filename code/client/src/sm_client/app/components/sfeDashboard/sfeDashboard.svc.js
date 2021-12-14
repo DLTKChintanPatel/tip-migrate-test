@@ -1,4 +1,4 @@
-// LINT_TAG 53A80ACAE2126F58A89A42D4B8FDD172A295FB4CA2554DDE676285694C34858A
+// LINT_TAG 348C8D1ECFBF2C7A3CA4794384E86DD01FE5CD38F1C0B2DB482955BD12477452
 'use strict';
 import $log from 'hlog';
 
@@ -276,7 +276,7 @@ class SfeDashboardService  {
                 "alignment":    'center',
                 "dataField":    'operator',
                 "allowEditing": true,
-                "caption":      lang.operator,
+                "caption":      lang.OPERATOR_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     if (options.data.operator) {
                         container.append(`${options.data.operator} `);
@@ -284,7 +284,7 @@ class SfeDashboardService  {
                     }
                     // if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
                     if (options.data.isHeader !== "T") {
-                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openSkillPersonnelFindFormModal(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openSkillPersonnelFindFormModal(${options.data.workOrderOperationStepsPk})"></i>`)($scope));
                     }
                 },
             },
@@ -321,7 +321,7 @@ class SfeDashboardService  {
             },
             {
                 "alignment": 'center',
-                "dataField": 'sfePriroity',
+                "dataField": 'sfePriority',
                 "caption":   lang.SFE_PRIORITY
             },
             {

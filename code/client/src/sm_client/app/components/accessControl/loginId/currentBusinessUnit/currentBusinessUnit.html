@@ -281,8 +281,11 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}">{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" class="form-control" maxlength="30" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()"
+                            <input type="text" class="form-control" list="customerNumberMRUList" maxlength="30" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomer" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER, 'Restrict_Access_to_Supplier_Customer', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:33')">
+                            <datalist id="customerNumberMRUList">
+                                <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                            </datalist>
                             <span ng-click="vm.openCustomerFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">

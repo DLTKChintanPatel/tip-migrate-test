@@ -1,4 +1,4 @@
-// LINT_TAG A1E16A8E44E5385D88A0AC6802B82D78F478F2A6E49092FA5BE57873BDF22ABC
+// LINT_TAG D4E37C9DDA81AA514E388FB4E39755CDA36DAA4626C329D287815A92D4F0628B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -6,7 +6,7 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/at
 
 class RiClauseController extends ComponentController {
     constructor(name, riClauseService, dataService, $state, riClauseDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, riClauseDomain);
         this.riClauseService = riClauseService;
         this.dataService = dataService;
         this.$state = $state;

@@ -1,4 +1,4 @@
-// LINT_TAG FDAB437BA00990801EF838FA67452C29A6243F127B96190A696E23A7FBEBB7CA
+// LINT_TAG 9A5E7672071C0FDFA61AEEFBDF3C3B19FBC20C3DCB99B4E3CF1AB6DEEAD1C5CA
 'use strict';
 import $log from 'hlog';
 import StandardDispositionController from '../standardDisposition.controller';
@@ -34,6 +34,7 @@ class StandardDispositionQueryController extends StandardDispositionController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -41,7 +42,8 @@ class StandardDispositionQueryController extends StandardDispositionController {
         let params = {
             "shortDesc":    this.domain.queryData.shortDesc,
             "rStatus":      this.domain.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getStandardDispositionList( params )
             .then( data => {

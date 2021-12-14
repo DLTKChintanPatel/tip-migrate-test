@@ -1,4 +1,4 @@
-// LINT_TAG 5411BCFE7777EF5D585D7E86586270D41411BE8097AC9948C03E9161A4632AE8
+// LINT_TAG ED07DC51E7889429174564ECAF1175486A29D65B2178D0346BD4CD3FCB6F93C5
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -42,6 +42,7 @@ class ncTaskPlanTemplateQueryController extends ncTaskPlanTemplateController {
             "businessUnit": this.userData.businessUnit,
             "templateName": this.queryData.templateName ? this.queryData.templateName.toUpperCase() : "",
             "templateDesc": this.queryData.templateDesc ? this.queryData.templateDesc : "",
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getTemplateNameList(params)
             .then(data => {
@@ -64,6 +65,7 @@ class ncTaskPlanTemplateQueryController extends ncTaskPlanTemplateController {
 
     clearTemplateName() {
         this.queryData = [];
+        this.domain.usingChildren = false;
     }
 
     modelClickYes() {

@@ -1,4 +1,4 @@
-// LINT_TAG 13F35F27C19BE4875E86AA8EC4F2421CBB0603D55A39E4A0376628EE2F2FFD08
+// LINT_TAG 5BBCCAFA4E536CD98FF2918DBB9321EA1BD680B61F6BB656E1E5D1C6579257D6
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -112,6 +112,13 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             this.assignUILayoutDataSources(this.partView);
             this.assignUILayoutDataSources(this.standardView);
             this.assignUILayoutDataSources(this.referenceDocView);
+            if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+                this.disableValidationIcons(this.adminDrawerView);
+                this.disableValidationIcons(this.criticalView);
+                this.disableValidationIcons(this.partView);
+                this.disableValidationIcons(this.standardView);
+                this.disableValidationIcons(this.referenceDocView);
+            }
             this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             this.enableDisableField();
             if (this.isFromUIConfig) {
@@ -197,6 +204,13 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(isRequired) || this.isTrueValue(forceRequired));
         uiElement.isLocked = this.isTrueValue(readOnlyValue);
         uiElement.forceRequired = this.isTrueValue(forceRequired);
+        this.setElementReadOnlyBasedOnOtherFactors(uiElement);
+    }
+
+    setElementReadOnlyBasedOnOtherFactors(uiElement) {
+        if (uiElement.id == "cmSupplier" || uiElement.id == "siteCode") {
+            uiElement.isReadOnly = this.userData.restrictSupplier ? true : uiElement.isReadOnly;
+        }
     }
 
     uiConfigSetup() {
@@ -1183,7 +1197,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             {
                 "id":                      "cmMslLevel",
                 "elementType":             "input",
-                "displayLabelID":          "MOISTURE_SENSITIVITY",
+                "displayLabelID":          "MOISTURE_SENSITIVITY_LEVEL",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
@@ -1626,7 +1640,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "floatLen":                0
             },
         ];
-        if (this.isViewOnlyUIConfig()) {
+        if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);

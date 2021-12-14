@@ -1,4 +1,4 @@
-// LINT_TAG 8A8AE2AADFAE6A9D9EAD6F9EEC5170A8D8CDD1D2D130DEFA1BEF2B64FD8A300
+// LINT_TAG 568E02DBA550F6EB530B0BBCFF8FB8E3E7D29EB50493650BE9E65A7042B5E3D6
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,7 @@ class FailureModeDomain {
         this.currentGridResults = [];
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = null;
+        this.queryData.usingChildren = false;
     }
 
     createRecord() {

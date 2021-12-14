@@ -87,8 +87,11 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                        <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.workCenter" name="none"
+                        <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" list="workCenterMRUList" ng-model="vm.record.workCenter" name="none"
                             autocomplete="off" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '5272eeef73045045a5cb298c3255e024324762df8a3978b7a2c1bc34fef4cedc:7')" >
+                        <datalist id="workCenterMRUList">
+                            <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                        </datalist>
                         <span ng-click="vm.openWorkCenterFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>

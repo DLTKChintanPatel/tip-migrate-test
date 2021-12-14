@@ -1,4 +1,4 @@
-// LINT_TAG FFEF9394933613E8FCF08FEB3EFD254A881D76AD32EB92F5E173B25463149B8D
+// LINT_TAG D65D43A58FBD4FB9A087B2E8F60979B72AAFA571AA8CA1C2F61C97B062583ACE
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -48,6 +48,10 @@ class RskTaskPlanController extends RiskManagementController {
                 event.preventDefault();
                 this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.MAKE_SCREEN_VIEW_ONLY, () => {
+            this.setScreenViewOnly();
         });
 
         this.scope.$on('tip:logout', () => {
@@ -251,6 +255,11 @@ class RskTaskPlanController extends RiskManagementController {
         };
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
+    }
+
+    setScreenViewOnly () { 
+        this.gridCanEdit = false;
+        this.isScreenViewOnly = true;
     }
 
     validateAndSetLoginIdData(loginId, rowIndex, cellElement, field, self) {

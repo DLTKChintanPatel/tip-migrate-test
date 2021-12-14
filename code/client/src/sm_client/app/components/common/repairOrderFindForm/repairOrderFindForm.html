@@ -42,7 +42,7 @@
                             <div class="col-sm-9">
                                 <input type="text" class="form-control input-sm " ng-model="vm.findForm.partNumber" list="repairNumberPnList"  name="none" autocomplete="off"/>
                                 <datalist id="repairNumberPnList">
-                                    <option ng-repeat="pnData in vm.pnMRU" value="{{pnData}}"></option>
+                                    <option ng-repeat="pnData in vm.partNumberMRUValues" value="{{pnData}}"></option>
                                 </datalist>
                             </div>
                         </div>
@@ -75,7 +75,10 @@
                                 <label>{{vm.vari[0].CUSTOMER_NUM}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.custSerialNumber"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control input-sm " list="repairNumberCustList" ng-model="vm.findForm.customerNumber"  name="none" autocomplete="off"/>
+                                <datalist id="repairNumberCustList">
+                                    <option ng-repeat="custData in vm.customerNumberMRUValues" value="{{custData}}"></option>
+                                </datalist>
                             </div>
                         </div>
                         <div class="row">

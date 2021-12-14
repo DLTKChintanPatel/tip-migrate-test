@@ -1,4 +1,4 @@
-// LINT_TAG 2FE4BE7EC79CF055983D711463D21182839607E8C8629AC74CBB19A3D6C224DE
+// LINT_TAG 433C3838420D9EB9A771746D869E5FBE2FFB7A2CB875C0EB3F5503D76AD6D91C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -11,7 +11,7 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/at
 
 class AmSpecificCriteriaController extends ComponentController {
     constructor ( name, dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, amspecificcriteriadomain);
         this.domain = amspecificcriteriadomain;
         this.amSpecificCriteriaService = amSpecificCriteriaService;
         this.dataService = dataService;
@@ -21,6 +21,7 @@ class AmSpecificCriteriaController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
 
         this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.domain.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
 
         this.domain.allAttachmentBarSettings = [];
 
@@ -276,6 +277,9 @@ class AmSpecificCriteriaController extends ComponentController {
 
             if (this.domain && this.domain.headerData && this.domain.headerData.partNumber) {
                 this.dataService.addMRUEntry('partNumberMRU', this.domain.headerData.partNumber);
+            }
+            if (this.domain && this.domain.headerData && this.domain.headerData.supplier) {
+                this.dataService.addMRUEntry('supplierMRU', this.domain.headerData.supplier);
             }
             this.saveDataToDb();
         }

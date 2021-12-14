@@ -1,4 +1,4 @@
-// LINT_TAG 9AF5B8244CD22D7CB629F6050F0857D5D793D95C4D8D7EC9F5DE4B3BE6302CBD
+// LINT_TAG 47D7CD0B948F68AF06C521A361832DF2170AAA7BC814F0D5274E1ECC4C408DB3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6893,8 +6893,8 @@ class DataService {
         return this.doPut("cm/deleteStockRoom", params);
     }
 
-    listStockRoomLocation(params) {
-        return this.doPut("cm/getStockRoomLocation", params);
+    listStockRoomLocation(params, hideLoadPanel) {
+        return this.doPut("cm/getStockRoomLocation", params, hideLoadPanel);
     }
     saveUpdateStockRoomLocation(params) {
         return this.doPut("cm/saveOrUpdateStockRoomLocation", params);
@@ -7181,6 +7181,14 @@ class DataService {
 
     saveAndUpdareGtStdUsed(params) {
         return this.doPut('gt/saveAndUpdareGtStdUsed', params);
+    }
+
+    getAssetToStockRoomLocationRelList(params) {
+        return this.doPut('gt/getGtRoomLocationRelList', params);
+    }
+
+    saveUpdateDeleteGtRoomLocationRel(params) {
+        return this.doPut('gt/saveUpdateDeleteGtRoomLocationRel', params);
     }
 
     saveUpdateGtProcess(params) {
@@ -8067,6 +8075,10 @@ class DataService {
 
     testRestConnection(params) {
         return this.doPut('interface/testRestConnection', params);
+    }
+
+    testD365RestConnection(params) {
+        return this.doPut('interface/testD365RestConnection', params);
     }
 
     testDeltekRestConnection(params) {
@@ -10962,6 +10974,44 @@ class DataService {
 
     applyCustomDataChangesFromShopDataToAllBatchesInAGroup(params) {
         return this.doPut('sn/dataCapture/applyCustomChangesToAllBatchInGroupFromShopData', params);
+    }
+
+    validateStockRoomLocation(params) {
+        return this.doPut('tcm/validateStockRoomLocation', params);
+    }
+
+    getExtClockedInDataForCurrentLoggedInUser(params) {
+        return this.doPut('sf/getExternalClockedInData', params);
+    }
+
+    externalClockInOut(params) {
+        return this.doPut('sf/externalClockInOut', params);
+    }
+
+    // Setting data for sending clock on/off data to external API
+
+    setSelectedWorkOrderData(data) {
+        this.selectedWorkOrderData = data;
+    }
+
+    getSelectedWorkOrderData() {
+        return this.selectedWorkOrderData;
+    }
+
+    setCurrentOperationInfo(data) {
+        this.currentOperationInfo = data;
+    }
+
+    getCurrentOperationInfo() {
+        return this.currentOperationInfo;
+    }
+
+    updateWorkOrder(params) {
+        return this.doPut('updateWorkOrder', params);
+    }    
+
+    getBatchInformationForWorkOrders(params) {
+        return this.doPut('sf/getBatchInformationForWorkOrders', params);
     }
 
     static factory($q, $http, restService) {

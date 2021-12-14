@@ -1,4 +1,4 @@
-// LINT_TAG D5963ACEE38E7B78079493AD2BEBFBE37E79FFCA1E689AD3A141AE543676AF64
+// LINT_TAG D0BDF9E94D9779FCFEF2FAA99E6B3F36B60B4BB980AEED5CD3A4340064A88F14
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -17,15 +17,15 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
         super.activate();
         this.domain = approvalgroupdomain;
         this.domain.clear();
-        this.warningMessage = ""
+        this.warningMessage = "";
         this.initializeVariables();
-        let self1= this;
+        let self1 = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
         });
     }
 
-    initializeVariables(){
+    initializeVariables() {
         this.segmentName = "";
         this.appliesToOperation = undefined;
         this.appliesToNc = undefined;
@@ -33,28 +33,29 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
         this.domain.saveDataDisable = true;
+        this.domain.usingChildren = false;
     }
 
-    performQuery(){
-        let params ={
-            "approvalGroup": this.domain.queryData.approvalGroup,
-            "groupName": this.domain.queryData.groupName ? this.domain.queryData.groupName : "",
-            "businessUnit": this.userData.businessUnit,
-            "forceLoginidUse": this.domain.queryData.forceLoginidUse == true ? "T" : (this.domain.queryData.forceLoginidUse == false ? 'F' : this.domain.queryData.forceLoginidUse),
+    performQuery() {
+        let params = {
+            "approvalGroup":     this.domain.queryData.approvalGroup,
+            "groupName":         this.domain.queryData.groupName ? this.domain.queryData.groupName : "",
+            "businessUnit":      this.userData.businessUnit,
+            "forceLoginidUse":   this.domain.queryData.forceLoginidUse == true ? "T" : (this.domain.queryData.forceLoginidUse == false ? 'F' : this.domain.queryData.forceLoginidUse),
             "sendReminderEmail": this.domain.queryData.sendReminderEmail == true ? "T" : (this.domain.queryData.sendReminderEmail == false ? 'F' : this.domain.queryData.sendReminderEmail),
-            "rstatus": this.domain.active == true ? "A" : "I"
+            "rstatus":           this.domain.active == true ? "A" : "I",
+            "queryLbu":          this.domain.usingChildren
         };
         this.approvalGroupQueryService.findApprovalGroup(params).then(data =>{
             $log.info("findApprovalGroup: ", data);
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element("#warningModal").modal("show");
-            }
-            else{
-                if(data.groupList){
-                    this.domain.approvalGroupGridData = data.groupList
-                } else{
-                    this.domain.approvalGroupGridData = []
+            } else {
+                if (data.groupList) {
+                    this.domain.approvalGroupGridData = data.groupList;
+                } else {
+                    this.domain.approvalGroupGridData = [];
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedRecord = {};
@@ -63,11 +64,11 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
         });
     }
 
-    clear(){
+    clear() {
         this.domain.active = true;
+        this.domain.usingChildren = false;
         this.domain.clearQueryData();
     }
-  
 }
 
 export default ApprovalGroupQueryController;

@@ -1,4 +1,4 @@
-// LINT_TAG 525D99B97D508BA948568548BCF4E26932943635157EDC7DCFE8DC0ACF09AC0
+// LINT_TAG 8C38B0B738345C183BA9027307DA9BF5E6BAFC72B05FBC0D3E0324589D8E401B
 'use strict';
 import RepairOrderController from '../repairOrder.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -32,6 +32,7 @@ class RepairOrderFormViewController extends RepairOrderController {
             };
         }
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
@@ -43,6 +44,9 @@ class RepairOrderFormViewController extends RepairOrderController {
                     if (self.record.quantity !== null && self.record.quantity !== undefined && self.record.quantity !== "") {
                         if (self.record.quantity > 0) {
                             self.dataService.addMRUEntry( "partNumberMRU", self.record.partNumber );
+                            if (self.record.customerNumber && self.record.customerNumber != "") {
+                                self.dataService.addMRUEntry( "customerNumberMRU", self.record.customerNumber );
+                            }
                             self.saveData(self.record);
                         } else {
                             self.messageDialogBoxService.show(self.vari[0].QUANTITY_CANNOT_BE_ZERO, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {

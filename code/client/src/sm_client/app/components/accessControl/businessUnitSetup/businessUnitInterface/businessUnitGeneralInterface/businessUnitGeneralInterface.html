@@ -256,7 +256,7 @@
                         </select>
                     </div>
                     <div class="col-md-3">
-                        <button type="button" class="btn btn-primary" ng-hide="vm.queryData.mrpType != 'DELTEK' || vm.queryData.mrpVersion.startsWith('V8.0')" ng-disabled="vm.screenIsViewOnly" 
+                        <button type="button" class="btn btn-primary" ng-hide="vm.queryData.mrpType != 'DELTEK'" ng-disabled="vm.screenIsViewOnly" 
                          ng-click="vm.deltekWebServiceConfig()" ng-attr-title="{{vm.vari[0].DELTEK_WEBSERVICE_CONFIG}}">
                             {{vm.vari[0].DELTEK_WEBSERVICE_CONFIG}}
                         </button>
@@ -282,7 +282,7 @@
                                 class="form-control" ng-options="timezone.label for timezone in vm.domain.allTimeZoneList"></select>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA' || vm.queryData.mrpType == 'SAP' || (vm.queryData.mrpType == 'DELTEK' && vm.queryData.mrpVersion.startsWith('V8.0'))">
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA' || vm.queryData.mrpType == 'SAP' || vm.queryData.mrpType == 'D365'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label style="float:right" ng-attr-title="{{vm.vari[0].DATABASE_TYPE}}">{{vm.vari[0].DATABASE_TYPE}}</label>
                     </div>
@@ -318,59 +318,36 @@
                         <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.erpProperties.sapNamespace"/>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" ng-if="vm.queryData.mrpType == 'DELTEK'">
+                <div class="row margin-btn-rows" ng-if="vm.queryData.mrpType == 'D365'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label style="float:right" ng-attr-title="{{vm.vari[0].AUTHORIZATION_TYPE}}">{{vm.vari[0].AUTHORIZATION_TYPE}}</label>
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].TENANT_ID}}">{{vm.vari[0].TENANT_ID}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.onAuthTypeChange()" ng-model="vm.queryData.erpProperties.authorizationType">
-                            <option ng-repeat="(key, value) in vm.authTypes" value="{{key}}">{{vm.getVariMessage(value) ? vm.getVariMessage(value) : value}}</option>
-                        </select>
+                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.erpProperties.tenantId"/>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" ng-if="vm.queryData.mrpType == 'DELTEK' && vm.queryData.erpProperties.authorizationType == 'bearerSamlToken'">
+                <div class="row margin-btn-rows" ng-if="vm.queryData.mrpType == 'D365'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label style="float:right" ng-attr-title="{{vm.vari[0].SAML_IDENTITY_PROVIDER}}">{{vm.vari[0].SAML_IDENTITY_PROVIDER}}</label>
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].APPLICATION_ID}}">{{vm.vari[0].APPLICATION_ID}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.onSamlProviderChange()" ng-model="vm.queryData.erpProperties.samlProvider">
-                            <option ng-repeat="(key, value) in vm.samlProviders" value="{{key}}">{{vm.getVariMessage(value) ? vm.getVariMessage(value) : value}}</option>
-                        </select>
+                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.erpProperties.clientId"/>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" ng-if="vm.queryData.mrpType == 'DELTEK' && vm.queryData.mrpVersion.startsWith('V8.0') && vm.queryData.erpProperties.authorizationType == 'bearerSamlToken' && vm.queryData.erpProperties.samlProvider == 'other'">
+                <div class="row margin-btn-rows" ng-if="vm.queryData.mrpType == 'D365'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label style="float:right" ng-attr-title="{{vm.vari[0].TOKEN_REQUEST_CONFIG}}">{{vm.vari[0].TOKEN_REQUEST_CONFIG}}</label>
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].CLIENT_SECRET}}">{{vm.vari[0].CLIENT_SECRET}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.erpPropertiesString"/>
+                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.erpProperties.clientSecret"/>
+                    </div>
+                    <div class="col-md-3" style="padding-left: 0">
+                        <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsViewOnly" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                            {{vm.vari[0].TEST_CONNECTION}}
+                        </button>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" ng-if="vm.queryData.mrpType == 'DELTEK' && vm.queryData.mrpVersion.startsWith('V8.0') && vm.queryData.erpProperties.authorizationType == 'bearerSamlToken' && vm.queryData.erpProperties.samlProvider == 'okta'">
-                    <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label style="float:right" ng-attr-title="{{vm.vari[0].SESSION_TOKEN_REQUEST_URL}}">{{vm.vari[0].SESSION_TOKEN_REQUEST_URL}}</label>
-                    </div>
-                    <div class="col-md-5 col-sm-6">
-                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.erpProperties.sessionTokenRequestUrl"/>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows" ng-if="vm.queryData.mrpType == 'DELTEK' && vm.queryData.mrpVersion.startsWith('V8.0') && vm.queryData.erpProperties.authorizationType == 'bearerSamlToken' && vm.queryData.erpProperties.samlProvider == 'okta'">
-                    <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label style="float:right" ng-attr-title="{{vm.vari[0].SAML_TOKEN_REQUEST_URL}}">{{vm.vari[0].SAML_TOKEN_REQUEST_URL}}</label>
-                    </div>
-                    <div class="col-md-5 col-sm-6">
-                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.erpProperties.samlTokenRequestUrl"/>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows" ng-if="vm.queryData.mrpType == 'DELTEK' && vm.queryData.mrpVersion.startsWith('V8.0') && vm.queryData.erpProperties.authorizationType == 'bearerSamlToken' && vm.queryData.erpProperties.samlProvider == 'okta'">
-                    <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label style="float:right" ng-attr-title="{{vm.vari[0].SAML_REDIRECT_URL}}">{{vm.vari[0].SAML_REDIRECT_URL}}</label>
-                    </div>
-                    <div class="col-md-5 col-sm-6">
-                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.erpProperties.redirectUrl"/>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA' || vm.queryData.mrpType == 'D365'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label style="float:right" ng-attr-title="{{vm.usernameLabel}}">{{vm.usernameLabel}}</label>
                     </div>
@@ -379,7 +356,7 @@
                         ng-focus="vm.helpModalListener(vm.vari[0].SCHEMA_NAME, 'SCHEMA_NAME', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:20')">
                     </div>
                 </div>
-                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA' || vm.queryData.mrpType == 'D365'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly" ng-attr-title="{{vm.passwordLable}}">{{vm.passwordLable}}</label>
                     </div>

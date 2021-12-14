@@ -1,4 +1,4 @@
-// LINT_TAG 5F52A0CBBACEDF71D1CD16C09B9ACD1E24F3D4382102C3C9880E2FA07752E938
+// LINT_TAG 100BBFFEE43559DF9286046BD5245AFC9C745C40170942DADC5F9270EFB3C58
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -298,9 +298,9 @@ class AuditResultController extends AuditProcessController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         };
-        this.gridConfig.sorting = {
-            "mode": 'none'
-        };
+        // this.gridConfig.sorting = {
+        //     "mode": 'none'
+        // };
         let superCustomizeColumns = this.gridConfig.customizeColumns;
         this.gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
@@ -1584,9 +1584,6 @@ class AuditResultController extends AuditProcessController {
         amRecord.auditStatus = 'C';
         amRecord.lastEscLoginid = null;
         amRecord.nextEscDate = null;
-        if (amRecord.dateCompleted == null) {
-            amRecord.dateCompleted = this.frmtDateDetailedToDate(new Date(), true);
-        }
         amRecord.inspBy = this.userData.loginId;
         amRecord.auditPerformedBy = this.uiDataSource.auditPerformedBy || this.userData.loginId;
         amRecord.inspBy = this.userData.loginId;

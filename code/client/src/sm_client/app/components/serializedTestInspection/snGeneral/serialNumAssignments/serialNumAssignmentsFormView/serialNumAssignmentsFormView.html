@@ -187,7 +187,10 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CUSTOMER}}" >{{vm.vari[0].CUSTOMER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback">
-                                <input type="text" maxlength="30" class="form-control"  ng-model="vm.domain.selectedListRow.customerNumber" ng-disabled="vm.userData.restrictCustomer || vm.isSerialNumAssignmentsViewOnly()" capitalize="true" ng-change="vm.dataModified()"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '2b16b4f0430ee98ecf15d6f75453b78fcbe9951330673c7c2e8228c82dd3e9c7:18')"><span ng-click="!vm.isSerialNumAssignmentsViewOnly() && vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" maxlength="30" class="form-control" list="customerNumberMRUList" ng-model="vm.domain.selectedListRow.customerNumber" ng-disabled="vm.userData.restrictCustomer || vm.isSerialNumAssignmentsViewOnly()" capitalize="true" ng-change="vm.dataModified()"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '2b16b4f0430ee98ecf15d6f75453b78fcbe9951330673c7c2e8228c82dd3e9c7:18')"><span ng-click="!vm.isSerialNumAssignmentsViewOnly() && vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <datalist id="customerNumberMRUList">
+                                    <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                                </datalist>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">

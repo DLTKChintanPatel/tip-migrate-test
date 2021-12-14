@@ -1,4 +1,4 @@
-// LINT_TAG 4FAF47EDD569DD46A89B122439E79D60EF5C36D6EC40085563D1017036EBAFC0
+// LINT_TAG 6E67134C931AB2BC09D210AF15C3AB887725618B78FFB3DCB6B6201A08BBA7C0
 'use strict';
 import $log from 'hlog';
 
@@ -20,6 +20,7 @@ class RiLotCertificationLetterController extends ComponentController {
         this.clearFields();
 
         let self = this;
+        this.receiverNumberMRUValues = this.dataService.getMRUList("receiverNumberMRU");
 
         $scope.$on('tip:logout', () => {
             $log.info("RiLotCertificationLetterController tip:logout");
@@ -82,6 +83,9 @@ class RiLotCertificationLetterController extends ComponentController {
     }
 
     getRiLotCertificationLetterReport() {
+        if (this.lotCertLetterReportParam.receiverNumber) {
+            this.dataService.addMRUEntry('receiverNumberMRU', this.lotCertLetterReportParam.receiverNumber);
+        }
         downloadFileFromServer('PUT', 'ri/getRiLotCertificationLetterReport', this.lotCertLetterReportParam);
     }
 

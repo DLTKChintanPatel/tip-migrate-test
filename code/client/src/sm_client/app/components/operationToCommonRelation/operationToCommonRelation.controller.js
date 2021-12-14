@@ -1,4 +1,4 @@
-// LINT_TAG 959F4992AB26FABB8B98606A80192D22FD6F4F09C1C2326735982FD9CE29A81B
+// LINT_TAG 96EA02BF8DE7C10D7CB71DA5A9FC1F8D59442761C498CD4B0F3BAAD5F585B017
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -9,7 +9,7 @@ import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindFo
 //insert code here
 class OperationToCommonRelationController extends ComponentController {
     constructor ( name, dataService, operationtocommonrelationdomain, operationToCommonRelationService, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, operationtocommonrelationdomain);
         this.domain = operationtocommonrelationdomain;
         this.relationScope = $scope;
         this.Scope = $scope.vm;

@@ -1,4 +1,4 @@
-// LINT_TAG 725EE4135F6B9F84CD3599054EF499A44B97A1D721FD5362B8E2E994F2F28B9F
+// LINT_TAG A33A138F32C35048737C6E319F232046FC13613B73847CC03794167EF7067679
 'use strict';
 import $log from 'hlog';
 
@@ -15,6 +15,7 @@ class RepairDomain {
         this.originalGridData = [];
         this.gridSettings = {};
         this.routingListGridData = [];
+        this.usingChildren = false;
     }
 
     createRecord() {

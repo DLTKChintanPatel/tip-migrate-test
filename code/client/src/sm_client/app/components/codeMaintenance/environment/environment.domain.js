@@ -1,4 +1,4 @@
-// LINT_TAG 921E2793BC4C098983601977203D7BA37D8EAF5CEBD87CA6E43BC64E649750EC
+// LINT_TAG E6D244BA5919C831799A31D0F69E48FCEC80D9319E279E23997EBDB5295B514E
 'use strict';
 import $log from 'hlog';
 
@@ -19,6 +19,7 @@ class EnvironmentDomain {
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = 0;
         this.currentEnvironmentGridResults = [];
+        this.queryData.usingChildren = false;
     }
 
     dumpToLog() {

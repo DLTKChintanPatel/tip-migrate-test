@@ -1,4 +1,4 @@
-// LINT_TAG 1D4C36CB656CBEC35E9EE86162650BAE0645F772DDB59E2152FF4D6C8FEA5E51
+// LINT_TAG 40CB8A416E1819DAD2954108EA8FF098F1E600F3ADA73484340726CC97A388FB
 'use strict';
 import $log from 'hlog';
 
@@ -32,6 +32,7 @@ class RiSpecificCriteriaDomain {
         this.siteCodeList = [];
         this.gridSettings = {};
         this.charDimPropertiesChanged = false;
+        this.usingChildren = false;
     }
 
     clear () {

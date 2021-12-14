@@ -1,4 +1,4 @@
-// LINT_TAG 4938E162AF6EB8B07BE004BA4B203C4EBA680DFB335DA2615FB7830D3A0BC09B
+// LINT_TAG 77D08FC78D76C34FD8C512D6C8FB08EE6A49DBE7B78C6C73BAA96DED7F58B9F3
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -27,6 +27,7 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         }
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         var self = this;
         this.critStatusArray = [ '', 'A', 'W', 'N' ];
         this.accountabilityArray = [ "", "C", "P", "F", "A" ];
@@ -98,11 +99,15 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         // this.domain.deleteDisable = true;
         // this.domain.createNewDisable = true;
         this.domain.saveDataDisable = true;
+        this.specificcriteriadomain.usingChildren = false;
     }
 
     performQuery() {
         if (this.specificcriteriadomain.queryObject.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.specificcriteriadomain.queryObject.partNumber);
+        }
+        if (this.specificcriteriadomain.queryObject.customer) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.specificcriteriadomain.queryObject.customer);
         }
         let params = {
             "critCode":              this.specificcriteriadomain.queryObject.critCode,
@@ -131,7 +136,8 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
             "dateRevised":           this.specificcriteriadomain.queryObject.dateRevised ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateRevised) : this.specificcriteriadomain.queryObject.dateRevised,
             "dateApproved":          this.specificcriteriadomain.queryObject.dateApproved ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateApproved) : this.specificcriteriadomain.queryObject.dateApproved,
             "dateCompleted":         this.specificcriteriadomain.queryObject.dateCompleted ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateCompleted) : this.specificcriteriadomain.queryObject.dateCompleted,
-            "machineDataDeviceId":   this.specificcriteriadomain.queryObject.deviceId
+            "machineDataDeviceId":   this.specificcriteriadomain.queryObject.deviceId,
+            "queryLbu":              this.specificcriteriadomain.usingChildren
         };
         this.specificCriteriaQueryService.getSpecificCriteriaList(params).then(data =>{
             if (data.message) {

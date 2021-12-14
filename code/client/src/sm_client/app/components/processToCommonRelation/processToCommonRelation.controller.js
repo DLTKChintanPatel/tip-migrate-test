@@ -1,4 +1,4 @@
-// LINT_TAG 8DAEE4AF51BC0B1E764C14CAC84C7B01A995C2360204ECF1D571B6F0BB739FF5
+// LINT_TAG 70A63F336DC25C2C8CE67D3D7284AC54302F5E28C154B65CC5F6CFCC79CB34DE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8,7 +8,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 //insert code here
 class ProcessToCommonRelation extends ComponentController {
     constructor ( name, dataService, processtocommonrelationdomain, processToCommonRelationService, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, processtocommonrelationdomain);
         this.domain = processtocommonrelationdomain;
         this.relationScope = $scope;
         this.Scope = $scope.vm;

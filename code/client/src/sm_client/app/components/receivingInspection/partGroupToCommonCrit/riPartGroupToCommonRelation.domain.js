@@ -1,4 +1,4 @@
-// LINT_TAG A1501EE69BE4DAA28DA4610EFED1EE6FC315602A8E41D36B069BB233DE190BE4
+// LINT_TAG 2F6F626E3DEEC4D9931794740683B0E2B8DDD47CE9658F10F80C9051E6EF9342
 'use strict';
 import $log from 'hlog';
 
@@ -8,6 +8,7 @@ class PartGroupToCommonRelationDomain {
         AP.set( this, {} );
         this.mapSource = [];
         this.memoMap = new Map();
+        this.usingChildren = false;
     }
 
     clear () {
@@ -18,37 +19,37 @@ class PartGroupToCommonRelationDomain {
         $log.info( 'riPartGroupToCommonRelationDomain', AP.get( this ) );
     }
 
-    setPartGroupList(data){
+    setPartGroupList(data) {
         this.partGroupList = data;
     }
 
-    getPartGroupList(){
-        return this.partGroupList
+    getPartGroupList() {
+        return this.partGroupList;
     }
 
-    getCurrentPartGroupData(){
-        return this.currentPartGroupData 
+    getCurrentPartGroupData() {
+        return this.currentPartGroupData;
     }
 
-    setCurrentPartGroupData(data){
+    setCurrentPartGroupData(data) {
         this.currentRecordIndex = this.partGroupListForUI.findIndex(audit => audit.partGroup === data.partGroup);
-        this.currentPartGroupData = data
+        this.currentPartGroupData = data;
     }
 
-    getPartGroupListForUI(){
-        return this.partGroupListForUI
+    getPartGroupListForUI() {
+        return this.partGroupListForUI;
     }
 
-    setPartGroupListForUI(data){
-        this.partGroupListForUI = data
+    setPartGroupListForUI(data) {
+        this.partGroupListForUI = data;
     }
 
-    clearPartGroupToCommCritDomain(){
-        this.partGroupList = []
-        this.currentPartGroupData ={};
-        this.currentPartGroupRecordIndex = 0
-        this.partGroupListForUI =[]
-        this.partGroupGridState = {}
+    clearPartGroupToCommCritDomain() {
+        this.partGroupList = [];
+        this.currentPartGroupData = {};
+        this.currentPartGroupRecordIndex = 0;
+        this.partGroupListForUI = [];
+        this.partGroupGridState = {};
     }
 
     static factory () {

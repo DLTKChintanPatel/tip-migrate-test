@@ -1,4 +1,4 @@
-// LINT_TAG 9B46BBECFA2FCC68BF8658FDA11F417BA24A2BD68FBF51D7054B63AF9E328E2C
+// LINT_TAG 108BEB2349232A1095DB180E4949D11FD07994B3B405A467D5A3CC7F20EB9DEF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -809,7 +809,7 @@ class NcApprovalsController extends NonconformanceController {
                                     window.localStorage.setItem('moduleName', 'NC');
                                     window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
                                     window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
-
+                                    super.unlockNc(this.ncRecord.ncsn);
                                     window.open("../saml/login", '_blank');
                                     $('#newuserDetectMessage').modal('show');
                                 } else {

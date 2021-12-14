@@ -1,4 +1,4 @@
-// LINT_TAG F422DB8D1DD087B4A06035D64608CF0356E3427F9FF0C0FAAACBE966DC3156B1
+// LINT_TAG 1CA21EC7592A2C9D230CC0A7426DCC475EB17023523E22015A68AD88A946F562
 'use strict';
 import $log from 'hlog';
 
@@ -16,6 +16,8 @@ class ChVoidComplaintDomain {
         this.currentSelectedRecord = 0;
         this.currentChVoidComplaintGridResults = [];
         this.partNumberMRUValues = [];
+        this.chNumberMRUValues = [];
+        this.customerNumberMRUValues = [];
         this.toggleBtn = 1;
         this.loadStatus = true;
     }

@@ -1,17 +1,17 @@
-// LINT_TAG C5FF32071E39B66B0DC1F7B773CE2D848F253923FE3BAEBA5EAA2F676506D815
+// LINT_TAG 3624F95FCD6720E736E11489D48F129D2375D16EA05E05E4B67DCCC4FEEA4FB8
 'use strict';
 import template from './riPartGroupToCommonCrit.html!text';
 import controller from './riPartGroupToCommonCrit.controller';
 
-let riPartGroupToCommonCritComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let riPartGroupToCommonCritComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default riPartGroupToCommonCritComponent;

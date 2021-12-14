@@ -1,4 +1,4 @@
-// LINT_TAG B10D67EB80E90A7A760DB3DAB9D017E9435AF6A5E1CA6FE91695FCE567721382
+// LINT_TAG 8EC40D562469AE068EBF84DF8F74BF5BDBEA2A863C636EFBA33B6EC547C10A59
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -812,7 +812,7 @@ class CharManagementFormViewController extends CharManagementController {
                 for (let j in this.autoScans) {
                     let existingSeg = this.autoScans[j];
                     if ((existingSeg.fromNamePlate == newSeg.fromNamePlate) &&
-                        (this.checkIfOverlap(existingSeg, newSeg) || this.checkIfOverlap(newSeg, existingSeg))) {
+                        this.checkIfOverlap(existingSeg, newSeg)) {
                         this.mergeTwoSegments(existingSeg, newSeg);
                         merged = true;
                         break;
@@ -826,19 +826,12 @@ class CharManagementFormViewController extends CharManagementController {
         this.cropAndDetect();
     }
 
-    checkIfOverlap(seg1, seg2) {
-        return this.checkPointInside(seg1, seg2.x, seg2.y) ||
-            this.checkPointInside(seg1, seg2.x + seg2.width, seg2.y) ||
-            this.checkPointInside(seg1, seg2.x, seg2.y + seg2.height) ||
-            this.checkPointInside(seg1, seg2.x + seg2.width, seg2.y + seg2.height);
-    }
-
-    checkPointInside(seg1, px, py) {
-        if (seg1.x <= px && seg1.x + seg1.width >= px &&
-            seg1.y <= py && seg1.y + seg1.height >= py) {
-            return true;
-        }
-        return false;
+    checkIfOverlap(segA, segB) {
+        let aLeftOfB = (segA.x + segA.width) < segB.x;
+        let bLeftOfA = (segB.x + segB.width) < segA.x;
+        let aTopOfB = (segA.y + segA.height) < segB.y;
+        let bTopOfA = (segB.y + segB.height) < segA.y;
+        return !(aLeftOfB || bLeftOfA || aTopOfB || bTopOfA);
     }
 
     combineBubbles() {
@@ -2838,6 +2831,7 @@ class CharManagementFormViewController extends CharManagementController {
         if (this.critRecordEdited) {
             this.critRecordList[this.currentBubbleRowIndex] = this.currentCritRecord;
             this.updateBubbleCritRecordList(this.currentBubbleRecord, this.critRecordList);
+            this.currentCriteriaModalScope.clearFlags();
             this.dataModified();
         }
         this.criteriaModalOpened = false;
@@ -2847,6 +2841,7 @@ class CharManagementFormViewController extends CharManagementController {
     criteriaClickCancel() {
         this.currentCriteriaModalScope.cancelEdit();
         this.critRecordList = JSON.parse(this.currentBubbleRecord.critRecordList);
+        this.currentCriteriaModalScope.clearFlags();
         this.criteriaModalOpened = false;
     }
 
@@ -2952,11 +2947,8 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     initCriteriaModal(criteriaScope) {
-        criteriaScope.externalScope = this;
-        criteriaScope.critRecord = this.currentCritRecord;
-        criteriaScope.isDataModified = false;
-        criteriaScope.requiredToolChanged = false;
-        criteriaScope.domain.customDataEdited = false;
+        criteriaScope.setDatafromExternal(this, this.currentCritRecord);
+        criteriaScope.clearFlags();
 
         if (this.charManagementRecord.inspectionType == "RI") {
             this.prepareRiDomain(criteriaScope);

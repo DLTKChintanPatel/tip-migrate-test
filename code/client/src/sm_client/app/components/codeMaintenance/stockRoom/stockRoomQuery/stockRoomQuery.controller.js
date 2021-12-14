@@ -1,4 +1,4 @@
-// LINT_TAG AA33DA2EAF64061F373AB3C75E82E0119E8639A4A2A51648D153DC7B7A78DD91
+// LINT_TAG 328029226399E066B24EC5723DB371DDDC9E841CCFEE70C2974DF64C5D2B3B57
 'use strict';
 import $log from 'hlog';
 import StockRoomController from '../stockRoom.controller';
@@ -22,6 +22,7 @@ class StockRoomQueryController extends StockRoomController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
     queryData() {
         $log.info( 'queryData' );
@@ -30,6 +31,7 @@ class StockRoomQueryController extends StockRoomController {
             "stockRoomDesc": this.domain.queryData.stockRoomDesc,
             "status":        this.domain.active == true ? "A" : "I",
             "businessUnit":  this.userData.businessUnit,
+            "queryLbu":      this.domain.usingChildren
         };
         this.listStockRoom( params )
             .then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 54E4511F8DCB4A75946BFB26039ABE5DBFDB87C10348C58A39576A6E0609BA28
+// LINT_TAG D25ED31CC6ADEEFEAF997D3D53A96D66446F3A785FD64E65BE366E32CA876D73
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../../rskType.controller';
@@ -33,7 +33,7 @@ class RskTypeRelPotentialAreasOfImpactController extends RskTypeController {
         this.gridContainer = this.enums.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER;
         this.gridContainerGenericName = this.enums.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME;
         if (this.userData.menuAccessMap.RSKfrmRskType1124 && this.userData.menuAccessMap.RSKfrmRskType1124.accessType == 'E') {
-            this.relationIsScreenReadOnly = false;
+            this.relationIsScreenReadOnly = false || this.domain.isFieldReadOnly;
         } else {
             this.relationIsScreenReadOnly = true;
         }
@@ -189,7 +189,10 @@ class RskTypeRelPotentialAreasOfImpactController extends RskTypeController {
         if (selectedRows && selectedRows.length > 0) {
             let exist = selectedRows.some(item => this.gridData.some(item2 => item2.potAreaOfImpactName == item.potAreaOfImpactName));
             if (exist) {
-                this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE_RSK_TYPE_TO_POTENTIAL_AREA_OF_IMPACT_REL'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE_RSK_TYPE_TO_POTENTIAL_AREA_OF_IMPACT_REL'), this.enums.MESSAGE_DIALOG_BOX.OK)
+                    .then (() => {
+                        this.focusOnField();
+                    });
             } else {
                 selectedRows.forEach(element => {
                     if (element.potAreaOfImpactName) {
@@ -203,14 +206,17 @@ class RskTypeRelPotentialAreasOfImpactController extends RskTypeController {
 
                         this.rskTypeRelPotentialAreasOfImpactService.updateSaveRskTypePotAreaOfImpactRecord(params).then(data => {
                             if (data.message) {
-                                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                                    .then (() => {
+                                        this.focusOnField();
+                                    });
                             } else {
                                 if (this.isCreatingNewRelation) {
-                                    angular.merge(this.selectedRelation, params.rskTypePotAreaOfImpactRelRecord);
+                                    angular.merge(this.selectedRelation, data.rskTypePotAreaOfImpactRelRecord);
                                     this.isCreatingNewRelation = false;
                                     this.domain.relationDataEdited = false;
                                 } else {
-                                    this.gridData.push(params.rskTypePotAreaOfImpactRelRecord);
+                                    this.gridData.push(data.rskTypePotAreaOfImpactRelRecord);
                                 }
                             }
                         });
@@ -256,28 +262,51 @@ class RskTypeRelPotentialAreasOfImpactController extends RskTypeController {
     saveRelationChanges() {
         getGridInstance(this.gridContainer).saveEditData().then(() => {
             if (this.selectedRelation.potentialAreasOfImpactName) {
-                let params = {
-                    "rskTypePotAreaOfImpactRelRecord": this.selectedRelation
-                };
+                if (!this.isDuplicatePotentialAreaOfImpact(this.selectedRelation.potentialAreasOfImpactName)) {
+                    let params = {
+                        "rskTypePotAreaOfImpactRelRecord": this.selectedRelation
+                    };
 
-                //   if (params.rskTypePotentialAreasOfImpactRelList.) {
-                this.rskTypeRelPotentialAreasOfImpactService.updateSaveRskTypePotAreaOfImpactRecord(params).then(data => {
-                    if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        let index = this.gridData.indexOf(this.selectedRelation);
-                        if (index != -1) {
-                            this.gridData[index] = data.rskTypePotAreaOfImpactRelRecord;
+                    //   if (params.rskTypePotentialAreasOfImpactRelList.) {
+                    this.rskTypeRelPotentialAreasOfImpactService.updateSaveRskTypePotAreaOfImpactRecord(params).then(data => {
+                        if (data.message) {
+                            let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            let index = this.gridData.indexOf(this.selectedRelation);
+                            if (index != -1) {
+                                this.gridData[index] = data.rskTypePotAreaOfImpactRelRecord;
+                            }
+                            this.isCreatingNewRelation = false;
+                            this.domain.relationDataEdited = false;
                         }
-                        this.isCreatingNewRelation = false;
-                        this.domain.relationDataEdited = false;
-                    }
-                });
+                    });
+                } else {
+                    this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE_RSK_TYPE_TO_POTENTIAL_AREA_OF_IMPACT_REL'), this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then (() => {
+                            this.focusOnField();
+                        });
+                }
             } else {
                 this.messageDialogBoxService.show(this.getVariMessage('INVALID_RSK_POTENTIAL_AREAS_OF_IMPACT_NAME'), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
+    }
+
+    isDuplicatePotentialAreaOfImpact(potentialAreasOfImpactName) {
+        let listOfSamePotentialObject = this.gridData.filter(item => item.potentialAreasOfImpactName == potentialAreasOfImpactName);
+        if (!listOfSamePotentialObject || listOfSamePotentialObject.length < 2) {
+            return false;
+        }
+        return true;
+    }
+
+    focusOnField() {
+        this.timeout(() => {
+            let dataGrid = getGridInstance(this.gridContainer);
+            dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "potentialAreasOfImpactName"));
+            dataGrid.editCell(this.selectedRelationIndex, 'potentialAreasOfImpactName');
+        }, 100);
     }
 
     openDeleteRelationConfirmation() {

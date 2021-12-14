@@ -1,4 +1,4 @@
-// LINT_TAG C773040DACC69ECAC0B1ADF1961473EB2D4799A28C291887B5F51AB92D677CFA
+// LINT_TAG 99195E09F6950E2C59BCC19F0C8047716230276613ECE89733E6B3EF581791E1
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -29,7 +29,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dataService = dataService;
         this.$state = $state;
         this.$compile = $compile;
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
         var self = this;
         this.timeout = $timeout;
@@ -77,12 +77,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         } );
 
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
-            self.isDataModified = false;
-            self.requiredToolChanged = false;
-            self.domain.customDataEdited = false;
-            // self.rispecificcriteriadomain.requiredToolsListNeedsLoading = true;
-            self.initializeCustomDataVariables();
-            self.emptyDescriptionFields();
+            self.clearFlags();
             self.loadDataOnScreen();
         } );
 
@@ -1961,6 +1956,20 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     charDimPropertiesChanged() {
         this.domain.charDimPropertiesChanged = true;
         this.dataChanged();
+    }
+
+    clearFlags() {
+        this.isDataModified = false;
+        this.requiredToolChanged = false;
+        this.domain.customDataEdited = false;
+        // self.rispecificcriteriadomain.requiredToolsListNeedsLoading = true;
+        this.initializeCustomDataVariables();
+        this.emptyDescriptionFields();
+    }
+
+    setDatafromExternal(scope, critRecord) {
+        this.externalScope = scope;
+        this.critRecord = critRecord;
     }
 }
 

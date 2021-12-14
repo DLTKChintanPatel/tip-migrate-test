@@ -56,8 +56,11 @@
                             <span class="required">*</span>
                         </div>
                         <div class="col-sm-8 has-feedback">
-                            <input type="text" id="customer" class="form-control" capitalize="true" ng-model="vm.domain.outToCustomerInfo.customer" ng-change=""
+                            <input type="text" id="customer" class="form-control" capitalize="true" list="customerNumberMRUList" ng-model="vm.domain.outToCustomerInfo.customer" ng-change=""
                             ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:1')">
+                            <datalist id="customerNumberMRUList">
+                                <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                            </datalist>
                             <span ng-click="vm.showInfoDrilldownFrom(vm.domain.outToCustomerInfo.customer, vm.vari[0].CUSTOMER, vm.enums.INFO_DRILLDOWN_TYPE.CUSTOMER)" ng-disabled="!vm.domain.outToCustomerInfo.customer" style="pointer-events: auto;cursor:pointer;left: calc(100% - 70px);" class="form-control-feedback">
                                 <i class="glyphicon glyphicon-info-sign" />
                             </span>

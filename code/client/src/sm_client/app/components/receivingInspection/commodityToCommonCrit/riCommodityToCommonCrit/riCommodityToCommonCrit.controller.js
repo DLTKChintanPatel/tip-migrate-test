@@ -1,4 +1,4 @@
-// LINT_TAG 724BA473FC78647F03B2B1A16C3708364D44FA5C66834476071EC3830D861EA4
+// LINT_TAG 280E88F37F43C138DB2EC85725ECE67633D08F1266D0FABEFCC00100331178A6
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -58,7 +58,8 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
         if (currentCommodityCode && $('#commodityCode').val()) {
             let params = {
                 "commRefNum":   currentCommodityCode.commRefNum,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? currentCommodityCode.businessUnit : this.userData.businessUnit,
+                "queryLbu":     this.domain.usingChildren
             };
             this.riCommodityToCommonCritService.getCommodityToCommonCriteriaList(params).then(data =>{
                 if (data.message) {
@@ -242,14 +243,14 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
         gridConfig.onEditingStart = (row) => {
             if (this.currentSelectedRecord != row.data && this.relationDataEdited) {
                 row.cancel = true;
-            } else if (row.data.businessUnit != this.userData.businessUnit) {
-                row.cancel = true;
             } else {
                 this.currentSelectedRecord = row.data;
                 this.oldData = angular.copy(this.currentSelectedRecord);
                 this.changeSelectedRow();
                 row.cancel = false;
                 if (row.column && row.column.dataField && (row.column.dataField != 'critCode' && row.column.dataField != 'warehouse')) {
+                    row.cancel = true;
+                } else if (row.data.businessUnit != this.userData.businessUnit) {
                     row.cancel = true;
                 }
             }

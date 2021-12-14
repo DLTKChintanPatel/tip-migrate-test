@@ -1,4 +1,4 @@
-// LINT_TAG 1275A94185330D6A1A6C8697B0DD99A058D0B97881F190D6179AF42FEFF86A6E
+// LINT_TAG 690C154CA7E10BC041C288EC2FE7DE0D07B93C0BB3E035051F194BD239348DFE
 'use strict';
 import $log from 'hlog';
 
@@ -16,6 +16,7 @@ class StockRoomLocationDomain {
         this.viewOnly = true;
         this.gridSettings = {};
         this.routingListGridData = [];
+        this.usingChildren = false;
     }
 
     createRecord() {

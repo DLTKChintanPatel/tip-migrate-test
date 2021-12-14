@@ -1,4 +1,4 @@
-// LINT_TAG E26734E189E7CB05A527D6B34CFB4A26C790297AC7B33FDBE049A43E53D30731
+// LINT_TAG 3165D2392DE18E87746B93D92A140EC47ABE2386ACA6FF07360E8633E823357
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -99,6 +99,7 @@ class NonconformanceController extends ComponentController {
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess(this);
         this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
 
         // this.setReassignButton();
         this.splitGridContainer = 'splitGridContainer';
@@ -3601,6 +3602,17 @@ class NonconformanceController extends ComponentController {
     }
 
     updateCustomElementValidations(self) {
+        let tmpNCDrawerView = self.originalNCDrawerView;
+        let ncDrawerViewDiff = tmpNCDrawerView.filter(x => !self.NCDrawerView.includes(x));
+        ncDrawerViewDiff.forEach(diffRecord => {
+            if (diffRecord.elementType == "dropdown" && diffRecord.isCustomElement) {
+                self.isCustomElementUpdated = true;
+            }
+        });
+        self.originalNCDrawerView = [];
+        self.NCDrawerView.forEach(drawerRecord => {
+            self.originalNCDrawerView.push(drawerRecord);
+        });
         if (self.lookUpUIElementById) {
             for (var key in self.lookUpUIElementById) {
                 if (self.lookUpUIElementById[key].isCustomElement) {
@@ -4953,6 +4965,9 @@ class NonconformanceController extends ComponentController {
 
     async okClickedOnUpdateTcModal() {
         if (this.isFieldsArePopulatedForAssociatedUpdateOptions()) {
+            if (this.domain.updateTcModalRecord.replacePartNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.domain.updateTcModalRecord.replacePartNumber);
+            }
             let isSuccess = true;
             if (this.domain.updateTcModalRecord.updateOption != "doNotUpdate") {
                 isSuccess = await this.updateTraceableConfiguration(this.domain.currentUpperLevelForTcUpdate);

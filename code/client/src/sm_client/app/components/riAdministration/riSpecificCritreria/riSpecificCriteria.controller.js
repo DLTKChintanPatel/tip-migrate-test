@@ -1,4 +1,4 @@
-// LINT_TAG A4C8473FDDE2B376FC7B1FCFA15B3774C4FAFDC0CFF0CB963D185D253EC3989F
+// LINT_TAG AC26B4BCB8FA5CDAF7740C04BFAE5BE4B49A90A48704AFBEA34F9CE199088D6B
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -14,7 +14,7 @@ var inputElem = null;
 
 class RiSpecificCriteriaController extends ComponentController {
     constructor ( name, dataService, rispecificcriteriadomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, rispecificcriteriadomain);
         this.domain = rispecificcriteriadomain;
         this.Scope = $scope.vm;
         this.critCodeScope = $scope;
@@ -25,10 +25,12 @@ class RiSpecificCriteriaController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.clickedHeaderValuesYes = false;
         this.attachmentBarsToSave = [];
 
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         // this.rispecificcriteriadomain = rispecificcriteriadomain
 
         if (!this.vari) {
@@ -529,6 +531,12 @@ class RiSpecificCriteriaController extends ComponentController {
             if ((!this.domain.modifiedCritRecord.riCriteriaPk || this.domain.modifiedCritRecord.riCriteriaPk == 0) && this.domain.headerData.partNumber) {
                 this.dataService.addMRUEntry('partNumberMRU', this.domain.headerData.partNumber);
             }
+            if ((!this.domain.modifiedCritRecord.riCriteriaPk || this.domain.modifiedCritRecord.riCriteriaPk == 0) && this.domain.headerData.customerNumber) {
+                this.dataService.addMRUEntry('customerNumberMRU', this.domain.headerData.customerNumber);
+            }
+            if ((!this.domain.modifiedCritRecord.riCriteriaPk || this.domain.modifiedCritRecord.riCriteriaPk == 0) && this.domain.headerData.supplier) {
+                this.dataService.addMRUEntry('supplierMRU', this.domain.headerData.supplier);
+            }
             let params = {
                 "critRecord":           this.domain.modifiedCritRecord,
                 "requiredToolsList":    this.domain.requiredToolsList,
@@ -835,6 +843,9 @@ class RiSpecificCriteriaController extends ComponentController {
         if (this.copyWizQuery.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.copyWizQuery.partNumber);
         }
+        if (this.copyWizQuery.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.copyWizQuery.supplier);
+        }
         let params = {
             "critCode":     this.copyWizQuery.critCode ? this.copyWizQuery.critCode.toUpperCase() : "",
             "partNumber":   this.copyWizQuery.partNumber ? this.copyWizQuery.partNumber.toUpperCase() : "",
@@ -971,6 +982,9 @@ class RiSpecificCriteriaController extends ComponentController {
             }, 100);
             if (this.newHeaderObj.partNumber) {
                 this.dataService.addMRUEntry('partNumberMRU', this.newHeaderObj.partNumber);
+            }
+            if (this.newHeaderObj.supplier) {
+                this.dataService.addMRUEntry('supplierMRU', this.newHeaderObj.supplier);
             }
             this.validateNewCritEntries();
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 214487E0B91E8A0C4956BF78AF776424F58FE80ED28552EB4317280EF5A0E0E3
+// LINT_TAG 1CD3C7CBB181080E1E704B19FAA078B22B1F74B35BD1C2375387F5B446BACBE0
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -70,8 +70,9 @@ class RskLoginIdRelationController extends ApprovalGroupController {
 
     loadRskLoginIdRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
+            "businessUnit":  this.domain.currentSelectedRecord.businessUnit,
             "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
+            "queryLbu":      this.domain.usingChildren
         };
         this.dataService.getApprovalLoginIdRelation(params)
             .then(data => {

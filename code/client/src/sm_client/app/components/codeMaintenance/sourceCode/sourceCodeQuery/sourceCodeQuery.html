@@ -18,6 +18,7 @@
         </div>
         <div class="col-sm-6">
             <div class="pull-right">
+                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
                 <label>
                     <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.queryData.active" class="dx-check-box-font-fix"></div>
                 </label>

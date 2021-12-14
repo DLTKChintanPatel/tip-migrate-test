@@ -1,4 +1,4 @@
-// LINT_TAG B801EFBB4170572D9080CA8AB590B8A1E17D34FB7BCE0D529B31F3A014031AC0
+// LINT_TAG 66E769F4436E29C88DA7D83234A0204FFC73CEF1D4C323C6ECC6F86191CD292
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -133,6 +133,7 @@ class factoryToDispositionRelationListController extends factoryToDispositionRel
                     self.domain.selectedFactoryIndex = self.domain.factoryList.indexOf(e.data);
                     self.domain.selectedFactory = e.data;
                     self.updateGridRow();
+                    self.domain.factoryDispositionData = null;
                 }
             }
         };

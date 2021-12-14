@@ -1,4 +1,4 @@
-// LINT_TAG F2A0F6DDA963385273CC23D365A054CBAD9D0D83B6066C66D102A9832DEBBB56
+// LINT_TAG EEA757C3F16D4459E0FBEEFACE9D4F193EDF77BF0D49FFB93B735B42EE6CCD95
 'use strict';
 import $log from 'hlog';
 import FederalSupplyClassificationController from '../federalSupplyClassification.controller';
@@ -22,6 +22,7 @@ class FederalSupplyClassificationQueryController extends FederalSupplyClassifica
         $log.info('clearQuery');
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -30,7 +31,8 @@ class FederalSupplyClassificationQueryController extends FederalSupplyClassifica
             "fedSupplyClass":     this.domain.queryData.fedSupplyClass,
             "fedSupplyClassDesc": this.domain.queryData.fedSupplyClassDesc,
             "status":             this.domain.active == true ? "A" : "I",
-            "businessUnit":       this.userData.businessUnit
+            "businessUnit":       this.userData.businessUnit,
+            "queryLbu":           this.domain.usingChildren
 
         };
 

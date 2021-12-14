@@ -1,4 +1,4 @@
-// LINT_TAG 983DF63B5DEB41DDA7CF71F332EFAF9AA9B2860C287AABF81FA160817D94CB31
+// LINT_TAG E17C5D5699D4FAA70DEB3D6B115B4A140DFE3A35EE6C5E488A1C948B34E1DB
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -14,6 +14,7 @@ import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCente
 import { openNcWorkflowHoldStatusPrompt } from '../../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
+import lodash from 'lodash';
 
 class TetsInspectionCreateController extends TestInspectController {
     constructor(testInspectCreateService, dataService, $state, testinpectdomain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
@@ -27,6 +28,8 @@ class TetsInspectionCreateController extends TestInspectController {
         this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.dataObject.defectCodeList = [];
         this.isMultiple = false;
         this.restService = restService;
@@ -438,6 +441,9 @@ class TetsInspectionCreateController extends TestInspectController {
             if (this.componentDetails.partNumber) {
                 this.dataService.addMRUEntry('partNumberMRU', this.componentDetails.partNumber);
             }
+            if (this.componentDetails.supplier) {
+                this.dataService.addMRUEntry('supplierMRU', this.componentDetails.supplier);
+            }
         }
         componentArr.forEach(row => {
             row.partNumber = row.partNumber ? row.partNumber.toUpperCase() : row.partNumber;
@@ -458,6 +464,9 @@ class TetsInspectionCreateController extends TestInspectController {
 
         if (this.dataObject.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.dataObject.partNumber);
+        }
+        if (this.dataObject.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.dataObject.workOrder);
         }
 
         this.dataObject.inspPartRevision = this.dataObject.inspPartRevision ? this.dataObject.inspPartRevision.toUpperCase() : "";
@@ -1603,7 +1612,7 @@ class TetsInspectionCreateController extends TestInspectController {
 
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.toolNumEntry.toolNum = lodash.upperCase(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 241CE88B73F81007A0BA98582F35FD0896308BF7B15C773F03CAED1ACDA75E20
+// LINT_TAG C057D7B6C3272FBA53DC58C71D98544A467E3A27E3859C360E70F5A5D663DBE3
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -9,6 +9,8 @@ class factoryToDispositionRelationDomain {
         AP.set( this, {} );
         this.factoryList = [];
         this.originalGridData = [];
+        this.usingChildren = false;
+        this.selectedFactory = null;
     }
 
     clear () {

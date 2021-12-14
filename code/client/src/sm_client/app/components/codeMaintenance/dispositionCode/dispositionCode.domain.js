@@ -1,4 +1,4 @@
-// LINT_TAG F802125F5A9E866EDCED84A051C29829C85121CC5E0C34D587B595053147AF31
+// LINT_TAG 5A4823AFCE29645BE3C3649F9A7FEEDF9198C89D073614EFA883C2486936D37C
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +14,7 @@ class DispositionCodeDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentDispositionCodeGridResults = [];
+        this.usingChildren = false;
     }
 
     createRecord() {

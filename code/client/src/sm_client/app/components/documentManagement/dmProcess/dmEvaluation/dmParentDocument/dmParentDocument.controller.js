@@ -1,4 +1,4 @@
-// LINT_TAG B37D0BC571E9CAF95F4CE6BD15FBF7DCD46114F2BF109A8A162E92881BCFA355
+// LINT_TAG A27A118DE562B95B06B8E80C039CCF95F9623636E79556B1377221BA455FCD06
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -97,6 +97,9 @@ class DmParentDocumentController extends dmEvaluationController {
                 //need to clear the ncsn from URL
                 this.domain.ignoreUrl = true;
             }
+        } else if ($stateParams.dmsn) {
+            this.dmsn = $stateParams.dmsn;
+            this.goToApprovals = $stateParams.goToApprovals;
         }
 
         $scope.$on('tip:logout', () => {
@@ -2718,6 +2721,7 @@ class DmParentDocumentController extends dmEvaluationController {
         let linkView = this.getViewWithoutDataSources(this.linkView);
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
         let confManagementView = this.getViewWithoutDataSources(this.confManagementView);
+        let nonconfomView = this.getViewWithoutDataSources(this.nonconfomView);
         //Create the layout object for persistence.
         let uiLayout = { "criticalView": criticalView, "projectView": projectView, "classificationView": classificationView, "linkView": linkView, "nonconfomView": nonconfomView, "confManagementView": confManagementView, "adminDrawerView": adminDrawerView };
         //Convert layout object to a string.

@@ -1,4 +1,4 @@
-// LINT_TAG 9DF49995EAA82C9CE21A855A6F4C1C97E93CE7F22CE5689EC9B7F6C42C017F36
+// LINT_TAG F5FC2EBC946DE228F38D89BEA3330ED7F9984DCF8AE57E6474A9661E219984F
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -49,9 +49,6 @@ class LogEventsViewEventController extends LogEventsController {
             this.updateUiConfigFromUiConfig();
             this.manageAccess(this.record);
             this.initAttachmentBars();
-            let displayAdminPane = false;
-            this.handleAdminUIPaneOpenClose("LogEventsViewEventParentId", displayAdminPane);
-            this.initUISortingOptions();
         }
 
         this.standalone = this.isFromUIConfig;
@@ -59,6 +56,9 @@ class LogEventsViewEventController extends LogEventsController {
         if (this.isFromUIConfig) {
             this.timeout(() => {
                 this.loadDataOnScreen();
+                let displayAdminPane = false;
+                this.handleAdminUIPaneOpenClose("LogEventsViewEventParentId", displayAdminPane);
+                this.initUISortingOptions();
             }, 0);
         }
 
@@ -264,7 +264,6 @@ class LogEventsViewEventController extends LogEventsController {
         if (!this.dataLoading && this.eventRecord && (this.eventRecord.uiConfigWidth != width || this.eventRecord.uiConfigHeight != height)) {
             this.eventRecord.uiConfigWidth = width;
             this.eventRecord.uiConfigHeight = height;
-            this.scope.$emit('UI_CONFIG_EDITED');
         }
     }
 
@@ -311,40 +310,64 @@ class LogEventsViewEventController extends LogEventsController {
                     "customElementsData": this.createCustomElementDataDto(),
                     "businessUnit":       this.record.businessUnit
                 };
-                return this.dataService.createLogEvent(params).then(result => result.data).then(data => {
-                    if (data.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.timeout(() => {
-                                switch (data.message) {
-                                    case "PLEASE_FILL_IN_ALL_REQUIRED_FIELDS": {
-                                        if (!this.record.partNumber) {
-                                            angular.element('#logEventPartNumber').focus();
-                                        } else if (!this.record.serialNumber) {
-                                            angular.element('#logEventSerialNumber').focus();
+                this.validateCustomElements();
+                if (this.validCustomaData) {
+                    return this.dataService.createLogEvent(params).then(result => result.data).then(data => {
+                        if (data.message) {
+                            this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                this.timeout(() => {
+                                    switch (data.message) {
+                                        case "PLEASE_FILL_IN_ALL_REQUIRED_FIELDS": {
+                                            if (!this.record.partNumber) {
+                                                angular.element('#logEventPartNumber').focus();
+                                            } else if (!this.record.serialNumber) {
+                                                angular.element('#logEventSerialNumber').focus();
+                                            }
+                                            break;
                                         }
-                                        break;
+                                        case "INVALID_TC_PN": {
+                                            angular.element('#logEventPartNumber').focus();
+                                            break;
+                                        }
+                                        case "INVALID_WO_VALUE": {
+                                            angular.element('#logEventWorkOrder').focus();
+                                            break;
+                                        }
                                     }
-                                    case "INVALID_TC_PN": {
-                                        angular.element('#logEventPartNumber').focus();
-                                        break;
-                                    }
-                                    case "INVALID_WO_VALUE": {
-                                        angular.element('#logEventWorkOrder').focus();
-                                        break;
-                                    }
-                                }
-                                return false;
-                            }, 100);
-                        });
-                    } else {
-                        angular.element('#eventDetails').modal('hide');
-                        this.scope.$emit('REQUEST_RELOAD_EVENT_HISTORY');
-                        return true;
-                    }
-                });
+                                    return false;
+                                }, 100);
+                            });
+                        } else {
+                            angular.element('#eventDetails').modal('hide');
+                            this.scope.$emit('REQUEST_RELOAD_EVENT_HISTORY');
+                            return true;
+                        }
+                    });
+                }
             } else {
                 angular.element('#eventDetails').modal('hide');
                 return this.$q.resolve(true);
+            }
+        });
+    }
+
+    validateCustomElements() {
+        let self = this;
+        this.validCustomaData = true;
+        this.generalView.forEach(function (element) {
+            if (!self.validCustomaData) {
+                return false;
+            }
+            if (element.isCustomElement) {
+                if (element.isRequired && (self.isNullOrEmpty(self.customElementData[element.elementId]))) {
+                    self.validCustomaData = false;
+                    self.messageDialogBoxService.show(self.vari[0].PLEASE_FILL_IN_ALL_REQUIRED_FIELDS, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        self.timeout(() => {
+                            angular.element("#" + element.elementId).focus();
+                            return false;
+                        }, 100);
+                    });
+                }
             }
         });
     }
@@ -867,7 +890,7 @@ class LogEventsViewEventController extends LogEventsController {
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
         let combinedArrayOfAllSection = [ this.generalView, this.adminDrawerView ];
-        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateType);
+        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateUiConfig);
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */

@@ -1,4 +1,4 @@
-// LINT_TAG F113805371A78DDB036D95B55B33AF2A2C4E0DA46ECA97793A867AD6BFAEBB0D
+// LINT_TAG 502E26482566CDE9859AB87BB3DF5C318EF6096D3CADBD1B1256CAE1F3F5C5B
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../rskType.controller';
@@ -7,7 +7,8 @@ import {
     getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
-    gridDoubleClick
+    gridDoubleClick,
+    getAllSortOptions
 } from '../../../../../grid/grid.controller';
 
 class RskTypeListController extends RskTypeController {
@@ -23,22 +24,30 @@ class RskTypeListController extends RskTypeController {
         let self = this;
 
         this.scope.$on('RSK_TYPE_RECORD_CHANGED', function (event, arg) {
-            self.changeSelectedRow();
+            self.updateGridRow();
         });
 
-        this.scope.$on('CA_SHOW_HISTORY_CHANGED', (event, arg) => {
-            this.handleGridColumnOnCaShowHistoryChanged();
-            this.rskTypeFilter();
+        this.scope.$on('RSK_SHOW_HISTORY_CHANGED', (event, arg) => {
+            self.domain.createMapSource();
+            this.handleGridColumnOnRskShowHistoryChanged();
             $timeout(() => {
                 getGridInstance(this.rskTypeListGridContainer).refresh();
             }, 10);
         });
 
-        this.domain.createMapSource();
+        this.scope.$on('RSK_TYPE_RECORD_DELETED', function (event, arg) {
+            self.domain.createMapSource();
+            self.updateGridRow();
+        });
+
         this.loadData();
     }
 
-    handleGridColumnOnCaShowHistoryChanged () {
+    activate() {
+        this.domain.createMapSource();
+    }
+
+    handleGridColumnOnRskShowHistoryChanged () {
         let gridInstance = getGridInstance(this.rskTypeListGridContainer);
         let state = gridInstance.state();
         let columns = this.rskTypeListService.getRskTypeListCurrentGridColumns(this.vari[0]);
@@ -71,7 +80,7 @@ class RskTypeListController extends RskTypeController {
                     });
                     this.domain.rskTypeGridOriginalData = angular.copy(dateModifiedData);
                     this.domain.rskTypeGridData = angular.copy(dateModifiedData);
-                    this.domain.createMapSource();
+                    this.activate();
                 } else {
                     this.domain.rskTypeGridData = [];
                 }
@@ -92,76 +101,99 @@ class RskTypeListController extends RskTypeController {
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.scrolling = {
+        gridConfig.editing = {
             "mode": 'infinite'
         };
-        gridConfig.height = 500;
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results'
-        };
+
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
             superOnContentReady(e);
-            let dataGrid = getGridInstance(self.rskTypeListGridContainer);
-
-            if (this.domain.rskTypeGridData.length > 0) {
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-                let lastSelectedRow = self.domain.currentSelectedRecord;
-                let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+            if (self.domain.rskTypeGridData.length > 0) {
+                let selectedKeys = e.component.getSelectedRowKeys();
+                if (selectedKeys.length == 0 && (self.domain.currentSelectedRecord == null || angular.equals(self.domain.currentSelectedRecord, {}))) {
                     e.component.selectRowsByIndexes(0);
-                    self.rskTypeRowData = e.component.getSelectedRowsData(0)[0];
-                    if (self.rskTypeRowData) {
-                        this.domain.currentSelectedRecord = self.rskTypeRowData;
-                        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                    }
-                } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
+                    self.domain.currentRecordIndex = 0;
+                    self.domain.currentSelectedRecord = self.domain.gridDataResults[0];
+                } else if ( self.domain.currentSelectedRecord ) {
+                    self.updateGridRow();
                 }
-
-                self.domain.mapSource.filter(filter ? filter : null);
-                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-
-                self.domain.rskTypeGridResults = self.domain.mapSource.store()._array;
-
-                if (filter || sortOptions) {
-                    self.domain.mapSource.load()
-                        .done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            self.domain.rskTypeGridResults = items;
-                            if (!self.domain.firstLoad) {
-                                let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
-                                if (newCurrentRecordIndex === -1) {
-                                    self.domain.currentRecordIndex = 0;
-                                    self.setRecord(self.domain.rskTypeGridResults[self.domain.currentRecordIndex]);
-                                    self.changeSelectedRow();
-                                }
-                            } else {
-                                self.domain.firstLoad = false;
-                            }
-                        });
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.gridDataResults = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
+                }
+            }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if (e.selectedRowsData.length > 0) {
+                self.domain.currentSelectedRecord = e.selectedRowsData[0];
+                self.domain.currentRecordIndex = self.domain.gridDataResults.findIndex((gridData) => {
+                    return gridData.businessUnit == e.selectedRowsData[0].businessUnit
+                            && gridData.type == e.selectedRowsData[0].type && gridData.typeRev == e.selectedRowsData[0].typeRev;
+                });
+                self.isFieldReadOnly();
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.rsktype.rsktypeactivation');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.gridDataResults.findIndex(( rskType ) => {
+                        return rskType.businessUnit == e.data.businessUnit
+                                    && rskType.type == e.data.type && rskType.typeRev == e.data.typeRev;
+                    });
+                    this.updateGridRow();
                 }
             }
         };
+
         gridConfig.stateStoring = initGridStateStoring(self, self.rskTypeListGridContainer, self.rskTypeListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.rskTypeListGridContainer, self.rskTypeListGenericName, self.rskTypeListCurrentGridConfig, self.vari[0]);
         };
-        gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.rsktype.rsktypeactivation');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.rskTypeGridResults.indexOf(e.data);
-                this.changeSelectedRow();
-            }
-        };
 
         return gridConfig;
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.domain.gridDataResults.findIndex( (gridData) => {
+            return gridData.businessUnit == this.domain.currentSelectedRecord.businessUnit
+                    && gridData.type == this.domain.currentSelectedRecord.type
+                    && gridData.typeRev == this.domain.currentSelectedRecord.typeRev;
+        });
+
+        if (this.domain.currentRecordIndex == -1) {
+            if (this.domain.gridDataResults.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = this.domain.gridDataResults[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.updateGridRow();
+    }
+
+    updateGridRow() {
+        let dataGrid = getGridInstance( this.rskTypeListGridContainer );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
     changeSelectedRow() {
@@ -177,17 +209,6 @@ class RskTypeListController extends RskTypeController {
 
     convertDataForUi(item) {
         this.domain.dataToConvert.forEach(x => item[x] = item[x] == "T");
-    }
-
-    rskTypeFilter() {
-        let previousLength = this.domain.rskTypeGridData.length;
-        this.domain.rskTypeGridData = this.domain.rskTypeGridOriginalData.filter(item => item.type.startsWith(this.domain.rskTypeFilterValue));
-        if (previousLength != this.domain.rskTypeGridData.length) {
-            let dataGrid = getGridInstance(this.rskTypeListGridContainer);
-            dataGrid.clearSelection();
-            this.domain.currentSelectedRecord = {};
-        }
-        this.domain.createMapSource();
     }
 }
 

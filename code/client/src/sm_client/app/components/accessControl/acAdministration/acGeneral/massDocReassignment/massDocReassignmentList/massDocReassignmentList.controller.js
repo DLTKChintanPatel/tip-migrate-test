@@ -1,4 +1,4 @@
-// LINT_TAG 2FAAAC420D4E72D03AEE67B713F9F4D5C0249A2F178C63262E694579A196C24E
+// LINT_TAG 6A37990CEDA08340DF1E38F81203CDFC94A12FABE3EB2433CA45F169F6266AA1
 'use strict';
 import $log from 'hlog';
 import MassDocReassignmentController from '../massDocReassignment.controller';
@@ -162,6 +162,16 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            if (e.selectedRowsData && e.selectedRowsData.length > 0) {
+                let buList = e.selectedRowsData.filter(data => data.businessUnit != this.userData.businessUnit);
+                if (buList && buList.length > 0) {
+                    this.domain.selectionValidationFail = true;
+                } else {
+                    this.domain.selectionValidationFail = false;
+                }
+            } else {
+                this.domain.selectionValidationFail = false;
+            }
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {

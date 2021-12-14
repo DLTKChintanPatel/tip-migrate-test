@@ -1,4 +1,4 @@
-// LINT_TAG FC82D7DAD076667D704B3D03F0F727395F50F9A8F428A89887E52C30C6654014
+// LINT_TAG E3FF3DCFD1DB4FC4443CB323DCDCD2A117824DDFDBD85086E21912F791BFA1F8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -25,6 +25,7 @@ class RiFaiController extends ComponentController {
             this.initLanguage( $timeout );
         }
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         let self = this;
         $scope.$on( 'UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();

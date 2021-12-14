@@ -1,4 +1,4 @@
-// LINT_TAG E65D4084319B5835305DE51EBAE941DFE6DE7364F2381BA5CAFA9F9A6E07E6D2
+// LINT_TAG D1FF79930C2DC0821D75005C4E1F8CD1B263E9ECAE0463D333AA51F95D7AAB8D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -6,7 +6,7 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/at
 
 class IpCommonCriteriaController extends ComponentController {
     constructor ( name, dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, ipcommoncriteriadomain);
         this.domain = ipcommoncriteriadomain;
         this.ipCommonCriteriaService = ipCommonCriteriaService;
         this.dataService = dataService;

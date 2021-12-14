@@ -1,4 +1,4 @@
-// LINT_TAG 4D585CC55792DADC51BCA675C20573CA9B5C1A44199448C88A8B8AB9FF2C8CD5
+// LINT_TAG 75551D53E2F8666D1E55CBED69F5E0538416619D2FEDDD1CC7E59229AA8876AB
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -35,6 +35,7 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
         this.locationMRUValues = this.dataService.getMRUList('locationMRU');
         this.warehouseMRUValues = this.dataService.getMRUList('warehouseMRU');
         this.factoryCodeMRUValues = this.dataService.getMRUList('factoryCodeMRU');
+        this.receiverNumberMRUValues = this.dataService.getMRUList('receiverNumberMRU');
         $scope.$on('LANGUAGE_READY', (event, arg) => {
             this.vari = this.dataService.returnLanguage();
         });
@@ -96,6 +97,9 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
         }
         if (this.domain.query.factoryCode) {
             this.dataService.addMRUEntry('factoryCodeMRU', this.domain.query.factoryCode);
+        }
+        if (this.domain.query.receiverNum) {
+            this.dataService.addMRUEntry('receiverNumberMRU', this.domain.query.receiverNum);
         }
     }
 

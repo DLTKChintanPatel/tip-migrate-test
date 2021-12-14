@@ -1,4 +1,4 @@
-// LINT_TAG 9D7A2892CD85A8264859F59450F116317A2A45EB7A5D443AA51B581792E23753
+// LINT_TAG 7D5F36C734B085E188BB7019BF8AC854EE52CB9A1AFECE5EF79FD48F49A3A435
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
@@ -67,7 +67,7 @@ class chParetoController extends chReportsController {
 
         this.chNumberMRUValues = this.dataService.getMRUList('chNumberMRU');
         this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
-        this.customerMRUValues = this.dataService.getMRUList('customerMRU');
+        this.customerMRUValues = this.dataService.getMRUList('customerNumberMRU');
     }
 
     getChTypes() {
@@ -213,7 +213,7 @@ class chParetoController extends chReportsController {
             this.dataService.addMRUEntry('partNumberMRU', this.partNumber);
         }
         if (this.customer) {
-            this.dataService.addMRUEntry('customerMRU', this.customer);
+            this.dataService.addMRUEntry('customerNumberMRU', this.customer);
         }
     }
 

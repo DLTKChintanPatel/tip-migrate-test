@@ -105,7 +105,10 @@
                             </div>
                             <div ng-if="!vm.dataObject.isSerialOnly" class="has-feedback">
                                 <label>{{vm.vari[0].WORK_ORDER }}</label> <span class="required"> *</span>
-                                <input type="text" class="form-control uppercase" onchange="this.value = this.value.toUpperCase()" ng-model="vm.dataObject.workOrder" ng-disabled="vm.inspectionViewOnly" ng-blur="vm.validateWorkOrder()" name="none" autocomplete="off">
+                                <input type="text" class="form-control uppercase" onchange="this.value = this.value.toUpperCase()" list="workOrderMRUList" ng-model="vm.dataObject.workOrder" ng-disabled="vm.inspectionViewOnly" ng-blur="vm.validateWorkOrder()" name="none" autocomplete="off">
+                                <datalist id="workOrderMRUList" ng-disabled="vm.inspectionViewOnly">
+                                    <option ng-repeat="workOrderMRUData in vm.workOrderMRUValues" value="{{workOrderMRUData}}"></option>
+                                </datalist>
                                 <span ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                       class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -387,7 +390,10 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'">{{vm.vari[0].SUPPLIER}}</label><span ng-show="vm.validations.comSupplier.required" class="required">*</span>
-                                <input class="form-control  text-sm input-sm" id="supplier" ng-model="vm.componentDetails.supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'" ng-blur="vm.clickSelectSite()" ng-disabled="vm.inspectionViewOnly" capitalize="true">
+                                <input class="form-control  text-sm input-sm" id="supplier" list="supplierMRUList" ng-model="vm.componentDetails.supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'" ng-blur="vm.clickSelectSite()" ng-disabled="vm.inspectionViewOnly" capitalize="true">
+                                <datalist id="supplierMRUList" ng-disabled="vm.dataObject.snSetup.supplierValidate === 'D' || vm.inspectionViewOnly">
+                                    <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                                </datalist>
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4 dropup">
                                 <label for="siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">{{vm.vari[0].SITE_CODE}}</label><span ng-show="vm.validations.comSiteCode.required" class="required">*</span>

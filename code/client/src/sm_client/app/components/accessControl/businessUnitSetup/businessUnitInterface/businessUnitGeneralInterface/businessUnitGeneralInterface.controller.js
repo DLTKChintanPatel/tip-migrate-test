@@ -1,4 +1,4 @@
-// LINT_TAG DAB6FFA7BD2726E40C81F4990D805F3039DA310FA2B8ED909324D3FB73C550F
+// LINT_TAG D7B6782B6962E11519D889273FE74AF591AD4541B90E9F8213159E0F2FD6266C
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
@@ -63,6 +63,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             "INFOR":       "iInfor",
             "MANUGISTICS": "iManu",
             "SAP":         "iSAP",
+            "D365":        "iD365",
             "TIPQA":       "iGeneric"
         };
         var selectedMrps = this.interfaceProfiles.map(currentMrpTypes => currentMrpTypes.mrpType);
@@ -84,6 +85,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.allowProfileAdd = this.interfaceProfiles.length > 1 ? false : true;
 
         this.mrpTypes = allowedMrpTypes;
+        this.mrpTypes.push("D365");
     }
 
     getModuleSetupData() {
@@ -125,7 +127,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                             row.erpProperties = {
                                 "sapNamespace": "/TIP/TIPQADATA_SRV_01"
                             };
-                        } else if (row.mrpType === 'DELTEK'  && row.mrpVersion && !row.mrpVersion.startsWith('V7') && !row.erpProperties) {
+                        } else if (row.mrpType === 'D365' && !row.erpProperties) {
                             row.erpProperties = {
                             };
                         }
@@ -159,6 +161,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 this.warningMessage = data.data.message;
             } else {
                 this.mrpVersions = data.data.mrpVersions;
+                this.mrpVersions.push("Finance & Operations");  //TODO-NJP - remove this. It should come from db
                 // angular.element("#interfaceProfileModal").modal("hide");
                 // angular.element("#interfaceProfileModal").modal("show");
             }
@@ -208,6 +211,23 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         return errorMessage;
     }
 
+    validateeD365Profile(data) {
+        let errorMessage = "";
+        if (!data.dbConnUrl) {
+            errorMessage = this.vari[0].ENTER_FNO_URL + "\n";
+        }
+        if (!data.erpProperties || !data.erpProperties.tenantId) {
+            errorMessage += this.vari[0].ENTER_TENANT_ID + "\n";
+        }
+        if (!data.erpProperties || !data.erpProperties.clientId) {
+            errorMessage += this.vari[0].ENTER_APPLICATION_ID + "\n";
+        }
+        if (!data.erpProperties || !data.erpProperties.clientSecret) {
+            errorMessage += this.vari[0].ENTER_CLIENT_SECRET + "\n";
+        }
+        return errorMessage;
+    }
+
     validateDeltekProfile(data) {
         let errorMessage = "";
         if (!data.dbConnUrl) {
@@ -233,8 +253,8 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         if (params.mrpType === 'SAP') {
             errorMessage = this.validateSapProfile(params);
         }
-        if (params.mrpType === 'DELTEK' && params.mrpVersion && !params.mrpVersion.startsWith('V7')) {
-            errorMessage = this.validateDeltekProfile(params);
+        if (params.mrpType === 'D365') {
+            errorMessage = this.validateeD365Profile(params);
         }
         if (errorMessage) {
             this.warningMessage = errorMessage;
@@ -267,7 +287,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 params.mrpVersion = "N/A";
             } else if (params.mrpType === 'SAP') {
                 params.interfaceDbType = "N/A";
-            } else if (params.mrpType === 'DELTEK' && params.mrpVersion && !params.mrpVersion.startsWith('V7')) {
+            } else if (params.mrpType === 'D365') {
                 params.interfaceDbType = "N/A";
             }
             if (params.timeZoneInfo) {
@@ -329,8 +349,8 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     testConnection() {
         if (this.queryData.mrpType == 'SAP') {
             this.testSAPConnection();
-        } else if (this.queryData.mrpType == 'DELTEK' && this.queryData.mrpVersion && !this.queryData.mrpVersion.startsWith('V7')) {
-            this.testDELTEKConnection();
+        } else if (this.queryData.mrpType == 'D365') {
+            this.testD365Connection();
         } else {
             this.testDbConnection();
         }
@@ -652,27 +672,21 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.changeInterfaceConfigurationLabel(this.queryData.mrpType, this.queryData.mrpVersion);
     }
 
-    setInterfaceProfileDefaultValues(mrpType, mrpVersion) {
+    setInterfaceProfileDefaultValues(mrpType) {
         if (mrpType === 'SAP') {
             this.queryData.erpProperties = {
                 'sapNamespace': "/TIP/TIPQADATA_SRV_01"
             };
-        } else if (mrpType === 'DELTEK' && mrpVersion && !mrpVersion.startsWith('V7')) {
-            this.queryData.erpProperties = {
-                
-            };
         }
     }
 
-    changeInterfaceConfigurationLabel(mrpType, mrpVersion) {
+    changeInterfaceConfigurationLabel(mrpType) {
         if (mrpType === 'SAP') {
             this.usernameLabel = this.vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME;
             this.passwordLable = this.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD;
             this.connectionLabel = this.vari[0].SAP_WEBSERVICE_URL;
-        } else if (mrpType === 'DELTEK' && mrpVersion && !mrpVersion.startsWith('V7')) {
-            this.usernameLabel = this.vari[0].USERNAME;
-            this.passwordLable = this.vari[0].PASSWORD;
-            this.connectionLabel = this.vari[0].DELTEK_WEBSERVICE_URL;
+        } if (mrpType === 'D365') {
+            this.connectionLabel = this.vari[0].FNO_URL;
         } else {
             this.usernameLabel = this.vari[0].SCHEMA_NAME;
             this.passwordLable = this.vari[0].PASSWORD;
@@ -699,18 +713,12 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         });
     }
 
-    testDELTEKConnection() {
-        let params = {
-            "webServiceUrl": this.queryData.dbConnUrl,
-            "username":      this.queryData.schemaName,
-            "password":      this.queryData.schemaPassword
+    testD365Connection() {
+        const params = {
+            "webServiceUrl": this.queryData.dbConnUrl
         };
-        if (this.queryData.erpProperties && this.queryData.erpProperties.samlProvider == 'other' && this.queryData.erpPropertiesString) {
-            params.erpProperties = this.queryData.erpPropertiesString;
-        } else {
-            params.erpProperties = JSON.stringify(this.queryData.erpProperties); //authorizationType, samlProvider
-        }
-        this.dataService.testDeltekRestConnection(params).then(data => {
+        params.erpProperties = JSON.stringify(this.queryData.erpProperties);
+        this.dataService.testD365RestConnection(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element("#interfaceProfileWarningModal").modal("show");

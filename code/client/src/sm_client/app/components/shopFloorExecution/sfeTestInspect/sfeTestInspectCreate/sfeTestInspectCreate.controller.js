@@ -1,4 +1,4 @@
-// LINT_TAG CD118AA899124FFF696DD60F717893CD7EBCAF9CE46E775FB45A22AC703F9C1E
+// LINT_TAG 481B83CB4A373B1D13EDA334A4BE0BDA91F30314EE604534C5BCE7127F7B6074
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1346,7 +1346,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             let params = {
                 "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
                 "routeRev":      this.domain.currentOperationInfo.woOperationStepRecord.routeRev,
-                "businessUnit":  this.userData.businessUnit,
+                "businessUnit":  this.domain.currentOperationInfo.woOperationStepRecord.businessUnit,
                 "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F"
             };
             this.dataService.getOperationsList(params).then(data => {
@@ -2091,7 +2091,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.toolNumEntry.toolNum = lodash.upperCase(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
         }
     }

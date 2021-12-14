@@ -1,4 +1,4 @@
-// LINT_TAG 958DA704F2D0426B6255056796856C6D747B33B1BBBC8353F0B40619882B290E
+// LINT_TAG 859FEDF350CDF73DE48B3B1F0C5E33408122B998DBC6796BE6F0F779147A9A0F
 'use strict';
 import $log from 'hlog';
 
@@ -111,6 +111,9 @@ class ApqRiskStatusGanttChartController {
                 task.dateExtended,
                 task.daysRequired);
             if (taskToBeAdded) {
+                if (task && task.isHeader == "F" && taskToBeAdded.parentId === 0) {
+                    taskToBeAdded.dontAddSpike = true;
+                }
                 ganttTaskList.push(taskToBeAdded);
                 if (task && task.isHeader == "T") {
                     parentId = currentId;
@@ -249,7 +252,7 @@ class ApqRiskStatusGanttChartController {
         let ganttTaskList = this.getTaskListForGantt(this.apqTaskList, this.childTaskListMap);
         this.parentIdxList = [];
         ganttTaskList.forEach(task => {
-            if (task.parentId === 0) {
+            if (task.parentId === 0 && !task.dontAddSpike) {
                 this.parentIdxList.push(task.id);
             }
         });
@@ -343,13 +346,18 @@ class ApqRiskStatusGanttChartController {
         taskList = angular.copy(taskList);
         let filteredTaskPlans = [];
         for (let i = 0; i < taskList.length; i++) {
-            if (!this.isTaskInDateRange(taskList[i]) && taskList[i].dateActionDue) {
-                continue;
-            }
-            if (taskList[i].daysRequired > 0 && ((i == 0) || this.isTaskInDateRange(taskList[i - 1]) && taskList[i - 1].dateActionDue)) {
-                filteredTaskPlans.push(taskList[i]);
-            } else if (this.isNotScheduledTask(taskList[i]) && ((i == taskList.length - 1) || this.isTaskInDateRange(taskList[i + 1]))) {
-                filteredTaskPlans.push(taskList[i]);
+            let previousTaskRow = (i == 0) ? null : taskList[i - 1];
+            let currentTaskRow = taskList[i];
+            let nextTaskRow = (i == taskList.length - 1) ? null : taskList[i + 1];
+
+            if (this.isTaskInDateRange(currentTaskRow)) {
+                if (currentTaskRow.dateActionDue) {
+                    filteredTaskPlans.push(currentTaskRow);
+                } else if (currentTaskRow.daysRequired > 0 && (!previousTaskRow || (this.isTaskInDateRange(previousTaskRow) && previousTaskRow.dateActionDue))) {
+                    filteredTaskPlans.push(currentTaskRow);
+                } else if (this.isNotScheduledTask(currentTaskRow) && (!nextTaskRow || (this.isTaskInDateRange(nextTaskRow) && nextTaskRow.dateActionDue))) {
+                    filteredTaskPlans.push(currentTaskRow);
+                }
             }
         }
         return filteredTaskPlans;
@@ -368,7 +376,7 @@ class ApqRiskStatusGanttChartController {
     }
 
     isNotScheduledTask(taskPlan) {
-        return !taskPlan.daysRequired || !taskPlan.dateActionDue || !taskPlan.dateExtended;
+        return !(taskPlan.daysRequired || taskPlan.dateActionDue || taskPlan.dateExtended);
     }
 
     validateDateRange(dateFrom, dateTo) {

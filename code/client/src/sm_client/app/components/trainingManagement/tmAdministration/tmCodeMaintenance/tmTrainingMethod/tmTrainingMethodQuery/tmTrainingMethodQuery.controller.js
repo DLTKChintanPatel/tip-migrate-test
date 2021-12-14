@@ -1,4 +1,4 @@
-// LINT_TAG E3BBE6D8FD780CC18FF7020E782012ADD2B32D86DC5A6538043070F3550B6FE0
+// LINT_TAG BF2EC079A909D97F6695333B9847FAF1D49908CA2513B30E05524BC58A74F13B
 'use strict';
 import $log from 'hlog';
 import TmTrainingMethodController from '../tmTrainingMethod.controller';
@@ -26,6 +26,7 @@ class TmTrainingMethodQueryController extends TmTrainingMethodController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class TmTrainingMethodQueryController extends TmTrainingMethodController {
             "trainingMethod":     this.domain.queryData.trainingMethod,
             "trainingMethodDesc": this.domain.queryData.trainingMethodDesc,
             "rStatus":            this.domain.active == true ? "A" : "I",
-            "businessUnit":       this.userData.businessUnit
+            "businessUnit":       this.userData.businessUnit,
+            "queryLbu":           this.domain.usingChildren
         };
         this.dataService.getTmTrainingMethodList( params )
             .then( data => {

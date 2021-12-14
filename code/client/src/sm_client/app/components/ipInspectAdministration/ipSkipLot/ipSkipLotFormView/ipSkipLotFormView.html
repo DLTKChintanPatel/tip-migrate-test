@@ -6,7 +6,10 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input id="skipLotPartNumber" type="text" class="form-control uppercase" ng-model="vm.record.partNumber" ng-change="vm.clearPartGroup()" ng-blur="vm.populatePartRevision()" name="none" autocomplete="off" ng-disabled="!vm.domain.newRecord" maxlength="50" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number')" />
+                        <input id="skipLotPartNumber" type="text" class="form-control uppercase" list="partNumberMRUList" ng-model="vm.record.partNumber" ng-change="vm.clearPartGroup()" ng-blur="vm.populatePartRevision()" name="none" autocomplete="off" ng-disabled="!vm.domain.newRecord" maxlength="50" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number')" />
+                        <datalist id="partNumberMRUList">
+                            <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                        </datalist>
                         <span ng-click="vm.domain.newRecord && vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>

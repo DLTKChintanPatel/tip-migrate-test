@@ -1,4 +1,4 @@
-// LINT_TAG 51CF5BAF88BA3E6D57613747995068D64FFC4553793B8806CC16AA625A9E82A7
+// LINT_TAG 6E2E7C94AD17C15C7B87BEB7877C209A56DA673F5250DCF513067C9D156C120
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -24,7 +24,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dataService = dataService;
         this.$state = $state;
         this.$compile = $compile;
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         var self = this;
         this.searchOnAssetType = "assetNumber";
         this.riRecordToolsDuplicateWarning = "";
@@ -72,11 +72,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         } );
 
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
-            self.isDataModified = false;
-            self.domain.requiredToolChanged = false;
-            self.domain.customDataEdited = false;
-            self.cancelEdit();
-            self.emptyDescriptionFields();
+            self.clearFlags();
             self.loadDataOnScreen();
         } );
 
@@ -310,7 +306,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.critRecord = this.specificcriteriadomain.modifiedCritRecord ? angular.copy( this.specificcriteriadomain.modifiedCritRecord ) : angular.copy( this.specificcriteriadomain.selectedListRow );
         }
         if ( this.critRecord ) {
-            this.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.critRecord.dateExpires ) : null;
+            this.critRecord.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.critRecord.dateExpires ) : null;
             // this.prvntIfPriorCritIncmp = this.convertStringToBoolean(this.critRecord.prvntIfPriorCritIncmp);
             // this.requireRevision = this.convertStringToBoolean(this.critRecord.requireRevision);
             // this.firstarticle = this.convertStringToBoolean(this.critRecord.firstarticle);
@@ -2018,6 +2014,19 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     charDimPropertiesChanged() {
         this.domain.charDimPropertiesChanged = true;
         this.dataChanged();
+    }
+
+    clearFlags() {
+        this.isDataModified = false;
+        this.domain.requiredToolChanged = false;
+        this.domain.customDataEdited = false;
+        this.cancelEdit();
+        this.emptyDescriptionFields();
+    }
+
+    setDatafromExternal(scope, critRecord) {
+        this.externalScope = scope;
+        this.critRecord = critRecord;
     }
 }
 

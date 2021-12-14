@@ -1,4 +1,4 @@
-// LINT_TAG 4440DFBCEBC5326885F3CAECAC4407BF8C4546D50A0D94AD9313CC99EA7616F1
+// LINT_TAG 5F634F4F6CC63956A61ED0A36A332DD212D8223CA272E1CEF4A6C151E9A02ADC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -180,6 +180,9 @@ class InternalCustSerialNumRelController extends ComponentController {
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             $log.info( "saveDataToDb" );
             if (this.domain.selectedListRow) {
+                if (this.domain.selectedListRow.customerNumber) {
+                    this.dataService.addMRUEntry('customerNumberMRU', this.domain.selectedListRow.customerNumber);
+                }
                 this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentsText);
                 let params = {
                     "gSerialAssignRecord": this.domain.selectedListRow,

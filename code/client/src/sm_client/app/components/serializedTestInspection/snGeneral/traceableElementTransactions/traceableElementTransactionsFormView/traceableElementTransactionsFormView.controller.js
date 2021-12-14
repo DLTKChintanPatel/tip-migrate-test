@@ -1,4 +1,4 @@
-// LINT_TAG E0562039134E8CE0FB660647585824CB9B48FA1C911428E919DC2984394B7B32
+// LINT_TAG 2CC9EDEC2523B615C95D2291C6FB4A8A5BFB26C69FDCD77F3AA0DED65475FC5F
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -15,6 +15,7 @@ import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/de
 import { openWorkShiftFindForm } from '../../../../common/workShiftFindForm/workShiftFindForm.controller';
 import { openLinkedNcCreationPrompt } from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import { showInfoDrilldown } from '../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import lodash from 'lodash';
 
 class traceableElementTransactionsFormViewController extends traceableElementTransactionsController {
     constructor(traceableElementTransactionsFormViewService, dataService, $state, traceableelementtransactionsdomain, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {
@@ -45,6 +46,8 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         }
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.findFormLoaded = {};
         var self = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
@@ -1531,7 +1534,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
 
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.toolNumEntry.toolNum = lodash.upperCase(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
         }
     }

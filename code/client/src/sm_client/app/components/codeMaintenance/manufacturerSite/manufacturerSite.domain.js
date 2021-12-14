@@ -1,4 +1,4 @@
-// LINT_TAG 8F25120562DBD94554B673A59D607AB508868341942245D7C876966144EA3DEA
+// LINT_TAG 10A673983965A1ADD1CD030DD062140289918CD8BAE10FC296E4DA0DF141EBC
 'use strict';
 import $log from 'hlog';
 
@@ -19,6 +19,7 @@ class ManufacturerSiteDomain {
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = 0;
         this.currentManufacturerSiteGridResults = [];
+        this.queryData.usingChildren = false;
     }
 
     dumpToLog() {

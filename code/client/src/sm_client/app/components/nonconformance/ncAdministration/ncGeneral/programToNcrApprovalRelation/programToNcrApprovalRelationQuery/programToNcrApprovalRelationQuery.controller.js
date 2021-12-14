@@ -1,4 +1,4 @@
-// LINT_TAG A74BF53818A601E463026AA721BB8D177A67DD36E85FE4ABABC1A0E33AA2E257
+// LINT_TAG C4840AF8BFDDF03F54A6083DDD35615E1658BB1A63BB943988D078AC8E3689BB
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -37,6 +37,7 @@ class programToNcrApprovalRelationQueryController extends programToNcrApprovalRe
             "programCode":       this.queryData.programCode ? this.queryData.programCode.toUpperCase() : "",
             "programDesc":       this.queryData.programDesc ? this.queryData.programDesc : "",
             "useProgramMrbAppr": this.queryData.useProgramMrbAppr == true ? 'T' : (this.queryData.useProgramMrbAppr == false ? 'F' : this.queryData.useProgramMrbAppr),
+            "queryLbu":          this.domain.usingChildren
         };
         this.dataService.getNCProgramList(params)
             .then(data => {
@@ -72,6 +73,7 @@ class programToNcrApprovalRelationQueryController extends programToNcrApprovalRe
 
     clearProgram() {
         this.queryData = [];
+        this.domain.usingChildren = false;
     }
 }
 

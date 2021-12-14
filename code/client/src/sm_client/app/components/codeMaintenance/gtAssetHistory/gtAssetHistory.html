@@ -128,8 +128,11 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                    <input type="text" class="form-control" ng-disabled = "vm.isSupplierTransactionEnabled || vm.isTransferTransactionEnabled || vm.screenIsViewOnly" capitalize="true"
+                    <input type="text" class="form-control" list="workCenterMRUList" ng-disabled = "vm.isSupplierTransactionEnabled || vm.isTransferTransactionEnabled || vm.screenIsViewOnly" capitalize="true"
                     ng-model="vm.record.workCenter" name="none" autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:13')" >
+                    <datalist id="workCenterMRUList">
+                        <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                    </datalist>
                     <span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -138,9 +141,12 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GT_SUPPLIER}}">{{vm.vari[0].GT_SUPPLIER}}</label>
-                    <input type="text" capitalize="true" class="form-control" ng-disabled = "vm.isEmployeeTransactionEnabled || vm.isTransferTransactionEnabled || vm.screenIsViewOnly"
+                    <input type="text" capitalize="true" class="form-control" list="supplierMRUList" ng-disabled = "vm.isEmployeeTransactionEnabled || vm.isTransferTransactionEnabled || vm.screenIsViewOnly"
                     ng-model="vm.record.supplier" name="none" autocomplete="off" ng-change = "vm.validateSupplierAndGetSiteCodes()"
                     ng-focus="vm.helpModalListener(vm.vari[0].GT_SUPPLIER, 'Supplier', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:14')" >
+                    <datalist id="supplierMRUList">
+                        <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                    </datalist>
                     <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>

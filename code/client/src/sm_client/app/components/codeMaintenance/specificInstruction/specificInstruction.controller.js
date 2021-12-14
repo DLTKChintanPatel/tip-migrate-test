@@ -1,4 +1,4 @@
-// LINT_TAG 78A141CFA9F915B2C5D9DE5117FDB0AF59EEFA631C55C0B3541D60A93AA28127
+// LINT_TAG 51AF2F7946766C19A66398369D9F341E69FCE957037A232DE7FA0A88F92F7729
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -13,7 +13,7 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/at
 
 class SpecificInstructionController extends ComponentController {
     constructor(name, dataService, specificInstructionDomain, specificInstructionService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, specificInstructionDomain);
         this.state = $state;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.messageDialogBoxService = messageDialogBoxService;

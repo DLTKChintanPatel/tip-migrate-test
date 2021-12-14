@@ -1,4 +1,4 @@
-// LINT_TAG 5104F62ABA4E52534D4DFED0473F698BACFA109FA37C1A3B09B4D3EE7BD23D32
+// LINT_TAG B2D0FBC0771B520B0A59244771558A8D65D3852CDBB7290BE3C1CCAB98135F1E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8,7 +8,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 //insert code here
 class PartGroupToCommonRelation extends ComponentController {
     constructor ( name, dataService, partgrouptocommonrelationdomain, partGroupToCommonRelationService, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, partgrouptocommonrelationdomain);
         this.domain = partgrouptocommonrelationdomain;
         this.relationScope = $scope;
         this.Scope = $scope.vm;

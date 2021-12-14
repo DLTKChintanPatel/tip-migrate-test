@@ -1,4 +1,4 @@
-// LINT_TAG D8CCD364F51E78ABF1C8F81112436F6A5B49E6E293F5507FD8737EDC23866EF7
+// LINT_TAG 991901422008C1F1768D0F5539E99113D122C4B5C82A9E269FBDCBBAB9C2F33C
 'use strict';
 import $log from 'hlog';
 
@@ -19,6 +19,7 @@ class FederalSupplyClassificationDomain {
         this.originalGridData = [];
         this.originalGridDataResults = [];
         this.gridSettings = {};
+        this.usingChildren = false;
     }
 
     createMapSource() {

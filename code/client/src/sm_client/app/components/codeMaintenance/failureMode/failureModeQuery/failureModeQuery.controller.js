@@ -1,4 +1,4 @@
-// LINT_TAG 67318556CC938292EE44479BE4A2A680ED77189BC244E44E660EFC765854AF9B
+// LINT_TAG 9726C5FBDC6F2FCF4FCA7F72D3925B37D7247948D370CB8F3656E85A3D26476A
 'use strict';
 import $log from 'hlog';
 import FailureModeController from '../failureMode.controller';
@@ -16,6 +16,7 @@ class FailureModeQueryController extends FailureModeController {
 
     clearQuery() {
         this.domain.queryData = [];
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -25,7 +26,8 @@ class FailureModeQueryController extends FailureModeController {
         let params = {
             "failureMode":  this.domain.queryData.failureMode,
             "rStatus":      this.domain.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.dataService.getFailureModeList( params )
             .then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG C717D01AFDCCAF3F7160BFF5BE978BE15A7BCF0ACC317438C0F6B0395A95824A
+// LINT_TAG A1E920F98034CE312E5AA5B4596B001610338948EBAB738C6AF94F95EF409908
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -6,7 +6,7 @@ import ComponentController from '../../components.controller';
 //insert code here
 class ProcessToCommonRelation extends ComponentController {
     constructor ( name, dataService, amprocesstocommonrelationdomain, amProcessToCommonRelationService, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope, $timeout );
+        super( name, dataService, $state, $q, $scope, amprocesstocommonrelationdomain);
         this.domain = amprocesstocommonrelationdomain;
         this.relationScope = $scope;
         this.Scope = $scope.vm;

@@ -1,4 +1,4 @@
-// LINT_TAG 1222387322DF06B06D3D1A924762FFFFC2A6505821EBF379FF634A528B92BFF3
+// LINT_TAG 9A85FEC7D2F70B965C66A4A8074B57F5959EDA4792F79A01258F289946828C0D
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -721,7 +721,8 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         this.gridDataKey = datagrid.getKeyByRowIndex(index);
         if (this.gridDataKey.isNew) {
             let params = {};
-            params.appliesTo = [ "APPLIES_TO_NC" ];
+            params.appliesTo = [];
+            params.unsetAll = true;
             this.findFormLoaded.operationFindForm = true;
             this.timeout(() => {
                 openOperationFindForm(this, params);

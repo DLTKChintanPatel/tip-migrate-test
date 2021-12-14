@@ -1,4 +1,4 @@
-// LINT_TAG 3F2582AF01283AFDF953F932A4FC789113CE0DF47D712E74571CB23C4459A53D
+// LINT_TAG B8F69815D9CF19368BC1CC088568BF66A5E84457AC2373425CCE81A45636D1D8
 'use strict';
 import $log from 'hlog';
 
@@ -16,40 +16,44 @@ class MassDocReassignmentDomain {
         this.dataChanged = false;
 
         this.queryObject = {};
-        this.mapSource = [];  
+        this.mapSource = [];
         this.massDocReassignmentGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
         this.currentMassDocReassignmentRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
+        this.usingChildren = false;
+        this.selectionValidationFail = false;
     }
 
     clear () {
-        this.mapSource = [];  
-        this.massDocReassignmentGridData = []
+        this.mapSource = [];
+        this.massDocReassignmentGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentMassDocReassignmentRecordIndex = 0
-        this.currentRecordIndex = 0
-        this.currentGridResults = []
+        this.currentMassDocReassignmentRecordIndex = 0;
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
+        this.usingChildren = false;
+        this.selectionValidationFail = false;
     }
 
-    getSelectedListRow(){
+    getSelectedListRow() {
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow){
+    setSelectedListRow(selectedListRow) {
         this.originalRecord = angular.copy(selectedListRow);
-        this.selectedListRow = selectedListRow
+        this.selectedListRow = selectedListRow;
     }
 
-    getCurrentGridResults(){
+    getCurrentGridResults() {
         return this.currentGridResults;
     }
 
-    setCurrentGridResults(data){
-        this.currentGridResults = data
+    setCurrentGridResults(data) {
+        this.currentGridResults = data;
     }
 
     dumpToLog () {

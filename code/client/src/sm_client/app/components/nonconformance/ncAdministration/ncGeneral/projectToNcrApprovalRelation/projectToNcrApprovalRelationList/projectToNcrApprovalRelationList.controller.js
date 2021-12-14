@@ -1,4 +1,4 @@
-// LINT_TAG 39D489982C1DE40BC099380F1A34661CF371DB7F6465A8AA5B0DFA4F9678FDE8
+// LINT_TAG B597308DC09E21E094D29DB77437A6A3A9281C6A94CBF658CCAB12C7D7A8D061
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -134,6 +134,7 @@ class projectToNcrApprovalRelationListController extends projectToNcrApprovalRel
                     self.domain.selectedProjectIndex = self.domain.projectList.indexOf(e.data);
                     self.domain.selectedProject = e.data;
                     self.updateGridRow();
+                    self.domain.projectNcrApprovalData = null;
                 }
             }
         };

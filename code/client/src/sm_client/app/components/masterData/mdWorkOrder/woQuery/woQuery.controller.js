@@ -1,4 +1,4 @@
-// LINT_TAG 66A0FC31FB3A3619B0AAF8AF5C607902B9C66783968EC8B116F7FC89B03F897E
+// LINT_TAG 33133AD95949B372DB2AA35371161E927C8FCEBF7785DBE7024F1FAAB18702D0
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -35,6 +35,7 @@ class WOQueryController extends MasterDataController {
         this.userData = this.dataService.getUser().getUserData();
         self.partNumberMRUValues = self.dataService.getMRUList('partNumberMRU');
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList('customerNumberMRU');
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         this.findFormLoaded = {};
@@ -162,6 +163,9 @@ class WOQueryController extends MasterDataController {
         }
         if (this.dataObject.mdPartNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.dataObject.mdPartNumber);
+        }
+        if (this.dataObject.mdCustomerNumber) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.dataObject.mdCustomerNumber);
         }
         this.domain.queryData = this.dataObject;
         this.domain.active = this.dataObject.mdActive;
@@ -380,7 +384,13 @@ class WOQueryController extends MasterDataController {
             'projectPriorityRating':   this.dataObject.projectPriorityRating || null,
             'prioritySequence':        this.dataObject.prioritySequence || null,
             'hostWorkOrderPriority':   this.dataObject.hostWorkOrderPriority || null,
-            'groupNumber':             this.dataObject.groupNumber ? this.dataObject.groupNumber : null
+            'groupNumber':             this.dataObject.groupNumber ? this.dataObject.groupNumber : null,
+            'defaultBuildTo':          this.dataObject.defaultBuildTo ? this.dataObject.defaultBuildTo : null,
+            'subassembly':             this.dataObject.subassembly ? this.dataObject.subassembly : null,
+            'rawMaterial':             this.dataObject.rawMaterial ? this.dataObject.rawMaterial : null,
+            'commonStock':             this.dataObject.commonStock ? this.dataObject.commonStock : null,
+            'projAbbrev':              this.dataObject.projAbbrev ? this.dataObject.projAbbrev : null,
+            'currentSNAssignment':     this.dataObject.mdCurrentSNAssignment == true ? 'T' : (this.dataObject.mdCurrentSNAssignment == false ? 'F' : this.dataObject.mdCurrentSNAssignment)
         };
     }
 

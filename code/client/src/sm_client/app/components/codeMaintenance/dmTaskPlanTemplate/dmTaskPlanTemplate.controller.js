@@ -1,4 +1,4 @@
-// LINT_TAG 3DE0C90163F3665E94A4A5E77A3CFFDF7A74F16DEFA2F90DE4404B69A9FB1227
+// LINT_TAG 80D2B14A6A4797DF1DCBF9BB981C1F31A54FB6FCB26FC11D97C16BA097AA09A5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,7 +7,7 @@ import ComponentController from '../../components.controller';
 
 class DMTaskPlanTemplateController extends ComponentController {
     constructor(name, dmTaskPlanTemplateService, dataService, $state, dmTaskPlanTemplateDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, dmTaskPlanTemplateDomain);
         this.domain = dmTaskPlanTemplateDomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;

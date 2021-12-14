@@ -1,4 +1,4 @@
-// LINT_TAG 8C0CECF47D6A59119720ED1AA5A91055355825E15B4F60CDB1023ABB096BBFE6
+// LINT_TAG 348137C204D11840AC18B0B08837B337C2772745B08E24E1C1D543C35D57A691
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +14,7 @@ class TmRoomSetupDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentGridResults = [];
+        this.usingChildren = false;
     }
 
     createRecord() {

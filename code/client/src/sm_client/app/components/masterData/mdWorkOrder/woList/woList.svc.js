@@ -1,4 +1,4 @@
-// LINT_TAG 8214FC4E5E52E5ADC72491A1AD2D77A586377583BA95E06265130E3F453D674A
+// LINT_TAG 9BB7965F54A607656CD069E42607E54BB5BD4C7F65A4F942B24518DFC9FE09D5
 'use strict';
 
 class woListService {
@@ -245,6 +245,31 @@ class woListService {
                 "alignment": 'center',
                 "dataField": 'hostWorkOrderPriority',
                 "caption":   lang.HOST_WORK_ORDER_PRIORITY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'bldInvtAbbrv',
+                "caption":   lang.DEFAULT_BUILD
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'sasyInvtAbbrv',
+                "caption":   lang.SUBASSEMBLY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'rmInvtAbbrv',
+                "caption":   lang.RAW_MATERIAL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'csInvtAbbrv',
+                "caption":   lang.COMMON_STOCK
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'bldProjAbbvr',
+                "caption":   lang.PROJECT_ABBREV
             }
         ];
         if (!isBUOracleERPIntegrated) {

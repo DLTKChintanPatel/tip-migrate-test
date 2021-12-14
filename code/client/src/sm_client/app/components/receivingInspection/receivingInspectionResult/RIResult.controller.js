@@ -1,4 +1,4 @@
-// LINT_TAG 22DDDC37F716F887DC5039E35CE1A4925C3615DE3977F44648B4F22407AAEF43
+// LINT_TAG B71CE614162EEC43F55F36BECD1B216229D2A903E4A562E954DFB55DD61AA91A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -117,7 +117,7 @@ class RIResultController extends ReceivingInspectionController {
     setAccess() {
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
         this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup
-                                || this.isFromRiUIConfig || this.domain.readOnlyRiRecord;
+                                || this.isFromRiUIConfig || this.domain.readOnlyRiRecord || (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
     }
 
     loadData() {
@@ -1105,6 +1105,11 @@ class RIResultController extends ReceivingInspectionController {
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataConfirmMsgs = [];
                 this.warningMessage = errorMsg;
+                //Cancel transaction list update
+                this.domain.modifiedRiIdentRec.transactList = angular.copy(this.domain.riIdentRec.transactList);
+                this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = angular.copy(this.domain.riIdentRec.riRecord.qtyAccepted);
+                this.domain.modifiedRiIdentRec.riRecord.qtyOpen = angular.copy(this.domain.riIdentRec.riRecord.qtyOpen);
+                this.loadGridData();
                 angular.element('#riresultwarningmodal').modal('show');
             } else {
                 // If there are Warnings, user must accept them to continue

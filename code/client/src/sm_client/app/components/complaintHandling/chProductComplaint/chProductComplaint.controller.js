@@ -1,4 +1,4 @@
-// LINT_TAG 293D42CA1669E3165DBEB95D382C197479263A07CA5AB8E8FE82D870A55504AB
+// LINT_TAG 9BA28DDBD11EDCC8F724CAF54827C323FFF2DD05C7376B03DE4869B9D58E28F
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -201,6 +201,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.chType = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChType();
         this.chPwAdmin = this.domain.getPwadmin();
         this.oldCaValues.clear();
+        this.preventAutoAllocateExistingLetters = false;
         if (this.chData && this.chData.chProductComplaint) {
             for ( let i = 0; i < this.chData.chProductComplaint.length; i++ ) {
                 // this.oldCaValues.set( i, this.chData.chProductComplaint[i].canumber );
@@ -2383,6 +2384,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.updateViews();
         this.creatingCh = false;
         this.domain.isChUpdating = true;
+        this.domain.shouldAutoAllocateSerial = true;
+        this.preventAutoAllocateExistingLetters = true;
     }
 
     clickDelete (confirm) {
@@ -3061,13 +3064,17 @@ class ChProductComplaintController extends ComplaintHandlingController {
                             self.chSerialMasterListBasedOnLetterForAssign = data.chSerialMasterList;
                             self.chSerialMasterListBasedOnLetterForTrace = data.chSerialMasterForUnassigned;
                             this.autoAssignSerial = false;
-                            if (self.chSerialMasterListBasedOnLetterForTrace.length == 1 && self.chSerialMasterListBasedOnLetterForAssign.length == 0) {
+                            if (self.chSerialMasterListBasedOnLetterForTrace.length == 1 && self.chSerialMasterListBasedOnLetterForAssign.length == 0 && self.domain.shouldAutoAllocateSerial) {
+                                self.domain.shouldAutoAllocateSerial = false;
                                 this.moveData = self.chSerialMasterListBasedOnLetterForTrace;
-                                this.moveData[0].chLetter = "A";
+                                this.moveData[0].chLetter = this.chProductComplaint.product.chLetter;
                                 this.autoAssignSerial = true;
+                                this.autoAllocateExistingLetters();
                                 this.insertChSerialProduct ( this.moveData );
                                 self.chSerialMasterListBasedOnLetterForAssign = self.chSerialMasterListBasedOnLetterForTrace;
                                 self.chSerialMasterListBasedOnLetterForTrace = [];
+                            } else {
+                                self.domain.shouldAutoAllocateSerial = false;
                             }
                             self.loadAllocateDeallocateAssign( self.chSerialMasterListBasedOnLetterForAssign );
                             self.loadAllocateDeallocateTrace( self.chSerialMasterListBasedOnLetterForTrace );
@@ -3087,6 +3094,20 @@ class ChProductComplaintController extends ComplaintHandlingController {
         }
     }
 
+    autoAllocateExistingLetters() {
+        if (this.chData.chProductComplaint && this.chData.chProductComplaint.length > 1
+            && !this.preventAutoAllocateExistingLetters) {
+            // The first letter is already included in the moveData array.
+            for (let i = 1; i < this.chData.chProductComplaint.length; i++) {
+                let chProductComplaint = this.chData.chProductComplaint[i];
+                let tempMoveData = lodash.cloneDeep(this.moveData[0]);
+                tempMoveData.chLetter = chProductComplaint.product.chLetter;
+                this.moveData.push(tempMoveData);
+            }
+            this.preventAutoAllocateExistingLetters = true;
+        }
+    }
+
     insertChSerialProduct ( moveData ) {
         let self = this;
         let chSerialProductList = [];
@@ -3103,27 +3124,27 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 };
                 chSerialProductList.push( element );
             }
-        }
-        let params = {
-            "chSerialProductList": chSerialProductList
-        };
-        this.chProductComplaintService.saveChSerialProductPerLetterPerTracebility( params )
-            .then( data => {
-                if ( data.message ) {
-                    if (self.vari[0][data.message]) {
-                        self.warningMessage = self.vari[0][data.message];
+            let params = {
+                "chSerialProductList": chSerialProductList
+            };
+            this.chProductComplaintService.saveChSerialProductPerLetterPerTracebility( params )
+                .then( data => {
+                    if ( data.message ) {
+                        if (self.vari[0][data.message]) {
+                            self.warningMessage = self.vari[0][data.message];
+                        } else {
+                            self.warningMessage = data.message;
+                        }
+                        angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                     } else {
-                        self.warningMessage = data.message;
+                        this.getAllocatedBasedOnLetterForProduct( true );
+                        this.moveData = [];
+                        if (this.autoAssignSerial) {
+                            this.closeAllocateDeallocate();
+                        }
                     }
-                    angular.element( '#warningMessChDiscrep' ).modal( 'show' );
-                } else {
-                    this.getAllocatedBasedOnLetterForProduct( true );
-                    this.moveData = [];
-                    if (this.autoAssignSerial) {
-                        this.closeAllocateDeallocate();
-                    }
-                }
-            } );
+                } );
+        }
     }
 
     deleteChSerialProduct ( moveData ) {

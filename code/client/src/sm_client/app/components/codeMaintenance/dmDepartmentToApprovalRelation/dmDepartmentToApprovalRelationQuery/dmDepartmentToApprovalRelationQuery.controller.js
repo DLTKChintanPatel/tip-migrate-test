@@ -1,4 +1,4 @@
-// LINT_TAG 40C22052D1A5E342B357A64893ACEA62E565282B6F61DED4C2D3FE84A131E09B
+// LINT_TAG 921FD06536FF8AD945541D74609BCCBB8568A00752AF770DE0ACBA0389A86921
 'use strict';
 import $log from 'hlog';
 import dmDepartmentToApprovalRelationController from '../dmDepartmentToApprovalRelation.controller';
@@ -33,8 +33,9 @@ class dmDepartmentToApprovalRelationQueryController extends dmDepartmentToApprov
 
     queryProgram() {
         let params = {
-            deptNumber: this.domain.queryData.deptNumber,
-            businessUnit: this.userData.businessUnit
+            "deptNumber":   this.domain.queryData.deptNumber,
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.dataService.getGDepartmentsQueryList(params)
             .then(data => {
@@ -60,6 +61,7 @@ class dmDepartmentToApprovalRelationQueryController extends dmDepartmentToApprov
 
     clearProgram() {
         this.domain.queryData = [];
+        this.domain.queryData.usingChildren = false;
     }
 }
 

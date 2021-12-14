@@ -1,4 +1,4 @@
-// LINT_TAG 14C53B943FF7FF2572894A397C7D8CCFF44795185C65C0B0AAAC9F2FC6221559
+// LINT_TAG 3157944F4C617B10FD886066B75CA5049578B2609F5BDDB250F85D0E37511B2E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -32,6 +32,7 @@ class CustomerFindFormController {
         this.customerListGridData = [];
         this.findForm = {};
         this.isOKDisabled = false;
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
     }
 
     isNullOrEmpty ( field ) {
@@ -43,6 +44,9 @@ class CustomerFindFormController {
 
     findCustomers () {
         angular.element( '#customer_List' ).trigger( 'click' );
+        if (this.findForm.customer) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.findForm.customer);
+        }
         this.customerListGridData = [];
         let params = {
             "customer":      this.findForm.customer ? this.findForm.customer.toUpperCase() : this.findForm.customer,

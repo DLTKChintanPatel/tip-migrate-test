@@ -1,5 +1,5 @@
 
-// LINT_TAG 32771903F10C6E8DE98A2634DE5F8A97543DB6CD73286A7AE0B98B97FC63A4E4
+// LINT_TAG 3CAE670B8A5B8B7F2755D423DC93F72B048404756E12ED058A5AF8D482EEBB27
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -71,7 +71,7 @@ class AssetNumberFindFormController {
     getMRUItems() {
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
-        this.customerMRUValues = this.dataService.getMRUList("customerMRU");
+        this.customerMRUValues = this.dataService.getMRUList("customerNumberMRU");
     }
 
     saveMRUItems() {
@@ -81,8 +81,8 @@ class AssetNumberFindFormController {
         if (this.findForm.supplier) {
             this.dataService.addMRUEntry("supplierMRU", this.findForm.supplier);
         }
-        if (this.findForm.customer) {
-            this.dataService.addMRUEntry("customerMRU", this.findForm.customer);
+        if (this.findForm.owningOrganization) {
+            this.dataService.addMRUEntry("customerNumberMRU", this.findForm.owningOrganization);
         }
     }
 

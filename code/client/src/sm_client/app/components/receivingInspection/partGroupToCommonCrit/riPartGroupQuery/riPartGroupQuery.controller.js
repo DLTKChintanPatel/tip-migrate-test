@@ -1,4 +1,4 @@
-// LINT_TAG A758D8E4473380757BEEDD9CD02F205B3810402AA70097960ACD8AE41AE7442
+// LINT_TAG D521509A705AB4A988B0F5A9D888853C4488C0F8AF807507EDFC6EE88B57FCAB
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -27,7 +27,8 @@ class RiPartGroupQueryController extends PartGroupToCommonRelationController {
         let params = {
             "partGroupDesc": this.partGroupDesc,
             "partGroup":     this.partGroup ? this.partGroup.toUpperCase() : this.partGroup,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit":  this.userData.businessUnit,
+            "queryLbu":      this.domain.usingChildren
         };
         this.riPartGroupQueryService.getPartGroupListForPartGroupToCommonRel(params).then(data =>{
             if (data.message) {
@@ -45,6 +46,7 @@ class RiPartGroupQueryController extends PartGroupToCommonRelationController {
     clearFields() {
         this.partGroupDesc = "";
         this.partGroup = "";
+        this.domain.usingChildren = false;
     }
 }
 

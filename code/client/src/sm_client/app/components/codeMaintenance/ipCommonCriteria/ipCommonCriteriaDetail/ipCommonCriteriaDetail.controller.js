@@ -1,4 +1,4 @@
-// LINT_TAG A50B88A94E8CF713799A9BA9CCEBED2A80BE96C95EC7F5625D51535DC3975D62
+// LINT_TAG 883CF8EF5756B16D434D23F8699D1CEBD9154C342EDBEED213B7029EF3E6C225
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -23,7 +23,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
+        this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         var self = this;
         this.messageDialogBoxService =  messageDialogBoxService;
 
@@ -233,7 +233,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
             this.instructionAttachSettings.businessUnit = this.critRecord.businessUnit;
             this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
-            this.visibleAttachmentSettings.businessUnit = this.critRecord.businessUnit; 
+            this.visibleAttachmentSettings.businessUnit = this.critRecord.businessUnit;
             this.classCodeChanged();
             this.skillLevelChanged();
             //this.enableDisableFrequencyFields();
@@ -1000,7 +1000,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.critRecord.machineCapable = "F";
         this.critRecord.machineDataRetrievalMethod = "S";
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
-        this.dmTemplateAttachmentSettings.businessUnit = this.userData.businessUnit; 
+        this.dmTemplateAttachmentSettings.businessUnit = this.userData.businessUnit;
         this.instructionAttachSettings.attachmentGrp = 0;
         this.instructionAttachSettings.businessUnit = this.userData.businessUnit;
         this.visibleAttachmentSettings.attachmentGrp = 0;

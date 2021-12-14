@@ -1,4 +1,4 @@
-// LINT_TAG 9C6318A69A1E74D678B319E502B1814025F7C29E515E7A206E89C85AE667BDF2
+// LINT_TAG E8285BBA46D3D72B7049043C5C533CB134AFF5FB32B238B329555FAF9DBAA0C7
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -21,6 +21,7 @@ class CommodityToCommonQueryController extends IpCommodityToCommonRelationContro
         //this.initializeVariables();
         this.vari = this.dataService.returnLanguage();
         let self1 = this;
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificCriteriaDetail tip:logout" );
             self1.removeOrAddListeners( false );
@@ -44,12 +45,16 @@ class CommodityToCommonQueryController extends IpCommodityToCommonRelationContro
 
     // }
     performQuery() {
+        if (this.domain.queryObj.commodityCode) {
+            this.dataService.addMRUEntry('commodityCodeMRU', this.domain.queryObj.commodityCode);
+        }
         let params = {
             "commodityCode":          this.domain.queryObj.commodityCode ? this.domain.queryObj.commodityCode.toUpperCase() : "",
             "description":            this.domain.queryObj.description,
             "businessUnit":           this.userData.businessUnit,
             "parentBusinessUnit":     this.userData.masterBusinessUnit,
-            "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
+            "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+            "queryLbu":               this.domain.usingChildren
         };
         this.commodityToCommonQueryService.getCommodityList(params).then(data =>{
             $log.info( "performQuery", data );
@@ -73,6 +78,7 @@ class CommodityToCommonQueryController extends IpCommodityToCommonRelationContro
     clear() {
         this.domain.queryObj.commodityCode = "";
         this.domain.queryObj.description = "";
+        this.domain.usingChildren = false;
     }
 
     insertCommodityCode() {

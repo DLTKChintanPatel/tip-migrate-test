@@ -1,4 +1,4 @@
-// LINT_TAG B50479CA040749E0B813EFDC2CD2758EB8DDC658286590181FAA8F918CCF9A97
+// LINT_TAG 779102F9C113AC7D316916EF0E57857DD3B241E7C4DEF0F041C1A809CBEF21E2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19,6 +19,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         $log.info(this.$state.includes.params);
         this.stateParams = $stateParams;
         this.location = $location;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         //if redirected from a ca-link
         let url = new URL(window.location.href);
@@ -29,6 +30,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             }
         } else {
             this.chsn = $stateParams.chsn;
+            this.goToApprovals = $stateParams.goToApprovals;
         }
 
         this.userData = this.dataService.getUser().getUserData();
@@ -57,6 +59,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.chPwAdmin = this.domain.getPwadmin();
         this.traceByLotGridCanEdit = true;
         this.addNewReceiversFlag = false;
+        this.isSerialRemoved = false;
         // this.isSaveDisable = false;
         this.isFromChUIConfig = false;
         if (this.$state.current.name.includes('chtypeuiconfig')) {
@@ -230,9 +233,13 @@ class ChIdentificationController extends ComplaintHandlingController {
                         // this.domain.currentChRecordIndex = 0;
                         // this.domain.setSelectedListRow( row );
                         this.updateWithChRecord(self.chRecord); // TESTING THIS
-                        this.setAccess();
-                        this.initUISortingOptions();
-                        this.loadChIdentificationData();
+                        if (this.goToApprovals) {
+                            this.$state.go("app.complainthandling.chapprovals", {});
+                        } else {
+                            this.setAccess();
+                            this.initUISortingOptions();
+                            this.loadChIdentificationData();
+                        }
                     }
                 });
         } else {
@@ -544,6 +551,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             } else {
                 chRecordParams.chRecord.chDateAware = $('#chDateAware').val() ? $('#chDateAware').val() : null;
             }
+            this.chRecord.processDateWcl =  this.chRecord.processDateWcl ?  this.dateToFrmtDateDetailed( this.chRecord.processDateWcl) : null;
 
             chRecordParams.loginId = this.userData.loginId;
             chRecordParams.businessUnit = this.userData.businessUnit;
@@ -951,10 +959,18 @@ class ChIdentificationController extends ComplaintHandlingController {
             this.domain.isChUpdating = true;
             this.isChUpdating = true;
         }
+        if (this.isSerialRemoved) {
+            if (this.traceBySerialGridData.length == 0) {
+                this.disOkRemoveSerialBtn = true;
+            } else {
+                this.disOkRemoveSerialBtn = false;
+            }
+        }
         $log.info('traceBySerialOk');
         if (this.validateTraceBySerial()) {
             angular.element('#traceBySerial').modal('hide');
             this.processNextFromSerialModel();
+            this.isSerialRemoved = false;
         }
     }
 
@@ -1013,6 +1029,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                             this.disOkRemoveSerialBtn = false;
                         }
                         this.numberOfSn = this.traceBySerialGridData.length;
+                        this.domain.shouldAutoAllocateSerial = true;
                     }
                 });
             }
@@ -1073,6 +1090,7 @@ class ChIdentificationController extends ComplaintHandlingController {
 
                     this.traceBySerialGridData = serialsList;
                     this.numberOfSn = this.traceBySerialGridData.length;
+                    this.domain.shouldAutoAllocateSerial = true;
                 } else {
                     this.invalidSerialRange = true;
                     this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
@@ -1105,11 +1123,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 }
             }
 
-            if (this.traceBySerialGridData.length == 0) {
-                this.disOkRemoveSerialBtn = true;
-            } else {
-                this.disOkRemoveSerialBtn = false;
-            }
+            this.isSerialRemoved = true;
             getGridInstance(this.traceBySerialGridContainer).refresh();
         } else {
             this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
@@ -1149,8 +1163,14 @@ class ChIdentificationController extends ComplaintHandlingController {
         } else if (this.traceBySerialGridData.length < this.chRecord.chQtyCh) {
             angular.element('#warningMessForSerial').modal('hide');
             if (this.traceBySerialGridData.length == 0) {
-                this.warningMessForSerialRequired = this.vari[0].SERIAL_REQUIRED;
-                angular.element('#warningMessForSerialRequired').modal('show');
+                // this.warningMessForSerialRequired = this.vari[0].SERIAL_REQUIRED;
+                // angular.element('#warningMessForSerialRequired').modal('show');
+                let msg = this.vari[0].NO_SERIAL_NUMBER_WARN;
+                this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response=>{
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.processNextFromSerialModel();
+                    }
+                });
             } else {
                 this.processNextFromSerialModel();
             }
@@ -2206,6 +2226,7 @@ class ChIdentificationController extends ComplaintHandlingController {
     formatDate() {
         this.chRecord.chDateCreat = this.chRecord.chDateCreat ? this.frmtDateToDate(this.chRecord.chDateCreat) : null;
         this.chRecord.chDateAware = this.chRecord.chDateAware ? this.frmtDateToDate(this.chRecord.chDateAware) : null;
+        this.chRecord.processDateWcl =  this.chRecord.processDateWcl ?  this.frmtDateToDate( this.chRecord.processDateWcl) : null;
     }
 
     populateCodes() {
@@ -2667,6 +2688,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         } else {
             chRecord.chDateAware = $('#chDateAware').val() ? $('#chDateAware').val() : null;
         }
+        this.chRecord.processDateWcl =  this.chRecord.processDateWcl ?  this.dateToFrmtDateDetailed( this.chRecord.processDateWcl) : null;
     }
 
     addLinkedSerials(serialNumbers) {

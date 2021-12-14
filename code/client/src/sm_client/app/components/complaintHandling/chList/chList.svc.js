@@ -1,4 +1,4 @@
-// LINT_TAG A7DF4633318A340E061C6FE6C6AB2EB4876ACA05F8B10F14EE486F3F69D9FC1
+// LINT_TAG 236BE5B06513E6F5A93DA36824B0631A668A00FA8DF592F1FDA569298CFC1330
 'use strict';
 import $log from 'hlog';
 
@@ -98,7 +98,7 @@ class chListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'chDateWcl',
+                "dataField": 'processDateWcl',
                 "dataType":  "date",
                 "caption":   lang.CH_DATE_CLOSED
             },

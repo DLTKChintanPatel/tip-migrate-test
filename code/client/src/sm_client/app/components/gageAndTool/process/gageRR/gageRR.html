@@ -28,8 +28,11 @@
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="vm.domain.viewOnly">
                     <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.customerName"
-                    maxlength="80" class="form-control" capitalize="true" ng-change="vm.markChanged()" name="none" autocomplete="off"
+                    maxlength="80" class="form-control" capitalize="true" list="customerNumberMRUList" ng-change="vm.markChanged()" name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:0')" >
+                    <datalist id="customerNumberMRUList" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"'>
+                        <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                    </datalist>
                     <span ng-click="vm.openCustomerFindFormModal()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-2 col-sm-6">

@@ -1,4 +1,4 @@
-// LINT_TAG 2358BBBE54C969F1E918608E56515D5A311719CB02B4EBCA88E0FE40A7C58A8D
+// LINT_TAG 715B17AAE864CEB8ED63700398D6E718F71E5058F71D9EE14AD2CEFD8E3E3DB6
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller';
@@ -24,6 +24,7 @@ class AssetLimitationQueryController extends AssetLimitationController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData () {
@@ -33,6 +34,7 @@ class AssetLimitationQueryController extends AssetLimitationController {
             "toolLimitationDesc": this.domain.queryData.toolLimitationDesc,
             "status":             this.domain.active == true ? "A" : "I",
             "businessUnit":       this.userData.businessUnit,
+            "queryLbu":           this.domain.usingChildren
 
         };
         this.listAssetLimitation( params )

@@ -1,4 +1,4 @@
-// LINT_TAG 7662C41FC63B55BC20E80E6895EA236A9442C3ADF699D297035F8F976B8B2052
+// LINT_TAG 60A1BB67DA2E2C47D2893997B6BD174611DA78A6463929C4D2918F7A9CBA9801
 'use strict';
 import $log from 'hlog';
 import EnvironmentController from '../environment.controller';
@@ -23,6 +23,7 @@ class EnvironmentQueryController extends EnvironmentController {
         $log.info('clearQuery');
         this.domain.queryData = {};
         this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
@@ -32,6 +33,7 @@ class EnvironmentQueryController extends EnvironmentController {
             "environmentDesc": this.domain.queryData.environmentDesc,
             "rStatus":         this.domain.active == true ? "A" : "I",
             "businessUnit":    this.userData.businessUnit,
+            "queryLbu":        this.domain.queryData.usingChildren
         };
         this.environmentQueryService.getEnvironmentList(params)
             .then(data => {

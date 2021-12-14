@@ -1,4 +1,4 @@
-// LINT_TAG A1DB9FFA58BDBA9752C87F2131FAD3D6A4F1DC53DC949F6FECE8DC89549C3AED
+// LINT_TAG 894A1F0268167B74BCDDFF5D1FB28B79A4DBDA0AE76D2C6AD22FB83665FB97A9
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -23,6 +23,8 @@ class LoginIdQueryController extends LoginIdController {
         this.loginIdQueryService = loginIdQueryService;
         this.parentScope = $scope.$parent.$parent;
         let self = this;
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
 
         $scope.$on( 'tip:logout', () => {
             $log.info("loginIdQuery tip:logout");
@@ -62,6 +64,13 @@ class LoginIdQueryController extends LoginIdController {
         }
 
         lastLoggedInDateTo = lastLoggedInDateTo ? moment(new Date(lastLoggedInDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
+
+        if (this.domain.loginIdQuery.restrictAccessToCustomer) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.domain.loginIdQuery.restrictAccessToCustomer);
+        }
+        if (this.domain.loginIdQuery.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.domain.loginIdQuery.supplier);
+        }
 
         let params = {
             "loginid":                  this.domain.loginIdQuery.loginid,

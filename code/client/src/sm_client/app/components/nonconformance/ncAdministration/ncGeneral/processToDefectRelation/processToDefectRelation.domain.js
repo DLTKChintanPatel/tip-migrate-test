@@ -1,4 +1,4 @@
-// LINT_TAG C89E4116F9DC6720145B27DD6FEBB6C1728A51E42643E0001B8C4E2D352C5605
+// LINT_TAG 891D972775AD16D6496A4809F283C2BC7DEDD8F04505719928EA663ACD6E2E35
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -12,6 +12,7 @@ class processToDefectRelationDomain {
         this.gridSettings = {};
         this.processListGridData = [];
         this.selectedProcessIndex = -1;
+        this.usingChildren = false;
     }
 
     clear () {

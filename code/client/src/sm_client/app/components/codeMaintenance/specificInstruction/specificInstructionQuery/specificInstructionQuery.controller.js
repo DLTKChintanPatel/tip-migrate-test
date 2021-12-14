@@ -1,4 +1,4 @@
-// LINT_TAG BF00C13AB72320100F4BCA8760BD0DC89F8D05D13F61395BC317FF90C0616FC6
+// LINT_TAG D0C3549F19653F42FD8A0C79E86A413B3112A1F9F8ACB8236F5D8615DA0DF461
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -89,6 +89,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         this.specificInstructionQuery = {
             "activeRecords": true
         };
+        this.domain.usingChildren = false;
     }
 
     clear() {
@@ -127,7 +128,8 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
             "routeNumber":   this.specificInstructionQuery.routeNumber,
             "rStatus":       this.specificInstructionQuery.activeRecords == true ? "A" : (this.specificInstructionQuery.activeRecords == false ? "I" : this.specificInstructionQuery.activeRecords),
             "businessUnit":  this.userData.businessUnit,
-            "planNumber":    this.specificInstructionQuery.planNumber
+            "planNumber":    this.specificInstructionQuery.planNumber,
+            "queryLbu":      this.domain.usingChildren
         };
 
         this.specificInstructionQueryService.getSpecificInstructionQueryResult(params).then(data => {

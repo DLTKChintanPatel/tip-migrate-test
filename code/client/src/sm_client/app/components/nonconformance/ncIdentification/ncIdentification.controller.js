@@ -1,4 +1,4 @@
-// LINT_TAG 9EB144E618BB8B32224706AC8A78FEECEE0A7FA9DC2A8172A813BC36FA31C976
+// LINT_TAG AB6D913D883D30F34D2892E672ED773C6C17CE2EF37D83B9D81CA033F98CEFAF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -75,6 +75,7 @@ class NcIdentificationController extends NonconformanceController {
             }
         } else {
             this.ncsn = $stateParams.ncsn;
+            this.goToApprovals = $stateParams.goToApprovals;
         }
 
         this.userData = this.dataService.getUser().getUserData();
@@ -293,33 +294,37 @@ class NcIdentificationController extends NonconformanceController {
                     this.ncRecord = this.ncData.ncRecord;
                     this.setHoldRelData();
                     super.setHeaderInfo( this.ncRecord, this.parentScope );
-                    // let row = {
-                    //     "ncSupplier":    this.ncRecord.ncSupplier,
-                    //     "siteCode":      this.ncRecord.siteCode,
-                    //     "ncNumber":      this.ncRecord.ncnumber,
-                    //     "ncType":        this.ncRecord.ncType,
-                    //     "ncStatus":      this.ncRecord.ncStatus,
-                    //     "ncPartNumber":  this.ncRecord.ncPn,
-                    //     "ncDateCreated": this.ncRecord.ncDateCreat,
-                    //     "ncDateClosed":  this.ncRecord.ncDateCls,
-                    //     "ncSummary":     this.ncRecord.ncSummary,
-                    //     "ncPo":          this.ncRecord.ncPo,
-                    //     "ncLn":          this.ncRecord.ncLn,
-                    //     "releaseNum":    this.ncRecord.releaseNum,
-                    //     "isNcViewOnly":  true
-                    // };
-
-                    // this.domain.setNcList( [] );
-                    // this.domain.currentGridResults = [];
-                    // this.domain.currentNcRecordIndex = 0;
-                    // this.domain.setSelectedListRow( row );
                     this.updateWithNcRecord(this.ncRecord);
-                    this.setAccess();
-                    this.initUISortingOptions();
-                    this.loadNcIdentificationData();
-                    this.getWorkOrder();
-                    this.getAssociatedWo();
-                    this.serialMasterList = this.ncData.serialMaster;
+                    if (this.goToApprovals) {
+                        this.$state.go("app.nonconformance.ncapprovals", {});
+                    } else {
+                        // let row = {
+                        //     "ncSupplier":    this.ncRecord.ncSupplier,
+                        //     "siteCode":      this.ncRecord.siteCode,
+                        //     "ncNumber":      this.ncRecord.ncnumber,
+                        //     "ncType":        this.ncRecord.ncType,
+                        //     "ncStatus":      this.ncRecord.ncStatus,
+                        //     "ncPartNumber":  this.ncRecord.ncPn,
+                        //     "ncDateCreated": this.ncRecord.ncDateCreat,
+                        //     "ncDateClosed":  this.ncRecord.ncDateCls,
+                        //     "ncSummary":     this.ncRecord.ncSummary,
+                        //     "ncPo":          this.ncRecord.ncPo,
+                        //     "ncLn":          this.ncRecord.ncLn,
+                        //     "releaseNum":    this.ncRecord.releaseNum,
+                        //     "isNcViewOnly":  true
+                        // };
+
+                        // this.domain.setNcList( [] );
+                        // this.domain.currentGridResults = [];
+                        // this.domain.currentNcRecordIndex = 0;
+                        // this.domain.setSelectedListRow( row );
+                        this.setAccess();
+                        this.initUISortingOptions();
+                        this.loadNcIdentificationData();
+                        this.getWorkOrder();
+                        this.getAssociatedWo();
+                        this.serialMasterList = this.ncData.serialMaster;
+                    }
                 }
             });
         } else {
@@ -934,7 +939,7 @@ class NcIdentificationController extends NonconformanceController {
                         //ncRecordParams.parentNcsn = this.dataService.tempNcData.ncRecord.ncsn ? this.dataService.tempNcData.ncRecord.ncsn : this.domain.parentNcData.ncsn;
                         ncRecordParams.parentNcLetter = this.dataService.tempNcData.ncLetter;
                         ncRecordParams.parentLineNumber = this.dataService.tempNcData.lineNumber;
-                        ncRecordParams.nonconformance.ncReferenceDoc = this.dataService.tempNcData.ncRecord.ncnumber ? this.dataService.tempNcData.ncRecord.ncnumber : this.domain.parentNcData.ncnumber;
+                        ncRecordParams.nonconformance.ncReferenceDoc = this.domain.parentNcData.ncnumber ? this.domain.parentNcData.ncnumber : this.dataService.tempNcData.ncRecord.ncnumber;
                         ncRecordParams.nonconformance.ncFailChain = this.dataService.tempNcData.ncRecord.ncFailChain ? this.dataService.tempNcData.ncRecord.ncFailChain : this.domain.parentNcData ? this.domain.parentNcData.ncFailChain : null;
                         //if sends null set this and parent on server side
                         if (this.dataService.tempNcData.ncRecord.ncFailChainLvl) {
@@ -2325,6 +2330,10 @@ class NcIdentificationController extends NonconformanceController {
                         }
                         if (uiLayoutObj.adminDrawerView) {
                             this.NCDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements);
+                            this.originalNCDrawerView = [];
+                            this.NCDrawerView.forEach(drawerRecord => {
+                                this.originalNCDrawerView.push(drawerRecord);
+                            });
                         }
                         if (uiLayoutObj.popupView) {
                             this.popupView = this.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
@@ -2521,7 +2530,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditiableOnWaWclCls("F", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
         // $('#ncSummary').attr('contenteditable', !this.lookUpUIElementById["ncSummary"].isReadOnly);
         this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editSupplierWoReverse, statusList));
-        this.setElementState("ncSupPn", "F", this.domain.isNcCreating && !this.isFromNcUIConfig ? "D" : this.ncType.supplierPartValidate, "F");
+        this.setElementState("ncSupPn", "F", this.ncType.supplierPartValidate, "F");
         this.setElementState("operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F");
         this.setElementState("partFamily", this.ncType.lockPartFam, this.ncType.partFamilyValidate, "F");
         this.setElementState("planner", this.ncType.lockPlannerFld, this.ncType.plannerValidate, "F");
@@ -4225,7 +4234,9 @@ class NcIdentificationController extends NonconformanceController {
         }
         if (this.domain.isNcCreating || this.dataService.childNcCreating) {
             this.ncRecord.ncInspector = this.userData.loginId;
-            this.ncRecord.ncDateCreat = this.getCurrentDate();
+            this.dataService.getCurrentDBTime().then(result => {
+                this.ncRecord.ncDateCreat = result.data.currentDate;
+            });
             if (this.userData.restrictCustomer) {
                 this.ncRecord.customerNumber = this.userData.restrictCustomer;
             }
@@ -5616,7 +5627,8 @@ class NcIdentificationController extends NonconformanceController {
         this.domain.findFormLoaded.operation = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let findFormParams = {};
-            findFormParams.appliesTo = [ "APPLIES_TO_NC" ];
+            findFormParams.appliesTo = [];
+            findFormParams.unsetAll = true;
             findFormParams.useFactoryToOperation = this.ncType.useFactoryToOperation;
             findFormParams.factory = this.ncRecord.ncFactoryCode;
             findFormParams.workOrder = this.ncRecord.workOrder;

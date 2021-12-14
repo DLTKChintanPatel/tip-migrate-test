@@ -1,4 +1,4 @@
-// LINT_TAG 7D6651E3E95B0199A778537ECD769A05A3714D9945DB7B5F80EB98A52A78482A
+// LINT_TAG B9470BFFF13B0A66D6296A748BC4F870C90BB05D52ED06C80AF37F1A87138487
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -37,6 +37,7 @@ class projectToNcrApprovalRelationQueryController extends projectToNcrApprovalRe
             "project":        this.queryData.project ? this.queryData.project.toUpperCase() : "",
             "contract":       this.queryData.contract ? this.queryData.contract : "",
             "priorityRating": this.queryData.priorityRating ? this.queryData.priorityRating : "",
+            "queryLbu":       this.domain.usingChildren
         };
         this.dataService.getNCProjectList(params)
             .then(data => {
@@ -74,6 +75,7 @@ class projectToNcrApprovalRelationQueryController extends projectToNcrApprovalRe
 
     clearProject() {
         this.queryData = [];
+        this.domain.usingChildren = false;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 446217B50991A059DCE88DF46241ECEBEC1120E797978A3BBD5487E44E2AAD6C
+// LINT_TAG 1C703EA1CA64A7642D839F1E8A40F12A4B1700871723FBEE4BDBBB0CC7D9ADC5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,7 +7,7 @@ import GridController from '../../../../grid/grid.controller';
 
 class NcTaskPlanTemplateController extends ComponentController {
     constructor(name, dataService, nctaskplantemplatedomain, nctaskplantemplateservice, $state, $stateParams, $q, $scope, $timeout) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, nctaskplantemplatedomain);
         this.domain = nctaskplantemplatedomain;
         this.nctaskplantemplateservice = nctaskplantemplateservice;
         this.dataService = dataService;

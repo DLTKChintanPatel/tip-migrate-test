@@ -1,4 +1,4 @@
-// LINT_TAG B201F0C3A2F2BDFACDBD4B4419A80B3D8CA096E0B82861C0C6FEDE0DC6BFC2D0
+// LINT_TAG 5C0CD5EDD612224BFE2412D1181ABD3BD1C91425E90588CCE3D71C661B1E8906
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -6,7 +6,7 @@ import ComponentController from '../../components.controller';
 //insert code here
 class AuditTypeToCommonRelation extends ComponentController {
     constructor ( name, dataService, amaudittypetocommonrelationdomain, amAuditTypeToCommonRelationService, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope, $timeout );
+        super( name, dataService, $state, $q, $scope, amaudittypetocommonrelationdomain);
         this.domain = amaudittypetocommonrelationdomain;
         this.relationScope = $scope;
         this.Scope = $scope.vm;
@@ -69,11 +69,11 @@ class AuditTypeToCommonRelation extends ComponentController {
         }
     }
 
-    allowPrev(){
+    allowPrev() {
         return this.domain.auditTypeList && this.domain.auditTypeList.length && this.domain.currentRecordIndex > 0;
     }
 
-    allowNext(){
+    allowNext() {
         return this.domain.auditTypeList && this.domain.auditTypeList.length && this.domain.currentRecordIndex < (this.domain.auditTypeList.length - 1) ;
     }
 }

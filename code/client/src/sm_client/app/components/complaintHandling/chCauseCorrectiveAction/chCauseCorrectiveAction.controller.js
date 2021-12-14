@@ -1,4 +1,4 @@
-// LINT_TAG 3D670B1342864489EABF0C62F8FF03FA2EAB3DB1823BCD577DEEF44DB7FA7FA
+// LINT_TAG C1D026443CC2D16F15838045CD2B505683BB985BF0A46861623B67484BE81250
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -1201,7 +1201,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 e.component.selectRowsByIndexes( 0 );
                 this.setData( e.component.getSelectedRowsData( 0 )[0] );
             } else {
-                this.setData( e.component.getSelectedRowsData( 0 ) );
+                this.setData( e.component.getSelectedRowsData( 0 )[0] );
             }
         };
         gridConfig.paging = {

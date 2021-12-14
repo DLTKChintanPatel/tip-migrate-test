@@ -1,4 +1,4 @@
-// LINT_TAG C9A150A11F67CE2E2C86A09A88C7DAD50F11A66180A2BFEE6C417C99A0DAC8E2
+// LINT_TAG 68C1D3EED2D863A74581E317330331D73C745BEA8F8B50AFEF59E6E290C4B689
 'use strict';
 import $log from 'hlog';
 
@@ -15,6 +15,7 @@ class TaskCodeDomain {
         this.originalGridData = [];
         this.currentTaskCodeGridResults = [];
         this.allAttachmentBarSettings = [];
+        this.usingChildren = false;
     }
 
     createRecord() {

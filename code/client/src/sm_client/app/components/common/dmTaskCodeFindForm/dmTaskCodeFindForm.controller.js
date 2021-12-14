@@ -1,4 +1,4 @@
-// LINT_TAG A6C8FD8CA8E42227F01C44D2602578E1E136CE6056D72C25B990B7258FD401F2
+// LINT_TAG C63313AA3793A78DA60158DE62D61BA541FAEEE0278529432BB15ABF58D56761
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -256,6 +256,7 @@ class DmTaskCodeFindFormController {
     getTaskCodeNotesData(data) {
         if (data) {
             this.taskCodeAttachSettings.attachmentGrp = data.attachGrpTaskPlan;
+            this.taskCodeAttachSettings.businessUnit = data.businessUnit;
             this.dmTaskCodeNotes = data.stringTaskPlanMtsn;
         }
     }

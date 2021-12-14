@@ -1,4 +1,4 @@
-// LINT_TAG D274903E08E396E75C0542F4A506F6A6C5E1FA5D98136441253AEBE39EECF34B
+// LINT_TAG A35B0FB99393CF97EB04A1839B2EE8969A0C6EE5F49AE33FF8614350A7FDDC36
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -63,7 +63,12 @@ class ChangeClassificationController extends ComponentController {
         this.changeClassificationService.saveUpdateChangeClassification( params )
             .then( data => {
                 $log.info( 'saveUpdateChangeClassification: ', data );
-                if ( data.message ) {
+                if (data.message == "DUPLICATE_CHANGE_CLASSIFICATION") {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(() => {
+                            this.doFocus("Change_Classification");
+                        });
+                } else if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let changeClassificationRecord = data.changeClassificationRecord;

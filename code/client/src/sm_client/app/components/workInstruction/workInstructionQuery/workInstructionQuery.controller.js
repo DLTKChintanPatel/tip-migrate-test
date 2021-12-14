@@ -1,4 +1,4 @@
-// LINT_TAG A6436E761B82D8298FC06D1125E9BA508D02DD202942E4BF7280C4929C4AC8AB
+// LINT_TAG 37A1D24A5AA031F1BBAA60166949ED0998D4F6CD6596DF63E10831FF31E96FA1
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -20,6 +20,7 @@ import { openRepairOrderFindForm } from '../../common/repairOrderFindForm/repair
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openSkillLevelFindForm } from '../../common/skillLevelFindForm/skillLevelFindForm.controller';
 import { openWorkOrderTypeFindForm } from '../../common/workOrderTypeFindForm/workOrderTypeFindForm.controller';
+import lodash from 'lodash';
 
 class WorkInstructionQueryController extends WorkInstructionController {
     constructor ( dataService, workinstructiondomain, workInstructionQueryservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
@@ -51,6 +52,8 @@ class WorkInstructionQueryController extends WorkInstructionController {
         this.domain.workInstructions.disallowApprove = true;
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         let self = this;
         this.findFormLoaded = {};
 
@@ -85,9 +88,13 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     queryRouting() {
+        if (this.domain.queryData.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
+        }
         this.domain.workInstructions = {};
         this.domain.workInstructions.header = {};
         this.domain.workInstructions.queryType = "routing";
+        this.domain.queryData.routingTypeList = this.getQueryRoutingTypeList();
 
         this.domain.selectedRouting = null;
         let params = {
@@ -95,7 +102,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
             "routeCode":            this.domain.queryData.routeCode ? this.domain.queryData.routeCode.toUpperCase() : "",
             "description":          this.domain.queryData.description,
             "routingNumber":        this.domain.queryData.routingNumber,
-            "routingReleased":      this.domain.queryData.routingReleased,
+            "routingReleased":      this.domain.queryData.routingReleased === true ? 'T' : this.domain.queryData.routingReleased === false ? 'F' : null,
             "routeRev":             this.domain.queryData.routeRev,
             "mrpRevision":          this.domain.queryData.mrpRevision,
             "alternate":            this.domain.queryData.alternate,
@@ -104,8 +111,8 @@ class WorkInstructionQueryController extends WorkInstructionController {
             "ncNumber":             this.domain.queryData.ncNumber,
             "dateRevisedFrom":      this.domain.queryData.dateRevisedFrom ? this.dateToFrmtDate(this.domain.queryData.dateRevisedFrom) : null,
             "dateRevisedTo":        this.domain.queryData.dateRevisedTo ? this.dateToFrmtDate(this.domain.queryData.dateRevisedTo) : null,
-            "whoModified":          this.domain.queryData.whoModifiedwhoModified,
-            "routingType":          this.domain.queryData.routingType, //routeType
+            "whoModified":          this.domain.queryData.revisedBy,
+            "routingTypeList":      this.domain.queryData.routingTypeList, //routeType
             "operationCode":        this.domain.queryData.operationCode,
             "workCenter":           this.domain.queryData.workCenter,
             "departmentCode":       this.domain.queryData.departmentCode,
@@ -229,7 +236,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
         this.domain.dataObject.mdDateReleasedFrom = null;
         this.domain.dataObject.mdDateReleasedTo = null;
         this.domain.dataObject.mdSerialNumber = "";
-        this.domain.dataObject.mdCurrentSNAssignment = undefined;
+        this.domain.dataObject.currentSNAssignment = undefined;
         this.domain.dataObject.routingReleased = undefined;
         this.domain.dataObject.fromHost = undefined;
     }
@@ -253,6 +260,9 @@ class WorkInstructionQueryController extends WorkInstructionController {
         }
         if (this.domain.dataObject.mdPartNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.dataObject.mdPartNumber);
+        }
+        if (this.domain.dataObject.mdCustomerNumber) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.domain.dataObject.mdCustomerNumber);
         }
 
         this.dataService.getWOQueryResult( params ).then( data => {
@@ -306,7 +316,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
             "fracasIdentifier":        this.domain.dataObject.mdFracasIdentifier ? this.domain.dataObject.mdFracasIdentifier : null,
             "warehouse":               this.domain.dataObject.mdWareHouse ? this.domain.dataObject.mdWareHouse : null,
             "serialNmber":             this.domain.dataObject.mdSerialNumber ? this.domain.dataObject.mdSerialNumber : null,
-            "mdCurrentSNAssignment":   this.domain.dataObject.mdCurrentSNAssignment == true ? 'T' : (this.domain.dataObject.mdCurrentSNAssignment == false ? 'F' : this.domain.dataObject.mdCurrentSNAssignment),
+            "currentSNAssignment":     this.domain.dataObject.currentSNAssignment == true ? 'T' : (this.domain.dataObject.currentSNAssignment == false ? 'F' : this.domain.dataObject.currentSNAssignment),
             "partStdCost":             this.domain.dataObject.mdPartStandardCost ? this.domain.dataObject.mdPartStandardCost : null,
             "actualCost":              this.domain.dataObject.mdActualCost ? this.domain.dataObject.mdActualCost : null,
             "totalIncurredCost":       this.domain.dataObject.mdTotalIncurCost ? this.domain.dataObject.mdTotalIncurCost : null,
@@ -632,6 +642,27 @@ class WorkInstructionQueryController extends WorkInstructionController {
         if (data && data.workOrderType) {
             this.domain.dataObject.mdWOType = data.workOrderType;
         }
+    }
+
+    getQueryRoutingTypeList() {
+        let queryRouteType = [];
+        let primary = lodash.get(this, 'queryRouteType.primary');
+        let standard = lodash.get(this, 'queryRouteType.standard');
+        let rework = lodash.get(this, 'queryRouteType.rework');
+        let other = lodash.get(this, 'queryRouteType.other');
+        if (primary === true || this.isNullOrUndefined(primary)) {
+            queryRouteType.push("P");
+        }
+        if (standard === true || this.isNullOrUndefined(standard)) {
+            queryRouteType.push("S");
+        }
+        if (rework === true || this.isNullOrUndefined(rework)) {
+            queryRouteType.push("R");
+        }
+        if (other === true || this.isNullOrUndefined(other)) {
+            queryRouteType.push("O");
+        }
+        return queryRouteType;
     }
 }
 

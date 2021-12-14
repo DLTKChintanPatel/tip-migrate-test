@@ -1,4 +1,4 @@
-// LINT_TAG 7B135C3133B7994CDAFF1A7A6F431B3D2A9CCB9F2D9A9C8DB01B765575DEDA71
+// LINT_TAG F4A2DAFCEB6DDC4A16BF1A6EAE8FD0B0291489744E30C5271A45144A10A2279A
 'use strict';
 import $log from 'hlog';
 import TmRoomSetupController from '../tmRoomSetup.controller';
@@ -26,6 +26,7 @@ class TmRoomSetupQueryController extends TmRoomSetupController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class TmRoomSetupQueryController extends TmRoomSetupController {
             "roomSetup":     this.domain.queryData.roomSetup,
             "roomSetupDesc": this.domain.queryData.roomSetupDesc,
             "rStatus":       this.domain.active == true ? "A" : "I",
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit":  this.userData.businessUnit,
+            "queryLbu":      this.domain.usingChildren
         };
         this.dataService.getTmRoomSetupList( params )
             .then( data => {

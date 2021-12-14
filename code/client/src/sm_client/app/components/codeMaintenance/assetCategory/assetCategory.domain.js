@@ -1,4 +1,4 @@
-// LINT_TAG B98435B0462C36B26591F71FF383B3B4BAD45FFC6F51D613E54C19BB67C2D27E
+// LINT_TAG BC82174BC56C89405FCCAD99FCFF05801827BC0CA4F395683E2AF57C97CDD648
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,7 @@ class AssetCategoryDomain {
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
         this.gridSettings = {};
+        this.usingChildren = false;
     }
 
     createRecord() {

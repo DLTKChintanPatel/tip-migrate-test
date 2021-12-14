@@ -1,4 +1,4 @@
-// LINT_TAG C9053267FD3C96CF062CE675376BC259B8C420EA6E2D383367807E41A980AB35
+// LINT_TAG 8358999732F10F5669762E7F1EA4A7C441DB1895F29BE88F112D2DB04299634E
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -25,6 +25,8 @@ class OperationToCommonCritController extends OperationToCommonRelation {
         this.screenIsViewOnly = false;
         if (this.domain.accessType == "V") {
             this.screenIsViewOnly = true;
+        } else {
+            this.screenIsViewOnly = false;
         }
 
         this.originalGridData = [];
@@ -72,7 +74,8 @@ class OperationToCommonCritController extends OperationToCommonRelation {
         if ( this.domain.currentSelectedOperationRecord ) {
             let params = {
                 "operation":    this.domain.currentSelectedOperationRecord.operationCode,
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedOperationRecord.businessUnit : this.userData.businessUnit,
+                "queryLbu":     this.domain.usingChildren
             };
             this.operationToCommonCritService.getOperationToCommonCriteriaList( params ).then(data =>{
                 if (data.message) {
@@ -116,12 +119,15 @@ class OperationToCommonCritController extends OperationToCommonRelation {
         gridConfig['onContentReady'] = (e) => {
             superOnContentReady(e);
             $log.info('onContentReady', e);
-            let keys = e.component.getSelectedRowKeys();
-            let lastSelectedRow = self.currentSelectedRecord;
-            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-                e.component.selectRowsByIndexes(0);
-            } else if (lastSelectedRow) {
-                this.changeSelectedRow();
+            if (self.operationToCommonCritListGridData && self.operationToCommonCritListGridData.length > 0) {
+                let keys = e.component.getSelectedRowKeys();
+                let lastSelectedRow = self.currentSelectedRecord;
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    self.currentSelectedRecord = self.operationToCommonCritListGridData[0];
+                } else if (lastSelectedRow) {
+                    this.changeSelectedRow();
+                }
             }
         };
         gridConfig['onRowClick'] = (e) => {
@@ -238,14 +244,14 @@ class OperationToCommonCritController extends OperationToCommonRelation {
         };
 
         gridConfig.onEditingStart = (row) => {
+            this.currentSelectedRecord = row.data;
+            this.oldData = angular.copy(this.currentSelectedRecord);
+            this.changeSelectedRow();
             if (this.currentSelectedRecord != row.data && this.relationDataEdited) {
                 row.cancel = true;
             } else if (row.data.businessUnit != this.userData.businessUnit) {
                 row.cancel = true;
             } else {
-                this.currentSelectedRecord = row.data;
-                this.oldData = angular.copy(this.currentSelectedRecord);
-                this.changeSelectedRow();
                 row.cancel = false;
             }
             if (row.column && row.column.dataField && (row.column.dataField == 'revisedBy' || row.column.dataField == 'dateRevised' || row.column.dataField == 'originatingBusinessUnit' ||
@@ -352,7 +358,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
             "criteriaCode":        row.criteriaCode.toUpperCase(),
             "critCodeOrder":       row.critCodeOrder ? row.critCodeOrder : null,
             "warehouse":           row.warehouse ? row.warehouse : null,
-            "businessUnit":        row.businessUnit,
+            "businessUnit":        this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedOperationRecord.businessUnit : this.userData.businessUnit,
             "loginId":             this.userData.loginId,
             "ipOperationToCritPk": row.ipOperationToCritPk ? row.ipOperationToCritPk : 0,
             "isNew":               row.isNew ? row.isNew : false
@@ -372,7 +378,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
         if (selectedCriterias && selectedCriterias.length > 0) {
             let params = {
                 "opToCritList": selectedCriterias,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedOperationRecord.businessUnit : this.userData.businessUnit,
             };
             this.operationToCommonCritService.saveMultipleOperationToCommonCriteria(params).then(data => {
                 if (data.message) {

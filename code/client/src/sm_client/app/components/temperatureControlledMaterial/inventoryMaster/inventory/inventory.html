@@ -40,7 +40,7 @@
             <div class="row">
                 <input id="toolNumInput" ng-disabled="vm.disableFldBasedOnCondition()" capitalize="true" maxlength="50"
                        ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.showToolNumAsterisk()}" 
-                       type="text" ng-model="vm.record.toolNum" ng-blur="vm.findStorageLocationOnBlur()"
+                       type="text" ng-model="vm.record.toolNum" ng-blur="vm.findStorageLocationOnBlur(true)"
                        style="width:80%" name="toolNumInput" autocomplete="off"
                        ng-focus="vm.helpModalListener(vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER, 'STORAGE_LOCATION_ASSET_NUMBER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:2')">
                 <span ng-hide="vm.disableFldBasedOnCondition()"
@@ -495,6 +495,21 @@
                        ng-model="vm.record.preReleaseNumber"  maxlength="50"
                        style="width:80%" name="none" autocomplete="off"
                        ng-focus="vm.helpModalListener(vm.vari[0].PRE_RELEASE_NUMBER, 'RELEASE_NUMBER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:40')">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-4">
+            <div class="row">
+                <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+            </div>
+            <div class="row">
+                <select id="stockRoomLocation" ng-model="vm.record.stockRoomLocation"
+                        class="form-control" ng-change="vm.dataChanged()"
+                        ng-class="{'required-field': vm.domain.imSetup.stockRoomLocationValidate === 'V'}"
+                        ng-disabled="vm.disableEditRecord()"
+                        style="width:80%" autocomplete="off"
+                        ng-options="temp.location as (temp.location  + (temp.locationDesc ? ' - ' + temp.locationDesc : '')) for temp in vm.gtLocationList"></select>
             </div>
         </div>
     </div>

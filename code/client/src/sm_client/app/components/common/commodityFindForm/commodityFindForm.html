@@ -32,7 +32,10 @@
                                 <label >{{vm.vari[0].COMMODITY_CODE}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.commodity"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control input-sm uppercase" list="commodityCodeMRUList" ng-model="vm.findForm.commodity"  name="none" autocomplete="off"/>
+                                <datalist id="commodityCodeMRUList">
+                                    <option ng-repeat="commodityCodeMRUData in vm.commodityCodeMRUValues" value="{{commodityCodeMRUData}}"></option>
+                                </datalist>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">

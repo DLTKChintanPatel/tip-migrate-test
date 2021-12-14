@@ -22,9 +22,12 @@
                                 </div>
                                 <!-- <input type="text"  ng-value="vm.userData.restrictSupplier" class="form-control" disabled> -->
                                 <div class="col-sm-8 has-feedback" ng-if="vm.internalUser">
-                                    <input type="text" ng-model="vm.supplier" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier')" class="form-control" ng-change="vm.updateSiteCode()"
+                                    <input type="text" list="supplierMRUList" ng-model="vm.supplier" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier')" class="form-control" ng-change="vm.updateSiteCode()"
                                      name="none" autocomplete="off"/>
-                                    <span ng-click="vm.openNcSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i
+                                    <datalist id="supplierMRUList">
+                                        <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                                    </datalist>
+                                     <span ng-click="vm.openNcSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i
                                             class="fa fa-ellipsis-v" /></span>
                                     <br/>
                                 </div>

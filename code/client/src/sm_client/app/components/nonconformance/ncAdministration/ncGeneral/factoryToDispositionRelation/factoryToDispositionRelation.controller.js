@@ -1,4 +1,4 @@
-// LINT_TAG DB6F20B04C3B90512A9AC388DE5DCC60775AA4ED4277048B045CE0A3E7FFBA53
+// LINT_TAG 51F18EF5D640F4553E943F1F3664929A7275E22F4F6B620B1AB7C767964D8AAC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,7 +7,7 @@ import GridController from '../../../../grid/grid.controller';
 
 class FactoryToDispositionRelationController extends ComponentController {
     constructor(name, dataService, factorytodispositionrelationdomain, factorytodispositionrelationservice, $state, $stateParams, $q, $scope, $timeout) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, factorytodispositionrelationdomain);
         this.domain = factorytodispositionrelationdomain;
         this.factorytodispositionrelationservice = factorytodispositionrelationservice;
         this.dataService = dataService;
@@ -22,8 +22,9 @@ class FactoryToDispositionRelationController extends ComponentController {
 
     getFactoryData(factoryData, onClick) {
         let params = {
-            "businessUnit": this.userData.businessUnit,
-            "factoryCode":  factoryData.factoryCode,
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedFactory.businessUnit : this.userData.businessUnit,
+            "factoryCode":  this.domain.selectedFactory.factoryCode,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getFactoryDispCommentsData(params)
             .then(data => {

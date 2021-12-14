@@ -1,4 +1,4 @@
-// LINT_TAG 59C18ACBA64F68D566C2A21B0D24E8BCE205443CCDCF403FF48DD20FC01BDFEA
+// LINT_TAG E7D3652047DF7FD7C787407D667C1041450C40699F61E6240144AD2D533D4B69
 'use strict';
 import $log from 'hlog';
 import AssetCategoryController from '../assetCategory.controller';
@@ -22,6 +22,7 @@ class AssetCategoryQueryController extends AssetCategoryController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData () {
@@ -31,6 +32,7 @@ class AssetCategoryQueryController extends AssetCategoryController {
             "categoryDesc": this.domain.queryData.categoryDesc,
             "status":       this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.usingChildren
 
         };
         this.listAssetCategory( params )

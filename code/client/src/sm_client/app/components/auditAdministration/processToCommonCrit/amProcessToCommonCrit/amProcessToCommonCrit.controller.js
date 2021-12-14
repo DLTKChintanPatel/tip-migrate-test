@@ -1,4 +1,4 @@
-// LINT_TAG A648AA11E63060DF9AA3287CD76ABC1F02456B2DA09CC64BB0B826696859716F
+// LINT_TAG D2B0FD837FC08E0416F82013B567DEC20A5CCDD3E1E2A71B651EDD169D27C909
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
@@ -77,7 +77,8 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
                 "parentBusinessUnit":     this.userData.masterBusinessUnit,
                 "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
                 "activatedCriterias":     !this.queryInactiveCriterias,
-                "getAllRecords":          false
+                "getAllRecords":          false,
+                "queryLbu":               this.domain.usingChildren,
             };
             this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params).then(data =>{
                 if (data.message) {

@@ -75,8 +75,11 @@
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.workCenter" name="none" autocomplete="off"
+                    <input type="text" class="form-control" list="workCenterMRUList" ng-model="vm.record.workCenter" name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:7')" >
+                    <datalist id="workCenterMRUList">
+                        <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                    </datalist>
                     <span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -97,8 +100,11 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GT_SUPPLIER}}">{{vm.vari[0].GT_SUPPLIER}}</label>
-                    <input ng-disabled="vm.record.reportOption != 'E'" type="text" class="form-control" ng-model="vm.record.supplier" name="none" autocomplete="off"
+                    <input ng-disabled="vm.record.reportOption != 'E'" type="text" class="form-control" list="supplierMRUList" ng-model="vm.record.supplier" name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].GT_SUPPLIER, 'Supplier', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:10')" >
+                    <datalist id="supplierMRUList">
+                        <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                    </datalist>
                     <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">

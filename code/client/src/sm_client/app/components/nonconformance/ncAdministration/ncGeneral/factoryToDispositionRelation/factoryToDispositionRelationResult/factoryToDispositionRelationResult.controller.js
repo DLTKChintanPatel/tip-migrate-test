@@ -1,4 +1,4 @@
-// LINT_TAG 93661CB35C3544E66998CAFB03CB67C0EBA77A270E78849F8015A5E39821E457
+// LINT_TAG 3B4283ABDC8F9D3A5BD3D59FAEB8D26F34D9E66AB7FF1F054779B8D790B5DC77
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -97,8 +97,9 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
 
     loadFactoryToDispositionData() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedFactory.businessUnit : this.userData.businessUnit,
             "factoryCode":  this.domain.selectedFactory.factoryCode,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getFactoryDispCommentsData(params)
             .then(data => {
@@ -148,7 +149,10 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
     deleteRelation() {
         let params = {
             "ncStdDspToFctPk": this.selectedRelation.ncStdDspToFctPk,
-            "factoryCode":     this.domain.selectedFactory.factoryCode
+            "factoryCode":     this.domain.selectedFactory.factoryCode,
+            "queryLbu":        this.domain.usingChildren,
+            "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedFactory.businessUnit : this.userData.businessUnit,
+
         };
         this.dataService.deleteFactoryToDispositionComment(params).then(data => {
             if (data.data.message) {
@@ -227,12 +231,17 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && !self.newRec) {
-                e.component.selectRowsByIndexes(0);
-                self.selectedRelationIndex = 0;
-                self.selectedRelation = self.factoryToDispositionRelationGridData[self.selectedRelationIndex];
+            if (self.factoryToDispositionRelationGridData && self.factoryToDispositionRelationGridData.length > 0) {
+                if (keys.length == 0 && !self.newRec) {
+                    e.component.selectRowsByIndexes(0);
+                    self.selectedRelationIndex = 0;
+                    self.selectedRelation = self.factoryToDispositionRelationGridData[self.selectedRelationIndex];
+                } else {
+                    e.component.selectRowsByIndexes(self.newRec);
+                }
             } else {
-                e.component.selectRowsByIndexes(self.newRec);
+                self.selectedRelation = null;
+                self.disableDeleteButton = true;
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -247,11 +256,14 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
             if (e.selectedRowsData.length > 0) {
                 if (e.selectedRowsData[0].businessUnit != self.userData.businessUnit) {
                     self.disableDeleteButton = true;
+                    e.component.columnOption("shortDesc", "allowEditing", false);
                 } else {
                     self.disableDeleteButton = false;
+                    e.component.columnOption("shortDesc", "allowEditing", false);
                 }
             } else {
                 this.disableDeleteButton = true;
+                e.component.columnOption("shortDesc", "allowEditing", false);
             }
         };
         gridConfig.onRowClick = (e) => {
@@ -443,6 +455,8 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
             }
         }
         if (!exists) {
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedFactory.businessUnit : this.userData.businessUnit;
+            params.queryLbu = this.domain.usingChildren;
             this.dataService.saveFactoryToDispComment(params).then(result => {
                 if (result.data.message) {
                     if (result.data.message == "ENTER_VALID_DISP_COMMENT") {

@@ -1,4 +1,4 @@
-// LINT_TAG AF969A83676A27AADBAB71086402D0AC85F983DA0DE4E16707CE211A1A3446B1
+// LINT_TAG BACF7A9054A0F11765B727456D5BFB5206689D6B36EC62B8946D916C3292E994
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -21,6 +21,8 @@ class QueryBuildController extends PurchasingDetailController {
         this.purchaseData = this.queryBuildService.purchaseData;
 
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
         let self = this;
 
         if (this.vari) {
@@ -80,6 +82,12 @@ class QueryBuildController extends PurchasingDetailController {
     getQueryData() {
         if (this.purchaseData.partNumSearch) {
             this.dataService.addMRUEntry('partNumberMRU', this.purchaseData.partNumSearch);
+        }
+        if (this.purchaseData.supplierSearch) {
+            this.dataService.addMRUEntry('supplierMRU', this.purchaseData.supplierSearch);
+        }
+        if (this.purchaseData.commodityCode) {
+            this.dataService.addMRUEntry('commodityCodeMRU', this.purchaseData.commodityCode);
         }
         this.queryBuildService.opLineIndex = -1;
         this.queryBuildService.origPoLine = null;

@@ -1,4 +1,4 @@
-// LINT_TAG 968CA5B88F8BDF47C741812909E9AE49CF9F81EC213A34903F5166AA66E8DF1E
+// LINT_TAG BE68153848EA156A3E44237C1DB64F76D0D82919E639363A8D326B2CF35E6E40
 'use strict';
 import $log from 'hlog';
 
@@ -15,6 +15,7 @@ class ProcedureCodeDomain {
         this.originalGridData = [];
         this.gridSettings = {};
         this.routingListGridData = [];
+        this.usingChildren = false;
     }
 
     createRecord() {

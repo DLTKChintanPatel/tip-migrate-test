@@ -1,4 +1,4 @@
-// LINT_TAG C60C52B4D7D5F52DAF0B722873E92E93448CFEA7FEB94AB4BA4590720824A9FE
+// LINT_TAG 58AC76DD7F7040572A096FCD853A1C2DAF7A82E8D60E34B7E659942570556BD3
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -9,6 +9,8 @@ class programToNcrApprovalRelationDomain {
         AP.set( this, {} );
         this.programCodeList = [];
         this.originalGridData = [];
+        this.selectedFactory = null;
+        this.usingChildren = false;
     }
 
     clear () {

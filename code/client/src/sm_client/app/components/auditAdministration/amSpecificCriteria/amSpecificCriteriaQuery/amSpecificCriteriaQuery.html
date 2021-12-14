@@ -13,6 +13,7 @@
             <div class="col-sm-5">
                 <div class="row">
                     <div class="pull-right">
+                        <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.query.usingChildren" class="dx-check-box-font-fix"></div></span>
                         <div dx-check-box='{value: true}' ng-model="vm.domain.query.active"
                         ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:1')"></div>
                         <label>{{vm.vari[0].ACTIVE}}</label>
@@ -25,13 +26,13 @@
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.query.partNumber" name="none" autocomplete="off"
+                        <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.domain.query.partNumber" name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:2')" >
-                        <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                        <datalist id="partNumberMRUList">
+                            <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
+                        </datalist>
+                        <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
-                            <datalist id="partNumberMRUList">
-                                <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
-                            </datalist>
                         </span>
                     </div>
                 </div>
@@ -40,14 +41,14 @@
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                        <input type="text" class="form-control" ng-blur="vm.updatedSupplier()" ng-model="vm.domain.query.supplierNumber" name="none" autocomplete="off"
+                        <input type="text" class="form-control" ng-blur="vm.updatedSupplier()" list="supplierMRUList" ng-model="vm.domain.query.supplierNumber" name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:3')" >
-                            <span ng-click="vm.openSupplierFind()" list="supplierMRUList" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
-                                <i class="fa fa-ellipsis-v"></i>
-                                <datalist id="supplierMRUList">
-                                    <option ng-repeat="mruData in vm.supplierMRUValues" value="{{mruData}}"></option>
-                                </datalist>
-                            </span>
+                        <datalist id="supplierMRUList">
+                            <option ng-repeat="mruData in vm.supplierMRUValues" value="{{mruData}}"></option>
+                        </datalist>
+                        <span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
                     </div>
                 </div>
             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG C0697BB41E25E713FE800B95BA59D5BB3501292FF430F11F0F5A32D5FF35A7DC
+// LINT_TAG 5443A781AA222163715698906E3AE7031D4D3A8E9B9CA2DB45B153987EFCA4CD
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +14,7 @@ class TmTrainingMethodDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentGridResults = [];
+        this.usingChildren = false;
     }
 
     createRecord() {

@@ -14,6 +14,7 @@
         </div>
         <div class="pull-right col-md-6">
             <div class="pull-right">
+                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
                 <button class="btn btn-md btn-primary ng-binding" ng-click="vm.clear()">Clear</button>
                 <button class="btn btn-md btn-primary ng-binding" ng-click="vm.performQuery()">Ok</button>
             </div>

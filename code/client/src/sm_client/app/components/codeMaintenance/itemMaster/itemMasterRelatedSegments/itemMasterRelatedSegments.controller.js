@@ -1,4 +1,4 @@
-// LINT_TAG 7F1225E183985D7F4C1F534AE5ABA6848D3CD509D53FBEC8DB1A8A1BDBABE372
+// LINT_TAG 73F5BBD90EB2D6076DB17226CADA1300E65B99C730DFD376220F951C9CFC1B32
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -111,8 +111,10 @@ class ItemMasterRelatedSegments extends ItemMasterController {
     }
 
     activeUpdated () {
-        this.applyRStatusFilter();
-        this.manageScreenAccess();
+        this.timeout(() => {
+            this.applyRStatusFilter();
+            this.manageScreenAccess();
+        }, 0);
     }
 
     addClick () {
@@ -150,7 +152,7 @@ class ItemMasterRelatedSegments extends ItemMasterController {
                         "lifeLimitUse":         0,
                         "lifeUseWarn":          0,
                         "lifeUse":              0,
-                        "whoModified":          null,
+                        "whoModified":          this.userData.loginId,
                         "dateModified":         null
                     });
                 }
@@ -463,9 +465,10 @@ class ItemMasterRelatedSegments extends ItemMasterController {
             {
                 "alignment":    'center',
                 "dataField":    'dateModified',
-                "dataType":     'date',
+                "dataType":     'datetime',
                 "allowEditing": false,
-                "caption":      lang.DATE_REVISED
+                "caption":      lang.DATE_REVISED,
+                "format":       "MM/dd/yyyy hh:mm aa"
             },
             {
                 "alignment":    'center',

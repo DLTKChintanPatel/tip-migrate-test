@@ -1,3 +1,4 @@
+// LINT_TAG 93AEC91DAE34F7A8F5EDA4E0D5D1253BEA222DBEC3D460CB1E11662C1472C9D7
 'use strict';
 import $log from 'hlog';
 
@@ -7,10 +8,12 @@ class ProcessToCommonRelationDomain {
         AP.set( this, {} );
         this.mapSource = [];
         this.memoMap = new Map();
+        this.usingChildren = false;
     }
 
     clear () {
         AP.set( this, {} );
+        this.usingChildren = false;
     }
 
     dumpToLog () {

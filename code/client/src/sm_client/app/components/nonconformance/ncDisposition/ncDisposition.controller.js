@@ -1,4 +1,4 @@
-// LINT_TAG F9008526898E847479445E9DD2143523BB259405D6B56716E40C8EBE7F07D1EA
+// LINT_TAG DB683E91017D19F67B605CDC274DA7F5620EE611BDBC6398F15654906FD7AA00
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3537,6 +3537,10 @@ class ncDispositionController extends NonconformanceController {
                         }
                         if ( uiLayoutObj.NCDrawerView ) {
                             self.NCDrawerView = self.mergeUiLayout( uiLayoutObj.NCDrawerView, self.NCDrawerView, allSavedElements, allDefaultElements );
+                            this.originalNCDrawerView = [];
+                            this.NCDrawerView.forEach(drawerRecord => {
+                                this.originalNCDrawerView.push(drawerRecord);
+                            });
                         }
                         if ( uiLayoutObj.childView ) {
                             self.childView = self.mergeUiLayout( uiLayoutObj.childView, self.childView, allSavedElements, allDefaultElements );

@@ -1,4 +1,4 @@
-// LINT_TAG B3B20600A22E4CCCEDB1C6B22BA0F3AD652ECBCF25A7219F6CE183999126987E
+// LINT_TAG 72E60CEE31DE55D30E9BBA475C1F0A2252D4D7AAAC86887950EF2C40C345AC61
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -26,6 +26,8 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         }
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         var self = this;
         // this.critStatusArray =['','A','W','N'];
         this.accountabilityArray = [ "", "C", "P", "F", "A" ];
@@ -84,6 +86,7 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         this.domain.queryObject.dateApproved = null;
         this.domain.queryObject.dateCompleted = null;
         this.domain.queryObject.machineDataDeviceId = null;
+        this.domain.usingChildren = false;
 
         // this.domain.deleteDisable = true;
         // this.domain.createNewDisable = true;
@@ -93,6 +96,12 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
     performQuery() {
         if (this.domain.queryObject.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+        }
+        if (this.domain.queryObject.customer) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.domain.queryObject.customer);
+        }
+        if (this.domain.queryObject.supplierNumber) {
+            this.dataService.addMRUEntry('supplierMRU', this.domain.queryObject.supplierNumber);
         }
         let params = {
             "rStatus":             this.domain.queryObject.active ? 'A' : 'I',
@@ -124,7 +133,8 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
             "dateRevisedTo":       this.domain.queryObject.dateRevisedTo ? this.dateToFrmtDate(this.domain.queryObject.dateRevisedTo) : this.domain.queryObject.dateRevisedTo,
             "dateApproved":        this.domain.queryObject.dateApproved ? this.dateToFrmtDate(this.domain.queryObject.dateApproved) : this.domain.queryObject.dateApproved,
             "dateCompleted":       this.domain.queryObject.dateCompleted ? this.dateToFrmtDate(this.domain.queryObject.dateCompleted) : this.domain.queryObject.dateCompleted,
-            "machineDataDeviceId": this.domain.queryObject.machineDataDeviceId
+            "machineDataDeviceId": this.domain.queryObject.machineDataDeviceId,
+            "queryLbu":            this.domain.usingChildren
         };
         this.riSpecificCriteriaQueryService.getRiSpecificCriteriaList(params).then(data =>{
             if (data.message) {

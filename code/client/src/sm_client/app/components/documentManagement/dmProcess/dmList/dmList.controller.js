@@ -119,9 +119,7 @@ class dmListController extends dmProcessController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.export = {
-            "enabled": false
-        };
+        
         gridConfig.scrolling = {
             "mode": 'virtual'
         };

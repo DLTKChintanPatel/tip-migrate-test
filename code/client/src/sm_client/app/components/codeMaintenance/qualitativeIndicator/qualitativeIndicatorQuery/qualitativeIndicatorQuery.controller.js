@@ -1,4 +1,4 @@
-// LINT_TAG 3A218C9E6992D6022BDC7DE24B66773BA3E8B977B2A74A0C5797E7DB3AB85C43
+// LINT_TAG F21DD4F7674604911815A70D4A1AFA5A68EBA673D0AB62AD77DCC4B5D56FE803
 'use strict';
 import $log from 'hlog';
 import QualitativeIndicatorController from '../qualitativeIndicator.controller';
@@ -26,6 +26,7 @@ class QualitativeIndicatorQueryController extends QualitativeIndicatorController
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     queryData() {
@@ -34,7 +35,8 @@ class QualitativeIndicatorQueryController extends QualitativeIndicatorController
             "code":         this.domain.queryData.qicCode,
             "codeDesc":     this.domain.queryData.qicDesc,
             "rStatus":      this.domain.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.usingChildren
         };
         this.dataService.getQICCodesList( params )
             .then( data => {

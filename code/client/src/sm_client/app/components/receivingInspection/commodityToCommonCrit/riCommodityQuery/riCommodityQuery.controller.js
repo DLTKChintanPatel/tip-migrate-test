@@ -1,4 +1,4 @@
-// LINT_TAG F618D91BBBE1CE2C5B7E4BB24D0DC8FF9E9314C2BD73ACA92620F80464C29B6E
+// LINT_TAG 70A31C83C6F8CD7D21E290A5596FB38D2F98E23DD92305376BEED96C03AD0627
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -15,6 +15,7 @@ class RiCommodityQueryController extends CommodityToCommonRelation {
         this.riCommodityQueryService = riCommodityQueryService;
         this.domain = ricommoditytocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
         this.scope.$broadcast('STATE_LOADED', this);
         $("#processCode").val("");
         $("#procCodeDesc").val("");
@@ -24,10 +25,14 @@ class RiCommodityQueryController extends CommodityToCommonRelation {
     }
 
     query() {
+        if (this.commodityCode) {
+            this.dataService.addMRUEntry('commodityCodeMRU', this.commodityCode);
+        }
         let params = {
             "commDesc":     this.description,
             "commRefNum":   this.commodityCode ? this.commodityCode.toUpperCase() : this.commodityCode,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.usingChildren
         };
         this.riCommodityQueryService.getCommodityListForCommToCommonRel(params).then(data =>{
             if (data.message) {
@@ -44,6 +49,7 @@ class RiCommodityQueryController extends CommodityToCommonRelation {
     clearFields() {
         this.description = "";
         this.commodityCode = "";
+        this.domain.usingChildren = false;
     }
 
     openCommodityFindForm() {

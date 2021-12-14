@@ -1,4 +1,4 @@
-// LINT_TAG EC215AD54DC61A642C7E6F9F12A399C5D5CE45A2388AA1DE1381FB556F90ABD5
+// LINT_TAG C3BE68D13474E315D56DC607AD8E2C4C3FC84A8F38406FFB3774D30B87417388
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -6,7 +6,7 @@ import ComponentController from '../../components.controller';
 //insert code here
 class PartGroupToCommonRelation extends ComponentController {
     constructor ( name, dataService, ampartgrouptocommonrelationdomain, amPartGroupToCommonRelationService, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope, $timeout );
+        super( name, dataService, $state, $q, $scope, ampartgrouptocommonrelationdomain);
         this.domain = ampartgrouptocommonrelationdomain;
         this.relationScope = $scope;
         this.Scope = $scope.vm;

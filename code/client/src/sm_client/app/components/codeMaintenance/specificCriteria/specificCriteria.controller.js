@@ -1,4 +1,4 @@
-// LINT_TAG 530C51652AB4CD6CC7A95A88B325E12F9874DD3EB2F9EF693DAADCF847ABC54D
+// LINT_TAG 49671A822ABC87AA9C2D59B27C9BB1CBB25165A9933C1B62B35F381617ECF3F3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -18,7 +18,7 @@ var inputElem = null;
 
 class SpecificCriteriaController extends ComponentController {
     constructor ( name, dataService, specificcriteriadomain, specificcriteriaservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, specificcriteriadomain);
         this.domain = specificcriteriadomain;
         this.Scope = $scope.vm;
         this.critCodeScope = $scope;
@@ -33,6 +33,7 @@ class SpecificCriteriaController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         // this.specificcriteriadomain = specificcriteriadomain
         this.$timeout = $timeout;
         if ( !this.vari ) {
@@ -519,6 +520,9 @@ class SpecificCriteriaController extends ComponentController {
             $log.info( "saveDataToDb" );
             if (this.domain.modifiedCritRecord.ipCriteriaPk == 0 && this.domain.headerData.partNumber) {
                 this.dataService.addMRUEntry('partNumberMRU', this.domain.headerData.partNumber);
+            }
+            if (this.domain.modifiedCritRecord.ipCriteriaPk == 0 && this.domain.headerData.customerNumber) {
+                this.dataService.addMRUEntry('customerNumberMRU', this.domain.headerData.customerNumber);
             }
             let params = {
                 "critRecord":           angular.copy(this.domain.modifiedCritRecord),

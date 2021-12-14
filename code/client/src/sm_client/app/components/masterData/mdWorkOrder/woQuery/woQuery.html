@@ -83,8 +83,11 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="mdCustomerNumber">{{vm.vari[0].CUSTOMER_NUM}}</label>
-                <input class="form-control   input-sm" ng-model="vm.dataObject.mdCustomerNumber" capitalize="true"
+                <input class="form-control   input-sm" list="customerNumberMRUList" ng-model="vm.dataObject.mdCustomerNumber" capitalize="true"
                 ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_NUM, 'Customer_Serial_Number', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:9')" >
+                <datalist id="customerNumberMRUList">
+                    <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                </datalist>
                 <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 <!-- <span ng-click="vm.queryCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
@@ -287,7 +290,7 @@
                 ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_INCUR_COST, 'Total_Incurred_Cost', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:36')" >
             </div>
         </div>
-        
+
 
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
@@ -317,8 +320,30 @@
                 <input type="text" class="form-control input-sm" ng-model="vm.dataObject.groupNumber"
                 ng-focus="vm.helpModalListener(vm.vari[0].GROUP_NUMBER, 'GROUP_CODE', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:41')" >
             </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="DefaultBuildTo">{{vm.vari[0].DEFAULT_BUILD}}</label>
+                <input type="text" class="form-control input-sm" ng-model="vm.dataObject.defaultBuildTo" capitalize="true"/>
+            </div>
         </div>
-        
+        <div class = "row">
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="subassembly">{{vm.vari[0].SUBASSEMBLY}}</label>
+                <input type="text" class="form-control input-sm" ng-model="vm.dataObject.subassembly" capitalize="true"/>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="rawMaterial">{{vm.vari[0].RAW_MATERIAL}}</label>
+                <input type="text" class="form-control input-sm" ng-model="vm.dataObject.rawMaterial" capitalize="true"/>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="commonStock">{{vm.vari[0].COMMON_STOCK}}</label>
+                <input type="text" class="form-control input-sm" ng-model="vm.dataObject.commonStock" capitalize="true"/>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="projAbbrev">{{vm.vari[0].PROJECT_ABBREV}}</label>
+                <input type="text" class="form-control input-sm" ng-model="vm.dataObject.projAbbrev" capitalize="true"/>
+            </div>
+        </div>
+
         <div class="grooveBorder row" style="margin-top: 10px;">
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
