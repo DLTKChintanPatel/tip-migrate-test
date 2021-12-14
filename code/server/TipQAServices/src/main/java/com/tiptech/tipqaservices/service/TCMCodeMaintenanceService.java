@@ -1,4 +1,4 @@
-// LINT_TAG A64A4AF032AB42AF81A68A7F9D8BCD24031EB2D2FC6C2B2422B60F4EBB60C6F5
+// LINT_TAG 5AC5ACC46BEB708752550C83FCDF6C1258A262D7AD903C90C3611EE4B0A1B7F6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -52,7 +52,7 @@ public class TCMCodeMaintenanceService {
    
     public TCMInventoryStatusListResponseDTO getInventoryStatusList(TCMInventoryStatusListRequestDTO request) {
         TCMInventoryStatusListResponseDTO response = new TCMInventoryStatusListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<TCMInventoryStatus> tcmInventoryStatusList = TCMInventoryStatusDAO.getInventoryRecords(businessUnitList, request.getrStatus());
         response.setTcmInventoryStatusList(tcmInventoryStatusList);
         return response;
@@ -242,7 +242,7 @@ public class TCMCodeMaintenanceService {
     
     public TCMAllocationStatusListResponseDTO getAllocationStatusList(TCMAllocationStatusListRequestDTO request) {
         TCMAllocationStatusListResponseDTO response = new TCMAllocationStatusListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<TCMAllocationStatus> tcmAllocationStatusList = TCMAllocationStatusDAO.getAllocRecords(businessUnitList, request.getrStatus());
         response.setAllocationStatusList(tcmAllocationStatusList);
         response.setIsDefaultNewAllocInParent("F");
