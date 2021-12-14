@@ -1,4 +1,4 @@
-// LINT_TAG 61D75B94CAE43D0BBECE95546B9817DF2D6C7BBDDB6BE3B9C6C38017E61EA62E
+// LINT_TAG 48ADB856F1D961C660A5646BF5F06936703FB13FEE652AF10ED79DCB16ED86BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1384,14 +1384,24 @@ public class TrainingManagementService {
 
     public GetTmJobCodeListResponseDTO getTmJobCodeList(GetTmJobCodeListRequestDTO req) {
         GetTmJobCodeListResponseDTO response = new GetTmJobCodeListResponseDTO();
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> buList;
+        if(req.getQueryLbu()) {
+            buList = businessUnitService.getChildrenOrParentBusinessUnits(isNullorEmpty(req.getBusinessUnit()) ? userInfo.getBusinessUnit() : req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(isNullorEmpty(req.getBusinessUnit()) ? userInfo.getBusinessUnit() : req.getBusinessUnit());
+        }
         response.setJobCodeList(trainingManagementDAO.getTmJobCodeList(req.getJobCode(), req.getJobCodeDesc(), buList));
         return response;
     }
 
     public GetJobCodeToSkillRelResponseDTO getTmJobCodeToSkillRelationList(GetJobCodeToSkillRelRequestDTO req) {
         GetJobCodeToSkillRelResponseDTO response = new GetJobCodeToSkillRelResponseDTO();
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> buList;
+        if(req.getQueryLbu()) {
+            buList = businessUnitService.getChildrenOrParentBusinessUnits(isNullorEmpty(req.getBusinessUnit()) ? userInfo.getBusinessUnit() : req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(isNullorEmpty(req.getBusinessUnit()) ? userInfo.getBusinessUnit() : req.getBusinessUnit());
+        }
         response.setJobCodeToSkillRelationList(trainingManagementDAO.getTmJobCodeToSkillRelationList(req.getJobCode(), buList));
         return response;
     }

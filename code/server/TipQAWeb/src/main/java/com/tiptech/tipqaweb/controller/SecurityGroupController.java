@@ -1,4 +1,4 @@
-// LINT_TAG 81DD9A31AB984097F65E334176F3106BE062D529D188BBDB334DAAAA8B89E8B7
+// LINT_TAG CE3795783141AFAADFCE569355D510F5B2C2AE996BD7F11906DD31D7D6C21ACD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToApqTypeRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToApqTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToCaTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToCaTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToChTypeRelResponseDTO;
@@ -524,6 +525,21 @@ public class SecurityGroupController {
             logger.error( e.getMessage(), e );
             response = new SecGrpToFmeTypeRelResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+
+    @RequestMapping( value = "securityGroup/apqTypeRel/update", method = RequestMethod.PUT)
+    public @ResponseBody SecGrpToApqTypeRelResponseDTO saveUpdateSecToCaTypeRel(@RequestBody SecGrpToApqTypeRelSaveRequestDTO request) {
+        SecGrpToApqTypeRelResponseDTO response = new SecGrpToApqTypeRelResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = securityGroupService.saveUpdateSecToApqTypeRel(request);
+            }
+        } catch(Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new SecGrpToApqTypeRelResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + ex.getMessage());
         }
         return response;
     }

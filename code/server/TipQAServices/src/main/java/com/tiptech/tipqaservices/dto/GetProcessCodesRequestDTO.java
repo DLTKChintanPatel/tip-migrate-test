@@ -1,3 +1,4 @@
+// LINT_TAG DD8263B3DBFDCF5E6CDA64194250F4801D754C6F9E594B234BB40AB7C865B106
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +22,15 @@ public class GetProcessCodesRequestDTO {
     private String categoryCode;
     private String internalSpecification;
     private String internalSpecificationRevision;
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public String getProcessCode() {
         return processCode;

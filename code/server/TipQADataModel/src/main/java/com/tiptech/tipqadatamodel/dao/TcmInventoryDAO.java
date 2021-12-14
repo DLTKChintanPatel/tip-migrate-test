@@ -1,4 +1,4 @@
-// LINT_TAG B47158FA646899CFE96384FFBCBF1FB7EC4E572935A62993A9834ACC53B555
+// LINT_TAG 77DEEFAD843AB41F483E48F8D7CF011820EBF60D0056D7E4D825B3EED8EE52B8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1169,8 +1169,15 @@ public class TcmInventoryDAO extends BaseDAO{
             sql.append(" and TCM_INVENTORY.PO_NUMBER = :poNumber \n");
         }
 
-        if (!isNull(req.getLotCodeList()) && req.getLotCodeList().size() > 0) { 
-            sql.append(" and TCM_INVENTORY.LOT_CODE in (:lotCodeList)\n");
+        if (!isNull(req.getLotCodeList()) && req.getLotCodeList().size() > 0) {
+            // TWJ-6383 - To handle more than 2100 lot codes in List
+            List<String> lotCodesWithQuote = new ArrayList<>();
+            for (String lotCode : req.getLotCodeList()) {
+                lotCodesWithQuote.add("'" + lotCode +"'");
+            }
+            sql.append(" and ");
+            sql.append(getInClause("TCM_INVENTORY.LOT_CODE", lotCodesWithQuote));
+//            sql.append(" and TCM_INVENTORY.LOT_CODE in (:lotCodeList)\n");
         }
         sql.append(" and TCM_INVENTORY.INVENTORY_ITEM_NUMBER NOT IN (SELECT INVENTORY_ITEM_NUMBER FROM RI_TRANSACT WHERE INVENTORY_ITEM_NUMBER IS NOT NULL) \n");
         
@@ -1185,9 +1192,9 @@ public class TcmInventoryDAO extends BaseDAO{
             query.setParameter("poNumber", req.getPoNumber());
         }
 
-        if (!isNull(req.getLotCodeList()) && req.getLotCodeList().size() > 0) { 
-            query.setParameter("lotCodeList", req.getLotCodeList());
-        }
+//        if (!isNull(req.getLotCodeList()) && req.getLotCodeList().size() > 0) {
+//            query.setParameter("lotCodeList", req.getLotCodeList());
+//        }
         
         List<Object[]> queryResponse = query.list();
         

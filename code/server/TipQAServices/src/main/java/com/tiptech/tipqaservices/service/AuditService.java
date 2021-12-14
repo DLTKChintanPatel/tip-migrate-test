@@ -1,4 +1,4 @@
-// LINT_TAG 5E9BA670B1D90BB1D5A4B17DEDEA3D735E945FAFC073F0F7B331E4DBF0320B79
+// LINT_TAG BEC1CFF29EC0BA51617D748090F55D71B05AF5D4A7E1B0BE0FF33EAB85C0F7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -533,6 +533,7 @@ public class AuditService {
 //                        return req;
 //                    }
                     if("C".equals(request.getAmRecord().getAuditStatus()) && !"C".equals(amRecord.getAuditStatus())){
+                        request.getAmRecord().setDateCompleted(dateUtils.getCurrentUTCDate());
                         isCompleting = true;
                     }
                     oldAmRecord = new AmRecord();
@@ -1742,20 +1743,11 @@ public class AuditService {
         if(request.getBusinessUnit() == null) {
             request.setBusinessUnit(userInfo.getBusinessUnit());
         }
-        if(isNullorEmpty(request.getAllowQueryLbuCodeMaint())) {
-            businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+
+        if(request.getQueryLbu() || request.isUsingChildren()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         } else {
-            GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-            if ("T".equals(gBusUnit.getBuIsMasterBu())) {
-                if (request.isUsingChildren()) {
-                    businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-                } else {
-                    businessUnitList = new ArrayList<>();
-                    businessUnitList.add(request.getBusinessUnit());
-                }
-            } else {
-                businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-            }
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
         
         List<GCommCode> commCodeList = gCommCodeDAO.getCommodityCodeList(request.getCommodityCode(), request.getDescription(), businessUnitList);

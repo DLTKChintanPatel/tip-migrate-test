@@ -1,4 +1,4 @@
-// LINT_TAG 59266063C113D6E8AB5D9B53C1F1ABFAF7539D14F0CB69E6BF9E8C6F899C5F63
+// LINT_TAG E2D308081E2AD95ED612B5E0B314B326771213C4581290541225A2766A726B00
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,7 +21,15 @@ public class IpProcessToCommonCriteriaRequestDTO{
     private boolean rStatus; //nullable
     private boolean isNew; //nullable
     private Long ipProcessToCritPk;
-    
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public String getProcessCode() {
         return processCode;

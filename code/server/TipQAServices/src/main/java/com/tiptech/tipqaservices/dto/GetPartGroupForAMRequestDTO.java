@@ -1,4 +1,4 @@
-// LINT_TAG E39953511CE3C29141FFD7466F3028203A32C77E5C22377274471E0F4C27C892
+// LINT_TAG 2F4F522547BEA9E22D69C23C86C9E71B1696D2BFB7846D41FB62CD9A5B1C18A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,15 @@ public class GetPartGroupForAMRequestDTO{
     private String description;
     private String businessUnit;
     private boolean usingChildren;
+    private Boolean queryLbu = false;
 
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public String getPartGroup() {
         return partGroup;

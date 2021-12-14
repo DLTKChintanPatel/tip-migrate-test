@@ -1,3 +1,4 @@
+// LINT_TAG 7C5F97C9C874C6C3E3C3134BD9A418FCC44DE069C452C30B98D60382A194BD6B
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dto;
 
@@ -6,6 +7,15 @@ public class OperationCodeRequestDTO {
     private String operation;
     private String businessUnit;
     private String allowQueryLbuCodeMaint;
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public String getOperation() {
         return operation;

@@ -1,4 +1,4 @@
-// LINT_TAG 45750D6C05088216E15254B35D9BC25CD9B75F65FD9032984269B967C40E19D9
+// LINT_TAG C4C8343C85640E55CBB16667163C96C85E33D64F008863BF34165A1C13E72EB8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1531,7 +1531,12 @@ public class RiskManagementService extends BaseDAO {
 
     public PotentialAreasOfImpactResponseDTO getPotentialAreasOfImpactList(PotentialAreasOfImpactRequestDTO req) {
         PotentialAreasOfImpactResponseDTO response = new PotentialAreasOfImpactResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         if(!isNullorEmpty(req.getRskType())) {
             List<RskTypePotAreaOfImpactRelDTO> rskTypePotAreaOfImpactRelList = rskTypeDAO.getRskTypePotAreaOfImpactRelList(req.getRskType(), businessUnits);
             if(rskTypePotAreaOfImpactRelList != null && rskTypePotAreaOfImpactRelList.size() > 0) {
