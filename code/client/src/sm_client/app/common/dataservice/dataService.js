@@ -11008,6 +11008,10 @@ class DataService {
 
     updateWorkOrder(params) {
         return this.doPut('updateWorkOrder', params);
+    }    
+
+    getBatchInformationForWorkOrders(params) {
+        return this.doPut('sf/getBatchInformationForWorkOrders', params);
     }
 
     static factory($q, $http, restService) {
