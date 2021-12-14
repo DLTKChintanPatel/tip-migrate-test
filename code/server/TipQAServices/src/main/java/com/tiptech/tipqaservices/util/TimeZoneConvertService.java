@@ -406,7 +406,7 @@ public class TimeZoneConvertService {
         return convertedNcAgingList;
     }
 
-    public void convertTimeZoneForSrReceiver(List<SrReceiver> srReceiverList) throws Exception {
+    public List<SrReceiver> convertTimeZoneForSrReceiver(List<SrReceiver> srReceiverList) throws Exception {
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"scheduleDate", "dateOrgPromised"};
         List<SrReceiver> receiverListWithUpdatedTimeZone = new ArrayList<>();
