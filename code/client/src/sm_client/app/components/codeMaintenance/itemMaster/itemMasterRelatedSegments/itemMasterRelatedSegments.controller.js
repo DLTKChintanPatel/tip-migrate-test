@@ -1,4 +1,4 @@
-// LINT_TAG BEE5B114F0698AEF15AD5BE28336650B24974433C4ED6592D92CB94ACABC9CAE
+// LINT_TAG 73F5BBD90EB2D6076DB17226CADA1300E65B99C730DFD376220F951C9CFC1B32
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -111,8 +111,10 @@ class ItemMasterRelatedSegments extends ItemMasterController {
     }
 
     activeUpdated () {
-        this.applyRStatusFilter();
-        this.manageScreenAccess();
+        this.timeout(() => {
+            this.applyRStatusFilter();
+            this.manageScreenAccess();
+        }, 0);
     }
 
     addClick () {
