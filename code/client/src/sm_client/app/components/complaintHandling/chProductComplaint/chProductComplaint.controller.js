@@ -1,4 +1,4 @@
-// LINT_TAG 7E39C627847D8B6282FFA345A8EDAF8E8D6B3AE429980CD4D98479F31925A297
+// LINT_TAG C5FFBA6E64CB9C80729060964344B11FEC905C4187E9B02AAE235F6F707C8573
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2383,6 +2383,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.updateViews();
         this.creatingCh = false;
         this.domain.isChUpdating = true;
+        this.domain.shouldAutoAllocateSerial = true;
     }
 
     clickDelete (confirm) {
@@ -3064,11 +3065,13 @@ class ChProductComplaintController extends ComplaintHandlingController {
                             if (self.chSerialMasterListBasedOnLetterForTrace.length == 1 && self.chSerialMasterListBasedOnLetterForAssign.length == 0 && self.domain.shouldAutoAllocateSerial) {
                                 self.domain.shouldAutoAllocateSerial = false;
                                 this.moveData = self.chSerialMasterListBasedOnLetterForTrace;
-                                this.moveData[0].chLetter = "A";
+                                this.moveData[0].chLetter = this.chProductComplaint.product.chLetter;
                                 this.autoAssignSerial = true;
                                 this.insertChSerialProduct ( this.moveData );
                                 self.chSerialMasterListBasedOnLetterForAssign = self.chSerialMasterListBasedOnLetterForTrace;
                                 self.chSerialMasterListBasedOnLetterForTrace = [];
+                            } else {
+                                self.domain.shouldAutoAllocateSerial = false;
                             }
                             self.loadAllocateDeallocateAssign( self.chSerialMasterListBasedOnLetterForAssign );
                             self.loadAllocateDeallocateTrace( self.chSerialMasterListBasedOnLetterForTrace );
