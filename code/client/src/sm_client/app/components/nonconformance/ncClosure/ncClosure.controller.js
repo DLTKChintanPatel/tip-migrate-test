@@ -1,4 +1,4 @@
-// LINT_TAG 8B1F798A128CE833315996E845C634314DC549E7CAA2915C3B56F08C821BAE70
+// LINT_TAG C6132FCE0224822D15E124F68A52CF8AFFD5428E4410EC031ADF2121FC36B852
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1051,6 +1051,10 @@ class ncClosureController extends NonconformanceController {
                         }
                         if ( uiLayoutObj.NCDrawerView ) {
                             this.NCDrawerView = this.mergeUiLayout( uiLayoutObj.NCDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements );
+                            this.originalNCDrawerView = [];
+                            this.NCDrawerView.forEach(drawerRecord => {
+                                this.originalNCDrawerView.push(drawerRecord);
+                            });
                         }
                         if ( uiLayoutObj.popupView ) {
                             this.popupView = this.mergeUiLayout( uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements );
