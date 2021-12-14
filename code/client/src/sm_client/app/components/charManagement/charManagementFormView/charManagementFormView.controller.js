@@ -1,4 +1,4 @@
-// LINT_TAG 2CE7F930E406A9D6640B080F00FE9FFA05B9C9E237FCE5EDAD0030436C8456BD
+// LINT_TAG 8EC40D562469AE068EBF84DF8F74BF5BDBEA2A863C636EFBA33B6EC547C10A59
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -812,7 +812,7 @@ class CharManagementFormViewController extends CharManagementController {
                 for (let j in this.autoScans) {
                     let existingSeg = this.autoScans[j];
                     if ((existingSeg.fromNamePlate == newSeg.fromNamePlate) &&
-                        (this.checkIfOverlap(existingSeg, newSeg) || this.checkIfOverlap(newSeg, existingSeg))) {
+                        this.checkIfOverlap(existingSeg, newSeg)) {
                         this.mergeTwoSegments(existingSeg, newSeg);
                         merged = true;
                         break;
@@ -826,19 +826,12 @@ class CharManagementFormViewController extends CharManagementController {
         this.cropAndDetect();
     }
 
-    checkIfOverlap(seg1, seg2) {
-        return this.checkPointInside(seg1, seg2.x, seg2.y) ||
-            this.checkPointInside(seg1, seg2.x + seg2.width, seg2.y) ||
-            this.checkPointInside(seg1, seg2.x, seg2.y + seg2.height) ||
-            this.checkPointInside(seg1, seg2.x + seg2.width, seg2.y + seg2.height);
-    }
-
-    checkPointInside(seg1, px, py) {
-        if (seg1.x <= px && seg1.x + seg1.width >= px &&
-            seg1.y <= py && seg1.y + seg1.height >= py) {
-            return true;
-        }
-        return false;
+    checkIfOverlap(segA, segB) {
+        let aLeftOfB = (segA.x + segA.width) < segB.x;
+        let bLeftOfA = (segB.x + segB.width) < segA.x;
+        let aTopOfB = (segA.y + segA.height) < segB.y;
+        let bTopOfA = (segB.y + segB.height) < segA.y;
+        return !(aLeftOfB || bLeftOfA || aTopOfB || bTopOfA);
     }
 
     combineBubbles() {

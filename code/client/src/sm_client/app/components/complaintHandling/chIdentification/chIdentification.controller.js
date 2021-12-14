@@ -1,4 +1,4 @@
-// LINT_TAG 72E01DBAF45D521A26304ADC9A9AAA0BAB323FCFFAF3F4427435EA3408405E19
+// LINT_TAG 779102F9C113AC7D316916EF0E57857DD3B241E7C4DEF0F041C1A809CBEF21E2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -646,7 +646,6 @@ class ChIdentificationController extends ComplaintHandlingController {
                         this.isPaCommentsUpdating = false;
                         this.paUpdatedComments = null;
                     } else {
-                        this.domain.shouldAutoAllocateSerial = true;
                         this.domain.isChCreating = false;
                         this.domain.setChType({});
                         super.navigateToPage('chproductcomplaint');
@@ -1030,6 +1029,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                             this.disOkRemoveSerialBtn = false;
                         }
                         this.numberOfSn = this.traceBySerialGridData.length;
+                        this.domain.shouldAutoAllocateSerial = true;
                     }
                 });
             }
@@ -1090,6 +1090,7 @@ class ChIdentificationController extends ComplaintHandlingController {
 
                     this.traceBySerialGridData = serialsList;
                     this.numberOfSn = this.traceBySerialGridData.length;
+                    this.domain.shouldAutoAllocateSerial = true;
                 } else {
                     this.invalidSerialRange = true;
                     this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');

@@ -1,4 +1,4 @@
-// LINT_TAG EA309299E0F0738FCDF53A0EF26BB0CE388F0801FEEB3B9F3B2D03A36737813D
+// LINT_TAG 13BA031F1E119B51E4CE76C23F6F052F800D6739B1285BACB7EC2834ED0156DC
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -8,6 +8,7 @@ import { defaultSFEQueryPopup, openSFEQueryPopup } from '../../common/sfeQueryPo
 import { setupConditionFormat, openConditionFormat } from '../../common/conditionFormat/conditionFormat.controller';
 import { hideFirstPane } from '../../splitter/splitter';
 import moment from 'moment';
+import lodash from 'lodash';
 class SfeListController extends ShopFloorExecutionController {
     constructor(sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, notificationService, $compile, $interval) {
         super('sfeList', dataService, shopfloorexecutiondomain, sfeListService, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService);
@@ -414,11 +415,15 @@ class SfeListController extends ShopFloorExecutionController {
                             self.domain.selectedWorkOrderData = angular.copy(e.currentSelectedRowKeys[0]);
                             e.component.selectRows(self.domain.selectedWorkOrderData);
                         }
-                    } else if (self.domain.workOrderHasBatch[e.selectedRowsData[0].workOrder]) {
-                        self.domain.messageDialogBoxService.show(self.getVariMessage("THE_SELECTED_WORK_ORDER_HAS_ONE_OR_MORE_GROUP_ASSOCIATED_THAT_HAVE_NOT_BEEN_COMPLETED"), self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                                self.domain.selectedWoRows = e.selectedRowsData;
-                                self.scope.$emit('LAUNCH_GROUP_MANAGEMENT');
+                    } else {
+                        self.doesWorkOrderHaveBatch(e.selectedRowsData[0]).then(res => {
+                            if (res) {
+                                self.domain.messageDialogBoxService.show(self.getVariMessage("THE_SELECTED_WORK_ORDER_HAS_ONE_OR_MORE_GROUP_ASSOCIATED_THAT_HAVE_NOT_BEEN_COMPLETED"), self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                    if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        self.domain.selectedWoRows = e.selectedRowsData;
+                                        self.scope.$emit('LAUNCH_GROUP_MANAGEMENT');
+                                    }
+                                });
                             }
                         });
                     }
@@ -544,6 +549,33 @@ class SfeListController extends ShopFloorExecutionController {
 
     openQueryPopup() {
         openSFEQueryPopup(this);
+    }
+
+    async doesWorkOrderHaveBatch(workOrderListRow) {
+        if (workOrderListRow) {
+            if (!this.domain.workOrderHasBatch) {
+                this.domain.workOrderHasBatch = {};
+            }
+            if (!lodash.has(this.domain.workOrderHasBatch, workOrderListRow.workOrder)) {
+                let params = {
+                    "workOrders":   [ workOrderListRow ],
+                    "showGroupOp":  this.domain.showGroupOperationList ? 'T' : 'F',
+                    "businessUnit": this.userData.businessUnit
+                };
+                let result = await this.dataService.getBatchInformationForWorkOrders(params);
+                let data = result.data;
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+                    return false;
+                }
+                if (data.workOrderBatchs) {
+                    this.concatWoToBatchData(data.workOrderBatchs);
+                }
+            }
+            return this.domain.workOrderHasBatch[workOrderListRow.workOrder];
+        }
+        return false;
     }
 
     executeQuery(params) {
@@ -1313,19 +1345,29 @@ class SfeListController extends ShopFloorExecutionController {
         this.domain.workOrderHasBatch = {};
         this.domain.completeGroupListingData = [];
         if (this.domain.current.woBatches) {
-            this.domain.current.woBatches.forEach(workOrderBatch => {
-                let showBatchPrompt = false;
-                if (!this.isNullOrEmpty(workOrderBatch.batchesUnderWo) && workOrderBatch.batchesUnderWo.length > 0) {
-                    workOrderBatch.batchesUnderWo.forEach(record => {
-                        if (record.groupStatus === 'O' && record.operationStatus != 'C') {
-                            showBatchPrompt = true;
-                        }
-                    });
-                    this.domain.completeGroupListingData = this.domain.completeGroupListingData.concat(workOrderBatch.batchesUnderWo);
-                }
-                this.domain.workOrderHasBatch[workOrderBatch.workOrder] = showBatchPrompt;
-            });
+            this.concatWoToBatchData(this.domain.current.woBatches);
         }
+    }
+
+    concatWoToBatchData(woBatches) {
+        if (!this.domain.completeGroupListingData) {
+            this.domain.completeGroupListingData = [];
+        }
+        if (!this.domain.workOrderHasBatch) {
+            this.domain.workOrderHasBatch = {};
+        }
+        woBatches.forEach(workOrderBatch => {
+            let showBatchPrompt = false;
+            if (!this.isNullOrEmpty(workOrderBatch.batchesUnderWo) && workOrderBatch.batchesUnderWo.length > 0) {
+                workOrderBatch.batchesUnderWo.forEach(record => {
+                    if (record.groupStatus === 'O' && record.operationStatus != 'C') {
+                        showBatchPrompt = true;
+                    }
+                });
+                this.domain.completeGroupListingData = this.domain.completeGroupListingData.concat(workOrderBatch.batchesUnderWo);
+            }
+            this.domain.workOrderHasBatch[workOrderBatch.workOrder] = showBatchPrompt; // use doesWorkOrderHaveBatch to check, do not use this map directly
+        });
     }
 
     canSelectOperationRow(toBeSelected) {

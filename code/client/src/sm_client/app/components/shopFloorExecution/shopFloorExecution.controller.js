@@ -1,4 +1,4 @@
-// LINT_TAG 41D0748C23FEEBAC284E8643ECE8420C2B6042D764688AFAB16A8960FF081FF1
+// LINT_TAG 50BA1B8F030F271D9265FAAE313954309107D0A74788F8F84842ECF5FB2F1225
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1589,7 +1589,7 @@ class ShopFloorExecutionController extends ComponentController {
             let params = {
                 "workOrder":              selectedWorkOrderData.workOrder,
                 "routeRev":               selectedWorkOrderData.routeRev,
-                "businessUnit":           this.userData.businessUnit,
+                "businessUnit":           selectedWorkOrderData.businessUnit,
                 "allowQueryLbu":          this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F",
                 "partNumber":             selectedWorkOrderData.partNumber,
                 "planNumber":             selectedWorkOrderData.planNumber,

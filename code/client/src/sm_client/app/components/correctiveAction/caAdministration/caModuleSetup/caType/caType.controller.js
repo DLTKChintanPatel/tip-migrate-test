@@ -1,4 +1,4 @@
-// LINT_TAG 73D51D0659E2B62B70A78BF33E9E9E99D4BEC882B6BB3ECB927AA33F37349374
+// LINT_TAG A14887FCF2A4116E88CFB53C30B342CE05146DF4EE02563F8AD5C20C8621C851
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -504,7 +504,8 @@ class CaTypeController extends ComponentController {
                 'ownerValidate':           'O',
                 "reqApprRejectReason":     "N",
                 "reqApprRejectComment":    "N",
-                "editOwnerWoReverseValue": false
+                "editOwnerWoReverseValue": false,
+                "forceActionDueDate":      "F"
             }
         };
     }
@@ -588,7 +589,7 @@ class CaTypeController extends ComponentController {
                         this.domain.saveDataWarningModalActive = true;
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
                             .then(() => this.domain.saveDataWarningModalActive = false);
-                }
+                    }
                 }
                 doLogout = false; }
                 break;
@@ -637,7 +638,7 @@ class CaTypeController extends ComponentController {
 
     isLanguageEdited() {
         return this.domain.localizationService.edited;
-}
+    }
 
     showWarningMessage(msg) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);

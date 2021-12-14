@@ -1,4 +1,4 @@
-// LINT_TAG 4F42F11E3D1C60DD138A3BBDD0424D7D7A070CF9A0952038780D915884B1376B
+// LINT_TAG AA30DBEA1FC6C5D70FA49AD118DC21FCBF6E00F7D156AF91A4217CA4FBF5494A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -497,8 +497,8 @@ class IpInspectResultController extends IpInspectController {
         }
     }
     formatDate () {
-        this.domain.inspectDetails.ipRec.dateInsp = this.domain.inspectDetails.ipRec.dateInsp ? this.frmtDateToDate( this.domain.inspectDetails.ipRec.dateInsp ) : null;
-        this.domain.inspectDetails.ipRec.dateCompleted = this.domain.inspectDetails.ipRec.dateCompleted ? this.frmtDateToDate( this.domain.inspectDetails.ipRec.dateCompleted ) : null;
+        this.domain.inspectDetails.ipRec.dateInsp = this.domain.inspectDetails.ipRec.dateInsp ? this.dateToFrmtDateDetailedCorrectHours( this.domain.inspectDetails.ipRec.dateInsp ) : null;
+        this.domain.inspectDetails.ipRec.dateCompleted = this.domain.inspectDetails.ipRec.dateCompleted ? this.dateToFrmtDateDetailedCorrectHours( this.domain.inspectDetails.ipRec.dateCompleted ) : null;
     }
 
     drilldownInspectedBy () {
@@ -1587,7 +1587,7 @@ class IpInspectResultController extends IpInspectController {
             "remarksUpdated":      this.inspectionData.ipRec.remarksUpdated == true ? true : false,
             "inspectorRemarks":    this.currentInspectorRemarks,
             "inspectorAttachment": this.inspectionData.ipRec.attachmentGrp,
-            "dateInsp":            this.inspectionData.ipRec.dateInsp ? this.dateToFrmtDateDetailed(new Date(this.inspectionData.ipRec.dateInsp)) : null,
+            "dateInsp":            this.inspectionData.ipRec.dateInsp ? this.dateToFrmtDateDetailedWithoutAmPm(new Date(this.inspectionData.ipRec.dateInsp)) : null,
             "country":             this.inspectionData.ipRec.country,
             "additionalChanges":   this.inspectionData.ipRec.additionalChanges
         };
@@ -1907,7 +1907,7 @@ class IpInspectResultController extends IpInspectController {
             "remarksUpdated":      this.inspectionData.ipRec.remarksUpdated == true ? true : false,
             "inspectorRemarks":    this.currentInspectorRemarks,
             "inspectorAttachment": this.inspectionData.ipRec.attachmentGrp,
-            "dateInsp":            this.inspectionData.ipRec.dateInsp ? this.dateToFrmtDateDetailed(new Date(this.inspectionData.ipRec.dateInsp)) : null,
+            "dateInsp":            this.inspectionData.ipRec.dateInsp ? this.dateToFrmtDateDetailedWithoutAmPm(this.inspectionData.ipRec.dateInsp) : null,
             "country":             this.inspectionData.ipRec.country,
             "additionalChanges":   this.inspectionData.ipRec.additionalChanges
         };
@@ -2018,7 +2018,7 @@ class IpInspectResultController extends IpInspectController {
         params.qtyAccept = this.inspectionData.ipRec.qtyAccepted;
         params.qtyLot = this.inspectionData.ipRec.lotQty;
         params.project = this.inspectionData.ipRec.project;
-        params.inspectDate = this.dateToFrmtDateDetailed(this.inspectionData.ipRec.dateInsp);
+        params.inspectDate = this.dateToFrmtDateDetailedWithoutAmPm(this.inspectionData.ipRec.dateInsp);
         params.inspectBy = this.inspectionData.ipRec.inspBy;
         return params;
     }

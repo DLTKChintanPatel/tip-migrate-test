@@ -1,4 +1,4 @@
-// LINT_TAG 22AD5D077B8B1D334AEFECA45C6FBF8793AADCF9700D852106E5F498785C6911
+// LINT_TAG 6E2E7C94AD17C15C7B87BEB7877C209A56DA673F5250DCF513067C9D156C120
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -306,7 +306,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.critRecord = this.specificcriteriadomain.modifiedCritRecord ? angular.copy( this.specificcriteriadomain.modifiedCritRecord ) : angular.copy( this.specificcriteriadomain.selectedListRow );
         }
         if ( this.critRecord ) {
-            this.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.critRecord.dateExpires ) : null;
+            this.critRecord.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.critRecord.dateExpires ) : null;
             // this.prvntIfPriorCritIncmp = this.convertStringToBoolean(this.critRecord.prvntIfPriorCritIncmp);
             // this.requireRevision = this.convertStringToBoolean(this.critRecord.requireRevision);
             // this.firstarticle = this.convertStringToBoolean(this.critRecord.firstarticle);
