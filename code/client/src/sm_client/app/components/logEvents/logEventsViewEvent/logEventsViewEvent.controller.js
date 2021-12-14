@@ -1,4 +1,4 @@
-// LINT_TAG E0B74362CE4B3BFF8E48404F1C0301FF7E9FC7E678CCF93A0CD546BA225D68FA
+// LINT_TAG F5FC2EBC946DE228F38D89BEA3330ED7F9984DCF8AE57E6474A9661E219984F
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -890,7 +890,7 @@ class LogEventsViewEventController extends LogEventsController {
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
         let combinedArrayOfAllSection = [ this.generalView, this.adminDrawerView ];
-        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateType);
+        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateUiConfig);
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
