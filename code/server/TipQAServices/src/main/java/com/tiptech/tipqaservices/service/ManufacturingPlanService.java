@@ -1,4 +1,4 @@
-// LINT_TAG 1010782F8ED8484141ACC0107F3D0F46A824985CA200896368B2046C52945E92
+// LINT_TAG D6D00721B74FBB1BE859F1634054782D60884C78E57F763135782E9CC885CE7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4152,7 +4152,7 @@ public class ManufacturingPlanService {
         List<SnSpecInstructionsReportDTO> specificInstructionData = new ArrayList<>();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
         List<SnSpecInstructions> specificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits, true, snSetup.getSubstWorkOrder());
-        timeZoneConvertService.convertTimeZoneForSpecInstruction(specificInstructionList);
+        specificInstructionList = timeZoneConvertService.convertTimeZoneForSpecInstruction(specificInstructionList);
         Collections.sort(specificInstructionList, SnSpecInstructions.snSpecInstrucComparatorByStepSubStep);
 
         if (!request.getIsWasReport()) {

@@ -1,4 +1,4 @@
-// LINT_TAG C7A29833BB42CA77D306E5A3556E92B136C95D1E2FC9FEA2814325FE8AB7860F
+// LINT_TAG 346A62D5102B67630A7691DAAC48437717D40CC8FA02C4576B9E129250072DC5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6379,7 +6379,7 @@ public class CommonCodeMaintService {
 
     public StandardTextListResponseDTO getStandardTextListForCa(StandardTextListRequestDTO request) throws Exception {
         StandardTextListResponseDTO response = new StandardTextListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setStandardTextList(gStandardTextDAO.getStandardTextListForCa(request.getStandardText(), request.getrStatus(), businessUnits));
         //also need to get ca_std_line
         List<CaStdLines> stdLines =  caStdLinesDAO.getStandardText(businessUnits, null, "F", null);
@@ -7540,7 +7540,12 @@ public class CommonCodeMaintService {
 
     public CapabilityCodesListResponseDTO getCapabilityCodeList(CapabilityCodesListRequestDTO req) {
         CapabilityCodesListResponseDTO response = new CapabilityCodesListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         response.setCapabilityCodes(processCapabilityDAO.getCapabilityCodesList(businessUnits, req.getrStatus(), req.getStatusCode(), req.getStatusDesc()));
         return response;
     }

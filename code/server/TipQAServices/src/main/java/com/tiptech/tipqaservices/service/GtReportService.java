@@ -1,4 +1,4 @@
-// LINT_TAG F0C5F420304378CDCB11E29F2F6D9FDBC4EB85A45E1431CB6A7B9149C806B91A
+// LINT_TAG 9A26B60F3C598F02DEF072C1361C1A9DD8EB33A1C3A386A029D42F6ACC2C434A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -920,7 +920,7 @@ public class GtReportService {
         // Tool Number Identification Sub-Report
         List<GtMaster> identificationList = new ArrayList<>();
 
-        timeZoneConvertService.convertTimeZoneGTMaster(gtMaster);
+        gtMaster = timeZoneConvertService.convertTimeZoneGTMaster(gtMaster);
         identificationList.add(gtMaster);
         JRBeanCollectionDataSource identificationData = new JRBeanCollectionDataSource(identificationList);
         parameters.put("identificationData", identificationData);
