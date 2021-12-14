@@ -483,6 +483,8 @@ public class BusinessUnitService {
                             newChildBu.setGBusinessUnitPk(0);
                             oldChildBu.setRStatus("I");
                             addBusinessUnitExtension(oldChildBu, newChildBu);
+                            businessUnitDao.updateBusinessUnit(session, newChildBu, null, oldChildBu);
+                            //session.save(newChildBu);
                         }
                     }
                 }
