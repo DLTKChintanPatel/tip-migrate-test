@@ -1,4 +1,4 @@
-// LINT_TAG 8DA761C1B7EAD237B7D6120D4833476FBAD7DCC9B6FC1F5AD5A2FEFFC14712FF
+// LINT_TAG 7D477EF9EAA046F1768F73961E4857E106CFD5712B25CF72D2385DAF92F71500
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1806,12 +1806,6 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("AND G_WORK_ORDERS.WORK_ORDER ");
             sb.append( ( (req.getWorkOrder().contains("%") || req.getWorkOrder().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
             sb.append(" :workOrder \n ");
-        }
-//        if ( req.getWorkOrderStatus().size() > 0 ) {
-//            sb.append("AND G_WORK_ORDERS.WORK_ORDER_STATUS LIKE :workOrderStatus \n ");
-//        }
-        if ( !isNullorEmpty( req.getWorkOrderType() ) ) {
-            sb.append("AND G_WORK_ORDERS.WORK_ORDER_TYPE = :workOrderType \n ");
         }
         if ( !(isNull(req.getPartStdCost()))) {
             sb.append("AND G_WORK_ORDERS.PART_STD_COST = :partStdCost \n ");
